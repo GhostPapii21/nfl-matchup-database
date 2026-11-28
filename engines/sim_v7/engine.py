@@ -254,6 +254,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         UT = rng.multinomial(rtd, rz_r)
         e = eff[t]
         opp = o
+        recent_catch_profiles = OW.window(ctx)["players"]
         tot_rec, tot_ry = np.zeros(n), np.zeros(n)
         for i, g in enumerate(rec_ids + ["_other"]):
             pos = "WR" if g == "_other" else ctx.players.set_index("gsis").pos.get(g, "WR")
@@ -263,6 +264,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                 x = ctx.pgame[ctx.pgame.gsis == g]
                 cr_n = x.tgt.sum()
                 cr_m = (x.rec.sum() + 20 * lg["cr"].get(pos, lg["cr_all"])) / (cr_n + 20)
+                cr_m = OP.blend_recent_catch_rate(cr_m, recent_catch_profiles.get(g))
                 ys = ctx.rec_yards[g]
                 k = len(ys)
                 lm, lv = lg["ypr"].get(pos, lg["ypr_all"]), lg["ypr_var"].get(pos, lg["ypr_var_all"])
