@@ -284,6 +284,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                       "unconditional": "mixture weighted by actual scenario frequencies"},
                 scenario_frequency_by_method={m: run["results"][m].get("scenario_frequency")
                                               for m in methods if "cells" in run["results"][m]})
+    MI.attach_sim_projections(matchup_report, unconditional_records)
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
