@@ -5,6 +5,7 @@ orchestrator records exactly which modules have usable observations and
 which need a dedicated external capture before analytical certification.
 """
 from __future__ import annotations
+from datetime import datetime, timezone
 
 from . import opportunity_window as OW
 
@@ -16,6 +17,18 @@ def _ok(x):
 def _check(found, source, note=""):
     return {"status":"AVAILABLE" if found else "MISSING",
             "source":source,"note":note}
+
+
+def _forecast_recent(board: dict, max_age_hours: float = 12.0) -> bool:
+    captured=(board.get("weather") or {}).get("retrieved_utc")
+    if not captured:
+        return False
+    try:
+        stamp=datetime.fromisoformat(captured.replace("Z","+00:00")).astimezone(timezone.utc)
+        age=(datetime.now(timezone.utc)-stamp).total_seconds()/3600
+        return -0.1<=age<=max_age_hours
+    except (ValueError,TypeError,AttributeError):
+        return False
 
 
 def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
@@ -40,6 +53,9 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
             "official_schedule":_check(_ok(game.get("kickoff_et")),"board.game.kickoff_et"),
             "weather_forecast":_check((matchup_report.get("weather") or {}).get("status")=="MEASURED_FORECAST",
                                       "board.weather","Weather is contextual; actual V7 weather draw adjustment unverified"),
+            "weather_forecast_fresh_12h":_check(_forecast_recent(board),
+                                           "board.weather.retrieved_utc",
+                                           "Weather is stale when not recaptured in the last 12 hours"),
             "home_road_rest":_check(_ok(game.get("home")) and _ok(game.get("away"))
                                      and game.get("home_rest_days") is not None and game.get("away_rest_days") is not None,
                                      "board.game"),
