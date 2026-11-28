@@ -48,7 +48,7 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.1.0"
+ENGINE_VERSION = "sim_v7.2.0-opportunity"
 
 
 def seed_for(base: int, *parts) -> int:
@@ -212,7 +212,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             qb_scr_att = qb_scr_yds = qb_scr_td = np.zeros(n, np.float32)
             designed_mu, designed_ypc = 0.0, 2.5
         # --- targets (coverage-tilted shares)
-        means = _coverage_share_means(ctx, rec_ids, adj)
+        from . import opportunity as OP
+        opportunity = adj.get("opportunity") or {}
+        means = OP.allocate_means(_coverage_share_means(ctx, rec_ids, adj), rec_ids,
+                                  opportunity.get("receivers") or {})
         sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
         tot = sh.sum(1, keepdims=True)
         sh = np.where(tot > 0.97, sh * 0.97 / np.maximum(tot, 1e-9), sh)
@@ -220,7 +223,9 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
         T = rng.multinomial(PA_i, pv)
         # --- carries (skill only; QB designed added below)
-        shr = np.column_stack([_beta(rng, m, v, n) for m, v in _shares(ctx, "car", "ra", rush_ids)]) if rush_ids else np.zeros((n, 0))
+        rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
+                                        opportunity.get("rushers") or {}, reserve=.02)
+        shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
         # Reserve a designed-QB slice from RA so scrambles are not double-counted into RA shares
