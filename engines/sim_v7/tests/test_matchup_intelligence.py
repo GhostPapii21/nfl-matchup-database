@@ -70,3 +70,22 @@ def test_matchup_report_written_and_labels_not_predictions():
     assert "WR" in report and "TE" in report and "RB_receiving" in report
     assert "not a wager" in report
     assert "UNAVAILABLE" in report
+
+
+def test_simulated_player_and_qb_distributions_are_grounded():
+    b=_board()
+    d=M.build(b)
+    records=[
+        {"scenario":"unconditional","execution_status":"OK","method":"mc",
+         "player_id":"w1","market":"rec_yds","distribution":{"median":68,"p25":42,"p75":91}},
+        {"scenario":"unconditional","execution_status":"OK","method":"gr",
+         "player_id":"r1","market":"rush_yds","distribution":{"median":33}},
+    ]
+    M.attach_sim_projections(d,records)
+    a=d["sides"]["AAA"]
+    wr=next(r for r in a["player_edge_hypotheses"] if r["player_id"]=="w1")
+    rb=next(r for r in a["player_edge_hypotheses"] if r["player_id"]=="r1")
+    assert wr["simulated"]["mc"]["rec_yds"]["median"]==68
+    assert rb["simulated"]["gr"]["rush_yds"]["median"]==33
+    assert a["passing_outlook"]["simulated"] == {}  # no verified QB id in synthetic fixture
+    assert "median 68 yds" in M.markdown(d)
