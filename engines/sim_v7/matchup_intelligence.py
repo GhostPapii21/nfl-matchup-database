@@ -1,0 +1,285 @@
+"""Pregame matchup intelligence and auditable evidence tiers for SIM V7.2.
+
+This module reads the same board as the simulator. It does not make unsupported
+CB/WR assignments, infer defender alignment, or claim rain was applied to SIM
+draws unless the actual sim engine consumed it.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from math import isfinite
+
+SCHEMA = "sim-v72-matchup-intelligence/1"
+GATE = ("weather", "coverage", "defenders", "pass_zones", "run_lanes",
+        "position_allowances", "quarterback", "receiver_opportunity", "rusher_opportunity")
+
+
+def _n(x, precision=3):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return round(v, precision) if isfinite(v) else None
+
+
+def _side(board, team):
+    for item in (board.get("sides") or {}).values():
+        if item.get("offense") == team:
+            return item
+    return {}
+
+
+def _weather(board):
+    wx = board.get("weather") or {}
+    kick = wx.get("at_kickoff") or {}
+    span = wx.get("during_game") or {}
+    roof = (board.get("game") or {}).get("roof") or wx.get("roof")
+    precip = _n(kick.get("precip_chance_pct"))
+    wind = _n(kick.get("wind_mph"))
+    gust = _n(span.get("wind_mph_max"))
+    result = {
+        "status": "MEASURED_FORECAST" if wx.get("status") == "OK" and kick else "MISSING",
+        "source": wx.get("source"),
+        "source_url": wx.get("url"),
+        "retrieved_utc": wx.get("retrieved_utc"),
+        "kickoff_utc": wx.get("kickoff_utc"),
+        "roof": roof,
+        "at_kickoff": kick,
+        "during_game": span,
+        "flags": list(wx.get("flags") or []),
+        "board_verdict": board.get("weather_verdict"),
+        "sim_weather_consumption": "NOT_VERIFIED_IN_SIM_V7",
+        "effects": [],
+    }
+    if not kick:
+        result["effects"].append("No verified kickoff forecast. Weather impact unavailable.")
+    elif str(roof).lower() in ("dome", "closed"):
+        result["effects"].append("Enclosed stadium; outdoor precipitation/wind impact is not assumed.")
+    else:
+        if precip is not None and precip >= 50:
+            result["effects"].append("Precipitation risk: monitor grip, receiver routes and passing depth; no automatic yards penalty.")
+        if max([x for x in (wind, gust) if x is not None], default=0) >= 15:
+            result["effects"].append("Wind risk: monitor downfield passing, kicking and throw location; no automatic yards penalty.")
+        if not result["effects"]:
+            result["effects"].append("No major precipitation or wind flag from the captured forecast.")
+    return result
+
+
+def _lanes(offense, defense):
+    off = {x["direction"]: x for x in offense or [] if x.get("direction")}
+    de = {x["direction"]: x for x in defense or [] if x.get("direction")}
+    rows = []
+    for direction in sorted(set(off) & set(de)):
+        attack, allowed = off[direction], de[direction]
+        att, den = int(attack.get("carries") or 0), int(allowed.get("carries") or 0)
+        rows.append({
+            "direction": direction, "offense_carries": att,
+            "offense_ypc": _n(attack.get("ypc")), "defense_allowed_carries": den,
+            "defense_allowed_ypc": _n(allowed.get("ypc")),
+            "joint_ypc_indicator": _n((float(attack.get("ypc") or 0) + float(allowed.get("ypc") or 0))/2)
+                if att >= 15 and den >= 15 else None,
+            "evidence_tier": "measured_directional_aggregate" if att >= 15 and den >= 15 else "small_sample",
+            "caution": "Offense direction convention vs defensive rush direction must be verified before asserting defender-side alignment.",
+        })
+    return sorted(rows, key=lambda v: (v["joint_ypc_indicator"] is None,
+                                       -(v["joint_ypc_indicator"] or -99)))
+
+
+def _pass_zones(zones):
+    off = {x.get("zone"): x for x in zones.get("offense") or []}
+    de = {x.get("zone"): x for x in zones.get("defense_allowed") or []}
+    rows = []
+    for zone in sorted(set(off) & set(de)):
+        a, b = off[zone], de[zone]
+        aa, bb = int(a.get("attempts") or 0), int(b.get("attempts") or 0)
+        rows.append({
+            "zone": zone, "offense_attempts": aa, "defense_allowed_attempts": bb,
+            "offense_ypa": _n(a.get("yards_per_attempt")),
+            "defense_allowed_ypa": _n(b.get("yards_per_attempt")),
+            "offense_completion": _n(a.get("completion_rate")),
+            "defense_allowed_completion": _n(b.get("completion_rate")),
+            "joint_ypa_indicator": _n((float(a.get("yards_per_attempt") or 0) +
+                                       float(b.get("yards_per_attempt") or 0))/2)
+                                if aa >= 15 and bb >= 15 else None,
+            "evidence_tier": "measured_zone_aggregate" if aa >= 15 and bb >= 15 else "small_sample",
+            "caution": "Pass-zone aggregates do not establish a particular CB, safety, or WR matchup.",
+        })
+    return sorted(rows, key=lambda x: (x["joint_ypa_indicator"] is None,
+                                       -(x["joint_ypa_indicator"] or -99)))
+
+
+def _defenders(side):
+    block = side.get("defenders") or {}
+    baseline = (block.get("league") or {}).get("yards_per_target")
+    out = []
+    for x in block.get("coverage") or []:
+        if x.get("position") not in ("CB", "S"):
+            continue
+        tgt = int(x.get("targets") or 0)
+        ypt = _n(x.get("yards_per_target"))
+        baseline_num = _n(baseline)
+        out.append({
+            "player": x.get("player"), "position": x.get("position"),
+            "targets": tgt, "completions_allowed": x.get("completions"),
+            "yards_allowed": x.get("yards"), "yards_per_target": ypt,
+            "td_allowed": x.get("td_allowed"), "interceptions": x.get("interceptions"),
+            "missed_tackles": x.get("missed_tackles"),
+            "league_yards_per_target": baseline_num,
+            "allowance_signal": (
+                "potential_vulnerability" if tgt >= 20 and ypt is not None
+                and baseline_num is not None and ypt >= baseline_num*1.1
+                else "not_established"
+            ),
+            "evidence_tier": "measured_defender_aggregate" if tgt >= 20 else "small_sample",
+            "assignment": "UNAVAILABLE",
+            "field_side": "UNAVAILABLE",
+            "coverage_shell_assignment": "UNAVAILABLE",
+        })
+    return sorted(out, key=lambda x: x["yards_per_target"] or 0, reverse=True)
+
+
+def _position_allowance(side):
+    da = side.get("defense_allowed") or {}
+    keys = {
+        "WR": ("wr_targets_pg", "wr_receptions_pg", "wr_rec_yards_pg", "wr_rec_td"),
+        "TE": ("te_targets_pg", "te_receptions_pg", "te_rec_yards_pg", "te_rec_td"),
+        "RB_receiving": ("rb_targets_pg", "rb_receptions_pg", "rb_rec_yards_pg", "rb_rec_td"),
+        "RB_rushing": ("rb_carries_pg", None, "rb_rush_yards_pg", "rush_td"),
+        "QB_rushing": (None, None, "qb_rush_yards_pg", None),
+    }
+    out = {}
+    for name, ks in keys.items():
+        out[name] = {"attempts_or_targets_pg": _n(da.get(ks[0])) if ks[0] else None,
+                     "receptions_pg": _n(da.get(ks[1])) if ks[1] else None,
+                     "yards_pg": _n(da.get(ks[2])) if ks[2] else None,
+                     "td_total_team": _n(da.get(ks[3])) if ks[3] else None,
+                     "games": da.get("games"),
+                     "evidence_tier": "measured_team_positional_allowance" if da.get("games") else "missing"}
+    return out
+
+
+def _quarterback(side):
+    qb = side.get("qb") or {}
+    cp = side.get("coverage_profile") or {}
+    now = qb.get("this_season") or {}
+    recent = qb.get("recent_starts") or []
+    return {"player": qb.get("player"), "player_id": qb.get("player_id"),
+            "current_profile": now, "recent_starts": recent,
+            "pressure_rate_defense_board": _n(cp.get("pressure_rate")),
+            "blitz_rate_defense_board": _n((cp.get("blitz_this_season") or {}).get("blitz_rate")),
+            "historical_vs_man": (qb.get("last_season") or {}).get("vs_man"),
+            "historical_vs_zone": (qb.get("last_season") or {}).get("vs_zone"),
+            "historical_vs_pressure": (qb.get("last_season") or {}).get("pressured"),
+            "historical_vs_clean": (qb.get("last_season") or {}).get("clean"),
+            "note": "Historical coverage and pressure splits are not verified same-week route-level matchups.",
+            "evidence_tier": "measured_board_splits" if now or qb.get("last_season") else "missing"}
+
+
+def _role_opportunity(side, kind):
+    rows = ((side.get("opportunity") or {}).get(kind) or [])
+    key = "target" if kind == "receivers" else "carry"
+    out = []
+    for x in rows:
+        inp = x.get("inputs") or {}
+        share = _n(inp.get(key+"_share_used"))
+        out.append({"player": x.get("player"), "player_id": x.get("player_id"),
+                    "position": x.get("pos"), "opportunity_share": share,
+                    "expected_count": _n(x.get("targets_mean") if kind == "receivers" else x.get("carries_mean")),
+                    "yards_mean_board": _n(x.get("yards_mean")),
+                    "evidence_tier": "measured_pregame_board" if share is not None and x.get("player_id") else "missing",
+                    "note": "Role-share input is blended with player history in MC/Bias; GR remains an empirical drive resampler."})
+    return out
+
+
+def build(board: dict) -> dict:
+    game = board.get("game") or {}
+    weather = _weather(board)
+    report = {"schema": SCHEMA, "game_id": game.get("game_id"), "weather": weather,
+              "source_cutoff": "2026-11-24", "sides": {}, "projection_ready": False}
+    for team in (game.get("away"), game.get("home")):
+        if not team:
+            continue
+        side = _side(board, team)
+        cp = side.get("coverage_profile") or {}
+        shell = (cp.get("coverage_this_season") or {})
+        opponents = side.get("defense") or None
+        defense = opponents if isinstance(opponents,str) else (game.get("home") if team == game.get("away") else game.get("away"))
+        rows = _defenders(side)
+        positions = _position_allowance(side)
+        pass_zones = _pass_zones(side.get("pass_zones") or {})
+        runs = _lanes(side.get("run_game_by_direction"), side.get("run_defense_by_direction"))
+        receiver_op = _role_opportunity(side, "receivers")
+        rush_op = _role_opportunity(side, "rushers")
+        qb = _quarterback(side)
+        gates = {
+            "weather": weather["status"] == "MEASURED_FORECAST",
+            "coverage": bool(shell.get("man_rate") is not None and shell.get("zone_rate") is not None),
+            "defenders": bool(rows),
+            "pass_zones": bool(pass_zones),
+            "run_lanes": bool(runs),
+            "position_allowances": bool((side.get("defense_allowed") or {}).get("games")),
+            "quarterback": qb["evidence_tier"] != "missing",
+            "receiver_opportunity": any(r["evidence_tier"] != "missing" for r in receiver_op),
+            "rusher_opportunity": any(r["evidence_tier"] != "missing" for r in rush_op),
+        }
+        report["sides"][team] = {
+            "offense": team, "opposing_defense": defense,
+            "coverage": {"man_rate": _n(shell.get("man_rate")), "zone_rate": _n(shell.get("zone_rate")),
+                         "two_high_rate": _n(shell.get("two_high_rate")),
+                         "one_high_rate": _n(shell.get("one_high_rate")),
+                         "shells": cp.get("shells") or [], "pressure_rate": _n(cp.get("pressure_rate")),
+                         "blitz_rate": _n((cp.get("blitz_this_season") or {}).get("blitz_rate")),
+                         "measured_season": shell.get("season"),
+                         "source": shell.get("source"), "source_updated": shell.get("source_updated"),
+                         "historic_shell_season": cp.get("season"),
+                         "caution": "Shell-specific patterns may be from a prior season. Coverage rates do not identify individual assignments."},
+            "defensive_secondary": rows,
+            "pass_zones": pass_zones, "rushing_lanes": runs,
+            "position_allowances": positions, "quarterback": qb,
+            "receiver_opportunities": receiver_op, "rusher_opportunities": rush_op,
+            "pregame_edge_signals": list(side.get("edges") or [])[:12],
+            "gates": gates, "gaps": [k for k, ok in gates.items() if not ok],
+            "receiver_defender_assignments": "UNAVAILABLE",
+            "safety_deep_zone_assignments": "UNAVAILABLE",
+            "note": "All edge signals are hypothesis generators, not individual coverage assignments or validated betting probabilities."}
+    report["gate"] = "COMPLETE_EVIDENCE" if report["sides"] and all(
+        not side["gaps"] for side in report["sides"].values()) else "PARTIAL_EVIDENCE"
+    report["calibration_status"] = "EXPERIMENTAL_UNVALIDATED"
+    return report
+
+
+def markdown(report: dict) -> str:
+    wx = report["weather"]
+    lines = [f"# Matchup intelligence: {report.get('game_id')}",
+             "", f"Weather ({wx['status']}): {wx.get('at_kickoff') or 'unavailable'}",
+             f"Weather effect: {'; '.join(wx['effects'])}",
+             "Weather model integration: NOT VERIFIED; this report does not modify simulation outcomes.",
+             ""]
+    for team, row in report["sides"].items():
+        c = row["coverage"]
+        lines.extend([f"## {team} offense vs {row['opposing_defense']} defense",
+                      f"Coverage man={c['man_rate']} zone={c['zone_rate']} two-high={c['two_high_rate']} one-high={c['one_high_rate']}; pressure={c['pressure_rate']} blitz={c['blitz_rate']}",
+                      "Secondary players (aggregate allowances, NOT confirmed receiver assignments):"])
+        for r in row["defensive_secondary"][:8]:
+            lines.append(f"- {r['player']} ({r['position']}): {r['targets']} targets allowed, {r['yards_per_target']} yards/target; signal={r['allowance_signal']}, assigned field side UNAVAILABLE")
+        lines.append("QB: "+str(row["quarterback"].get("player") or "UNAVAILABLE"))
+        for k,v in row["position_allowances"].items():
+            lines.append(f"- {k} allowed: {v['receptions_pg']} receptions/game, {v['yards_pg']} yards/game, sample {v['games']} games")
+        lines.append("Best supported passing zones (aggregate, not defender alignment):")
+        for z in row["pass_zones"][:3]:
+            lines.append(f"- {z['zone']}: offense {z['offense_ypa']} YPA / defense allowed {z['defense_allowed_ypa']} YPA; {z['evidence_tier']}")
+        lines.append("Rush-lane candidates (direction alignment not verified):")
+        for z in row["rushing_lanes"][:3]:
+            lines.append(f"- {z['direction']}: offense {z['offense_ypc']} YPC / defense allowed {z['defense_allowed_ypc']} YPC; {z['evidence_tier']}")
+        lines.append("Receivers with board opportunity:")
+        for x in row["receiver_opportunities"][:7]:
+            lines.append(f"- {x['player']} ({x['position']}): target share {x['opportunity_share']}, expected targets {x['expected_count']} [board]")
+        lines.append("Rushing opportunity:")
+        for x in row["rusher_opportunities"][:5]:
+            lines.append(f"- {x['player']}: carry share {x['opportunity_share']}, expected carries {x['expected_count']} [board]")
+        lines.extend([f"Gaps: {', '.join(row['gaps']) or 'none among required aggregate categories'}",
+                      "Player-versus-CB and deep-safety assignments: UNAVAILABLE without play-level route alignment.",
+                      ""])
+    lines.extend([f"Evidence gate: {report['gate']}",
+                  "Research only. This is an auditable matchup explanation, not a wager or a certified projection."])
+    return "\n".join(lines) + "\n"
