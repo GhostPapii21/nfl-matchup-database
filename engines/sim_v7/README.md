@@ -170,3 +170,16 @@ The fail-closed slate verifier requires a version-correct simulation,
 and orchestrator evidence receipt. It records missing feeds separately.
 Previous V7.2 100K runs are *historical evidence*, not proof that V7.3's
 new probability distributions are calibrated.
+
+### Sunday weather refresh (added November 28)
+The scheduled worker now calls `python tools/refresh_game_weather.py
+--slate 2026-11-29 --out <audit>` before the smoke test and simulation.
+It fetches public NWS hourly forecasts for the exact kickoff hour, writes
+UTC retrieval timestamps to each local staged game board, and records
+individual success/UNAVAILABLE/REFUSED results in the audit file. A separate
+`weather_forecast_fresh_12h` trigger check prevents stale forecasts from
+being mislabeled fresh. Invalid/failed responses do not replace existing
+board data. First online test: eight of ten games refreshed; ATL_MIN and
+NE_LAC lack compatible NWS hourly endpoint fields in their staged boards.
+This **does not** re-fit or introduce weather-adjusted V7 efficiency
+coefficients; earlier rain scenarios must not be labeled re-executed.
