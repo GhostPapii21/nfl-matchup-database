@@ -127,3 +127,46 @@ GR still requires an explicitly validated role-transition adjustment and is **no
 certified as opportunity-integrated. This revision changes distributions,
 invalidates prior holdout validation, and requires a fresh test/acceptance run
 before any production promotion.
+
+
+## V7.3: one-shot game trigger and five-game opportunity (experimental)
+
+`simulate_game(game_id)` loads the pregame board and nflverse historical context
+once, then exposes `meta.orchestrator_trigger` with per-team evidence status
+for 26 requested checks: weather; home/road and rest; last-five targets,
+receptions and catch rate; routes and personnel; man/zone/shells and pressure/
+blitz; secondary aggregate allowances; CB route assignments; WR, TE and RB
+defense allowed; rush lanes; team scoring, third-down conversions and red-zone
+rates and player touches; QB vs-blitz and pass zones; injuries and inactives;
+player target and carry shares; and sportsbook line presence.
+
+**Actual MC/Bias engine changes:** The five most recent *team games* are
+included even if a player has zero targets. Targets/team pass attempts and
+carries/team rush attempts form a partial-weight historical share prior
+(before the target/carry multinomial draw). Recent catch rates with at least
+10 targets add a 20% shrinkage component to reception probability, after
+targets are allocated and before receiving yards. This does not create
+extra offensive plays or double-count game script. Empirical drive replay
+(`gr`) does not independently reweight player-role shares; it remains
+experimental.
+
+The matchup report includes each receiving player's last-five sample,
+target share, catch rate and YPR, model-generated target median, and the
+*illustrative* catches and targets required for 50/80/100 yards. These
+arithmetic requirements are **not hit probabilities**. True prop
+probabilities need new scenario simulations, real book lines, and holdout
+calibration after the V7.3 change.
+
+**Important limitation:** `ONE_SHOT_LOCAL_GAME_CONTEXT` is one pipeline
+invocation reading already-staged local files. It is **not** a real-time
+download of injuries, weather, personnel or odds. In particular,
+`receiver_routes_participation`, `offense_personnel_packages`,
+`secondary_route_assignments` and `verified_official_inactives`
+remain MISSING for NO–CIN. Do not claim actual shadow coverage or DB
+field side; do not turn stale source inputs into current observations.
+
+The fail-closed slate verifier requires a version-correct simulation,
+12 method/scenario cells, matchup report, per-team five-game sample
+and orchestrator evidence receipt. It records missing feeds separately.
+Previous V7.2 100K runs are *historical evidence*, not proof that V7.3's
+new probability distributions are calibrated.
