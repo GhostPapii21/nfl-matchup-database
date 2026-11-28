@@ -255,7 +255,7 @@ def build(board: dict) -> dict:
     return report
 
 
-def attach_sim_projections(report: dict, unconditional_records: list) -> None:
+def attach_sim_projections(report: dict, unconditional_records: list, ctxs: dict | None = None) -> None:
     """Connect *simulated* opportunity, QB passing and player outcomes to evidence report.
 
     Preserve method separation and original distributions; never construct a new
@@ -272,7 +272,17 @@ def attach_sim_projections(report: dict, unconditional_records: list) -> None:
             continue
         key = (record["player_id"], record.get("method"))
         indexed.setdefault(key, {})[market] = record.get("distribution")
-    for side in report.get("sides", {}).values():
+    from . import opportunity_window as OW
+    windows={t: OW.window(ctx) for t,ctx in (ctxs or {}).items()}
+    for team,side in report.get("sides", {}).items():
+        w=windows.get(team, {})
+        side["last_five_opportunity"]={
+            "team_games":w.get("team_games"),
+            "team_pass_attempts":w.get("team_pass_attempts"),
+            "team_rush_attempts":w.get("team_rush_attempts"),
+            "source_cutoff":w.get("source_cutoff"),
+            "includes_zero_player_stat_games":True,
+        }
         qb = side.get("quarterback") or {}
         qid = qb.get("player_id")
         side["passing_outlook"]["simulated"] = {
@@ -288,6 +298,30 @@ def attach_sim_projections(report: dict, unconditional_records: list) -> None:
                                    else ("targets", "receptions", "rec_yds"))}
                 for method in ("mc", "bias", "gr")
             }
+        for row in side.get("player_edge_hypotheses", []):
+            p=(w.get("players") or {}).get(row.get("player_id")) or {}
+            row["recent_five"]=p or {"status":"MISSING"}
+            if row.get("market")=="receiving":
+                row["yardage_feasibility"]={
+                    str(y):OW.target_requirement(y,p.get("catch_rate"),p.get("yards_per_catch"))
+                    for y in (50,80,100)
+                }
+                proj=row.get("simulated",{}).get("mc",{})
+                median_t=(proj.get("targets") or {}).get("median")
+                eighty=row["yardage_feasibility"]["80"]
+                row["eighty_yard_opportunity_check"]={
+                    "model_median_targets":median_t,
+                    "last_five_targets_per_team_game":p.get("targets_per_team_game"),
+                    "needed_targets_illustrative":eighty.get("required_targets"),
+                    "volume_support":(
+                        "MEDIAN_VOLUME_SUFFICIENT" if median_t is not None
+                        and eighty.get("required_targets") is not None
+                        and median_t >= eighty["required_targets"]
+                        else "MEDIAN_VOLUME_BELOW_ILLUSTRATIVE_NEED"
+                        if median_t is not None and eighty.get("required_targets") is not None
+                        else "UNAVAILABLE"),
+                    "probability_statement":"NOT_CALIBRATED; use simulated threshold draws for probability",
+                }
         side["passing_outlook"]["note"] = (
             "See simulated MC/Bias/GR probability distributions. Research-only, uncalibrated."
         )
@@ -336,6 +370,17 @@ def markdown(report: dict) -> str:
             dist = mc.get(stat) or {}
             lines.append("- {} {}: median {} yds; P25 {} / P75 {}".format(
                 e["player"], e["market"], dist.get("median"), dist.get("p25"), dist.get("p75")))
+        lines.append("Last-five opportunity / 80-yard feasibility (arithmetic diagnostic):")
+        for e in row["player_edge_hypotheses"][:12]:
+            if e["market"]!="receiving":
+                continue
+            last=e.get("recent_five") or {}
+            need=e.get("eighty_yard_opportunity_check") or {}
+            lines.append("- {}: last5 targets/game={}, share={}, catch rate={}, YPR={}, 80yd needs ~{} targets; MC median={} targets; {}".format(
+                e["player"],last.get("targets_per_team_game"),last.get("target_share"),
+                last.get("catch_rate"),last.get("yards_per_catch"),
+                need.get("needed_targets_illustrative"),need.get("model_median_targets"),
+                need.get("volume_support")))
         lines.append("Receivers with board opportunity:")
         for x in row["receiver_opportunities"][:7]:
             lines.append(f"- {x['player']} ({x['position']}): target share {x['opportunity_share']}, expected targets {x['expected_count']} [board]")
