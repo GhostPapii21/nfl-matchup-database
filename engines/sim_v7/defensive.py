@@ -15,6 +15,7 @@ import numpy as np
 from . import coverage_alloc as CA
 from . import data as D
 from . import scramble as SC
+from . import opportunity as OP
 
 
 def mixture(a, b, w, key):
@@ -98,6 +99,7 @@ def profiles(board: dict, cutoff: str = "2026-11-24") -> dict:
     """Full defensive integration profiles keyed by offense team code (nflverse)."""
     out = {}
     alloc = CA.profiles_from_board(board, cutoff=cutoff)
+    opportunities = OP.opportunity_profiles(board, cutoff=cutoff)
     for s in board.get("sides", {}).values():
         offense = s.get("offense")
         if not offense:
@@ -111,6 +113,7 @@ def profiles(board: dict, cutoff: str = "2026-11-24") -> dict:
         sharp = CA.sharp_for(defense) if defense else {"status": "MISSING"}
         p["sharp_defense"] = sharp
         p["coverage_allocation"] = alloc.get(team) or alloc.get(offense) or {"status": "MISSING"}
+        p["opportunity"] = opportunities.get(team) or {"status": "MISSING", "receivers": {}, "rushers": {}}
         p["scramble"] = SC.qb_scramble_profile(
             p.get("qb_id"), cutoff, board_pressure_rate=p.get("pressure_rate")
         )
@@ -121,6 +124,7 @@ def profiles(board: dict, cutoff: str = "2026-11-24") -> dict:
             "coverage_allocation": (p["coverage_allocation"] or {}).get("status"),
             "scramble": (p["scramble"] or {}).get("status"),
             "sharp": sharp.get("status"),
+            "opportunity": p["opportunity"].get("status"),
         }
         out[team] = p
     return out
