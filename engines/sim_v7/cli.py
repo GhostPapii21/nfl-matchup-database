@@ -184,7 +184,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1")
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1")
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
@@ -266,6 +266,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                     "coverage_alloc_status": (p.get("coverage_allocation") or {}).get("status"),
                     "sharp_status": (p.get("sharp_defense") or {}).get("status"),
                     "charting": ((p.get("coverage_allocation") or {}).get("charting")),
+                    "opportunity": {"status": (p.get("opportunity") or {}).get("status"),
+                                    "receivers": len((p.get("opportunity") or {}).get("receivers") or {}),
+                                    "rushers": len((p.get("opportunity") or {}).get("rushers") or {}),
+                                    "source_cutoff": (p.get("opportunity") or {}).get("source_cutoff")},
                 } for t, p in (cfg.get("defensive_profiles") or {}).items()},
                 provenance=D.provenance(), runtime_seconds=round(time.time() - t0, 2),
                 status="RESEARCH_ONLY_NOT_PROJECTION_READY",
