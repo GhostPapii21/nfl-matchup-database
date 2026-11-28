@@ -99,3 +99,31 @@ Adjusted Sunday slate outputs: `runs/sim_v7_defensive_adjusted/out/` (verificati
 - Historical sportsbook prop lines not wired into validation (proxy line used).
 - Monday CAR@TB not run (Sunday slate only); Thursday/Friday wk12 games excluded (already played).
 - Play-level FTN/PFF coverage assignments are unavailable on free 2026 participation data.
+
+
+## Opportunity-first probability chain (SIM V7.2 research only)
+
+The independent team play/pace/game-script sampler determines offensive dropbacks and
+rush attempts. Measured pregame board opportunity shares (GSIS IDs, source cutoff)
+then blend with historical player Beta target/carry shares, preserving an explicit
+unallocated other-player bucket. Coverage adjusts target allocation *before*
+completions, yards and red-zone TDs. Pressure modifies QB throws/sacks/scrambles
+*before* targets. Defensive positional response adjusts catch and yard efficiency.
+Outputs remain per-method and per-scenario; they are not promoted to production.
+
+Pipeline: kickoff + injury/active status -> team plays and pass/rush tendencies ->
+QB pressure/scramble -> player target and carry opportunities ->
+coverage receiver assignment priors -> receptions/yards ->
+red-zone/goal-line TD allocation -> game-script filtering ->
+unconditional probability mixtures -> line joins -> calibration gate.
+
+Volume and efficiency must never be conflated: more targets cannot by itself raise
+YPR or catch probability. Coverage and opportunity both contribute once to
+allocation; board baseline target shares are not applied twice. If route
+participation, snap counts, personnel grouping, or defender route assignments
+are unavailable, they remain missing, not fabricated. The current simulated
+opportunity priors affect parametric MC and bias draws; historical drive-resampling
+GR still requires an explicitly validated role-transition adjustment and is **not**
+certified as opportunity-integrated. This revision changes distributions,
+invalidates prior holdout validation, and requires a fresh test/acceptance run
+before any production promotion.
