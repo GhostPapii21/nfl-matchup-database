@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pandas as pd
 
-from engines.sim_v7.opportunity import allocate_means
+from engines.sim_v7.opportunity import allocate_means, blend_recent_catch_rate
 from engines.sim_v7.opportunity_window import window, shares, target_requirement
 from engines.sim_v7.orchestrator_checks import build
 
@@ -79,3 +79,12 @@ def test_one_trigger_records_all_categories_and_missing_data():
     assert team["checks"]["receiver_routes_participation"]["status"]=="MISSING"
     assert report["status"]=="PARTIAL_SOURCE_COVERAGE"
     assert report["projection_ready"] is False
+
+
+def test_five_game_catch_rate_updates_conversion_only_with_sample():
+    recent=window(_ctx())["players"]["WR1"]
+    changed=blend_recent_catch_rate(.50,recent)
+    assert changed>.50
+    assert changed<recent["catch_rate"]
+    assert blend_recent_catch_rate(.50,{"targets":3,"catch_rate":1.0})==.50
+    assert blend_recent_catch_rate(.50,{"targets":25,"catch_rate":None})==.50
