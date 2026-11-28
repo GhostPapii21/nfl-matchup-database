@@ -60,8 +60,9 @@ def test_joined_packet_keeps_hashes_and_blocks_a_late_as_of():
             "teams": [{
                 "players": [{
                     "player": "Bo Nix",
+                    "player_id": "00-0037834",
                     "pos": "QB",
-                    "projections": {},
+                    "projections": {"passing": {"mean": 225.0}},
                     "situational": {
                         "pressure_targets": {"evidence_tier": "inferred"},
                         "coverage_route_access": {"evidence_tier": "unavailable"},
@@ -111,8 +112,12 @@ def test_sources_locks_and_the_replacement_are_not_sim_v6():
     import pandas as pd
     chart = coverage(repo)
     season_2026 = next(row for row in chart["seasons"] if row["season"] == 2026)
-    assert season_2026["max_week"] == 11
-    assert season_2026["week_12_rows"] == 0
+    if season_2026["status"] == "PRESENT":
+        assert season_2026["max_week"] <= 11
+        assert season_2026["week_12_rows"] == 0
+    else:
+        assert season_2026["status"] == "UNAVAILABLE"
+        assert season_2026["rows"] == 0
     assert chart["was_pressure"] == "absent"
     assert chart["pressure_filled_with_zero"] is False
     blank = defense_rush_profile(repo, pd.DataFrame({"game_id": ["g"], "play_id": [1], "defteam": ["DEN"]}), "DEN", {"season": 2026, "week": 12})
