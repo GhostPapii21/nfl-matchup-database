@@ -48,7 +48,7 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.2.0-opportunity"
+ENGINE_VERSION = "sim_v7.3.0-opportunity-last5"
 
 
 def seed_for(base: int, *parts) -> int:
@@ -211,9 +211,11 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             designed_mu, designed_ypc = 0.0, 2.5
         # --- targets (coverage-tilted shares)
         from . import opportunity as OP
+        from . import opportunity_window as OW
         opportunity = adj.get("opportunity") or {}
         means = OP.allocate_means(_coverage_share_means(ctx, rec_ids, adj), rec_ids,
-                                  opportunity.get("receivers") or {})
+                                  opportunity.get("receivers") or {},
+                                  recent_five=OW.shares(ctx, rec_ids, "target"))
         sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
         tot = sh.sum(1, keepdims=True)
         sh = np.where(tot > 0.97, sh * 0.97 / np.maximum(tot, 1e-9), sh)
@@ -222,7 +224,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         T = rng.multinomial(PA_i, pv)
         # --- carries (skill only; QB designed added below)
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
-                                        opportunity.get("rushers") or {}, reserve=.02)
+                                        opportunity.get("rushers") or {}, reserve=.02,
+                                        recent_five=OW.shares(ctx, rush_ids, "carry"))
         shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
