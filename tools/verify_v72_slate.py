@@ -61,6 +61,28 @@ def verify_one(path: Path, n: int) -> dict:
     if any(r.get("calibration_status", "").startswith("CALIBRATED_HOLDOUT_VALIDATED")
            for r in records + residual):
         record["errors"].append("inherited stale calibration label")
+    # Every accepted slate game must include its weather/coverage/player matchup report.
+    matchup = meta.get("matchup_intelligence") or {}
+    record["matchup_gate"] = matchup.get("gate", "MISSING")
+    record["matchup_weather"] = (matchup.get("weather") or {}).get("status", "MISSING")
+    record["matchup_gaps"] = {
+        team: side.get("gaps", []) for team, side in (matchup.get("sides") or {}).items()
+    }
+    if matchup.get("schema") != "sim-v72-matchup-intelligence/1":
+        record["errors"].append("missing matchup intelligence schema")
+    if len(matchup.get("sides") or {}) != 2:
+        record["errors"].append("matchup evidence missing one or both teams")
+    for team, side in (matchup.get("sides") or {}).items():
+        for key in ("coverage", "defensive_secondary", "pass_zones", "rushing_lanes",
+                    "position_allowances", "quarterback", "passing_outlook",
+                    "player_edge_hypotheses"):
+            if key not in side:
+                record["errors"].append(f"{team} matchup field missing: {key}")
+    narrative = path.with_name(path.name.replace(".sim_v7.json", ".matchup.md"))
+    record["matchup_report_file"] = str(narrative)
+    if not narrative.is_file() or narrative.stat().st_size < 300:
+        record["errors"].append("missing readable matchup report")
+    # Missing current source data stays visible in matchup_gaps; never claim freshness.
     record["passed"] = not record["errors"]
     return record
 
