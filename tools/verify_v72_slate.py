@@ -9,7 +9,7 @@ from pathlib import Path
 METHODS = ("mc", "bias", "gr")
 SCRIPTS = ("favorite_controls", "competitive", "underdog_chases")
 RESIDUAL = "residual"
-ENGINE = "sim_v7.2.0-opportunity"
+ENGINE = "sim_v7.3.0-opportunity-last5"
 
 
 def _cells(records, scripts, required):
@@ -83,6 +83,24 @@ def verify_one(path: Path, n: int) -> dict:
     if not narrative.is_file() or narrative.stat().st_size < 300:
         record["errors"].append("missing readable matchup report")
     # Missing current source data stays visible in matchup_gaps; never claim freshness.
+    trigger=meta.get("orchestrator_trigger") or {}
+    record["orchestrator_status"]=trigger.get("status","MISSING")
+    if trigger.get("schema")!="sim-v73-game-trigger-checklist/1":
+        record["errors"].append("missing one-shot orchestrator receipt")
+    if len(trigger.get("teams") or {})!=2:
+        record["errors"].append("missing both teams in game trigger")
+    for team, trace in (trigger.get("teams") or {}).items():
+        if (trace.get("last_five") or {}).get("team_games")!=5:
+            record["errors"].append(f"{team}: missing five team-game opportunity samples")
+        if "recent_five_target_share" not in (trace.get("checks") or {}):
+            record["errors"].append(f"{team}: missing recent-five target share gate")
+        # Missing personnel packages remain explicit, not defaulted to zero.
+        pkg=(trace.get("checks") or {}).get("offense_personnel_packages") or {}
+        if pkg.get("status") not in ("AVAILABLE","MISSING"):
+            record["errors"].append(f"{team}: personnel evidence not classified")
+    if any(not row.get("recent_five") for team in (matchup.get("sides") or {}).values()
+           for row in team.get("player_edge_hypotheses",[])[:3]):
+        record["errors"].append("missing recent five opportunity tracing in player edges")
     record["passed"] = not record["errors"]
     return record
 
