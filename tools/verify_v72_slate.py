@@ -1,0 +1,88 @@
+"""Fail-closed V7.2 Sunday receipt audit. Never promotes projection_ready."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+METHODS = ("mc", "bias", "gr")
+SCRIPTS = ("favorite_controls", "competitive", "underdog_chases")
+RESIDUAL = "residual"
+ENGINE = "sim_v7.2.0-opportunity"
+
+
+def _cells(records, scripts, required):
+    rows = [r for r in records if r.get("market") == "total_points"]
+    by_key = {(r.get("method"), r.get("scenario")): r for r in rows}
+    expected = {(m, s) for m in METHODS for s in scripts}
+    errors = []
+    if len(rows) != len(expected) or set(by_key) != expected:
+        errors.append(f"missing/duplicate cells: expected {sorted(expected)}, got {sorted(by_key)}")
+    for key in expected:
+        row = by_key.get(key, {})
+        if row.get("trial_count") != required or row.get("execution_status") != "OK":
+            errors.append(f"{key} rejected: trials={row.get('trial_count')} status={row.get('execution_status')}")
+    return errors
+
+
+def verify_one(path: Path, n: int) -> dict:
+    record = {"game_id": path.name.split(".")[0], "file": str(path), "passed": False, "errors": []}
+    if not path.is_file():
+        record["errors"].append("simulation artifact missing")
+        return record
+    raw = path.read_bytes()
+    doc = json.loads(raw)
+    meta = doc.get("meta") or {}
+    record["sha256"] = hashlib.sha256(raw).hexdigest()
+    record["engine"] = meta.get("engine")
+    record["source_cutoff"] = (doc.get("records") or [{}])[0].get("source_cutoff")
+    if meta.get("engine") != ENGINE:
+        record["errors"].append("wrong engine")
+    if meta.get("status") != "RESEARCH_ONLY_NOT_PROJECTION_READY":
+        record["errors"].append("missing research-only lock")
+    records = doc.get("records") or []
+    residual = doc.get("residual_records") or []
+    record["errors"] += _cells(records, SCRIPTS, n)
+    record["errors"] += _cells(residual, (RESIDUAL,), n)
+    if any(r.get("execution_status") != "OK" for r in records + residual):
+        record["errors"].append("non-OK market record")
+    if any(r.get("source_cutoff") != record["source_cutoff"] for r in records + residual):
+        record["errors"].append("source-cutoff mismatch")
+    by_team = meta.get("defensive_integration") or {}
+    record["opportunity"] = {}
+    for team, row in by_team.items():
+        op = (row or {}).get("opportunity") or {}
+        record["opportunity"][team] = op
+        if op.get("status") != "EXPERIMENTAL_UNVALIDATED_OPPORTUNITY":
+            record["errors"].append(f"{team} opportunity missing/uncertified")
+    if len(record["opportunity"]) != 2:
+        record["errors"].append("missing two-team opportunity evidence")
+    if any(r.get("calibration_status", "").startswith("CALIBRATED_HOLDOUT_VALIDATED")
+           for r in records + residual):
+        record["errors"].append("inherited stale calibration label")
+    record["passed"] = not record["errors"]
+    return record
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", type=Path, required=True)
+    ap.add_argument("--games", nargs="+", required=True)
+    ap.add_argument("--n", type=int, default=100000)
+    ap.add_argument("--summary", type=Path, required=True)
+    a = ap.parse_args(argv)
+    rows = [verify_one(a.dir / f"{gid}.sim_v7.json", a.n) for gid in a.games]
+    body = {"schema": "sim-v72-slate-verification/1", "engine": ENGINE,
+            "expected_games": len(a.games), "verified_games": sum(x["passed"] for x in rows),
+            "trials_per_method_script": a.n, "projection_ready": False,
+            "all_ok": all(x["passed"] for x in rows), "games": rows}
+    a.summary.parent.mkdir(parents=True, exist_ok=True)
+    a.summary.write_text(json.dumps(body, indent=2) + "\n")
+    print(json.dumps({"all_ok": body["all_ok"], "verified": body["verified_games"],
+                      "expected": body["expected_games"], "summary": str(a.summary)}))
+    return 0 if body["all_ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
