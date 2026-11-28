@@ -66,12 +66,20 @@ def blended_share(history: float, observed: float | None, *, weight: float = .50
     return max(0., min(.85, (1-weight)*h + weight*float(observed)))
 
 def allocate_means(history: list, ids: list, priors: dict, *,
-                   reserve: float = .03, weight: float = .50) -> list:
+                   reserve: float = .03, weight: float = .50,
+                   recent_five: dict | None = None, recent_weight: float = .25) -> list:
     """Blend player opportunity priors while preserving an explicit other-player bucket."""
     means = []
     for pid, (mu, var) in zip(ids, history):
         val = (priors.get(pid) or {}).get("share")
-        means.append([blended_share(mu, val, weight=weight), var])
+        blended=blended_share(mu, val, weight=weight)
+        # Last-five observed opportunity is a distinct, partial-weight prior.
+        # Do not add it when fewer than three team games are available.
+        five=(recent_five or {}).get(pid) or {}
+        obs=_number(five.get("share"))
+        if obs is not None and 0 <= obs <= 1 and five.get("team_games",0)>=3:
+            blended=blended_share(blended,obs,weight=recent_weight)
+        means.append([blended,var])
     s = sum(x[0] for x in means)
     if s > 1-reserve and s > 0:
         scale = (1-reserve)/s
