@@ -1,0 +1,113 @@
+{
+  "schema": "sim-v72-first-game-receipt/1",
+  "game": "2026_12_NO_CIN",
+  "source_commit": "d997b8d",
+  "version": "sim_v7.2.0-opportunity",
+  "pytest": "23 passed",
+  "deterministic": true,
+  "inner": "PASS",
+  "kickoff": "VERIFIED",
+  "outer": "PARTIAL",
+  "gaps": [
+    "NFL-87",
+    "NFL-88",
+    "NFL-89",
+    "NFL-90",
+    "NFL-91"
+  ],
+  "primary": [
+    [
+      "mc",
+      "favorite_controls",
+      100000,
+      "OK"
+    ],
+    [
+      "mc",
+      "competitive",
+      100000,
+      "OK"
+    ],
+    [
+      "mc",
+      "underdog_chases",
+      100000,
+      "OK"
+    ],
+    [
+      "bias",
+      "favorite_controls",
+      100000,
+      "OK"
+    ],
+    [
+      "bias",
+      "competitive",
+      100000,
+      "OK"
+    ],
+    [
+      "bias",
+      "underdog_chases",
+      100000,
+      "OK"
+    ],
+    [
+      "gr",
+      "favorite_controls",
+      100000,
+      "OK"
+    ],
+    [
+      "gr",
+      "competitive",
+      100000,
+      "OK"
+    ],
+    [
+      "gr",
+      "underdog_chases",
+      100000,
+      "OK"
+    ]
+  ],
+  "residual": [
+    [
+      "mc",
+      "residual",
+      100000,
+      "OK"
+    ],
+    [
+      "bias",
+      "residual",
+      100000,
+      "OK"
+    ],
+    [
+      "gr",
+      "residual",
+      100000,
+      "OK"
+    ]
+  ],
+  "sha256": "4f3268a70f89597f9ad2a8f49074f6e503a59ff428aa8781c9eb285e1d010929",
+  "bytes": 2456548,
+  "opportunity": {
+    "NO": {
+      "status": "EXPERIMENTAL_UNVALIDATED_OPPORTUNITY",
+      "receivers": 8,
+      "rushers": 5,
+      "source_cutoff": "2026-11-24"
+    },
+    "CIN": {
+      "status": "EXPERIMENTAL_UNVALIDATED_OPPORTUNITY",
+      "receivers": 9,
+      "rushers": 2,
+      "source_cutoff": "2026-11-24"
+    }
+  },
+  "projection_ready": false,
+  "calibration_status": "EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED",
+  "raw_artifact_location": "isolated Vercel sandbox; receipt committed"
+}
