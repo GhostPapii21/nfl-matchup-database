@@ -9,6 +9,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from math import isfinite
 
+from . import matchup_edges as EDGES
+
 SCHEMA = "sim-v72-matchup-intelligence/1"
 GATE = ("weather", "coverage", "defenders", "pass_zones", "run_lanes",
         "position_allowances", "quarterback", "receiver_opportunity", "rusher_opportunity")
@@ -222,6 +224,9 @@ def build(board: dict) -> dict:
             "receiver_opportunity": any(r["evidence_tier"] != "missing" for r in receiver_op),
             "rusher_opportunity": any(r["evidence_tier"] != "missing" for r in rush_op),
         }
+        coverage_inputs = {"man_rate": _n(shell.get("man_rate")), "zone_rate": _n(shell.get("zone_rate")),
+                           "pressure_rate": _n(cp.get("pressure_rate")),
+                           "blitz_rate": _n((cp.get("blitz_this_season") or {}).get("blitz_rate"))}
         report["sides"][team] = {
             "offense": team, "opposing_defense": defense,
             "coverage": {"man_rate": _n(shell.get("man_rate")), "zone_rate": _n(shell.get("zone_rate")),
@@ -236,6 +241,8 @@ def build(board: dict) -> dict:
             "defensive_secondary": rows,
             "pass_zones": pass_zones, "rushing_lanes": runs,
             "position_allowances": positions, "quarterback": qb,
+            "passing_outlook": EDGES.quarterback_outlook(qb, coverage_inputs, weather),
+            "player_edge_hypotheses": EDGES.player_hypotheses(side, pass_zones, runs),
             "receiver_opportunities": receiver_op, "rusher_opportunities": rush_op,
             "pregame_edge_signals": list(side.get("edges") or [])[:12],
             "gates": gates, "gaps": [k for k, ok in gates.items() if not ok],
@@ -271,6 +278,13 @@ def markdown(report: dict) -> str:
         lines.append("Rush-lane candidates (direction alignment not verified):")
         for z in row["rushing_lanes"][:3]:
             lines.append(f"- {z['direction']}: offense {z['offense_ypc']} YPC / defense allowed {z['defense_allowed_ypc']} YPC; {z['evidence_tier']}")
+        lines.append("Conditional player edges (NOT confirmed man-to-man assignments):")
+        for e in row["player_edge_hypotheses"][:12]:
+            lines.append("- {} ({}): {}; share={}; opponent yards/game={}; no CB/safety assignment".format(
+                e["player"], e["market"], e["signal"], e["opportunity_share"], e["opponent_allowance_pg"]))
+        lines.append("QB throwing outlook:")
+        for reason in row["passing_outlook"]["reasons"]:
+            lines.append("- " + reason)
         lines.append("Receivers with board opportunity:")
         for x in row["receiver_opportunities"][:7]:
             lines.append(f"- {x['player']} ({x['position']}): target share {x['opportunity_share']}, expected targets {x['expected_count']} [board]")
