@@ -185,7 +185,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1")
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1", "game_trigger_v1")
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
@@ -284,7 +284,9 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                       "unconditional": "mixture weighted by actual scenario frequencies"},
                 scenario_frequency_by_method={m: run["results"][m].get("scenario_frequency")
                                               for m in methods if "cells" in run["results"][m]})
-    MI.attach_sim_projections(matchup_report, unconditional_records)
+    MI.attach_sim_projections(matchup_report, unconditional_records, ctxs)
+    from . import orchestrator_checks as OC
+    meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
