@@ -255,6 +255,44 @@ def build(board: dict) -> dict:
     return report
 
 
+def attach_sim_projections(report: dict, unconditional_records: list) -> None:
+    """Connect *simulated* opportunity, QB passing and player outcomes to evidence report.
+
+    Preserve method separation and original distributions; never construct a new
+    betting probability from the contextual audit.
+    """
+    metrics = {"pass_att", "pass_cmp", "pass_yds", "rush_att", "rush_yds",
+               "targets", "receptions", "rec_yds", "rush_rec_yds"}
+    indexed = {}
+    for record in unconditional_records:
+        market = record.get("market")
+        if (record.get("scenario") != "unconditional"
+                or record.get("execution_status") != "OK"
+                or market not in metrics or not record.get("player_id")):
+            continue
+        key = (record["player_id"], record.get("method"))
+        indexed.setdefault(key, {})[market] = record.get("distribution")
+    for side in report.get("sides", {}).values():
+        qb = side.get("quarterback") or {}
+        qid = qb.get("player_id")
+        side["passing_outlook"]["simulated"] = {
+            method: {m: indexed.get((qid, method), {}).get(m)
+                     for m in ("pass_att", "pass_cmp", "pass_yds")}
+            for method in ("mc", "bias", "gr")
+        } if qid else {}
+        for row in side.get("player_edge_hypotheses", []):
+            pid = row.get("player_id")
+            row["simulated"] = {
+                method: {m: indexed.get((pid, method), {}).get(m)
+                         for m in (("rush_att", "rush_yds") if row["market"] == "rushing"
+                                   else ("targets", "receptions", "rec_yds"))}
+                for method in ("mc", "bias", "gr")
+            }
+        side["passing_outlook"]["note"] = (
+            "See simulated MC/Bias/GR probability distributions. Research-only, uncalibrated."
+        )
+
+
 def markdown(report: dict) -> str:
     wx = report["weather"]
     lines = [f"# Matchup intelligence: {report.get('game_id')}",
@@ -282,9 +320,22 @@ def markdown(report: dict) -> str:
         for e in row["player_edge_hypotheses"][:12]:
             lines.append("- {} ({}): {}; share={}; opponent yards/game={}; no CB/safety assignment".format(
                 e["player"], e["market"], e["signal"], e["opportunity_share"], e["opponent_allowance_pg"]))
+        lines.append("Simulated QB passing (unconditional MC, independent of matchup narrative):")
+        qm = row["passing_outlook"].get("simulated", {}).get("mc", {})
+        for k, label in (("pass_att", "attempts"), ("pass_cmp", "completions"), ("pass_yds", "passing yards")):
+            d = qm.get(k) or {}
+            lines.append("- {}: median={}, mean={}, P25={} to P75={}".format(
+                label, d.get("median"), d.get("mean"), d.get("p25"), d.get("p75")))
         lines.append("QB throwing outlook:")
         for reason in row["passing_outlook"]["reasons"]:
             lines.append("- " + reason)
+        lines.append("Model projection medians (MC, conditional labels remain experimental):")
+        for e in row["player_edge_hypotheses"][:12]:
+            mc = e.get("simulated", {}).get("mc", {})
+            stat = "rush_yds" if e["market"] == "rushing" else "rec_yds"
+            dist = mc.get(stat) or {}
+            lines.append("- {} {}: median {} yds; P25 {} / P75 {}".format(
+                e["player"], e["market"], dist.get("median"), dist.get("p25"), dist.get("p75")))
         lines.append("Receivers with board opportunity:")
         for x in row["receiver_opportunities"][:7]:
             lines.append(f"- {x['player']} ({x['position']}): target share {x['opportunity_share']}, expected targets {x['expected_count']} [board]")
