@@ -1,0 +1,80 @@
+"""Pregame opportunity priors for SIM V7.
+
+Targets and carries are sampled *before* receptions/yards/TDs. This adapter only
+consumes documented pregame board opportunity shares, by GSIS ID; missing snap,
+route and personnel assignment evidence stays missing rather than fabricated.
+Team totals remain determined by the possession/pace/script engine.
+"""
+from __future__ import annotations
+
+import math
+
+from . import data as D
+
+def _number(value):
+    try:
+        v = float(value)
+        return v if math.isfinite(v) else None
+    except (ValueError, TypeError):
+        return None
+
+def _share(row: dict, kind: str):
+    inputs = row.get("inputs") or {}
+    for field in (f"{kind}_share_used", f"{kind}_share_window"):
+        value = _number(inputs.get(field))
+        if value is not None and 0 <= value <= 1:
+            return value, field
+    return None, None
+
+def opportunity_profiles(board: dict, cutoff: str) -> dict:
+    """Team -> opportunity priors; raw data preserves provenance for audit."""
+    out = {}
+    for side in (board.get("sides") or {}).values():
+        team = side.get("offense")
+        if not team:
+            continue
+        opportunity = side.get("opportunity") or {}
+        roles = {}
+        for section, market in (("receivers", "target"), ("rushers", "carry")):
+            for row in opportunity.get(section) or []:
+                pid = row.get("player_id")
+                if not pid:
+                    continue
+                share, field = _share(row, market)
+                if share is None:
+                    continue
+                role = roles.setdefault(pid, {"player_id": pid, "position": row.get("pos")})
+                role[market] = {"share": share, "source": f"board.opportunity.{section}.inputs.{field}",
+                                "status": "MEASURED_PREGAME_BOARD"}
+        out[D.NV.get(team, team)] = {
+            "status": "EXPERIMENTAL_UNVALIDATED_OPPORTUNITY",
+            "source_cutoff": cutoff,
+            "receivers": {pid: v["target"] for pid, v in roles.items() if "target" in v},
+            "rushers": {pid: v["carry"] for pid, v in roles.items() if "carry" in v},
+            "team_pass_attempts_reference": _number(opportunity.get("team_pass_attempts")),
+            "team_rush_attempts_reference": _number(opportunity.get("team_rush_attempts")),
+            "unavailable": ["player_routes_run", "personnel_snaps", "play_level_coverage_assignments"],
+            "note": "Team volume is independently simulated by pace/script. Shares only allocate opportunity; no weather/script applied twice.",
+        }
+    return out
+
+def blended_share(history: float, observed: float | None, *, weight: float = .50) -> float:
+    """Preserve recent game-level variance while integrating pregame expected role."""
+    h = float(history)
+    if observed is None or not math.isfinite(float(observed)):
+        return h
+    return max(0., min(.85, (1-weight)*h + weight*float(observed)))
+
+def allocate_means(history: list, ids: list, priors: dict, *,
+                   reserve: float = .03, weight: float = .50) -> list:
+    """Blend player opportunity priors while preserving an explicit other-player bucket."""
+    means = []
+    for pid, (mu, var) in zip(ids, history):
+        val = (priors.get(pid) or {}).get("share")
+        means.append([blended_share(mu, val, weight=weight), var])
+    s = sum(x[0] for x in means)
+    if s > 1-reserve and s > 0:
+        scale = (1-reserve)/s
+        for x in means:
+            x[0] *= scale
+    return [(float(m), float(v)) for m,v in means]
