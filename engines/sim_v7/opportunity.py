@@ -86,3 +86,19 @@ def allocate_means(history: list, ids: list, priors: dict, *,
         for x in means:
             x[0] *= scale
     return [(float(m), float(v)) for m,v in means]
+
+
+def blend_recent_catch_rate(baseline: float, recent: dict | None,
+                            weight: float = .20, min_targets: int = 10) -> float:
+    """Shrink the last-five catch rate toward the league/season posterior.
+
+    This only changes conditional conversion *after* targets have been drawn;
+    a missing/small last-five sample cannot create efficiency.
+    """
+    base=float(baseline)
+    r=recent or {}
+    rate=_number(r.get("catch_rate"))
+    targets=_number(r.get("targets"))
+    if rate is None or targets is None or targets < min_targets or not 0<=rate<=1:
+        return base
+    return max(.01,min(.99,(1-weight)*base+weight*rate))
