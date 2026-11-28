@@ -12,6 +12,7 @@ N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
 python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
+python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
 python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out"
 mapfile -t GAMES < <(python - <<'PY'
@@ -31,5 +32,5 @@ if [[ "${#GAMES[@]}" -ne 10 ]]; then
   exit 3
 fi
 python tools/verify_v72_slate.py --dir "$OUT/out" --games "${GAMES[@]}" --n "$N" --summary "$OUT/verification.json"
-echo "RESEARCH_ONLY_NOT_PROJECTION_READY"
+echo "RESEARCH_ONLY_NOT_PROJECTION_READY; WEATHER_REFRESH_AUDIT=$OUT/weather_refresh.json"
 cat "$OUT/verification.json"
