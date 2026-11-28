@@ -133,10 +133,8 @@ def _coverage_share_means(ctx, rec_ids, adj) -> list:
     for i, gs in enumerate(rec_ids):
         m, v = base[i]
         mult = float((alloc.get(gs) or {}).get("target_share_multiplier") or 1.0)
-        # Prefer measured board share level when present
-        ms = (alloc.get(gs) or {}).get("measured_target_share")
-        if ms is not None:
-            m = 0.5 * m + 0.5 * float(ms)
+        # Board target-share levels are applied once by opportunity.allocate_means.
+        # Coverage here changes matchup-specific allocation only, avoiding double counting.
         m = float(np.clip(m * mult, 1e-3, 0.85))
         out.append((m, v))
     return out
