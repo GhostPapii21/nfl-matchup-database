@@ -109,19 +109,42 @@ def build_joined_decision_input(
 ) -> dict:
     """Return a decision packet whose provenance lists the artifact hashes."""
     problems = []
-    if kickoff_verification != "VERIFIED":
+    expected = game.get("game_id")
+    if not expected:
+        problems.append("canonical game identity missing")
+    for label, artifact in (("research", research), ("script", script), ("player_board", players)):
+        if not isinstance(artifact, dict):
+            problems.append(f"{label} artifact missing")
+            continue
+        nested = artifact.get("game") or {}
+        ids = [v for v in (artifact.get("game_id"), nested.get("game_id") if isinstance(nested, dict) else None) if v]
+        if not ids:
+            problems.append(f"{label} game identity unavailable")
+        elif any(v != expected for v in ids):
+            problems.append(f"{label} game identity mismatch")
+        for key in ("source_cutoff", "as_of_utc", "generated_utc"):
+            value = artifact.get(key)
+            if value is None:
+                continue
+            try:
+                stamp = datetime.fromisoformat(value)
+                if stamp.tzinfo is None or as_of.tzinfo is None:
+                    raise ValueError("timezone missing")
+                if stamp > as_of:
+                    problems.append(f"{label} {key} after decision as-of")
+            except (ValueError, TypeError):
+                problems.append(f"{label} {key} cannot be verified")
+    if kickoff_verification != "VERIFIED" or not kickoff_utc:
         problems.append("kickoff is UNVERIFIED, so as-of was not compared with an authoritative kickoff")
-    elif not kickoff_utc:
-        problems.append("verified kickoff timestamp missing")
     else:
         try:
             kick = datetime.fromisoformat(kickoff_utc)
-            if as_of.utcoffset() is None or kick.utcoffset() is None:
+            if as_of.tzinfo is None or kick.tzinfo is None:
                 problems.append("as-of or kickoff lacked a timezone")
             elif as_of >= kick:
                 problems.append("as-of is at or after the authoritative kickoff")
-        except (TypeError, ValueError):
-            problems.append("invalid kickoff timestamp")
+        except (ValueError, TypeError):
+            problems.append("authoritative kickoff timestamp invalid")
     for name in ("research", "script", "player_board"):
         if not hashes.get(name):
             problems.append(f"missing sha256 for {name}")
