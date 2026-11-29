@@ -72,7 +72,7 @@ def _group(d):
 def assess(qb_pbp,ftn,starter,team,season,week):
     token=QBS.get(starter)
     if token is None:raise ValueError("starter lacks verified PBP name mapping")
-    d=qb_pbp[(qb_pbp.week < (week if season==int(qb_pbp.week.min()) else 99))].copy() if False else qb_pbp.copy()
+    d=qb_pbp.copy()
     # Caller supplies correct season and week cutoff; here week is exclusive
     # for current season, 99 for the previous full season.
     d=d[(d.week<week)&(d.passer_player_name==token)&(d.posteam==team)&
