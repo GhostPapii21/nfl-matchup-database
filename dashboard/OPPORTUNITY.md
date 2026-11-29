@@ -69,3 +69,10 @@ bucket: `dashboard/results/opportunity_backtest.md`.
 
 It is not compared with prop prices yet, so it is not an edge by itself: an edge needs the chance to beat the price's
 break-even. It does not know coverage assignments, snap-level routes, or news after the packet was built. Research only.
+
+## Live track record
+
+The board as it looked before kickoff, graded against box scores and FanDuel's pregame prices, weeks 10-12 2026:
+`research/opportunity_live_track_2026-11-29/` (re-run weekly with its scripts). Receivers on target (80+: 9.0% said,
+9.4% hit); backs low (80+: 16.3% said, 19.2% hit); medians 12-18 yards under book lines of 60+ while results landed at
+or above them.
