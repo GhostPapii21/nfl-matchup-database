@@ -70,7 +70,7 @@ def summarize(data:pd.DataFrame,qb:str,team:str,season:int,max_week:int):
 
 def from_repo(game_id:str,board=None,repo=None):
     import json
-    root=Path(repo) if repo else D.REPO
+    root=Path(repo) if repo else Path(D.REPO)
     if board is None:
         with open(root/"dashboard/data"/(game_id+".json")) as f:board=json.load(f)
     game=board["game"];season=int(game["season"]);week=int(game["week"])
