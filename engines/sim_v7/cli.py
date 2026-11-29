@@ -29,6 +29,7 @@ from . import defensive as DEF
 from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
+from . import book_pricing as BP
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
@@ -255,6 +256,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             else:
                 row.update(player_id=None, market=mk)
             unconditional_records.append(row)
+    # Actual sportsbook prices are measured per book/market/line; research
+    # values must not be described as validated edges before a true holdout.
+    price_comparison=BP.evaluate(board,game_id,unconditional_records,
+                                 calibrated=calib_gate["eligible"])
     matchup_report = MI.build(board)
     meta = dict(engine=E.ENGINE_VERSION, matchup_intelligence=matchup_report,
                 matchup_intelligence_gate=matchup_report["gate"],
@@ -263,6 +268,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},
                 history_games={t: c.game_ids for t, c in ctxs.items()},
                 probability_calibration_gate=calib_gate,
+                sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
@@ -314,6 +320,10 @@ def write(doc: dict, out_dir: str) -> str:
     p = os.path.join(out_dir, f"{gid}.sim_v7.json")
     with open(p, "w") as f:
         json.dump(doc, f, default=float)
+    # Always save bookmaker evidence beside the model output for provenance.
+    price_path=os.path.join(out_dir, f"{gid}.fanduel_draftkings_prices.json")
+    with open(price_path,"w") as f:
+        json.dump(doc["meta"]["sportsbook_price_comparison"],f,indent=2,default=float)
     # Matchup explanations are traceable to the same pregame board.
     mp = os.path.join(out_dir, f"{gid}.matchup.md")
     with open(mp, "w") as f:
