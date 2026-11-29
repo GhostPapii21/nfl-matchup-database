@@ -1,0 +1,55 @@
+{
+  "schema": "market-clv-first-sunday-acceptance/1",
+  "date": "2026-11-28",
+  "sim_engine": "sim_v7.3.0-opportunity-last5",
+  "verified_games": 10,
+  "expected_games": 10,
+  "successful_scheduled_shell_rehearsal": true,
+  "trials_per_method_scenario": 2000,
+  "regression_tests_passed": 81,
+  "book_snapshot": {
+    "games": 10,
+    "pregame_games": 10,
+    "quote_rows": 418,
+    "verified_open_quotes": 0,
+    "verified_closing_quotes": 0,
+    "durable_storage": "NOT_VERIFIED_WORKER_LOCAL_ONLY"
+  },
+  "weather_refresh": {
+    "refreshed": 8,
+    "unavailable": [
+      "2026_12_ATL_MIN",
+      "2026_12_NE_LAC"
+    ]
+  },
+  "historical_priors": {
+    "source": "data/historical/nflverse/games.csv",
+    "season_window": "2016–2025",
+    "completed_games": 2639,
+    "true_home_games": 2593,
+    "neutral_designated_home_games": 46,
+    "home_win_rate_non_ties": 0.54721,
+    "overall_favorite_win_rate_non_ties": 0.66629,
+    "favorite_ats_cover_rate_non_pushes": 0.48833,
+    "favorites_10_5_plus_win": 233,
+    "favorites_10_5_plus_loss": 34,
+    "favorites_10_5_plus_ats_wins": 139,
+    "favorites_10_5_plus_ats_losses": 124,
+    "source_line_type": "published consensus closing proxy not sportsbook timestamp"
+  },
+  "archived_16_game_clv_audit": {
+    "lock_versions": 28,
+    "unique_games": 16,
+    "book_market_side_series_checked": 262,
+    "verified_true_closes": 0,
+    "clv_hit_rate": null
+  },
+  "outstanding": [
+    "capture true closing odds from same sportsbook close to kickoff",
+    "durably persist sequential bookmaker snapshots outside ephemeral cron filesystem",
+    "connect verified bookmaker-specific tickets versus handle source",
+    "do not promote historical rates or CLV into model calibration until prospective test",
+    "NFL odds/props still contain stale or unmatched markets; no claimed betting edge"
+  ],
+  "projection_ready": false
+}
