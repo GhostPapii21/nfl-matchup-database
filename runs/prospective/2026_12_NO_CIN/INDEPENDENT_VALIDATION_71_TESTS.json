@@ -1,0 +1,44 @@
+{
+  "schema": "v73-calibration-independence-verification/1",
+  "verified_utc": "2026-11-29 pre-kickoff",
+  "tests_passed": 71,
+  "tests_failed": 0,
+  "first_game": "2026_12_NO_CIN",
+  "first_game_2000_cell_integrity_passed": true,
+  "model": "sim_v7.3.0-opportunity-last5",
+  "previous_full_game_100k_cells": 12,
+  "previous_full_game_100k_verified": true,
+  "sealed_probability_lock": {
+    "forecasts": 2130,
+    "source_game": "2026_12_NO_CIN",
+    "sha256": "2bc04398e5ff748910e48c8234d7b541e9f0d7732b8579b18c1754f97c6ce367",
+    "verification": "restored from repository and SHA-256 verified"
+  },
+  "independent_outcome_extractor": {
+    "historical_dry_run_game": "2024_01_ARI_BUF",
+    "pbp_play_rows": 162,
+    "identified_stat_players": 20,
+    "fabricated_zero_stats": false,
+    "source": "original historical nflverse play by play",
+    "not_a_calibration_result": true
+  },
+  "calibration_gate_eligible": false,
+  "reason": "No matched untouched V7.3 pregame historical holdout and no independently settled 2026 outcomes yet",
+  "scoring_code": {
+    "unit_and_integration_tests": "PASS",
+    "graces_missing_official_source": false,
+    "requires_game_final": true,
+    "requires_source_hash": true,
+    "requires_exact_game_and_timestamps": true
+  },
+  "research_only": true,
+  "missing_feeds": [
+    "PFF detailed line blocking QB first-read and routes",
+    "Recent NGS QB measurements through week11",
+    "Verified individual CB-S route assignments",
+    "Live odds authentication / timestamped archived lines",
+    "Verified inactives near kickoff",
+    "8 of 10 NWS hourly coverage in previous rehearsal; 2 NWS endpoints unavailable"
+  ],
+  "next_condition": "After verified final NO–CIN game, derive official PBP stats, reconcile, independently score frozen forecasts and aggregate across future untouched games; never refit held-out outcomes."
+}
