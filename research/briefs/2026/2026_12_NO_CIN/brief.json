@@ -1,0 +1,631 @@
+{
+ "game_id": "2026_12_NO_CIN",
+ "made_utc": "2026-11-29T17:42:30+00:00",
+ "board_built_utc": "2026-11-29T15:57:34+00:00",
+ "game": {
+  "game_id": "2026_12_NO_CIN",
+  "season": 2026,
+  "week": 12,
+  "away": "NO",
+  "home": "CIN",
+  "date": "2026-11-29",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "CIN00",
+  "roof": "outdoors",
+  "surface": "fieldturf",
+  "away_rest_days": 7,
+  "home_rest_days": 6,
+  "division_game": false,
+  "listed_qbs": {
+   "NO": "Tyler Shough",
+   "CIN": "Joe Burrow"
+  },
+  "coaches": {
+   "NO": "Kellen Moore",
+   "CIN": "Zac Taylor"
+  }
+ },
+ "implied_points": {
+  "CIN": 28.5,
+  "NO": 19.5
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -9.5,
+  "total": 48.5,
+  "moneyline": {
+   "NO": 409.0,
+   "CIN": -540.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 12.0,
+   "precip_pct_max": 100,
+   "retrieved_utc": "2026-11-29T15:56:49+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: it is light rain at KLUK now. Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 12.0,
+   "precip_pct_max": 100,
+   "summary": "Rain Showers"
+  },
+  "observed_now": {
+   "station": "KLUK",
+   "at": "2026-11-29T16:52:00+00:00",
+   "text": "Light Rain",
+   "wind_mph": 8.1
+  }
+ },
+ "inactives_used": {
+  "NO": [
+   "Asim Richards",
+   "CJ Donaldson",
+   "Juwan Johnson",
+   "Taliese Fuaga",
+   "Zach Wilson"
+  ],
+  "CIN": [
+   "Tee Higgins",
+   "Brian Parker II",
+   "Dalton Risner",
+   "Myles Hinton",
+   "Landon Robinson"
+  ]
+ },
+ "availability": [
+  {
+   "team": "NO",
+   "player": "Jordyn Tyson",
+   "flag": "ROLE IN DOUBT",
+   "note": "5% of targets last game vs 19% on the season, not on the report: his targets may go elsewhere"
+  },
+  {
+   "team": "NO",
+   "player": "Noah Fant",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Calf): confirm he is active"
+  },
+  {
+   "team": "NO",
+   "player": "CJ Donaldson",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  },
+  {
+   "team": "CIN",
+   "player": "Tee Higgins",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "CIN",
+   "man_rate": 0.274,
+   "zone_rate": 0.659,
+   "two_high_rate": 0.417,
+   "coverage_season": 2026,
+   "blitz_rate": 0.186,
+   "blitz_rank": 31,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 0,
+    "by_week": [
+     0.11,
+     0.15,
+     0.19,
+     0.26,
+     0.18,
+     0.23,
+     0.28,
+     0.09,
+     0.06
+    ],
+    "low": 0.056,
+    "high": 0.283,
+    "man_rate": 0.311,
+    "pressure_rate": 0.317,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 14,
+   "pass_yards_rank": 15,
+   "wr_rank": 10,
+   "te_rank": 27,
+   "rb_rush_rank": 21,
+   "separation": {
+    "vs_norm_yards": -0.12,
+    "rank": 9,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Jordan Battle",
+     "pos": "S",
+     "yards": 266,
+     "targets": 35,
+     "grade": "avoid"
+    },
+    {
+     "player": "Daxton Hill",
+     "pos": "CB",
+     "yards": 263,
+     "targets": 30,
+     "grade": "target"
+    },
+    {
+     "player": "Barrett Carter",
+     "pos": "LB",
+     "yards": 258,
+     "targets": 36,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "NO",
+   "man_rate": 0.167,
+   "zone_rate": 0.739,
+   "two_high_rate": 0.318,
+   "coverage_season": 2026,
+   "blitz_rate": 0.39,
+   "blitz_rank": 5,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 5,
+    "by_week": [
+     0.17,
+     0.38,
+     0.24,
+     0.57,
+     0.39,
+     0.31,
+     0.32,
+     0.45,
+     0.35
+    ],
+    "low": 0.171,
+    "high": 0.571,
+    "man_rate": 0.198,
+    "pressure_rate": 0.287,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 22,
+   "pass_yards_rank": 22,
+   "wr_rank": 14,
+   "te_rank": 26,
+   "rb_rush_rank": 24,
+   "separation": {
+    "vs_norm_yards": 0.01,
+    "rank": 17,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Kool-Aid McKinstry",
+     "pos": "CB",
+     "yards": 292,
+     "targets": 35,
+     "grade": "target"
+    },
+    {
+     "player": "Justin Reid",
+     "pos": "S",
+     "yards": 292,
+     "targets": 27,
+     "grade": "target"
+    },
+    {
+     "player": "Jonas Sanker",
+     "pos": "S",
+     "yards": 290,
+     "targets": 39,
+     "grade": "neutral"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "NO",
+   "player": "Alvin Kamara",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.721,
+   "p_market": 0.531,
+   "p_blend": 0.631,
+   "rank_score": 0.631,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Travis Etienne",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.712,
+   "p_market": 0.588,
+   "p_blend": 0.652,
+   "rank_score": 0.622,
+   "model_shift_removed": -0.327,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Travis Etienne",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 49.5,
+   "side": "Under",
+   "p_model": 0.74,
+   "p_market": 0.5,
+   "p_blend": 0.628,
+   "rank_score": 0.598,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Noah Fant",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.671,
+   "p_market": 0.561,
+   "p_blend": 0.618,
+   "rank_score": 0.588,
+   "model_shift_removed": -0.327,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Devaughn Vele",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.61,
+   "p_market": 0.552,
+   "p_blend": 0.581,
+   "rank_score": 0.581,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Jack Endries",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.566,
+   "p_market": 0.592,
+   "p_blend": 0.579,
+   "rank_score": 0.549,
+   "model_shift_removed": -0.327,
+   "books": 3,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Devaughn Vele",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 24.5,
+   "side": "Over",
+   "p_model": 0.599,
+   "p_market": 0.495,
+   "p_blend": 0.548,
+   "rank_score": 0.548,
+   "model_shift_removed": -0.357,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CIN",
+   "player": "Mike Gesicki",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.59,
+   "p_market": 0.551,
+   "p_blend": 0.571,
+   "rank_score": 0.541,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Ja'Marr Chase",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 7.5,
+   "side": "Under",
+   "p_model": 0.627,
+   "p_market": 0.505,
+   "p_blend": 0.567,
+   "rank_score": 0.537,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Tee Higgins",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.586,
+   "p_market": 0.549,
+   "p_blend": 0.567,
+   "rank_score": 0.537,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Chase Brown",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 43.5,
+   "side": "Under",
+   "p_model": 0.624,
+   "p_market": 0.503,
+   "p_blend": 0.564,
+   "rank_score": 0.534,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Jordyn Tyson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.592,
+   "p_market": 0.52,
+   "p_blend": 0.556,
+   "rank_score": 0.526,
+   "model_shift_removed": -0.327,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Chase Brown",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 26.5,
+   "side": "Over",
+   "p_model": 0.552,
+   "p_market": 0.49,
+   "p_blend": 0.521,
+   "rank_score": 0.521,
+   "model_shift_removed": -0.357,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "NO",
+   "player": "Chris Olave",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 67.5,
+   "side": "Over",
+   "p_model": 0.515,
+   "p_market": 0.5,
+   "p_blend": 0.508,
+   "rank_score": 0.508,
+   "model_shift_removed": -0.357,
+   "books": 9,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "NO",
+   "player": "Noah Fant",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Under",
+   "p_model": 0.574,
+   "p_market": 0.502,
+   "p_blend": 0.538,
+   "rank_score": 0.508,
+   "model_shift_removed": -0.357,
+   "books": 5,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CIN",
+   "player": "Chase Brown",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.546,
+   "p_market": 0.459,
+   "p_blend": 0.502,
+   "rank_score": 0.502,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Samaje Perine",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.566,
+   "p_market": 0.436,
+   "p_blend": 0.501,
+   "rank_score": 0.501,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Jordyn Tyson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 44.5,
+   "side": "Under",
+   "p_model": 0.552,
+   "p_market": 0.495,
+   "p_blend": 0.523,
+   "rank_score": 0.493,
+   "model_shift_removed": -0.357,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CIN",
+   "player": "Ja'Marr Chase",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 92.5,
+   "side": "Under",
+   "p_model": 0.523,
+   "p_market": 0.501,
+   "p_blend": 0.512,
+   "rank_score": 0.482,
+   "model_shift_removed": -0.357,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "NO",
+   "player": "Chris Olave",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Under",
+   "p_model": 0.501,
+   "p_market": 0.52,
+   "p_blend": 0.511,
+   "rank_score": 0.481,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CIN",
+   "player": "Tee Higgins",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 63.5,
+   "side": "Under",
+   "p_model": 0.518,
+   "p_market": 0.5,
+   "p_blend": 0.509,
+   "rank_score": 0.479,
+   "model_shift_removed": -0.357,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CIN",
+   "player": "Mike Gesicki",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 24.5,
+   "side": "Under",
+   "p_model": 0.513,
+   "p_market": 0.5,
+   "p_blend": 0.506,
+   "rank_score": 0.476,
+   "model_shift_removed": -0.357,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "team": "NO",
+   "player": "Alvin Kamara",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.721,
+   "p_market": 0.531,
+   "p_blend": 0.631,
+   "rank_score": 0.631,
+   "model_shift_removed": -0.327,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Travis Etienne",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.712,
+   "p_market": 0.588,
+   "p_blend": 0.652,
+   "rank_score": 0.622,
+   "model_shift_removed": -0.327,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "NO",
+   "player": "Noah Fant",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.671,
+   "p_market": 0.561,
+   "p_blend": 0.618,
+   "rank_score": 0.588,
+   "model_shift_removed": -0.327,
+   "books": 4,
+   "flags": []
+  }
+ ]
+}
