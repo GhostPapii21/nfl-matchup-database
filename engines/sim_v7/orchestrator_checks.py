@@ -34,7 +34,7 @@ def _forecast_recent(board: dict, max_age_hours: float = 12.0) -> bool:
     return _timestamp_recent((board.get("weather") or {}).get("retrieved_utc"),max_age_hours)
 
 
-def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
+def build(board: dict, ctxs: dict, matchup_report: dict, ftn_profile: dict | None = None) -> dict:
     game=board.get("game") or {}
     out={"schema":"sim-v73-game-trigger-checklist/1",
          "game_id":game.get("game_id"),
@@ -162,9 +162,16 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
         checks["qb_pressure_target_share_charted"]=_check(
             False,"PLAY_LEVEL_PRESSURE_WITH_RECEIVER_TARGETS",
             "nflverse qb_hit is only a limited contact indicator; no complete was_pressure field")
+        team_ftn=(ftn_profile or {}).get("qbs",{}).get(team) or {}
+        measured_ftn=(team_ftn.get("status")=="MEASURED" and
+                      (ftn_profile or {}).get("play_level_blitz") is True)
         checks["qb_blitz_target_share_charted"]=_check(
-            False,"PLAY_LEVEL_BLITZ_WITH_RECEIVER_TARGETS",
-            "No verified per-dropback blitz indicator joined to intended receiver")
+            measured_ftn,"FTN_N_BLITZERS_JOINED_BY_GAME_AND_PLAY",
+            "FTN blitz is measured; not equivalent to an actual pressured quarterback")
+        checks["qb_checkdown_read_charted"]=_check(
+            measured_ftn and (ftn_profile or {}).get("read_thrown_checkdowns") is True,
+            "FTN_READ_THROWN_CHK",
+            "True charted checkdowns only; do not classify all short passes as checkdowns")
         checks["qb_zone_man_target_share_charted"]=_check(
             False,"PLAY_LEVEL_COVERAGE_AND_RECEIVER_ASSIGNMENT",
             "Defensive aggregate man/zone shares cannot assign a specific QB throw or target to coverage")
