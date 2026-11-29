@@ -353,6 +353,12 @@ def markdown(report: dict) -> str:
             "- QB NGS intended air yards: {}; completed air yards: {}".format(
                 qb_ngs.get("avg_intended_air_yards"),qb_ngs.get("avg_completed_air_yards")),
             "- PFF QB first-read/pressure split: {} (no substitution from NGS aggregates)".format(qb_pff.get("status")),
+            "- Sharp 2026 team protection: {}".format(
+                (advanced.get("sharp_public_2026_offense") or {}).get("line") or "UNAVAILABLE"),
+            "- Sharp 2026 opponent team protection context: {}".format(
+                (advanced.get("sharp_public_2026_opponent") or {}).get("line") or "UNAVAILABLE"),
+            "- Sharp 2026 offensive grouping frequency: {}".format(
+                (person.get("current_2026_offense") or {}).get("packages") or "UNAVAILABLE"),
             "- PFF pass blocking and OL protection: {}".format(line.get("status")),
             "- Offensive personnel: {} [{}]".format(person.get("status"),", ".join(person.get("source_seasons") or [])),
             "- 11/12/21 packages (season-labeled): {}".format(
