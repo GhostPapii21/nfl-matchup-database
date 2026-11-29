@@ -14,6 +14,10 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+# When invoked as python tools/refresh_fanduel_draftkings.py, sys.path[0]
+# is tools/, not the repository root. Support both script and module entrypoints.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pregame import direct_books as DB
 
 BOOKS=("fanduel","draftkings")
