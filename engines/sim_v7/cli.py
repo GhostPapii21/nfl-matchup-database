@@ -335,6 +335,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import orchestrator_checks as OC
     from . import ngs_route_matchups as NGS_ROUTES
     meta["ngs_route_matchups"] = NGS_ROUTES.build(board)
+    from . import qb_disruption_targets as QB_DISRUPTION
+    meta["qb_disruption_targets"] = QB_DISRUPTION.from_repo(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
