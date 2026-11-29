@@ -36,6 +36,7 @@ import time
 import numpy as np
 
 from . import data as D
+from . import calibration_gate as CG
 
 METHODS = ("mc", "bias", "gr")
 PRIMARY_SCENARIOS = ("favorite_controls", "competitive", "underdog_chases")
@@ -576,8 +577,14 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                 # See method execution receipts; do not mark legacy maps calibrated.
                 if not joint_audit["anchors"]:
                     log(f"  {game['game_id']} {method}/{s}: no eligible joint anchor")
+            integrity=CG.draw_integrity(X, ctxs) if X else {"status":"REFUSED","failures":[{"reason":"empty cell"}]}
+            status=("REFUSED_INTEGRITY_VIOLATION" if integrity["status"]!="PASS"
+                    else "OK" if have[s] >= n else "PARTIAL_SCENARIO_RARE")
             cells[s] = dict(X=X, trial_count=have[s], acceptance_rate=round(hits[s] / max(raw, 1), 5),
-                            execution_status="OK" if have[s] >= n else "PARTIAL_SCENARIO_RARE",
+                            execution_status=status,
+                            integrity={"status":integrity["status"],
+                                       "observations_checked":integrity.get("observations_checked",0),
+                                       "failures":integrity.get("failures",[])},
                             is_residual=(s == RESIDUAL_SCENARIO))
         # Exhaustive partition frequencies for unconditional market probabilities
         freq = {s: cells[s]["acceptance_rate"] for s in collect}
