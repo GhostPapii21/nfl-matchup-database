@@ -134,6 +134,23 @@ def verify_one(path: Path, n: int) -> dict:
     if advanced and any("advanced_sources" not in side for side in
                         (matchup.get("sides") or {}).values()):
         record["errors"].append("advanced scouting missing from readable matchup source")
+    calibration=meta.get("probability_calibration_gate") or {}
+    record["probability_calibration"]={
+        "eligible":calibration.get("eligible",False),
+        "reasons":calibration.get("reasons",["MISSING_CALIBRATION_GATE"]),
+        "artifact_engine":calibration.get("artifact_engine"),
+        "bias_reweighting_mode":meta.get("bias_reweighting_mode"),
+    }
+    if calibration.get("eligible") is not False and meta.get("status")=="RESEARCH_ONLY_NOT_PROJECTION_READY":
+        record["errors"].append("research output contains unexpected calibration promotion")
+    if not calibration:
+        record["errors"].append("missing calibration eligibility gate")
+    for row in records+residual:
+        if str(row.get("calibration_status","")).startswith("CALIBRATED_HOLDOUT_VALIDATED"):
+            record["errors"].append("unearned calibrated probability label")
+            break
+    # A missing calibration map is an analytical gap, not proof the
+    # research simulator failed to execute. Keep projection_ready=false.
     record["passed"] = not record["errors"]
     return record
 
