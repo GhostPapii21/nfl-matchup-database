@@ -13,6 +13,11 @@ mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
 python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
 python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
+if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
+  echo "SHARP_PUBLIC_2026=CAPTURED"
+else
+  echo "WARNING: SHARP_PUBLIC_2026=UNAVAILABLE; source gate will remain MISSING"
+fi
 python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out"
 mapfile -t GAMES < <(python - <<'PY'
