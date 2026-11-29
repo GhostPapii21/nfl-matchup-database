@@ -7,6 +7,7 @@ personnel rates or through-week-9 NGS as current week-12 observations.
 from __future__ import annotations
 
 import csv
+import json
 import math
 from pathlib import Path
 import pandas as pd
@@ -15,6 +16,7 @@ from . import data as D
 SHARP_PERSONNEL = "data/historical/derived_tables/nfl-personnel-2025-2026.csv"
 NGS_PASSING = "data/ngs/nflverse_ngs_raw/ngs_passing.csv.gz"
 NGS_RECEIVING = "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz"
+SHARP_PUBLIC = "data/coverage/sharp_public_team_scouting_2026.json"
 PFF_QB = "data/licensed/pff_qb_passing_2026.csv"
 PFF_REC = "data/licensed/pff_receiving_routes_2026.csv"
 PFF_LINE = "data/licensed/pff_pass_blocking_2026.csv"
@@ -114,6 +116,28 @@ def personnel(offense, defense, required_season=2026):
             "note":"Source rows are 2025 participation only; not a current 2026 personnel scouting report."}
 
 
+def sharp_2026(team):
+    path=Path(D.REPO)/SHARP_PUBLIC
+    if not path.is_file():return {"status":"MISSING_PUBLIC_CAPTURE"}
+    try:
+        obj=json.loads(path.read_text())
+        if obj.get("schema")!="sharp-public-team-scouting/1" or obj.get("season")!=2026:
+            return {"status":"REJECTED_PUBLIC_SCHEMA"}
+        if len(obj.get("teams") or {})!=32 or team not in obj["teams"]:
+            return {"status":"REJECTED_PUBLIC_TEAM_COVERAGE"}
+        row=obj["teams"][team]
+        if not row.get("line") or not row.get("personnel"):
+            return {"status":"REJECTED_PUBLIC_TEAM_ROW"}
+        return {"status":"MEASURED_PUBLIC_2026","source":SHARP_PUBLIC,
+                "retrieved_utc":obj.get("retrieved_utc"),
+                "provider_urls":obj.get("sources"),
+                "season":2026,"as_of_week":"UNVERIFIED",
+                "line":row["line"],"personnel":row["personnel"],
+                "note":"Team aggregate 2026 public Sharp measurements, not a pass-block grade or play-level line attribution."}
+    except (OSError,ValueError,TypeError,KeyError):
+        return {"status":"REJECTED_PUBLIC_CAPTURE"}
+
+
 def _licensed(rel, id_field, player_id=None, team=None, cutoff_week=11):
     f=Path(D.REPO)/rel
     if not f.is_file():
@@ -159,16 +183,27 @@ def team_intelligence(board, offense, qb_id=None, receiver_ids=(), cutoff_week=1
     recv={pid:{"ngs":ngs_receiver(pid,cutoff_week),"pff":pff_receiver(pid,cutoff_week)}
           for pid in receiver_ids}
     grouping=personnel(offense,defense)
+    sharp_current=sharp_2026(offense)
+    opponent_sharp=sharp_2026(defense)
+    if sharp_current.get("status")=="MEASURED_PUBLIC_2026":
+        grouping["current_2026_offense"]=sharp_current["personnel"]
+        grouping["current_2026_source"]=sharp_current["source"]
+        grouping["current_2026_retrieved_utc"]=sharp_current["retrieved_utc"]
+        grouping["current_season_verified"]=True
+        grouping["status"]="MEASURED_CURRENT_2026_WITH_2025_DEFENSE_RESPONSE"
+        grouping["note"]="Current 2026 team offensive personnel rates; opponent defense-vs-personnel responses remain historical 2025."
     line=pff_offensive_line(offense,cutoff_week)
     return {
         "status":"PARTIAL_SOURCE_COVERAGE",
         "offense":offense,"defense":defense,"cutoff_week":cutoff_week,
         "qb":{"player_id":qb_id,"ngs":qb_ngs,"pff":qb_pff},
         "receivers":recv,"personnel":grouping,"pass_protection":line,
+        "sharp_public_2026_offense":sharp_current,
+        "sharp_public_2026_opponent":opponent_sharp,
         "protection_proxy":{"sacks_allowed_rate":_n(os.get("sack_rate")),
                             "opponent_pressure_board":_n((side.get("coverage_profile") or {}).get("pressure_rate")),
                             "status":"TEAM_AGGREGATE_PROXY_NOT_PFF_PASS_BLOCK_GRADE"},
-        "unverified":["current_2026_personnel_packages","pff_pass_blocking_efficiency",
+        "unverified":["pff_pass_blocking_efficiency",
                       "qb_first_read_target_rate","receiver_route_participation",
                       "receiver_route_depth_distribution","qb_pressure_time_to_throw_split"],
         "note":"Never infer first reads, protection assignments or routes from receiver aDOT or QB NGS timing."}
