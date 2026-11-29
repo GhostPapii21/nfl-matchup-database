@@ -17,7 +17,8 @@ BOOK_MARKETS={
     "rushing_yards":"rush_yds","rushing_attempts":"rush_att",
     "passing_yards":"pass_yds","passing_tds":"pass_td",
     "passing_attempts":"pass_att","passing_completions":"pass_cmp",
-    "targets":"targets",
+    "targets":"targets","rush_rec_yards":"rush_rec_yds",
+    "carries":"rush_att",
 }
 
 
