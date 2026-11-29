@@ -6,6 +6,15 @@ import pytest
 from engines.sim_v7.prospective import freeze, score, threshold_probs
 
 
+
+def _official(tmp_path):
+    import hashlib
+    p=tmp_path/"official_gamebook.pdf"
+    p.write_bytes(b"independent NFL Gamebook fixture")
+    return {"source_url":"https://static.clubs.nfl.com/gamebook/sample.pdf",
+            "source_file_path":str(p),
+            "source_document_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+
 def _sim(tmp_path):
     p=tmp_path/"sim.json"
     rows=[]
@@ -48,6 +57,7 @@ def test_future_results_are_scored_without_training_or_eligibility_guess(tmp_pat
     truth={"game_id":"2026_12_NO_CIN","game_completed_utc":"2026-11-29T22:00:00Z",
            "outcome_retrieved_utc":"2026-11-29T23:00:00Z",
            "official_source":"NFL_GAMEBOOK","player_stats":{"p1":{"rec_yds":85}}}
+    truth.update(_official(tmp_path))
     outcomes.write_text(json.dumps(truth))
     scored=score(lock,outcomes,tmp_path/"scored.json")
     assert scored["n_events_scored"]==3
@@ -65,6 +75,7 @@ def test_no_lookahead_or_improper_source(tmp_path):
          "outcome_retrieved_utc":"2026-11-29T21:00:00Z",
          "official_source":"NFL_PBP_VERIFIED","player_stats":{"p1":{"rec_yds":85}}}
     outcomes=tmp_path/"outcomes.json"
+    bad.update(_official(tmp_path))
     outcomes.write_text(json.dumps(bad))
     with pytest.raises(ValueError):
         score(lock,outcomes,tmp_path/"s1.json")
@@ -81,6 +92,23 @@ def test_missing_player_not_falsely_scored_zero(tmp_path):
     truth={"game_id":"2026_12_NO_CIN","game_completed_utc":"2026-11-29T22:00:00Z",
            "outcome_retrieved_utc":"2026-11-29T23:00:00Z",
            "official_source":"NFL_GAMEBOOK","player_stats":{"different":{"rec_yds":0}}}
+    truth.update(_official(tmp_path))
     outcomes=tmp_path/"truth.json";outcomes.write_text(json.dumps(truth))
     with pytest.raises(ValueError):
         score(lock,outcomes,tmp_path/"graded.json")
+
+
+def test_no_official_source_document_is_rejected(tmp_path):
+    p=_sim(tmp_path);lock=tmp_path/"lock.json"
+    freeze(p,"2026-11-29T18:00:00Z","2026-11-28T22:00:00Z","a",lock)
+    truth={"game_id":"2026_12_NO_CIN",
+           "game_completed_utc":"2026-11-29T22:00:00Z",
+           "outcome_retrieved_utc":"2026-11-29T23:00:00Z",
+           "official_source":"NFL_GAMEBOOK",
+           "player_stats":{"p1":{"rec_yds":85}}}
+    o=tmp_path/"truth.json";o.write_text(json.dumps(truth))
+    with pytest.raises(ValueError):score(lock,o,tmp_path/"no_source.json")
+    truth.update(_official(tmp_path))
+    truth["source_document_sha256"]="0"*64
+    o.write_text(json.dumps(truth))
+    with pytest.raises(ValueError):score(lock,o,tmp_path/"bad_hash.json")
