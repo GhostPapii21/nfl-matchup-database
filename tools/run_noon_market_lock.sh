@@ -29,7 +29,9 @@ fi
 sha256sum "$OUT/noon_market_lock.json"
 # Optional durable source. The output explicitly says NOT_CONFIGURED when
 # the worker has no market-history database connection.
-if ! python -m tools.persist_market_quotes --input "$OUT/noon_market_lock.json" \
+python -m tools.capture_market_books --slate 2026-11-29 \
+       --out "$OUT/market_snapshot.json"
+if ! python -m tools.persist_market_quotes --input "$OUT/market_snapshot.json" \
         --out "$OUT/market_storage.json" --sport NFL; then
   echo "WARNING: database persistence not confirmed"
 fi
