@@ -225,10 +225,13 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     # starter. Last-3 usage is a fallback ONLY when a starter is not supplied.
     if starter_qb:
         matches=pos.index[pos.display_name.fillna("").str.casefold()==starter_qb.casefold()]
-        matches=[pid for pid in matches if pid not in (exclude or set())
-                 and pid in set(pg.loc[pg.att>0,"gsis"])]
+        matches=[pid for pid in matches if pid not in (exclude or set())]
         if len(matches)!=1:
-            raise ValueError(f"{team}: listed starting QB {starter_qb!r} has no unique historical passing sample")
+            raise ValueError(f"{team}: listed starting QB {starter_qb!r} has no unique player identity")
+        # The starter may have missed every recent game. Do NOT silently swap
+        # to the last-three backup; MC/Bias then use their league priors, GR
+        # replays team-level QB production, and evidence status marks zero
+        # same-team observations.
         qb=matches[0]
     else:
         qb = u3.att.idxmax()
