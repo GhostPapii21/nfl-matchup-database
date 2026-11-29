@@ -197,7 +197,12 @@ def verify_one(path: Path, n: int) -> dict:
             record["errors"].append(f"{team}: GR starting QB replay near-zero passing attempts")
     # Independent orchestra acceptance enforces that every new analytics
     # module actually executed, not merely that the simulator wrote cells.
-    from tools.verify_game_orchestra import evaluate as verify_orchestra
+    try:
+        from tools.verify_game_orchestra import evaluate as verify_orchestra
+    except ModuleNotFoundError:
+        # Support both python -m tools.verify_v72_slate and the legacy
+        # python tools/verify_v72_slate.py script entrypoint.
+        from verify_game_orchestra import evaluate as verify_orchestra
     orchestration=verify_orchestra(doc,narrative,separate)
     record["orchestra"]={
         "all_modules_triggered":orchestration["all_modules_triggered"],
