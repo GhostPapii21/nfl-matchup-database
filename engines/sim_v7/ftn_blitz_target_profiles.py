@@ -21,7 +21,8 @@ LICENSE="FTN Data via nflverse, CC BY-SA 4.0"
 def qb_pbp_name(name):
     # nflverse passer_player_name usually uses initial.surname. Use an
     # actual matched play as final proof rather than assuming the name exists.
-    parts=str(name).strip().split()
+    parts=[p for p in str(name).strip().split()
+           if p.rstrip(".").casefold() not in {"jr","sr","ii","iii","iv","v"}]
     if len(parts)<2:return None
     return parts[0][0].upper()+"."+parts[-1]
 COLS=["game_id","play_id","week","posteam","passer_player_name",
