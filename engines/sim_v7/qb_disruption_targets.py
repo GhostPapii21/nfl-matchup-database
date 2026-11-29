@@ -14,7 +14,8 @@ from . import data as D
 
 SEASONS=(2024,2025,2026)
 def qb_pbp_name(name):
-    parts=str(name).strip().split()
+    parts=[p for p in str(name).strip().split()
+           if p.rstrip(".").casefold() not in {"jr","sr","ii","iii","iv","v"}]
     return parts[0][0].upper()+"."+parts[-1] if len(parts)>=2 else None
 PBP_FIELDS=["season","week","passer_player_name","posteam","qb_dropback",
             "qb_hit","sack","pass_attempt","receiver_player_id",
