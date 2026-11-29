@@ -451,7 +451,7 @@ def apply_recalibration(x: np.ndarray, ginv: np.ndarray, rng) -> np.ndarray:
 # --------------------------------------------------------------------------------------------- driver
 
 def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
-                        *, legacy_weight: float = 0.20) -> tuple[dict, dict]:
+                        *, legacy_weight: float = 0.20, calibrated_eligible: bool = False) -> tuple[dict, dict]:
     """Reweight whole simulated plays together, never individual player outputs.
 
     For a matching engine calibration map, anchor the QB passing-yard PIT on
@@ -462,7 +462,7 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
     """
     if not X:
         return X, {"mode": "MISSING", "anchors": []}
-    is_current = calib.get("engine") == ENGINE_VERSION
+    is_current = calibrated_eligible and calib.get("engine") == ENGINE_VERSION
     weight = 1.0 if is_current else legacy_weight
     applied = []
     grid = np.linspace(0, 1, 101)
@@ -499,7 +499,7 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
 
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
-              include_residual: bool = True) -> dict:
+              include_residual: bool = True, calibration_eligible: bool = False) -> dict:
     """Run method x scenario cells for one game. game: game_id, home, away, cutoff, fav, implied{team:pts}, exclude.
 
     Primary scenarios always collected to `n` accepted trials. When include_residual=True, the exhaustive
@@ -573,7 +573,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             X = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]} if parts else {}
             if method == "bias" and X:
                 crng = np.random.default_rng(seed_for(seed, game["game_id"], method, s, "joint_recal"))
-                X, joint_audit = joint_bias_reweight(X, ctxs, calib, crng)
+                X, joint_audit = joint_bias_reweight(X, ctxs, calib, crng,
+                                                  calibrated_eligible=calibration_eligible)
                 # See method execution receipts; do not mark legacy maps calibrated.
                 if not joint_audit["anchors"]:
                     log(f"  {game['game_id']} {method}/{s}: no eligible joint anchor")
