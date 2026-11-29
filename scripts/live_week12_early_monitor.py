@@ -153,5 +153,5 @@ def main():
     receipt["final_graded"]=sum(x["status"]=="FINAL_GRADED" for x in receipt["games"])
     (a.out/"_monitor_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps(receipt,separators=(",",":"),ensure_ascii=True))
-    return 0 if receipt["games_captured"]==len(GAMES) else 3
+    return 0 if all(g["status"] in ("FINAL_GRADED","LIVE_NOT_GRADED","NOT_STARTED") for g in receipt["games"]) else 3
 if __name__=="__main__":sys.exit(main())
