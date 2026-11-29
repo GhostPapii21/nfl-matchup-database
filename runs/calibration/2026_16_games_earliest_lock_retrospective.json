@@ -1,0 +1,132 @@
+{
+  "schema": "nfl43-earliest-16-locked-games-audit/1",
+  "date_utc": "2026-11-29",
+  "unique_games": 16,
+  "total_pregame_locks": 28,
+  "postgame_scores_at_audit": 28,
+  "unique_game_selection": "earliest timestamped lock before kickoff, not all versions",
+  "hash_failures": 0,
+  "date_order_failures": 0,
+  "late_price_timestamps": 0,
+  "asof_checks": "PASS",
+  "pilot_means": {
+    "team_win_brier": 0.198916,
+    "win_logloss": 0.574382,
+    "game_bootstrap_brier_95": [
+      0.11723,
+      0.27806
+    ]
+  },
+  "paired_moneyline": {
+    "games": 16,
+    "quote_selection": "DraftKings, else FanDuel, same outcome",
+    "model_brier": 0.198916,
+    "book_brier": 0.209708,
+    "game_bootstrap_model_minus_book_95": [
+      -0.08422,
+      0.0601
+    ],
+    "beats_book_statistically_established": false
+  },
+  "price_snapshots": {
+    "fully_ok_earliest": 2,
+    "partial_two_book_earliest": 14
+  },
+  "player_prop_probabilities": "WITHHELD in snapshots; cannot calibrate V7.3 player props",
+  "engine": "Historical NFL43 possession engine, NOT SIM V7.3",
+  "outcomes": "ESPN STATUS_FINAL; official NFL Gamebook reconciliation outstanding",
+  "scoring_added_in_this_audit": [
+    "2026_12_DEN_PIT",
+    "2026_12_KC_BUF"
+  ],
+  "games": [
+    [
+      "2026_10_BUF_NYJ",
+      1,
+      0.1375
+    ],
+    [
+      "2026_10_WAS_NYG",
+      1,
+      0.0448
+    ],
+    [
+      "2026_11_ARI_KC",
+      1,
+      0.0486
+    ],
+    [
+      "2026_11_BAL_CAR",
+      1,
+      0.2679
+    ],
+    [
+      "2026_11_CIN_WAS",
+      3,
+      0.5407
+    ],
+    [
+      "2026_11_JAX_NYG",
+      1,
+      0.4211
+    ],
+    [
+      "2026_11_LV_DEN",
+      3,
+      0.3271
+    ],
+    [
+      "2026_11_MIA_BUF",
+      2,
+      0.0468
+    ],
+    [
+      "2026_11_MIN_SF",
+      2,
+      0.0259
+    ],
+    [
+      "2026_11_NO_CHI",
+      2,
+      0.111
+    ],
+    [
+      "2026_11_NYJ_LAC",
+      3,
+      0.0761
+    ],
+    [
+      "2026_11_PIT_PHI",
+      2,
+      0.4442
+    ],
+    [
+      "2026_11_TB_DET",
+      2,
+      0.016
+    ],
+    [
+      "2026_11_TEN_DAL",
+      2,
+      0.0708
+    ],
+    [
+      "2026_12_DEN_PIT",
+      1,
+      0.2577
+    ],
+    [
+      "2026_12_KC_BUF",
+      1,
+      0.3466
+    ]
+  ],
+  "limitations": [
+    "Only 16 independent games; 28 locks do not create 28 independent observations",
+    "Multi-book price coverage incomplete for 14 earliest locks",
+    "Older NFL43 simulator is not latest V7.3 player projection engine",
+    "No claim of statistical betting edge: bootstrap interval includes positive model-minus-book difference",
+    "Outcome provider ESPN, not reconciled to official NFL Gamebooks",
+    "Previously seen historical game outcomes cannot create independent V7.3 test forecasts"
+  ]
+}
