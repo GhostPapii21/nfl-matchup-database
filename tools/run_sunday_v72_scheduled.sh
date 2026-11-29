@@ -12,6 +12,10 @@ N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
 python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
+# Freeze directional offense-vs-defense diagnostics before simulated forecasts.
+# This records coverage destination and rushing lanes, but never invents pass-rush entry sides.
+python -m tools.pregame_directional_defense --slate "$SLATE" --out "$OUT/pregame_directional_defense.json"
+python -m unittest -q tools.tests.test_pregame_directional_defense
 python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
 if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
   echo "SHARP_PUBLIC_2026=CAPTURED"
