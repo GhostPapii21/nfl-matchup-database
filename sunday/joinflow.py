@@ -125,9 +125,21 @@ def build_joined_decision_input(
     for name in ("research", "script", "player_board"):
         if not hashes.get(name):
             problems.append(f"missing sha256 for {name}")
-    theses = _player_theses(players, script)
+    for name, artifact in (("research", research), ("script", script), ("player_board", players)):
+        if not isinstance(artifact, dict):
+            problems.append(f"missing artifact: {name}")
+            continue
+        if not game.get("game_id") or artifact.get("game_id") != game.get("game_id"):
+            problems.append(f"missing or mismatched game identity: {name}")
+        try:
+            cutoff = datetime.fromisoformat(artifact.get("as_of_utc"))
+            if cutoff.utcoffset() is None or as_of.utcoffset() is None or cutoff > as_of:
+                problems.append(f"invalid source cutoff: {name}")
+        except (TypeError, ValueError):
+            problems.append(f"missing or invalid source cutoff: {name}")
+    theses = [] if problems else _player_theses(players, script)
     packet = dict(base_packet)
-    packet["theses"] = list(packet.get("theses") or []) + theses
+    packet["theses"] = ([] if problems else list(packet.get("theses") or [])) + theses
     packet["joined"] = {
         "research_sha256": hashes.get("research"),
         "script_sha256": hashes.get("script"),
