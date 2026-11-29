@@ -22,6 +22,12 @@ fi
 # and stale quotes are captured as gaps, not silently treated as a successful refresh.
 python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout "${V72_PRICE_FETCH_TIMEOUT:-210}" --out "$OUT/book_refresh.json"
 python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapshot.json"
+# Durable bookmaker history is optional until a database connection and
+# the psycopg driver are installed. Never claim CLV has been captured when
+# the worker's temporary disk is the only copy.
+if ! python -m tools.persist_market_quotes --input "$OUT/market_snapshot.json" --out "$OUT/market_storage.json" --sport NFL; then
+  echo "WARNING: MARKET_HISTORY_DB_WRITE_FAILED; market_storage.json records the gap"
+fi
 python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out"
 mapfile -t GAMES < <(python - <<'PY'
