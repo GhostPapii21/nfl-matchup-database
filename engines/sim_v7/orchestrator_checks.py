@@ -196,6 +196,13 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
             and qngs.get("latest_week",0)>=11,
             "data/ngs/nflverse_ngs_raw/ngs_passing.csv.gz",
             "NGS source may trail the target Week 12 by multiple weeks")
+        # Book lines and public splits cannot be inferred from team trends.
+        checks["verified_closing_line"]=_check(
+            False,"SAME_BOOK_TIMED_CLOSING_CAPTURE",
+            "Only available after a separate pre-kickoff near-close observation; never relabel a board quote")
+        checks["verified_ticket_handle_split"]=_check(
+            False,"LICENSED_OR_ATTRIBUTED_PUBLIC_BETTING_SPLITS",
+            "No authenticated tickets/handle provider connected; do not call market movement 'sharp money'")
         checks["historical_2025_personnel_packages"]=_check(
             bool(person.get("offense_packages")),
             "data/historical/derived_tables/nfl-personnel-2025-2026.csv",
