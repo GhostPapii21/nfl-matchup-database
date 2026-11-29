@@ -448,6 +448,54 @@ def apply_recalibration(x: np.ndarray, ginv: np.ndarray, rng) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------------------------- driver
+
+def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
+                        *, legacy_weight: float = 0.20) -> tuple[dict, dict]:
+    """Reweight whole simulated plays together, never individual player outputs.
+
+    For a matching engine calibration map, anchor the QB passing-yard PIT on
+    both teams. A mismatched older map is only an experimental 20% sensitivity
+    prior; all probabilities remain UNVALIDATED. Since *rows* are resampled,
+    each reception, target, yard, touchdown and team score retains the same
+    within-draw relationships. Never rerank isolated markets.
+    """
+    if not X:
+        return X, {"mode": "MISSING", "anchors": []}
+    is_current = calib.get("engine") == ENGINE_VERSION
+    weight = 1.0 if is_current else legacy_weight
+    applied = []
+    grid = np.linspace(0, 1, 101)
+    result = X
+    for ctx in ctxs.values():
+        qb_rows = ctx.players[ctx.players.role == "QB"]
+        if qb_rows.empty:
+            continue
+        qb = str(qb_rows.iloc[0].gsis)
+        anchor = f"{qb}|passyds"
+        item = (calib.get("markets") or {}).get("pass_yds") or {}
+        levels = np.asarray(item.get("ginv") or [], dtype=float)
+        if anchor not in result or len(levels) != len(grid) or not np.isfinite(levels).all():
+            continue
+        if np.any(np.diff(levels) < -1e-8) or levels.min() < 0 or levels.max() > 1:
+            continue
+        n = len(result[anchor])
+        if n < 2:
+            continue
+        quantile_map = np.clip((1-weight)*grid+weight*levels, 0, 1)
+        order = np.lexsort((rng.random(n), result[anchor]))
+        ranks = np.empty(n, dtype=np.int64)
+        ranks[order] = np.arange(n)
+        quantiles = (ranks+0.5)/n
+        target = np.minimum((np.interp(quantiles, grid, quantile_map)*n).astype(int), n-1)
+        pick = order[target]
+        result = {key: values[pick] for key, values in result.items()}
+        applied.append({"player_id": qb, "anchor": "pass_yds", "map_weight": weight})
+    return result, {"mode": ("MATCHING_ENGINE_JOINT_PIT" if is_current else
+                             "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
+                    "source_engine": calib.get("engine"), "anchors": applied,
+                    "validated": False}
+
+
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
               include_residual: bool = True) -> dict:
@@ -523,16 +571,11 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             parts = acc[s]
             X = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]} if parts else {}
             if method == "bias" and X:
-                crng = np.random.default_rng(seed_for(seed, game["game_id"], method, s, "recal"))
-                for key in list(X):
-                    gs, _, st = key.partition("|")
-                    if gs in ctxs or st not in MARKET:
-                        continue
-                    mk = MARKET[st]
-                    if mk in calib["markets"]:
-                        # Do NOT inherit prior validated status after defensive change — remap still applied
-                        # but status overridden in cli to EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED
-                        X[key] = apply_recalibration(X[key], np.array(calib["markets"][mk]["ginv"]), crng)
+                crng = np.random.default_rng(seed_for(seed, game["game_id"], method, s, "joint_recal"))
+                X, joint_audit = joint_bias_reweight(X, ctxs, calib, crng)
+                # See method execution receipts; do not mark legacy maps calibrated.
+                if not joint_audit["anchors"]:
+                    log(f"  {game['game_id']} {method}/{s}: no eligible joint anchor")
             cells[s] = dict(X=X, trial_count=have[s], acceptance_rate=round(hits[s] / max(raw, 1), 5),
                             execution_status="OK" if have[s] >= n else "PARTIAL_SCENARIO_RARE",
                             is_residual=(s == RESIDUAL_SCENARIO))
