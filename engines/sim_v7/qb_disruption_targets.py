@@ -6,7 +6,7 @@ expose measured recorded-contact samples and short-target *proxies* only.
 No pressure/blitz/coverage-specific estimates are inferred from QB_HIT=0.
 """
 from __future__ import annotations
-from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 import math
 import pandas as pd
@@ -68,6 +68,13 @@ def summarize(data:pd.DataFrame,qb:str,team:str,season:int,max_week:int):
     out["quality_gate"]="DESCRIPTIVE_HIT_PROXY_ONLY" if len(d)>=50 else "INSUFFICIENT_QB_SAMPLE"
     return out
 
+@lru_cache(maxsize=3)
+def _load_pbp(year:int):
+    f=Path(D.REPO)/D.PBP_FILES[year]
+    d=pd.read_parquet(f,columns=[x for x in PBP_FIELDS if x!="season"])
+    d.insert(0,"season",year)
+    return d
+
 def from_repo(game_id:str,board=None,repo=None):
     import json
     root=Path(repo) if repo else Path(D.REPO)
@@ -91,11 +98,11 @@ def from_repo(game_id:str,board=None,repo=None):
         seasons=[season,season-1] if season-1>=2024 else [season]
         rec=[]
         for yr in seasons:
-            f=root/D.PBP_FILES[yr]
             # Recent same-QB/team data only. Never merge another QB's
             # targets into the named starter's pressure tendencies.
-            d=pd.read_parquet(f,columns=[x for x in PBP_FIELDS if x!="season"])
-            d.insert(0,"season",yr)
+            d=_load_pbp(yr) if root==Path(D.REPO) else pd.read_parquet(
+                root/D.PBP_FILES[yr],columns=[x for x in PBP_FIELDS if x!="season"])
+            if "season" not in d:d=d.assign(season=yr)
             rcut=week if yr==season else 99
             stat=summarize(d,token,team,yr,rcut)
             if stat["dropbacks"]>0:rec.append(stat)
