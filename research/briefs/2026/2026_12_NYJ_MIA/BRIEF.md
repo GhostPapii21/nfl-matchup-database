@@ -1,6 +1,6 @@
 # Game-day brief: NYJ at MIA (2026-11-29 13:00 ET)
 
-Made 2026-11-29T16:51:14+00:00 from the board built 2026-11-29T15:57:51+00:00. Projected score: MIA 16.5, NYJ 23.0. Spread (home) 6.0, total 39.5. Research only.
+Made 2026-11-29T17:06:02+00:00 from the board built 2026-11-29T15:57:51+00:00. Projected score: MIA 16.5, NYJ 23.0. Spread (home) 6.0, total 39.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 9.0 mph, rain chance up to 6% (forecast 2026-11-29T15:56:52+00:00).
