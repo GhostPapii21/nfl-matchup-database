@@ -35,6 +35,7 @@ def build(board,repo_root=None):
     reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.is_file() else {}
     if reviewed and reviewed.get("game_id")!=game["game_id"]:
         raise ValueError("cross-game reviewed scouting is prohibited")
+    all_reviews=([reviewed] if reviewed else []) + list(reviewed.get("additional_receiver_matchups") or [])
     out["reviewed_matchup_source"]=reviewed.get("source_url") or None
     out["reviewed_matchup_role_source"]=(reviewed.get("role_provenance") or {}).get("fortyniners_depth_chart_url")
     for side in (board.get("sides") or {}).values():
@@ -72,8 +73,8 @@ def build(board,repo_root=None):
             # Public PFF projected defender exposure is stronger evidence than
             # generic target allowances, but remains a forecast, not tracked
             # player-v-player responsibility or exact route-family charting.
-            matchup_review=(reviewed if pid==reviewed.get("receiver_gsis")
-                            and team=="SEA" and opponent==reviewed.get("opponent") else {})
+            matchup_review=next((x for x in all_reviews
+                  if str(pid)==str(x.get("receiver_gsis")) and opponent==x.get("opponent")), {})
             receivers.append({
               "player":name,"player_id":pid,
               "projected_defender_exposure":{
@@ -81,8 +82,11 @@ def build(board,repo_root=None):
                   if matchup_review else "UNAVAILABLE",
                   "source_url":matchup_review.get("source_url"),
                   "defenders":matchup_review.get("pff_projected_coverage_snaps",[]),
+                  "defender_position_group_exposure":matchup_review.get("pff_projected_coverage_group_snaps",[]),
                   "historical_specific_defender":matchup_review.get("pff_historical_targeted_matchup"),
                   "pff_zone_insight":matchup_review.get("pff_zone_insight"),
+                  "pff_independent_yard_projection":(matchup_review.get("pff_projection") or {}).get("rec_yards"),
+                  "pff_matchup_label":matchup_review.get("pff_matchup_label"),
                   "not_play_level_verified":True
               },
               "ngs_weeks_available":int(recent.week.nunique()),
@@ -126,7 +130,12 @@ def markdown(doc):
             lines.append(f"- {r['player']}: NGS weeks={r['ngs_weeks_available']}, aDOT={r['ngs_avg_intended_air_yards_last5']} yd, separation={r['ngs_avg_separation_yards_last5']} yd, cushion={r['ngs_avg_cushion_yards_last5']} yd, air-yard share={r['ngs_pct_team_intended_air_yards_last5']}%; depth proxy={r['depth_band_proxy_not_route_type']}; assigned CB/safety=UNAVAILABLE.")
             review=r.get("projected_defender_exposure") or {}
             if review.get("status")=="PUBLIC_PFF_PROJECTED_COVERAGE_SNAPS_NOT_CONFIRMED":
-                lines.append("  - PFF projected matchup coverage snaps (**not verified actual assignments**): "+", ".join(f"{x['defender']} {x['snaps']} ({x['position']})" for x in review["defenders"]))
+                if review.get("defenders"):
+                    lines.append("  - PFF projected matchup coverage snaps (**not verified actual assignments**): "+", ".join(f"{x['defender']} {x['snaps']} ({x['position']})" for x in review["defenders"]))
+                if review.get("defender_position_group_exposure"):
+                    lines.append("  - PFF projected coverage role snaps (**not individual defender assignment**): "+", ".join(f"{x['position_group']} {x['snaps']}" for x in review["defender_position_group_exposure"]))
+                if review.get("pff_independent_yard_projection") is not None:
+                    lines.append(f"  - PFF independent receiving-yards estimate: {review['pff_independent_yard_projection']} (not added to our simulation).")
                 hist=review.get("historical_specific_defender") or {}
                 if hist:lines.append(f"  - PFF matchup history: {hist.get('receiving_yards')} receiving yards / {hist.get('career_receiving_snaps')} career receiving snaps vs {hist.get('defender')}; this is not a future-yard guarantee.")
                 lines.append(f"  - PFF source: {review.get('source_url')}")
