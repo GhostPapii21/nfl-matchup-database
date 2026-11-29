@@ -27,6 +27,7 @@ from . import data as D
 from . import engine as E
 from . import defensive as DEF
 from . import matchup_intelligence as MI
+from . import advanced_sources as AS
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
@@ -285,6 +286,16 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 scenario_frequency_by_method={m: run["results"][m].get("scenario_frequency")
                                               for m in methods if "cells" in run["results"][m]})
     MI.attach_sim_projections(matchup_report, unconditional_records, ctxs)
+    advanced={}
+    for team,ctx in ctxs.items():
+        qb_rows=ctx.players[ctx.players.role=="QB"]
+        qb_id=str(qb_rows.iloc[0].gsis) if len(qb_rows) else None
+        receiver_ids=[str(row.gsis) for row in ctx.players.itertuples(index=False)
+                      if row.role!="QB"]
+        advanced[team]=AS.team_intelligence(board,team,qb_id,receiver_ids)
+        if team in matchup_report["sides"]:
+            matchup_report["sides"][team]["advanced_sources"]=advanced[team]
+    meta["advanced_scouting"]=advanced
     from . import orchestrator_checks as OC
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
