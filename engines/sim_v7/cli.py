@@ -321,6 +321,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import historical_market_priors as HP
     from . import market_clv_archive as MCA
     meta["historical_market_trends"] = HP.load(forecast_season=int(cfg.get("season",2026)))
+    meta["historical_market_trends_recent3"] = HP.load(forecast_season=int(cfg.get("season",2026)),lookback_seasons=3)
     meta["pregame_book_snapshot"] = {
         "status":"CAPTURED_SOURCE_ONLY_NOT_VERIFIED_CLOSE",
         "quotes":len(MCA.board_quotes(board)),
