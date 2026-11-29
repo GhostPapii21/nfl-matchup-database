@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.live_pbp import SB, SUM, get, plays_of, box_players, _nm, num, FIX
 from tools.capture_market_books import capture_board
+from tools.live_directional_audit import inspect as inspect_directional, EVENTS as DIRECTIONAL_EVENTS
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE = "20261129"
@@ -132,6 +133,11 @@ def main():
             (dest/"vs_pregame.json").write_text(json.dumps(g,indent=2)+"\n")
             (dest/"event.json").write_text(json.dumps({"game":gid,"state":state,"scores":scores,
                "plays":len(plays),"last_play":plays[-1] if plays else None,"timestamp":now.isoformat()},indent=2)+"\n")
+            if gid in DIRECTIONAL_EVENTS:
+                directional=inspect_directional(summary,gid)
+                (dest/"directional_defense.json").write_text(json.dumps(directional,indent=2)+"\n")
+                row["directional_status"]=directional["confidence"]
+                row["directional_plays"]=directional["plays"]
             if state=="post":
                 (dest/"postgame_grade.json").write_text(json.dumps(g,indent=2)+"\n")
             row.update(status=g["status"],score=scores,plays=len(plays),last_sequence=plays[-1]["seq"] if plays else None,
