@@ -201,9 +201,10 @@ def league_params(cutoff: str) -> dict:
 
 
 def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None = None,
-                 max_rec: int = 8, max_rush: int = 4) -> TeamContext:
+                 max_rec: int = 8, max_rush: int = 4,
+                 starter_qb: str | None = None) -> TeamContext:
     team = NV.get(team, team)
-    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())))
+    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb)
     if key in _CACHE:
         return _CACHE[key]
     P = load_pbp()
@@ -220,9 +221,20 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     last3 = gids[-3:]
     u3 = pg[pg.game_id.isin(last3)].groupby("gsis")[["tgt", "car", "att"]].sum()
     u3 = u3[~u3.index.isin(exclude or set())]
-    qb = u3.att.idxmax()
-    recv = u3[(u3.tgt > 0) & (u3.index != qb)].sort_values("tgt", ascending=False).head(max_rec).index.tolist()
-    rush = u3[(u3.car > 0) & (u3.index != qb)].sort_values("car", ascending=False).head(max_rush).index.tolist()
+    # A recent backup's starts do not supersede the explicitly listed pregame
+    # starter. Last-3 usage is a fallback ONLY when a starter is not supplied.
+    if starter_qb:
+        matches=pos.index[pos.display_name.fillna("").str.casefold()==starter_qb.casefold()]
+        matches=[pid for pid in matches if pid not in (exclude or set())
+                 and pid in set(pg.loc[pg.att>0,"gsis"])]
+        if len(matches)!=1:
+            raise ValueError(f"{team}: listed starting QB {starter_qb!r} has no unique historical passing sample")
+        qb=matches[0]
+    else:
+        qb = u3.att.idxmax()
+    historical_qbs=set(pos.index[pos.position_group.fillna("").str.upper()=="QB"])
+    recv = u3[(u3.tgt > 0) & ~u3.index.isin(historical_qbs)].sort_values("tgt", ascending=False).head(max_rec).index.tolist()
+    rush = u3[(u3.car > 0) & ~u3.index.isin(historical_qbs)].sort_values("car", ascending=False).head(max_rush).index.tolist()
     ids = [qb] + list(dict.fromkeys(recv + rush))
     players = pd.DataFrame({"gsis": ids})
     players["name"] = players.gsis.map(pos.display_name).fillna(players.gsis)
@@ -255,8 +267,15 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     d["def_pts"] = (d.d1 - d.d0).clip(0, 8).fillna(0)
     d["state"] = d.state.fillna(0)
     d["half"] = np.where(d.qtr <= 2, 1, 2)
-    ds = _player_stats(s[s.gsis_any.isin(ids)] if "gsis_any" in s else s, ["game_id", "fixed_drive"])
-    ds = ds[ds.gsis.isin(ids)]
+    ds_all = _player_stats(s, ["game_id", "fixed_drive"])
+    ds = ds_all[ds_all.gsis.isin(ids)]
+    # Game Resampling replays team drives, not the identity of whichever QB
+    # happened to start them. Consolidate ALL historical QB passing events
+    # into the pregame starter's position slot, preventing zero-QB replays
+    # when Purdy/Jones or Lock/Darnold alternate across past games.
+    hist_qb=ds_all[ds_all.gsis.isin(historical_qbs)]
+    qb_drive=hist_qb.groupby(["game_id","fixed_drive"])[
+        ["att","cmp","passyds","passtd","car","rushyds","rushtd"]].sum()
     idx = pd.MultiIndex.from_frame(d[["game_id", "fixed_drive"]])
     wide = ds.set_index(["game_id", "fixed_drive", "gsis"])[list(STATS)].unstack("gsis").reindex(idx).fillna(0.0)
     cols, extra = [], {}
@@ -264,7 +283,10 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
         for c in STATS:
             name = f"{gs}|{c}"
             cols.append(name)
-            extra[name] = wide[(c, gs)].to_numpy(float) if (c, gs) in wide.columns else np.zeros(len(d))
+            if gs==qb and c in qb_drive.columns:
+                extra[name] = qb_drive[c].reindex(idx).fillna(0).to_numpy(float)
+            else:
+                extra[name] = wide[(c, gs)].to_numpy(float) if (c, gs) in wide.columns else np.zeros(len(d))
     dpas = s[(s.pass_attempt == 1) & (s.sack != 1)].groupby(["game_id", "fixed_drive"]).size()
     dra = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).size()
     extra["pa"] = idx.map(dpas).fillna(0).astype(float).to_numpy()
