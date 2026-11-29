@@ -156,6 +156,21 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
         checks["starting_qb_recent_same_team_sample"]=_check(
             recent_qb_att>=20,"ctx.pgame.att",
             f"Listed QB has {int(recent_qb_att)} recent team pass attempts; league fallback when sparse")
+        # Play-by-play QB hits and sacks are observable, but complete
+        # pressure, blitz, coverage and read-sequence targets are NOT.
+        # Fail closed rather than treating qb_hit==0 as a clean pocket.
+        checks["qb_pressure_target_share_charted"]=_check(
+            False,"PLAY_LEVEL_PRESSURE_WITH_RECEIVER_TARGETS",
+            "nflverse qb_hit is only a limited contact indicator; no complete was_pressure field")
+        checks["qb_blitz_target_share_charted"]=_check(
+            False,"PLAY_LEVEL_BLITZ_WITH_RECEIVER_TARGETS",
+            "No verified per-dropback blitz indicator joined to intended receiver")
+        checks["qb_zone_man_target_share_charted"]=_check(
+            False,"PLAY_LEVEL_COVERAGE_AND_RECEIVER_ASSIGNMENT",
+            "Defensive aggregate man/zone shares cannot assign a specific QB throw or target to coverage")
+        checks["qb_first_read_vs_checkdown_charted"]=_check(
+            False,"TARGET_READ_PROGRESSIONS",
+            "Air yards <= 5 is a short target, not verified first read or checkdown")
         checks["qb_ngs_time_to_throw"]=_check(
             qngs.get("status")=="MEASURED_HISTORICAL" and
             qngs.get("avg_time_to_throw_seconds") is not None,
