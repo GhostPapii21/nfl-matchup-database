@@ -37,5 +37,6 @@ if [[ "${#GAMES[@]}" -ne 10 ]]; then
   exit 3
 fi
 python tools/verify_v72_slate.py --dir "$OUT/out" --games "${GAMES[@]}" --n "$N" --summary "$OUT/verification.json"
+python tools/audit_missing_feeds.py --dir "$OUT/out" --games "${GAMES[@]}" --weather-audit "$OUT/weather_refresh.json" --out "$OUT/missing_feeds.json"
 echo "RESEARCH_ONLY_NOT_PROJECTION_READY; WEATHER_REFRESH_AUDIT=$OUT/weather_refresh.json"
 cat "$OUT/verification.json"
