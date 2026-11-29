@@ -315,6 +315,21 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         if team in matchup_report["sides"]:
             matchup_report["sides"][team]["advanced_sources"]=advanced[team]
     meta["advanced_scouting"]=advanced
+    # Conditional market tendencies must be calculated strictly from previous
+    # completed seasons. This is research evidence, NOT a calibrated feature
+    # adjustment to the current simulator.
+    from . import historical_market_priors as HP
+    from . import market_clv_archive as MCA
+    meta["historical_market_trends"] = HP.load(forecast_season=int(cfg.get("season",2026)))
+    meta["pregame_book_snapshot"] = {
+        "status":"CAPTURED_SOURCE_ONLY_NOT_VERIFIED_CLOSE",
+        "quotes":len(MCA.board_quotes(board)),
+        "source_retrieved_utc":(board.get("books") or {}).get("retrieved_utc"),
+        "opening_line_verified":False,"closing_line_verified":False,
+        "tickets_handle":"MISSING_VERIFIED_SOURCE",
+        "clv_grade":"NOT_AVAILABLE_UNTIL_SAME_BOOK_CLOSING_QUOTE",
+        "policy":"Historical trend rates do not enter V7.3 simulations until independent holdout calibration."
+    }
     from . import orchestrator_checks as OC
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
