@@ -21,6 +21,7 @@ fi
 # Free public sportsbook retrieval is best-effort: provider blocks, missing props,
 # and stale quotes are captured as gaps, not silently treated as a successful refresh.
 python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout "${V72_PRICE_FETCH_TIMEOUT:-210}" --out "$OUT/book_refresh.json"
+python tools/capture_market_books.py --slate "$SLATE" --out "$OUT/market_snapshot.json"
 python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out"
 mapfile -t GAMES < <(python - <<'PY'
