@@ -18,7 +18,12 @@ from . import data as D
 
 BASE="https://github.com/nflverse/nflverse-data/releases/download/ftn_charting"
 LICENSE="FTN Data via nflverse, CC BY-SA 4.0"
-QBS={"Sam Darnold":"S.Darnold","Mac Jones":"M.Jones"}
+def qb_pbp_name(name):
+    # nflverse passer_player_name usually uses initial.surname. Use an
+    # actual matched play as final proof rather than assuming the name exists.
+    parts=str(name).strip().split()
+    if len(parts)<2:return None
+    return parts[0][0].upper()+"."+parts[-1]
 COLS=["game_id","play_id","week","posteam","passer_player_name",
       "receiver_player_name","receiver_player_id","qb_dropback","qb_hit",
       "pass_attempt","sack","complete_pass","passing_yards","air_yards",
@@ -70,7 +75,7 @@ def _group(d):
     return rows
 
 def assess(qb_pbp,ftn,starter,team,season,week):
-    token=QBS.get(starter)
+    token=qb_pbp_name(starter)
     if token is None:raise ValueError("starter lacks verified PBP name mapping")
     d=qb_pbp.copy()
     # Caller supplies correct season and week cutoff; here week is exclusive
@@ -142,7 +147,7 @@ def build(game_id,board=None,root=None):
             f,receipt=files[yr]
             # The roster/history may be absent. Never borrow another QB's
             # blitz target distribution for the named starter.
-            if name not in QBS:
+            if not qb_pbp_name(name):
                 continue
             p=_pbp_year(yr) if root==Path(D.REPO) else pd.read_parquet(root/D.PBP_FILES[yr],columns=COLS)
             stat=assess(p,f,name,team,yr,cutoff)
