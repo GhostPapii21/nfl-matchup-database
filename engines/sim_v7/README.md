@@ -328,3 +328,30 @@ and line movement are not evidence of games being scripted.
 Do not inject these empirical rates into V7.3 probabilities until
 pre-registered, chronological, exact-engine calibration improves a
 strictly untouched holdout over an appropriately selected baseline.
+
+
+### Optional append-only sportsbook quote database
+
+The Sunday runner now calls `tools.persist_market_quotes` after the market
+snapshot capture. An existing sportsbook odds-history Render Postgres instance
+is available, but **the NFL runner has not been configured with its DSN**.
+The writer reports `NOT_CONFIGURED` and `durable: false` instead of claiming
+stored history when `MARKET_HISTORY_DATABASE_URL` is absent. The schema
+`market_quote_history` uses a SHA-256 fingerprint primary key to preserve
+every separately timed book/market/side quote, prevent duplicates, and never
+overwrite an earlier price. It carries source board hashes, bookmaker update
+times, market observation times, and the full raw normalized quote JSON.
+No credentials are committed or printed.
+
+To enable: set `MARKET_HISTORY_DATABASE_URL` as a secret in the Render
+cron service's environment to a writable database connection and install
+`psycopg[binary]` in the Render build. This is **not yet completed**.
+A second separate scheduled near-kickoff quote collector is also needed:
+the existing 8 AM ET run produces **early quotes, not closing quotes**.
+The research-only runner must never block all forecasts just because the
+optional database write is unavailable. The `market_storage.json` receipt
+records the exact status.
+
+For any future sport, use the same append-only schema but a distinct `sport`
+key and game-ID mapping. Each subsequent actual line movement can be compared
+against immutable prior captures for true CLV after a closing quote appears.
