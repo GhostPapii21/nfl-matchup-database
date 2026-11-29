@@ -38,8 +38,6 @@ python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 # NGS routes, QB contact, FTN true blitz/checkdowns, weather, odds and
 # calibration. Continue to receipts even when one game's execution fails.
 ENGINE_EXIT=0
-python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out" || ENGINE_EXIT=$?
-echo "ENGINE_EXIT=$ENGINE_EXIT"
 mapfile -t GAMES < <(python - <<'PY'
 import glob,json,os
 out=[]
@@ -56,6 +54,18 @@ if [[ "${#GAMES[@]}" -ne 10 ]]; then
   echo "REFUSED: expected ten Sunday game boards, found ${#GAMES[@]}" >&2
   exit 3
 fi
+# Run each game in a fresh process so allocator and cached data are released.
+for gid in "${GAMES[@]}"; do
+  echo "ISOLATED_GAME_START=$gid"
+  if python -m engines.sim_v7.cli run --game "$gid" --n "$N" --out "$OUT/out"; then
+    echo "ISOLATED_GAME_END=$gid status=0"
+  else
+    rc=$?
+    ENGINE_EXIT=$rc
+    echo "ISOLATED_GAME_END=$gid status=$rc"
+  fi
+done
+echo "ENGINE_EXIT=$ENGINE_EXIT"
 # Fail if any of the required 14 modules was omitted from ANY game.
 # Distinguish source unavailable (visible gap) from not attempted (failure).
 ORCHESTRA_EXIT=0
