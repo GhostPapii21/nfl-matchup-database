@@ -79,12 +79,35 @@ def safe_matchup(board):
            "completions_allowed":p.get("completions"),"yards_per_target":p.get("yards_per_target"),
            "td_allowed":p.get("td_allowed"),"interceptions":p.get("interceptions"),
            "coverage_side":"UNKNOWN_NO_ALIGNMENT_CHART"} for p in players]
+  # Make every active receiver's repeatable role visible, including screen/YAC
+  # candidates with small air-yard share. This is not QB-specific first-read proof.
+  receiver_roles=[]
+  projected={p.get("player"):p for p in ((data.get("opportunity") or {}).get("receivers") or [])}
+  for p in ((data.get("roles") or {}).get("receivers") or []):
+   name=p.get("full_name")
+   if not name:continue
+   prior=(p.get("log") or [])[-5:]
+   t=[int(x["targets"]) for x in prior if x.get("targets") is not None]
+   adot=p.get("avg_depth_of_target")
+   pproj=projected.get(name) or {}
+   receiver_roles.append({"player":name,"position":p.get("pos"),"target_share":p.get("target_share"),
+     "baseline_targets":pproj.get("targets_mean"),"baseline_receptions":pproj.get("receptions_mean"),
+     "baseline_yards":pproj.get("yards_mean"),"last_five_tracked_targets":t,
+     "last_five_games_tracked":len(t),"aDOT":adot,
+     "air_yards_share":p.get("air_yards_share"),
+     "explosive_plays_in_sample":p.get("explosive"),"games_in_sample":p.get("games"),
+     "route_profile_proxy":("SHORT_SCREEN_YAC_CANDIDATE" if adot is not None and adot<=3
+                          else "VERTICAL_CANDIDATE" if adot is not None and adot>=12
+                          else "INTERMEDIATE_CANDIDATE" if adot is not None else "UNKNOWN"),
+     "quarterback_specific_target_preference":"MISSING_QB_PLAYER_ON_FIELD_TARGET_SPLITS",
+     "pressure_specific_receiver_usage":"MISSING_QB_PRESSURE_TARGET_SPLITS",
+     "active_roster_gate":"REQUIRES_OFFICIAL_GAMEDAY_ACTIVE_MATCH"})
   sides.append({"offense":data.get("offense"),"defense":data.get("defense"),
      "qb":(data.get("qb") or {}).get("player"),
      "pass_offense_by_direction":offense,"pass_defense_allowed_by_direction":defense,
      "pass_matchup_candidate_directions":candidates,
      "rush_offense_lanes":lane_off,"rush_defense_allowed_lanes":lane_def,
-     "rush_matchups":runlanes,
+     "rush_matchups":runlanes,"receiver_archetype_watchlist":receiver_roles,
      "defender_coverage_metrics_without_verified_side_assignment":cover,
      "official_inactives_as_in_board":lineup,
      "pass_rush_entry_side":"MISSING_CHARTED_PRESSURE_DATA",
