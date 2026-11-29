@@ -160,6 +160,17 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
             any(x.get("ngs",{}).get("avg_target_depth") is not None for x in receivers.values()),
             "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz",
             "Target aDOT is NOT the distribution of all route depths.")
+        current_sharp=advanced.get("sharp_public_2026_offense") or {}
+        checks["sharp_public_2026_pressure_allowed"]=_check(
+            current_sharp.get("status")=="MEASURED_PUBLIC_2026"
+            and (current_sharp.get("line") or {}).get("pressure_rate_allowed") is not None,
+            "data/coverage/sharp_public_team_scouting_2026.json",
+            "Team pressure allowed aggregate; not PFF blocker or protection assignment")
+        checks["sharp_public_2026_personnel"]=_check(
+            person.get("current_season_verified") is True
+            and (person.get("current_2026_offense") or {}).get("packages") is not None,
+            "data/coverage/sharp_public_team_scouting_2026.json",
+            "2026 season totals, not specific upcoming game formation usage")
         checks["historical_2025_personnel_packages"]=_check(
             bool(person.get("offense_packages")),
             "data/historical/derived_tables/nfl-personnel-2025-2026.csv",
