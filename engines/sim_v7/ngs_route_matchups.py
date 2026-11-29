@@ -8,6 +8,7 @@ Therefore no left/right CB matchups or route-type advantages are invented.
 from __future__ import annotations
 from pathlib import Path
 import math
+import json
 import pandas as pd
 
 NGS="data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz"
@@ -30,6 +31,12 @@ def build(board,repo_root=None):
          "ngs_public_max_week":int(data.week.max()) if len(data) else None,
          "teams":{},
          "note":"Defender values are aggregate target allowances; assignment probabilities and left/slot/right exposure cannot be calculated without charted routes, alignments and verified coverage responsibility."}
+    reviewed_path=root/"data"/"scouting"/"reviewed_matchups"/f"{game['game_id']}.json"
+    reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.is_file() else {}
+    if reviewed and reviewed.get("game_id")!=game["game_id"]:
+        raise ValueError("cross-game reviewed scouting is prohibited")
+    out["reviewed_matchup_source"]=reviewed.get("source_url") or None
+    out["reviewed_matchup_role_source"]=(reviewed.get("role_provenance") or {}).get("fortyniners_depth_chart_url")
     for side in (board.get("sides") or {}).values():
         team=side.get("offense");opponent=side.get("defense")
         if not team or not opponent:continue
@@ -62,8 +69,22 @@ def build(board,repo_root=None):
             depth=("SHORT_0_7_YD_ADOT_PROXY" if adot is not None and adot<8 else
                    "INTERMEDIATE_8_14_YD_ADOT_PROXY" if adot is not None and adot<15 else
                    "DEEP_15_PLUS_ADOT_PROXY" if adot is not None else "UNAVAILABLE")
+            # Public PFF projected defender exposure is stronger evidence than
+            # generic target allowances, but remains a forecast, not tracked
+            # player-v-player responsibility or exact route-family charting.
+            matchup_review=(reviewed if pid==reviewed.get("receiver_gsis")
+                            and team=="SEA" and opponent==reviewed.get("opponent") else {})
             receivers.append({
               "player":name,"player_id":pid,
+              "projected_defender_exposure":{
+                  "status":"PUBLIC_PFF_PROJECTED_COVERAGE_SNAPS_NOT_CONFIRMED"
+                  if matchup_review else "UNAVAILABLE",
+                  "source_url":matchup_review.get("source_url"),
+                  "defenders":matchup_review.get("pff_projected_coverage_snaps",[]),
+                  "historical_specific_defender":matchup_review.get("pff_historical_targeted_matchup"),
+                  "pff_zone_insight":matchup_review.get("pff_zone_insight"),
+                  "not_play_level_verified":True
+              },
               "ngs_weeks_available":int(recent.week.nunique()),
               "last_ngs_week":int(recent.week.max()) if len(recent) else None,
               "ngs_target_sample":int(recent.targets.sum()) if len(recent) else 0,
@@ -103,6 +124,12 @@ def markdown(doc):
         lines.append(f"Opposing zone={s['opponent_zone_rate']} man={s['opponent_man_rate']} pressure={s['opponent_pressure_rate']}.")
         for r in s["receivers"][:8]:
             lines.append(f"- {r['player']}: NGS weeks={r['ngs_weeks_available']}, aDOT={r['ngs_avg_intended_air_yards_last5']} yd, separation={r['ngs_avg_separation_yards_last5']} yd, cushion={r['ngs_avg_cushion_yards_last5']} yd, air-yard share={r['ngs_pct_team_intended_air_yards_last5']}%; depth proxy={r['depth_band_proxy_not_route_type']}; assigned CB/safety=UNAVAILABLE.")
+            review=r.get("projected_defender_exposure") or {}
+            if review.get("status")=="PUBLIC_PFF_PROJECTED_COVERAGE_SNAPS_NOT_CONFIRMED":
+                lines.append("  - PFF projected matchup coverage snaps (**not verified actual assignments**): "+", ".join(f"{x['defender']} {x['snaps']} ({x['position']})" for x in review["defenders"]))
+                hist=review.get("historical_specific_defender") or {}
+                if hist:lines.append(f"  - PFF matchup history: {hist.get('receiving_yards')} receiving yards / {hist.get('career_receiving_snaps')} career receiving snaps vs {hist.get('defender')}; this is not a future-yard guarantee.")
+                lines.append(f"  - PFF source: {review.get('source_url')}")
         lines.append("Secondary allowances, **not confirmed matchups**: "+", ".join(f"{d['player']} ({d['yards_per_target']} YPT over {d['targets_allowed']} targets)" for d in s["secondary_candidates_unassigned"][:5]))
         lines.append("")
     return "\n".join(lines)
