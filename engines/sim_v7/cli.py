@@ -339,7 +339,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     meta["qb_disruption_targets"] = QB_DISRUPTION.from_repo(game_id,board)
     from . import ftn_blitz_target_profiles as FTN
     meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
-    meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
+    meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
