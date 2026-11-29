@@ -44,7 +44,8 @@ for f in files:
                              "book_line": bl.get("median"), "book_fair_over": bl.get("fair_over"),
                              "tshare": (r.get("inputs") or {}).get("target_share_used"), "cshare": (r.get("inputs") or {}).get("carry_share_used"),
                              "def_allows_pos": (r.get("inputs") or {}).get("def_allows_position_yards_pg"),
-                             "hist": r.get("history")})
+                             "hist": r.get("history"),
+                             "vol_raw": (r.get("sim") or {}).get("targets_raw" if stat == "rec" else "carries_raw")})
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "pregame_rows.json").write_text(json.dumps(rows))
 (OUT / "games.json").write_text(json.dumps(games, indent=1))
