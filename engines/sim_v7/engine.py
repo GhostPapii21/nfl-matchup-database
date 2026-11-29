@@ -506,7 +506,10 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     residual complement is collected in parallel (reported separately; not pooled into primary cells).
     """
     home, away = game["home"], game["away"]
-    ctxs = {t: D.team_context(t, game["cutoff"], exclude=set(game.get("exclude", ()))) for t in (home, away)}
+    ctxs = {t: D.team_context(t, game["cutoff"],
+                               exclude=set(game.get("exclude", ())),
+                               starter_qb=(game.get("starter_qbs") or {}).get(t))
+            for t in (home, away)}
     fav = game["fav"]
     dog = away if fav == home else home
     imp = game.get("implied") or {}
