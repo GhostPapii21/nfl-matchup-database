@@ -30,3 +30,19 @@ def test_route_report_never_invents_side():
     assert "assigned CB/safety=UNAVAILABLE" in text
     assert "not confirmed matchups" in text
     assert "depth bands" in text
+
+
+def test_pff_projected_corner_exposure_is_labeled_not_measured():
+    report=build(_board())
+    jsn=next(x for x in report["teams"]["SEA"]["receivers"]
+             if x["player"]=="Jaxon Smith-Njigba")
+    review=jsn["projected_defender_exposure"]
+    assert review["status"]=="PUBLIC_PFF_PROJECTED_COVERAGE_SNAPS_NOT_CONFIRMED"
+    assert {r["defender"] for r in review["defenders"]}=={
+        "Deommodore Lenoir","Renardo Green","Upton Stout"}
+    assert all(r["assignment_type"]=="PROJECTED_NOT_ACTUAL"
+               for r in review["defenders"])
+    assert review["not_play_level_verified"] is True
+    assert jsn["route_based_yards_multiplier"] is None
+    assert jsn["cornerback_assignment"]=="UNAVAILABLE"
+    assert "PFF projected matchup coverage snaps" in markdown(report)
