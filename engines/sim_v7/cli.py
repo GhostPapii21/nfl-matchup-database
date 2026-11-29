@@ -358,6 +358,8 @@ def write(doc: dict, out_dir: str) -> str:
         f.write(MI.markdown(doc["meta"]["matchup_intelligence"]))
         from . import ngs_route_matchups as NGS_ROUTES
         f.write(NGS_ROUTES.markdown(doc["meta"]["ngs_route_matchups"]))
+        from . import qb_disruption_targets as QB_DISRUPTION
+        f.write(QB_DISRUPTION.markdown(doc["meta"]["qb_disruption_targets"]))
     # Residual + unconditional kept beside primary artifact for Sunday receipts
     if doc.get("residual_records") is not None:
         rp = os.path.join(out_dir, f"{gid}.sim_v7.residual.json")
