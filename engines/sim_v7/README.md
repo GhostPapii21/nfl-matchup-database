@@ -267,3 +267,64 @@ The Sunday runner's `V72_PRICE_FETCH_TIMEOUT` default is 210 seconds.
 The bounded refresh remains research-only and never bypasses geolocation
 or provider access refusals; if no fresh quote arrives, the quote and
 source gates stay `MISSING` or `STALE`.
+
+
+## Market intelligence, tickets/handle, and closing-line value (2026-11-28)
+
+Reusable market identifiers in `market_clv.SPORTS` cover NFL, NBA, NCAAF,
+NCAAB, WNBA, and MLB. NFL is currently integrated; other sports require their
+respective outcome, game-ID, timestamp, and bookmaker adapters.
+
+**CLV must not be fabricated from a single quote.**
+`market_clv.evaluate` requires an earlier same-book entry and a same-book
+last pre-kickoff closing quote captured within 30 minutes of scheduled kickoff.
+An observed early quote at least four hours before kickoff is not necessarily
+the sportsbook's TRUE opening price. A board-provided pseudo-book called
+`open` is excluded entirely; source capture timestamps are not sportsbook
+last-update timestamps. Moneyline CLV uses the two-sided, no-vig closing
+probability and entry odds to compute closing-market expected value.
+Spread/total point movement uses directionally correct signed handicaps and
+is never called price-adjusted EV if both the juice and point line change.
+Pushes and book-specific settlement matter for realized returns.
+
+**Existing 16-game snapshot limitation:** 28 locked snapshots contain actual
+pregame sportsbook prices for 16 games, but the historical audit checks
+262 book/market/side series and finds **zero verified same-book closing
+observations** within the close window. No numerical CLV hit rate is
+reported; missing close is NOT a loss. Historic win, spread and total Brier
+scores remain valid descriptive results but don't establish CLV.
+See `python -m engines.sim_v7.market_clv_archive --out /tmp/clv.json`.
+
+**Current Sunday:** The runner now invokes
+`python -m tools.capture_market_books --slate 2026-11-29
+--out "$OUT/market_snapshot.json"` after the sportsbook refresh.
+The direct observed quotes in the ten game boards are captured with
+per-board SHA-256, source timestamp, bookmaker and market, even when weather
+is missing (kickoff is derived from game.date + America/New_York kickoff_et).
+That JSON is LOCAL WORKER EVIDENCE ONLY unless separately uploaded to an
+immutable, durable market data store. It is not a verified close. A continuous
+capture worker/storage pipeline around opening, T-24h, T-4h, T-1h,
+and T-30/T-15 minutes before kickoff, plus postgame grading, must be
+operational before CLV can be measured reliably for all games.
+
+**Public tickets/handle splits:** `market_clv.tickets_handle` requires
+actual ticket and money-share percentages, named bookmaker/provider, UTC
+retrieval timestamp, and source. No licensed authenticated splits feed has
+been connected; this is `MISSING_VERIFIED_PUBLIC_SPLITS`. Anonymous
+unattributed percentage widgets, unverified scraped percentages, or plain
+price movement cannot be called sharp money.
+
+**Historical context:** `historical_market_priors` computes 2016–2025
+regular-season *completed* games using archived nflverse games.csv and excludes
+the current forecast year to avoid lookahead. It excludes neutral-site
+designated-home games from home-field splits. A positive `spread_line`
+means the home side was favored by that many points (home ATS
+= home_score − away_score − spread_line). Rates include winning,
+covering, pushes excluded, double-digit/10.5+ favorites, and conservative
+small-sample warnings. The nflverse game spread is a published
+closing-consensus proxy with no verified book/timestamp, so cannot
+independently certify CLV. Home/favorite tendency, betting popularity,
+and line movement are not evidence of games being scripted.
+Do not inject these empirical rates into V7.3 probabilities until
+pre-registered, chronological, exact-engine calibration improves a
+strictly untouched holdout over an appropriately selected baseline.
