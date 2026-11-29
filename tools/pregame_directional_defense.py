@@ -11,11 +11,11 @@ from pathlib import Path
 
 DIRECTIONS=("left","middle","right")
 def direction(zone):
- s=str(zone or "").lower()
- if "left" in s:return "left"
- if "right" in s:return "right"
- if "middle" in s or "center" in s:return "middle"
- return None
+ s=str(zone or "").strip().lower()
+ # Accept only charted pass destination labels, never a free-text sack or blocker phrase.
+ if s not in ("short left","short middle","short right","deep left","deep middle","deep right"):
+  return None
+ return s.rsplit(" ",1)[-1]
 def stable_metric(rows,field,opportunities):
  vals=[(float(x[field]),int(x[opportunities])) for x in rows if x.get(field) is not None and x.get(opportunities) is not None]
  if not vals:return None
