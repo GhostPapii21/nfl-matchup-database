@@ -224,7 +224,11 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     # A recent backup's starts do not supersede the explicitly listed pregame
     # starter. Last-3 usage is a fallback ONLY when a starter is not supplied.
     if starter_qb:
-        matches=pos.index[pos.display_name.fillna("").str.casefold()==starter_qb.casefold()]
+        # Same display name may belong to an RB, WR and QB (Josh Johnson).
+        # Resolve by position as well as exact player name; never borrow an
+        # identically named non-quarterback's historical usage.
+        matches=pos.index[(pos.display_name.fillna("").str.casefold()==starter_qb.casefold())
+                          & (pos.position_group.fillna("").str.upper()=="QB")]
         matches=[pid for pid in matches if pid not in (exclude or set())]
         if len(matches)!=1:
             raise ValueError(f"{team}: listed starting QB {starter_qb!r} has no unique player identity")
