@@ -13,7 +13,9 @@ import pandas as pd
 from . import data as D
 
 SEASONS=(2024,2025,2026)
-QB_MATCH={"Sam Darnold":"S.Darnold","Mac Jones":"M.Jones"}
+def qb_pbp_name(name):
+    parts=str(name).strip().split()
+    return parts[0][0].upper()+"."+parts[-1] if len(parts)>=2 else None
 PBP_FIELDS=["season","week","passer_player_name","posteam","qb_dropback",
             "qb_hit","sack","pass_attempt","receiver_player_id",
             "receiver_player_name","air_yards","complete_pass","epa",
@@ -91,7 +93,7 @@ def from_repo(game_id:str,board=None,repo=None):
        "not_valid_for_calibrated_pressure_target_model":True,
        "quarterbacks":{}}
     for team,name in names.items():
-        token=QB_MATCH.get(name)
+        token=qb_pbp_name(name)
         if not token:
             r["quarterbacks"][team]={"starter":name,"status":"NAME_NOT_MAPPED_NO_FABRICATED_TARGET_PROFILE"}
             continue
