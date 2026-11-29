@@ -28,6 +28,7 @@ from . import engine as E
 from . import defensive as DEF
 from . import matchup_intelligence as MI
 from . import advanced_sources as AS
+from . import calibration_gate as CG
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
@@ -181,6 +182,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     t0 = time.time()
     cfg, board = game_config(game_id)
     calib = load_calib()
+    calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
+        kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
     run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
                       include_residual=include_residual)
     ctxs = run["ctxs"]
@@ -259,9 +262,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 methods={m: run["results"][m].get("seconds") for m in methods},
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},
                 history_games={t: c.game_ids for t, c in ctxs.items()},
+                probability_calibration_gate=calib_gate,
+                bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
+                                       else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
                                           K=(calib or {}).get("K_selected"),
-                                          status_after_defense="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED",
+                                          status_after_defense="EXPERIMENTAL_UNVALIDATED_VERSION_AND_FEATURE_MISMATCH",
                                           note="prior holdout labels not inherited after defensive integration") if calib else None,
                 defensive_integration={t: {
                     "status": p.get("status"),
