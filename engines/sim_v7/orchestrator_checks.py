@@ -19,16 +19,19 @@ def _check(found, source, note=""):
             "source":source,"note":note}
 
 
-def _forecast_recent(board: dict, max_age_hours: float = 12.0) -> bool:
-    captured=(board.get("weather") or {}).get("retrieved_utc")
-    if not captured:
+def _timestamp_recent(value: str | None, max_age_hours: float) -> bool:
+    if not value:
         return False
     try:
-        stamp=datetime.fromisoformat(captured.replace("Z","+00:00")).astimezone(timezone.utc)
+        stamp=datetime.fromisoformat(value.replace("Z","+00:00")).astimezone(timezone.utc)
         age=(datetime.now(timezone.utc)-stamp).total_seconds()/3600
         return -0.1<=age<=max_age_hours
     except (ValueError,TypeError,AttributeError):
         return False
+
+
+def _forecast_recent(board: dict, max_age_hours: float = 12.0) -> bool:
+    return _timestamp_recent((board.get("weather") or {}).get("retrieved_utc"),max_age_hours)
 
 
 def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
@@ -160,6 +163,19 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
             any(x.get("ngs",{}).get("avg_target_depth") is not None for x in receivers.values()),
             "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz",
             "Target aDOT is NOT the distribution of all route depths.")
+        book=board.get("books") or {}
+        checks["sportsbook_odds_api_authenticated"]=_check(
+            str(book.get("odds_api_status") or "").upper().startswith("OK"),
+            "board.books.odds_api_status",
+            "A stored direct sportsbook snapshot does not fix an Odds API HTTP 401")
+        checks["sportsbook_lines_fresh_6h"]=_check(
+            bool(book.get("markets")) and
+            _timestamp_recent(book.get("retrieved_utc"),6),
+            "board.books.retrieved_utc",
+            "Stored book lines must be refreshed near kickoff for an actionable wager")
+        checks["historical_pregame_line_snapshots"]=_check(
+            False,"NOT_VALIDATED",
+            "Original calibration used proxy lines; historical verified sportsbook prices are not available in the calibrated holdout")
         current_sharp=advanced.get("sharp_public_2026_offense") or {}
         checks["sharp_public_2026_pressure_allowed"]=_check(
             current_sharp.get("status")=="MEASURED_PUBLIC_2026"
@@ -171,6 +187,15 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
             and (person.get("current_2026_offense") or {}).get("packages") is not None,
             "data/coverage/sharp_public_team_scouting_2026.json",
             "2026 season totals, not specific upcoming game formation usage")
+        checks["offense_personnel_packages"]=_check(
+            person.get("current_season_verified") is True,
+            "data/coverage/sharp_public_team_scouting_2026.json",
+            "Current team-level 2026 formation shares are available; player-level alignments remain unavailable")
+        checks["qb_ngs_through_week11"]=_check(
+            qngs.get("status")=="MEASURED_HISTORICAL"
+            and qngs.get("latest_week",0)>=11,
+            "data/ngs/nflverse_ngs_raw/ngs_passing.csv.gz",
+            "NGS source may trail the target Week 12 by multiple weeks")
         checks["historical_2025_personnel_packages"]=_check(
             bool(person.get("offense_packages")),
             "data/historical/derived_tables/nfl-personnel-2025-2026.csv",
