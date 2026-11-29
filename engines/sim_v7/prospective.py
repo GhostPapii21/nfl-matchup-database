@@ -12,6 +12,7 @@ import math
 from datetime import datetime,timezone
 from pathlib import Path
 from statistics import mean
+from urllib.parse import urlsplit
 
 SCHEMA="sim-v73-prospective-probability-lock/1"
 THRESHOLDS={
@@ -98,6 +99,25 @@ def score(lock:Path,outcomes:Path,output:Path):
   raise ValueError("outcome/forecast time ordering violated")
  if truth.get("official_source") not in ("NFL_GAMEBOOK","NFL_PBP_VERIFIED"):
   raise ValueError("official independently retrieved settlement required")
+ # Require source bytes and hash in addition to a self-asserted 'official' flag.
+ # This cannot authenticate the document's publisher by itself, but it
+ # prevents outcome stats with no traceable external source from passing.
+ url=urlsplit(str(truth.get("source_url") or ""))
+ host=(url.hostname or "").lower()
+ kind=truth["official_source"]
+ if kind=="NFL_GAMEBOOK":
+  source_ok=(host=="nfl.com" or host.endswith(".nfl.com"))
+ else:
+  source_ok=(host=="github.com" and url.path.startswith("/nflverse/"))
+ if url.scheme!="https" or not source_ok:
+  raise ValueError("official source URL does not match source kind")
+ source_file=Path(str(truth.get("source_file_path") or ""))
+ if not source_file.is_file():
+  raise ValueError("independent official source document missing")
+ source_hash=str(truth.get("source_document_sha256") or "")
+ if len(source_hash)!=64 or _sha(source_file.read_bytes())!=source_hash:
+  raise ValueError("independent outcome source checksum mismatch")
+
  actual=truth.get("player_stats") or {}
  results=[]
  for r in pred.get("forecast_rows") or []:
@@ -116,6 +136,7 @@ def score(lock:Path,outcomes:Path,output:Path):
  d={"schema":"sim-v73-prospective-scored/1","game_id":pred["game_id"],
     "lock_sha256":_sha(lock.read_bytes()),"outcome_sha256":_sha(outcomes.read_bytes()),
     "source_commit":pred["source_commit"],"outcome_source":truth["official_source"],
+    "outcome_source_url":truth["source_url"],"outcome_source_sha256":source_hash,
     "n_events_scored":len(results),"n_events_unscored":len(pred["forecast_rows"])-len(results),
     "brier_descriptive":round(mean(x["brier"] for x in results),6),
     "log_loss_descriptive":round(mean(x["log_loss"] for x in results),6),
