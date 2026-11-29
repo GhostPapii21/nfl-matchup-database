@@ -10,6 +10,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.live_pbp import SB, SUM, get, plays_of, box_players, _nm, num, FIX
 from tools.capture_market_books import capture_board
 
