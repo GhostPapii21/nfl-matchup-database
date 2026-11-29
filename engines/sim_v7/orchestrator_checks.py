@@ -137,7 +137,51 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
                                           "deep_short_zone_samples":(side.get("pass_zones") or {}).get("offense")},
             "unsatisfied":[k for k,v in checks.items() if v["status"]=="MISSING"],
         }
-    out["all_checks_available"] = bool(out["teams"]) and all(
+    # The advanced scouting adapter is called by the same CLI invocation.
+    # Never count 2025 participation as verified 2026 personnel.
+    for team,trace in out["teams"].items():
+        advanced=(matchup_report.get("sides") or {}).get(team,{}).get("advanced_sources") or {}
+        qngs=(advanced.get("qb") or {}).get("ngs") or {}
+        qpdf=(advanced.get("qb") or {}).get("pff") or {}
+        person=advanced.get("personnel") or {}
+        pass_block=advanced.get("pass_protection") or {}
+        receivers=advanced.get("receivers") or {}
+        checks=trace["checks"]
+        checks["qb_ngs_time_to_throw"]=_check(
+            qngs.get("status")=="MEASURED_HISTORICAL" and
+            qngs.get("avg_time_to_throw_seconds") is not None,
+            "data/ngs/nflverse_ngs_raw/ngs_passing.csv.gz",
+            "NGS weekly aggregates may lag the 2026 source cutoff")
+        checks["qb_ngs_air_yards"]=_check(
+            qngs.get("status")=="MEASURED_HISTORICAL" and
+            qngs.get("avg_intended_air_yards") is not None,
+            "data/ngs/nflverse_ngs_raw/ngs_passing.csv.gz")
+        checks["receiver_ngs_target_depth"]=_check(
+            any(x.get("ngs",{}).get("avg_target_depth") is not None for x in receivers.values()),
+            "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz",
+            "Target aDOT is NOT the distribution of all route depths.")
+        checks["historical_2025_personnel_packages"]=_check(
+            bool(person.get("offense_packages")),
+            "data/historical/derived_tables/nfl-personnel-2025-2026.csv",
+            "2025 only, NOT verified 2026 groupings")
+        checks["qb_first_read_pff"]=_check(
+            qpdf.get("status")=="MEASURED_LICENSED_EXPORT" and
+            "first_read_target_rate" in qpdf.get("columns",[]),
+            "data/licensed/pff_qb_passing_2026.csv")
+        checks["offensive_line_pass_blocking_pff"]=_check(
+            pass_block.get("status")=="MEASURED_LICENSED_EXPORT" and
+            "pass_blocking_efficiency" in pass_block.get("columns",[]),
+            "data/licensed/pff_pass_blocking_2026.csv")
+        checks["receiver_route_depth_pff"]=_check(
+            any(x.get("pff",{}).get("status")=="MEASURED_LICENSED_EXPORT"
+                and "route_depth" in x.get("pff",{}).get("columns",[]) for x in receivers.values()),
+            "data/licensed/pff_receiving_routes_2026.csv")
+        checks["receiver_routes_run_pff"]=_check(
+            any(x.get("pff",{}).get("status")=="MEASURED_LICENSED_EXPORT"
+                and "routes_run" in x.get("pff",{}).get("columns",[]) for x in receivers.values()),
+            "data/licensed/pff_receiving_routes_2026.csv")
+        trace["unsatisfied"]=[k for k,v in checks.items() if v["status"]=="MISSING"]
+        out["all_checks_available"] = bool(out["teams"]) and all(
         not t["unsatisfied"] for t in out["teams"].values())
     out["status"]="COMPLETE" if out["all_checks_available"] else "PARTIAL_SOURCE_COVERAGE"
     return out
