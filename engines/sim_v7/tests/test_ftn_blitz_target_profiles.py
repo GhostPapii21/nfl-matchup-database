@@ -50,3 +50,4 @@ def test_general_qb_initials_work():
     assert qb_pbp_name("Mac Jones")=="M.Jones"
     assert qb_pbp_name("Sam Darnold")=="S.Darnold"
     assert qb_pbp_name("C.J. Stroud")=="C.Stroud"
+    assert qb_pbp_name("Michael Penix Jr.")=="M.Penix"
