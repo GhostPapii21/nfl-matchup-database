@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-11-28T22:04:12+00:00",
+ "retrieved_utc": "2026-11-29T07:26:58+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,8 +8,8 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 16478,
-   "events": 26,
+   "rows": 16578,
+   "events": 28,
    "state": "nj",
    "market_names": {
     "1st Half ARI Cardinals Total Points": null,
@@ -123,6 +123,8 @@
     "Anytime 1st Half TD Scorer": null,
     "Anytime 2nd Half TD Scorer": null,
     "Ashton Dulin Drive 1 Receiving Yds IND Colts": "receiving_yards",
+    "Ashton Jeanty Drive 1 Receiving Yds LV Raiders": "receiving_yards",
+    "Ashton Jeanty Drive 1 Rushing Yds LV Raiders": "rushing_yards",
     "BAL Ravens Alternate Total": null,
     "BAL Ravens Total Points": null,
     "Baker Mayfield Drive 1 Passing Yds TB Buccaneers": null,
@@ -132,6 +134,7 @@
     "Breece Hall Drive 1 Rushing Yds NY Jets": "rushing_yards",
     "Brenton Strange Drive 1 Receiving Yds JAX Jaguars": "receiving_yards",
     "Brian Thomas Jr. Drive 1 Receiving Yds JAX Jaguars": "receiving_yards",
+    "Brock Bowers Drive 1 Receiving Yds LV Raiders": "receiving_yards",
     "Bryce Young Drive 1 Passing Yds CAR Panthers": null,
     "Bucky Irving Drive 1 Receiving Yds TB Buccaneers": "receiving_yards",
     "Bucky Irving Drive 1 Rushing Yds TB Buccaneers": "rushing_yards",
@@ -175,14 +178,19 @@
     "Demario Douglas Drive 1 Receiving Yds NE Patriots": "receiving_yards",
     "Derrick Henry Drive 1 Receiving Yds BAL Ravens": "receiving_yards",
     "Derrick Henry Drive 1 Rushing Yds BAL Ravens": "rushing_yards",
+    "Deshaun Watson Drive 1 Passing Yds CLE Browns": null,
+    "Deshaun Watson Drive 1 Rushing Yds CLE Browns": "rushing_yards",
     "Devaughn Vele Drive 1 Receiving Yds NO Saints": "receiving_yards",
     "Drake London Drive 1 Receiving Yds ATL Falcons": "receiving_yards",
+    "Dylan Sampson Drive 1 Receiving Yds CLE Browns": "receiving_yards",
     "Efton Chism III Drive 1 Receiving Yds NE Patriots": "receiving_yards",
     "Eli Raridon Drive 1 Receiving Yds NE Patriots": "receiving_yards",
     "Elic Ayomanor Drive 1 Receiving Yds TEN Titans": "receiving_yards",
     "Elijah Higgins Drive 1 Receiving Yds ARI Cardinals": "receiving_yards",
     "Emeka Egbuka Drive 1 Receiving Yds TB Buccaneers": "receiving_yards",
     "Featured": null,
+    "Fernando Mendoza Drive 1 Passing Yds LV Raiders": null,
+    "Fernando Mendoza Drive 1 Rushing Yds LV Raiders": "rushing_yards",
     "Final Score": null,
     "First Half Score": null,
     "First Quarter Score": null,
@@ -195,6 +203,7 @@
     "HOU Texans": null,
     "HOU Texans Alternate Total": null,
     "HOU Texans Total Points": null,
+    "Harold Fannin Jr. Drive 1 Receiving Yds CLE Browns": "receiving_yards",
     "Harrison Wallace III Drive 1 Receiving Yds ARI Cardinals": "receiving_yards",
     "Hunter Henry Drive 1 Receiving Yds NE Patriots": "receiving_yards",
     "IND Colts": null,
@@ -227,6 +236,7 @@
     "Josh Cuevas Drive 1 Receiving Yds BAL Ravens": "receiving_yards",
     "Josh Johnson Drive 1 Passing Yds ARI Cardinals": null,
     "Justin Jefferson Drive 1 Receiving Yds MIN Vikings": "receiving_yards",
+    "KC Concepcion Drive 1 Receiving Yds CLE Browns": "receiving_yards",
     "Keenan Allen Drive 1 Receiving Yds SF 49ers": "receiving_yards",
     "Kenneth Gainwell Drive 1 Receiving Yds TB Buccaneers": "receiving_yards",
     "Kenneth Gainwell Drive 1 Rushing Yds TB Buccaneers": "rushing_yards",
@@ -293,6 +303,7 @@
     "Popular": null,
     "Quarterbacks": null,
     "Quentin Johnston Drive 1 Receiving Yds LA Chargers": "receiving_yards",
+    "Quinshon Judkins Drive 1 Rushing Yds CLE Browns": "rushing_yards",
     "Rashid Shaheed Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
     "Rashod Bateman Drive 1 Receiving Yds BAL Ravens": "receiving_yards",
     "Receiving": null,
@@ -366,8 +377,8 @@
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1720,
-   "events": 11
+   "rows": 1898,
+   "events": 12
   },
   "caesars": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -376,7 +387,7 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 3352,
+   "rows": 3466,
    "events": 11,
    "prop_types": [
     "RB:anytime_td",
@@ -400,10 +411,10 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "98b06906a87edb120c6b9818bdf6105bd15725daac459e0c65ae3e8237bc0094",
-     "bytes": 525562,
-     "fetched_utc": "2026-11-28T22:09:23+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261128T220923Z_98b06906a87e.json.gz"
+     "sha256": "6dc6baf447f211c226f21fd5fcd8982b58b40420f8cd4402b9f4c108f33f7ec0",
+     "bytes": 525539,
+     "fetched_utc": "2026-11-29T07:32:16+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261129T073216Z_6dc6baf447f2.json.gz"
     }
    ]
   }
@@ -411,23 +422,23 @@
  "games": {
   "2026_12_CAR_TB": {
    "draftkings": 68,
-   "fanduel": 858,
+   "fanduel": 862,
    "pinnacle": 172,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_12_LV_CLE": {
-   "draftkings": 40,
-   "fanduel": 732,
-   "pinnacle": 82,
+   "draftkings": 48,
+   "fanduel": 762,
+   "pinnacle": 148,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_12_ATL_MIN": {
    "draftkings": 54,
-   "fanduel": 763,
+   "fanduel": 774,
    "pinnacle": 150,
    "caesars": 0,
    "startwho": 0,
@@ -435,7 +446,7 @@
   },
   "2026_12_BAL_HOU": {
    "draftkings": 70,
-   "fanduel": 862,
+   "fanduel": 865,
    "pinnacle": 172,
    "caesars": 0,
    "startwho": 0,
@@ -443,15 +454,15 @@
   },
   "2026_12_NE_LAC": {
    "draftkings": 62,
-   "fanduel": 817,
-   "pinnacle": 164,
+   "fanduel": 819,
+   "pinnacle": 166,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_12_TEN_JAX": {
    "draftkings": 72,
-   "fanduel": 850,
+   "fanduel": 864,
    "pinnacle": 172,
    "caesars": 0,
    "startwho": 0,
@@ -459,15 +470,15 @@
   },
   "2026_12_NO_CIN": {
    "draftkings": 60,
-   "fanduel": 836,
-   "pinnacle": 152,
+   "fanduel": 847,
+   "pinnacle": 156,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_12_NYJ_MIA": {
    "draftkings": 54,
-   "fanduel": 785,
+   "fanduel": 794,
    "pinnacle": 158,
    "caesars": 0,
    "startwho": 0,
@@ -475,7 +486,7 @@
   },
   "2026_12_SEA_SF": {
    "draftkings": 68,
-   "fanduel": 835,
+   "fanduel": 844,
    "pinnacle": 166,
    "caesars": 0,
    "startwho": 0,
@@ -491,7 +502,7 @@
   },
   "2026_12_NYG_IND": {
    "draftkings": 60,
-   "fanduel": 822,
+   "fanduel": 825,
    "pinnacle": 164,
    "caesars": 0,
    "startwho": 0,
@@ -505,7 +516,23 @@
    "startwho": 0,
    "actionnetwork": 0
   },
+  "2026_13_HOU_PIT": {
+   "draftkings": 0,
+   "fanduel": 6,
+   "pinnacle": 0,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
   "2026_13_KC_LA": {
+   "draftkings": 0,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_13_MIA_DEN": {
    "draftkings": 0,
    "fanduel": 6,
    "pinnacle": 0,
