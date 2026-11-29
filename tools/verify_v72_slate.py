@@ -195,6 +195,20 @@ def verify_one(path: Path, n: int) -> dict:
                     and r.get("player_id")==gsis),None)
         if gr_qb is None or (gr_qb.get("distribution") or {}).get("mean",0)<5:
             record["errors"].append(f"{team}: GR starting QB replay near-zero passing attempts")
+    # Independent orchestra acceptance enforces that every new analytics
+    # module actually executed, not merely that the simulator wrote cells.
+    from tools.verify_game_orchestra import evaluate as verify_orchestra
+    orchestration=verify_orchestra(doc,narrative,separate)
+    record["orchestra"]={
+        "all_modules_triggered":orchestration["all_modules_triggered"],
+        "executed_modules":orchestration["executed_modules"],
+        "expected_modules":orchestration["expected_modules"],
+        "missing_modules":orchestration["not_executed"],
+        "module_receipts":orchestration["module_receipts"],
+    }
+    if not orchestration["all_modules_triggered"]:
+        record["errors"].append(
+            "orchestra modules omitted: "+", ".join(orchestration["not_executed"]))
     record["passed"] = not record["errors"]
     return record
 
