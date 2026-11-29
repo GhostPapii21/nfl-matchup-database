@@ -1,6 +1,6 @@
 # Game-day brief: BAL at HOU (2026-11-29 13:00 ET)
 
-Made 2026-11-29T16:51:11+00:00 from the board built 2026-11-29T15:57:25+00:00. Projected score: HOU 26.75, BAL 20.25. Spread (home) -6.5, total 47.5. Research only.
+Made 2026-11-29T17:06:06+00:00 from the board built 2026-11-29T15:57:25+00:00. Projected score: HOU 26.75, BAL 20.25. Spread (home) -6.5, total 47.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 20.0 mph, rain chance up to 0% (forecast 2026-11-29T15:56:47+00:00).
