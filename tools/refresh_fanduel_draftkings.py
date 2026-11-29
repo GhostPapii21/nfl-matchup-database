@@ -37,7 +37,7 @@ def update_board(board_path: Path, *, now=None, fetch_audit=None) -> dict:
     if not gid:return {"game_id":None,"status":"REJECTED_NO_GAME_ID"}
     home,away=game.get("home"),game.get("away")
     if not home or not away:return {"game_id":gid,"status":"REJECTED_TEAMS"}
-    source=DB.books_block(gid,home,away,())
+    source=DB.books_block(gid,home,away,BOOKS)
     if not source:return {"game_id":gid,"status":"NO_DIRECT_PAIRS","updated":0}
     block=board.setdefault("books",{})
     existing=block.setdefault("markets",{})
