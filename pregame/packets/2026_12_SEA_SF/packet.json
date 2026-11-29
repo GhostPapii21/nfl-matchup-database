@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-11-29T21:54:48+00:00",
+ "generated_utc": "2026-11-29T23:35:57+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -55,9 +55,10 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-11-29T21:52:43Z",
+  "retrieved_utc": "2026-11-29T23:30:54Z",
   "book_retrieved_utc": {
-   "fanduel": "2026-11-29T21:52:43Z"
+   "fanduel": "2026-11-29T23:30:54Z",
+   "pinnacle": "2026-11-29T23:30:54Z"
   },
   "markets": {
    "total": {
@@ -67,45 +68,63 @@
     ],
     "books": {
      "fanduel": {
-      "line": 36.5,
+      "line": 32.5,
       "prices": {
-       "Over": -110.0,
-       "Under": -120.0
+       "Over": -130.0,
+       "Under": -102.0
       },
       "no_vig": {
-       "Over": 0.4899,
-       "Under": 0.5101
+       "Over": 0.5282,
+       "Under": 0.4718
       },
-      "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0702,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 35.0,
+      "prices": {
+       "Over": -111.0,
+       "Under": -109.0
+      },
+      "no_vig": {
+       "Over": 0.5022,
+       "Under": 0.4978
+      },
+      "hold": 0.0476,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": 35.0,
+     "no_vig": {
+      "Over": 0.5022,
+      "Under": 0.4978
+     }
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 36.5,
+     "line": 32.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4899,
-      "Under": 0.5101
+      "Over": 0.5282,
+      "Under": 0.4718
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -110.0,
-      "line": 36.5,
-      "break_even": 0.5238
+      "price": -130.0,
+      "line": 32.5,
+      "break_even": 0.5652
      },
      "Under": {
       "book": "fanduel",
-      "price": -120.0,
-      "line": 36.5,
-      "break_even": 0.5455
+      "price": -102.0,
+      "line": 32.5,
+      "break_even": 0.505
      }
     }
    },
@@ -118,43 +137,61 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "SF": -138.0,
-       "SEA": 108.0
+       "SF": 1060.0,
+       "SEA": -3500.0
       },
       "no_vig": {
-       "SF": 0.5467,
-       "SEA": 0.4533
+       "SF": 0.0814,
+       "SEA": 0.9186
       },
-      "hold": 0.0606,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0584,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": null,
+      "prices": {
+       "SF": 1126.0,
+       "SEA": -1705.0
+      },
+      "no_vig": {
+       "SF": 0.0795,
+       "SEA": 0.9205
+      },
+      "hold": 0.0262,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": null,
+     "no_vig": {
+      "SF": 0.0795,
+      "SEA": 0.9205
+     }
     },
     "books_agree_on_line": true,
     "consensus": {
      "line": null,
      "n_books_at_line": 1,
      "no_vig": {
-      "SF": 0.5467,
-      "SEA": 0.4533
+      "SF": 0.0814,
+      "SEA": 0.9186
      }
     },
     "best_retail_price": {
      "SF": {
       "book": "fanduel",
-      "price": -138.0,
+      "price": 1060.0,
       "line": null,
-      "break_even": 0.5798
+      "break_even": 0.0862
      },
      "SEA": {
       "book": "fanduel",
-      "price": 108.0,
+      "price": -3500.0,
       "line": null,
-      "break_even": 0.4808
+      "break_even": 0.9722
      }
     }
    },
@@ -165,45 +202,63 @@
     ],
     "books": {
      "fanduel": {
-      "line": -1.5,
+      "line": 10.5,
       "prices": {
-       "SF": -106.0,
-       "SEA": -125.0
+       "SF": -114.0,
+       "SEA": -114.0
       },
       "no_vig": {
-       "SF": 0.4808,
-       "SEA": 0.5192
+       "SF": 0.5,
+       "SEA": 0.5
       },
-      "hold": 0.0701,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0654,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 14.0,
+      "prices": {
+       "SF": 100.0,
+       "SEA": -117.0
+      },
+      "no_vig": {
+       "SF": 0.4812,
+       "SEA": 0.5188
+      },
+      "hold": 0.0392,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": 14.0,
+     "no_vig": {
+      "SF": 0.4812,
+      "SEA": 0.5188
+     }
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": -1.5,
+     "line": 10.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "SF": 0.4808,
-      "SEA": 0.5192
+      "SF": 0.5,
+      "SEA": 0.5
      }
     },
     "best_retail_price": {
      "SF": {
       "book": "fanduel",
-      "price": -106.0,
-      "line": -1.5,
-      "break_even": 0.5146
+      "price": -114.0,
+      "line": 10.5,
+      "break_even": 0.5327
      },
      "SEA": {
       "book": "fanduel",
-      "price": -125.0,
-      "line": -1.5,
-      "break_even": 0.5556
+      "price": -114.0,
+      "line": 10.5,
+      "break_even": 0.5327
      }
     }
    },
@@ -214,17 +269,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 3.5,
+      "line": 2.5,
       "prices": {
-       "Over": 114.0,
-       "Under": -152.0
+       "Over": -158.0,
+       "Under": 118.0
       },
       "no_vig": {
-       "Over": 0.4365,
-       "Under": 0.5635
+       "Over": 0.5717,
+       "Under": 0.4283
       },
-      "hold": 0.0705,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0711,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -234,25 +289,25 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 3.5,
+     "line": 2.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4365,
-      "Under": 0.5635
+      "Over": 0.5717,
+      "Under": 0.4283
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 114.0,
-      "line": 3.5,
-      "break_even": 0.4673
+      "price": -158.0,
+      "line": 2.5,
+      "break_even": 0.6124
      },
      "Under": {
       "book": "fanduel",
-      "price": -152.0,
-      "line": 3.5,
-      "break_even": 0.6032
+      "price": 118.0,
+      "line": 2.5,
+      "break_even": 0.4587
      }
     }
    },
@@ -263,850 +318,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": -186.0,
-       "Under": 138.0
-      },
-      "no_vig": {
-       "Over": 0.6075,
-       "Under": 0.3925
-      },
-      "hold": 0.0705,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.6075,
-      "Under": 0.3925
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -186.0,
-      "line": 2.5,
-      "break_even": 0.6503
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 138.0,
-      "line": 2.5,
-      "break_even": 0.4202
-     }
-    }
-   },
-   "receiving_yards|Jaxon Smith": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 97.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 97.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 97.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 97.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receptions|Mike Evans": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": -174.0,
-       "Under": 130.0
-      },
-      "no_vig": {
-       "Over": 0.5936,
-       "Under": 0.4064
-      },
-      "hold": 0.0698,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5936,
-      "Under": 0.4064
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -174.0,
-      "line": 2.5,
-      "break_even": 0.635
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 130.0,
-      "line": 2.5,
-      "break_even": 0.4348
-     }
-    }
-   },
-   "receptions|Tory Horton": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": 102.0,
-       "Under": -136.0
-      },
-      "no_vig": {
-       "Over": 0.4621,
-       "Under": 0.5379
-      },
-      "hold": 0.0713,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4621,
-      "Under": 0.5379
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 102.0,
-      "line": 0.5,
-      "break_even": 0.495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -136.0,
-      "line": 0.5,
-      "break_even": 0.5763
-     }
-    }
-   },
-   "receiving_yards|George Kittle": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 32.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -118.0
-      },
-      "no_vig": {
-       "Over": 0.4939,
-       "Under": 0.5061
-      },
-      "hold": 0.0696,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 32.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4939,
-      "Under": 0.5061
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 32.5,
-      "break_even": 0.5283
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 32.5,
-      "break_even": 0.5413
-     }
-    }
-   },
-   "receiving_yards|Christian McCaffrey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 27.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 27.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 27.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 27.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receptions|Jadarian Price": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": 102.0,
-       "Under": -136.0
-      },
-      "no_vig": {
-       "Over": 0.4621,
-       "Under": 0.5379
-      },
-      "hold": 0.0713,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4621,
-      "Under": 0.5379
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 102.0,
-      "line": 1.5,
-      "break_even": 0.495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -136.0,
-      "line": 1.5,
-      "break_even": 0.5763
-     }
-    }
-   },
-   "receptions|Rashid Shaheed": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": -110.0,
-       "Under": -120.0
-      },
-      "no_vig": {
-       "Over": 0.4899,
-       "Under": 0.5101
-      },
-      "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4899,
-      "Under": 0.5101
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 1.5,
-      "break_even": 0.5238
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 1.5,
-      "break_even": 0.5455
-     }
-    }
-   },
-   "receiving_yards|Tory Horton": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": 112.0,
-       "Under": -148.0
-      },
-      "no_vig": {
-       "Over": 0.4415,
-       "Under": 0.5585
-      },
-      "hold": 0.0685,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4415,
-      "Under": 0.5585
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 112.0,
-      "line": 0.5,
-      "break_even": 0.4717
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -148.0,
-      "line": 0.5,
-      "break_even": 0.5968
-     }
-    }
-   },
-   "receiving_yards|Jadarian Price": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 7.5,
-      "prices": {
-       "Over": -110.0,
-       "Under": -120.0
-      },
-      "no_vig": {
-       "Over": 0.4899,
-       "Under": 0.5101
-      },
-      "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 7.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4899,
-      "Under": 0.5101
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 7.5,
-      "break_even": 0.5238
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 7.5,
-      "break_even": 0.5455
-     }
-    }
-   },
-   "receiving_yards|Kyle Juszczyk": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": 134.0,
-       "Under": -180.0
-      },
-      "no_vig": {
-       "Over": 0.3993,
-       "Under": 0.6007
-      },
-      "hold": 0.0702,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.3993,
-      "Under": 0.6007
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 134.0,
-      "line": 0.5,
-      "break_even": 0.4274
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -180.0,
-      "line": 0.5,
-      "break_even": 0.6429
-     }
-    }
-   },
-   "receiving_yards|Keenan Allen": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 26.5,
-      "prices": {
-       "Over": -120.0,
-       "Under": -110.0
-      },
-      "no_vig": {
-       "Over": 0.5101,
-       "Under": 0.4899
-      },
-      "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 26.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5101,
-      "Under": 0.4899
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 26.5,
-      "break_even": 0.5455
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 26.5,
-      "break_even": 0.5238
-     }
-    }
-   },
-   "receiving_yards|Deebo Samuel": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 21.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 21.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 21.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 21.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "receptions|Deebo Samuel": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": -188.0,
-       "Under": 140.0
-      },
-      "no_vig": {
-       "Over": 0.6104,
-       "Under": 0.3896
-      },
-      "hold": 0.0694,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.6104,
-      "Under": 0.3896
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -188.0,
-      "line": 2.5,
-      "break_even": 0.6528
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 140.0,
-      "line": 2.5,
-      "break_even": 0.4167
-     }
-    }
-   },
-   "receptions|AJ Barner": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": 132.0,
-       "Under": -178.0
-      },
-      "no_vig": {
-       "Over": 0.4023,
-       "Under": 0.5977
-      },
-      "hold": 0.0713,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4023,
-      "Under": 0.5977
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 132.0,
-      "line": 3.5,
-      "break_even": 0.431
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -178.0,
-      "line": 3.5,
-      "break_even": 0.6403
-     }
-    }
-   },
-   "receptions|Keenan Allen": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": 124.0,
-       "Under": -166.0
-      },
-      "no_vig": {
-       "Over": 0.417,
-       "Under": 0.583
-      },
-      "hold": 0.0705,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.417,
-      "Under": 0.583
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 124.0,
-      "line": 3.5,
-      "break_even": 0.4464
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -166.0,
-      "line": 3.5,
-      "break_even": 0.6241
-     }
-    }
-   },
-   "receiving_yards|Zach Charbonnet": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 5.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 5.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 5.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 5.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receptions|Christian McCaffrey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
       "line": 4.5,
       "prices": {
-       "Over": 124.0,
-       "Under": -166.0
+       "Over": 174.0,
+       "Under": -240.0
       },
       "no_vig": {
-       "Over": 0.417,
-       "Under": 0.583
+       "Over": 0.3408,
+       "Under": 0.6592
       },
-      "hold": 0.0705,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0708,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1119,26 +341,75 @@
      "line": 4.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.417,
-      "Under": 0.583
+      "Over": 0.3408,
+      "Under": 0.6592
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 124.0,
+      "price": 174.0,
       "line": 4.5,
-      "break_even": 0.4464
+      "break_even": 0.365
      },
      "Under": {
       "book": "fanduel",
-      "price": -166.0,
+      "price": -240.0,
       "line": 4.5,
-      "break_even": 0.6241
+      "break_even": 0.7059
      }
     }
    },
-   "receptions|Zach Charbonnet": {
+   "receiving_yards|Jaxon Smith": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 119.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 119.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 119.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 119.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "receptions|Mike Evans": {
     "sides": [
      "Over",
      "Under"
@@ -1147,15 +418,15 @@
      "fanduel": {
       "line": 1.5,
       "prices": {
-       "Over": 128.0,
-       "Under": -172.0
+       "Over": -128.0,
+       "Under": -104.0
       },
       "no_vig": {
-       "Over": 0.4095,
-       "Under": 0.5905
+       "Over": 0.5241,
+       "Under": 0.4759
       },
-      "hold": 0.0709,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0712,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1168,33 +439,33 @@
      "line": 1.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4095,
-      "Under": 0.5905
+      "Over": 0.5241,
+      "Under": 0.4759
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 128.0,
+      "price": -128.0,
       "line": 1.5,
-      "break_even": 0.4386
+      "break_even": 0.5614
      },
      "Under": {
       "book": "fanduel",
-      "price": -172.0,
+      "price": -104.0,
       "line": 1.5,
-      "break_even": 0.6324
+      "break_even": 0.5098
      }
     }
    },
-   "receiving_yards|Cooper Kupp": {
+   "receiving_yards|George Kittle": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 26.5,
+      "line": 54.5,
       "prices": {
        "Over": -112.0,
        "Under": -118.0
@@ -1204,7 +475,7 @@
        "Under": 0.5061
       },
       "hold": 0.0696,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1214,7 +485,7 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 26.5,
+     "line": 54.5,
      "n_books_at_line": 1,
      "no_vig": {
       "Over": 0.4939,
@@ -1225,35 +496,35 @@
      "Over": {
       "book": "fanduel",
       "price": -112.0,
-      "line": 26.5,
+      "line": 54.5,
       "break_even": 0.5283
      },
      "Under": {
       "book": "fanduel",
       "price": -118.0,
-      "line": 26.5,
+      "line": 54.5,
       "break_even": 0.5413
      }
     }
    },
-   "receiving_yards|AJ Barner": {
+   "receiving_yards|Christian McCaffrey": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 17.5,
+      "line": 23.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -122.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.512,
+       "Under": 0.488
       },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0734,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1263,183 +534,36 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 17.5,
+     "line": 23.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.512,
+      "Under": 0.488
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 17.5,
-      "break_even": 0.5327
+      "price": -122.0,
+      "line": 23.5,
+      "break_even": 0.5495
      },
      "Under": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 17.5,
-      "break_even": 0.5327
+      "price": -110.0,
+      "line": 23.5,
+      "break_even": 0.5238
      }
     }
    },
-   "receiving_yards|Mike Evans": {
+   "receiving_yards|Keenan Allen": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 37.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 37.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 37.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 37.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Rashid Shaheed": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 13.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 13.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 13.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 13.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receptions|Jaxon Smith": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 6.5,
-      "prices": {
-       "Over": -154.0,
-       "Under": 116.0
-      },
-      "no_vig": {
-       "Over": 0.567,
-       "Under": 0.433
-      },
-      "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 6.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.567,
-      "Under": 0.433
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -154.0,
-      "line": 6.5,
-      "break_even": 0.6063
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 116.0,
-      "line": 6.5,
-      "break_even": 0.463
-     }
-    }
-   },
-   "rushing_yards|Deebo Samuel": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 17.5,
+      "line": 18.5,
       "prices": {
        "Over": -110.0,
        "Under": -120.0
@@ -1449,252 +573,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 17.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4899,
-      "Under": 0.5101
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 17.5,
-      "break_even": 0.5238
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 17.5,
-      "break_even": 0.5455
-     }
-    }
-   },
-   "rushing_yards|Zach Charbonnet": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 45.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 45.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 45.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 45.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "rushing_yards|Jadarian Price": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 26.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 26.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 26.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 26.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "rushing_yards|Christian McCaffrey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 62.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 62.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 62.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 62.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "rushing_yards|Kaelon Black": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 17.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 17.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 17.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 17.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "rushing_yards|Mac Jones": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 18.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1707,6 +586,55 @@
      "line": 18.5,
      "n_books_at_line": 1,
      "no_vig": {
+      "Over": 0.4899,
+      "Under": 0.5101
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -110.0,
+      "line": 18.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -120.0,
+      "line": 18.5,
+      "break_even": 0.5455
+     }
+    }
+   },
+   "receiving_yards|Deebo Samuel": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 51.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 51.5,
+     "n_books_at_line": 1,
+     "no_vig": {
       "Over": 0.5,
       "Under": 0.5
      }
@@ -1715,18 +643,18 @@
      "Over": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 18.5,
+      "line": 51.5,
       "break_even": 0.5327
      },
      "Under": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 18.5,
+      "line": 51.5,
       "break_even": 0.5327
      }
     }
    },
-   "rushing_yards|Sam Darnold": {
+   "receptions|Deebo Samuel": {
     "sides": [
      "Over",
      "Under"
@@ -1735,15 +663,15 @@
      "fanduel": {
       "line": 4.5,
       "prices": {
-       "Over": -108.0,
-       "Under": -122.0
+       "Over": 178.0,
+       "Under": -245.0
       },
       "no_vig": {
-       "Over": 0.4858,
-       "Under": 0.5142
+       "Over": 0.3362,
+       "Under": 0.6638
       },
-      "hold": 0.0688,
-      "last_update": "2026-11-29T21:52:43+00:00",
+      "hold": 0.0699,
+      "last_update": "2026-11-29T23:30:54+00:00",
       "source": "direct"
      }
     },
@@ -1756,6 +684,594 @@
      "line": 4.5,
      "n_books_at_line": 1,
      "no_vig": {
+      "Over": 0.3362,
+      "Under": 0.6638
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 178.0,
+      "line": 4.5,
+      "break_even": 0.3597
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -245.0,
+      "line": 4.5,
+      "break_even": 0.7101
+     }
+    }
+   },
+   "receptions|AJ Barner": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 4.5,
+      "prices": {
+       "Over": 154.0,
+       "Under": -210.0
+      },
+      "no_vig": {
+       "Over": 0.3676,
+       "Under": 0.6324
+      },
+      "hold": 0.0711,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 4.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3676,
+      "Under": 0.6324
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 154.0,
+      "line": 4.5,
+      "break_even": 0.3937
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -210.0,
+      "line": 4.5,
+      "break_even": 0.6774
+     }
+    }
+   },
+   "receptions|Keenan Allen": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.417,
+      "Under": 0.583
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 124.0,
+      "line": 2.5,
+      "break_even": 0.4464
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -166.0,
+      "line": 2.5,
+      "break_even": 0.6241
+     }
+    }
+   },
+   "receptions|Christian McCaffrey": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 5.5,
+      "prices": {
+       "Over": 138.0,
+       "Under": -186.0
+      },
+      "no_vig": {
+       "Over": 0.3925,
+       "Under": 0.6075
+      },
+      "hold": 0.0705,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 5.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3925,
+      "Under": 0.6075
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 138.0,
+      "line": 5.5,
+      "break_even": 0.4202
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -186.0,
+      "line": 5.5,
+      "break_even": 0.6503
+     }
+    }
+   },
+   "receiving_yards|Cooper Kupp": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 38.5,
+      "prices": {
+       "Over": 182.0,
+       "Under": -250.0
+      },
+      "no_vig": {
+       "Over": 0.3318,
+       "Under": 0.6682
+      },
+      "hold": 0.0689,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 38.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3318,
+      "Under": 0.6682
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 182.0,
+      "line": 38.5,
+      "break_even": 0.3546
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -250.0,
+      "line": 38.5,
+      "break_even": 0.7143
+     }
+    }
+   },
+   "receiving_yards|AJ Barner": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 16.5,
+      "prices": {
+       "Over": 178.0,
+       "Under": -245.0
+      },
+      "no_vig": {
+       "Over": 0.3362,
+       "Under": 0.6638
+      },
+      "hold": 0.0699,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 16.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3362,
+      "Under": 0.6638
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 178.0,
+      "line": 16.5,
+      "break_even": 0.3597
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -245.0,
+      "line": 16.5,
+      "break_even": 0.7101
+     }
+    }
+   },
+   "receiving_yards|Mike Evans": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 18.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4939,
+       "Under": 0.5061
+      },
+      "hold": 0.0696,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 18.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.4939,
+      "Under": 0.5061
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 18.5,
+      "break_even": 0.5283
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 18.5,
+      "break_even": 0.5413
+     }
+    }
+   },
+   "receptions|Jaxon Smith": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 7.5,
+      "prices": {
+       "Over": 168.0,
+       "Under": -230.0
+      },
+      "no_vig": {
+       "Over": 0.3487,
+       "Under": 0.6513
+      },
+      "hold": 0.0701,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 7.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3487,
+      "Under": 0.6513
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 168.0,
+      "line": 7.5,
+      "break_even": 0.3731
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -230.0,
+      "line": 7.5,
+      "break_even": 0.697
+     }
+    }
+   },
+   "rushing_yards|Deebo Samuel": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 11.5,
+      "prices": {
+       "Over": 138.0,
+       "Under": -186.0
+      },
+      "no_vig": {
+       "Over": 0.3925,
+       "Under": 0.6075
+      },
+      "hold": 0.0705,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 11.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3925,
+      "Under": 0.6075
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 138.0,
+      "line": 11.5,
+      "break_even": 0.4202
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -186.0,
+      "line": 11.5,
+      "break_even": 0.6503
+     }
+    }
+   },
+   "rushing_yards|Zach Charbonnet": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 69.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 69.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 69.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 69.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "rushing_yards|Jadarian Price": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 35.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 35.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 35.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 35.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "rushing_yards|Christian McCaffrey": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 45.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 45.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 45.5,
+      "break_even": 0.5327
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 45.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "rushing_yards|Kaelon Black": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -122.0
+      },
+      "no_vig": {
+       "Over": 0.4858,
+       "Under": 0.5142
+      },
+      "hold": 0.0688,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 1,
+     "no_vig": {
       "Over": 0.4858,
       "Under": 0.5142
      }
@@ -1764,13 +1280,62 @@
      "Over": {
       "book": "fanduel",
       "price": -108.0,
-      "line": 4.5,
+      "line": 2.5,
       "break_even": 0.5192
      },
      "Under": {
       "book": "fanduel",
       "price": -122.0,
-      "line": 4.5,
+      "line": 2.5,
+      "break_even": 0.5495
+     }
+    }
+   },
+   "rushing_yards|Mac Jones": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 14.5,
+      "prices": {
+       "Over": -106.0,
+       "Under": -122.0
+      },
+      "no_vig": {
+       "Over": 0.4836,
+       "Under": 0.5164
+      },
+      "hold": 0.0641,
+      "last_update": "2026-11-29T23:30:54+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 14.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.4836,
+      "Under": 0.5164
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -106.0,
+      "line": 14.5,
+      "break_even": 0.5146
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -122.0,
+      "line": 14.5,
       "break_even": 0.5495
      }
     }
@@ -1786,39 +1351,87 @@
      "player": "Mike Evans",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 37.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 77.2,
-     "baseline_median": 79.9,
-     "baseline_games": 5,
-     "baseline_minus_line": 39.7
-    },
-    {
-     "player": "George Kittle",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 32.5,
+     "line": 18.5,
      "prices": {
       "Over": -112.0,
       "Under": -118.0
      },
      "no_vig_over": 0.4939,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 55.6,
-     "baseline_median": 63.2,
+     "baseline_weighted_mean": 77.2,
+     "baseline_median": 79.9,
+     "baseline_games": 5,
+     "baseline_minus_line": 58.7
+    },
+    {
+     "player": "Kaelon Black",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": -108.0,
+      "Under": -122.0
+     },
+     "no_vig_over": 0.4858,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 31.4,
+     "baseline_median": 22.1,
      "baseline_games": 8,
-     "baseline_minus_line": 23.1
+     "baseline_minus_line": 28.9
+    },
+    {
+     "player": "Jadarian Price",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 35.5,
+     "prices": {
+      "Over": -118.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5061,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.5,
+     "baseline_median": 22.5,
+     "baseline_games": 4,
+     "baseline_minus_line": -12.0
+    },
+    {
+     "player": "Cooper Kupp",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 38.5,
+     "prices": {
+      "Over": 182.0,
+      "Under": -250.0
+     },
+     "no_vig_over": 0.3318,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 27.3,
+     "baseline_median": 26.4,
+     "baseline_games": 8,
+     "baseline_minus_line": -11.2
+    },
+    {
+     "player": "AJ Barner",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 16.5,
+     "prices": {
+      "Over": 178.0,
+      "Under": -245.0
+     },
+     "no_vig_over": 0.3362,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 25.7,
+     "baseline_median": 20.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 9.2
     },
     {
      "player": "Zach Charbonnet",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 45.5,
+     "line": 69.5,
      "prices": {
       "Over": -118.0,
       "Under": -112.0
@@ -1828,317 +1441,109 @@
      "baseline_weighted_mean": 61.7,
      "baseline_median": 65.5,
      "baseline_games": 3,
-     "baseline_minus_line": 16.2
-    },
-    {
-     "player": "Kaelon Black",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 17.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 31.4,
-     "baseline_median": 22.1,
-     "baseline_games": 8,
-     "baseline_minus_line": 13.9
+     "baseline_minus_line": -7.8
     },
     {
      "player": "Christian McCaffrey",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 62.5,
+     "line": 45.5,
      "prices": {
-      "Over": -118.0,
-      "Under": -112.0
+      "Over": -114.0,
+      "Under": -114.0
      },
-     "no_vig_over": 0.5061,
+     "no_vig_over": 0.5,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 50.9,
      "baseline_median": 54.7,
      "baseline_games": 8,
-     "baseline_minus_line": -11.6
-    },
-    {
-     "player": "Rashid Shaheed",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 13.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 21.8,
-     "baseline_median": 17.3,
-     "baseline_games": 6,
-     "baseline_minus_line": 8.3
-    },
-    {
-     "player": "AJ Barner",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 17.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 25.7,
-     "baseline_median": 20.9,
-     "baseline_games": 8,
-     "baseline_minus_line": 8.2
-    },
-    {
-     "player": "Jadarian Price",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 26.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 23.5,
-     "baseline_median": 22.5,
-     "baseline_games": 4,
-     "baseline_minus_line": -3.0
+     "baseline_minus_line": 5.4
     },
     {
      "player": "Mike Evans",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 2.5,
+     "line": 1.5,
      "prices": {
-      "Over": -174.0,
-      "Under": 130.0
+      "Over": -128.0,
+      "Under": -104.0
      },
-     "no_vig_over": 0.5936,
+     "no_vig_over": 0.5241,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 4.5,
      "baseline_median": 4.5,
      "baseline_games": 5,
-     "baseline_minus_line": 2.0
+     "baseline_minus_line": 3.0
     },
     {
      "player": "George Kittle",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 3.5,
+     "line": 2.5,
      "prices": {
-      "Over": 114.0,
-      "Under": -152.0
+      "Over": -158.0,
+      "Under": 118.0
      },
-     "no_vig_over": 0.4365,
+     "no_vig_over": 0.5717,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 5.1,
      "baseline_median": 5.0,
      "baseline_games": 8,
-     "baseline_minus_line": 1.6
-    },
-    {
-     "player": "Rashid Shaheed",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": -110.0,
-      "Under": -120.0
-     },
-     "no_vig_over": 0.4899,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.4,
-     "baseline_median": 2.2,
-     "baseline_games": 6,
-     "baseline_minus_line": 0.9
+     "baseline_minus_line": 2.6
     },
     {
      "player": "Cooper Kupp",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 4.5,
+     "prices": {
+      "Over": 174.0,
+      "Under": -240.0
+     },
+     "no_vig_over": 0.3408,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.5,
+     "baseline_median": 2.2,
+     "baseline_games": 8,
+     "baseline_minus_line": -2.0
+    },
+    {
+     "player": "AJ Barner",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 4.5,
+     "prices": {
+      "Over": 154.0,
+      "Under": -210.0
+     },
+     "no_vig_over": 0.3676,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.2,
+     "baseline_median": 3.4,
+     "baseline_games": 8,
+     "baseline_minus_line": -1.3
+    },
+    {
+     "player": "George Kittle",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 26.5,
+     "line": 54.5,
      "prices": {
       "Over": -112.0,
       "Under": -118.0
      },
      "no_vig_over": 0.4939,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 27.3,
-     "baseline_median": 26.4,
+     "baseline_weighted_mean": 55.6,
+     "baseline_median": 63.2,
      "baseline_games": 8,
-     "baseline_minus_line": 0.8
-    },
-    {
-     "player": "AJ Barner",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 3.5,
-     "prices": {
-      "Over": 132.0,
-      "Under": -178.0
-     },
-     "no_vig_over": 0.4023,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 3.2,
-     "baseline_median": 3.4,
-     "baseline_games": 8,
-     "baseline_minus_line": -0.3
-    },
-    {
-     "player": "Cooper Kupp",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 2.5,
-     "prices": {
-      "Over": -186.0,
-      "Under": 138.0
-     },
-     "no_vig_over": 0.6075,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.5,
-     "baseline_median": 2.2,
-     "baseline_games": 8,
-     "baseline_minus_line": 0.0
+     "baseline_minus_line": 1.1
     },
     {
      "player": "Jaxon Smith",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 97.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Tory Horton",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": 102.0,
-      "Under": -136.0
-     },
-     "no_vig_over": 0.4621,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Christian McCaffrey",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 27.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Jadarian Price",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": 102.0,
-      "Under": -136.0
-     },
-     "no_vig_over": 0.4621,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Tory Horton",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": 112.0,
-      "Under": -148.0
-     },
-     "no_vig_over": 0.4415,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Jadarian Price",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 7.5,
-     "prices": {
-      "Over": -110.0,
-      "Under": -120.0
-     },
-     "no_vig_over": 0.4899,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Kyle Juszczyk",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": 134.0,
-      "Under": -180.0
-     },
-     "no_vig_over": 0.3993,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Keenan Allen",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 26.5,
-     "prices": {
-      "Over": -120.0,
-      "Under": -110.0
-     },
-     "no_vig_over": 0.5101,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Deebo Samuel",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 21.5,
+     "line": 119.5,
      "prices": {
       "Over": -118.0,
       "Under": -112.0
@@ -2151,15 +1556,15 @@
      "baseline_minus_line": null
     },
     {
-     "player": "Deebo Samuel",
-     "stat": "receptions",
+     "player": "Christian McCaffrey",
+     "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 2.5,
+     "line": 23.5,
      "prices": {
-      "Over": -188.0,
-      "Under": 140.0
+      "Over": -122.0,
+      "Under": -110.0
      },
-     "no_vig_over": 0.6104,
+     "no_vig_over": 0.512,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2168,14 +1573,14 @@
     },
     {
      "player": "Keenan Allen",
-     "stat": "receptions",
+     "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 3.5,
+     "line": 18.5,
      "prices": {
-      "Over": 124.0,
-      "Under": -166.0
+      "Over": -110.0,
+      "Under": -120.0
      },
-     "no_vig_over": 0.417,
+     "no_vig_over": 0.4899,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2183,10 +1588,10 @@
      "baseline_minus_line": null
     },
     {
-     "player": "Zach Charbonnet",
+     "player": "Deebo Samuel",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 5.5,
+     "line": 51.5,
      "prices": {
       "Over": -114.0,
       "Under": -114.0
@@ -2199,10 +1604,26 @@
      "baseline_minus_line": null
     },
     {
-     "player": "Christian McCaffrey",
+     "player": "Deebo Samuel",
      "stat": "receptions",
      "book": "fanduel",
      "line": 4.5,
+     "prices": {
+      "Over": 178.0,
+      "Under": -245.0
+     },
+     "no_vig_over": 0.3362,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Keenan Allen",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
      "prices": {
       "Over": 124.0,
       "Under": -166.0
@@ -2215,15 +1636,15 @@
      "baseline_minus_line": null
     },
     {
-     "player": "Zach Charbonnet",
+     "player": "Christian McCaffrey",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 1.5,
+     "line": 5.5,
      "prices": {
-      "Over": 128.0,
-      "Under": -172.0
+      "Over": 138.0,
+      "Under": -186.0
      },
-     "no_vig_over": 0.4095,
+     "no_vig_over": 0.3925,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2234,12 +1655,12 @@
      "player": "Jaxon Smith",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 6.5,
+     "line": 7.5,
      "prices": {
-      "Over": -154.0,
-      "Under": 116.0
+      "Over": 168.0,
+      "Under": -230.0
      },
-     "no_vig_over": 0.567,
+     "no_vig_over": 0.3487,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2250,12 +1671,12 @@
      "player": "Deebo Samuel",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 17.5,
+     "line": 11.5,
      "prices": {
-      "Over": -110.0,
-      "Under": -120.0
+      "Over": 138.0,
+      "Under": -186.0
      },
-     "no_vig_over": 0.4899,
+     "no_vig_over": 0.3925,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2266,28 +1687,12 @@
      "player": "Mac Jones",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 18.5,
+     "line": 14.5,
      "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Sam Darnold",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": -108.0,
+      "Over": -106.0,
       "Under": -122.0
      },
-     "no_vig_over": 0.4858,
+     "no_vig_over": 0.4836,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2297,9 +1702,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-11-29T21:52:43Z",
+   "pulled_utc": "2026-11-29T23:30:54Z",
    "files": [
-    "pregame/price_freezes/2026-11-29_SEA@SF/freeze_20261129T215449Z.json"
+    "pregame/price_freezes/2026-11-29_SEA@SF/freeze_20261129T233558Z.json"
    ]
   }
  },
@@ -2307,15 +1712,15 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/MTR/97,86/forecast/hourly",
-  "retrieved_utc": "2026-11-29T21:54:47+00:00",
+  "retrieved_utc": "2026-11-29T23:35:54+00:00",
   "kickoff_utc": "2026-11-29T21:25:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
-   "temp_f": 66,
-   "wind_mph": 16.0,
-   "wind_dir": "S",
-   "precip_chance_pct": 22,
-   "summary": "Slight Chance Light Rain"
+   "temp_f": 65,
+   "wind_mph": 17.0,
+   "wind_dir": "SSE",
+   "precip_chance_pct": 60,
+   "summary": "Light Rain Likely"
   },
   "during_game": {
    "temp_f_min": 64,
@@ -4985,19 +4390,19 @@
       "team": "SEA"
      },
      {
-      "player": "AJ Barner",
-      "position": "TE",
-      "status": "Active",
-      "date": "2026-11-16T05:29Z",
-      "comment": "Barner caught all three targets for 19 yards in Sunday's 21-13 win over the Raiders.",
+      "player": "Leonard Williams",
+      "position": "DT",
+      "status": "Questionable",
+      "date": "2026-11-29T23:27Z",
+      "comment": "questionable",
       "team": "SEA"
      },
      {
-      "player": "Deven Eastern",
-      "position": "DT",
-      "status": "Active",
-      "date": "2026-11-16T19:39Z",
-      "comment": "",
+      "player": "Chris Stoll",
+      "position": "LS",
+      "status": "Questionable",
+      "date": "2026-11-29T23:30Z",
+      "comment": "questionable",
       "team": "SEA"
      },
      {
@@ -5097,22 +4502,6 @@
       "team": "SEA"
      },
      {
-      "player": "Leonard Williams",
-      "position": "DT",
-      "status": "Active",
-      "date": "2026-11-28T01:47Z",
-      "comment": "Williams (shoulder) doesn't have an injury designation for Sunday's game against the 49ers.",
-      "team": "SEA"
-     },
-     {
-      "player": "Anthony Bradford",
-      "position": "G",
-      "status": "Active",
-      "date": "2026-11-28T02:34Z",
-      "comment": "Bradford (knee) does not carry an official injury designation ahead of Sunday's game at San Francisco.",
-      "team": "SEA"
-     },
-     {
       "player": "Sam Darnold",
       "position": "QB",
       "status": "Active",
@@ -5126,6 +4515,22 @@
       "status": "Active",
       "date": "2026-11-29T20:16Z",
       "comment": "Jones will serve as the Seahawks' No. 3 back in Sunday's Week 12 matchup against the 49ers with Emanuel Wilson a healthy scratch for the game, Brady Henderson of ESPN.com reports.",
+      "team": "SEA"
+     },
+     {
+      "player": "Zach Charbonnet",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-11-29T22:23Z",
+      "comment": "Charbonnet (shoulder) returned to Sunday's contest at San Francisco, Gregg Bell of Sports Radio 93.3 KJR Seattle reports.",
+      "team": "SEA"
+     },
+     {
+      "player": "Anthony Bradford",
+      "position": "G",
+      "status": "Active",
+      "date": "2026-11-29T23:22Z",
+      "comment": "Bradford (knee) has returned to Sunday's game against the 49ers, Brady Henderson of ESPN.com reports.",
       "team": "SEA"
      }
     ],
@@ -7913,22 +7318,6 @@
       "team": "SF"
      },
      {
-      "player": "Eddy Pineiro",
-      "position": "PK",
-      "status": "Active",
-      "date": "2026-11-24T00:33Z",
-      "comment": "Pineiro made all five of his PATs in Sunday night's 35-10 win over the Vikings.",
-      "team": "SF"
-     },
-     {
-      "player": "Kyle Juszczyk",
-      "position": "FB",
-      "status": "Active",
-      "date": "2026-11-24T02:40Z",
-      "comment": "Juszczyk caught both of his targets for 13 yards during Sunday night's 35-10 win over the Vikings.",
-      "team": "SF"
-     },
-     {
       "player": "Jordan James",
       "position": "RB",
       "status": "Active",
@@ -8046,6 +7435,22 @@
       "status": "Active",
       "date": "2026-11-29T20:09Z",
       "comment": "Greenlaw (neck) is active for Sunday's game against the Seahawks, Brooke Evans of the 49ers' official site reports.",
+      "team": "SF"
+     },
+     {
+      "player": "C.J. West",
+      "position": "DT",
+      "status": "Active",
+      "date": "2026-11-29T21:58Z",
+      "comment": "",
+      "team": "SF"
+     },
+     {
+      "player": "DeForest Buckner",
+      "position": "DT",
+      "status": "Active",
+      "date": "2026-11-29T23:12Z",
+      "comment": "Buckner (stinger) has returned to Sunday's game against the Seahawks, Cam Inman of The San Jose Mercury News reports.",
       "team": "SF"
      }
     ],
@@ -8440,7 +7845,7 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.22,
+    "rain_chance": 0.6,
     "wind_mph": 17.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
@@ -8458,10 +7863,10 @@
       "yards": 182.7
      },
      "forecast": {
-      "attempts": 30.4,
-      "completion_pct": 0.609,
-      "completions": 18.5,
-      "yards": 209.6
+      "attempts": 29.9,
+      "completion_pct": 0.594,
+      "completions": 17.8,
+      "yards": 196.5
      }
     },
     "receivers": [
@@ -8485,11 +7890,11 @@
        "yards": 86.9
       },
       "forecast": {
-       "targets": 10.5,
-       "catch_rate": 0.687,
-       "receptions": 7.2,
-       "yards_per_target": 9.56,
-       "yards": 99.9
+       "targets": 10.3,
+       "catch_rate": 0.669,
+       "receptions": 6.9,
+       "yards_per_target": 9.1,
+       "yards": 93.5
       }
      },
      {
@@ -8512,11 +7917,11 @@
        "yards": 18.2
       },
       "forecast": {
-       "targets": 4.3,
-       "catch_rate": 0.566,
-       "receptions": 2.4,
-       "yards_per_target": 4.86,
-       "yards": 21.0
+       "targets": 4.2,
+       "catch_rate": 0.55,
+       "receptions": 2.3,
+       "yards_per_target": 4.62,
+       "yards": 19.6
       }
      },
      {
@@ -8539,11 +7944,11 @@
        "yards": 20.3
       },
       "forecast": {
-       "targets": 3.6,
-       "catch_rate": 0.61,
-       "receptions": 2.2,
-       "yards_per_target": 6.47,
-       "yards": 23.3
+       "targets": 3.5,
+       "catch_rate": 0.594,
+       "receptions": 2.1,
+       "yards_per_target": 6.16,
+       "yards": 21.8
       }
      },
      {
@@ -8566,11 +7971,11 @@
        "yards": 16.4
       },
       "forecast": {
-       "targets": 3.7,
-       "catch_rate": 0.545,
-       "receptions": 2.0,
-       "yards_per_target": 5.13,
-       "yards": 18.9
+       "targets": 3.6,
+       "catch_rate": 0.531,
+       "receptions": 1.9,
+       "yards_per_target": 4.89,
+       "yards": 17.7
       }
      },
      {
@@ -8594,10 +7999,10 @@
       },
       "forecast": {
        "targets": 3.0,
-       "catch_rate": 0.507,
+       "catch_rate": 0.494,
        "receptions": 1.5,
-       "yards_per_target": 5.41,
-       "yards": 16.5
+       "yards_per_target": 5.15,
+       "yards": 15.4
       }
      },
      {
@@ -8620,11 +8025,11 @@
        "yards": 14.4
       },
       "forecast": {
-       "targets": 2.6,
-       "catch_rate": 0.839,
-       "receptions": 2.2,
-       "yards_per_target": 6.43,
-       "yards": 16.6
+       "targets": 2.5,
+       "catch_rate": 0.826,
+       "receptions": 2.1,
+       "yards_per_target": 6.1,
+       "yards": 15.5
       }
      },
      {
@@ -8647,11 +8052,11 @@
        "yards": 16.1
       },
       "forecast": {
-       "targets": 3.0,
-       "catch_rate": 0.661,
-       "receptions": 2.0,
-       "yards_per_target": 6.23,
-       "yards": 18.6
+       "targets": 2.9,
+       "catch_rate": 0.651,
+       "receptions": 1.9,
+       "yards_per_target": 5.92,
+       "yards": 17.4
       }
      },
      {
@@ -8675,10 +8080,10 @@
       },
       "forecast": {
        "targets": 2.0,
-       "catch_rate": 0.744,
-       "receptions": 1.5,
-       "yards_per_target": 7.89,
-       "yards": 15.7
+       "catch_rate": 0.732,
+       "receptions": 1.4,
+       "yards_per_target": 7.49,
+       "yards": 14.7
       }
      }
     ],
@@ -8695,8 +8100,8 @@
       "yards_per_attempt": 5.81
      },
      "forecast": {
-      "completion_pct": 0.586,
-      "yards_per_attempt": 6.47
+      "completion_pct": 0.572,
+      "yards_per_attempt": 6.15
      }
     }
    }
@@ -8998,7 +8403,7 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.22,
+    "rain_chance": 0.6,
     "wind_mph": 17.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
@@ -9016,10 +8421,10 @@
       "yards": 206.1
      },
      "forecast": {
-      "attempts": 28.0,
-      "completion_pct": 0.669,
-      "completions": 18.7,
-      "yards": 236.5
+      "attempts": 27.5,
+      "completion_pct": 0.653,
+      "completions": 18.0,
+      "yards": 221.7
      }
     },
     "receivers": [
@@ -9043,11 +8448,11 @@
        "yards": 43.7
       },
       "forecast": {
-       "targets": 6.4,
-       "catch_rate": 0.685,
-       "receptions": 4.4,
-       "yards_per_target": 7.91,
-       "yards": 50.4
+       "targets": 6.3,
+       "catch_rate": 0.666,
+       "receptions": 4.2,
+       "yards_per_target": 7.52,
+       "yards": 47.1
       }
      },
      {
@@ -9070,11 +8475,11 @@
        "yards": 39.8
       },
       "forecast": {
-       "targets": 5.0,
-       "catch_rate": 0.818,
-       "receptions": 4.1,
-       "yards_per_target": 9.25,
-       "yards": 46.0
+       "targets": 4.9,
+       "catch_rate": 0.806,
+       "receptions": 3.9,
+       "yards_per_target": 8.79,
+       "yards": 43.0
       }
      },
      {
@@ -9097,11 +8502,11 @@
        "yards": 63.7
       },
       "forecast": {
-       "targets": 6.9,
-       "catch_rate": 0.642,
-       "receptions": 4.4,
-       "yards_per_target": 10.59,
-       "yards": 73.2
+       "targets": 6.8,
+       "catch_rate": 0.626,
+       "receptions": 4.3,
+       "yards_per_target": 10.08,
+       "yards": 68.5
       }
      },
      {
@@ -9125,10 +8530,10 @@
       },
       "forecast": {
        "targets": 2.7,
-       "catch_rate": 0.737,
-       "receptions": 2.0,
-       "yards_per_target": 15.37,
-       "yards": 41.8
+       "catch_rate": 0.718,
+       "receptions": 1.9,
+       "yards_per_target": 14.63,
+       "yards": 39.1
       }
      },
      {
@@ -9152,10 +8557,10 @@
       },
       "forecast": {
        "targets": 3.8,
-       "catch_rate": 0.783,
-       "receptions": 3.0,
-       "yards_per_target": 5.48,
-       "yards": 21.1
+       "catch_rate": 0.763,
+       "receptions": 2.9,
+       "yards_per_target": 5.22,
+       "yards": 19.7
       }
      },
      {
@@ -9179,10 +8584,10 @@
       },
       "forecast": {
        "targets": 2.2,
-       "catch_rate": 0.721,
-       "receptions": 1.6,
-       "yards_per_target": 5.48,
-       "yards": 12.0
+       "catch_rate": 0.71,
+       "receptions": 1.5,
+       "yards_per_target": 5.2,
+       "yards": 11.2
       }
      },
      {
@@ -9206,10 +8611,10 @@
       },
       "forecast": {
        "targets": 2.1,
-       "catch_rate": 0.438,
+       "catch_rate": 0.427,
        "receptions": 0.9,
-       "yards_per_target": 4.23,
-       "yards": 8.9
+       "yards_per_target": 4.03,
+       "yards": 8.4
       }
      },
      {
@@ -9233,10 +8638,10 @@
       },
       "forecast": {
        "targets": 1.9,
-       "catch_rate": 0.482,
+       "catch_rate": 0.469,
        "receptions": 0.9,
-       "yards_per_target": 5.19,
-       "yards": 10.0
+       "yards_per_target": 4.94,
+       "yards": 9.3
       }
      }
     ],
@@ -9253,8 +8658,8 @@
       "yards_per_attempt": 4.11
      },
      "forecast": {
-      "completion_pct": 0.963,
-      "yards_per_attempt": 4.57
+      "completion_pct": 0.94,
+      "yards_per_attempt": 4.35
      }
     }
    }
@@ -9348,98 +8753,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:42+00:00",
-   "sha256": "c2ad3636e5750fc640807f483287e91cd2cf96fc7caf5cc417809b62f3291998",
-   "bytes": 524489
+   "retrieved_utc": "2026-11-29T23:35:47+00:00",
+   "sha256": "305d2b544a4491797815c78da3552b81cf3010458b41684caaa21520b2b8744e",
+   "bytes": 524583
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:42+00:00",
-   "sha256": "bd8c3bc745d6eaa5e5a1f7c0023220dcc4adaa7146e80f6e0f3ba6a07ba30c21",
-   "bytes": 13478545
+   "retrieved_utc": "2026-11-29T23:35:47+00:00",
+   "sha256": "4bb9ec4e0084b5b8d30abf45ba5a3b03d16ea5feddaf9dc397fa2bd7390893d1",
+   "bytes": 13931255
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:42+00:00",
+   "retrieved_utc": "2026-11-29T23:35:47+00:00",
    "sha256": "dcb6312f3e84a3f839c7abb0ee37194b8cfafb05f6f7dc138254835068ab7457",
    "bytes": 823650
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:47+00:00",
    "sha256": "734f335f67c50499186b0f0a451899f6fcaf68b61683a89c13911232d341f121",
    "bytes": 73743
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "c2178ee5da8c0f2ac00bffa3cc7294eef56f9bd27ab97b9cc42a1b0ffb4e5cc9",
    "bytes": 3734874
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "cb8b5b09ed3907621a2dd662b38ebf18c4b50972297291de2168e6fcf6b25e50",
    "bytes": 155769
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
    "bytes": 346364
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "b155ae7dacd3a59d35c4dd16c586dfbddbfe3a4b87088025a19c2f9e47b826b2",
    "bytes": 106212
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "4de02a0fbcdbf0f1941ba64c3c6500c66b884797ac4097273eb290c0d884229c",
    "bytes": 37875
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:43+00:00",
+   "retrieved_utc": "2026-11-29T23:35:48+00:00",
    "sha256": "5485801ff13ed387112cb8319ff001b5941627605263e244e21a741eb2275cd0",
    "bytes": 30360
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:44+00:00",
+   "retrieved_utc": "2026-11-29T23:35:49+00:00",
    "sha256": "70d728d91ac99bf4fd1ea78006f90b71e2ac1bcc9156820a9e0dbf82190c088f",
    "bytes": 1182761
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:44+00:00",
+   "retrieved_utc": "2026-11-29T23:35:49+00:00",
    "sha256": "308d70578b2f7ebd9fad8f91313bf14257658c5fcb7211c25be3d7d38f93e78b",
    "bytes": 406692
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-11-29T21:54:44+00:00",
+   "retrieved_utc": "2026-11-29T23:35:49+00:00",
    "sha256": "7e1f83e6961b9f62d2a4d710b2cc9c72b206f616a6bd559fefa5f622e2f7bdd9",
    "bytes": 768518
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-11-29T21:54:44+00:00"
+   "retrieved_utc": "2026-11-29T23:35:50+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -9544,7 +8949,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-11-29T21:54:44+00:00",
+  "checked_utc": "2026-11-29T23:35:50+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",

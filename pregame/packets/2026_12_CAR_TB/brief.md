@@ -4,45 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): TB -3, total 43.5.
 
-Generated 2026-11-29T21:54:55+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-11-29T23:36:09+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-11-29T21:54:53+00:00 UTC. At kickoff: 66 F, wind 3 mph NNW, 9% chance of precipitation, Mostly Cloudy. During the game: low 64 F, wind up to 3 mph, precipitation chance up to 9%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-11-29T23:36:06+00:00 UTC. At kickoff: 66 F, wind 3 mph NNW, 9% chance of precipitation, Mostly Cloudy. During the game: low 64 F, wind up to 3 mph, precipitation chance up to 9%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-11-29T21:52:43Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-11-29T23:30:54Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | TB -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T21:52:43+00:00 |
-| spread | pinnacle | TB -3 | -108 | -104 | 50.5% | 49.5% | 2.9% | 2026-11-29T21:52:43+00:00 |
-| spread | consensus | TB -3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| spread | draftkings | TB -3 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-11-29T21:52:43+00:00 |
-| spread | betrivers | TB -3 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-11-29T21:52:43+00:00 |
-| spread | betmgm | TB -3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| spread | williamhill_us | TB -3 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-11-29T21:52:43+00:00 |
-| spread | open | TB -3.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T21:52:43+00:00 |
-| spread | bet365 | TB -3.5 | +106 | -126 | 46.5% | 53.5% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| total | fanduel | Over 43.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-11-29T21:52:43+00:00 |
-| total | pinnacle | Over 44 | -106 | -110 | 49.5% | 50.4% | 3.8% | 2026-11-29T21:52:43+00:00 |
-| total | consensus | Over 43.5 | -112 | -106 | 50.7% | 49.3% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| total | draftkings | Over 43.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-11-29T21:52:43+00:00 |
-| total | betrivers | Over 43.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| total | betmgm | Over 43.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-11-29T21:52:43+00:00 |
-| total | bet365 | Over 43.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-11-29T21:52:43+00:00 |
-| total | williamhill_us | Over 43.5 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-11-29T21:52:43+00:00 |
-| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T21:52:43+00:00 |
-| moneyline | fanduel | TB | -174 | +146 | 61.0% | 39.0% | 4.2% | 2026-11-29T21:52:43+00:00 |
-| moneyline | pinnacle | TB | -168 | +147 | 60.8% | 39.2% | 3.2% | 2026-11-29T21:52:43+00:00 |
-| moneyline | consensus | TB | -174 | +144 | 60.8% | 39.2% | 4.5% | 2026-11-29T21:52:43+00:00 |
-| moneyline | open | TB | -198 | +164 | 63.7% | 36.3% | 4.3% | 2026-11-29T21:52:43+00:00 |
-| moneyline | draftkings | TB | -170 | +143 | 60.5% | 39.5% | 4.1% | 2026-11-29T21:52:43+00:00 |
-| moneyline | betrivers | TB | -162 | +133 | 59.0% | 41.0% | 4.8% | 2026-11-29T21:52:43+00:00 |
-| moneyline | betmgm | TB | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-11-29T21:52:43+00:00 |
-| moneyline | bet365 | TB | -176 | +148 | 61.3% | 38.7% | 4.1% | 2026-11-29T21:52:43+00:00 |
-| moneyline | williamhill_us | TB | -170 | +142 | 60.4% | 39.6% | 4.3% | 2026-11-29T21:52:43+00:00 |
+| spread | fanduel | TB -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T23:30:54+00:00 |
+| spread | pinnacle | TB -3 | -108 | -104 | 50.5% | 49.5% | 2.9% | 2026-11-29T23:30:54+00:00 |
+| spread | consensus | TB -3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| spread | draftkings | TB -3 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-11-29T23:30:54+00:00 |
+| spread | betrivers | TB -3 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-11-29T23:30:54+00:00 |
+| spread | betmgm | TB -3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| spread | williamhill_us | TB -3 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-11-29T23:30:54+00:00 |
+| spread | open | TB -3.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T23:30:54+00:00 |
+| spread | bet365 | TB -3.5 | +106 | -126 | 46.5% | 53.5% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| total | fanduel | Over 43.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-11-29T23:30:54+00:00 |
+| total | pinnacle | Over 44 | -106 | -110 | 49.5% | 50.4% | 3.8% | 2026-11-29T23:30:54+00:00 |
+| total | consensus | Over 43.5 | -112 | -106 | 50.7% | 49.3% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| total | draftkings | Over 43.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-11-29T23:30:54+00:00 |
+| total | betrivers | Over 43.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| total | betmgm | Over 43.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-11-29T23:30:54+00:00 |
+| total | bet365 | Over 43.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-11-29T23:30:54+00:00 |
+| total | williamhill_us | Over 43.5 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-11-29T23:30:54+00:00 |
+| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-29T23:30:54+00:00 |
+| moneyline | fanduel | TB | -174 | +146 | 61.0% | 39.0% | 4.2% | 2026-11-29T23:30:54+00:00 |
+| moneyline | pinnacle | TB | -168 | +147 | 60.8% | 39.2% | 3.2% | 2026-11-29T23:30:54+00:00 |
+| moneyline | consensus | TB | -174 | +144 | 60.8% | 39.2% | 4.5% | 2026-11-29T23:30:54+00:00 |
+| moneyline | open | TB | -198 | +164 | 63.7% | 36.3% | 4.3% | 2026-11-29T23:30:54+00:00 |
+| moneyline | draftkings | TB | -170 | +143 | 60.5% | 39.5% | 4.1% | 2026-11-29T23:30:54+00:00 |
+| moneyline | betrivers | TB | -162 | +133 | 59.0% | 41.0% | 4.8% | 2026-11-29T23:30:54+00:00 |
+| moneyline | betmgm | TB | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-11-29T23:30:54+00:00 |
+| moneyline | bet365 | TB | -176 | +148 | 61.3% | 38.7% | 4.1% | 2026-11-29T23:30:54+00:00 |
+| moneyline | williamhill_us | TB | -170 | +142 | 60.4% | 39.6% | 4.3% | 2026-11-29T23:30:54+00:00 |
 
 ### Player props beside the research baseline
 
@@ -710,20 +710,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-11-29T21:54:42+00:00 | c2ad3636e575 |
-| pbp | OK | 2026-11-29T21:54:42+00:00 | bd8c3bc745d6 |
-| rosters | OK | 2026-11-29T21:54:42+00:00 | dcb6312f3e84 |
-| injuries | OK | 2026-11-29T21:54:43+00:00 | 734f335f67c5 |
-| depth_charts | OK | 2026-11-29T21:54:43+00:00 | c2178ee5da8c |
-| snap_counts | OK | 2026-11-29T21:54:43+00:00 | cb8b5b09ed39 |
-| ftn | OK | 2026-11-29T21:54:43+00:00 | a6675e49550b |
-| pfr_def | OK | 2026-11-29T21:54:43+00:00 | b155ae7dacd3 |
-| pfr_rec | OK | 2026-11-29T21:54:43+00:00 | 4de02a0fbcdb |
-| pfr_rush | OK | 2026-11-29T21:54:43+00:00 | 5485801ff13e |
-| ngs_receiving | OK | 2026-11-29T21:54:44+00:00 | 70d728d91ac9 |
-| ngs_rushing | OK | 2026-11-29T21:54:44+00:00 | 308d70578b2f |
-| ngs_passing | OK | 2026-11-29T21:54:44+00:00 | 7e1f83e6961b |
-| espn_injuries | OK | 2026-11-29T21:54:44+00:00 |  |
+| games | OK | 2026-11-29T23:35:47+00:00 | 305d2b544a44 |
+| pbp | OK | 2026-11-29T23:35:47+00:00 | 4bb9ec4e0084 |
+| rosters | OK | 2026-11-29T23:35:47+00:00 | dcb6312f3e84 |
+| injuries | OK | 2026-11-29T23:35:47+00:00 | 734f335f67c5 |
+| depth_charts | OK | 2026-11-29T23:35:48+00:00 | c2178ee5da8c |
+| snap_counts | OK | 2026-11-29T23:35:48+00:00 | cb8b5b09ed39 |
+| ftn | OK | 2026-11-29T23:35:48+00:00 | a6675e49550b |
+| pfr_def | OK | 2026-11-29T23:35:48+00:00 | b155ae7dacd3 |
+| pfr_rec | OK | 2026-11-29T23:35:48+00:00 | 4de02a0fbcdb |
+| pfr_rush | OK | 2026-11-29T23:35:48+00:00 | 5485801ff13e |
+| ngs_receiving | OK | 2026-11-29T23:35:49+00:00 | 70d728d91ac9 |
+| ngs_rushing | OK | 2026-11-29T23:35:49+00:00 | 308d70578b2f |
+| ngs_passing | OK | 2026-11-29T23:35:49+00:00 | 7e1f83e6961b |
+| espn_injuries | OK | 2026-11-29T23:35:50+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
