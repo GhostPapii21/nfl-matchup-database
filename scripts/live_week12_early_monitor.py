@@ -46,12 +46,16 @@ def snapshot(board_path):
        "kickoff_utc":pre["kickoff_utc"],"closing_price_locked":False,"opening_price_locked":False,
        "source":"dashboard pregame board, observation timestamp independent of audit time"}
 
+def norm_person(name):
+    import re
+    return re.sub(r"(jr|sr|ii|iii|iv)$","",_nm(name))
+
 def grade(board,box,state):
     preds=pred_players(board)
-    known={(_nm(k[0]),_nm(k[1])):v for k,v in box.items()}
+    known={(_nm(k[0]),norm_person(k[1])):v for k,v in box.items()}
     grade_rows=[];missed=[]
     for (team,nm),p in preds.items():
-        x=known.get((_nm(team),nm),{})
+        x=known.get((_nm(team),norm_person(p["player"])),{})
         vals={"rec_yds":num(x.get("rec_yds")),"receptions":num(x.get("receptions")),
               "targets":num(x.get("targets")),"rush_yds":num(x.get("rush_yds")),
               "carries":num(x.get("carries"))}
@@ -64,8 +68,10 @@ def grade(board,box,state):
                                "error":round(err,2),"absolute_error":round(abs(err),2),
                                "status":"FINAL" if state=="post" else "IN_PROGRESS_NOT_GRADED",
                                "warning":"Pregame board projection, not updated injury-override research replay"})
+    starters={norm_person(n) for n in (board.get("game",{}).get("listed_qbs") or {}).values()}
+    projected_names={(t,norm_person(p["player"])) for (t,_),p in preds.items()}
     for (team,name),v in box.items():
-        if (team,_nm(name)) in preds: continue
+        if (team,norm_person(name)) in projected_names or norm_person(name) in starters: continue
         if any(num(v.get(k))>0 for k in ("receptions","rush_yds","rec_yds","targets")):
             missed.append({"team":team,"player":name,"receptions":num(v.get("receptions")),
                            "targets":num(v.get("targets")),"rec_yds":num(v.get("rec_yds")),
@@ -133,7 +139,13 @@ def main():
                        grade_count=len(g["grade_rows"]) if state=="post" else 0,
                        mae_by_market=g.get("mae_by_market"),
                        playbyplay_source="ESPN summary drives, current and previous")
-            if a.emit_full_plays:row["plays_snapshot"]=plays
+            if a.emit_full_plays:
+                # One JSONL event per play avoids max-log-line truncation and keeps
+                # stable play IDs for deduplicating repeated five-minute polls.
+                for play in plays:
+                    print(json.dumps({"event":"NFL_PBP","game":gid,"event_id":event_id,
+                                      "captured_utc":now.isoformat(),"play":play},
+                                     separators=(",",":"),ensure_ascii=True),flush=True)
         except Exception as ex:
             row.update(status="GAME_CAPTURE_FAILED",error_type=type(ex).__name__)
         receipt["games"].append(row)
