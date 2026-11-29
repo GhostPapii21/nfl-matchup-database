@@ -151,13 +151,13 @@ def build_joined_decision_input(
         "scoring_conservation": next(
             (
                 model.get("scoring_conservation")
-                for model in (script or {}).get("models") or []
+                for model in (script.get("models") or [] if isinstance(script, dict) and isinstance(script.get("models"), list) else [])
                 if isinstance(model, dict) and model.get("scoring_conservation")
             ),
             {"status": "UNAVAILABLE", "evidence_tier": "unavailable"},
         ),
         "research_joined": isinstance(research, dict),
-        "player_count": (players or {}).get("player_count"),
+        "player_count": players.get("player_count") if isinstance(players, dict) else None,
         "projection_ready": False,
     }
     packet["projection_ready"] = False
