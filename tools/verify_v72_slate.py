@@ -180,6 +180,9 @@ def verify_one(path: Path, n: int) -> dict:
     # A simulation that follows a backup's last-three starts instead of the
     # named game-day starter is NOT an accepted matchup projection.
     expected_qbs=(meta.get("game") or {}).get("starter_qbs") or {}
+    game_teams={(meta.get("game") or {}).get("home"),(meta.get("game") or {}).get("away")}
+    if set(expected_qbs)!=game_teams:
+        record["errors"].append("incomplete named starter QB lock for both teams")
     for team,wanted in expected_qbs.items():
         team_players=(meta.get("players") or {}).get(team) or []
         starters=[p for p in team_players if p.get("role")=="QB"]
