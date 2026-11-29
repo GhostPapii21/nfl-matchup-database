@@ -43,6 +43,9 @@ def evaluate(data:pd.DataFrame,forecast_season:int,lookback_seasons:int=10):
     actual_tie=home_margin==0
     home_ats=home_margin-spread
     nonpush=home_ats!=0
+    # Foreign/neutral-site games have designated home teams but no ordinary
+    # home-field effect. Do not include them in HOME advantage diagnostics.
+    real_home=(g["location"]=="Home") if "location" in g else pd.Series(True,index=g.index)
     home_fav=spread>0
     away_fav=spread<0
     fav_cover=((home_fav & (home_ats>0)) | (away_fav & (home_ats<0)))
@@ -53,16 +56,17 @@ def evaluate(data:pd.DataFrame,forecast_season:int,lookback_seasons:int=10):
          "book_close_timestamp":"UNAVAILABLE_CONSENSUS_PROXY",
          "forecast_season":forecast_season,"seasons_used":sorted(g.season.unique().astype(int).tolist()),
          "completed_regular_games":len(g),
+         "true_home_games":int(real_home.sum()),"neutral_designated_home_games":int((~real_home).sum()),
          "overall":{
-           "home_win":_row(pd.Series(True,index=g.index),home_won,not_tied),
-           "home_ats":_row(pd.Series(True,index=g.index),home_ats>0,nonpush),
+           "home_win":_row(real_home,home_won,not_tied),
+           "home_ats":_row(real_home,home_ats>0,nonpush),
            "favorite_straight_up":_row(home_fav|away_fav,fav_won,not_tied),
            "favorite_ats":_row(home_fav|away_fav,fav_cover,nonpush),
-           "home_favorite_straight_up":_row(home_fav,home_won,not_tied),
-           "home_favorite_ats":_row(home_fav,home_ats>0,nonpush),
+           "home_favorite_straight_up":_row(home_fav & real_home,home_won,not_tied),
+           "home_favorite_ats":_row(home_fav & real_home,home_ats>0,nonpush),
            "road_favorite_ats":_row(away_fav,home_ats<0,nonpush),
-           "home_underdog_straight_up":_row(away_fav,home_won,not_tied),
-           "home_underdog_ats":_row(away_fav,home_ats>0,nonpush)
+           "home_underdog_straight_up":_row(away_fav & real_home,home_won,not_tied),
+           "home_underdog_ats":_row(away_fav & real_home,home_ats>0,nonpush)
          },"favorite_spread_bands":{},
          "not_a_script_signal":True,
          "warning":"Historical rates depend strongly on spread and team strength, not preordained wins; no evidence of a predetermined game script.",
