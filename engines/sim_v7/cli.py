@@ -35,7 +35,8 @@ CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
 BOOK_MARKETS = {"receptions": "receptions", "receiving_yards": "rec_yds", "rushing_yards": "rush_yds",
                 "passing_yards": "pass_yds", "passing_tds": "pass_td", "passing_completions": "pass_cmp",
-                "passing_attempts": "pass_att", "rushing_attempts": "rush_att"}
+                "passing_attempts": "pass_att", "rushing_attempts": "rush_att",
+                "rush_rec_yards":"rush_rec_yds", "carries":"rush_att", "targets":"targets"}
 OUT_STATUSES = {"out", "injured reserve", "doubtful", "physically unable to perform", "suspended"}
 
 
