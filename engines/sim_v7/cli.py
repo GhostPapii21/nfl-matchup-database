@@ -252,6 +252,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                        calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED",
                        scenario_frequency=R.get("scenario_frequency"),
                        note=u.get("note"))
+            # Pre-register actual simulation-draw probabilities at fixed research
+            # thresholds. Never infer hit rates from quantile summaries or books.
+            if draws is not None and pid is not None:
+                from .prospective import threshold_probs
+                row["audit_threshold_probabilities"] = threshold_probs(mk, draws)
             if pid:
                 nm, team, pos = names[pid]
                 row.update(player_id=pid, player_name=nm, team=team, position=pos, market=mk)
