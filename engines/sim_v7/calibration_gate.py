@@ -30,6 +30,25 @@ def calibration_eligibility(artifact: dict | None, engine: str,
         reasons.append("NO_EXACT_ENGINE_CHRONOLOGICAL_HOLDOUT")
     if test.get("phase")!="test":
         reasons.append("NO_SEALED_FINAL_TEST_SCORECARD")
+    scorecards=(test.get("markets") or {})
+    metrics={}
+    if not scorecards:
+        reasons.append("MISSING_MARKET_HOLDOUT_SCORECARDS")
+    for market,card in scorecards.items():
+        raw=card.get("mc_raw") or {}
+        calibrated=card.get("bias_calibrated") or {}
+        n=int(calibrated.get("n") or 0)
+        crps_ok=(calibrated.get("crps") is not None and raw.get("crps") is not None
+                 and calibrated["crps"]<=raw["crps"])
+        brier_ok=(calibrated.get("brier_proxy_line") is not None and
+                  raw.get("brier_proxy_line") is not None and
+                  calibrated["brier_proxy_line"]<=raw["brier_proxy_line"])
+        enough=n>=100
+        metrics[market]={"n":n,"crps_not_worse":crps_ok,"brier_not_worse":brier_ok,
+                         "min_100_holdout_rows":enough,
+                         "eligible":bool(enough and crps_ok and brier_ok)}
+    if metrics and not any(x["eligible"] for x in metrics.values()):
+        reasons.append("NO_MARKET_PASSED_MINIMUM_HOLDOUT_SCORE")
     if kickoff_utc and a.get("as_of"):
         try:
             stamp=datetime.fromisoformat(a["as_of"].replace("Z","+00:00"))
@@ -42,7 +61,8 @@ def calibration_eligibility(artifact: dict | None, engine: str,
             "engine":engine,"artifact_engine":a.get("engine"),
             "eligible":not reasons,"reasons":reasons,
             "mode":("MATCHING_ENGINE_ONLY" if not reasons else "RESEARCH_ONLY_LEGACY_SENSITIVITY"),
-            "feature_signature":list(FEATURES)}
+            "feature_signature":list(FEATURES),
+            "market_eligibility":metrics}
 
 
 def draw_integrity(X: dict, ctxs: dict) -> dict:
