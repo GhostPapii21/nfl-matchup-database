@@ -18,6 +18,9 @@ if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_te
 else
   echo "WARNING: SHARP_PUBLIC_2026=UNAVAILABLE; source gate will remain MISSING"
 fi
+# Free public sportsbook retrieval is best-effort: provider blocks, missing props,
+# and stale quotes are captured as gaps, not silently treated as a successful refresh.
+python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout 210 --out "$OUT/book_refresh.json"
 python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
 python -m engines.sim_v7.cli run --slate "$SLATE" --n "$N" --out "$OUT/out"
 mapfile -t GAMES < <(python - <<'PY'
