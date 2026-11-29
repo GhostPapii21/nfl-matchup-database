@@ -150,6 +150,12 @@ def build(board: dict, ctxs: dict, matchup_report: dict) -> dict:
         pass_block=advanced.get("pass_protection") or {}
         receivers=advanced.get("receivers") or {}
         checks=trace["checks"]
+        starter_pid=str(ctx.players.iloc[0].gsis)
+        recent_qb=ctx.pgame[ctx.pgame.gsis.astype(str)==starter_pid]
+        recent_qb_att=float(recent_qb["att"].sum()) if "att" in recent_qb else 0.
+        checks["starting_qb_recent_same_team_sample"]=_check(
+            recent_qb_att>=20,"ctx.pgame.att",
+            f"Listed QB has {int(recent_qb_att)} recent team pass attempts; league fallback when sparse")
         checks["qb_ngs_time_to_throw"]=_check(
             qngs.get("status")=="MEASURED_HISTORICAL" and
             qngs.get("avg_time_to_throw_seconds") is not None,
