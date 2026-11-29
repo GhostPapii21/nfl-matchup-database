@@ -7,6 +7,7 @@ Never recast source label 'open' or 'consensus' as a real bookmaker quote.
 from __future__ import annotations
 import argparse,hashlib,json
 from datetime import datetime,timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from engines.sim_v7.market_clv_archive import board_quotes
 from engines.sim_v7.market_clv import _dt
@@ -18,6 +19,14 @@ def capture_board(path:Path,at:datetime|None=None):
  board=json.loads(raw)
  retrieved=(board.get("books") or {}).get("retrieved_utc")
  kickoff=(board.get("weather") or {}).get("kickoff_utc")
+ if not kickoff:
+    g=board.get("game") or {}
+    if g.get("date") and g.get("kickoff_et"):
+        try:
+            local=datetime.fromisoformat(g["date"]+"T"+g["kickoff_et"]).replace(tzinfo=ZoneInfo("America/New_York"))
+            kickoff=local.astimezone(timezone.utc).isoformat()
+        except (TypeError,ValueError):
+            kickoff=None
  ts=_dt(retrieved);kick=_dt(kickoff)
  at=at or datetime.now(timezone.utc)
  q=board_quotes(board)
