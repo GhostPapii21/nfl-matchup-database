@@ -187,6 +187,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
     run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
+                      calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual)
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
