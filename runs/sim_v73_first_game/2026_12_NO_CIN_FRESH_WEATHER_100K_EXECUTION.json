@@ -1,0 +1,72 @@
+{
+  "schema": "sim-v73-no-cin-full-run-audit/1",
+  "game_id": "2026_12_NO_CIN",
+  "date": "2026-11-29",
+  "source_commit": "7bca7f0c78937ad771ff775c6261c5d922080e9b",
+  "full_100k_run_verified": true,
+  "methods": [
+    "mc",
+    "bias",
+    "gr"
+  ],
+  "scenarios_per_method": 4,
+  "accepted_trials_per_cell": 100000,
+  "orchestra_modules_executed": 14,
+  "orchestra_modules_expected": 14,
+  "weather": {
+    "source": "NWS hourly",
+    "retrieved_utc": "2026-11-29T12:58:12.693191+00:00",
+    "kickoff_temp_f": 51,
+    "kickoff_wind_mph": 10,
+    "kickoff_rain_probability_pct": 83,
+    "weather_to_simulation_yardage_adjustment": "NOT_CALIBRATED"
+  },
+  "points_mean": {
+    "mc": {
+      "CIN": 29.02,
+      "NO": 19.56,
+      "total": 48.58,
+      "home_margin": 9.46
+    },
+    "bias": {
+      "CIN": 28.96,
+      "NO": 19.45,
+      "total": 48.41,
+      "home_margin": 9.51
+    },
+    "gr": {
+      "CIN": 31.56,
+      "NO": 17.37,
+      "total": 48.92,
+      "home_margin": 14.19
+    }
+  },
+  "ftn": {
+    "joined": true,
+    "quarterbacks": [
+      "Tyler Shough",
+      "Joe Burrow"
+    ],
+    "true_checkdown_charted": true,
+    "actual_pressure_and_coverage_by_play": false
+  },
+  "market": {
+    "captured_quotes_checked": 54,
+    "verified_actionable": 0,
+    "opening_to_closing_line_certified": false
+  },
+  "calibration_certified": false,
+  "projection_ready": false,
+  "injury_cautions": [
+    "Juwan Johnson OUT",
+    "Noah Fant QUESTIONABLE",
+    "Tee Higgins QUESTIONABLE",
+    "Dalton Risner OUT"
+  ],
+  "limitations": [
+    "Sportsbook prices from Nov 28 are stale for Sunday live comparison",
+    "Several model methods disagree on individual NO receivers' opportunity allocation",
+    "FTN tracks blitz/read but no play-level coverage and full pressure",
+    "Rain consumption by simulation not certified"
+  ]
+}
