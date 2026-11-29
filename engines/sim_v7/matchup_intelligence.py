@@ -341,6 +341,35 @@ def markdown(report: dict) -> str:
                       "Secondary players (aggregate allowances, NOT confirmed receiver assignments):"])
         for r in row["defensive_secondary"][:8]:
             lines.append(f"- {r['player']} ({r['position']}): {r['targets']} targets allowed, {r['yards_per_target']} yards/target; signal={r['allowance_signal']}, assigned field side UNAVAILABLE")
+        advanced=row.get("advanced_sources") or {}
+        line=advanced.get("pass_protection") or {}
+        person=advanced.get("personnel") or {}
+        qb_ngs=(advanced.get("qb") or {}).get("ngs") or {}
+        qb_pff=(advanced.get("qb") or {}).get("pff") or {}
+        lines.extend([
+            "Advanced scouting source audit:",
+            "- QB measured NGS average time to throw (seconds): {} (through week {}, lag {} weeks)".format(
+                qb_ngs.get("avg_time_to_throw_seconds"),qb_ngs.get("latest_week"),qb_ngs.get("lag_weeks")),
+            "- QB NGS intended air yards: {}; completed air yards: {}".format(
+                qb_ngs.get("avg_intended_air_yards"),qb_ngs.get("avg_completed_air_yards")),
+            "- PFF QB first-read/pressure split: {} (no substitution from NGS aggregates)".format(qb_pff.get("status")),
+            "- PFF pass blocking and OL protection: {}".format(line.get("status")),
+            "- Offensive personnel: {} [{}]".format(person.get("status"),", ".join(person.get("source_seasons") or [])),
+            "- 11/12/21 packages (season-labeled): {}".format(
+                [(x["package"],x["plays"],x.get("usage_share")) for x in
+                 (person.get("offense_packages") or []) if x["package"] in ("11","12","21")]),
+            "- Opposing nickel/base/dime package responses: {}".format(
+                [(x["package"],x.get("nickel_rate"),x.get("base_rate"),x.get("dime_rate"))
+                 for x in (person.get("opponent_defense_vs_packages") or []) if x["package"] in ("11","12","21")]),
+            "- Pass protection team-level proxy (NOT pass-block win rate): {}".format(
+                advanced.get("protection_proxy")),
+        ])
+        for pid,detail in list((advanced.get("receivers") or {}).items())[:10]:
+            ngs=detail.get("ngs") or {}
+            pff=detail.get("pff") or {}
+            lines.append("- WR/TE/RB {}: NGS targeted aDOT {}, separation {}, cushion {} (last week {}); routes and first read: {}".format(
+                pid,ngs.get("avg_target_depth"),ngs.get("avg_separation"),ngs.get("avg_cushion"),
+                ngs.get("latest_week"),pff.get("status")))
         lines.append("QB: "+str(row["quarterback"].get("player") or "UNAVAILABLE"))
         for k,v in row["position_allowances"].items():
             lines.append(f"- {k} allowed: {v['receptions_pg']} receptions/game, {v['yards_pg']} yards/game, sample {v['games']} games")
