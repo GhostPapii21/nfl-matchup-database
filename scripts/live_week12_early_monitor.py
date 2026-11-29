@@ -1,4 +1,4 @@
-"""Week 12 live PBP + pregame/market evidence + post-final research grading.
+"""Week 12 live PBP + pregame/market evidence + post-final research grading for early and late games.
 Run every five minutes on 2026-11-29 using Render cron; does not require GitHub Actions.
 Output is a per-run JSON stdout receipt plus local files. Persist files externally for archival.
 """
@@ -16,7 +16,7 @@ from tools.capture_market_books import capture_board
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE = "20261129"
-GAMES = ("NO_CIN","NYG_IND","NYJ_MIA","ATL_MIN","TEN_JAX","BAL_HOU")
+GAMES = ("NO_CIN","NYG_IND","NYJ_MIA","ATL_MIN","TEN_JAX","BAL_HOU","NE_LAC","SEA_SF","WAS_ARI")
 MARKETS = {"rec_yds":"yards_mean","receptions":"receptions_mean","targets":"targets_mean",
            "rush_yds":"yards_mean","carries":"carries_mean"}
 UTC = timezone.utc
