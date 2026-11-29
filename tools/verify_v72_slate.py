@@ -101,6 +101,34 @@ def verify_one(path: Path, n: int) -> dict:
     if any(not row.get("recent_five") for team in (matchup.get("sides") or {}).values()
            for row in team.get("player_edge_hypotheses",[])[:3]):
         record["errors"].append("missing recent five opportunity tracing in player edges")
+    # Advanced sources must be captured for each offense without forging
+    # PFF metrics or converting prior-season personnel into current season.
+    advanced=meta.get("advanced_scouting") or {}
+    record["advanced_source_status"]={}
+    if len(advanced)!=2:
+        record["errors"].append("missing two-team advanced scouting evidence")
+    for team,sc in advanced.items():
+        qb=(sc.get("qb") or {}).get("ngs") or {}
+        personnel=sc.get("personnel") or {}
+        line=sc.get("pass_protection") or {}
+        record["advanced_source_status"][team]={
+            "ngs_qb":qb.get("status"),"ngs_latest_week":qb.get("latest_week"),
+            "personnel":personnel.get("status"),
+            "pff_pass_blocking":line.get("status"),
+            "receivers":len(sc.get("receivers") or {})}
+        if qb.get("status") not in ("MEASURED_HISTORICAL","MISSING"):
+            record["errors"].append(f"{team}: unclassified NGS QB metrics")
+        if qb.get("status")=="MEASURED_HISTORICAL" and qb.get("latest_week",99)>11:
+            record["errors"].append(f"{team}: NGS includes forbidden future week")
+        if personnel.get("current_season_verified") is True:
+            record["errors"].append(f"{team}: 2025 personnel falsely marked current")
+        if line.get("status") not in ("MISSING_LICENSED_EXPORT",
+                                      "MEASURED_LICENSED_EXPORT","MISSING_PLAYER_TEAM",
+                                      "REJECTED_PROVENANCE","REJECTED_SCHEMA"):
+            record["errors"].append(f"{team}: offensive-line source unclassified")
+    if advanced and any("advanced_sources" not in side for side in
+                        (matchup.get("sides") or {}).values()):
+        record["errors"].append("advanced scouting missing from readable matchup source")
     record["passed"] = not record["errors"]
     return record
 
