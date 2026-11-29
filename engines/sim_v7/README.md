@@ -183,3 +183,51 @@ board data. First online test: eight of ten games refreshed; ATL_MIN and
 NE_LAC lack compatible NWS hourly endpoint fields in their staged boards.
 This **does not** re-fit or introduce weather-adjusted V7 efficiency
 coefficients; earlier rain scenarios must not be labeled re-executed.
+
+
+## Advanced game scouting: Sharp, NGS and PFF (2026-11-28)
+
+Every `sim_v7.3.0-opportunity-last5` output now contains
+`meta.advanced_scouting[team]` and a matching matchup-report section:
+
+- **Available, measured**: NFL NGS passing `avg_time_to_throw`,
+  `avg_intended_air_yards`, `avg_completed_air_yards`, completion above
+  expectation; NGS receiving `avg_intended_air_yards` (targeted aDOT),
+  separation, cushion and target air-yards share; opponent coverage and
+  pressure rates from the existing Sharp/board feed.
+- **Available, historical only**: 2025 offensive 11/12/21 personnel usage,
+  target share by position in each grouping and opponent base/nickel/dime
+  response from `data/historical/derived_tables/nfl-personnel-2025-2026.csv`.
+  This file currently contains *2025 participation*, **not verified 2026
+  personnel**. It cannot establish tomorrow's alignment or formation usage.
+- **Schema defined, source not connected**: licensed PFF protection,
+  blocking efficiency, QB first-read and receiver routes/depth. PFF exports
+  are *not* present. The model reports `MISSING_LICENSED_EXPORT` instead
+  of zero or an estimated metric.
+
+When you have permitted PFF exports, place normalized, licensed CSVs in:
+
+```
+data/licensed/pff_qb_passing_2026.csv
+  season,week,player_gsis_id,source,captured_utc,first_read_target_rate,avg_time_to_throw
+data/licensed/pff_receiving_routes_2026.csv
+  season,week,player_gsis_id,source,captured_utc,routes_run,route_depth
+data/licensed/pff_pass_blocking_2026.csv
+  season,week,team,source,captured_utc,pass_blocking_efficiency
+```
+
+These are **normalized import contracts**, not a claim that PFF exports
+necessarily use these exact headings. Convert any legally obtained PFF
+export explicitly with the true source/collection time and GSIS or team
+crosswalk. The adapter checks season/week, source provenance and IDs,
+rejects future weeks, and does not scrape or bypass paywalls. Export data
+remain a separate evidence tier; numerical SIM coefficients are unchanged
+until new interaction weights are calibrated on chronological holdouts.
+Missing inputs or old data cannot produce a passing protection or
+first-read edge.
+
+Per-game output and acceptance include the advanced evidence status
+for *both* offenses. NGS 2026 passing/receiving files in the repository
+currently lag the planned Week 12 kickoff, with Burrow available through
+Week 8 and Shough through Week 7 in the NO–CIN audit. Label as historical,
+not current-week coverage, depth or protection.
