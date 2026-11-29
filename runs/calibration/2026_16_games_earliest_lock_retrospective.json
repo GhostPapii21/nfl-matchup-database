@@ -128,5 +128,42 @@
     "No claim of statistical betting edge: bootstrap interval includes positive model-minus-book difference",
     "Outcome provider ESPN, not reconciled to official NFL Gamebooks",
     "Previously seen historical game outcomes cannot create independent V7.3 test forecasts"
-  ]
+  ],
+  "exploratory_recalibration": {
+    "status": "DIAGNOSTIC_ONLY_NOT_PRODUCTION",
+    "n_games": 16,
+    "observed_home_wins": 13,
+    "observed_home_losses": 3,
+    "raw_team_win_brier": 0.198916,
+    "always_home_baseline_brier": 0.1875,
+    "leave_one_game_out_ridge_platt_brier": 0.147997,
+    "change_from_raw": -0.050919,
+    "method": "fit intercept and slope to 15 games and predict 16th using logistic sigmoid; quadratic penalty 2*(intercept^2+(slope-1)^2); repeat 16 times; source early locked team win probability only",
+    "reliability_bins": [
+      {
+        "range": "0-33%",
+        "games": 3,
+        "pred_mean": 0.251,
+        "observed_home_win_rate": 0.333
+      },
+      {
+        "range": "33-67%",
+        "games": 8,
+        "pred_mean": 0.442,
+        "observed_home_win_rate": 0.875
+      },
+      {
+        "range": "67-100%",
+        "games": 5,
+        "pred_mean": 0.802,
+        "observed_home_win_rate": 1
+      }
+    ],
+    "cautions": [
+      "13/16 home winners creates unusually strong sample imbalance; apparent calibration gain may not generalize",
+      "LOO models are trained on other scored games and are NOT frozen pregame V7.3 predictions",
+      "Do not replace V7.3 probability map with this old NFL43 fitted diagnostic",
+      "Uncertainty high; only three home losses and nonrepresentative schedule"
+    ]
+  }
 }
