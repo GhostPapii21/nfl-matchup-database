@@ -177,6 +177,21 @@ def verify_one(path: Path, n: int) -> dict:
             break
     if prices.get("actionable_bets")!=0:
         record["errors"].append("unvalidated betting recommendations detected")
+    # A simulation that follows a backup's last-three starts instead of the
+    # named game-day starter is NOT an accepted matchup projection.
+    expected_qbs=(meta.get("game") or {}).get("starter_qbs") or {}
+    for team,wanted in expected_qbs.items():
+        team_players=(meta.get("players") or {}).get(team) or []
+        starters=[p for p in team_players if p.get("role")=="QB"]
+        if len(starters)!=1 or starters[0].get("name","").casefold()!=str(wanted).casefold():
+            record["errors"].append(f"{team}: starting QB mismatch; wanted {wanted}")
+            continue
+        gsis=starters[0]["gsis"]
+        gr_qb=next((r for r in (doc.get("unconditional_records") or [])
+                    if r.get("method")=="gr" and r.get("market")=="pass_att"
+                    and r.get("player_id")==gsis),None)
+        if gr_qb is None or (gr_qb.get("distribution") or {}).get("mean",0)<5:
+            record["errors"].append(f"{team}: GR starting QB replay near-zero passing attempts")
     record["passed"] = not record["errors"]
     return record
 
