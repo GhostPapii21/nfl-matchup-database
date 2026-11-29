@@ -333,6 +333,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         "policy":"Historical trend rates do not enter V7.3 simulations until independent holdout calibration."
     }
     from . import orchestrator_checks as OC
+    from . import ngs_route_matchups as NGS_ROUTES
+    meta["ngs_route_matchups"] = NGS_ROUTES.build(board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
