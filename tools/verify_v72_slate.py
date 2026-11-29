@@ -121,7 +121,12 @@ def verify_one(path: Path, n: int) -> dict:
         if qb.get("status")=="MEASURED_HISTORICAL" and qb.get("latest_week",99)>11:
             record["errors"].append(f"{team}: NGS includes forbidden future week")
         if personnel.get("current_season_verified") is True:
-            record["errors"].append(f"{team}: 2025 personnel falsely marked current")
+            if (personnel.get("current_2026_source") !=
+                "data/coverage/sharp_public_team_scouting_2026.json"
+                or not personnel.get("current_2026_offense")):
+                record["errors"].append(f"{team}: current personnel lacks 2026 Sharp provenance")
+        elif personnel.get("status") not in ("HISTORICAL_ONLY","PARTIAL","MISSING"):
+            record["errors"].append(f"{team}: unclassified prior personnel evidence")
         if line.get("status") not in ("MISSING_LICENSED_EXPORT",
                                       "MEASURED_LICENSED_EXPORT","MISSING_PLAYER_TEAM",
                                       "REJECTED_PROVENANCE","REJECTED_SCHEMA"):
