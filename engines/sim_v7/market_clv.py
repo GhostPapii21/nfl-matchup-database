@@ -118,8 +118,8 @@ def evaluate(rows,kickoff,book,market,side,entry_utc=None,
         if float(entry["line"])==float(close["line"]):
             opposite=[r for r in rows if r.get("book")==book and r.get("market")==market
                       and r.get("side")!=side and r.get("captured_utc")==close.get("captured_utc")
-                      and (float(r.get("line"))==(-float(close["line"]) if market=="spread" else float(close["line"])))
-                      and r.get("price_american") is not None and r.get("line") is not None]
+                      and r.get("line") is not None and r.get("price_american") is not None
+                      and (float(r["line"])==(-float(close["line"]) if market=="spread" else float(close["line"])))]
             if opposite:
                 fair=fair_two_way(close["price_american"],opposite[0]["price_american"])
                 out["closing_fair_probability"]=round(fair,6)
