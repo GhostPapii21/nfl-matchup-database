@@ -151,6 +151,32 @@ def verify_one(path: Path, n: int) -> dict:
             break
     # A missing calibration map is an analytical gap, not proof the
     # research simulator failed to execute. Keep projection_ready=false.
+    # Exact-book, exact-line odds comparison exists for each game, but
+    # uncalibrated model output cannot claim a deployable EV edge.
+    prices=meta.get("sportsbook_price_comparison") or {}
+    separate=path.with_name(path.name.replace(".sim_v7.json",".fanduel_draftkings_prices.json"))
+    record["book_pricing"]={
+        "exists":separate.is_file(),
+        "quotes":len(prices.get("quotes") or []),
+        "model_calibrated":prices.get("calibrated"),
+        "decision_counts":{},
+    }
+    if prices.get("schema")!="sim-v73-price-aware-research/1":
+        record["errors"].append("missing FanDuel/DraftKings pricing engine")
+    if not separate.is_file():
+        record["errors"].append("missing separate FD/DK price receipt")
+    for q in prices.get("quotes") or []:
+        status=q.get("decision_status")
+        cnt=record["book_pricing"]["decision_counts"]
+        cnt[status]=cnt.get(status,0)+1
+        if q.get("actionable_edge") is True:
+            record["errors"].append("unvalidated actionable betting edge surfaced")
+            break
+        if q.get("book") not in ("fanduel","draftkings"):
+            record["errors"].append("unrecognized price source")
+            break
+    if prices.get("actionable_bets")!=0:
+        record["errors"].append("unvalidated betting recommendations detected")
     record["passed"] = not record["errors"]
     return record
 
