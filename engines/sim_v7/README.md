@@ -231,3 +231,39 @@ for *both* offenses. NGS 2026 passing/receiving files in the repository
 currently lag the planned Week 12 kickoff, with Burrow available through
 Week 8 and Shough through Week 7 in the NO–CIN audit. Label as historical,
 not current-week coverage, depth or protection.
+
+
+## V7.3.1 research price evaluation: actual FanDuel + DraftKings
+
+The SIM output now includes `meta.sportsbook_price_comparison` and a matching
+`<game_id>.fanduel_draftkings_prices.json` beside each simulation result.
+Quote inputs come from `dashboard/data/<game_id>.json.books.markets` with the
+**specific book's** price, quoted line, Over/Under odds, source, and capture time.
+The runner attempts a bounded, no-credential refresh from the repository's
+existing `pregame.sportsbooks` direct-public workflow; a refused/timeout
+provider is recorded and older quotes stay stale. The import merges only
+valid, two-sided, same-line pairs returned by `pregame.direct_books.books_block`.
+
+For each **matching player/market/book/line** and each MC/Bias/GR
+unconditional probability distribution, the audit computes:
+- Bookmaker's *raw* break-even implied probability from American odds;
+- No-vig fair market Over and Under percentages and the hold/overround;
+- Model conditional no-push probability for comparison at the exact line;
+- Push-aware research expected profit per dollar:
+  `P(win) * net_profit_at_price - P(loss)`, with pushes returning the stake;
+- Original timestamp, quote age, source provenance, and missing/stale flags.
+
+**No unvalidated edge is ever actionable.** This is not probability
+calibration. No-vig market prices provide a baseline for comparison, not
+ground truth: training/calibration require the *same exact version* of
+pregame simulated distributions, matched historical FanDuel/DraftKings
+timestamped prices, correctly settled outcomes, strictly chronological
+training/validation, and untouched final holdouts. Existing V7.0 PIT maps
+cannot validate V7.3. Nor may historically frozen evaluation games be used
+for fitting. Raw, positive-looking EV from an experimental distribution
+must not be described as proven profit.
+
+The Sunday runner's `V72_PRICE_FETCH_TIMEOUT` default is 210 seconds.
+The bounded refresh remains research-only and never bypasses geolocation
+or provider access refusals; if no fresh quote arrives, the quote and
+source gates stay `MISSING` or `STALE`.
