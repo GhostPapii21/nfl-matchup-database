@@ -337,6 +337,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     meta["ngs_route_matchups"] = NGS_ROUTES.build(board)
     from . import qb_disruption_targets as QB_DISRUPTION
     meta["qb_disruption_targets"] = QB_DISRUPTION.from_repo(game_id,board)
+    from . import ftn_blitz_target_profiles as FTN
+    meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report)
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
@@ -360,6 +362,8 @@ def write(doc: dict, out_dir: str) -> str:
         f.write(NGS_ROUTES.markdown(doc["meta"]["ngs_route_matchups"]))
         from . import qb_disruption_targets as QB_DISRUPTION
         f.write(QB_DISRUPTION.markdown(doc["meta"]["qb_disruption_targets"]))
+        from . import ftn_blitz_target_profiles as FTN
+        f.write(FTN.markdown(doc["meta"]["ftn_blitz_target_profiles"]))
     # Residual + unconditional kept beside primary artifact for Sunday receipts
     if doc.get("residual_records") is not None:
         rp = os.path.join(out_dir, f"{gid}.sim_v7.residual.json")
