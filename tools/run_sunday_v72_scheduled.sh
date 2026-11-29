@@ -21,7 +21,7 @@ fi
 # Free public sportsbook retrieval is best-effort: provider blocks, missing props,
 # and stale quotes are captured as gaps, not silently treated as a successful refresh.
 if python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout "${V72_PRICE_FETCH_TIMEOUT:-210}" --out "$OUT/book_refresh.json"; then
-  echo "BOOK_REFRESH_ATTEMPT=COMPLETE"
+  python -c 'import json,sys; v=json.load(open(sys.argv[1])); print("BOOK_REFRESH_PROVIDER_STATUS="+str((v.get("fetch") or {}).get("status","UNKNOWN")));print("BOOK_REFRESH_QUOTES_UPDATED="+str(v.get("quotes_updated",0)))' "$OUT/book_refresh.json"
 else
   echo "WARNING: BOOK_REFRESH_ATTEMPT=FAILED; existing quotes remain timestamped and cannot be called current"
 fi
