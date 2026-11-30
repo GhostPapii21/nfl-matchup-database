@@ -12,6 +12,15 @@ N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
 python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py
+# An actual 32-defense, 13-zone export is mandatory; never substitute fixture rows.
+python -m engines.spatial.export_defenses --cutoff "$SLATE" --out "$OUT/defenses_32x13_3windows.json"
+python - "$OUT/defenses_32x13_3windows.json" <<'PY'
+import json,sys,hashlib
+p=sys.argv[1]; d=json.load(open(p)); rows=d.get("rows",[])
+if len(rows)!=1248 or len({r["team"] for r in rows})!=32 or len({r["zone"] for r in rows})!=13:
+    raise SystemExit("REFUSED: incomplete historical defensive field-zone export")
+print("HISTORICAL_DEFENSE_EXPORT_VALIDATED rows=1248 sha256="+hashlib.sha256(open(p,"rb").read()).hexdigest())
+PY
 # Freeze directional offense-vs-defense diagnostics before simulated forecasts.
 # This records coverage destination and rushing lanes, but never invents pass-rush entry sides.
 python -m tools.pregame_directional_defense --slate "$SLATE" --out "$OUT/pregame_directional_defense.json"
@@ -70,7 +79,7 @@ for gid in "${GAMES[@]}"; do
     if python -m engines.spatial.slate --frozen "$OUT/out" --games "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/sp/$gid" &&
        python -m engines.spatial.report --sp "$OUT/sp/$gid" --out "$OUT/sp/$gid/heatmaps.html" &&
        python -m pipeline.dooe_game --game "$gid" --input "$OUT/out/$gid.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe/$gid" &&
-       python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid"; then
+       python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json"; then
       echo "ISOLATED_GAME_END=$gid status=0"
     else
       ENGINE_EXIT=5
