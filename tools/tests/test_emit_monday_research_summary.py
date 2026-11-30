@@ -13,13 +13,16 @@ def test_emit_three_sources_only_when_every_engine_has_market_rows(tmp_path):
              "team":"CAR","market":"rec_yds","method":engine,
              "trial_count":100000,"distribution":{"mean":41,"p50":38,"p90":81}}
         if engine=="sp":row["mode"]="matchup"
-        (folder/f"{g}{suffix}").write_text(json.dumps({"meta":{"projection_ready":False},"unconditional_records":[row]} if engine=="mc" else {"meta":{"projection_ready":False},"records":[row]}))
+        td={**row,"market":"anytime_td","distribution":{"mean":0.18,"p50":0.0,"p90":1.0}}
+        (folder/f"{g}{suffix}").write_text(json.dumps({"meta":{"projection_ready":False},"unconditional_records":[row,td]} if engine=="mc" else {"meta":{"projection_ready":False},"records":[row,td]}))
         d.append(folder)
     result=generate(g,*d)
     assert result["projection_ready"] is False
     assert result["pricing_freshness_certified"] is False
-    assert result["n_player_markets"]==3
+    assert result["n_player_markets"]==6
     assert {row["engine"] for row in result["rows"]}=={"sim_v7","sp","dooe"}
+    assert len([x for x in result["rows"] if x["market"]=="anytime_td"])==3
+    assert all(x["td_probability"]==pytest.approx(.18) for x in result["rows"] if x["market"]=="anytime_td")
     (d[2]/f"{g}.dooe.json").unlink()
     with pytest.raises(FileNotFoundError):
         generate(g,*d)
