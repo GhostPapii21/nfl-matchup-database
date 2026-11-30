@@ -11,6 +11,7 @@ OUT="${MONDAY_OUT:-/tmp/dooe-monday-core-${SLATE}}"
 if [[ "$N" -lt 100000 ]]; then echo "REFUSED_FEWER_THAN_100K"; exit 3; fi
 mkdir -p "$OUT/out"
 echo "CORE_START sha=$(git rev-parse HEAD) slate=$SLATE game=$GAME n=$N"
+python -m tools.research_probability_audit --lock research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json --calibration engines/sim_v7/calibration_v7.json --out "$OUT/probability_calibration_evidence.json"
 python -m engines.spatial.export_defenses --cutoff "$SLATE" --out "$OUT/defenses.json"
 python - "$OUT/defenses.json" <<'PY'
 import json,sys,hashlib
