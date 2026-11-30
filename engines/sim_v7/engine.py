@@ -49,7 +49,7 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
+ENGINE_VERSION = "sim_v7.3.2-gr-attribution-guard"
 
 
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
