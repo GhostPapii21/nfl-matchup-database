@@ -46,6 +46,9 @@ def generate(game:str, sim_dir:Path,sp_dir:Path,dooe_dir:Path):
                          "mean":d.get("mean"),"p50":d.get("p50"),
                          "p90":d.get("p90"),"trials":rec.get("trial_count"),
                          "calibration":rec.get("calibration_status","NOT_VALIDATED")})
+    got={x["engine"] for x in rows}
+    if got!=set(paths):
+        raise ValueError(f"player distribution outputs missing for engines {sorted(set(paths)-got)}")
     rows.sort(key=lambda x:(str(x["team"]),str(x["player"]),str(x["market"]),str(x["engine"]),str(x["method"])))
     return {"schema":"experimental-monday-model-receipts/1","game_id":game,
             "projection_ready":False,"pricing_freshness_certified":False,
