@@ -17,7 +17,8 @@ MARKETS = {
     "rush_rec_yards":"rush_rec_yds",
 }
 def norm(x):
-    return " ".join(str(x or "").casefold().split())
+    name=" ".join(str(x or "").casefold().split())
+    return {"kenny gainwell":"kenneth gainwell","thomas tremble":"tommy tremble"}.get(name,name)
 
 def compare(source: dict, model: dict):
     if source.get("game_id") != model.get("game_id"):
