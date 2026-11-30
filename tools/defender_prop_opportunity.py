@@ -66,7 +66,25 @@ def main():
   if doc.get("game",{}).get("date")!=a.slate:continue
   rows.append(score_game(doc))
  if not rows:raise SystemExit("NO_DATED_GAMES")
+ # Historical weekly data can include traded players on both defensive teams.
+ # Do not treat such duplicates as certified roster/position-based prop candidates.
+ teams_by_player={}
+ for game in rows:
+  for side in game["sides"]:
+   for p in side["sack_candidates"]:
+    if p.get("player"):teams_by_player.setdefault(p["player"],set()).add(side["defense"])
+ collisions={n:sorted(v) for n,v in teams_by_player.items() if len(v)>1}
+ for game in rows:
+  for side in game["sides"]:
+   for p in side["sack_candidates"]:
+    if p.get("player") in collisions:
+     p["status"]="ROSTER_COLLISION_HOLD"
+     p["active_status"]="REQUIRES_OFFICIAL_CURRENT_TEAM_VERIFICATION"
+     p["priority_index_uncalibrated"]=None
  a.out.parent.mkdir(parents=True,exist_ok=True)
- a.out.write_text(json.dumps({"status":"RESEARCH_ONLY","games":rows,"count":len(rows)},indent=2)+"\n")
- print(json.dumps({"count":len(rows),"status":"RESEARCH_ONLY_NOT_CALIBRATED","candidates":sum(len(s["sack_candidates"]) for g in rows for s in g["sides"])}))
+ a.out.write_text(json.dumps({"status":"RESEARCH_ONLY","games":rows,"count":len(rows),
+     "roster_collision_holds":collisions},indent=2)+"\n")
+ print(json.dumps({"count":len(rows),"status":"RESEARCH_ONLY_NOT_CALIBRATED",
+   "candidates":sum(len(s["sack_candidates"]) for g in rows for s in g["sides"]),
+   "roster_collision_holds":collisions}))
 if __name__=="__main__":main()
