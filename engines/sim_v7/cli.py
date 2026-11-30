@@ -446,6 +446,7 @@ def main(argv=None):
         if a.slate and cutoff > date.fromisoformat(a.slate):
             ap.error("cutoff must not be after slate date")
         SOURCE_CUTOFF = cutoff.isoformat()
+        D.configure_pbp_asof(SOURCE_CUTOFF)
     if a.cmd == "smoke":
         d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
         d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
