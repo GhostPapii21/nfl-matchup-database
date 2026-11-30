@@ -135,11 +135,12 @@ def _coverage_share_means(ctx, rec_ids, adj) -> list:
     """Historical Beta means tilted by coverage allocation multipliers (inferred/measured mix)."""
     base = _shares(ctx, "tgt", "pa", rec_ids) if rec_ids else []
     alloc = (adj.get("coverage_allocation") or {}).get("receivers") or {}
+    from . import opportunity as OP
     out = []
     for i, gs in enumerate(rec_ids):
         m, v = base[i]
-        from . import opportunity as OP
-        mult = OP.bounded_matchup_multiplier((alloc.get(gs) or {}).get("target_share_multiplier") or 1.0)
+        raw_mult = (alloc.get(gs) or {}).get("target_share_multiplier")
+        mult = OP.bounded_matchup_multiplier(1.0 if raw_mult is None else raw_mult)
         # Board target-share levels are applied once by opportunity.allocate_means.
         # Coverage here changes matchup-specific allocation only, avoiding double counting.
         m = float(np.clip(m * mult, 1e-3, 0.85))
