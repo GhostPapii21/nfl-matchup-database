@@ -1,0 +1,59 @@
+{
+  "schema": "2026-11-29-route-noon-odds-setup/1",
+  "created_for": "2026_12_SEA_SF",
+  "date_et": "2026-11-29",
+  "checked_repository_branch": "claude/sim-v7-three-method-engine-20261128",
+  "route_evidence": {
+    "ngs_source": "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz",
+    "weekly_source_max_week": 9,
+    "receiver": "Jaxon Smith-Njigba",
+    "ngs_latest_5_targeted_adot_yd": 11.082,
+    "ngs_latest_5_separation_yd": 2.692,
+    "ngs_latest_5_cushion_yd": 5.416,
+    "ngs_latest_5_intended_air_yards_pct": 53.215,
+    "pff_reviewed_source": "https://www.pff.com/nfl/players/jaxon-smith-njigba/129758",
+    "pff_public_projected_cover_snaps": {
+      "Deommodore Lenoir": 13.3,
+      "Renardo Green": 13.3,
+      "Upton Stout": 10.3
+    },
+    "pff_career_vs_green": {
+      "snaps": 39,
+      "yards": 169
+    },
+    "source_tier": "PUBLIC_REVIEWED_PROJECTED_EXPOSURE_NOT_ACTUAL_ROUTE_ASSIGNMENT",
+    "actual_route_types_available": false,
+    "play_level_defender_responsibility_available": false,
+    "model_route_yards_multiplier_applied": false
+  },
+  "noon_market_collection": {
+    "service_id": "crn-dc5vu9kipgvc73bb7im0",
+    "service_url": "https://dashboard.render.com/cron/crn-dc5vu9kipgvc73bb7im0",
+    "last_observed_service_deployment": "LIVE",
+    "utc_schedule": "2026-11-29T17:03:00Z",
+    "local_schedule": "2026-11-29 12:03 EST",
+    "allowed_quote_age_hours": 6,
+    "requires_book_name_and_update_timestamp": true,
+    "requires_10_games": true,
+    "current_quote_readiness": "NOT_YET_CAPTURED_NOON_NOT_REACHED",
+    "persist_to_postgres": "NOT_CONFIGURED_NO_MARKET_HISTORY_DATABASE_URL",
+    "archive_on_volatile_render_filesystem": true,
+    "automated_followup_monitor": "NOT_CREATED_AUTOMATIONS_PLAN_LIMIT_REACHED"
+  },
+  "probability_calibration": {
+    "engine": "sim_v7.3.0-opportunity-last5",
+    "eligible": false,
+    "reason": "exact-engine chronological untouched outcome holdout has not certified this simulator; historic 16 pregame locks are older team-level model, not V7.3 player props",
+    "no_promotion": true
+  },
+  "tests_passed": 94,
+  "test_suite": "engines/sim_v7/tests and sunday/tests/test_v7_schedule_ngs_acceptance.py",
+  "first_game_ngs_pff_research_run": "PASS_2000_CELL_VERIFIER",
+  "warnings": [
+    "No actual noon price lock yet: live collector scheduled for 12:03pm EST",
+    "Earlier DK/FD direct feed timed out; if quote timestamp not within six hours source will be rejected",
+    "Current PFF coverage projections are exposures not guarantees and NGS local feed does not contain full route types",
+    "Existing Render database lacks a configured connection in the noon cron worker; durable quote archive remains blocked",
+    "Never call 16 games proof of V7.3 player-prop calibration"
+  ]
+}

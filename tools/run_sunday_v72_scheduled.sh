@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Single-trigger NFL research orchestra: all 10 games and every evidence module.\n# Fail-closed execution manifest, no GitHub Actions. Research only.
+set -Eeuo pipefail
+cd "$(dirname "$0")/.."
+SLATE="2026-11-29"
+if [[ "${V72_FORCE:-0}" != "1" && "$(date -u +%F)" != "$SLATE" ]]; then
+  echo "NOT_DUE: scheduled one-day research run for $SLATE only"
+  exit 0
+fi
+OUT="${V72_OUT:-/tmp/sim-v72-sunday-2026-11-29}"
+N="${V72_N:-100000}"
+mkdir -p "$OUT/out"
+echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
+python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
+# Freeze directional offense-vs-defense diagnostics before simulated forecasts.
+# This records coverage destination and rushing lanes, but never invents pass-rush entry sides.
+python -m tools.pregame_directional_defense --slate "$SLATE" --out "$OUT/pregame_directional_defense.json"
+python -m tools.defender_prop_opportunity --slate "$SLATE" --out "$OUT/defensive_prop_candidates.json"
+python -m tools.walkforward_breakout_research --out "$OUT/breakout_prior_game_backtest.json"
+# Research-only breakout ceiling and route archetype watch, not a replacement
+# for the SIM probability/market-price engine until out-of-time calibrated.
+python -m tools.offensive_role_ceiling_research --slate "$SLATE" --out "$OUT/offensive_ceiling_opportunity.json"
+python -m unittest -q tools.tests.test_pregame_directional_defense tools.tests.test_defensive_backtest tools.tests.test_offensive_role_ceiling_research
+python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
+if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
+  echo "SHARP_PUBLIC_2026=CAPTURED"
+else
+  echo "WARNING: SHARP_PUBLIC_2026=UNAVAILABLE; source gate will remain MISSING"
+fi
+# Free public sportsbook retrieval is best-effort: provider blocks, missing props,
+# and stale quotes are captured as gaps, not silently treated as a successful refresh.
+if python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout "${V72_PRICE_FETCH_TIMEOUT:-210}" --out "$OUT/book_refresh.json"; then
+  python -c 'import json,sys; v=json.load(open(sys.argv[1])); print("BOOK_REFRESH_PROVIDER_STATUS="+str((v.get("fetch") or {}).get("status","UNKNOWN")));print("BOOK_REFRESH_QUOTES_UPDATED="+str(v.get("quotes_updated",0)))' "$OUT/book_refresh.json"
+else
+  echo "WARNING: BOOK_REFRESH_ATTEMPT=FAILED; existing quotes remain timestamped and cannot be called current"
+fi
+python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapshot.json"
+# Durable bookmaker history is optional until a database connection and
+# the psycopg driver are installed. Never claim CLV has been captured when
+# the worker's temporary disk is the only copy.
+if ! python -m tools.persist_market_quotes --input "$OUT/market_snapshot.json" --out "$OUT/market_storage.json" --sport NFL; then
+  echo "WARNING: MARKET_HISTORY_DB_WRITE_FAILED; market_storage.json records the gap"
+fi
+python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
+# The sole research trigger invokes the full SIM V7.3 engine for every game.
+# Engine internally invokes all sources: defense, offense, line/personnel,
+# NGS routes, QB contact, FTN true blitz/checkdowns, weather, odds and
+# calibration. Continue to receipts even when one game's execution fails.
+ENGINE_EXIT=0
+mapfile -t GAMES < <(python - <<'PY'
+import glob,json,os
+out=[]
+for p in glob.glob("dashboard/data/2026_*.json"):
+    try:
+        if json.load(open(p))["game"]["date"] == "2026-11-29":
+            out.append(os.path.basename(p)[:-5])
+    except (ValueError,KeyError,OSError):
+        pass
+print(*sorted(set(out)),sep="\n")
+PY
+)
+if [[ "${#GAMES[@]}" -ne 10 ]]; then
+  echo "REFUSED: expected ten Sunday game boards, found ${#GAMES[@]}" >&2
+  exit 3
+fi
+# Run each game in a fresh process so allocator and cached data are released.
+for gid in "${GAMES[@]}"; do
+  echo "ISOLATED_GAME_START=$gid"
+  if python -m engines.sim_v7.cli run --game "$gid" --n "$N" --out "$OUT/out"; then
+    echo "ISOLATED_GAME_END=$gid status=0"
+  else
+    rc=$?
+    ENGINE_EXIT=$rc
+    echo "ISOLATED_GAME_END=$gid status=$rc"
+  fi
+done
+echo "ENGINE_EXIT=$ENGINE_EXIT"
+# Fail if any of the required 14 modules was omitted from ANY game.
+# Distinguish source unavailable (visible gap) from not attempted (failure).
+ORCHESTRA_EXIT=0
+python -m tools.finalize_sunday_orchestra --dir "$OUT/out" --games "${GAMES[@]}" \
+  --out "$OUT/orchestra_manifest.json" || ORCHESTRA_EXIT=$?
+echo "ORCHESTRA_EXIT=$ORCHESTRA_EXIT"
+VERIFY_EXIT=0
+python tools/verify_v72_slate.py --dir "$OUT/out" --games "${GAMES[@]}" \
+  --n "$N" --summary "$OUT/verification.json" || VERIFY_EXIT=$?
+echo "VERIFY_EXIT=$VERIFY_EXIT"
+if [[ "$ENGINE_EXIT" != "0" || "$ORCHESTRA_EXIT" != "0" || "$VERIFY_EXIT" != "0" ]]; then
+  echo "REFUSED_ORCHESTRA_COMPLETION engine=$ENGINE_EXIT manifest=$ORCHESTRA_EXIT verify=$VERIFY_EXIT"
+  exit 5
+fi
+python tools/audit_missing_feeds.py --dir "$OUT/out" --games "${GAMES[@]}" --weather-audit "$OUT/weather_refresh.json" --out "$OUT/missing_feeds.json"
+echo "RESEARCH_ONLY_NOT_PROJECTION_READY; WEATHER_REFRESH_AUDIT=$OUT/weather_refresh.json"
+cat "$OUT/verification.json"

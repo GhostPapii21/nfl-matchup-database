@@ -1,0 +1,54 @@
+{
+  "schema": "sim-v73-independent-calibration-gaps/1",
+  "game_id": "2026_12_NO_CIN",
+  "engine": "sim_v7.3.0-opportunity-last5",
+  "projections_frozen_before_kickoff": true,
+  "locked_at_utc": "2026-11-29T00:54:26+00:00",
+  "official_kickoff_utc": "2026-11-29T18:00:00+00:00",
+  "probability_events": 2130,
+  "source_locked_commit": "c32cce107ea8f58fe811d6d502b1d14521079df6",
+  "lock_source_sha256": "2bc04398e5ff748910e48c8234d7b541e9f0d7732b8579b18c1754f97c6ce367",
+  "test_status": {
+    "regression_tests_passed": 67,
+    "first_game_simulation_trials": 1200000
+  },
+  "calibration_gate": {
+    "eligible": false,
+    "reasons": [
+      "ENGINE_VERSION_MISMATCH",
+      "FEATURE_SIGNATURE_MISSING_OR_MISMATCH",
+      "PROXY_OR_UNVERIFIED_MARKET_LINES",
+      "NO_EXACT_ENGINE_CHRONOLOGICAL_HOLDOUT"
+    ]
+  },
+  "NO_CIN_missing_both_teams": [
+    "receiver_routes_participation",
+    "secondary_route_assignments",
+    "verified_official_inactives",
+    "sportsbook_odds_api_authenticated",
+    "sportsbook_lines_fresh_6h",
+    "historical_pregame_line_snapshots",
+    "qb_ngs_through_week11",
+    "qb_first_read_pff",
+    "offensive_line_pass_blocking_pff",
+    "receiver_route_depth_pff",
+    "receiver_routes_run_pff"
+  ],
+  "working_sources": [
+    "NFL pbp and player outcomes 2024–2026 for research",
+    "2026 Sharp public team OL pressure and personnel snapshot",
+    "2026 NGS QB historical (Burrow through Week 8; Shough Week 7)",
+    "NWS live 8/10 games in Sunday rehearsal",
+    "full V7.3 100K first-game simulation",
+    "immortal pregame forecast archive SHA-256 checked"
+  ],
+  "other_known_sunday_gaps": [
+    "NWS hourly endpoints unavailable for ATL–MIN and NE–LAC in last rehearsal",
+    "Current CB/S route-specific assignments unavailable",
+    "2026 NGS route-chart imagery optional; aggregate feeds available",
+    "No 2026 exact-engine chronological untouched prediction test yet",
+    "No separately trained market baselines frozen before these forecasts"
+  ],
+  "calibration_policy": "Do not refit to post-game lock outcomes. Grade every frozen event using verified official source and group uncertainty by game; 30 independent games is provisional, not a certificate. Existing V7.0 map cannot certify V7.3.",
+  "projection_ready": false
+}

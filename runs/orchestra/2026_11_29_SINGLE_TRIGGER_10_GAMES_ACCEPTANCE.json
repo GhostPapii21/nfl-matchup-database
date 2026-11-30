@@ -1,0 +1,71 @@
+{
+  "schema": "nfl-sunday-single-trigger-execution-acceptance/1",
+  "date": "2026-11-29",
+  "rehearsal_source_commit": "f92d3bbe2ddbf7578cd9fbf40220fb3f2cab61bf",
+  "final_integrated_code_commit": "7b90c6505984200a9367d176bf809a9185db0b99",
+  "entrypoint": "tools/run_sunday_v72_scheduled.sh",
+  "testing": {
+    "full_single_trigger_rehearsal_passed": true,
+    "accepted_trials_per_scenario": 2000,
+    "simulation_methods": [
+      "mc",
+      "bias",
+      "gr"
+    ],
+    "scenarios_per_method": 4,
+    "ten_game_simulation_success_count": 10,
+    "ten_game_verifier_pass_count": 10,
+    "games_with_all_modules_triggered": 10,
+    "expected_games": 10,
+    "modules_per_game": 14,
+    "accounted_modules": 140,
+    "regression_tests_at_full_rehearsal": 104,
+    "regression_tests_after_suffix_and_injury_fixes": 106
+  },
+  "module_statuses": {
+    "EXECUTED": 97,
+    "EXECUTED_WITH_SOURCE_GAPS": 42,
+    "BLOCKED_MISSING_SOURCE": 1
+  },
+  "missing_source_detail": [
+    "ATL Penix Jr. name parser subsequently repaired; 2026 FTN profile has one invalid blitzer-count row, flagged and not silently imputed",
+    "Two weather refresh locations unavailable",
+    "FanDuel/DraftKings external fetch TIMEOUT; zero newer quotes confirmed",
+    "PostgreSQL market writer NOT_CONFIGURED, so temporary run files not durably stored",
+    "NGS receiver-vs-defender per-play route assignments and actual QB pressure/coverage-specific targets remain unavailable",
+    "Independent probability calibration unvalidated; projection_ready=false"
+  ],
+  "detected_and_repaired_during_acceptance": [
+    {
+      "game": "2026_12_NE_LAC",
+      "failure": "Drake Maye OUT yet listed as starter",
+      "resolution": "Named starter Tommy DeVito based on Patriots' published injury and game-plan notice"
+    },
+    {
+      "game": "2026_12_WAS_ARI",
+      "failure": "Multiple same-name Josh Johnson position identities",
+      "resolution": "Require one matching QB position"
+    },
+    {
+      "game": "2026_12_ATL_MIN",
+      "failure": "Penix Jr. initial suffix misparsed",
+      "resolution": "QB label normalizer drops Jr/Sr/II/III; 2026 FTN one invalid field remains flagged"
+    }
+  ],
+  "full_rehearsal_manifest_sha256": "2129ef5b86bd3931ad7bf849858acc63c5f7b7ecd78c75fe78c9782bd2dc9a4d",
+  "production_cron": {
+    "render_service_id": "crn-dc5kqbt6e07s73b58tm0",
+    "schedule_utc": "2026-11-29T13:00:00Z",
+    "configured_trials_per_method_scenario": 100000,
+    "auto_deploy": false
+  },
+  "no_duplicate_model_trigger": true,
+  "market_noon_cron_is_only_data_capture": "crn-dc5vu9kipgvc73bb7im0",
+  "certification": {
+    "all_required_modules_attempted": true,
+    "all_external_feeds_complete": false,
+    "probability_calibrated": false,
+    "live_betting_edge_certified": false,
+    "full_100k_schedule_yet_executed": false
+  }
+}

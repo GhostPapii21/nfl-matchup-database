@@ -1,0 +1,69 @@
+{
+  "schema": "sim-v73-fd-dk-calibration-repair/1",
+  "full_first_game": {
+    "game_id": "2026_12_NO_CIN",
+    "passed": true,
+    "trials_per_cell": 100000,
+    "cells": 12,
+    "sha256": "f91f13d222788d7da5c3080821c899665e1e12babd526c441fee65ca58d50c73",
+    "fd_dk_quotes": 54,
+    "actionable_bets": 0
+  },
+  "scheduled_rehearsal": {
+    "tests_passed": 57,
+    "smoke_deterministic": true,
+    "all_games_passed": true,
+    "verified_games": 10,
+    "expected_games": 10,
+    "accepted_trials_per_cell": 2000,
+    "cells_per_game": 12,
+    "fd_dk_quotes_evaluated": 600,
+    "book_refresh_status": "TIMEOUT",
+    "book_quotes_updated": 0,
+    "weather_refreshed": 8,
+    "missing_weather": [
+      "2026_12_ATL_MIN",
+      "2026_12_NE_LAC"
+    ],
+    "checksums": {
+      "2026_12_ATL_MIN": "6a3777c50f641e8f",
+      "2026_12_BAL_HOU": "c97c31c115b56d47",
+      "2026_12_LV_CLE": "58a557b73b878817",
+      "2026_12_NE_LAC": "a683c7f78a23a50f",
+      "2026_12_NO_CIN": "d41a5e670ac39387",
+      "2026_12_NYG_IND": "ab322a61b91551d3",
+      "2026_12_NYJ_MIA": "8c80002df7cfe672",
+      "2026_12_SEA_SF": "db2c4b3b3ab194e4",
+      "2026_12_TEN_JAX": "a0417576bb43ec81",
+      "2026_12_WAS_ARI": "6ff3299e56dea53c"
+    }
+  },
+  "calibration": {
+    "version": "sim_v7.3.0-opportunity-last5",
+    "validated": false,
+    "old_artifact_engine": "sim_v7.0.0",
+    "integrity_repair": "joint_bias_reweight retains rec<=targets and cmp<=attempts",
+    "full_strength_calibration_requires_gate": true,
+    "historical_fanduel_dk_quotes": "stored on 13 completed locked games; not available for training",
+    "raw_ev_status": "RESEARCH_ONLY_NOT_VERIFIED_BETTING_EDGE"
+  },
+  "missing_checks_no_cin": {
+    "historical_pregame_line_snapshots": 20,
+    "offensive_line_pass_blocking_pff": 20,
+    "qb_first_read_pff": 20,
+    "qb_ngs_air_yards": 6,
+    "qb_ngs_through_week11": 20,
+    "qb_ngs_time_to_throw": 6,
+    "qb_pressure_blitz_splits": 2,
+    "receiver_route_depth_pff": 20,
+    "receiver_routes_participation": 20,
+    "receiver_routes_run_pff": 20,
+    "secondary_route_assignments": 20,
+    "sportsbook_lines_fresh_6h": 20,
+    "sportsbook_odds_api_authenticated": 20,
+    "verified_official_inactives": 20,
+    "weather_forecast": 4,
+    "weather_forecast_fresh_12h": 4
+  },
+  "projection_ready": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "sim-v72-render-automation-smoke/1",
+  "service_id": "crn-dc5kqbt6e07s73b58tm0",
+  "dashboard_url": "https://dashboard.render.com/cron/crn-dc5kqbt6e07s73b58tm0",
+  "tested_at_utc": "2026-11-28T21:59:06Z",
+  "run_id": "crn-dc5kqbt6e07s73b58tm0-1795903041",
+  "run_outcome": "successful",
+  "code_commit": "a48caa3e37503b49c11fcd5493c14a82ca6fa552",
+  "tests": "23 passed in 18.98s",
+  "smoke": "deterministic true",
+  "games_verified": 10,
+  "trial_count_per_cell": 2000,
+  "all_ok": true,
+  "model": "sim_v7.2.0-opportunity",
+  "scheduled_utc": "2026-11-29T13:00:00Z",
+  "schedule_et": "2026-11-29 08:00 EST",
+  "environment_restoration": {
+    "requested_at_utc": "2026-11-28T21:59:11Z",
+    "V72_FORCE": "0",
+    "V72_N": "100000",
+    "deploy_id": "dep-dc5ktbsipgvc73coilb0",
+    "status": "LIVE",
+    "deployed_at_utc": "2026-11-28T22:00:20Z",
+    "confirmed_full_run_defaults": true
+  },
+  "projection_ready": false,
+  "notes": [
+    "Scheduled run is research only. No fresh V7.2 chronological holdout calibration.",
+    "Render manual smoke tested with explicit one-off force and 2000 trials; reverted defaults for tomorrow.",
+    "Full 100000x12x10 run already independently completed in Vercel and artifact hashes committed."
+  ]
+}

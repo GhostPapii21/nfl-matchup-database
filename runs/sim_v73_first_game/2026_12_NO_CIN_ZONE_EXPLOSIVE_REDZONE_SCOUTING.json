@@ -1,0 +1,205 @@
+{
+  "schema": "nfl-matchup-conditional-projection-audit/1",
+  "game_id": "2026_12_NO_CIN",
+  "as_of": "2026-11-29 pregame",
+  "basis": [
+    "2026 nflverse PBP through week11",
+    "2026 NO_CIN original matchup board",
+    "NGS receiving five most recent available weeks",
+    "FTN blitz/checkdown source",
+    "Saints official Jordan Howden starter change",
+    "Cincinnati official Washington game recap"
+  ],
+  "evidence": {
+    "new_orleans_defense_eight_game_board": {
+      "zone_rate": 0.739,
+      "pass_explosive_20_plus": 29,
+      "pass_explosive_pg": 3.625,
+      "rush_explosive": 13,
+      "te_explosive_passes": 7,
+      "pass_td": 12,
+      "rush_td": 10,
+      "wr_rec_td": 4,
+      "te_rec_td": 6,
+      "rb_rec_td": 2,
+      "te_receiving_yards_allowed_pg": 67.38
+    },
+    "new_orleans_latest_five_opponent_games": {
+      "weeks": [
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "pass_explosives_by_game": [
+        6,
+        4,
+        4,
+        4,
+        1
+      ],
+      "pass_explosive_total": 19,
+      "passing_td_allowed": 7,
+      "rushing_td_allowed": 3
+    },
+    "cincinnati_defense_eight_game_board": {
+      "pass_explosives": 27,
+      "pass_td": 11,
+      "rush_td": 7,
+      "wr_rec_td": 9,
+      "te_rec_td": 2,
+      "rb_rec_td": 0
+    },
+    "bengals_washington_game": {
+      "total_identified_pass_targets": 40,
+      "JaMarrChase": {
+        "targets": 9,
+        "catches": 5,
+        "yards": 31
+      },
+      "TeeHiggins": {
+        "targets": 3,
+        "catches": 2,
+        "yards": 43
+      },
+      "MikeGesicki": {
+        "targets": 6,
+        "catches": 5,
+        "yards": 77
+      },
+      "JackEndries": {
+        "targets": 5,
+        "catches": 4,
+        "yards": 33
+      },
+      "DrewSample": {
+        "targets": 1,
+        "catches": 1,
+        "yards": 9
+      },
+      "ChaseBrown": {
+        "targets": 8,
+        "catches": 5,
+        "yards": 30
+      },
+      "SamajePerine": {
+        "targets": 4,
+        "catches": 4,
+        "yards": 71
+      },
+      "TE_group_target_share": 0.3
+    },
+    "cincinnati_last_five_red_zone_targets_inside20": {
+      "total_team": 31,
+      "Chase": 7,
+      "Higgins": 7,
+      "Gesicki": 3,
+      "Brown": 3,
+      "Endries": 3,
+      "Sample": 2
+    },
+    "cincinnati_last_five_red_zone_rushes_inside20": {
+      "Brown": 4,
+      "Perine": 7
+    },
+    "new_orleans_last_five_offense": {
+      "ChrisOlave": {
+        "targets": 48,
+        "catches": 29,
+        "yards": 329,
+        "red_zone_targets": 4
+      },
+      "DevaughnVele": {
+        "targets": 24,
+        "catches": 19,
+        "yards": 203,
+        "red_zone_targets": 2
+      }
+    }
+  },
+  "availability": {
+    "JustinReid": "RELEASED_2026-11-20",
+    "JordanHowden": "NEW_STARTER",
+    "TeeHiggins": "QUESTIONABLE_HAMSTRING",
+    "MikeGesicki": "ACTIVE"
+  },
+  "likely_zone_responsibility_not_charted": {
+    "Chase": "Outside vs Martin Emerson Jr. or Quincy Riley, plus corner/safety zone hand-offs; do not claim shadow percentage",
+    "Higgins": "Outside vs Kool-Aid McKinstry and CB zone help, plus Julian Blackmon",
+    "Gesicki": "Intermediate slots/seams versus Kaden Elliss, Pete Werner when on field, Jordan Howden/Julian Blackmon and STAR Jonas Sanker; assignments not confirmed",
+    "Olave": "Outside vs Daxton Hill and other Bengals boundary CB responsibilities",
+    "Vele": "Intermediate slot/outside against safeties Jordan Battle and zone-underneath defenders"
+  },
+  "sim_v73_unadjusted_mean": {
+    "Chase": {
+      "receptions": 7.3,
+      "yards": 98.1
+    },
+    "Higgins": {
+      "receptions": 4.6,
+      "yards": 65.3
+    },
+    "Gesicki": {
+      "receptions": 2.3,
+      "yards": 26.1
+    },
+    "ChaseBrown": {
+      "rushing_yards": 33.8,
+      "receiving_yards": 32,
+      "rush_plus_receive_yards": 65.8
+    },
+    "Olave": {
+      "receptions": 5.3,
+      "yards": 67.5
+    },
+    "Vele": {
+      "receptions": 3,
+      "yards": 35.9
+    }
+  },
+  "conditional_scouting_ranges_not_calibrated": {
+    "Chase": {
+      "targets": "10-12",
+      "receptions": "7-9",
+      "receiving_yards": "85-110",
+      "condition": "healthy, normal full playing time"
+    },
+    "Higgins": {
+      "targets": "5-7",
+      "receptions": "4-5",
+      "receiving_yards": "55-75",
+      "condition": "active with no hamstring snap limit; otherwise reduce materially"
+    },
+    "Gesicki": {
+      "targets": "4-5",
+      "receptions": "3-4",
+      "receiving_yards": "35-50",
+      "condition": "TE exposure near 7.75 opponent TE targets/game, 53% Gesicki recent TE group share, no proven role promotion"
+    },
+    "ChaseBrown": {
+      "rushing_yards": "35-45",
+      "receiving_yards": "25-35",
+      "rush_plus_receive_yards": "60-80",
+      "condition": "10-12 carries plus receiving opportunity; Perine shares goal line"
+    },
+    "Olave": {
+      "receptions": "5-7",
+      "receiving_yards": "60-85",
+      "condition": "healthy, Shough sustained pass volume"
+    },
+    "Vele": {
+      "receptions": "3-4",
+      "receiving_yards": "30-50",
+      "condition": "4-6 targets and ability to protect Shough"
+    }
+  },
+  "limits": [
+    "Conditional ranges are analyst scenarios not executed/proven probability adjustments",
+    "No play-level receiver defensive zone assignment or route participation measurement",
+    "NWS rain effects not calibrated",
+    "Previous model defender list included released Justin Reid; never treat his historical defender allowances as Sunday matchup",
+    "Saints defense sample of eight games and last-five sample differ",
+    "No independently validated probability calibration and no confirmed fresh bookmaker lines"
+  ]
+}
