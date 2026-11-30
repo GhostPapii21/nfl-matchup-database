@@ -17,7 +17,10 @@ python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_accep
 python -m tools.pregame_directional_defense --slate "$SLATE" --out "$OUT/pregame_directional_defense.json"
 python -m tools.defender_prop_opportunity --slate "$SLATE" --out "$OUT/defensive_prop_candidates.json"
 python -m tools.walkforward_breakout_research --out "$OUT/breakout_prior_game_backtest.json"
-python -m unittest -q tools.tests.test_pregame_directional_defense tools.tests.test_defensive_backtest
+# Research-only breakout ceiling and route archetype watch, not a replacement
+# for the SIM probability/market-price engine until out-of-time calibrated.
+python -m tools.offensive_role_ceiling_research --slate "$SLATE" --out "$OUT/offensive_ceiling_opportunity.json"
+python -m unittest -q tools.tests.test_pregame_directional_defense tools.tests.test_defensive_backtest tools.tests.test_offensive_role_ceiling_research
 python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
 if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
   echo "SHARP_PUBLIC_2026=CAPTURED"
