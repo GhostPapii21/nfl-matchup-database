@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Single-trigger NFL research orchestra: all 10 games and every evidence module.\n# Fail-closed execution manifest, no GitHub Actions. Research only.
 set -Eeuo pipefail
+trap 'rc=$?; echo "SUNDAY_PIPELINE_ERROR line=$LINENO status=$rc command=$BASH_COMMAND" >&2' ERR
+trap 'rc=$?; echo "SUNDAY_PIPELINE_EXIT_STATUS=$rc"' EXIT
 cd "$(dirname "$0")/.."
 SLATE="${V72_SLATE:-$(date -u +%F)}"
 if [[ "${V72_FORCE:-0}" != "1" && "$(date -u +%F)" != "$SLATE" ]]; then
@@ -30,19 +32,25 @@ python -m tools.walkforward_breakout_research --out "$OUT/breakout_prior_game_ba
 # for the SIM probability/market-price engine until out-of-time calibrated.
 python -m tools.offensive_role_ceiling_research --slate "$SLATE" --out "$OUT/offensive_ceiling_opportunity.json"
 python -m unittest -q tools.tests.test_pregame_directional_defense tools.tests.test_defensive_backtest tools.tests.test_offensive_role_ceiling_research
+echo "PHASE_WEATHER_START"
 python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
+echo "PHASE_WEATHER_END"
+echo "PHASE_SHARP_PUBLIC_START"
 if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
   echo "SHARP_PUBLIC_2026=CAPTURED"
 else
   echo "WARNING: SHARP_PUBLIC_2026=UNAVAILABLE; source gate will remain MISSING"
 fi
+echo "PHASE_SHARP_PUBLIC_END"
 # Free public sportsbook retrieval is best-effort: provider blocks, missing props,
 # and stale quotes are captured as gaps, not silently treated as a successful refresh.
+echo "PHASE_BOOK_REFRESH_START"
 if python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-timeout "${V72_PRICE_FETCH_TIMEOUT:-210}" --out "$OUT/book_refresh.json"; then
   python -c 'import json,sys; v=json.load(open(sys.argv[1])); print("BOOK_REFRESH_PROVIDER_STATUS="+str((v.get("fetch") or {}).get("status","UNKNOWN")));print("BOOK_REFRESH_QUOTES_UPDATED="+str(v.get("quotes_updated",0)))' "$OUT/book_refresh.json"
 else
   echo "WARNING: BOOK_REFRESH_ATTEMPT=FAILED; existing quotes remain timestamped and cannot be called current"
 fi
+echo "PHASE_BOOK_REFRESH_END"
 python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapshot.json"
 # Durable bookmaker history is optional until a database connection and
 # the psycopg driver are installed. Never claim CLV has been captured when
