@@ -28,3 +28,16 @@ def test_gr_no_known_active_rusher_keeps_other():
 def test_gr_invalid_missing_input_rejected(missing,yards,weights,existing):
     with pytest.raises(ValueError):
         redistribute(np.random.default_rng(1),missing,yards,weights,existing)
+
+
+def test_gr_yardage_tilt_does_not_scale_counts_or_touchdowns():
+    from engines.sim_v7.gr_redistribution import stat_scalers
+    keys=[("rb","car"),("rb","rushyds"),("wr","rec"),("wr","recyds"),
+          ("qb","att"),("qb","passyds"),("rb","rushtd")]
+    assert stat_scalers(keys,.8).tolist()==pytest.approx([1,.8,1,.8,1,.8,1])
+
+@pytest.mark.parametrize("bad",[0,-1,float("nan"),float("inf")])
+def test_gr_scaling_rejects_invalid_factor(bad):
+    from engines.sim_v7.gr_redistribution import stat_scalers
+    with pytest.raises(ValueError):
+        stat_scalers([("rb","car")],bad)
