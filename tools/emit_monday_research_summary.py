@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-MARKETS={"targets","receptions","rec_yds","rush_att","rush_yds","rush_rec_yds","pass_yds"}
+MARKETS={"targets","receptions","rec_yds","rush_att","rush_yds","rush_rec_yds","pass_yds","anytime_td","rec_td","rush_td"}
 MAX_ROWS=150
 
 def _sha(path:Path) -> str:
@@ -41,15 +41,21 @@ def generate(game:str, sim_dir:Path,sp_dir:Path,dooe_dir:Path):
             d=rec.get("distribution")
             if not isinstance(d,dict) or not d:
                 continue
+            # Anytime-TD distributions are binary; mean is the share of trials with >=1 TD.
+            prob = float(d["mean"]) if market=="anytime_td" and isinstance(d.get("mean"),(float,int)) else None
+            if prob is not None and not (0 <= prob <= 1):
+                raise ValueError(f"invalid anytime TD probability for {rec.get('player_name')}")
             rows.append({"engine":name,"method":rec.get("method"),
                          "player":rec.get("player_name"),"team":rec.get("team"),
                          "market":market,
-                         "mean":d.get("mean"),"p50":d.get("p50"),
+                         "mean":d.get("mean"),"td_probability":prob,"p50":d.get("p50"),
                          "p90":d.get("p90"),"trials":rec.get("trial_count"),
                          "calibration":rec.get("calibration_status","NOT_VALIDATED")})
     got={x["engine"] for x in rows}
     if got!=set(paths):
         raise ValueError(f"player distribution outputs missing for engines {sorted(set(paths)-got)}")
+    if not any(x["market"]=="anytime_td" for x in rows):
+        raise ValueError("no simulated anytime TD distributions in research summary")
     rows.sort(key=lambda x:(str(x["team"]),str(x["player"]),str(x["market"]),str(x["engine"]),str(x["method"])))
     return {"schema":"experimental-monday-model-receipts/1","game_id":game,
             "projection_ready":False,"pricing_freshness_certified":False,
