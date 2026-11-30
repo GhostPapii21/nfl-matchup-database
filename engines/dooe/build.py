@@ -61,7 +61,14 @@ def teams_slate(ctx: Context, gid, fz_meta, cutoff, season=2026, sp_variant=SP_V
         base = {p["gsis"] for p in plist if p.get("role") == "SKILL"}
         qb = next((p["gsis"] for p in plist if p.get("role") == "QB"), None)
         c = census(tm, season, week, cutoff, base, exclude)
-        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) | (base - exclude))
+        if c.empty or c.player_id.duplicated().any():
+            raise ValueError(f"{tm}: missing or duplicate roster census")
+        rejected = set(c.loc[c.reason.str.startswith("EXCLUDED"), "player_id"]) | exclude
+        if base - set(c.player_id) - exclude:
+            raise ValueError(f"{tm}: base players missing from roster census")
+        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) - rejected)
+        if not qb or qb in exclude:
+            raise ValueError(f"{tm}: missing or excluded starting QB")
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         spec = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS[sp_variant])
         e = state.get(tm, {"rush": {}, "tgt": {}})
