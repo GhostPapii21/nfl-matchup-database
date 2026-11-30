@@ -90,6 +90,17 @@ def book_lines(board: dict, ctxs: dict) -> dict:
             out[kind] = dict(sides=mk.get("sides"), lines=lines)
         elif kind in BOOK_MARKETS and norm(who) in name2id:
             out.setdefault((name2id[norm(who)], BOOK_MARKETS[kind]), []).extend(lines)
+    # Last-observed external odds are research thresholds, not book-verified
+    # quotes; keep an explicit non-actionable source label.
+    from tools.research_line_thresholds import load as research_lines
+    gid=(board.get("game") or {}).get("game_id","")
+    for (name,market),vals in research_lines(gid).items():
+        gs=name2id.get(norm(name))
+        if gs is None:continue
+        existing=out.setdefault((gs,market),[])
+        for line in vals:
+            if not any(x.get("book")=="research_reference" and x.get("line")==line for x in existing):
+                existing.append({"book":"research_reference","line":line,"verified_book_quote":False})
     return out
 
 
