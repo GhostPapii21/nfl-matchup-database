@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SLATE="${NOON_MARKET_SLATE:-2026-11-29}"
+EXPECTED_GAMES="${NOON_MARKET_EXPECTED_GAMES:-1}"
+if [[ "$SLATE" == "2026-11-29" && -z "${NOON_MARKET_EXPECTED_GAMES:-}" ]]; then EXPECTED_GAMES=10; fi
 NOW_ET="$(TZ=America/New_York date +%F)"
 if [[ "${NOON_MARKET_FORCE:-0}" != "1" && "$NOW_ET" != "$SLATE" ]]; then
   echo "NOT_DUE: market price lock scheduled for $SLATE"
@@ -21,6 +23,7 @@ else
 fi
 echo "PRICE_LOCK_ATTEMPT_UTC=$(date -u +%FT%TZ)"
 if ! python -m tools.lock_noon_sportsbook_quotes --boards dashboard/data \
+        --slate "$SLATE" --expected-games "$EXPECTED_GAMES" \
         --out "$OUT/noon_market_lock.json"; then
   echo "INCOMPLETE_NOON_LOCK: freshness or game coverage gap; see lock file"
   # Preserve as much evidence as possible in Render run logs.
