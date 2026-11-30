@@ -1,0 +1,525 @@
+{
+ "what": "LOSO test of environment/defense factors beyond market + season-to-date volume",
+ "seasons": [
+  2018,
+  2020,
+  2022,
+  2024,
+  2025,
+  2026
+ ],
+ "team_games": 3134,
+ "weather_rows_outdoor_with_wind": 1790,
+ "tests": {
+  "targets": {
+   "weather_wind15_cold32": {
+    "n": 2262,
+    "outcome": "targets",
+    "factors": {
+     "wind15": {
+      "coef": -0.897,
+      "ci90": [
+       -2.038,
+       0.044
+      ]
+     },
+     "cold32": {
+      "coef": -0.474,
+      "ci90": [
+       -1.588,
+       0.569
+      ]
+     }
+    },
+    "oos_mae_base": 6.368,
+    "oos_mae_with": 6.372,
+    "oos_mae_change_ci90": [
+     -0.0058,
+     0.0139
+    ]
+   },
+   "rest_short_bye_diff": {
+    "n": 2558,
+    "outcome": "targets",
+    "factors": {
+     "short_rest": {
+      "coef": 0.262,
+      "ci90": [
+       -0.77,
+       1.315
+      ]
+     },
+     "off_bye": {
+      "coef": -1.075,
+      "ci90": [
+       -2.125,
+       0.116
+      ]
+     },
+     "rest_diff": {
+      "coef": -0.047,
+      "ci90": [
+       -0.171,
+       0.081
+      ]
+     }
+    },
+    "oos_mae_base": 6.381,
+    "oos_mae_with": 6.379,
+    "oos_mae_change_ci90": [
+     -0.017,
+     0.0106
+    ]
+   },
+   "travel_miles_tz": {
+    "n": 2558,
+    "outcome": "targets",
+    "factors": {
+     "travel_1500": {
+      "coef": -1.075,
+      "ci90": [
+       -2.088,
+       -0.051
+      ]
+     },
+     "tz_east": {
+      "coef": 0.126,
+      "ci90": [
+       -0.323,
+       0.622
+      ]
+     }
+    },
+    "oos_mae_base": 6.381,
+    "oos_mae_with": 6.382,
+    "oos_mae_change_ci90": [
+     -0.0079,
+     0.0094
+    ]
+   },
+   "opp_defense_takeaways_std": {
+    "n": 2558,
+    "outcome": "targets",
+    "factors": {
+     "def_std_to": {
+      "coef": 0.651,
+      "ci90": [
+       0.052,
+       1.256
+      ]
+     }
+    },
+    "oos_mae_base": 6.381,
+    "oos_mae_with": 6.388,
+    "oos_mae_change_ci90": [
+     -0.0027,
+     0.0152
+    ]
+   }
+  },
+  "catch_rate": {
+   "weather_wind15_cold32": {
+    "n": 2262,
+    "outcome": "catch_rate",
+    "factors": {
+     "wind15": {
+      "coef": -0.018,
+      "ci90": [
+       -0.031,
+       -0.004
+      ]
+     },
+     "cold32": {
+      "coef": -0.008,
+      "ci90": [
+       -0.021,
+       0.007
+      ]
+     }
+    },
+    "oos_mae_base": 0.072,
+    "oos_mae_with": 0.072,
+    "oos_mae_change_ci90": [
+     -0.0002,
+     0.0002
+    ]
+   },
+   "rest_short_bye_diff": {
+    "n": 2558,
+    "outcome": "catch_rate",
+    "factors": {
+     "short_rest": {
+      "coef": 0.01,
+      "ci90": [
+       -0.001,
+       0.021
+      ]
+     },
+     "off_bye": {
+      "coef": -0.003,
+      "ci90": [
+       -0.014,
+       0.011
+      ]
+     },
+     "rest_diff": {
+      "coef": 0.001,
+      "ci90": [
+       -0.001,
+       0.002
+      ]
+     }
+    },
+    "oos_mae_base": 0.072,
+    "oos_mae_with": 0.072,
+    "oos_mae_change_ci90": [
+     -0.0001,
+     0.0001
+    ]
+   },
+   "travel_miles_tz": {
+    "n": 2558,
+    "outcome": "catch_rate",
+    "factors": {
+     "travel_1500": {
+      "coef": 0.002,
+      "ci90": [
+       -0.011,
+       0.015
+      ]
+     },
+     "tz_east": {
+      "coef": -0.0,
+      "ci90": [
+       -0.006,
+       0.005
+      ]
+     }
+    },
+    "oos_mae_base": 0.072,
+    "oos_mae_with": 0.072,
+    "oos_mae_change_ci90": [
+     0.0,
+     0.0001
+    ]
+   },
+   "opp_defense_takeaways_std": {
+    "n": 2558,
+    "outcome": "catch_rate",
+    "factors": {
+     "def_std_to": {
+      "coef": 0.002,
+      "ci90": [
+       -0.005,
+       0.009
+      ]
+     }
+    },
+    "oos_mae_base": 0.072,
+    "oos_mae_with": 0.072,
+    "oos_mae_change_ci90": [
+     -0.0,
+     0.0001
+    ]
+   }
+  },
+  "rec_yds": {
+   "weather_wind15_cold32": {
+    "n": 2262,
+    "outcome": "rec_yds",
+    "factors": {
+     "wind15": {
+      "coef": -16.779,
+      "ci90": [
+       -27.272,
+       -7.065
+      ]
+     },
+     "cold32": {
+      "coef": -6.241,
+      "ci90": [
+       -15.82,
+       4.979
+      ]
+     }
+    },
+    "oos_mae_base": 55.615,
+    "oos_mae_with": 55.43,
+    "oos_mae_change_ci90": [
+     -0.3472,
+     -0.0068
+    ]
+   },
+   "rest_short_bye_diff": {
+    "n": 2558,
+    "outcome": "rec_yds",
+    "factors": {
+     "short_rest": {
+      "coef": 8.148,
+      "ci90": [
+       -3.159,
+       18.518
+      ]
+     },
+     "off_bye": {
+      "coef": -8.464,
+      "ci90": [
+       -16.675,
+       0.802
+      ]
+     },
+     "rest_diff": {
+      "coef": 0.284,
+      "ci90": [
+       -0.638,
+       1.162
+      ]
+     }
+    },
+    "oos_mae_base": 55.614,
+    "oos_mae_with": 55.6,
+    "oos_mae_change_ci90": [
+     -0.1138,
+     0.0913
+    ]
+   },
+   "travel_miles_tz": {
+    "n": 2558,
+    "outcome": "rec_yds",
+    "factors": {
+     "travel_1500": {
+      "coef": -10.09,
+      "ci90": [
+       -19.647,
+       -2.015
+      ]
+     },
+     "tz_east": {
+      "coef": 3.632,
+      "ci90": [
+       -0.349,
+       7.765
+      ]
+     }
+    },
+    "oos_mae_base": 55.614,
+    "oos_mae_with": 55.634,
+    "oos_mae_change_ci90": [
+     -0.0767,
+     0.1015
+    ]
+   },
+   "opp_defense_takeaways_std": {
+    "n": 2558,
+    "outcome": "rec_yds",
+    "factors": {
+     "def_std_to": {
+      "coef": 6.54,
+      "ci90": [
+       1.225,
+       11.71
+      ]
+     }
+    },
+    "oos_mae_base": 55.614,
+    "oos_mae_with": 55.626,
+    "oos_mae_change_ci90": [
+     -0.0867,
+     0.1009
+    ]
+   }
+  },
+  "to": {
+   "weather_wind15_cold32": {
+    "n": 2262,
+    "outcome": "to",
+    "factors": {
+     "wind15": {
+      "coef": 0.008,
+      "ci90": [
+       -0.142,
+       0.171
+      ]
+     },
+     "cold32": {
+      "coef": 0.0,
+      "ci90": [
+       -0.167,
+       0.157
+      ]
+     }
+    },
+    "oos_mae_base": 0.881,
+    "oos_mae_with": 0.882,
+    "oos_mae_change_ci90": [
+     0.0002,
+     0.0016
+    ]
+   },
+   "rest_short_bye_diff": {
+    "n": 2558,
+    "outcome": "to",
+    "factors": {
+     "short_rest": {
+      "coef": -0.131,
+      "ci90": [
+       -0.257,
+       -0.011
+      ]
+     },
+     "off_bye": {
+      "coef": -0.082,
+      "ci90": [
+       -0.254,
+       0.08
+      ]
+     },
+     "rest_diff": {
+      "coef": 0.0,
+      "ci90": [
+       -0.017,
+       0.016
+      ]
+     }
+    },
+    "oos_mae_base": 0.881,
+    "oos_mae_with": 0.881,
+    "oos_mae_change_ci90": [
+     -0.0012,
+     0.0016
+    ]
+   },
+   "travel_miles_tz": {
+    "n": 2558,
+    "outcome": "to",
+    "factors": {
+     "travel_1500": {
+      "coef": -0.141,
+      "ci90": [
+       -0.28,
+       -0.015
+      ]
+     },
+     "tz_east": {
+      "coef": 0.029,
+      "ci90": [
+       -0.036,
+       0.085
+      ]
+     }
+    },
+    "oos_mae_base": 0.881,
+    "oos_mae_with": 0.881,
+    "oos_mae_change_ci90": [
+     -0.0009,
+     0.0018
+    ]
+   },
+   "opp_defense_takeaways_std": {
+    "n": 2558,
+    "outcome": "to",
+    "factors": {
+     "def_std_to": {
+      "coef": 0.128,
+      "ci90": [
+       0.048,
+       0.203
+      ]
+     }
+    },
+    "oos_mae_base": 0.881,
+    "oos_mae_with": 0.88,
+    "oos_mae_change_ci90": [
+     -0.0028,
+     0.0006
+    ]
+   }
+  }
+ },
+ "regression_to_mean": {
+  "off_targets": {
+   "std": {
+    "persist_fraction": 0.498,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.432,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.37,
+    "n": 2558
+   }
+  },
+  "off_epa": {
+   "std": {
+    "persist_fraction": 0.123,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.03,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.019,
+    "n": 2558
+   }
+  },
+  "off_to": {
+   "std": {
+    "persist_fraction": 0.048,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.014,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.017,
+    "n": 2558
+   }
+  },
+  "def_targets": {
+   "std": {
+    "persist_fraction": 0.224,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.152,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.151,
+    "n": 2558
+   }
+  },
+  "def_epa": {
+   "std": {
+    "persist_fraction": 0.08,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.084,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.06,
+    "n": 2558
+   }
+  },
+  "def_to": {
+   "std": {
+    "persist_fraction": 0.128,
+    "n": 2558
+   },
+   "l5": {
+    "persist_fraction": 0.106,
+    "n": 2558
+   },
+   "l3": {
+    "persist_fraction": 0.097,
+    "n": 2558
+   }
+  }
+ }
+}
