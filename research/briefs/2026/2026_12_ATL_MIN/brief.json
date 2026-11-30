@@ -1,0 +1,562 @@
+{
+ "game_id": "2026_12_ATL_MIN",
+ "made_utc": "2026-11-29T17:40:34+00:00",
+ "board_built_utc": "2026-11-29T15:57:17+00:00",
+ "game": {
+  "game_id": "2026_12_ATL_MIN",
+  "season": 2026,
+  "week": 12,
+  "away": "ATL",
+  "home": "MIN",
+  "date": "2026-11-29",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "MIN01",
+  "roof": "dome",
+  "surface": "sportturf",
+  "away_rest_days": 14,
+  "home_rest_days": 7,
+  "division_game": false,
+  "listed_qbs": {
+   "ATL": "Michael Penix Jr.",
+   "MIN": "Kirk Cousins"
+  },
+  "coaches": {
+   "ATL": "Kevin Stefanski",
+   "MIN": "Kevin O'Connell"
+  }
+ },
+ "implied_points": {
+  "MIN": 23.75,
+  "ATL": 17.25
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -6.5,
+  "total": 41.5,
+  "moneyline": {
+   "ATL": 259.0,
+   "MIN": -321.0
+  }
+ },
+ "weather": {
+  "status": "INDOORS",
+  "flag": null,
+  "note": "indoors: weather does not apply"
+ },
+ "inactives_used": {
+  "ATL": [
+   "Jack Strand",
+   "Jahan Dotson",
+   "Zachariah Branch",
+   "DeMarcco Hellams",
+   "Billy Bowman Jr.",
+   "Cameron Williams"
+  ],
+  "MIN": [
+   "Carson Wentz",
+   "Kirk Cousins",
+   "Kyler Murray"
+  ]
+ },
+ "availability": [],
+ "defenses": [
+  {
+   "defense": "MIN",
+   "man_rate": 0.052,
+   "zone_rate": 0.869,
+   "two_high_rate": 0.656,
+   "coverage_season": 2026,
+   "blitz_rate": 0.703,
+   "blitz_rank": 1,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 9,
+    "by_week": [
+     0.74,
+     0.78,
+     0.54,
+     0.6,
+     0.62,
+     0.89,
+     0.79,
+     0.69,
+     0.65
+    ],
+    "low": 0.543,
+    "high": 0.889,
+    "man_rate": 0.07,
+    "pressure_rate": 0.404,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 1,
+   "pass_yards_rank": 2,
+   "wr_rank": 3,
+   "te_rank": 3,
+   "rb_rush_rank": 19,
+   "separation": {
+    "vs_norm_yards": 0.45,
+    "rank": 31,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Josh Metellus",
+     "pos": "S",
+     "yards": 272,
+     "targets": 34,
+     "grade": "neutral"
+    },
+    {
+     "player": "Byron Murphy",
+     "pos": "CB",
+     "yards": 235,
+     "targets": 33,
+     "grade": "avoid"
+    },
+    {
+     "player": "Blake Cashman",
+     "pos": "LB",
+     "yards": 190,
+     "targets": 23,
+     "grade": "target"
+    }
+   ]
+  },
+  {
+   "defense": "ATL",
+   "man_rate": 0.219,
+   "zone_rate": 0.708,
+   "two_high_rate": 0.335,
+   "coverage_season": 2026,
+   "blitz_rate": 0.269,
+   "blitz_rank": 22,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 0,
+    "by_week": [
+     0.14,
+     0.23,
+     0.15,
+     0.22,
+     0.34,
+     0.29,
+     0.22,
+     0.17,
+     0.31,
+     0.29
+    ],
+    "low": 0.14,
+    "high": 0.342,
+    "man_rate": 0.331,
+    "pressure_rate": 0.352,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 6,
+   "pass_yards_rank": 23,
+   "wr_rank": 24,
+   "te_rank": 12,
+   "rb_rush_rank": 30,
+   "separation": {
+    "vs_norm_yards": 0.1,
+    "rank": 22,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Mike Hughes",
+     "pos": "CB",
+     "yards": 323,
+     "targets": 35,
+     "grade": "target"
+    },
+    {
+     "player": "C.J. Henderson",
+     "pos": "CB",
+     "yards": 318,
+     "targets": 42,
+     "grade": "neutral"
+    },
+    {
+     "player": "AJ Terrell",
+     "pos": "?",
+     "yards": 199,
+     "targets": 17,
+     "grade": "target"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.692,
+   "p_market": 0.595,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.385,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Drake London",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 71.5,
+   "side": "Over",
+   "p_model": 0.683,
+   "p_market": 0.5,
+   "p_blend": 0.595,
+   "rank_score": 0.595,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": [
+    "WR1 vs a blitz-heavy defense (70%): throws come out shorter and fewer go deep; fade his yards over, not his catches"
+   ]
+  },
+  {
+   "team": "MIN",
+   "player": "Jauan Jennings",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.633,
+   "p_market": 0.554,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": -0.385,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Tai Felton",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.61,
+   "p_market": 0.502,
+   "p_blend": 0.557,
+   "rank_score": 0.557,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 21.5,
+   "side": "Under",
+   "p_model": 0.662,
+   "p_market": 0.497,
+   "p_blend": 0.582,
+   "rank_score": 0.552,
+   "model_shift_removed": -0.437,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Olamide Zaccheaus",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.573,
+   "p_market": 0.503,
+   "p_blend": 0.538,
+   "rank_score": 0.538,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Mason",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 56.5,
+   "side": "Under",
+   "p_model": 0.625,
+   "p_market": 0.5,
+   "p_blend": 0.564,
+   "rank_score": 0.534,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Drake London",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Over",
+   "p_model": 0.582,
+   "p_market": 0.477,
+   "p_blend": 0.53,
+   "rank_score": 0.53,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Kyle Pitts",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.537,
+   "p_market": 0.571,
+   "p_blend": 0.554,
+   "rank_score": 0.524,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 86.5,
+   "side": "Under",
+   "p_model": 0.6,
+   "p_market": 0.5,
+   "p_blend": 0.551,
+   "rank_score": 0.521,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 75.5,
+   "side": "Over",
+   "p_model": 0.529,
+   "p_market": 0.507,
+   "p_blend": 0.518,
+   "rank_score": 0.518,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Kyle Pitts",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Over",
+   "p_model": 0.527,
+   "p_market": 0.5,
+   "p_blend": 0.514,
+   "rank_score": 0.514,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.43,
+   "p_market": 0.595,
+   "p_blend": 0.513,
+   "rank_score": 0.513,
+   "model_shift_removed": -0.385,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 36.5,
+   "side": "Over",
+   "p_model": 0.526,
+   "p_market": 0.5,
+   "p_blend": 0.513,
+   "rank_score": 0.513,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 21.5,
+   "side": "Over",
+   "p_model": 0.518,
+   "p_market": 0.503,
+   "p_blend": 0.511,
+   "rank_score": 0.511,
+   "model_shift_removed": -0.437,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.471,
+   "p_market": 0.535,
+   "p_blend": 0.503,
+   "rank_score": 0.503,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 75.5,
+   "side": "Over",
+   "p_model": 0.494,
+   "p_market": 0.507,
+   "p_blend": 0.5,
+   "rank_score": 0.5,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.507,
+   "p_market": 0.553,
+   "p_blend": 0.53,
+   "rank_score": 0.5,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jauan Jennings",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 25.5,
+   "side": "Under",
+   "p_model": 0.561,
+   "p_market": 0.499,
+   "p_blend": 0.53,
+   "rank_score": 0.5,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Tai Felton",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.469,
+   "p_market": 0.538,
+   "p_blend": 0.504,
+   "rank_score": 0.474,
+   "model_shift_removed": -0.385,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 44.5,
+   "side": "Under",
+   "p_model": 0.508,
+   "p_market": 0.498,
+   "p_blend": 0.503,
+   "rank_score": 0.473,
+   "model_shift_removed": -0.437,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 6.5,
+   "side": "Under",
+   "p_model": 0.559,
+   "p_market": 0.441,
+   "p_blend": 0.5,
+   "rank_score": 0.47,
+   "model_shift_removed": -0.385,
+   "books": 5,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.692,
+   "p_market": 0.595,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.385,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jauan Jennings",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.633,
+   "p_market": 0.554,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": -0.385,
+   "books": 7,
+   "flags": []
+  }
+ ]
+}

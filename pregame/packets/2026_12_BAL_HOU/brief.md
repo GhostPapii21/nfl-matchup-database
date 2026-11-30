@@ -4,89 +4,60 @@
 
 Market (schedule consensus, not a timestamped quote): HOU -6.5, total 47.5.
 
-Generated 2026-11-28T15:06:32+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-11-29T19:34:25+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-11-28T15:06:31+00:00 UTC. At kickoff: 68 F, wind 15 mph NW, 0% chance of precipitation, Sunny. During the game: low 67 F, wind up to 20 mph, precipitation chance up to 0%. Roof: not listed (may be retractable: confirm open or closed). Flags: WIND_15_PLUS.
+National Weather Service, retrieved 2026-11-29T19:34:23+00:00 UTC. At kickoff: 65 F, wind 20 mph NW, 0% chance of precipitation, Mostly Sunny. During the game: low 65 F, wind up to 20 mph, precipitation chance up to 0%. Roof: not listed (may be retractable: confirm open or closed). Flags: WIND_15_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-11-28T15:01:01Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-11-29T19:30:52Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | HOU -6.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-11-28T15:01:01+00:00 |
-| spread | pinnacle | HOU -6.5 | -109 | -103 | 50.7% | 49.3% | 2.9% | 2026-11-28T15:01:01+00:00 |
-| spread | consensus | HOU -6.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-11-28T15:01:01+00:00 |
-| spread | draftkings | HOU -6.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-11-28T15:01:01+00:00 |
-| spread | betrivers | HOU -6.5 | -115 | -106 | 51.0% | 49.0% | 4.9% | 2026-11-28T15:01:01+00:00 |
-| spread | betmgm | HOU -6.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-11-28T15:01:01+00:00 |
-| spread | bet365 | HOU -6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-11-28T15:01:01+00:00 |
-| spread | williamhill_us | HOU -6.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-11-28T15:01:01+00:00 |
-| spread | open | HOU -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-28T15:01:01+00:00 |
-| total | fanduel | Over 47.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-11-28T15:01:01+00:00 |
-| total | pinnacle | Over 47.5 | -106 | -108 | 49.8% | 50.2% | 3.4% | 2026-11-28T15:01:01+00:00 |
-| total | consensus | Over 47.5 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-11-28T15:01:01+00:00 |
-| total | draftkings | Over 47.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-11-28T15:01:01+00:00 |
-| total | betmgm | Over 47.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-11-28T15:01:01+00:00 |
-| total | bet365 | Over 47.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-11-28T15:01:01+00:00 |
-| total | williamhill_us | Over 47.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-11-28T15:01:01+00:00 |
-| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-11-28T15:01:01+00:00 |
-| total | betrivers | Over 46.5 | -118 | -104 | 51.5% | 48.5% | 5.1% | 2026-11-28T15:01:01+00:00 |
-| moneyline | fanduel | HOU | -295 | +240 | 71.8% | 28.2% | 4.1% | 2026-11-28T15:01:01+00:00 |
-| moneyline | pinnacle | HOU | -300 | +251 | 72.5% | 27.5% | 3.5% | 2026-11-28T15:01:01+00:00 |
-| moneyline | consensus | HOU | -310 | +252 | 72.7% | 27.3% | 4.0% | 2026-11-28T15:01:01+00:00 |
-| moneyline | draftkings | HOU | -335 | +268 | 73.9% | 26.1% | 4.2% | 2026-11-28T15:01:01+00:00 |
-| moneyline | betrivers | HOU | -335 | +255 | 73.2% | 26.8% | 5.2% | 2026-11-28T15:01:01+00:00 |
-| moneyline | betmgm | HOU | -300 | +250 | 72.4% | 27.6% | 3.6% | 2026-11-28T15:01:01+00:00 |
-| moneyline | bet365 | HOU | -320 | +260 | 73.3% | 26.7% | 4.0% | 2026-11-28T15:01:01+00:00 |
-| moneyline | williamhill_us | HOU | -310 | +250 | 72.6% | 27.4% | 4.2% | 2026-11-28T15:01:01+00:00 |
+| spread | fanduel | HOU +1.5 | -122 | -110 | 51.2% | 48.8% | 7.3% | 2026-11-29T19:30:52+00:00 |
+| total | fanduel | Over 46.5 | -108 | -122 | 48.6% | 51.4% | 6.9% | 2026-11-29T19:30:52+00:00 |
+| moneyline | fanduel | HOU | -142 | +112 | 55.4% | 44.6% | 5.9% | 2026-11-29T19:30:52+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Woody Marks | rushing yards | fanduel | 27.5 | -114 / -114 | 50.0% | 50.0% | 51.6 | 55.6 | 7 | 24.1 |
-| Woody Marks | rushing yards | circasports | 28.5 | -110 / -110 | 50.0% | n/a | 51.6 | 55.6 | 7 | 23.1 |
-| Woody Marks | rushing yards | draftkings | 29.5 | -113 / -111 | 50.2% | n/a | 51.6 | 55.6 | 7 | 22.1 |
-| Woody Marks | rushing yards | betonlineag | 29.5 | -115 / -112 | 50.3% | n/a | 51.6 | 55.6 | 7 | 22.1 |
-| Woody Marks | rushing yards | betrivers | 30.5 | -115 / -125 | 49.0% | n/a | 51.6 | 55.6 | 7 | 21.1 |
-| Woody Marks | rushing yards | betmgm | 30.5 | -111 / -120 | 49.1% | n/a | 51.6 | 55.6 | 7 | 21.1 |
-| Ja'Kobi Lane | receiving yards | betrivers | 18.5 | -177 / +120 | 58.4% | n/a | 39.3 | 35.3 | 4 | 20.8 |
-| Ja'Kobi Lane | receiving yards | fanduel | 22.5 | -114 / -114 | 50.0% | 50.0% | 39.3 | 35.3 | 4 | 16.8 |
-| Ja'Kobi Lane | receiving yards | betonlineag | 22.5 | -114 / -114 | 50.0% | 50.0% | 39.3 | 35.3 | 4 | 16.8 |
-| Ja'Kobi Lane | receiving yards | draftkings | 23.5 | -114 / -110 | 50.4% | n/a | 39.3 | 35.3 | 4 | 15.8 |
-| Ja'Kobi Lane | receiving yards | betmgm | 23.5 | -120 / -110 | 51.0% | n/a | 39.3 | 35.3 | 4 | 15.8 |
-| Ja'Kobi Lane | receiving yards | bovada | 23.5 | -115 / -115 | 50.0% | n/a | 39.3 | 35.3 | 4 | 15.8 |
-| Woody Marks | rushing yards | bovada | 39.5 | +175 / -240 | 34.0% | n/a | 51.6 | 55.6 | 7 | 12.1 |
-| Zay Flowers | receiving yards | bovada | 83.5 | +130 / -170 | 40.8% | n/a | 72.5 | 76.0 | 8 | -11.0 |
-| Nico Collins | receiving yards | fanduel | 57.5 | -114 / -114 | 50.0% | 54.6% | 66.1 | 60.0 | 7 | 8.6 |
-| Derrick Henry | rushing yards | bovada | 65.5 | +150 / -200 | 37.5% | n/a | 57.4 | 55.3 | 8 | -8.1 |
-| Xavier Hutchinson | receiving yards | fanduel | 28.5 | -114 / -114 | 50.0% | 50.8% | 35.5 | 38.8 | 8 | 7.0 |
-| Xavier Hutchinson | receiving yards | bovada | 42.5 | +145 / -190 | 38.4% | n/a | 35.5 | 38.8 | 8 | -7.0 |
-| Rashod Bateman | receiving yards | betrivers | 31.5 | -143 / -103 | 53.7% | n/a | 38.1 | 40.7 | 8 | 6.6 |
-| Rashod Bateman | receiving yards | betmgm | 31.5 | -115 / -115 | 50.0% | n/a | 38.1 | 40.7 | 8 | 6.6 |
-| Nico Collins | receiving yards | bovada | 72.5 | +130 / -170 | 40.8% | n/a | 66.1 | 60.0 | 7 | -6.4 |
-| David Montgomery | rushing yards | bovada | 55.5 | +155 / -210 | 36.7% | n/a | 49.2 | 28.3 | 4 | -6.3 |
-| David Montgomery | rushing yards | fanduel | 43.5 | -114 / -114 | 50.0% | 50.0% | 49.2 | 28.3 | 4 | 5.7 |
-| David Montgomery | rushing yards | circasports | 43.5 | -110 / -110 | 50.0% | 50.0% | 49.2 | 28.3 | 4 | 5.7 |
-| Rashod Bateman | receiving yards | fanduel | 32.5 | -114 / -114 | 50.0% | 49.8% | 38.1 | 40.7 | 8 | 5.6 |
-| Rashod Bateman | receiving yards | betonlineag | 32.5 | -114 / -114 | 50.0% | 49.8% | 38.1 | 40.7 | 8 | 5.6 |
-| Nico Collins | receiving yards | betrivers | 60.5 | -134 / -108 | 52.4% | n/a | 66.1 | 60.0 | 7 | 5.6 |
-| Nico Collins | receiving yards | circasports | 60.5 | -110 / -110 | 50.0% | n/a | 66.1 | 60.0 | 7 | 5.6 |
-| Rashod Bateman | receiving yards | bovada | 43.5 | +150 / -200 | 37.5% | n/a | 38.1 | 40.7 | 8 | -5.4 |
-| Xavier Hutchinson | receiving yards | fanatics | 30.5 | -140 / +105 | 54.5% | n/a | 35.5 | 38.8 | 8 | 5.0 |
-| Rashod Bateman | receiving yards | draftkings | 33.5 | -113 / -111 | 50.2% | n/a | 38.1 | 40.7 | 8 | 4.6 |
-| Zay Flowers | receiving yards | betmgm | 76.5 | -115 / -115 | 50.0% | n/a | 72.5 | 76.0 | 8 | -4.0 |
-| David Montgomery | rushing yards | draftkings | 45.5 | -110 / -114 | 49.6% | n/a | 49.2 | 28.3 | 4 | 3.7 |
-| David Montgomery | rushing yards | betrivers | 45.5 | -124 / -118 | 50.6% | n/a | 49.2 | 28.3 | 4 | 3.7 |
-| David Montgomery | rushing yards | betonlineag | 45.5 | -114 / -114 | 50.0% | n/a | 49.2 | 28.3 | 4 | 3.7 |
-| David Montgomery | rushing yards | betmgm | 45.5 | -115 / -115 | 50.0% | n/a | 49.2 | 28.3 | 4 | 3.7 |
-| Nico Collins | receiving yards | draftkings | 62.5 | -111 / -113 | 49.8% | n/a | 66.1 | 60.0 | 7 | 3.6 |
-| Nico Collins | receiving yards | betonlineag | 62.5 | -114 / -114 | 50.0% | n/a | 66.1 | 60.0 | 7 | 3.6 |
-| Mark Andrews | receiving yards | betrivers | 21.5 | -143 / -103 | 53.7% | n/a | 24.6 | 18.7 | 8 | 3.1 |
-| Xavier Hutchinson | receiving yards | draftkings | 32.5 | -115 / -109 | 50.6% | n/a | 35.5 | 38.8 | 8 | 3.0 |
+| Zay Flowers | receiving yards | fanduel | 30.5 | -114 / -114 | 50.0% | n/a | 72.5 | 76.0 | 8 | 42.0 |
+| Woody Marks | rushing yards | fanduel | 13.5 | -118 / -112 | 50.6% | n/a | 51.6 | 55.6 | 7 | 38.1 |
+| Ja'Kobi Lane | receiving yards | fanduel | 6.5 | -114 / -114 | 50.0% | n/a | 39.3 | 35.3 | 4 | 32.8 |
+| Rashod Bateman | receiving yards | fanduel | 11.5 | -114 / -114 | 50.0% | n/a | 38.1 | 40.7 | 8 | 26.6 |
+| Xavier Hutchinson | receiving yards | fanduel | 16.5 | -112 / -118 | 49.4% | n/a | 35.5 | 38.8 | 8 | 19.0 |
+| Mark Andrews | receiving yards | fanduel | 8.5 | -114 / -114 | 50.0% | n/a | 24.6 | 18.7 | 8 | 16.1 |
+| Justice Hill | receiving yards | fanduel | 29.5 | -110 / -120 | 49.0% | n/a | 18.8 | 20.0 | 8 | -10.7 |
+| David Montgomery | rushing yards | fanduel | 40.5 | -114 / -114 | 50.0% | n/a | 49.2 | 28.3 | 4 | 8.7 |
+| Nico Collins | receiving yards | fanduel | 61.5 | -112 / -118 | 49.4% | n/a | 66.1 | 60.0 | 7 | 4.6 |
+| Derrick Henry | rushing yards | fanduel | 61.5 | -114 / -114 | 50.0% | n/a | 57.4 | 55.3 | 8 | -4.1 |
+| Dalton Schultz | receiving yards | fanduel | 30.5 | -110 / -120 | 49.0% | n/a | 26.6 | 30.8 | 8 | -3.9 |
+| Zay Flowers | receptions | fanduel | 3.5 | -130 / -102 | 52.8% | n/a | 5.8 | 7.1 | 8 | 2.3 |
+| Ja'Kobi Lane | receptions | fanduel | 0.5 | -182 / +136 | 60.4% | n/a | 2.7 | 3.1 | 4 | 2.2 |
+| Mark Andrews | receptions | fanduel | 1.5 | +136 / -182 | 39.6% | n/a | 3.3 | 2.8 | 8 | 1.8 |
+| Rashod Bateman | receptions | fanduel | 0.5 | -225 / +164 | 64.6% | n/a | 2.0 | 2.0 | 8 | 1.5 |
+| Xavier Hutchinson | receptions | fanduel | 1.5 | -136 / +102 | 53.8% | n/a | 2.9 | 2.9 | 8 | 1.4 |
+| Justice Hill | receptions | fanduel | 3.5 | +148 / -200 | 37.7% | n/a | 3.8 | 3.3 | 8 | 0.3 |
+| Dalton Schultz | receptions | fanduel | 2.5 | -110 / -120 | 49.0% | n/a | 2.4 | 2.4 | 8 | -0.1 |
+| Marvin Harrison Jr. | receptions | fanduel | 3.5 | +116 / -154 | 43.3% | n/a | n/a | n/a | n/a | n/a |
+| Nico Collins | receptions | fanduel | 4.5 | -152 / +114 | 56.4% | n/a | 4.5 | 3.8 | 7 | 0.0 |
+| David Montgomery | receptions | fanduel | 1.5 | -160 / +120 | 57.5% | n/a | n/a | n/a | n/a | n/a |
+| Derrick Henry | receiving yards | fanduel | 0.5 | +102 / -136 | 46.2% | n/a | n/a | n/a | n/a | n/a |
+| Woody Marks | receiving yards | fanduel | 16.5 | -122 / -108 | 51.4% | n/a | n/a | n/a | n/a | n/a |
+| Derrick Henry | receptions | fanduel | 0.5 | -138 / +104 | 54.2% | n/a | n/a | n/a | n/a | n/a |
+| Marvin Harrison Jr. | receiving yards | fanduel | 29.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
+| Josh Cuevas | receiving yards | fanduel | 0.5 | +130 / -174 | 40.6% | n/a | n/a | n/a | n/a | n/a |
+| David Montgomery | receiving yards | fanduel | 3.5 | -118 / -112 | 50.6% | n/a | n/a | n/a | n/a | n/a |
+| Tank Dell | receptions | fanduel | 3.5 | -122 / -108 | 51.4% | n/a | n/a | n/a | n/a | n/a |
+| Josh Cuevas | receptions | fanduel | 0.5 | +128 / -172 | 40.9% | n/a | n/a | n/a | n/a | n/a |
+| Woody Marks | receptions | fanduel | 2.5 | -240 / +174 | 65.9% | n/a | n/a | n/a | n/a | n/a |
+| Tank Dell | receiving yards | fanduel | 63.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Jacoby Brissett | rushing yards | fanduel | 2.5 | -125 / -106 | 51.9% | n/a | n/a | n/a | n/a | n/a |
+| C.J. Stroud | rushing yards | fanduel | 27.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Justice Hill | rushing yards | fanduel | 36.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -405,9 +376,9 @@ Neutral-situation pass rate 54.1%; 59.9 plays per game; target share WR 53% / TE
 | defense allows | Deep middle | 10 | 4% | 60% | 19.4 | 5 |
 | defense allows | Deep right | 15 | 6% | 73% | 21.53 | 8 |
 
-### BAL lines (depth chart as of 2026-11-28T09:35:17Z)
+### BAL lines (depth chart as of 2026-11-29T07:01:16Z)
 
-Offensive line: LT Ronnie Stanley, LG John Simpson, C Cam Jurgens, RG Olaivavega Ioane, RT Roger Rosengarten.  
+Offensive line: LT Ronnie Stanley, LG John Simpson, C Cam Jurgens, RG Emery Jones Jr., RT Roger Rosengarten.  
 Defensive front: LDE Nnamdi Madubuike, NT Travis Jones, RDE Calais Campbell, WLB Mike Green, SLB Trey Hendrickson.
 
 ### BAL injuries
@@ -417,7 +388,6 @@ Defensive front: LDE Nnamdi Madubuike, NT Travis Jones, RDE Calais Campbell, WLB
 | Calais Campbell | DT | yes | none listed | Did Not Participate In Practice |  |
 | Nnamdi Madubuike | DT | yes | Out | Did Not Participate In Practice | Hamstring |
 | John Simpson | G | yes | none listed | Full Participation in Practice |  |
-| Olaivavega Ioane | G | yes | Out | Did Not Participate In Practice | Hand |
 | Mike Green | LB | yes | none listed | Full Participation in Practice |  |
 | Derrick Henry | RB | yes | none listed | Full Participation in Practice |  |
 | Jaylinn Hawkins | S | yes | Out | Limited Participation in Practice | Knee |
@@ -425,9 +395,10 @@ Defensive front: LDE Nnamdi Madubuike, NT Travis Jones, RDE Calais Campbell, WLB
 | Zay Flowers | WR | yes | none listed | Full Participation in Practice |  |
 | Chidobe Awuzie | CB |  | none listed | Full Participation in Practice |  |
 | Aeneas Peebles | DT |  | none listed | Full Participation in Practice |  |
+| Olaivavega Ioane | G |  | Out | Did Not Participate In Practice | Hand |
 | Rashod Bateman | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Jaylinn Hawkins (S) Out; Nnamdi Madubuike (DT) Out; Olaivavega Ioane (G) Out.
+ESPN live list (designations only): Adam Randall (RB) Out; Chandler Rivers (CB) Out; Nnamdi Madubuike (DT) Out; Aeneas Peebles (DT) Out; Jaylinn Hawkins (S) Out; Olaivavega Ioane (G) Out; Elijah Sarratt (WR) Out.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -632,9 +603,9 @@ Neutral-situation pass rate 60.5%; 58.2 plays per game; target share WR 68% / TE
 | defense allows | Deep middle | 17 | 6% | 47% | 13.82 | 4 |
 | defense allows | Deep right | 18 | 6% | 28% | 7.56 | 5 |
 
-### HOU lines (depth chart as of 2026-11-28T09:35:17Z)
+### HOU lines (depth chart as of 2026-11-29T07:01:16Z)
 
-Offensive line: LT Aireontae Ersery, LG Keylan Rutledge, C Evan Brown, RG Ed Ingram, RT Trent Brown.  
+Offensive line: LT Aireontae Ersery, LG Febechi Nwaiwu, C Evan Brown, RG Ed Ingram, RT Trent Brown.  
 Defensive front: LDE Will Anderson Jr., LDT Tommy Togiai, RDT Sheldon Rankins, RDE Danielle Hunter, WLB Jake Hansen, SLB Wade Woodaz.
 
 ### HOU injuries
@@ -644,13 +615,13 @@ Defensive front: LDE Will Anderson Jr., LDT Tommy Togiai, RDT Sheldon Rankins, R
 | Kamari Lassiter | CB | yes | none listed | Full Participation in Practice |  |
 | Danielle Hunter | DE | yes | Out | Did Not Participate In Practice | Hamstring |
 | Sheldon Rankins | DT | yes | none listed | Full Participation in Practice |  |
-| Keylan Rutledge | G | yes | Out | Did Not Participate In Practice | Neck |
 | Jake Hansen | LB | yes | none listed | Full Participation in Practice |  |
 | David Montgomery | RB | yes | none listed | Limited Participation in Practice |  |
 | Reed Blankenship | S | yes | none listed | Full Participation in Practice |  |
 | Trent Brown | T | yes | none listed | Full Participation in Practice |  |
 | Dalton Schultz | TE | yes | none listed | Full Participation in Practice |  |
 | Logan Hall | DE |  | none listed | Full Participation in Practice |  |
+| Keylan Rutledge | G |  | Out | Did Not Participate In Practice | Neck |
 | Jacob Hummel | LB |  | Questionable | Full Participation in Practice | Abdomen |
 | Woody Marks | RB |  | none listed | Full Participation in Practice |  |
 | Blake Fisher | T |  | none listed | Full Participation in Practice |  |
@@ -658,7 +629,7 @@ Defensive front: LDE Will Anderson Jr., LDT Tommy Togiai, RDT Sheldon Rankins, R
 | Kayshon Boutte | WR |  | Out | Did Not Participate In Practice | Hip |
 | Marvin Harrison Jr. | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Jake Hummel (LB) Questionable; Kayshon Boutte (WR) Out; Brevin Jordan (TE) Out; Danielle Hunter (DE) Out; Keylan Rutledge (G) Out.
+ESPN live list (designations only): Keylan Rutledge (G) Out; Nate Thomas (OT) Out; Brevin Jordan (TE) Out; Blake Fisher (OT) Out; Danielle Hunter (DE) Out; Kayshon Boutte (WR) Out; Wade Woodaz (LB) Questionable; Will Anderson Jr. (DE) Questionable; Jake Hansen (LB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -702,20 +673,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-11-28T15:06:24+00:00 | 16b042f07b0f |
-| pbp | OK | 2026-11-28T15:06:25+00:00 | b54bbd62874e |
-| rosters | OK | 2026-11-28T15:06:25+00:00 | 04b173dfc5ba |
-| injuries | OK | 2026-11-28T15:06:25+00:00 | ae9390d664d5 |
-| depth_charts | OK | 2026-11-28T15:06:25+00:00 | 422a684b26c9 |
-| snap_counts | OK | 2026-11-28T15:06:25+00:00 | cb8b5b09ed39 |
-| ftn | OK | 2026-11-28T15:06:26+00:00 | ee09d5f28f5f |
-| pfr_def | OK | 2026-11-28T15:06:26+00:00 | 26e568a89c46 |
-| pfr_rec | OK | 2026-11-28T15:06:26+00:00 | 8cc573297b5c |
-| pfr_rush | OK | 2026-11-28T15:06:26+00:00 | a8fe17c244fc |
-| ngs_receiving | OK | 2026-11-28T15:06:26+00:00 | d3a53f1333bf |
-| ngs_rushing | OK | 2026-11-28T15:06:26+00:00 | b6a7dae36980 |
-| ngs_passing | OK | 2026-11-28T15:06:27+00:00 | 30f7e7cbe73c |
-| espn_injuries | OK | 2026-11-28T15:06:27+00:00 |  |
+| games | OK | 2026-11-29T19:34:16+00:00 | fac8a470bcf0 |
+| pbp | OK | 2026-11-29T19:34:16+00:00 | bd8c3bc745d6 |
+| rosters | OK | 2026-11-29T19:34:16+00:00 | dcb6312f3e84 |
+| injuries | OK | 2026-11-29T19:34:16+00:00 | 734f335f67c5 |
+| depth_charts | OK | 2026-11-29T19:34:16+00:00 | c2178ee5da8c |
+| snap_counts | OK | 2026-11-29T19:34:16+00:00 | cb8b5b09ed39 |
+| ftn | OK | 2026-11-29T19:34:16+00:00 | a6675e49550b |
+| pfr_def | OK | 2026-11-29T19:34:16+00:00 | b155ae7dacd3 |
+| pfr_rec | OK | 2026-11-29T19:34:17+00:00 | 4de02a0fbcdb |
+| pfr_rush | OK | 2026-11-29T19:34:17+00:00 | 5485801ff13e |
+| ngs_receiving | OK | 2026-11-29T19:34:17+00:00 | 70d728d91ac9 |
+| ngs_rushing | OK | 2026-11-29T19:34:17+00:00 | 308d70578b2f |
+| ngs_passing | OK | 2026-11-29T19:34:17+00:00 | 7e1f83e6961b |
+| espn_injuries | OK | 2026-11-29T19:34:18+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
