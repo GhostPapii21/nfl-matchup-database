@@ -12,7 +12,6 @@ import json
 import math
 from pathlib import Path
 from datetime import datetime,timezone
-from engines.sim_v7.calibration_gate import calibration_eligibility
 from engines.sim_v7.engine import ENGINE_VERSION
 
 MARKETS={"receptions":"receptions","receiving_yards":"rec_yds",
@@ -50,7 +49,7 @@ def _prob(row, market, line):
     if not all(isinstance(z,(float,int)) and 0<=z<=1 for z in v) or abs(sum(v)-1)>.00011:return None
     return dict(zip(("p_over","p_under","p_push"),map(float,v)))
 
-def generate(sim:dict,lock:dict):
+def generate(sim:dict,lock:dict, spatial:dict|None=None, dooe:dict|None=None):
     game=lock.get("game_id")
     if not game or sim.get("meta",{}).get("game",{}).get("game_id")!=game:
         raise ValueError("game identity mismatch")
@@ -65,6 +64,17 @@ def generate(sim:dict,lock:dict):
         key=(name_key(r.get("player_name")),r.get("market"),r.get("method"))
         if key in index:raise ValueError("duplicate model-player-method-market")
         index[key]=r
+    extra={}
+    for engine,doc,mode in (("sp",spatial,"matchup"),("dooe",dooe,None)):
+        if doc is None: continue
+        if (doc.get("meta") or {}).get("game_id") != game:
+            raise ValueError(f"{engine} game identity mismatch")
+        for row in doc.get("records") or []:
+            if row.get("scenario")!="unconditional" or row.get("player_id") is None: continue
+            if engine=="sp" and row.get("mode")!=mode: continue
+            key=(name_key(row.get("player_name")),row.get("market"),engine,row.get("method"))
+            if key in extra: raise ValueError("duplicate engine-player-method-market")
+            extra[key]=row
     cal=sim["meta"].get("probability_calibration_gate") or {}
     if cal.get("eligible") is True:
         # A real eligible artifact may be used, but this output remains research
@@ -83,18 +93,42 @@ def generate(sim:dict,lock:dict):
         for method in ("mc","gr","bias"):
             model=index.get((name_key(q.get("player")),market,method))
             if model is None:
-                methods.append({"method":method,"status":"PLAYER_OR_MARKET_NOT_MODELED"})
+                methods.append({"engine":"sim_v7","method":method,"status":"PLAYER_OR_MARKET_NOT_MODELED"})
                 continue
             if (model.get("trial_count") or 0)<100000 or model.get("execution_status")!="OK":
-                methods.append({"method":method,"status":"MODEL_EXECUTION_NOT_VERIFIED"})
+                methods.append({"engine":"sim_v7","method":method,"status":"MODEL_EXECUTION_NOT_VERIFIED"})
                 continue
             prob=_prob(model,market,q["line"])
             if prob is None:
-                methods.append({"method":method,"status":"EXACT_DRAW_THRESHOLD_MISSING"})
+                methods.append({"engine":"sim_v7","method":method,"status":"EXACT_DRAW_THRESHOLD_MISSING"})
                 continue
-            methods.append({"method":method,"status":"EXACT_SIMULATION_DRAW_PROBABILITY",
+            methods.append({"engine":"sim_v7","method":method,"status":"EXACT_SIMULATION_DRAW_PROBABILITY",
                             "trial_count":model["trial_count"],**prob,
                             "probability_delta_vs_novig":prob["p_over"]-novig if novig is not None else None})
+        for engine,method in (("sp","sp"),("dooe","V3_dynamic"),("dooe","V4_full")):
+            if engine=="sp" and spatial is None: continue
+            if engine=="dooe" and dooe is None: continue
+            model=extra.get((name_key(q.get("player")),market,engine,method))
+            if not model:
+                methods.append({"engine":engine,"method":method,"status":"PLAYER_OR_MARKET_NOT_MODELED"})
+                continue
+            if (model.get("trial_count") or 0)<100000:
+                methods.append({"engine":engine,"method":method,"status":"MODEL_EXECUTION_NOT_VERIFIED"})
+                continue
+            dist=model.get("distribution") or {}
+            if market=="anytime_td":
+                value=dist.get("mean")
+            else:
+                probmap=dist.get("p_over") or {}
+                value=probmap.get(str(float(q["line"])),probmap.get(str(q["line"])))
+            if not isinstance(value,(int,float)) or not math.isfinite(value) or not 0<=value<=1:
+                methods.append({"engine":engine,"method":method,"status":"EXACT_DRAW_THRESHOLD_MISSING"})
+                continue
+            methods.append({"engine":engine,"method":method,
+                            "status":"EXACT_SIMULATION_DRAW_PROBABILITY",
+                            "trial_count":model["trial_count"],"p_over":float(value),
+                            "p_under":1-float(value),"p_push":0.,
+                            "probability_delta_vs_novig":float(value)-novig if novig is not None else None})
         out.append({"player":q.get("player"),"team":q.get("team"),"market":q.get("market"),
                     "book":q.get("book"),"line":q.get("line"),"observed_over_american":odds_o,
                     "observed_under_american":odds_u,"over_implied":price_o,
@@ -117,9 +151,13 @@ def main(argv=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("--sim",type=Path,required=True)
     ap.add_argument("--market-lock",type=Path,required=True)
+    ap.add_argument("--sp",type=Path)
+    ap.add_argument("--dooe",type=Path)
     ap.add_argument("--out",type=Path,required=True)
     a=ap.parse_args(argv)
-    result=generate(json.loads(a.sim.read_text()),json.loads(a.market_lock.read_text()))
+    result=generate(json.loads(a.sim.read_text()),json.loads(a.market_lock.read_text()),
+                    json.loads(a.sp.read_text()) if a.sp else None,
+                    json.loads(a.dooe.read_text()) if a.dooe else None)
     result["sim_artifact_sha256"]=sha(a.sim)
     result["price_snapshot_sha256"]=sha(a.market_lock)
     result["generated_utc"]=datetime.now(timezone.utc).isoformat()
