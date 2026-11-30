@@ -49,7 +49,12 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.3.0-opportunity-last5"
+ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
+
+
+# Carries of backs who are out are redistributed over the active rushers instead of the other bucket
+# (see opportunity.allocate_means). False reproduces the pre-fix engine for before/after comparisons.
+RUSH_FILL_RESERVE = True
 
 
 def seed_for(base: int, *parts) -> int:
@@ -226,7 +231,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         # --- carries (skill only; QB designed added below)
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
                                         opportunity.get("rushers") or {}, reserve=.02,
-                                        recent_five=OW.shares(ctx, rush_ids, "carry"))
+                                        recent_five=OW.shares(ctx, rush_ids, "carry"),
+                                        fill_reserve=RUSH_FILL_RESERVE)
         shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)

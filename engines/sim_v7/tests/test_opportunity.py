@@ -42,3 +42,30 @@ def test_invalid_or_missing_board_shares_not_fabricated():
         {"player_id":"r3","inputs":{"target_share_used":float("nan")}}]}}}}
     p=opportunity_profiles(board,"2026-11-24")["CIN"]
     assert p["receivers"]=={}
+
+
+def test_fill_reserve_redistributes_absent_backs_carries():
+    # Starter out: the two remaining backs' active-game shares sum to .55, so .43 used to fall into OTHER.
+    hist=[(.35,.004),(.20,.003)]
+    old=allocate_means(hist,["rb2","rb3"],{},reserve=.02)
+    new=allocate_means(hist,["rb2","rb3"],{},reserve=.02,fill_reserve=True)
+    assert abs(sum(m for m,_ in old)-.55)<1e-12
+    assert abs(sum(m for m,_ in new)-.98)<1e-12          # OTHER keeps exactly the reserve
+    assert abs(new[0][0]/new[1][0]-.35/.20)<1e-12        # relative roles preserved
+    assert [v for _,v in new]==[v for _,v in old]          # variances untouched
+
+
+def test_fill_reserve_no_change_when_full_and_caps_single_back():
+    full=[(.60,.004),(.45,.003)]
+    assert allocate_means(full,["a","b"],{},reserve=.02,fill_reserve=True)==allocate_means(full,["a","b"],{},reserve=.02)
+    lone=allocate_means([(.40,.004)],["a"],{},reserve=.02,fill_reserve=True)
+    assert lone[0][0]==.95
+    assert allocate_means([],[],{},fill_reserve=True)==[]
+
+
+def test_engine_uses_fill_reserve_for_carries_only():
+    import inspect
+    from engines.sim_v7 import engine as E
+    src=inspect.getsource(E.mc_batch)
+    assert "fill_reserve=RUSH_FILL_RESERVE" in src and src.count("fill_reserve")==1
+    assert E.RUSH_FILL_RESERVE is True
