@@ -66,7 +66,9 @@ def main():
  a.out.parent.mkdir(parents=True,exist_ok=True)
  a.out.write_text(json.dumps(out,indent=2)+"\n")
  print(json.dumps({k:v for k,v in out.items() if k!="sources"}))
- return 0 if len(rows)==10 else 2
+ # Any nonempty, date-filtered slate is valid; completeness belongs to the
+    # external official slate comparison, not an assumed Sunday game count.
+    return 0 if len(rows)>0 else 2
 
 if __name__=="__main__":
  raise SystemExit(main())
