@@ -82,7 +82,14 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
         qb = next((p["gsis"] for p in plist if p.get("role") == "QB"), None)
         c = census(tm, 2026, week, cutoff, base, exclude)
         cen[tm] = c
-        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) | (base - exclude))
+        if c.empty or c.player_id.duplicated().any():
+            raise ValueError(f"{tm}: missing or duplicate roster census")
+        rejected = set(c.loc[c.reason.str.startswith("EXCLUDED"), "player_id"]) | exclude
+        if base - set(c.player_id) - exclude:
+            raise ValueError(f"{tm}: base players missing from roster census")
+        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) - rejected)
+        if not qb or qb in exclude:
+            raise ValueError(f"{tm}: missing or excluded starting QB")
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         qbs[tm] = qb
         specs[tm] = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS["V3_plus_def_completion"])
