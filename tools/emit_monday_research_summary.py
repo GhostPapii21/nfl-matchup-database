@@ -78,6 +78,14 @@ def main(argv=None):
            "projection_ready":False}))
     for row in result["rows"][:MAX_ROWS]:
         print("EXPERIMENTAL_PLAYER_PROJECTION "+json.dumps(row,separators=(",",":"),default=str))
+    # Log EVERY modeled anytime-touchdown probability, even beyond the row cap.
+    td=[row for row in result["rows"] if row["market"]=="anytime_td"]
+    for row in td:
+        print("SIMULATED_ANYTIME_TD "+json.dumps({
+            k:row.get(k) for k in ("player","team","engine","method","td_probability","trials","calibration")
+        },separators=(",",":"),default=str))
+    print("TOUCHDOWN_BOARD_RECEIPT "+json.dumps({"players":len({(x["player"],x["team"]) for x in td}),
+        "method_player_rows":len(td),"probabilities_are_calibrated":False},separators=(",",":")))
     if len(result["rows"])>MAX_ROWS:
         print("RESEARCH_LOG_ROWS_TRUNCATED "+str(len(result["rows"])-MAX_ROWS))
     return 0
