@@ -60,3 +60,24 @@ def test_no_duplicate_player_method_market():
     s=_sim();s["unconditional_records"].append(dict(s["unconditional_records"][0]))
     with pytest.raises(ValueError,match="duplicate"):
         generate(s,_lock())
+
+def test_spatial_and_dooe_exact_line_probability_extracted():
+    lock=_lock()
+    sp={"meta":{"game_id":"2026_12_CAR_TB"},"records":[{
+        "scenario":"unconditional","player_id":"p1","player_name":"Jalen Coker",
+        "market":"rec_yds","mode":"matchup","method":"sp","trial_count":100000,
+        "distribution":{"mean":33.0,"p_over":{"44.5":.263}}
+    }]}
+    dooe={"meta":{"game_id":"2026_12_CAR_TB"},"records":[
+       {"scenario":"unconditional","player_id":"p1","player_name":"Jalen Coker",
+        "market":"rec_yds","method":m,"trial_count":100000,
+        "distribution":{"mean":32.0,"p_over":{"44.5":p}}}
+       for m,p in (("V3_dynamic",.21),("V4_full",.23))
+    ]}
+    result=generate(_sim(),lock,sp,dooe)
+    values={r["method"]:r.get("p_over") for r in result["rows"][0]["independent_model_probabilities"]}
+    assert values["mc"]==pytest.approx(.32)
+    assert values["sp"]==pytest.approx(.263)
+    assert values["V3_dynamic"]==pytest.approx(.21)
+    assert values["V4_full"]==pytest.approx(.23)
+    assert result["calibration_certified"] is False
