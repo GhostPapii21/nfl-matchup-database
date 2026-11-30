@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-11-30T04:26:49+00:00",
+ "retrieved_utc": "2026-11-30T15:00:53+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,8 +8,8 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 4260,
-   "events": 17,
+   "rows": 4399,
+   "events": 18,
    "state": "nj",
    "market_names": {
     "1st Half Alt Total Points": null,
@@ -149,7 +149,7 @@
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1330,
+   "rows": 1332,
    "events": 12
   },
   "caesars": {
@@ -159,8 +159,8 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 838,
-   "events": 4,
+   "rows": 362,
+   "events": 1,
    "prop_types": [
     "RB:anytime_td",
     "RB:receiving_yds",
@@ -171,8 +171,7 @@
     "TE:receptions",
     "WR:anytime_td",
     "WR:receiving_yds",
-    "WR:receptions",
-    "WR:rushing_yds"
+    "WR:receptions"
    ]
   },
   "actionnetwork": {
@@ -183,10 +182,10 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "584d9d334b07c8dfe4356b7531091bf25501bb02b570b6c6e5010a2881d56fa5",
-     "bytes": 499996,
-     "fetched_utc": "2026-11-30T04:30:57+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261130T043057Z_584d9d334b07.json.gz"
+     "sha256": "fe64ae90fc093dc6e76ce45c09a92a8056246f0597982c125cc097e245f28779",
+     "bytes": 465632,
+     "fetched_utc": "2026-11-30T15:05:17+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261130T150517Z_fe64ae90fc09.json.gz"
     }
    ]
   }
@@ -194,8 +193,8 @@
  "games": {
   "2026_12_CAR_TB": {
    "draftkings": 68,
-   "fanduel": 858,
-   "pinnacle": 170,
+   "fanduel": 863,
+   "pinnacle": 172,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -250,7 +249,7 @@
   },
   "2026_13_KC_LA": {
    "draftkings": 0,
-   "fanduel": 710,
+   "fanduel": 712,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -284,6 +283,14 @@
    "draftkings": 0,
    "fanduel": 6,
    "pinnacle": 104,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_13_CIN_CLE": {
+   "draftkings": 0,
+   "fanduel": 6,
+   "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
