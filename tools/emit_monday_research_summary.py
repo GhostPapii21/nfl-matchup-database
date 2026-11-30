@@ -48,7 +48,7 @@ def generate(game:str, sim_dir:Path,sp_dir:Path,dooe_dir:Path):
             rows.append({"engine":name,"method":rec.get("method"),
                          "player":rec.get("player_name"),"team":rec.get("team"),
                          "market":market,
-                         "mean":d.get("mean"),"td_probability":prob,"p50":d.get("p50"),
+                         "mean":d.get("mean"),"td_probability":prob,"p_over":d.get("p_over"),"p50":d.get("p50"),
                          "p90":d.get("p90"),"trials":rec.get("trial_count"),
                          "calibration":rec.get("calibration_status","NOT_VALIDATED")})
     got={x["engine"] for x in rows}
