@@ -435,9 +435,17 @@ def main(argv=None):
     r.add_argument("--n", type=int, default=100_000)
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
+    r.add_argument("--cutoff", help="Exclusive pregame date, YYYY-MM-DD; default preserves frozen baseline")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
+    global SOURCE_CUTOFF
+    if a.cmd == "run" and a.cutoff:
+        from datetime import date
+        cutoff = date.fromisoformat(a.cutoff)
+        if a.slate and cutoff > date.fromisoformat(a.slate):
+            ap.error("cutoff must not be after slate date")
+        SOURCE_CUTOFF = cutoff.isoformat()
     if a.cmd == "smoke":
         d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
         d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
