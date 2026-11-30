@@ -232,7 +232,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
                                         opportunity.get("rushers") or {}, reserve=.02,
                                         recent_five=OW.shares(ctx, rush_ids, "carry"),
-                                        fill_reserve=RUSH_FILL_RESERVE)
+                                        fill_reserve=RUSH_FILL_RESERVE,
+                                        max_vacancy_uplift=.12)
         shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
