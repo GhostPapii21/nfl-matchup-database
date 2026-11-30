@@ -143,15 +143,17 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None, cutoff
             for i, pid in enumerate(sp.players[:-1]):
                 j = sp.rushers.index(pid) if pid in sp.rushers else None
                 ps = player_series(o, i, j, pid == tins[tm].qb)
+                from tools.research_line_thresholds import thresholds as price_thresholds
                 for m in PLAYER_MARKETS:
+                    exact = tuple(sorted(set(THRESH.get(m, ()) + price_thresholds(names.get(pid,pid),m,gid))))
                     base = dict(game_id=gid, team=tm, player_id=pid, player_name=names.get(pid, pid), position=sp.pos[i],
                                 market=m, method=vn, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
-                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(ps[m], THRESH.get(m, ()))})
+                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(ps[m], exact)})
                     for k in range(3):
                         msk = sc == k
                         recs.append({**base, "scenario": SCRIPTS[k], "scenario_frequency": float(msk.mean()),
-                                     "distribution": summarize(ps[m][msk], THRESH.get(m, ())) if msk.sum() > 1 else None})
+                                     "distribution": summarize(ps[m][msk], exact) if msk.sum() > 1 else None})
             # QB who is not a receiver: rushing only
             qb = tins[tm].qb
             if qb not in sp.players and qb in sp.rushers:
