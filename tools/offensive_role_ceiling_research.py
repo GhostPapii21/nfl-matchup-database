@@ -44,10 +44,26 @@ def make_game(board):
   quarterback=qb.get("player");name=side.get("offense")
   players=[]
   for kind in ("receivers","rushers"):
-   roles={r.get("full_name"):r for r in (side.get("roles") or {}).get(kind,[]) if r.get("full_name")}
+   # Role histories are sometimes sharded across repeated player entries by week.
+   # Merge all weeks, newest duplicate wins. Keep one last-shard baseline row.
+   roles={}
+   for r in (side.get("roles") or {}).get(kind,[]):
+    nm=r.get("full_name")
+    if not nm:continue
+    merged=roles.setdefault(nm,{"log":[]})
+    merged.update({k:v for k,v in r.items() if k!="log"})
+    merged["log"].extend(r.get("log") or [])
+   for merged in roles.values():
+    unique={}
+    for item in merged["log"]:
+     if isinstance(item.get("week"),int):unique[item["week"]]=item
+    merged["log"]=[unique[w] for w in sorted(unique)]
+   latest={}
    for p in (side.get("opportunity") or {}).get(kind,[]):
-    nm=p.get("player");mean=value(p.get("yards_mean"));o=value(p.get("targets_mean") if kind=="receivers" else p.get("carries_mean"))
-    if not nm or mean is None or o is None:continue
+    if p.get("player"):latest[p["player"]]=p
+   for nm,p in latest.items():
+    mean=value(p.get("yards_mean"));o=value(p.get("targets_mean") if kind=="receivers" else p.get("carries_mean"))
+    if mean is None or o is None:continue
     role=roles.get(nm) or {};h=sample_role(role,kind);prev=h["role_opp_recent"]
     opp_mult=round(prev/o,2) if prev is not None and o>0 else None
     attr=role_archetype(role) if kind=="receivers" else "RUSHING"
