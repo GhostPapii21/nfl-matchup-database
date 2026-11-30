@@ -32,7 +32,7 @@ QS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
 SCRIPTS = ("trailing_8plus", "within_7", "leading_8plus")
 VARIANTS = {"V3_dynamic": ("nopers", Variant(name="V3_dynamic", latent="indep", personnel=False)),
             "V4_full": ("coach", Variant(name="V4_full", latent="corr", personnel=True))}
-PLAYER_MARKETS = ("targets", "receptions", "rec_yds", "rec_td", "rush_att", "rush_yds", "rush_td", "anytime_td")
+PLAYER_MARKETS = ("targets", "receptions", "rec_yds", "rec_td", "rush_att", "rush_yds", "rush_rec_yds", "rush_td", "anytime_td")
 TEAM_MARKETS = ("possessions", "plays", "plays_per_poss", "top_sec", "targets", "pass_att", "dropbacks", "sacks",
                 "scrambles", "designed", "third_att", "third_conv", "rz_poss", "off_td", "points")
 THRESH = {"rec_yds": (29.5, 49.5, 69.5, 79.5, 89.5, 99.5), "rush_yds": (39.5, 59.5, 79.5, 99.5),
@@ -74,6 +74,8 @@ def player_series(o, i, j, is_qb):
         m["rush_att"] = np.zeros(len(m["targets"]))
         m["rush_yds"] = np.zeros(len(m["targets"]))
         m["rush_td"] = np.zeros(len(m["targets"]))
+    # Joint same-draw yards, not sum of incompatible marginal percentiles.
+    m["rush_rec_yds"] = m["rush_yds"] + m["rec_yds"]
     m["anytime_td"] = ((m["rec_td"] + m["rush_td"]) > 0).astype(float)
     return m
 
