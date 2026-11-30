@@ -320,6 +320,17 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     dra = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).size()
     extra["pa"] = idx.map(dpas).fillna(0).astype(float).to_numpy()
     extra["ra"] = idx.map(dra).fillna(0).astype(float).to_numpy()
+    # Account for every historical rush from inactive, unselected or unknown rushers.
+    # Preserve both the modeled totals and the true team totals for GR redistribution.
+    all_rush = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).agg(
+        car=("rush_attempt", "size"), rushyds=("rushing_yards", "sum"),
+        rushtd=("rush_touchdown", "sum")).reindex(idx).fillna(0)
+    for field, modeled_field in (("car", "car"), ("rushyds", "rushyds"), ("rushtd", "rushtd")):
+        modeled = sum((extra[f"{gs}|{modeled_field}"] for gs in ids), np.zeros(len(d)))
+        diff = all_rush[field].to_numpy(float) - modeled
+        if field != "rushyds" and (diff < -1e-7).any():
+            raise ValueError(f"GR unmodeled {field} negative: QB aggregation or double attribution")
+        extra[f"unmodeled|{field}"] = np.maximum(diff, 0) if field != "rushyds" else diff
     d = pd.concat([d.reset_index(drop=True), pd.DataFrame(extra)], axis=1)
     # --- efficiency samples + red zone
     pas = s[(s.pass_attempt == 1) & (s.sack != 1)]
