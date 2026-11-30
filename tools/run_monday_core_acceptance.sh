@@ -20,6 +20,9 @@ assert len(d["rows"])==1248 and len({r["team"] for r in d["rows"]})==32
 print("CORE_DEFENSE_EXPORT sha256="+hashlib.sha256(open(p,"rb").read()).hexdigest(),flush=True)
 PY
 python -m engines.sim_v7.cli run --game "$GAME" --cutoff "$SLATE" --n "$N" --out "$OUT/out"
+python -m tools.audit_probability_certification --model "$OUT/out/$GAME.sim_v7.json" \
+  --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" \
+  --out "$OUT/calibration_audit.json"
 python -m engines.spatial.slate --frozen "$OUT/out" --games "$GAME" --cutoff "$SLATE" --n "$N" --out "$OUT/sp"
 python -m engines.spatial.report --sp "$OUT/sp" --out "$OUT/sp/heatmaps.html"
 python -m pipeline.dooe_game --game "$GAME" --input "$OUT/out/$GAME.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe"
