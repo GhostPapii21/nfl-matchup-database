@@ -48,15 +48,23 @@ def snapshot(board_path):
        "source":"dashboard pregame board, observation timestamp independent of audit time"}
 
 def norm_person(name):
-    import re
-    return re.sub(r"(jr|sr|ii|iii|iv)$","",_nm(name))
+    import re, unicodedata
+    ascii_name=unicodedata.normalize("NFKD",str(name or ""))
+    ascii_name="".join(ch for ch in ascii_name if not unicodedata.combining(ch))
+    return re.sub(r"(jr|sr|ii|iii|iv)$","",_nm(ascii_name))
 
 def grade(board,box,state):
     preds=pred_players(board)
     known={(_nm(k[0]),norm_person(k[1])):v for k,v in box.items()}
-    grade_rows=[];missed=[]
+    grade_rows=[];missed=[];unverified_missing_boxscore=[]
     for (team,nm),p in preds.items():
-        x=known.get((_nm(team),norm_person(p["player"])),{})
+        matched=(_nm(team),norm_person(p["player"]))
+        if matched not in known:
+            unverified_missing_boxscore.append({"team":team,"player":p["player"],
+                "reason":"NOT_IN_BOXSCORE_ACTIVE_STATUS_UNVERIFIED",
+                "warning":"Do not score absent player as verified zero; may be inactive/traded/no stat"})
+            continue
+        x=known[matched]
         vals={"rec_yds":num(x.get("rec_yds")),"receptions":num(x.get("receptions")),
               "targets":num(x.get("targets")),"rush_yds":num(x.get("rush_yds")),
               "carries":num(x.get("carries"))}
@@ -81,7 +89,9 @@ def grade(board,box,state):
     out={"status":"FINAL_GRADED" if final else "LIVE_NOT_GRADED",
          "baseline":"pregame dashboard opportunity projections (not injury-adjusted V7.3 replay)",
          "model_projections_validated":False,"grade_rows":grade_rows,
-         "missed_players":missed,"final":final}
+         "missed_players":missed,"unverified_missing_boxscore_players":unverified_missing_boxscore,
+         "final":final,"roster_gate":"INCOMPLETE_NO_OFFICIAL_ACTIVE_SNAP_CERTIFICATION",
+         "missing_player_policy":"EXCLUDED_FROM_MAE_NOT_ASSUMED_ZERO"}
     if final:
         out["mae_by_market"]={k:round(sum(r["absolute_error"] for r in grade_rows if r["market"]==k)/
                                       max(1,sum(r["market"]==k for r in grade_rows)),2)
