@@ -205,7 +205,15 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261129)
     ap.add_argument("--games", nargs="*")
     ap.add_argument("--keep", default="/tmp/claude-0/dooe_w12_trials")
+    ap.add_argument("--frozen", default=None, help="frozen sim_v7 dir (default: the Week 12 Sunday slate)")
+    ap.add_argument("--late", default=None)
+    ap.add_argument("--cutoff", default=None, help="first date NOT used by any fitted input")
     a = ap.parse_args(argv)
+    global FROZEN, LATE, CUTOFF
+    if a.frozen:
+        FROZEN, LATE = a.frozen, a.late
+    if a.cutoff:
+        CUTOFF = a.cutoff
     t0 = time.time()
     ctx = Context(CUTOFF)
     fits = {"coach": M.fit(CUTOFF, coach_mode="coach"), "nopers": M.fit(CUTOFF, coach_mode="coach", use_personnel=False)}
