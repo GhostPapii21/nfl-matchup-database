@@ -4,7 +4,7 @@
   "slate_date": "2026-11-30",
   "observed_at": "2026-11-30T10:34:58-05:00",
   "source_url": "https://betsharp.com/nfl/game/2026-11-30-carolina-panthers-at-tampa-bay-buccaneers",
-  "source_type": "public_odds_aggregator",
+  "source_type": "multiple_external_public_sources",
   "book_direct_authenticated": false,
   "book_quote_updated_at": null,
   "is_official_book_lock": false,
@@ -371,6 +371,66 @@
       "line": 90.5,
       "over_american": -113,
       "under_american": -113
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "market": "receiving_yards",
+      "book": "draftkings",
+      "line": 24.5,
+      "over_american": null,
+      "under_american": null,
+      "source_url": "https://www.probetrics.com/football/nfl/players/ted-hurst-iii-00-0041048",
+      "source_observation": "2026-11-30",
+      "direct_book_confirmed": false
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "market": "receiving_yards",
+      "book": "fanduel",
+      "line": 23.5,
+      "over_american": -114,
+      "under_american": null,
+      "source_url": "https://windailysports.com/nfl/player-props/carolina-panthers-vs-tampa-bay-buccaneers-2026-11-30/",
+      "source_observation": "2026-11-30",
+      "direct_book_confirmed": false
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "market": "receptions",
+      "book": "draftkings",
+      "line": 2.5,
+      "over_american": null,
+      "under_american": -178,
+      "source_url": "https://windailysports.com/nfl-player-props/",
+      "source_observation": "2026-11-30",
+      "direct_book_confirmed": false
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "market": "anytime_td",
+      "book": "draftkings",
+      "line": 0.5,
+      "yes_american": 360,
+      "no_american": null,
+      "source_url": "https://dknetwork.draftkings.com/draftkings-sportsbook-player-props/?tb_edate=today&tb_eg=88808&tb_view=2",
+      "source_observation": "2026-11-30",
+      "direct_book_confirmed": false
+    },
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "market": "anytime_td",
+      "book": "draftkings",
+      "line": 0.5,
+      "yes_american": 800,
+      "no_american": null,
+      "source_url": "https://thecoalitionpool.com/nfl/props?day=2026-11-30&n=120",
+      "source_observation": "2026-11-30",
+      "direct_book_confirmed": false
     }
   ],
   "weather_reference": {
@@ -398,5 +458,6 @@
       "designation": "none reported, practice limited",
       "official_inactives_verified": false
     }
-  ]
+  ],
+  "revision_note": "Appended Ted Hurst and Mitchell Evans book-attributed markets from external public sources; no direct authenticated book lock; odds may have changed"
 }
