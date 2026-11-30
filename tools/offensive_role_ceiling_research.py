@@ -81,6 +81,9 @@ def make_game(board):
     if not side.get("official_inactives"):flaglist.append("CURRENT_OFFICIAL_INACTIVES_NOT_VERIFIED")
     if role.get("games",0)<5:flaglist.append("PLAYER_FULL_SEASON_SAMPLE_THIN")
     if opp_mult is not None and opp_mult>=1.3:flaglist.append("RECENT_OPPORTUNITY_ABOVE_PROJECTED")
+    if kind=="receivers" and value(defense.get("blitz_rate")) is not None and value(defense.get("sack_rate")) is not None:
+     if value(defense["blitz_rate"])>=.35 and value(defense["sack_rate"])>=.07:
+      flaglist.append("HIGH_OPPONENT_BLITZ_AND_SACK_RATE_RECEPTION_CONVERSION_RISK")
     if attr=="SCREEN/YAC":flaglist.append("YAC_SCHEME_COMPATIBILITY_REVIEW")
     if attr=="VERTICAL/EXPLOSIVE":flaglist.append("EXPLOSIVE_TAIL_REVIEW")
     if attr=="RUSHING" and allow is not None and allow>=100:flaglist.append("RUN_DEFENSE_POTENTIAL_VOLUME_UPSIDE")
@@ -103,8 +106,20 @@ def make_game(board):
       "alerts":flaglist,
       "pre_bet_gate":"NOT_READY_UNTIL_OFFICIAL_ACTIVE_QB_ROUTE_LINE_MATCHUP_CHECK"})
   players.sort(key=lambda x:(-x["player_opportunity_evidence_index_uncalibrated"],-x["hypothetical_high_yards"],x["player"]))
+  volume=sorted([p for p in players if p["kind"]=="receivers"],
+     key=lambda p:(-(p["prior_five_tracked"]["role_opp_recent"] or 0),-p["baseline_opportunities"]))
+  vertical=sorted([p for p in players if p["archetype"]=="VERTICAL/EXPLOSIVE"],
+     key=lambda p:(-p["player_opportunity_evidence_index_uncalibrated"],-p["hypothetical_high_yards"]))
+  yac=sorted([p for p in players if p["archetype"]=="SCREEN/YAC"],
+     key=lambda p:(-(p["prior_five_tracked"]["role_opp_recent"] or 0),-p["hypothetical_high_yards"]))
+  rushing=sorted([p for p in players if p["kind"]=="rushers"],
+     key=lambda p:(-(p["prior_five_tracked"]["role_opp_recent"] or 0),-p["hypothetical_high_yards"]))
+  archetype_lanes={"target_volume":[p["player"] for p in volume[:3]],
+                   "vertical_explosive":[p["player"] for p in vertical[:3]],
+                   "screen_yac":[p["player"] for p in yac[:3]],
+                   "rush_volume":[p["player"] for p in rushing[:3]]}
   out.append({"team":name,"opponent":side.get("defense"),"qb":quarterback,
-     "shortlist":players[:12],"all_players":players})
+     "shortlist":players[:12],"archetype_lanes":archetype_lanes,"all_players":players})
  return {"game":game.get("game_id"),"date":game.get("date"),
    "status":"RESEARCH_ONLY_UNCALIBRATED_UPSIDE_NOT_PROJECTION_READY",
    "outcomes_used_in_scoring":False,
