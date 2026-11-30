@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse,collections,json,re,urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+ET=ZoneInfo("America/New_York")
 SCOREBOARD="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={year}&seasontype=2&limit=500"
 SUMMARY="https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}"
 PASS_SIDE=re.compile(r"\bpass (?:incomplete )?(?:short|deep) (left|middle|right)\b",re.I)
@@ -20,8 +22,9 @@ def games(team,asof,all_events):
  for e in all_events:
   co=e["competitions"][0]
   teams=[x["team"]["abbreviation"] for x in co["competitors"]]
-  if team not in teams or e["date"][:10]>asof or co["status"]["type"]["state"]!="post":continue
-  arr.append({"date":e["date"][:10],"opponent":next(t for t in teams if t!=team),"eid":e["id"]})
+  kickoff_local=datetime.fromisoformat(e["date"].replace("Z","+00:00")).astimezone(ET).date().isoformat()
+  if team not in teams or kickoff_local>asof or co["status"]["type"]["state"]!="post":continue
+  arr.append({"date":kickoff_local,"opponent":next(t for t in teams if t!=team),"eid":e["id"]})
  return sorted(arr,key=lambda x:(x["date"],x["eid"]))[-5:]
 def analyze(team,date,opp,doc):
  comp=(doc.get("header") or {}).get("competitions") or [{}]
