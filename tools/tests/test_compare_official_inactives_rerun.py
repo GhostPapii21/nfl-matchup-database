@@ -8,12 +8,15 @@ def samples():
           "official_inactives_verified":True,
           "official_inactives_source_urls":{"CAR":"https://www.panthers.com/test","TB":"https://www.buccaneers.com/test"},
           "simulated_td_probabilities":[{"player":"Jalen Coker","team":"CAR","engine":"dooe","method":"V4_full","td_probability":.3}]}
+    pre["market_vs_model"]=[{"player":"Jalen Coker","team":"CAR","market":"receiving_yards","book":"draftkings","line":44.5,"method_means":[{"engine":"dooe","method":"V4_full","mean":32.0}]}]
+    post["market_vs_model"]=[{"player":"Jalen Coker","team":"CAR","market":"receiving_yards","book":"draftkings","line":44.5,"method_means":[{"engine":"dooe","method":"V4_full","mean":40.0}]}]
     return pre,post
 
 def test_computes_delta_only_from_verified_second_run():
     pre,post=samples()
     out=compare(pre,post)
     assert out["p_td_changes"][0]["delta_percentage_points"]==pytest.approx(10)
+    assert out["market_changes"][0]["mean_deltas"][0]["mean_delta"]==pytest.approx(8)
     assert out["calibration_validated"] is False
     assert out["projection_ready"] is False
 
