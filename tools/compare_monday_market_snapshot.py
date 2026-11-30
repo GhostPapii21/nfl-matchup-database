@@ -21,6 +21,21 @@ def norm(x):
     name=" ".join(str(x or "").casefold().split())
     return {"kenny gainwell":"kenneth gainwell","thomas tremble":"tommy tremble"}.get(name,name)
 
+def _research_over(z,line):
+    # Hit fractions are derived directly from simulation draws; these are
+    # UNCALIBRATED empirical probabilities, not fair prices or EV edges.
+    if z.get("market")=="anytime_td" and line==0.5:
+        p=z.get("td_probability")
+        return float(p) if isinstance(p,(float,int)) else None
+    d=z.get("p_over") or {}
+    p=d.get(str(float(line)),d.get(str(line)))
+    if p is None:
+        for x in z.get("line_probabilities") or []:
+            if x.get("line")==line:
+                p=x.get("p_over")
+                break
+    return float(p) if isinstance(p,(float,int)) and 0<=p<=1 else None
+
 def compare(source: dict, model: dict):
     if source.get("game_id") != model.get("game_id"):
         raise ValueError("game mismatch")
@@ -48,12 +63,16 @@ def compare(source: dict, model: dict):
         if not isinstance(line,(int,float)) or line<0:
             raise ValueError("invalid quote threshold")
         estimates=keyed.get((player,MARKETS[market]),[])
+        raw_probs={str(z.get("engine"))+":"+str(z.get("method")):_research_over(z,line)
+                   for z in estimates}
         result.append({"player":q["player"],"team":q["team"],"market":market,"book":book,
                        "line":line,"over_american":q.get("over_american"),
                        "under_american":q.get("under_american"),
                        "yes_american":q.get("yes_american"),
                        "model_td_probability":{str(z.get("engine"))+":"+str(z.get("method")):z.get("td_probability") for z in estimates} if market=="anytime_td" else None,
                        "model_estimates":estimates,
+                       "uncalibrated_model_p_over_exact_line":raw_probs,
+                       "source_is_current_book_verified":False,
                        "model_coverage":"COVERED_EXPERIMENTAL" if estimates else "MISSING_MODEL_MARKET"})
     if len(result)!=len(source.get("quotes") or []):
         raise ValueError("quotes missing player identity")
@@ -78,7 +97,7 @@ def main(argv=None):
         {"markets":result["market_count"],"missing_model":result["markets_missing_model_estimate"],
          "book_last_update_verified":False,"bettable_edge_certified":False},separators=(",",":")))
     for row in result["rows"]:
-        out={k:row[k] for k in ("player","market","book","line","over_american","under_american","yes_american","model_td_probability","model_coverage")}
+        out={k:row[k] for k in ("player","market","book","line","over_american","under_american","yes_american","model_td_probability","uncalibrated_model_p_over_exact_line","model_coverage")}
         out["method_means"]=[{"engine":r["engine"],"method":r["method"],
                              "mean":r.get("mean"),"p50":r.get("p50"),"p90":r.get("p90")}
                              for r in row["model_estimates"]]
