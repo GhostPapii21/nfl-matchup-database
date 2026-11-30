@@ -13,7 +13,7 @@ def test_emit_three_sources_only_when_every_engine_has_market_rows(tmp_path):
              "team":"CAR","market":"rec_yds","method":engine,
              "trial_count":100000,"distribution":{"mean":41,"p50":38,"p90":81}}
         if engine=="sp":row["mode"]="matchup"
-        (folder/f"{g}{suffix}").write_text(json.dumps({"meta":{"projection_ready":False},"records":[row]}))
+        (folder/f"{g}{suffix}").write_text(json.dumps({"meta":{"projection_ready":False},"unconditional_records":[row]} if engine=="mc" else {"meta":{"projection_ready":False},"records":[row]}))
         d.append(folder)
     result=generate(g,*d)
     assert result["projection_ready"] is False
