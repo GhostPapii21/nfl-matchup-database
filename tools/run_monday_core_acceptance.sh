@@ -26,4 +26,10 @@ python -m pipeline.dooe_game --game "$GAME" --input "$OUT/out/$GAME.sim_v7.json"
 python -m pipeline.execution_evidence --game "$GAME" --sim-dir "$OUT/out" --sp-dir "$OUT/sp" --dooe-dir "$OUT/dooe" | tee "$OUT/evidence.json"
 python -m tools.emit_monday_research_summary --game "$GAME" --sim-dir "$OUT/out" --sp-dir "$OUT/sp" --dooe-dir "$OUT/dooe" --out "$OUT/research_summary.json"
 python -m tools.compare_monday_market_snapshot --snapshot research/market_snapshots/2026-11-30_CAR_TB_fd_dk_observed_1034ET.json --summary "$OUT/research_summary.json" --out "$OUT/market_vs_projection.json"
+python -m tools.exact_line_probability_board \
+  --sim "$OUT/out/$GAME.sim_v7.json" \
+  --sp "$OUT/sp/$GAME.sp.json" \
+  --dooe "$OUT/dooe/$GAME.dooe.json" \
+  --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" \
+  --out "$OUT/exact_line_probs.json"
 echo "CORE_RESEARCH_ACCEPTED projection_ready=false book_prices_fresh=false"
