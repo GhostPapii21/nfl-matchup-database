@@ -233,7 +233,8 @@ def main(argv=None):
     a.summary.parent.mkdir(parents=True, exist_ok=True)
     a.summary.write_text(json.dumps(body, indent=2) + "\n")
     print(json.dumps({"all_ok": body["all_ok"], "verified": body["verified_games"],
-                      "expected": body["expected_games"], "summary": str(a.summary)}))
+                      "expected": body["expected_games"], "summary": str(a.summary),
+                      "game_errors": {x.get("game_id",str(i)): x["errors"] for i,x in enumerate(rows) if x.get("errors")}}))
     return 0 if body["all_ok"] else 1
 
 
