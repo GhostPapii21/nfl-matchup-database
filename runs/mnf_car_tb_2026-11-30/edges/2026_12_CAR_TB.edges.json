@@ -1,0 +1,3913 @@
+{
+ "game_id": "2026_12_CAR_TB",
+ "cutoff": "2026-11-30",
+ "trials": 100000,
+ "seed": 20261130,
+ "projection_ready": false,
+ "margin_mu_home": 3.0,
+ "ceiling_rule": {
+  "median_max": 70.0,
+  "p90plus_min": 0.18
+ },
+ "teams": {
+  "TB": {
+   "team_volume": {
+    "team": "TB",
+    "implied_points": 23.25,
+    "form_targets_per_game": {
+     "season": 26.2,
+     "last5": 23.2,
+     "last3": 21.3,
+     "league": 31.2,
+     "opp_def_allowed_season": 33.5,
+     "opp_def_allowed_last5": 30.6
+    },
+    "regressed_expectation": {
+     "season": 28.7,
+     "last5": 27.8,
+     "last3": 27.6
+    },
+    "games_this_season": 10,
+    "sim_team_targets": {
+     "mean": 25.6,
+     "p10": 17.0,
+     "p50": 25.0,
+     "p90": 35.0
+    },
+    "note": "Regressed = league + persist x (form - league); persist fractions from a leave-one-season-out fit after the market (season 0.50, last-5 0.43, last-3 0.37)."
+   },
+   "ceiling_leans": [
+    {
+     "team": "TB",
+     "player": "Emeka Egbuka",
+     "player_id": "00-0040129",
+     "pos": "WR",
+     "median": 36.0,
+     "mean": 42.2,
+     "p75": 60.0,
+     "p90": 87.0,
+     "p_ge_50": 0.341,
+     "p_ge_70": 0.183,
+     "p_ge_90": 0.091,
+     "p_ge_100": 0.063,
+     "targets_mean": 5.61,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Chris Godwin Jr.",
+     "player_id": "00-0033921",
+     "pos": "WR",
+     "median": 23.0,
+     "mean": 29.6,
+     "p75": 42.0,
+     "p90": 65.0,
+     "p_ge_50": 0.19,
+     "p_ge_70": 0.084,
+     "p_ge_90": 0.034,
+     "p_ge_100": 0.022,
+     "targets_mean": 3.93,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Ted Hurst III",
+     "player_id": "00-0041048",
+     "pos": "WR",
+     "median": 17.0,
+     "mean": 23.6,
+     "p75": 35.0,
+     "p90": 57.0,
+     "p_ge_50": 0.139,
+     "p_ge_70": 0.058,
+     "p_ge_90": 0.023,
+     "p_ge_100": 0.014,
+     "targets_mean": 3.04,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Cade Otton",
+     "player_id": "00-0038129",
+     "pos": "TE",
+     "median": 22.0,
+     "mean": 27.5,
+     "p75": 40.0,
+     "p90": 60.0,
+     "p_ge_50": 0.162,
+     "p_ge_70": 0.061,
+     "p_ge_90": 0.021,
+     "p_ge_100": 0.012,
+     "targets_mean": 3.9,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Tez Johnson",
+     "player_id": "00-0040237",
+     "pos": "WR",
+     "median": 12.0,
+     "mean": 18.7,
+     "p75": 28.0,
+     "p90": 50.0,
+     "p_ge_50": 0.102,
+     "p_ge_70": 0.042,
+     "p_ge_90": 0.016,
+     "p_ge_100": 0.01,
+     "targets_mean": 2.26,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Bucky Irving",
+     "player_id": "00-0039361",
+     "pos": "RB",
+     "median": 11.0,
+     "mean": 15.9,
+     "p75": 24.0,
+     "p90": 39.0,
+     "p_ge_50": 0.053,
+     "p_ge_70": 0.016,
+     "p_ge_90": 0.005,
+     "p_ge_100": 0.002,
+     "targets_mean": 2.73,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Kenny Gainwell",
+     "player_id": "00-0036919",
+     "pos": "RB",
+     "median": 10.0,
+     "mean": 13.9,
+     "p75": 21.0,
+     "p90": 34.0,
+     "p_ge_50": 0.037,
+     "p_ge_70": 0.01,
+     "p_ge_90": 0.002,
+     "p_ge_100": 0.001,
+     "targets_mean": 2.41,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Ko Kieft",
+     "player_id": "00-0037311",
+     "pos": "TE",
+     "median": 0.0,
+     "mean": 0.1,
+     "p75": 0.0,
+     "p90": 0.0,
+     "p_ge_50": 0.0,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.02,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Sean Tucker",
+     "player_id": "00-0038951",
+     "pos": "RB",
+     "median": 0.0,
+     "mean": 1.7,
+     "p75": 0.0,
+     "p90": 6.0,
+     "p_ge_50": 0.002,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.3,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Payne Durham",
+     "player_id": "00-0039050",
+     "pos": "TE",
+     "median": 0.0,
+     "mean": 1.7,
+     "p75": 0.0,
+     "p90": 6.0,
+     "p_ge_50": 0.001,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.25,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Kameron Johnson",
+     "player_id": "00-0039589",
+     "pos": "WR",
+     "median": 0.0,
+     "mean": 2.9,
+     "p75": 0.0,
+     "p90": 11.0,
+     "p_ge_50": 0.006,
+     "p_ge_70": 0.001,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.38,
+     "ceiling_lean": false
+    },
+    {
+     "team": "TB",
+     "player": "Bauer Sharp",
+     "player_id": "00-0041094",
+     "pos": "TE",
+     "median": 0.0,
+     "mean": 1.9,
+     "p75": 0.0,
+     "p90": 7.0,
+     "p_ge_50": 0.002,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.28,
+     "ceiling_lean": false
+    }
+   ],
+   "receptions_given_targets": [
+    {
+     "player": "Chris Godwin Jr.",
+     "player_id": "00-0033921",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.176,
+       "mean_rec": 2.14,
+       "p_rec": {
+        "0": 0.024,
+        "1": 0.178,
+        "2": 0.432,
+        "3": 0.366
+       },
+       "p_rec_ge_half_plus": 0.798
+      },
+      "4": {
+       "p_targets": 0.157,
+       "mean_rec": 2.86,
+       "p_rec": {
+        "0": 0.008,
+        "1": 0.067,
+        "2": 0.252,
+        "3": 0.409,
+        "4": 0.264
+       },
+       "p_rec_ge_half_plus": 0.673
+      },
+      "5": {
+       "p_targets": 0.124,
+       "mean_rec": 3.56,
+       "p_rec": {
+        "1": 0.025,
+        "2": 0.121,
+        "3": 0.299,
+        "4": 0.366,
+        "5": 0.187
+       },
+       "p_rec_ge_half_plus": 0.852
+      },
+      "6": {
+       "p_targets": 0.089,
+       "mean_rec": 4.28,
+       "p_rec": {
+        "1": 0.009,
+        "2": 0.052,
+        "3": 0.176,
+        "4": 0.313,
+        "5": 0.315,
+        "6": 0.135
+       },
+       "p_rec_ge_half_plus": 0.763
+      },
+      "7": {
+       "p_targets": 0.058,
+       "mean_rec": 5.01,
+       "p_rec": {
+        "2": 0.024,
+        "3": 0.087,
+        "4": 0.204,
+        "5": 0.309,
+        "6": 0.271,
+        "7": 0.101
+       },
+       "p_rec_ge_half_plus": 0.681
+      },
+      "8": {
+       "p_targets": 0.037,
+       "mean_rec": 5.71,
+       "p_rec": {
+        "2": 0.009,
+        "3": 0.04,
+        "4": 0.124,
+        "5": 0.242,
+        "6": 0.295,
+        "7": 0.221,
+        "8": 0.069
+       },
+       "p_rec_ge_half_plus": 0.826
+      },
+      "9": {
+       "p_targets": 0.022,
+       "mean_rec": 6.4,
+       "p_rec": {
+        "3": 0.021,
+        "4": 0.07,
+        "5": 0.172,
+        "6": 0.241,
+        "7": 0.257,
+        "8": 0.179,
+        "9": 0.056
+       },
+       "p_rec_ge_half_plus": 0.734
+      },
+      "10": {
+       "p_targets": 0.012,
+       "mean_rec": 7.14,
+       "p_rec": {
+        "3": 0.007,
+        "4": 0.028,
+        "5": 0.103,
+        "6": 0.189,
+        "7": 0.24,
+        "8": 0.252,
+        "9": 0.143,
+        "10": 0.036
+       },
+       "p_rec_ge_half_plus": 0.861
+      }
+     },
+     "catch_rate_model": 0.713
+    },
+    {
+     "player": "Kenny Gainwell",
+     "player_id": "00-0036919",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.171,
+       "mean_rec": 2.34,
+       "p_rec": {
+        "0": 0.012,
+        "1": 0.112,
+        "2": 0.401,
+        "3": 0.475
+       },
+       "p_rec_ge_half_plus": 0.876
+      },
+      "4": {
+       "p_targets": 0.111,
+       "mean_rec": 3.12,
+       "p_rec": {
+        "1": 0.036,
+        "2": 0.18,
+        "3": 0.403,
+        "4": 0.378
+       },
+       "p_rec_ge_half_plus": 0.781
+      },
+      "5": {
+       "p_targets": 0.064,
+       "mean_rec": 3.88,
+       "p_rec": {
+        "1": 0.011,
+        "2": 0.067,
+        "3": 0.228,
+        "4": 0.412,
+        "5": 0.281
+       },
+       "p_rec_ge_half_plus": 0.921
+      },
+      "6": {
+       "p_targets": 0.034,
+       "mean_rec": 4.67,
+       "p_rec": {
+        "2": 0.024,
+        "3": 0.109,
+        "4": 0.261,
+        "5": 0.372,
+        "6": 0.232
+       },
+       "p_rec_ge_half_plus": 0.865
+      },
+      "7": {
+       "p_targets": 0.018,
+       "mean_rec": 5.44,
+       "p_rec": {
+        "2": 0.007,
+        "3": 0.04,
+        "4": 0.139,
+        "5": 0.306,
+        "6": 0.321,
+        "7": 0.185
+       },
+       "p_rec_ge_half_plus": 0.812
+      }
+     },
+     "catch_rate_model": 0.779
+    },
+    {
+     "player": "Cade Otton",
+     "player_id": "00-0038129",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.174,
+       "mean_rec": 1.99,
+       "p_rec": {
+        "0": 0.037,
+        "1": 0.227,
+        "2": 0.443,
+        "3": 0.294
+       },
+       "p_rec_ge_half_plus": 0.737
+      },
+      "4": {
+       "p_targets": 0.158,
+       "mean_rec": 2.66,
+       "p_rec": {
+        "0": 0.015,
+        "1": 0.102,
+        "2": 0.294,
+        "3": 0.385,
+        "4": 0.204
+       },
+       "p_rec_ge_half_plus": 0.589
+      },
+      "5": {
+       "p_targets": 0.126,
+       "mean_rec": 3.35,
+       "p_rec": {
+        "1": 0.044,
+        "2": 0.162,
+        "3": 0.321,
+        "4": 0.331,
+        "5": 0.138
+       },
+       "p_rec_ge_half_plus": 0.79
+      },
+      "6": {
+       "p_targets": 0.089,
+       "mean_rec": 3.98,
+       "p_rec": {
+        "1": 0.02,
+        "2": 0.084,
+        "3": 0.227,
+        "4": 0.317,
+        "5": 0.261,
+        "6": 0.089
+       },
+       "p_rec_ge_half_plus": 0.667
+      },
+      "7": {
+       "p_targets": 0.058,
+       "mean_rec": 4.68,
+       "p_rec": {
+        "1": 0.008,
+        "2": 0.039,
+        "3": 0.127,
+        "4": 0.258,
+        "5": 0.295,
+        "6": 0.208,
+        "7": 0.066
+       },
+       "p_rec_ge_half_plus": 0.568
+      },
+      "8": {
+       "p_targets": 0.035,
+       "mean_rec": 5.26,
+       "p_rec": {
+        "2": 0.024,
+        "3": 0.067,
+        "4": 0.186,
+        "5": 0.271,
+        "6": 0.262,
+        "7": 0.149,
+        "8": 0.037
+       },
+       "p_rec_ge_half_plus": 0.719
+      },
+      "9": {
+       "p_targets": 0.021,
+       "mean_rec": 5.92,
+       "p_rec": {
+        "2": 0.01,
+        "3": 0.046,
+        "4": 0.114,
+        "5": 0.188,
+        "6": 0.28,
+        "7": 0.232,
+        "8": 0.106,
+        "9": 0.024
+       },
+       "p_rec_ge_half_plus": 0.642
+      },
+      "10": {
+       "p_targets": 0.011,
+       "mean_rec": 6.69,
+       "p_rec": {
+        "3": 0.02,
+        "4": 0.054,
+        "5": 0.136,
+        "6": 0.23,
+        "7": 0.253,
+        "8": 0.182,
+        "9": 0.101,
+        "10": 0.021
+       },
+       "p_rec_ge_half_plus": 0.787
+      }
+     },
+     "catch_rate_model": 0.665
+    },
+    {
+     "player": "Sean Tucker",
+     "player_id": "00-0038951",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.012,
+       "mean_rec": 2.27,
+       "p_rec": {
+        "0": 0.016,
+        "1": 0.137,
+        "2": 0.41,
+        "3": 0.437
+       },
+       "p_rec_ge_half_plus": 0.847
+      }
+     },
+     "catch_rate_model": 0.752
+    },
+    {
+     "player": "Bucky Irving",
+     "player_id": "00-0039361",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.183,
+       "mean_rec": 2.32,
+       "p_rec": {
+        "0": 0.012,
+        "1": 0.12,
+        "2": 0.405,
+        "3": 0.463
+       },
+       "p_rec_ge_half_plus": 0.868
+      },
+      "4": {
+       "p_targets": 0.127,
+       "mean_rec": 3.1,
+       "p_rec": {
+        "1": 0.036,
+        "2": 0.181,
+        "3": 0.419,
+        "4": 0.361
+       },
+       "p_rec_ge_half_plus": 0.78
+      },
+      "5": {
+       "p_targets": 0.079,
+       "mean_rec": 3.87,
+       "p_rec": {
+        "1": 0.011,
+        "2": 0.072,
+        "3": 0.236,
+        "4": 0.395,
+        "5": 0.286
+       },
+       "p_rec_ge_half_plus": 0.916
+      },
+      "6": {
+       "p_targets": 0.046,
+       "mean_rec": 4.63,
+       "p_rec": {
+        "2": 0.024,
+        "3": 0.109,
+        "4": 0.277,
+        "5": 0.372,
+        "6": 0.214
+       },
+       "p_rec_ge_half_plus": 0.864
+      },
+      "7": {
+       "p_targets": 0.024,
+       "mean_rec": 5.41,
+       "p_rec": {
+        "2": 0.009,
+        "3": 0.045,
+        "4": 0.143,
+        "5": 0.295,
+        "6": 0.343,
+        "7": 0.165
+       },
+       "p_rec_ge_half_plus": 0.803
+      },
+      "8": {
+       "p_targets": 0.012,
+       "mean_rec": 6.18,
+       "p_rec": {
+        "3": 0.014,
+        "4": 0.055,
+        "5": 0.197,
+        "6": 0.305,
+        "7": 0.294,
+        "8": 0.13
+       },
+       "p_rec_ge_half_plus": 0.926
+      }
+     },
+     "catch_rate_model": 0.773
+    },
+    {
+     "player": "Kameron Johnson",
+     "player_id": "00-0039589",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.016,
+       "mean_rec": 1.86,
+       "p_rec": {
+        "0": 0.056,
+        "1": 0.267,
+        "2": 0.444,
+        "3": 0.234
+       },
+       "p_rec_ge_half_plus": 0.678
+      }
+     },
+     "catch_rate_model": 0.624
+    },
+    {
+     "player": "Emeka Egbuka",
+     "player_id": "00-0040129",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.12,
+       "mean_rec": 1.69,
+       "p_rec": {
+        "0": 0.083,
+        "1": 0.324,
+        "2": 0.409,
+        "3": 0.183
+       },
+       "p_rec_ge_half_plus": 0.592
+      },
+      "4": {
+       "p_targets": 0.137,
+       "mean_rec": 2.24,
+       "p_rec": {
+        "0": 0.038,
+        "1": 0.192,
+        "2": 0.361,
+        "3": 0.307,
+        "4": 0.103
+       },
+       "p_rec_ge_half_plus": 0.409
+      },
+      "5": {
+       "p_targets": 0.142,
+       "mean_rec": 2.83,
+       "p_rec": {
+        "0": 0.017,
+        "1": 0.101,
+        "2": 0.264,
+        "3": 0.332,
+        "4": 0.223,
+        "5": 0.062
+       },
+       "p_rec_ge_half_plus": 0.617
+      },
+      "6": {
+       "p_targets": 0.13,
+       "mean_rec": 3.39,
+       "p_rec": {
+        "0": 0.007,
+        "1": 0.056,
+        "2": 0.173,
+        "3": 0.29,
+        "4": 0.288,
+        "5": 0.154,
+        "6": 0.032
+       },
+       "p_rec_ge_half_plus": 0.474
+      },
+      "7": {
+       "p_targets": 0.105,
+       "mean_rec": 3.96,
+       "p_rec": {
+        "1": 0.029,
+        "2": 0.109,
+        "3": 0.216,
+        "4": 0.29,
+        "5": 0.228,
+        "6": 0.105,
+        "7": 0.019
+       },
+       "p_rec_ge_half_plus": 0.353
+      },
+      "8": {
+       "p_targets": 0.079,
+       "mean_rec": 4.51,
+       "p_rec": {
+        "1": 0.017,
+        "2": 0.067,
+        "3": 0.157,
+        "4": 0.246,
+        "5": 0.26,
+        "6": 0.174,
+        "7": 0.066,
+        "8": 0.012
+       },
+       "p_rec_ge_half_plus": 0.512
+      },
+      "9": {
+       "p_targets": 0.057,
+       "mean_rec": 5.11,
+       "p_rec": {
+        "1": 0.006,
+        "2": 0.036,
+        "3": 0.101,
+        "4": 0.193,
+        "5": 0.259,
+        "6": 0.227,
+        "7": 0.127,
+        "8": 0.045,
+        "9": 0.006
+       },
+       "p_rec_ge_half_plus": 0.404
+      },
+      "10": {
+       "p_targets": 0.038,
+       "mean_rec": 5.63,
+       "p_rec": {
+        "1": 0.005,
+        "2": 0.022,
+        "3": 0.068,
+        "4": 0.16,
+        "5": 0.211,
+        "6": 0.232,
+        "7": 0.174,
+        "8": 0.094,
+        "9": 0.031
+       },
+       "p_rec_ge_half_plus": 0.535
+      },
+      "11": {
+       "p_targets": 0.025,
+       "mean_rec": 6.22,
+       "p_rec": {
+        "2": 0.014,
+        "3": 0.046,
+        "4": 0.102,
+        "5": 0.167,
+        "6": 0.228,
+        "7": 0.212,
+        "8": 0.139,
+        "9": 0.066,
+        "10": 0.023
+       },
+       "p_rec_ge_half_plus": 0.442
+      }
+     },
+     "catch_rate_model": 0.565
+    },
+    {
+     "player": "Tez Johnson",
+     "player_id": "00-0040237",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.161,
+       "mean_rec": 1.84,
+       "p_rec": {
+        "0": 0.056,
+        "1": 0.279,
+        "2": 0.432,
+        "3": 0.234
+       },
+       "p_rec_ge_half_plus": 0.665
+      },
+      "4": {
+       "p_targets": 0.101,
+       "mean_rec": 2.46,
+       "p_rec": {
+        "0": 0.023,
+        "1": 0.139,
+        "2": 0.338,
+        "3": 0.355,
+        "4": 0.145
+       },
+       "p_rec_ge_half_plus": 0.5
+      },
+      "5": {
+       "p_targets": 0.057,
+       "mean_rec": 3.08,
+       "p_rec": {
+        "0": 0.009,
+        "1": 0.069,
+        "2": 0.213,
+        "3": 0.341,
+        "4": 0.281,
+        "5": 0.087
+       },
+       "p_rec_ge_half_plus": 0.709
+      },
+      "6": {
+       "p_targets": 0.03,
+       "mean_rec": 3.65,
+       "p_rec": {
+        "1": 0.035,
+        "2": 0.129,
+        "3": 0.279,
+        "4": 0.299,
+        "5": 0.204,
+        "6": 0.052
+       },
+       "p_rec_ge_half_plus": 0.554
+      },
+      "7": {
+       "p_targets": 0.015,
+       "mean_rec": 4.36,
+       "p_rec": {
+        "1": 0.018,
+        "2": 0.063,
+        "3": 0.167,
+        "4": 0.272,
+        "5": 0.292,
+        "6": 0.141,
+        "7": 0.046
+       },
+       "p_rec_ge_half_plus": 0.479
+      }
+     },
+     "catch_rate_model": 0.614
+    },
+    {
+     "player": "Ted Hurst III",
+     "player_id": "00-0041048",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.183,
+       "mean_rec": 1.76,
+       "p_rec": {
+        "0": 0.073,
+        "1": 0.302,
+        "2": 0.42,
+        "3": 0.205
+       },
+       "p_rec_ge_half_plus": 0.625
+      },
+      "4": {
+       "p_targets": 0.14,
+       "mean_rec": 2.33,
+       "p_rec": {
+        "0": 0.034,
+        "1": 0.169,
+        "2": 0.345,
+        "3": 0.338,
+        "4": 0.114
+       },
+       "p_rec_ge_half_plus": 0.452
+      },
+      "5": {
+       "p_targets": 0.093,
+       "mean_rec": 2.91,
+       "p_rec": {
+        "0": 0.013,
+        "1": 0.092,
+        "2": 0.25,
+        "3": 0.335,
+        "4": 0.235,
+        "5": 0.075
+       },
+       "p_rec_ge_half_plus": 0.645
+      },
+      "6": {
+       "p_targets": 0.057,
+       "mean_rec": 3.49,
+       "p_rec": {
+        "0": 0.007,
+        "1": 0.044,
+        "2": 0.162,
+        "3": 0.285,
+        "4": 0.281,
+        "5": 0.179,
+        "6": 0.042
+       },
+       "p_rec_ge_half_plus": 0.502
+      },
+      "7": {
+       "p_targets": 0.032,
+       "mean_rec": 4.09,
+       "p_rec": {
+        "1": 0.025,
+        "2": 0.096,
+        "3": 0.198,
+        "4": 0.29,
+        "5": 0.243,
+        "6": 0.116,
+        "7": 0.03
+       },
+       "p_rec_ge_half_plus": 0.389
+      },
+      "8": {
+       "p_targets": 0.018,
+       "mean_rec": 4.7,
+       "p_rec": {
+        "1": 0.008,
+        "2": 0.053,
+        "3": 0.128,
+        "4": 0.241,
+        "5": 0.284,
+        "6": 0.192,
+        "7": 0.076,
+        "8": 0.016
+       },
+       "p_rec_ge_half_plus": 0.568
+      }
+     },
+     "catch_rate_model": 0.583
+    },
+    {
+     "player": "Bauer Sharp",
+     "player_id": "00-0041094",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.011,
+       "mean_rec": 2.04,
+       "p_rec": {
+        "0": 0.031,
+        "1": 0.202,
+        "2": 0.458,
+        "3": 0.309
+       },
+       "p_rec_ge_half_plus": 0.767
+      }
+     },
+     "catch_rate_model": 0.679
+    }
+   ],
+   "held_in_check_sim": {
+    "lead": "Emeka Egbuka",
+    "lead_share_p20": 0.133,
+    "lead_share_mean": 0.219,
+    "share_of_sims": 0.202,
+    "team_targets_all": 25.6,
+    "team_targets_when_lead_held": 24.7,
+    "teammates": [
+     {
+      "player": "Chris Godwin Jr.",
+      "share_all": 0.153,
+      "share_when_lead_held": 0.178,
+      "d_share": 0.025,
+      "targets_all": 3.93,
+      "targets_when_lead_held": 4.4,
+      "p70_all": 0.084,
+      "p70_when_lead_held": 0.111
+     },
+     {
+      "player": "Cade Otton",
+      "share_all": 0.152,
+      "share_when_lead_held": 0.177,
+      "d_share": 0.025,
+      "targets_all": 3.9,
+      "targets_when_lead_held": 4.37,
+      "p70_all": 0.061,
+      "p70_when_lead_held": 0.084
+     },
+     {
+      "player": "Ted Hurst III",
+      "share_all": 0.119,
+      "share_when_lead_held": 0.14,
+      "d_share": 0.021,
+      "targets_all": 3.04,
+      "targets_when_lead_held": 3.46,
+      "p70_all": 0.058,
+      "p70_when_lead_held": 0.077
+     },
+     {
+      "player": "Bucky Irving",
+      "share_all": 0.106,
+      "share_when_lead_held": 0.122,
+      "d_share": 0.016,
+      "targets_all": 2.73,
+      "targets_when_lead_held": 3.01,
+      "p70_all": 0.016,
+      "p70_when_lead_held": 0.02
+     },
+     {
+      "player": "Tez Johnson",
+      "share_all": 0.088,
+      "share_when_lead_held": 0.104,
+      "d_share": 0.016,
+      "targets_all": 2.26,
+      "targets_when_lead_held": 2.58,
+      "p70_all": 0.042,
+      "p70_when_lead_held": 0.057
+     },
+     {
+      "player": "Kenny Gainwell",
+      "share_all": 0.094,
+      "share_when_lead_held": 0.108,
+      "d_share": 0.014,
+      "targets_all": 2.41,
+      "targets_when_lead_held": 2.65,
+      "p70_all": 0.01,
+      "p70_when_lead_held": 0.013
+     },
+     {
+      "player": "OTHER (unmodeled)",
+      "share_all": 0.02,
+      "share_when_lead_held": 0.024,
+      "d_share": 0.004,
+      "targets_all": 0.52,
+      "targets_when_lead_held": 0.59,
+      "p70_all": 0.002,
+      "p70_when_lead_held": 0.003
+     },
+     {
+      "player": "Kameron Johnson",
+      "share_all": 0.015,
+      "share_when_lead_held": 0.017,
+      "d_share": 0.003,
+      "targets_all": 0.38,
+      "targets_when_lead_held": 0.43,
+      "p70_all": 0.001,
+      "p70_when_lead_held": 0.002
+     },
+     {
+      "player": "Sean Tucker",
+      "share_all": 0.012,
+      "share_when_lead_held": 0.013,
+      "d_share": 0.002,
+      "targets_all": 0.3,
+      "targets_when_lead_held": 0.33,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.001
+     },
+     {
+      "player": "Payne Durham",
+      "share_all": 0.01,
+      "share_when_lead_held": 0.011,
+      "d_share": 0.002,
+      "targets_all": 0.25,
+      "targets_when_lead_held": 0.28,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.0
+     },
+     {
+      "player": "Bauer Sharp",
+      "share_all": 0.011,
+      "share_when_lead_held": 0.013,
+      "d_share": 0.002,
+      "targets_all": 0.28,
+      "targets_when_lead_held": 0.32,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.001
+     },
+     {
+      "player": "Ko Kieft",
+      "share_all": 0.001,
+      "share_when_lead_held": 0.001,
+      "d_share": 0.0,
+      "targets_all": 0.02,
+      "targets_when_lead_held": 0.02,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.0
+     }
+    ]
+   },
+   "held_in_check_history": {
+    "games": [
+     {
+      "game_id": "2025_15_ATL_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.294,
+      "lead_share_game": 0.219,
+      "held": false
+     },
+     {
+      "game_id": "2025_16_TB_CAR",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.274,
+      "lead_share_game": 0.08,
+      "held": true,
+      "gainers": {
+       "Mike Evans": 0.257,
+       "Jalen McMillan": 0.103,
+       "Chris Godwin Jr.": 0.052
+      }
+     },
+     {
+      "game_id": "2025_17_TB_MIA",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.239,
+      "lead_share_game": 0.114,
+      "held": true,
+      "gainers": {
+       "Jalen McMillan": 0.169,
+       "Bucky Irving": 0.08,
+       "Mike Evans": 0.011
+      }
+     },
+     {
+      "game_id": "2025_18_CAR_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.21,
+      "lead_share_game": 0.136,
+      "held": false
+     },
+     {
+      "game_id": "2026_01_TB_CIN",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.202,
+      "lead_share_game": 0.222,
+      "held": false
+     },
+     {
+      "game_id": "2026_02_CLE_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.204,
+      "lead_share_game": 0.152,
+      "held": false
+     },
+     {
+      "game_id": "2026_03_MIN_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.198,
+      "lead_share_game": 0.257,
+      "held": false
+     },
+     {
+      "game_id": "2026_04_GB_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.205,
+      "lead_share_game": 0.154,
+      "held": false
+     },
+     {
+      "game_id": "2026_05_TB_DAL",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.201,
+      "lead_share_game": 0.36,
+      "held": false
+     },
+     {
+      "game_id": "2026_06_PIT_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.212,
+      "lead_share_game": 0.39,
+      "held": false
+     },
+     {
+      "game_id": "2026_07_TB_CAR",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.23,
+      "lead_share_game": 0.0,
+      "held": true,
+      "gainers": {
+       "Chris Godwin Jr.": 0.287,
+       "Tez Johnson": 0.121,
+       "Bucky Irving": 0.088
+      }
+     },
+     {
+      "game_id": "2026_08_ATL_TB",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.224,
+      "lead_share_game": 0.0,
+      "held": true,
+      "gainers": {
+       "Kenny Gainwell": 0.291,
+       "Ted Hurst III": 0.277,
+       "Chris Godwin Jr.": 0.158
+      }
+     },
+     {
+      "game_id": "2026_09_TB_CHI",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.222,
+      "lead_share_game": 0.167,
+      "held": false
+     },
+     {
+      "game_id": "2026_11_TB_DET",
+      "lead": "Emeka Egbuka",
+      "lead_share_in": 0.219,
+      "lead_share_game": 0.161,
+      "held": false
+     }
+    ],
+    "held_games": 4,
+    "absorption_summary": [
+     {
+      "player": "Ted Hurst III",
+      "games": 2,
+      "mean_share_gain": 0.156
+     },
+     {
+      "player": "Kenny Gainwell",
+      "games": 2,
+      "mean_share_gain": 0.124
+     },
+     {
+      "player": "Chris Godwin Jr.",
+      "games": 4,
+      "mean_share_gain": 0.121
+     },
+     {
+      "player": "Jalen McMillan",
+      "games": 4,
+      "mean_share_gain": 0.048
+     },
+     {
+      "player": "Mike Evans",
+      "games": 4,
+      "mean_share_gain": 0.03
+     },
+     {
+      "player": "Tez Johnson",
+      "games": 4,
+      "mean_share_gain": 0.007
+     }
+    ],
+    "note": "Descriptive only: few held games per team, so gains are not shrunk or significance-tested."
+   },
+   "qb_zones": {
+    "qb": "Baker Mayfield",
+    "games_last10": [
+     "2025_16_TB_CAR",
+     "2025_17_TB_MIA",
+     "2025_18_CAR_TB",
+     "2026_01_TB_CIN",
+     "2026_02_CLE_TB",
+     "2026_03_MIN_TB",
+     "2026_07_TB_CAR",
+     "2026_08_ATL_TB",
+     "2026_09_TB_CHI",
+     "2026_11_TB_DET"
+    ],
+    "zones": [
+     {
+      "zone": "L0",
+      "label": "left behind LOS",
+      "qb_share_last5": 0.065,
+      "qb_share_last10": 0.089,
+      "qb_share_season": 0.101,
+      "league_share": 0.076,
+      "model_share_neutral": 0.086,
+      "model_share_vs_opp": 0.089,
+      "opp_targets_faced": 31,
+      "opp_cmp_allowed": 0.742,
+      "league_cmp": 0.817,
+      "opp_ypt_allowed": 4.23,
+      "league_ypt": 4.77,
+      "opp_direction_log_ratio": 0.044,
+      "targets_last10_by_player": {
+       "Bucky Irving": 8,
+       "Chris Godwin Jr.": 5,
+       "Kenny Gainwell": 5,
+       "Tez Johnson": 3
+      }
+     },
+     {
+      "zone": "M0",
+      "label": "middle behind LOS",
+      "qb_share_last5": 0.019,
+      "qb_share_last10": 0.019,
+      "qb_share_season": 0.012,
+      "league_share": 0.015,
+      "model_share_neutral": 0.015,
+      "model_share_vs_opp": 0.014,
+      "opp_targets_faced": 4,
+      "opp_cmp_allowed": 0.0,
+      "league_cmp": 0.579,
+      "opp_ypt_allowed": 0.0,
+      "league_ypt": 2.23,
+      "opp_direction_log_ratio": -0.06,
+      "targets_last10_by_player": {
+       "Bucky Irving": 2,
+       "Cade Otton": 2,
+       "Rachaad White": 1
+      }
+     },
+     {
+      "zone": "R0",
+      "label": "right behind LOS",
+      "qb_share_last5": 0.065,
+      "qb_share_last10": 0.093,
+      "qb_share_season": 0.089,
+      "league_share": 0.083,
+      "model_share_neutral": 0.096,
+      "model_share_vs_opp": 0.093,
+      "opp_targets_faced": 29,
+      "opp_cmp_allowed": 0.897,
+      "league_cmp": 0.829,
+      "opp_ypt_allowed": 4.66,
+      "league_ypt": 4.56,
+      "opp_direction_log_ratio": -0.045,
+      "targets_last10_by_player": {
+       "Bucky Irving": 9,
+       "Chris Godwin Jr.": 5,
+       "Rachaad White": 2,
+       "Emeka Egbuka": 2
+      }
+     },
+     {
+      "zone": "L1",
+      "label": "left 0-9",
+      "qb_share_last5": 0.241,
+      "qb_share_last10": 0.205,
+      "qb_share_season": 0.208,
+      "league_share": 0.181,
+      "model_share_neutral": 0.18,
+      "model_share_vs_opp": 0.182,
+      "opp_targets_faced": 61,
+      "opp_cmp_allowed": 0.721,
+      "league_cmp": 0.728,
+      "opp_ypt_allowed": 6.02,
+      "league_ypt": 6.0,
+      "opp_direction_log_ratio": 0.017,
+      "targets_last10_by_player": {
+       "Chris Godwin Jr.": 11,
+       "Cade Otton": 8,
+       "Bucky Irving": 8,
+       "Emeka Egbuka": 7
+      }
+     },
+     {
+      "zone": "M1",
+      "label": "middle 0-9",
+      "qb_share_last5": 0.046,
+      "qb_share_last10": 0.066,
+      "qb_share_season": 0.042,
+      "league_share": 0.114,
+      "model_share_neutral": 0.095,
+      "model_share_vs_opp": 0.097,
+      "opp_targets_faced": 38,
+      "opp_cmp_allowed": 0.868,
+      "league_cmp": 0.743,
+      "opp_ypt_allowed": 6.84,
+      "league_ypt": 6.67,
+      "opp_direction_log_ratio": 0.03,
+      "targets_last10_by_player": {
+       "Cade Otton": 6,
+       "Chris Godwin Jr.": 3,
+       "Mike Evans": 2,
+       "Bucky Irving": 2
+      }
+     },
+     {
+      "zone": "R1",
+      "label": "right 0-9",
+      "qb_share_last5": 0.231,
+      "qb_share_last10": 0.189,
+      "qb_share_season": 0.19,
+      "league_share": 0.194,
+      "model_share_neutral": 0.185,
+      "model_share_vs_opp": 0.182,
+      "opp_targets_faced": 75,
+      "opp_cmp_allowed": 0.693,
+      "league_cmp": 0.738,
+      "opp_ypt_allowed": 4.49,
+      "league_ypt": 5.98,
+      "opp_direction_log_ratio": -0.022,
+      "targets_last10_by_player": {
+       "Cade Otton": 12,
+       "Emeka Egbuka": 9,
+       "Chris Godwin Jr.": 7,
+       "Kenny Gainwell": 6
+      }
+     },
+     {
+      "zone": "L2",
+      "label": "left 10-19",
+      "qb_share_last5": 0.056,
+      "qb_share_last10": 0.081,
+      "qb_share_season": 0.065,
+      "league_share": 0.076,
+      "model_share_neutral": 0.074,
+      "model_share_vs_opp": 0.078,
+      "opp_targets_faced": 16,
+      "opp_cmp_allowed": 0.562,
+      "league_cmp": 0.519,
+      "opp_ypt_allowed": 8.75,
+      "league_ypt": 8.98,
+      "opp_direction_log_ratio": 0.07,
+      "targets_last10_by_player": {
+       "Mike Evans": 5,
+       "Cade Otton": 3,
+       "Ted Hurst III": 3,
+       "Tez Johnson": 3
+      }
+     },
+     {
+      "zone": "M2",
+      "label": "middle 10-19",
+      "qb_share_last5": 0.065,
+      "qb_share_last10": 0.066,
+      "qb_share_season": 0.071,
+      "league_share": 0.066,
+      "model_share_neutral": 0.073,
+      "model_share_vs_opp": 0.074,
+      "opp_targets_faced": 23,
+      "opp_cmp_allowed": 0.609,
+      "league_cmp": 0.631,
+      "opp_ypt_allowed": 9.87,
+      "league_ypt": 11.13,
+      "opp_direction_log_ratio": 0.019,
+      "targets_last10_by_player": {
+       "Emeka Egbuka": 9,
+       "Chris Godwin Jr.": 3,
+       "Cade Otton": 3,
+       "Mike Evans": 1
+      }
+     },
+     {
+      "zone": "R2",
+      "label": "right 10-19",
+      "qb_share_last5": 0.12,
+      "qb_share_last10": 0.081,
+      "qb_share_season": 0.095,
+      "league_share": 0.076,
+      "model_share_neutral": 0.082,
+      "model_share_vs_opp": 0.083,
+      "opp_targets_faced": 26,
+      "opp_cmp_allowed": 0.538,
+      "league_cmp": 0.556,
+      "opp_ypt_allowed": 9.54,
+      "league_ypt": 9.73,
+      "opp_direction_log_ratio": 0.026,
+      "targets_last10_by_player": {
+       "Tez Johnson": 5,
+       "Cade Otton": 5,
+       "Mike Evans": 3,
+       "Chris Godwin Jr.": 2
+      }
+     },
+     {
+      "zone": "L3",
+      "label": "left 20+",
+      "qb_share_last5": 0.019,
+      "qb_share_last10": 0.031,
+      "qb_share_season": 0.036,
+      "league_share": 0.047,
+      "model_share_neutral": 0.043,
+      "model_share_vs_opp": 0.037,
+      "opp_targets_faced": 10,
+      "opp_cmp_allowed": 0.5,
+      "league_cmp": 0.357,
+      "opp_ypt_allowed": 15.7,
+      "league_ypt": 11.57,
+      "opp_direction_log_ratio": -0.19,
+      "targets_last10_by_player": {
+       "Emeka Egbuka": 4,
+       "Ted Hurst III": 2,
+       "Jalen McMillan": 1,
+       "Tez Johnson": 1
+      }
+     },
+     {
+      "zone": "M3",
+      "label": "middle 20+",
+      "qb_share_last5": 0.019,
+      "qb_share_last10": 0.027,
+      "qb_share_season": 0.03,
+      "league_share": 0.022,
+      "model_share_neutral": 0.022,
+      "model_share_vs_opp": 0.023,
+      "opp_targets_faced": 4,
+      "opp_cmp_allowed": 0.5,
+      "league_cmp": 0.444,
+      "opp_ypt_allowed": 19.5,
+      "league_ypt": 15.4,
+      "opp_direction_log_ratio": 0.064,
+      "targets_last10_by_player": {
+       "Emeka Egbuka": 2,
+       "Ted Hurst III": 2,
+       "Tez Johnson": 2,
+       "Mike Evans": 1
+      }
+     },
+     {
+      "zone": "R3",
+      "label": "right 20+",
+      "qb_share_last5": 0.056,
+      "qb_share_last10": 0.054,
+      "qb_share_season": 0.06,
+      "league_share": 0.049,
+      "model_share_neutral": 0.051,
+      "model_share_vs_opp": 0.049,
+      "opp_targets_faced": 18,
+      "opp_cmp_allowed": 0.167,
+      "league_cmp": 0.367,
+      "opp_ypt_allowed": 8.22,
+      "league_ypt": 12.53,
+      "opp_direction_log_ratio": -0.059,
+      "targets_last10_by_player": {
+       "Emeka Egbuka": 3,
+       "Cade Otton": 3,
+       "Ted Hurst III": 3,
+       "Mike Evans": 2
+      }
+     }
+    ],
+    "overlap_qb_likes_and_opp_weak": [],
+    "note": "Shares are target locations (pass_location x air_yards), not routes. The fitted model shrinks QB direction hard toward league (kappa=400) because raw last-N shares did not predict better out of sample; the defensive direction tilt was not significant in the walk-forward."
+   },
+   "blitz": {
+    "qb": "Baker Mayfield",
+    "season": 2026,
+    "vs_blitz": {
+     "dropbacks": 57,
+     "epa_per_db": -0.3,
+     "sack_rate": 0.175,
+     "ypa": 5.34,
+     "cmp": 0.511
+    },
+    "no_blitz": {
+     "dropbacks": 139,
+     "epa_per_db": -0.102,
+     "sack_rate": 0.086,
+     "ypa": 6.76,
+     "cmp": 0.646
+    },
+    "qb_blitz_faced_rate": 0.291,
+    "opp_blitz_rate": 0.309,
+    "league_blitz_rate": 0.311,
+    "who_gets_it_vs_blitz": [
+     {
+      "player": "Emeka Egbuka",
+      "share_vs_blitz": 0.209,
+      "share_no_blitz": 0.168,
+      "targets_vs_blitz": 9
+     },
+     {
+      "player": "Cade Otton",
+      "share_vs_blitz": 0.186,
+      "share_no_blitz": 0.168,
+      "targets_vs_blitz": 8
+     },
+     {
+      "player": "Chris Godwin Jr.",
+      "share_vs_blitz": 0.163,
+      "share_no_blitz": 0.128,
+      "targets_vs_blitz": 7
+     },
+     {
+      "player": "Bucky Irving",
+      "share_vs_blitz": 0.14,
+      "share_no_blitz": 0.16,
+      "targets_vs_blitz": 6
+     },
+     {
+      "player": "Ted Hurst III",
+      "share_vs_blitz": 0.116,
+      "share_no_blitz": 0.136,
+      "targets_vs_blitz": 5
+     },
+     {
+      "player": "Tez Johnson",
+      "share_vs_blitz": 0.093,
+      "share_no_blitz": 0.104,
+      "targets_vs_blitz": 4
+     },
+     {
+      "player": "Kenny Gainwell",
+      "share_vs_blitz": 0.047,
+      "share_no_blitz": 0.128,
+      "targets_vs_blitz": 2
+     }
+    ],
+    "note": "FTN charting, blitz = 1+ blitzers. True pressure/hurries are not charted publicly; sack and hit only. The QB-vs-blitz term was tested for the Opportunity board and rejected (all |z| < 1.2), so it is reported, not applied."
+   },
+   "census_added_to_model": [
+    "Ko Kieft",
+    "Sean Tucker",
+    "Payne Durham",
+    "Kameron Johnson"
+   ],
+   "census_flagged": [
+    {
+     "name": "Ted Hurst III",
+     "position": "WR",
+     "role_flags": "SNAP_RISE,TARGET_RISE",
+     "season_target_share": 0.0234,
+     "last_snap_pct": 0.64
+    }
+   ],
+   "census": [
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0033921",
+     "name": "Chris Godwin Jr.",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.1127,
+     "games_with_snaps": 26,
+     "last_snap_pct": 0.87,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0035359",
+     "name": "David Sills",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 3,
+     "last_snap_pct": 0.09,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0036919",
+     "name": "Kenny Gainwell",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.019,
+     "games_with_snaps": 10,
+     "last_snap_pct": 0.41,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0037311",
+     "name": "Ko Kieft",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0,
+     "games_with_snaps": 29,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0038129",
+     "name": "Cade Otton",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.153,
+     "games_with_snaps": 40,
+     "last_snap_pct": 0.97,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0038951",
+     "name": "Sean Tucker",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0168,
+     "games_with_snaps": 42,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0039050",
+     "name": "Payne Durham",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0146,
+     "games_with_snaps": 43,
+     "last_snap_pct": 0.22,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0039361",
+     "name": "Bucky Irving",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0871,
+     "games_with_snaps": 37,
+     "last_snap_pct": 0.68,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0039589",
+     "name": "Kameron Johnson",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0073,
+     "games_with_snaps": 32,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0039855",
+     "name": "Jalen McMillan",
+     "position": "WR",
+     "roster_status": "RES",
+     "reason": "EXCLUDED_OFFICIAL_OR_BOARD",
+     "season_target_share": 0.0542,
+     "games_with_snaps": 19,
+     "last_snap_pct": 0.03,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0040129",
+     "name": "Emeka Egbuka",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.1362,
+     "games_with_snaps": 25,
+     "last_snap_pct": 0.71,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0040237",
+     "name": "Tez Johnson",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.049,
+     "games_with_snaps": 26,
+     "last_snap_pct": 0.29,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0040419",
+     "name": "Garrett Greene",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0040429",
+     "name": "Josh Williams",
+     "position": "RB",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 4,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0040566",
+     "name": "CJ Dippre",
+     "position": "TE",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0041048",
+     "name": "Ted Hurst III",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0234,
+     "games_with_snaps": 10,
+     "last_snap_pct": 0.64,
+     "role_flags": "SNAP_RISE,TARGET_RISE"
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0041094",
+     "name": "Bauer Sharp",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0015,
+     "games_with_snaps": 10,
+     "last_snap_pct": 0.17,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0041257",
+     "name": "Eric Rivers Jr.",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "TB",
+     "week": 12,
+     "player_id": "00-0041435",
+     "name": "Dean Patterson IV",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    }
+   ],
+   "modeled_players": [
+    "Chris Godwin Jr.",
+    "Kenny Gainwell",
+    "Ko Kieft",
+    "Cade Otton",
+    "Sean Tucker",
+    "Payne Durham",
+    "Bucky Irving",
+    "Kameron Johnson",
+    "Emeka Egbuka",
+    "Tez Johnson",
+    "Ted Hurst III",
+    "Bauer Sharp"
+   ]
+  },
+  "CAR": {
+   "team_volume": {
+    "team": "CAR",
+    "implied_points": 20.25,
+    "form_targets_per_game": {
+     "season": 34.2,
+     "last5": 32.0,
+     "last3": 32.0,
+     "league": 31.2,
+     "opp_def_allowed_season": 32.0,
+     "opp_def_allowed_last5": 31.8
+    },
+    "regressed_expectation": {
+     "season": 32.7,
+     "last5": 31.6,
+     "last3": 31.5
+    },
+    "games_this_season": 10,
+    "sim_team_targets": {
+     "mean": 31.9,
+     "p10": 22.0,
+     "p50": 31.0,
+     "p90": 42.0
+    },
+    "note": "Regressed = league + persist x (form - league); persist fractions from a leave-one-season-out fit after the market (season 0.50, last-5 0.43, last-3 0.37)."
+   },
+   "ceiling_leans": [
+    {
+     "team": "CAR",
+     "player": "Tetairoa McMillan",
+     "player_id": "00-0040124",
+     "pos": "WR",
+     "median": 48.0,
+     "mean": 54.5,
+     "p75": 75.0,
+     "p90": 104.0,
+     "p_ge_50": 0.485,
+     "p_ge_70": 0.295,
+     "p_ge_90": 0.164,
+     "p_ge_100": 0.118,
+     "targets_mean": 6.75,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Jalen Coker",
+     "player_id": "00-0039491",
+     "pos": "WR",
+     "median": 29.0,
+     "mean": 35.6,
+     "p75": 51.0,
+     "p90": 77.0,
+     "p_ge_50": 0.262,
+     "p_ge_70": 0.129,
+     "p_ge_90": 0.062,
+     "p_ge_100": 0.042,
+     "targets_mean": 4.96,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Darren Waller",
+     "player_id": "00-0031610",
+     "pos": "TE",
+     "median": 21.0,
+     "mean": 26.7,
+     "p75": 40.0,
+     "p90": 61.0,
+     "p_ge_50": 0.165,
+     "p_ge_70": 0.066,
+     "p_ge_90": 0.024,
+     "p_ge_100": 0.015,
+     "targets_mean": 3.39,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Xavier Legette",
+     "player_id": "00-0039342",
+     "pos": "WR",
+     "median": 12.0,
+     "mean": 19.0,
+     "p75": 29.0,
+     "p90": 49.0,
+     "p_ge_50": 0.096,
+     "p_ge_70": 0.037,
+     "p_ge_90": 0.013,
+     "p_ge_100": 0.008,
+     "targets_mean": 2.73,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Tommy Tremble",
+     "player_id": "00-0037005",
+     "pos": "TE",
+     "median": 13.0,
+     "mean": 18.3,
+     "p75": 27.0,
+     "p90": 45.0,
+     "p_ge_50": 0.078,
+     "p_ge_70": 0.026,
+     "p_ge_90": 0.008,
+     "p_ge_100": 0.004,
+     "targets_mean": 2.65,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "John Metchie III",
+     "player_id": "00-0037614",
+     "pos": "WR",
+     "median": 10.0,
+     "mean": 15.3,
+     "p75": 23.0,
+     "p90": 40.0,
+     "p_ge_50": 0.059,
+     "p_ge_70": 0.019,
+     "p_ge_90": 0.006,
+     "p_ge_100": 0.003,
+     "targets_mean": 2.23,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Chuba Hubbard",
+     "player_id": "00-0036555",
+     "pos": "RB",
+     "median": 11.0,
+     "mean": 16.2,
+     "p75": 24.0,
+     "p90": 41.0,
+     "p_ge_50": 0.059,
+     "p_ge_70": 0.017,
+     "p_ge_90": 0.005,
+     "p_ge_100": 0.002,
+     "targets_mean": 2.77,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Brycen Tremayne",
+     "player_id": "00-0038840",
+     "pos": "WR",
+     "median": 0.0,
+     "mean": 8.0,
+     "p75": 11.0,
+     "p90": 26.0,
+     "p_ge_50": 0.027,
+     "p_ge_70": 0.009,
+     "p_ge_90": 0.003,
+     "p_ge_100": 0.001,
+     "targets_mean": 0.95,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Ja'Tavion Sanders",
+     "player_id": "00-0039356",
+     "pos": "TE",
+     "median": 8.0,
+     "mean": 13.5,
+     "p75": 20.0,
+     "p90": 35.0,
+     "p_ge_50": 0.039,
+     "p_ge_70": 0.01,
+     "p_ge_90": 0.003,
+     "p_ge_100": 0.001,
+     "targets_mean": 2.02,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Mitchell Evans",
+     "player_id": "00-0040187",
+     "pos": "TE",
+     "median": 7.0,
+     "mean": 12.3,
+     "p75": 19.0,
+     "p90": 33.0,
+     "p_ge_50": 0.034,
+     "p_ge_70": 0.009,
+     "p_ge_90": 0.002,
+     "p_ge_100": 0.001,
+     "targets_mean": 1.73,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "AJ Dillon",
+     "player_id": "00-0036265",
+     "pos": "RB",
+     "median": 0.0,
+     "mean": 2.4,
+     "p75": 0.0,
+     "p90": 9.0,
+     "p_ge_50": 0.003,
+     "p_ge_70": 0.001,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.42,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Feleipe Franks",
+     "player_id": "00-0036825",
+     "pos": "TE",
+     "median": 0.0,
+     "mean": 0.2,
+     "p75": 0.0,
+     "p90": 0.0,
+     "p_ge_50": 0.0,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.03,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Anthony Tyus III",
+     "player_id": "00-0040394",
+     "pos": "RB",
+     "median": 0.0,
+     "mean": 0.1,
+     "p75": 0.0,
+     "p90": 0.0,
+     "p_ge_50": 0.0,
+     "p_ge_70": 0.0,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.02,
+     "ceiling_lean": false
+    },
+    {
+     "team": "CAR",
+     "player": "Trevor Etienne",
+     "player_id": "00-0040644",
+     "pos": "RB",
+     "median": 0.0,
+     "mean": 3.3,
+     "p75": 3.0,
+     "p90": 11.0,
+     "p_ge_50": 0.004,
+     "p_ge_70": 0.001,
+     "p_ge_90": 0.0,
+     "p_ge_100": 0.0,
+     "targets_mean": 0.58,
+     "ceiling_lean": false
+    }
+   ],
+   "receptions_given_targets": [
+    {
+     "player": "Darren Waller",
+     "player_id": "00-0031610",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.177,
+       "mean_rec": 2.01,
+       "p_rec": {
+        "0": 0.036,
+        "1": 0.221,
+        "2": 0.44,
+        "3": 0.304
+       },
+       "p_rec_ge_half_plus": 0.743
+      },
+      "4": {
+       "p_targets": 0.141,
+       "mean_rec": 2.68,
+       "p_rec": {
+        "0": 0.014,
+        "1": 0.097,
+        "2": 0.291,
+        "3": 0.394,
+        "4": 0.204
+       },
+       "p_rec_ge_half_plus": 0.598
+      },
+      "5": {
+       "p_targets": 0.107,
+       "mean_rec": 3.34,
+       "p_rec": {
+        "1": 0.043,
+        "2": 0.161,
+        "3": 0.327,
+        "4": 0.326,
+        "5": 0.138
+       },
+       "p_rec_ge_half_plus": 0.791
+      },
+      "6": {
+       "p_targets": 0.068,
+       "mean_rec": 3.99,
+       "p_rec": {
+        "1": 0.021,
+        "2": 0.083,
+        "3": 0.216,
+        "4": 0.325,
+        "5": 0.264,
+        "6": 0.089
+       },
+       "p_rec_ge_half_plus": 0.678
+      },
+      "7": {
+       "p_targets": 0.044,
+       "mean_rec": 4.7,
+       "p_rec": {
+        "1": 0.007,
+        "2": 0.038,
+        "3": 0.128,
+        "4": 0.236,
+        "5": 0.322,
+        "6": 0.203,
+        "7": 0.065
+       },
+       "p_rec_ge_half_plus": 0.59
+      },
+      "8": {
+       "p_targets": 0.026,
+       "mean_rec": 5.33,
+       "p_rec": {
+        "2": 0.018,
+        "3": 0.068,
+        "4": 0.16,
+        "5": 0.281,
+        "6": 0.27,
+        "7": 0.16,
+        "8": 0.038
+       },
+       "p_rec_ge_half_plus": 0.749
+      },
+      "9": {
+       "p_targets": 0.015,
+       "mean_rec": 6.07,
+       "p_rec": {
+        "2": 0.006,
+        "3": 0.032,
+        "4": 0.093,
+        "5": 0.203,
+        "6": 0.27,
+        "7": 0.244,
+        "8": 0.113,
+        "9": 0.038
+       },
+       "p_rec_ge_half_plus": 0.665
+      }
+     },
+     "catch_rate_model": 0.669
+    },
+    {
+     "player": "AJ Dillon",
+     "player_id": "00-0036265",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.02,
+       "mean_rec": 2.32,
+       "p_rec": {
+        "0": 0.014,
+        "1": 0.122,
+        "2": 0.399,
+        "3": 0.465
+       },
+       "p_rec_ge_half_plus": 0.864
+      }
+     },
+     "catch_rate_model": 0.772
+    },
+    {
+     "player": "Chuba Hubbard",
+     "player_id": "00-0036555",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.178,
+       "mean_rec": 2.4,
+       "p_rec": {
+        "0": 0.008,
+        "1": 0.099,
+        "2": 0.382,
+        "3": 0.511
+       },
+       "p_rec_ge_half_plus": 0.893
+      },
+      "4": {
+       "p_targets": 0.128,
+       "mean_rec": 3.19,
+       "p_rec": {
+        "1": 0.024,
+        "2": 0.16,
+        "3": 0.412,
+        "4": 0.402
+       },
+       "p_rec_ge_half_plus": 0.814
+      },
+      "5": {
+       "p_targets": 0.081,
+       "mean_rec": 3.98,
+       "p_rec": {
+        "1": 0.008,
+        "2": 0.055,
+        "3": 0.209,
+        "4": 0.404,
+        "5": 0.324
+       },
+       "p_rec_ge_half_plus": 0.936
+      },
+      "6": {
+       "p_targets": 0.046,
+       "mean_rec": 4.77,
+       "p_rec": {
+        "2": 0.018,
+        "3": 0.085,
+        "4": 0.251,
+        "5": 0.386,
+        "6": 0.257
+       },
+       "p_rec_ge_half_plus": 0.894
+      },
+      "7": {
+       "p_targets": 0.026,
+       "mean_rec": 5.57,
+       "p_rec": {
+        "3": 0.034,
+        "4": 0.125,
+        "5": 0.269,
+        "6": 0.362,
+        "7": 0.206
+       },
+       "p_rec_ge_half_plus": 0.837
+      },
+      "8": {
+       "p_targets": 0.014,
+       "mean_rec": 6.31,
+       "p_rec": {
+        "3": 0.009,
+        "4": 0.058,
+        "5": 0.161,
+        "6": 0.299,
+        "7": 0.308,
+        "8": 0.161
+       },
+       "p_rec_ge_half_plus": 0.928
+      }
+     },
+     "catch_rate_model": 0.797
+    },
+    {
+     "player": "Tommy Tremble",
+     "player_id": "00-0037005",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.167,
+       "mean_rec": 2.15,
+       "p_rec": {
+        "0": 0.025,
+        "1": 0.171,
+        "2": 0.434,
+        "3": 0.37
+       },
+       "p_rec_ge_half_plus": 0.804
+      },
+      "4": {
+       "p_targets": 0.117,
+       "mean_rec": 2.87,
+       "p_rec": {
+        "0": 0.007,
+        "1": 0.07,
+        "2": 0.244,
+        "3": 0.409,
+        "4": 0.271
+       },
+       "p_rec_ge_half_plus": 0.68
+      },
+      "5": {
+       "p_targets": 0.075,
+       "mean_rec": 3.58,
+       "p_rec": {
+        "1": 0.025,
+        "2": 0.119,
+        "3": 0.293,
+        "4": 0.371,
+        "5": 0.191
+       },
+       "p_rec_ge_half_plus": 0.855
+      },
+      "6": {
+       "p_targets": 0.044,
+       "mean_rec": 4.3,
+       "p_rec": {
+        "1": 0.009,
+        "2": 0.049,
+        "3": 0.17,
+        "4": 0.315,
+        "5": 0.314,
+        "6": 0.142
+       },
+       "p_rec_ge_half_plus": 0.772
+      },
+      "7": {
+       "p_targets": 0.025,
+       "mean_rec": 5.06,
+       "p_rec": {
+        "2": 0.021,
+        "3": 0.083,
+        "4": 0.202,
+        "5": 0.311,
+        "6": 0.26,
+        "7": 0.12
+       },
+       "p_rec_ge_half_plus": 0.691
+      },
+      "8": {
+       "p_targets": 0.013,
+       "mean_rec": 5.74,
+       "p_rec": {
+        "2": 0.008,
+        "3": 0.042,
+        "4": 0.126,
+        "5": 0.228,
+        "6": 0.284,
+        "7": 0.242,
+        "8": 0.069
+       },
+       "p_rec_ge_half_plus": 0.823
+      }
+     },
+     "catch_rate_model": 0.718
+    },
+    {
+     "player": "John Metchie III",
+     "player_id": "00-0037614",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.153,
+       "mean_rec": 1.95,
+       "p_rec": {
+        "0": 0.046,
+        "1": 0.238,
+        "2": 0.44,
+        "3": 0.277
+       },
+       "p_rec_ge_half_plus": 0.717
+      },
+      "4": {
+       "p_targets": 0.096,
+       "mean_rec": 2.58,
+       "p_rec": {
+        "0": 0.018,
+        "1": 0.119,
+        "2": 0.306,
+        "3": 0.377,
+        "4": 0.18
+       },
+       "p_rec_ge_half_plus": 0.557
+      },
+      "5": {
+       "p_targets": 0.055,
+       "mean_rec": 3.26,
+       "p_rec": {
+        "0": 0.005,
+        "1": 0.052,
+        "2": 0.176,
+        "3": 0.332,
+        "4": 0.313,
+        "5": 0.122
+       },
+       "p_rec_ge_half_plus": 0.767
+      },
+      "6": {
+       "p_targets": 0.03,
+       "mean_rec": 3.88,
+       "p_rec": {
+        "1": 0.021,
+        "2": 0.092,
+        "3": 0.249,
+        "4": 0.321,
+        "5": 0.24,
+        "6": 0.074
+       },
+       "p_rec_ge_half_plus": 0.636
+      },
+      "7": {
+       "p_targets": 0.016,
+       "mean_rec": 4.53,
+       "p_rec": {
+        "1": 0.006,
+        "2": 0.061,
+        "3": 0.143,
+        "4": 0.262,
+        "5": 0.295,
+        "6": 0.168,
+        "7": 0.062
+       },
+       "p_rec_ge_half_plus": 0.526
+      }
+     },
+     "catch_rate_model": 0.649
+    },
+    {
+     "player": "Brycen Tremayne",
+     "player_id": "00-0038840",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.061,
+       "mean_rec": 1.91,
+       "p_rec": {
+        "0": 0.046,
+        "1": 0.258,
+        "2": 0.435,
+        "3": 0.261
+       },
+       "p_rec_ge_half_plus": 0.696
+      },
+      "4": {
+       "p_targets": 0.026,
+       "mean_rec": 2.57,
+       "p_rec": {
+        "0": 0.016,
+        "1": 0.123,
+        "2": 0.317,
+        "3": 0.361,
+        "4": 0.182
+       },
+       "p_rec_ge_half_plus": 0.544
+      },
+      "5": {
+       "p_targets": 0.011,
+       "mean_rec": 3.23,
+       "p_rec": {
+        "1": 0.061,
+        "2": 0.174,
+        "3": 0.339,
+        "4": 0.312,
+        "5": 0.111
+       },
+       "p_rec_ge_half_plus": 0.762
+      }
+     },
+     "catch_rate_model": 0.638
+    },
+    {
+     "player": "Xavier Legette",
+     "player_id": "00-0039342",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.169,
+       "mean_rec": 1.77,
+       "p_rec": {
+        "0": 0.072,
+        "1": 0.293,
+        "2": 0.427,
+        "3": 0.208
+       },
+       "p_rec_ge_half_plus": 0.635
+      },
+      "4": {
+       "p_targets": 0.121,
+       "mean_rec": 2.35,
+       "p_rec": {
+        "0": 0.032,
+        "1": 0.16,
+        "2": 0.352,
+        "3": 0.334,
+        "4": 0.121
+       },
+       "p_rec_ge_half_plus": 0.455
+      },
+      "5": {
+       "p_targets": 0.078,
+       "mean_rec": 2.94,
+       "p_rec": {
+        "0": 0.011,
+        "1": 0.089,
+        "2": 0.24,
+        "3": 0.339,
+        "4": 0.247,
+        "5": 0.073
+       },
+       "p_rec_ge_half_plus": 0.659
+      },
+      "6": {
+       "p_targets": 0.047,
+       "mean_rec": 3.54,
+       "p_rec": {
+        "0": 0.007,
+        "1": 0.037,
+        "2": 0.156,
+        "3": 0.279,
+        "4": 0.296,
+        "5": 0.184,
+        "6": 0.042
+       },
+       "p_rec_ge_half_plus": 0.522
+      },
+      "7": {
+       "p_targets": 0.026,
+       "mean_rec": 4.11,
+       "p_rec": {
+        "1": 0.023,
+        "2": 0.079,
+        "3": 0.208,
+        "4": 0.292,
+        "5": 0.255,
+        "6": 0.118,
+        "7": 0.021
+       },
+       "p_rec_ge_half_plus": 0.395
+      },
+      "8": {
+       "p_targets": 0.014,
+       "mean_rec": 4.72,
+       "p_rec": {
+        "1": 0.01,
+        "2": 0.047,
+        "3": 0.127,
+        "4": 0.242,
+        "5": 0.276,
+        "6": 0.197,
+        "7": 0.082,
+        "8": 0.016
+       },
+       "p_rec_ge_half_plus": 0.571
+      }
+     },
+     "catch_rate_model": 0.588
+    },
+    {
+     "player": "Ja'Tavion Sanders",
+     "player_id": "00-0039356",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.143,
+       "mean_rec": 2.17,
+       "p_rec": {
+        "0": 0.021,
+        "1": 0.171,
+        "2": 0.422,
+        "3": 0.386
+       },
+       "p_rec_ge_half_plus": 0.809
+      },
+      "4": {
+       "p_targets": 0.085,
+       "mean_rec": 2.91,
+       "p_rec": {
+        "0": 0.006,
+        "1": 0.059,
+        "2": 0.235,
+        "3": 0.419,
+        "4": 0.281
+       },
+       "p_rec_ge_half_plus": 0.7
+      },
+      "5": {
+       "p_targets": 0.046,
+       "mean_rec": 3.62,
+       "p_rec": {
+        "1": 0.022,
+        "2": 0.108,
+        "3": 0.292,
+        "4": 0.382,
+        "5": 0.195
+       },
+       "p_rec_ge_half_plus": 0.869
+      },
+      "6": {
+       "p_targets": 0.025,
+       "mean_rec": 4.32,
+       "p_rec": {
+        "1": 0.009,
+        "2": 0.049,
+        "3": 0.153,
+        "4": 0.317,
+        "5": 0.337,
+        "6": 0.133
+       },
+       "p_rec_ge_half_plus": 0.788
+      },
+      "7": {
+       "p_targets": 0.012,
+       "mean_rec": 5.02,
+       "p_rec": {
+        "2": 0.025,
+        "3": 0.091,
+        "4": 0.197,
+        "5": 0.313,
+        "6": 0.263,
+        "7": 0.109
+       },
+       "p_rec_ge_half_plus": 0.685
+      }
+     },
+     "catch_rate_model": 0.725
+    },
+    {
+     "player": "Jalen Coker",
+     "player_id": "00-0039491",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.143,
+       "mean_rec": 1.91,
+       "p_rec": {
+        "0": 0.049,
+        "1": 0.252,
+        "2": 0.436,
+        "3": 0.263
+       },
+       "p_rec_ge_half_plus": 0.699
+      },
+      "4": {
+       "p_targets": 0.148,
+       "mean_rec": 2.54,
+       "p_rec": {
+        "0": 0.02,
+        "1": 0.124,
+        "2": 0.32,
+        "3": 0.37,
+        "4": 0.166
+       },
+       "p_rec_ge_half_plus": 0.536
+      },
+      "5": {
+       "p_targets": 0.136,
+       "mean_rec": 3.18,
+       "p_rec": {
+        "0": 0.007,
+        "1": 0.057,
+        "2": 0.199,
+        "3": 0.338,
+        "4": 0.289,
+        "5": 0.11
+       },
+       "p_rec_ge_half_plus": 0.737
+      },
+      "6": {
+       "p_targets": 0.112,
+       "mean_rec": 3.83,
+       "p_rec": {
+        "1": 0.025,
+        "2": 0.105,
+        "3": 0.243,
+        "4": 0.322,
+        "5": 0.23,
+        "6": 0.072
+       },
+       "p_rec_ge_half_plus": 0.623
+      },
+      "7": {
+       "p_targets": 0.087,
+       "mean_rec": 4.45,
+       "p_rec": {
+        "1": 0.012,
+        "2": 0.063,
+        "3": 0.154,
+        "4": 0.268,
+        "5": 0.281,
+        "6": 0.173,
+        "7": 0.048
+       },
+       "p_rec_ge_half_plus": 0.501
+      },
+      "8": {
+       "p_targets": 0.063,
+       "mean_rec": 5.12,
+       "p_rec": {
+        "1": 0.006,
+        "2": 0.027,
+        "3": 0.091,
+        "4": 0.192,
+        "5": 0.275,
+        "6": 0.248,
+        "7": 0.129,
+        "8": 0.031
+       },
+       "p_rec_ge_half_plus": 0.684
+      },
+      "9": {
+       "p_targets": 0.043,
+       "mean_rec": 5.73,
+       "p_rec": {
+        "2": 0.014,
+        "3": 0.052,
+        "4": 0.13,
+        "5": 0.238,
+        "6": 0.253,
+        "7": 0.197,
+        "8": 0.094,
+        "9": 0.022
+       },
+       "p_rec_ge_half_plus": 0.565
+      },
+      "10": {
+       "p_targets": 0.028,
+       "mean_rec": 6.41,
+       "p_rec": {
+        "2": 0.007,
+        "3": 0.027,
+        "4": 0.075,
+        "5": 0.167,
+        "6": 0.228,
+        "7": 0.241,
+        "8": 0.172,
+        "9": 0.068,
+        "10": 0.013
+       },
+       "p_rec_ge_half_plus": 0.723
+      },
+      "11": {
+       "p_targets": 0.018,
+       "mean_rec": 7.0,
+       "p_rec": {
+        "3": 0.014,
+        "4": 0.043,
+        "5": 0.114,
+        "6": 0.194,
+        "7": 0.262,
+        "8": 0.19,
+        "9": 0.122,
+        "10": 0.05,
+        "11": 0.01
+       },
+       "p_rec_ge_half_plus": 0.633
+      }
+     },
+     "catch_rate_model": 0.637
+    },
+    {
+     "player": "Tetairoa McMillan",
+     "player_id": "00-0040124",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.081,
+       "mean_rec": 1.84,
+       "p_rec": {
+        "0": 0.059,
+        "1": 0.275,
+        "2": 0.432,
+        "3": 0.234
+       },
+       "p_rec_ge_half_plus": 0.666
+      },
+      "4": {
+       "p_targets": 0.11,
+       "mean_rec": 2.46,
+       "p_rec": {
+        "0": 0.024,
+        "1": 0.144,
+        "2": 0.331,
+        "3": 0.351,
+        "4": 0.15
+       },
+       "p_rec_ge_half_plus": 0.5
+      },
+      "5": {
+       "p_targets": 0.125,
+       "mean_rec": 3.08,
+       "p_rec": {
+        "0": 0.009,
+        "1": 0.07,
+        "2": 0.213,
+        "3": 0.338,
+        "4": 0.276,
+        "5": 0.094
+       },
+       "p_rec_ge_half_plus": 0.708
+      },
+      "6": {
+       "p_targets": 0.124,
+       "mean_rec": 3.67,
+       "p_rec": {
+        "1": 0.033,
+        "2": 0.126,
+        "3": 0.272,
+        "4": 0.308,
+        "5": 0.205,
+        "6": 0.052
+       },
+       "p_rec_ge_half_plus": 0.565
+      },
+      "7": {
+       "p_targets": 0.116,
+       "mean_rec": 4.3,
+       "p_rec": {
+        "1": 0.014,
+        "2": 0.071,
+        "3": 0.181,
+        "4": 0.276,
+        "5": 0.279,
+        "6": 0.14,
+        "7": 0.037
+       },
+       "p_rec_ge_half_plus": 0.456
+      },
+      "8": {
+       "p_targets": 0.097,
+       "mean_rec": 4.95,
+       "p_rec": {
+        "1": 0.008,
+        "2": 0.034,
+        "3": 0.105,
+        "4": 0.219,
+        "5": 0.271,
+        "6": 0.228,
+        "7": 0.112,
+        "8": 0.022
+       },
+       "p_rec_ge_half_plus": 0.633
+      },
+      "9": {
+       "p_targets": 0.08,
+       "mean_rec": 5.53,
+       "p_rec": {
+        "2": 0.019,
+        "3": 0.06,
+        "4": 0.155,
+        "5": 0.245,
+        "6": 0.256,
+        "7": 0.175,
+        "8": 0.069,
+        "9": 0.016
+       },
+       "p_rec_ge_half_plus": 0.517
+      },
+      "10": {
+       "p_targets": 0.059,
+       "mean_rec": 6.14,
+       "p_rec": {
+        "2": 0.01,
+        "3": 0.041,
+        "4": 0.096,
+        "5": 0.187,
+        "6": 0.244,
+        "7": 0.225,
+        "8": 0.136,
+        "9": 0.052,
+        "10": 0.009
+       },
+       "p_rec_ge_half_plus": 0.665
+      },
+      "11": {
+       "p_targets": 0.044,
+       "mean_rec": 6.8,
+       "p_rec": {
+        "3": 0.02,
+        "4": 0.058,
+        "5": 0.132,
+        "6": 0.201,
+        "7": 0.241,
+        "8": 0.189,
+        "9": 0.11,
+        "10": 0.035,
+        "11": 0.008
+       },
+       "p_rec_ge_half_plus": 0.584
+      }
+     },
+     "catch_rate_model": 0.616
+    },
+    {
+     "player": "Mitchell Evans",
+     "player_id": "00-0040187",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.125,
+       "mean_rec": 2.22,
+       "p_rec": {
+        "0": 0.018,
+        "1": 0.155,
+        "2": 0.421,
+        "3": 0.407
+       },
+       "p_rec_ge_half_plus": 0.828
+      },
+      "4": {
+       "p_targets": 0.067,
+       "mean_rec": 2.96,
+       "p_rec": {
+        "1": 0.053,
+        "2": 0.227,
+        "3": 0.405,
+        "4": 0.31
+       },
+       "p_rec_ge_half_plus": 0.716
+      },
+      "5": {
+       "p_targets": 0.035,
+       "mean_rec": 3.68,
+       "p_rec": {
+        "1": 0.021,
+        "2": 0.102,
+        "3": 0.272,
+        "4": 0.382,
+        "5": 0.222
+       },
+       "p_rec_ge_half_plus": 0.876
+      },
+      "6": {
+       "p_targets": 0.017,
+       "mean_rec": 4.4,
+       "p_rec": {
+        "1": 0.005,
+        "2": 0.048,
+        "3": 0.139,
+        "4": 0.308,
+        "5": 0.345,
+        "6": 0.153
+       },
+       "p_rec_ge_half_plus": 0.806
+      }
+     },
+     "catch_rate_model": 0.737
+    },
+    {
+     "player": "Trevor Etienne",
+     "player_id": "00-0040644",
+     "by_targets": {
+      "3": {
+       "p_targets": 0.03,
+       "mean_rec": 2.34,
+       "p_rec": {
+        "0": 0.015,
+        "1": 0.113,
+        "2": 0.395,
+        "3": 0.478
+       },
+       "p_rec_ge_half_plus": 0.872
+      },
+      "4": {
+       "p_targets": 0.011,
+       "mean_rec": 3.11,
+       "p_rec": {
+        "1": 0.039,
+        "2": 0.18,
+        "3": 0.412,
+        "4": 0.368
+       },
+       "p_rec_ge_half_plus": 0.781
+      }
+     },
+     "catch_rate_model": 0.778
+    }
+   ],
+   "held_in_check_sim": {
+    "lead": "Tetairoa McMillan",
+    "lead_share_p20": 0.133,
+    "lead_share_mean": 0.212,
+    "share_of_sims": 0.203,
+    "team_targets_all": 31.9,
+    "team_targets_when_lead_held": 31.0,
+    "teammates": [
+     {
+      "player": "Jalen Coker",
+      "share_all": 0.156,
+      "share_when_lead_held": 0.179,
+      "d_share": 0.023,
+      "targets_all": 4.96,
+      "targets_when_lead_held": 5.52,
+      "p70_all": 0.129,
+      "p70_when_lead_held": 0.162
+     },
+     {
+      "player": "Darren Waller",
+      "share_all": 0.106,
+      "share_when_lead_held": 0.123,
+      "d_share": 0.017,
+      "targets_all": 3.39,
+      "targets_when_lead_held": 3.83,
+      "p70_all": 0.066,
+      "p70_when_lead_held": 0.087
+     },
+     {
+      "player": "Xavier Legette",
+      "share_all": 0.086,
+      "share_when_lead_held": 0.1,
+      "d_share": 0.014,
+      "targets_all": 2.73,
+      "targets_when_lead_held": 3.09,
+      "p70_all": 0.037,
+      "p70_when_lead_held": 0.049
+     },
+     {
+      "player": "Tommy Tremble",
+      "share_all": 0.083,
+      "share_when_lead_held": 0.094,
+      "d_share": 0.011,
+      "targets_all": 2.65,
+      "targets_when_lead_held": 2.92,
+      "p70_all": 0.026,
+      "p70_when_lead_held": 0.033
+     },
+     {
+      "player": "John Metchie III",
+      "share_all": 0.07,
+      "share_when_lead_held": 0.081,
+      "d_share": 0.011,
+      "targets_all": 2.23,
+      "targets_when_lead_held": 2.5,
+      "p70_all": 0.019,
+      "p70_when_lead_held": 0.024
+     },
+     {
+      "player": "Chuba Hubbard",
+      "share_all": 0.087,
+      "share_when_lead_held": 0.097,
+      "d_share": 0.01,
+      "targets_all": 2.77,
+      "targets_when_lead_held": 3.01,
+      "p70_all": 0.017,
+      "p70_when_lead_held": 0.021
+     },
+     {
+      "player": "Ja'Tavion Sanders",
+      "share_all": 0.063,
+      "share_when_lead_held": 0.074,
+      "d_share": 0.01,
+      "targets_all": 2.02,
+      "targets_when_lead_held": 2.28,
+      "p70_all": 0.01,
+      "p70_when_lead_held": 0.015
+     },
+     {
+      "player": "Mitchell Evans",
+      "share_all": 0.054,
+      "share_when_lead_held": 0.063,
+      "d_share": 0.009,
+      "targets_all": 1.73,
+      "targets_when_lead_held": 1.94,
+      "p70_all": 0.009,
+      "p70_when_lead_held": 0.012
+     },
+     {
+      "player": "Brycen Tremayne",
+      "share_all": 0.03,
+      "share_when_lead_held": 0.035,
+      "d_share": 0.005,
+      "targets_all": 0.95,
+      "targets_when_lead_held": 1.08,
+      "p70_all": 0.009,
+      "p70_when_lead_held": 0.011
+     },
+     {
+      "player": "OTHER (unmodeled)",
+      "share_all": 0.02,
+      "share_when_lead_held": 0.023,
+      "d_share": 0.003,
+      "targets_all": 0.65,
+      "targets_when_lead_held": 0.72,
+      "p70_all": 0.003,
+      "p70_when_lead_held": 0.003
+     },
+     {
+      "player": "Trevor Etienne",
+      "share_all": 0.018,
+      "share_when_lead_held": 0.021,
+      "d_share": 0.002,
+      "targets_all": 0.58,
+      "targets_when_lead_held": 0.64,
+      "p70_all": 0.001,
+      "p70_when_lead_held": 0.001
+     },
+     {
+      "player": "AJ Dillon",
+      "share_all": 0.013,
+      "share_when_lead_held": 0.015,
+      "d_share": 0.001,
+      "targets_all": 0.42,
+      "targets_when_lead_held": 0.45,
+      "p70_all": 0.001,
+      "p70_when_lead_held": 0.001
+     },
+     {
+      "player": "Feleipe Franks",
+      "share_all": 0.001,
+      "share_when_lead_held": 0.001,
+      "d_share": 0.0,
+      "targets_all": 0.03,
+      "targets_when_lead_held": 0.03,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.0
+     },
+     {
+      "player": "Anthony Tyus III",
+      "share_all": 0.001,
+      "share_when_lead_held": 0.001,
+      "d_share": 0.0,
+      "targets_all": 0.02,
+      "targets_when_lead_held": 0.02,
+      "p70_all": 0.0,
+      "p70_when_lead_held": 0.0
+     }
+    ]
+   },
+   "held_in_check_history": {
+    "games": [
+     {
+      "game_id": "2025_15_CAR_NO",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.231,
+      "lead_share_game": 0.2,
+      "held": false
+     },
+     {
+      "game_id": "2025_16_TB_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.225,
+      "lead_share_game": 0.323,
+      "held": false
+     },
+     {
+      "game_id": "2025_17_SEA_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.246,
+      "lead_share_game": 0.19,
+      "held": false
+     },
+     {
+      "game_id": "2025_18_CAR_TB",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.239,
+      "lead_share_game": 0.2,
+      "held": false
+     },
+     {
+      "game_id": "2026_01_CHI_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.233,
+      "lead_share_game": 0.235,
+      "held": false
+     },
+     {
+      "game_id": "2026_02_CAR_ATL",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.233,
+      "lead_share_game": 0.312,
+      "held": false
+     },
+     {
+      "game_id": "2026_03_CAR_CLE",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.243,
+      "lead_share_game": 0.119,
+      "held": true,
+      "gainers": {
+       "Darren Waller": 0.171,
+       "Brycen Tremayne": 0.124,
+       "John Metchie III": 0.119
+      }
+     },
+     {
+      "game_id": "2026_04_DET_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.226,
+      "lead_share_game": 0.41,
+      "held": false
+     },
+     {
+      "game_id": "2026_06_CAR_PHI",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.247,
+      "lead_share_game": 0.257,
+      "held": false
+     },
+     {
+      "game_id": "2026_07_TB_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.248,
+      "lead_share_game": 0.207,
+      "held": false
+     },
+     {
+      "game_id": "2026_08_CAR_GB",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.245,
+      "lead_share_game": 0.314,
+      "held": false
+     },
+     {
+      "game_id": "2026_09_DEN_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.251,
+      "lead_share_game": 0.162,
+      "held": false
+     },
+     {
+      "game_id": "2026_10_CAR_NO",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.244,
+      "lead_share_game": 0.241,
+      "held": false
+     },
+     {
+      "game_id": "2026_11_BAL_CAR",
+      "lead": "Tetairoa McMillan",
+      "lead_share_in": 0.244,
+      "lead_share_game": 0.3,
+      "held": false
+     }
+    ],
+    "held_games": 1,
+    "absorption_summary": [],
+    "note": "Descriptive only: few held games per team, so gains are not shrunk or significance-tested."
+   },
+   "qb_zones": {
+    "qb": "Bryce Young",
+    "games_last10": [
+     "2026_01_CHI_CAR",
+     "2026_02_CAR_ATL",
+     "2026_03_CAR_CLE",
+     "2026_04_DET_CAR",
+     "2026_06_CAR_PHI",
+     "2026_07_TB_CAR",
+     "2026_08_CAR_GB",
+     "2026_09_DEN_CAR",
+     "2026_10_CAR_NO",
+     "2026_11_BAL_CAR"
+    ],
+    "zones": [
+     {
+      "zone": "L0",
+      "label": "left behind LOS",
+      "qb_share_last5": 0.122,
+      "qb_share_last10": 0.092,
+      "qb_share_season": 0.092,
+      "league_share": 0.076,
+      "model_share_neutral": 0.082,
+      "model_share_vs_opp": 0.08,
+      "opp_targets_faced": 31,
+      "opp_cmp_allowed": 0.871,
+      "league_cmp": 0.817,
+      "opp_ypt_allowed": 3.74,
+      "league_ypt": 4.77,
+      "opp_direction_log_ratio": -0.026,
+      "targets_last10_by_player": {
+       "Chuba Hubbard": 10,
+       "Jalen Coker": 8,
+       "Tommy Tremble": 5,
+       "Mitchell Evans": 2
+      }
+     },
+     {
+      "zone": "M0",
+      "label": "middle behind LOS",
+      "qb_share_last5": 0.0,
+      "qb_share_last10": 0.006,
+      "qb_share_season": 0.006,
+      "league_share": 0.015,
+      "model_share_neutral": 0.01,
+      "model_share_vs_opp": 0.009,
+      "opp_targets_faced": 7,
+      "opp_cmp_allowed": 0.429,
+      "league_cmp": 0.579,
+      "opp_ypt_allowed": 3.29,
+      "league_ypt": 2.23,
+      "opp_direction_log_ratio": -0.094,
+      "targets_last10_by_player": {
+       "Jalen Coker": 1,
+       "Mitchell Evans": 1
+      }
+     },
+     {
+      "zone": "R0",
+      "label": "right behind LOS",
+      "qb_share_last5": 0.083,
+      "qb_share_last10": 0.065,
+      "qb_share_season": 0.065,
+      "league_share": 0.083,
+      "model_share_neutral": 0.081,
+      "model_share_vs_opp": 0.077,
+      "opp_targets_faced": 29,
+      "opp_cmp_allowed": 0.724,
+      "league_cmp": 0.829,
+      "opp_ypt_allowed": 3.55,
+      "league_ypt": 4.56,
+      "opp_direction_log_ratio": -0.071,
+      "targets_last10_by_player": {
+       "Chuba Hubbard": 9,
+       "Jalen Coker": 4,
+       "Tommy Tremble": 2,
+       "Tetairoa McMillan": 2
+      }
+     },
+     {
+      "zone": "L1",
+      "label": "left 0-9",
+      "qb_share_last5": 0.147,
+      "qb_share_last10": 0.178,
+      "qb_share_season": 0.178,
+      "league_share": 0.181,
+      "model_share_neutral": 0.173,
+      "model_share_vs_opp": 0.171,
+      "opp_targets_faced": 57,
+      "opp_cmp_allowed": 0.754,
+      "league_cmp": 0.728,
+      "opp_ypt_allowed": 6.18,
+      "league_ypt": 6.0,
+      "opp_direction_log_ratio": -0.016,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 13,
+       "Jalen Coker": 11,
+       "Tommy Tremble": 9,
+       "Darren Waller": 8
+      }
+     },
+     {
+      "zone": "M1",
+      "label": "middle 0-9",
+      "qb_share_last5": 0.192,
+      "qb_share_last10": 0.131,
+      "qb_share_season": 0.131,
+      "league_share": 0.114,
+      "model_share_neutral": 0.121,
+      "model_share_vs_opp": 0.127,
+      "opp_targets_faced": 38,
+      "opp_cmp_allowed": 0.763,
+      "league_cmp": 0.743,
+      "opp_ypt_allowed": 6.68,
+      "league_ypt": 6.67,
+      "opp_direction_log_ratio": 0.065,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 12,
+       "Chuba Hubbard": 9,
+       "Jalen Coker": 8,
+       "Darren Waller": 4
+      }
+     },
+     {
+      "zone": "R1",
+      "label": "right 0-9",
+      "qb_share_last5": 0.179,
+      "qb_share_last10": 0.193,
+      "qb_share_season": 0.193,
+      "league_share": 0.194,
+      "model_share_neutral": 0.193,
+      "model_share_vs_opp": 0.199,
+      "opp_targets_faced": 59,
+      "opp_cmp_allowed": 0.712,
+      "league_cmp": 0.738,
+      "opp_ypt_allowed": 6.51,
+      "league_ypt": 5.98,
+      "opp_direction_log_ratio": 0.046,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 17,
+       "Tommy Tremble": 11,
+       "Darren Waller": 10,
+       "Mitchell Evans": 6
+      }
+     },
+     {
+      "zone": "L2",
+      "label": "left 10-19",
+      "qb_share_last5": 0.058,
+      "qb_share_last10": 0.071,
+      "qb_share_season": 0.071,
+      "league_share": 0.076,
+      "model_share_neutral": 0.079,
+      "model_share_vs_opp": 0.082,
+      "opp_targets_faced": 28,
+      "opp_cmp_allowed": 0.429,
+      "league_cmp": 0.519,
+      "opp_ypt_allowed": 7.75,
+      "league_ypt": 8.98,
+      "opp_direction_log_ratio": 0.056,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 10,
+       "Jalen Coker": 4,
+       "Tommy Tremble": 3,
+       "Darren Waller": 3
+      }
+     },
+     {
+      "zone": "M2",
+      "label": "middle 10-19",
+      "qb_share_last5": 0.083,
+      "qb_share_last10": 0.083,
+      "qb_share_season": 0.083,
+      "league_share": 0.066,
+      "model_share_neutral": 0.072,
+      "model_share_vs_opp": 0.069,
+      "opp_targets_faced": 17,
+      "opp_cmp_allowed": 0.471,
+      "league_cmp": 0.631,
+      "opp_ypt_allowed": 10.47,
+      "league_ypt": 11.13,
+      "opp_direction_log_ratio": -0.063,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 11,
+       "Jalen Coker": 4,
+       "Darren Waller": 4,
+       "John Metchie III": 4
+      }
+     },
+     {
+      "zone": "R2",
+      "label": "right 10-19",
+      "qb_share_last5": 0.038,
+      "qb_share_last10": 0.062,
+      "qb_share_season": 0.062,
+      "league_share": 0.076,
+      "model_share_neutral": 0.075,
+      "model_share_vs_opp": 0.076,
+      "opp_targets_faced": 23,
+      "opp_cmp_allowed": 0.522,
+      "league_cmp": 0.556,
+      "opp_ypt_allowed": 8.61,
+      "league_ypt": 9.73,
+      "opp_direction_log_ratio": 0.019,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 7,
+       "Jalen Coker": 5,
+       "Darren Waller": 4,
+       "Xavier Legette": 1
+      }
+     },
+     {
+      "zone": "L3",
+      "label": "left 20+",
+      "qb_share_last5": 0.032,
+      "qb_share_last10": 0.047,
+      "qb_share_season": 0.047,
+      "league_share": 0.047,
+      "model_share_neutral": 0.046,
+      "model_share_vs_opp": 0.042,
+      "opp_targets_faced": 12,
+      "opp_cmp_allowed": 0.417,
+      "league_cmp": 0.357,
+      "opp_ypt_allowed": 16.5,
+      "league_ypt": 11.57,
+      "opp_direction_log_ratio": -0.12,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 6,
+       "Jalen Coker": 5,
+       "Brycen Tremayne": 2,
+       "John Metchie III": 1
+      }
+     },
+     {
+      "zone": "M3",
+      "label": "middle 20+",
+      "qb_share_last5": 0.019,
+      "qb_share_last10": 0.027,
+      "qb_share_season": 0.027,
+      "league_share": 0.022,
+      "model_share_neutral": 0.022,
+      "model_share_vs_opp": 0.023,
+      "opp_targets_faced": 11,
+      "opp_cmp_allowed": 0.455,
+      "league_cmp": 0.444,
+      "opp_ypt_allowed": 18.0,
+      "league_ypt": 15.4,
+      "opp_direction_log_ratio": 0.072,
+      "targets_last10_by_player": {
+       "Darren Waller": 3,
+       "David Moore": 2,
+       "Xavier Legette": 1,
+       "Jalen Coker": 1
+      }
+     },
+     {
+      "zone": "R3",
+      "label": "right 20+",
+      "qb_share_last5": 0.045,
+      "qb_share_last10": 0.045,
+      "qb_share_season": 0.045,
+      "league_share": 0.049,
+      "model_share_neutral": 0.046,
+      "model_share_vs_opp": 0.044,
+      "opp_targets_faced": 8,
+      "opp_cmp_allowed": 0.375,
+      "league_cmp": 0.367,
+      "opp_ypt_allowed": 12.25,
+      "league_ypt": 12.53,
+      "opp_direction_log_ratio": -0.061,
+      "targets_last10_by_player": {
+       "Tetairoa McMillan": 7,
+       "Jalen Coker": 4,
+       "Darren Waller": 2,
+       "Jonathon Brooks": 1
+      }
+     }
+    ],
+    "overlap_qb_likes_and_opp_weak": [],
+    "note": "Shares are target locations (pass_location x air_yards), not routes. The fitted model shrinks QB direction hard toward league (kappa=400) because raw last-N shares did not predict better out of sample; the defensive direction tilt was not significant in the walk-forward."
+   },
+   "blitz": {
+    "qb": "Bryce Young",
+    "season": 2026,
+    "vs_blitz": {
+     "dropbacks": 115,
+     "epa_per_db": -0.163,
+     "sack_rate": 0.052,
+     "ypa": 6.12,
+     "cmp": 0.486
+    },
+    "no_blitz": {
+     "dropbacks": 283,
+     "epa_per_db": 0.118,
+     "sack_rate": 0.092,
+     "ypa": 7.72,
+     "cmp": 0.669
+    },
+    "qb_blitz_faced_rate": 0.289,
+    "opp_blitz_rate": 0.431,
+    "league_blitz_rate": 0.311,
+    "who_gets_it_vs_blitz": [
+     {
+      "player": "Tetairoa McMillan",
+      "share_vs_blitz": 0.296,
+      "share_no_blitz": 0.243,
+      "targets_vs_blitz": 29
+     },
+     {
+      "player": "Jalen Coker",
+      "share_vs_blitz": 0.214,
+      "share_no_blitz": 0.163,
+      "targets_vs_blitz": 21
+     },
+     {
+      "player": "Tommy Tremble",
+      "share_vs_blitz": 0.133,
+      "share_no_blitz": 0.092,
+      "targets_vs_blitz": 13
+     },
+     {
+      "player": "Darren Waller",
+      "share_vs_blitz": 0.112,
+      "share_no_blitz": 0.13,
+      "targets_vs_blitz": 11
+     },
+     {
+      "player": "Chuba Hubbard",
+      "share_vs_blitz": 0.061,
+      "share_no_blitz": 0.126,
+      "targets_vs_blitz": 6
+     },
+     {
+      "player": "John Metchie III",
+      "share_vs_blitz": 0.051,
+      "share_no_blitz": 0.088,
+      "targets_vs_blitz": 5
+     },
+     {
+      "player": "Brycen Tremayne",
+      "share_vs_blitz": 0.051,
+      "share_no_blitz": 0.033,
+      "targets_vs_blitz": 5
+     }
+    ],
+    "note": "FTN charting, blitz = 1+ blitzers. True pressure/hurries are not charted publicly; sack and hit only. The QB-vs-blitz term was tested for the Opportunity board and rejected (all |z| < 1.2), so it is reported, not applied."
+   },
+   "census_added_to_model": [
+    "AJ Dillon",
+    "Feleipe Franks",
+    "Brycen Tremayne",
+    "Xavier Legette",
+    "Ja'Tavion Sanders",
+    "Anthony Tyus III"
+   ],
+   "census_flagged": [],
+   "census": [
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0031610",
+     "name": "Darren Waller",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0313,
+     "games_with_snaps": 10,
+     "last_snap_pct": 0.46,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0033589",
+     "name": "David Moore",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0463,
+     "games_with_snaps": 27,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0036265",
+     "name": "AJ Dillon",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0015,
+     "games_with_snaps": 4,
+     "last_snap_pct": 0.15,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0036555",
+     "name": "Chuba Hubbard",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0963,
+     "games_with_snaps": 40,
+     "last_snap_pct": 0.82,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0036825",
+     "name": "Feleipe Franks",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0022,
+     "games_with_snaps": 26,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0037005",
+     "name": "Tommy Tremble",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0784,
+     "games_with_snaps": 39,
+     "last_snap_pct": 0.83,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0037614",
+     "name": "John Metchie III",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0194,
+     "games_with_snaps": 9,
+     "last_snap_pct": 0.3,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0038840",
+     "name": "Brycen Tremayne",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0231,
+     "games_with_snaps": 26,
+     "last_snap_pct": 0.24,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0039342",
+     "name": "Xavier Legette",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.1149,
+     "games_with_snaps": 35,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0039344",
+     "name": "Jonathon Brooks",
+     "position": "RB",
+     "roster_status": "RES",
+     "reason": "EXCLUDED_OFFICIAL_OR_BOARD",
+     "season_target_share": 0.0045,
+     "games_with_snaps": 5,
+     "last_snap_pct": 0.3,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0039356",
+     "name": "Ja'Tavion Sanders",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0575,
+     "games_with_snaps": 30,
+     "last_snap_pct": 0.0,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0039394",
+     "name": "Casey Washington",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0039491",
+     "name": "Jalen Coker",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.1112,
+     "games_with_snaps": 31,
+     "last_snap_pct": 0.85,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040124",
+     "name": "Tetairoa McMillan",
+     "position": "WR",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.156,
+     "games_with_snaps": 27,
+     "last_snap_pct": 0.83,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040187",
+     "name": "Mitchell Evans",
+     "position": "TE",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.0336,
+     "games_with_snaps": 27,
+     "last_snap_pct": 0.42,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040260",
+     "name": "Ahmani Marshall",
+     "position": "RB",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040265",
+     "name": "Ja'Seem Reed",
+     "position": "WR",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0007,
+     "games_with_snaps": 1,
+     "last_snap_pct": 0.13,
+     "role_flags": "NEW_TO_ROLE"
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040394",
+     "name": "Anthony Tyus III",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_CENSUS_ADDED",
+     "season_target_share": 0.0,
+     "games_with_snaps": 8,
+     "last_snap_pct": 0.03,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040552",
+     "name": "Joshua Simon",
+     "position": "TE",
+     "roster_status": "DEV",
+     "reason": "EXCLUDED_PRACTICE_SQUAD",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0040644",
+     "name": "Trevor Etienne",
+     "position": "RB",
+     "roster_status": "ACT",
+     "reason": "PROJECTED_IN_BASE_MODEL",
+     "season_target_share": 0.006,
+     "games_with_snaps": 23,
+     "last_snap_pct": 0.15,
+     "role_flags": ""
+    },
+    {
+     "team": "CAR",
+     "week": 12,
+     "player_id": "00-0041047",
+     "name": "Chris Brazzell II",
+     "position": "WR",
+     "roster_status": "RES",
+     "reason": "EXCLUDED_RESERVE",
+     "season_target_share": 0.0,
+     "games_with_snaps": 0,
+     "last_snap_pct": NaN,
+     "role_flags": ""
+    }
+   ],
+   "modeled_players": [
+    "Darren Waller",
+    "AJ Dillon",
+    "Chuba Hubbard",
+    "Feleipe Franks",
+    "Tommy Tremble",
+    "John Metchie III",
+    "Brycen Tremayne",
+    "Xavier Legette",
+    "Ja'Tavion Sanders",
+    "Jalen Coker",
+    "Tetairoa McMillan",
+    "Mitchell Evans",
+    "Anthony Tyus III",
+    "Trevor Etienne"
+   ]
+  }
+ }
+}
