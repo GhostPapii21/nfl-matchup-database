@@ -1,0 +1,33 @@
+{
+  "schema": "CAR_TB_direct_sportsbook_quote_lock_attempt/1",
+  "game_id": "2026_12_CAR_TB",
+  "attempt_utc": "2026-11-30T22:45:00Z",
+  "sources_checked": [
+    {
+      "name": "DraftKings Sportsbook",
+      "url": "https://sportsbook.draftkings.com/event/car-panthers-@-tb-buccaneers/34118136",
+      "result": "SPORTSBOOK_EVENT_PAGE_VISIBLE_BUT_NO_AUDITABLE_EXACT_PLAYER_QUOTE_UPDATE_TIMESTAMPS"
+    },
+    {
+      "name": "DraftKings Network",
+      "url": "https://dknetwork.draftkings.com/draftkings-sportsbook-player-props/?tb_edate=today&tb_eg=88808&tb_view=2",
+      "result": "BOOK_AFFILIATED_PUBLIC_ANYTIME_TD_LISTING_NO_INDIVIDUAL_OFFICIAL_QUOTE_UPDATE_TIME"
+    },
+    {
+      "name": "FanDuel Sportsbook",
+      "url": "https://sportsbook.fanduel.com/teams/nfl/tampa-bay-buccaneers/odds",
+      "result": "ACCESSIBLE_PUBLIC_PAGE_NOT_A_TIMESTAMPED_CAR_TB_PLAYER_PROP_MARKET_LOCK"
+    }
+  ],
+  "prior_provider_fetch": {
+    "result": "TIMEOUT",
+    "fresh_quotes_updated": 0,
+    "verified_official_book_lock": false
+  },
+  "reference_file": "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json",
+  "reference_quote_count": 45,
+  "book_lock_certified": false,
+  "book_update_timestamp_verified": false,
+  "market_quote_integrity": "RESEARCH_REFERENCE_ONLY",
+  "why_not_certified": "Neither sportsbook provides both verified line and attributable last-update timestamp for all requested player props through currently accessible connections. Do not retimestamp old quotes."
+}
