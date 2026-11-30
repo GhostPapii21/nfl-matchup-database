@@ -9,7 +9,7 @@ from pathlib import Path
 METHODS = ("mc", "bias", "gr")
 SCRIPTS = ("favorite_controls", "competitive", "underdog_chases")
 RESIDUAL = "residual"
-ENGINE = "sim_v7.3.0-opportunity-last5"
+from engines.sim_v7.engine import ENGINE_VERSION as ENGINE
 
 
 def _cells(records, scripts, required):
