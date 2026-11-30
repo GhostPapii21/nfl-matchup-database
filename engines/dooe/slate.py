@@ -105,10 +105,10 @@ def invariants(r, tins, home, away):
     return inv
 
 
-def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
+def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None, cutoff=CUTOFF):
     fz = json.load(open(path))
     meta = fz["meta"]
-    tins, home, away = teams_slate(ctx, gid, meta, CUTOFF)
+    tins, home, away = teams_slate(ctx, gid, meta, cutoff)
     excl = set(meta["game"].get("exclude", []))
     names = player_names()
     res = {}
@@ -131,7 +131,7 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
             ts = team_series(o)
             for m in TEAM_MARKETS:
                 base = dict(game_id=gid, team=tm, player_id=None, market=f"team_{m}", method=vn, trial_count=n,
-                            seed=seed, source_cutoff=CUTOFF, projection_ready=False,
+                            seed=seed, source_cutoff=cutoff, projection_ready=False,
                             calibration_status="EXPERIMENTAL_UNVALIDATED")
                 recs.append({**base, "scenario": "unconditional", "distribution": summarize(ts[m])})
                 for k in range(3):
@@ -143,7 +143,7 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                 ps = player_series(o, i, j, pid == tins[tm].qb)
                 for m in PLAYER_MARKETS:
                     base = dict(game_id=gid, team=tm, player_id=pid, player_name=names.get(pid, pid), position=sp.pos[i],
-                                market=m, method=vn, trial_count=n, seed=seed, source_cutoff=CUTOFF,
+                                market=m, method=vn, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
                     recs.append({**base, "scenario": "unconditional", "distribution": summarize(ps[m], THRESH.get(m, ()))})
                     for k in range(3):
@@ -159,7 +159,7 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                      "rush_td": o["p_rush_td"][:, j] + o["scr_td"]}
                 for m, v in x.items():
                     base = dict(game_id=gid, team=tm, player_id=qb, player_name=names.get(qb, qb), position="QB",
-                                market=m, method=vn, trial_count=n, seed=seed, source_cutoff=CUTOFF,
+                                market=m, method=vn, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
                     recs.append({**base, "scenario": "unconditional", "distribution": summarize(v, THRESH.get(m, ()))})
         res[vn] = dict(seconds=round(sec, 2), steps_max=r["steps_max"], invariants=inv, script_frequency=script_freq,
@@ -182,7 +182,7 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
     os.makedirs(out_dir, exist_ok=True)
     doc_path = os.path.join(out_dir, f"{gid}.dooe.json")
     receipt = dict(game_id=gid, home=home, away=away, method="dooe (dynamic mechanistic possession/play engine)",
-                   variants=list(VARIANTS), trials_per_variant=n, seed=seed, cutoff=CUTOFF,
+                   variants=list(VARIANTS), trials_per_variant=n, seed=seed, cutoff=cutoff,
                    frozen_input=path, frozen_input_sha256=hashlib.sha256(open(path, "rb").read()).hexdigest(),
                    inputs={tm: dict(coach=tins[tm].coach, qb=tins[tm].qb, vac_rush=tins[tm].vac_rush,
                                     vac_tgt=tins[tm].vac_tgt, receivers=tins[tm].spec.players[:-1],
