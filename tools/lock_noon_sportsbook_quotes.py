@@ -18,15 +18,21 @@ NOON_UTC=NOON_ET.astimezone(timezone.utc)
 MAX_AGE=timedelta(hours=6)
 def sha(b):return hashlib.sha256(b).hexdigest()
 
-def evaluate(board_files,now=None):
+def evaluate(board_files,now=None,slate="2026-11-29",expected_games=None):
+    # Explicit expected game count avoids silently accepting a partial slate.
+    if expected_games is None:
+        expected_games = 10 if slate=="2026-11-29" else None
+    if expected_games is None or expected_games < 1:
+        raise ValueError("REFUSED_EXPECTED_GAMES_REQUIRED")
+    noon_utc = NOON_UTC if slate=="2026-11-29" else datetime.fromisoformat(slate+"T12:00:00").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
     now=now or datetime.now(timezone.utc)
     # Protect an actual noon lock from being forged at 10AM, or re-labeled later.
-    if now<NOON_UTC:raise ValueError("REFUSED_NOT_YET_NOON")
-    if now>NOON_UTC+timedelta(minutes=45):
+    if now<noon_utc:raise ValueError("REFUSED_NOT_YET_NOON")
+    if now>noon_utc+timedelta(minutes=45):
         raise ValueError("REFUSED_OUTSIDE_NOON_CAPTURE_WINDOW")
-    out={"schema":"nfl-noon-2026-11-29-bookmark-lock/1",
+    out={"schema":"nfl-noon-bookmark-lock/2","slate":slate,"expected_games":expected_games,
          "locked_at_utc":now.isoformat(),
-         "requested_target_time_utc":NOON_UTC.isoformat(),
+         "requested_target_time_utc":noon_utc.isoformat(),
          "max_age_hours":6,
          "user_defined_quote_age_policy":"up_to_six_hours_at_lock",
          "official_provider_auth_verified":False,
@@ -38,7 +44,7 @@ def evaluate(board_files,now=None):
         raw=Path(path).read_bytes()
         board=json.loads(raw)
         game=board.get("game") or {}
-        if game.get("date")!="2026-11-29":continue
+        if game.get("date")!=slate:continue
         gid=game["game_id"]
         if gid in seen:raise ValueError("duplicate game id")
         seen.add(gid)
@@ -65,17 +71,19 @@ def evaluate(board_files,now=None):
     out["games_present"]=len(out["games"])
     out["games_with_eligible_quotes"]=sum(bool(g["eligible_quotes"]) for g in out["games"])
     out["eligible_quote_rows"]=sum(g["captured_quote_count"] for g in out["games"])
-    out["status"]="COMPLETE_TIMESTAMPED_LOCK" if out["games_present"]==10 and out["games_with_eligible_quotes"]==10 else "INCOMPLETE_FRESHNESS_OR_GAME_COVERAGE"
+    out["status"]="COMPLETE_TIMESTAMPED_LOCK" if out["games_present"]==expected_games and out["games_with_eligible_quotes"]==expected_games else "INCOMPLETE_FRESHNESS_OR_GAME_COVERAGE"
     return out
 
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--boards",type=Path,default=Path("dashboard/data"))
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--slate",default="2026-11-29")
+    ap.add_argument("--expected-games",type=int)
     ap.add_argument("--force-test-now",type=str,help="Test only. Never use for production lock")
     a=ap.parse_args()
     now=_dt(a.force_test_now) if a.force_test_now else datetime.now(timezone.utc)
-    r=evaluate(a.boards.glob("2026_*.json"),now)
+    r=evaluate(a.boards.glob("2026_*.json"),now,slate=a.slate,expected_games=a.expected_games)
     if a.out.exists():raise FileExistsError("noon lock already exists")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     raw=(json.dumps(r,indent=2,sort_keys=True)+"\n").encode()
