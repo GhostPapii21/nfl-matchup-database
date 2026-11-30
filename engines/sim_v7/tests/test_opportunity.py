@@ -1,5 +1,6 @@
 """Opportunity must alter the upstream event draws, not a post-hoc yards multiplier."""
 import numpy as np
+import pytest
 from engines.sim_v7.opportunity import opportunity_profiles, allocate_means
 
 def test_board_opportunity_reads_measured_id_shares():
@@ -97,7 +98,7 @@ def test_bounded_coverage_multiplier_does_not_overrule_volume():
     assert bounded_matchup_multiplier(.2)==pytest.approx(.85)
     assert bounded_matchup_multiplier(1.04)==pytest.approx(1.04)
 
-@__import__("pytest").mark.parametrize("bad", [0,-1,float("nan"),float("inf"),"unknown"])
+@pytest.mark.parametrize("bad", [0,-1,float("nan"),float("inf"),"unknown"])
 def test_bounded_multiplier_refuses_invalid_values(bad):
     from engines.sim_v7.opportunity import bounded_matchup_multiplier
     import pytest
