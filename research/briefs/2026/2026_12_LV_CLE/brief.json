@@ -1,0 +1,604 @@
+{
+ "game_id": "2026_12_LV_CLE",
+ "made_utc": "2026-11-30T00:06:25+00:00",
+ "board_built_utc": "2026-11-29T23:37:21+00:00",
+ "game": {
+  "game_id": "2026_12_LV_CLE",
+  "season": 2026,
+  "week": 12,
+  "away": "LV",
+  "home": "CLE",
+  "date": "2026-11-29",
+  "weekday": "Sunday",
+  "kickoff_et": "20:20",
+  "slot": "Sunday Night Football",
+  "site": "Home",
+  "stadium_id": "CLE00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 14,
+  "division_game": false,
+  "listed_qbs": {
+   "LV": "Fernando Mendoza",
+   "CLE": "Deshaun Watson"
+  },
+  "coaches": {
+   "LV": "Klint Kubiak",
+   "CLE": "Todd Monken"
+  }
+ },
+ "implied_points": {
+  "CLE": 21.25,
+  "LV": 15.25
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -6.0,
+  "total": 37.5,
+  "moneyline": {
+   "LV": 216.0,
+   "CLE": -262.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 9.0,
+   "precip_pct_max": 99,
+   "retrieved_utc": "2026-11-29T23:36:02+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 9.0,
+   "precip_pct_max": 99,
+   "summary": "Light Rain"
+  },
+  "observed_now": {
+   "station": "KBKL",
+   "at": "2026-11-29T23:40:00+00:00",
+   "text": "Cloudy",
+   "wind_mph": null
+  }
+ },
+ "inactives_used": {
+  "LV": [
+   "Dalton Johnson",
+   "Darrell Luter Jr.",
+   "Dont'e Thornton Jr."
+  ],
+  "CLE": [
+   "Denzel Boston",
+   "Dillon Gabriel",
+   "Jamree Kromah",
+   "Noah Igbinoghene",
+   "Parker Brailsford",
+   "Taylen Green"
+  ]
+ },
+ "availability": [
+  {
+   "team": "LV",
+   "player": "Brock Bowers",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Ankle): confirm he is active"
+  },
+  {
+   "team": "CLE",
+   "player": "Denzel Boston",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "CLE",
+   "man_rate": 0.444,
+   "zone_rate": 0.515,
+   "two_high_rate": 0.245,
+   "coverage_season": 2026,
+   "blitz_rate": 0.29,
+   "blitz_rank": 16,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 2,
+    "by_week": [
+     0.12,
+     0.25,
+     0.32,
+     0.31,
+     0.26,
+     0.18,
+     0.24,
+     0.36,
+     0.15,
+     0.57
+    ],
+    "low": 0.12,
+    "high": 0.571,
+    "man_rate": 0.471,
+    "pressure_rate": 0.304,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 12,
+   "pass_yards_rank": 7,
+   "wr_rank": 15,
+   "te_rank": 22,
+   "rb_rush_rank": 27,
+   "separation": {
+    "vs_norm_yards": -0.08,
+    "rank": 11,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Myles Harden",
+     "pos": "CB",
+     "yards": 407,
+     "targets": 48,
+     "grade": "target"
+    },
+    {
+     "player": "Carson Schwesinger",
+     "pos": "LB",
+     "yards": 327,
+     "targets": 34,
+     "grade": "target"
+    },
+    {
+     "player": "Tyson Campbell",
+     "pos": "CB",
+     "yards": 256,
+     "targets": 36,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "LV",
+   "man_rate": 0.219,
+   "zone_rate": 0.694,
+   "two_high_rate": 0.475,
+   "coverage_season": 2026,
+   "blitz_rate": 0.317,
+   "blitz_rank": 13,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 2,
+    "by_week": [
+     0.14,
+     0.29,
+     0.16,
+     0.3,
+     0.18,
+     0.31,
+     0.2,
+     0.23,
+     0.37,
+     0.36
+    ],
+    "low": 0.135,
+    "high": 0.367,
+    "man_rate": 0.228,
+    "pressure_rate": 0.275,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 27,
+   "pass_yards_rank": 26,
+   "wr_rank": 27,
+   "te_rank": 18,
+   "rb_rush_rank": 32,
+   "separation": {
+    "vs_norm_yards": -0.04,
+    "rank": 13,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Eric Stokes",
+     "pos": "CB",
+     "yards": 357,
+     "targets": 37,
+     "grade": "target"
+    },
+    {
+     "player": "Treydan Stukes",
+     "pos": "S",
+     "yards": 292,
+     "targets": 30,
+     "grade": "target"
+    },
+    {
+     "player": "Quay Walker",
+     "pos": "LB",
+     "yards": 260,
+     "targets": 26,
+     "grade": "target"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "CLE",
+   "player": "KC Concepcion",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.753,
+   "p_market": 0.591,
+   "p_blend": 0.677,
+   "rank_score": 0.647,
+   "model_shift_removed": -0.298,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Dylan Sampson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.709,
+   "p_market": 0.578,
+   "p_blend": 0.646,
+   "rank_score": 0.646,
+   "model_shift_removed": -0.298,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Jack Bech",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.572,
+   "p_market": 0.592,
+   "p_blend": 0.582,
+   "rank_score": 0.582,
+   "model_shift_removed": -0.298,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Jerry Jeudy",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.684,
+   "p_market": 0.524,
+   "p_blend": 0.607,
+   "rank_score": 0.577,
+   "model_shift_removed": -0.298,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Dylan Sampson",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.616,
+   "p_market": 0.505,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": -0.523,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Ashton Jeanty",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 42.5,
+   "side": "Under",
+   "p_model": 0.651,
+   "p_market": 0.5,
+   "p_blend": 0.577,
+   "rank_score": 0.547,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Ashton Jeanty",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.549,
+   "p_market": 0.514,
+   "p_blend": 0.532,
+   "rank_score": 0.532,
+   "model_shift_removed": -0.298,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Jack Bech",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 27.5,
+   "side": "Over",
+   "p_model": 0.539,
+   "p_market": 0.497,
+   "p_blend": 0.518,
+   "rank_score": 0.518,
+   "model_shift_removed": -0.523,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Harold Fannin Jr.",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.605,
+   "p_market": 0.485,
+   "p_blend": 0.546,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.298,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "KC Concepcion",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 44.5,
+   "side": "Over",
+   "p_model": 0.53,
+   "p_market": 0.5,
+   "p_blend": 0.515,
+   "rank_score": 0.515,
+   "model_shift_removed": -0.523,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Quinshon Judkins",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.598,
+   "p_market": 0.426,
+   "p_blend": 0.512,
+   "rank_score": 0.512,
+   "model_shift_removed": -0.298,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Jalen Nailor",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.601,
+   "p_market": 0.421,
+   "p_blend": 0.511,
+   "rank_score": 0.511,
+   "model_shift_removed": -0.298,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Tre Tucker",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 32.5,
+   "side": "Over",
+   "p_model": 0.52,
+   "p_market": 0.5,
+   "p_blend": 0.51,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.523,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Michael Mayer",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.461,
+   "p_market": 0.559,
+   "p_blend": 0.51,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.298,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Mike Washington Jr.",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 31.5,
+   "side": "Under",
+   "p_model": 0.576,
+   "p_market": 0.502,
+   "p_blend": 0.539,
+   "rank_score": 0.509,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Harold Fannin Jr.",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 49.5,
+   "side": "Under",
+   "p_model": 0.561,
+   "p_market": 0.5,
+   "p_blend": 0.531,
+   "rank_score": 0.501,
+   "model_shift_removed": -0.523,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Ashton Jeanty",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Under",
+   "p_model": 0.564,
+   "p_market": 0.494,
+   "p_blend": 0.529,
+   "rank_score": 0.499,
+   "model_shift_removed": -0.523,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Michael Mayer",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 26.5,
+   "side": "Under",
+   "p_model": 0.545,
+   "p_market": 0.5,
+   "p_blend": 0.523,
+   "rank_score": 0.493,
+   "model_shift_removed": -0.523,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Jerry Jeudy",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 28.5,
+   "side": "Under",
+   "p_model": 0.522,
+   "p_market": 0.494,
+   "p_blend": 0.508,
+   "rank_score": 0.478,
+   "model_shift_removed": -0.523,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Quinshon Judkins",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 61.5,
+   "side": "Under",
+   "p_model": 0.514,
+   "p_market": 0.501,
+   "p_blend": 0.507,
+   "rank_score": 0.477,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Tre Tucker",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.476,
+   "p_market": 0.537,
+   "p_blend": 0.506,
+   "rank_score": 0.476,
+   "model_shift_removed": -0.298,
+   "books": 6,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "CLE",
+   "player": "KC Concepcion",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.753,
+   "p_market": 0.591,
+   "p_blend": 0.677,
+   "rank_score": 0.647,
+   "model_shift_removed": -0.298,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Dylan Sampson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.709,
+   "p_market": 0.578,
+   "p_blend": 0.646,
+   "rank_score": 0.646,
+   "model_shift_removed": -0.298,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "LV",
+   "player": "Jack Bech",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.572,
+   "p_market": 0.592,
+   "p_blend": 0.582,
+   "rank_score": 0.582,
+   "model_shift_removed": -0.298,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "CLE",
+   "player": "Jerry Jeudy",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.684,
+   "p_market": 0.524,
+   "p_blend": 0.607,
+   "rank_score": 0.577,
+   "model_shift_removed": -0.298,
+   "books": 4,
+   "flags": []
+  }
+ ]
+}
