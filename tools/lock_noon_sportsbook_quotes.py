@@ -30,7 +30,7 @@ def evaluate(board_files,now=None,slate="2026-11-29",expected_games=None):
     if now<noon_utc:raise ValueError("REFUSED_NOT_YET_NOON")
     if now>noon_utc+timedelta(minutes=45):
         raise ValueError("REFUSED_OUTSIDE_NOON_CAPTURE_WINDOW")
-    out={"schema":"nfl-noon-bookmark-lock/2","slate":slate,"expected_games":expected_games,
+    out={"schema":("nfl-noon-2026-11-29-bookmark-lock/1" if slate=="2026-11-29" else "nfl-noon-bookmark-lock/2"),"slate":slate,"expected_games":expected_games,
          "locked_at_utc":now.isoformat(),
          "requested_target_time_utc":noon_utc.isoformat(),
          "max_age_hours":6,
