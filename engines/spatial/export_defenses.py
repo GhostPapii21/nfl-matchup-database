@@ -25,8 +25,13 @@ def export(ctx):
                     explosive=int((q.receiving_yards>=20).sum()),td=int(q.pass_touchdown.sum()),
                     yards_per_target=float(q.receiving_yards.fillna(0).sum()/n) if n else None,
                     historical_adjusted_log_ratio=float(profiles[team][i]),coverage_assignment=None))
-    assert len(rows)==32*13*3
-    return {"cutoff":ctx.cutoff,"projection_ready":False,"rows":rows,"known_zone_cells":384,"unknown_zone_cells":32}
+    keys={(r["team"],r["window"],r["zone"]) for r in rows}
+    expected={(team,window,z) for team in TEAMS for window in ("season","last5","last10") for z in ZONES}
+    if keys != expected or len(rows) != len(expected):
+        raise ValueError("incomplete or duplicate defensive zone export")
+    if any(not np.isfinite(r["historical_adjusted_log_ratio"]) or not np.isfinite(r["yards"]) or not 0 <= r["catches"] <= r["targets"] for r in rows):
+        raise ValueError("invalid defensive zone statistics")
+    return {"cutoff":ctx.cutoff,"projection_ready":False,"rows":rows,"known_zone_cells":384,"unknown_zone_cells":32,"known_zone_rows":1152,"unknown_zone_rows":96}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--cutoff",required=True)
