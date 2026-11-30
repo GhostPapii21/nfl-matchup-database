@@ -348,6 +348,10 @@ class DrivePool:
         self.keys = stat_keys(ctx)
         cols = [f"{g}|{s}" for g, s in self.keys]
         self.S = d[cols].to_numpy(np.float32)
+        self.M = np.column_stack([
+            d[c].to_numpy(np.float32) if c in d else np.zeros(len(d), np.float32)
+            for c in ("unmodeled|car", "unmodeled|rushyds", "unmodeled|rushtd")
+        ])
         self.dur = d.dur.to_numpy(np.float64)
         self.off = d.off_pts.to_numpy(np.float32)
         self.dfp = d.def_pts.to_numpy(np.float32)
@@ -400,6 +404,7 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    missing = [np.zeros((n, 3), np.float32) for _ in pools]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -435,12 +440,31 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
             acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
+            missing[t][m] += P.M[idx]
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
     out = {}
+    from . import gr_redistribution as GRR
     for ti, t in enumerate(teams):
-        for j, (g, s) in enumerate(pools[ti].keys):
+        ctx = ctxs[t]
+        keys = pools[ti].keys
+        eligible = [p for p in ctx.players.itertuples(index=False)
+                    if p.role != "QB" and (p.gsis, "car") in keys]
+        indices = [keys.index((p.gsis,"car")) for p in eligible]
+        yd_indices = [keys.index((p.gsis,"rushyds")) for p in eligible]
+        past = ctx.pgame.groupby("gsis").car.sum().to_dict()
+        weights = [max(float(past.get(p.gsis,0)),0) for p in eligible]
+        assigned = GRR.redistribute(rng, np.rint(np.maximum(missing[ti][:,0],0)),
+                                    missing[ti][:,1], weights,
+                                    acc[ti][:,indices] if indices else np.zeros((n,0)))
+        for i,j in enumerate(indices):
+            acc[ti][:,j] += assigned["carries"][:,i]
+            acc[ti][:,yd_indices[i]] += assigned["yards"][:,i]
+        out[f"{t}|unassigned_rush_attempts"] = assigned["other_carries"].astype(np.float32)
+        out[f"{t}|unassigned_rush_yards"] = assigned["other_yards"].astype(np.float32)
+        out[f"{t}|unassigned_rush_tds"] = missing[ti][:,2].astype(np.float32)
+        for j, (g, s) in enumerate(keys):
             out[f"{g}|{s}"] = acc[ti][:, j]
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
