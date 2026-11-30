@@ -319,6 +319,12 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         out[f"{qb}|car"] = qb_rush_att
         out[f"{qb}|rushyds"] = qb_rush_yds
         out[f"{qb}|rushtd"] = qb_rush_td
+        # Team opportunity totals (DOOE diagnostics). Pure outputs: no RNG draws, so seeded runs are unchanged.
+        out[f"{t}|team_dropbacks"] = PA0.astype(np.float32)          # pre-scramble "dropbacks" (sacks not modelled)
+        out[f"{t}|team_targets"] = PA_i.astype(np.float32)           # thrown = targets incl. _other (== QB att)
+        out[f"{t}|team_scrambles"] = np.asarray(qb_scr_att, np.float32)
+        out[f"{t}|team_designed"] = RA.astype(np.float32)            # designed rushes incl. QB designed slice
+        out[f"{t}|team_skill_designed"] = RA_skill.astype(np.float32)
         out[f"{t}|pass_td_team"] = ptd.astype(np.float32)
         out[f"{t}|rush_td_team"] = rtd.astype(np.float32)
         for gs, s in stat_keys(ctx):

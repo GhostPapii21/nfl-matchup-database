@@ -11,6 +11,16 @@ For sim_v7 (`<game>.sim_v7.json`) every method in {mc, gr} must have:
 `bias` is reported separately as DERIVED_FROM_MC (a monotone recalibration of mc draws), never as an
 independent method. For the spatial method (`<game>.sp_receipt.json`) every invariant flag must be true and
 trials >= 100000. Returns VERIFIED / FAILED per method with the reasons. No network, no model run.
+
+Hardened 2026-11-30 (DOOE thread). Additionally rejected:
+  * missing scenario cells (every method needs favorite_controls, competitive, underdog_chases);
+  * missing expected markets (every modelled skill player needs targets/receptions/rec_yds, the QB pass_att/pass_yds,
+    in every required cell; meta.players must be present to check this);
+  * scenario frequencies that are missing or do not sum to 1;
+  * non-finite numbers anywhere in a distribution;
+  * a method whose distributions are identical to mc's (a derived method presented as independent);
+  * missing or mismatched artifact hashes (sp/dooe receipts: frozen input and output sha256 recomputed);
+  * incomplete mandatory invariants (required invariant keys absent, not just false).
 """
 from __future__ import annotations
 
@@ -21,6 +31,36 @@ import sys
 from pathlib import Path
 
 MIN_TRIALS = 100_000
+REQUIRED_SCENARIOS = ("favorite_controls", "competitive", "underdog_chases")
+SKILL_MARKETS = ("targets", "receptions", "rec_yds")
+QB_MARKETS = ("pass_att", "pass_yds")
+SP_REQUIRED_INVARIANTS = ("targets_conserved", "carries_conserved", "receptions_le_targets", "excluded_players_modeled")
+DOOE_REQUIRED_INVARIANTS = ("targets_conserved", "carries_conserved", "receptions_le_targets", "team_rec_eq_sum_players",
+                            "pass_td_eq_sum_rec_td", "dropbacks_partition", "plays_partition", "finite",
+                            "non_degenerate", "excluded_players_modeled")
+DOOE_SCENARIOS = ("unconditional", "trailing_8plus", "within_7", "leading_8plus")
+DOOE_TEAM_MARKETS = ("team_possessions", "team_plays", "team_targets", "team_dropbacks", "team_designed",
+                     "team_off_td", "team_points")
+
+
+def _sha(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _finite(d):
+    import math
+    for v in (d or {}).values():
+        if isinstance(v, dict):
+            if not _finite(v):
+                return False
+        elif isinstance(v, (int, float)) and not math.isfinite(v):
+            return False
+    return True
 
 
 def _check_dist(d):
@@ -58,6 +98,38 @@ def sim_v7_evidence(path: Path) -> dict:
                         break
             if not all(re.fullmatch(r"[0-9a-f]{64}", str(x.get("input_hash", ""))) for x in r):
                 why.append("input_hash missing")
+            if not all(_finite(x.get("distribution")) for x in r):
+                why.append("non-finite distribution value")
+            have = {x.get("scenario") for x in r}
+            miss = [s_ for s_ in REQUIRED_SCENARIOS if s_ not in have]
+            if miss:
+                why.append(f"missing scenario cells {miss}")
+            freq = (meta.get("scenario_frequency_by_method") or {}).get(method)
+            if not freq:
+                why.append("scenario frequencies missing")
+            elif abs(sum(freq.values()) - 1.0) > 1e-3:
+                why.append(f"scenario frequencies sum to {sum(freq.values()):.4f}")
+            players = meta.get("players")
+            if not players:
+                why.append("meta.players missing (expected markets cannot be checked)")
+            else:
+                cells = {(x.get("player_id"), x.get("market"), x.get("scenario")) for x in r}
+                gaps = []
+                for side in players.values():
+                    for p in side:
+                        mk = QB_MARKETS if p.get("role") == "QB" else SKILL_MARKETS
+                        for m in mk:
+                            for s_ in REQUIRED_SCENARIOS:
+                                if (p.get("gsis"), m, s_) not in cells:
+                                    gaps.append(f"{p.get('gsis')}:{m}:{s_}")
+                if gaps:
+                    why.append(f"missing expected markets ({len(gaps)}), e.g. {gaps[:3]}")
+            if method != "mc":
+                mc = {(x.get("player_id"), x.get("market"), x.get("scenario")): x.get("distribution")
+                      for x in recs if x.get("method") == "mc"}
+                same = [x for x in r if mc.get((x.get("player_id"), x.get("market"), x.get("scenario"))) == x.get("distribution")]
+                if method == "gr" and r and len(same) == len(r):
+                    why.append("distributions identical to mc: derived method presented as independent")
         status = "VERIFIED" if not why else "FAILED"
         if method == "bias" and status == "VERIFIED":
             status = "DERIVED_FROM_MC"
@@ -70,11 +142,32 @@ def sim_v7_evidence(path: Path) -> dict:
     return out
 
 
+def _hash_checks(r, why, out_file=None):
+    fi, fh = r.get("frozen_input"), r.get("frozen_input_sha256")
+    if not fh or not re.fullmatch(r"[0-9a-f]{64}", str(fh)):
+        why.append("frozen input sha256 missing")
+    elif fi and Path(fi).exists() and _sha(fi) != fh:
+        why.append("frozen input sha256 mismatch")
+    if out_file is not None:
+        oh = r.get("output_sha256")
+        if not oh:
+            why.append("output sha256 missing")
+        elif not Path(out_file).exists():
+            why.append("output artifact missing")
+        elif _sha(out_file) != oh:
+            why.append("output sha256 mismatch")
+
+
 def sp_evidence(path: Path) -> dict:
     r = json.loads(path.read_text())
     why = []
     if r.get("trials", 0) < MIN_TRIALS:
         why.append(f"trials < {MIN_TRIALS}")
+    _hash_checks(r, why)
+    for tm, inv in (r.get("invariants") or {}).items():
+        gone = [k for k in SP_REQUIRED_INVARIANTS if k not in inv]
+        if gone:
+            why.append(f"{tm}: mandatory invariants missing {gone}")
     for tm, inv in (r.get("invariants") or {}).items():
         for k, v in inv.items():
             if isinstance(v, bool) and not v:
@@ -88,7 +181,59 @@ def sp_evidence(path: Path) -> dict:
     return {"status": "VERIFIED" if not why else "FAILED", "reasons": why, "trials": r.get("trials")}
 
 
-def evidence(game_id: str, sim_dir: Path | None, sp_dir: Path | None) -> dict:
+def dooe_evidence(receipt_path: Path) -> dict:
+    r = json.loads(receipt_path.read_text())
+    why = []
+    out_file = receipt_path.with_name(receipt_path.name.replace(".dooe_receipt.json", ".dooe.json"))
+    _hash_checks(r, why, out_file)
+    if r.get("derived") is not False:
+        why.append("derived flag not false")
+    if (r.get("trials_per_variant") or 0) < MIN_TRIALS:
+        why.append(f"trials_per_variant < {MIN_TRIALS}")
+    pv = r.get("per_variant") or {}
+    if not pv:
+        why.append("no variants executed")
+    for vn, v in pv.items():
+        if not (v.get("seconds") or 0) > 0:
+            why.append(f"{vn}: runtime missing")
+        for tm in (r.get("home"), r.get("away")):
+            inv = (v.get("invariants") or {}).get(tm) or {}
+            gone = [k for k in DOOE_REQUIRED_INVARIANTS if k not in inv]
+            if gone:
+                why.append(f"{vn}/{tm}: mandatory invariants missing {gone}")
+            bad = [k for k, x in inv.items() if isinstance(x, bool) and not x]
+            if bad:
+                why.append(f"{vn}/{tm}: invariants false {bad}")
+            if inv.get("excluded_players_modeled"):
+                why.append(f"{vn}/{tm}: excluded players modeled")
+            fr = (v.get("script_frequency") or {}).get(tm)
+            if not fr or abs(sum(fr.values()) - 1) > 1e-6:
+                why.append(f"{vn}/{tm}: script frequencies missing or not summing to 1")
+    if out_file.exists():
+        doc = json.loads(out_file.read_text())
+        recs = doc.get("records", [])
+        if not all(x.get("distribution") is None or _finite(x["distribution"]) for x in recs):
+            why.append("non-finite distribution value")
+        cells = {(x["method"], x["team"], x["market"], x["scenario"]) for x in recs if x.get("player_id") is None}
+        for vn in pv:
+            for tm in (r.get("home"), r.get("away")):
+                for m in DOOE_TEAM_MARKETS:
+                    for s_ in DOOE_SCENARIOS:
+                        if (vn, tm, m, s_) not in cells:
+                            why.append(f"missing cell {vn}/{tm}/{m}/{s_}")
+        for x in recs:
+            for k, p in ((x.get("distribution") or {}).get("p_over") or {}).items():
+                if not 0 <= p <= 1:
+                    why.append("probability outside [0,1]")
+                    break
+        tri = [x for x in recs if x.get("distribution")]
+        if tri and min(x["distribution"].get("trials", 0) for x in tri if x["scenario"] == "unconditional") < MIN_TRIALS:
+            why.append("unconditional cell with < 100000 trials")
+    return {"status": "VERIFIED" if not why else "FAILED", "reasons": why[:20], "n_reasons": len(why),
+            "trials_per_variant": r.get("trials_per_variant"), "variants": list(pv)}
+
+
+def evidence(game_id: str, sim_dir: Path | None, sp_dir: Path | None, dooe_dir: Path | None = None) -> dict:
     out = {"game_id": game_id, "methods": {}, "independent_methods_verified": 0}
     if sim_dir:
         p = Path(sim_dir) / f"{game_id}.sim_v7.json"
@@ -97,6 +242,9 @@ def evidence(game_id: str, sim_dir: Path | None, sp_dir: Path | None) -> dict:
     if sp_dir:
         p = Path(sp_dir) / f"{game_id}.sp_receipt.json"
         out["methods"]["sp"] = sp_evidence(p) if p.exists() else {"status": "FAILED", "reasons": ["no sp receipt"]}
+    if dooe_dir:
+        p = Path(dooe_dir) / f"{game_id}.dooe_receipt.json"
+        out["methods"]["dooe"] = dooe_evidence(p) if p.exists() else {"status": "FAILED", "reasons": ["no dooe receipt"]}
     out["independent_methods_verified"] = sum(1 for m, v in out["methods"].items() if m != "bias" and v["status"] == "VERIFIED")
     out["three_distinct_methods"] = out["independent_methods_verified"] >= 3
     return out
@@ -107,8 +255,9 @@ def main(argv=None) -> int:
     ap.add_argument("--game", required=True)
     ap.add_argument("--sim-dir", type=Path)
     ap.add_argument("--sp-dir", type=Path)
+    ap.add_argument("--dooe-dir", type=Path)
     a = ap.parse_args(argv)
-    ev = evidence(a.game, a.sim_dir, a.sp_dir)
+    ev = evidence(a.game, a.sim_dir, a.sp_dir, a.dooe_dir)
     print(json.dumps(ev, indent=1))
     return 0 if ev["three_distinct_methods"] else 3
 
