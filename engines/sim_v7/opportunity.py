@@ -119,3 +119,13 @@ def blend_recent_catch_rate(baseline: float, recent: dict | None,
     if rate is None or targets is None or targets < min_targets or not 0<=rate<=1:
         return base
     return max(.01,min(.99,(1-weight)*base+weight*rate))
+
+def bounded_matchup_multiplier(value, max_abs_tilt=.15):
+    """Conservative uncertainty guard for observational WR/CB matchup multipliers.
+
+    This is an engineering bound, NOT a fitted predictive calibration.
+    """
+    x=_number(value)
+    if x is None or x<=0 or not 0<=max_abs_tilt<1:
+        raise ValueError("invalid matchup target share multiplier")
+    return min(1+max_abs_tilt, max(1-max_abs_tilt, x))
