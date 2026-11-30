@@ -88,3 +88,18 @@ def test_bounded_backfill_refuses_bad_cap():
     with pytest.raises(ValueError):
         allocate_means([(.3,.003)],["a"],{},reserve=.02,fill_reserve=True,
                        max_vacancy_uplift=float("nan"))
+
+
+def test_bounded_coverage_multiplier_does_not_overrule_volume():
+    from engines.sim_v7.opportunity import bounded_matchup_multiplier
+    import pytest
+    assert bounded_matchup_multiplier(1.8)==pytest.approx(1.15)
+    assert bounded_matchup_multiplier(.2)==pytest.approx(.85)
+    assert bounded_matchup_multiplier(1.04)==pytest.approx(1.04)
+
+@__import__("pytest").mark.parametrize("bad", [0,-1,float("nan"),float("inf"),"unknown"])
+def test_bounded_multiplier_refuses_invalid_values(bad):
+    from engines.sim_v7.opportunity import bounded_matchup_multiplier
+    import pytest
+    with pytest.raises(ValueError):
+        bounded_matchup_multiplier(bad)
