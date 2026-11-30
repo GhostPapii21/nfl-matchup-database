@@ -9,12 +9,13 @@ import json
 from pathlib import Path
 
 NAMES = {"mitchell evans","darren waller","tommy tremble","jalen coker",
-         "bucky irving","kenneth gainwell","chuba hubbard"}
+         "bucky irving","kenneth gainwell","chuba hubbard","ted hurst iii"}
 MARKETS = {
     "receptions": "receptions",
     "receiving_yards":"rec_yds",
     "rushing_yards":"rush_yds",
     "rush_rec_yards":"rush_rec_yds",
+    "anytime_td":"anytime_td",
 }
 def norm(x):
     name=" ".join(str(x or "").casefold().split())
@@ -50,6 +51,8 @@ def compare(source: dict, model: dict):
         result.append({"player":q["player"],"team":q["team"],"market":market,"book":book,
                        "line":line,"over_american":q.get("over_american"),
                        "under_american":q.get("under_american"),
+                       "yes_american":q.get("yes_american"),
+                       "model_td_probability":{str(z.get("engine"))+":"+str(z.get("method")):z.get("td_probability") for z in estimates} if market=="anytime_td" else None,
                        "model_estimates":estimates,
                        "model_coverage":"COVERED_EXPERIMENTAL" if estimates else "MISSING_MODEL_MARKET"})
     if len(result)!=len(source.get("quotes") or []):
@@ -75,7 +78,7 @@ def main(argv=None):
         {"markets":result["market_count"],"missing_model":result["markets_missing_model_estimate"],
          "book_last_update_verified":False,"bettable_edge_certified":False},separators=(",",":")))
     for row in result["rows"]:
-        out={k:row[k] for k in ("player","market","book","line","over_american","under_american","model_coverage")}
+        out={k:row[k] for k in ("player","market","book","line","over_american","under_american","yes_american","model_td_probability","model_coverage")}
         out["method_means"]=[{"engine":r["engine"],"method":r["method"],
                              "mean":r.get("mean"),"p50":r.get("p50"),"p90":r.get("p90")}
                              for r in row["model_estimates"]]
