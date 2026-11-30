@@ -66,3 +66,8 @@ For rushers: previous-three-game mean >=16 carries triggers for **next 100+ rush
 - Active/inactive roster and per-play pressure arrival side remain unverified for each individual candidate. High prior rates based on tiny QB dropback samples can badly overstate risk. Fail closed on any specified LT/RT weakness.
 - Required before forward deployment: verified blocker-beaten/pressure-side feed, defender alignment, official game-day active status; separate QB pressure under blitz and four-man rush, target-catchability, interception-worthy throw and total opportunities; evaluate prior five/ten-game stability and out-of-sample reliability.
 - Existing tracked deficiency: https://github.com/GhostPapii21/nfl-matchup-database/issues/172
+
+## Roster-collision data quality finding
+The frozen historical defensive pass-rush source associated **DeForest Buckner** with both Indianapolis and San Francisco for this slate. Official San Francisco reporting verifies he was acquired from Indianapolis in October 2026. The same-slate defensive ranking now flags both occurrences as `ROSTER_COLLISION_HOLD` until verified current team / active status; it will not present that player's stale IND row as a valid current-day defensive candidate. This is a historical aggregation / transaction timing problem, not evidence he played for two teams simultaneously.
+Source: https://www.49ers.com/news/the-49ers-acquire-dl-deforest-buckner
+Script guardrail: `tools/defender_prop_opportunity.py`, commit `78217ad1742f2e1733a033b8bd1e63ef35868f1f`.
