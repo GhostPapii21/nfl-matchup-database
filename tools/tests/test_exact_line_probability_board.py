@@ -81,3 +81,21 @@ def test_spatial_and_dooe_exact_line_probability_extracted():
     assert values["V3_dynamic"]==pytest.approx(.21)
     assert values["V4_full"]==pytest.approx(.23)
     assert result["calibration_certified"] is False
+
+def test_direct_public_page_quotes_are_tagged_not_promoted():
+    public={"game_id":"2026_12_CAR_TB",
+       "official_book_live_lock_certified":False,
+       "per_quote_last_update_timestamp_verified":False,
+       "offers":[
+         {"book":"fanduel","player":"Jalen Coker","market":"receiving_yards",
+          "threshold":44.5,"american":-113,"side":"over"},
+         {"book":"fanduel","player":"Jalen Coker","market":"receiving_yards",
+          "threshold":44.5,"american":-113,"side":"under"}]}
+    result=generate(_sim(),_lock(),direct_public=public)
+    assert result["quote_count"]==4
+    q=result["rows"][3]
+    assert q["quote_source_type"]=="DIRECT_PUBLIC_PAGE_UNVERIFIED_LAST_UPDATE"
+    assert q["no_vig_over"]==pytest.approx(.5)
+    assert q["independent_model_probabilities"][0]["p_over"]==pytest.approx(.32)
+    assert q["book_quote_timestamp_verified"] is False
+    assert result["price_lock_direct_verified"] is False
