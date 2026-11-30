@@ -69,3 +69,22 @@ def test_engine_uses_fill_reserve_for_carries_only():
     src=inspect.getsource(E.mc_batch)
     assert "fill_reserve=RUSH_FILL_RESERVE" in src and src.count("fill_reserve")==1
     assert E.RUSH_FILL_RESERVE is True
+
+
+def test_bounded_backfill_keeps_unproven_carries_in_other():
+    from engines.sim_v7.opportunity import allocate_means
+    hist=[(.35,.004),(.20,.003)]
+    rows=allocate_means(hist,["rb2","rb3"],{},reserve=.02,fill_reserve=True,
+                        max_vacancy_uplift=.12)
+    shares=[x[0] for x in rows]
+    assert all(x>=0 for x in shares)
+    assert shares[0]<=.47+1e-12 and shares[1]<=.32+1e-12
+    assert sum(shares)<.98
+    assert 1-sum(shares)>.02
+
+def test_bounded_backfill_refuses_bad_cap():
+    from engines.sim_v7.opportunity import allocate_means
+    import pytest
+    with pytest.raises(ValueError):
+        allocate_means([(.3,.003)],["a"],{},reserve=.02,fill_reserve=True,
+                       max_vacancy_uplift=float("nan"))
