@@ -92,7 +92,7 @@ for gid in "${GAMES[@]}"; do
        python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json" &&
        python -m tools.emit_monday_research_summary --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" --out "$OUT/$gid.research_summary.json" &&
        python -m tools.compare_monday_market_snapshot --snapshot research/market_snapshots/2026-11-30_CAR_TB_fd_dk_observed_1034ET.json --summary "$OUT/$gid.research_summary.json" --out "$OUT/$gid.market_vs_model.json" &&
-       python -m tools.exact_line_probability_board --sim "$OUT/out/$gid.sim_v7.json" --sp "$OUT/sp/$gid/$gid.sp.json" --dooe "$OUT/dooe/$gid/$gid.dooe.json" --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" --out "$OUT/$gid.exact_line_probs.json"; then
+       python -m tools.exact_line_probability_board --sim "$OUT/out/$gid.sim_v7.json" --sp "$OUT/sp/$gid/$gid.sp.json" --dooe "$OUT/dooe/$gid/$gid.dooe.json" --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" --direct-public "research/market_locks/2026-11-30_CAR_TB_direct_public_offers_1752ET.json" --out "$OUT/$gid.exact_line_probs.json"; then
       echo "ISOLATED_GAME_END=$gid status=0"
     else
       ENGINE_EXIT=5
