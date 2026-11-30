@@ -39,9 +39,29 @@ def compare(pre,post):
            "delta_percentage_points":round((b[k]-a[k])*100,2) if k in a and k in b else None,
            "status":"MATCHED" if k in a and k in b else "ROSTER_REMOVED" if k in a else "ROSTER_ADDED"} for k in keys]
     diff.sort(key=lambda x:(x["delta_percentage_points"] is None,-abs(x["delta_percentage_points"] or 0)))
+    # Compare actual per-method player mean changes for the identical market and
+    # book; do not misstate a changed sportsbook threshold as a model change.
+    before_quotes={key_market(x):x for x in pre.get("market_vs_model") or []}
+    after_quotes={key_market(x):x for x in post.get("market_vs_model") or []}
+    market_changes=[]
+    for key in sorted(set(before_quotes)|set(after_quotes),key=lambda v:tuple(str(x) for x in v)):
+        x=before_quotes.get(key);y=after_quotes.get(key)
+        bdist={str(v.get("engine"))+":"+str(v.get("method")):v.get("mean")
+               for v in (x or {}).get("method_means") or []}
+        adist={str(v.get("engine"))+":"+str(v.get("method")):v.get("mean")
+               for v in (y or {}).get("method_means") or []}
+        moved=[]
+        for method in sorted(set(bdist)|set(adist)):
+            v0,v1=bdist.get(method),adist.get(method)
+            moved.append({"method":method,"before":v0,"after":v1,
+                          "mean_delta":round(v1-v0,3) if isinstance(v0,(int,float)) and isinstance(v1,(int,float)) else None})
+        market_changes.append({"player":key[0],"team":key[1],"market":key[2],
+                               "book":key[3],"line_before":x.get("line") if x else None,
+                               "line_after":y.get("line") if y else None,
+                               "mean_deltas":moved,"note":"research only: mean shift does not prove a bet edge"})
     return {"schema":"CAR_TB_official_inactive_delta/1","game_id":pre["game_id"],
         "pre_run_id":pre["render_run_id"],"post_run_id":post["render_run_id"],
-        "official_sources":proof,"p_td_changes":diff,
+        "official_sources":proof,"p_td_changes":diff,"market_changes":market_changes,
         "calibration_validated":False,"prices_fresh_certified":False,
         "projection_ready":False}
 def main(argv=None):
