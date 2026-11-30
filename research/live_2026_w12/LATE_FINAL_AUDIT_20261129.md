@@ -1,0 +1,7 @@
+# Nov 29 final late slate audit
+ESPN events 401873091, 401873093, 401873092; final status verified at approximately 20:00 ET. Baseline dashboard opportunity means, not certified closing prices.
+- SF 20 SEA 17, 190 plays. JSN 8 targets/7 catches/138 yards vs 10.4/6.9/89.9. Kittle 8/2/55 vs 5.6/4.1/40.8. Evans 8/2/39 vs 6.2/3.8/51.5. Deebo 8/6/87 vs 3.4/2.2/21.2. Jones left/middle/right 8/16/11; Darnold 11/3/12. SEA nine sack plays, SF one; pressure origin unknown. SF right end 4/33, right guard 3/25. SEA middle 11/54. JSN 56-yard TD, Kittle 18-yard TD. Named stops E Jones 10, F Warner 9 (mentions not official tackles).
+- NE 35 LAC 10, 185 plays. Stevenson 18/109 rushing vs 11.3/44.8, 5 targets/4 catches/31 vs 3.1/2.4/17.7, three rushing TD and one receiving TD. Hampton 22/100 vs 17/71.3, 2/2/19 vs 2.2/1.8/11.3, rushing TD. Raridon 3/3/69 vs 3.6/2.6/29.9. DeVito L/M/R 11/2/8, Uiagalelei 16/6/11. Both teams two sack plays. NE left end 4/43, LAC left end 7/44.
+- WAS 27 ARI 17, 178 plays. McBride 9/6/67 vs 10.1/7.8/63. Arizona left tackle 9/58. Johnson L/M/R 7/3/5, Slovis 5/1/5.
+MAE targets/receptions/receiving yards/carries/rushing yards: SEA-SF 2.24/1.62/18.86/4.92/19.13; NE-LAC 1.79/1.43/15.36/4.34/28.46; WAS-ARI 2.61/1.79/19.84/3.37/20.92.
+Full 18-file local archive generated but push failed due missing GitHub credentials. This summary is not full raw archive. Render schedule still ends 17:55 ET; no verified continuous late logging. No inferred blocker, coverage responsibility or pressure side.
