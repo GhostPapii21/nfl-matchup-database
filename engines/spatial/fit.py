@@ -401,6 +401,40 @@ class VolumeModel:
     league: dict = field(default_factory=dict)
     size: dict = field(default_factory=dict)
     margin_sd: float = 13.5
+    slope: dict = field(default_factory=dict)   # col -> team -> extra margin slope (team-specific game script), shrunk
+    form: str = "linear"
+
+
+# Team-specific game-script slope (run-when-ahead / pass-when-behind beyond the league slope), ridge-shrunk:
+#   u_team = sum(w * m * r) / (sum(w * m^2) + k),  r = log-volume residual of the league model, m = final margin,
+#   w = exp(-age_days / half_life). Tested in research/script_slope_2026-11-30 at k = 1.5k-24k: no out-of-sample
+#   gain on either block (CIs include 0), so it is OFF by default. TB has the most negative pass slope in the league,
+#   but the bent league curve below already captures most of the run-when-ahead effect.
+SCRIPT_K: dict = {}
+# League script shape. "linear": b*margin. "hinge": b*margin + c_lead*max(margin-7,0) + c_trail*min(margin+7,0), so
+# a two-score lead can bend volume harder than a one-score game (the linear fit over-projected passes by ~1.6 when
+# leading by 8+ on both 2025 and 2026 blocks).
+SCRIPT_FORM = "hinge"   # beat linear on 2025 dev and 2026 eval (pass and rush log score, MAE)
+
+
+def _script_cols(margin, form):
+    m = np.asarray(margin, dtype=float)
+    if form == "hinge":
+        return [m, np.maximum(m - 7, 0), np.minimum(m + 7, 0)]
+    return [m]
+SCRIPT_HALF_LIFE = 300.0
+SCRIPT_WINDOW_DAYS = 800
+
+
+def script_slopes(x: pd.DataFrame, resid: np.ndarray, cutoff: str, k: float, half_life: float = SCRIPT_HALF_LIFE,
+                  window_days: int = SCRIPT_WINDOW_DAYS) -> dict:
+    """x: team-games strictly before cutoff (posteam, margin, game_date); resid: league-model log residuals."""
+    age = (pd.Timestamp(cutoff) - pd.to_datetime(x.game_date)).dt.days.values.astype(float)
+    ok = age <= window_days
+    w = np.exp(-age / half_life) * ok
+    d = pd.DataFrame({"t": x.posteam.values, "num": w * x.margin.values * resid, "den": w * x.margin.values ** 2})
+    g = d.groupby("t")[["num", "den"]].sum()
+    return (g.num / (g.den + k)).to_dict()
 
 
 def team_game_volumes(cutoff: str) -> pd.DataFrame:
@@ -423,9 +457,13 @@ def team_game_volumes(cutoff: str) -> pd.DataFrame:
     return v.sort_values("game_date").reset_index(drop=True)
 
 
-def fit_volume(cutoff: str, lam: float = 0.15) -> VolumeModel:
+def fit_volume(cutoff: str, lam: float = 0.15, script_k: dict | None = None, script_form: str | None = None) -> VolumeModel:
+    """script_k: {"pass": k, "rush": k}; default SCRIPT_K. Pass {} to switch team script slopes off.
+    script_form: "linear" | "hinge" (default SCRIPT_FORM)."""
+    script_k = SCRIPT_K if script_k is None else script_k
+    form = SCRIPT_FORM if script_form is None else script_form
     v = team_game_volumes(cutoff)
-    vm = VolumeModel()
+    vm = VolumeModel(form=form)
     for col in ("pass", "rush", "scr"):
         vm.league[col] = float(v[v.game_date >= (pd.Timestamp(cutoff) - pd.Timedelta(days=400)).strftime("%Y-%m-%d")][col].mean())
         # as-of expanding exponentially weighted rates, shifted so the current game is excluded
@@ -434,13 +472,16 @@ def fit_volume(cutoff: str, lam: float = 0.15) -> VolumeModel:
         m = v[[f"off_{col}", f"def_{col}"]].notna().all(1) & (v[col] > 0)
         x = v[m]
         y = np.log(x[col].values) - np.log(np.clip(x[f"off_{col}"].values, 0.5, None))
-        X = np.column_stack([np.ones(len(x)), np.log(np.clip(x[f"def_{col}"].values, .5, None) / vm.league[col]), x.margin.values])
+        X = np.column_stack([np.ones(len(x)), np.log(np.clip(x[f"def_{col}"].values, .5, None) / vm.league[col]),
+                             *_script_cols(x.margin.values, form)])
         beta, *_ = np.linalg.lstsq(X, y, rcond=None)
         vm.coef[col] = beta.tolist()
         mu = np.exp(X @ beta) * np.clip(x[f"off_{col}"].values, .5, None)
         var = float(np.mean((x[col].values - mu) ** 2))
         mm = float(np.mean(mu))
         vm.size[col] = float(mm ** 2 / max(var - mm, 1e-3)) if var > mm else 1e4
+        if script_k.get(col):
+            vm.slope[col] = script_slopes(x, y - X @ beta, cutoff, script_k[col])
         last = v.groupby("posteam")[col].apply(lambda s: s.ewm(alpha=lam).mean().iloc[-1])
         lastd = v.groupby("defteam")[col].apply(lambda s: s.ewm(alpha=lam).mean().iloc[-1])
         vm.off[col] = last.to_dict()
@@ -452,7 +493,10 @@ def volume_mean(vm: VolumeModel, col, team, opp, margin):
     b = vm.coef[col]
     off = vm.off[col].get(team, vm.league[col])
     dfa = vm.dfa[col].get(opp, vm.league[col])
-    return off * np.exp(b[0] + b[1] * np.log(max(dfa, .5) / vm.league[col]) + b[2] * np.asarray(margin))
+    u = vm.slope.get(col, {}).get(team, 0.0)
+    m = np.asarray(margin, dtype=float)
+    script = sum(bi * c for bi, c in zip(b[2:], _script_cols(m, vm.form)))
+    return off * np.exp(b[0] + b[1] * np.log(max(dfa, .5) / vm.league[col]) + script + u * m)
 
 
 # ----------------------------------------------------------------------------------------------- role overdispersion
