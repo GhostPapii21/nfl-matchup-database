@@ -88,7 +88,8 @@ for gid in "${GAMES[@]}"; do
        python -m engines.spatial.report --sp "$OUT/sp/$gid" --out "$OUT/sp/$gid/heatmaps.html" &&
        python -m pipeline.dooe_game --game "$gid" --input "$OUT/out/$gid.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe/$gid" &&
        python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json" &&
-       python -m tools.emit_monday_research_summary --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" --out "$OUT/$gid.research_summary.json"; then
+       python -m tools.emit_monday_research_summary --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" --out "$OUT/$gid.research_summary.json" &&
+       python -m tools.compare_monday_market_snapshot --snapshot research/market_snapshots/2026-11-30_CAR_TB_fd_dk_observed_1034ET.json --summary "$OUT/$gid.research_summary.json" --out "$OUT/$gid.market_vs_model.json"; then
       echo "ISOLATED_GAME_END=$gid status=0"
     else
       ENGINE_EXIT=5
