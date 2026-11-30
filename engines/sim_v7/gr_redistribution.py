@@ -40,3 +40,11 @@ def redistribute(rng, missing_carries, missing_yards, weights, existing_carries,
     return {"carries":assign,"yards":assigned_yds,
             "other_carries":residual_car,"other_yards":residual_yds,
             "unassigned_probability_known":False}
+
+def stat_scalers(keys, yard_factor):
+    """Pressure/defense yard adjustments must never change event COUNTS."""
+    if not np.isfinite(yard_factor) or yard_factor<=0:
+        raise ValueError("invalid yard multiplier")
+    YARD_STATS={"recyds","rushyds","passyds"}
+    return np.asarray([yard_factor if stat in YARD_STATS else 1.0
+                       for _,stat in keys],dtype=np.float32)
