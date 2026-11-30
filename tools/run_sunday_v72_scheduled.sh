@@ -2,16 +2,16 @@
 # Single-trigger NFL research orchestra: all 10 games and every evidence module.\n# Fail-closed execution manifest, no GitHub Actions. Research only.
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
-SLATE="2026-11-29"
+SLATE="${V72_SLATE:-$(date -u +%F)}"
 if [[ "${V72_FORCE:-0}" != "1" && "$(date -u +%F)" != "$SLATE" ]]; then
   echo "NOT_DUE: scheduled one-day research run for $SLATE only"
   exit 0
 fi
-OUT="${V72_OUT:-/tmp/sim-v72-sunday-2026-11-29}"
+OUT="${V72_OUT:-/tmp/sim-v72-$SLATE}"
 N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
-python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
+python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py
 # Freeze directional offense-vs-defense diagnostics before simulated forecasts.
 # This records coverage destination and rushing lanes, but never invents pass-rush entry sides.
 python -m tools.pregame_directional_defense --slate "$SLATE" --out "$OUT/pregame_directional_defense.json"
@@ -41,26 +41,26 @@ python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapsho
 if ! python -m tools.persist_market_quotes --input "$OUT/market_snapshot.json" --out "$OUT/market_storage.json" --sport NFL; then
   echo "WARNING: MARKET_HISTORY_DB_WRITE_FAILED; market_storage.json records the gap"
 fi
-python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
+
 # The sole research trigger invokes the full SIM V7.3 engine for every game.
 # Engine internally invokes all sources: defense, offense, line/personnel,
 # NGS routes, QB contact, FTN true blitz/checkdowns, weather, odds and
 # calibration. Continue to receipts even when one game's execution fails.
 ENGINE_EXIT=0
-mapfile -t GAMES < <(python - <<'PY'
-import glob,json,os
+mapfile -t GAMES < <(python - "$SLATE" <<'PY'
+import glob,json,os,sys
 out=[]
 for p in glob.glob("dashboard/data/2026_*.json"):
     try:
-        if json.load(open(p))["game"]["date"] == "2026-11-29":
+        if json.load(open(p))["game"]["date"] == sys.argv[1]:
             out.append(os.path.basename(p)[:-5])
     except (ValueError,KeyError,OSError):
         pass
 print(*sorted(set(out)),sep="\n")
 PY
 )
-if [[ "${#GAMES[@]}" -ne 10 ]]; then
-  echo "REFUSED: expected ten Sunday game boards, found ${#GAMES[@]}" >&2
+if [[ "${#GAMES[@]}" -eq 0 ]]; then
+  echo "REFUSED: expected nonempty slate;, found ${#GAMES[@]}" >&2
   exit 3
 fi
 # Run each game in a fresh process so allocator and cached data are released.
