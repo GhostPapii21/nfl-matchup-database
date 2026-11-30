@@ -23,10 +23,10 @@ def role_archetype(p):
  if a<=3:return "SCREEN/YAC"
  if a>=12:return "VERTICAL/EXPLOSIVE"
  return "SHORT_INTERMEDIATE"
-def sample_role(role,kind):
+def sample_role(role,kind,cutoff_week=12):
  opp="targets" if kind=="receivers" else "carries"
  history=[r for r in (role.get("log") or []) if isinstance(r.get("week"),int) and
-          r["week"]<12 and value(r.get(opp)) is not None and value(r.get("yards")) is not None]
+          r["week"]<cutoff_week and value(r.get(opp)) is not None and value(r.get("yards")) is not None]
  recent=history[-5:]
  opportunities=[value(r[opp]) for r in recent]
  yards=[value(r["yards"]) for r in recent]
@@ -64,7 +64,7 @@ def make_game(board):
    for nm,p in latest.items():
     mean=value(p.get("yards_mean"));o=value(p.get("targets_mean") if kind=="receivers" else p.get("carries_mean"))
     if mean is None or o is None:continue
-    role=roles.get(nm) or {};h=sample_role(role,kind);prev=h["role_opp_recent"]
+    role=roles.get(nm) or {};h=sample_role(role,kind,int(game.get("week") or 12));prev=h["role_opp_recent"]
     opp_mult=round(prev/o,2) if prev is not None and o>0 else None
     attr=role_archetype(role) if kind=="receivers" else "RUSHING"
     allow=value(defense.get("wr_rec_yards_pg" if kind=="receivers" and p.get("pos")=="WR" else
