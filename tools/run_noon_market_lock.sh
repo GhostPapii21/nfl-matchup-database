@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# One-day, fail-closed sportsbook capture for Sunday Nov 29 2026, noon ET.
-# Render uses UTC; intended cron: 3 17 29 11 * (12:03 EST).
+# Fail-closed sportsbook capture for explicit slate, preserving frozen Sunday behavior.
+# Render uses UTC. Set NOON_MARKET_SLATE for alternate dates; preserve provider gaps.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+SLATE="${NOON_MARKET_SLATE:-2026-11-29}"
 NOW_ET="$(TZ=America/New_York date +%F)"
-if [[ "$NOW_ET" != "2026-11-29" ]]; then
-  echo "NOT_DUE: noon price lock scheduled only for 2026-11-29"
+if [[ "${NOON_MARKET_FORCE:-0}" != "1" && "$NOW_ET" != "$SLATE" ]]; then
+  echo "NOT_DUE: market price lock scheduled for $SLATE"
   exit 0
 fi
-OUT="${NOON_MARKET_OUT:-runs/market_noon_2026_11_29}"
+OUT="${NOON_MARKET_OUT:-runs/market_lock_${SLATE//-/_}}"
 mkdir -p "$OUT"
 echo "PRICE_REFRESH_START_UTC=$(date -u +%FT%TZ)"
 # A direct sportsbook refusal or timeout must remain an explicit source gap.
-if python -m tools.refresh_fanduel_draftkings --slate 2026-11-29 \
+if python -m tools.refresh_fanduel_draftkings --slate "$SLATE" \
       --out "$OUT/price_refresh.json" --fetch --fetch-timeout 35; then
   echo "PRICE_REFRESH_ATTEMPT_COMPLETE"
 else
