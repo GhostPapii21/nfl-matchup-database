@@ -26,6 +26,19 @@ class OffensiveUpsideTests(unittest.TestCase):
   self.assertIn("QB_SMALL_OR_MISSING_DROPBACK_SAMPLE",r["alerts"])
   self.assertIn("CURRENT_OFFICIAL_INACTIVES_NOT_VERIFIED",r["alerts"])
   self.assertIn("HIDDEN_ROLE_BREAKOUT_REQUIRES_QB_ROUTE_EVIDENCE",r["alerts"])
+ def test_segmented_player_history_and_latest_baseline(self):
+  board={"game":{"game_id":"2026_12_TEST","date":"2026-11-29"},
+    "sides":{"t":{"offense":"ATL","defense":"MIN","qb":{"player":"Q","this_season":{"all":{"dropbacks":150}}},
+    "defense_allowed":{},"roles":{"receivers":[],"rushers":[
+      {"full_name":"Back","games":5,"log":[{"week":3,"carries":12,"yards":50},{"week":4,"carries":17,"yards":89},{"week":5,"carries":16,"yards":70}]},
+      {"full_name":"Back","games":8,"log":[{"week":9,"carries":19,"yards":90},{"week":10,"carries":23,"yards":112},{"week":11,"carries":20,"yards":121}]}]},
+     "opportunity":{"receivers":[],"rushers":[{"player":"Back","yards_mean":50,"carries_mean":12},
+                                                {"player":"Back","yards_mean":86,"carries_mean":18}]}}}}
+  arr=make_game(board)["teams"][0]["all_players"]
+  self.assertEqual(len(arr),1)
+  self.assertEqual(arr[0]["baseline_mean"],86)
+  self.assertEqual(arr[0]["prior_five_tracked"]["n"],5)
+  self.assertEqual(arr[0]["prior_five_tracked"]["opps_recent"],[17.0,16.0,19.0,23.0,20.0])
  def test_early_logs_no_data_does_not_fabricate_ceiling(self):
   r=sample_role({"log":[]},"rushers")
   self.assertIsNone(r["opp_p80"])
