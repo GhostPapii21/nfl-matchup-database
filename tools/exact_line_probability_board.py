@@ -49,7 +49,7 @@ def _prob(row, market, line):
     if not all(isinstance(z,(float,int)) and 0<=z<=1 for z in v) or abs(sum(v)-1)>.00011:return None
     return dict(zip(("p_over","p_under","p_push"),map(float,v)))
 
-def generate(sim:dict,lock:dict, spatial:dict|None=None, dooe:dict|None=None):
+def generate(sim:dict,lock:dict, spatial:dict|None=None, dooe:dict|None=None, direct_public:dict|None=None):
     game=lock.get("game_id")
     if not game or sim.get("meta",{}).get("game",{}).get("game_id")!=game:
         raise ValueError("game identity mismatch")
@@ -82,8 +82,30 @@ def generate(sim:dict,lock:dict, spatial:dict|None=None, dooe:dict|None=None):
         cal_reasons=[]
     else:
         cal_reasons=list(cal.get("reasons") or ["NO_EXACT_ENGINE_SEALED_HOLDOUT"])
+    # A direct public sportsbook page observation is a newer research quote
+    # than an aggregator but still lacks individually verified offer update times.
+    quotes=[dict(q,_source_type="ARCHIVED_RESEARCH_REFERENCE") for q in lock.get("quoted_props") or []]
+    if direct_public is not None:
+        if (direct_public.get("game_id")!=game or
+            direct_public.get("official_book_live_lock_certified") is not False or
+            direct_public.get("per_quote_last_update_timestamp_verified") is not False):
+            raise ValueError("unverified direct-page observation provenance")
+        grouped={}
+        for offer in direct_public.get("offers") or []:
+            if offer.get("side") not in ("over","under") or offer.get("book") not in ("fanduel","draftkings"):
+                raise ValueError("unsupported direct sportsbook observation")
+            key=(offer.get("player"),offer.get("market"),offer.get("book"),offer.get("threshold"))
+            g=grouped.setdefault(key,{"player":offer.get("player"),"market":offer.get("market"),
+                    "book":offer.get("book"),"line":offer.get("threshold"),
+                    "_source_type":"DIRECT_PUBLIC_PAGE_UNVERIFIED_LAST_UPDATE",
+                    "over_american":None,"under_american":None})
+            field="over_american" if offer["side"]=="over" else "under_american"
+            if g[field] is not None and g[field]!=offer.get("american"):
+                raise ValueError("conflicting direct public prices")
+            g[field]=offer.get("american")
+        quotes.extend(grouped.values())
     out=[]
-    for q in lock.get("quoted_props") or []:
+    for q in quotes:
         market=MARKETS.get(q.get("market"))
         if market is None:continue
         odds_o=q.get("over_american");odds_u=q.get("under_american")
@@ -130,6 +152,7 @@ def generate(sim:dict,lock:dict, spatial:dict|None=None, dooe:dict|None=None):
                             "p_under":1-float(value),"p_push":0.,
                             "probability_delta_vs_novig":float(value)-novig if novig is not None else None})
         out.append({"player":q.get("player"),"team":q.get("team"),"market":q.get("market"),
+                    "quote_source_type":q.get("_source_type"),
                     "book":q.get("book"),"line":q.get("line"),"observed_over_american":odds_o,
                     "observed_under_american":odds_u,"over_implied":price_o,
                     "under_implied":price_u,"no_vig_over":novig,
@@ -153,14 +176,17 @@ def main(argv=None):
     ap.add_argument("--market-lock",type=Path,required=True)
     ap.add_argument("--sp",type=Path)
     ap.add_argument("--dooe",type=Path)
+    ap.add_argument("--direct-public",type=Path)
     ap.add_argument("--out",type=Path,required=True)
     a=ap.parse_args(argv)
     result=generate(json.loads(a.sim.read_text()),json.loads(a.market_lock.read_text()),
                     json.loads(a.sp.read_text()) if a.sp else None,
-                    json.loads(a.dooe.read_text()) if a.dooe else None)
+                    json.loads(a.dooe.read_text()) if a.dooe else None,
+                    json.loads(a.direct_public.read_text()) if a.direct_public else None)
     result["sim_artifact_sha256"]=sha(a.sim)
     result["price_snapshot_sha256"]=sha(a.market_lock)
     result["generated_utc"]=datetime.now(timezone.utc).isoformat()
+    if a.direct_public: result["direct_public_snapshot_sha256"]=sha(a.direct_public)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print("EXACT_LINE_PROBABILITY_AUDIT "+json.dumps({
