@@ -34,5 +34,6 @@ python -m tools.exact_line_probability_board \
   --sp "$OUT/sp/$GAME.sp.json" \
   --dooe "$OUT/dooe/$GAME.dooe.json" \
   --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" \
+  --direct-public "research/market_locks/2026-11-30_CAR_TB_direct_public_offers_1752ET.json" \
   --out "$OUT/exact_line_probs.json"
 echo "CORE_RESEARCH_ACCEPTED projection_ready=false book_prices_fresh=false"
