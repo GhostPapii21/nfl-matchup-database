@@ -125,7 +125,9 @@ def main(argv=None):
     print(json.dumps({"games":len(rows),"games_updated":doc["games_updated"],
                       "quotes_updated":doc["quotes_updated"],
                       "fetch_status":log["status"],"audit":str(args.out)}))
-    return 0 if len(rows)==10 else 3
+    # Any nonempty, date-filtered slate is valid; completeness belongs to the
+    # external official slate comparison, not an assumed Sunday game count.
+    return 0 if len(rows)>0 else 3
 
 
 if __name__=="__main__":
