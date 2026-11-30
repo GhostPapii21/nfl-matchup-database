@@ -120,7 +120,9 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
             j = sp.rushers.index(pid) if pid in sp.rushers else None
             mk = {m: player_markets(o[m], i, j) for m in MODES}
             for market, x in mk["matchup"].items():
-                lines = sorted(books.get((nm, market if market != "receptions" else "rec"), []))
+                from tools.research_line_thresholds import thresholds as price_thresholds
+                lines = sorted(set(books.get((nm, market if market != "receptions" else "rec"), [])) |
+                               set(price_thresholds(nm, market, gid)))
                 base_rec = dict(game_id=gid, player_id=pid, player_name=nm, team=tm, position=sp.pos[i],
                                 method="sp", market=market, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
