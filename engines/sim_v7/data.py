@@ -20,6 +20,28 @@ PBP_FILES = {
     2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
     2026: "data/historical/nflverse/pbp_2026_w1_11_pulled_20261124T1717ET.parquet",
 }
+# Preserve the original Week-11 source for frozen pre-Nov-30 replays.
+# For new dates, require the Week-12 source explicitly, never silently fall back.
+PBP_2026_FROZEN = PBP_FILES[2026]
+PBP_2026_UPDATED = "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet"
+
+def configure_pbp_asof(cutoff: str) -> str:
+    """Select only a locally verified source; feature builders still filter game_date < cutoff."""
+    from datetime import date
+    dt = date.fromisoformat(cutoff)
+    rel = PBP_2026_UPDATED if dt >= date(2026, 11, 30) else PBP_2026_FROZEN
+    full = os.path.join(REPO, rel)
+    if not os.path.isfile(full):
+        raise FileNotFoundError(f"required historical PBP source is missing for {cutoff}: {rel}")
+    if PBP_FILES[2026] != rel:
+        PBP_FILES[2026] = rel
+        _CACHE.pop("pbp", None)
+        _CACHE.pop("prov", None)
+        for k in tuple(_CACHE):
+            if isinstance(k, tuple) and k and k[0] in ("team", "league"):
+                _CACHE.pop(k, None)
+    return rel
+
 PLAYERS_FILE = "fixtures/players.parquet"
 GAMES_FILE = "data/historical/nflverse/games.csv"
 NV = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
