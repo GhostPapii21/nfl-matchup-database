@@ -404,6 +404,9 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    from .gr_redistribution import stat_scalers
+    scales = [stat_scalers(p.keys, p.def_factor_yards) for p in pools]
+    missing_scales = [np.asarray([1.0,p.def_factor_yards,1.0],np.float32) for p in pools]
     missing = [np.zeros((n, 3), np.float32) for _ in pools]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
@@ -439,8 +442,8 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             score[m, 1 - t] += dfp
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
-            acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
-            missing[t][m] += P.M[idx]
+            acc[t][m] += P.S[idx] * scales[t]
+            missing[t][m] += P.M[idx] * missing_scales[t]
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
