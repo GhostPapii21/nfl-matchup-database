@@ -1,0 +1,151 @@
+{
+ "train_qb_games": 544,
+ "test_qb_games": 335,
+ "train_targets": 16169,
+ "test_targets": 10308,
+ "grid_size": 288,
+ "best_dir_params": {
+  "lam": 0.0,
+  "kappa": 400,
+  "team_kappa": 60.0,
+  "rho_team": 1.0,
+  "sigma_season": 0.5,
+  "prior": "league"
+ },
+ "train_logloss_best": 2.2794202576313323,
+ "test_logloss": {
+  "fitted_best": 2.2859676579793136,
+  "league_only": 2.292377176703794,
+  "raw_qb_no_shrink": 2.30895400598741,
+  "proposed_eq_A_lambda0.1_kappa20_league": 2.293126752350873
+ },
+ "train_top5": [
+  {
+   "ll": 2.2794202576313323,
+   "lam": 0.0,
+   "kappa": 400,
+   "team_kappa": 60.0,
+   "rho_team": 1.0,
+   "sigma_season": 0.5,
+   "prior": "league"
+  },
+  {
+   "ll": 2.2794240232375635,
+   "lam": 0.0,
+   "kappa": 400,
+   "team_kappa": 60.0,
+   "rho_team": 0.5,
+   "sigma_season": 0.5,
+   "prior": "league"
+  },
+  {
+   "ll": 2.279446253722257,
+   "lam": 0.02,
+   "kappa": 400,
+   "team_kappa": 60.0,
+   "rho_team": 1.0,
+   "sigma_season": 0.5,
+   "prior": "league"
+  },
+  {
+   "ll": 2.2794631606885583,
+   "lam": 0.02,
+   "kappa": 400,
+   "team_kappa": 60.0,
+   "rho_team": 0.5,
+   "sigma_season": 0.5,
+   "prior": "league"
+  },
+  {
+   "ll": 2.2795634758308196,
+   "lam": 0.05,
+   "kappa": 400,
+   "team_kappa": 60.0,
+   "rho_team": 0.5,
+   "sigma_season": 1.0,
+   "prior": "league"
+  }
+ ],
+ "phi": {
+  "league": 316.51635239540997,
+  "per_qb_n": 65,
+  "per_qb_quantiles": [
+   199.6354629820658,
+   316.51635239540997,
+   430.36319802541493
+  ],
+  "test_loglik_multinomial_no_overdispersion": -23563.75371095799,
+  "test_loglik_dm_league_phi": -23546.699811640294,
+  "test_loglik_dm_per_qb_phi": -23547.66432442247
+ },
+ "best_def_params": {
+  "lam_days": 800,
+  "m": 40,
+  "beta": 0.7,
+  "eff_m": 40.0,
+  "gamma": 0.0
+ },
+ "def_train_logloss": {
+  "best": 2.2777430084120183,
+  "beta0": 2.2794202576313323
+ },
+ "def_test_logloss": {
+  "best": 2.2856201861082424,
+  "beta0": 2.2859676579793136,
+  "proposed_beta1_raw": 2.286362562009155
+ },
+ "test_gain_vs_league_nats_per_target_ci90": [
+  0.0044363532808776385,
+  0.006361322503292489,
+  0.008347246046109313
+ ],
+ "def_test_gain_nats_per_target_ci90": [
+  -0.0006397613409155586,
+  0.0003406052465963692,
+  0.0013405887936897374
+ ],
+ "completion": {
+  "zone_only": {
+   "brier": 0.20242371402013815,
+   "logloss": 0.5928448789330996
+  },
+  "zone_qb": {
+   "brier": 0.20238103783173286,
+   "logloss": 0.5929381591677155
+  },
+  "zone_qb_rec": {
+   "brier": 0.20202460448388085,
+   "logloss": 0.5921728948721157
+  },
+  "zone_qb_rec_def": {
+   "brier": 0.20176352159680785,
+   "logloss": 0.5914546777603761
+  },
+  "oos_dispersion_ratio": 1.197788078776871,
+  "sigma_game_oos": 0.17503077815477125,
+  "ftn_two_stage_2026": {
+   "targets_with_ftn": 10547,
+   "p_catchable": 0.7374608893524225,
+   "p_cmp_given_catchable": 0.9026742093083054,
+   "p_cmp_given_uncatchable": 0.01119537739256049,
+   "drop_rate_on_catchable": 0.0542555926973515,
+   "contested_rate": 0.15350336588603394,
+   "cmp_given_contested": 0.38789376158122296,
+   "n_test": 10547
+  }
+ },
+ "role_a": 55.43986114186901,
+ "runtime_seconds": 193.9,
+ "provenance": {
+  "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+  "fixtures/week8/phase_walk/src/pbp25.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+  "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet": "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084",
+  "data/historical/nflverse/charting/ftn_charting_2025.parquet": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+  "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+  "data/historical/nflverse/charting/ngs_receiving.parquet": "70d728d91ac99bf4fd1ea78006f90b71e2ac1bcc9156820a9e0dbf82190c088f",
+  "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261130T0230Z.parquet": "dcb6312f3e84a3f839c7abb0ee37194b8cfafb05f6f7dc138254835068ab7457",
+  "data/historical/nflverse/snap_counts_2024.parquet": "9ec66a0c755939b329d4eba3f90e716bb874b5a6544f325ba220f003991ff99f",
+  "data/historical/nflverse/snaps_2025.parquet": "47220218fecda7af7ee5b0272a8ecce7c1bfb1f4e1f0a2c8c90047571728ce20",
+  "data/historical/nflverse/snaps_2026_w1_12_pulled_20261130T0230Z.parquet": "cb8b5b09ed3907621a2dd662b38ebf18c4b50972297291de2168e6fcf6b25e50"
+ }
+}

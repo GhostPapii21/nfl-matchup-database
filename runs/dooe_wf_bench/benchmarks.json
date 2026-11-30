@@ -1,0 +1,94 @@
+{
+ "definitions": {
+  "possession_benchmark": "log score of observed possessions under Poisson / negative binomial / discretised normal / binomial with a shared V1 mean (Eq A); var_ratio_train < 1 = under-dispersed",
+  "third_down": "play-level P(convert | 3rd down snap) scored by Brier and log loss; league = distance-bucket rates over the trailing 800 days; model = logistic + ridge offense/defense season effects"
+ },
+ "development_2025_w10_18": {
+  "possessions": {
+   "n": 274,
+   "mean_log_score": {
+    "ls_poisson": 2.212597634303828,
+    "ls_negbin": 2.212597634303828,
+    "ls_discrete_normal": 1.8702631102910487,
+    "ls_binomial": 1.804748118455764
+   },
+   "var_ratio_train": 0.19434628283789052,
+   "obs_var_over_mean": 0.2393192080583536,
+   "discrete_normal_minus_poisson": {
+    "mean": -0.3423345240127795,
+    "ci90": [
+     -0.40538821900713917,
+     -0.2755909690173384
+    ]
+   },
+   "negbin_note": "negative binomial collapses to Poisson when the training var/mean < 1"
+  },
+  "third_down": {
+   "n": 3498,
+   "p_const": {
+    "brier": 0.23901349284248632,
+    "logloss": 0.6710116605171574
+   },
+   "p_league": {
+    "brier": 0.21386613856262665,
+    "logloss": 0.6156916199868395
+   },
+   "p_model": {
+    "brier": 0.213490109111902,
+    "logloss": 0.6140341955474927
+   },
+   "actual_rate": 0.3950829045168668,
+   "brier_model_minus_league": {
+    "mean": -0.0003760294507246468,
+    "ci90": [
+     -0.0021914400367255317,
+     0.0015579565827546116
+    ]
+   }
+  }
+ },
+ "evaluation_2026_w4_12": {
+  "possessions": {
+   "n": 258,
+   "mean_log_score": {
+    "ls_poisson": 2.2694431838143183,
+    "ls_negbin": 2.2694431838143183,
+    "ls_discrete_normal": 2.0373183862236712,
+    "ls_binomial": 1.9357234187946695
+   },
+   "var_ratio_train": 0.20949011261994208,
+   "obs_var_over_mean": 0.2567054313378596,
+   "discrete_normal_minus_poisson": {
+    "mean": -0.23212479759064697,
+    "ci90": [
+     -0.32153985629491416,
+     -0.14186292133604614
+    ]
+   },
+   "negbin_note": "negative binomial collapses to Poisson when the training var/mean < 1"
+  },
+  "third_down": {
+   "n": 3344,
+   "p_const": {
+    "brier": 0.2368121023423944,
+    "logloss": 0.6665427444077432
+   },
+   "p_league": {
+    "brier": 0.21043097349494855,
+    "logloss": 0.6083819355094481
+   },
+   "p_model": {
+    "brier": 0.2152274045955525,
+    "logloss": 0.6193652529671668
+   },
+   "actual_rate": 0.3845693779904306,
+   "brier_model_minus_league": {
+    "mean": 0.0047964311006039595,
+    "ci90": [
+     0.002074782937605353,
+     0.0073552488514392715
+    ]
+   }
+  }
+ }
+}

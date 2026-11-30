@@ -67,8 +67,16 @@ def blended_share(history: float, observed: float | None, *, weight: float = .50
 
 def allocate_means(history: list, ids: list, priors: dict, *,
                    reserve: float = .03, weight: float = .50,
-                   recent_five: dict | None = None, recent_weight: float = .25) -> list:
-    """Blend player opportunity priors while preserving an explicit other-player bucket."""
+                   recent_five: dict | None = None, recent_weight: float = .25,
+                   fill_reserve: bool = False, cap: float = .95) -> list:
+    """Blend player opportunity priors while preserving an explicit other-player bucket.
+
+    fill_reserve=True (used for carries): when the modelled active players' shares sum to LESS than
+    1-reserve, scale them UP to 1-reserve. Each share is measured in games the player was active, so a
+    shortfall is mass that belonged to players who are now out or gone. Without this it fell into the
+    generic other bucket and lead backs were under-projected when a teammate was out (Week 12 forensics,
+    engines/spatial/RESULTS.md). The other bucket keeps exactly `reserve`.
+    """
     means = []
     for pid, (mu, var) in zip(ids, history):
         val = (priors.get(pid) or {}).get("share")
@@ -81,10 +89,10 @@ def allocate_means(history: list, ids: list, priors: dict, *,
             blended=blended_share(blended,obs,weight=recent_weight)
         means.append([blended,var])
     s = sum(x[0] for x in means)
-    if s > 1-reserve and s > 0:
+    if s > 0 and (s > 1-reserve or fill_reserve):
         scale = (1-reserve)/s
         for x in means:
-            x[0] *= scale
+            x[0] = min(x[0]*scale, cap)
     return [(float(m), float(v)) for m,v in means]
 
 
