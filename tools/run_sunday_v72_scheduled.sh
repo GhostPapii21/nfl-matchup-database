@@ -67,7 +67,15 @@ fi
 for gid in "${GAMES[@]}"; do
   echo "ISOLATED_GAME_START=$gid"
   if python -m engines.sim_v7.cli run --game "$gid" --n "$N" --out "$OUT/out"; then
-    echo "ISOLATED_GAME_END=$gid status=0"
+    if python -m engines.spatial.slate --frozen "$OUT/out" --games "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/sp/$gid" &&
+       python -m engines.spatial.report --sp "$OUT/sp/$gid" --out "$OUT/sp/$gid/heatmaps.html" &&
+       python -m pipeline.dooe_game --game "$gid" --input "$OUT/out/$gid.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe/$gid" &&
+       python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid"; then
+      echo "ISOLATED_GAME_END=$gid status=0"
+    else
+      ENGINE_EXIT=5
+      echo "ISOLATED_GAME_END=$gid extended_pipeline_failed"
+    fi
   else
     rc=$?
     ENGINE_EXIT=$rc
