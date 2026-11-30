@@ -24,6 +24,7 @@ PBP_FILES = {
 # For new dates, require the Week-12 source explicitly, never silently fall back.
 PBP_2026_FROZEN = PBP_FILES[2026]
 PBP_2026_UPDATED = "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet"
+PBP_2026_UPDATED_SHA256 = "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084"
 
 def configure_pbp_asof(cutoff: str) -> str:
     """Select only a locally verified source; feature builders still filter game_date < cutoff."""
@@ -33,6 +34,8 @@ def configure_pbp_asof(cutoff: str) -> str:
     full = os.path.join(REPO, rel)
     if not os.path.isfile(full):
         raise FileNotFoundError(f"required historical PBP source is missing for {cutoff}: {rel}")
+    if rel == PBP_2026_UPDATED and sha256_file(full) != PBP_2026_UPDATED_SHA256:
+        raise ValueError("2026 Week-12 historical source SHA256 does not match validated manifest")
     if PBP_FILES[2026] != rel:
         PBP_FILES[2026] = rel
         _CACHE.pop("pbp", None)
