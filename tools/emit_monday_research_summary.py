@@ -28,8 +28,9 @@ def generate(game:str, sim_dir:Path,sp_dir:Path,dooe_dir:Path):
         meta=doc.get("meta") or {}
         source.append({"engine":name,"file":path.name,"sha256":_sha(path),
                        "records":len(doc.get("records") or []),
+                       "unconditional_records":len(doc.get("unconditional_records") or []),
                        "projection_ready":False})
-        for rec in doc.get("records") or []:
+        for rec in ((doc.get("unconditional_records") or []) if name=="sim_v7" else (doc.get("records") or [])):
             if rec.get("scenario")!="unconditional" or not rec.get("player_id"):
                 continue
             market=rec.get("market")
