@@ -13,7 +13,7 @@ OUT="${V72_OUT:-/tmp/sim-v72-$SLATE}"
 N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
-python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py tools/tests/test_monday_market_capture.py tools/tests/test_monday_market_lock.py tools/tests/test_emit_monday_research_summary.py tools/tests/test_monday_weather_refresh.py tools/tests/test_monday_market_vs_model.py tools/tests/test_monday_market_player_aliases.py tools/tests/test_research_probability_audit.py tools/tests/test_compare_official_inactives_rerun.py tools/tests/test_research_line_thresholds.py
+python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py tools/tests/test_monday_market_capture.py tools/tests/test_monday_market_lock.py tools/tests/test_emit_monday_research_summary.py tools/tests/test_monday_weather_refresh.py tools/tests/test_monday_market_vs_model.py tools/tests/test_monday_market_player_aliases.py tools/tests/test_research_probability_audit.py tools/tests/test_compare_official_inactives_rerun.py tools/tests/test_research_line_thresholds.py tools/tests/test_exact_line_probability_board.py tools/tests/test_probability_certification_audit.py
 # An actual 32-defense, 13-zone export is mandatory; never substitute fixture rows.
 python -m tools.research_probability_audit --lock research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json --calibration engines/sim_v7/calibration_v7.json --out "$OUT/probability_calibration_evidence.json"
 python -m engines.spatial.export_defenses --cutoff "$SLATE" --out "$OUT/defenses_32x13_3windows.json"
@@ -84,13 +84,15 @@ fi
 # Run each game in a fresh process so allocator and cached data are released.
 for gid in "${GAMES[@]}"; do
   echo "ISOLATED_GAME_START=$gid"
-  if python -m engines.sim_v7.cli run --game "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/out"; then
+  if python -m engines.sim_v7.cli run --game "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/out" &&
+     python -m tools.audit_probability_certification --model "$OUT/out/$gid.sim_v7.json" --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" --out "$OUT/$gid.calibration_audit.json"; then
     if python -m engines.spatial.slate --frozen "$OUT/out" --games "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/sp/$gid" &&
        python -m engines.spatial.report --sp "$OUT/sp/$gid" --out "$OUT/sp/$gid/heatmaps.html" &&
        python -m pipeline.dooe_game --game "$gid" --input "$OUT/out/$gid.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe/$gid" &&
        python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json" &&
        python -m tools.emit_monday_research_summary --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" --out "$OUT/$gid.research_summary.json" &&
-       python -m tools.compare_monday_market_snapshot --snapshot research/market_snapshots/2026-11-30_CAR_TB_fd_dk_observed_1034ET.json --summary "$OUT/$gid.research_summary.json" --out "$OUT/$gid.market_vs_model.json"; then
+       python -m tools.compare_monday_market_snapshot --snapshot research/market_snapshots/2026-11-30_CAR_TB_fd_dk_observed_1034ET.json --summary "$OUT/$gid.research_summary.json" --out "$OUT/$gid.market_vs_model.json" &&
+       python -m tools.exact_line_probability_board --sim "$OUT/out/$gid.sim_v7.json" --sp "$OUT/sp/$gid/$gid.sp.json" --dooe "$OUT/dooe/$gid/$gid.dooe.json" --market-lock "research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json" --out "$OUT/$gid.exact_line_probs.json"; then
       echo "ISOLATED_GAME_END=$gid status=0"
     else
       ENGINE_EXIT=5
