@@ -1,4 +1,12 @@
-"""Research-only spatial kernel; pregame inputs fitted externally."""
+"""Research-only spatial kernel; pregame inputs fitted externally.
+
+Superseded for real-data work by engines/spatial (vectorised, CRN, fitted parameters; see engines/spatial/REVIEW.md).
+Review fixes applied here (2026-11-30):
+  * player role shock is now ONE game-level draw shared across zones (was independent per zone, which made a
+    player's deep and short usage uncorrelated within a game and shrank his total-target variance);
+  * completion variation now has a shared QB-game logit shock `qb_sigma` (was independent Beta per zone/player,
+    i.e. no common accuracy effect between teammates). Defaults keep the old marginal means.
+"""
 import math
 import random
 
@@ -28,7 +36,7 @@ def census(active, profiles, excluded):
         raise ValueError("unaccounted or conflicting player")
     return sorted(profiles)
 
-def simulate(n, zone_probs, shares, catch_probs, yards, concentration, catch_strength, rng):
+def simulate(n, zone_probs, shares, catch_probs, yards, concentration, catch_strength, rng, qb_sigma=0.0):
     """One conditional game. n is targetable passes, not dropbacks.
     shares[z][i], catch_probs[z][i], yards[z][i] empirical samples."""
     if n<0 or int(n)!=n or concentration<=0 or catch_strength<=0: raise ValueError("invalid game inputs")
@@ -37,9 +45,20 @@ def simulate(n, zone_probs, shares, catch_probs, yards, concentration, catch_str
     k=len(shares[0]); out=[[0,0,0] for _ in range(k)]
     def draw(ps): return normalize([rng.gammavariate(x*concentration,1) if x else 0 for x in normalize(ps)])
     zp=draw(p); sp=[]; cp=[]
+    mean_share=[sum(p[z]*shares[z][i] for z in range(len(p))) for i in range(k)]
+    g=draw(mean_share) if sum(mean_share)>0 else [0]*k
+    mult=[g[i]/mean_share[i] if mean_share[i]>0 else 0 for i in range(k)]
+    e=rng.gauss(0,qb_sigma) if qb_sigma>0 else 0.0
     for s,c,y in zip(shares,catch_probs,yards):
         if not len(s)==len(c)==len(y)==k or any(not 0<=x<=1 for x in c) or any(not a for a in y): raise ValueError("player mismatch")
-        sp.append(draw(s)); cp.append([rng.betavariate(x*catch_strength,(1-x)*catch_strength) if 0<x<1 else x for x in c])
+        w=[a*b for a,b in zip(s,mult)]
+        sp.append(normalize(w) if sum(w)>0 else normalize(s))
+        cc=[]
+        for x in c:
+            q=rng.betavariate(x*catch_strength,(1-x)*catch_strength) if 0<x<1 else x
+            if e and 0<q<1: q=1/(1+math.exp(-(math.log(q/(1-q))+e)))
+            cc.append(q)
+        cp.append(cc)
     for _ in range(n):
         z=rng.choices(range(len(p)),zp)[0]; i=rng.choices(range(k),sp[z])[0]; out[i][0]+=1
         if rng.random()<cp[z][i]:
