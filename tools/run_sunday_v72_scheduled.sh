@@ -13,7 +13,7 @@ OUT="${V72_OUT:-/tmp/sim-v72-$SLATE}"
 N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
-python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py tools/tests/test_monday_market_capture.py tools/tests/test_monday_market_lock.py
+python -m pytest -q engines/sim_v7/tests engines/spatial/tests engines/dooe/tests pipeline/tests evaluation/tests/test_readiness.py sunday/tests/test_v7_schedule_ngs_acceptance.py tools/tests/test_monday_market_capture.py tools/tests/test_monday_market_lock.py tools/tests/test_emit_monday_research_summary.py
 # An actual 32-defense, 13-zone export is mandatory; never substitute fixture rows.
 python -m engines.spatial.export_defenses --cutoff "$SLATE" --out "$OUT/defenses_32x13_3windows.json"
 python - "$OUT/defenses_32x13_3windows.json" <<'PY'
@@ -87,7 +87,8 @@ for gid in "${GAMES[@]}"; do
     if python -m engines.spatial.slate --frozen "$OUT/out" --games "$gid" --cutoff "$SLATE" --n "$N" --out "$OUT/sp/$gid" &&
        python -m engines.spatial.report --sp "$OUT/sp/$gid" --out "$OUT/sp/$gid/heatmaps.html" &&
        python -m pipeline.dooe_game --game "$gid" --input "$OUT/out/$gid.sim_v7.json" --cutoff "$SLATE" --n "$N" --out "$OUT/dooe/$gid" &&
-       python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json"; then
+       python -m pipeline.execution_evidence --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" | tee "$OUT/$gid.execution_evidence.json" &&
+       python -m tools.emit_monday_research_summary --game "$gid" --sim-dir "$OUT/out" --sp-dir "$OUT/sp/$gid" --dooe-dir "$OUT/dooe/$gid" --out "$OUT/$gid.research_summary.json"; then
       echo "ISOLATED_GAME_END=$gid status=0"
     else
       ENGINE_EXIT=5
