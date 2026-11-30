@@ -7,7 +7,9 @@ defense data is used because opponent point-in-time charting is not available.
 """
 import argparse,collections,json
 from pathlib import Path
-def records(root):
+def records(root,cutoff_week=12):
+ # Different board rows may contain separate nonoverlapping weeks for same player.
+ # Merge weekly observations, never select the longest shard and lose recent use.
  pool={}
  for path in sorted(root.glob("2026_12_*.json")):
   doc=json.loads(path.read_text())
@@ -18,12 +20,15 @@ def records(root):
      player=p.get("full_name")
      if not team or not player:continue
      key=(team,player,kind)
-     log=[x for x in p.get("log",[]) if isinstance(x.get("week"),int) and x["week"]<12 and x.get("yards") is not None]
-     if len(log)>len(pool.get(key,[])):pool[key]=log
- return pool
-def backtest(root,min_history=3):
+     dest=pool.setdefault(key,{})
+     for x in p.get("log",[]):
+      wk=x.get("week")
+      if isinstance(wk,int) and wk<cutoff_week and x.get("yards") is not None:
+       dest[wk]=x
+ return {k:[weeks[i] for i in sorted(weeks)] for k,weeks in pool.items()}
+def backtest(root,min_history=3,cutoff_week=12):
  rows=[]
- for (team,player,kind),log in records(root).items():
+ for (team,player,kind),log in records(root,cutoff_week).items():
   n="targets" if kind=="receivers" else "carries"
   threshold=80 if kind=="receivers" else 100
   for i in range(min_history,len(log)):
@@ -57,8 +62,9 @@ def summarize(rows,kind,signal):
 def main():
  p=argparse.ArgumentParser()
  p.add_argument("--root",type=Path,default=Path("dashboard/data"))
+ p.add_argument("--cutoff-week",type=int,default=12)
  p.add_argument("--out",type=Path,required=True);a=p.parse_args()
- rows=backtest(a.root)
+ rows=backtest(a.root,cutoff_week=a.cutoff_week)
  if not rows:raise SystemExit("NO_HISTORICAL_LOGS")
  for r in rows:
   if not (r["features_max_week"]<r["week"]):
