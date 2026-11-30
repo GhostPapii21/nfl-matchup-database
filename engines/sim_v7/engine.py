@@ -49,7 +49,7 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.3.2-gr-attribution-guard"
+ENGINE_VERSION = "sim_v7.3.3-target-tilt-guard"
 
 
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
@@ -138,7 +138,8 @@ def _coverage_share_means(ctx, rec_ids, adj) -> list:
     out = []
     for i, gs in enumerate(rec_ids):
         m, v = base[i]
-        mult = float((alloc.get(gs) or {}).get("target_share_multiplier") or 1.0)
+        from . import opportunity as OP
+        mult = OP.bounded_matchup_multiplier((alloc.get(gs) or {}).get("target_share_multiplier") or 1.0)
         # Board target-share levels are applied once by opportunity.allocate_means.
         # Coverage here changes matchup-specific allocation only, avoiding double counting.
         m = float(np.clip(m * mult, 1e-3, 0.85))
