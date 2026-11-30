@@ -4,6 +4,7 @@ from engines.sim_v7 import cli
 def test_dated_run_accepts_explicit_cutoff(monkeypatch,tmp_path):
     baseline=cli.SOURCE_CUTOFF
     seen=[]
+    monkeypatch.setattr(cli.D,"configure_pbp_asof",lambda cutoff: "synthetic-history.parquet")
     monkeypatch.setattr(cli,"simulate_game",lambda game_id,**kw: seen.append((game_id,cli.SOURCE_CUTOFF)) or {"records":[]})
     monkeypatch.setattr(cli,"write",lambda doc,out:str(tmp_path/"test.json"))
     try:
