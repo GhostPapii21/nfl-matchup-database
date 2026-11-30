@@ -5,6 +5,7 @@ assign these observations to a fresh sportsbook timestamp.
 """
 from __future__ import annotations
 import json
+from functools import lru_cache
 from pathlib import Path
 GAME="2026_12_CAR_TB"
 SNAPSHOT=Path(__file__).resolve().parents[1]/"research/market_locks/2026-11-30_CAR_TB_last_observed_reference.json"
@@ -17,6 +18,7 @@ def norm(x):
     if a in ("ted hurst","ted hurst iii"):return "ted hurst"
     return a
 
+@lru_cache(maxsize=4)
 def load(game_id=GAME):
     if game_id!=GAME:return {}
     d=json.loads(SNAPSHOT.read_text())
