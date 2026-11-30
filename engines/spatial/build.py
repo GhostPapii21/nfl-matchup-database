@@ -113,6 +113,8 @@ class Context:
                 out[pid] = float(x[-1] / max(hist, 0.05))
         return out
 
+    POS_CARRY_RATE = {"RB": 0.896, "QB": 0.058, "WR": 0.012, "TE": 0.0}  # team designed-carry share per unit snap share (2024-26)
+
     def rush_shares(self, team, rushers):
         h = self.R[self.R.posteam == team]
         gids = list(dict.fromkeys(h.sort_values("game_date").game_id))
@@ -121,16 +123,23 @@ class Context:
         h = h.assign(w=h.game_id.map(gw))
         tw = h.groupby("game_id").w.sum()
         played = h.groupby("rusher_player_id").game_id.unique()
+        son, sprior = self.snap_info(team, set(rushers))
         sh = []
         for pid in rushers:
-            on = played.get(pid, [])
+            # denominator: team carries in games the player had offensive snaps (or a carry), so a back who is on the
+            # field but rarely carries is not credited with the share he got in the one game the starter sat
+            on = [g for g in set(played.get(pid, [])) | set(son.get(pid, [])) if g in tw.index]
             den = float(tw.reindex(on).fillna(0).sum())
             num = float(h.loc[h.rusher_player_id == pid, "w"].sum())
-            prior = 0.25 if POS_GROUP.get(self.pos.get(pid, "RB"), "RB") == "RB" else 0.03
+            # prior scales with recent snap share (a back with no snaps gets almost nothing, not a flat 25%)
+            pg = POS_GROUP.get(self.pos.get(pid, "RB"), "RB")
+            prior = self.POS_CARRY_RATE.get(pg, 0.01) * sprior.get(pid, 0.10 if pg == "RB" else 1.0 if pg == "QB" else 0.0)
             sh.append((num + 6 * prior) / (den + 6))
         sh = np.array(sh)
-        other_hist = float(h.loc[~h.rusher_player_id.isin(set(rushers)), "w"].sum()) / max(float(h.w.sum()), 1e-9)
-        other = max(0.02, min(other_hist, 0.6))
+        # OTHER = active-but-unmodeled rushers only (floor 2%). Carries of injured or departed backs are NOT kept in
+        # OTHER: they are redistributed over the active set (same rule as targets; the earlier version kept them,
+        # which under-projected lead backs whose teammates were out, e.g. Week 12 Henry/Hampton/Stevenson).
+        other = 0.02
         sh = sh / sh.sum() * (1 - other) if sh.sum() > 0 else sh
         return np.append(sh, other)
 
