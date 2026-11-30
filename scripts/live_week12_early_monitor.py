@@ -107,9 +107,23 @@ def main():
                     help="Emit full snapshot in stdout for Render log-only archival")
     a=ap.parse_args()
     now=datetime.now(UTC)
-    if a.date!=DATE or (now.astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")!=DATE and not a.force):
+    if (now.astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")!=a.date and not a.force):
         print(json.dumps({"status":"NOT_DUE","utc":now.isoformat()}));return 0
-    try:events=get(SB.format(d=DATE)).get("events") or []
+    from datetime import datetime as _dt
+    try: slate_iso=_dt.strptime(a.date, "%Y%m%d").strftime("%Y-%m-%d")
+    except ValueError:
+        ap.error("--date must be YYYYMMDD")
+    games=[]
+    for board_path in sorted((ROOT/"dashboard/data").glob("2026_*.json")):
+        try:
+            board=json.loads(board_path.read_text())
+            if board["game"]["date"] == slate_iso:
+                games.append((board["game"]["game_id"], board["game"]["away"]+"_"+board["game"]["home"],board_path))
+        except (OSError,KeyError,ValueError):
+            continue
+    if not games:
+        print(json.dumps({"status":"REFUSED_NO_BOARDS","slate":slate_iso}));return 3
+    try:events=get(SB.format(d=a.date)).get("events") or []
     except Exception as e:
         print(json.dumps({"status":"FETCH_FAILED","type":type(e).__name__}));return 2
     by={}
@@ -119,11 +133,11 @@ def main():
         gid=f"{teams['away']}_{teams['home']}"
         by[gid]=e
     receipt={"schema":"week12-live-pbp-grade/1","audit_utc":now.isoformat(),
-             "games_expected":len(GAMES),"games":[],"pregame_pricing_certified_close":False,
+             "games_expected":len(games),"slate_date":slate_iso,"source_branch":"ops/dooe-trigger-integration-20261130","games":[],"pregame_pricing_certified_close":False,
              "persistent_file_archive":"LOCAL_ONLY_REQUIRES_EXTERNAL_PERSISTENCE"}
     a.out.mkdir(parents=True,exist_ok=True)
-    for gid in GAMES:
-        e=by.get(gid);boardfile=ROOT/"dashboard/data"/f"2026_12_{gid}.json"
+    for full_id,gid,boardfile in games:
+        e=by.get(gid)
         if not e or not boardfile.is_file():
             receipt["games"].append({"game":gid,"status":"MISSING_GAME_OR_BOARD"});continue
         board,pre=snapshot(boardfile)
@@ -137,7 +151,7 @@ def main():
             plays=plays_of(summary);box=box_players(summary)
             scores={c["homeAway"]:c.get("score") for c in co["competitors"]}
             g=grade(board,box,state)
-            dest=a.out/f"2026_12_{gid}";dest.mkdir(exist_ok=True)
+            dest=a.out/full_id;dest.mkdir(exist_ok=True)
             (dest/"plays.jsonl").write_text("".join(json.dumps(p,ensure_ascii=True)+"\n" for p in plays))
             (dest/"box.json").write_text(json.dumps({f"{t}|{n}":v for (t,n),v in box.items()},indent=2)+"\n")
             (dest/"vs_pregame.json").write_text(json.dumps(g,indent=2)+"\n")
