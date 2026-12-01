@@ -3320,5 +3320,36 @@
     "Model mean signs do not equal calibrated bet probabilities.",
     "User's last eight-leg screenshot showed an open ticket; six-yard Egbuka 80+ miss makes the settled outcome mathematically losing at the shown final 74.",
     "Game grades cannot certify coverage shell, route responsibility or historical model calibration."
-  ]
+  ],
+  "mean_vs_observed_line_directional_audit": {
+    "definition": "For 22 distinct continuous player-market pairs, compare the side of the saved model mean relative to the first archived book line to the actual settled over/under side. Excludes anytime TD; ignores correlated lines and late line movements.",
+    "strictly_descriptive_not_calibrated": true,
+    "selection_note": "These 22 pairs were recorded in earlier archived snapshots and are not independent wagers or representative of all NFL props.",
+    "by_method": {
+      "V3_dynamic": {
+        "mean_direction_correct": 8,
+        "market_count": 22
+      },
+      "V4_full": {
+        "mean_direction_correct": 8,
+        "market_count": 22
+      },
+      "bias": {
+        "mean_direction_correct": 10,
+        "market_count": 22
+      },
+      "gr": {
+        "mean_direction_correct": 12,
+        "market_count": 22
+      },
+      "mc": {
+        "mean_direction_correct": 10,
+        "market_count": 22
+      },
+      "sp": {
+        "mean_direction_correct": 7,
+        "market_count": 22
+      }
+    }
+  }
 }
