@@ -14,15 +14,15 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PBP_FILES = {
     2024: "data/historical/nflverse/play_by_play_2024.parquet",
     2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet",
+    2026: "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
 }
 FTN_FILES = {2025: "data/historical/nflverse/charting/ftn_charting_2025.parquet",
              2026: "data/historical/nflverse/charting/ftn_charting_2026.parquet"}
 NGS_REC = "data/historical/nflverse/charting/ngs_receiving.parquet"
 SNAPS = {2024: "data/historical/nflverse/snap_counts_2024.parquet",
          2025: "data/historical/nflverse/snaps_2025.parquet",
-         2026: "data/historical/nflverse/snaps_2026_w1_12_pulled_20261130T0230Z.parquet"}
-ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261130T0230Z.parquet"
+         2026: "data/historical/nflverse/snaps_2026_w1_12_pulled_20261201T1507Z.parquet"}
+ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
 PLAYERS = "fixtures/players.parquet"
 
 COLS = ["game_id", "play_id", "season", "week", "game_date", "season_type", "posteam", "defteam", "home_team",
