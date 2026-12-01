@@ -1,0 +1,3324 @@
+{
+  "schema": "nfl_complete_game_grade/1",
+  "game_id": "2026_12_CAR_TB",
+  "event_id": "401873094",
+  "game_date": "2026-11-30",
+  "status": "FINAL_GRADED",
+  "full_grade_complete": true,
+  "score": {
+    "CAR": 38,
+    "TB": 20
+  },
+  "source_provenance": {
+    "play_source": "ESPN summary drives",
+    "plays": 183,
+    "final_play_id": "4018730944435",
+    "final_play_text": "END GAME",
+    "pbp_repo_path": "research/live_2026_w12/2026_12_CAR_TB_FINAL_183_espn_pbp.jsonl",
+    "model_baseline_path": "research/pregame_baselines/2026-11-30_CAR_TB_pre_official_inactives.json",
+    "model_commit": "4e8df5ca3f40ddf107f4ebc8dfa49d27fcea4a9e",
+    "slips": "User-supplied FanDuel settled/open ticket screenshots"
+  },
+  "pricing_certified": false,
+  "probability_calibrated": false,
+  "render_grade": {
+    "status": "FINAL_GRADED",
+    "graded_model_observations": 55,
+    "model_mae_by_market": {
+      "receptions": 1.67,
+      "rec_yds": 23.97,
+      "rush_yds": 50.88,
+      "targets": 2.02,
+      "carries": 5.26
+    },
+    "missed_players": [
+      "Bauer Sharp"
+    ]
+  },
+  "player_actuals": {
+    "Chuba Hubbard": {
+      "team": "CAR",
+      "rush_yds": 198,
+      "rush_att": 25,
+      "rec_yds": 22,
+      "receptions": 4,
+      "targets": 5,
+      "anytime_td": 1,
+      "td_count": 3,
+      "rush_rec_yds": 220
+    },
+    "Bucky Irving": {
+      "team": "TB",
+      "rush_yds": 144,
+      "rush_att": 15,
+      "rec_yds": 13,
+      "receptions": 2,
+      "targets": 2,
+      "anytime_td": 1,
+      "td_count": 2,
+      "rush_rec_yds": 157
+    },
+    "Jalen Coker": {
+      "team": "CAR",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 162,
+      "receptions": 6,
+      "targets": 7,
+      "anytime_td": 1,
+      "td_count": 1,
+      "rush_rec_yds": 162
+    },
+    "Tetairoa McMillan": {
+      "team": "CAR",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 77,
+      "receptions": 6,
+      "targets": 6,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 77
+    },
+    "Emeka Egbuka": {
+      "team": "TB",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 74,
+      "receptions": 7,
+      "targets": 9,
+      "anytime_td": 1,
+      "td_count": 1,
+      "rush_rec_yds": 74
+    },
+    "Darren Waller": {
+      "team": "CAR",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 14,
+      "receptions": 1,
+      "targets": 3,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 14
+    },
+    "Mitchell Evans": {
+      "team": "CAR",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 19,
+      "receptions": 3,
+      "targets": 4,
+      "anytime_td": 1,
+      "td_count": 1,
+      "rush_rec_yds": 19
+    },
+    "Tommy Tremble": {
+      "team": "CAR",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 5,
+      "receptions": 1,
+      "targets": 2,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 5
+    },
+    "Ted Hurst III": {
+      "team": "TB",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 46,
+      "receptions": 3,
+      "targets": 6,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 46
+    },
+    "Kenny Gainwell": {
+      "team": "TB",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 23,
+      "receptions": 4,
+      "targets": 4,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 23
+    },
+    "Chris Godwin Jr.": {
+      "team": "TB",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 39,
+      "receptions": 5,
+      "targets": 6,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 39
+    },
+    "Bauer Sharp": {
+      "team": "TB",
+      "rush_yds": 0,
+      "rush_att": 0,
+      "rec_yds": 36,
+      "receptions": 3,
+      "targets": 4,
+      "anytime_td": 0,
+      "td_count": 0,
+      "rush_rec_yds": 36
+    }
+  },
+  "archived_book_observations": [
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 1.5,
+      "actual": 3,
+      "settled_side": "OVER",
+      "over_american": 131,
+      "under_american": -168,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 1.26016,
+          "abs_error": 1.74,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 1.25789,
+          "abs_error": 1.74,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.746,
+          "abs_error": 1.25,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 1.798,
+          "abs_error": 1.2,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.762,
+          "abs_error": 1.24,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.26595,
+          "abs_error": 1.73,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 1.5,
+      "actual": 3,
+      "settled_side": "OVER",
+      "over_american": 142,
+      "under_american": -192,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 1.26016,
+          "abs_error": 1.74,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 1.25789,
+          "abs_error": 1.74,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.746,
+          "abs_error": 1.25,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 1.798,
+          "abs_error": 1.2,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.762,
+          "abs_error": 1.24,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.26595,
+          "abs_error": 1.73,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 9.5,
+      "actual": 19,
+      "settled_side": "OVER",
+      "over_american": -118,
+      "under_american": -106,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 11.772652943124772,
+          "abs_error": 7.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 11.825380734265446,
+          "abs_error": 7.17,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 18.461,
+          "abs_error": 0.54,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 18.359,
+          "abs_error": 0.64,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 18.7,
+          "abs_error": 0.3,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 12.24666,
+          "abs_error": 6.75,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 10.5,
+      "actual": 19,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 11.772652943124772,
+          "abs_error": 7.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 11.825380734265446,
+          "abs_error": 7.17,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 18.461,
+          "abs_error": 0.54,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 18.359,
+          "abs_error": 0.64,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 18.7,
+          "abs_error": 0.3,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 12.24666,
+          "abs_error": 6.75,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Darren Waller",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 1,
+      "settled_side": "UNDER",
+      "over_american": -105,
+      "under_american": -121,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.24564,
+          "abs_error": 1.25,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.24017,
+          "abs_error": 1.24,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.989,
+          "abs_error": 1.99,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.746,
+          "abs_error": 1.75,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.984,
+          "abs_error": 1.98,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.26983,
+          "abs_error": 1.27,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Darren Waller",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 1,
+      "settled_side": "UNDER",
+      "over_american": -108,
+      "under_american": -122,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.24564,
+          "abs_error": 1.25,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.24017,
+          "abs_error": 1.24,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.989,
+          "abs_error": 1.99,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.746,
+          "abs_error": 1.75,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.984,
+          "abs_error": 1.98,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.26983,
+          "abs_error": 1.27,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Darren Waller",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 28.5,
+      "actual": 14,
+      "settled_side": "UNDER",
+      "over_american": -113,
+      "under_american": -111,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 25.31712738669455,
+          "abs_error": 11.32,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 25.269537089992763,
+          "abs_error": 11.27,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 34.554,
+          "abs_error": 20.55,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 34.328,
+          "abs_error": 20.33,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 34.584,
+          "abs_error": 20.58,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 26.73429,
+          "abs_error": 12.73,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Darren Waller",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 28.5,
+      "actual": 14,
+      "settled_side": "UNDER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 25.31712738669455,
+          "abs_error": 11.32,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 25.269537089992763,
+          "abs_error": 11.27,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 34.554,
+          "abs_error": 20.55,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 34.328,
+          "abs_error": 20.33,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 34.584,
+          "abs_error": 20.58,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 26.73429,
+          "abs_error": 12.73,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Tommy Tremble",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 1,
+      "settled_side": "UNDER",
+      "over_american": 118,
+      "under_american": -151,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 1.88539,
+          "abs_error": 0.89,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 1.86957,
+          "abs_error": 0.87,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.506,
+          "abs_error": 1.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 3.142,
+          "abs_error": 2.14,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.511,
+          "abs_error": 1.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.8979,
+          "abs_error": 0.9,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Tommy Tremble",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 1,
+      "settled_side": "UNDER",
+      "over_american": 126,
+      "under_american": -168,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 1.88539,
+          "abs_error": 0.89,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 1.86957,
+          "abs_error": 0.87,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.506,
+          "abs_error": 1.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 3.142,
+          "abs_error": 2.14,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.511,
+          "abs_error": 1.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.8979,
+          "abs_error": 0.9,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Tommy Tremble",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 22.5,
+      "actual": 5,
+      "settled_side": "UNDER",
+      "over_american": -108,
+      "under_american": -116,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 17.428299156033994,
+          "abs_error": 12.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 17.31277496622443,
+          "abs_error": 12.31,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 25.162,
+          "abs_error": 20.16,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 32.029,
+          "abs_error": 27.03,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 25.356,
+          "abs_error": 20.36,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 18.3228,
+          "abs_error": 13.32,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Tommy Tremble",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 21.5,
+      "actual": 5,
+      "settled_side": "UNDER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 17.428299156033994,
+          "abs_error": 12.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 17.31277496622443,
+          "abs_error": 12.31,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 25.162,
+          "abs_error": 20.16,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 32.029,
+          "abs_error": 27.03,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 25.356,
+          "abs_error": 20.36,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 18.3228,
+          "abs_error": 13.32,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Jalen Coker",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 3.5,
+      "actual": 6,
+      "settled_side": "OVER",
+      "over_american": -120,
+      "under_american": -104,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 3.11619,
+          "abs_error": 2.88,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 3.10102,
+          "abs_error": 2.9,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.567,
+          "abs_error": 3.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.456,
+          "abs_error": 3.54,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.573,
+          "abs_error": 3.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 3.14467,
+          "abs_error": 2.86,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Jalen Coker",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 3.5,
+      "actual": 6,
+      "settled_side": "OVER",
+      "over_american": -114,
+      "under_american": -114,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 3.11619,
+          "abs_error": 2.88,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 3.10102,
+          "abs_error": 2.9,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 2.567,
+          "abs_error": 3.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.456,
+          "abs_error": 3.54,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 2.573,
+          "abs_error": 3.43,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 3.14467,
+          "abs_error": 2.86,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Jalen Coker",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 44.5,
+      "actual": 162,
+      "settled_side": "OVER",
+      "over_american": -110,
+      "under_american": -114,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 33.221005779486894,
+          "abs_error": 128.78,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 32.96442146602035,
+          "abs_error": 129.04,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 31.847,
+          "abs_error": 130.15,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 28.28,
+          "abs_error": 133.72,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 31.968,
+          "abs_error": 130.03,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 35.3565,
+          "abs_error": 126.64,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Jalen Coker",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 44.5,
+      "actual": 162,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 33.221005779486894,
+          "abs_error": 128.78,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 32.96442146602035,
+          "abs_error": 129.04,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 31.847,
+          "abs_error": 130.15,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 28.28,
+          "abs_error": 133.72,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 31.968,
+          "abs_error": 130.03,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 35.3565,
+          "abs_error": 126.64,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "rushing_yards",
+      "observed_line": 83.5,
+      "actual": 144,
+      "settled_side": "OVER",
+      "over_american": -112,
+      "under_american": -112,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 60.48992851595879,
+          "abs_error": 83.51,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 60.19387348407745,
+          "abs_error": 83.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 95.768,
+          "abs_error": 48.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 95.337,
+          "abs_error": 48.66,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 96.071,
+          "abs_error": 47.93,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 77.49698,
+          "abs_error": 66.5,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "rushing_yards",
+      "observed_line": 81.5,
+      "actual": 144,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 60.48992851595879,
+          "abs_error": 83.51,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 60.19387348407745,
+          "abs_error": 83.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 95.768,
+          "abs_error": 48.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 95.337,
+          "abs_error": 48.66,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 96.071,
+          "abs_error": 47.93,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 77.49698,
+          "abs_error": 66.5,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 17.5,
+      "actual": 13,
+      "settled_side": "UNDER",
+      "over_american": -107,
+      "under_american": -117,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 17.82769043334842,
+          "abs_error": 4.83,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 17.74989709500551,
+          "abs_error": 4.75,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 13.097,
+          "abs_error": 0.1,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 12.886,
+          "abs_error": 0.11,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 13.288,
+          "abs_error": 0.29,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 15.97686,
+          "abs_error": 2.98,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 16.5,
+      "actual": 13,
+      "settled_side": "UNDER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 17.82769043334842,
+          "abs_error": 4.83,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 17.74989709500551,
+          "abs_error": 4.75,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 13.097,
+          "abs_error": 0.1,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 12.886,
+          "abs_error": 0.11,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 13.288,
+          "abs_error": 0.29,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 15.97686,
+          "abs_error": 2.98,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 2,
+      "settled_side": "UNDER",
+      "over_american": -144,
+      "under_american": 113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.45423,
+          "abs_error": 0.45,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.45656,
+          "abs_error": 0.46,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.96,
+          "abs_error": 0.04,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 1.9,
+          "abs_error": 0.1,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.975,
+          "abs_error": 0.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.11348,
+          "abs_error": 0.11,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 3.5,
+      "actual": 2,
+      "settled_side": "UNDER",
+      "over_american": 142,
+      "under_american": -192,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.45423,
+          "abs_error": 0.45,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.45656,
+          "abs_error": 0.46,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.96,
+          "abs_error": 0.04,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 1.9,
+          "abs_error": 0.1,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.975,
+          "abs_error": 0.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.11348,
+          "abs_error": 0.11,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "rush_rec_yards",
+      "observed_line": 105.5,
+      "actual": 157,
+      "settled_side": "OVER",
+      "over_american": -111,
+      "under_american": -115,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 78.3176189493072,
+          "abs_error": 78.68,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 77.94377057908297,
+          "abs_error": 79.06,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 108.866,
+          "abs_error": 48.13,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 108.223,
+          "abs_error": 48.78,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 109.36,
+          "abs_error": 47.64,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 93.47384,
+          "abs_error": 63.53,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "rush_rec_yards",
+      "observed_line": 102.5,
+      "actual": 157,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 78.3176189493072,
+          "abs_error": 78.68,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 77.94377057908297,
+          "abs_error": 79.06,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 108.866,
+          "abs_error": 48.13,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 108.223,
+          "abs_error": 48.78,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 109.36,
+          "abs_error": 47.64,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 93.47384,
+          "abs_error": 63.53,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "rushing_yards",
+      "observed_line": 22.5,
+      "actual": 0,
+      "settled_side": "UNDER",
+      "over_american": -111,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 24.186154146377444,
+          "abs_error": 24.19,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 23.964919238421917,
+          "abs_error": 23.96,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 38.312,
+          "abs_error": 38.31,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 22.842,
+          "abs_error": 22.84,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 38.456,
+          "abs_error": 38.46,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 30.74599,
+          "abs_error": 30.75,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "rushing_yards",
+      "observed_line": 22.5,
+      "actual": 0,
+      "settled_side": "UNDER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 24.186154146377444,
+          "abs_error": 24.19,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 23.964919238421917,
+          "abs_error": 23.96,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 38.312,
+          "abs_error": 38.31,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 22.842,
+          "abs_error": 22.84,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 38.456,
+          "abs_error": 38.46,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 30.74599,
+          "abs_error": 30.75,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 16.5,
+      "actual": 23,
+      "settled_side": "OVER",
+      "over_american": -110,
+      "under_american": -114,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 15.444419283517599,
+          "abs_error": 7.56,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 15.564829336750508,
+          "abs_error": 7.44,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 15.721,
+          "abs_error": 7.28,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 24.23,
+          "abs_error": 1.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 15.746,
+          "abs_error": 7.25,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 13.82409,
+          "abs_error": 9.18,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 15.5,
+      "actual": 23,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 15.444419283517599,
+          "abs_error": 7.56,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 15.564829336750508,
+          "abs_error": 7.44,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 15.721,
+          "abs_error": 7.28,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 24.23,
+          "abs_error": 1.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 15.746,
+          "abs_error": 7.25,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 13.82409,
+          "abs_error": 9.18,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 4,
+      "settled_side": "OVER",
+      "over_american": 105,
+      "under_american": -134,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.17171,
+          "abs_error": 1.83,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.17922,
+          "abs_error": 1.82,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.976,
+          "abs_error": 2.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.077,
+          "abs_error": 1.92,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.977,
+          "abs_error": 2.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.86311,
+          "abs_error": 2.14,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 4,
+      "settled_side": "OVER",
+      "over_american": 110,
+      "under_american": -146,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.17171,
+          "abs_error": 1.83,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.17922,
+          "abs_error": 1.82,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.976,
+          "abs_error": 2.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 2.077,
+          "abs_error": 1.92,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.977,
+          "abs_error": 2.02,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.86311,
+          "abs_error": 2.14,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "rush_rec_yards",
+      "observed_line": 43.5,
+      "actual": 23,
+      "settled_side": "UNDER",
+      "over_american": -110,
+      "under_american": -116,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 39.630573429895044,
+          "abs_error": 16.63,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 39.52974857517243,
+          "abs_error": 16.53,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 54.033,
+          "abs_error": 31.03,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 47.072,
+          "abs_error": 24.07,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 54.202,
+          "abs_error": 31.2,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 44.57008,
+          "abs_error": 21.57,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Kenneth Gainwell",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "rush_rec_yards",
+      "observed_line": 41.5,
+      "actual": 23,
+      "settled_side": "UNDER",
+      "over_american": -115,
+      "under_american": -111,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 39.630573429895044,
+          "abs_error": 16.63,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 39.52974857517243,
+          "abs_error": 16.53,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 54.033,
+          "abs_error": 31.03,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 47.072,
+          "abs_error": 24.07,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 54.202,
+          "abs_error": 31.2,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 44.57008,
+          "abs_error": 21.57,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "rushing_yards",
+      "observed_line": 66.5,
+      "actual": 198,
+      "settled_side": "OVER",
+      "over_american": -111,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 59.22380130302131,
+          "abs_error": 138.78,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 59.663369779105786,
+          "abs_error": 138.34,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 79.959,
+          "abs_error": 118.04,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 92.015,
+          "abs_error": 105.99,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 79.936,
+          "abs_error": 118.06,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 64.73097,
+          "abs_error": 133.27,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "rushing_yards",
+      "observed_line": 66.5,
+      "actual": 198,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 59.22380130302131,
+          "abs_error": 138.78,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 59.663369779105786,
+          "abs_error": 138.34,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 79.959,
+          "abs_error": 118.04,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 92.015,
+          "abs_error": 105.99,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 79.936,
+          "abs_error": 118.06,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 64.73097,
+          "abs_error": 133.27,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 19.5,
+      "actual": 22,
+      "settled_side": "OVER",
+      "over_american": -107,
+      "under_american": -117,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 15.440614880536796,
+          "abs_error": 6.56,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 15.362584044966102,
+          "abs_error": 6.64,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 30.53,
+          "abs_error": 8.53,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 22.758,
+          "abs_error": 0.76,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 30.83,
+          "abs_error": 8.83,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 16.13329,
+          "abs_error": 5.87,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 18.5,
+      "actual": 22,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 15.440614880536796,
+          "abs_error": 6.56,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 15.362584044966102,
+          "abs_error": 6.64,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 30.53,
+          "abs_error": 8.53,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 22.758,
+          "abs_error": 0.76,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 30.83,
+          "abs_error": 8.83,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 16.13329,
+          "abs_error": 5.87,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 4,
+      "settled_side": "OVER",
+      "over_american": -149,
+      "under_american": 117,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.18613,
+          "abs_error": 1.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.18125,
+          "abs_error": 1.82,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 3.636,
+          "abs_error": 0.36,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 3.303,
+          "abs_error": 0.7,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 3.66,
+          "abs_error": 0.34,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.19809,
+          "abs_error": 1.8,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 4,
+      "settled_side": "OVER",
+      "over_american": -140,
+      "under_american": 106,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.18613,
+          "abs_error": 1.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.18125,
+          "abs_error": 1.82,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 3.636,
+          "abs_error": 0.36,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 3.303,
+          "abs_error": 0.7,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 3.66,
+          "abs_error": 0.34,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 2.19809,
+          "abs_error": 1.8,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "rush_rec_yards",
+      "observed_line": 90.5,
+      "actual": 220,
+      "settled_side": "OVER",
+      "over_american": -111,
+      "under_american": -115,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 74.6644161835581,
+          "abs_error": 145.34,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 75.02595382407189,
+          "abs_error": 144.97,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 110.489,
+          "abs_error": 109.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 114.773,
+          "abs_error": 105.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 110.766,
+          "abs_error": 109.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 80.86426,
+          "abs_error": 139.14,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "book": "fanduel",
+      "market": "rush_rec_yards",
+      "observed_line": 90.5,
+      "actual": 220,
+      "settled_side": "OVER",
+      "over_american": -113,
+      "under_american": -113,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 74.6644161835581,
+          "abs_error": 145.34,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 75.02595382407189,
+          "abs_error": 144.97,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 110.489,
+          "abs_error": 109.51,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 114.773,
+          "abs_error": 105.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 110.766,
+          "abs_error": 109.23,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 80.86426,
+          "abs_error": 139.14,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receiving_yards",
+      "observed_line": 24.5,
+      "actual": 46,
+      "settled_side": "OVER",
+      "over_american": null,
+      "under_american": null,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 25.68427501458049,
+          "abs_error": 20.32,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 25.92273482994914,
+          "abs_error": 20.08,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 22.192,
+          "abs_error": 23.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 24.681,
+          "abs_error": 21.32,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 22.477,
+          "abs_error": 23.52,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 23.5376,
+          "abs_error": 22.46,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "book": "fanduel",
+      "market": "receiving_yards",
+      "observed_line": 23.5,
+      "actual": 46,
+      "settled_side": "OVER",
+      "over_american": -114,
+      "under_american": null,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 25.68427501458049,
+          "abs_error": 20.32,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 25.92273482994914,
+          "abs_error": 20.08,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 22.192,
+          "abs_error": 23.81,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 24.681,
+          "abs_error": 21.32,
+          "mean_side": "OVER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 22.477,
+          "abs_error": 23.52,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 23.5376,
+          "abs_error": 22.46,
+          "mean_side": "OVER"
+        }
+      ]
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "receptions",
+      "observed_line": 2.5,
+      "actual": 3,
+      "settled_side": "OVER",
+      "over_american": null,
+      "under_american": -178,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 2.04723,
+          "abs_error": 0.95,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 2.06639,
+          "abs_error": 0.93,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 1.653,
+          "abs_error": 1.35,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 1.668,
+          "abs_error": 1.33,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 1.667,
+          "abs_error": 1.33,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 1.76482,
+          "abs_error": 1.24,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "book": "draftkings",
+      "market": "anytime_td",
+      "observed_line": 0.5,
+      "actual": 0,
+      "settled_side": "UNDER",
+      "over_american": null,
+      "under_american": null,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 0.13456,
+          "abs_error": 0.13,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 0.13947,
+          "abs_error": 0.14,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 0.132,
+          "abs_error": 0.13,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 0.341,
+          "abs_error": 0.34,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 0.132,
+          "abs_error": 0.13,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 0.15799,
+          "abs_error": 0.16,
+          "mean_side": "UNDER"
+        }
+      ]
+    },
+    {
+      "player": "Mitchell Evans",
+      "team": "CAR",
+      "book": "draftkings",
+      "market": "anytime_td",
+      "observed_line": 0.5,
+      "actual": 1,
+      "settled_side": "OVER",
+      "over_american": null,
+      "under_american": null,
+      "model_means": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "mean": 0.05363,
+          "abs_error": 0.95,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "mean": 0.05378,
+          "abs_error": 0.95,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "mean": 0.079,
+          "abs_error": 0.92,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "mean": 0.047,
+          "abs_error": 0.95,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "mean": 0.079,
+          "abs_error": 0.92,
+          "mean_side": "UNDER"
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "mean": 0.09303,
+          "abs_error": 0.91,
+          "mean_side": "UNDER"
+        }
+      ]
+    }
+  ],
+  "archived_book_observations_graded": 45,
+  "unique_player_markets_graded": 24,
+  "model_mae_by_market": {
+    "dooe:V3_dynamic:receptions": {
+      "n": 8,
+      "mae": 1.48
+    },
+    "dooe:V4_full:receptions": {
+      "n": 8,
+      "mae": 1.47
+    },
+    "sim_v7:bias:receptions": {
+      "n": 8,
+      "mae": 1.49
+    },
+    "sim_v7:gr:receptions": {
+      "n": 8,
+      "mae": 1.58
+    },
+    "sim_v7:mc:receptions": {
+      "n": 8,
+      "mae": 1.48
+    },
+    "sp:sp:receptions": {
+      "n": 8,
+      "mae": 1.51
+    },
+    "dooe:V3_dynamic:receiving_yards": {
+      "n": 8,
+      "mae": 24.88
+    },
+    "dooe:V4_full:receiving_yards": {
+      "n": 8,
+      "mae": 24.84
+    },
+    "sim_v7:bias:receiving_yards": {
+      "n": 8,
+      "mae": 26.39
+    },
+    "sim_v7:gr:receiving_yards": {
+      "n": 8,
+      "mae": 25.64
+    },
+    "sim_v7:mc:receiving_yards": {
+      "n": 8,
+      "mae": 26.4
+    },
+    "sp:sp:receiving_yards": {
+      "n": 8,
+      "mae": 24.99
+    },
+    "dooe:V3_dynamic:rushing_yards": {
+      "n": 3,
+      "mae": 82.16
+    },
+    "dooe:V4_full:rushing_yards": {
+      "n": 3,
+      "mae": 82.04
+    },
+    "sim_v7:bias:rushing_yards": {
+      "n": 3,
+      "mae": 68.19
+    },
+    "sim_v7:gr:rushing_yards": {
+      "n": 3,
+      "mae": 59.16
+    },
+    "sim_v7:mc:rushing_yards": {
+      "n": 3,
+      "mae": 68.15
+    },
+    "sp:sp:rushing_yards": {
+      "n": 3,
+      "mae": 76.84
+    },
+    "dooe:V3_dynamic:rush_rec_yards": {
+      "n": 3,
+      "mae": 80.22
+    },
+    "dooe:V4_full:rush_rec_yards": {
+      "n": 3,
+      "mae": 80.19
+    },
+    "sim_v7:bias:rush_rec_yards": {
+      "n": 3,
+      "mae": 62.89
+    },
+    "sim_v7:gr:rush_rec_yards": {
+      "n": 3,
+      "mae": 59.36
+    },
+    "sim_v7:mc:rush_rec_yards": {
+      "n": 3,
+      "mae": 62.69
+    },
+    "sp:sp:rush_rec_yards": {
+      "n": 3,
+      "mae": 74.75
+    },
+    "dooe:V3_dynamic:anytime_td": {
+      "n": 2,
+      "mae": 0.54
+    },
+    "dooe:V4_full:anytime_td": {
+      "n": 2,
+      "mae": 0.54
+    },
+    "sim_v7:bias:anytime_td": {
+      "n": 2,
+      "mae": 0.53
+    },
+    "sim_v7:gr:anytime_td": {
+      "n": 2,
+      "mae": 0.65
+    },
+    "sim_v7:mc:anytime_td": {
+      "n": 2,
+      "mae": 0.53
+    },
+    "sp:sp:anytime_td": {
+      "n": 2,
+      "mae": 0.54
+    }
+  },
+  "pre_game_td_prob_vs_outcomes": [
+    {
+      "player": "Chuba Hubbard",
+      "tds": 3,
+      "scored": 1,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.4676
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.46995
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.578
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.704
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.578
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.46268
+        }
+      ]
+    },
+    {
+      "player": "Bucky Irving",
+      "tds": 2,
+      "scored": 1,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.49998
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.49599
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.712
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.664
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.712
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.43031
+        }
+      ]
+    },
+    {
+      "player": "Jalen Coker",
+      "tds": 1,
+      "scored": 1,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.16512
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.16518
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.186
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.079
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.184
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.19228
+        }
+      ]
+    },
+    {
+      "player": "Tetairoa McMillan",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.23933
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.24015
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.277
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.449
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.274
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.27957
+        }
+      ]
+    },
+    {
+      "player": "Emeka Egbuka",
+      "tds": 1,
+      "scored": 1,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.23321
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.23418
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.188
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.261
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.189
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.20698
+        }
+      ]
+    },
+    {
+      "player": "Darren Waller",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.12133
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.12181
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.149
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.18
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.148
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.25413
+        }
+      ]
+    },
+    {
+      "player": "Mitchell Evans",
+      "tds": 1,
+      "scored": 1,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.05363
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.05378
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.079
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.047
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.079
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.09303
+        }
+      ]
+    },
+    {
+      "player": "Tommy Tremble",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.08282
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.08233
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.239
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.305
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.239
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.14103
+        }
+      ]
+    },
+    {
+      "player": "Ted Hurst III",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.13456
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.13947
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.132
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.341
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.132
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.15799
+        }
+      ]
+    },
+    {
+      "player": "Kenny Gainwell",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.26626
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.2652
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.229
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0.141
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.23
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.22608
+        }
+      ]
+    },
+    {
+      "player": "Chris Godwin Jr.",
+      "tds": 0,
+      "scored": 0,
+      "methods": [
+        {
+          "engine": "dooe",
+          "method": "V3_dynamic",
+          "p": 0.15789
+        },
+        {
+          "engine": "dooe",
+          "method": "V4_full",
+          "p": 0.16282
+        },
+        {
+          "engine": "sim_v7",
+          "method": "bias",
+          "p": 0.134
+        },
+        {
+          "engine": "sim_v7",
+          "method": "gr",
+          "p": 0
+        },
+        {
+          "engine": "sim_v7",
+          "method": "mc",
+          "p": 0.134
+        },
+        {
+          "engine": "sp",
+          "method": "sp",
+          "p": 0.13575
+        }
+      ]
+    }
+  ],
+  "user_ticket_grades": [
+    {
+      "ticket": "six_leg_winner",
+      "legs": [
+        {
+          "player": "Chuba Hubbard",
+          "market": "td_count",
+          "threshold": 2,
+          "actual": 3,
+          "hit": true
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "market": "rec_yds",
+          "threshold": 70,
+          "actual": 77,
+          "hit": true
+        },
+        {
+          "player": "Jalen Coker",
+          "market": "rec_yds",
+          "threshold": 50,
+          "actual": 162,
+          "hit": true
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "rush_yds",
+          "threshold": 125,
+          "actual": 198,
+          "hit": true
+        },
+        {
+          "player": "Bucky Irving",
+          "market": "rush_yds",
+          "threshold": 70,
+          "actual": 144,
+          "hit": true
+        },
+        {
+          "player": "Emeka Egbuka",
+          "market": "receptions",
+          "threshold": 3,
+          "actual": 7,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "ticket": "three_leg_td_winner",
+      "legs": [
+        {
+          "player": "Bucky Irving",
+          "market": "td_count",
+          "threshold": 1,
+          "actual": 2,
+          "hit": true
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "td_count",
+          "threshold": 1,
+          "actual": 3,
+          "hit": true
+        },
+        {
+          "player": "Jalen Coker",
+          "market": "td_count",
+          "threshold": 1,
+          "actual": 1,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "ticket": "eight_leg_one_loss",
+      "legs": [
+        {
+          "player": "Emeka Egbuka",
+          "market": "receptions",
+          "threshold": 7,
+          "actual": 7,
+          "hit": true
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "rush_yds",
+          "threshold": 125,
+          "actual": 198,
+          "hit": true
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "market": "receptions",
+          "threshold": 5,
+          "actual": 6,
+          "hit": true
+        },
+        {
+          "player": "Jalen Coker",
+          "market": "rec_yds",
+          "threshold": 110,
+          "actual": 162,
+          "hit": true
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "market": "rec_yds",
+          "threshold": 60,
+          "actual": 77,
+          "hit": true
+        },
+        {
+          "player": "Emeka Egbuka",
+          "market": "rec_yds",
+          "threshold": 80,
+          "actual": 74,
+          "hit": false
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "td_count",
+          "threshold": 2,
+          "actual": 3,
+          "hit": true
+        },
+        {
+          "player": "TOTAL_GAME",
+          "market": "total_points_under",
+          "threshold": 60.5,
+          "actual": 58,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Some final stat fields reconciled with user screenshot and postgame box-score; ESPN play classification for fumble receptions and rushing is not always the box-score credit.",
+    "Model mean signs do not equal calibrated bet probabilities.",
+    "User's last eight-leg screenshot showed an open ticket; six-yard Egbuka 80+ miss makes the settled outcome mathematically losing at the shown final 74.",
+    "Game grades cannot certify coverage shell, route responsibility or historical model calibration."
+  ]
+}
