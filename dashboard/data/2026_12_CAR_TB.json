@@ -30672,7 +30672,7 @@
       "phase": 15,
       "name": "Final inactive pregame freeze",
       "status": "VERIFIED",
-      "detail": "Both official club 90-minute lists verified Nov 30, 2026: TB at 18:45 ET; CAR at 18:48 ET. Retrieved 2026-12-01T00:23:55Z. Twelve listed inactives recorded and status exclusions applied; AJ Dillon remains excluded because waived. GSIS IDs still need roster crosswalk before the requested ID lock is complete. Fresh post-inactives simulation pending."
+      "detail": "Both official club 90-minute lists verified Nov 30, 2026: TB at 18:45 ET; CAR at 18:48 ET. Retrieved 2026-12-01T00:23:55Z. Twelve listed inactives recorded with GSIS IDs resolved from nflverse players crosswalk; AJ Dillon separately excluded as waived. Fresh post-inactives simulation pending."
     }
   ],
   "sources": {
@@ -30785,7 +30785,7 @@
       "retrieved_utc": "2026-12-01T00:23:55Z",
       "status": "VERIFIED_BOTH_TEAMS",
       "full_lists_verified": true,
-      "player_ids_locked": false,
+      "player_ids_locked": true,
       "source_urls": {
         "CAR": "https://www.panthers.com/news/week-12-inactives-at-tampa-bay-two-defensive-starters-out-against-bucs",
         "TB": "https://www.buccaneers.com/news/bucs-panthers-inactives-sirvocea-dennis-ruled-out-monday-night",
@@ -30799,32 +30799,32 @@
             {
               "player": "Haynes King",
               "position": "QB",
-              "gsis_id": null
+              "gsis_id": "00-0041149"
             },
             {
               "player": "Marco Wilson",
               "position": "CB",
-              "gsis_id": null
+              "gsis_id": "00-0036884"
             },
             {
               "player": "Bobby Okereke",
               "position": "LB",
-              "gsis_id": null
+              "gsis_id": "00-0035687"
             },
             {
               "player": "Sam Hecht",
               "position": "C",
-              "gsis_id": null
+              "gsis_id": "00-0041071"
             },
             {
               "player": "Patrick Jones II",
               "position": "LB",
-              "gsis_id": null
+              "gsis_id": "00-0037007"
             },
             {
               "player": "TeRah Edwards",
               "position": "DT",
-              "gsis_id": null
+              "gsis_id": "00-0040458"
             }
           ]
         },
@@ -30835,37 +30835,37 @@
             {
               "player": "DeMonte Capehart",
               "position": "DL",
-              "gsis_id": null,
+              "gsis_id": "00-0041079",
               "emergency_third_qb": false
             },
             {
               "player": "SirVocea Dennis",
               "position": "LB",
-              "gsis_id": null,
+              "gsis_id": "00-0039049",
               "emergency_third_qb": false
             },
             {
               "player": "Trevor Keegan",
               "position": "G",
-              "gsis_id": null,
+              "gsis_id": "00-0039310",
               "emergency_third_qb": false
             },
             {
               "player": "Billy Schrauth",
               "position": "G",
-              "gsis_id": null,
+              "gsis_id": "00-0041082",
               "emergency_third_qb": false
             },
             {
               "player": "Easton Stick",
               "position": "QB",
-              "gsis_id": null,
+              "gsis_id": "00-0035282",
               "emergency_third_qb": true
             },
             {
               "player": "Antoine Winfield Jr.",
               "position": "S",
-              "gsis_id": null,
+              "gsis_id": "00-0036411",
               "emergency_third_qb": false
             }
           ]
@@ -30955,7 +30955,10 @@
         "status": "NO_INACTIVE_TABLE_FOUND",
         "source_url": "https://www.nfl.com/games/panthers-at-buccaneers-2026-reg-12"
       },
-      "note": "Both official club 90-minute lists are verified. Names and positions locked; canonical GSIS player IDs remain unresolved in this board and are not fabricated. Existing out-status exclusions were updated only where officially unavailable or waived."
+      "note": "Both official club 90-minute lists are verified and all 12 inactive players are locked to GSIS IDs via the nflverse crosswalk. Status exclusions applied only to official inactives, plus AJ Dillon's separate verified waiver. No other questionable players were excluded.",
+      "player_id_namespace": "GSIS ID (nflverse canonical player crosswalk)",
+      "player_id_source_url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv",
+      "player_id_source_note": "GSIS IDs cross-checked against nflverse player registry records surfaced through player profiles; IDs were not printed in team inactive articles."
     },
     "kickoff_weather_refresh": {
       "retrieved_utc": "2026-12-01T00:06:24Z",
