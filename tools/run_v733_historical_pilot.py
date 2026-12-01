@@ -87,6 +87,7 @@ def main(argv=None):
     cutoff=audit["game_date"]
     # Resolve and verify a locally present historical source before simulation.
     historical_file=data.configure_pbp_asof(cutoff)
+    cli.SOURCE_CUTOFF=cutoff # critical: CLI default is 2026-11-24, never use it for an earlier replay
     hist_hash=digest(ROOT/historical_file)
     a.out.mkdir(parents=True,exist_ok=True)
     print("HISTORICAL_PILOT_INPUT="+json.dumps({"game":a.game,"cutoff":cutoff,
