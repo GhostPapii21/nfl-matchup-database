@@ -132,6 +132,9 @@ def main(argv=None):
     grp=defaultdict(list)
     for row in grade_doc["records"]:
         grp[(row["market"],row["method"])].append(row)
+    from tools.replay_log_export import emit
+    emit(a.game,"ARCHIVED_PREGAME_BOARD",grade_doc["records"],cutoff,
+         engine.ENGINE_VERSION,hist_hash,digest(Path(simfile)))
     print("HISTORICAL_PILOT_GRADE_SUMMARY="+json.dumps([
         {"market":m,"method":method,"n":len(rows),
          "brier":round(sum(z["brier"] for z in rows)/len(rows),6)}
