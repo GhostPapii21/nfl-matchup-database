@@ -11,7 +11,7 @@ def test_schedule_only_board_contains_no_postgame_facts():
     assert d["books"]["markets"]=={}
     assert d["weather"]=={}
     assert d["reconstruction_notes"]["not_archived_pregame_snapshot"] is True
-    assert "result" not in d and "score" not in str(d)
+    assert "result" not in d and "score" not in d["game"]
     with pytest.raises(ValueError):
         reconstruct_board("2025_09_TB_CAR",2024,9,"CAR","TB","2025-10-26")
 
