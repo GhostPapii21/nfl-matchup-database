@@ -55,6 +55,24 @@ def grade(sim, actual, game_id, cutoff, board_audit, source_hash):
         trials=row.get("trial_count") or 0
         if not isinstance(mean,(int,float)) or not math.isfinite(mean) or trials<100000:
             raise ValueError(f"invalid 100k historical run result {pid} {market}")
+        # Predeclared fixed thresholds are scored separately from historical
+        # sportsbook prices, which this board cannot authenticate. The event
+        # is inclusive (>=t), represented as over t-0.5 for the binary scorer.
+        for fixed in row.get("audit_threshold_probabilities") or []:
+            t=fixed.get("threshold");pf=fixed.get("probability")
+            if (fixed.get("event")!="stat_gte_threshold" or
+                not isinstance(t,(int,float)) or not isinstance(pf,(int,float)) or not 0<=pf<=1):
+                continue
+            yy=int(value>=t)
+            records.append({"game_id":game_id,"season":int(game_id[:4]),
+                "player_id":pid,"player_name":row.get("player_name"),
+                "team":row.get("team"),"method":row["method"],"market":market,
+                "line":float(t)-0.5,"fixed_threshold":t,"actual":value,
+                "actual_over":yy,"raw_p_over":float(pf),
+                "brier":(pf-yy)**2,"model_mean":float(mean),
+                "prediction_source_cutoff":cutoff,
+                "prediction_input_hash":row.get("input_hash"),
+                "market_source":"PREDECLARED_FIXED_RESEARCH_THRESHOLD_NOT_BOOK_QUOTE"})
         for q in row.get("line_probabilities") or []:
             line=q.get("line");p=q.get("p_over")
             if not isinstance(line,(int,float)) or not isinstance(p,(int,float)) or not 0<=p<=1:continue
