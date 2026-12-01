@@ -1,0 +1,646 @@
+{
+  "schema": "historical_v733_replay_preflight/1",
+  "audited_at_utc": "2026-12-01T10:48:31.307541+00:00",
+  "current_engine": "sim_v7.3.3-target-tilt-guard",
+  "seasons": [
+    2024,
+    2025,
+    2026
+  ],
+  "sources": {
+    "pbp_2024": {
+      "path": "data/historical/nflverse/play_by_play_2024.parquet",
+      "size_bytes": 20597560,
+      "sha256": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "pbp_2025": {
+      "path": "fixtures/week8/phase_walk/src/pbp25.parquet",
+      "size_bytes": 20337029,
+      "sha256": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "pbp_2026_frozen": {
+      "path": "data/historical/nflverse/pbp_2026_w1_11_pulled_20261124T1717ET.parquet",
+      "size_bytes": 13183611,
+      "sha256": "7232b5520edfe2a9c25496e9e995ce6b39805399f9f4f74a6b5f9d6d3467ed5a",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "pbp_2026_updated": {
+      "path": "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet",
+      "size_bytes": 14157240,
+      "sha256": "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084",
+      "manifest_sha256": "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    },
+    "players": {
+      "path": "fixtures/players.parquet",
+      "size_bytes": 3395062,
+      "sha256": "02ff5524ef4a96b492d6855c97d10888761bab242e16e125bacd8888133956b8",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "snaps_2024": {
+      "path": "data/historical/nflverse/snap_counts_2024.parquet",
+      "size_bytes": 240862,
+      "sha256": "9ec66a0c755939b329d4eba3f90e716bb874b5a6544f325ba220f003991ff99f",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "snaps_2025": {
+      "path": "data/historical/nflverse/snaps_2025.parquet",
+      "size_bytes": 242046,
+      "sha256": "47220218fecda7af7ee5b0272a8ecce7c1bfb1f4e1f0a2c8c90047571728ce20",
+      "manifest_sha256": null,
+      "manifest_hash_verified": false,
+      "status": "PRESENT_NOT_MANIFESTED"
+    },
+    "snaps_2026": {
+      "path": "data/historical/nflverse/snaps_2026_w1_12_pulled_20261130T0230Z.parquet",
+      "size_bytes": 155769,
+      "sha256": "cb8b5b09ed3907621a2dd662b38ebf18c4b50972297291de2168e6fcf6b25e50",
+      "manifest_sha256": "cb8b5b09ed3907621a2dd662b38ebf18c4b50972297291de2168e6fcf6b25e50",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    },
+    "ftn_2025": {
+      "path": "data/historical/nflverse/charting/ftn_charting_2025.parquet",
+      "size_bytes": 556492,
+      "sha256": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+      "manifest_sha256": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    },
+    "ftn_2026": {
+      "path": "data/historical/nflverse/charting/ftn_charting_2026.parquet",
+      "size_bytes": 346364,
+      "sha256": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+      "manifest_sha256": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    },
+    "ngs_receiving": {
+      "path": "data/historical/nflverse/charting/ngs_receiving.parquet",
+      "size_bytes": 1182761,
+      "sha256": "70d728d91ac99bf4fd1ea78006f90b71e2ac1bcc9156820a9e0dbf82190c088f",
+      "manifest_sha256": "70d728d91ac99bf4fd1ea78006f90b71e2ac1bcc9156820a9e0dbf82190c088f",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    },
+    "roster_weekly_2026": {
+      "path": "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261130T0230Z.parquet",
+      "size_bytes": 823650,
+      "sha256": "dcb6312f3e84a3f839c7abb0ee37194b8cfafb05f6f7dc138254835068ab7457",
+      "manifest_sha256": "dcb6312f3e84a3f839c7abb0ee37194b8cfafb05f6f7dc138254835068ab7457",
+      "manifest_hash_verified": true,
+      "status": "HASH_VERIFIED"
+    }
+  },
+  "grades_in_inventory": 38,
+  "complete_grades": 29,
+  "summary_only": 9,
+  "years": {
+    "2024": {
+      "grading_inventory_games": 0,
+      "historical_pbp_status": "PRESENT_NOT_MANIFESTED",
+      "model_replay_inputs_possible": true,
+      "committed_pregame_boards_dated_before_game": 0,
+      "independently_verified_book_quote_snapshots": 0
+    },
+    "2025": {
+      "grading_inventory_games": 0,
+      "historical_pbp_status": "PRESENT_NOT_MANIFESTED",
+      "model_replay_inputs_possible": true,
+      "committed_pregame_boards_dated_before_game": 0,
+      "independently_verified_book_quote_snapshots": 0
+    },
+    "2026": {
+      "grading_inventory_games": 25,
+      "historical_pbp_status": "HASH_VERIFIED",
+      "model_replay_inputs_possible": true,
+      "committed_pregame_boards_dated_before_game": 20,
+      "independently_verified_book_quote_snapshots": 0
+    }
+  },
+  "board_audits": [
+    {
+      "game_id": "2026_09_ARI_SEA",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_CIN_ATL",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_CLE_NO",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_DAL_IND",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_DEN_CAR",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_DET_MIA",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_GB_NE",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_HOU_LAC",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_LAR_WAS",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_LV_SF",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_NYG_PHI",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_NYJ_KC",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_09_TB_CHI",
+      "board_status": "MISSING",
+      "pregame_snapshot_certified": false
+    },
+    {
+      "game_id": "2026_10_BUF_NYJ",
+      "season": 2026,
+      "game_date": "2026-11-15",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-14",
+        "board_built_utc": "2026-11-14",
+        "book_retrieved_utc": "2026-11-14"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "e307ea9685eaadb4857c6d7cf35ec76a5fefe6c058bb0c94eab79b94e0f799a7",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_10_LAC_BAL",
+      "season": 2026,
+      "game_date": "2026-11-16",
+      "board_status": "UNVERIFIED_OR_POSTGAME_BOARD",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-16",
+        "board_built_utc": "2026-11-16",
+        "book_retrieved_utc": null
+      },
+      "snapshot_predates_game_date": false,
+      "book_capture_predates_game_date": false,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "a9b6eaffbc448efede73d38efba2b3a17877406825a8e2159188fa95709fb744",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_10_NE_DET",
+      "season": 2026,
+      "game_date": "2026-11-15",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-14",
+        "board_built_utc": "2026-11-14",
+        "book_retrieved_utc": "2026-11-14"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "720ccc1d68a6b144f668244395ae53f8de2fbe360fb1bcb4468f08b6ecbdbdb3",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_10_WAS_NYG",
+      "season": 2026,
+      "game_date": "2026-11-12",
+      "board_status": "UNVERIFIED_OR_POSTGAME_BOARD",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-13",
+        "board_built_utc": "2026-11-13",
+        "book_retrieved_utc": "2026-11-13"
+      },
+      "snapshot_predates_game_date": false,
+      "book_capture_predates_game_date": false,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "435aa2f19409150bf5bdae94dbc927221c84dd68050c3eca93515f97d7e3c0d8",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_ARI_KC",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "c7bc72a6bcf562b8384b8d102044afebdb0b02ebc14766db1c06af6fcf4069b2",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "3f092d233d83ce302334ac469fc0038cbc9f638bea6d9248aee9f44d308fb6d7",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_CIN_WAS",
+      "season": 2026,
+      "game_date": "2026-11-23",
+      "board_status": "UNVERIFIED_OR_POSTGAME_BOARD",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-23",
+        "board_built_utc": "2026-11-23",
+        "book_retrieved_utc": "2026-11-23"
+      },
+      "snapshot_predates_game_date": false,
+      "book_capture_predates_game_date": false,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "f651ede088fe5efd5dd5f4197a00bcb2f3a9e19d551a11945ed4eeff6167adeb",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "e46001481dea0c8db36eb577800da63b0889f926a13e1b50b744f3c06af1c9cb",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_MIN_SF",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "UNVERIFIED_OR_POSTGAME_BOARD",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-23",
+        "board_built_utc": "2026-11-23",
+        "book_retrieved_utc": "2026-11-23"
+      },
+      "snapshot_predates_game_date": false,
+      "book_capture_predates_game_date": false,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "35c2183a0dae5c1f87fe4d8f98bf1f15fe00f9618417ee5b28f6258eafdb64bb",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "67eb44c681ec8e1cb1c8dd8175178d555a62fb8f3d920e5d4a3f826edb4656f6",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_NYJ_LAC",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "e2827302fd50bcd6548c394c2e3279172f36161c7e0aeb643630dcd86df3e4b7",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_PIT_PHI",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "df8879f256735c71f10669b21d1a994a1f1f3afe840eee81b2333b4f1843e16c",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "0cbbe508e2dee68cd8c11c017a07479fba25a3ae3cb6e9eb75e558f5f7362ee8",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "season": 2026,
+      "game_date": "2026-11-22",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-21",
+        "board_built_utc": "2026-11-21",
+        "book_retrieved_utc": "2026-11-20"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "9e0e3daf880fb2a71e130f5012e192babadd17d8c3996eea39c9bc1c2a052591",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "5fb29d2b0df18018b0c0ac7e2c0349ed1788f39f1830b4e5cbe963e8c9d72e27",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "c75817fc150fcfd176667ce04ba7c34641ebe69758c7a226cebb40af9029de84",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "season": 2026,
+      "game_date": "2026-11-30",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "0a3e37e2312596012e54d709fc43d04dd4145b7208cb550110bc3f347afc068f",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "season": 2026,
+      "game_date": "2026-11-27",
+      "board_status": "UNVERIFIED_OR_POSTGAME_BOARD",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-27",
+        "board_built_utc": "2026-11-27",
+        "book_retrieved_utc": "2026-11-27"
+      },
+      "snapshot_predates_game_date": false,
+      "book_capture_predates_game_date": false,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "966884f1b126c3b6c1f5ffda7014604f0d6f9cfe4e4fdc976e7244ad50aaf893",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "55ed438e14ce052abd0dfab224c006079b7b1e20bb9698dab85d2966bd87c89d",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "39fa073a0823fd67f908d6f28308fa2eebb107c739503411fee663e2ab9308aa",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "c8387d911cf9b26a85f6ca37118710c7ed37c1f3b8171f8086daa5a85b28cc65",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "8946ac3d01ba96a3613172c5763f2413101aaebcb1e2ee7fb820fe46c77e26a2",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "c2bf1ea01873bc56de6bf32b3711e72d4cc1dc56b8da54474accc4086c664749",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "5e12c372d5531c5e941fef32645c9c1f345e1d641b8c55ffc23627a18e571a4f",
+      "postgame_result_field_present": true
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "season": 2026,
+      "game_date": "2026-11-29",
+      "board_status": "PREDATES_GAME_DATE",
+      "observed_dates": {
+        "board_generated_utc": "2026-11-28",
+        "board_built_utc": "2026-11-28",
+        "book_retrieved_utc": "2026-11-28"
+      },
+      "snapshot_predates_game_date": true,
+      "book_capture_predates_game_date": true,
+      "book_quote_individual_last_update_certified": false,
+      "pregame_snapshot_certified": false,
+      "board_sha256": "69d354e9966d14473a41e8dfd30085bfe80d950caac93456c7b428d7246dcf6a",
+      "postgame_result_field_present": true
+    }
+  ],
+  "missing_or_hash_mismatch_sources": [],
+  "basic_pbp_player_replay_inputs_ready": true,
+  "certification_status": "NOT_CERTIFIED_UNTIL_CHRONOLOGICAL_HOLDOUT",
+  "rules": {
+    "only_history_before_game": true,
+    "game_cutoff_exclusive": true,
+    "no_postgame_board_features": true,
+    "never_infer_archived_book_update_from_retrieval": true,
+    "untouched_final_holdout_required": true,
+    "market_by_market_validation": true
+  },
+  "notes": [
+    "Past games may be replayed using today's engine so long as as-of data is truly pregame.",
+    "Game results and future opponent personnel must never enter features.",
+    "Potential player markets can be backtested with final stat labels; betting ROI needs historical real quotes.",
+    "A completed simulation cannot substitute for current-version probability calibration."
+  ],
+  "source_run_id": "crn-dc7a9juq1p3s73eg7ul0",
+  "source_log_timestamp": "2026-12-01T10:48:31.368904645Z",
+  "persisted_at_utc": "2026-12-01T11:00:06.510Z"
+}
