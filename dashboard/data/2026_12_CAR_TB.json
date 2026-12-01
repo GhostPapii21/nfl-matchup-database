@@ -30864,7 +30864,242 @@
       "draftkings_page_states_refresh_every_five_minutes": true,
       "draftkings_direct_event_page_fetch": "HTTP 403 from public web fetch",
       "direct_book_quote_lock_certified": false,
-      "note": "The observed pages were not merged into the locked research price reference or treated as per-quote timestamp-certified executable offers."
+      "note": "FanDuel prices were visible on the book's team odds page; per-quote update times were not shown. DraftKings event page returned HTTP 403; listed DraftKings Network offers are its public player-prop mirror (says refreshed every five minutes) and are not certified direct executable quotes. These observations are separate from and do not replace the stale research price lock.",
+      "capture_local_et": "2026-11-30 19:06:24 EST",
+      "fanduel_quotes_observed": [
+        {
+          "market": "spread",
+          "player": "CAR",
+          "line": "+3.5",
+          "american": -120
+        },
+        {
+          "market": "spread",
+          "player": "TB",
+          "line": "-3.5",
+          "american": 100
+        },
+        {
+          "market": "moneyline",
+          "player": "CAR",
+          "american": 160
+        },
+        {
+          "market": "moneyline",
+          "player": "TB",
+          "american": -190
+        },
+        {
+          "market": "total",
+          "player": "game",
+          "line": 43.5,
+          "side": "over",
+          "american": -110
+        },
+        {
+          "market": "total",
+          "player": "game",
+          "line": 43.5,
+          "side": "under",
+          "american": -110
+        },
+        {
+          "market": "rushing_yards",
+          "player": "Chuba Hubbard",
+          "line": 65.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Chuba Hubbard",
+          "line": 17.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receptions",
+          "player": "Chuba Hubbard",
+          "line": 2.5,
+          "side": "over",
+          "american": -140
+        },
+        {
+          "market": "anytime_td",
+          "player": "Chuba Hubbard",
+          "american": 100
+        },
+        {
+          "market": "passing_yards",
+          "player": "Bryce Young",
+          "line": 235.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Tetairoa McMillan",
+          "line": 56.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Jalen Coker",
+          "line": 45.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Darren Waller",
+          "line": 28.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receptions",
+          "player": "Tommy Tremble",
+          "line": 2.5,
+          "side": "over",
+          "american": 126
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Mitchell Evans",
+          "line": 10.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "rushing_yards",
+          "player": "Bucky Irving",
+          "line": 82.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "rushing_yards",
+          "player": "Kenny Gainwell",
+          "line": 22.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "passing_yards",
+          "player": "Baker Mayfield",
+          "line": 203.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Ted Hurst III",
+          "line": 23.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Cade Otton",
+          "line": 25.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Emeka Egbuka",
+          "line": 37.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Chris Godwin Jr.",
+          "line": 22.5,
+          "side": "over",
+          "american": -113
+        },
+        {
+          "market": "receiving_yards",
+          "player": "Tez Johnson",
+          "line": 10.5,
+          "side": "over",
+          "american": -113
+        }
+      ],
+      "draftkings_network_quotes_observed": [
+        {
+          "market": "anytime_td",
+          "player": "Bucky Irving",
+          "american": -165
+        },
+        {
+          "market": "anytime_td",
+          "player": "Chuba Hubbard",
+          "american": 105
+        },
+        {
+          "market": "anytime_td",
+          "player": "Tetairoa McMillan",
+          "american": 190
+        },
+        {
+          "market": "anytime_td",
+          "player": "Darren Waller",
+          "american": 390
+        },
+        {
+          "market": "anytime_td",
+          "player": "Emeka Egbuka",
+          "american": 205
+        },
+        {
+          "market": "anytime_td",
+          "player": "Jalen Coker",
+          "american": 310
+        },
+        {
+          "market": "anytime_td",
+          "player": "Ted Hurst",
+          "american": 390
+        },
+        {
+          "market": "anytime_td",
+          "player": "Chris Godwin",
+          "american": 450
+        },
+        {
+          "market": "anytime_td",
+          "player": "Cade Otton",
+          "american": 370
+        },
+        {
+          "market": "rushing_yards_alt",
+          "player": "Bucky Irving",
+          "line": "80+",
+          "american": -136
+        },
+        {
+          "market": "rushing_yards_alt",
+          "player": "Chuba Hubbard",
+          "line": "100+",
+          "american": 345
+        },
+        {
+          "market": "receiving_yards_alt",
+          "player": "Emeka Egbuka",
+          "line": "60+",
+          "american": 237
+        },
+        {
+          "market": "receiving_yards_alt",
+          "player": "Tetairoa McMillan",
+          "line": "60+",
+          "american": 103
+        }
+      ],
+      "quote_level_timestamps_verified": false
     }
   },
   "data_gaps": {},
