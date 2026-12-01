@@ -9,7 +9,7 @@ from pathlib import Path
 METHODS = ("mc", "bias", "gr")
 SCRIPTS = ("favorite_controls", "competitive", "underdog_chases")
 RESIDUAL = "residual"
-ENGINE = "sim_v7.3.0-opportunity-last5"
+from engines.sim_v7.engine import ENGINE_VERSION as ENGINE
 
 
 def _cells(records, scripts, required):
@@ -233,7 +233,8 @@ def main(argv=None):
     a.summary.parent.mkdir(parents=True, exist_ok=True)
     a.summary.write_text(json.dumps(body, indent=2) + "\n")
     print(json.dumps({"all_ok": body["all_ok"], "verified": body["verified_games"],
-                      "expected": body["expected_games"], "summary": str(a.summary)}))
+                      "expected": body["expected_games"], "summary": str(a.summary),
+                      "game_errors": {x.get("game_id",str(i)): x["errors"] for i,x in enumerate(rows) if x.get("errors")}}))
     return 0 if body["all_ok"] else 1
 
 

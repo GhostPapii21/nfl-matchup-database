@@ -90,6 +90,17 @@ def book_lines(board: dict, ctxs: dict) -> dict:
             out[kind] = dict(sides=mk.get("sides"), lines=lines)
         elif kind in BOOK_MARKETS and norm(who) in name2id:
             out.setdefault((name2id[norm(who)], BOOK_MARKETS[kind]), []).extend(lines)
+    # Last-observed external odds are research thresholds, not book-verified
+    # quotes; keep an explicit non-actionable source label.
+    from tools.research_line_thresholds import load as research_lines
+    gid=(board.get("game") or {}).get("game_id","")
+    for (name,market),vals in research_lines(gid).items():
+        gs=name2id.get(norm(name))
+        if gs is None:continue
+        existing=out.setdefault((gs,market),[])
+        for line in vals:
+            if not any(x.get("book")=="research_reference" and x.get("line")==line for x in existing):
+                existing.append({"book":"research_reference","line":line,"verified_book_quote":False})
     return out
 
 
@@ -435,9 +446,18 @@ def main(argv=None):
     r.add_argument("--n", type=int, default=100_000)
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
+    r.add_argument("--cutoff", help="Exclusive pregame date, YYYY-MM-DD; default preserves frozen baseline")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
+    global SOURCE_CUTOFF
+    if a.cmd == "run" and a.cutoff:
+        from datetime import date
+        cutoff = date.fromisoformat(a.cutoff)
+        if a.slate and cutoff > date.fromisoformat(a.slate):
+            ap.error("cutoff must not be after slate date")
+        SOURCE_CUTOFF = cutoff.isoformat()
+        D.configure_pbp_asof(SOURCE_CUTOFF)
     if a.cmd == "smoke":
         d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
         d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)

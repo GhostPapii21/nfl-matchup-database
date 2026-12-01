@@ -1,0 +1,173 @@
+{
+  "schema": "v733_historical_pilot_research_receipt/1",
+  "recorded_at_utc": "2026-12-01T10:57:52.962Z",
+  "source_run": "crn-dc7aec95efls73fp2k80",
+  "game_id": "2024_09_CHI_ARI",
+  "season": 2024,
+  "source_type": "RECONSTRUCTED_STATIC_SCHEDULE_ONLY",
+  "strictly_research_only": true,
+  "calibration_certified": false,
+  "full_pregame_feature_parity": false,
+  "current_engine": "sim_v7.3.3-target-tilt-guard",
+  "scorecard": {
+    "game_id": "2024_09_CHI_ARI",
+    "season": 2024,
+    "fixed_threshold_market_rows": 1434,
+    "market_method_scores": [
+      {
+        "market": "anytime_td",
+        "method": "bias",
+        "n": 28,
+        "brier": 0.121099
+      },
+      {
+        "market": "anytime_td",
+        "method": "gr",
+        "n": 28,
+        "brier": 0.144702
+      },
+      {
+        "market": "anytime_td",
+        "method": "mc",
+        "n": 28,
+        "brier": 0.121211
+      },
+      {
+        "market": "pass_yds",
+        "method": "bias",
+        "n": 10,
+        "brier": 0.076412
+      },
+      {
+        "market": "pass_yds",
+        "method": "gr",
+        "n": 10,
+        "brier": 0.098196
+      },
+      {
+        "market": "pass_yds",
+        "method": "mc",
+        "n": 10,
+        "brier": 0.077765
+      },
+      {
+        "market": "rec_yds",
+        "method": "bias",
+        "n": 70,
+        "brier": 0.074677
+      },
+      {
+        "market": "rec_yds",
+        "method": "gr",
+        "n": 70,
+        "brier": 0.086636
+      },
+      {
+        "market": "rec_yds",
+        "method": "mc",
+        "n": 70,
+        "brier": 0.074627
+      },
+      {
+        "market": "receptions",
+        "method": "bias",
+        "n": 70,
+        "brier": 0.08074
+      },
+      {
+        "market": "receptions",
+        "method": "gr",
+        "n": 70,
+        "brier": 0.10763
+      },
+      {
+        "market": "receptions",
+        "method": "mc",
+        "n": 70,
+        "brier": 0.080725
+      },
+      {
+        "market": "rush_att",
+        "method": "bias",
+        "n": 80,
+        "brier": 0.017074
+      },
+      {
+        "market": "rush_att",
+        "method": "gr",
+        "n": 80,
+        "brier": 0.035262
+      },
+      {
+        "market": "rush_att",
+        "method": "mc",
+        "n": 80,
+        "brier": 0.017151
+      },
+      {
+        "market": "rush_rec_yds",
+        "method": "bias",
+        "n": 70,
+        "brier": 0.133231
+      },
+      {
+        "market": "rush_rec_yds",
+        "method": "gr",
+        "n": 70,
+        "brier": 0.144177
+      },
+      {
+        "market": "rush_rec_yds",
+        "method": "mc",
+        "n": 70,
+        "brier": 0.133521
+      },
+      {
+        "market": "rush_yds",
+        "method": "bias",
+        "n": 80,
+        "brier": 0.044052
+      },
+      {
+        "market": "rush_yds",
+        "method": "gr",
+        "n": 80,
+        "brier": 0.059152
+      },
+      {
+        "market": "rush_yds",
+        "method": "mc",
+        "n": 80,
+        "brier": 0.044043
+      },
+      {
+        "market": "targets",
+        "method": "bias",
+        "n": 70,
+        "brier": 0.091488
+      },
+      {
+        "market": "targets",
+        "method": "gr",
+        "n": 70,
+        "brier": 0.122507
+      },
+      {
+        "market": "targets",
+        "method": "mc",
+        "n": 70,
+        "brier": 0.09118
+      }
+    ],
+    "certification_status": "NOT_ELIGIBLE_SCHEDULE_ONLY"
+  },
+  "real_executed": true,
+  "model_draws_min_per_primary_scenario": 100000,
+  "persisted_full_player_rows": false,
+  "limitations": [
+    "No authenticated historical bookmaker prices",
+    "Schedule-only model assumptions lack injuries/weather/verified starters",
+    "Only game-level aggregate threshold scores persisted; full player rows remain in ephemeral Render filesystem",
+    "Derived bias output is not an independent fourth method"
+  ]
+}

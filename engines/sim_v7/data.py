@@ -20,6 +20,31 @@ PBP_FILES = {
     2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
     2026: "data/historical/nflverse/pbp_2026_w1_11_pulled_20261124T1717ET.parquet",
 }
+# Preserve the original Week-11 source for frozen pre-Nov-30 replays.
+# For new dates, require the Week-12 source explicitly, never silently fall back.
+PBP_2026_FROZEN = PBP_FILES[2026]
+PBP_2026_UPDATED = "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet"
+PBP_2026_UPDATED_SHA256 = "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084"
+
+def configure_pbp_asof(cutoff: str) -> str:
+    """Select only a locally verified source; feature builders still filter game_date < cutoff."""
+    from datetime import date
+    dt = date.fromisoformat(cutoff)
+    rel = PBP_2026_UPDATED if dt >= date(2026, 11, 30) else PBP_2026_FROZEN
+    full = os.path.join(REPO, rel)
+    if not os.path.isfile(full):
+        raise FileNotFoundError(f"required historical PBP source is missing for {cutoff}: {rel}")
+    if rel == PBP_2026_UPDATED and sha256_file(full) != PBP_2026_UPDATED_SHA256:
+        raise ValueError("2026 Week-12 historical source SHA256 does not match validated manifest")
+    if PBP_FILES[2026] != rel:
+        PBP_FILES[2026] = rel
+        _CACHE.pop("pbp", None)
+        _CACHE.pop("prov", None)
+        for k in tuple(_CACHE):
+            if isinstance(k, tuple) and k and k[0] in ("team", "league"):
+                _CACHE.pop(k, None)
+    return rel
+
 PLAYERS_FILE = "fixtures/players.parquet"
 GAMES_FILE = "data/historical/nflverse/games.csv"
 NV = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
@@ -298,6 +323,17 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     dra = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).size()
     extra["pa"] = idx.map(dpas).fillna(0).astype(float).to_numpy()
     extra["ra"] = idx.map(dra).fillna(0).astype(float).to_numpy()
+    # Account for every historical rush from inactive, unselected or unknown rushers.
+    # Preserve both the modeled totals and the true team totals for GR redistribution.
+    all_rush = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).agg(
+        car=("rush_attempt", "size"), rushyds=("rushing_yards", "sum"),
+        rushtd=("rush_touchdown", "sum")).reindex(idx).fillna(0)
+    for field, modeled_field in (("car", "car"), ("rushyds", "rushyds"), ("rushtd", "rushtd")):
+        modeled = sum((extra[f"{gs}|{modeled_field}"] for gs in ids), np.zeros(len(d)))
+        diff = all_rush[field].to_numpy(float) - modeled
+        if field != "rushyds" and (diff < -1e-7).any():
+            raise ValueError(f"GR unmodeled {field} negative: QB aggregation or double attribution")
+        extra[f"unmodeled|{field}"] = np.maximum(diff, 0) if field != "rushyds" else diff
     d = pd.concat([d.reset_index(drop=True), pd.DataFrame(extra)], axis=1)
     # --- efficiency samples + red zone
     pas = s[(s.pass_attempt == 1) & (s.sack != 1)]

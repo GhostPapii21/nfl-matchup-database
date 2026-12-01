@@ -82,7 +82,14 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
         qb = next((p["gsis"] for p in plist if p.get("role") == "QB"), None)
         c = census(tm, 2026, week, cutoff, base, exclude)
         cen[tm] = c
-        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) | (base - exclude))
+        if c.empty or c.player_id.duplicated().any():
+            raise ValueError(f"{tm}: missing or duplicate roster census")
+        rejected = set(c.loc[c.reason.str.startswith("EXCLUDED"), "player_id"]) | exclude
+        if base - set(c.player_id) - exclude:
+            raise ValueError(f"{tm}: base players missing from roster census")
+        rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) - rejected)
+        if not qb or qb in exclude:
+            raise ValueError(f"{tm}: missing or excluded starting QB")
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         qbs[tm] = qb
         specs[tm] = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS["V3_plus_def_completion"])
@@ -113,7 +120,9 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
             j = sp.rushers.index(pid) if pid in sp.rushers else None
             mk = {m: player_markets(o[m], i, j) for m in MODES}
             for market, x in mk["matchup"].items():
-                lines = sorted(books.get((nm, market if market != "receptions" else "rec"), []))
+                from tools.research_line_thresholds import thresholds as price_thresholds
+                lines = sorted(set(books.get((nm, market if market != "receptions" else "rec"), [])) |
+                               set(price_thresholds(nm, market, gid)))
                 base_rec = dict(game_id=gid, player_id=pid, player_name=nm, team=tm, position=sp.pos[i],
                                 method="sp", market=market, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")

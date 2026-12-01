@@ -259,7 +259,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     ev = evidence(a.game, a.sim_dir, a.sp_dir, a.dooe_dir)
     print(json.dumps(ev, indent=1))
-    return 0 if ev["three_distinct_methods"] else 3
+    required = {"mc", "gr", "sp", "dooe"} if a.dooe_dir else set()
+    complete = all(ev["methods"].get(m, {}).get("status") == "VERIFIED" for m in required)
+    return 0 if ev["three_distinct_methods"] and complete else 3
 
 
 if __name__ == "__main__":

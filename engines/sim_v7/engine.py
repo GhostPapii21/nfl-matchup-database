@@ -49,7 +49,7 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
+ENGINE_VERSION = "sim_v7.3.3-target-tilt-guard"
 
 
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
@@ -135,10 +135,12 @@ def _coverage_share_means(ctx, rec_ids, adj) -> list:
     """Historical Beta means tilted by coverage allocation multipliers (inferred/measured mix)."""
     base = _shares(ctx, "tgt", "pa", rec_ids) if rec_ids else []
     alloc = (adj.get("coverage_allocation") or {}).get("receivers") or {}
+    from . import opportunity as OP
     out = []
     for i, gs in enumerate(rec_ids):
         m, v = base[i]
-        mult = float((alloc.get(gs) or {}).get("target_share_multiplier") or 1.0)
+        raw_mult = (alloc.get(gs) or {}).get("target_share_multiplier")
+        mult = OP.bounded_matchup_multiplier(1.0 if raw_mult is None else raw_mult)
         # Board target-share levels are applied once by opportunity.allocate_means.
         # Coverage here changes matchup-specific allocation only, avoiding double counting.
         m = float(np.clip(m * mult, 1e-3, 0.85))
@@ -232,7 +234,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
                                         opportunity.get("rushers") or {}, reserve=.02,
                                         recent_five=OW.shares(ctx, rush_ids, "carry"),
-                                        fill_reserve=RUSH_FILL_RESERVE)
+                                        fill_reserve=RUSH_FILL_RESERVE,
+                                        max_vacancy_uplift=.12)
         shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
@@ -347,6 +350,10 @@ class DrivePool:
         self.keys = stat_keys(ctx)
         cols = [f"{g}|{s}" for g, s in self.keys]
         self.S = d[cols].to_numpy(np.float32)
+        self.M = np.column_stack([
+            d[c].to_numpy(np.float32) if c in d else np.zeros(len(d), np.float32)
+            for c in ("unmodeled|car", "unmodeled|rushyds", "unmodeled|rushtd")
+        ])
         self.dur = d.dur.to_numpy(np.float64)
         self.off = d.off_pts.to_numpy(np.float32)
         self.dfp = d.def_pts.to_numpy(np.float32)
@@ -399,6 +406,10 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    from .gr_redistribution import stat_scalers
+    scales = [stat_scalers(p.keys, p.def_factor_yards) for p in pools]
+    missing_scales = [np.asarray([1.0,p.def_factor_yards,1.0],np.float32) for p in pools]
+    missing = [np.zeros((n, 3), np.float32) for _ in pools]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -433,13 +444,32 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             score[m, 1 - t] += dfp
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
-            acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
+            acc[t][m] += P.S[idx] * scales[t]
+            missing[t][m] += P.M[idx] * missing_scales[t]
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
     out = {}
+    from . import gr_redistribution as GRR
     for ti, t in enumerate(teams):
-        for j, (g, s) in enumerate(pools[ti].keys):
+        ctx = ctxs[t]
+        keys = pools[ti].keys
+        eligible = [p for p in ctx.players.itertuples(index=False)
+                    if p.role != "QB" and (p.gsis, "car") in keys]
+        indices = [keys.index((p.gsis,"car")) for p in eligible]
+        yd_indices = [keys.index((p.gsis,"rushyds")) for p in eligible]
+        past = ctx.pgame.groupby("gsis").car.sum().to_dict()
+        weights = [max(float(past.get(p.gsis,0)),0) for p in eligible]
+        assigned = GRR.redistribute(rng, np.rint(np.maximum(missing[ti][:,0],0)),
+                                    missing[ti][:,1], weights,
+                                    acc[ti][:,indices] if indices else np.zeros((n,0)))
+        for i,j in enumerate(indices):
+            acc[ti][:,j] += assigned["carries"][:,i]
+            acc[ti][:,yd_indices[i]] += assigned["yards"][:,i]
+        out[f"{t}|unassigned_rush_attempts"] = assigned["other_carries"].astype(np.float32)
+        out[f"{t}|unassigned_rush_yards"] = assigned["other_yards"].astype(np.float32)
+        out[f"{t}|unassigned_rush_tds"] = missing[ti][:,2].astype(np.float32)
+        for j, (g, s) in enumerate(keys):
             out[f"{g}|{s}"] = acc[ti][:, j]
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):

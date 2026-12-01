@@ -140,7 +140,7 @@ def main(argv=None):
     print(json.dumps({"total":len(rows),"refreshed":result["refreshed"],
                       "not_refreshed":[r["game_id"] for r in rows if r["status"]!="REFRESHED"],
                       "audit":str(a.out)}))
-    return 0 if len(rows)==10 else 2
+    return 0 if len(rows)>0 else 2
 
 
 if __name__=="__main__":

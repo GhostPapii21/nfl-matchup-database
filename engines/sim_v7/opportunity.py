@@ -68,7 +68,8 @@ def blended_share(history: float, observed: float | None, *, weight: float = .50
 def allocate_means(history: list, ids: list, priors: dict, *,
                    reserve: float = .03, weight: float = .50,
                    recent_five: dict | None = None, recent_weight: float = .25,
-                   fill_reserve: bool = False, cap: float = .95) -> list:
+                   fill_reserve: bool = False, cap: float = .95,
+                   max_vacancy_uplift: float | None = None) -> list:
     """Blend player opportunity priors while preserving an explicit other-player bucket.
 
     fill_reserve=True (used for carries): when the modelled active players' shares sum to LESS than
@@ -91,8 +92,16 @@ def allocate_means(history: list, ids: list, priors: dict, *,
     s = sum(x[0] for x in means)
     if s > 0 and (s > 1-reserve or fill_reserve):
         scale = (1-reserve)/s
+        if max_vacancy_uplift is not None:
+            # A vacated teammate share is NOT proof that a single available runner inherits it.
+            # Keep unresolved volume in OTHER until audited role/availability evidence exists.
+            if not math.isfinite(max_vacancy_uplift) or not 0 <= max_vacancy_uplift <= 1:
+                raise ValueError("max_vacancy_uplift must be within [0,1]")
         for x in means:
-            x[0] = min(x[0]*scale, cap)
+            proposed = x[0] * scale
+            if max_vacancy_uplift is not None and fill_reserve and scale > 1:
+                proposed = min(proposed, x[0] + max_vacancy_uplift)
+            x[0] = min(proposed, cap)
     return [(float(m), float(v)) for m,v in means]
 
 
@@ -110,3 +119,13 @@ def blend_recent_catch_rate(baseline: float, recent: dict | None,
     if rate is None or targets is None or targets < min_targets or not 0<=rate<=1:
         return base
     return max(.01,min(.99,(1-weight)*base+weight*rate))
+
+def bounded_matchup_multiplier(value, max_abs_tilt=.15):
+    """Conservative uncertainty guard for observational WR/CB matchup multipliers.
+
+    This is an engineering bound, NOT a fitted predictive calibration.
+    """
+    x=_number(value)
+    if x is None or x<=0 or not 0<=max_abs_tilt<1:
+        raise ValueError("invalid matchup target share multiplier")
+    return min(1+max_abs_tilt, max(1-max_abs_tilt, x))
