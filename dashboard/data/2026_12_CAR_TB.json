@@ -30968,7 +30968,11 @@
       "roof_status": "outdoors",
       "roof_source_url": "https://raymondjamesstadium.com/az-guide",
       "locked_forecast_inputs_changed": false,
-      "note": "No later NWS forecast update surfaced at retrieval; the weather value stored in the forecast input was left unchanged."
+      "note": "Rechecked at kickoff window; no newer NWS point-forecast issuance surfaced. Existing forecast lock remains unchanged.",
+      "rechecked_utc": "2026-12-01T00:29:00Z",
+      "latest_nws_text_forecast_url": "https://forecast.weather.gov/MapClick.php?FcstType=text&TextType=2&lat=27.9472&lg=english&lon=-82.4686&unit=0",
+      "latest_nws_issued_local": "2026-11-30 13:57 EST",
+      "kickoff_summary": "Mostly cloudy; 20% chance of showers; north wind around 5 mph during evening."
     },
     "kickoff_price_check": {
       "retrieved_utc": "2026-12-01T00:06:24Z",
@@ -30981,7 +30985,7 @@
       "draftkings_page_states_refresh_every_five_minutes": true,
       "draftkings_direct_event_page_fetch": "HTTP 403 from public web fetch",
       "direct_book_quote_lock_certified": false,
-      "note": "FanDuel prices were visible on the book's team odds page; per-quote update times were not shown. DraftKings event page returned HTTP 403; listed DraftKings Network offers are its public player-prop mirror (says refreshed every five minutes) and are not certified direct executable quotes. These observations are separate from and do not replace the stale research price lock.",
+      "note": "Public sources were rechecked. The latest retrievable book-labelled pages are not fresh, quote-level direct sportsbook captures at the 19:29 ET check; the locked price reference was not changed and none of these snapshots is represented as executable or current.",
       "capture_local_et": "2026-11-30 19:06:24 EST",
       "fanduel_quotes_observed": [
         {
@@ -31216,45 +31220,23 @@
           "american": 103
         }
       ],
-      "quote_level_timestamps_verified": false
+      "quote_level_timestamps_verified": false,
+      "rechecked_utc": "2026-12-01T00:29:00Z",
+      "freshness_status": "NO_FRESH_DIRECT_FD_DK_QUOTE_LOCK",
+      "latest_public_fanduel_reference": "https://slipsurgeon.com/props/nfl/2026-11-30-panthers-at-buccaneers/",
+      "fanduel_reference_observed_et": "2026-11-29 19:20",
+      "latest_public_draftkings_reference": "https://dknetwork.draftkings.com/2026/11/30/panthers-vs-buccaneers-player-prop-bet-splits/",
+      "draftkings_reference_observed_et": "2026-11-30 16:06",
+      "direct_fd_dk_quotes_retrieved_at_check": false
     }
   },
   "data_gaps": {},
-  "status": {
-    "0": "R",
-    "1": "E",
-    "2": "S",
-    "3": "E",
-    "4": "A",
-    "5": "R",
-    "6": "C",
-    "7": "H",
-    "8": "_",
-    "9": "O",
-    "10": "N",
-    "11": "L",
-    "12": "Y",
-    "13": "_",
-    "14": "N",
-    "15": "O",
-    "16": "T",
-    "17": "_",
-    "18": "B",
-    "19": "E",
-    "20": "T",
-    "21": "T",
-    "22": "I",
-    "23": "N",
-    "24": "G",
-    "25": "_",
-    "26": "A",
-    "27": "D",
-    "28": "V",
-    "29": "I",
-    "30": "C",
-    "31": "E",
+  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
+  "readiness": {
     "projection_ready": false,
+    "production_ready": false,
     "calibration": false,
-    "official_inactives_verified": true
+    "official_inactives_verified": true,
+    "last_updated_utc": "2026-12-01T00:29:00Z"
   }
 }
