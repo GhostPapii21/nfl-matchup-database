@@ -53,7 +53,8 @@ def test_book_edges_against_lines(tmp_path):
                                          "book_lines": {"rushing_yards": {"fair_line": 40.5, "fair_over": 0.5, "median": 40.5, "books": {"fanduel": 40.5}}}}]}}
     EB.attach_book_edges(e, {"CAR_vs_TB": side}, tmp_path)
     by = {x["player"]: x for x in e["book_edges"]}
-    assert by["Jalen Coker"]["lean"] == "under" and by["Jalen Coker"]["engine_over"] < 0.42
+    assert by["Jalen Coker"]["lean"] is None and by["Jalen Coker"]["engine_over"] < 0.42     # unders not shown (coin flip)
+    assert by["Jalen Coker"]["edge"] <= -0.08
     assert by["Chuba Hubbard"]["lean"] is None and by["Chuba Hubbard"]["role_check"]    # 64 vs 40.5: check news
     assert by["Chuba Hubbard"]["defense_explosive_rank"] is None
     assert by["Jalen Coker"]["defense_explosive_rank"] == 5

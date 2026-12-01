@@ -1,0 +1,168 @@
+{
+ "A_main_lines_wk10_12": {
+  "player_lines": 487,
+  "games": 28,
+  "weeks": [
+   10,
+   11,
+   12
+  ],
+  "over_rate": 0.501,
+  "market_said_over": 0.499,
+  "engine_said_over": 0.42,
+  "brier": {
+   "books_no_vig": 0.2501,
+   "blend": 0.2698,
+   "sim_v7": 0.2801,
+   "spatial": 0.2693
+  },
+  "over_leans_edge>=+0.08": {
+   "n": 50,
+   "won": 29,
+   "hit_rate": 0.58,
+   "books_said": 0.498,
+   "flat_roi_best_price": 0.119,
+   "roi_ci90_game_bootstrap": [
+    -0.063,
+    0.297
+   ],
+   "by_market": {
+    "rec_yds": {
+     "n": 20,
+     "hit": 0.65
+    },
+    "rush_yds": {
+     "n": 30,
+     "hit": 0.533
+    }
+   }
+  },
+  "under_leans_edge<=-0.08": {
+   "n": 168,
+   "won": 85,
+   "hit_rate": 0.506,
+   "books_said": 0.501,
+   "flat_roi_best_price": -0.035,
+   "roi_ci90_game_bootstrap": [
+    -0.144,
+    0.07
+   ],
+   "by_market": {
+    "rec_yds": {
+     "n": 140,
+     "hit": 0.507
+    },
+    "rush_yds": {
+     "n": 28,
+     "hit": 0.5
+    }
+   }
+  },
+  "check_news_|edge|>=0.25": {
+   "n": 51,
+   "won": null,
+   "hit_rate": null,
+   "books_said": 0.502,
+   "flat_roi_best_price": null,
+   "roi_ci90_game_bootstrap": null,
+   "by_market": null
+  },
+  "calibration_blend": [
+   {
+    "bucket": "(-1.0, -0.25]",
+    "n": 50,
+    "engine": 0.076,
+    "books": 0.498,
+    "obs": 0.48
+   },
+   {
+    "bucket": "(-0.25, -0.15]",
+    "n": 50,
+    "engine": 0.317,
+    "books": 0.499,
+    "obs": 0.38
+   },
+   {
+    "bucket": "(-0.15, -0.08]",
+    "n": 118,
+    "engine": 0.387,
+    "books": 0.499,
+    "obs": 0.542
+   },
+   {
+    "bucket": "(-0.08, 0.08]",
+    "n": 218,
+    "engine": 0.488,
+    "books": 0.499,
+    "obs": 0.491
+   },
+   {
+    "bucket": "(0.08, 0.15]",
+    "n": 31,
+    "engine": 0.609,
+    "books": 0.499,
+    "obs": 0.613
+   },
+   {
+    "bucket": "(0.15, 0.25]",
+    "n": 19,
+    "engine": 0.678,
+    "books": 0.497,
+    "obs": 0.526
+   },
+   {
+    "bucket": "(0.25, 1.0]",
+    "n": 1,
+    "engine": 0.809,
+    "books": 0.5,
+    "obs": 1.0
+   }
+  ]
+ },
+ "B_fanduel_alt_ladders_wk8_9": {
+  "rungs": 4686,
+  "player_games": 394,
+  "games": 29,
+  "brier": {
+   "fanduel_break_even_with_vig": 0.1628,
+   "blend": 0.1691,
+   "sim_v7": 0.1774
+  },
+  "engine>=BE+0.08": {
+   "all_rungs": {
+    "n": 164,
+    "hit": 0.287,
+    "avg_be": 0.318,
+    "flat_roi": -0.134
+   },
+   "one_rung_per_player_game": {
+    "n": 40,
+    "hit": 0.25,
+    "avg_be": 0.27,
+    "flat_roi": -0.076,
+    "roi_ci90_game_bootstrap": [
+     -0.558,
+     0.435
+    ]
+   }
+  },
+  "engine>=BE+0.15": {
+   "all_rungs": {
+    "n": 40,
+    "hit": 0.2,
+    "avg_be": 0.322,
+    "flat_roi": -0.396
+   },
+   "one_rung_per_player_game": {
+    "n": 13,
+    "hit": 0.154,
+    "avg_be": 0.289,
+    "flat_roi": -0.438,
+    "roi_ci90_game_bootstrap": [
+     -1.0,
+     -0.02
+    ]
+   }
+  }
+ }
+}

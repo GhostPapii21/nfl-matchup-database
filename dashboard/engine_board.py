@@ -15,10 +15,18 @@ from engines.board_feed import p_over_line
 
 ROLE_CHECK = 0.25        # gap this big (or medians 20+ yards / 50% apart): the books likely know news the engines don't
 EDGE_MIN = 0.08          # engine chance of the over minus the books' no-vig chance, at the books' main line
-# Weeks 11-12 2026, the only games where the live board stored book lines before kickoff (92 player-games,
-# research/mnf_grade_2026-12-01/engine_vs_book_lines.json): sim_v7 Brier at the line 0.245 vs the market's 0.250;
-# +8 pt overs went 3 of 5. Far too few to call an edge yet: tracked weekly.
-BOOK_RECORD = {"n": 92, "weeks": "2026 wk11-12", "brier_engine": 0.2452, "brier_market": 0.2503, "over_edge_n": 5, "over_edge_won": 3}
+# Backtest on every stored pregame price (research/book_edge_backtest_2026-12-01/results.json):
+#  - main lines, 2026 wk10-12, 28 games / 487 player-lines, walk-forward engines: books' no-vig Brier 0.250 beat the
+#    engine blend's 0.270. The engines run low (said over 42% of the time; overs hit 50%).
+#  - over leans (+8 to +25 pts): 29 of 50 won (58%), +11.9% flat at the best price (90% CI -6% to +30%): promising, not proven.
+#  - under leans (-8 to -25): 85 of 168 (50.6%), -3.5%: a coin flip, so they are NOT shown as leans.
+#  - gaps of 25+ pts: overs hit 48% where the engines said 8%: the books were right, hence "check the news".
+#  - FanDuel alt-over rungs wk8-9 (29 games): engine >= break-even + 8 pts went -13% flat. No edge on alt ladders.
+SHOW_UNDER_LEANS = False
+BOOK_RECORD = {"games": 28, "player_lines": 487, "weeks": "2026 wk10-12", "brier_books": 0.2501, "brier_engines": 0.2698,
+               "over_n": 50, "over_won": 29, "over_roi": 0.119, "over_roi_ci90": [-0.063, 0.297],
+               "under_n": 168, "under_won": 85, "under_roi": -0.035,
+               "alt_ladder_games": 29, "alt_ladder_roi_8pt": -0.134}
 
 FEED_DIR = Path(__file__).resolve().parent / "engine_feed"
 SHOW_MARKETS = ("rec_yds", "rush_yds", "targets", "receptions", "rush_att")
@@ -76,7 +84,7 @@ def attach_book_edges(engines: dict | None, sides: dict, feed_dir: Path | None =
                 if po["blend"] is None:
                     continue
                 edge = round(po["blend"] - bl["fair_over"], 3)
-                lean = "over" if edge >= EDGE_MIN else "under" if edge <= -EDGE_MIN else None
+                lean = "over" if edge >= EDGE_MIN else ("under" if SHOW_UNDER_LEANS and edge <= -EDGE_MIN else None)
                 # a huge gap almost always means the books know a role or injury change the engines don't (Week 13:
                 # books at 23.5 rush yds for a back the engines have at 63); shown as "check news", never as a lean
                 med = m.get("blend_median")
@@ -95,4 +103,5 @@ def attach_book_edges(engines: dict | None, sides: dict, feed_dir: Path | None =
                             "defense_g80_rank": ctx.get("defense_g80_rank") if mk == "rec_yds" else None})
     out.sort(key=lambda x: -abs(x["edge"]))
     engines["book_edges"] = out
-    engines["book_edge_rule"] = {"edge_min": EDGE_MIN, "engines": "sim_v7 + spatial averaged", "record": BOOK_RECORD}
+    engines["book_edge_rule"] = {"edge_min": EDGE_MIN, "engines": "sim_v7 + spatial averaged", "record": BOOK_RECORD,
+                               "unders_shown": SHOW_UNDER_LEANS}
