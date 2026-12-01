@@ -65,7 +65,7 @@ def run_source_audit():
     return result
 
 def game_id_season(game_id):
-    match=re.match(r"^(20\\d{2})_(\\d{1,2})_[A-Za-z]{2,4}_[A-Za-z]{2,4}$",game_id)
+    match=re.match(r"^(20\d{2})_(\d{1,2})_[A-Za-z]{2,4}_[A-Za-z]{2,4}$",game_id)
     return int(match.group(1)) if match else None
 
 def historical_board_audit(game_id):
