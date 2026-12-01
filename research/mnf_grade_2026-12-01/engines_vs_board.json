@@ -1,0 +1,286 @@
+{
+ "rec_yds": {
+  "dev": {
+   "n": 1625,
+   "games": 137,
+   "70+": {
+    "board": {
+     "brier": 0.0878,
+     "logloss": 0.2913,
+     "mean_p": 0.112
+    },
+    "sim_v7_mc": {
+     "brier": 0.088,
+     "logloss": 0.2944,
+     "mean_p": 0.11
+    },
+    "spatial": {
+     "brier": 0.0858,
+     "logloss": 0.2879,
+     "mean_p": 0.123
+    },
+    "blend_mc_sp": {
+     "brier": 0.0858,
+     "logloss": 0.2865,
+     "mean_p": 0.116
+    },
+    "observed": 0.119,
+    "best_engine": "spatial",
+    "best_minus_board_brier_ci90": [
+     -0.0044,
+     0.0005
+    ]
+   },
+   "90+": {
+    "board": {
+     "brier": 0.0499,
+     "logloss": 0.1793,
+     "mean_p": 0.061
+    },
+    "sim_v7_mc": {
+     "brier": 0.0501,
+     "logloss": 0.1827,
+     "mean_p": 0.06
+    },
+    "spatial": {
+     "brier": 0.0484,
+     "logloss": 0.1758,
+     "mean_p": 0.068
+    },
+    "blend_mc_sp": {
+     "brier": 0.0486,
+     "logloss": 0.1762,
+     "mean_p": 0.064
+    },
+    "observed": 0.061,
+    "best_engine": "spatial",
+    "best_minus_board_brier_ci90": [
+     -0.0032,
+     0.0
+    ]
+   },
+   "ceiling_equal_count": {
+    "v2_engines": {
+     "flags": 293,
+     "hits": 66,
+     "hit_rate": 0.225,
+     "caught_share": 0.667
+    },
+    "board_same_count": {
+     "flags": 293,
+     "hits": 67,
+     "hit_rate": 0.229,
+     "caught_share": 0.677
+    },
+    "all_ceiling_games": 99
+   }
+  },
+  "eval": {
+   "n": 1256,
+   "games": 113,
+   "70+": {
+    "board": {
+     "brier": 0.0983,
+     "logloss": 0.324,
+     "mean_p": 0.128
+    },
+    "sim_v7_mc": {
+     "brier": 0.0993,
+     "logloss": 0.326,
+     "mean_p": 0.121
+    },
+    "spatial": {
+     "brier": 0.0965,
+     "logloss": 0.3204,
+     "mean_p": 0.135
+    },
+    "blend_mc_sp": {
+     "brier": 0.0969,
+     "logloss": 0.3197,
+     "mean_p": 0.128
+    },
+    "observed": 0.138,
+    "best_engine": "spatial",
+    "best_minus_board_brier_ci90": [
+     -0.0045,
+     0.0011
+    ]
+   },
+   "90+": {
+    "board": {
+     "brier": 0.0598,
+     "logloss": 0.213,
+     "mean_p": 0.071
+    },
+    "sim_v7_mc": {
+     "brier": 0.0592,
+     "logloss": 0.2097,
+     "mean_p": 0.068
+    },
+    "spatial": {
+     "brier": 0.0586,
+     "logloss": 0.2085,
+     "mean_p": 0.075
+    },
+    "blend_mc_sp": {
+     "brier": 0.0583,
+     "logloss": 0.2068,
+     "mean_p": 0.071
+    },
+    "observed": 0.075,
+    "best_engine": "blend_mc_sp",
+    "best_minus_board_brier_ci90": [
+     -0.0028,
+     -0.0001
+    ]
+   },
+   "ceiling_equal_count": {
+    "v2_engines": {
+     "flags": 219,
+     "hits": 66,
+     "hit_rate": 0.301,
+     "caught_share": 0.702
+    },
+    "board_same_count": {
+     "flags": 219,
+     "hits": 59,
+     "hit_rate": 0.269,
+     "caught_share": 0.628
+    },
+    "all_ceiling_games": 94
+   }
+  }
+ },
+ "rush_yds": {
+  "dev": {
+   "n": 511,
+   "games": 137,
+   "80+": {
+    "board": {
+     "brier": 0.1318,
+     "logloss": 0.4219,
+     "mean_p": 0.159
+    },
+    "sim_v7_mc": {
+     "brier": 0.1324,
+     "logloss": 0.4287,
+     "mean_p": 0.168
+    },
+    "spatial": {
+     "brier": 0.1302,
+     "logloss": 0.4176,
+     "mean_p": 0.161
+    },
+    "blend_mc_sp": {
+     "brier": 0.1293,
+     "logloss": 0.4156,
+     "mean_p": 0.164
+    },
+    "observed": 0.178,
+    "best_engine": "blend_mc_sp",
+    "best_minus_board_brier_ci90": [
+     -0.0072,
+     0.0017
+    ]
+   },
+   "100+": {
+    "board": {
+     "brier": 0.0781,
+     "logloss": 0.2889,
+     "mean_p": 0.088
+    },
+    "sim_v7_mc": {
+     "brier": 0.0782,
+     "logloss": 0.2897,
+     "mean_p": 0.095
+    },
+    "observed": 0.088,
+    "best_engine": "sim_v7_mc",
+    "best_minus_board_brier_ci90": [
+     -0.0027,
+     0.003
+    ]
+   },
+   "ceiling_equal_count": {
+    "v2_engines": {
+     "flags": 105,
+     "hits": 24,
+     "hit_rate": 0.229,
+     "caught_share": 0.533
+    },
+    "board_same_count": {
+     "flags": 105,
+     "hits": 18,
+     "hit_rate": 0.171,
+     "caught_share": 0.4
+    },
+    "all_ceiling_games": 45
+   }
+  },
+  "eval": {
+   "n": 363,
+   "games": 113,
+   "80+": {
+    "board": {
+     "brier": 0.1328,
+     "logloss": 0.4251,
+     "mean_p": 0.161
+    },
+    "sim_v7_mc": {
+     "brier": 0.1364,
+     "logloss": 0.447,
+     "mean_p": 0.167
+    },
+    "spatial": {
+     "brier": 0.1284,
+     "logloss": 0.4126,
+     "mean_p": 0.196
+    },
+    "blend_mc_sp": {
+     "brier": 0.1288,
+     "logloss": 0.4123,
+     "mean_p": 0.182
+    },
+    "observed": 0.204,
+    "best_engine": "spatial",
+    "best_minus_board_brier_ci90": [
+     -0.0149,
+     0.0065
+    ]
+   },
+   "100+": {
+    "board": {
+     "brier": 0.0984,
+     "logloss": 0.3257,
+     "mean_p": 0.09
+    },
+    "sim_v7_mc": {
+     "brier": 0.0988,
+     "logloss": 0.337,
+     "mean_p": 0.096
+    },
+    "observed": 0.129,
+    "best_engine": "sim_v7_mc",
+    "best_minus_board_brier_ci90": [
+     -0.0052,
+     0.0058
+    ]
+   },
+   "ceiling_equal_count": {
+    "v2_engines": {
+     "flags": 63,
+     "hits": 24,
+     "hit_rate": 0.381,
+     "caught_share": 0.511
+    },
+    "board_same_count": {
+     "flags": 63,
+     "hits": 24,
+     "hit_rate": 0.381,
+     "caught_share": 0.511
+    },
+    "all_ceiling_games": 47
+   }
+  }
+ }
+}

@@ -74,3 +74,24 @@ Every factor was fitted, so ones that do not predict (the defense's big-play rat
 context. Stars: 3 = 50%+ for 80 yards, 2 = 40%+, 1 = 30%+. The board shows them on the home screen, at the top of each
 game's Overview, and next to the name on player cards. Refit with
 `python3 research/watch_model_2026-11-16/fit.py --data DIR`. Research only; not graded against prices.
+
+## Engine check (ceiling leans)
+
+When `dashboard/engine_feed/<game_id>.json` exists, each game's Overview shows an **Engine check** card, and Home lists
+**Ceiling leans** across the slate. The card shows sim_v7, spatial and DOOE medians side by side, and the ceiling flags.
+
+A ceiling lean is a player whose chance at 90+ receiving yards (sim_v7 and spatial averaged, cut 12%) or 100+ rushing
+yards (sim_v7, cut 18%) clears the tested cut. Strong means twice the cut.
+
+The cuts were chosen on 2025 and checked on 2026 weeks 4–12:
+- **Receiving:** flags hit 31% (base 7%) and caught 68% of 90-yard games. The old rule caught 35%.
+- **Rushing:** flags hit 36% (base 7%) and caught 49% of 100-yard games. The old rule caught none.
+
+The engines take a few minutes a game, so the feed is written offline. The board renders without it.
+
+```
+python -m engines.board_feed run --games <game_id> ... --cutoff <game date> --work runs/board_feed_<date>
+python -m engines.board_feed build --sim-v7 <dir> --sp <dir> --dooe <dir>      # from existing engine outputs
+```
+
+Backtests: `research/mnf_grade_2026-12-01/`. Research only (`projection_ready` false).
