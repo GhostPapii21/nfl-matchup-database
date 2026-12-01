@@ -1,0 +1,438 @@
+{
+  "schema": "nfl_game_grading_inventory/2",
+  "as_of": "2026-11-30T23:29:00-05:00",
+  "branch": "ops/dooe-trigger-integration-20261130",
+  "complete_committed_machine_readable_games": 29,
+  "postgame_summary_only_games": 9,
+  "all_documented_final_grade_games": 38,
+  "unique_game_count": 38,
+  "strict_new_schema_final_graded_count": 1,
+  "grading_probability_certification": false,
+  "definition": "Machine-readable full-game evidence committed includes game-specific final grade report plus replay source or a shared deduplicated final-play and forecast-grade dataset; an external-only raw replay means summary-only until uploaded.",
+  "caveat": "A final-grade research result is not equivalent to a sealed chronological holdout, authenticated closing line, or predictive model calibration. W9 and DEN/PIT data include forecast timing concerns; do not treat as clean OOS evidence.",
+  "fully_archived": [
+    {
+      "game_id": "2026_10_BUF_NYJ",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_10_BUF_NYJ.summary.json",
+        "grading/results/2026_10_BUF_NYJ.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_10_LAC_BAL",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_10_LAC_BAL.summary.json",
+        "grading/results/2026_10_LAC_BAL.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_10_NE_DET",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_10_NE_DET.summary.json",
+        "grading/results/2026_10_NE_DET.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_10_WAS_NYG",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_10_WAS_NYG.summary.json",
+        "grading/results/2026_10_WAS_NYG.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_ARI_KC",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_ARI_KC.summary.json",
+        "grading/results/2026_11_ARI_KC.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_BAL_CAR.summary.json",
+        "grading/results/2026_11_BAL_CAR.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_CIN_WAS",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_CIN_WAS.summary.json",
+        "grading/results/2026_11_CIN_WAS.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_MIA_BUF.summary.json",
+        "grading/results/2026_11_MIA_BUF.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_MIN_SF",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_MIN_SF.summary.json",
+        "grading/results/2026_11_MIN_SF.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_NO_CHI.summary.json",
+        "grading/results/2026_11_NO_CHI.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_NYJ_LAC",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_NYJ_LAC.summary.json",
+        "grading/results/2026_11_NYJ_LAC.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_PIT_PHI",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_PIT_PHI.summary.json",
+        "grading/results/2026_11_PIT_PHI.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_TB_DET.summary.json",
+        "grading/results/2026_11_TB_DET.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "grading/results/2026_11_TEN_DAL.summary.json",
+        "grading/results/2026_11_TEN_DAL.jsonl"
+      ],
+      "source_set": "grading.summary.v1 legacy",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_CIN_ATL",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_DAL_IND",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_NYJ_KC",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_DET_MIA",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_CLE_NO",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_NYG_PHI",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_LAR_WAS",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_DEN_CAR",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_HOU_LAC",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_GB_NE",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_LV_SF",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_ARI_SEA",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_09_TB_CHI",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "research/WEEK9_SUNDAY_FINAL_FORECAST_GRADES_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYS_20261108.csv",
+        "research/WEEK9_SUNDAY_FINAL_PLAYER_STATS_20261108.csv"
+      ],
+      "source_set": "W9_NOV08_13_GAME_GAMEBOOK_CROSSCHECK",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "runs/2026-11-27_DEN@PIT/POSTGAME_REVIEW.md",
+        "runs/2026-11-27_DEN@PIT/pbp/plays_FINAL.csv",
+        "runs/2026-11-27_DEN@PIT/pbp/summary_FINAL.json"
+      ],
+      "source_set": "BLACK_FRIDAY_ESPN_POSTGAME",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "grade_tier": "COMMITTED_MACHINE_READABLE_GAME_GRADE",
+      "evidence_files": [
+        "evaluation/graded_games/2026_12_CAR_TB_FINAL.json",
+        "research/live_2026_w12/2026_12_CAR_TB_FINAL_183_espn_pbp.jsonl"
+      ],
+      "source_set": "FINAL_183_ESPN_PBP_55_MARKET_RESEARCH_GRADE",
+      "model_probability_calibration_certified": false
+    }
+  ],
+  "summary_only": [
+    {
+      "game_id": "2026_12_NO_CIN",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "grade_tier": "FINAL_SUMMARY_COMMITTED_RAW_EXTERIOR_NOT_IN_GITHUB",
+      "evidence_files": [
+        "research/live_2026_w12/FINAL_NINE_GAME_GRADE_20261129.md"
+      ],
+      "missing": [
+        "Game-specific plays.jsonl",
+        "Game-specific postgame_grade.json"
+      ],
+      "source_set": "W12_NOV29_FINAL9_VERCEL_TEMP_SNAPSHOT",
+      "model_probability_calibration_certified": false
+    }
+  ]
+}
