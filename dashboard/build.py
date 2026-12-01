@@ -331,6 +331,11 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
     except Exception as e:  # noqa: BLE001 - the board still renders without the visual views
         for sd in sides.values():
             sd["visual_error"] = f"{type(e).__name__}: {e}"[:200]
+    try:  # research engines (sim_v7, spatial, DOOE) from dashboard/engine_feed/, written offline by engines/board_feed.py
+        from dashboard import engine_board as EB
+        engines = EB.load(g["game_id"])
+    except Exception as e:  # noqa: BLE001 - the board renders without the engine check
+        engines = {"error": f"{type(e).__name__}: {e}"[:200]}
     alerts = X.nws_alerts(home, g.get("roof"), offline=offline, fetch_json=_get_json)
     return _clean({
         "schema": "game-board/1",
@@ -340,6 +345,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
         "context": X.schedule_context(games, grow, pk),
         "h2h": X.head_to_head(games, data, grow, pk, rosters),
         "game_bets": game_bets,
+        "engines": engines,
         "sides": sides,
         "teams": {t: {"name": X.TEAM_NAMES.get(t, t), "roster_moves": ex_team[t]["roster_moves"], "window": ex_team[t]["window"],
                       "depth_chart": ex_team[t]["depth_chart"],
