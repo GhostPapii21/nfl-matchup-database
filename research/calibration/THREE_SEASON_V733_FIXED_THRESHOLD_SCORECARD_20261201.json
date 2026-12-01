@@ -1,0 +1,741 @@
+{
+  "schema": "v733_three_season_replay_research_scorecard/1",
+  "produced_at_utc": "2026-12-01T11:04:33.287Z",
+  "engine": "sim_v7.3.3-target-tilt-guard",
+  "source_games": [
+    {
+      "game_id": "2024_09_CHI_ARI",
+      "season": 2024,
+      "feature_mode": "RETROSPECTIVE_SCHEDULE_ONLY",
+      "records": 1434,
+      "records_sha256": "3ed9f33b35be4c6b4ade6446291b17b924d1a49ca1ac24ad29eb25e89627771f"
+    },
+    {
+      "game_id": "2025_09_ARI_DAL",
+      "season": 2025,
+      "feature_mode": "RETROSPECTIVE_SCHEDULE_ONLY",
+      "records": 1530,
+      "records_sha256": "8f23ec0048f77b3b57a546775bb4622d30b514b259b80edf2f6594586db89068"
+    },
+    {
+      "game_id": "2026_10_BUF_NYJ",
+      "season": 2026,
+      "feature_mode": "ARCHIVED_PREGAME_BOARD",
+      "records": 1530,
+      "records_sha256": "d2c5f7d209cb53fff3efcb0d16fc5328e3ee04115ebf1e02a76e9101e9ca6818"
+    }
+  ],
+  "method_note": "MC and GR are independent simulation approaches; bias is a derived sensitivity test",
+  "total_method_threshold_evaluations": 4494,
+  "distinct_game_count": 3,
+  "unique_player_threshold_events": 1498,
+  "score_type": "predeclared fixed inclusive stat threshold research probabilities",
+  "model_certified": false,
+  "bookmaker_price_baseline_available": false,
+  "market_strength_rankable": false,
+  "confidence_interval_eligible": false,
+  "market_scores": [
+    {
+      "market": "anytime_td",
+      "method": "bias",
+      "game_count": 3,
+      "n": 88,
+      "mean_model_probability": 0.12016,
+      "empirical_event_frequency": 0.09091,
+      "brier": 0.08519,
+      "by_season": {
+        "2024": {
+          "n": 28,
+          "mean_model_probability": 0.13004,
+          "empirical_event_frequency": 0.10714,
+          "brier": 0.1211
+        },
+        "2025": {
+          "n": 30,
+          "mean_model_probability": 0.11999,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.09368
+        },
+        "2026": {
+          "n": 30,
+          "mean_model_probability": 0.1111,
+          "empirical_event_frequency": 0.06667,
+          "brier": 0.04318
+        }
+      }
+    },
+    {
+      "market": "anytime_td",
+      "method": "gr",
+      "game_count": 3,
+      "n": 88,
+      "mean_model_probability": 0.10536,
+      "empirical_event_frequency": 0.09091,
+      "brier": 0.09414,
+      "by_season": {
+        "2024": {
+          "n": 28,
+          "mean_model_probability": 0.10391,
+          "empirical_event_frequency": 0.10714,
+          "brier": 0.1447
+        },
+        "2025": {
+          "n": 30,
+          "mean_model_probability": 0.11531,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.10144
+        },
+        "2026": {
+          "n": 30,
+          "mean_model_probability": 0.09677,
+          "empirical_event_frequency": 0.06667,
+          "brier": 0.03966
+        }
+      }
+    },
+    {
+      "market": "anytime_td",
+      "method": "mc",
+      "game_count": 3,
+      "n": 88,
+      "mean_model_probability": 0.12036,
+      "empirical_event_frequency": 0.09091,
+      "brier": 0.08528,
+      "by_season": {
+        "2024": {
+          "n": 28,
+          "mean_model_probability": 0.13015,
+          "empirical_event_frequency": 0.10714,
+          "brier": 0.12121
+        },
+        "2025": {
+          "n": 30,
+          "mean_model_probability": 0.12025,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.0936
+        },
+        "2026": {
+          "n": 30,
+          "mean_model_probability": 0.11133,
+          "empirical_event_frequency": 0.06667,
+          "brier": 0.04343
+        }
+      }
+    },
+    {
+      "market": "pass_yds",
+      "method": "bias",
+      "game_count": 3,
+      "n": 30,
+      "mean_model_probability": 0.44537,
+      "empirical_event_frequency": 0.33333,
+      "brier": 0.09495,
+      "by_season": {
+        "2024": {
+          "n": 10,
+          "mean_model_probability": 0.40341,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.07641
+        },
+        "2025": {
+          "n": 10,
+          "mean_model_probability": 0.58199,
+          "empirical_event_frequency": 0.6,
+          "brier": 0.07795
+        },
+        "2026": {
+          "n": 10,
+          "mean_model_probability": 0.3507,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.13049
+        }
+      }
+    },
+    {
+      "market": "pass_yds",
+      "method": "gr",
+      "game_count": 3,
+      "n": 30,
+      "mean_model_probability": 0.46683,
+      "empirical_event_frequency": 0.33333,
+      "brier": 0.16153,
+      "by_season": {
+        "2024": {
+          "n": 10,
+          "mean_model_probability": 0.38344,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.0982
+        },
+        "2025": {
+          "n": 10,
+          "mean_model_probability": 0.47638,
+          "empirical_event_frequency": 0.6,
+          "brier": 0.08328
+        },
+        "2026": {
+          "n": 10,
+          "mean_model_probability": 0.54066,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.30311
+        }
+      }
+    },
+    {
+      "market": "pass_yds",
+      "method": "mc",
+      "game_count": 3,
+      "n": 30,
+      "mean_model_probability": 0.4522,
+      "empirical_event_frequency": 0.33333,
+      "brier": 0.09655,
+      "by_season": {
+        "2024": {
+          "n": 10,
+          "mean_model_probability": 0.41132,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.07777
+        },
+        "2025": {
+          "n": 10,
+          "mean_model_probability": 0.58787,
+          "empirical_event_frequency": 0.6,
+          "brier": 0.0782
+        },
+        "2026": {
+          "n": 10,
+          "mean_model_probability": 0.3574,
+          "empirical_event_frequency": 0.1,
+          "brier": 0.13367
+        }
+      }
+    },
+    {
+      "market": "rec_yds",
+      "method": "bias",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.1305,
+      "empirical_event_frequency": 0.17727,
+      "brier": 0.08755,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.13353,
+          "empirical_event_frequency": 0.14286,
+          "brier": 0.07468
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.15415,
+          "empirical_event_frequency": 0.2,
+          "brier": 0.07612
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.10404,
+          "empirical_event_frequency": 0.18667,
+          "brier": 0.11098
+        }
+      }
+    },
+    {
+      "market": "rec_yds",
+      "method": "gr",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.14327,
+      "empirical_event_frequency": 0.17727,
+      "brier": 0.08715,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.14603,
+          "empirical_event_frequency": 0.14286,
+          "brier": 0.08664
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.14687,
+          "empirical_event_frequency": 0.2,
+          "brier": 0.0736
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.1371,
+          "empirical_event_frequency": 0.18667,
+          "brier": 0.10119
+        }
+      }
+    },
+    {
+      "market": "rec_yds",
+      "method": "mc",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.13212,
+      "empirical_event_frequency": 0.17727,
+      "brier": 0.08719,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.13543,
+          "empirical_event_frequency": 0.14286,
+          "brier": 0.07463
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.15576,
+          "empirical_event_frequency": 0.2,
+          "brier": 0.07582
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.1054,
+          "empirical_event_frequency": 0.18667,
+          "brier": 0.11029
+        }
+      }
+    },
+    {
+      "market": "receptions",
+      "method": "bias",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.18684,
+      "empirical_event_frequency": 0.20455,
+      "brier": 0.08045,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.19869,
+          "empirical_event_frequency": 0.21429,
+          "brier": 0.08074
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.21602,
+          "empirical_event_frequency": 0.24,
+          "brier": 0.07971
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.14659,
+          "empirical_event_frequency": 0.16,
+          "brier": 0.08093
+        }
+      }
+    },
+    {
+      "market": "receptions",
+      "method": "gr",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.20247,
+      "empirical_event_frequency": 0.20455,
+      "brier": 0.09901,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.21385,
+          "empirical_event_frequency": 0.21429,
+          "brier": 0.10763
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.2099,
+          "empirical_event_frequency": 0.24,
+          "brier": 0.09707
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.18443,
+          "empirical_event_frequency": 0.16,
+          "brier": 0.0929
+        }
+      }
+    },
+    {
+      "market": "receptions",
+      "method": "mc",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.18803,
+      "empirical_event_frequency": 0.20455,
+      "brier": 0.08035,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.20015,
+          "empirical_event_frequency": 0.21429,
+          "brier": 0.08073
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.2172,
+          "empirical_event_frequency": 0.24,
+          "brier": 0.07952
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.14754,
+          "empirical_event_frequency": 0.16,
+          "brier": 0.08084
+        }
+      }
+    },
+    {
+      "market": "rush_att",
+      "method": "bias",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.07505,
+      "empirical_event_frequency": 0.084,
+      "brier": 0.02671,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.097,
+          "empirical_event_frequency": 0.0875,
+          "brier": 0.01707
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.04819,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.03967
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.08126,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.02282
+        }
+      }
+    },
+    {
+      "market": "rush_att",
+      "method": "gr",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.09144,
+      "empirical_event_frequency": 0.084,
+      "brier": 0.03167,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.11764,
+          "empirical_event_frequency": 0.0875,
+          "brier": 0.03526
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.05532,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.02927
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.10291,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.03068
+        }
+      }
+    },
+    {
+      "market": "rush_att",
+      "method": "mc",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.07507,
+      "empirical_event_frequency": 0.084,
+      "brier": 0.02668,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.09706,
+          "empirical_event_frequency": 0.0875,
+          "brier": 0.01715
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.04829,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.03966
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.08115,
+          "empirical_event_frequency": 0.08235,
+          "brier": 0.02266
+        }
+      }
+    },
+    {
+      "market": "rush_rec_yds",
+      "method": "bias",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.22018,
+      "empirical_event_frequency": 0.30455,
+      "brier": 0.1298,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.248,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.13323
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.22058,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.12013
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.19382,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.13626
+        }
+      }
+    },
+    {
+      "market": "rush_rec_yds",
+      "method": "gr",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.22814,
+      "empirical_event_frequency": 0.30455,
+      "brier": 0.13311,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.24395,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.14418
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.20738,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.1152
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.23414,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.14071
+        }
+      }
+    },
+    {
+      "market": "rush_rec_yds",
+      "method": "mc",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.22194,
+      "empirical_event_frequency": 0.30455,
+      "brier": 0.12943,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.24999,
+          "empirical_event_frequency": 0.3,
+          "brier": 0.13352
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.22246,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.1197
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.19525,
+          "empirical_event_frequency": 0.30667,
+          "brier": 0.13535
+        }
+      }
+    },
+    {
+      "market": "rush_yds",
+      "method": "bias",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.06503,
+      "empirical_event_frequency": 0.1,
+      "brier": 0.04126,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.08111,
+          "empirical_event_frequency": 0.1125,
+          "brier": 0.04405
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.04519,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.05097
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.06974,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.02892
+        }
+      }
+    },
+    {
+      "market": "rush_yds",
+      "method": "gr",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.08053,
+      "empirical_event_frequency": 0.1,
+      "brier": 0.0515,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.10761,
+          "empirical_event_frequency": 0.1125,
+          "brier": 0.05915
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.05095,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.0514
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.08463,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.0444
+        }
+      }
+    },
+    {
+      "market": "rush_yds",
+      "method": "mc",
+      "game_count": 3,
+      "n": 250,
+      "mean_model_probability": 0.06514,
+      "empirical_event_frequency": 0.1,
+      "brier": 0.04122,
+      "by_season": {
+        "2024": {
+          "n": 80,
+          "mean_model_probability": 0.08126,
+          "empirical_event_frequency": 0.1125,
+          "brier": 0.04404
+        },
+        "2025": {
+          "n": 85,
+          "mean_model_probability": 0.04537,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.05096
+        },
+        "2026": {
+          "n": 85,
+          "mean_model_probability": 0.06974,
+          "empirical_event_frequency": 0.09412,
+          "brier": 0.02881
+        }
+      }
+    },
+    {
+      "market": "targets",
+      "method": "bias",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.20365,
+      "empirical_event_frequency": 0.24545,
+      "brier": 0.0932,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.22069,
+          "empirical_event_frequency": 0.24286,
+          "brier": 0.09149
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.23351,
+          "empirical_event_frequency": 0.28,
+          "brier": 0.09727
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.15789,
+          "empirical_event_frequency": 0.21333,
+          "brier": 0.09073
+        }
+      }
+    },
+    {
+      "market": "targets",
+      "method": "gr",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.22712,
+      "empirical_event_frequency": 0.24545,
+      "brier": 0.10528,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.26338,
+          "empirical_event_frequency": 0.24286,
+          "brier": 0.12251
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.22679,
+          "empirical_event_frequency": 0.28,
+          "brier": 0.10496
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.1936,
+          "empirical_event_frequency": 0.21333,
+          "brier": 0.08952
+        }
+      }
+    },
+    {
+      "market": "targets",
+      "method": "mc",
+      "game_count": 3,
+      "n": 220,
+      "mean_model_probability": 0.20484,
+      "empirical_event_frequency": 0.24545,
+      "brier": 0.09298,
+      "by_season": {
+        "2024": {
+          "n": 70,
+          "mean_model_probability": 0.22217,
+          "empirical_event_frequency": 0.24286,
+          "brier": 0.09118
+        },
+        "2025": {
+          "n": 75,
+          "mean_model_probability": 0.23466,
+          "empirical_event_frequency": 0.28,
+          "brier": 0.09702
+        },
+        "2026": {
+          "n": 75,
+          "mean_model_probability": 0.15884,
+          "empirical_event_frequency": 0.21333,
+          "brier": 0.09064
+        }
+      }
+    }
+  ],
+  "observations": [
+    "Receiving-yard and combined-yard threshold events occurred more often than raw MC forecasts across these 3 games; this is a diagnostic for tail calibration, not a proven effect.",
+    "Only one game per season is represented; correlated thresholds and player markets reduce effective sample size.",
+    "2024/2025 use schedule-only reconstructed inputs, 2026 uses an archived pregame board; they are not equivalent feature regimes.",
+    "Cross-season isotonic calibration or certification is deliberately blocked pending larger as-of-verified game partitions and real historical bookmaker lines."
+  ]
+}
