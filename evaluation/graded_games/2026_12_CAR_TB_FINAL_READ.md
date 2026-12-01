@@ -51,3 +51,19 @@
 6. Reconcile model disagreement against observed errors without using this single game as a sealed calibration set; run a chronological held-out multiweek test with the current engine version.
 
 **Certification:** game graded **complete**; final score and event log verified; model probability calibration **not certified**; film-based coverage responsibility **pending**.
+
+## Additional settled slips from user screenshots
+
+Three more FanDuel screenshots were submitted after the initial audit. The complete leg-level source-derived entries are committed in `2026_12_CAR_TB_FINAL.json`, field `additional_user_ticket_audit`.
+
+| Slip | Stake | Stat thresholds met | Losing legs |
+|---|---:|---:|---|
+| IMG_3434 | $50 | 7 of 9 | Waller 15+ receiving on **14** (miss 1); Kenny Gainwell 25+ rush+receive on **23** (miss 2) |
+| IMG_3435 | $8 | 7 of 9 | Gainwell 25+ rushing on **0** (miss 25); Waller 15+ receiving on **14** (miss 1) |
+| IMG_3436 | $50 | 5 of 8 | Tetairoa McMillan 80+ receiving on **77** (miss 3); Waller 25+ receiving on **14** (miss 11); Gainwell 25+ rush+receive on **23** (miss 2) |
+
+**Total:** $108 staked, $0 returned on these three tickets. FanDuel screens label Gainwell `INJURY IN REVIEW` but also show red X and $0 returned. This **does not establish whether an injury-protection void or later adjustment might occur**. Preserve the screenshot and eventual final account settlement if it changes; don't override the visible $0 yet.
+
+**Nonindependent misses:** Waller and Gainwell were repeated across three slips, not six independent player misses. Hedging or using a lower leg count would have reduced exposure to these common bottlenecks, but neither changes the observed results. McMillan's 80+ miss was also only 3 yards despite his 70+ hitting. The 2+ Waller reception bet also lost because he caught just one ball on three targets. Treat this as a role-and-opportunity allocation problem and a correlated-ticket risk, not simply bad luck.
+
+**Audit action:** Add a duplication/correlation gate to candidate ticket construction that flags the same player-market bottleneck across multiple active parlays, especially when predicted usage is highly uncertain. Require a conservative role opportunity bound for Waller/Gainwell before promoting an alt-yard threshold. Do not infer an injury-caused reduction from the on-screen label without an official injury timeline.
