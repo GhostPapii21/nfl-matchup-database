@@ -10,6 +10,9 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
+if __package__ in (None,""):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from datetime import datetime, timezone
 from tools.historical_replay_preflight import historical_board_audit, ROOT, digest
 from engines.sim_v7 import cli, data, engine
