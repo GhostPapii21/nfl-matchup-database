@@ -237,15 +237,29 @@ def _sh(cmd, log):
 
 
 def run(games, cutoff, n, work, out_dir, skip_dooe=False):
+    """Runs each engine game by game, so one game's failure (e.g. a starter the board lists as out) never stops the
+    slate; finished engine outputs are reused, so a re-run only does what is missing."""
     os.makedirs(work, exist_ok=True)
     sim, sp, do = (os.path.join(work, x) for x in ("sim_v7", "sp", "dooe"))
     log = os.path.join(work, "engines.log")
     py = sys.executable
-    _sh([py, "-m", "engines.sim_v7.cli", "run", *sum((["--game", g] for g in games), []), "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
-    _sh([py, "-m", "engines.spatial.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", sp, "--games", *games], log)
-    if not skip_dooe:
-        _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", *games], log)
-    return [build(g, sim, sp, None if skip_dooe else do, out_dir) for g in games]
+    wrote, failed = [], {}
+    for g in games:
+        try:
+            if not os.path.exists(os.path.join(sim, f"{g}.sim_v7.json")):
+                _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
+            if not os.path.exists(os.path.join(sp, f"{g}.sp.json")):
+                _sh([py, "-m", "engines.spatial.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", sp, "--games", g], log)
+            if not skip_dooe and not os.path.exists(os.path.join(do, f"{g}.dooe.json")):
+                _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", g], log)
+            wrote.append(build(g, sim, sp, None if skip_dooe else do, out_dir))
+        except (subprocess.CalledProcessError, SystemExit) as e:
+            failed[g] = str(e)[:300]
+            print(f"{g}: FAILED, see {log}", flush=True)
+    if failed:
+        with open(os.path.join(work, "failed.json"), "w") as f:
+            json.dump(failed, f, indent=1)
+    return wrote
 
 
 def main(argv=None):
