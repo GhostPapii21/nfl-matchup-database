@@ -114,7 +114,7 @@ def audit():
     years={}
     for yr in (2024,2025,2026):
         selected=[q for q in boards if q.get("season")==yr]
-        pbp=sources["pbp_"+str(yr)]
+        pbp=sources["pbp_2026_updated" if yr==2026 else "pbp_"+str(yr)]
         years[str(yr)]={
             "grading_inventory_games":len(selected),
             "historical_pbp_status":pbp["status"],
