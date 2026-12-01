@@ -94,4 +94,11 @@ python -m engines.board_feed run --games <game_id> ... --cutoff <game date> --wo
 python -m engines.board_feed build --sim-v7 <dir> --sp <dir> --dooe <dir>      # from existing engine outputs
 ```
 
+**Model vs the books** (same card, plus "Stronger leans than the books" on Home): for every player with book lines, the
+engines' median and middle half, and their chance of the over at the books' main line (sim_v7 and spatial averaged)
+against the books' no-vig chance. A gap of 8+ points is called a stronger over/under lean than the book. A gap of 25+
+points, or medians 20+ yards apart, usually means the books know a role or injury change the engines don't, so it is
+listed under "check the news" instead of as a lean. Track record so far: weeks 11–12 2026, 92 player-games, engine Brier
+at the line 0.245 vs the books' 0.250. That is too few games to call an edge (`research/mnf_grade_2026-12-01/engine_vs_book_lines.json`).
+
 Backtests: `research/mnf_grade_2026-12-01/`. Research only (`projection_ready` false).

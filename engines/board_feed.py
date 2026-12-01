@@ -91,8 +91,30 @@ def p_ge(dist: dict, t: float, explicit: dict | None = None) -> float | None:
 
 
 def _summ(dist: dict) -> dict:
-    return {"median": _r(dist.get("median", dist.get("p50"))), "p10": _r(dist.get("p10")), "p90": _r(dist.get("p90")),
-            "mean": _r(dist.get("mean"))}
+    return {"median": _r(dist.get("median", dist.get("p50"))), "p10": _r(dist.get("p10")), "p25": _r(dist.get("p25")),
+            "p75": _r(dist.get("p75")), "p90": _r(dist.get("p90")), "mean": _r(dist.get("mean"))}
+
+
+def _quantiles(dist: dict) -> dict:
+    """The engine's quantiles, kept so the board can price any book line (p_ge)."""
+    return {k: _r(dist[k], 2) for k, _ in QKEYS if k in dist and dist[k] is not None}
+
+
+LINE_ENGINES = ("sim_v7_mc", "spatial")   # engines averaged for the chance of the over at a book's line
+
+
+def p_over_line(entry: dict, line: float) -> dict:
+    """Chance each engine (and their blend) gives of going over a book line, from the feed's kept quantiles/thresholds.
+    A line like 69.5 means 70+ for whole yards."""
+    t = math.floor(line) + 1 if line == math.floor(line) + 0.5 else line
+    by = {}
+    for name, e in entry.items():
+        if isinstance(e, dict) and "q" in e:
+            p = p_ge(e["q"], t, {float(k): v for k, v in (e.get("ex") or {}).items()} or None)
+            if p is not None:
+                by[name] = round(p, 3)
+    use = [by[n] for n in LINE_ENGINES if n in by]
+    return {"blend": round(sum(use) / len(use), 3) if use else None, "by_engine": by}
 
 
 def _load(path):
@@ -160,8 +182,13 @@ def finish(gid: str, col: dict, built_from: dict) -> dict:
         row["markets"] = {}
         for mk, eng in p["markets"].items():
             meds = [e["median"] for e in eng.values() if e.get("median") is not None]
-            entry = {name: {k: v for k, v in e.items() if not k.startswith("_")} for name, e in eng.items()}
+            entry = {name: dict({k: v for k, v in e.items() if not k.startswith("_")}, q=_quantiles(e["_d"]),
+                                **({"ex": {str(k): v for k, v in e["_ex"].items()}} if e.get("_ex") else {}))
+                     for name, e in eng.items()}
             entry["blend_median"] = _r(sum(meds) / len(meds)) if meds else None
+            for qk in ("p25", "p75"):
+                vs = [e[qk] for n, e in entry.items() if isinstance(e, dict) and n in LINE_ENGINES and e.get(qk) is not None]
+                entry[f"blend_{qk}"] = _r(sum(vs) / len(vs)) if vs else None
             entry["engines_agree"] = (max(meds) - min(meds) <= max(10.0, 0.25 * max(meds))) if len(meds) >= 2 else None
             rule = CEILING_V2.get(mk)
             if rule:
@@ -214,7 +241,7 @@ def run(games, cutoff, n, work, out_dir, skip_dooe=False):
     sim, sp, do = (os.path.join(work, x) for x in ("sim_v7", "sp", "dooe"))
     log = os.path.join(work, "engines.log")
     py = sys.executable
-    _sh([py, "-m", "engines.sim_v7.cli", "run", *sum((["--game", g] for g in games), []), "--n", str(n), "--out", sim], log)
+    _sh([py, "-m", "engines.sim_v7.cli", "run", *sum((["--game", g] for g in games), []), "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
     _sh([py, "-m", "engines.spatial.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", sp, "--games", *games], log)
     if not skip_dooe:
         _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", *games], log)

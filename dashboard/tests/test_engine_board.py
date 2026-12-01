@@ -41,3 +41,27 @@ def test_board_loader(tmp_path):
     assert e["projection_ready"] is False and e["ceiling_flags"]
     assert all(p["markets"] for p in e["players"])
     assert EB.load("2026_12_XXX_YYY", tmp_path) is None
+
+
+def test_book_edges_against_lines(tmp_path):
+    BF.build("2026_12_CAR_TB", str(MNF / "sim_v7"), str(MNF / "sp"), str(MNF / "dooe"), str(tmp_path))
+    e = EB.load("2026_12_CAR_TB", tmp_path)
+    side = {"offense": "CAR", "defense": "TB", "watch": {"context": {"defense_explosive_rank": 5, "defense_g80_rank": 9}},
+            "opportunity": {"receivers": [{"player": "Jalen Coker", "yards_median": 25.5,
+                                           "book_lines": {"receiving_yards": {"fair_line": 45.5, "fair_over": 0.5, "median": 45.5, "books": {"fanduel": 45.5}}}}],
+                            "rushers": [{"player": "Chuba Hubbard", "yards_median": 67.7,
+                                         "book_lines": {"rushing_yards": {"fair_line": 40.5, "fair_over": 0.5, "median": 40.5, "books": {"fanduel": 40.5}}}}]}}
+    EB.attach_book_edges(e, {"CAR_vs_TB": side}, tmp_path)
+    by = {x["player"]: x for x in e["book_edges"]}
+    assert by["Jalen Coker"]["lean"] == "under" and by["Jalen Coker"]["engine_over"] < 0.42
+    assert by["Chuba Hubbard"]["lean"] is None and by["Chuba Hubbard"]["role_check"]    # 64 vs 40.5: check news
+    assert by["Chuba Hubbard"]["defense_explosive_rank"] is None
+    assert by["Jalen Coker"]["defense_explosive_rank"] == 5
+    assert "q" not in e["players"][0]["markets"][next(iter(e["players"][0]["markets"]))].get("sim_v7_mc", {})
+
+
+def test_p_over_line_half_yard():
+    entry = {"sim_v7_mc": {"q": {"p10": 10, "p25": 20, "p50": 40, "p75": 60, "p90": 80, "p95": 95}},
+             "spatial": {"q": {"p10": 10, "p25": 20, "p50": 40, "p75": 60, "p90": 80, "p95": 95}}}
+    r = BF.p_over_line(entry, 59.5)          # 60+ yards
+    assert abs(r["blend"] - 0.25) < 1e-9
