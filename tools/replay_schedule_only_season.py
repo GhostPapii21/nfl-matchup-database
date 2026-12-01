@@ -128,6 +128,11 @@ def main(argv=None):
       "market_method_scores":summary,"forecast_rows":rows}
     target=a.out/(gid+".retro_schedule_only_grade.json")
     target.write_text(json.dumps(output,indent=2,allow_nan=False)+"\n")
+    # Persist enough information in immutable logs for an audited GitHub
+    # import after this ephemeral job exits.
+    from tools.replay_log_export import emit
+    emit(gid,"RETROSPECTIVE_SCHEDULE_ONLY",rows,date,E.ENGINE_VERSION,
+         digest(ROOT/D.PBP_FILES[a.season]),digest(Path(simfile)))
     print("HISTORICAL_SCHEDULE_ONLY_GRADE="+json.dumps({
        "game_id":gid,"season":a.season,"fixed_threshold_market_rows":len(rows),
        "market_method_scores":summary,"certification_status":output["certification_status"]},
