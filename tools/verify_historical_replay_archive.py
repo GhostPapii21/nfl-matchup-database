@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse,hashlib,json
 from collections import defaultdict
 from pathlib import Path
-from tools.replay_log_export import canonical
+from tools.replay_log_export import canonical, validate as validate_raw_chunks
 
 ENGINE="sim_v7.3.3-target-tilt-guard"
 
@@ -19,8 +19,21 @@ def validate(path):
     rows=data.get("rows") or []
     if m.get("model")!=ENGINE:raise ValueError("MODEL_VERSION_MISMATCH")
     if len(rows)!=m.get("rows"):raise ValueError("ROW_COUNT_MISMATCH")
-    if hashlib.sha256(canonical(rows)).hexdigest()!=m.get("records_sha256"):
-        raise ValueError("SOURCE_LOG_SHA_MISMATCH")
+    replay_path=Path("research/calibration/replay_chunks")/(m["game_id"]+"_V733_RAW_RENDER_CHUNKS.jsonl")
+    raw_sha_verified=False
+    if replay_path.exists():
+        raw_lines=replay_path.read_text().splitlines()
+        if not raw_lines:raise ValueError("EMPTY_RAW_LOG_ARCHIVE")
+        raw_manifest=json.loads(raw_lines[0])
+        if raw_manifest!=m:raise ValueError("RAW_LOG_MANIFEST_MISMATCH")
+        source_rows=validate_raw_chunks(raw_manifest,[json.loads(x) for x in raw_lines[1:]])
+        if source_rows!=rows:
+            raise ValueError("PERSISTED_REPLAY_ROW_VALUE_MISMATCH")
+        raw_sha_verified=True
+    elif hashlib.sha256(canonical(rows)).hexdigest()!=m.get("records_sha256"):
+        raise ValueError("SOURCE_LOG_SHA_MISMATCH_AND_NO_RAW_CHUNKS")
+    if not raw_sha_verified:
+        raise ValueError("REQUIRE_RAW_LOG_SHA_VERIFICATION")
     if m.get("kind") not in ("RETROSPECTIVE_SCHEDULE_ONLY","ARCHIVED_PREGAME_BOARD"):
         raise ValueError("UNKNOWN_BOARD_MODE")
     if m.get("kind")=="RETROSPECTIVE_SCHEDULE_ONLY" and data.get("certified_betting_probabilities") is not False:
@@ -39,7 +52,8 @@ def validate(path):
         group[(row["method"],row["market"])].append((float(p)-int(y))**2)
     summary={"game":m["game_id"],"model":m["model"],"mode":m["kind"],
       "rows":len(rows),"unique_events":len(keyset),
-      "sha256":m["records_sha256"],"certified":False,
+      "sha256":m["records_sha256"],"source_log_sha256_verified":raw_sha_verified,
+      "numeric_row_values_match_source":True,"certified":False,
       "methods":sorted(set(row["method"] for row in rows)),
       "market_brier":[{"method":method,"market":market,"n":len(vals),
         "brier":round(sum(vals)/len(vals),7)}
