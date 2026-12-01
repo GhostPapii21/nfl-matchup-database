@@ -31,29 +31,34 @@
   "LA": 20.5,
   "KC": 23.0
  },
- "generated_utc": "2026-12-01T05:42:27+00:00",
- "board_built_utc": "2026-12-01T05:43:44+00:00",
+ "generated_utc": "2026-12-01T11:05:36+00:00",
+ "board_built_utc": "2026-12-01T11:06:12+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": 2.5,
   "total": 43.5,
   "moneyline": {
-   "KC": -131.0,
+   "KC": -130.0,
    "LA": 111.0
   }
  },
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-01T05:37:47Z",
+  "retrieved_utc": "2026-12-01T11:00:56Z",
   "book_retrieved_utc": {
-   "betonlineag": "2026-12-01T05:37:47Z",
-   "betrivers": "2026-12-01T05:37:47Z",
-   "bovada": "2026-12-01T05:37:47Z",
-   "draftkings": "2026-12-01T05:37:47Z",
-   "fanatics": "2026-12-01T05:37:47Z",
-   "fanduel": "2026-12-01T05:37:47Z",
-   "pinnacle": "2026-12-01T05:37:47Z"
+   "bet365": "2026-12-01T11:00:56Z",
+   "betmgm": "2026-12-01T11:00:56Z",
+   "betonlineag": "2026-12-01T11:00:56Z",
+   "betrivers": "2026-12-01T11:00:56Z",
+   "bovada": "2026-12-01T11:00:56Z",
+   "consensus": "2026-12-01T11:00:56Z",
+   "draftkings": "2026-12-01T11:00:56Z",
+   "fanatics": "2026-12-01T11:00:56Z",
+   "fanduel": "2026-12-01T11:00:56Z",
+   "open": "2026-12-01T11:00:56Z",
+   "pinnacle": "2026-12-01T11:00:56Z",
+   "williamhill_us": "2026-12-01T11:00:56Z"
   },
   "markets": {
    "spread": {
@@ -65,15 +70,15 @@
      "fanduel": {
       "line": 2.5,
       "prices": {
-       "LA": -113.0,
-       "KC": -113.0
+       "LA": -115.0,
+       "KC": -111.0
       },
       "no_vig": {
-       "LA": 0.5,
-       "KC": 0.5
+       "LA": 0.5042,
+       "KC": 0.4958
       },
       "hold": 0.061,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -87,7 +92,105 @@
        "KC": 0.5023
       },
       "hold": 0.0291,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 2.5,
+      "prices": {
+       "LA": -110.0,
+       "KC": -110.0
+      },
+      "no_vig": {
+       "LA": 0.5,
+       "KC": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "LA": -113.0,
+       "KC": -106.0
+      },
+      "no_vig": {
+       "LA": 0.5076,
+       "KC": 0.4924
+      },
+      "hold": 0.0451,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 2.5,
+      "prices": {
+       "LA": -113.0,
+       "KC": -108.0
+      },
+      "no_vig": {
+       "LA": 0.5054,
+       "KC": 0.4946
+      },
+      "hold": 0.0497,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 2.5,
+      "prices": {
+       "LA": -110.0,
+       "KC": -110.0
+      },
+      "no_vig": {
+       "LA": 0.5,
+       "KC": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "LA": -114.0,
+       "KC": -105.0
+      },
+      "no_vig": {
+       "LA": 0.5098,
+       "KC": 0.4902
+      },
+      "hold": 0.0449,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": -3.5,
+      "prices": {
+       "LA": -115.0,
+       "KC": -105.0
+      },
+      "no_vig": {
+       "LA": 0.5108,
+       "KC": 0.4892
+      },
+      "hold": 0.0471,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.0,
+      "prices": {
+       "LA": -108.0,
+       "KC": -110.0
+      },
+      "no_vig": {
+       "LA": 0.4978,
+       "KC": 0.5022
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -99,27 +202,27 @@
       "KC": 0.5023
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
      "line": 2.5,
-     "n_books_at_line": 1,
+     "n_books_at_line": 5,
      "no_vig": {
-      "LA": 0.5,
-      "KC": 0.5
+      "LA": 0.5054,
+      "KC": 0.4946
      }
     },
     "best_retail_price": {
      "LA": {
-      "book": "fanduel",
-      "price": -113.0,
-      "line": 2.5,
-      "break_even": 0.5305
+      "book": "betmgm",
+      "price": -108.0,
+      "line": 2.0,
+      "break_even": 0.5192
      },
      "KC": {
-      "book": "fanduel",
-      "price": -113.0,
+      "book": "williamhill_us",
+      "price": -105.0,
       "line": 2.5,
-      "break_even": 0.5305
+      "break_even": 0.5122
      }
     }
    },
@@ -132,15 +235,15 @@
      "fanduel": {
       "line": 43.5,
       "prices": {
-       "Over": -111.0,
-       "Under": -115.0
+       "Over": -113.0,
+       "Under": -113.0
       },
       "no_vig": {
-       "Over": 0.4958,
-       "Under": 0.5042
+       "Over": 0.5,
+       "Under": 0.5
       },
       "hold": 0.061,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -154,7 +257,105 @@
        "Under": 0.4977
       },
       "hold": 0.0338,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 43.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.4978,
+       "Under": 0.5022
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 43.5,
+      "prices": {
+       "Over": -111.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5033,
+       "Under": 0.4967
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 43.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.4946,
+       "Under": 0.5054
+      },
+      "hold": 0.0497,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 43.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.4978,
+       "Under": 0.5022
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 43.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.4978,
+       "Under": 0.5022
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 43.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5043,
+       "Under": 0.4957
+      },
+      "hold": 0.0475,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 47.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -169,24 +370,24 @@
     "books_agree_on_line": true,
     "consensus": {
      "line": 43.5,
-     "n_books_at_line": 1,
+     "n_books_at_line": 6,
      "no_vig": {
-      "Over": 0.4958,
-      "Under": 0.5042
+      "Over": 0.4996,
+      "Under": 0.5004
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "fanduel",
-      "price": -111.0,
+      "book": "betrivers",
+      "price": -108.0,
       "line": 43.5,
-      "break_even": 0.5261
+      "break_even": 0.5192
      },
      "Under": {
-      "book": "fanduel",
-      "price": -115.0,
+      "book": "draftkings",
+      "price": -108.0,
       "line": 43.5,
-      "break_even": 0.5349
+      "break_even": 0.5192
      }
     }
    },
@@ -199,15 +400,15 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "LA": 116.0,
-       "KC": -136.0
+       "LA": 114.0,
+       "KC": -134.0
       },
       "no_vig": {
-       "LA": 0.4455,
-       "KC": 0.5545
+       "LA": 0.4493,
+       "KC": 0.5507
       },
-      "hold": 0.0392,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "hold": 0.0399,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -221,7 +422,91 @@
        "KC": 0.5583
       },
       "hold": 0.029,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": null,
+      "prices": {
+       "LA": 110.0,
+       "KC": -131.0
+      },
+      "no_vig": {
+       "LA": 0.4564,
+       "KC": 0.5436
+      },
+      "hold": 0.0433,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": null,
+      "prices": {
+       "LA": 111.0,
+       "KC": -130.0
+      },
+      "no_vig": {
+       "LA": 0.4561,
+       "KC": 0.5439
+      },
+      "hold": 0.0392,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": null,
+      "prices": {
+       "LA": 108.0,
+       "KC": -132.0
+      },
+      "no_vig": {
+       "LA": 0.458,
+       "KC": 0.542
+      },
+      "hold": 0.0497,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": null,
+      "prices": {
+       "LA": 110.0,
+       "KC": -130.0
+      },
+      "no_vig": {
+       "LA": 0.4573,
+       "KC": 0.5427
+      },
+      "hold": 0.0414,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": null,
+      "prices": {
+       "LA": 113.0,
+       "KC": -133.0
+      },
+      "no_vig": {
+       "LA": 0.4513,
+       "KC": 0.5487
+      },
+      "hold": 0.0403,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": null,
+      "prices": {
+       "LA": 114.0,
+       "KC": -136.0
+      },
+      "no_vig": {
+       "LA": 0.4478,
+       "KC": 0.5522
+      },
+      "hold": 0.0436,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -236,24 +521,24 @@
     "books_agree_on_line": true,
     "consensus": {
      "line": null,
-     "n_books_at_line": 1,
+     "n_books_at_line": 6,
      "no_vig": {
-      "LA": 0.4455,
-      "KC": 0.5545
+      "LA": 0.4533,
+      "KC": 0.5467
      }
     },
     "best_retail_price": {
      "LA": {
       "book": "fanduel",
-      "price": 116.0,
+      "price": 114.0,
       "line": null,
-      "break_even": 0.463
+      "break_even": 0.4673
      },
      "KC": {
-      "book": "fanduel",
-      "price": -136.0,
+      "book": "draftkings",
+      "price": -130.0,
       "line": null,
-      "break_even": 0.5763
+      "break_even": 0.5652
      }
     }
    },
@@ -274,7 +559,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -288,7 +573,7 @@
        "Under": 0.5
       },
       "hold": 0.0566,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -302,7 +587,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -316,7 +601,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -330,7 +615,7 @@
        "Under": 0.503
       },
       "hold": 0.0719,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -379,7 +664,7 @@
        "Under": 0.5458
       },
       "hold": 0.0688,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -393,7 +678,7 @@
        "Under": 0.5239
       },
       "hold": 0.0605,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -407,7 +692,7 @@
        "Under": 0.5306
       },
       "hold": 0.0652,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -421,7 +706,7 @@
        "Under": 0.5203
       },
       "hold": 0.0678,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -470,7 +755,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -484,7 +769,7 @@
        "Under": 0.5063
       },
       "hold": 0.0564,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -498,7 +783,7 @@
        "Under": 0.5052
       },
       "hold": 0.0631,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -512,7 +797,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -526,7 +811,7 @@
        "Under": 0.492
       },
       "hold": 0.0738,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -575,7 +860,7 @@
        "Under": 0.5458
       },
       "hold": 0.0688,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -589,7 +874,7 @@
        "Under": 0.5302
       },
       "hold": 0.0589,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -603,7 +888,7 @@
        "Under": 0.5435
       },
       "hold": 0.0635,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -617,7 +902,7 @@
        "Under": 0.5306
       },
       "hold": 0.0652,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -666,7 +951,7 @@
        "Under": 0.4702
       },
       "hold": 0.0739,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -715,7 +1000,7 @@
        "Under": 0.5936
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -729,7 +1014,7 @@
        "Under": 0.6176
       },
       "hold": 0.0588,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -743,7 +1028,7 @@
        "Under": 0.6022
       },
       "hold": 0.0653,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -757,7 +1042,7 @@
        "Under": 0.6161
       },
       "hold": 0.0633,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -806,7 +1091,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -820,7 +1105,7 @@
        "Under": 0.5063
       },
       "hold": 0.0564,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -834,7 +1119,7 @@
        "Under": 0.5082
       },
       "hold": 0.0651,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -848,7 +1133,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -862,7 +1147,7 @@
        "Under": 0.495
       },
       "hold": 0.0718,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -911,7 +1196,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -960,7 +1245,7 @@
        "Under": 0.5235
       },
       "hold": 0.0798,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -974,7 +1259,7 @@
        "Under": 0.474
       },
       "hold": 0.06,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -988,7 +1273,7 @@
        "Under": 0.5031
       },
       "hold": 0.0632,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1002,7 +1287,7 @@
        "Under": 0.4694
       },
       "hold": 0.0652,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1051,7 +1336,7 @@
        "Under": 0.5585
       },
       "hold": 0.0685,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1065,7 +1350,7 @@
        "Under": 0.5709
       },
       "hold": 0.0593,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1079,7 +1364,7 @@
        "Under": 0.5693
       },
       "hold": 0.065,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1093,7 +1378,7 @@
        "Under": 0.5752
       },
       "hold": 0.0699,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1142,7 +1427,7 @@
        "Under": 0.5562
       },
       "hold": 0.073,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1156,7 +1441,7 @@
        "Under": 0.5494
       },
       "hold": 0.0618,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1170,7 +1455,7 @@
        "Under": 0.5565
       },
       "hold": 0.0635,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1184,7 +1469,7 @@
        "Under": 0.5541
       },
       "hold": 0.068,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1233,7 +1518,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1247,7 +1532,7 @@
        "Under": 0.5
       },
       "hold": 0.0566,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1261,7 +1546,7 @@
        "Under": 0.5031
       },
       "hold": 0.0632,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1275,7 +1560,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1289,7 +1574,7 @@
        "Under": 0.495
       },
       "hold": 0.0718,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1338,7 +1623,7 @@
        "Under": 0.567
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1352,7 +1637,7 @@
        "Under": 0.5331
       },
       "hold": 0.0603,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1366,7 +1651,7 @@
        "Under": 0.5463
       },
       "hold": 0.0647,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1380,7 +1665,7 @@
        "Under": 0.5306
       },
       "hold": 0.0652,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "fanatics": {
@@ -1394,7 +1679,7 @@
        "Under": 0.5575
       },
       "hold": 0.0762,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1443,7 +1728,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1457,7 +1742,7 @@
        "Under": 0.5021
       },
       "hold": 0.0566,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1471,7 +1756,7 @@
        "Under": 0.4969
       },
       "hold": 0.0632,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1485,7 +1770,7 @@
        "Under": 0.495
       },
       "hold": 0.0718,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1499,7 +1784,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "fanatics": {
@@ -1513,7 +1798,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1562,7 +1847,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1576,7 +1861,7 @@
        "Under": 0.497
       },
       "hold": 0.0719,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1590,7 +1875,7 @@
        "Under": 0.4937
       },
       "hold": 0.0564,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1604,7 +1889,7 @@
        "Under": 0.4897
       },
       "hold": 0.0649,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1618,7 +1903,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1667,7 +1952,7 @@
        "Under": 0.3536
       },
       "hold": 0.0711,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1716,7 +2001,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1730,7 +2015,7 @@
        "Under": 0.4916
       },
       "hold": 0.0563,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1744,7 +2029,7 @@
        "Under": 0.4897
       },
       "hold": 0.0649,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1758,7 +2043,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1772,7 +2057,7 @@
        "Under": 0.5061
       },
       "hold": 0.0696,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1821,7 +2106,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1835,7 +2120,7 @@
        "Under": 0.4948
       },
       "hold": 0.0587,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1849,7 +2134,7 @@
        "Under": 0.4918
       },
       "hold": 0.0651,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1863,7 +2148,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1877,7 +2162,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1918,15 +2203,15 @@
      "fanduel": {
       "line": 2.5,
       "prices": {
-       "Over": 114.0,
+       "Over": 112.0,
        "Under": -154.0
       },
       "no_vig": {
-       "Over": 0.4353,
-       "Under": 0.5647
+       "Over": 0.4376,
+       "Under": 0.5624
       },
-      "hold": 0.0736,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "hold": 0.078,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1940,7 +2225,7 @@
        "Under": 0.5784
       },
       "hold": 0.0588,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1954,7 +2239,7 @@
        "Under": 0.5627
       },
       "hold": 0.0635,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1968,7 +2253,7 @@
        "Under": 0.5752
       },
       "hold": 0.0699,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -1981,8 +2266,8 @@
      "line": 2.5,
      "n_books_at_line": 4,
      "no_vig": {
-      "Over": 0.4298,
-      "Under": 0.5702
+      "Over": 0.4303,
+      "Under": 0.5697
      }
     },
     "best_retail_price": {
@@ -2017,7 +2302,7 @@
        "Under": 0.4415
       },
       "hold": 0.0685,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2031,7 +2316,7 @@
        "Under": 0.4649
       },
       "hold": 0.0597,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2045,7 +2330,7 @@
        "Under": 0.4473
       },
       "hold": 0.0647,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2059,7 +2344,7 @@
        "Under": 0.4592
       },
       "hold": 0.0623,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2108,7 +2393,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2157,7 +2442,7 @@
        "Under": 0.567
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2171,7 +2456,7 @@
        "Under": 0.5998
       },
       "hold": 0.0588,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2185,7 +2470,7 @@
        "Under": 0.591
       },
       "hold": 0.063,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2199,7 +2484,7 @@
        "Under": 0.6017
       },
       "hold": 0.0684,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2248,7 +2533,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2262,7 +2547,7 @@
        "Under": 0.4916
       },
       "hold": 0.0563,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2276,7 +2561,7 @@
        "Under": 0.4948
       },
       "hold": 0.0631,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2290,7 +2575,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2304,7 +2589,7 @@
        "Under": 0.492
       },
       "hold": 0.0738,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2353,7 +2638,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2367,7 +2652,7 @@
        "Under": 0.5105
       },
       "hold": 0.0561,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2381,7 +2666,7 @@
        "Under": 0.5082
       },
       "hold": 0.0651,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2395,7 +2680,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2409,7 +2694,7 @@
        "Under": 0.5111
       },
       "hold": 0.0713,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2458,7 +2743,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2472,7 +2757,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2521,7 +2806,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2535,7 +2820,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2549,7 +2834,7 @@
        "Under": 0.4969
       },
       "hold": 0.0632,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2563,7 +2848,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2577,7 +2862,7 @@
        "Under": 0.497
       },
       "hold": 0.0719,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2626,7 +2911,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2675,7 +2960,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2689,7 +2974,7 @@
        "Under": 0.4939
       },
       "hold": 0.0696,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2703,7 +2988,7 @@
        "Under": 0.5031
       },
       "hold": 0.0588,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2717,7 +3002,7 @@
        "Under": 0.5052
       },
       "hold": 0.0631,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2731,7 +3016,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2780,7 +3065,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2829,7 +3114,7 @@
        "Under": 0.6018
       },
       "hold": 0.064,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2878,7 +3163,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "fanduel": {
@@ -2892,7 +3177,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2941,7 +3226,7 @@
        "Under": 0.4718
       },
       "hold": 0.0702,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -2990,7 +3275,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -3023,7 +3308,14 @@
     }
    }
   },
-  "dropped": [],
+  "dropped": [
+   {
+    "label": "moneyline",
+    "line": null,
+    "book": "open",
+    "reason": "no-vig 0.645 vs median 0.454 of other books"
+   }
+  ],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "prop_check": {
@@ -4555,10 +4847,10 @@
      "book": "fanduel",
      "line": 2.5,
      "prices": {
-      "Over": 114.0,
+      "Over": 112.0,
       "Under": -154.0
      },
-     "no_vig_over": 0.4353,
+     "no_vig_over": 0.4376,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -4872,9 +5164,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-12-01T05:37:47Z",
+   "pulled_utc": "2026-12-01T11:00:56Z",
    "files": [
-    "pregame/price_freezes/2026-12-03_KC@LA/freeze_20261201T054228Z.json"
+    "pregame/price_freezes/2026-12-03_KC@LA/freeze_20261201T110536Z.json"
    ]
   }
  },
@@ -5168,6 +5460,120 @@
  "game_bets": {
   "picks": [
    {
+    "market": "moneyline",
+    "period": "Game",
+    "kind": "moneyline",
+    "best": {
+     "book": "open",
+     "side": "KC",
+     "line": null,
+     "american": 170,
+     "break_even": 0.3704,
+     "p_model": 0.613,
+     "p_market": 0.558,
+     "p_bet": 0.586,
+     "p_push": 0.008,
+     "ev_per_dollar": 0.5771,
+     "alt": false,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 16,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -134,
+     "ev_gain": 0.5542
+    },
+    "flags": []
+   },
+   {
+    "market": "spread",
+    "period": "Game",
+    "kind": "spread",
+    "best": {
+     "book": "open",
+     "side": "KC",
+     "line": 3.5,
+     "american": -105,
+     "break_even": 0.5122,
+     "p_model": 0.752,
+     "p_market": 0.685,
+     "p_bet": 0.72,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.4053,
+     "alt": true,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 118,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": 2.5,
+    "vs_fanduel_main": {
+     "line": -2.5,
+     "american": -110,
+     "ev_gain": 0.3872
+    },
+    "flags": []
+   },
+   {
+    "market": "total",
+    "period": "Game",
+    "kind": "total",
+    "best": {
+     "book": "open",
+     "side": "Under",
+     "line": 47.5,
+     "american": -110,
+     "break_even": 0.5238,
+     "p_model": 0.648,
+     "p_market": 0.56,
+     "p_bet": 0.605,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.1547,
+     "alt": true,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 130,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": 43.5,
+    "vs_fanduel_main": {
+     "line": 43.5,
+     "american": -112,
+     "ev_gain": 0.1496
+    },
+    "flags": []
+   },
+   {
     "market": "h2_spread",
     "period": "2nd half",
     "kind": "spread",
@@ -5177,13 +5583,13 @@
      "line": -8.5,
      "american": 390,
      "break_even": 0.2041,
-     "p_model": 0.232,
-     "p_market": 0.222,
-     "p_bet": 0.227,
+     "p_model": 0.24,
+     "p_market": 0.217,
+     "p_bet": 0.228,
      "p_push": 0.0,
-     "ev_per_dollar": 0.112,
+     "ev_per_dollar": 0.119,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 44,
@@ -5193,39 +5599,8 @@
     "main_line_home_or_over": -9.5,
     "vs_fanduel_main": {
      "line": 9.5,
-     "american": -1000,
-     "ev_gain": 0.1653
-    },
-    "flags": []
-   },
-   {
-    "market": "spread",
-    "period": "Game",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "KC",
-     "line": -8.5,
-     "american": 280,
-     "break_even": 0.2632,
-     "p_model": 0.308,
-     "p_market": 0.269,
-     "p_bet": 0.288,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0952,
-     "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 104,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 2.5,
-    "vs_fanduel_main": {
-     "line": -2.5,
-     "american": -110,
-     "ev_gain": 0.0849
+     "american": -900,
+     "ev_gain": 0.1677
     },
     "flags": []
    },
@@ -5239,55 +5614,24 @@
      "line": 15.5,
      "american": 280,
      "break_even": 0.2632,
-     "p_model": 0.28,
+     "p_model": 0.288,
      "p_market": 0.268,
-     "p_bet": 0.274,
+     "p_bet": 0.278,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0415,
+     "ev_per_dollar": 0.0551,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
-    "n_prices": 61,
+    "n_prices": 62,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 20.5,
+    "main_line_home_or_over": 21.5,
     "vs_fanduel_main": {
-     "line": 20.5,
-     "american": 100,
-     "ev_gain": 0.0643
-    },
-    "flags": []
-   },
-   {
-    "market": "q1_moneyline",
-    "period": "1st quarter",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "KC",
-     "line": null,
-     "american": -128,
-     "break_even": 0.5614,
-     "p_model": 0.639,
-     "p_market": 0.526,
-     "p_bet": 0.584,
-     "p_push": 0.168,
-     "ev_per_dollar": 0.033,
-     "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": -128,
-     "ev_gain": 0.0
+     "line": 21.5,
+     "american": -115,
+     "ev_gain": 0.0693
     },
     "flags": []
    },
@@ -5299,15 +5643,15 @@
      "book": "fanduel",
      "side": "KC",
      "line": -1.5,
-     "american": 105,
-     "break_even": 0.4878,
-     "p_model": 0.536,
+     "american": 110,
+     "break_even": 0.4762,
+     "p_model": 0.532,
      "p_market": 0.463,
-     "p_bet": 0.499,
+     "p_bet": 0.497,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0237,
+     "ev_per_dollar": 0.0444,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 44,
@@ -5317,59 +5661,28 @@
     "main_line_home_or_over": 0.5,
     "vs_fanduel_main": {
      "line": -0.5,
-     "american": -111,
-     "ev_gain": 0.0131
+     "american": -108,
+     "ev_gain": 0.0283
     },
     "flags": []
    },
    {
-    "market": "total",
-    "period": "Game",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Under",
-     "line": 42.5,
-     "american": 104,
-     "break_even": 0.4902,
-     "p_model": 0.54,
-     "p_market": 0.461,
-     "p_bet": 0.5,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.021,
-     "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 116,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 43.5,
-    "vs_fanduel_main": {
-     "line": 43.5,
-     "american": -112,
-     "ev_gain": 0.012
-    },
-    "flags": []
-   },
-   {
-    "market": "moneyline",
-    "period": "Game",
+    "market": "q1_moneyline",
+    "period": "1st quarter",
     "kind": "moneyline",
     "best": {
      "book": "fanduel",
      "side": "KC",
      "line": null,
-     "american": -136,
-     "break_even": 0.5763,
-     "p_model": 0.607,
-     "p_market": 0.558,
-     "p_bet": 0.583,
-     "p_push": 0.012,
-     "ev_per_dollar": 0.0115,
+     "american": -124,
+     "break_even": 0.5536,
+     "p_model": 0.635,
+     "p_market": 0.526,
+     "p_bet": 0.581,
+     "p_push": 0.168,
+     "ev_per_dollar": 0.0415,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -5379,7 +5692,38 @@
     "main_line_home_or_over": null,
     "vs_fanduel_main": {
      "line": null,
-     "american": -136,
+     "american": -124,
+     "ev_gain": 0.0
+    },
+    "flags": []
+   },
+   {
+    "market": "q3_moneyline",
+    "period": "3rd quarter",
+    "kind": "moneyline",
+    "best": {
+     "book": "fanduel",
+     "side": "KC",
+     "line": null,
+     "american": -122,
+     "break_even": 0.5495,
+     "p_model": 0.621,
+     "p_market": 0.524,
+     "p_bet": 0.573,
+     "p_push": 0.208,
+     "ev_per_dollar": 0.034,
+     "alt": false,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 2,
+    "books": [
+     "fanduel"
+    ],
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -122,
      "ev_gain": 0.0
     },
     "flags": []
@@ -5392,15 +5736,15 @@
      "book": "fanduel",
      "side": "KC",
      "line": -1.5,
-     "american": 134,
-     "break_even": 0.4274,
-     "p_model": 0.456,
-     "p_market": 0.409,
-     "p_bet": 0.432,
+     "american": 136,
+     "break_even": 0.4237,
+     "p_model": 0.472,
+     "p_market": 0.404,
+     "p_bet": 0.438,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0113,
+     "ev_per_dollar": 0.0335,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -5410,7 +5754,7 @@
     "main_line_home_or_over": 1.5,
     "vs_fanduel_main": {
      "line": -1.5,
-     "american": 134,
+     "american": 136,
      "ev_gain": 0.0
     },
     "flags": []
@@ -5425,13 +5769,13 @@
      "line": 7.5,
      "american": -118,
      "break_even": 0.5413,
-     "p_model": 0.572,
+     "p_model": 0.58,
      "p_market": 0.521,
-     "p_bet": 0.547,
+     "p_bet": 0.551,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0099,
+     "ev_per_dollar": 0.0174,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -5462,10 +5806,10 @@
      "p_push": 0.0,
      "ev_per_dollar": 0.0097,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
-    "n_prices": 67,
+    "n_prices": 68,
     "books": [
      "fanduel"
     ],
@@ -5478,37 +5822,6 @@
     "flags": []
    },
    {
-    "market": "q3_moneyline",
-    "period": "3rd quarter",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "KC",
-     "line": null,
-     "american": -128,
-     "break_even": 0.5614,
-     "p_model": 0.601,
-     "p_market": 0.534,
-     "p_bet": 0.568,
-     "p_push": 0.208,
-     "ev_per_dollar": 0.0089,
-     "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": -128,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
     "market": "q4_total",
     "period": "4th quarter",
     "kind": "total",
@@ -5516,15 +5829,15 @@
      "book": "fanduel",
      "side": "Under",
      "line": 12.5,
-     "american": -112,
-     "break_even": 0.5283,
-     "p_model": 0.556,
-     "p_market": 0.504,
-     "p_bet": 0.53,
+     "american": -110,
+     "break_even": 0.5238,
+     "p_model": 0.552,
+     "p_market": 0.498,
+     "p_bet": 0.525,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0037,
+     "ev_per_dollar": 0.0023,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -5534,7 +5847,7 @@
     "main_line_home_or_over": 12.5,
     "vs_fanduel_main": {
      "line": 12.5,
-     "american": -112,
+     "american": -110,
      "ev_gain": 0.0
     },
     "flags": []
@@ -5547,15 +5860,15 @@
      "book": "fanduel",
      "side": "KC",
      "line": null,
-     "american": -130,
-     "break_even": 0.5652,
-     "p_model": 0.596,
+     "american": -128,
+     "break_even": 0.5614,
+     "p_model": 0.587,
      "p_market": 0.537,
-     "p_bet": 0.566,
+     "p_bet": 0.562,
      "p_push": 0.04,
-     "ev_per_dollar": 0.0022,
+     "ev_per_dollar": 0.0014,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -5565,7 +5878,38 @@
     "main_line_home_or_over": null,
     "vs_fanduel_main": {
      "line": null,
-     "american": -130,
+     "american": -128,
+     "ev_gain": 0.0
+    },
+    "flags": []
+   },
+   {
+    "market": "h2_moneyline",
+    "period": "2nd half",
+    "kind": "moneyline",
+    "best": {
+     "book": "fanduel",
+     "side": "KC",
+     "line": null,
+     "american": -120,
+     "break_even": 0.5455,
+     "p_model": 0.568,
+     "p_market": 0.524,
+     "p_bet": 0.546,
+     "p_push": 0.12,
+     "ev_per_dollar": 0.0014,
+     "alt": false,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 2,
+    "books": [
+     "fanduel"
+    ],
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -120,
      "ev_gain": 0.0
     },
     "flags": []
@@ -5580,13 +5924,13 @@
      "line": -1.5,
      "american": 134,
      "break_even": 0.4274,
-     "p_model": 0.524,
+     "p_model": 0.52,
      "p_market": 0.399,
-     "p_bet": 0.461,
+     "p_bet": 0.459,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0788,
+     "ev_per_dollar": 0.0742,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -11114,10 +11458,10 @@
       },
       "book80": {
        "book": "fanduel",
-       "american": 350,
-       "break_even": 0.2222,
-       "blend": 0.192,
-       "model_minus_price": -0.057
+       "american": 360,
+       "break_even": 0.2174,
+       "blend": 0.19,
+       "model_minus_price": -0.052
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -11350,10 +11694,10 @@
       ],
       "book80": {
        "book": "fanduel",
-       "american": 152,
-       "break_even": 0.3968,
-       "blend": 0.347,
-       "model_minus_price": -0.097
+       "american": 154,
+       "break_even": 0.3937,
+       "blend": 0.345,
+       "model_minus_price": -0.094
       },
       "stars_model": 1,
       "star_basis": "model + FanDuel price",
@@ -11455,15 +11799,15 @@
        "book": "fanduel",
        "side": "Over",
        "line": 39.5,
-       "american": 390,
-       "break_even": 0.2041,
+       "american": 370,
+       "break_even": 0.2128,
        "p_model": 0.526,
-       "p_market": 0.189,
-       "p_bet": 0.337,
-       "edge": 0.1331,
-       "ev_per_dollar": 0.6522,
+       "p_market": 0.197,
+       "p_bet": 0.343,
+       "edge": 0.1302,
+       "ev_per_dollar": 0.612,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -11494,7 +11838,7 @@
        "edge": 0.0809,
        "ev_per_dollar": 0.2992,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -11525,7 +11869,7 @@
        "edge": 0.0475,
        "ev_per_dollar": 0.0889,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11552,15 +11896,15 @@
        "book": "fanduel",
        "side": "Over",
        "line": 39.5,
-       "american": 360,
-       "break_even": 0.2174,
+       "american": 350,
+       "break_even": 0.2222,
        "p_model": 0.275,
-       "p_market": 0.201,
-       "p_bet": 0.236,
-       "edge": 0.0188,
-       "ev_per_dollar": 0.0867,
+       "p_market": 0.206,
+       "p_bet": 0.239,
+       "edge": 0.0165,
+       "ev_per_dollar": 0.0743,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -11591,7 +11935,7 @@
        "edge": 0.0198,
        "ev_per_dollar": 0.0286,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11617,16 +11961,16 @@
       "best": {
        "book": "fanduel",
        "side": "Over",
-       "line": 29.5,
-       "american": 310,
-       "break_even": 0.2439,
-       "p_model": 0.268,
-       "p_market": 0.23,
-       "p_bet": 0.248,
-       "edge": 0.0044,
-       "ev_per_dollar": 0.0181,
+       "line": 24.5,
+       "american": 220,
+       "break_even": 0.3125,
+       "p_model": 0.344,
+       "p_market": 0.294,
+       "p_bet": 0.319,
+       "edge": 0.0063,
+       "ev_per_dollar": 0.0201,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -11657,7 +12001,7 @@
        "edge": 0.0086,
        "ev_per_dollar": 0.0161,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11693,7 +12037,7 @@
        "edge": 0.0029,
        "ev_per_dollar": 0.0052,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11731,7 +12075,7 @@
        "edge": 0.0882,
        "ev_per_dollar": 0.1511,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11771,7 +12115,7 @@
        "edge": 0.0713,
        "ev_per_dollar": 0.1338,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11809,7 +12153,7 @@
        "edge": 0.0753,
        "ev_per_dollar": 0.1332,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11850,7 +12194,7 @@
        "edge": 0.0495,
        "ev_per_dollar": 0.0934,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -11887,7 +12231,7 @@
        "edge": 0.0536,
        "ev_per_dollar": 0.0899,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -21404,7 +21748,7 @@
         },
         "median": 2.5,
         "n": 4,
-        "fair_over": 0.43,
+        "fair_over": 0.431,
         "fair_line": 2.5,
         "outliers": [],
         "alt_only_books": [],
@@ -21963,10 +22307,10 @@
       ],
       "book80": {
        "book": "fanduel",
-       "american": 118,
-       "break_even": 0.4587,
-       "blend": 0.297,
-       "model_minus_price": -0.285
+       "american": 116,
+       "break_even": 0.463,
+       "blend": 0.299,
+       "model_minus_price": -0.289
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -21993,10 +22337,10 @@
       ],
       "book80": {
        "book": "fanduel",
-       "american": 700,
-       "break_even": 0.125,
-       "blend": 0.097,
-       "model_minus_price": -0.05
+       "american": 680,
+       "break_even": 0.1282,
+       "blend": 0.098,
+       "model_minus_price": -0.053
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -22080,17 +22424,17 @@
        "american": -149,
        "break_even": 0.5984,
        "p_model": 0.714,
-       "p_market": 0.57,
+       "p_market": 0.569,
        "p_bet": 0.645,
-       "edge": 0.0469,
-       "ev_per_dollar": 0.0783,
+       "edge": 0.0464,
+       "ev_per_dollar": 0.0775,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
       "market_line": 2.5,
-      "market_fair_over_at_main": 0.43,
+      "market_fair_over_at_main": 0.431,
       "books": [
        "betonlineag",
        "bovada",
@@ -22115,15 +22459,15 @@
        "book": "fanduel",
        "side": "Over",
        "line": 39.5,
-       "american": 390,
-       "break_even": 0.2041,
+       "american": 400,
+       "break_even": 0.2,
        "p_model": 0.244,
-       "p_market": 0.189,
-       "p_bet": 0.215,
-       "edge": 0.0112,
-       "ev_per_dollar": 0.0549,
+       "p_market": 0.185,
+       "p_bet": 0.213,
+       "edge": 0.0132,
+       "ev_per_dollar": 0.066,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -22150,11 +22494,11 @@
        "break_even": 0.3125,
        "p_model": 0.333,
        "p_market": 0.312,
-       "p_bet": 0.322,
-       "edge": 0.0098,
-       "ev_per_dollar": 0.0312,
+       "p_bet": 0.323,
+       "edge": 0.01,
+       "ev_per_dollar": 0.0321,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": true,
        "ladder": true
       },
@@ -22185,7 +22529,7 @@
        "edge": 0.0069,
        "ev_per_dollar": 0.017,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -22223,7 +22567,7 @@
        "edge": 0.2486,
        "ev_per_dollar": 0.4428,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -22263,7 +22607,7 @@
        "edge": 0.157,
        "ev_per_dollar": 0.2972,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -22300,7 +22644,7 @@
        "edge": 0.1376,
        "ev_per_dollar": 0.2582,
        "source": "own feed",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -22337,7 +22681,7 @@
        "edge": 0.0875,
        "ev_per_dollar": 0.1643,
        "source": "StartWho",
-       "retrieved_utc": "2026-12-01T05:37:47+00:00",
+       "retrieved_utc": "2026-12-01T11:00:56+00:00",
        "alt": false,
        "ladder": false
       },
@@ -27524,7 +27868,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -27934,7 +28278,11 @@
     ],
     "note": "Overtime points are left out."
    },
-   "colors": null,
+   "colors": {
+    "primary": "#E31837",
+    "secondary": "#FFB612",
+    "tertiary": "#000000"
+   },
    "logo": "data:image/webp;base64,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"
   },
   "LA": {
@@ -27972,7 +28320,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -28381,7 +28729,11 @@
     ],
     "note": "Overtime points are left out."
    },
-   "colors": null,
+   "colors": {
+    "primary": "#003594",
+    "secondary": "#FFD100",
+    "tertiary": "#001532"
+   },
    "logo": "data:image/webp;base64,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"
   }
  },
@@ -28565,98 +28917,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "a558451ba21b866f0c7834c1180b832dd8d612959292903ee20bf8caab2f4693",
-   "bytes": 524598
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "39820ec512cc78dc8647166f1ba10b3cac9e9998e041165f0abc4778ae48b1b4",
+   "bytes": 524594
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "39d8a9f0f7b72168968d8b3841feafbe560433b60bee23eb37e1a73e8dce9ac1",
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
    "bytes": 14310876
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b7bb692ee6daacd69952021e161796966018c026d84a946fb96d4069c7c4c326",
-   "bytes": 824606
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+   "bytes": 825188
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "8cc304b0cc74f28c10e53d25e7e3f9eddb3da79d32a4995a60e0a4dda03e8903",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "f0d0274e03597862a402a649cdbf2ea612cca1e7544f52f5aa2e3d482ba9cd67",
    "bytes": 73743
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b660b579d2ee46fbc89102ea4aed91e0b6387edfff73eaca2920cae81e8ea87b",
-   "bytes": 3858717
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "ed2d3ae6098be1ec3c9fb0af45199faee075a33d8fdaeaa474b000d2bf8801d7",
+   "bytes": 3846051
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
    "sha256": "bb7166ca98b4523f2e060ea43870c25e231c3e7254991c4d342364949ea02f84",
    "bytes": 166602
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2575f6692121c45b5eed8f6813cbf7c625c29197626bb4a129c1fdd5b1798898",
    "bytes": 346364
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
    "bytes": 106254
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2e7005defe41854aaf0ad5106a24e01fa887b95eb12c3b087843970c220f0dbf",
    "bytes": 37976
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
    "sha256": "9fdaab92a6e9a0edfc0aa621446c4867b3f19884f9d672e7f82a2c42391e1b95",
    "bytes": 30430
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "f642fb3af4d364dd8314a713b0c351aa8b4867dbd7f7497d1329354f435a6ec0",
-   "bytes": 1186331
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "aa4869441be1a303d86915f229d7a2b5ca10d4c1039d74af1d5386f8125b05d9",
+   "bytes": 1186789
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "397c4b656eb52961df5dee3da6d6652293617857224012547fbfd278164abd21",
-   "bytes": 408255
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "40def3dea832f3ba4db96cdfd1b49349ca8f07a935acb32d07a8177d15f1441a",
+   "bytes": 408462
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00",
-   "sha256": "d001ccd22a5e4778eaa1308fe0ae4d0ceb408656f11d82a5158c46f83d1cef51",
-   "bytes": 771104
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "96d77603d75e95e922114826c8175c96d5cc716085ead404b5596797ff521875",
+   "bytes": 771274
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00"
+   "retrieved_utc": "2026-12-01T11:05:34+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",

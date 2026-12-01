@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-01T05:42:30+00:00",
+ "generated_utc": "2026-12-01T11:05:37+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -34,8 +34,8 @@
   "home_spread": 7.0,
   "total": 43.5,
   "moneyline": {
-   "CIN": -367.0,
-   "CLE": 293.0
+   "CIN": -362.0,
+   "CLE": 289.0
   }
  },
  "data_freshness": {
@@ -55,10 +55,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-01T05:37:47Z",
+  "retrieved_utc": "2026-12-01T11:00:56Z",
   "book_retrieved_utc": {
-   "fanduel": "2026-12-01T05:37:47Z",
-   "pinnacle": "2026-12-01T05:37:47Z"
+   "bet365": "2026-12-01T11:00:56Z",
+   "betmgm": "2026-12-01T11:00:56Z",
+   "betrivers": "2026-12-01T11:00:56Z",
+   "consensus": "2026-12-01T11:00:56Z",
+   "draftkings": "2026-12-01T11:00:56Z",
+   "fanduel": "2026-12-01T11:00:56Z",
+   "open": "2026-12-01T11:00:56Z",
+   "pinnacle": "2026-12-01T11:00:56Z",
+   "williamhill_us": "2026-12-01T11:00:56Z"
   },
   "markets": {
    "moneyline": {
@@ -78,7 +85,7 @@
        "CIN": 0.7472
       },
       "hold": 0.0409,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -92,7 +99,105 @@
        "CIN": 0.7487
       },
       "hold": 0.0362,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": null,
+      "prices": {
+       "CLE": 281.0,
+       "CIN": -356.0
+      },
+      "no_vig": {
+       "CLE": 0.2516,
+       "CIN": 0.7484
+      },
+      "hold": 0.0432,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": null,
+      "prices": {
+       "CLE": 185.0,
+       "CIN": -225.0
+      },
+      "no_vig": {
+       "CLE": 0.3364,
+       "CIN": 0.6636
+      },
+      "hold": 0.0432,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": null,
+      "prices": {
+       "CLE": 289.0,
+       "CIN": -362.0
+      },
+      "no_vig": {
+       "CLE": 0.247,
+       "CIN": 0.753
+      },
+      "hold": 0.0406,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": null,
+      "prices": {
+       "CLE": 295.0,
+       "CIN": -375.0
+      },
+      "no_vig": {
+       "CLE": 0.2428,
+       "CIN": 0.7572
+      },
+      "hold": 0.0426,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": null,
+      "prices": {
+       "CLE": 280.0,
+       "CIN": -350.0
+      },
+      "no_vig": {
+       "CLE": 0.2528,
+       "CIN": 0.7472
+      },
+      "hold": 0.0409,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": null,
+      "prices": {
+       "CLE": 290.0,
+       "CIN": -370.0
+      },
+      "no_vig": {
+       "CLE": 0.2457,
+       "CIN": 0.7543
+      },
+      "hold": 0.0436,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": null,
+      "prices": {
+       "CLE": 275.0,
+       "CIN": -345.0
+      },
+      "no_vig": {
+       "CLE": 0.2559,
+       "CIN": 0.7441
+      },
+      "hold": 0.0419,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -107,24 +212,24 @@
     "books_agree_on_line": true,
     "consensus": {
      "line": null,
-     "n_books_at_line": 1,
+     "n_books_at_line": 6,
      "no_vig": {
-      "CLE": 0.2528,
-      "CIN": 0.7472
+      "CLE": 0.2495,
+      "CIN": 0.7505
      }
     },
     "best_retail_price": {
      "CLE": {
-      "book": "fanduel",
-      "price": 280.0,
+      "book": "betrivers",
+      "price": 295.0,
       "line": null,
-      "break_even": 0.2632
+      "break_even": 0.2532
      },
      "CIN": {
-      "book": "fanduel",
-      "price": -350.0,
+      "book": "williamhill_us",
+      "price": -345.0,
       "line": null,
-      "break_even": 0.7778
+      "break_even": 0.7753
      }
     }
    },
@@ -145,7 +250,7 @@
        "CIN": 0.4812
       },
       "hold": 0.0594,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -159,7 +264,105 @@
        "CIN": 0.5102
       },
       "hold": 0.031,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 7.5,
+      "prices": {
+       "CLE": -110.0,
+       "CIN": -108.0
+      },
+      "no_vig": {
+       "CLE": 0.5022,
+       "CIN": 0.4978
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 7.5,
+      "prices": {
+       "CLE": -118.0,
+       "CIN": -102.0
+      },
+      "no_vig": {
+       "CLE": 0.5174,
+       "CIN": 0.4826
+      },
+      "hold": 0.0462,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 4.5,
+      "prices": {
+       "CLE": -110.0,
+       "CIN": -110.0
+      },
+      "no_vig": {
+       "CLE": 0.5,
+       "CIN": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 7.0,
+      "prices": {
+       "CLE": -105.0,
+       "CIN": -114.0
+      },
+      "no_vig": {
+       "CLE": 0.4902,
+       "CIN": 0.5098
+      },
+      "hold": 0.0449,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 7.0,
+      "prices": {
+       "CLE": -107.0,
+       "CIN": -114.0
+      },
+      "no_vig": {
+       "CLE": 0.4925,
+       "CIN": 0.5075
+      },
+      "hold": 0.0496,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 7.0,
+      "prices": {
+       "CLE": -105.0,
+       "CIN": -112.0
+      },
+      "no_vig": {
+       "CLE": 0.4923,
+       "CIN": 0.5077
+      },
+      "hold": 0.0405,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 7.0,
+      "prices": {
+       "CLE": -105.0,
+       "CIN": -115.0
+      },
+      "no_vig": {
+       "CLE": 0.4892,
+       "CIN": 0.5108
+      },
+      "hold": 0.0471,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -171,27 +374,27 @@
       "CIN": 0.5102
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
-     "line": 7.5,
-     "n_books_at_line": 1,
+     "line": 7.0,
+     "n_books_at_line": 4,
      "no_vig": {
-      "CLE": 0.5188,
-      "CIN": 0.4812
+      "CLE": 0.491,
+      "CIN": 0.509
      }
     },
     "best_retail_price": {
      "CLE": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 7.5,
-      "break_even": 0.5495
+      "book": "draftkings",
+      "price": -105.0,
+      "line": 7.0,
+      "break_even": 0.5122
      },
      "CIN": {
-      "book": "fanduel",
-      "price": -104.0,
+      "book": "bet365",
+      "price": -102.0,
       "line": 7.5,
-      "break_even": 0.5098
+      "break_even": 0.505
      }
     }
    },
@@ -212,7 +415,7 @@
        "Under": 0.4812
       },
       "hold": 0.0594,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -226,7 +429,105 @@
        "Under": 0.4955
       },
       "hold": 0.0337,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 42.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -109.0
+      },
+      "no_vig": {
+       "Over": 0.5032,
+       "Under": 0.4968
+      },
+      "hold": 0.0498,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 42.5,
+      "prices": {
+       "Over": -119.0,
+       "Under": -101.0
+      },
+      "no_vig": {
+       "Over": 0.5195,
+       "Under": 0.4805
+      },
+      "hold": 0.0459,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 43.5,
+      "prices": {
+       "Over": -102.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4826,
+       "Under": 0.5174
+      },
+      "hold": 0.0462,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 45.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 43.0,
+      "prices": {
+       "Over": -112.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5043,
+       "Under": 0.4957
+      },
+      "hold": 0.0475,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 43.0,
+      "prices": {
+       "Over": -112.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5043,
+       "Under": 0.4957
+      },
+      "hold": 0.0475,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 43.0,
+      "prices": {
+       "Over": -109.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.4989,
+       "Under": 0.5011
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -238,27 +539,27 @@
       "Under": 0.4955
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
      "line": 42.5,
-     "n_books_at_line": 1,
+     "n_books_at_line": 3,
      "no_vig": {
-      "Over": 0.5188,
-      "Under": 0.4812
+      "Over": 0.5138,
+      "Under": 0.4862
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 42.5,
-      "break_even": 0.5495
+      "book": "draftkings",
+      "price": -102.0,
+      "line": 43.5,
+      "break_even": 0.505
      },
      "Under": {
-      "book": "fanduel",
-      "price": -104.0,
+      "book": "bet365",
+      "price": -101.0,
       "line": 42.5,
-      "break_even": 0.5098
+      "break_even": 0.5025
      }
     }
    }
@@ -267,9 +568,9 @@
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-01T05:37:47Z",
+   "pulled_utc": "2026-12-01T11:00:56Z",
    "files": [
-    "pregame/price_freezes/2026-12-06_CIN@CLE/freeze_20261201T054232Z.json"
+    "pregame/price_freezes/2026-12-06_CIN@CLE/freeze_20261201T110538Z.json"
    ]
   }
  },
@@ -277,22 +578,24 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/CLE/83,65/forecast/hourly",
-  "retrieved_utc": "2026-12-01T05:42:28+00:00",
+  "retrieved_utc": "2026-12-01T11:05:36+00:00",
   "kickoff_utc": "2026-12-06T18:00:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
-   "temp_f": 46,
-   "wind_mph": 7.0,
+   "temp_f": 50,
+   "wind_mph": 8.0,
    "wind_dir": "SE",
-   "precip_chance_pct": 15,
-   "summary": "Slight Chance Light Rain"
+   "precip_chance_pct": 52,
+   "summary": "Chance Light Rain"
   },
   "during_game": {
-   "temp_f_min": 46,
-   "wind_mph_max": 8.0,
-   "precip_chance_pct_max": 15
+   "temp_f_min": 50,
+   "wind_mph_max": 9.0,
+   "precip_chance_pct_max": 52
   },
-  "flags": []
+  "flags": [
+   "PRECIP_50_PLUS"
+  ]
  },
  "teams": {
   "CIN": {
@@ -2584,7 +2887,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -2663,12 +2966,12 @@
      },
      {
       "slot": "SLB",
-      "player": "Jack Kiser",
+      "player": "Swayze Bozeman",
       "group": "Base 4-3 D"
      },
      {
       "slot": "LCB",
-      "player": "Tacario Davis",
+      "player": "Dax Hill",
       "group": "Base 4-3 D"
      },
      {
@@ -2688,7 +2991,7 @@
      },
      {
       "slot": "NB",
-      "player": "Dax Hill",
+      "player": "Josh Newton",
       "group": "Base 4-3 D"
      },
      {
@@ -2777,7 +3080,7 @@
      },
      {
       "slot": "WLB",
-      "player": "Swayze Bozeman"
+      "player": "Jack Kiser"
      },
      {
       "slot": "MLB",
@@ -2789,7 +3092,7 @@
      },
      {
       "slot": "LCB",
-      "player": "DJ Ivey"
+      "player": "Tacario Davis"
      },
      {
       "slot": "SS",
@@ -2800,8 +3103,12 @@
       "player": "PJ Jules"
      },
      {
+      "slot": "RCB",
+      "player": "DJ Ivey"
+     },
+     {
       "slot": "NB",
-      "player": "Josh Newton"
+      "player": "Jalen Davis"
      },
      {
       "slot": "KR",
@@ -5313,7 +5620,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -5347,7 +5654,7 @@
      },
      {
       "slot": "QB",
-      "player": "Deshaun Watson",
+      "player": "Shedeur Sanders",
       "group": "3WR 1TE"
      },
      {
@@ -5483,7 +5790,7 @@
      },
      {
       "slot": "QB",
-      "player": "Shedeur Sanders"
+      "player": "Dillon Gabriel"
      },
      {
       "slot": "TE",
@@ -5564,6 +5871,14 @@
       "team": "CLE"
      },
      {
+      "player": "Deshaun Watson",
+      "position": "QB",
+      "status": "Out",
+      "date": "2026-11-30T12:29Z",
+      "comment": "After sustaining what coach Todd Monken described as a \"significant\" knee injury during the fourth quarter of Sunday night's 16-13 loss to the Raiders, Watson was admitted to University Hospitals as a",
+      "team": "CLE"
+     },
+     {
       "player": "Derek Barnett",
       "position": "DE",
       "status": "Out",
@@ -5577,14 +5892,6 @@
       "status": "Out",
       "date": "2026-11-30T16:13Z",
       "comment": "out",
-      "team": "CLE"
-     },
-     {
-      "player": "Deshaun Watson",
-      "position": "QB",
-      "status": "Out",
-      "date": "2026-11-30T23:32Z",
-      "comment": "Watson who suffered a fractured left tibial plateau and lateral ligament damage during Sunday night's loss to the Raiders, also suffered a torn left ACL, Tom Pelissero of Netflix reports.",
       "team": "CLE"
      },
      {
@@ -6192,8 +6499,8 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.15,
-    "wind_mph": 8.0,
+    "rain_chance": 0.52,
+    "wind_mph": 9.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -6210,10 +6517,10 @@
       "yards": 266.3
      },
      "forecast": {
-      "attempts": 36.5,
-      "completion_pct": 0.742,
-      "completions": 27.1,
-      "yards": 304.8
+      "attempts": 35.9,
+      "completion_pct": 0.725,
+      "completions": 26.0,
+      "yards": 288.0
      }
     },
     "receivers": [
@@ -6237,11 +6544,11 @@
        "yards": 78.4
       },
       "forecast": {
-       "targets": 9.4,
-       "catch_rate": 0.678,
-       "receptions": 6.4,
-       "yards_per_target": 9.56,
-       "yards": 90.2
+       "targets": 9.3,
+       "catch_rate": 0.661,
+       "receptions": 6.1,
+       "yards_per_target": 9.15,
+       "yards": 85.0
       }
      },
      {
@@ -6264,11 +6571,11 @@
        "yards": 75.5
       },
       "forecast": {
-       "targets": 7.5,
-       "catch_rate": 0.766,
-       "receptions": 5.8,
-       "yards_per_target": 11.56,
-       "yards": 86.9
+       "targets": 7.4,
+       "catch_rate": 0.747,
+       "receptions": 5.5,
+       "yards_per_target": 11.06,
+       "yards": 81.9
       }
      },
      {
@@ -6291,11 +6598,11 @@
        "yards": 25.7
       },
       "forecast": {
-       "targets": 6.3,
-       "catch_rate": 0.838,
-       "receptions": 5.3,
-       "yards_per_target": 4.75,
-       "yards": 30.1
+       "targets": 6.2,
+       "catch_rate": 0.826,
+       "receptions": 5.1,
+       "yards_per_target": 4.52,
+       "yards": 28.2
       }
      },
      {
@@ -6319,10 +6626,10 @@
       },
       "forecast": {
        "targets": 3.2,
-       "catch_rate": 0.685,
-       "receptions": 2.2,
-       "yards_per_target": 8.84,
-       "yards": 28.6
+       "catch_rate": 0.668,
+       "receptions": 2.1,
+       "yards_per_target": 8.46,
+       "yards": 26.9
       }
      },
      {
@@ -6345,11 +6652,11 @@
        "yards": 22.3
       },
       "forecast": {
-       "targets": 3.0,
-       "catch_rate": 0.743,
-       "receptions": 2.2,
-       "yards_per_target": 8.6,
-       "yards": 25.6
+       "targets": 2.9,
+       "catch_rate": 0.725,
+       "receptions": 2.1,
+       "yards_per_target": 8.23,
+       "yards": 24.1
       }
      },
      {
@@ -6372,11 +6679,11 @@
        "yards": 19.2
       },
       "forecast": {
-       "targets": 2.4,
-       "catch_rate": 0.911,
-       "receptions": 2.2,
-       "yards_per_target": 9.4,
-       "yards": 22.4
+       "targets": 2.3,
+       "catch_rate": 0.898,
+       "receptions": 2.1,
+       "yards_per_target": 8.94,
+       "yards": 21.0
       }
      },
      {
@@ -6399,11 +6706,11 @@
        "yards": 14.7
       },
       "forecast": {
-       "targets": 2.4,
-       "catch_rate": 0.825,
-       "receptions": 2.0,
-       "yards_per_target": 7.12,
-       "yards": 17.0
+       "targets": 2.3,
+       "catch_rate": 0.804,
+       "receptions": 1.9,
+       "yards_per_target": 6.81,
+       "yards": 16.0
       }
      },
      {
@@ -6426,11 +6733,11 @@
        "yards": 17.0
       },
       "forecast": {
-       "targets": 3.0,
-       "catch_rate": 0.55,
+       "targets": 2.9,
+       "catch_rate": 0.537,
        "receptions": 1.6,
-       "yards_per_target": 6.55,
-       "yards": 19.5
+       "yards_per_target": 6.27,
+       "yards": 18.4
       }
      },
      {
@@ -6454,10 +6761,10 @@
       },
       "forecast": {
        "targets": 1.6,
-       "catch_rate": 0.99,
-       "receptions": 1.6,
-       "yards_per_target": 6.76,
-       "yards": 10.7
+       "catch_rate": 0.964,
+       "receptions": 1.5,
+       "yards_per_target": 6.46,
+       "yards": 10.1
       }
      }
     ],
@@ -6474,8 +6781,8 @@
       "yards_per_attempt": 7.46
      },
      "forecast": {
-      "completion_pct": 0.742,
-      "yards_per_attempt": 8.33
+      "completion_pct": 0.725,
+      "yards_per_attempt": 7.95
      }
     }
    }
@@ -6893,8 +7200,8 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.15,
-    "wind_mph": 8.0,
+    "rain_chance": 0.52,
+    "wind_mph": 9.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -6911,10 +7218,10 @@
       "yards": 224.3
      },
      "forecast": {
-      "attempts": 34.3,
-      "completion_pct": 0.635,
-      "completions": 21.8,
-      "yards": 256.8
+      "attempts": 33.7,
+      "completion_pct": 0.621,
+      "completions": 20.9,
+      "yards": 242.6
      }
     },
     "receivers": [
@@ -6938,11 +7245,11 @@
        "yards": 49.7
       },
       "forecast": {
-       "targets": 6.3,
-       "catch_rate": 0.699,
-       "receptions": 4.4,
-       "yards_per_target": 9.06,
-       "yards": 57.4
+       "targets": 6.2,
+       "catch_rate": 0.681,
+       "receptions": 4.2,
+       "yards_per_target": 8.66,
+       "yards": 54.0
       }
      },
      {
@@ -6965,11 +7272,11 @@
        "yards": 46.7
       },
       "forecast": {
-       "targets": 6.3,
-       "catch_rate": 0.641,
-       "receptions": 4.1,
-       "yards_per_target": 8.48,
-       "yards": 53.7
+       "targets": 6.2,
+       "catch_rate": 0.625,
+       "receptions": 3.9,
+       "yards_per_target": 8.12,
+       "yards": 50.6
       }
      },
      {
@@ -6992,11 +7299,11 @@
        "yards": 39.8
       },
       "forecast": {
-       "targets": 6.7,
-       "catch_rate": 0.506,
-       "receptions": 3.4,
-       "yards_per_target": 6.86,
-       "yards": 45.8
+       "targets": 6.6,
+       "catch_rate": 0.493,
+       "receptions": 3.2,
+       "yards_per_target": 6.57,
+       "yards": 43.1
       }
      },
      {
@@ -7020,10 +7327,10 @@
       },
       "forecast": {
        "targets": 4.3,
-       "catch_rate": 0.651,
-       "receptions": 2.8,
-       "yards_per_target": 9.16,
-       "yards": 39.8
+       "catch_rate": 0.635,
+       "receptions": 2.7,
+       "yards_per_target": 8.77,
+       "yards": 37.5
       }
      },
      {
@@ -7046,11 +7353,11 @@
        "yards": 28.7
       },
       "forecast": {
-       "targets": 5.6,
-       "catch_rate": 0.675,
-       "receptions": 3.8,
-       "yards_per_target": 6.02,
-       "yards": 33.5
+       "targets": 5.5,
+       "catch_rate": 0.665,
+       "receptions": 3.6,
+       "yards_per_target": 5.73,
+       "yards": 31.4
       }
      },
      {
@@ -7074,10 +7381,10 @@
       },
       "forecast": {
        "targets": 3.1,
-       "catch_rate": 0.813,
+       "catch_rate": 0.802,
        "receptions": 2.5,
-       "yards_per_target": 6.24,
-       "yards": 19.5
+       "yards_per_target": 5.94,
+       "yards": 18.2
       }
      },
      {
@@ -7101,10 +7408,10 @@
       },
       "forecast": {
        "targets": 2.2,
-       "catch_rate": 0.72,
-       "receptions": 1.6,
-       "yards_per_target": 6.43,
-       "yards": 14.1
+       "catch_rate": 0.703,
+       "receptions": 1.5,
+       "yards_per_target": 6.16,
+       "yards": 13.2
       }
      },
      {
@@ -7128,10 +7435,10 @@
       },
       "forecast": {
        "targets": 1.0,
-       "catch_rate": 0.396,
+       "catch_rate": 0.386,
        "receptions": 0.4,
-       "yards_per_target": 3.34,
-       "yards": 3.3
+       "yards_per_target": 3.2,
+       "yards": 3.1
       }
      }
     ],
@@ -7148,8 +7455,8 @@
       "yards_per_attempt": 7.97
      },
      "forecast": {
-      "completion_pct": 0.631,
-      "yards_per_attempt": 8.9
+      "completion_pct": 0.616,
+      "yards_per_attempt": 8.49
      }
     }
    }
@@ -7243,98 +7550,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "a558451ba21b866f0c7834c1180b832dd8d612959292903ee20bf8caab2f4693",
-   "bytes": 524598
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "39820ec512cc78dc8647166f1ba10b3cac9e9998e041165f0abc4778ae48b1b4",
+   "bytes": 524594
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "39d8a9f0f7b72168968d8b3841feafbe560433b60bee23eb37e1a73e8dce9ac1",
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
    "bytes": 14310876
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b7bb692ee6daacd69952021e161796966018c026d84a946fb96d4069c7c4c326",
-   "bytes": 824606
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+   "bytes": 825188
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "8cc304b0cc74f28c10e53d25e7e3f9eddb3da79d32a4995a60e0a4dda03e8903",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "f0d0274e03597862a402a649cdbf2ea612cca1e7544f52f5aa2e3d482ba9cd67",
    "bytes": 73743
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b660b579d2ee46fbc89102ea4aed91e0b6387edfff73eaca2920cae81e8ea87b",
-   "bytes": 3858717
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "ed2d3ae6098be1ec3c9fb0af45199faee075a33d8fdaeaa474b000d2bf8801d7",
+   "bytes": 3846051
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
    "sha256": "bb7166ca98b4523f2e060ea43870c25e231c3e7254991c4d342364949ea02f84",
    "bytes": 166602
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2575f6692121c45b5eed8f6813cbf7c625c29197626bb4a129c1fdd5b1798898",
    "bytes": 346364
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
    "bytes": 106254
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2e7005defe41854aaf0ad5106a24e01fa887b95eb12c3b087843970c220f0dbf",
    "bytes": 37976
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
    "sha256": "9fdaab92a6e9a0edfc0aa621446c4867b3f19884f9d672e7f82a2c42391e1b95",
    "bytes": 30430
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "f642fb3af4d364dd8314a713b0c351aa8b4867dbd7f7497d1329354f435a6ec0",
-   "bytes": 1186331
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "aa4869441be1a303d86915f229d7a2b5ca10d4c1039d74af1d5386f8125b05d9",
+   "bytes": 1186789
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "397c4b656eb52961df5dee3da6d6652293617857224012547fbfd278164abd21",
-   "bytes": 408255
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "40def3dea832f3ba4db96cdfd1b49349ca8f07a935acb32d07a8177d15f1441a",
+   "bytes": 408462
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00",
-   "sha256": "d001ccd22a5e4778eaa1308fe0ae4d0ceb408656f11d82a5158c46f83d1cef51",
-   "bytes": 771104
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "96d77603d75e95e922114826c8175c96d5cc716085ead404b5596797ff521875",
+   "bytes": 771274
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00"
+   "retrieved_utc": "2026-12-01T11:05:34+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7439,7 +7746,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-01T05:42:23+00:00",
+  "checked_utc": "2026-12-01T11:05:34+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",

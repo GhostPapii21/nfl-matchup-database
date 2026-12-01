@@ -31,8 +31,8 @@
   "NO": 18.5,
   "GB": 25.5
  },
- "generated_utc": "2026-12-01T05:42:38+00:00",
- "board_built_utc": "2026-12-01T05:44:41+00:00",
+ "generated_utc": "2026-12-01T11:05:41+00:00",
+ "board_built_utc": "2026-12-01T11:06:37+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": 7.0,
@@ -45,10 +45,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-01T05:37:47Z",
+  "retrieved_utc": "2026-12-01T11:00:56Z",
   "book_retrieved_utc": {
-   "fanduel": "2026-12-01T05:37:47Z",
-   "pinnacle": "2026-12-01T05:37:47Z"
+   "bet365": "2026-12-01T11:00:56Z",
+   "betmgm": "2026-12-01T11:00:56Z",
+   "betrivers": "2026-12-01T11:00:56Z",
+   "consensus": "2026-12-01T11:00:56Z",
+   "draftkings": "2026-12-01T11:00:56Z",
+   "fanduel": "2026-12-01T11:00:56Z",
+   "open": "2026-12-01T11:00:56Z",
+   "pinnacle": "2026-12-01T11:00:56Z",
+   "williamhill_us": "2026-12-01T11:00:56Z"
   },
   "markets": {
    "moneyline": {
@@ -68,7 +75,7 @@
        "GB": 0.7328
       },
       "hold": 0.0397,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -82,7 +89,105 @@
        "GB": 0.7411
       },
       "hold": 0.0355,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": null,
+      "prices": {
+       "NO": 266.0,
+       "GB": -327.0
+      },
+      "no_vig": {
+       "NO": 0.263,
+       "GB": 0.737
+      },
+      "hold": 0.039,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": null,
+      "prices": {
+       "NO": 185.0,
+       "GB": -225.0
+      },
+      "no_vig": {
+       "NO": 0.3364,
+       "GB": 0.6636
+      },
+      "hold": 0.0432,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": null,
+      "prices": {
+       "NO": 267.0,
+       "GB": -331.0
+      },
+      "no_vig": {
+       "NO": 0.2619,
+       "GB": 0.7381
+      },
+      "hold": 0.0405,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": null,
+      "prices": {
+       "NO": 220.0,
+       "GB": -295.0
+      },
+      "no_vig": {
+       "NO": 0.295,
+       "GB": 0.705
+      },
+      "hold": 0.0593,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": null,
+      "prices": {
+       "NO": 270.0,
+       "GB": -325.0
+      },
+      "no_vig": {
+       "NO": 0.2611,
+       "GB": 0.7389
+      },
+      "hold": 0.035,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": null,
+      "prices": {
+       "NO": 265.0,
+       "GB": -330.0
+      },
+      "no_vig": {
+       "NO": 0.2631,
+       "GB": 0.7369
+      },
+      "hold": 0.0414,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": null,
+      "prices": {
+       "NO": 250.0,
+       "GB": -320.0
+      },
+      "no_vig": {
+       "NO": 0.2727,
+       "GB": 0.7273
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -97,24 +202,24 @@
     "books_agree_on_line": true,
     "consensus": {
      "line": null,
-     "n_books_at_line": 1,
+     "n_books_at_line": 6,
      "no_vig": {
-      "NO": 0.2672,
-      "GB": 0.7328
+      "NO": 0.2702,
+      "GB": 0.7298
      }
     },
     "best_retail_price": {
      "NO": {
-      "book": "fanduel",
-      "price": 260.0,
+      "book": "betmgm",
+      "price": 270.0,
       "line": null,
-      "break_even": 0.2778
+      "break_even": 0.2703
      },
      "GB": {
-      "book": "fanduel",
-      "price": -320.0,
+      "book": "betrivers",
+      "price": -295.0,
       "line": null,
-      "break_even": 0.7619
+      "break_even": 0.7468
      }
     }
    },
@@ -135,7 +240,7 @@
        "GB": 0.5104
       },
       "hold": 0.0605,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -149,7 +254,105 @@
        "GB": 0.5
       },
       "hold": 0.0291,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 6.5,
+      "prices": {
+       "NO": -106.0,
+       "GB": -115.0
+      },
+      "no_vig": {
+       "NO": 0.4903,
+       "GB": 0.5097
+      },
+      "hold": 0.0494,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 6.5,
+      "prices": {
+       "NO": -105.0,
+       "GB": -115.0
+      },
+      "no_vig": {
+       "NO": 0.4892,
+       "GB": 0.5108
+      },
+      "hold": 0.0471,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 4.5,
+      "prices": {
+       "NO": -110.0,
+       "GB": -110.0
+      },
+      "no_vig": {
+       "NO": 0.5,
+       "GB": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 7.0,
+      "prices": {
+       "NO": -107.0,
+       "GB": -111.0
+      },
+      "no_vig": {
+       "NO": 0.4956,
+       "GB": 0.5044
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 7.0,
+      "prices": {
+       "NO": -111.0,
+       "GB": -108.0
+      },
+      "no_vig": {
+       "NO": 0.5033,
+       "GB": 0.4967
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 7.0,
+      "prices": {
+       "NO": -110.0,
+       "GB": -108.0
+      },
+      "no_vig": {
+       "NO": 0.5022,
+       "GB": 0.4978
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 7.0,
+      "prices": {
+       "NO": -113.0,
+       "GB": -107.0
+      },
+      "no_vig": {
+       "NO": 0.5065,
+       "GB": 0.4935
+      },
+      "hold": 0.0474,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -161,27 +364,27 @@
       "GB": 0.5
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
      "line": 6.5,
-     "n_books_at_line": 1,
+     "n_books_at_line": 3,
      "no_vig": {
-      "NO": 0.4896,
-      "GB": 0.5104
+      "NO": 0.4897,
+      "GB": 0.5103
      }
     },
     "best_retail_price": {
      "NO": {
-      "book": "fanduel",
-      "price": -108.0,
+      "book": "bet365",
+      "price": -105.0,
       "line": 6.5,
-      "break_even": 0.5192
+      "break_even": 0.5122
      },
      "GB": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 6.5,
-      "break_even": 0.5413
+      "book": "williamhill_us",
+      "price": -107.0,
+      "line": 7.0,
+      "break_even": 0.5169
      }
     }
    },
@@ -202,7 +405,7 @@
        "Under": 0.5
       },
       "hold": 0.061,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -216,7 +419,105 @@
        "Under": 0.4955
       },
       "hold": 0.0337,
-      "last_update": "2026-12-01T05:37:47+00:00",
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 44.5,
+      "prices": {
+       "Over": -106.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.4934,
+       "Under": 0.5066
+      },
+      "hold": 0.0429,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 44.5,
+      "prices": {
+       "Over": -105.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4892,
+       "Under": 0.5108
+      },
+      "hold": 0.0471,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 44.5,
+      "prices": {
+       "Over": -105.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.4923,
+       "Under": 0.5077
+      },
+      "hold": 0.0405,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 44.5,
+      "prices": {
+       "Over": -107.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.4935,
+       "Under": 0.5065
+      },
+      "hold": 0.0474,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 44.5,
+      "prices": {
+       "Over": -107.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.4935,
+       "Under": 0.5065
+      },
+      "hold": 0.0474,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 43.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5021,
+       "Under": 0.4979
+      },
+      "hold": 0.0521,
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 45.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-01T11:00:56+00:00",
       "source": "direct"
      }
     },
@@ -228,27 +529,27 @@
       "Under": 0.4955
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
      "line": 44.5,
-     "n_books_at_line": 1,
+     "n_books_at_line": 5,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.4937,
+      "Under": 0.5063
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "fanduel",
-      "price": -113.0,
+      "book": "draftkings",
+      "price": -105.0,
       "line": 44.5,
-      "break_even": 0.5305
+      "break_even": 0.5122
      },
      "Under": {
-      "book": "fanduel",
-      "price": -113.0,
-      "line": 44.5,
-      "break_even": 0.5305
+      "book": "betrivers",
+      "price": -110.0,
+      "line": 43.5,
+      "break_even": 0.5238
      }
     }
    }
@@ -257,9 +558,9 @@
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-01T05:37:47Z",
+   "pulled_utc": "2026-12-01T11:00:56Z",
    "files": [
-    "pregame/price_freezes/2026-12-06_GB@NO/freeze_20261201T054240Z.json"
+    "pregame/price_freezes/2026-12-06_GB@NO/freeze_20261201T110541Z.json"
    ]
   }
  },
@@ -650,33 +951,6 @@
  "game_bets": {
   "picks": [
    {
-    "market": "spread",
-    "period": "Game",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NO",
-     "line": 1.5,
-     "american": 220,
-     "break_even": 0.3125,
-     "p_model": 0.344,
-     "p_market": 0.365,
-     "p_bet": 0.354,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.1336,
-     "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 104,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 7.0,
-    "vs_fanduel_main": null,
-    "flags": []
-   },
-   {
     "market": "h2_spread",
     "period": "2nd half",
     "kind": "spread",
@@ -687,12 +961,12 @@
      "american": 340,
      "break_even": 0.2273,
      "p_model": 0.26,
-     "p_market": 0.251,
-     "p_bet": 0.255,
+     "p_market": 0.262,
+     "p_bet": 0.261,
      "p_push": 0.0,
-     "ev_per_dollar": 0.1237,
+     "ev_per_dollar": 0.1488,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 44,
@@ -703,8 +977,42 @@
     "vs_fanduel_main": {
      "line": 6.5,
      "american": -800,
-     "ev_gain": 0.1778
+     "ev_gain": 0.2074
     },
+    "flags": []
+   },
+   {
+    "market": "spread",
+    "period": "Game",
+    "kind": "spread",
+    "best": {
+     "book": "fanduel",
+     "side": "NO",
+     "line": 1.5,
+     "american": 220,
+     "break_even": 0.3125,
+     "p_model": 0.352,
+     "p_market": 0.365,
+     "p_bet": 0.358,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.147,
+     "alt": true,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 118,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": 7.0,
+    "vs_fanduel_main": null,
     "flags": []
    },
    {
@@ -723,7 +1031,7 @@
      "p_push": 0.0,
      "ev_per_dollar": 0.098,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 44,
@@ -745,12 +1053,12 @@
      "american": 250,
      "break_even": 0.2857,
      "p_model": 0.3,
-     "p_market": 0.316,
-     "p_bet": 0.308,
+     "p_market": 0.325,
+     "p_bet": 0.313,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0774,
+     "ev_per_dollar": 0.0938,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 65,
@@ -761,7 +1069,45 @@
     "vs_fanduel_main": {
      "line": 10.5,
      "american": 750,
-     "ev_gain": 0.1636
+     "ev_gain": 0.1977
+    },
+    "flags": []
+   },
+   {
+    "market": "moneyline",
+    "period": "Game",
+    "kind": "moneyline",
+    "best": {
+     "book": "open",
+     "side": "GB",
+     "line": null,
+     "american": -225,
+     "break_even": 0.6923,
+     "p_model": 0.733,
+     "p_market": 0.741,
+     "p_bet": 0.737,
+     "p_push": 0.04,
+     "ev_per_dollar": 0.0623,
+     "alt": false,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 16,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -320,
+     "ev_gain": 0.0934
     },
     "flags": []
    },
@@ -775,13 +1121,13 @@
      "line": 2.5,
      "american": -102,
      "break_even": 0.505,
-     "p_model": 0.58,
+     "p_model": 0.588,
      "p_market": 0.481,
-     "p_bet": 0.531,
+     "p_bet": 0.535,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0509,
+     "ev_per_dollar": 0.059,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -797,22 +1143,56 @@
     "flags": []
    },
    {
-    "market": "q4_moneyline",
-    "period": "4th quarter",
+    "market": "total",
+    "period": "Game",
+    "kind": "total",
+    "best": {
+     "book": "open",
+     "side": "Under",
+     "line": 45.5,
+     "american": -110,
+     "break_even": 0.5238,
+     "p_model": 0.54,
+     "p_market": 0.548,
+     "p_bet": 0.544,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.0385,
+     "alt": true,
+     "t": "2026-12-01T11:00:56+00:00",
+     "source": "direct"
+    },
+    "n_prices": 128,
+    "books": [
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
+    ],
+    "main_line_home_or_over": 44.0,
+    "vs_fanduel_main": null,
+    "flags": []
+   },
+   {
+    "market": "q2_moneyline",
+    "period": "2nd quarter",
     "kind": "moneyline",
     "best": {
      "book": "fanduel",
-     "side": "GB",
+     "side": "NO",
      "line": null,
-     "american": -168,
-     "break_even": 0.6269,
-     "p_model": 0.681,
-     "p_market": 0.597,
-     "p_bet": 0.64,
-     "p_push": 0.084,
-     "ev_per_dollar": 0.0192,
+     "american": 164,
+     "break_even": 0.3788,
+     "p_model": 0.414,
+     "p_market": 0.36,
+     "p_bet": 0.387,
+     "p_push": 0.052,
+     "ev_per_dollar": 0.0196,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -822,7 +1202,7 @@
     "main_line_home_or_over": null,
     "vs_fanduel_main": {
      "line": null,
-     "american": -168,
+     "american": 164,
      "ev_gain": 0.0
     },
     "flags": []
@@ -843,7 +1223,7 @@
      "p_push": 0.044,
      "ev_per_dollar": 0.0173,
      "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -859,30 +1239,34 @@
     "flags": []
    },
    {
-    "market": "total",
-    "period": "Game",
-    "kind": "total",
+    "market": "q4_moneyline",
+    "period": "4th quarter",
+    "kind": "moneyline",
     "best": {
      "book": "fanduel",
-     "side": "Under",
-     "line": 42.5,
-     "american": 122,
-     "break_even": 0.4505,
-     "p_model": 0.472,
-     "p_market": 0.444,
-     "p_bet": 0.458,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0162,
-     "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "side": "GB",
+     "line": null,
+     "american": -168,
+     "break_even": 0.6269,
+     "p_model": 0.672,
+     "p_market": 0.597,
+     "p_bet": 0.635,
+     "p_push": 0.084,
+     "ev_per_dollar": 0.0125,
+     "alt": false,
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
-    "n_prices": 114,
+    "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 44.0,
-    "vs_fanduel_main": null,
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -168,
+     "ev_gain": 0.0
+    },
     "flags": []
    },
    {
@@ -895,13 +1279,13 @@
      "line": 22.5,
      "american": -110,
      "break_even": 0.5238,
-     "p_model": 0.536,
-     "p_market": 0.528,
-     "p_bet": 0.532,
+     "p_model": 0.528,
+     "p_market": 0.526,
+     "p_bet": 0.527,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0152,
+     "ev_per_dollar": 0.006,
      "alt": true,
-     "t": "2026-12-01T05:37:47+00:00",
+     "t": "2026-12-01T11:00:56+00:00",
      "source": "direct"
     },
     "n_prices": 68,
@@ -910,68 +1294,6 @@
     ],
     "main_line_home_or_over": 22.0,
     "vs_fanduel_main": null,
-    "flags": []
-   },
-   {
-    "market": "q2_moneyline",
-    "period": "2nd quarter",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "NO",
-     "line": null,
-     "american": 164,
-     "break_even": 0.3788,
-     "p_model": 0.409,
-     "p_market": 0.36,
-     "p_bet": 0.385,
-     "p_push": 0.052,
-     "ev_per_dollar": 0.0145,
-     "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": 164,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "h2_moneyline",
-    "period": "2nd half",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "GB",
-     "line": null,
-     "american": -200,
-     "break_even": 0.6667,
-     "p_model": 0.694,
-     "p_market": 0.643,
-     "p_bet": 0.669,
-     "p_push": 0.06,
-     "ev_per_dollar": 0.0029,
-     "alt": false,
-     "t": "2026-12-01T05:37:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": -200,
-     "ev_gain": 0.0
-    },
     "flags": []
    }
   ],
@@ -20882,7 +21204,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -21287,7 +21609,11 @@
     ],
     "note": "Overtime points are left out."
    },
-   "colors": null,
+   "colors": {
+    "primary": "#203731",
+    "secondary": "#FFB612",
+    "tertiary": "#1c2d25"
+   },
    "logo": "data:image/webp;base64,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"
   },
   "NO": {
@@ -21325,7 +21651,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-11-30T07:01:16Z",
+    "as_of": "2026-12-01T07:01:09Z",
     "starters": [
      {
       "slot": "WR",
@@ -21730,7 +22056,11 @@
     ],
     "note": "Overtime points are left out."
    },
-   "colors": null,
+   "colors": {
+    "primary": "#D3BC8D",
+    "secondary": "#000000",
+    "tertiary": "#9f8958"
+   },
    "logo": "data:image/webp;base64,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"
   }
  },
@@ -21914,98 +22244,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "a558451ba21b866f0c7834c1180b832dd8d612959292903ee20bf8caab2f4693",
-   "bytes": 524598
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "39820ec512cc78dc8647166f1ba10b3cac9e9998e041165f0abc4778ae48b1b4",
+   "bytes": 524594
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:19+00:00",
-   "sha256": "39d8a9f0f7b72168968d8b3841feafbe560433b60bee23eb37e1a73e8dce9ac1",
+   "retrieved_utc": "2026-12-01T11:05:30+00:00",
+   "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
    "bytes": 14310876
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b7bb692ee6daacd69952021e161796966018c026d84a946fb96d4069c7c4c326",
-   "bytes": 824606
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+   "bytes": 825188
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "8cc304b0cc74f28c10e53d25e7e3f9eddb3da79d32a4995a60e0a4dda03e8903",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "f0d0274e03597862a402a649cdbf2ea612cca1e7544f52f5aa2e3d482ba9cd67",
    "bytes": 73743
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
-   "sha256": "b660b579d2ee46fbc89102ea4aed91e0b6387edfff73eaca2920cae81e8ea87b",
-   "bytes": 3858717
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
+   "sha256": "ed2d3ae6098be1ec3c9fb0af45199faee075a33d8fdaeaa474b000d2bf8801d7",
+   "bytes": 3846051
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:20+00:00",
+   "retrieved_utc": "2026-12-01T11:05:31+00:00",
    "sha256": "bb7166ca98b4523f2e060ea43870c25e231c3e7254991c4d342364949ea02f84",
    "bytes": 166602
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2575f6692121c45b5eed8f6813cbf7c625c29197626bb4a129c1fdd5b1798898",
    "bytes": 346364
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
    "bytes": 106254
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:21+00:00",
+   "retrieved_utc": "2026-12-01T11:05:32+00:00",
    "sha256": "2e7005defe41854aaf0ad5106a24e01fa887b95eb12c3b087843970c220f0dbf",
    "bytes": 37976
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
    "sha256": "9fdaab92a6e9a0edfc0aa621446c4867b3f19884f9d672e7f82a2c42391e1b95",
    "bytes": 30430
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "f642fb3af4d364dd8314a713b0c351aa8b4867dbd7f7497d1329354f435a6ec0",
-   "bytes": 1186331
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "aa4869441be1a303d86915f229d7a2b5ca10d4c1039d74af1d5386f8125b05d9",
+   "bytes": 1186789
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:22+00:00",
-   "sha256": "397c4b656eb52961df5dee3da6d6652293617857224012547fbfd278164abd21",
-   "bytes": 408255
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "40def3dea832f3ba4db96cdfd1b49349ca8f07a935acb32d07a8177d15f1441a",
+   "bytes": 408462
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00",
-   "sha256": "d001ccd22a5e4778eaa1308fe0ae4d0ceb408656f11d82a5158c46f83d1cef51",
-   "bytes": 771104
+   "retrieved_utc": "2026-12-01T11:05:33+00:00",
+   "sha256": "96d77603d75e95e922114826c8175c96d5cc716085ead404b5596797ff521875",
+   "bytes": 771274
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-01T05:42:23+00:00"
+   "retrieved_utc": "2026-12-01T11:05:34+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",

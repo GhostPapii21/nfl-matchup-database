@@ -4,24 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): ARI +4.5, total 38.5.
 
-Generated 2026-12-01T05:43:02+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-01T11:05:51+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-01T05:43:00+00:00 UTC. At kickoff: 66 F, wind 0 mph , 0% chance of precipitation, Sunny. During the game: low 64 F, wind up to 0 mph, precipitation chance up to 8%. Roof: not listed (may be retractable: confirm open or closed). Flags: none.
+National Weather Service, retrieved 2026-12-01T11:05:50+00:00 UTC. At kickoff: 64 F, wind 0 mph , 0% chance of precipitation, Sunny. During the game: low 62 F, wind up to 0 mph, precipitation chance up to 1%. Roof: not listed (may be retractable: confirm open or closed). Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-01T05:37:47Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
+Retrieved 2026-12-01T11:00:56Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | ARI +4.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-01T05:37:47+00:00 |
-| spread | pinnacle | ARI +4.5 | -106 | -106 | 50.0% | 50.0% | 2.9% | 2026-12-01T05:37:47+00:00 |
-| total | fanduel | Over 38.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-01T05:37:47+00:00 |
-| total | pinnacle | Over 38 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-01T05:37:47+00:00 |
-| moneyline | fanduel | ARI | +180 | -215 | 34.4% | 65.6% | 4.0% | 2026-12-01T05:37:47+00:00 |
-| moneyline | pinnacle | ARI | +191 | -222 | 33.3% | 66.7% | 3.3% | 2026-12-01T05:37:47+00:00 |
+| spread | fanduel | ARI +4.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-01T11:00:56+00:00 |
+| spread | pinnacle | ARI +4.5 | -106 | -106 | 50.0% | 50.0% | 2.9% | 2026-12-01T11:00:56+00:00 |
+| spread | consensus | ARI +4.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| spread | draftkings | ARI +4.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-12-01T11:00:56+00:00 |
+| spread | betrivers | ARI +4.5 | -117 | -106 | 51.2% | 48.8% | 5.4% | 2026-12-01T11:00:56+00:00 |
+| spread | betmgm | ARI +4.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| spread | bet365 | ARI +4.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-01T11:00:56+00:00 |
+| spread | williamhill_us | ARI +4.5 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-01T11:00:56+00:00 |
+| spread | open | ARI +8.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-01T11:00:56+00:00 |
+| total | fanduel | Over 38.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-01T11:00:56+00:00 |
+| total | pinnacle | Over 38 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-01T11:00:56+00:00 |
+| total | consensus | Over 38.5 | -105 | -111 | 49.3% | 50.7% | 3.8% | 2026-12-01T11:00:56+00:00 |
+| total | draftkings | Over 38.5 | -104 | -115 | 48.8% | 51.2% | 4.5% | 2026-12-01T11:00:56+00:00 |
+| total | bet365 | Over 38.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-01T11:00:56+00:00 |
+| total | betrivers | Over 37.5 | -112 | -112 | 50.0% | 50.0% | 5.7% | 2026-12-01T11:00:56+00:00 |
+| total | open | Over 43.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-01T11:00:56+00:00 |
+| total | betmgm | Over 38 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| total | williamhill_us | Over 38 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-01T11:00:56+00:00 |
+| moneyline | fanduel | ARI | +180 | -215 | 34.4% | 65.6% | 4.0% | 2026-12-01T11:00:56+00:00 |
+| moneyline | pinnacle | ARI | +191 | -222 | 33.3% | 66.7% | 3.3% | 2026-12-01T11:00:56+00:00 |
+| moneyline | consensus | ARI | +185 | -225 | 33.6% | 66.4% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| moneyline | open | ARI | +310 | -395 | 23.4% | 76.6% | 4.2% | 2026-12-01T11:00:56+00:00 |
+| moneyline | draftkings | ARI | +185 | -222 | 33.7% | 66.3% | 4.0% | 2026-12-01T11:00:56+00:00 |
+| moneyline | betrivers | ARI | +165 | -210 | 35.8% | 64.2% | 5.5% | 2026-12-01T11:00:56+00:00 |
+| moneyline | betmgm | ARI | +185 | -225 | 33.6% | 66.4% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| moneyline | bet365 | ARI | +185 | -230 | 33.5% | 66.5% | 4.8% | 2026-12-01T11:00:56+00:00 |
+| moneyline | williamhill_us | ARI | +185 | -225 | 33.6% | 66.4% | 4.3% | 2026-12-01T11:00:56+00:00 |
 
 Player props: OK.
 
@@ -337,7 +358,7 @@ Neutral-situation pass rate 54.4%; 59.2 plays per game; target share WR 65% / TE
 | defense allows | Deep middle | 9 | 3% | 22% | 5.22 | 1 |
 | defense allows | Deep right | 31 | 11% | 48% | 13.42 | 13 |
 
-### PHI lines (depth chart as of 2026-11-30T07:01:16Z)
+### PHI lines (depth chart as of 2026-12-01T07:01:09Z)
 
 Offensive line: LT Jordan Mailata, LG Landon Dickerson, C Drew Kendall, RG Tyler Steen, RT Markel Bell.  
 Defensive front: LDE Jalen Carter, NT Byron Young, RDE Moro Ojomo, WLB Nolan Smith Jr., SLB Jonathan Greenard.
@@ -551,7 +572,7 @@ Neutral-situation pass rate 45.1%; 61.5 plays per game; target share WR 50% / TE
 | defense allows | Deep middle | 7 | 3% | 43% | 8.43 | 2 |
 | defense allows | Deep right | 14 | 6% | 29% | 11.21 | 4 |
 
-### ARI lines (depth chart as of 2026-11-30T07:01:16Z)
+### ARI lines (depth chart as of 2026-12-01T07:01:09Z)
 
 Offensive line: LT Josh Fryar, LG Isaac Seumalo, C Hjalte Froholdt, RG Isaiah Adams, RT Jayden Williams.  
 Defensive front: LDE Josh Sweat, LDT Roy Lopez, RDT Walter Nolen III, RDE Dante Stills, WLB Jack Gibbens, SLB Zaven Collins.
@@ -604,20 +625,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-01T05:42:19+00:00 | a558451ba21b |
-| pbp | OK | 2026-12-01T05:42:19+00:00 | 39d8a9f0f7b7 |
-| rosters | OK | 2026-12-01T05:42:20+00:00 | b7bb692ee6da |
-| injuries | OK | 2026-12-01T05:42:20+00:00 | 8cc304b0cc74 |
-| depth_charts | OK | 2026-12-01T05:42:20+00:00 | b660b579d2ee |
-| snap_counts | OK | 2026-12-01T05:42:20+00:00 | bb7166ca98b4 |
-| ftn | OK | 2026-12-01T05:42:21+00:00 | 2575f6692121 |
-| pfr_def | OK | 2026-12-01T05:42:21+00:00 | 6323c7c36270 |
-| pfr_rec | OK | 2026-12-01T05:42:21+00:00 | 2e7005defe41 |
-| pfr_rush | OK | 2026-12-01T05:42:22+00:00 | 9fdaab92a6e9 |
-| ngs_receiving | OK | 2026-12-01T05:42:22+00:00 | f642fb3af4d3 |
-| ngs_rushing | OK | 2026-12-01T05:42:22+00:00 | 397c4b656eb5 |
-| ngs_passing | OK | 2026-12-01T05:42:23+00:00 | d001ccd22a5e |
-| espn_injuries | OK | 2026-12-01T05:42:23+00:00 |  |
+| games | OK | 2026-12-01T11:05:30+00:00 | 39820ec512cc |
+| pbp | OK | 2026-12-01T11:05:30+00:00 | a1ac625b5bc3 |
+| rosters | OK | 2026-12-01T11:05:31+00:00 | 7b9f59cae82c |
+| injuries | OK | 2026-12-01T11:05:31+00:00 | f0d0274e0359 |
+| depth_charts | OK | 2026-12-01T11:05:31+00:00 | ed2d3ae6098b |
+| snap_counts | OK | 2026-12-01T11:05:31+00:00 | bb7166ca98b4 |
+| ftn | OK | 2026-12-01T11:05:32+00:00 | 2575f6692121 |
+| pfr_def | OK | 2026-12-01T11:05:32+00:00 | 6323c7c36270 |
+| pfr_rec | OK | 2026-12-01T11:05:32+00:00 | 2e7005defe41 |
+| pfr_rush | OK | 2026-12-01T11:05:33+00:00 | 9fdaab92a6e9 |
+| ngs_receiving | OK | 2026-12-01T11:05:33+00:00 | aa4869441be1 |
+| ngs_rushing | OK | 2026-12-01T11:05:33+00:00 | 40def3dea832 |
+| ngs_passing | OK | 2026-12-01T11:05:33+00:00 | 96d77603d75e |
+| espn_injuries | OK | 2026-12-01T11:05:34+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
