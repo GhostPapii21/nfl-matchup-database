@@ -1,0 +1,46 @@
+{
+  "schema": "nfl-probability-validation-decision/1",
+  "decision_date": "2026-12-01",
+  "current_engine": "sim_v7.3.3-target-tilt-guard",
+  "legacy_calibration_engine": "sim_v7.0.0",
+  "decision": "NOT_CERTIFIED",
+  "production_projection_ready": false,
+  "betting_probabilities_validated": false,
+  "reason": "Old-engine holdout cannot be transplanted to current feature set; no sealed current V7.3.3 chronological market-by-market test with current frozen pregame lines",
+  "inventory": {
+    "full_game_grades_with_committed_evidence": 29,
+    "summary_only_final_grades": 9,
+    "distinct_final_game_grade_docs": 38,
+    "market_scorecard_count_old_engine": 12,
+    "old_engine_market_scorecards_meeting_n100_and_both_metrics_not_worse": 2
+  },
+  "old_engine_market_diagnostics": {
+    "candidate_markets": [
+      "rec_yds",
+      "rush_att"
+    ],
+    "noncertified_losing_metrics": [
+      "rec_td (Brier and CRPS deteriorate)",
+      "rush_td (CRPS deteriorates)",
+      "receptions (Brier deteriorates)",
+      "rush_yds (CRPS deteriorates)",
+      "targets (Brier deteriorates)"
+    ],
+    "interpretation": "Historical diagnostics only; do not mark any market as current engine certified"
+  },
+  "require_for_actual_certification": [
+    "Replay identical V7.3.3 source with each game's immutable pregame cutoff",
+    "Store pre-kickoff exact model p(over), bookmaker lines with observed price timestamp, actual outcomes, source hashes",
+    "Use chronological train/validation/test partition and untouched future holdout",
+    "Estimate market-specific reliability, Brier, CRPS, confidence intervals and compare to no-vig bookmaker baseline",
+    "Certify only markets which pass all gates; keep remaining markets research-only"
+  ],
+  "source_paths": [
+    "engines/sim_v7/engine.py",
+    "engines/sim_v7/calibration_v7.json",
+    "engines/sim_v7/calibration_gate.py",
+    "grading/FINAL_GAME_GRADE_INVENTORY_20261130.json",
+    "tools/audit_current_engine_calibration.py"
+  ],
+  "warning": "A refusal to certify is a successful evidence audit, not a failure to run simulations or denial that prior bets won."
+}
