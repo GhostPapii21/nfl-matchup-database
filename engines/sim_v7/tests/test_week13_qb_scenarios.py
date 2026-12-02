@@ -78,3 +78,10 @@ def test_scenario_refuses_when_pinned_roster_bytes_do_not_match(monkeypatch):
     with pytest.raises(cli.QBResolutionError, match="local roster bytes") as e:
         cli.game_config(manifest["game_id"], as_of=manifest["as_of"], qb_scenario_file=str(path))
     assert e.value.code == "QB_ROSTER_BYTES_MISMATCH"
+
+
+def test_same_week_active_does_not_erase_returning_role(monkeypatch):
+    monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-03")
+    cfg, _ = cli.game_config("2026_13_KC_LA", as_of="2026-12-02T21:52:00Z")
+    assert "00-0038134" in cfg["returning"]  # prior-week INA, current ACT + listed active
+    assert "00-0038134" not in cfg["exclude"]

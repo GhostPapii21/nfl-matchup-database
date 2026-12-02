@@ -168,12 +168,22 @@ def game_config(game_id: str, as_of: str | None = None,
         raise QBResolutionError("QB_SCENARIO_ROSTER_AFTER_CUTOFF",
             "pinned roster was not observed by the scenario cutoff")
     returning = set()
-    ros = _latest_roster(int(game_id.split("_")[1]), {home, away}, actual_path) if roster_snapshot_available else ()
+    week = int(game_id.split("_")[1])
+    if roster_snapshot_available:
+        ros = _latest_roster(week, {home, away}, actual_path)
+        previous = _latest_roster(week - 1, {home, away}, actual_path)
+        previous_status = dict(zip(previous.gsis_id, previous.status))
+    else:
+        ros = ()
+        previous_status = {}
     for x in (ros.itertuples(index=False) if roster_snapshot_available else []):
         st = listed.get(norm(x.full_name))
         if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
             excl.add(x.gsis_id)
-        elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
+        elif (
+            (x.status in ("INA", "RES") or previous_status.get(x.gsis_id) in ("INA", "RES"))
+            and st in ("active", "questionable", "probable")
+        ):
             returning.add(x.gsis_id)
     returning -= excl
     roster_qbs: dict[str, list[dict]] = {home: [], away: []}
