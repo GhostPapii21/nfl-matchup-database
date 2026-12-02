@@ -202,9 +202,9 @@ def league_params(cutoff: str) -> dict:
 
 def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None = None,
                  max_rec: int = 8, max_rush: int = 4,
-                 starter_qb: str | None = None) -> TeamContext:
+                 starter_qb: str | None = None, returning: set | None = None) -> TeamContext:
     team = NV.get(team, team)
-    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb)
+    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb, tuple(sorted(returning or ())))
     if key in _CACHE:
         return _CACHE[key]
     P = load_pbp()
@@ -242,6 +242,12 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     historical_qbs=set(pos.index[pos.position_group.fillna("").str.upper()=="QB"])
     recv = u3[(u3.tgt > 0) & ~u3.index.isin(historical_qbs)].sort_values("tgt", ascending=False).head(max_rec).index.tolist()
     rush = u3[(u3.car > 0) & ~u3.index.isin(historical_qbs)].sort_values("car", ascending=False).head(max_rush).index.tolist()
+    # players back from a multi-week absence: modeled from their usage earlier in the n-game window
+    if returning:
+        uN = pg.groupby("gsis")[["tgt", "car"]].sum()
+        back = [g for g in returning if g in uN.index and g not in (exclude or set()) and g not in historical_qbs]
+        recv += [g for g in back if uN.at[g, "tgt"] > 0 and g not in recv]
+        rush += [g for g in back if uN.at[g, "car"] > 0 and g not in rush]
     ids = [qb] + list(dict.fromkeys(recv + rush))
     players = pd.DataFrame({"gsis": ids})
     players["name"] = players.gsis.map(pos.display_name).fillna(players.gsis)

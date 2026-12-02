@@ -32,7 +32,7 @@
   "KC": 23.0
  },
  "generated_utc": "2026-12-01T11:05:36+00:00",
- "board_built_utc": "2026-12-01T11:06:12+00:00",
+ "board_built_utc": "2026-12-02T10:37:03+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": 2.5,
@@ -5441,7 +5441,7 @@
      "team": "KC",
      "kind": "player",
      "level": "warn",
-     "text": "M.Valdes-Scantling (4-56 on 5 tgt, 0 TD) is now on PIT"
+     "text": "M.Valdes-Scantling (4-56 on 5 tgt, 0 TD) is not on a current active roster"
     },
     {
      "team": "KC",
@@ -5950,6 +5950,3134 @@
   },
   "neighbors": 250,
   "method": "250 most similar games 2022-2026 by implied points, blended with the market's fair price at each line"
+ },
+ "engines": {
+  "game_id": "2026_13_KC_LA",
+  "built_utc": "2026-12-02T10:36:36+00:00",
+  "engines": {
+   "sim_v7_mc": {
+    "source_cutoff": "2026-12-03"
+   },
+   "spatial": {
+    "source_cutoff": "2026-12-03",
+    "mode": "matchup"
+   },
+   "dooe": {
+    "source_cutoff": "2026-12-03",
+    "variant": "V3_dynamic"
+   }
+  },
+  "projection_ready": false,
+  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
+  "ceiling_rule": {
+   "rec_yds": {
+    "threshold": 90,
+    "cut": 0.12,
+    "engines": [
+     "sim_v7_mc",
+     "spatial"
+    ]
+   },
+   "rush_yds": {
+    "threshold": 100,
+    "cut": 0.18,
+    "engines": [
+     "sim_v7_mc"
+    ]
+   },
+   "strong_multiple": 2.0,
+   "chosen_on": "2025 wk10-18 walk-forward (smallest cut with hit rate >= 4x base rate)",
+   "checked_on": "2026 wk4-12 walk-forward (never used to choose)"
+  },
+  "ceiling_record_2026": {
+   "rec_yds": {
+    "flags_per_week": 27.6,
+    "hit_rate": 0.31,
+    "base_rate": 0.065,
+    "caught_share": 0.675,
+    "old_rule_caught_share": 0.351,
+    "old_rule_hit_rate": 0.323
+   },
+   "rush_yds": {
+    "flags_per_week": 8.1,
+    "hit_rate": 0.356,
+    "base_rate": 0.071,
+    "caught_share": 0.491,
+    "old_rule_caught_share": 0.0,
+    "old_rule_hit_rate": null
+   }
+  },
+  "ceiling_flags": [],
+  "players": [
+   {
+    "player_id": "00-0037840",
+    "player": "Kyren Williams",
+    "team": "LA",
+    "pos": "RB",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 10.0,
+       "mean": 5.0
+      },
+      "spatial": {
+       "median": 6.0,
+       "p10": 2.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 10.0,
+       "mean": 6.1
+      },
+      "dooe": {
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 10.0,
+       "mean": 6.2
+      },
+      "blend_median": 5.3,
+      "blend_p25": 3.5,
+      "blend_p75": 7.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.7
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.5
+      },
+      "dooe": {
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.6
+      },
+      "blend_median": 3.7,
+      "blend_p25": 2.5,
+      "blend_p75": 5.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 19.3,
+       "p10": 1.2,
+       "p25": 7.8,
+       "p75": 35.2,
+       "p90": 53.3,
+       "mean": 24.3
+      },
+      "spatial": {
+       "median": 28.0,
+       "p10": 7.0,
+       "p25": 15.0,
+       "p75": 44.0,
+       "p90": 63.0,
+       "mean": 32.3
+      },
+      "dooe": {
+       "median": 28.0,
+       "p10": 8.0,
+       "p25": 16.0,
+       "p75": 44.0,
+       "p90": 61.0,
+       "mean": 32.0
+      },
+      "blend_median": 25.1,
+      "blend_p25": 11.4,
+      "blend_p75": 39.6,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.019,
+       "by_engine": {
+        "sim_v7_mc": 0.012,
+        "spatial": 0.026,
+        "dooe": 0.018
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 9.0,
+       "p10": 3.0,
+       "p25": 5.0,
+       "p75": 13.0,
+       "p90": 17.0,
+       "mean": 9.5
+      },
+      "spatial": {
+       "median": 11.0,
+       "p10": 6.0,
+       "p25": 8.0,
+       "p75": 15.0,
+       "p90": 18.0,
+       "mean": 11.7
+      },
+      "dooe": {
+       "median": 9.0,
+       "p10": 4.0,
+       "p25": 6.0,
+       "p75": 12.0,
+       "p90": 15.0,
+       "mean": 9.5
+      },
+      "blend_median": 9.7,
+      "blend_p25": 6.5,
+      "blend_p75": 14.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 32.6,
+       "p10": 7.1,
+       "p25": 17.3,
+       "p75": 52.2,
+       "p90": 72.9,
+       "mean": 37.2
+      },
+      "spatial": {
+       "median": 49.0,
+       "p10": 20.0,
+       "p25": 32.0,
+       "p75": 69.0,
+       "p90": 90.0,
+       "mean": 52.8
+      },
+      "dooe": {
+       "median": 35.0,
+       "p10": 13.0,
+       "p25": 22.1,
+       "p75": 51.1,
+       "p90": 68.3,
+       "mean": 38.4
+      },
+      "blend_median": 38.9,
+      "blend_p25": 24.6,
+      "blend_p75": 60.6,
+      "engines_agree": false,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.026,
+       "by_engine": {
+        "sim_v7_mc": 0.026,
+        "spatial": 0.067,
+        "dooe": 0.014
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0033110",
+    "player": "Tyler Higbee",
+    "team": "LA",
+    "pos": "TE",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.5
+      },
+      "spatial": {
+       "median": 6.0,
+       "p10": 2.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 10.0,
+       "mean": 6.0
+      },
+      "dooe": {
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 10.0,
+       "mean": 6.2
+      },
+      "blend_median": 5.3,
+      "blend_p25": 3.5,
+      "blend_p75": 7.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.9
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 4.0
+      },
+      "dooe": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 4.1
+      },
+      "blend_median": 3.7,
+      "blend_p25": 2.0,
+      "blend_p75": 4.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 25.7,
+       "p10": 3.8,
+       "p25": 12.5,
+       "p75": 42.5,
+       "p90": 61.0,
+       "mean": 29.9
+      },
+      "spatial": {
+       "median": 39.0,
+       "p10": 9.0,
+       "p25": 21.0,
+       "p75": 62.0,
+       "p90": 87.0,
+       "mean": 44.4
+      },
+      "dooe": {
+       "median": 39.0,
+       "p10": 10.0,
+       "p25": 22.0,
+       "p75": 60.3,
+       "p90": 83.0,
+       "mean": 43.7
+      },
+      "blend_median": 34.6,
+      "blend_p25": 16.8,
+      "blend_p75": 52.2,
+      "engines_agree": false,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.055,
+       "by_engine": {
+        "sim_v7_mc": 0.019,
+        "spatial": 0.091,
+        "dooe": 0.073
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0040590",
+    "player": "Konata Mumpfield",
+    "team": "LA",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 8.0,
+       "mean": 3.8
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.6
+      },
+      "dooe": {
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.7
+      },
+      "blend_median": 3.7,
+      "blend_p25": 2.5,
+      "blend_p75": 5.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.3
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.5
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.6
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 3.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 22.9,
+       "p10": 0.0,
+       "p25": 6.5,
+       "p75": 45.4,
+       "p90": 71.7,
+       "mean": 30.5
+      },
+      "spatial": {
+       "median": 32.0,
+       "p10": 0.0,
+       "p25": 14.0,
+       "p75": 57.0,
+       "p90": 85.0,
+       "mean": 39.0
+      },
+      "dooe": {
+       "median": 32.0,
+       "p10": 0.0,
+       "p25": 14.0,
+       "p75": 54.5,
+       "p90": 79.0,
+       "mean": 37.5
+      },
+      "blend_median": 29.0,
+      "blend_p25": 10.2,
+      "blend_p75": 51.2,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.069,
+       "by_engine": {
+        "sim_v7_mc": 0.05,
+        "spatial": 0.087,
+        "dooe": 0.065
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0039738",
+    "player": "Blake Corum",
+    "team": "LA",
+    "pos": "RB",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 2.8
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.7
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.8
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 4.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.9
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.9
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.9
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 3.0,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 10.1,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 24.1,
+       "p90": 41.1,
+       "mean": 16.0
+      },
+      "spatial": {
+       "median": 10.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 21.0,
+       "p90": 36.0,
+       "mean": 14.5
+      },
+      "dooe": {
+       "median": 10.0,
+       "p10": 0.0,
+       "p25": 2.0,
+       "p75": 21.0,
+       "p90": 35.0,
+       "mean": 14.4
+      },
+      "blend_median": 10.0,
+      "blend_p25": 1.0,
+      "blend_p75": 22.6,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.005,
+       "by_engine": {
+        "sim_v7_mc": 0.006,
+        "spatial": 0.003,
+        "dooe": 0.002
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 10.0,
+       "p10": 4.0,
+       "p25": 7.0,
+       "p75": 14.0,
+       "p90": 18.0,
+       "mean": 10.6
+      },
+      "spatial": {
+       "median": 11.0,
+       "p10": 6.0,
+       "p25": 8.0,
+       "p75": 15.0,
+       "p90": 18.0,
+       "mean": 11.5
+      },
+      "dooe": {
+       "median": 9.0,
+       "p10": 4.0,
+       "p25": 6.0,
+       "p75": 12.0,
+       "p90": 15.0,
+       "mean": 9.4
+      },
+      "blend_median": 10.0,
+      "blend_p25": 7.5,
+      "blend_p75": 14.5,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 45.8,
+       "p10": 13.1,
+       "p25": 26.5,
+       "p75": 69.8,
+       "p90": 96.0,
+       "mean": 51.1
+      },
+      "spatial": {
+       "median": 53.0,
+       "p10": 21.0,
+       "p25": 34.0,
+       "p75": 76.0,
+       "p90": 101.0,
+       "mean": 57.7
+      },
+      "dooe": {
+       "median": 37.3,
+       "p10": 13.1,
+       "p25": 22.9,
+       "p75": 55.9,
+       "p90": 75.7,
+       "mean": 41.6
+      },
+      "blend_median": 45.4,
+      "blend_p25": 30.2,
+      "blend_p75": 72.9,
+      "engines_agree": false,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.085,
+       "by_engine": {
+        "sim_v7_mc": 0.085,
+        "spatial": 0.106,
+        "dooe": 0.029
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0036244",
+    "player": "Colby Parkinson",
+    "team": "LA",
+    "pos": "TE",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.6
+      },
+      "spatial": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 9.0,
+       "mean": 5.0
+      },
+      "dooe": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 9.0,
+       "mean": 5.1
+      },
+      "blend_median": 4.3,
+      "blend_p25": 2.0,
+      "blend_p75": 6.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 3.0
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.6
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.7
+      },
+      "blend_median": 2.7,
+      "blend_p25": 1.5,
+      "blend_p75": 4.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 18.3,
+       "p10": 0.0,
+       "p25": 5.9,
+       "p75": 35.9,
+       "p90": 56.9,
+       "mean": 24.4
+      },
+      "spatial": {
+       "median": 28.0,
+       "p10": 5.0,
+       "p25": 14.0,
+       "p75": 46.0,
+       "p90": 66.0,
+       "mean": 32.3
+      },
+      "dooe": {
+       "median": 28.0,
+       "p10": 5.0,
+       "p25": 14.0,
+       "p75": 45.0,
+       "p90": 64.0,
+       "mean": 32.0
+      },
+      "blend_median": 24.8,
+      "blend_p25": 9.9,
+      "blend_p75": 41.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.026,
+       "by_engine": {
+        "sim_v7_mc": 0.021,
+        "spatial": 0.03,
+        "dooe": 0.022
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0036849",
+    "player": "Tutu Atwell",
+    "team": "LA",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 2.7
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 3.2
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 3.2
+      },
+      "blend_median": 2.7,
+      "blend_p25": 1.5,
+      "blend_p75": 4.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 4.0,
+       "mean": 1.5
+      },
+      "spatial": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.8
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.8
+      },
+      "blend_median": 1.3,
+      "blend_p25": 0.5,
+      "blend_p75": 2.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 9.5,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 28.3,
+       "p90": 51.5,
+       "mean": 18.6
+      },
+      "spatial": {
+       "median": 20.0,
+       "p10": 0.0,
+       "p25": 4.0,
+       "p75": 44.0,
+       "p90": 72.0,
+       "mean": 29.2
+      },
+      "dooe": {
+       "median": 21.0,
+       "p10": 0.0,
+       "p25": 5.0,
+       "p75": 42.0,
+       "p90": 65.0,
+       "mean": 27.4
+      },
+      "blend_median": 16.8,
+      "blend_p25": 2.0,
+      "blend_p75": 36.1,
+      "engines_agree": false,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.038,
+       "by_engine": {
+        "sim_v7_mc": 0.021,
+        "spatial": 0.055,
+        "dooe": 0.035
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0038359",
+    "player": "Xavier Smith",
+    "team": "LA",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 4.0,
+       "mean": 1.6
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.5
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.6
+      },
+      "blend_median": 1.7,
+      "blend_p25": 0.5,
+      "blend_p75": 3.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 3.0,
+       "mean": 1.0
+      },
+      "spatial": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 4.0,
+       "mean": 1.6
+      },
+      "dooe": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 4.0,
+       "mean": 1.6
+      },
+      "blend_median": 1.0,
+      "blend_p25": 0.0,
+      "blend_p75": 2.0,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 5.9,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 20.3,
+       "p90": 37.3,
+       "mean": 13.1
+      },
+      "spatial": {
+       "median": 15.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 35.0,
+       "p90": 60.0,
+       "mean": 23.0
+      },
+      "dooe": {
+       "median": 15.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 34.0,
+       "p90": 55.0,
+       "mean": 21.8
+      },
+      "blend_median": 12.0,
+      "blend_p25": 0.0,
+      "blend_p75": 27.6,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.017,
+       "by_engine": {
+        "sim_v7_mc": 0.004,
+        "spatial": 0.029,
+        "dooe": 0.018
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0,
+       "mean": 0.9
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.5,
+      "blend_p25": 0.0,
+      "blend_p75": 1.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": -0.6,
+       "p25": 0.0,
+       "p75": 5.9,
+       "p90": 13.5,
+       "mean": 3.8
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 5.9,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0037557",
+    "player": "Ronnie Rivers",
+    "team": "LA",
+    "pos": "RB",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "spatial": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0,
+       "mean": 0.5
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0,
+       "mean": 0.5
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "spatial": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0,
+       "mean": 0.4
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0,
+       "mean": 0.4
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "spatial": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 10.0,
+       "mean": 2.8
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 10.0,
+       "mean": 2.7
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "spatial": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 6.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 8.0,
+       "p90": 11.0,
+       "mean": 6.2
+      },
+      "spatial": {
+       "median": 6.0,
+       "p10": 2.0,
+       "p25": 4.0,
+       "p75": 9.0,
+       "p90": 12.0,
+       "mean": 6.6
+      },
+      "dooe": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 10.0,
+       "mean": 5.3
+      },
+      "blend_median": 5.7,
+      "blend_p25": 3.5,
+      "blend_p75": 8.5,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 22.5,
+       "p10": 2.2,
+       "p25": 10.1,
+       "p75": 38.9,
+       "p90": 57.5,
+       "mean": 27.1
+      },
+      "spatial": {
+       "median": 26.0,
+       "p10": 7.0,
+       "p25": 14.0,
+       "p75": 40.0,
+       "p90": 57.0,
+       "mean": 29.6
+      },
+      "dooe": {
+       "median": 18.4,
+       "p10": 3.8,
+       "p25": 9.4,
+       "p75": 30.0,
+       "p90": 43.5,
+       "mean": 21.6
+      },
+      "blend_median": 22.3,
+      "blend_p25": 12.1,
+      "blend_p75": 39.5,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.009,
+       "by_engine": {
+        "sim_v7_mc": 0.009,
+        "spatial": 0.008,
+        "dooe": 0.001
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0039067",
+    "player": "Rashee Rice",
+    "team": "KC",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 8.0,
+       "mean": 5.0
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 9.0,
+       "mean": 4.8
+      },
+      "dooe": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 9.0,
+       "mean": 5.4
+      },
+      "blend_median": 4.7,
+      "blend_p25": 3.0,
+      "blend_p75": 6.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.7
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.4
+      },
+      "dooe": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.8
+      },
+      "blend_median": 3.3,
+      "blend_p25": 2.0,
+      "blend_p75": 5.0,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 37.2,
+       "p10": 7.6,
+       "p25": 19.1,
+       "p75": 60.5,
+       "p90": 85.8,
+       "mean": 43.0
+      },
+      "spatial": {
+       "median": 31.0,
+       "p10": 5.0,
+       "p25": 15.0,
+       "p75": 54.0,
+       "p90": 80.0,
+       "mean": 37.9
+      },
+      "dooe": {
+       "median": 35.0,
+       "p10": 7.0,
+       "p25": 18.0,
+       "p75": 57.0,
+       "p90": 80.0,
+       "mean": 40.5
+      },
+      "blend_median": 34.4,
+      "blend_p25": 17.1,
+      "blend_p75": 57.2,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.077,
+       "by_engine": {
+        "sim_v7_mc": 0.084,
+        "spatial": 0.071,
+        "dooe": 0.067
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0030506",
+    "player": "Travis Kelce",
+    "team": "KC",
+    "pos": "TE",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.7
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.7
+      },
+      "dooe": {
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 7.0,
+       "p90": 9.0,
+       "mean": 5.3
+      },
+      "blend_median": 4.3,
+      "blend_p25": 3.0,
+      "blend_p75": 6.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.3
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 3.2
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.6
+      },
+      "blend_median": 3.0,
+      "blend_p25": 2.0,
+      "blend_p75": 4.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 31.1,
+       "p10": 4.5,
+       "p25": 15.0,
+       "p75": 52.1,
+       "p90": 75.3,
+       "mean": 36.6
+      },
+      "spatial": {
+       "median": 33.0,
+       "p10": 4.0,
+       "p25": 16.0,
+       "p75": 56.0,
+       "p90": 81.0,
+       "mean": 38.9
+      },
+      "dooe": {
+       "median": 36.0,
+       "p10": 7.0,
+       "p25": 19.0,
+       "p75": 59.0,
+       "p90": 83.0,
+       "mean": 41.5
+      },
+      "blend_median": 33.4,
+      "blend_p25": 15.5,
+      "blend_p75": 54.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.064,
+       "by_engine": {
+        "sim_v7_mc": 0.052,
+        "spatial": 0.075,
+        "dooe": 0.075
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0,
+       "mean": 0.4
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 1.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 6.6,
+       "mean": 1.6
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0041013",
+    "player": "Emmett Johnson",
+    "team": "KC",
+    "pos": "RB",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.4
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.4
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.7
+      },
+      "blend_median": 2.3,
+      "blend_p25": 1.5,
+      "blend_p75": 4.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 2.9
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.9
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.2
+      },
+      "blend_median": 2.3,
+      "blend_p25": 1.0,
+      "blend_p75": 3.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 21.2,
+       "p10": 0.0,
+       "p25": 6.2,
+       "p75": 43.9,
+       "p90": 71.4,
+       "mean": 29.9
+      },
+      "spatial": {
+       "median": 12.0,
+       "p10": 0.0,
+       "p25": 2.0,
+       "p75": 25.0,
+       "p90": 43.0,
+       "mean": 17.3
+      },
+      "dooe": {
+       "median": 13.0,
+       "p10": 0.0,
+       "p25": 4.0,
+       "p75": 27.0,
+       "p90": 44.0,
+       "mean": 18.4
+      },
+      "blend_median": 15.4,
+      "blend_p25": 4.1,
+      "blend_p75": 34.5,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.03,
+       "by_engine": {
+        "sim_v7_mc": 0.052,
+        "spatial": 0.008,
+        "dooe": 0.005
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 6.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 13.0,
+       "p90": 17.0,
+       "mean": 7.2
+      },
+      "spatial": {
+       "median": 7.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 9.0,
+       "p90": 12.0,
+       "mean": 7.1
+      },
+      "dooe": {
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 9.0,
+       "p90": 12.0,
+       "mean": 6.8
+      },
+      "blend_median": 6.3,
+      "blend_p25": 2.0,
+      "blend_p75": 11.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 21.7,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 54.2,
+       "p90": 82.3,
+       "mean": 32.1
+      },
+      "spatial": {
+       "median": 27.0,
+       "p10": 8.0,
+       "p25": 16.0,
+       "p75": 42.0,
+       "p90": 58.0,
+       "mean": 30.8
+      },
+      "dooe": {
+       "median": 23.7,
+       "p10": 6.6,
+       "p25": 13.6,
+       "p75": 36.8,
+       "p90": 51.4,
+       "mean": 27.0
+      },
+      "blend_median": 24.1,
+      "blend_p25": 8.0,
+      "blend_p75": 48.1,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.05,
+       "by_engine": {
+        "sim_v7_mc": 0.05,
+        "spatial": 0.007,
+        "dooe": 0.003
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0038997",
+    "player": "Josh Downs",
+    "team": "KC",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.5
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.4
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.8
+      },
+      "blend_median": 3.0,
+      "blend_p25": 2.0,
+      "blend_p75": 5.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 2.2
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 2.0
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.3
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 3.0,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 23.3,
+       "p10": 0.0,
+       "p25": 8.9,
+       "p75": 42.4,
+       "p90": 64.3,
+       "mean": 28.9
+      },
+      "spatial": {
+       "median": 20.0,
+       "p10": 0.0,
+       "p25": 6.0,
+       "p75": 39.0,
+       "p90": 60.0,
+       "mean": 26.0
+      },
+      "dooe": {
+       "median": 22.0,
+       "p10": 0.0,
+       "p25": 9.0,
+       "p75": 41.0,
+       "p90": 61.0,
+       "mean": 27.6
+      },
+      "blend_median": 21.8,
+      "blend_p25": 7.5,
+      "blend_p75": 40.7,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.027,
+       "by_engine": {
+        "sim_v7_mc": 0.029,
+        "spatial": 0.025,
+        "dooe": 0.023
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0036637",
+    "player": "Noah Gray",
+    "team": "KC",
+    "pos": "TE",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.6
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.1
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.4
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 3.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.9
+      },
+      "spatial": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 3.0,
+       "mean": 1.5
+      },
+      "dooe": {
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0,
+       "mean": 1.7
+      },
+      "blend_median": 1.3,
+      "blend_p25": 0.5,
+      "blend_p75": 2.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 14.1,
+       "p10": 0.0,
+       "p25": 4.1,
+       "p75": 27.8,
+       "p90": 43.5,
+       "mean": 18.6
+      },
+      "spatial": {
+       "median": 9.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 21.0,
+       "p90": 37.0,
+       "mean": 14.1
+      },
+      "dooe": {
+       "median": 11.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 23.0,
+       "p90": 38.0,
+       "mean": 15.2
+      },
+      "blend_median": 11.4,
+      "blend_p25": 2.0,
+      "blend_p75": 24.4,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.004,
+       "by_engine": {
+        "sim_v7_mc": 0.005,
+        "spatial": 0.003,
+        "dooe": 0.003
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0039894",
+    "player": "Xavier Worthy",
+    "team": "KC",
+    "pos": "WR",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.7
+      },
+      "spatial": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.9
+      },
+      "dooe": {
+       "median": 4.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 6.0,
+       "p90": 8.0,
+       "mean": 4.4
+      },
+      "blend_median": 3.7,
+      "blend_p25": 2.0,
+      "blend_p75": 5.0,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.2
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.3
+      },
+      "dooe": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.6
+      },
+      "blend_median": 2.0,
+      "blend_p25": 1.0,
+      "blend_p75": 3.0,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 18.2,
+       "p10": 0.0,
+       "p25": 4.6,
+       "p75": 37.5,
+       "p90": 59.9,
+       "mean": 25.0
+      },
+      "spatial": {
+       "median": 22.0,
+       "p10": 0.0,
+       "p25": 8.0,
+       "p75": 44.0,
+       "p90": 69.0,
+       "mean": 29.7
+      },
+      "dooe": {
+       "median": 25.0,
+       "p10": 0.0,
+       "p25": 10.0,
+       "p75": 46.0,
+       "p90": 68.8,
+       "mean": 31.2
+      },
+      "blend_median": 21.7,
+      "blend_p25": 6.3,
+      "blend_p75": 40.8,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.034,
+       "by_engine": {
+        "sim_v7_mc": 0.026,
+        "spatial": 0.042,
+        "dooe": 0.038
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "dooe": {
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0,
+       "mean": 0.0
+      },
+      "blend_median": 0.0,
+      "blend_p25": 0.0,
+      "blend_p75": 0.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.0,
+       "by_engine": {
+        "sim_v7_mc": 0.0,
+        "dooe": 0.0
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   },
+   {
+    "player_id": "00-0038134",
+    "player": "Kenneth Walker III",
+    "team": "KC",
+    "pos": "RB",
+    "markets": {
+     "targets": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 2.7
+      },
+      "spatial": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0,
+       "mean": 3.3
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 7.0,
+       "mean": 3.8
+      },
+      "blend_median": 2.7,
+      "blend_p25": 1.5,
+      "blend_p75": 4.5,
+      "engines_agree": true
+     },
+     "receptions": {
+      "sim_v7_mc": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0,
+       "mean": 2.2
+      },
+      "spatial": {
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0,
+       "mean": 2.5
+      },
+      "dooe": {
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 6.0,
+       "mean": 2.9
+      },
+      "blend_median": 2.3,
+      "blend_p25": 1.0,
+      "blend_p75": 3.5,
+      "engines_agree": true
+     },
+     "rec_yds": {
+      "sim_v7_mc": {
+       "median": 10.3,
+       "p10": 0.0,
+       "p25": 1.8,
+       "p75": 23.5,
+       "p90": 39.7,
+       "mean": 15.8
+      },
+      "spatial": {
+       "median": 14.0,
+       "p10": 0.0,
+       "p25": 5.0,
+       "p75": 28.0,
+       "p90": 46.0,
+       "mean": 19.2
+      },
+      "dooe": {
+       "median": 16.0,
+       "p10": 0.0,
+       "p25": 6.0,
+       "p75": 30.1,
+       "p90": 47.0,
+       "mean": 20.6
+      },
+      "blend_median": 13.4,
+      "blend_p25": 3.4,
+      "blend_p75": 25.8,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 90,
+       "p": 0.007,
+       "by_engine": {
+        "sim_v7_mc": 0.004,
+        "spatial": 0.01,
+        "dooe": 0.006
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     },
+     "rush_att": {
+      "sim_v7_mc": {
+       "median": 9.0,
+       "p10": 4.0,
+       "p25": 6.0,
+       "p75": 13.0,
+       "p90": 16.0,
+       "mean": 9.7
+      },
+      "spatial": {
+       "median": 12.0,
+       "p10": 6.0,
+       "p25": 9.0,
+       "p75": 15.0,
+       "p90": 19.0,
+       "mean": 12.2
+      },
+      "dooe": {
+       "median": 11.0,
+       "p10": 6.0,
+       "p25": 8.0,
+       "p75": 15.0,
+       "p90": 18.0,
+       "mean": 11.8
+      },
+      "blend_median": 10.7,
+      "blend_p25": 7.5,
+      "blend_p75": 14.0,
+      "engines_agree": true
+     },
+     "rush_yds": {
+      "sim_v7_mc": {
+       "median": 41.5,
+       "p10": 8.2,
+       "p25": 21.5,
+       "p75": 67.0,
+       "p90": 95.8,
+       "mean": 47.9
+      },
+      "spatial": {
+       "median": 54.0,
+       "p10": 21.0,
+       "p25": 34.0,
+       "p75": 79.0,
+       "p90": 108.0,
+       "mean": 60.2
+      },
+      "dooe": {
+       "median": 45.6,
+       "p10": 17.0,
+       "p25": 28.7,
+       "p75": 67.4,
+       "p90": 91.6,
+       "mean": 50.8
+      },
+      "blend_median": 47.0,
+      "blend_p25": 27.8,
+      "blend_p75": 73.0,
+      "engines_agree": true,
+      "ceiling": {
+       "threshold": 100,
+       "p": 0.087,
+       "by_engine": {
+        "sim_v7_mc": 0.087,
+        "spatial": 0.141,
+        "dooe": 0.073
+       },
+       "flag": null,
+       "moderate_projection": true
+      }
+     }
+    }
+   }
+  ],
+  "book_edges": [
+   {
+    "player": "Konata Mumpfield",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "WR",
+    "market": "rec_yds",
+    "line": 51.5,
+    "books": {
+     "betonlineag": 51.5,
+     "betrivers": 47.5,
+     "bovada": 51.5,
+     "draftkings": 51.5,
+     "fanduel": 50.5
+    },
+    "book_median": 51.5,
+    "market_over": 0.5,
+    "engine_over": 0.25,
+    "by_engine": {
+     "sim_v7_mc": 0.2,
+     "spatial": 0.3,
+     "dooe": 0.275
+    },
+    "edge": -0.25,
+    "lean": null,
+    "role_check": true,
+    "engine_median": 29.0,
+    "engine_mid": [
+     10.2,
+     51.2
+    ],
+    "board_median": 19.6,
+    "ceiling": null,
+    "defense_explosive_rank": 28,
+    "defense_g80_rank": 29
+   },
+   {
+    "player": "Blake Corum",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "RB",
+    "market": "rush_yds",
+    "line": 71.5,
+    "books": {
+     "betonlineag": 71.5,
+     "betrivers": 72.5,
+     "bovada": 71.5,
+     "draftkings": 71.5,
+     "fanduel": 73.5
+    },
+    "book_median": 71.5,
+    "market_over": 0.503,
+    "engine_over": 0.262,
+    "by_engine": {
+     "sim_v7_mc": 0.231,
+     "spatial": 0.293,
+     "dooe": 0.121
+    },
+    "edge": -0.241,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 45.4,
+    "engine_mid": [
+     30.2,
+     72.9
+    ],
+    "board_median": 34.5,
+    "ceiling": null,
+    "defense_explosive_rank": null,
+    "defense_g80_rank": null
+   },
+   {
+    "player": "Travis Kelce",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "TE",
+    "market": "rec_yds",
+    "line": 50.5,
+    "books": {
+     "betonlineag": 50.5,
+     "betrivers": 50.5,
+     "bovada": 50.5,
+     "draftkings": 50.5,
+     "fanatics": 50.5,
+     "fanduel": 52.5
+    },
+    "book_median": 50.5,
+    "market_over": 0.503,
+    "engine_over": 0.281,
+    "by_engine": {
+     "sim_v7_mc": 0.259,
+     "spatial": 0.304,
+     "dooe": 0.327
+    },
+    "edge": -0.222,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 33.4,
+    "engine_mid": [
+     15.5,
+     54.0
+    ],
+    "board_median": 34.2,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Kenneth Walker III",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "RB",
+    "market": "rush_yds",
+    "line": 65.5,
+    "books": {
+     "draftkings": 65.5,
+     "fanduel": 67.5
+    },
+    "book_median": 66.5,
+    "market_over": 0.502,
+    "engine_over": 0.318,
+    "by_engine": {
+     "sim_v7_mc": 0.255,
+     "spatial": 0.38,
+     "dooe": 0.264
+    },
+    "edge": -0.184,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 47.0,
+    "engine_mid": [
+     27.8,
+     73.0
+    ],
+    "board_median": 70.3,
+    "ceiling": null,
+    "defense_explosive_rank": null,
+    "defense_g80_rank": null
+   },
+   {
+    "player": "Josh Downs",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "WR",
+    "market": "rec_yds",
+    "line": 33.5,
+    "books": {
+     "betonlineag": 33.5,
+     "betrivers": 36.5,
+     "bovada": 33.5,
+     "draftkings": 33.5,
+     "fanduel": 35.5
+    },
+    "book_median": 33.5,
+    "market_over": 0.492,
+    "engine_over": 0.327,
+    "by_engine": {
+     "sim_v7_mc": 0.337,
+     "spatial": 0.316,
+     "dooe": 0.331
+    },
+    "edge": -0.165,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 21.8,
+    "engine_mid": [
+     7.5,
+     40.7
+    ],
+    "board_median": 25.1,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Rashee Rice",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "WR",
+    "market": "rec_yds",
+    "line": 46.5,
+    "books": {
+     "betonlineag": 46.5,
+     "betrivers": 48.5,
+     "bovada": 46.5,
+     "draftkings": 46.5,
+     "fanduel": 47.5
+    },
+    "book_median": 46.5,
+    "market_over": 0.508,
+    "engine_over": 0.352,
+    "by_engine": {
+     "sim_v7_mc": 0.377,
+     "spatial": 0.326,
+     "dooe": 0.353
+    },
+    "edge": -0.156,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 34.4,
+    "engine_mid": [
+     17.1,
+     57.2
+    ],
+    "board_median": 34.2,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Kenneth Walker III",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "RB",
+    "market": "rec_yds",
+    "line": 17.5,
+    "books": {
+     "fanduel": 17.5
+    },
+    "book_median": 17.5,
+    "market_over": 0.5,
+    "engine_over": 0.391,
+    "by_engine": {
+     "sim_v7_mc": 0.354,
+     "spatial": 0.429,
+     "dooe": 0.465
+    },
+    "edge": -0.109,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 13.4,
+    "engine_mid": [
+     3.4,
+     25.8
+    ],
+    "board_median": 17.2,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Blake Corum",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "RB",
+    "market": "rec_yds",
+    "line": 14.5,
+    "books": {
+     "betonlineag": 14.5,
+     "betrivers": 13.5,
+     "bovada": 14.5,
+     "draftkings": 14.5,
+     "fanduel": 15.5
+    },
+    "book_median": 14.5,
+    "market_over": 0.508,
+    "engine_over": 0.399,
+    "by_engine": {
+     "sim_v7_mc": 0.412,
+     "spatial": 0.386,
+     "dooe": 0.386
+    },
+    "edge": -0.109,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 10.0,
+    "engine_mid": [
+     1.0,
+     22.6
+    ],
+    "board_median": 10.8,
+    "ceiling": null,
+    "defense_explosive_rank": 28,
+    "defense_g80_rank": 29
+   },
+   {
+    "player": "Kyren Williams",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "RB",
+    "market": "rec_yds",
+    "line": 18.5,
+    "books": {
+     "betonlineag": 18.5,
+     "betrivers": 17.5,
+     "bovada": 18.5,
+     "draftkings": 18.5,
+     "fanduel": 18.5
+    },
+    "book_median": 18.5,
+    "market_over": 0.491,
+    "engine_over": 0.59,
+    "by_engine": {
+     "sim_v7_mc": 0.506,
+     "spatial": 0.673,
+     "dooe": 0.688
+    },
+    "edge": 0.099,
+    "lean": "over",
+    "role_check": false,
+    "engine_median": 25.1,
+    "engine_mid": [
+     11.4,
+     39.6
+    ],
+    "board_median": 17.7,
+    "ceiling": null,
+    "defense_explosive_rank": 28,
+    "defense_g80_rank": 29
+   },
+   {
+    "player": "Noah Gray",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "TE",
+    "market": "rec_yds",
+    "line": 12.5,
+    "books": {
+     "betonlineag": 12.5,
+     "betrivers": 14.5,
+     "bovada": 12.5,
+     "draftkings": 12.5,
+     "fanduel": 14.5
+    },
+    "book_median": 12.5,
+    "market_over": 0.51,
+    "engine_over": 0.472,
+    "by_engine": {
+     "sim_v7_mc": 0.527,
+     "spatial": 0.417,
+     "dooe": 0.458
+    },
+    "edge": -0.038,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 11.4,
+    "engine_mid": [
+     2.0,
+     24.4
+    ],
+    "board_median": 16.5,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Emmett Johnson",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "RB",
+    "market": "rush_yds",
+    "line": 23.5,
+    "books": {
+     "draftkings": 23.5,
+     "fanduel": 20.5
+    },
+    "book_median": 22.0,
+    "market_over": 0.502,
+    "engine_over": 0.525,
+    "by_engine": {
+     "sim_v7_mc": 0.482,
+     "spatial": 0.568,
+     "dooe": 0.495
+    },
+    "edge": 0.023,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 24.1,
+    "engine_mid": [
+     8.0,
+     48.1
+    ],
+    "board_median": 41.9,
+    "ceiling": null,
+    "defense_explosive_rank": null,
+    "defense_g80_rank": null
+   },
+   {
+    "player": "Kyren Williams",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "RB",
+    "market": "rush_yds",
+    "line": 41.5,
+    "books": {
+     "betonlineag": 41.5,
+     "betrivers": 38.5,
+     "bovada": 41.5,
+     "draftkings": 41.5,
+     "fanduel": 38.5
+    },
+    "book_median": 41.5,
+    "market_over": 0.497,
+    "engine_over": 0.479,
+    "by_engine": {
+     "sim_v7_mc": 0.355,
+     "spatial": 0.603,
+     "dooe": 0.382
+    },
+    "edge": -0.018,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 38.9,
+    "engine_mid": [
+     24.6,
+     60.6
+    ],
+    "board_median": 27.0,
+    "ceiling": null,
+    "defense_explosive_rank": null,
+    "defense_g80_rank": null
+   },
+   {
+    "player": "Xavier Worthy",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "WR",
+    "market": "rec_yds",
+    "line": 18.5,
+    "books": {
+     "betonlineag": 18.5,
+     "betrivers": 21.5,
+     "bovada": 18.5,
+     "draftkings": 18.5,
+     "fanduel": 19.5
+    },
+    "book_median": 18.5,
+    "market_over": 0.51,
+    "engine_over": 0.522,
+    "by_engine": {
+     "sim_v7_mc": 0.489,
+     "spatial": 0.554,
+     "dooe": 0.6
+    },
+    "edge": 0.012,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 21.7,
+    "engine_mid": [
+     6.3,
+     40.8
+    ],
+    "board_median": 21.1,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   },
+   {
+    "player": "Tutu Atwell",
+    "team": "LA",
+    "vs": "KC",
+    "pos": "WR",
+    "market": "rec_yds",
+    "line": 14.5,
+    "books": {
+     "betonlineag": 14.5,
+     "betrivers": 13.5,
+     "bovada": 14.5,
+     "draftkings": 14.5,
+     "fanduel": 12.5
+    },
+    "book_median": 14.5,
+    "market_over": 0.494,
+    "engine_over": 0.502,
+    "by_engine": {
+     "sim_v7_mc": 0.426,
+     "spatial": 0.578,
+     "dooe": 0.594
+    },
+    "edge": 0.008,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 16.8,
+    "engine_mid": [
+     2.0,
+     36.1
+    ],
+    "board_median": 13.7,
+    "ceiling": null,
+    "defense_explosive_rank": 28,
+    "defense_g80_rank": 29
+   },
+   {
+    "player": "Emmett Johnson",
+    "team": "KC",
+    "vs": "LA",
+    "pos": "RB",
+    "market": "rec_yds",
+    "line": 15.5,
+    "books": {
+     "fanduel": 15.5
+    },
+    "book_median": 15.5,
+    "market_over": 0.5,
+    "engine_over": 0.505,
+    "by_engine": {
+     "sim_v7_mc": 0.587,
+     "spatial": 0.423,
+     "dooe": 0.446
+    },
+    "edge": 0.005,
+    "lean": null,
+    "role_check": false,
+    "engine_median": 15.4,
+    "engine_mid": [
+     4.1,
+     34.5
+    ],
+    "board_median": 28.2,
+    "ceiling": null,
+    "defense_explosive_rank": 24,
+    "defense_g80_rank": 31
+   }
+  ],
+  "book_edge_rule": {
+   "edge_min": 0.08,
+   "engines": "sim_v7 + spatial averaged",
+   "record": {
+    "games": 28,
+    "player_lines": 487,
+    "weeks": "2026 wk10-12",
+    "brier_books": 0.2501,
+    "brier_engines": 0.2698,
+    "over_n": 50,
+    "over_won": 29,
+    "over_roi": 0.119,
+    "over_roi_ci90": [
+     -0.063,
+     0.297
+    ],
+    "under_n": 168,
+    "under_won": 85,
+    "under_roi": -0.035,
+    "alt_ladder_games": 29,
+    "alt_ladder_roi_8pt": -0.134
+   },
+   "unders_shown": false
+  }
  },
  "sides": {
   "KC_vs_LA": {
@@ -9469,7 +12597,7 @@
      "dropbacks": 279,
      "blitz_rate": 0.283,
      "five_plus_rushers_rate": 0.283,
-     "league_blitz_rate": 0.319,
+     "league_blitz_rate": 0.316,
      "blitz_rank": 20,
      "of": 32,
      "source": "FTN charting via nflverse (n_blitzers > 0; n_pass_rushers >= 5)"
@@ -20502,7 +23630,7 @@
      "dropbacks": 307,
      "blitz_rate": 0.257,
      "five_plus_rushers_rate": 0.257,
-     "league_blitz_rate": 0.314,
+     "league_blitz_rate": 0.312,
      "blitz_rank": 23,
      "of": 32,
      "source": "FTN charting via nflverse (n_blitzers > 0; n_pass_rushers >= 5)"
