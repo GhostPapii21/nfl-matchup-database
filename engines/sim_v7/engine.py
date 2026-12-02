@@ -395,12 +395,14 @@ def _weighted_choice(rng, pool_idx, weights, k):
     return rng.choice(pool_idx, size=k, replace=True, p=w)
 
 
-def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None) -> dict:
+def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    active_workload = [bool(workload and any(pid in workload for pid in ctxs[t].players.gsis)) for t in teams]
+    replay_ra = [np.zeros(n, dtype=np.int64) for _ in teams]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -435,7 +437,13 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             score[m, 1 - t] += dfp
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
-            acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
+            if active_workload[t]:
+                # Keep replayed counts integral; only scale yardage columns.
+                factors = np.array([P.def_factor_yards if stat.endswith('yds') else 1.0 for _, stat in P.keys], dtype=np.float32)
+                acc[t][m] += P.S[idx] * factors
+                replay_ra[t][m] += ctxs[teams[t]].drives.ra.to_numpy(dtype=np.int64)[idx]
+            else:
+                acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
@@ -443,6 +451,9 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     for ti, t in enumerate(teams):
         for j, (g, s) in enumerate(pools[ti].keys):
             out[f"{g}|{s}"] = acc[ti][:, j]
+        if active_workload[ti]:
+            from .gr_workload import reallocate_replay
+            reallocate_replay(out, ctxs[t], replay_ra[ti], workload, rng, pools[ti].def_factor_yards)
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -566,7 +577,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             if base == "mc":
                 b = mc_batch(ctxs, plans, batch, rng)
             else:
-                b = gr_batch(ctxs, batch, rng, defenses=defenses)
+                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"))
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
