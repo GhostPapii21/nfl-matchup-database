@@ -1,0 +1,58 @@
+{
+  "cutoff_rule": "all pregame predictors use records whose game_date is strictly earlier than the current game date; same-day games are excluded",
+  "definitions": {
+    "2026_w4_w12": "exploratory only, not untouched evaluation",
+    "deep_target": "air yards at least 20",
+    "explosive_reception": "completed reception for at least 20 receiving yards",
+    "explosive_rush": "designed rush for at least 10 yards",
+    "prospective_evaluation": "none; no future labeled games in available sources"
+  },
+  "limitations": [
+    "2025 input is an existing fixture parquet, provenance/license context must be reviewed before external publication",
+    "no full routes-run, route participation, separation, individual coverage or measured pressure-time fields are present in nflverse PBP",
+    "2026 source currently ends at week 12"
+  ],
+  "rows": {
+    "receiving": 11864,
+    "rushing": 6154
+  },
+  "schema": "nfl-historical-tail-features/1",
+  "sources": [
+    {
+      "max_week": 22,
+      "path": "data/historical/nflverse/play_by_play_2024.parquet",
+      "rows": 49492,
+      "seasons": [
+        2024
+      ],
+      "sha256": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+      "status": "AVAILABLE_EXISTING_NFLVERSE_COMPATIBLE_PBP",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2024
+    },
+    {
+      "max_week": 22,
+      "path": "fixtures/week8/phase_walk/src/pbp25.parquet",
+      "rows": 48771,
+      "seasons": [
+        2025
+      ],
+      "sha256": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+      "status": "AVAILABLE_UNVERIFIED_LOCAL_FIXTURE",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2025
+    },
+    {
+      "max_week": 12,
+      "path": "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+      "rows": 31236,
+      "seasons": [
+        2026
+      ],
+      "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
+      "status": "AVAILABLE_EXISTING_NFLVERSE_COMPATIBLE_PBP",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2026
+    }
+  ]
+}
