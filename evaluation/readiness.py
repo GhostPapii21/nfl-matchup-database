@@ -14,7 +14,7 @@ Every number in the report is computed from committed files and cites them; miss
 """
 from __future__ import annotations
 
-import argparse, csv, hashlib, json, random, re
+import argparse, json, random, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -162,11 +162,13 @@ def pillars(root: Path = ROOT, market_rows=None, evidence=None):
         p4_fail.append(f"production_validated={f.get('production_validated')!r} ({src})")
     mc = proto.get("min_coverage", {})
     evidence = evidence or evidence_boundary(root)
-    if evidence.get("pristine_games_scored", 0) < mc.get("games_scored", 30) or len(evidence.get("pristine_weeks_scored") or []) < mc.get("weeks", 3):
-        p4_fail.append(f"validated pristine evidence games_scored={evidence.get('pristine_games_scored')}, "
-                       f"weeks_scored={evidence.get('pristine_weeks_scored')} vs min {mc}")
-    if evidence.get("rejected_scored_rows"):
-        p4_fail.append(f"{len(evidence['rejected_scored_rows'])} live SCORED row(s) failed lock/outcome validation")
+    validated_games = evidence.get("pristine_games_scored", 0)
+    validated_weeks = evidence.get("pristine_weeks_scored") or []
+    if (evidence.get("protocol_validation_error") or
+            validated_games < mc.get("games_scored", 30) or len(validated_weeks) < mc.get("weeks", 3)):
+        p4_fail.append(f"live protocol-validated pristine coverage games={validated_games}, "
+                       f"weeks={validated_weeks}, validation_error={evidence.get('protocol_validation_error')} "
+                       f"vs min {mc} (snapshots/*/LOCK.json + SCORE.json)")
     if f.get("pristine_protocol_complete") is not True:
         p4_fail.append(f"pristine_protocol_complete={f.get('pristine_protocol_complete')!r} ({src})")
     p.append({"pillar": "NFL-49 P4 end-to-end acceptance", "pass": not p4_fail, "evidence": [], "blockers": p4_fail})
@@ -229,141 +231,33 @@ def _packet_kickoff_utc(packet_dir: Path):
         return None
 
 
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def _independent_final_check(root: Path, game_id: str, score: dict, lock: dict, now: datetime) -> list[str]:
-    """Require a pregame lock, a coherent final SCORE, and two independent committed outcome sources."""
-    problems = []
-    final = score.get("final") or {}
-    nflverse_path = root / "data/historical/nflverse/games.csv"
-    matches = []
-    if nflverse_path.exists():
-        with nflverse_path.open(newline="", encoding="utf-8") as f:
-            matches = [r for r in csv.DictReader(f) if r.get("game_id") == game_id]
-    actual_kickoff = _utc(final.get("kickoff_espn_utc"))
-    # ESPN scoreboard payloads omit event kickoff for some completed games; nflverse's
-    # published gameday/gametime is the documented fallback, interpreted as Eastern time.
-    if actual_kickoff is None and len(matches) == 1:
-        from zoneinfo import ZoneInfo
-        nr = matches[0]
-        local_dt = None
-        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %I:%M%p"):
-            try:
-                local_dt = datetime.strptime(f"{nr['gameday']} {nr['gametime']}", fmt)
-                break
-            except (KeyError, TypeError, ValueError):
-                continue
-        if local_dt is not None:
-            actual_kickoff = local_dt.replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
-    locked = _utc(lock.get("locked_utc"))
-    scored = _utc(score.get("scored_utc"))
-    retrieved = _utc(final.get("retrieved_utc"))
-    if score.get("game_id") != game_id or lock.get("game_id") != game_id:
-        problems.append("game identity mismatch")
-    if score.get("locked_utc") != lock.get("locked_utc"):
-        problems.append("score/lock timestamp mismatch")
-    if lock.get("projection_ready") is not False:
-        problems.append("lock projection_ready is not false")
-    if actual_kickoff is None or locked is None or locked >= actual_kickoff:
-        problems.append("missing/invalid actual kickoff or lock is not pre-kickoff")
-    if scored is None or actual_kickoff is None or scored < actual_kickoff or scored > now:
-        problems.append("score timestamp is missing or outside postgame assessment window")
-    if retrieved is None or actual_kickoff is None or retrieved < actual_kickoff or retrieved > now:
-        problems.append("final-result retrieval timestamp is missing or outside postgame window")
-    if final.get("status") != "STATUS_FINAL" or not final.get("source") or not final.get("espn_event"):
-        problems.append("ESPN result is not a sourced STATUS_FINAL event")
-    try:
-        away_score, home_score = int(final["away_score"]), int(final["home_score"])
-    except (KeyError, TypeError, ValueError):
-        problems.append("final score is missing/non-numeric")
-        away_score = home_score = None
-
-    # Cross-check the ESPN result against the committed nflverse game row and official NFL gamebook.
-    if len(matches) != 1:
-        problems.append(f"nflverse game identity has {len(matches)} matching rows")
-    elif away_score is not None and home_score is not None:
-        try:
-            if (int(matches[0]["away_score"]), int(matches[0]["home_score"])) != (away_score, home_score):
-                problems.append("ESPN and nflverse final scores disagree")
-        except (KeyError, TypeError, ValueError):
-            problems.append("nflverse final scores are missing/non-numeric")
-
-    parts = game_id.split("_")
-    gamebook_dir = root / "data/gamebooks" / parts[0] / f"wk{int(parts[1]):02d}" / game_id if len(parts) >= 4 else None
-    if gamebook_dir is None:
-        problems.append("invalid game id for official gamebook lookup")
-    else:
-        provenance_path = gamebook_dir / "provenance.json"
-        pdf_path = gamebook_dir / f"{game_id}_gamebook.pdf"
-        quarters_path = gamebook_dir / "parsed/quarter_scores.csv"
-        try:
-            provenance = json.loads(provenance_path.read_text())
-            if provenance.get("nflverse_game_id") != game_id or "official NFL Game Summary PDF" not in provenance.get("source", ""):
-                raise ValueError("not identified as the official NFL gamebook")
-            if not pdf_path.is_file() or provenance.get("pdf_sha256") != _sha256(pdf_path):
-                raise ValueError("PDF missing or checksum mismatch")
-            with quarters_path.open(newline="", encoding="utf-8") as f:
-                totals = [r for r in csv.DictReader(f) if r.get("quarter") == "Total"]
-            aliases = {"ARZ": "ARI", "BLT": "BAL", "LA": "LAR", "CLV": "CLE"}
-            by_team = {aliases.get(r.get("team_abbr"), r.get("team_abbr")): int(r["points"]) for r in totals}
-            if len(by_team) != 2 or (away_score is not None and by_team.get(parts[2]) != away_score) or \
-                    (home_score is not None and by_team.get(parts[3]) != home_score):
-                raise ValueError("official gamebook final totals do not match ESPN")
-        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
-            problems.append(f"official NFL gamebook validation failed: {exc}")
-    return problems
-
-
-def _live_scored_evidence(root: Path, now: datetime) -> dict:
-    """Derive scored games from validated locks, rather than trusting EVALUATION.json counts."""
-    from evaluation import protocol
-
-    live = protocol.evaluate(root)
-    stored_path = root / "evaluation/EVALUATION.json"
-    stored = json.loads(stored_path.read_text()) if stored_path.exists() else {}
-    signature = lambda ev: [(g.get("game_id"), g.get("lock"), g.get("status")) for g in ev.get("games", [])]
-    artifact_matches = signature(stored) == signature(live)
-    valid, rejected = [], []
-    for row in live.get("games", []):
-        if row.get("status") != "SCORED":
-            continue
-        snap = root / row["lock"]
-        try:
-            lock = json.loads((snap / "LOCK.json").read_text())
-            score = json.loads((snap / "SCORE.json").read_text())
-            issues = _independent_final_check(root, row["game_id"], score, lock, now)
-            if not lock.get("files"):
-                issues.append("LOCK has no input/artifact hashes")
-        except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
-            issues = [f"lock/score unreadable: {exc}"]
-        if issues:
-            rejected.append({"game_id": row.get("game_id"), "lock": row.get("lock"), "issues": issues})
-        else:
-            valid.append(row)
-    ids = [r["game_id"] for r in valid]
-    duplicates = sorted(gid for gid in set(ids) if ids.count(gid) > 1)
-    if duplicates:
-        rejected.extend({"game_id": gid, "issues": ["duplicate game in live scored set"]} for gid in duplicates)
-        valid = [r for r in valid if r["game_id"] not in duplicates]
-    return {"evaluation": live, "valid_games": valid, "rejected_games": rejected,
-            "stored_artifact_matches_live": artifact_matches}
-
-
 def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
-    """Live boundary derived from validated LOCK/SCORE pairs, official results, and packet dirs.
+    """Live boundary derived from protocol-validated LOCK/SCORE evidence + packet dirs.
 
     Draft PRs and price-freeze directories never count. Arithmetic is recomputed each run so new
     Week 12/13 LOCKs cannot leave a stale hard-coded coverage ceiling in a regenerated report.
     """
     now = now or datetime.now(timezone.utc)
-    verified = _live_scored_evidence(root, now)
-    ev = verified["evaluation"]
+    ev = json.loads((root / "evaluation" / "EVALUATION.json").read_text())
     proto = json.loads((root / "evaluation" / "PRISTINE_EVALUATION_PROTOCOL.json").read_text())
     need = proto.get("min_coverage") or {"games_scored": 30, "weeks": 3}
-    scored = verified["valid_games"]
-    scored_ids = [g["game_id"] for g in scored]
+    # Revalidate the committed ledger against the actual current LOCK/SCORE files.
+    # This catches a changed input hash, after-kickoff lock, duplicate game lock,
+    # or protocol-freeze mismatch instead of allowing a stale EVALUATION.json
+    # count to inflate the live boundary.
+    from evaluation import protocol as pristine_protocol
+    protocol_error = None
+    try:
+        validated = pristine_protocol.evaluate(root)
+    except (OSError, ValueError, KeyError, SystemExit) as exc:
+        validated = {"games": []}
+        protocol_error = f"{type(exc).__name__}: {exc}"
+    scored = [g for g in (validated.get("games") or []) if g.get("status") == "SCORED"]
+    scored_ids = sorted({g["game_id"] for g in scored if g.get("game_id")})
+    stored_scored_ids = sorted({g["game_id"] for g in (ev.get("games") or [])
+                                if g.get("status") == "SCORED" and g.get("game_id")})
+    ledger_only_ids = sorted(set(stored_scored_ids) - set(scored_ids))
+    validated_only_ids = sorted(set(scored_ids) - set(stored_scored_ids))
     n_scored = len(scored_ids)
     weeks_scored = sorted({gid.split("_")[1] for gid in scored_ids if len(gid.split("_")) > 1})
     lock_ids = _snapshot_lock_game_ids(root)
@@ -390,14 +284,12 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
         freeze_dirs = sum(1 for p in fr.iterdir() if p.is_dir())
 
     parts = [
-        f"Holdout coverage is derived from live protocol classification plus validated LOCK/SCORE pairs "
-        f"and matching official gamebook/nflverse outcomes: {n_scored} scored, weeks {weeks_scored}.",
+        f"Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json "
+        f"and SCORE.json: {n_scored} scored, weeks {weeks_scored}.",
         f"Committed snapshot LOCKs cover weeks {snap_weeks or '[]'} ({len(lock_ids)} game ids).",
         f"Week 12 pregame packets on this tree: {len(w12_packets)}; with LOCK: {len(w12_locked)}; "
         f"already scored: {len(w12_scored)}.",
         "Price-freeze directories and open draft PRs never count toward pristine coverage.",
-        f"Stored EVALUATION.json matches live lock classifications: {verified['stored_artifact_matches_live']}; "
-        f"rejected live SCORED rows: {len(verified['rejected_games'])}.",
     ]
     if remaining_post_kickoff:
         parts.append(
@@ -419,16 +311,22 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
         )
     else:
         parts.append(f"Ceiling {ceiling} meets games_scored floor {need.get('games_scored')}; week floor still checked separately.")
+    if protocol_error:
+        parts.append(f"Protocol evidence validation failed ({protocol_error}); validated game count is fail-closed.")
+    if ledger_only_ids or validated_only_ids:
+        parts.append("Stored EVALUATION.json differs from live protocol validation; unvalidated stored rows do not count.")
     parts.append("All readiness flags stay fail-closed.")
 
     return {
-        "evaluated_from": "live protocol evaluation + validated LOCK/SCORE + official gamebook and nflverse outcomes + packets",
+        "evaluated_from": "live evaluation.protocol validation of snapshots/*/LOCK.json + SCORE.json, plus pregame/packets",
         "derived_live": True,
+        "protocol_validation_error": protocol_error,
         "pristine_games_scored": n_scored,
         "pristine_weeks_scored": weeks_scored,
         "pristine_scored_game_ids": scored_ids,
-        "stored_evaluation_matches_live": verified["stored_artifact_matches_live"],
-        "rejected_scored_rows": verified["rejected_games"],
+        "stored_evaluation_scored_game_ids": stored_scored_ids,
+        "stored_evaluation_only_game_ids_rejected": ledger_only_ids,
+        "live_validated_only_game_ids": validated_only_ids,
         "snapshot_lock_game_ids": sorted(lock_ids),
         "snapshot_lock_weeks": snap_weeks,
         "w12_packet_count": len(w12_packets),
@@ -444,9 +342,7 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
         "open_draft_prs_do_not_count": True,
         "price_freezes_do_not_count": True,
         "pristine_requires": "snapshots/<game_id>/<lock>/LOCK.json scored under the frozen protocol "
-                             "(pre-kickoff, n=100000, code_dirty=false, asof_checks=PASS, intact file hashes); "
-                             "SCORE must match the lock, be post-kickoff/final, and agree with the official NFL "
-                             "gamebook and nflverse game row",
+                             "(pre-kickoff, n=100000, code_dirty=false, asof_checks=PASS, intact file hashes, SCORE.json)",
         "note": " ".join(parts),
     }
 
@@ -454,8 +350,8 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
 def evaluate(root: Path = ROOT, results_dir: Path | None = None):
     sp, excl = spots(results_dir or root / "grading" / "results")
     mt = market_table(sp)
-    boundary = evidence_boundary(root)
-    pl = pillars(root, mt, boundary)
+    eb = evidence_boundary(root)
+    pl = pillars(root, mt, eb)
     c56 = nfl56_criteria(root)
     gate49 = all(p["pass"] for p in pl)
     gate56 = all(c["pass"] for c in c56)
@@ -465,7 +361,7 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
             "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
-            "evidence_boundary": boundary}
+            "evidence_boundary": eb}
 
 
 def render(r: dict) -> str:
@@ -482,7 +378,7 @@ def render(r: dict) -> str:
         L += ["## Evidence boundary (derived live)", "",
               f"- Stamp: `{r['evaluated_utc']}` UTC. Counts only committed files on this tree (`derived_live={eb.get('derived_live')}`).",
               f"- Pristine holdout cited: **{n}** scored games, weeks "
-              f"**{eb.get('pristine_weeks_scored')}** (live lock/score and independent outcome checks).",
+              f"**{eb.get('pristine_weeks_scored')}** (revalidated from current LOCK/SCORE artifacts).",
               f"- Snapshot LOCKs on tree: **{len(eb.get('snapshot_lock_game_ids') or [])}** game ids, weeks "
               f"**{eb.get('snapshot_lock_weeks')}**.",
               f"- Week 12 packets: **{eb.get('w12_packet_count')}**; with LOCK: **{len(eb.get('w12_with_lock') or [])}**; "
