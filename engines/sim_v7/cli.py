@@ -441,6 +441,9 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
     cfg["personnel_scenario"] = {"label": scen.get("label"), "exclude_add": sorted(scen.get("exclude_add", ())),
                                  "workload": wl, "starter_qbs": scen.get("starter_qbs") or {},
                                  "evidence": scen.get("evidence", [])}
+    if scen.get("ledger_fingerprint"):
+        cfg["personnel_scenario"]["ledger_fingerprint"] = scen["ledger_fingerprint"]
+        cfg["personnel_scenario"]["ledger_as_of"] = scen["ledger_as_of"]
     return cfg
 
 
@@ -449,7 +452,15 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
-    cfg = apply_personnel(cfg, (personnel or {}).get(game_id))
+    scenario = (personnel or {}).get(game_id)
+    if scenario and "ledger_snapshot" in scenario:
+        from personnel.scenario_adapter import scenario_from_snapshot
+        scenario = dict(scenario)
+        snapshot = scenario.pop("ledger_snapshot")
+        scenario = scenario_from_snapshot(snapshot, scenario, {cfg["home"], cfg["away"]},
+                                          as_of or datetime.now(timezone.utc).isoformat(),
+                                          (board.get("weather") or {}).get("kickoff_utc"))
+    cfg = apply_personnel(cfg, scenario)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
