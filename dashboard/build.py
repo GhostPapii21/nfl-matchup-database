@@ -334,6 +334,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
     try:  # research engines (sim_v7, spatial, DOOE) from dashboard/engine_feed/, written offline by engines/board_feed.py
         from dashboard import engine_board as EB
         engines = EB.load(g["game_id"])
+        EB.attach_book_edges(engines, sides)   # engine range vs every book's main line (needs book_lines above)
     except Exception as e:  # noqa: BLE001 - the board renders without the engine check
         engines = {"error": f"{type(e).__name__}: {e}"[:200]}
     alerts = X.nws_alerts(home, g.get("roof"), offline=offline, fetch_json=_get_json)

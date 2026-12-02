@@ -30,7 +30,10 @@ STATUS_REASON = {"INA": "EXCLUDED_ROSTER_INACTIVE", "RES": "EXCLUDED_RESERVE", "
 
 def census(team: str, season: int, week: int, cutoff: str, base_model: set, exclude: set) -> pd.DataFrame:
     r = D.roster_2026()
-    r = r[(r.team == team) & (r.week == week) & (r.season == season) & (r.position.isin(SKILL))]
+    r = r[(r.team == team) & (r.season == season) & (r.position.isin(SKILL))]
+    # the upcoming week's roster is usually not published yet: use the team's latest roster week up to it
+    wk = week if (r.week == week).any() else (int(r.loc[r.week < week, "week"].max()) if (r.week < week).any() else week)
+    r = r[r.week == wk]
     s = D.snaps()
     s = s[(s.team == team) & (s.game_date < cutoff)].sort_values("game_date")
     T = D.targets(cutoff)

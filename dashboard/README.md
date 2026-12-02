@@ -94,4 +94,16 @@ python -m engines.board_feed run --games <game_id> ... --cutoff <game date> --wo
 python -m engines.board_feed build --sim-v7 <dir> --sp <dir> --dooe <dir>      # from existing engine outputs
 ```
 
+**Model vs the books** (same card, plus "Stronger leans than the books" on Home): for every player with book lines, the
+engines' median and middle half, and their chance of the over at the books' main line (sim_v7 and spatial averaged)
+against the books' no-vig chance. An over gap of 8+ points is called a stronger over lean than the book. A gap of 25+
+points, or medians 20+ yards apart, is listed under "check the news": in the backtest the books were right on those.
+Under leans are not shown because they were a coin flip.
+
+Backtest on every stored pregame price (`research/book_edge_backtest_2026-12-01/`):
+- **Main lines, 2026 weeks 10–12** (28 games, 487 player-lines): the books were more accurate overall (Brier 0.250 vs
+  0.270), and the engines run about 8 points low. Over leans won 29 of 50, +12% flat at the best price, but the 90% CI
+  of −6% to +30% includes zero. Under leans went 85 of 168.
+- **FanDuel alt-over rungs, weeks 8–9** (29 games): the engines' "value" rungs lost 13%.
+
 Backtests: `research/mnf_grade_2026-12-01/`. Research only (`projection_ready` false).

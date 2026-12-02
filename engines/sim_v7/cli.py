@@ -427,6 +427,7 @@ def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
 
 
 def main(argv=None):
+    global SOURCE_CUTOFF
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("run")
@@ -435,6 +436,7 @@ def main(argv=None):
     r.add_argument("--n", type=int, default=100_000)
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
+    r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -444,6 +446,8 @@ def main(argv=None):
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1
+    if getattr(a, "cutoff", None):
+        SOURCE_CUTOFF = a.cutoff
     games = list(a.game or [])
     if a.slate:
         for f in sorted(glob.glob(os.path.join(D.REPO, "dashboard", "data", "2026_*.json"))):
