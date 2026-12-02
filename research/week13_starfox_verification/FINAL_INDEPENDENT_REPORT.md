@@ -1,0 +1,33 @@
+# Week 13 NFL model: independent validation handoff
+
+**Release state: research only.** `projection_ready=false`. The validated pre-kickoff LOCK/SCORE evidence still has 19 qualifying scored games against 30 required. Calibration and end-to-end acceptance remain false; no retrospective games were substituted.
+
+## Verified execution
+
+- **Thursday KC–LA:** S0 baseline, S1 Walker full, S2 Walker median, S3 Walker limited, S4 Kyren unavailable, and S5 Walker unavailable all verified. Each MC and GR primary cell accepted 100,000 trials. Spatial used 100,000 draws; DOOE used 100,000 per variant. Bias is MC-derived, and the DOOE variants do not count as separate independent engines.
+- **Integrity:** verified six scenario specification hashes, all 12 downstream frozen-input hash matches, eligibility, accounting and exclusions on S4/S5. P90/P95 and TD, opportunity and production exported in **34,894 distinct player-distribution rows**. SQLite ingested **37,846** summaries from 18 raw engine outputs and inserted zero duplicates on replay.
+- **Exact code:** [combined code cb6b9a2](https://github.com/GhostPapii21/nfl-matchup-database/commit/cb6b9a2292dbeec10c2181091439c716257f8511) passed **587 tests, 1 skipped, 8 subtests passed** on exact remote checkout. The opt-in fitted DOOE invariant that was skipped in the default suite passed separately at the same SHA. The six raw scenarios used the earlier reconciled CLI and verified roster, not the later opt-in ledger patch. [Execution manifest](https://github.com/GhostPapii21/nfl-matchup-database/blob/5bf2708aa2eba1c8c7dcd973bb5eed09778c5f0c/research/week13_starfox_verification/THURSDAY_EXECUTION_MANIFEST.json) binds that distinction.
+- **Roster scopes:** official practice status is not workload. Walker and Kyren had no game designation on the official injury report. Thursday active-roster additions Jack Stoll and Brennan Presley were not in the modeled baseline census; their opportunity is unknown. Official game-day inactive confirmation is pending.
+
+## Tested engineering and uncompleted gates
+
+- **Personnel:** opt-in ledger fingerprints, exact zero-workload handling, hard exclusions, returning admission, and shared meaning of modeled opportunity slots are implemented and unit-tested. An explicitly non-board [400-draw synthetic-ledger smoke](https://github.com/GhostPapii21/nfl-matchup-database/blob/a48d72761a910b8fa86203f3d4faa60665471b16/research/week13_starfox_verification/CANONICAL_SYNTHETIC_QA_RECEIPT.json) passed MC, GR, Spatial and both DOOE variants on real pregame context. MC/GR accepted 400 competitive draws; Spatial/DOOE counts are parent draws, not 400 in each conditional subset. The frozen SIM and applied-personnel hashes matched both downstream engines. No official canonical ledger was used for tonight's 100,000-trial raw cases. MC still estimates its own opportunity totals.
+- **Defensive intelligence:** independently audited 179 games, 31,236 plays, all 32 teams, observed pass zones, target profiles, positional/TD/explosive rates, and aggregate Sharp coverage and blitz/pressure proxies. Route runs and alignment, individual assignment and measured pressure remain unknown where not verified. All-player overlooked detection is not validated.
+- **Workflow:** [1972525](https://github.com/GhostPapii21/nfl-matchup-database/commit/197252536e06ece4dbccc825ac23a26587479345) passed 20 tests and two 14/14 packet replays. Opt-in local adapter checks exact inputs, hashes, timeouts and resumable stages. Real Thursday artifacts passed its verifier; engine orchestration tests used mocks, not a new full adapter execution. No live Render job, official live refresh or cross-instance checkpoint store was deployed or verified.
+- **Exact W/X:** archived 2025 W10–18 and 2024 W10–18 (second look) row joins verified; four exact-code fixed-coefficient future corruption probes passed. Full exact fit/build/ablation not certified. W's Poisson-vs-NB fit mismatch, inherited all-2025 coefficient, pooled baseline, and X's fitting-vs-simulation constraints must be corrected under coordinated ownership; exact score must enforce one-to-one rows and all acceptance gates. No newer exact fit receipt or reachable active Codex execution thread was found. 2026 W13–16 remains untouched.
+
+## Sunday
+
+**5/5 fresh requested QB research cases independently verified** on reconciled engine code `8c0bb9006506717b9849ba4082346eb4fb82a3c3`: confirmed-input BUF–NE, both Purdy/Mac SF–NYG conditions, and both Beck/Slovis PHI–ARI conditions. Each passed MC/GR 100,000 accepted trials in every primary cell, Spatial 100,000 and DOOE 100,000 per variant; quarterback IDs, declared exclusions, roster source cutoff, and frozen hashes were checked. The four alternatives are not official starter selections and were not weighted. See the [Sunday receipts and feeds](https://github.com/GhostPapii21/nfl-matchup-database/tree/starfox/week13-sunday-relocked-20261202/research/sunday_w13_2026-12-06/validation).
+
+| Case | Frozen SIM SHA-256 | Feed SHA-256 |
+|---|---|---|
+| `buf_ne_confirmed` | `8d327753314f90b0636d4845a7e38da9c2e063810e0b3535fdeacda7a64495a5` | `34f9ea7787e6d1735402fecef0199e6ebc3cb45f57275fd2863f39e35581f177` |
+| `phi_ari_beck_conditional` | `ff0e7288df952d477e7878c8519cabdd03429ea9220ec3a1f2d5f3a20c36894b` | `6baff192cb9177145715c1c55a4b9c6704f72d54022414e2c508de2f6a6cadb5` |
+| `phi_ari_slovis_conditional` | `be82ff7606f766594977097bafe333f84c9e6479eae5de21db5744f747441537` | `cd880140069c1e2d71dce3b2cc6ad38dfda01474b768f4ee96345b2eacbcb310` |
+| `sf_nyg_mac_conditional` | `020fb34290f590fe8090bab6a011e4bd37c143fc5e882d93b60b692e0859cd90` | `516ff488317141ea0bb5889e1ae4ddfa5ac39e1cefd3a0e52cd0bea1a603c8e6` |
+| `sf_nyg_purdy_conditional` | `750cad4a717aeba25a256b65bee0fd4a8dfc0c58d586da5ee7727a95c387b19c` | `73fb4e9129abe4aad71cba6884f837c1f06f8dfa158075b81ca88f9013be6af9` |
+
+The nine legacy main-board games outside the three QB-sensitive games remain research-only and each has a roster or candidate discrepancy: CAR–MIN, CIN–CLE, DET–ATL, GB–NO, HOU–PIT, JAX–CHI, LAC–TB, MIA–DEN, and WAS–TEN. In particular, Carolina's official Legette/Brooks roster moves invalidate earlier eligibility assumptions; the LAC starter remains conditional rather than certified. An ACT or DEV roster code is not the official inactive list, and historical candidate coverage is not all-player coverage. No old dashboard or frozen forecast was overwritten.
+
+[Linear NFL-60](https://linear.app/nfl-database/issue/NFL-60) has individual checkpoint notes. No new merge, deployment, manual GitHub Actions run, purchase, injury probabilities, or production parameter promotion.
