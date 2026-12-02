@@ -383,6 +383,7 @@ def score(block):
     for mk, kind, stack, ref in (("rec_yds", "rec", STACK_W, "W_vol"), ("rush_yds", "rush", STACK_X, "X_script")):
         rows = pd.read_parquet(os.path.join(OUT, f"rows_{block}_{kind}.parquet"))
         q = pd.read_parquet(os.path.join(OUT, f"q_{block}_{kind}.parquet"))
+        q = q.drop(columns=[c for c in q.columns if c in rows.columns and c not in ("game_id", "player_id", "week")])
         rows = rows.merge(q, on=["game_id", "player_id", "week"])
         y, line, gid = rows.actual.values, rows.proxy_line.values, rows.game_id.values
         methods = ["mc", ref] + [s for s, _, _ in stack] + (["P1a_lin_control"] if kind == "rush" else [])

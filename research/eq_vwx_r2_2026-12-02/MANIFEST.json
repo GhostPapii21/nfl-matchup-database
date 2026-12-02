@@ -1,0 +1,116 @@
+{
+ "what": "Round-2 V/W/X research files (refs NFL-75)",
+ "base": "fdbfc361 (PR #190 head)",
+ "inputs_read_only": {
+  "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+  "fixtures/week8/phase_walk/src/pbp25.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+  "data/historical/nflverse/games.csv": "e3ae30fef05c15c60957e04bc0a0145dbfa9eff815598b0ac592a88a11718ff4",
+  "runs/simv7_wf/bt25.parquet": "5901e0c40154716431725882c76851eddcf49e3870f145c39402a15bcab07b7c",
+  "research/eq_vwx_2026-12-02/inputs/bt24.parquet": "30b97f0d5ff482c22507515611f7291a28da37d96b5d272412931302148d1400",
+  "research/eq_vwx_2026-12-02/fit_choices.json": "c8dbfeda26bc25ab12d7025ddb17293babfe7b7c2adeec0675852f89b73fe1d7",
+  "research/eq_vwx_2026-12-02/v_model_2025.json": "77686bcd7fb2492d23f37fd62f965696b342a51aa6ef6a44916bf179659ef1ca"
+ },
+ "files": {
+  "research/eq_vwx_r2_2026-12-02/CANDIDATES_FROZEN_R2.json": {
+   "sha256": "e0e27e10c43f6173dddecfb28911026b5dbf090c85b2ffcebc55126e25139ddd",
+   "bytes": 4090
+  },
+  "research/eq_vwx_r2_2026-12-02/LEAKAGE_AUDIT.md": {
+   "sha256": "dbce6937a9419ca9cc615dcb24cf4c5b166962287b7a8c95f6426fc6ba5f3ab4",
+   "bytes": 3944
+  },
+  "research/eq_vwx_r2_2026-12-02/PREREGISTRATION_R2.md": {
+   "sha256": "d7c0a76a7c7f9c21560589592117e46aab668a79006b5f57afccd8f01dbf54f4",
+   "bytes": 12428
+  },
+  "research/eq_vwx_r2_2026-12-02/README.md": {
+   "sha256": "2dd2e0780326bac5617f50fd5c3a3a8973f5a2118fa878dc61b3d901f3ababb2",
+   "bytes": 15528
+  },
+  "research/eq_vwx_r2_2026-12-02/__pycache__/leakage_audit.cpython-313.pyc": {
+   "sha256": "64a12c447ac560a73c5511e322cc5e70a7991b074c269bcec5e358a6bf68cfb1",
+   "bytes": 11708
+  },
+  "research/eq_vwx_r2_2026-12-02/diag_tau.json": {
+   "sha256": "0bd2b8dab7478355361ecc0ee6bce85902f394885335ad0f31c27abacf4b2df9",
+   "bytes": 2655
+  },
+  "research/eq_vwx_r2_2026-12-02/fit_r2.json": {
+   "sha256": "22415116a360b1e099fd57c4faf4bbc22dad5102dba658f6a679e2641624cb7d",
+   "bytes": 3847
+  },
+  "research/eq_vwx_r2_2026-12-02/fit_r2.log": {
+   "sha256": "d5158c23619116601437b60facfeb8b7afeb59ffafaf7f26fe0a256ae8fb8580",
+   "bytes": 2390
+  },
+  "research/eq_vwx_r2_2026-12-02/leakage_audit.json": {
+   "sha256": "2ab4f847ad6e44cffbae3504e6ef6f25bc4f8daf71f528953724ade648f599de",
+   "bytes": 2654
+  },
+  "research/eq_vwx_r2_2026-12-02/leakage_audit.py": {
+   "sha256": "bbff8afb37e3b051f3d4ba20e6a43102d08af69f0d2e0ab53474db33ee01962c",
+   "bytes": 5438
+  },
+  "research/eq_vwx_r2_2026-12-02/results_r2_fit.json": {
+   "sha256": "9222870cecc763ef24d648f461d6411f5bcff5889d7358272daea8ff2b1a53f0",
+   "bytes": 33423
+  },
+  "research/eq_vwx_r2_2026-12-02/results_r2_indep.json": {
+   "sha256": "892d8987dba391cd4a6619510d01a439dd21be0093ad7c7b69dfc39f12ad93bd",
+   "bytes": 33614
+  },
+  "research/eq_vwx_r2_2026-12-02/results_v2_indep.json": {
+   "sha256": "c1b544f439b9c267a6b683ce23b29baf9969295692733c86eee5c1cbf9e5cd11",
+   "bytes": 5670
+  },
+  "research/eq_vwx_r2_2026-12-02/run_r2.py": {
+   "sha256": "4a17de362c8064c2743632982d29f0fca93ee1246e9621757ee22ed48a5bc0f1",
+   "bytes": 25938
+  },
+  "research/eq_vwx_r2_2026-12-02/run_v2.py": {
+   "sha256": "d31617b3cc36d10724bcaf067cc00f905eb0bd572d16874570daf4103043c0dc",
+   "bytes": 4937
+  },
+  "research/eq_vwx_r2_2026-12-02/test_logs/pytest_r2_new.log": {
+   "sha256": "6227871cf31a887b65e83c86e081a997535ca71ed246132a51319b93a85a3a8f",
+   "bytes": 99
+  },
+  "research/eq_vwx_r2_2026-12-02/test_logs/pytest_readiness.log": {
+   "sha256": "c15d50b9ab67647b26c2a032ad868cb83930f40bc58478a02b38784aa0e96855",
+   "bytes": 945
+  },
+  "research/eq_vwx_r2_2026-12-02/test_logs/pytest_suites.log": {
+   "sha256": "01871340322a1beb0dee08adc49e5289c6c12c2c1d95f6e483eadc2a1b924473",
+   "bytes": 1206
+  },
+  "research/eq_vwx_r2_2026-12-02/v2_model_2025.json": {
+   "sha256": "99c4a825ecbc986ba3d82cd6bb64f2a5430e10e211264b8a94c7f7396e44c178",
+   "bytes": 2811
+  },
+  "engines/equations/eq_x2.py": {
+   "sha256": "1c4433ecb6a9617effe6ad748129c41dd4a55b00edb9776624c2f198ae34317e",
+   "bytes": 8758
+  },
+  "engines/equations/eq_w2.py": {
+   "sha256": "c59520132463a18191da9a18304feaee392a549752cc5606f6a854449ff6474a",
+   "bytes": 6644
+  },
+  "engines/equations/eq_v2.py": {
+   "sha256": "fde62aaae84a6c5dabffdc5cced66190b90b6528d32565c85e487a67702eaa13",
+   "bytes": 7114
+  },
+  "engines/equations/flags_r2.py": {
+   "sha256": "2aa1baa2fdda05f8198c58c859409ddc5122b9f4c16f534d525c1adebd43e13b",
+   "bytes": 716
+  },
+  "engines/equations/tests/test_equations_r2.py": {
+   "sha256": "86907bedde874f453f49474c856f40042917e2453a141f5dbc899c0efd8065cb",
+   "bytes": 8133
+  }
+ },
+ "tests": {
+  "new": "13 passed (test_logs/pytest_r2_new.log)",
+  "suites": "462 passed, 1 skipped (test_logs/pytest_suites.log)",
+  "readiness": "1 failed (19 != 14, pre-existing on main, not edited), 6 passed (test_logs/pytest_readiness.log)"
+ }
+}
