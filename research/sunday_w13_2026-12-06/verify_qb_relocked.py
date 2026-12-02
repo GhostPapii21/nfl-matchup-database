@@ -28,6 +28,7 @@ for lock in sorted((REPO/'runs/sunday_qb_scenarios_w13_2026-12-02/inputs').glob(
   a,b,c=map(read,(sim,sp,do)); f=read(D/'feed'/f'{g}.json')
   z=a['meta']['game']; ids={team:r['player_id'] for team,r in sc['team_qbs'].items()}
   assert z['starter_qb_ids']==ids=={t:v['qb'] for t,v in c['meta']['inputs'].items()}
+  assert ids=={t:v["qb"] for t,v in read(D/"sp"/f"{g}.sp_heatmap.json").items()}
   assert z['qb_scenario_file_sha256']==digest(lock)
   assert z['qb_roster_source']['sha256']==sc['roster_snapshot']['sha256']
   assert all(t['probability'] is None and t['selected_player_id']==ids[k] for k,t in z['qb_resolution'].items())
