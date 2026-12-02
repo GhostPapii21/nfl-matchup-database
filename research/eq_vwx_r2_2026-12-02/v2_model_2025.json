@@ -1,0 +1,139 @@
+{
+ "what": "Equation V round 2, fitted on 2025 return events (game_back 1 and 2)",
+ "practice_trajectory": "UNAVAILABLE (one practice status per player-week in the nflverse injury file); substitute = final practice status",
+ "n_events": {
+  "game_back1": 159,
+  "game_back2": 121
+ },
+ "inj_type_counts": {
+  "structural_joint": 70,
+  "soft_tissue": 36,
+  "other_or_unlisted": 32,
+  "concussion_illness": 21
+ },
+ "prac_counts": {
+  "FP": 90,
+  "LP": 33,
+  "NL": 31,
+  "DNP": 5
+ },
+ "metrics": {
+  "snap": {
+   "coef": [
+    -0.22188959638436487,
+    -0.25748587820101315,
+    0.34906094163939155,
+    0.028486009259738296,
+    -0.06039040854352009,
+    0.1904234205610014,
+    -0.15851902127721973,
+    0.08960146414044182,
+    0.04334003134339453,
+    0.05614155150140539,
+    -0.18908304698524195
+   ],
+   "lambda": 30,
+   "sigma_res": 1.0840832589590113,
+   "n": 280,
+   "columns": [
+    "intercept",
+    "log1p_missed",
+    "game_back2",
+    "inj:soft_tissue",
+    "inj:structural_joint",
+    "inj:concussion_illness",
+    "inj:other_or_unlisted",
+    "prac:FP",
+    "prac:LP",
+    "prac:DNP",
+    "prac:NL"
+   ],
+   "cv_mse": {
+    "0.1": 1.233833,
+    "1": 1.230442,
+    "3": 1.224866,
+    "10": 1.214987,
+    "30": 1.208458,
+    "100": 1.212987
+   }
+  },
+  "target": {
+   "coef": [
+    -0.4164903472692302,
+    0.016259054957407613,
+    0.10352350200771787,
+    0.009381912056515302,
+    -0.019742405439084315,
+    -0.007290052343087423,
+    0.01765054572565653,
+    -0.010013393536942581,
+    -0.00014433043911508852,
+    0.008886370863535933,
+    0.0012713531125217823
+   ],
+   "lambda": 100,
+   "sigma_res": 0.7204525012654668,
+   "n": 127,
+   "columns": [
+    "intercept",
+    "log1p_missed",
+    "game_back2",
+    "inj:soft_tissue",
+    "inj:structural_joint",
+    "inj:concussion_illness",
+    "inj:other_or_unlisted",
+    "prac:FP",
+    "prac:LP",
+    "prac:DNP",
+    "prac:NL"
+   ],
+   "cv_mse": {
+    "0.1": 0.616496,
+    "1": 0.610309,
+    "3": 0.604625,
+    "10": 0.597374,
+    "30": 0.590338,
+    "100": 0.583916
+   }
+  },
+  "carry": {
+   "coef": [
+    -0.15979633920686004,
+    -0.33827424024033675,
+    0.3205348300416089,
+    0.16239884314402117,
+    -0.1070601584931742,
+    0.030341931135720587,
+    -0.08568061578656741,
+    0.03796174037570817,
+    0.041866922735840584,
+    0.032087698945766144,
+    -0.11191636205731476
+   ],
+   "lambda": 10,
+   "sigma_res": 0.6640636722678405,
+   "n": 32,
+   "columns": [
+    "intercept",
+    "log1p_missed",
+    "game_back2",
+    "inj:soft_tissue",
+    "inj:structural_joint",
+    "inj:concussion_illness",
+    "inj:other_or_unlisted",
+    "prac:FP",
+    "prac:LP",
+    "prac:DNP",
+    "prac:NL"
+   ],
+   "cv_mse": {
+    "0.1": 0.782678,
+    "1": 0.711067,
+    "3": 0.684813,
+    "10": 0.676774,
+    "30": 0.67995,
+    "100": 0.683659
+   }
+  }
+ }
+}
