@@ -71,3 +71,34 @@ isolated engine commands; require research-only stage receipts with content
 hashes before archive or dashboard writes. Cross-instance recovery also requires
 durable, atomically published artifacts, not a local file lock. Neither this
 workflow nor a successful offline run authorizes deployment or production use.
+
+## Opt-in local engine adapter
+
+The packet-only command above never launches an engine. After the reviewed
+engine checkout exposes SIM V7's `--as-of` and `--personnel`, a separate command
+can run one pinned game's explicit scenario locally:
+
+```sh
+python -m research_workflow.engine_adapter --execute-local-engines \
+  --engine-root /path/to/clean-reviewed-engine-checkout --revision "$ENGINE_SHA" \
+  --game-id 2026_13_KC_LA --cutoff 2026-12-03 \
+  --as-of 2026-12-02T21:52:00Z --kickoff-utc 2026-12-04T01:15:00Z \
+  --board-sha256 "$BOARD_SHA256" --personnel /path/to/pinned-scenario.json \
+  --personnel-sha256 "$PERSONNEL_SHA256" --out /path/to/durable/artifacts
+```
+
+Supply a kickoff already independently verified, a clean engine commit, and one
+explicit and evidenced player scenario. The older engine CLI on PR #197 alone
+does not meet the contract and is refused. The adapter checks the exact checkout
+and local input hashes, calls the real canonical SIM V7, Spatial and DOOE
+commands as separate serial subprocesses with a deadline and one numerical
+thread, and resumes only hash-verified committed stages. SIM V7 requires 100,000
+accepted trials in each primary MC/GR cell. Spatial and DOOE validate 100,000
+trials in their own output and the exact frozen SIM V7 artifact. Bias recalibration
+is listed separately from independent simulation methods. The adapter verifies
+workload binding and explicit player exclusions; it never manufactures missing
+outputs or publishes a dashboard. It has no independent live publisher check,
+automatic scheduling, cross-service storage or hard memory ceiling.
+
+Tests simulate failures and fixture outputs to test the acceptance checks; they
+do not stand in for real simulation runs.
