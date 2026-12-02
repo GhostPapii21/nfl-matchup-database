@@ -520,7 +520,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     home, away = game["home"], game["away"]
     ctxs = {t: D.team_context(t, game["cutoff"],
                                exclude=set(game.get("exclude", ())),
-                               starter_qb=(game.get("starter_qbs") or {}).get(t))
+                               starter_qb=(game.get("starter_qbs") or {}).get(t),
+                               returning=set(game.get("returning", ())))
             for t in (home, away)}
     fav = game["fav"]
     dog = away if fav == home else home

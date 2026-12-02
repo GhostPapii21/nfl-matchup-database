@@ -45,6 +45,19 @@ def norm(name: str) -> str:
     return " ".join(w for w in s.split() if w not in {"jr", "sr", "ii", "iii", "iv", "v"})
 
 
+RESERVE_STATUSES = {"RES", "SUS", "PUP", "NON", "EXE"}
+ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
+
+
+def _latest_roster(week: int, teams: set):
+    """Each team's latest published nflverse weekly roster up to `week` (the upcoming week's is usually not out)."""
+    import pandas as pd
+    r = pd.read_parquet(os.path.join(D.REPO, ROSTER_2026))
+    r = r[r.team.map(lambda t: D.NV.get(t, t)).isin(teams) & (r.week <= week) & r.gsis_id.notna()]
+    last = r.groupby("team").week.transform("max")
+    return r[r.week == last]
+
+
 def load_calib():
     return json.load(open(CALIB_FILE)) if os.path.exists(CALIB_FILE) else None
 
@@ -67,7 +80,26 @@ def game_config(game_id: str) -> tuple[dict, dict]:
             if st & OUT_STATUSES:
                 m = pl[(pl.display_name.map(norm) == norm(inj.get("player"))) & pl.latest_team.map(lambda t: D.NV.get(t, t)).isin([home, away])]
                 excl.update(m.gsis_id.tolist())
+    # Long-term reserve lists (IR, suspension, PUP) drop off the weekly injury report, so a star on IR can be missing
+    # from the board's list entirely (Week 13: Puka Nacua). Their latest nflverse roster status still says RES, so they
+    # are excluded unless the board lists them as active this week. Players back from a multi-week absence (Kenneth
+    # Walker III, Week 13) had no usage in the last 3 team games, the modeled window; the board listing them active
+    # brings them back in as "returning" from their earlier usage this season.
+    listed = {}
+    for side in b.get("sides", {}).values():
+        for inj in side.get("offense_injuries", []) or []:
+            listed[norm(inj.get("player"))] = str(inj.get("espn") or inj.get("game_status") or "").lower()
+    returning = set()
+    ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
+    for x in ros.itertuples(index=False):
+        st = listed.get(norm(x.full_name))
+        if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
+            excl.add(x.gsis_id)
+        elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
+            returning.add(x.gsis_id)
+    returning -= excl
     cfg = dict(game_id=game_id, home=home, away=away, cutoff=SOURCE_CUTOFF, fav=fav, implied=implied,
+               returning=sorted(returning),
                starter_qbs={D.NV.get(k,k):v for k,v in (g.get("listed_qbs") or {}).items()},
                exclude=sorted(excl), market_source=b["market"].get("source"), board_file=os.path.relpath(path, D.REPO),
                board_sha256=D.sha256_file(path))
