@@ -1,0 +1,145 @@
+{
+ "linear": {
+  "b0": -0.2516,
+  "b1": -0.294,
+  "b2": 0.794,
+  "b3": -0.168,
+  "logit_change_lead14_vs_tied": {
+   "tau=0.0000": -0.5881,
+   "tau=0.0625": -0.4888,
+   "tau=0.1875": -0.2903,
+   "tau=0.5000": 0.206,
+   "tau=0.8125": 0.7022,
+   "tau=0.9375": 0.9007
+  },
+  "fit_logloss_per_play": 0.65643
+ },
+ "tau2": {
+  "b0": -0.2478,
+  "b1": -0.1178,
+  "b2": 0.7177,
+  "b3": -0.17,
+  "logit_change_lead14_vs_tied": {
+   "tau=0.0000": -0.2357,
+   "tau=0.0625": -0.2301,
+   "tau=0.1875": -0.1852,
+   "tau=0.5000": 0.1232,
+   "tau=0.8125": 0.7119,
+   "tau=0.9375": 1.0259
+  },
+  "fit_logloss_per_play": 0.65522
+ },
+ "empirical_2025wk10_18": {
+  "Q1": {
+   "<=-11": {
+    "n": 122,
+    "run_rate": 0.459,
+    "minus_team_mean": 0.077
+   },
+   "-10..-4": {
+    "n": 659,
+    "run_rate": 0.4294,
+    "minus_team_mean": 0.024
+   },
+   "-3..+3": {
+    "n": 2556,
+    "run_rate": 0.4527,
+    "minus_team_mean": 0.0407
+   },
+   "+4..+9": {
+    "n": 334,
+    "run_rate": 0.488,
+    "minus_team_mean": 0.068
+   },
+   ">=+10": {
+    "n": 60,
+    "run_rate": 0.5,
+    "minus_team_mean": 0.0605
+   }
+  },
+  "Q2": {
+   "<=-11": {
+    "n": 771,
+    "run_rate": 0.3437,
+    "minus_team_mean": -0.0499
+   },
+   "-10..-4": {
+    "n": 861,
+    "run_rate": 0.3775,
+    "minus_team_mean": -0.0294
+   },
+   "-3..+3": {
+    "n": 1678,
+    "run_rate": 0.3814,
+    "minus_team_mean": -0.0311
+   },
+   "+4..+9": {
+    "n": 647,
+    "run_rate": 0.3524,
+    "minus_team_mean": -0.0601
+   },
+   ">=+10": {
+    "n": 471,
+    "run_rate": 0.4119,
+    "minus_team_mean": -0.0177
+   }
+  },
+  "Q3": {
+   "<=-11": {
+    "n": 889,
+    "run_rate": 0.3768,
+    "minus_team_mean": -0.0177
+   },
+   "-10..-4": {
+    "n": 670,
+    "run_rate": 0.4269,
+    "minus_team_mean": 0.0161
+   },
+   "-3..+3": {
+    "n": 1090,
+    "run_rate": 0.4688,
+    "minus_team_mean": 0.0613
+   },
+   "+4..+9": {
+    "n": 518,
+    "run_rate": 0.4537,
+    "minus_team_mean": 0.0341
+   },
+   ">=+10": {
+    "n": 598,
+    "run_rate": 0.4766,
+    "minus_team_mean": 0.0502
+   }
+  },
+  "Q4": {
+   "<=-11": {
+    "n": 1324,
+    "run_rate": 0.2153,
+    "minus_team_mean": -0.1763
+   },
+   "-10..-4": {
+    "n": 717,
+    "run_rate": 0.2943,
+    "minus_team_mean": -0.1175
+   },
+   "-3..+3": {
+    "n": 1133,
+    "run_rate": 0.3742,
+    "minus_team_mean": -0.0353
+   },
+   "+4..+9": {
+    "n": 568,
+    "run_rate": 0.5511,
+    "minus_team_mean": 0.1271
+   },
+   ">=+10": {
+    "n": 782,
+    "run_rate": 0.6586,
+    "minus_team_mean": 0.2317
+   }
+  }
+ },
+ "Q1_lead10plus_vs_tied_logit_diff_raw": 0.1899,
+ "Q1_lead10plus_n": 60,
+ "note": "Fitted on 2025 wk10-18 plays (FIT block). m = clip(margin/7,-3,3); a +14 lead is m = 2."
+}
