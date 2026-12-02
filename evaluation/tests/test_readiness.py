@@ -1,10 +1,13 @@
 """Readiness evaluator (NFL-49 / NFL-56, report only)."""
 import json
+import hashlib
 import shutil
+import csv
 from datetime import datetime, timezone
 from pathlib import Path
 
 from evaluation import readiness as R
+from evaluation import protocol as P
 
 
 def _row(gid, result, price, pulled="2026-11-12T20:00:00+00:00", ko="2026-11-13T01:15:00+00:00", kind="flagged_prop", mt="receptions"):
@@ -41,6 +44,41 @@ def _packet(root: Path, gid: str, date: str, kickoff_et: str):
         "game": {"game_id": gid, "date": date, "kickoff_et": kickoff_et},
     }))
     return d
+
+
+def _verified_repo(root: Path, lock_time="2026-11-12T16:00:00+00:00", kickoff="2026-11-13T01:15:00+00:00"):
+    """Minimal future-only, hashed lock plus ESPN score, nflverse row, and official gamebook evidence."""
+    (root / "evaluation").mkdir(parents=True)
+    (root / "known_flags").mkdir()
+    shutil.copy(R.ROOT / "evaluation/PRISTINE_EVALUATION_PROTOCOL.json", root / "evaluation/")
+    shutil.copy(R.ROOT / "known_flags/KNOWN_LIMITATIONS.json", root / "known_flags/")
+    snap = root / "snapshots/2026_10_A_B/20261112T160000Z"
+    (snap / "inputs").mkdir(parents=True)
+    (snap / "inputs/forecast.json").write_text('{"forecast":"frozen"}\n')
+    (snap / "summary.json").write_text('{"summary":"frozen"}\n')
+    files = {str(p.relative_to(snap)): hashlib.sha256(p.read_bytes()).hexdigest() for p in snap.rglob("*") if p.is_file()}
+    (snap / "LOCK.json").write_text(json.dumps({"game_id": "2026_10_A_B", "locked_utc": lock_time,
+        "kickoff_utc": kickoff, "code_dirty": False, "asof_checks": "PASS", "sim": {"n": 100000},
+        "projection_ready": False, "files": files}))
+    P.freeze(root, now=datetime(2026, 11, 12, 15, 0, tzinfo=timezone.utc))
+    final = {"home_score": 21, "away_score": 17, "source": "https://scoreboard.example/", "espn_event": "evt-1",
+        "status": "STATUS_FINAL", "kickoff_espn_utc": "2026-11-13T01:15:00+00:00",
+        "retrieved_utc": "2026-11-13T02:00:00+00:00"}
+    (snap / "SCORE.json").write_text(json.dumps({"schema": "snapshot-score/1", "game_id": "2026_10_A_B",
+        "locked_utc": lock_time, "scored_utc": "2026-11-13T02:00:00+00:00", "final": final, "metrics": {}}))
+    data = root / "data/historical/nflverse"; data.mkdir(parents=True)
+    with (data / "games.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["game_id", "away_score", "home_score", "gameday", "gametime"])
+        w.writeheader(); w.writerow({"game_id": "2026_10_A_B", "away_score": 17, "home_score": 21,
+                                     "gameday": "2026-11-12", "gametime": "20:15"})
+    gd = root / "data/gamebooks/2026/wk10/2026_10_A_B"; (gd / "parsed").mkdir(parents=True)
+    pdf = gd / "2026_10_A_B_gamebook.pdf"; pdf.write_bytes(b"official gamebook fixture")
+    (gd / "provenance.json").write_text(json.dumps({"source": "official NFL Game Summary PDF",
+        "nflverse_game_id": "2026_10_A_B", "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest()}))
+    (gd / "parsed/quarter_scores.csv").write_text(
+        "nflverse_game_id,team,team_abbr,quarter,points\n2026_10_A_B,A,A,Total,17\n2026_10_A_B,B,B,Total,21\n")
+    (root / "evaluation/EVALUATION.json").write_text(json.dumps(P.evaluate(root)))
+    return snap
 
 
 def test_break_even():
@@ -88,29 +126,71 @@ def test_repo_report_is_honest_and_report_only():
 
 
 def test_evidence_boundary_derived_live_from_repo():
-    """Live boundary uses committed LOCKs/EVALUATION; drafts and freezes never inflate counts."""
+    """Live count validates all lock/outcome evidence; the historical hard-coded 14 is stale."""
     r = R.evaluate()
     eb = r["evidence_boundary"]
     assert eb["derived_live"] is True
     assert eb["open_draft_prs_do_not_count"] is True
     assert eb["price_freezes_do_not_count"] is True
-    assert eb["pristine_games_scored"] == 14
-    assert eb["pristine_weeks_scored"] == ["10", "11"]
+    assert eb["pristine_games_scored"] == 19
+    assert eb["pristine_weeks_scored"] == ["10", "11", "12"]
+    assert len(eb["pristine_scored_game_ids"]) == len(set(eb["pristine_scored_game_ids"])) == 19
+    assert eb["stored_evaluation_matches_live"] is True
+    assert eb["rejected_scored_rows"] == []
     assert "2026_12_GB_LA" not in eb["pristine_scored_game_ids"]
-    assert eb["w12_with_lock"] == []
+    assert len(eb["w12_with_lock"]) == 5
     assert eb["w12_packet_count"] == 16
     assert "2026_12_GB_LA" in eb["w12_remaining_post_kickoff"]
-    assert eb["coverage_ceiling_if_remaining_w12_lock"] == 14 + len(eb["w12_remaining_eligible"])
+    assert eb["coverage_ceiling_if_remaining_w12_lock"] == 19 + len(eb["w12_remaining_eligible"])
     assert eb["shortfall_vs_min_games_at_ceiling"] == max(0, 30 - eb["coverage_ceiling_if_remaining_w12_lock"])
     md = R.render(r)
     assert "derived live" in md.lower()
-    assert f"{eb['pristine_games_scored']}+{len(eb['w12_remaining_eligible'])}={eb['coverage_ceiling_if_remaining_w12_lock']}" in md
-    # live path must not hard-code the historical 14-scored / 15-remaining ceiling as literals in render output keys
     assert "w12_remaining_eligible" in eb and eb["derived_live"] is True
 
 
-def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
-    """Regression: a committed Week 12 LOCK must change live counts (no stale 14 / zero-W12 claim)."""
+def test_stale_evaluation_artifact_cannot_inflate_validated_count(tmp_path):
+    root = tmp_path / "repo"; snap = _verified_repo(root)
+    eb = R.evidence_boundary(root, now=datetime(2026, 11, 13, 3, 0, tzinfo=timezone.utc))
+    assert eb["pristine_games_scored"] == 1
+    artifact = json.loads((root / "evaluation/EVALUATION.json").read_text())
+    artifact["games"].append({"game_id": "2026_10_FAKE_FAKE", "status": "SCORED", "lock": "none"})
+    artifact["games_scored"] = 2
+    (root / "evaluation/EVALUATION.json").write_text(json.dumps(artifact))
+    eb2 = R.evidence_boundary(root, now=datetime(2026, 11, 13, 3, 0, tzinfo=timezone.utc))
+    assert eb2["pristine_games_scored"] == 1 and eb2["stored_evaluation_matches_live"] is False
+
+
+def test_duplicate_later_lock_cannot_increase_pristine_game_count(tmp_path):
+    root = tmp_path / "repo"; snap = _verified_repo(root)
+    later = root / "snapshots/2026_10_A_B/20261112T163000Z"; later.mkdir(parents=True)
+    shutil.copytree(snap / "inputs", later / "inputs")
+    shutil.copy(snap / "summary.json", later / "summary.json")
+    files = {str(p.relative_to(later)): hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in later.rglob("*") if p.is_file()}
+    # Same game, distinct lock. The later lock remains eligible; the earlier one is explicitly duplicate.
+    lock = json.loads((snap / "LOCK.json").read_text())
+    lock.update(locked_utc="2026-11-12T16:30:00+00:00", files=files)
+    (later / "LOCK.json").write_text(json.dumps(lock))
+    (later / "SCORE.json").write_text((snap / "SCORE.json").read_text().replace(
+        "2026-11-12T16:00:00+00:00", "2026-11-12T16:30:00+00:00"))
+    assert R.evidence_boundary(root, now=datetime(2026, 11, 13, 3, 0, tzinfo=timezone.utc))["pristine_games_scored"] == 1
+
+
+def test_post_kickoff_and_modified_locks_are_excluded(tmp_path):
+    root = tmp_path / "repo"; snap = _verified_repo(root)
+    lock_path = snap / "LOCK.json"
+    lock = json.loads(lock_path.read_text()); lock["locked_utc"] = "2026-11-13T01:16:00+00:00"
+    lock_path.write_text(json.dumps(lock))
+    now = datetime(2026, 11, 13, 3, 0, tzinfo=timezone.utc)
+    assert R.evidence_boundary(root, now=now)["pristine_games_scored"] == 0
+
+    root2 = tmp_path / "repo2"; snap2 = _verified_repo(root2)
+    (snap2 / "inputs/forecast.json").write_text('{"forecast":"modified after lock"}\n')
+    assert R.evidence_boundary(root2, now=now)["pristine_games_scored"] == 0
+
+
+def test_evidence_boundary_requires_complete_outcome_evidence(tmp_path):
+    """A LOCK and stale SCORED row without independent result evidence do not count."""
     root = tmp_path / "repo"
     (root / "evaluation").mkdir(parents=True)
     (root / "known_flags").mkdir()
@@ -147,21 +227,21 @@ def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
     now = datetime(2026, 11, 26, 15, 0, tzinfo=timezone.utc)  # after GB@LAR, before Sunday slate
     eb = R.evidence_boundary(root, now=now)
     assert eb["derived_live"] is True
-    assert eb["pristine_games_scored"] == 15
-    assert eb["pristine_weeks_scored"] == ["10", "11", "12"]
+    assert eb["pristine_games_scored"] == 0
+    assert eb["pristine_weeks_scored"] == []
     assert "2026_12_CHI_DET" in eb["w12_with_lock"]
-    assert "2026_12_CHI_DET" in eb["w12_scored"]
+    assert "2026_12_CHI_DET" not in eb["w12_scored"]
     assert "2026_12_GB_LA" in eb["w12_remaining_post_kickoff"]
     assert "2026_12_CHI_DET" not in eb["w12_remaining_eligible"]
     assert len(eb["w12_remaining_eligible"]) == 14
-    assert eb["coverage_ceiling_if_remaining_w12_lock"] == 15 + 14  # 29, not stale 14+15
-    assert eb["shortfall_vs_min_games_at_ceiling"] == 1
+    assert eb["coverage_ceiling_if_remaining_w12_lock"] == 0 + 14
+    assert eb["shortfall_vs_min_games_at_ceiling"] == 16
     md = R.render({"evaluated_utc": now.isoformat(), "projection_ready_flag": False,
                    "projection_ready_may_flip": False, "nfl49_pass": False, "nfl56_pass": True,
                    "nfl49_pillars": [], "nfl56_criteria": [], "holdout_first_week": 10,
                    "spots_excluded": {}, "markets": [], "evidence_boundary": eb})
-    assert "**15**" in md or "15 scored" in md or "Pristine holdout cited: **15**" in md
-    assert "15+14=29" in md
-    assert "14+15=29" not in md  # must not keep the pre-W12-lock arithmetic
+    assert "**0**" in md or "0 scored" in md or "Pristine holdout cited: **0**" in md
+    assert "0+14=14" in md
+    assert "14+15=29" not in md
     assert "no Week 12 snapshot" not in eb["note"].lower()
-    assert eb["w12_scored"] == ["2026_12_CHI_DET"]
+    assert eb["w12_scored"] == []
