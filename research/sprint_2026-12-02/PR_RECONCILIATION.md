@@ -60,3 +60,12 @@ and reuses rounds 1-2 (`common`, `eq_w`, `eq_x`); nothing in rounds 1-2 was rebu
 3. #191, then this branch (resolve the cli.py hunk by keeping both argument sets, as tested).
 4. #194, then an adapter so the ledger feeds `--personnel`.
 5. #197 once it calls the engines.
+
+## Update 18:50 UTC: main moved
+
+Rico merged #191, #192, #196, #198 and #200 into main. This branch merged main (e377724), keeping both the
+QB-resolver arguments and `--personnel`; the `--personnel` starter override now also replaces the board's stable QB id.
+Suite on the merged branch (dashboard, dooe, equations, sim_v7, spatial, evaluation, pipeline, tools):
+**562 passed, 1 skipped, 5 failed**. The 5 are #191's `test_week13_qb_scenarios.py` roster-hash cases, which fail on
+main the same way (its locked inputs need re-locking to the current board roster). The determinism hang is fixed
+here by pinning the as-of in `test_deterministic_seed` (7/7 pass); main still has it.
