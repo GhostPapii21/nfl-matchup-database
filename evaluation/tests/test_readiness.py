@@ -1,4 +1,5 @@
 """Readiness evaluator (NFL-49 / NFL-56, report only)."""
+import hashlib
 import json
 import shutil
 from datetime import datetime, timezone
@@ -26,9 +27,12 @@ def _write(tmp_path, rows):
 def _lock(root: Path, gid: str, locked="2026-11-12T16:00:00+00:00", ko="2026-11-13T01:15:00+00:00"):
     d = root / "snapshots" / gid / locked[:19].replace("-", "").replace(":", "")
     d.mkdir(parents=True)
+    input_path = d / "summary.json"
+    input_path.write_text("{}")
     (d / "LOCK.json").write_text(json.dumps({
         "game_id": gid, "locked_utc": locked, "kickoff_utc": ko, "code_dirty": False,
         "asof_checks": "PASS", "sim": {"n": 100000}, "projection_ready": False,
+        "files": {"summary.json": hashlib.sha256(input_path.read_bytes()).hexdigest()},
     }))
     return d
 
@@ -88,25 +92,75 @@ def test_repo_report_is_honest_and_report_only():
 
 
 def test_evidence_boundary_derived_live_from_repo():
-    """Live boundary uses committed LOCKs/EVALUATION; drafts and freezes never inflate counts."""
+    """Live boundary counts current validated unique locks, not a stale expected number."""
     r = R.evaluate()
     eb = r["evidence_boundary"]
     assert eb["derived_live"] is True
     assert eb["open_draft_prs_do_not_count"] is True
     assert eb["price_freezes_do_not_count"] is True
-    assert eb["pristine_games_scored"] == 14
-    assert eb["pristine_weeks_scored"] == ["10", "11"]
+    from evaluation import protocol as pristine_protocol
+    live = pristine_protocol.evaluate(R.ROOT)
+    valid_ids = sorted({g["game_id"] for g in live["games"] if g["status"] == "SCORED"})
+    valid_weeks = sorted({gid.split("_")[1] for gid in valid_ids})
+    assert eb["pristine_scored_game_ids"] == valid_ids
+    assert eb["pristine_games_scored"] == len(valid_ids)
+    assert eb["pristine_weeks_scored"] == valid_weeks
+    assert eb["stored_evaluation_only_game_ids_rejected"] == []
     assert "2026_12_GB_LA" not in eb["pristine_scored_game_ids"]
-    assert eb["w12_with_lock"] == []
-    assert eb["w12_packet_count"] == 16
-    assert "2026_12_GB_LA" in eb["w12_remaining_post_kickoff"]
-    assert eb["coverage_ceiling_if_remaining_w12_lock"] == 14 + len(eb["w12_remaining_eligible"])
+    assert eb["w12_packet_count"] == len(eb["w12_packet_ids"])
+    assert eb["coverage_ceiling_if_remaining_w12_lock"] == len(valid_ids) + len(eb["w12_remaining_eligible"])
     assert eb["shortfall_vs_min_games_at_ceiling"] == max(0, 30 - eb["coverage_ceiling_if_remaining_w12_lock"])
     md = R.render(r)
     assert "derived live" in md.lower()
     assert f"{eb['pristine_games_scored']}+{len(eb['w12_remaining_eligible'])}={eb['coverage_ceiling_if_remaining_w12_lock']}" in md
     # live path must not hard-code the historical 14-scored / 15-remaining ceiling as literals in render output keys
     assert "w12_remaining_eligible" in eb and eb["derived_live"] is True
+
+
+def test_invalid_modified_and_duplicate_locks_do_not_increase_live_count(tmp_path):
+    """Only one intact, pre-kickoff scored game survives live protocol validation."""
+    from evaluation import protocol as pristine_protocol
+    root = tmp_path / "repo"
+    (root / "evaluation").mkdir(parents=True)
+    (root / "known_flags").mkdir()
+    (root / "grading" / "results").mkdir(parents=True)
+    (root / "pregame" / "price_freezes").mkdir(parents=True)
+    shutil.copy(R.ROOT / "evaluation" / "PRISTINE_EVALUATION_PROTOCOL.json", root / "evaluation/")
+    shutil.copy(R.ROOT / "known_flags" / "KNOWN_LIMITATIONS.json", root / "known_flags/")
+    good = _lock(root, "2026_10_GOOD_T1", locked="2026-11-12T16:00:00+00:00", ko="2026-11-13T01:15:00+00:00")
+    _lock(root, "2026_10_GOOD_T1", locked="2026-11-12T16:30:00+00:00", ko="2026-11-13T01:15:00+00:00")
+    _lock(root, "2026_10_LATE_T2", locked="2026-11-13T01:16:00+00:00", ko="2026-11-13T01:15:00+00:00")
+    modified = _lock(root, "2026_10_MOD_T3", locked="2026-11-12T16:10:00+00:00", ko="2026-11-13T01:15:00+00:00")
+    pristine_protocol.freeze(root, now=datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc))
+    for lock_path in (root / "snapshots").glob("*/*/LOCK.json"):
+        (lock_path.parent / "SCORE.json").write_text(json.dumps({
+            "metrics": {"win_logloss": 0.6, "win_brier": 0.2, "margin_crps": 8.0,
+                        "total_crps": 7.0, "margin_pit": 0.5, "total_pit": 0.5,
+                        "brier_model_mean_lines": None, "brier_book_mean_lines": None},
+            "final": {"kickoff_espn_utc": "2026-11-13T01:15:00+00:00"},
+        }))
+    (modified / "summary.json").write_text('{"changed_after_lock":true}')
+    live = pristine_protocol.evaluate(root)
+    statuses = {g["lock"].split("/")[1]: g["status"] for g in live["games"]}
+    assert live["games_scored"] == 1
+    assert statuses["2026_10_GOOD_T1"] == "SCORED"
+    assert statuses["2026_10_LATE_T2"] == "LOCKED_AFTER_KICKOFF"
+    assert statuses["2026_10_MOD_T3"] == "LOCK_HASH_MISMATCH"
+    assert any(g["status"] == "DUPLICATE_LATER_LOCK" for g in live["games"])
+    (root / "evaluation" / "EVALUATION.json").write_text(json.dumps({
+        "schema": "evaluation/1", "status": "OK", "games_scored": 3,
+        "weeks_scored": ["10"], "games": [
+            {"game_id": gid, "status": "SCORED"}
+            for gid in ("2026_10_GOOD_T1", "2026_10_LATE_T2", "2026_10_MOD_T3")
+        ],
+    }))
+    eb = R.evidence_boundary(root, now=datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc))
+    assert eb["pristine_games_scored"] == 1
+    assert eb["stored_evaluation_only_game_ids_rejected"] == ["2026_10_LATE_T2", "2026_10_MOD_T3"]
+    report = R.evaluate(root)
+    p4 = next(p for p in report["nfl49_pillars"] if p["pillar"].endswith("P4 end-to-end acceptance"))
+    assert not p4["pass"]
+    assert any("games=1" in blocker for blocker in p4["blockers"])
 
 
 def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
@@ -137,6 +191,17 @@ def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
         "NO_CIN", "NYG_IND", "NYJ_MIA", "PHI_DAL", "SEA_SF", "TEN_JAX", "WAS_ARI",
     ]):
         _packet(root, f"2026_12_{name}", "2026-11-29", "13:00")
+
+    from evaluation import protocol as pristine_protocol
+    pristine_protocol.freeze(root, now=datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc))
+    for lock_path in (root / "snapshots").glob("*/*/LOCK.json"):
+        lock = json.loads(lock_path.read_text())
+        (lock_path.parent / "SCORE.json").write_text(json.dumps({
+            "metrics": {"win_logloss": 0.6, "win_brier": 0.2, "margin_crps": 8.0,
+                        "total_crps": 7.0, "margin_pit": 0.5, "total_pit": 0.5,
+                        "brier_model_mean_lines": None, "brier_book_mean_lines": None},
+            "final": {"kickoff_espn_utc": lock["kickoff_utc"]},
+        }))
 
     (root / "evaluation" / "EVALUATION.json").write_text(json.dumps({
         "schema": "evaluation/1", "status": "UNSCORABLE_INSUFFICIENT_COVERAGE",
