@@ -37,8 +37,11 @@ def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(mo
     assert set(manifest["team_qbs"]) == set(expected_ids)
     assert not _contains_numeric_probability(manifest)
     monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-06")
-    cfg, _ = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path))
+    cfg, board = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path))
     assert cfg["starter_qb_ids"] == expected_ids
+    assert board["game"]["listed_qbs"] == cfg["starter_qbs"]
+    assert board["game"]["listed_qb_ids"] == expected_ids
+    assert board["game"]["qb_scenario_id"] == scenario_id
     assert cfg["qb_scenario_id"] == scenario_id
     assert all(pid not in set(cfg["exclude"]) for pid in expected_ids.values())
     for team, qb in manifest["team_qbs"].items():
