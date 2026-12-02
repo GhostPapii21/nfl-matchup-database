@@ -15,6 +15,10 @@ def test_ne_corrected_starter_and_maye_out():
 def test_arizona_qb_not_same_named_skill_or_defensive_player():
     cfg,board=game_config("2026_12_WAS_ARI")
     assert cfg["starter_qbs"]["ARI"]=="Josh Johnson"
+    assert cfg["starter_qb_ids"]["ARI"]=="00-0026300"
+    by_id=D.team_context("ARI",cfg["cutoff"],
+       exclude=set(cfg["exclude"]),starter_qb_id=cfg["starter_qb_ids"]["ARI"])
+    assert by_id.players.iloc[0]["gsis"]=="00-0026300"
     c=D.team_context("ARI",cfg["cutoff"],
        exclude=set(cfg["exclude"]),starter_qb="Josh Johnson")
     assert c.players.iloc[0]["gsis"]=="00-0026300"

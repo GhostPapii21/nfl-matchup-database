@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 
 import numpy as np
 
@@ -30,6 +32,7 @@ from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
 from . import book_pricing as BP
+from .qb_resolver import QBResolutionError, resolve_starting_qb
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
@@ -64,7 +67,28 @@ def load_calib():
     return json.load(open(CALIB_FILE)) if os.path.exists(CALIB_FILE) else None
 
 
-def game_config(game_id: str) -> tuple[dict, dict]:
+def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict | None:
+    if not path:
+        return None
+    scenario = json.load(open(path))
+    if scenario.get("schema") != "simv7-qb-scenario-run/1":
+        raise QBResolutionError("QB_SCENARIO_SCHEMA_INVALID", "unsupported QB scenario file schema")
+    if scenario.get("game_id") != game_id:
+        raise QBResolutionError("QB_SCENARIO_GAME_MISMATCH", f"scenario file is for {scenario.get('game_id')}")
+    if scenario.get("as_of") != as_of:
+        raise QBResolutionError("QB_SCENARIO_CUTOFF_MISMATCH", "scenario and run personnel cutoffs differ")
+    if scenario.get("source_cutoff") != SOURCE_CUTOFF:
+        raise QBResolutionError("QB_SCENARIO_PBP_CUTOFF_MISMATCH", "scenario and run play-by-play cutoffs differ")
+    if not scenario.get("scenario_id") or not isinstance(scenario.get("team_qbs"), dict):
+        raise QBResolutionError("QB_SCENARIO_CONFIG_INVALID", "scenario_id and team_qbs are required")
+    if "probabilities" in scenario and scenario["probabilities"] is not None:
+        raise QBResolutionError("QB_SCENARIO_PROBABILITY_FORBIDDEN",
+            "this execution uses separate conditional configurations, not scenario weights")
+    return scenario
+
+
+def game_config(game_id: str, as_of: str | None = None,
+                qb_scenario_file: str | None = None) -> tuple[dict, dict]:
     path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
     b = json.load(open(path))
     g = b["game"]
@@ -100,11 +124,190 @@ def game_config(game_id: str) -> tuple[dict, dict]:
         elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
             returning.add(x.gsis_id)
     returning -= excl
+
+    # Stable GSIS identities come from the current (latest available) weekly
+    # roster. If the listed QB is unavailable or missing, only a structured,
+    # source-linked point-in-time resolution can select a replacement. Never
+    # choose the next depth-chart name or a prior-game QB implicitly.
+    # The PBP cutoff is intentionally separate from the point-in-time personnel
+    # cutoff. Reusing the historical PBP cutoff would reject current reports;
+    # omitting an explicit as-of uses the execution timestamp, never game result.
+    source_as_of = as_of or datetime.now(timezone.utc).isoformat()
+    qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of)
+    source_manifest = b.get("sources") or {}
+    roster_source = source_manifest.get("rosters") or {}
+    if qb_scenario is not None:
+        declared_roster = qb_scenario.get("roster_snapshot") or {}
+        if (declared_roster.get("sha256") != roster_source.get("sha256") or
+                declared_roster.get("retrieved_utc") != roster_source.get("retrieved_utc")):
+            raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
+                "scenario roster snapshot does not match the game board source manifest")
+    roster_snapshot_available = True
+    try:
+        roster_retrieved = datetime.fromisoformat(
+            str(roster_source["retrieved_utc"]).replace("Z", "+00:00"))
+        point_in_time = datetime.fromisoformat(source_as_of.replace("Z", "+00:00"))
+        if roster_retrieved.tzinfo is None or point_in_time.tzinfo is None:
+            roster_snapshot_available = False
+        else:
+            roster_snapshot_available = roster_retrieved <= point_in_time
+    except (KeyError, TypeError, ValueError):
+        roster_snapshot_available = False
+    roster_qbs: dict[str, list[dict]] = {home: [], away: []}
+    for row in (ros.itertuples(index=False) if roster_snapshot_available else []):
+        team = D.NV.get(str(getattr(row, "team", "")), str(getattr(row, "team", "")))
+        position = str(getattr(row, "position", getattr(row, "position_group", "")) or "").upper()
+        pid = str(getattr(row, "gsis_id", "") or "")
+        if team not in roster_qbs or not pid:
+            continue
+        if position == "QB":
+            roster_qbs[team].append({"player_id": pid,
+                "player_name": str(getattr(row, "full_name", "") or ""),
+                "team_id": team, "position": "QB",
+                "roster_status": str(getattr(row, "status", "") or "")})
+
+    starter_qbs = {D.NV.get(k, k): v for k, v in (g.get("listed_qbs") or {}).items()}
+    starter_qb_ids: dict[str, str] = {}
+    starter_qb_names: dict[str, str] = {}
+    qb_resolution: dict[str, dict] = {}
+    for team in (away, home):
+        name = starter_qbs.get(team)
+        selected = (qb_scenario or {}).get("team_qbs", {}).get(team)
+        selected_id = str((selected or {}).get("player_id") or "")
+        selected_mode = str((selected or {}).get("mode") or "")
+        # Require the listed player to resolve to one known QB identity on the
+        # current roster and not be excluded. This path preserves the board's
+        # eligible listed starter; it is not a backup-selection rule.
+        matches = [c for c in roster_qbs.get(team, []) if name and
+                   norm(c.get("player_name")) == norm(name)]
+        # The player dimension can lag a weekly roster during a transaction or
+        # late-season return (for example a QB whose latest player-table team
+        # remains the prior club). The team-filtered weekly roster is the
+        # point-in-time identity source; retain its stable GSIS ID.
+        if qb_scenario is None and len(matches) == 1 and matches[0]["player_id"] not in excl:
+            pid = matches[0]["player_id"]
+            starter_qb_ids[team] = pid
+            starter_qb_names[team] = matches[0]["player_name"] or str(name)
+            chart = source_manifest.get("depth_charts") or {}
+            receipt = {"status": "LISTED_QB_ELIGIBLE", "player_id": pid,
+                       "player_name": starter_qb_names[team], "team_id": team,
+                       "as_of": source_as_of,
+                       "roster_source": {k: roster_source.get(k) for k in ("url", "retrieved_utc", "sha256")},
+                       "depth_chart_source": {k: chart.get(k) for k in ("url", "retrieved_utc", "sha256")}}
+            qb_resolution[team] = receipt | {"fingerprint": hashlib.sha256(
+                json.dumps(receipt, sort_keys=True).encode()).hexdigest()}
+            continue
+
+        structured = list((g.get("qb_evidence") or {}).get(team, []))
+        if qb_scenario is not None:
+            structured += list((qb_scenario.get("team_evidence") or {}).get(team, []))
+        # The weekly roster is candidate/roster-membership evidence only. It
+        # does not announce who starts this upcoming game. nflverse's ACT and
+        # INA values describe participation in the roster's week, so both are
+        # current-roster members here; the packet's independent injury
+        # exclusions remain hard exclusions for this run.
+        roster_evidence = []
+        roster_url = str(roster_source.get("url") or "")
+        roster_observed = str(roster_source.get("retrieved_utc") or "")
+        if roster_url.startswith("https://") and roster_observed:
+            for candidate in roster_qbs.get(team, []):
+                roster_status = str(candidate.get("roster_status") or "").upper()
+                if roster_status in {"ACT", "INA"}:
+                    roster_evidence.append({
+                        "player_id": candidate["player_id"], "team_id": team,
+                        "position": "QB", "source_kind": "nflverse_roster",
+                        "status": "active_roster", "source_url": roster_url,
+                        "published_at": roster_observed, "retrieved_at": roster_observed,
+                        "effective_at": roster_observed,
+                        "detail": ("Latest available weekly roster; nflverse publication time is "
+                                   "not exposed in the packet, so retrieval time is the conservative "
+                                   "first-known timestamp. Membership does not establish next-game start."),
+                    })
+        structured = list(structured) + roster_evidence
+        # The board's injury/depth-chart text and ``next_up`` field do not carry
+        # enough source provenance to establish a replacement. Do not convert
+        # them into probabilities or assume the backup starts.
+        candidates = list(roster_qbs.get(team, []))
+        by_id = {c["player_id"]: c for c in candidates}
+        for row in (pl.itertuples(index=False) if roster_snapshot_available else []):
+            pid = str(row.gsis_id)
+            row_team = D.NV.get(str(row.latest_team), str(row.latest_team))
+            if row_team == team and str(row.position_group).upper() == "QB":
+                by_id.setdefault(pid, {"player_id": pid, "player_name": str(row.display_name),
+                                       "team_id": team, "position": "QB"})
+        resolver_exclusions = set(excl)
+        # The weekly board can retain last week's "out" tag. For a named
+        # conditional scenario, roster membership is still checked, and any
+        # current official inactive/injury evidence below remains a hard veto.
+        if selected_mode == "conditional" and selected_id:
+            conditional_ids = {str(row.get("player_id")) for row in structured
+                               if str(row.get("status", "")).casefold() == "scenario"
+                               and row.get("condition") and row.get("probability") is None}
+            resolver_exclusions -= conditional_ids
+        resolved = resolve_starting_qb(team_id=team, candidates=by_id.values(),
+            evidence=structured, as_of=source_as_of,
+            listed_name=(str(name) if name else None),
+            listed_player_id=(matches[0]["player_id"] if matches else None),
+            excluded_player_ids=resolver_exclusions)
+        if qb_scenario is not None:
+            if not selected_id or selected_mode not in {"confirmed", "expected", "conditional"}:
+                raise QBResolutionError("QB_SCENARIO_SELECTION_INVALID", f"{team}: selected QB id/mode missing")
+            candidates_by_id = {str(c.get("player_id")): c for c in by_id.values()}
+            if selected_id not in candidates_by_id:
+                raise QBResolutionError("QB_SCENARIO_ID_NOT_ON_CURRENT_ROSTER",
+                    f"{team}: selected QB {selected_id} is absent from the cutoff-valid weekly roster")
+            if resolved.status == "EXPECTED_STARTER":
+                if selected_mode not in {"confirmed", "expected"} or resolved.starter_player_id != selected_id:
+                    raise QBResolutionError("QB_SCENARIO_EXPECTED_STARTER_MISMATCH",
+                        f"{team}: scenario selection conflicts with the verified starter", resolved.to_dict())
+            elif resolved.status == "CONDITIONAL_SCENARIOS":
+                valid_ids = {str(row["player_id"]) for row in resolved.scenarios}
+                if selected_mode != "conditional" or selected_id not in valid_ids:
+                    raise QBResolutionError("QB_SCENARIO_NOT_SUPPORTED",
+                        f"{team}: selected player is not a supported conditional scenario", resolved.to_dict())
+            else:
+                raise QBResolutionError("QB_SCENARIO_NOT_SUPPORTED",
+                    f"{team}: resolver returned {resolved.status}", resolved.to_dict())
+            candidate = candidates_by_id[selected_id]
+            starter_qbs[team] = candidate.get("player_name") or name or ""
+            starter_qb_ids[team] = selected_id
+            starter_qb_names[team] = starter_qbs[team]
+            receipt = resolved.to_dict()
+            receipt.update({"selected_player_id": selected_id, "selected_mode": selected_mode,
+                            "selected_condition": (selected or {}).get("condition"),
+                            "probability": None})
+            qb_resolution[team] = receipt
+            if selected_mode == "conditional":
+                excl.discard(selected_id)
+        else:
+            if resolved.status in {"SUPPORTED_SCENARIOS", "CONDITIONAL_SCENARIOS"}:
+                raise QBResolutionError("QB_SCENARIO_SELECTION_REQUIRED",
+                    f"{team}: scenario evidence requires an explicit per-run scenario selection", resolved.to_dict())
+            starter_qbs[team] = resolved.starter_name or (str(name) if name else "")
+            starter_qb_ids[team] = str(resolved.starter_player_id)
+            starter_qb_names[team] = resolved.starter_name or str(name)
+            qb_resolution[team] = resolved.to_dict()
+
     cfg = dict(game_id=game_id, home=home, away=away, cutoff=SOURCE_CUTOFF, fav=fav, implied=implied,
                returning=sorted(returning),
-               starter_qbs={D.NV.get(k,k):v for k,v in (g.get("listed_qbs") or {}).items()},
+               starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
+               starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
+               qb_scenario_id=(qb_scenario or {}).get("scenario_id"),
+               qb_scenario_file=(os.path.relpath(qb_scenario_file, D.REPO)
+                                 if qb_scenario_file and os.path.commonpath([os.path.abspath(qb_scenario_file), D.REPO]) == D.REPO
+                                 else qb_scenario_file),
+               qb_scenario_file_sha256=(D.sha256_file(qb_scenario_file) if qb_scenario_file else None),
+               qb_injury_uncertainty=(qb_scenario or {}).get("injury_uncertainty", {}),
+               qb_resolution_fingerprint=hashlib.sha256(
+                   json.dumps(qb_resolution, sort_keys=True).encode()).hexdigest(),
                exclude=sorted(excl), market_source=b["market"].get("source"), board_file=os.path.relpath(path, D.REPO),
                board_sha256=D.sha256_file(path))
+    # Keep every downstream QB-specific diagnostic on the resolved branch.
+    # Several profile builders consume board.game.listed_qbs instead of cfg;
+    # leaving packet names here would make them disagree with MC/GR inputs.
+    b["game"]["listed_qbs"] = dict(starter_qbs)
+    b["game"]["listed_qb_ids"] = dict(starter_qb_ids)
+    b["game"]["qb_scenario_id"] = (qb_scenario or {}).get("scenario_id")
     cfg["defensive_profiles"] = {D.NV.get(t, t): p for t, p in DEF.profiles(b, cutoff=SOURCE_CUTOFF).items()}
     return cfg, b
 
@@ -215,9 +418,10 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
 
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
-                  batch: int = 100_000, log=print, include_residual: bool = True) -> dict:
+                  batch: int = 100_000, log=print, include_residual: bool = True,
+                  as_of: str | None = None, qb_scenario_file: str | None = None) -> dict:
     t0 = time.time()
-    cfg, board = game_config(game_id)
+    cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -471,6 +675,8 @@ def main(argv=None):
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
+    r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
+    r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -498,7 +704,8 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
-            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True))
+            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:
