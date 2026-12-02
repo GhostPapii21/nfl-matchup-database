@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 
 import numpy as np
 
@@ -30,6 +32,7 @@ from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
 from . import book_pricing as BP
+from .qb_resolver import QBResolutionError, resolve_starting_qb
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
 SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
@@ -62,7 +65,7 @@ def load_calib():
     return json.load(open(CALIB_FILE)) if os.path.exists(CALIB_FILE) else None
 
 
-def game_config(game_id: str) -> tuple[dict, dict]:
+def game_config(game_id: str, as_of: str | None = None) -> tuple[dict, dict]:
     path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
     b = json.load(open(path))
     g = b["game"]
@@ -98,9 +101,125 @@ def game_config(game_id: str) -> tuple[dict, dict]:
         elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
             returning.add(x.gsis_id)
     returning -= excl
+
+    # Stable GSIS identities come from the current (latest available) weekly
+    # roster. If the listed QB is unavailable or missing, only a structured,
+    # source-linked point-in-time resolution can select a replacement. Never
+    # choose the next depth-chart name or a prior-game QB implicitly.
+    # The PBP cutoff is intentionally separate from the point-in-time personnel
+    # cutoff. Reusing the historical PBP cutoff would reject current reports;
+    # omitting an explicit as-of uses the execution timestamp, never game result.
+    source_as_of = as_of or datetime.now(timezone.utc).isoformat()
+    source_manifest = b.get("sources") or {}
+    roster_source = source_manifest.get("rosters") or {}
+    roster_snapshot_available = True
+    try:
+        roster_retrieved = datetime.fromisoformat(
+            str(roster_source["retrieved_utc"]).replace("Z", "+00:00"))
+        point_in_time = datetime.fromisoformat(source_as_of.replace("Z", "+00:00"))
+        if roster_retrieved.tzinfo is None or point_in_time.tzinfo is None:
+            roster_snapshot_available = False
+        else:
+            roster_snapshot_available = roster_retrieved <= point_in_time
+    except (KeyError, TypeError, ValueError):
+        roster_snapshot_available = False
+    roster_qbs: dict[str, list[dict]] = {home: [], away: []}
+    for row in (ros.itertuples(index=False) if roster_snapshot_available else []):
+        team = D.NV.get(str(getattr(row, "team", "")), str(getattr(row, "team", "")))
+        position = str(getattr(row, "position", getattr(row, "position_group", "")) or "").upper()
+        pid = str(getattr(row, "gsis_id", "") or "")
+        if team not in roster_qbs or not pid:
+            continue
+        if position == "QB":
+            roster_qbs[team].append({"player_id": pid,
+                "player_name": str(getattr(row, "full_name", "") or ""),
+                "team_id": team, "position": "QB",
+                "roster_status": str(getattr(row, "status", "") or "")})
+
+    starter_qbs = {D.NV.get(k, k): v for k, v in (g.get("listed_qbs") or {}).items()}
+    starter_qb_ids: dict[str, str] = {}
+    starter_qb_names: dict[str, str] = {}
+    qb_resolution: dict[str, dict] = {}
+    for team in (away, home):
+        name = starter_qbs.get(team)
+        # Require the listed player to resolve to one known QB identity on the
+        # current roster and not be excluded. This path preserves the board's
+        # eligible listed starter; it is not a backup-selection rule.
+        matches = [c for c in roster_qbs.get(team, []) if name and
+                   norm(c.get("player_name")) == norm(name)]
+        # The player dimension can lag a weekly roster during a transaction or
+        # late-season return (for example a QB whose latest player-table team
+        # remains the prior club). The team-filtered weekly roster is the
+        # point-in-time identity source; retain its stable GSIS ID.
+        if len(matches) == 1 and matches[0]["player_id"] not in excl:
+            pid = matches[0]["player_id"]
+            starter_qb_ids[team] = pid
+            starter_qb_names[team] = matches[0]["player_name"] or str(name)
+            chart = source_manifest.get("depth_charts") or {}
+            receipt = {"status": "LISTED_QB_ELIGIBLE", "player_id": pid,
+                       "player_name": starter_qb_names[team], "team_id": team,
+                       "as_of": source_as_of,
+                       "roster_source": {k: roster_source.get(k) for k in ("url", "retrieved_utc", "sha256")},
+                       "depth_chart_source": {k: chart.get(k) for k in ("url", "retrieved_utc", "sha256")}}
+            qb_resolution[team] = receipt | {"fingerprint": hashlib.sha256(
+                json.dumps(receipt, sort_keys=True).encode()).hexdigest()}
+            continue
+
+        structured = (g.get("qb_evidence") or {}).get(team, [])
+        # The weekly roster is candidate/roster-membership evidence only. It
+        # does not announce who starts this upcoming game. nflverse's ACT and
+        # INA values describe participation in the roster's week, so both are
+        # current-roster members here; the packet's independent injury
+        # exclusions remain hard exclusions for this run.
+        roster_evidence = []
+        roster_url = str(roster_source.get("url") or "")
+        roster_observed = str(roster_source.get("retrieved_utc") or "")
+        if roster_url.startswith("https://") and roster_observed:
+            for candidate in roster_qbs.get(team, []):
+                roster_status = str(candidate.get("roster_status") or "").upper()
+                if roster_status in {"ACT", "INA"}:
+                    roster_evidence.append({
+                        "player_id": candidate["player_id"], "team_id": team,
+                        "position": "QB", "source_kind": "nflverse_roster",
+                        "status": "active_roster", "source_url": roster_url,
+                        "published_at": roster_observed, "retrieved_at": roster_observed,
+                        "effective_at": roster_observed,
+                        "detail": ("Latest available weekly roster; nflverse publication time is "
+                                   "not exposed in the packet, so retrieval time is the conservative "
+                                   "first-known timestamp. Membership does not establish next-game start."),
+                    })
+        structured = list(structured) + roster_evidence
+        # The board's injury/depth-chart text and ``next_up`` field do not carry
+        # enough source provenance to establish a replacement. Do not convert
+        # them into probabilities or assume the backup starts.
+        candidates = list(roster_qbs.get(team, []))
+        by_id = {c["player_id"]: c for c in candidates}
+        for row in (pl.itertuples(index=False) if roster_snapshot_available else []):
+            pid = str(row.gsis_id)
+            row_team = D.NV.get(str(row.latest_team), str(row.latest_team))
+            if row_team == team and str(row.position_group).upper() == "QB":
+                by_id.setdefault(pid, {"player_id": pid, "player_name": str(row.display_name),
+                                       "team_id": team, "position": "QB"})
+        resolved = resolve_starting_qb(team_id=team, candidates=by_id.values(),
+            evidence=structured, as_of=source_as_of,
+            listed_name=(str(name) if name else None),
+            listed_player_id=(matches[0]["player_id"] if matches else None),
+            excluded_player_ids=excl)
+        if resolved.status == "SUPPORTED_SCENARIOS":
+            raise QBResolutionError("QB_SCENARIO_ENGINE_UNSUPPORTED",
+                f"{team}: source-backed QB scenarios exist but sim_v7 does not yet run scenario-specific team contexts",
+                resolved.to_dict())
+        starter_qbs[team] = resolved.starter_name or (str(name) if name else "")
+        starter_qb_ids[team] = str(resolved.starter_player_id)
+        starter_qb_names[team] = resolved.starter_name or str(name)
+        qb_resolution[team] = resolved.to_dict()
+
     cfg = dict(game_id=game_id, home=home, away=away, cutoff=SOURCE_CUTOFF, fav=fav, implied=implied,
                returning=sorted(returning),
-               starter_qbs={D.NV.get(k,k):v for k,v in (g.get("listed_qbs") or {}).items()},
+               starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
+               starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
+               qb_resolution_fingerprint=hashlib.sha256(
+                   json.dumps(qb_resolution, sort_keys=True).encode()).hexdigest(),
                exclude=sorted(excl), market_source=b["market"].get("source"), board_file=os.path.relpath(path, D.REPO),
                board_sha256=D.sha256_file(path))
     cfg["defensive_profiles"] = {D.NV.get(t, t): p for t, p in DEF.profiles(b, cutoff=SOURCE_CUTOFF).items()}
@@ -213,9 +332,10 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
 
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
-                  batch: int = 100_000, log=print, include_residual: bool = True) -> dict:
+                  batch: int = 100_000, log=print, include_residual: bool = True,
+                  as_of: str | None = None) -> dict:
     t0 = time.time()
-    cfg, board = game_config(game_id)
+    cfg, board = game_config(game_id, as_of=as_of)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -469,6 +589,7 @@ def main(argv=None):
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
+    r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -496,7 +617,7 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
-            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True))
+            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True), as_of=a.as_of)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

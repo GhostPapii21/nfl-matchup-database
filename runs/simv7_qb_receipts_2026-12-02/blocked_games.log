@@ -1,0 +1,13 @@
+Command: /private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_SF_NYG --game 2026_13_PHI_ARI --game 2026_13_BUF_NE --game 2026_13_DAL_SEA --n 100000 --as-of 2026-12-02T12:05:00Z --out runs/simv7_qb_receipts_2026-12-02
+As of: 2026-12-02T12:05:00Z
+
+2026_13_SF_NYG: FAILED QBResolutionError('QB_STARTER_UNRESOLVED: listed QB ‘Brock Purdy’ is absent/ineligible and no verified replacement starter is identified')
+2026_13_PHI_ARI: FAILED QBResolutionError('QB_STARTER_UNRESOLVED: listed QB ‘Carson Beck’ is absent/ineligible and no verified replacement starter is identified')
+2026_13_BUF_NE: FAILED QBResolutionError('QB_STARTER_UNRESOLVED: listed QB ‘Drake Maye’ is absent/ineligible and no verified replacement starter is identified')
+
+2026_13_DAL_SEA mc: raw=900000 accepted=100000 per scenario; scenario frequencies favorite_controls=0.36682 competitive=0.16297 underdog_chases=0.11939 residual=0.35082
+2026_13_DAL_SEA bias: raw=900000 accepted=100000 per scenario; scenario frequencies favorite_controls=0.36720 competitive=0.16280 underdog_chases=0.11899 residual=0.35101
+2026_13_DAL_SEA gr: raw=1800000 accepted=100000 per scenario; scenario frequencies favorite_controls=0.05976 competitive=0.17512 underdog_chases=0.05817 residual=0.70695
+2026_13_DAL_SEA: 1845 records -> runs/simv7_qb_receipts_2026-12-02/2026_13_DAL_SEA.sim_v7.json (79.2s)
+
+Run exit: 1 (three requested games correctly refused; one explicitly requested Monday game completed).
