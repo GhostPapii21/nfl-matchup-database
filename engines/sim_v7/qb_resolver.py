@@ -39,6 +39,7 @@ SOURCE_RANK = {
     "nflverse_roster": 7,
     "nflverse_depth_chart": 8,
     "espn_depth_chart": 9,
+    "secondary_depth_chart": 10,
 }
 HARD_INACTIVE = {"inactive", "game_inactive", "out", "ir", "suspended", "released"}
 ACTIVE_ROSTER = {"active", "act", "active_roster", "elevated", "practice_squad_elevated"}
@@ -66,12 +67,13 @@ class QBEvidence:
     source_kind: str
     status: str
     source_url: str
-    published_at: str
+    published_at: str | None
     retrieved_at: str
     effective_at: str
     detail: str = ""
     probability: float | None = None
     depth_rank: int | None = None
+    condition: str | None = None
 
     @classmethod
     def from_dict(cls, row: dict[str, Any]) -> "QBEvidence":
@@ -105,13 +107,17 @@ def evidence_is_valid(e: QBEvidence, *, team_id: str, as_of: str,
     if _canon(e.position) not in {"qb", "quarterback"}:
         return False, "not_a_quarterback"
     try:
-        asof, published, retrieved, effective = map(_dt, (as_of, e.published_at, e.retrieved_at, e.effective_at))
+        asof = _dt(as_of)
+        published = _dt(e.published_at) if e.published_at else None
+        retrieved = _dt(e.retrieved_at)
+        effective = _dt(e.effective_at)
     except (ValueError, TypeError):
         return False, "invalid_or_timezone_free_timestamp"
-    if published > asof or retrieved > asof or effective > asof:
+    if (published is not None and published > asof) or retrieved > asof or effective > asof:
         return False, "evidence_after_cutoff"
-    if e.source_kind in {"official_depth_chart", "nflverse_depth_chart", "espn_depth_chart"}:
-        if (asof - published).total_seconds() > max_chart_age_days * 86400:
+    if e.source_kind in {"official_depth_chart", "nflverse_depth_chart", "espn_depth_chart",
+                         "secondary_depth_chart"}:
+        if published is not None and (asof - published).total_seconds() > max_chart_age_days * 86400:
             return False, "stale_depth_chart"
     freshness_days = {
         "official_roster": 30,
@@ -122,7 +128,7 @@ def evidence_is_valid(e: QBEvidence, *, team_id: str, as_of: str,
         "official_coach_statement": 14,
         "credible_beat_report": 7,
     }.get(e.source_kind)
-    if freshness_days is not None and (asof - published).total_seconds() > freshness_days * 86400:
+    if freshness_days is not None and published is not None and (asof - published).total_seconds() > freshness_days * 86400:
         return False, "stale_evidence"
     if e.probability is not None and not 0 <= float(e.probability) <= 1:
         return False, "invalid_probability"
@@ -228,26 +234,31 @@ def resolve_starting_qb(*, team_id: str, candidates: Iterable[dict[str, Any]],
                                 str(c.get("player_name") or c.get("name") or ""), evidence_out, (), fp)
         return refusal("QB_CONFLICTING_STARTER_EVIDENCE", "equally ranked sources name multiple eligible starters")
 
-    # Probability scenarios are accepted only when all eligible scenario rows
-    # have explicit probabilities that sum to one. Never derive probabilities
-    # from depth order, injury labels, or past-game snap share.
+    # Weighted mixtures need explicit probabilities; counterfactual branches
+    # can instead be preserved as named, conditional scenarios with no weight.
+    # Never derive probabilities from depth order, injury labels, or past snaps.
     scenario_evidence = [e for e in valid if e.player_id in eligible and
-                         _canon(e.status) == "scenario" and e.probability is not None]
+                         _canon(e.status) == "scenario"]
     scenario_by_id = {e.player_id: e for e in scenario_evidence}
-    if len(scenario_by_id) > 1 and set(scenario_by_id) == eligible:
-        probs = [float(e.probability) for e in scenario_by_id.values()]
-        if abs(sum(probs) - 1.0) <= 1e-9:
+    if len(scenario_by_id) > 1:
+        weighted = all(e.probability is not None for e in scenario_by_id.values())
+        unweighted = all(e.probability is None and bool((e.condition or "").strip())
+                         for e in scenario_by_id.values())
+        probs = [float(e.probability) for e in scenario_by_id.values()] if weighted else []
+        if weighted and abs(sum(probs) - 1.0) <= 1e-9 or unweighted:
+            status = "SUPPORTED_SCENARIOS" if weighted else "CONDITIONAL_SCENARIOS"
             scenarios = tuple({"player_id": pid, "player_name": str(by_id[pid].get("player_name") or by_id[pid].get("name") or ""),
-                               "probability": float(e.probability), "evidence": asdict(e)}
+                               "probability": (float(e.probability) if weighted else None),
+                               "condition": e.condition, "evidence": asdict(e)}
                               for pid, e in sorted(scenario_by_id.items()))
-            body = {"team_id": team_id, "as_of": as_of, "scenarios": scenarios}
+            body = {"team_id": team_id, "as_of": as_of, "status": status, "scenarios": scenarios}
             fp = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
             roster_evidence = tuple(asdict(e) for e in sorted(
                 [e for e in valid if e.player_id in eligible and
                  e.source_kind in {"official_roster", "official_transaction", "nflverse_roster"} and
                  _canon(e.status) in ACTIVE_ROSTER],
                 key=lambda x: (x.player_id, SOURCE_RANK[x.source_kind], x.published_at)))
-            return QBResolution("SUPPORTED_SCENARIOS", team_id, as_of, None, None,
+            return QBResolution(status, team_id, as_of, None, None,
                                 roster_evidence, scenarios, fp)
 
     # Depth-one claims are lower authority. A current depth chart can support an
