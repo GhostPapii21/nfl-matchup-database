@@ -1,0 +1,60 @@
+{
+ "buf_ne_confirmed": {
+  "2026_13_BUF_NE": {
+   "label": "BUF-NE confirmed: Allen vs DeVito (board default)",
+   "evidence": [
+    "QB evidence locked by PR #191 at 2026-12-02T16:08:29Z (inputs under runs/sunday_qb_scenarios_w13_2026-12-02/inputs/); re-checked 2026-12-02 ~17:00Z: Purdy ankle uncertain (Mac Jones started wk12), Beck back spasms (LaFleur: Slovis starts if Beck can't), Vrabel: DeVito the starter",
+    "https://amp.nfl.com/news/why-the-patriots-aren-t-pursuing-daniel-jones-tommy-devito-s-our-starter"
+   ]
+  }
+ },
+ "sf_nyg_purdy_conditional": {
+  "2026_13_SF_NYG": {
+   "label": "SF-NYG if Purdy is cleared (board default: Purdy vs McCarthy)",
+   "evidence": [
+    "QB evidence locked by PR #191 at 2026-12-02T16:08:29Z (inputs under runs/sunday_qb_scenarios_w13_2026-12-02/inputs/); re-checked 2026-12-02 ~17:00Z: Purdy ankle uncertain (Mac Jones started wk12), Beck back spasms (LaFleur: Slovis starts if Beck can't), Vrabel: DeVito the starter",
+    "https://www.49ers.com/team/depth-chart"
+   ]
+  }
+ },
+ "sf_nyg_mac_conditional": {
+  "2026_13_SF_NYG": {
+   "label": "SF-NYG if Purdy cannot play: Mac Jones vs McCarthy",
+   "starter_qbs": {
+    "SF": "Mac Jones"
+   },
+   "exclude_add": [
+    "00-0037834"
+   ],
+   "evidence": [
+    "QB evidence locked by PR #191 at 2026-12-02T16:08:29Z (inputs under runs/sunday_qb_scenarios_w13_2026-12-02/inputs/); re-checked 2026-12-02 ~17:00Z: Purdy ankle uncertain (Mac Jones started wk12), Beck back spasms (LaFleur: Slovis starts if Beck can't), Vrabel: DeVito the starter",
+    "https://www.giants.com/news/week-13-tracker-latest-news-notes-roster-moves-san-francisco-49ers-brock-purdy-mac-jones"
+   ]
+  }
+ },
+ "phi_ari_beck_conditional": {
+  "2026_13_PHI_ARI": {
+   "label": "PHI-ARI if Beck is healthy (board default: Milton vs Beck)",
+   "evidence": [
+    "QB evidence locked by PR #191 at 2026-12-02T16:08:29Z (inputs under runs/sunday_qb_scenarios_w13_2026-12-02/inputs/); re-checked 2026-12-02 ~17:00Z: Purdy ankle uncertain (Mac Jones started wk12), Beck back spasms (LaFleur: Slovis starts if Beck can't), Vrabel: DeVito the starter",
+    "https://www.azcardinals.com/news/cardinals-offensive-line-finds-stability-delivers-best-performance-of-season"
+   ]
+  }
+ },
+ "phi_ari_slovis_conditional": {
+  "2026_13_PHI_ARI": {
+   "label": "PHI-ARI if Beck cannot play: Milton vs Slovis",
+   "starter_qbs": {
+    "ARI": "Kedon Slovis"
+   },
+   "exclude_add": [
+    "00-0041561"
+   ],
+   "evidence": [
+    "QB evidence locked by PR #191 at 2026-12-02T16:08:29Z (inputs under runs/sunday_qb_scenarios_w13_2026-12-02/inputs/); re-checked 2026-12-02 ~17:00Z: Purdy ankle uncertain (Mac Jones started wk12), Beck back spasms (LaFleur: Slovis starts if Beck can't), Vrabel: DeVito the starter",
+    "https://www.azcardinals.com/news/cardinals-offensive-line-finds-stability-delivers-best-performance-of-season"
+   ]
+  }
+ },
+ "_note": "Independent conditional branches, NOT weighted. GSIS ids verified against the 2026 wk12 nflverse roster: Allen 00-0034857, DeVito 00-0038476, Purdy 00-0037834, Mac Jones 00-0036972, McCarthy 00-0039923, Milton 00-0039398, Beck 00-0041561, Slovis 00-0039577 (ARI wk12). Same QBs and evidence as PR #191; run on main's current boards because #191's locked inputs declare the 2026-12-01 roster snapshot and its own guard refuses the 2026-12-02T12:08Z roster the boards now carry."
+}

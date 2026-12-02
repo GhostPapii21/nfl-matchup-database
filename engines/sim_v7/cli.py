@@ -222,11 +222,14 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
     cfg = dict(cfg)
     cfg["exclude"] = sorted(set(cfg.get("exclude", ())) | set(scen.get("exclude_add", ())))
     cfg["returning"] = sorted(set(cfg.get("returning", ())) - set(cfg["exclude"]))
+    if scen.get("starter_qbs"):   # conditional QB branch: {team: listed name}; resolved by name + QB position in data.py
+        cfg["starter_qbs"] = {**cfg.get("starter_qbs", {}), **scen["starter_qbs"]}
     wl = {k: v for k, v in (scen.get("workload") or {}).items() if k not in cfg["exclude"]}
     if wl:
         cfg["workload"] = wl
     cfg["personnel_scenario"] = {"label": scen.get("label"), "exclude_add": sorted(scen.get("exclude_add", ())),
-                                 "workload": wl, "evidence": scen.get("evidence", [])}
+                                 "workload": wl, "starter_qbs": scen.get("starter_qbs") or {},
+                                 "evidence": scen.get("evidence", [])}
     return cfg
 
 

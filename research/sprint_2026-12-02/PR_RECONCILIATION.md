@@ -24,6 +24,29 @@ The combined regression suite was then run on that merged tree (results below).
 #198 (and #193) replace the stale count with a derivation from the lock/score artifacts; #198's head is green.
 So "CI green" cannot be claimed for main or for any PR except #193/#198 until one of them merges.
 
+## Regression results (run 2026-12-02, this container)
+
+| tree | result |
+|---|---|
+| this branch (main + round 3 + hook), engines/{sim_v7,spatial,dooe,equations} | 208 passed, 1 skipped |
+| this branch, dashboard + evaluation + pipeline + tools | 317 passed, **1 failed**: `test_readiness.py:97` (19 == 14), the same failure main has |
+| all PRs merged as above (#191 resolved, #198 over #193) | 581 passed, 1 skipped, **5 failed**, 1 deselected (below). The readiness failure is gone (#198) |
+| #191 at its exact head 9fe2aa8 | the same 5 failures plus the deselected one, so none come from the merge |
+
+Two defects found in #191 (draft, so for its author):
+
+1. `test_week13_qb_scenarios.py` (5 cases) fails at #191's own head: its locked scenario inputs declare the
+   2026-12-01T11:05Z roster snapshot (sha 7b9f59ca...) but every Week-13 board already carried the 2026-12-02T12:08Z
+   roster (sha 83463e87...) from the 12:12Z packet refresh, so its own guard raises `QB_SCENARIO_ROSTER_HASH_MISMATCH`.
+   The five configs cannot run on current main until they are re-locked.
+2. `test_sim_v7.py::test_deterministic_seed` fails at #191's head (and pytest then spends >25 min diffing the JSON,
+   which is why its offline-tests check never reports). Same seed, same draws, but `input_hash` differs between runs:
+   with no `--as-of`, the personnel cutoff defaults to the wall clock and goes into the hash. Fix: leave the
+   execution time out of `input_hash` when as-of is not given, or have the test pass a fixed as-of.
+
+Because of (1), the Sunday QB branches were run on this branch through `--personnel` (same QBs, same evidence,
+starter override + exclusion): `research/sunday_w13_2026-12-06/`.
+
 ## Duplicate-module check
 
 No two PRs add the same module. The only shared files are `engines/sim_v7/cli.py` (#191 and this branch, additive) and

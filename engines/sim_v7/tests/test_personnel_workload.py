@@ -55,3 +55,10 @@ def test_spatial_workload_identity_and_conservation():
     assert abs(s.rshare[0] - 0.7) < 1e-12 and abs(s.rshare.sum() - 1.0) < 1e-12 and s.rshare[-1] == 0.2   # OTHER untouched
     assert abs(s.share.sum() - 1.0) < 1e-12 and abs(s.share[0] - 0.2) < 1e-12 and s.share[-1] == 0.2
     assert np.allclose(s.cond.sum(1), 1.0) and np.allclose(s.cond[:, -1], 0.2)
+
+
+def test_conditional_starter_override_only_touches_named_team():
+    cfg = apply_personnel({"exclude": [], "returning": [], "starter_qbs": {"SF": "Brock Purdy", "NYG": "J.J. McCarthy"}},
+                          {"label": "mac", "starter_qbs": {"SF": "Mac Jones"}})
+    assert cfg["starter_qbs"] == {"SF": "Mac Jones", "NYG": "J.J. McCarthy"}
+    assert cfg["personnel_scenario"]["starter_qbs"] == {"SF": "Mac Jones"}
