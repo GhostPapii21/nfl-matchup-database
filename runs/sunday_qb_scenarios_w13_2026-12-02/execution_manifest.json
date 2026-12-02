@@ -1,0 +1,1365 @@
+{
+  "all_five_scenarios_verified": true,
+  "as_of": "2026-12-02T16:08:29Z",
+  "execution_commands": {
+    "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out SCENARIO/dooe --n 100000 --seed 20261202 --games GAME --keep SCENARIO/dooe/trials --frozen SCENARIO/sim_v7 --cutoff 2026-12-06",
+    "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game GAME --n 100000 --seed 20261202 --out SCENARIO/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file INPUT.json",
+    "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen SCENARIO/sim_v7 --games GAME --cutoff 2026-12-06 --n 100000 --seed 20261202 --out SCENARIO/spatial"
+  },
+  "methodology_limits": [
+    "qb_hit==1 is recorded contact, not every pressure; contact can occur after throw.",
+    "FTN n_blitzers is blitz evidence and read_thrown CHK a charted checkdown label; neither establishes pressure origin, blocker assignment, coverage, or first read.",
+    "Conditional QB branches are independent and not probability weighted.",
+    "QB response evidence is cutoff-valid 2026 Weeks 1-12 only; sparse/incomplete samples are flagged."
+  ],
+  "projection_ready": false,
+  "scenario_probabilities_assigned": false,
+  "scenarios": {
+    "buf_ne_confirmed": {
+      "dooe": {
+        "invariants_by_variant": {
+          "V3_dynamic": {
+            "BUF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "NE": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          },
+          "V4_full": {
+            "BUF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "NE": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 153.0,
+        "trials_per_variant": 100000,
+        "variants": [
+          "V3_dynamic",
+          "V4_full"
+        ]
+      },
+      "dooe_feed": {
+        "bytes": 1051543,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe/2026_13_BUF_NE.dooe.json",
+        "sha256": "9f3c4fed02b033d5d613a9d4943707ebdbb295e71f432a8980fa8b6d419bb349"
+      },
+      "game_id": "2026_13_BUF_NE",
+      "injury_uncertainty": {
+        "NE": {
+          "injury": "broken fibula",
+          "name": "Drake Maye",
+          "note": "Mike Vrabel confirmed Tommy DeVito as starter. Game-day inactive list still pending.",
+          "player_id": "00-0039851",
+          "week12_roster_status": "INA",
+          "week13_status": "reported season-ending / DeVito starter statement"
+        }
+      },
+      "input_manifest_sha256": "5b37cb85c8451af478c7b29f75b8abf10413a29b7f371699405ff9d826ca34d3",
+      "method_summary": {
+        "bias": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "gr": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "mc": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        }
+      },
+      "outputs": {
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe/2026_13_BUF_NE.dooe.json": {
+          "bytes": 1051543,
+          "sha256": "9f3c4fed02b033d5d613a9d4943707ebdbb295e71f432a8980fa8b6d419bb349"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe/2026_13_BUF_NE.dooe_receipt.json": {
+          "bytes": 4931,
+          "sha256": "6b5369666e44ba95975ff2b675fa72d681d480c24afe94463916487940be7f43"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe/dooe_manifest.json": {
+          "bytes": 520,
+          "sha256": "69a65ef6bae59f29e3f0c738198f2ec4592cdbad4cf78a13c901b58496942448"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/qb_profiles.json": {
+          "bytes": 53508,
+          "sha256": "05e050ff41410e7e09b91c4bfa3f6ffe56fe96b6f616433d313abc48abfa80ae"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7/2026_13_BUF_NE.sim_v7.json": {
+          "bytes": 2846755,
+          "sha256": "a70391f91adb96235306fc640ead53005291bd49eb37474993feb31464a279c4"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7/2026_13_BUF_NE.sim_v7.residual.json": {
+          "bytes": 1470560,
+          "sha256": "f4ba7ba58c8b1b63909c5e4066050ecba9b79d99deec695be33c3830ec0f985f"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial/2026_13_BUF_NE.sp.json": {
+          "bytes": 719282,
+          "sha256": "8c04f11686a4eb6f69c3498baf28199086ea1d3b853f8acb0ae89c0ab01e099f"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial/2026_13_BUF_NE.sp_heatmap.json": {
+          "bytes": 9190,
+          "sha256": "bc098f47d52f279a2e3defb117d82411ec7b7df7331d49e0e42d260a42db1766"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial/2026_13_BUF_NE.sp_impact.json": {
+          "bytes": 15638,
+          "sha256": "b970b65653c00dbeaec0f430662002986d99bc1f6bc7f357b5083d0758dc7f75"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial/2026_13_BUF_NE.sp_receipt.json": {
+          "bytes": 2523,
+          "sha256": "a41a0a50a34203e0425162686e865cee5b59ef4a39a52a8d4d4c3e183435e385"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/inputs/buf_ne_confirmed.json": {
+          "bytes": 2994,
+          "sha256": "5b37cb85c8451af478c7b29f75b8abf10413a29b7f371699405ff9d826ca34d3"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/buf_ne_confirmed_dooe.log": {
+          "bytes": 2320,
+          "sha256": "f98a5c29d02d3792e013aa8e4e47dd4b7fe35347bfc5a26ec0cb5adc1ecc23fd"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/buf_ne_confirmed_sim_v7.log": {
+          "bytes": 3202,
+          "sha256": "95ab792671a955e645a9d04a1937b25c3f8457a7e636a48687264423d5d200fa"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/buf_ne_confirmed_spatial.log": {
+          "bytes": 2304,
+          "sha256": "ac2dfdd845e3783ac4f57a9979094ed39f7912087515eee5a86584b970b45614"
+        }
+      },
+      "probability": null,
+      "qb_diagnostics": {
+        "BUF": {
+          "ftn_local_profile_status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+          "ftn_matched_plays": 346,
+          "qb_hit_dropbacks": 346,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        },
+        "NE": {
+          "ftn_local_profile_status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+          "ftn_matched_plays": 36,
+          "qb_hit_dropbacks": 60,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        }
+      },
+      "qb_resolution_fingerprint": "ea6871cd125e11b85d995d7d7807de61b167df9a85d055adc468bd991ff81bfd",
+      "selected_qbs": {
+        "BUF": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "expected",
+          "name": "Josh Allen",
+          "player_id": "00-0034857"
+        },
+        "NE": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "confirmed",
+          "name": "Tommy DeVito",
+          "player_id": "00-0038476"
+        }
+      },
+      "sim_feed": {
+        "bytes": 2846755,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7/2026_13_BUF_NE.sim_v7.json",
+        "sha256": "a70391f91adb96235306fc640ead53005291bd49eb37474993feb31464a279c4"
+      },
+      "sim_records": 1845,
+      "sim_residual_records": 615,
+      "spatial": {
+        "invariants": {
+          "BUF": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.54469,
+              "trailing_8plus": 0.09814,
+              "within_7": 0.35717
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          },
+          "NE": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.09814,
+              "trailing_8plus": 0.54469,
+              "within_7": 0.35717
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 78.1,
+        "trials": 100000
+      },
+      "spatial_feed": {
+        "bytes": 719282,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial/2026_13_BUF_NE.sp.json",
+        "sha256": "8c04f11686a4eb6f69c3498baf28199086ea1d3b853f8acb0ae89c0ab01e099f"
+      }
+    },
+    "phi_ari_beck_conditional": {
+      "dooe": {
+        "invariants_by_variant": {
+          "V3_dynamic": {
+            "ARI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "PHI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          },
+          "V4_full": {
+            "ARI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "PHI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 166.1,
+        "trials_per_variant": 100000,
+        "variants": [
+          "V3_dynamic",
+          "V4_full"
+        ]
+      },
+      "dooe_feed": {
+        "bytes": 1129336,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe/2026_13_PHI_ARI.dooe.json",
+        "sha256": "2c43d12cf381ea50a92ca370a4160e3e37974677bc88621ca6f0112ad334d0ad"
+      },
+      "game_id": "2026_13_PHI_ARI",
+      "injury_uncertainty": {
+        "ARI": {
+          "injury": "back spasms",
+          "name": "Carson Beck",
+          "note": "Week 12 INA is not a Week 13 inactive. Mike LaFleur\u2019s condition is Beck starts if healthy, Slovis starts if Beck cannot play.",
+          "player_id": "00-0041561",
+          "week12_roster_status": "INA",
+          "week13_status": "unresolved as of cutoff"
+        }
+      },
+      "input_manifest_sha256": "110665d32edfe704865e16ad11b7072a577b1d3eb1ed28cbe16797a1c9d7d5ee",
+      "method_summary": {
+        "bias": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "gr": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "mc": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        }
+      },
+      "outputs": {
+        "runs/sunday_qb_scenarios_w13_2026-12-02/inputs/phi_ari_beck_conditional.json": {
+          "bytes": 3740,
+          "sha256": "110665d32edfe704865e16ad11b7072a577b1d3eb1ed28cbe16797a1c9d7d5ee"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_beck_conditional_dooe.log": {
+          "bytes": 2321,
+          "sha256": "8281de59edca75104855d2e75e5680935dc2f83209c6addf79012a6faf0a0a3f"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_beck_conditional_sim_v7.log": {
+          "bytes": 3206,
+          "sha256": "1b7e0ee249ea732ea798ad9374e2ea117c8a90b9af44da3229f5f90dc0391b35"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_beck_conditional_spatial.log": {
+          "bytes": 2305,
+          "sha256": "1c7ad71dad05f78a296094d7258c9ed89eaea1538443302de41b6f5b9224a51e"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe/2026_13_PHI_ARI.dooe.json": {
+          "bytes": 1129336,
+          "sha256": "2c43d12cf381ea50a92ca370a4160e3e37974677bc88621ca6f0112ad334d0ad"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe/2026_13_PHI_ARI.dooe_receipt.json": {
+          "bytes": 4988,
+          "sha256": "9d8fedaf2c65fd2b3159cc1b3df58b1ea60f94e43156a0e1611a877125c43be7"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe/dooe_manifest.json": {
+          "bytes": 521,
+          "sha256": "40355fbcc5fe2ad9eccc63f44e599e431d62d7f517c9016c38d5fb5b9337f069"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/qb_profiles.json": {
+          "bytes": 50847,
+          "sha256": "b012f4936ab4f63e4e90025f25706f39a7e8661e4c10945b59badee1647f5e17"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.json": {
+          "bytes": 2830467,
+          "sha256": "d6cbe0584865d6258ce588c6eb1a1be36da149993050b264a905800c27363459"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.residual.json": {
+          "bytes": 1454422,
+          "sha256": "68bf0705577dffbe9b7b6d77c1dbb588cce65af21119cd5d616cbdf625405d9f"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial/2026_13_PHI_ARI.sp.json": {
+          "bytes": 761475,
+          "sha256": "5d8eefa36a7f0cc53e411fcf2eef7c9247ea028b922dc6878901b8a33bee63b4"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial/2026_13_PHI_ARI.sp_heatmap.json": {
+          "bytes": 9783,
+          "sha256": "1754838e91123298a2b1b7453d08466858db8028cc6255bece2ee1bcc5db791d"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial/2026_13_PHI_ARI.sp_impact.json": {
+          "bytes": 17062,
+          "sha256": "9e050c704e61ae5ef5567165b03d26352934cacbe2d8a552add9c77ee4d41aea"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial/2026_13_PHI_ARI.sp_receipt.json": {
+          "bytes": 2534,
+          "sha256": "573796923bde95c86fc1550c8b6c2c7e3364b339a6e6a4536598566a35f86068"
+        }
+      },
+      "probability": null,
+      "qb_diagnostics": {
+        "ARI": {
+          "ftn_local_profile_status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+          "ftn_matched_plays": 23,
+          "qb_hit_dropbacks": 23,
+          "qb_hit_quality_gate": "INSUFFICIENT_QB_SAMPLE",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        },
+        "PHI": {
+          "ftn_local_profile_status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+          "ftn_matched_plays": 100,
+          "qb_hit_dropbacks": 100,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        }
+      },
+      "qb_resolution_fingerprint": "10df7e5be3430c4d08249d69dafc8a9f66f0cfc911c2de3e7da3ee268a042878",
+      "selected_qbs": {
+        "ARI": {
+          "condition": "Only if Carson Beck is medically cleared and eligible for Week 13.",
+          "mode": "conditional",
+          "name": "Carson Beck",
+          "player_id": "00-0041561"
+        },
+        "PHI": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "expected",
+          "name": "Joe Milton III",
+          "player_id": "00-0039398"
+        }
+      },
+      "sim_feed": {
+        "bytes": 2830467,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.json",
+        "sha256": "d6cbe0584865d6258ce588c6eb1a1be36da149993050b264a905800c27363459"
+      },
+      "sim_records": 1845,
+      "sim_residual_records": 615,
+      "spatial": {
+        "invariants": {
+          "ARI": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.17702,
+              "trailing_8plus": 0.39677,
+              "within_7": 0.42621
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          },
+          "PHI": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.39677,
+              "trailing_8plus": 0.17702,
+              "within_7": 0.42621
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 69.5,
+        "trials": 100000
+      },
+      "spatial_feed": {
+        "bytes": 761475,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial/2026_13_PHI_ARI.sp.json",
+        "sha256": "5d8eefa36a7f0cc53e411fcf2eef7c9247ea028b922dc6878901b8a33bee63b4"
+      }
+    },
+    "phi_ari_slovis_conditional": {
+      "dooe": {
+        "invariants_by_variant": {
+          "V3_dynamic": {
+            "ARI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "PHI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          },
+          "V4_full": {
+            "ARI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "PHI": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 120.3,
+        "trials_per_variant": 100000,
+        "variants": [
+          "V3_dynamic",
+          "V4_full"
+        ]
+      },
+      "dooe_feed": {
+        "bytes": 1129307,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe/2026_13_PHI_ARI.dooe.json",
+        "sha256": "b266641ee62e4fb014342e0a02f8e24353c4446e45e48b035cc00b41afa97594"
+      },
+      "game_id": "2026_13_PHI_ARI",
+      "injury_uncertainty": {
+        "ARI": {
+          "injury": "back spasms",
+          "name": "Carson Beck",
+          "note": "Week 12 INA is not a Week 13 inactive. Mike LaFleur\u2019s condition is Beck starts if healthy, Slovis starts if Beck cannot play.",
+          "player_id": "00-0041561",
+          "week12_roster_status": "INA",
+          "week13_status": "unresolved as of cutoff"
+        }
+      },
+      "input_manifest_sha256": "980ae950aea29d8816a2bc7133f5e8c3d7f418df102bff70f933261ffb4a46d3",
+      "method_summary": {
+        "bias": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "gr": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        },
+        "mc": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 820
+        }
+      },
+      "outputs": {
+        "runs/sunday_qb_scenarios_w13_2026-12-02/inputs/phi_ari_slovis_conditional.json": {
+          "bytes": 3750,
+          "sha256": "980ae950aea29d8816a2bc7133f5e8c3d7f418df102bff70f933261ffb4a46d3"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_slovis_conditional_dooe.log": {
+          "bytes": 2321,
+          "sha256": "4058c61a938df61f012f2fc783b68f2237960fc63adf504a1ac580f252936fcf"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_slovis_conditional_sim_v7.log": {
+          "bytes": 3207,
+          "sha256": "2b4cc59075e4a9f7051eb4d6266d30a78b9d622117eb280941027d89528e451b"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/phi_ari_slovis_conditional_spatial.log": {
+          "bytes": 2305,
+          "sha256": "e893c1faa53e7d0a4ed1fa6dff185df6298e2d78643b463ea2027b883aa03c04"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe/2026_13_PHI_ARI.dooe.json": {
+          "bytes": 1129307,
+          "sha256": "b266641ee62e4fb014342e0a02f8e24353c4446e45e48b035cc00b41afa97594"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe/2026_13_PHI_ARI.dooe_receipt.json": {
+          "bytes": 4990,
+          "sha256": "b872fe4c777157bae359ce64b0752c38a4b9c75ad447cac0364944b0b115246c"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe/dooe_manifest.json": {
+          "bytes": 521,
+          "sha256": "645fa9af49c7cb93b391a3b2ea269276c62611c6c999930beabf8ced9ae748b3"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/qb_profiles.json": {
+          "bytes": 39659,
+          "sha256": "67c5429c814d5fd679df996e04284a8308b1d04bbcf83c229e0bfb3f106865ee"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.json": {
+          "bytes": 2831473,
+          "sha256": "1f4e3b5008e2254db2a9f3e25212fba0dfa992d86e3f14071705642643262fb1"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.residual.json": {
+          "bytes": 1455365,
+          "sha256": "a46dd1bcefb4d38b72f29ed3f63cf457cbeec2b2b35af8bede32547bef0c3a56"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial/2026_13_PHI_ARI.sp.json": {
+          "bytes": 761593,
+          "sha256": "fb17e58c6e320942d7b66132bb60bdcb1d718dc7ae2d5a5801c231675cb0127b"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial/2026_13_PHI_ARI.sp_heatmap.json": {
+          "bytes": 9776,
+          "sha256": "7652ab1038f45cdd5b065d5d44da45ce9465764be5d9a7539b7d344ccbe0636d"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial/2026_13_PHI_ARI.sp_impact.json": {
+          "bytes": 17072,
+          "sha256": "811b28da8330878019859e490fac67691964eff08f76b7b2d96494ca03117e92"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial/2026_13_PHI_ARI.sp_receipt.json": {
+          "bytes": 2536,
+          "sha256": "0fc7d4fde087563ea4b9dbac93bb0adcac1dad7f048b9a90fc28a0ea2c964d8d"
+        }
+      },
+      "probability": null,
+      "qb_diagnostics": {
+        "ARI": {
+          "ftn_local_profile_status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+          "ftn_matched_plays": 0,
+          "qb_hit_dropbacks": 12,
+          "qb_hit_quality_gate": "INSUFFICIENT_QB_SAMPLE",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        },
+        "PHI": {
+          "ftn_local_profile_status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+          "ftn_matched_plays": 100,
+          "qb_hit_dropbacks": 100,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        }
+      },
+      "qb_resolution_fingerprint": "5242417b4b6c64373f97ed3dfae22f7198d80b7085191fb65d5a399035f61f0a",
+      "selected_qbs": {
+        "ARI": {
+          "condition": "Only if Carson Beck is unable to play; coach-confirmed fallback condition.",
+          "mode": "conditional",
+          "name": "Kedon Slovis",
+          "player_id": "00-0039577"
+        },
+        "PHI": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "expected",
+          "name": "Joe Milton III",
+          "player_id": "00-0039398"
+        }
+      },
+      "sim_feed": {
+        "bytes": 2831473,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7/2026_13_PHI_ARI.sim_v7.json",
+        "sha256": "1f4e3b5008e2254db2a9f3e25212fba0dfa992d86e3f14071705642643262fb1"
+      },
+      "sim_records": 1845,
+      "sim_residual_records": 615,
+      "spatial": {
+        "invariants": {
+          "ARI": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.17702,
+              "trailing_8plus": 0.39677,
+              "within_7": 0.42621
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          },
+          "PHI": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.39677,
+              "trailing_8plus": 0.17702,
+              "within_7": 0.42621
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 61.5,
+        "trials": 100000
+      },
+      "spatial_feed": {
+        "bytes": 761593,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial/2026_13_PHI_ARI.sp.json",
+        "sha256": "fb17e58c6e320942d7b66132bb60bdcb1d718dc7ae2d5a5801c231675cb0127b"
+      }
+    },
+    "sf_nyg_mac_conditional": {
+      "dooe": {
+        "invariants_by_variant": {
+          "V3_dynamic": {
+            "NYG": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "SF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          },
+          "V4_full": {
+            "NYG": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "SF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 156.1,
+        "trials_per_variant": 100000,
+        "variants": [
+          "V3_dynamic",
+          "V4_full"
+        ]
+      },
+      "dooe_feed": {
+        "bytes": 1092706,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe/2026_13_SF_NYG.dooe.json",
+        "sha256": "4226d7718fc8d7fc45a5a76d0389e513fc938cbe3dcb4cf82ed697696b6eebdd"
+      },
+      "game_id": "2026_13_SF_NYG",
+      "injury_uncertainty": {
+        "SF": {
+          "injury": "ankle",
+          "name": "Brock Purdy",
+          "note": "Week 12 INA is not a Week 13 inactive and is not carried forward. Shanahan said return to practice was not guaranteed; Purdy scenario assumes medically cleared. Mac Jones branch is separate and has no probability.",
+          "player_id": "00-0037834",
+          "week12_roster_status": "INA",
+          "week13_status": "unresolved as of cutoff"
+        }
+      },
+      "input_manifest_sha256": "26c8175a54c0bb53fc2564f8dd81fc6503e87b992d102ea6163545fbe28df588",
+      "method_summary": {
+        "bias": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        },
+        "gr": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        },
+        "mc": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        }
+      },
+      "outputs": {
+        "runs/sunday_qb_scenarios_w13_2026-12-02/inputs/sf_nyg_mac_conditional.json": {
+          "bytes": 4365,
+          "sha256": "26c8175a54c0bb53fc2564f8dd81fc6503e87b992d102ea6163545fbe28df588"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_mac_dooe.log": {
+          "bytes": 2320,
+          "sha256": "7c128aade54cac7464f6d330f23be1787913b83ec656c59b1c0dc517aa4f2700"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_mac_sim_v7.log": {
+          "bytes": 3198,
+          "sha256": "25128eeb1b1ff1e2e4f4e3c6294b1ea294bc2a53b2a1832edd83990d7ebe83a9"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_mac_spatial.log": {
+          "bytes": 2304,
+          "sha256": "c3babb71e4f6bcd6b4c2a62eec57ecaa2961548bb75b13a076303a70687265c1"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe/2026_13_SF_NYG.dooe.json": {
+          "bytes": 1092706,
+          "sha256": "4226d7718fc8d7fc45a5a76d0389e513fc938cbe3dcb4cf82ed697696b6eebdd"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe/2026_13_SF_NYG.dooe_receipt.json": {
+          "bytes": 4981,
+          "sha256": "cc044477e5493ebd57f277c9d9392466290f72d5ef1392e06badd33e871e3888"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe/dooe_manifest.json": {
+          "bytes": 521,
+          "sha256": "194176ed90e4b88cb3e56a864d92d2eaa52cb0193590a207313c2a91c9dc1245"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/qb_profiles.json": {
+          "bytes": 23860,
+          "sha256": "eb8e1a19e89a4b0e1526a9215a112efacda13f82636e1d0b90fca4918e126d03"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7/2026_13_SF_NYG.sim_v7.json": {
+          "bytes": 2719732,
+          "sha256": "4579fe80cf302dcbcc04346bec754becc6058042fcac4a8c51f8b97d623f90a8"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7/2026_13_SF_NYG.sim_v7.residual.json": {
+          "bytes": 1407791,
+          "sha256": "fa28c3ceda499b492f5cc61133a714e44373fae9d0bb3f6e32a09b1e5a61ef15"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial/2026_13_SF_NYG.sp.json": {
+          "bytes": 760910,
+          "sha256": "d17a3ea28825f55ff0dbe749d8f4a30a1e6ad6aece4497ddcd13eeff85d8c067"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial/2026_13_SF_NYG.sp_heatmap.json": {
+          "bytes": 9511,
+          "sha256": "19fbfe180a4476b10b8bc86de7b0986cf504cabe5ee64a0fa997507865da7d74"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial/2026_13_SF_NYG.sp_impact.json": {
+          "bytes": 16405,
+          "sha256": "6bab17a85a157d3f85c9335721a2d33f28a2f1b9da7e257956f0e27fe774bcdf"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial/2026_13_SF_NYG.sp_receipt.json": {
+          "bytes": 2529,
+          "sha256": "7a582b8564acf113f303ce9b90e8b93f08db6fd9c94fd701ee7fe97fe8185df0"
+        }
+      },
+      "probability": null,
+      "qb_diagnostics": {
+        "NYG": {
+          "ftn_local_profile_status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+          "ftn_matched_plays": 148,
+          "qb_hit_dropbacks": 173,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        },
+        "SF": {
+          "ftn_local_profile_status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+          "ftn_matched_plays": 1,
+          "qb_hit_dropbacks": 37,
+          "qb_hit_quality_gate": "INSUFFICIENT_QB_SAMPLE",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        }
+      },
+      "qb_resolution_fingerprint": "f292ec3beae120b0bfc17abbc1c5e6f53376b1575aa36f0844112f7a96397204",
+      "selected_qbs": {
+        "NYG": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "expected",
+          "name": "J.J. McCarthy",
+          "player_id": "00-0039923"
+        },
+        "SF": {
+          "condition": "Only if Brock Purdy is not cleared for Week 13; conditional fallback, not a coach-confirmed start.",
+          "mode": "conditional",
+          "name": "Mac Jones",
+          "player_id": "00-0036972"
+        }
+      },
+      "sim_feed": {
+        "bytes": 2719732,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7/2026_13_SF_NYG.sim_v7.json",
+        "sha256": "4579fe80cf302dcbcc04346bec754becc6058042fcac4a8c51f8b97d623f90a8"
+      },
+      "sim_records": 1764,
+      "sim_residual_records": 588,
+      "spatial": {
+        "invariants": {
+          "NYG": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.15097,
+              "trailing_8plus": 0.44024,
+              "within_7": 0.40879
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          },
+          "SF": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.44024,
+              "trailing_8plus": 0.15097,
+              "within_7": 0.40879
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 78.7,
+        "trials": 100000
+      },
+      "spatial_feed": {
+        "bytes": 760910,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial/2026_13_SF_NYG.sp.json",
+        "sha256": "d17a3ea28825f55ff0dbe749d8f4a30a1e6ad6aece4497ddcd13eeff85d8c067"
+      }
+    },
+    "sf_nyg_purdy_conditional": {
+      "dooe": {
+        "invariants_by_variant": {
+          "V3_dynamic": {
+            "NYG": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "SF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          },
+          "V4_full": {
+            "NYG": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "SF": {
+              "carries_conserved": true,
+              "dropbacks_partition": true,
+              "excluded_players_modeled": [],
+              "finite": true,
+              "non_degenerate": true,
+              "off_td_le_rz_or_long": true,
+              "pass_td_eq_sum_rec_td": true,
+              "plays_partition": true,
+              "receptions_le_targets": true,
+              "targets_conserved": true,
+              "team_rec_eq_sum_players": true,
+              "team_rec_yds_eq_sum_players": true,
+              "third_conv_le_att": true
+            },
+            "game": {
+              "no_tie_without_ot_bookkeeping": true,
+              "trials": 100000
+            }
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 161.2,
+        "trials_per_variant": 100000,
+        "variants": [
+          "V3_dynamic",
+          "V4_full"
+        ]
+      },
+      "dooe_feed": {
+        "bytes": 1091762,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe/2026_13_SF_NYG.dooe.json",
+        "sha256": "2fb779707d73b67d432f636ac16ef6dbd4e3e961dcec299545528af12414adfd"
+      },
+      "game_id": "2026_13_SF_NYG",
+      "injury_uncertainty": {
+        "SF": {
+          "injury": "ankle",
+          "name": "Brock Purdy",
+          "note": "Week 12 INA is not a Week 13 inactive and is not carried forward. Shanahan said return to practice was not guaranteed; Purdy scenario assumes medically cleared. Mac Jones branch is separate and has no probability.",
+          "player_id": "00-0037834",
+          "week12_roster_status": "INA",
+          "week13_status": "unresolved as of cutoff"
+        }
+      },
+      "input_manifest_sha256": "a77185fcbdc7cc485f101ca12cdd78e0f71ccf12be6186b609dcc4a7163b74a0",
+      "method_summary": {
+        "bias": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        },
+        "gr": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        },
+        "mc": {
+          "cells": 4,
+          "min_trials_per_record": 100000,
+          "records": 784
+        }
+      },
+      "outputs": {
+        "runs/sunday_qb_scenarios_w13_2026-12-02/inputs/sf_nyg_purdy_conditional.json": {
+          "bytes": 4330,
+          "sha256": "a77185fcbdc7cc485f101ca12cdd78e0f71ccf12be6186b609dcc4a7163b74a0"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_purdy_dooe.log": {
+          "bytes": 2320,
+          "sha256": "7e03aceb5b80865586af997ac2d4ffcc302ade355e748b401d5e277534216160"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_purdy_sim_v7.log": {
+          "bytes": 3200,
+          "sha256": "94bc9ecad161fd01b862c3e960e38c210333ceb37ca30e6f55dc7eebb2e49a55"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/logs/sf_nyg_purdy_spatial.log": {
+          "bytes": 2304,
+          "sha256": "a42cf7e9b04d21cfce7fc8d837744bcd4984833bc7e2638dfc82e08a905f19e3"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe/2026_13_SF_NYG.dooe.json": {
+          "bytes": 1091762,
+          "sha256": "2fb779707d73b67d432f636ac16ef6dbd4e3e961dcec299545528af12414adfd"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe/2026_13_SF_NYG.dooe_receipt.json": {
+          "bytes": 4981,
+          "sha256": "f6740a3c43ee943757951a09511d892d3f49e6c4748b8fe3b41d887873586a45"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe/dooe_manifest.json": {
+          "bytes": 520,
+          "sha256": "d773ca5299fb5b06bc06ab4960d8ed63cf7788efe96bc7faf262ddd72e9bc645"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/qb_profiles.json": {
+          "bytes": 58344,
+          "sha256": "16d8eadb2569bd1e73cfb407276cf81525c4ed1fd98bb46c325b1465f4fde9fe"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7/2026_13_SF_NYG.sim_v7.json": {
+          "bytes": 2721845,
+          "sha256": "8a9c0a5fc47fd25d3b734461d089cb663dccc3fb8be86e5a7bd6250dca0fa22c"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7/2026_13_SF_NYG.sim_v7.residual.json": {
+          "bytes": 1408964,
+          "sha256": "f4f2064434c3559985733eda8f13a4a868f2cc6718daef63f797ad6370c83594"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial/2026_13_SF_NYG.sp.json": {
+          "bytes": 760846,
+          "sha256": "c98b5c66f00daea6c23745060aeb0cb29d447db8858fba78e41e75ddc26a2a4d"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial/2026_13_SF_NYG.sp_heatmap.json": {
+          "bytes": 9501,
+          "sha256": "50278028a5e5095996ea4b00ef0c045a17cf20565306a67370aae4c74678beda"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial/2026_13_SF_NYG.sp_impact.json": {
+          "bytes": 16381,
+          "sha256": "e410bfc42feda607b0b16125fb3803decb88871e9a370c96b168b06b6916fa81"
+        },
+        "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial/2026_13_SF_NYG.sp_receipt.json": {
+          "bytes": 2531,
+          "sha256": "e862ac15ca250971927fb79efd97a5b8664d492cdfea071c18cc7f78673fd95e"
+        }
+      },
+      "probability": null,
+      "qb_diagnostics": {
+        "NYG": {
+          "ftn_local_profile_status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+          "ftn_matched_plays": 148,
+          "qb_hit_dropbacks": 173,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        },
+        "SF": {
+          "ftn_local_profile_status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+          "ftn_matched_plays": 302,
+          "qb_hit_dropbacks": 302,
+          "qb_hit_quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+          "sim_builder_ftn_status": "FTN_NOT_AVAILABLE_SOURCE_FETCH_FAILED"
+        }
+      },
+      "qb_resolution_fingerprint": "c94f4ec179177076048fdb2a96e3e4e61b9c7eadcd604b063c5b9ad3bdac50cb",
+      "selected_qbs": {
+        "NYG": {
+          "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+          "mode": "expected",
+          "name": "J.J. McCarthy",
+          "player_id": "00-0039923"
+        },
+        "SF": {
+          "condition": "Only if Brock Purdy is medically cleared and eligible for Week 13.",
+          "mode": "conditional",
+          "name": "Brock Purdy",
+          "player_id": "00-0037834"
+        }
+      },
+      "sim_feed": {
+        "bytes": 2721845,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7/2026_13_SF_NYG.sim_v7.json",
+        "sha256": "8a9c0a5fc47fd25d3b734461d089cb663dccc3fb8be86e5a7bd6250dca0fa22c"
+      },
+      "sim_records": 1764,
+      "sim_residual_records": 588,
+      "spatial": {
+        "invariants": {
+          "NYG": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.15097,
+              "trailing_8plus": 0.44024,
+              "within_7": 0.40879
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          },
+          "SF": {
+            "carries_conserved": true,
+            "crn_same_volume_across_modes": true,
+            "excluded_players_modeled": [],
+            "receptions_le_targets": true,
+            "script_frequency": {
+              "leading_8plus": 0.44024,
+              "trailing_8plus": 0.15097,
+              "within_7": 0.40879
+            },
+            "targets_conserved": true,
+            "team_rec_td_eq_sum_players": true
+          }
+        },
+        "projection_ready": false,
+        "runtime_seconds": 78.2,
+        "trials": 100000
+      },
+      "spatial_feed": {
+        "bytes": 760846,
+        "path": "runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial/2026_13_SF_NYG.sp.json",
+        "sha256": "c98b5c66f00daea6c23745060aeb0cb29d447db8858fba78e41e75ddc26a2a4d"
+      }
+    }
+  },
+  "schema": "simv7-week13-qb-execution-manifest/1",
+  "seed": 20261202,
+  "source_cutoff_first_excluded": "2026-12-06",
+  "test_result": {
+    "command": "/private/tmp/nfl-simv7-test-venv/bin/python -m pytest -q engines/sim_v7/tests/test_qb_resolver.py engines/sim_v7/tests/test_sunday_qb_identity_repair.py engines/sim_v7/tests/test_week13_qb_scenarios.py engines/sim_v7/tests/test_qb_disruption_targets.py engines/sim_v7/tests/test_ftn_blitz_target_profiles.py",
+    "git_diff_check": "passed",
+    "result": "33 passed"
+  },
+  "trials": {
+    "bias_note": "Bias is recalibrated MC draws, not an independent method.",
+    "dooe_per_variant": 100000,
+    "dooe_variants": [
+      "V3_dynamic",
+      "V4_full"
+    ],
+    "gr_per_primary_cell": 100000,
+    "mc_per_primary_cell": 100000,
+    "spatial": 100000
+  },
+  "verification": {
+    "buf_ne_confirmed": {
+      "all_accounting_invariants_pass": true,
+      "dooe_frozen_hash_matches_sim": true,
+      "local_source_hashes": {
+        "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+        "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a"
+      },
+      "qb_diagnostics_match_scenario": true,
+      "sim_qbs_match_scenario": true,
+      "spatial_frozen_hash_matches_sim": true
+    },
+    "phi_ari_beck_conditional": {
+      "all_accounting_invariants_pass": true,
+      "dooe_frozen_hash_matches_sim": true,
+      "local_source_hashes": {
+        "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+        "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a"
+      },
+      "qb_diagnostics_match_scenario": true,
+      "sim_qbs_match_scenario": true,
+      "spatial_frozen_hash_matches_sim": true
+    },
+    "phi_ari_slovis_conditional": {
+      "all_accounting_invariants_pass": true,
+      "dooe_frozen_hash_matches_sim": true,
+      "local_source_hashes": {
+        "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+        "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a"
+      },
+      "qb_diagnostics_match_scenario": true,
+      "sim_qbs_match_scenario": true,
+      "spatial_frozen_hash_matches_sim": true
+    },
+    "sf_nyg_mac_conditional": {
+      "all_accounting_invariants_pass": true,
+      "dooe_frozen_hash_matches_sim": true,
+      "local_source_hashes": {
+        "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+        "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a"
+      },
+      "qb_diagnostics_match_scenario": true,
+      "sim_qbs_match_scenario": true,
+      "spatial_frozen_hash_matches_sim": true
+    },
+    "sf_nyg_purdy_conditional": {
+      "all_accounting_invariants_pass": true,
+      "dooe_frozen_hash_matches_sim": true,
+      "local_source_hashes": {
+        "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+        "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a"
+      },
+      "qb_diagnostics_match_scenario": true,
+      "sim_qbs_match_scenario": true,
+      "spatial_frozen_hash_matches_sim": true
+    }
+  }
+}
