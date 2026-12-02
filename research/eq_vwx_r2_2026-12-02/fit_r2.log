@@ -1,0 +1,96 @@
+gamma {'gamma': {'lead': -0.022634629816398865, 'passing_down': 0.13443223827521922, 'backup': 0.05955721001449673}, 'delta_blowout': 1.5124934403417467, 'se': {'gamma_lead': 0.03636474760068221, 'gamma_passing_down': 0.06819000455278572, 'gamma_backup': 0.02838619245618177, 'delta_blowout': 0.20427267386535689}, 'n_rows': 15486, 'n_by_role': {'backup': 7776, 'lead': 5180, 'passing_down': 2530}, 'n_blowout_lead_rows': 164} 3s
+vol2 {'b0': -0.027362770499714938, 'b_total': 0.06792491395844824, 'b_spread': 0.01353713257515298, 'b_opp': 0.6231882498803039, 'nb_size': 46.54162353092165} alpha1 {'alpha1': -0.0817412028696462, 'se': 0.014775757386808147, 'n_targets': 8181} 6s
+X grid wk 10 8s
+X grid wk 11 10s
+X grid wk 12 11s
+X grid wk 13 13s
+X grid wk 14 15s
+X grid wk 15 18s
+X grid wk 16 20s
+X grid wk 17 22s
+X grid wk 18 24s
+W P3b grid 41s
+W P4 grid 52s
+{
+ "prereg": "PREREGISTRATION_R2.md",
+ "sigma_pre2024": 13.24993810942347,
+ "N": 2000,
+ "slopes_tau2": {
+  "form": "tau2",
+  "b0": -0.2477852112822483,
+  "b1": -0.11784328955880527,
+  "b2": 0.7177133770740121,
+  "b3": -0.16999347486391922
+ },
+ "slopes_linear": {
+  "form": "linear",
+  "b0": -0.25162611396752227,
+  "b1": -0.2940310081246656,
+  "b2": 0.7940223566832163,
+  "b3": -0.1680038385042686
+ },
+ "role_share": {
+  "gamma": {
+   "lead": -0.022634629816398865,
+   "passing_down": 0.13443223827521922,
+   "backup": 0.05955721001449673
+  },
+  "delta_blowout": 1.5124934403417467,
+  "se": {
+   "gamma_lead": 0.03636474760068221,
+   "gamma_passing_down": 0.06819000455278572,
+   "gamma_backup": 0.02838619245618177,
+   "delta_blowout": 0.20427267386535689
+  },
+  "n_rows": 15486,
+  "n_by_role": {
+   "backup": 7776,
+   "lead": 5180,
+   "passing_down": 2530
+  },
+  "n_blowout_lead_rows": 164
+ },
+ "volume2": {
+  "b0": -0.027362770499714938,
+  "b_total": 0.06792491395844824,
+  "b_spread": 0.01353713257515298,
+  "b_opp": 0.6231882498803039,
+  "nb_size": 46.54162353092165
+ },
+ "alpha1": {
+  "alpha1": -0.0817412028696462,
+  "se": 0.014775757386808147,
+  "n_targets": 8181
+ },
+ "P2b": {
+  "sigma_eta": 0.0,
+  "beta_vol": 0.2
+ },
+ "P3b": {
+  "sigma_nu": 0.1,
+  "lambda": 0.0
+ },
+ "P4": {
+  "alpha2": 0.02,
+  "family": "lognormal"
+ },
+ "adot_terciles_fit": [
+  6.147731069506469,
+  10.381946358142548
+ ],
+ "fit_rows": {
+  "rec": 1401,
+  "rush": 496,
+  "weeks": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ }
+}

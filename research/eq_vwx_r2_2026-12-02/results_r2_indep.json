@@ -1,0 +1,1687 @@
+{
+ "block": "indep",
+ "label": "second-look holdout (block previously viewed): 2024 wk10-18",
+ "lines": "PROXY (point-in-time sim_v7 median + 0.5)",
+ "bootstrap": "paired game bootstrap, B=2000, seed 7, 90% interval, resampling game_id",
+ "rec_yds": {
+  "n_rows": 1372,
+  "n_games": 134,
+  "absolute": {
+   "mc": {
+    "LL0": 0.68413,
+    "LL10": 0.62977,
+    "LL20": 0.52419,
+    "LL30": 0.40891,
+    "LLc": 0.60416,
+    "CRPS": 15.70252,
+    "slope_line+20": {
+     "slope": 0.7621,
+     "lo90": 0.5571,
+     "hi90": 0.989
+    }
+   },
+   "W_vol": {
+    "LL0": 0.675,
+    "LL10": 0.62329,
+    "LL20": 0.51693,
+    "LL30": 0.40277,
+    "LLc": 0.59597,
+    "CRPS": 15.35608,
+    "slope_line+20": {
+     "slope": 0.8769,
+     "lo90": 0.6571,
+     "hi90": 1.1413
+    }
+   },
+   "P3a": {
+    "LL0": 0.6758,
+    "LL10": 0.62294,
+    "LL20": 0.51542,
+    "LL30": 0.40174,
+    "LLc": 0.59561,
+    "CRPS": 15.32806,
+    "slope_line+20": {
+     "slope": 0.9118,
+     "lo90": 0.6952,
+     "hi90": 1.1715
+    }
+   },
+   "P3b": {
+    "LL0": 0.67533,
+    "LL10": 0.62371,
+    "LL20": 0.516,
+    "LL30": 0.40258,
+    "LLc": 0.59566,
+    "CRPS": 15.3415,
+    "slope_line+20": {
+     "slope": 0.8964,
+     "lo90": 0.6778,
+     "hi90": 1.1503
+    }
+   },
+   "P4": {
+    "LL0": 0.67766,
+    "LL10": 0.62599,
+    "LL20": 0.51665,
+    "LL30": 0.40157,
+    "LLc": 0.59715,
+    "CRPS": 15.37021,
+    "slope_line+20": {
+     "slope": 0.8823,
+     "lo90": 0.6612,
+     "hi90": 1.1388
+    }
+   }
+  },
+  "stages": {
+   "P3a": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.00832,
+      "lo90": -0.0172,
+      "hi90": 0.00039,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00683,
+      "lo90": -0.01547,
+      "hi90": 0.00151,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00878,
+      "lo90": -0.01604,
+      "hi90": -0.00175,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00717,
+      "lo90": -0.01363,
+      "hi90": -0.00099,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00855,
+      "lo90": -0.01557,
+      "hi90": -0.00181,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.37446,
+      "lo90": -0.56768,
+      "hi90": -0.17849,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": 0.01415,
+     "skill_LL20": 0.01675,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": true,
+     "noninf_LL0": true,
+     "noninf_CRPS": true,
+     "PASS": true,
+     "flags": []
+    },
+    "G_inc_vs_W_vol": {
+     "LL0": {
+      "mean": 0.0008,
+      "lo90": -0.00101,
+      "hi90": 0.00254,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00034,
+      "lo90": -0.00211,
+      "hi90": 0.00149,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00151,
+      "lo90": -0.00352,
+      "hi90": 0.00044,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00102,
+      "lo90": -0.00279,
+      "hi90": 0.00065,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00036,
+      "lo90": -0.00198,
+      "hi90": 0.00122,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.02802,
+      "lo90": -0.06963,
+      "hi90": 0.01313,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": 0.0006,
+     "skill_LL20": 0.00293,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00254 >= +0.002)"
+     ]
+    },
+    "PASS": false
+   },
+   "P3b": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.0088,
+      "lo90": -0.01812,
+      "hi90": 0.00038,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00606,
+      "lo90": -0.01479,
+      "hi90": 0.00268,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.0082,
+      "lo90": -0.01562,
+      "hi90": -0.00109,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00634,
+      "lo90": -0.01261,
+      "hi90": -0.0001,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.0085,
+      "lo90": -0.0158,
+      "hi90": -0.00145,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.36102,
+      "lo90": -0.55849,
+      "hi90": -0.16091,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": 0.01406,
+     "skill_LL20": 0.01564,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": true,
+     "noninf_LL0": true,
+     "noninf_CRPS": true,
+     "PASS": true,
+     "flags": []
+    },
+    "G_inc_vs_P3a": {
+     "LL0": {
+      "mean": -0.00047,
+      "lo90": -0.00159,
+      "hi90": 0.00071,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00077,
+      "lo90": -0.00044,
+      "hi90": 0.00208,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.00058,
+      "lo90": -0.00071,
+      "hi90": 0.00191,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.00083,
+      "lo90": -0.0003,
+      "hi90": 0.00208,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 5e-05,
+      "lo90": -0.00097,
+      "hi90": 0.00112,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.01344,
+      "lo90": -0.00736,
+      "hi90": 0.03635,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": -9e-05,
+     "skill_LL20": -0.00113,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": true,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": []
+    },
+    "vs_round1_W_vol": {
+     "LL0": {
+      "mean": 0.00033,
+      "lo90": -0.00146,
+      "hi90": 0.00218,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00042,
+      "lo90": -0.0014,
+      "hi90": 0.00234,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00093,
+      "lo90": -0.00288,
+      "hi90": 0.00101,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00019,
+      "lo90": -0.0021,
+      "hi90": 0.00163,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.0003,
+      "lo90": -0.00188,
+      "hi90": 0.00132,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.01458,
+      "lo90": -0.05664,
+      "hi90": 0.02778,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": 0.00051,
+     "skill_LL20": 0.00181,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00218 >= +0.002)"
+     ]
+    },
+    "PASS": false
+   },
+   "P4": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.00647,
+      "lo90": -0.01542,
+      "hi90": 0.00214,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00378,
+      "lo90": -0.01213,
+      "hi90": 0.00465,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00755,
+      "lo90": -0.01464,
+      "hi90": -0.00064,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00734,
+      "lo90": -0.01358,
+      "hi90": -0.00136,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00701,
+      "lo90": -0.01385,
+      "hi90": -0.0002,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.33232,
+      "lo90": -0.53058,
+      "hi90": -0.1384,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": 0.0116,
+     "skill_LL20": 0.0144,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": true,
+     "noninf_LL0": false,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00214 >= +0.002)"
+     ]
+    },
+    "G_inc_vs_P3b": {
+     "LL0": {
+      "mean": 0.00233,
+      "lo90": 0.0004,
+      "hi90": 0.0042,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00228,
+      "lo90": 0.00057,
+      "hi90": 0.00396,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.00065,
+      "lo90": -0.001,
+      "hi90": 0.00231,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.001,
+      "lo90": -0.00249,
+      "hi90": 0.00054,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.00149,
+      "lo90": 0.0,
+      "hi90": 0.00296,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.0287,
+      "lo90": -0.00016,
+      "hi90": 0.05744,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": -0.0025,
+     "skill_LL20": -0.00126,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00420 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.0574 >= +0.05)"
+     ]
+    },
+    "vs_round1_W_vol": {
+     "LL0": {
+      "mean": 0.00265,
+      "lo90": 0.00053,
+      "hi90": 0.00477,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00271,
+      "lo90": 0.00053,
+      "hi90": 0.00508,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00028,
+      "lo90": -0.0025,
+      "hi90": 0.00201,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00119,
+      "lo90": -0.0031,
+      "hi90": 0.00073,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.00118,
+      "lo90": -0.00066,
+      "hi90": 0.00302,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.01412,
+      "lo90": -0.02932,
+      "hi90": 0.05765,
+      "n_items": 1372,
+      "n_games": 134
+     },
+     "skill_LLc": -0.00199,
+     "skill_LL20": 0.00055,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00477 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.0576 >= +0.05)"
+     ]
+    },
+    "PASS": false,
+    "low_aDOT_crps_condition": true
+   }
+  },
+  "ref_vs_mc": {
+   "LL0": {
+    "mean": -0.00912,
+    "lo90": -0.01789,
+    "hi90": -0.00055,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "LL10": {
+    "mean": -0.00649,
+    "lo90": -0.0151,
+    "hi90": 0.00187,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "LL20": {
+    "mean": -0.00726,
+    "lo90": -0.01427,
+    "hi90": -0.00041,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "LL30": {
+    "mean": -0.00615,
+    "lo90": -0.01215,
+    "hi90": -0.0001,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "LLc": {
+    "mean": -0.00819,
+    "lo90": -0.01529,
+    "hi90": -0.00135,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "CRPS": {
+    "mean": -0.34644,
+    "lo90": -0.54371,
+    "hi90": -0.15276,
+    "n_items": 1372,
+    "n_games": 134
+   },
+   "skill_LLc": 0.01356,
+   "skill_LL20": 0.01386,
+   "targeted": "LL20",
+   "non_targeted": "LL0",
+   "superiority": true,
+   "noninf_LL0": true,
+   "noninf_CRPS": true,
+   "PASS": true,
+   "flags": []
+  },
+  "aDOT_terciles": {
+   "low_aDOT": {
+    "n": 422,
+    "P4_vs_P3b": {
+     "LL20": {
+      "mean": 0.00097,
+      "lo90": -0.00178,
+      "hi90": 0.00375,
+      "n_items": 422,
+      "n_games": 133
+     },
+     "LL30": {
+      "mean": 0.00034,
+      "lo90": -0.00223,
+      "hi90": 0.00298,
+      "n_items": 422,
+      "n_games": 133
+     },
+     "CRPS": {
+      "mean": -0.01219,
+      "lo90": -0.04236,
+      "hi90": 0.01843,
+      "n_items": 422,
+      "n_games": 133
+     }
+    },
+    "P4_vs_mc": {
+     "LL20": {
+      "mean": 0.00122,
+      "lo90": -0.00838,
+      "hi90": 0.01068,
+      "n_items": 422,
+      "n_games": 133
+     },
+     "LL30": {
+      "mean": 0.00133,
+      "lo90": -0.0093,
+      "hi90": 0.01223,
+      "n_items": 422,
+      "n_games": 133
+     },
+     "CRPS": {
+      "mean": -0.08616,
+      "lo90": -0.31745,
+      "hi90": 0.14017,
+      "n_items": 422,
+      "n_games": 133
+     }
+    }
+   },
+   "mid_aDOT": {
+    "n": 481,
+    "P4_vs_P3b": {
+     "LL20": {
+      "mean": 0.00033,
+      "lo90": -0.002,
+      "hi90": 0.00264,
+      "n_items": 481,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00199,
+      "lo90": -0.00458,
+      "hi90": 0.00053,
+      "n_items": 481,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.01058,
+      "lo90": -0.03459,
+      "hi90": 0.05369,
+      "n_items": 481,
+      "n_games": 134
+     }
+    },
+    "P4_vs_mc": {
+     "LL20": {
+      "mean": -0.01229,
+      "lo90": -0.02457,
+      "hi90": -0.00013,
+      "n_items": 481,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.01265,
+      "lo90": -0.02365,
+      "hi90": -0.0018,
+      "n_items": 481,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.43061,
+      "lo90": -0.77095,
+      "hi90": -0.0841,
+      "n_items": 481,
+      "n_games": 134
+     }
+    }
+   },
+   "high_aDOT": {
+    "n": 469,
+    "P4_vs_P3b": {
+     "LL20": {
+      "mean": 0.00069,
+      "lo90": -0.00254,
+      "hi90": 0.00428,
+      "n_items": 469,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00119,
+      "lo90": -0.00376,
+      "hi90": 0.00156,
+      "n_items": 469,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.08409,
+      "lo90": 0.01555,
+      "hi90": 0.15141,
+      "n_items": 469,
+      "n_games": 134
+     }
+    },
+    "P4_vs_mc": {
+     "LL20": {
+      "mean": -0.01057,
+      "lo90": -0.02524,
+      "hi90": 0.00415,
+      "n_items": 469,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00969,
+      "lo90": -0.02289,
+      "hi90": 0.00348,
+      "n_items": 469,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.453,
+      "lo90": -0.87487,
+      "hi90": -0.04176,
+      "n_items": 469,
+      "n_games": 134
+     }
+    }
+   },
+   "cut_points_from_fit_block": [
+    6.147731069506469,
+    10.381946358142548
+   ]
+  }
+ },
+ "rush_yds": {
+  "n_rows": 499,
+  "n_games": 134,
+  "absolute": {
+   "mc": {
+    "LL0": 0.69671,
+    "LL10": 0.62816,
+    "LL20": 0.55278,
+    "LL30": 0.45534,
+    "LLc": 0.62475,
+    "CRPS": 17.22498,
+    "slope_line+20": {
+     "slope": 0.6408,
+     "lo90": 0.3397,
+     "hi90": 0.9904
+    }
+   },
+   "X_script": {
+    "LL0": 0.66086,
+    "LL10": 0.6072,
+    "LL20": 0.54726,
+    "LL30": 0.4567,
+    "LLc": 0.60406,
+    "CRPS": 16.64139,
+    "slope_line+20": {
+     "slope": 0.7622,
+     "lo90": 0.4202,
+     "hi90": 1.131
+    }
+   },
+   "P1a": {
+    "LL0": 0.66158,
+    "LL10": 0.60843,
+    "LL20": 0.54821,
+    "LL30": 0.45618,
+    "LLc": 0.6049,
+    "CRPS": 16.6844,
+    "slope_line+20": {
+     "slope": 0.7449,
+     "lo90": 0.4013,
+     "hi90": 1.1091
+    }
+   },
+   "P1b": {
+    "LL0": 0.66341,
+    "LL10": 0.61071,
+    "LL20": 0.5514,
+    "LL30": 0.45835,
+    "LLc": 0.6074,
+    "CRPS": 16.72821,
+    "slope_line+20": {
+     "slope": 0.6864,
+     "lo90": 0.3488,
+     "hi90": 1.0495
+    }
+   },
+   "P2a": {
+    "LL0": 0.67618,
+    "LL10": 0.6231,
+    "LL20": 0.56525,
+    "LL30": 0.47117,
+    "LLc": 0.62071,
+    "CRPS": 17.18742,
+    "slope_line+20": {
+     "slope": 0.4215,
+     "lo90": 0.1278,
+     "hi90": 0.7244
+    }
+   },
+   "P2b": {
+    "LL0": 0.6762,
+    "LL10": 0.62309,
+    "LL20": 0.56388,
+    "LL30": 0.46964,
+    "LLc": 0.62004,
+    "CRPS": 17.20693,
+    "slope_line+20": {
+     "slope": 0.4362,
+     "lo90": 0.1132,
+     "hi90": 0.7665
+    }
+   },
+   "P1a_lin_control": {
+    "LL0": 0.66151,
+    "LL10": 0.60883,
+    "LL20": 0.54886,
+    "LL30": 0.45742,
+    "LLc": 0.60518,
+    "CRPS": 16.65576,
+    "slope_line+20": {
+     "slope": 0.7261,
+     "lo90": 0.3953,
+     "hi90": 1.0795
+    }
+   }
+  },
+  "stages": {
+   "P1a": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.03513,
+      "lo90": -0.05713,
+      "hi90": -0.01309,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.01974,
+      "lo90": -0.04073,
+      "hi90": 0.00205,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00457,
+      "lo90": -0.02496,
+      "hi90": 0.01634,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.00084,
+      "lo90": -0.01814,
+      "hi90": 0.01974,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.01985,
+      "lo90": -0.03832,
+      "hi90": -0.00126,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.54058,
+      "lo90": -1.03097,
+      "hi90": -0.07551,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": 0.03178,
+     "skill_LL0": 0.05042,
+     "targeted": "LL0",
+     "non_targeted": "LL20",
+     "superiority": true,
+     "noninf_LL20": false,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL20 (hi90 +0.01634 >= +0.002)"
+     ]
+    },
+    "G_inc_vs_X_script": {
+     "LL0": {
+      "mean": 0.00073,
+      "lo90": -0.00174,
+      "hi90": 0.00306,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00122,
+      "lo90": -0.00119,
+      "hi90": 0.00373,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.00094,
+      "lo90": -0.00134,
+      "hi90": 0.00322,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00052,
+      "lo90": -0.00297,
+      "hi90": 0.00189,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.00084,
+      "lo90": -0.00111,
+      "hi90": 0.00284,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.04301,
+      "lo90": -0.00497,
+      "hi90": 0.09288,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.00138,
+     "skill_LL0": -0.0011,
+     "targeted": "LL0",
+     "non_targeted": "LL20",
+     "superiority": false,
+     "noninf_LL20": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL20 (hi90 +0.00322 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.0929 >= +0.05)"
+     ]
+    },
+    "PASS": false
+   },
+   "P1b": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.0333,
+      "lo90": -0.05507,
+      "hi90": -0.01133,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.01745,
+      "lo90": -0.03874,
+      "hi90": 0.00419,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00138,
+      "lo90": -0.02195,
+      "hi90": 0.01934,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.00301,
+      "lo90": -0.01624,
+      "hi90": 0.02213,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.01734,
+      "lo90": -0.03608,
+      "hi90": 0.00178,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.49677,
+      "lo90": -0.99939,
+      "hi90": -0.00635,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": 0.02776,
+     "skill_LL0": 0.0478,
+     "targeted": "LL0",
+     "non_targeted": "LL20",
+     "superiority": true,
+     "noninf_LL20": false,
+     "noninf_CRPS": true,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL20 (hi90 +0.01934 >= +0.002)"
+     ]
+    },
+    "G_inc_vs_P1a": {
+     "LL0": {
+      "mean": 0.00183,
+      "lo90": -0.00107,
+      "hi90": 0.00471,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00229,
+      "lo90": -0.00104,
+      "hi90": 0.00565,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.00319,
+      "lo90": -1e-05,
+      "hi90": 0.00632,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.00217,
+      "lo90": -0.00105,
+      "hi90": 0.00527,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.00251,
+      "lo90": -8e-05,
+      "hi90": 0.00514,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.04381,
+      "lo90": -0.02639,
+      "hi90": 0.11293,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.00415,
+     "skill_LL0": -0.00276,
+     "targeted": "LL0",
+     "non_targeted": "LL20",
+     "superiority": false,
+     "noninf_LL20": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL20 (hi90 +0.00632 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.1129 >= +0.05)"
+     ]
+    },
+    "vs_round1_X_script": {
+     "LL0": {
+      "mean": 0.00255,
+      "lo90": -0.00067,
+      "hi90": 0.00566,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.00351,
+      "lo90": 0.00018,
+      "hi90": 0.00693,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.00414,
+      "lo90": 0.0009,
+      "hi90": 0.00755,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.00165,
+      "lo90": -0.00166,
+      "hi90": 0.00502,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.00334,
+      "lo90": 0.00044,
+      "hi90": 0.00617,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.08682,
+      "lo90": 0.0082,
+      "hi90": 0.16348,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.00554,
+     "skill_LL0": -0.00386,
+     "targeted": "LL0",
+     "non_targeted": "LL20",
+     "superiority": false,
+     "noninf_LL20": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL20 (hi90 +0.00755 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.1635 >= +0.05)"
+     ]
+    },
+    "PASS": false
+   },
+   "P2a": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.02054,
+      "lo90": -0.04649,
+      "hi90": 0.00582,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00506,
+      "lo90": -0.02981,
+      "hi90": 0.02059,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.01247,
+      "lo90": -0.01209,
+      "hi90": 0.03839,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.01583,
+      "lo90": -0.00726,
+      "hi90": 0.03945,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00404,
+      "lo90": -0.02648,
+      "hi90": 0.01957,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.03756,
+      "lo90": -0.6277,
+      "hi90": 0.57789,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": 0.00646,
+     "skill_LL20": -0.02255,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00582 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.5779 >= +0.05)"
+     ]
+    },
+    "G_inc_vs_P1b": {
+     "LL0": {
+      "mean": 0.01277,
+      "lo90": 0.00503,
+      "hi90": 0.02056,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.01239,
+      "lo90": 0.00483,
+      "hi90": 0.02044,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.01385,
+      "lo90": 0.00596,
+      "hi90": 0.02212,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.01282,
+      "lo90": 0.00494,
+      "hi90": 0.02122,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.01331,
+      "lo90": 0.00591,
+      "hi90": 0.02091,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.45921,
+      "lo90": 0.2527,
+      "hi90": 0.67162,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.02191,
+     "skill_LL20": -0.02512,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.02056 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.6716 >= +0.05)"
+     ]
+    },
+    "vs_round1_X_script": {
+     "LL0": {
+      "mean": 0.01532,
+      "lo90": 0.00605,
+      "hi90": 0.02466,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.0159,
+      "lo90": 0.00675,
+      "hi90": 0.02564,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.01799,
+      "lo90": 0.00889,
+      "hi90": 0.02763,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.01447,
+      "lo90": 0.00535,
+      "hi90": 0.02475,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.01665,
+      "lo90": 0.00788,
+      "hi90": 0.0255,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.54603,
+      "lo90": 0.3076,
+      "hi90": 0.79394,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.02757,
+     "skill_LL20": -0.03286,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.02466 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.7939 >= +0.05)"
+     ]
+    },
+    "PASS": false
+   },
+   "P2b": {
+    "G_mc": {
+     "LL0": {
+      "mean": -0.02051,
+      "lo90": -0.04556,
+      "hi90": 0.00467,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -0.00508,
+      "lo90": -0.02921,
+      "hi90": 0.01977,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.0111,
+      "lo90": -0.01333,
+      "hi90": 0.03653,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.0143,
+      "lo90": -0.00848,
+      "hi90": 0.03763,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00471,
+      "lo90": -0.02674,
+      "hi90": 0.01853,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": -0.01805,
+      "lo90": -0.60822,
+      "hi90": 0.57821,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": 0.00753,
+     "skill_LL20": -0.02007,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00467 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.5782 >= +0.05)"
+     ]
+    },
+    "G_inc_vs_P2a": {
+     "LL0": {
+      "mean": 3e-05,
+      "lo90": -0.00237,
+      "hi90": 0.00244,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": -1e-05,
+      "lo90": -0.0029,
+      "hi90": 0.00268,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": -0.00137,
+      "lo90": -0.00497,
+      "hi90": 0.00213,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": -0.00153,
+      "lo90": -0.00616,
+      "hi90": 0.00295,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": -0.00067,
+      "lo90": -0.00328,
+      "hi90": 0.00181,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.01952,
+      "lo90": -0.03874,
+      "hi90": 0.07672,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": 0.00108,
+     "skill_LL20": 0.00243,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.00244 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.0767 >= +0.05)"
+     ]
+    },
+    "vs_round1_X_script": {
+     "LL0": {
+      "mean": 0.01535,
+      "lo90": 0.00722,
+      "hi90": 0.02319,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL10": {
+      "mean": 0.01588,
+      "lo90": 0.00826,
+      "hi90": 0.02416,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL20": {
+      "mean": 0.01661,
+      "lo90": 0.00882,
+      "hi90": 0.02479,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LL30": {
+      "mean": 0.01294,
+      "lo90": 0.0052,
+      "hi90": 0.02129,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "LLc": {
+      "mean": 0.01598,
+      "lo90": 0.0087,
+      "hi90": 0.02355,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "CRPS": {
+      "mean": 0.56554,
+      "lo90": 0.33914,
+      "hi90": 0.80261,
+      "n_items": 499,
+      "n_games": 134
+     },
+     "skill_LLc": -0.02646,
+     "skill_LL20": -0.03036,
+     "targeted": "LL20",
+     "non_targeted": "LL0",
+     "superiority": false,
+     "noninf_LL0": false,
+     "noninf_CRPS": false,
+     "PASS": false,
+     "flags": [
+      "NON-INFERIORITY FAIL at LL0 (hi90 +0.02319 >= +0.002)",
+      "NON-INFERIORITY FAIL on CRPS (hi90 +0.8026 >= +0.05)"
+     ]
+    },
+    "PASS": false
+   }
+  },
+  "ref_vs_mc": {
+   "LL0": {
+    "mean": -0.03586,
+    "lo90": -0.05749,
+    "hi90": -0.01408,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL10": {
+    "mean": -0.02096,
+    "lo90": -0.04152,
+    "hi90": 0.00084,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL20": {
+    "mean": -0.00552,
+    "lo90": -0.02584,
+    "hi90": 0.01515,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL30": {
+    "mean": 0.00136,
+    "lo90": -0.01757,
+    "hi90": 0.01995,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LLc": {
+    "mean": -0.02069,
+    "lo90": -0.03889,
+    "hi90": -0.00188,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "CRPS": {
+    "mean": -0.58359,
+    "lo90": -1.06683,
+    "hi90": -0.12221,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "skill_LLc": 0.03311,
+   "skill_LL0": 0.05147,
+   "targeted": "LL0",
+   "non_targeted": "LL20",
+   "superiority": true,
+   "noninf_LL20": false,
+   "noninf_CRPS": true,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.01515 >= +0.002)"
+   ]
+  },
+  "P1a_lin_control_vs_X_script": {
+   "LL0": {
+    "mean": 0.00065,
+    "lo90": -0.00162,
+    "hi90": 0.00288,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL10": {
+    "mean": 0.00163,
+    "lo90": -0.00073,
+    "hi90": 0.00395,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL20": {
+    "mean": 0.00159,
+    "lo90": -0.00067,
+    "hi90": 0.00382,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL30": {
+    "mean": 0.00072,
+    "lo90": -0.00182,
+    "hi90": 0.00332,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LLc": {
+    "mean": 0.00112,
+    "lo90": -0.00077,
+    "hi90": 0.00288,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "CRPS": {
+    "mean": 0.01437,
+    "lo90": -0.03147,
+    "hi90": 0.06068,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "skill_LLc": -0.00186,
+   "skill_LL0": -0.00099,
+   "targeted": "LL0",
+   "non_targeted": "LL20",
+   "superiority": false,
+   "noninf_LL20": false,
+   "noninf_CRPS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.00382 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.0607 >= +0.05)"
+   ]
+  },
+  "P1a_vs_P1a_lin_control": {
+   "LL0": {
+    "mean": 7e-05,
+    "lo90": -0.00208,
+    "hi90": 0.0023,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL10": {
+    "mean": -0.0004,
+    "lo90": -0.00239,
+    "hi90": 0.00177,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL20": {
+    "mean": -0.00065,
+    "lo90": -0.00274,
+    "hi90": 0.00154,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LL30": {
+    "mean": -0.00124,
+    "lo90": -0.00355,
+    "hi90": 0.00112,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "LLc": {
+    "mean": -0.00029,
+    "lo90": -0.00194,
+    "hi90": 0.00145,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "CRPS": {
+    "mean": 0.02864,
+    "lo90": -0.01299,
+    "hi90": 0.07182,
+    "n_items": 499,
+    "n_games": 134
+   },
+   "skill_LLc": 0.00047,
+   "skill_LL0": -0.00011,
+   "targeted": "LL0",
+   "non_targeted": "LL20",
+   "superiority": false,
+   "noninf_LL20": true,
+   "noninf_CRPS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.0718 >= +0.05)"
+   ]
+  },
+  "carries_by_margin_quartile": {
+   "backup": {
+    "n_rows": 243,
+    "P1a_sim_carries_by_sim_margin_q1..q4": [
+     5.85,
+     6.45,
+     6.95,
+     7.64
+    ],
+    "P1b_sim_carries_by_sim_margin_q1..q4": [
+     5.74,
+     6.42,
+     7.04,
+     7.86
+    ],
+    "realized_carries_by_realized_margin_q1..q4": [
+     6.23,
+     6.19,
+     6.21,
+     7.2
+    ]
+   },
+   "lead": {
+    "n_rows": 231,
+    "P1a_sim_carries_by_sim_margin_q1..q4": [
+     13.6,
+     15.01,
+     16.17,
+     17.78
+    ],
+    "P1b_sim_carries_by_sim_margin_q1..q4": [
+     13.66,
+     15.01,
+     16.03,
+     16.56
+    ],
+    "realized_carries_by_realized_margin_q1..q4": [
+     12.21,
+     14.93,
+     16.81,
+     16.18
+    ]
+   },
+   "passing_down": {
+    "n_rows": 25,
+    "P1a_sim_carries_by_sim_margin_q1..q4": [
+     3.63,
+     4.0,
+     4.34,
+     4.83
+    ],
+    "P1b_sim_carries_by_sim_margin_q1..q4": [
+     3.44,
+     3.99,
+     4.44,
+     5.14
+    ],
+    "realized_carries_by_realized_margin_q1..q4": [
+     2.43,
+     5.86,
+     3.0,
+     8.78
+    ]
+   }
+  }
+ }
+}

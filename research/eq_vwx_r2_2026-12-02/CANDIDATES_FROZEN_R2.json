@@ -1,0 +1,106 @@
+{
+ "what": "Round-2 V/W/X candidates (t560u). Frozen after the 2024 second-look holdout was scored under PREREGISTRATION_R2.md.",
+ "frozen_utc": "2026-12-02T13:07:27Z",
+ "git_head_before_freeze": "f96bd36b14d42df1b642f12375a696b3a6009655",
+ "holdout_label": "second-look holdout (block previously viewed): 2024 wk10-18",
+ "stage_outcomes": {
+  "P1a": {
+   "market": "rush_yds",
+   "G_mc_PASS": false,
+   "G_inc_vs_X_script_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.01634 >= +0.002)",
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.00322 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.0929 >= +0.05)"
+   ]
+  },
+  "P1b": {
+   "market": "rush_yds",
+   "G_mc_PASS": false,
+   "G_inc_vs_P1a_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.01934 >= +0.002)",
+    "NON-INFERIORITY FAIL at LL20 (hi90 +0.00632 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.1129 >= +0.05)"
+   ]
+  },
+  "P2a": {
+   "market": "rush_yds",
+   "G_mc_PASS": false,
+   "G_inc_vs_P1b_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00582 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.5779 >= +0.05)",
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.02056 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.6716 >= +0.05)"
+   ]
+  },
+  "P2b": {
+   "market": "rush_yds",
+   "G_mc_PASS": false,
+   "G_inc_vs_P2a_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00467 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.5782 >= +0.05)",
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00244 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.0767 >= +0.05)"
+   ]
+  },
+  "P3a": {
+   "market": "rec_yds",
+   "G_mc_PASS": true,
+   "G_inc_vs_W_vol_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00254 >= +0.002)"
+   ]
+  },
+  "P3b": {
+   "market": "rec_yds",
+   "G_mc_PASS": true,
+   "G_inc_vs_P3a_PASS": false,
+   "PASS": false,
+   "flags": []
+  },
+  "P4": {
+   "market": "rec_yds",
+   "G_mc_PASS": false,
+   "G_inc_vs_P3b_PASS": false,
+   "PASS": false,
+   "flags": [
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00214 >= +0.002)",
+    "NON-INFERIORITY FAIL at LL0 (hi90 +0.00420 >= +0.002)",
+    "NON-INFERIORITY FAIL on CRPS (hi90 +0.0574 >= +0.05)"
+   ]
+  },
+  "P5_V2": {
+   "rule": {
+    "snap_crps_superior": false,
+    "noninf_target": true,
+    "noninf_carry": false,
+    "PASS": false
+   },
+   "PASS": false
+  }
+ },
+ "candidates_frozen_primary": [],
+ "candidates_frozen_secondary": [],
+ "result": "NO round-2 stage passed its pre-registered gates (G-mc and G-inc for W/X, the V rule for V). Under the pre-registration nothing new is frozen for the 2026 Weeks 13-16 lockbox, so no round-2 Week 13 predictions are written. The round-1 freeze (CANDIDATES_FROZEN_WX.json W_vol / X_script_hier, 7:33 AM ET Week 13 predictions) and the QDRE-N+DOOE blend (e47b91a8) are unchanged and remain the prospective evaluation.",
+ "code_sha256": {
+  "engines/equations/eq_x2.py": "1c4433ecb6a9617effe6ad748129c41dd4a55b00edb9776624c2f198ae34317e",
+  "engines/equations/eq_w2.py": "c59520132463a18191da9a18304feaee392a549752cc5606f6a854449ff6474a",
+  "engines/equations/eq_v2.py": "fde62aaae84a6c5dabffdc5cced66190b90b6528d32565c85e487a67702eaa13",
+  "engines/equations/flags_r2.py": "2aa1baa2fdda05f8198c58c859409ddc5122b9f4c16f534d525c1adebd43e13b",
+  "research/eq_vwx_r2_2026-12-02/run_r2.py": "4a17de362c8064c2743632982d29f0fca93ee1246e9621757ee22ed48a5bc0f1",
+  "research/eq_vwx_r2_2026-12-02/run_v2.py": "d31617b3cc36d10724bcaf067cc00f905eb0bd572d16874570daf4103043c0dc",
+  "research/eq_vwx_r2_2026-12-02/fit_r2.json": "22415116a360b1e099fd57c4faf4bbc22dad5102dba658f6a679e2641624cb7d",
+  "research/eq_vwx_r2_2026-12-02/v2_model_2025.json": "99c4a825ecbc986ba3d82cd6bb64f2a5430e10e211264b8a94c7f7396e44c178",
+  "research/eq_vwx_r2_2026-12-02/PREREGISTRATION_R2.md": "d7c0a76a7c7f9c21560589592117e46aab668a79006b5f57afccd8f01dbf54f4"
+ },
+ "projection_ready": false,
+ "production_weights_changed": false
+}
