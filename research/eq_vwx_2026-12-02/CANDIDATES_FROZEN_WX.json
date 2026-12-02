@@ -1,0 +1,62 @@
+{
+ "what": "Equations W and X candidate settings, frozen before the reserved independent block (2024 wk10-18) is scored and before the prospective block (2026 wk13-16).",
+ "frozen_utc": "2026-12-02T12:16:22Z",
+ "fit_block": "2025 weeks 10-18 (even weeks for the grids; settings in fit_choices.json)",
+ "exploratory_block": "2026 weeks 4-12 (already examined by earlier PRs; reported, never decisive)",
+ "independent_block": "2024 weeks 10-18 (sim_v7 walk-forward generated for this PR by simv7_bt24.py; no V/W/X hypothesis was looked at on it before this freeze)",
+ "prospective_block": "2026 weeks 13-16",
+ "candidates": {
+  "W_primary": "W_vol (Equation W volume model + per-catch law chosen on fit block: gamma)",
+  "W_secondary": [
+   "W_mixF (ordinary/explosive mixture with deep rate, aDOT, archetype, explosive history)",
+   "W_mix0",
+   "W_wholeplay",
+   "W_vol_noenv"
+  ],
+  "X_primary": "X_script_hier (script-path carries with team lead slopes, ridge 400.0; league per-carry tail, game shift s=1.0)",
+  "X_secondary": [
+   "X_script (pooled lead slope)",
+   "X_tail (engine carries + league tail + game shift)",
+   "X_tail_noshift"
+  ]
+ },
+ "baseline": "sim_v7 mc (production engine draws). gr and spatial reported alongside.",
+ "decision_rule": "A candidate 'beats the baseline' on a block only if the 90% paired game-bootstrap interval of (candidate - mc) log loss at line+0 AND at line+20 is entirely below 0, and CRPS is not significantly worse. Single thresholds or blocks alone never change a default; anything adopted still needs Rico's OK.",
+ "config": {
+  "W": {
+   "volume": {
+    "b0": -0.032010086734667056,
+    "b_total": 0.08520357719788009,
+    "b_spread": 0.0027481088588688675,
+    "nb_size": 42.133735498084185
+   },
+   "pi_coef": [
+    -1.7944482309246843,
+    0.5063127289010578,
+    -0.1601907799564444,
+    0.5662116610161126,
+    -0.04177839727136972,
+    -0.0838813526241046
+   ],
+   "vol_law": "gamma",
+   "kappa": 60.0,
+   "lam_def": 0.5
+  },
+  "X": {
+   "sigma": 13.224309022263895,
+   "plays_b_total": 0.006820864543082074,
+   "s_game": 1.0,
+   "kappa": 10.0,
+   "hier_ridge": 400.0
+  }
+ },
+ "code_sha256": {
+  "engines/equations/__init__.py": "5042c34840f7198b340f50ee84f066a8c82de1a5293cce8c971388c6123d8aa5",
+  "engines/equations/common.py": "0d95b967220b45685d50462cddf28d3a0e78f7dc1a1e70b87af8267d5c7f1a5e",
+  "engines/equations/eq_w.py": "c7f56d36ada005e75334e3484c575b423301816a499ed7ead9217bafe45f31cd",
+  "engines/equations/eq_x.py": "07d431f759e31981ddade8fdd158e679c824d36c7a270b1f66659e21d0615ff6",
+  "research/eq_vwx_2026-12-02/run_wx.py": "540263d738be65c899105c600141d73c42776b6728e2e1bfac313c3b13cbb31e",
+  "research/eq_vwx_2026-12-02/fit_choices.json": "c8dbfeda26bc25ab12d7025ddb17293babfe7b7c2adeec0675852f89b73fe1d7",
+  "research/eq_vwx_2026-12-02/simv7_bt24.py": "beae1fa7abe535e6cd3427dd570f85a1b84901fe2bffd0f2e03c60a208f5d925"
+ }
+}
