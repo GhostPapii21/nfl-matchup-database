@@ -36,3 +36,16 @@ adjustment (backtest: only wind >= 15 mph matters).
 
 Final Wednesday report (~21Z Dec 2) and official inactives (~90 min before kickoff, ~23:45Z Dec 3, Rico's rule):
 if Royals is ruled out add him to `exclude_add` in every scenario; if Kyren or Higbee is out use S4 / add Higbee.
+
+## Final Wednesday report check (2026-12-02 21:30 UTC)
+
+* KC: Walker (groin) no game status, returns (S1-S3 cover his workload). Royals (ankle) OUT; he was not among the
+  modeled players in any scenario (no recent usage), so excluding him changes nothing. OL Trey Smith and Jaylon Moore
+  OUT, Ezeudu questionable: individual linemen are not modeled, no adjustment.
+* LA: Kyren Williams and Higbee no designation (S4 is now a contingency only); C Coleman Shelton OUT (not modeled).
+* Sources: chiefs.com Week 13 report; arrowheadpride.com final report (12-02 1:30 PM ET); therams.com Week 13 report;
+  Schefter on Kyren/Higbee.
+* No scenario input changed, so no re-run. Next re-run trigger: official inactives ~90 min before kickoff.
+
+Sunday QBs, same check: Purdy limited Wednesday (ankle); Beck (back) did not practice and LaFleur said Arizona is
+preparing as if Slovis starts. Both conditional branches already exist; still not weighted.
