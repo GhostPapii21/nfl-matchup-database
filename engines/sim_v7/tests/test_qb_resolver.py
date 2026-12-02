@@ -14,12 +14,12 @@ def player(pid, name, team="NE", position="QB"):
 
 def ev(pid, status, source="official_team_starter_announcement", *, team="NE",
        at="2026-12-01T16:00:00Z", probability=None, depth_rank=None,
-       url=URL, position="QB"):
+       url=URL, position="QB", condition=None):
     return {"player_id": pid, "team_id": team, "position": position,
             "source_kind": source, "status": status, "source_url": url,
             "published_at": at, "retrieved_at": at, "effective_at": at,
             "detail": "test evidence fixture", "probability": probability,
-            "depth_rank": depth_rank}
+            "depth_rank": depth_rank, "condition": condition}
 
 
 def active(pid, *, team="NE", source="nflverse_roster", status="active", position="QB",
@@ -64,6 +64,21 @@ def test_two_supported_scenarios_require_explicit_probabilities_summing_to_one()
                   ev("D2", "scenario", "official_coach_statement", probability=.3)])
     assert r.status == "SUPPORTED_SCENARIOS"
     assert sum(x["probability"] for x in r.scenarios) == pytest.approx(1)
+
+
+def test_unweighted_conditional_scenarios_are_explicit_and_have_no_probability():
+    r = resolve_starting_qb(team_id="SF", as_of=ASOF,
+        candidates=[player("PURDY", "Brock Purdy", team="SF"),
+                    player("MAC", "Mac Jones", team="SF")],
+        evidence=[active("PURDY", team="SF", at="2026-12-01T16:00:00Z"),
+                  active("MAC", team="SF", at="2026-12-01T16:00:00Z"),
+                  ev("PURDY", "scenario", "official_coach_statement", team="SF",
+                     condition="if medically cleared for Week 13"),
+                  ev("MAC", "scenario", "official_depth_chart", team="SF",
+                     condition="if Purdy is not cleared; conditional fallback, not confirmed")])
+    assert r.status == "CONDITIONAL_SCENARIOS"
+    assert {s["player_id"] for s in r.scenarios} == {"PURDY", "MAC"}
+    assert all(s["probability"] is None and s["condition"] for s in r.scenarios)
 
 
 def test_scenario_probabilities_cannot_be_invented_or_fail_to_sum_to_one():
@@ -147,6 +162,46 @@ def test_official_game_inactive_overrides_earlier_expected_starter():
             candidates=[player("D1", "DeVito"), player("D2", "Morton")],
             evidence=[active("D1"), active("D2"), ev("D1", "starter"),
                       ev("D1", "game_inactive", "official_game_inactives")])
+
+
+def test_week_12_inactive_roster_membership_does_not_make_week_13_player_inactive():
+    r = resolve_starting_qb(team_id="SF", as_of=ASOF,
+        candidates=[player("PURDY", "Brock Purdy", team="SF"),
+                    player("MAC", "Mac Jones", team="SF")],
+        # The weekly roster row is membership evidence. Its INA participation
+        # code is deliberately normalized to active_roster by the caller.
+        evidence=[active("PURDY", team="SF", at="2026-12-01T16:00:00Z"),
+                  active("MAC", team="SF", at="2026-12-01T16:00:00Z"),
+                  ev("PURDY", "scenario", "official_coach_statement", team="SF",
+                     condition="if medically cleared for Week 13"),
+                  ev("MAC", "scenario", "official_depth_chart", team="SF",
+                     condition="if Purdy is not cleared")])
+    assert "PURDY" in {s["player_id"] for s in r.scenarios}
+
+
+def test_current_official_inactive_still_vetoes_unweighted_scenario():
+    with pytest.raises(QBResolutionError, match="QB_STARTER_UNRESOLVED"):
+        resolve_starting_qb(team_id="SF", as_of=ASOF,
+            candidates=[player("PURDY", "Brock Purdy", team="SF"),
+                        player("MAC", "Mac Jones", team="SF")],
+            evidence=[active("PURDY", team="SF"), active("MAC", team="SF"),
+                      ev("PURDY", "scenario", "official_coach_statement", team="SF",
+                         condition="if medically cleared for Week 13"),
+                      ev("MAC", "scenario", "official_depth_chart", team="SF",
+                         condition="if Purdy is not cleared"),
+                      ev("PURDY", "game_inactive", "official_game_inactives", team="SF")])
+
+
+def test_unknown_chart_publication_time_uses_observed_cutoff_without_fabricating_it():
+    row = ev("D1", "depth_one", "official_depth_chart", at="2026-12-02T11:59:00Z",
+             depth_rank=1) | {"published_at": None,
+                              "retrieved_at": "2026-12-02T11:59:00Z",
+                              "effective_at": "2026-12-02T11:59:00Z"}
+    r = resolve_starting_qb(team_id="NE", as_of=ASOF,
+        candidates=[player("D1", "DeVito")], evidence=[active("D1"), row])
+    assert r.status == "EXPECTED_STARTER"
+    chart = next(e for e in r.evidence if e["source_kind"] == "official_depth_chart")
+    assert chart["published_at"] is None
 
 
 def test_identity_must_be_qb_and_team_matched():
