@@ -300,6 +300,12 @@ def game_config(game_id: str, as_of: str | None = None,
                    json.dumps(qb_resolution, sort_keys=True).encode()).hexdigest(),
                exclude=sorted(excl), market_source=b["market"].get("source"), board_file=os.path.relpath(path, D.REPO),
                board_sha256=D.sha256_file(path))
+    # Keep every downstream QB-specific diagnostic on the resolved branch.
+    # Several profile builders consume board.game.listed_qbs instead of cfg;
+    # leaving packet names here would make them disagree with MC/GR inputs.
+    b["game"]["listed_qbs"] = dict(starter_qbs)
+    b["game"]["listed_qb_ids"] = dict(starter_qb_ids)
+    b["game"]["qb_scenario_id"] = (qb_scenario or {}).get("scenario_id")
     cfg["defensive_profiles"] = {D.NV.get(t, t): p for t, p in DEF.profiles(b, cutoff=SOURCE_CUTOFF).items()}
     return cfg, b
 
