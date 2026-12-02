@@ -37,7 +37,9 @@ BOOK_MARKETS = {"receptions": "receptions", "receiving_yards": "rec_yds", "rushi
                 "passing_yards": "pass_yds", "passing_tds": "pass_td", "passing_completions": "pass_cmp",
                 "passing_attempts": "pass_att", "rushing_attempts": "rush_att",
                 "rush_rec_yards":"rush_rec_yds", "carries":"rush_att", "targets":"targets"}
-OUT_STATUSES = {"out", "injured reserve", "doubtful", "physically unable to perform", "suspended"}
+# "reserve list" and the non-football labels come from the board's weekly-roster fill-in (dashboard.extras.roster_reserve)
+OUT_STATUSES = {"out", "injured reserve", "doubtful", "physically unable to perform", "suspended", "reserve list",
+                "non-football injury", "non-football illness"}
 
 
 def norm(name: str) -> str:
