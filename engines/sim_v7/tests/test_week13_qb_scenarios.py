@@ -38,6 +38,8 @@ def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(mo
     assert not _contains_numeric_probability(manifest)
     monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-06")
     cfg, board = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path))
+    assert cfg["qb_roster_source"]["sha256"] == manifest["roster_snapshot"]["sha256"]
+    assert cli.D.sha256_file(ROOT / cfg["qb_roster_source"]["local_path"]) == manifest["roster_snapshot"]["sha256"]
     assert cfg["starter_qb_ids"] == expected_ids
     assert board["game"]["listed_qbs"] == cfg["starter_qbs"]
     assert board["game"]["listed_qb_ids"] == expected_ids
@@ -65,3 +67,14 @@ def test_scenario_inputs_preserve_week12_ina_as_historical_not_week13_inactive()
         assert uncertainty["week12_roster_status"] == "INA"
         assert uncertainty["week13_status"] == "unresolved as of cutoff"
         assert "not a Week 13 inactive" in uncertainty["note"]
+
+def test_scenario_refuses_when_pinned_roster_bytes_do_not_match(monkeypatch):
+    path = INPUTS / "buf_ne_confirmed.json"
+    manifest = json.loads(path.read_text())
+    real = cli.D.sha256_file
+    monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-06")
+    monkeypatch.setattr(cli.D, "sha256_file",
+                        lambda p: "0" * 64 if str(p).endswith(cli.ROSTER_2026_REFRESH) else real(p))
+    with pytest.raises(cli.QBResolutionError, match="local roster bytes") as e:
+        cli.game_config(manifest["game_id"], as_of=manifest["as_of"], qb_scenario_file=str(path))
+    assert e.value.code == "QB_ROSTER_BYTES_MISMATCH"

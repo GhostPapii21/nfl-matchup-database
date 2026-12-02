@@ -54,10 +54,20 @@ RESERVE_STATUSES = {"RES", "SUS", "PUP", "NON", "EXE"}
 ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
 
 
-def _latest_roster(week: int, teams: set):
-    """Each team's latest published nflverse weekly roster up to `week` (the upcoming week's is usually not out)."""
+ROSTER_2026_REFRESH = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261202T1208Z.parquet"
+ROSTER_SOURCE_URL = "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+PINNED_ROSTERS = {
+    "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653":
+        (ROSTER_2026, "2026-12-01T15:07:00+00:00"),
+    "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1":
+        (ROSTER_2026_REFRESH, "2026-12-02T12:08:54+00:00"),
+}
+
+
+def _latest_roster(week: int, teams: set, relpath: str = ROSTER_2026):
+    """Each team's latest published nflverse weekly roster up to `week`."""
     import pandas as pd
-    r = pd.read_parquet(os.path.join(D.REPO, ROSTER_2026))
+    r = pd.read_parquet(os.path.join(D.REPO, relpath))
     r = r[r.team.map(lambda t: D.NV.get(t, t)).isin(teams) & (r.week <= week) & r.gsis_id.notna()]
     last = r.groupby("team").week.transform("max")
     return r[r.week == last]
@@ -115,15 +125,6 @@ def game_config(game_id: str, as_of: str | None = None,
     for side in b.get("sides", {}).values():
         for inj in side.get("offense_injuries", []) or []:
             listed[norm(inj.get("player"))] = str(inj.get("espn") or inj.get("game_status") or "").lower()
-    returning = set()
-    ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
-    for x in ros.itertuples(index=False):
-        st = listed.get(norm(x.full_name))
-        if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
-            excl.add(x.gsis_id)
-        elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
-            returning.add(x.gsis_id)
-    returning -= excl
 
     # Stable GSIS identities come from the current (latest available) weekly
     # roster. If the listed QB is unavailable or missing, only a structured,
@@ -135,24 +136,46 @@ def game_config(game_id: str, as_of: str | None = None,
     source_as_of = as_of or datetime.now(timezone.utc).isoformat()
     qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of)
     source_manifest = b.get("sources") or {}
-    roster_source = source_manifest.get("rosters") or {}
-    if qb_scenario is not None:
-        declared_roster = qb_scenario.get("roster_snapshot") or {}
-        if (declared_roster.get("sha256") != roster_source.get("sha256") or
-                declared_roster.get("retrieved_utc") != roster_source.get("retrieved_utc")):
-            raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
-                "scenario roster snapshot does not match the game board source manifest")
-    roster_snapshot_available = True
+    board_roster = source_manifest.get("rosters") or {}
+    declared_roster = (qb_scenario or {}).get("roster_snapshot") or {}
+    board_hash = board_roster.get("sha256")
+    if qb_scenario is not None and (
+            board_hash not in PINNED_ROSTERS
+            or declared_roster.get("sha256") != board_hash
+            or declared_roster.get("retrieved_utc") != board_roster.get("retrieved_utc")):
+        raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
+            "scenario roster snapshot does not match a pinned game board roster")
+    # The latest board and the resolver's local file are distinct inputs.
+    # Report the actual file, and never pair unverified bytes with a board hash.
+    actual_hash = board_hash if board_hash in PINNED_ROSTERS else next(iter(PINNED_ROSTERS))
+    actual_path, pinned_as_of = PINNED_ROSTERS[actual_hash]
+    roster_observed = board_roster.get("retrieved_utc") if actual_hash == board_hash else pinned_as_of
+    roster_source = {"url": ROSTER_SOURCE_URL, "retrieved_utc": roster_observed,
+                     "sha256": actual_hash, "local_path": actual_path}
+    absolute_roster = os.path.join(D.REPO, actual_path)
+    if not os.path.isfile(absolute_roster) or D.sha256_file(absolute_roster) != actual_hash:
+        raise QBResolutionError("QB_ROSTER_BYTES_MISMATCH",
+            f"local roster bytes do not match the pinned checksum: {actual_path}")
     try:
-        roster_retrieved = datetime.fromisoformat(
-            str(roster_source["retrieved_utc"]).replace("Z", "+00:00"))
+        roster_retrieved = datetime.fromisoformat(str(roster_observed).replace("Z", "+00:00"))
         point_in_time = datetime.fromisoformat(source_as_of.replace("Z", "+00:00"))
-        if roster_retrieved.tzinfo is None or point_in_time.tzinfo is None:
-            roster_snapshot_available = False
-        else:
-            roster_snapshot_available = roster_retrieved <= point_in_time
-    except (KeyError, TypeError, ValueError):
+        roster_snapshot_available = (
+            roster_retrieved.tzinfo is not None and point_in_time.tzinfo is not None
+            and roster_retrieved <= point_in_time)
+    except (TypeError, ValueError):
         roster_snapshot_available = False
+    if qb_scenario is not None and not roster_snapshot_available:
+        raise QBResolutionError("QB_SCENARIO_ROSTER_AFTER_CUTOFF",
+            "pinned roster was not observed by the scenario cutoff")
+    returning = set()
+    ros = _latest_roster(int(game_id.split("_")[1]), {home, away}, actual_path) if roster_snapshot_available else ()
+    for x in (ros.itertuples(index=False) if roster_snapshot_available else []):
+        st = listed.get(norm(x.full_name))
+        if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
+            excl.add(x.gsis_id)
+        elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
+            returning.add(x.gsis_id)
+    returning -= excl
     roster_qbs: dict[str, list[dict]] = {home: [], away: []}
     for row in (ros.itertuples(index=False) if roster_snapshot_available else []):
         team = D.NV.get(str(getattr(row, "team", "")), str(getattr(row, "team", "")))
@@ -292,6 +315,7 @@ def game_config(game_id: str, as_of: str | None = None,
                returning=sorted(returning),
                starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
                starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
+               qb_roster_source=roster_source,
                qb_scenario_id=(qb_scenario or {}).get("scenario_id"),
                qb_scenario_file=(os.path.relpath(qb_scenario_file, D.REPO)
                                  if qb_scenario_file and os.path.commonpath([os.path.abspath(qb_scenario_file), D.REPO]) == D.REPO
