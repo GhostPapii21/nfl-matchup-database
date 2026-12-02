@@ -248,7 +248,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
                                                                   data.get("pbp", season), team, weeks), weeks),
             "roles": X.receiver_roles(tp["offense"]["players"], snap_off, id_to_name),
             "returning": X.returning_players(snaps, games, season, team, g["date"]),
-            "injuries": X.injury_impact(tp, snap_off, snap_def),
+            "injuries": X.injury_impact(tp, snap_off, snap_def, X.roster_reserve(rosters, team, int(g["week"]))),
             "roster_moves": tp.get("roster_moves", {}),
             "defenders": X.defenders_with_positions(tp["defense"].get("defenders", {}), rosters, team, pfr_def, weeks),
             "coverage_profile": X.coverage_profile(data, season, team, weeks),
