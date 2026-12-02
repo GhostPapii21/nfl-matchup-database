@@ -214,10 +214,27 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
     return out
 
 
+def apply_personnel(cfg: dict, scen: dict | None) -> dict:
+    """Opt-in personnel scenario (research): {"label", "exclude_add": [gsis], "workload": {gsis: {"carry": r, "target": r}},
+    "evidence": [...]}. None -> cfg unchanged (production default). Inactive players are excluded outright."""
+    if not scen:
+        return cfg
+    cfg = dict(cfg)
+    cfg["exclude"] = sorted(set(cfg.get("exclude", ())) | set(scen.get("exclude_add", ())))
+    cfg["returning"] = sorted(set(cfg.get("returning", ())) - set(cfg["exclude"]))
+    wl = {k: v for k, v in (scen.get("workload") or {}).items() if k not in cfg["exclude"]}
+    if wl:
+        cfg["workload"] = wl
+    cfg["personnel_scenario"] = {"label": scen.get("label"), "exclude_add": sorted(scen.get("exclude_add", ())),
+                                 "workload": wl, "evidence": scen.get("evidence", [])}
+    return cfg
+
+
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
-                  batch: int = 100_000, log=print, include_residual: bool = True) -> dict:
+                  batch: int = 100_000, log=print, include_residual: bool = True, personnel: dict | None = None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id)
+    cfg = apply_personnel(cfg, (personnel or {}).get(game_id))
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -471,6 +488,7 @@ def main(argv=None):
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
+    r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, evidence}}")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -498,7 +516,8 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
-            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True))
+            pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
+            doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True), personnel=pers)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:
