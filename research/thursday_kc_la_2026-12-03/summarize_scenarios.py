@@ -36,37 +36,39 @@ def sim_rows(path, scen):
         lp = r.get("line_probabilities") or []
         row = dict(scenario=scen, engine="sim_v7_" + r["method"], player_id=r["player_id"], player=nm, team=team, pos=pos,
                    market=r["market"], **_q(r["distribution"]), trials=r.get("trial_count"))
-        if lp:
-            x = lp[0]
+        if lp:   # pinnacle when quoted (sharpest), else the first book; every book's line is in the JSON
+            x = next((y for y in lp if y.get("book") == "pinnacle"), lp[0])
             row.update(book_line=x.get("line"), p_over=x.get("p_over"), p_under=x.get("p_under"), p_push=x.get("p_push"), book=x.get("book"))
         out.append(row)
     return out, doc["meta"]
 
 
 def sp_rows(path, scen):
+    """spatial matchup mode (the mode the ceiling rule uses), unconditional over game scripts."""
     doc = json.load(open(path))
     out = []
     recs = doc.get("records") or doc.get("players") or []
     for r in recs:
         d = r.get("distribution") or r.get("q") or {}
-        if not d or r.get("market") not in MARKETS:
+        if not d or r.get("market") not in MARKETS or r.get("scenario", "unconditional") != "unconditional" or r.get("mode") != "matchup":
             continue
-        out.append(dict(scenario=scen, engine="spatial_sp", player_id=r.get("player_id"), player=r.get("player"), team=r.get("team"),
-                        pos=r.get("pos"), market=r.get("market"), **_q(d), trials=r.get("trial_count") or doc.get("meta", {}).get("n")))
+        out.append(dict(scenario=scen, engine="spatial_sp", player_id=r.get("player_id"), player=r.get("player_name"), team=r.get("team"),
+                        pos=r.get("position"), market=r.get("market"), **_q(d), trials=r.get("trial_count") or doc.get("meta", {}).get("n")))
     return out
 
 
 def dooe_rows(path, scen):
+    """DOOE V3_dynamic (its primary variant), unconditional over game scripts."""
     doc = json.load(open(path))
     out = []
     for r in doc.get("records") or doc.get("players") or []:
         d = r.get("distribution") or r.get("q") or {}
         if not d or r.get("market") not in MARKETS:
             continue
-        if r.get("variant") not in (None, "V3_dynamic"):
+        if r.get("method") != "V3_dynamic" or r.get("scenario", "unconditional") != "unconditional":
             continue
-        out.append(dict(scenario=scen, engine="dooe", player_id=r.get("player_id"), player=r.get("player"), team=r.get("team"),
-                        pos=r.get("pos"), market=r.get("market"), **_q(d), trials=r.get("trial_count") or doc.get("meta", {}).get("n")))
+        out.append(dict(scenario=scen, engine="dooe", player_id=r.get("player_id"), player=r.get("player_name"), team=r.get("team"),
+                        pos=r.get("position"), market=r.get("market"), **_q(d), trials=r.get("trial_count") or doc.get("meta", {}).get("n")))
     return out
 
 
@@ -90,7 +92,34 @@ def main(root, out):
     os.makedirs(out, exist_ok=True)
     df.to_csv(os.path.join(out, "kc_la_all_players_by_scenario.csv"), index=False)
     json.dump(metas, open(os.path.join(out, "scenario_meta.json"), "w"), indent=1)
+    write_md(df, os.path.join(out, "kc_la_scenarios.md"))
     return df
+
+
+def write_md(df, path):
+    """One table per market with a book line: every scenario side by side, all four engines' medians, sim_v7 exact-line P(over)."""
+    lines = ["# KC@LA by personnel scenario (research only, not weighted, projection_ready=false)", "",
+             "Medians per engine; P(over) is sim_v7's exact count over 100k trials at the book line (pinnacle when quoted). "
+             "spatial = matchup mode, DOOE = V3_dynamic, both unconditional over game script. Bias is an mc recalibration, not shown as a method.", ""]
+    mc = df[(df.engine == "sim_v7_mc") & df.book_line.notna()]
+    piv = {}
+    for e in ("sim_v7_mc", "sim_v7_gr", "spatial_sp", "dooe"):
+        piv[e] = df[df.engine == e].set_index(["scenario", "player_id", "market"])["median"]
+    for mk in ("rec_yds", "rush_yds", "receptions", "rush_att", "pass_yds", "rush_rec_yds"):
+        m = mc[mc.market == mk]
+        if m.empty:
+            continue
+        lines += [f"## {mk}", "", "| scenario | player | line | mc med | gr med | sp med | dooe med | P(over) mc | P(over) gr |", "|---|---|---|---|---|---|---|---|---|"]
+        gr = df[(df.engine == "sim_v7_gr")].set_index(["scenario", "player_id", "market"])["p_over"]
+        for r in m.sort_values(["player", "scenario"]).itertuples():
+            k = (r.scenario, r.player_id, mk)
+            g = lambda e: piv[e].get(k) if k in piv[e].index else None
+            fm = lambda v: "" if v is None or v != v else f"{v:.1f}"
+            fp = lambda v: "" if v is None or v != v else f"{v:.3f}"
+            lines.append(f"| {r.scenario} | {r.player} | {r.book_line} | {fm(r.median)} | {fm(g('sim_v7_gr'))} | {fm(g('spatial_sp'))} | "
+                         f"{fm(g('dooe'))} | {fp(r.p_over)} | {fp(gr.get(k) if k in gr.index else None)} |")
+        lines.append("")
+    open(path, "w").write("\n".join(lines))
 
 
 if __name__ == "__main__":
