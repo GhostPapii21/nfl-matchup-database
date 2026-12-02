@@ -159,3 +159,7 @@ python3 -m pytest -q engines/equations/tests engines/spatial/tests engines/dooe/
 Quantile outputs go to `runs/eq_vwx_r2/` (rebuildable, not committed). Run time is about 30 s per block build on 8 cores.
 One scoring-only fix was made after the fit commit: a column-name clash in `run_r2.score` merge (`c_actual`). No model code changed.
 Results: `results_r2_indep.json`, `results_r2_fit.json` (in-sample), `results_v2_indep.json`. Files and hashes: `MANIFEST.json`. Tests: `test_logs/`.
+
+## Addenda A1/A2 (Rico t561u/t562u): elite backs and A/B/C tiers
+See `ELITE_TIERS.md` (tables), `results_elite_indep.json`, `results_tiers_indep.json`. Reproduce:
+`PYTHONPATH=. python3 research/eq_vwx_r2_2026-12-02/run_elite.py` and `PYTHONPATH=. python3 research/eq_vwx_r2_2026-12-02/run_tiers.py` (after `run_r2.py build`).

@@ -178,3 +178,17 @@ def test_weekstate2_point_in_time_live():
     b = X2.WeekState2(p, 2024, 12, {"form": "tau2", "b0": -0.25, "b1": -0.12, "b2": 0.72, "b3": -0.17})
     assert a.pexp == b.pexp and a.a == b.a and a.role == b.role
     assert np.array_equal(np.sort(a.short_pool), np.sort(b.short_pool))
+
+
+def test_tier_rule_proportions_and_low_n_flags():
+    import sys
+    sys.path.insert(0, R2)
+    import run_tiers as RT
+    st = pd.DataFrame({"a": np.arange(100.0), "b": np.arange(100.0), "c": np.arange(100.0)}, index=[f"p{i}" for i in range(100)])
+    t = RT._tiers(st, pd.Series(True, index=st.index), ["a", "b", "c"])
+    v = pd.Series(t).value_counts()
+    assert v["A"] == 10 and v["B"] == 25 and v["C"] == 65
+    res = json.load(open(os.path.join(R2, "results_tiers_indep.json")))
+    for blk in ("RB_rush_yds", "receivers_rec_yds"):
+        for s in res[blk]["subsets"].values():
+            assert s["LOW_N"] == (s["n_rows"] < 60 or s["n_games"] < 30)
