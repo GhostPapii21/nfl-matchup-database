@@ -13,7 +13,7 @@ No Odds API pulls; stored data only.
 - All 984 main-line snapshots are before kickoff (lead 35.5 min to 86.7 h; median 6 books per line). Real prices exist
   for every row, so no −110 assumption was needed for the no-vig number (a −110 ROI is shown as a sensitivity check).
 - Scored after matching to point-in-time model rows: **rec yds 268, receptions 250, rush yds 97, across 28 games**. Two games
-  drop out: 2026_12_CAR_TB has no engine rows, and one more game has none for the matched players. 197 props had no
+  drop out because the walk-forward engine file has no rows for them: 2026_12_CAR_TB (MNF) and 2026_12_LV_CLE. 197 props had no
   resolvable player id (e.g. "amon", "zonovan knight", or the player was not in the engine's game rows). 172 more had no
   engine row (proxy < 10.5, or non-RB rush). There were 0 pushes.
 - **No inputs after kickoff:** sim_v7 mc is walk-forward (`bt26_fresh`, cutoff = first game date of the week).
