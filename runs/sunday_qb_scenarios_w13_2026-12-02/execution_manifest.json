@@ -1,11 +1,7 @@
 {
   "all_five_scenarios_verified": true,
   "as_of": "2026-12-02T16:08:29Z",
-  "execution_commands": {
-    "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out SCENARIO/dooe --n 100000 --seed 20261202 --games GAME --keep SCENARIO/dooe/trials --frozen SCENARIO/sim_v7 --cutoff 2026-12-06",
-    "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game GAME --n 100000 --seed 20261202 --out SCENARIO/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file INPUT.json",
-    "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen SCENARIO/sim_v7 --games GAME --cutoff 2026-12-06 --n 100000 --seed 20261202 --out SCENARIO/spatial"
-  },
+  "execution_commands_by_scenario": true,
   "methodology_limits": [
     "qb_hit==1 is recorded contact, not every pressure; contact can occur after throw.",
     "FTN n_blitzers is blitz evidence and read_thrown CHK a charted checkdown label; neither establishes pressure origin, blocker assignment, coverage, or first read.",
@@ -16,6 +12,11 @@
   "scenario_probabilities_assigned": false,
   "scenarios": {
     "buf_ne_confirmed": {
+      "commands": {
+        "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe --n 100000 --seed 20261202 --games 2026_13_BUF_NE --keep runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/dooe/trials --frozen runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7 --cutoff 2026-12-06",
+        "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_BUF_NE --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file runs/sunday_qb_scenarios_w13_2026-12-02/inputs/buf_ne_confirmed.json",
+        "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/sim_v7 --games 2026_13_BUF_NE --cutoff 2026-12-06 --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/buf_ne_confirmed/spatial"
+      },
       "dooe": {
         "invariants_by_variant": {
           "V3_dynamic": {
@@ -270,6 +271,11 @@
       }
     },
     "phi_ari_beck_conditional": {
+      "commands": {
+        "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe --n 100000 --seed 20261202 --games 2026_13_PHI_ARI --keep runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/dooe/trials --frozen runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7 --cutoff 2026-12-06",
+        "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_PHI_ARI --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file runs/sunday_qb_scenarios_w13_2026-12-02/inputs/phi_ari_beck_conditional.json",
+        "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/sim_v7 --games 2026_13_PHI_ARI --cutoff 2026-12-06 --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_beck_conditional/spatial"
+      },
       "dooe": {
         "invariants_by_variant": {
           "V3_dynamic": {
@@ -524,6 +530,11 @@
       }
     },
     "phi_ari_slovis_conditional": {
+      "commands": {
+        "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe --n 100000 --seed 20261202 --games 2026_13_PHI_ARI --keep runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/dooe/trials --frozen runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7 --cutoff 2026-12-06",
+        "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_PHI_ARI --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file runs/sunday_qb_scenarios_w13_2026-12-02/inputs/phi_ari_slovis_conditional.json",
+        "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/sim_v7 --games 2026_13_PHI_ARI --cutoff 2026-12-06 --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/phi_ari_slovis_conditional/spatial"
+      },
       "dooe": {
         "invariants_by_variant": {
           "V3_dynamic": {
@@ -778,6 +789,11 @@
       }
     },
     "sf_nyg_mac_conditional": {
+      "commands": {
+        "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe --n 100000 --seed 20261202 --games 2026_13_SF_NYG --keep runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/dooe/trials --frozen runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7 --cutoff 2026-12-06",
+        "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_SF_NYG --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file runs/sunday_qb_scenarios_w13_2026-12-02/inputs/sf_nyg_mac_conditional.json",
+        "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/sim_v7 --games 2026_13_SF_NYG --cutoff 2026-12-06 --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_mac_conditional/spatial"
+      },
       "dooe": {
         "invariants_by_variant": {
           "V3_dynamic": {
@@ -1032,6 +1048,11 @@
       }
     },
     "sf_nyg_purdy_conditional": {
+      "commands": {
+        "dooe": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.dooe.slate --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe --n 100000 --seed 20261202 --games 2026_13_SF_NYG --keep runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/dooe/trials --frozen runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7 --cutoff 2026-12-06",
+        "sim_v7": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_SF_NYG --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7 --cutoff 2026-12-06 --as-of 2026-12-02T16:08:29Z --qb-scenario-file runs/sunday_qb_scenarios_w13_2026-12-02/inputs/sf_nyg_purdy_conditional.json",
+        "spatial": "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.spatial.slate --frozen runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/sim_v7 --games 2026_13_SF_NYG --cutoff 2026-12-06 --n 100000 --seed 20261202 --out runs/sunday_qb_scenarios_w13_2026-12-02/sf_nyg_purdy_conditional/spatial"
+      },
       "dooe": {
         "invariants_by_variant": {
           "V3_dynamic": {
