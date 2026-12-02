@@ -11,15 +11,12 @@ import gzip
 import hashlib
 import json
 import sqlite3
-import subprocess
-from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path
 
 QUANTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
 
 
-@lru_cache(maxsize=256)
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -28,24 +25,36 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def revision(root: Path) -> str | None:
-    try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
-
-
 def init(conn: sqlite3.Connection) -> None:
+    expected = {"source_section", "scenario_probabilities_json"}
+    existing = {r[1] for r in conn.execute("PRAGMA table_info(distributions)")}
+    if existing and not expected.issubset(existing):
+        # Migrate older archive snapshots without dropping their rows. Their
+        # original single `records` collection is retained under that section.
+        conn.execute("ALTER TABLE distributions RENAME TO distributions_legacy")
     conn.execute("""CREATE TABLE IF NOT EXISTS distributions (
-        source_sha256 TEXT NOT NULL, source_path TEXT NOT NULL, record_index INTEGER NOT NULL,
+        source_sha256 TEXT NOT NULL, source_path TEXT NOT NULL, source_section TEXT NOT NULL,
+        record_index INTEGER NOT NULL,
         game_id TEXT, player_id TEXT, team TEXT, market TEXT, method TEXT, scenario TEXT,
         p01 REAL, p05 REAL, p10 REAL, p25 REAL, p50 REAL, p75 REAL, p90 REAL, p95 REAL, p99 REAL,
         mean REAL, sd REAL, trial_count INTEGER, p_over_json TEXT, p_under_json TEXT, p_push_json TEXT,
-        scenario_probability REAL, seed INTEGER, source_cutoff TEXT, git_commit TEXT,
+        scenario_probability REAL, scenario_probabilities_json TEXT, seed INTEGER, source_cutoff TEXT, git_commit TEXT,
         input_checksum TEXT, calibration_version TEXT, execution_timestamp TEXT,
         raw_samples_status TEXT NOT NULL, source_record_json TEXT NOT NULL,
-        PRIMARY KEY (source_sha256, record_index)
+        PRIMARY KEY (source_sha256, source_section, record_index)
     )""")
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='distributions_legacy'").fetchone():
+        legacy_columns = [r[1] for r in conn.execute("PRAGMA table_info(distributions_legacy)")]
+        target_columns = [r[1] for r in conn.execute("PRAGMA table_info(distributions)")]
+        common = [c for c in legacy_columns if c in target_columns]
+        exprs = [f'"{c}"' for c in common]
+        insert_columns = list(common)
+        if "source_section" not in insert_columns:
+            insert_columns.append("source_section"); exprs.append("'records'")
+        if "scenario_probabilities_json" not in insert_columns:
+            insert_columns.append("scenario_probabilities_json"); exprs.append("'{}'")
+        conn.execute(f"INSERT OR IGNORE INTO distributions ({','.join(insert_columns)}) SELECT {','.join(exprs)} FROM distributions_legacy")
+        conn.execute("DROP TABLE distributions_legacy")
     conn.commit()
 
 
@@ -54,7 +63,6 @@ def _records(path: Path):
     artifact_sha256 = sha256(path)
     meta = doc.get("meta", {})
     game_id = doc.get("game_id") or meta.get("game_id") or meta.get("game", {}).get("game_id")
-    revision_id = revision(path.resolve().parent)
     source_rows = list(doc.get("records", []))
     # Case-study cards are a real persisted summary source for spatial (SP),
     # SIM MC/GR and DOOE. They do not contain trial vectors; retain their
@@ -69,37 +77,57 @@ def _records(path: Path):
                         "market": market, "method": method, "scenario": "unconditional_summary",
                         "trial_count": doc.get("trials_per_method"), "seed": doc.get("seed"), "source_cutoff": doc.get("cutoff"),
                         "distribution": distribution, "calibration_status": doc.get("status")})
-    for index, row in enumerate(source_rows):
-        if not isinstance(row, dict) or not isinstance(row.get("distribution"), dict):
-            continue
-        dist = row["distribution"]
+    sections = [("records", source_rows)]
+    for section in ("residual_records", "unconditional_records"):
+        rows = doc.get(section, [])
+        if isinstance(rows, list):
+            sections.append((section, rows))
+    for source_section, rows in sections:
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict) or not isinstance(row.get("distribution"), dict):
+                continue
+            dist = row["distribution"]
         # Different engines serialize the same percentiles with p5 or p05 keys.
-        quant = {f"p{q:02d}": dist.get(f"p{q:02d}", dist.get(f"p{q}")) for q in QUANTILES}
-        probs = row.get("line_probabilities", [])
-        over, under, push = {}, {}, {}
-        for item in probs if isinstance(probs, list) else []:
-            if isinstance(item, dict) and item.get("line") is not None:
-                key = str(item["line"])
-                over[key], under[key], push[key] = item.get("p_over"), item.get("p_under"), item.get("p_push")
-        scenario_probability = row.get("scenario_frequency", row.get("scenario_probability", row.get("scenario_acceptance_rate")))
-        yield {
-            "source_sha256": artifact_sha256, "source_path": str(path), "record_index": index,
-            "game_id": row.get("game_id") or game_id, "player_id": row.get("player_id"),
-            "team": row.get("team"), "market": row.get("market"), "method": row.get("method") or meta.get("engine"),
-            "scenario": row.get("scenario", "unconditional"), **quant,
-            "mean": dist.get("mean"), "sd": dist.get("sd"),
-            "trial_count": row.get("trial_count", dist.get("trials", meta.get("trials_per_variant", meta.get("trials_per_method")))),
-            "p_over_json": json.dumps({**over, **(dist.get("p_over") if isinstance(dist.get("p_over"), dict) else {})}, sort_keys=True),
-            "p_under_json": json.dumps(under, sort_keys=True), "p_push_json": json.dumps(push, sort_keys=True),
-            "scenario_probability": scenario_probability, "seed": row.get("seed", meta.get("seed")),
-            "source_cutoff": row.get("source_cutoff", meta.get("cutoff", meta.get("source_cutoff"))),
-            "git_commit": row.get("git_commit") or revision_id,
-            "input_checksum": row.get("input_hash", meta.get("frozen_input_sha256")),
-            "calibration_version": row.get("calibration_version", row.get("calibration_status")),
-            "execution_timestamp": row.get("execution_timestamp", meta.get("execution_timestamp")),
-            "raw_samples_status": "NOT_STORED" if not row.get("samples") else "STORED_IN_SOURCE",
-            "source_record_json": json.dumps(row, sort_keys=True, separators=(",", ":")),
-        }
+            quant = {f"p{q:02d}": dist.get(f"p{q:02d}", dist.get(f"p{q}")) for q in QUANTILES}
+        # Some saved engine summaries expose the 50th percentile as `median`
+        # instead of `p50`; preserve that supplied quantile without deriving
+        # any other percentile.
+            if quant["p50"] is None:
+                quant["p50"] = dist.get("median")
+            probs = row.get("line_probabilities", [])
+            over, under, push = {}, {}, {}
+            for item in probs if isinstance(probs, list) else []:
+                if isinstance(item, dict) and item.get("line") is not None:
+                    key = str(item["line"])
+                    over[key], under[key], push[key] = item.get("p_over"), item.get("p_under"), item.get("p_push")
+            scenario_probability = row.get("scenario_frequency", row.get("scenario_probability", row.get("scenario_acceptance_rate")))
+            scenario_probabilities = scenario_probability if isinstance(scenario_probability, dict) else None
+            if scenario_probabilities is not None:
+                scenario_probability = None
+            yield {
+                "source_sha256": artifact_sha256, "source_path": str(path), "source_section": source_section,
+                "record_index": index,
+                "game_id": row.get("game_id") or game_id, "player_id": row.get("player_id"),
+                "team": row.get("team"), "market": row.get("market"), "method": row.get("method") or meta.get("engine"),
+                "scenario": row.get("scenario", "unconditional"), **quant,
+                "mean": dist.get("mean"), "sd": dist.get("sd"),
+                "trial_count": row.get("trial_count", dist.get("trials", meta.get("trials_per_variant", meta.get("trials_per_method")))),
+                "p_over_json": json.dumps({**over, **(dist.get("p_over") if isinstance(dist.get("p_over"), dict) else {})}, sort_keys=True),
+                "p_under_json": json.dumps(under, sort_keys=True), "p_push_json": json.dumps(push, sort_keys=True),
+                "scenario_probability": scenario_probability,
+                "scenario_probabilities_json": json.dumps(scenario_probabilities, sort_keys=True) if scenario_probabilities is not None else None,
+                "seed": row.get("seed", meta.get("seed")),
+                "source_cutoff": row.get("source_cutoff", meta.get("cutoff", meta.get("source_cutoff"))),
+            # The current archive-builder HEAD is not the execution commit of
+            # a historical source. Leave the field unknown unless the source
+            # artifact explicitly recorded its producing revision.
+                "git_commit": row.get("git_commit", meta.get("git_commit")),
+                "input_checksum": row.get("input_hash", meta.get("frozen_input_sha256")),
+                "calibration_version": row.get("calibration_version", row.get("calibration_status")),
+                "execution_timestamp": row.get("execution_timestamp", meta.get("execution_timestamp")),
+                "raw_samples_status": "NOT_STORED" if not row.get("samples") else "STORED_IN_SOURCE",
+                "source_record_json": json.dumps(row, sort_keys=True, separators=(",", ":")),
+            }
 
 
 def ingest(paths: list[Path], db: Path) -> int:
@@ -134,7 +162,7 @@ def export(db: Path, json_path: Path, csv_path: Path) -> int:
     json_open = gzip.open if json_path.suffix == ".gz" else open
     csv_open = gzip.open if csv_path.suffix == ".gz" else open
     with json_open(json_path, "wt", encoding="utf-8") as jf, csv_open(csv_path, "wt", encoding="utf-8", newline="") as cf:
-        jf.write('{"schema":"sim-quantile-archive/1","generated_utc":')
+        jf.write('{"schema":"sim-quantile-archive/2","generated_utc":')
         jf.write(json.dumps(datetime.now(timezone.utc).isoformat()))
         jf.write(',"rows":[\n')
         writer = csv.DictWriter(cf, fieldnames=fields)

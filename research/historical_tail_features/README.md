@@ -14,12 +14,25 @@ are no prospective labeled rows in the archived source set.
 
 Explosive definitions in this dataset are 20+ yards for a completed reception,
 20+ air yards for a deep target, and 10+ yards for a designed rush. Role and
-defensive history are basic play-by-play summaries, not opponent-adjusted
-causal estimates. The source has no route census, snap share in this build,
-separation, individual assignments, coverage shell, or time-to-pressure. Those
-fields are marked unavailable; they must be added from independently verified
-sources before any model fitting that requires them.
+defensive history are play-by-play summaries. Opponent defense values include
+an allowed total, a five prior opponent-game average, and a ratio to the
+season-to-date league mean; this is a descriptive normalization, not a causal
+opponent adjustment. Last-five/ten player features use the player's last
+games with a target or carry (the involvement-game count is explicit); they do
+not count zero-opportunity roster appearances. Missing yardage/depth remains
+null, with observed denominators included, and missing values are not treated
+as zero. Scrambles and kneels are separate when source flags exist; designed
+rush totals remain unavailable for any group with unclassified attempts.
 
-`manifest.json` contains source paths, checksums, available rows and week
-coverage. The 2025 input is the existing repository fixture parquet; its
-upstream licensing/provenance should be confirmed before republication.
+The source has no route census, route participation, separation, individual
+assignments, coverage shell, or measured time-to-pressure. Snap share is also
+not joined into this build. Those fields are marked unavailable; add them only
+from independently verified sources before any model fitting that requires
+them.
+
+`manifest.json` contains source paths, URLs and provenance when available,
+checksums, retrieval timestamps, data-through weeks, generated artifact
+checksums and row counts. The 2025 input is an existing repository fixture
+without verified upstream provenance or licensing; 2024 has no adjacent
+source provenance sidecar. Current 2026 PBP ends at Week 12 in the local
+snapshot and needs an official-finality check before being called current.
