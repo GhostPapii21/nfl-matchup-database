@@ -32,6 +32,7 @@ class Variant:
     eta: float = 0.0            # snap-share role exponent
     correlated: bool = True     # QB-game latent + Dirichlet role/zone shocks
     def_rush: bool = False
+    cov_tilt: bool = False      # research: opponent prior-season man rate x QB man/zone direction ratios (qdre.py)
 
 
 VARIANTS = {
@@ -41,6 +42,7 @@ VARIANTS = {
     "V3_plus_def_completion": Variant("V3_plus_def_completion"),
     "V4_plus_snap_role": Variant("V4_plus_snap_role", eta=0.5),
     "V3_uncorrelated": Variant("V3_uncorrelated", correlated=False),
+    "V5_coverage_tilt": Variant("V5_coverage_tilt", cov_tilt=True),
 }
 
 
@@ -149,6 +151,12 @@ def team_spec(ctx: Context, team: str, opp: str, qb: str, receivers: list, rushe
     P, _ = qb_direction(ctx.qg, qb, team, season, ctx.cutoff, ctx.league, ctx.dp)
     X = ctx.def_profiles().get(opp) if var.def_tilt else None
     Pm = tilt(P, X, ctx.defp.beta) if X is not None else P
+    if var.cov_tilt:
+        if getattr(ctx, "_cov", None) is None:
+            from .case_study import CoverageTilt
+            ctx._cov = CoverageTilt(ctx.cutoff, season)
+        f, _ = ctx._cov.factor(qb, opp)
+        Pm = Pm * f / (Pm * f).sum()
     sr = ctx.snap_ratio(team, receivers) if var.eta else None
     ap = AllocParams(eta=var.eta)
     on, sprior = ctx.snap_info(team, set(receivers))

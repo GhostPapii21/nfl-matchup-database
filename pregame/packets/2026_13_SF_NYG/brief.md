@@ -2,46 +2,46 @@
 
 **Sunday 2026-12-06, 13:00 ET.** Site: Home; roof: outdoors; surface: fieldturf. Rest: SF 7 days, NYG 7 days. Listed QBs: Brock Purdy (SF), J.J. McCarthy (NYG).
 
-Market (schedule consensus, not a timestamped quote): NYG +6, total 45.5.
+Market (schedule consensus, not a timestamped quote): NYG +6.5, total 45.5.
 
-Generated 2026-12-01T11:05:46+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-02T12:09:19+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-01T11:05:45+00:00 UTC. At kickoff: 52 F, wind 5 mph NE, 7% chance of precipitation, Partly Sunny. During the game: low 52 F, wind up to 5 mph, precipitation chance up to 7%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-02T12:09:17+00:00 UTC. At kickoff: 52 F, wind 5 mph NE, 4% chance of precipitation, Mostly Sunny. During the game: low 50 F, wind up to 5 mph, precipitation chance up to 4%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-01T11:00:56Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-02T12:03:33Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | NYG +5.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-12-01T11:00:56+00:00 |
-| spread | pinnacle | NYG +6 | -108 | -104 | 50.5% | 49.5% | 2.9% | 2026-12-01T11:00:56+00:00 |
-| spread | betrivers | NYG +5.5 | -108 | -113 | 49.5% | 50.5% | 5.0% | 2026-12-01T11:00:56+00:00 |
-| spread | bet365 | NYG +5.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-01T11:00:56+00:00 |
-| spread | consensus | NYG +6 | -107 | -111 | 49.6% | 50.4% | 4.3% | 2026-12-01T11:00:56+00:00 |
-| spread | draftkings | NYG +6 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-01T11:00:56+00:00 |
-| spread | betmgm | NYG +6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-01T11:00:56+00:00 |
-| spread | williamhill_us | NYG +6 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-12-01T11:00:56+00:00 |
-| spread | open | NYG +3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-01T11:00:56+00:00 |
-| total | fanduel | Over 46.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-01T11:00:56+00:00 |
-| total | pinnacle | Over 46 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-01T11:00:56+00:00 |
-| total | consensus | Over 46.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-01T11:00:56+00:00 |
-| total | bet365 | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-01T11:00:56+00:00 |
-| total | draftkings | Over 45.5 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-01T11:00:56+00:00 |
-| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-01T11:00:56+00:00 |
-| total | betmgm | Over 46 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-01T11:00:56+00:00 |
-| total | williamhill_us | Over 46 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-01T11:00:56+00:00 |
-| moneyline | fanduel | NYG | +220 | -270 | 30.0% | 70.0% | 4.2% | 2026-12-01T11:00:56+00:00 |
-| moneyline | pinnacle | NYG | +227 | -267 | 29.6% | 70.4% | 3.3% | 2026-12-01T11:00:56+00:00 |
-| moneyline | consensus | NYG | +225 | -275 | 29.6% | 70.4% | 4.1% | 2026-12-01T11:00:56+00:00 |
-| moneyline | open | NYG | +140 | -166 | 40.0% | 60.0% | 4.1% | 2026-12-01T11:00:56+00:00 |
-| moneyline | draftkings | NYG | +232 | -283 | 29.0% | 71.0% | 4.0% | 2026-12-01T11:00:56+00:00 |
-| moneyline | betrivers | NYG | +225 | -278 | 29.5% | 70.5% | 4.3% | 2026-12-01T11:00:56+00:00 |
-| moneyline | betmgm | NYG | +225 | -275 | 29.6% | 70.4% | 4.1% | 2026-12-01T11:00:56+00:00 |
-| moneyline | bet365 | NYG | +220 | -270 | 30.0% | 70.0% | 4.2% | 2026-12-01T11:00:56+00:00 |
-| moneyline | williamhill_us | NYG | +215 | -265 | 30.4% | 69.6% | 4.3% | 2026-12-01T11:00:56+00:00 |
+| spread | fanduel | NYG +6.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-02T12:03:33+00:00 |
+| spread | pinnacle | NYG +6.5 | -110 | -103 | 50.8% | 49.2% | 3.1% | 2026-12-02T12:03:33+00:00 |
+| spread | consensus | NYG +6.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-02T12:03:33+00:00 |
+| spread | draftkings | NYG +6.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-02T12:03:33+00:00 |
+| spread | betrivers | NYG +6.5 | -112 | -109 | 50.3% | 49.7% | 5.0% | 2026-12-02T12:03:33+00:00 |
+| spread | betmgm | NYG +6.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-02T12:03:33+00:00 |
+| spread | bet365 | NYG +6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-02T12:03:33+00:00 |
+| spread | williamhill_us | NYG +6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-02T12:03:33+00:00 |
+| spread | open | NYG +3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-02T12:03:33+00:00 |
+| total | fanduel | Over 45.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-02T12:03:33+00:00 |
+| total | pinnacle | Over 46 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-02T12:03:33+00:00 |
+| total | consensus | Over 46.5 | -107 | -112 | 49.5% | 50.5% | 4.5% | 2026-12-02T12:03:33+00:00 |
+| total | bet365 | Over 46.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-02T12:03:33+00:00 |
+| total | draftkings | Over 45.5 | -115 | -104 | 51.2% | 48.8% | 4.5% | 2026-12-02T12:03:33+00:00 |
+| total | williamhill_us | Over 45.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-02T12:03:33+00:00 |
+| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-02T12:03:33+00:00 |
+| total | betmgm | Over 46 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-02T12:03:33+00:00 |
+| moneyline | fanduel | NYG | +230 | -280 | 29.1% | 70.9% | 4.0% | 2026-12-02T12:03:33+00:00 |
+| moneyline | pinnacle | NYG | +236 | -280 | 28.8% | 71.2% | 3.5% | 2026-12-02T12:03:33+00:00 |
+| moneyline | consensus | NYG | +230 | -291 | 28.9% | 71.1% | 4.7% | 2026-12-02T12:03:33+00:00 |
+| moneyline | open | NYG | +140 | -166 | 40.0% | 60.0% | 4.1% | 2026-12-02T12:03:33+00:00 |
+| moneyline | draftkings | NYG | +235 | -287 | 28.7% | 71.3% | 4.0% | 2026-12-02T12:03:33+00:00 |
+| moneyline | betrivers | NYG | +225 | -278 | 29.5% | 70.5% | 4.3% | 2026-12-02T12:03:33+00:00 |
+| moneyline | betmgm | NYG | +230 | -295 | 28.9% | 71.1% | 5.0% | 2026-12-02T12:03:33+00:00 |
+| moneyline | bet365 | NYG | +230 | -280 | 29.1% | 70.9% | 4.0% | 2026-12-02T12:03:33+00:00 |
+| moneyline | williamhill_us | NYG | +230 | -290 | 28.9% | 71.0% | 4.7% | 2026-12-02T12:03:33+00:00 |
 
 Player props: OK.
 
@@ -72,8 +72,8 @@ Player props: OK.
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | SF 26.0 - NYG 22.2 | 48.2 | -3.8 | 33.5% | 57.7% | 56.3% | SF 13.3 - NYG 11.0 |
-| independent | SF 27.7 - NYG 22.8 | 50.5 | -4.9 | 37.6% | 53.9% | 64.4% | SF 14.2 - NYG 11.6 |
+| matchup_pair | SF 26.0 - NYG 22.2 | 48.2 | -3.8 | 33.5% | 60.1% | 56.3% | SF 13.3 - NYG 11.0 |
+| independent | SF 27.7 - NYG 22.8 | 50.5 | -4.9 | 37.6% | 55.3% | 64.4% | SF 14.2 - NYG 11.6 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -116,52 +116,52 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 7% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 4% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### SF passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 30.1 | 28.8 | 30.0 |
-| Team completion rate | 68.5% | 64.3% | 68.2% |
+| Team pass attempts | 30.1 | 28.8 | 30.1 |
+| Team completion rate | 68.5% | 64.3% | 68.3% |
 | Team completions | 20.6 | 18.5 | 20.5 |
-| Team pass yards | 258.1 | 220.5 | 255.5 |
-| B.Purdy completion rate (205 attempts) | 71.2% | 66.9% | 70.9% |
-| B.Purdy yards per attempt | 8.95 | 7.87 | 8.88 |
+| Team pass yards | 258.1 | 220.5 | 256.6 |
+| B.Purdy completion rate (205 attempts) | 71.2% | 66.9% | 71.0% |
+| B.Purdy yards per attempt | 8.95 | 7.87 | 8.91 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| G.Kittle | TE | 8 | 24% | 7.1 / 4.6 / 59.0 | 6.8 / 4.1 / 49.9 | 7.1 / 4.6 / 58.3 |
-| C.McCaffrey | RB | 8 | 17% | 5.1 / 4.2 / 45.8 | 4.9 / 3.9 / 38.1 | 5.1 / 4.2 / 45.2 |
-| M.Evans | WR | 5 | 16% | 7.6 / 4.6 / 86.2 | 7.3 / 4.1 / 73.1 | 7.6 / 4.6 / 85.3 |
-| D.Samuel | WR | 5 | 10% | 4.8 / 3.8 / 37.0 | 4.6 / 3.4 / 31.4 | 4.8 / 3.8 / 36.6 |
-| J.Watkins | WR | 5 | 6% | 3.0 / 2.2 / 46.4 | 2.9 / 2.0 / 39.4 | 3.0 / 2.2 / 45.9 |
-| K.Allen | WR | 3 | 6% | 4.7 / 3.3 / 37.3 | 4.5 / 3.0 / 31.7 | 4.7 / 3.3 / 36.9 |
+| G.Kittle | TE | 8 | 24% | 7.1 / 4.6 / 59.0 | 6.8 / 4.1 / 49.9 | 7.1 / 4.6 / 58.6 |
+| C.McCaffrey | RB | 8 | 17% | 5.1 / 4.2 / 45.8 | 4.9 / 3.9 / 38.1 | 5.1 / 4.2 / 45.4 |
+| M.Evans | WR | 5 | 16% | 7.6 / 4.6 / 86.2 | 7.3 / 4.1 / 73.1 | 7.6 / 4.6 / 85.7 |
+| D.Samuel | WR | 5 | 10% | 4.8 / 3.8 / 37.0 | 4.6 / 3.4 / 31.4 | 4.8 / 3.8 / 36.8 |
+| J.Watkins | WR | 5 | 6% | 3.0 / 2.2 / 46.4 | 2.9 / 2.0 / 39.4 | 3.0 / 2.2 / 46.1 |
+| K.Allen | WR | 3 | 6% | 4.7 / 3.3 / 37.3 | 4.5 / 3.0 / 31.7 | 4.7 / 3.3 / 37.1 |
 | B.Cooks | WR | 5 | 4% | 2.0 / 1.0 / 11.6 | 1.9 / 0.9 / 9.8 | 2.0 / 1.0 / 11.5 |
-| K.Juszczyk | RB | 4 | 4% | 2.2 / 2.0 / 15.5 | 2.2 / 1.8 / 12.9 | 2.2 / 2.0 / 15.3 |
+| K.Juszczyk | RB | 4 | 4% | 2.2 / 2.0 / 15.5 | 2.2 / 1.8 / 12.9 | 2.2 / 2.0 / 15.4 |
 | J.Cowing | WR | 4 | 4% | 2.2 / 1.2 / 13.0 | 2.2 / 1.1 / 11.0 | 2.2 / 1.2 / 12.9 |
 
 ### NYG passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 34.6 | 33.1 | 34.5 |
-| Team completion rate | 60.6% | 57.0% | 60.4% |
-| Team completions | 21.0 | 18.9 | 20.8 |
-| Team pass yards | 269.4 | 230.2 | 266.6 |
-| J.McCarthy completion rate (159 attempts) | 61.0% | 57.3% | 60.7% |
-| J.McCarthy yards per attempt | 8.53 | 7.5 | 8.46 |
+| Team pass attempts | 34.6 | 33.1 | 34.6 |
+| Team completion rate | 60.6% | 57.0% | 60.5% |
+| Team completions | 21.0 | 18.9 | 20.9 |
+| Team pass yards | 269.4 | 230.2 | 267.8 |
+| J.McCarthy completion rate (159 attempts) | 61.0% | 57.3% | 60.9% |
+| J.McCarthy yards per attempt | 8.53 | 7.5 | 8.49 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| M.Nabers | WR | 8 | 31% | 10.5 / 7.1 / 91.0 | 10.0 / 6.4 / 77.2 | 10.5 / 7.1 / 90.0 |
-| I.Likely | TE | 8 | 23% | 7.8 / 5.2 / 64.5 | 7.4 / 4.7 / 54.6 | 7.7 / 5.2 / 63.8 |
-| M.Fields | WR | 8 | 15% | 5.0 / 2.8 / 55.1 | 4.8 / 2.5 / 46.8 | 5.0 / 2.7 / 54.5 |
-| D.Mooney | WR | 8 | 11% | 3.6 / 1.1 / 9.8 | 3.5 / 1.0 / 8.3 | 3.6 / 1.1 / 9.6 |
-| C.Skattebo | RB | 6 | 6% | 2.8 / 1.8 / 14.2 | 2.7 / 1.7 / 11.8 | 2.8 / 1.8 / 14.0 |
+| M.Nabers | WR | 8 | 31% | 10.5 / 7.1 / 91.0 | 10.0 / 6.4 / 77.2 | 10.5 / 7.1 / 90.4 |
+| I.Likely | TE | 8 | 23% | 7.8 / 5.2 / 64.5 | 7.4 / 4.7 / 54.6 | 7.7 / 5.2 / 64.1 |
+| M.Fields | WR | 8 | 15% | 5.0 / 2.8 / 55.1 | 4.8 / 2.5 / 46.8 | 5.0 / 2.7 / 54.8 |
+| D.Mooney | WR | 8 | 11% | 3.6 / 1.1 / 9.8 | 3.5 / 1.0 / 8.3 | 3.6 / 1.1 / 9.7 |
+| C.Skattebo | RB | 6 | 6% | 2.8 / 1.8 / 14.2 | 2.7 / 1.7 / 11.8 | 2.8 / 1.8 / 14.1 |
 | D.Singletary | RB | 5 | 3% | 1.8 / 1.4 / 9.2 | 1.7 / 1.3 / 7.7 | 1.8 / 1.4 / 9.1 |
 | T.Johnson | TE | 4 | 3% | 2.0 / 1.2 / 17.2 | 1.9 / 1.1 / 14.6 | 2.0 / 1.2 / 17.1 |
-| T.Tracy | RB | 3 | 3% | 2.3 / 1.7 / 18.0 | 2.2 / 1.5 / 15.0 | 2.3 / 1.7 / 17.8 |
+| T.Tracy | RB | 3 | 3% | 2.3 / 1.7 / 18.0 | 2.2 / 1.5 / 15.0 | 2.3 / 1.7 / 17.9 |
 
 ## SF (last 8 games: weeks 4, 5, 6, 7, 9, 10, 11, 12)
 
@@ -189,7 +189,7 @@ Forecast: 7% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games 
 | Red-zone TD rate allowed | 56.5% | 12/32 | 59.3% |
 | Takeaways / game | 1.88 | 4/32 | 1.21 |
 
-Blitz rate 29.9% and play-action faced 20.8% on 288 charted dropbacks (FTN). Deep passes (20+ air yards) faced 4.4 per game, 34.3% completed.
+Blitz rate 30.1% and play-action faced 20.2% on 326 charted dropbacks (FTN). Deep passes (20+ air yards) faced 4.4 per game, 34.3% completed.
 
 ### SF defense, game by game
 
@@ -358,7 +358,7 @@ Neutral-situation pass rate 53.9%; 60.0 plays per game; target share WR 49% / TE
 | defense allows | Deep middle | 13 | 4% | 46% | 9.62 | 4 |
 | defense allows | Deep right | 25 | 8% | 32% | 10.44 | 8 |
 
-### SF lines (depth chart as of 2026-12-01T07:01:09Z)
+### SF lines (depth chart as of 2026-12-02T07:01:13Z)
 
 Offensive line: LT Trent Williams, LG Connor Colby, C Jake Brendel, RG Dominick Puni, RT Vederian Lowe.  
 Defensive front: LDE Keion White, LDT Osa Odighizuwa, RDT DeForest Buckner, RDE Nick Bosa, WLB Dre Greenlaw, SLB Jaden Dugger.
@@ -367,15 +367,15 @@ Defensive front: LDE Keion White, LDT Osa Odighizuwa, RDT DeForest Buckner, RDE 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Colton McKivitz (OT) Injured Reserve; Renardo Green (CB) Questionable; Deebo Samuel Sr. (WR) Questionable; Brock Purdy (QB) Out; Jordan Watkins (WR) Out; Dominick Puni (G) Doubtful.
+ESPN live list (designations only): Renardo Green (CB) Questionable; Deebo Samuel Sr. (WR) Questionable; Brock Purdy (QB) Questionable; Jordan Watkins (WR) Questionable; Dominick Puni (G) Doubtful.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
 
 ### SF roster moves (last 4 weeks)
 
-Arrived: none.  
-Left for another team: Brandon Aiyuk (WR) to WAS; Xavier Smith (WR) to LA.
+Arrived: Josiah Deguara (TE) from LAC.  
+Left for another team: Brandon Aiyuk (WR) to WAS; Jack Stoll (TE) to LA; Xavier Smith (WR) to LA; Tatum Bethune (LB) to TEN.
 
 ## NYG (last 8 games: weeks 4, 5, 6, 7, 9, 10, 11, 12)
 
@@ -403,7 +403,7 @@ Left for another team: Brandon Aiyuk (WR) to WAS; Xavier Smith (WR) to LA.
 | Red-zone TD rate allowed | 57.9% | 14/32 | 59.3% |
 | Takeaways / game | 1.25 | 8/32 | 1.21 |
 
-Blitz rate 43.6% and play-action faced 19.0% on 273 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.9 per game, 16.1% completed.
+Blitz rate 42.0% and play-action faced 19.3% on 300 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.9 per game, 16.1% completed.
 
 ### NYG defense, game by game
 
@@ -572,7 +572,7 @@ Neutral-situation pass rate 52.5%; 64.4 plays per game; target share WR 59% / TE
 | defense allows | Deep middle | 15 | 6% | 53% | 15.67 | 6 |
 | defense allows | Deep right | 14 | 6% | 43% | 9.79 | 5 |
 
-### NYG lines (depth chart as of 2026-12-01T07:01:09Z)
+### NYG lines (depth chart as of 2026-12-02T07:01:13Z)
 
 Offensive line: LT Andrew Thomas, LG Jon Runyan, C Bryan Hudson, RG Francis Mauigoa, RT Jermaine Eluemunor.  
 Defensive front: LDE Shelby Harris, NT DJ Reader, RDE Bobby Jamison-Travis, WLB Kayvon Thibodeaux, SLB Abdul Carter.
@@ -581,15 +581,15 @@ Defensive front: LDE Shelby Harris, NT DJ Reader, RDE Bobby Jamison-Travis, WLB 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Dru Phillips (CB) Out; Colton Hood (CB) Questionable; Tyler Nubin (S) Questionable; Cam Skattebo (RB) Questionable; Elijah Campbell (S) Out; Shelby Harris (DT) Out; Tyrone Tracy Jr. (RB) Injured Reserve; Francis Mauigoa (OT) Questionable.
+ESPN live list (designations only): Colton Hood (CB) Questionable; Tyler Nubin (S) Questionable; Cam Skattebo (RB) Questionable; Tyrone Tracy Jr. (RB) Injured Reserve; Francis Mauigoa (OT) Questionable; Dru Phillips (CB) Questionable; Elijah Campbell (S) Questionable; Shelby Harris (DT) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
 
 ### NYG roster moves (last 4 weeks)
 
-Arrived: none.  
-Left for another team: Eric Gray (RB) to IND.
+Arrived: LaJohntay Wester (WR) from BAL.  
+Left for another team: none.
 
 ## Keyed connectors in this run
 
@@ -625,20 +625,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-01T11:05:30+00:00 | 39820ec512cc |
-| pbp | OK | 2026-12-01T11:05:30+00:00 | a1ac625b5bc3 |
-| rosters | OK | 2026-12-01T11:05:31+00:00 | 7b9f59cae82c |
-| injuries | OK | 2026-12-01T11:05:31+00:00 | f0d0274e0359 |
-| depth_charts | OK | 2026-12-01T11:05:31+00:00 | ed2d3ae6098b |
-| snap_counts | OK | 2026-12-01T11:05:31+00:00 | bb7166ca98b4 |
-| ftn | OK | 2026-12-01T11:05:32+00:00 | 2575f6692121 |
-| pfr_def | OK | 2026-12-01T11:05:32+00:00 | 6323c7c36270 |
-| pfr_rec | OK | 2026-12-01T11:05:32+00:00 | 2e7005defe41 |
-| pfr_rush | OK | 2026-12-01T11:05:33+00:00 | 9fdaab92a6e9 |
-| ngs_receiving | OK | 2026-12-01T11:05:33+00:00 | aa4869441be1 |
-| ngs_rushing | OK | 2026-12-01T11:05:33+00:00 | 40def3dea832 |
-| ngs_passing | OK | 2026-12-01T11:05:33+00:00 | 96d77603d75e |
-| espn_injuries | OK | 2026-12-01T11:05:34+00:00 |  |
+| games | OK | 2026-12-02T12:08:54+00:00 | 4cf582d45fc9 |
+| pbp | OK | 2026-12-02T12:08:54+00:00 | 5421e13e5396 |
+| rosters | OK | 2026-12-02T12:08:54+00:00 | 83463e8791ea |
+| injuries | OK | 2026-12-02T12:08:54+00:00 | ffcf930e13bb |
+| depth_charts | OK | 2026-12-02T12:08:55+00:00 | 91fa148cee69 |
+| snap_counts | OK | 2026-12-02T12:08:55+00:00 | 9947fca8b7f5 |
+| ftn | OK | 2026-12-02T12:08:55+00:00 | f44b71f97812 |
+| pfr_def | OK | 2026-12-02T12:08:56+00:00 | 6323c7c36270 |
+| pfr_rec | OK | 2026-12-02T12:08:56+00:00 | 2e7005defe41 |
+| pfr_rush | OK | 2026-12-02T12:08:56+00:00 | 9fdaab92a6e9 |
+| ngs_receiving | OK | 2026-12-02T12:08:57+00:00 | 51cf88adc8eb |
+| ngs_rushing | OK | 2026-12-02T12:08:57+00:00 | 435985b3fb85 |
+| ngs_passing | OK | 2026-12-02T12:08:57+00:00 | 64a651102b8f |
+| espn_injuries | OK | 2026-12-02T12:08:58+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

@@ -1,0 +1,29 @@
+{
+ "written_utc": "2026-12-02T12:21:30Z",
+ "rows": 59286,
+ "file": "research/method_archive/walkforward/simv7_mc_gr_q101.parquet",
+ "file_sha256": "07df29c3460f6c3e58c1496a4a4054dc923689ae172799c3159015c5092f3bb7",
+ "file_bytes": 2526081,
+ "sources": [
+  {
+   "file": "runs/eq_vwx/bt24.parquet",
+   "sha256": "30b97f0d5ff482c22507515611f7291a28da37d96b5d272412931302148d1400",
+   "block": "2024 wk10-18 (this PR)"
+  },
+  {
+   "file": "runs/simv7_wf/bt25.parquet",
+   "sha256": "5901e0c40154716431725882c76851eddcf49e3870f145c39402a15bcab07b7c",
+   "block": "2025 wk10-18"
+  },
+  {
+   "file": "runs/simv7_wf/bt26_fresh.parquet",
+   "sha256": "0aaddec7c8c71b4e7d2d07180d0cb450f38d829d9359e633f526f028ab583493",
+   "block": "2026 wk4-12"
+  }
+ ],
+ "also_available_not_copied": {
+  "sp": "runs/spatial_wf/rows_hinge.parquet (P10/P50/P90 + fixed thresholds)",
+  "dooe": "runs/dooe_wf/player_*.parquet (mean/P10/P50/P90/sd per method)"
+ },
+ "grid": "101 quantile levels 0.00..1.00"
+}
