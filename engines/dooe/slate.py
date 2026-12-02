@@ -112,6 +112,10 @@ def invariants(r, tins, home, away):
 def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
     fz = json.load(open(path))
     meta = fz["meta"]
+    personnel = {}
+    if meta["game"].get("personnel_receipt") or (meta["game"].get("personnel_scenario") or {}).get("ledger_fingerprint"):
+        from personnel.scenario_adapter import verified_frozen_personnel
+        personnel = verified_frozen_personnel(meta["game"])
     tins, home, away = teams_slate(ctx, gid, meta, CUTOFF)
     excl = set(meta["game"].get("exclude", []))
     names = player_names()
@@ -196,6 +200,8 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                    note="DOOE shares the spatial allocation structures (zones, P(i|zone), pools) but generates its own "
                         "team volume, clock and drives; it is a distinct method from sp's NegBin volume model.",
                    data_provenance=D.provenance())
+    if personnel:
+        receipt["personnel_receipt"] = personnel
     json.dump(dict(meta=receipt, records=recs), open(doc_path, "w"))
     receipt["output_sha256"] = hashlib.sha256(open(doc_path, "rb").read()).hexdigest()
     json.dump(receipt, open(os.path.join(out_dir, f"{gid}.dooe_receipt.json"), "w"), indent=1, default=str)

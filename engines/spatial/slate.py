@@ -62,6 +62,10 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
     fz = json.load(open(path))
     meta = fz["meta"]
     g = meta["game"]
+    personnel = {}
+    if g.get("personnel_receipt") or (g.get("personnel_scenario") or {}).get("ledger_fingerprint"):
+        from personnel.scenario_adapter import verified_frozen_personnel
+        personnel = verified_frozen_personnel(g)
     home, away = g["home"], g["away"]
     exclude = set(g.get("exclude", []))
     implied = g.get("implied", {})
@@ -88,7 +92,10 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
         specs[tm] = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS["V3_plus_def_completion"])
         if g.get("workload"):   # opt-in personnel scenario carried in the frozen sim_v7 JSON (absent by default)
             from .workload import apply_workload
-            specs[tm] = apply_workload(specs[tm], g["workload"])
+            if g.get("personnel_receipt"):
+                specs[tm].canonical_workload = dict(g["workload"])
+            else:
+                specs[tm] = apply_workload(specs[tm], g["workload"])
     res = {m: simulate_game(specs[home], specs[away], mu, ctx.vol.margin_sd, n, seed, mode=m) for m in MODES}
     checks = {}
     records, impact, heat = [], [], {}
@@ -152,6 +159,8 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
                    frozen_input=path, frozen_input_sha256=_sha(path), cutoff=cutoff, margin_mu_home=mu,
                    invariants=checks, runtime_seconds=round(time.time() - t0, 1), projection_ready=False,
                    data_provenance=D.provenance())
+    if personnel:
+        receipt["personnel_receipt"] = personnel
     json.dump(dict(meta=receipt, records=records), open(os.path.join(out_dir, f"{gid}.sp.json"), "w"))
     json.dump(impact, open(os.path.join(out_dir, f"{gid}.sp_impact.json"), "w"), indent=1)
     json.dump(heat, open(os.path.join(out_dir, f"{gid}.sp_heatmap.json"), "w"))

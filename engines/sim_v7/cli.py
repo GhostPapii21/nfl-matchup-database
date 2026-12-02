@@ -458,7 +458,8 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
         return cfg
     cfg = dict(cfg)
     cfg["exclude"] = sorted(set(cfg.get("exclude", ())) | set(scen.get("exclude_add", ())))
-    cfg["returning"] = sorted(set(cfg.get("returning", ())) - set(cfg["exclude"]))
+    extra_return = set(scen.get("returning_add", ())) if scen.get("ledger_fingerprint") else set()
+    cfg["returning"] = sorted((set(cfg.get("returning", ())) | extra_return) - set(cfg["exclude"]))
     if scen.get("starter_qbs"):   # conditional QB branch: {team: name}, with {team: gsis} in starter_qb_ids
         cfg["starter_qbs"] = {**cfg.get("starter_qbs", {}), **scen["starter_qbs"]}
         ids = dict(cfg.get("starter_qb_ids") or {})
@@ -469,6 +470,11 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
             else:
                 ids.pop(team, None)
         cfg["starter_qb_ids"] = ids
+    if scen.get("ledger_fingerprint"):
+        from personnel.scenario_adapter import PersonnelError
+        conflicts = set(scen.get("workload") or {}) & set(cfg["exclude"])
+        if conflicts:
+            raise PersonnelError(f"ledger scenario contradicts base exclusions: {sorted(conflicts)}")
     wl = {k: v for k, v in (scen.get("workload") or {}).items() if k not in cfg["exclude"]}
     if wl:
         cfg["workload"] = wl
@@ -478,6 +484,9 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
     if scen.get("ledger_fingerprint"):
         cfg["personnel_scenario"]["ledger_fingerprint"] = scen["ledger_fingerprint"]
         cfg["personnel_scenario"]["ledger_as_of"] = scen["ledger_as_of"]
+        cfg["personnel_scenario"]["personnel_scenario_fingerprint"] = scen["personnel_scenario_fingerprint"]
+        from personnel.scenario_adapter import applied_personnel_receipt
+        cfg["personnel_receipt"] = applied_personnel_receipt(cfg)
     return cfg
 
 
@@ -494,6 +503,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         scenario = scenario_from_snapshot(snapshot, scenario, {cfg["home"], cfg["away"]},
                                           as_of or datetime.now(timezone.utc).isoformat(),
                                           (board.get("weather") or {}).get("kickoff_utc"))
+    elif scenario and {"ledger_fingerprint", "ledger_as_of", "personnel_scenario_fingerprint",
+                       "returning_add"} & set(scenario):
+        from personnel.scenario_adapter import PersonnelError
+        raise PersonnelError("ledger-derived fields require a verified ledger_snapshot")
     cfg = apply_personnel(cfg, scenario)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,

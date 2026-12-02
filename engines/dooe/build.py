@@ -66,7 +66,10 @@ def teams_slate(ctx: Context, gid, fz_meta, cutoff, season=2026, sp_variant=SP_V
         spec = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS[sp_variant])
         if g.get("workload"):   # opt-in personnel scenario carried in the frozen sim_v7 JSON (absent by default)
             from engines.spatial.workload import apply_workload
-            spec = apply_workload(spec, g["workload"])
+            if g.get("personnel_receipt"):
+                spec.canonical_workload = dict(g["workload"])
+            else:
+                spec = apply_workload(spec, g["workload"])
         e = state.get(tm, {"rush": {}, "tgt": {}})
         active = set(rec) | set(rush)
         out[tm] = TeamIn(team=tm, opp=op, season=season, coach=coach_of(gid, tm), qb=qb, spec=spec,

@@ -222,11 +222,16 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         means = OP.allocate_means(_coverage_share_means(ctx, rec_ids, adj), rec_ids,
                                   opportunity.get("receivers") or {},
                                   recent_five=OW.shares(ctx, rec_ids, "target"))
-        means = OP.apply_workload(means, rec_ids, P.get("workload"), "target")
+        canonical = P.get("canonical_workload")
+        if not canonical:
+            means = OP.apply_workload(means, rec_ids, P.get("workload"), "target")
         sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
         tot = sh.sum(1, keepdims=True)
         sh = np.where(tot > 0.97, sh * 0.97 / np.maximum(tot, 1e-9), sh)
         pv = np.column_stack([sh, 1 - sh.sum(1)]) if rec_ids else np.ones((n, 1))
+        if canonical:
+            from personnel import workload as CW
+            pv = CW.probabilities(pv, rec_ids + [None], canonical, "target")
         PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
         T = rng.multinomial(PA_i, pv)
         # --- carries (skill only; QB designed added below)
@@ -234,14 +239,19 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                                         opportunity.get("rushers") or {}, reserve=.02,
                                         recent_five=OW.shares(ctx, rush_ids, "carry"),
                                         fill_reserve=RUSH_FILL_RESERVE)
-        rush_means = OP.apply_workload(rush_means, rush_ids, P.get("workload"), "carry")
+        if not canonical:
+            rush_means = OP.apply_workload(rush_means, rush_ids, P.get("workload"), "carry")
         shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
         tot = shr.sum(1, keepdims=True)
         shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
         # Reserve a designed-QB slice from RA so scrambles are not double-counted into RA shares
         qb_des = rng.poisson(np.clip(designed_mu * pace, 0, 8)) if designed_mu > 0 else np.zeros(n, dtype=int)
         RA_skill = np.maximum(RA - qb_des, 0)
-        C = rng.multinomial(RA_skill, np.column_stack([shr, 1 - shr.sum(1)])) if rush_ids else np.zeros((n, 1), dtype=int)
+        carry_p = np.column_stack([shr, 1 - shr.sum(1)])
+        if canonical and rush_ids:
+            carry_p = CW.probabilities(carry_p, rush_ids + [None], canonical, "carry")
+            shr = carry_p[:, :-1]
+        C = rng.multinomial(RA_skill, carry_p) if rush_ids else np.zeros((n, 1), dtype=int)
         # --- TDs with RZ / GL / defense allowances
         td = out[f"{t}|td"]
         # QB pressure response: more sacks/scrambles slightly shift TD mix toward rush
@@ -254,12 +264,16 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         opp_pass_allow = 1 + 0.5 * (lg["opp_cr"].get((o, "WR"), 1.0) - 1)
         opp_rush_allow = 1 + 0.5 * (lg["opp_ypc"].get(o, 1.0) - 1)
         rz_p = _rz_td_weights(ctx, rec_ids, rzt, tsh, "pass", opp_pass_allow)
+        if canonical:
+            rz_p = CW.mask_zero_td(rz_p, rec_ids, canonical, "target")
         RT = rng.multinomial(ptd, rz_p)
         csh = shr.mean(0) if rush_ids else np.zeros(0)
         # include QB designed+scramble in rush TD pool as final bucket before _other
         rush_td_ids = rush_ids + ([qb] if (designed_mu > 0 or qb_scr_att.mean() > 0) else [])
         csh_qb = list(csh) + ([max(designed_mu, 0.5) / max(P["ra"], 1)] if qb in rush_td_ids else [])
         rz_r = _rz_td_weights(ctx, rush_td_ids, rzc, csh_qb, "rush", opp_rush_allow)
+        if canonical:
+            rz_r = CW.mask_zero_td(rz_r, rush_td_ids, canonical, "carry")
         UT = rng.multinomial(rtd, rz_r)
         e = eff[t]
         opp = o
@@ -395,7 +409,7 @@ def _weighted_choice(rng, pool_idx, weights, k):
     return rng.choice(pool_idx, size=k, replace=True, p=w)
 
 
-def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None) -> dict:
+def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None, canonical: bool = False) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
@@ -403,6 +417,8 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
     active_workload = [bool(workload and any(pid in workload for pid in ctxs[t].players.gsis)) for t in teams]
     replay_ra = [np.zeros(n, dtype=np.int64) for _ in teams]
+    replay_targets = [np.zeros(n, dtype=np.int64) for _ in teams] if canonical else None
+    target_pool = [ctxs[t].drives.tagged_targets.to_numpy(dtype=np.int64) for t in teams] if canonical else None
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -442,6 +458,8 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
                 factors = np.array([P.def_factor_yards if stat.endswith('yds') else 1.0 for _, stat in P.keys], dtype=np.float32)
                 acc[t][m] += P.S[idx] * factors
                 replay_ra[t][m] += ctxs[teams[t]].drives.ra.to_numpy(dtype=np.int64)[idx]
+                if canonical:
+                    replay_targets[t][m] += target_pool[t][idx]
             else:
                 acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
             elapsed[m] = end
@@ -453,7 +471,8 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             out[f"{g}|{s}"] = acc[ti][:, j]
         if active_workload[ti]:
             from .gr_workload import reallocate_replay
-            reallocate_replay(out, ctxs[t], replay_ra[ti], workload, rng, pools[ti].def_factor_yards)
+            reallocate_replay(out, ctxs[t], replay_ra[ti], workload, rng, pools[ti].def_factor_yards, canonical=canonical,
+                              replay_targets=replay_targets[ti] if canonical else None)
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -545,6 +564,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     for t, plan in plans.items():
         if game.get("workload"):   # opt-in personnel scenario; absent in every production config
             plan["workload"] = dict(game["workload"])
+            if game.get("personnel_receipt"):
+                plan["canonical_workload"] = plan["workload"]
         adj = game.get("defensive_profiles", {}).get(t, {})
         if adj.get("qb_id") == ctxs[t].players.gsis.iloc[0]:
             plan["defensive"] = adj
@@ -577,7 +598,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             if base == "mc":
                 b = mc_batch(ctxs, plans, batch, rng)
             else:
-                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"))
+                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"), canonical=bool(game.get("personnel_receipt")))
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]

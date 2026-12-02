@@ -66,7 +66,7 @@ def empirical_sum(count, samples, rng):
         out[mask]+=rng.choice(samples,size=int(mask.sum()))
     return out
 
-def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
+def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0, *, canonical=False, replay_targets=None):
     """Redistribute independently replayed counts, retaining QB and team TD totals.
 
     The residual slot represents unmodeled players; do not assign its output to
@@ -81,7 +81,7 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
         if not ids:
             return
         hist=np.array([float(ctx.pgame.loc[ctx.pgame.gsis==p,counts].sum()) for p in ids])
-        teamcol="pa" if kind=="target" else "ra"
+        teamcol=("tagged_targets" if canonical else "pa") if kind=="target" else "ra"
         # Estimate residual from the same historical team-game window.
         denominator=float(ctx.games[teamcol].sum())
         if kind=="carry":
@@ -89,7 +89,11 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
         base=np.r_[hist,max(0.,denominator-hist.sum())]
         if base.sum()<=0:
             raise ValueError("no historical workload support")
-        probs=shares(base,ids+[None],workload,kind)
+        if canonical:
+            from personnel.workload import probabilities
+            probs = probabilities(base / base.sum(), ids + [None], workload, kind)
+        else:
+            probs=shares(base,ids+[None],workload,kind)
         a=allocate(total,probs,rng)
         b=allocate_success(a,success,rng) if success is not None else a
         d=allocate_success(b,td,rng) if td is not None else np.zeros_like(b)
@@ -118,7 +122,10 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
         else:
             out[prefix+"other_rush_td"]=d[:,-1].astype(np.float32)
     if any("target" in workload.get(p,{}) or "target_share" in workload.get(p,{}) for p in skill):
-        run("target",skill,out[qb+"|att"],"tgt",out[qb+"|cmp"],out[qb+"|passtd"])
+        if canonical and replay_targets is None:
+            raise ValueError("canonical GR requires tagged replay targets")
+        total = replay_targets if canonical else out[qb+"|att"]
+        run("target",skill,total,"tgt",out[qb+"|cmp"],out[qb+"|passtd"])
     if any("carry" in workload.get(p,{}) or "carry_share" in workload.get(p,{}) for p in skill):
         total=np.asarray(replay_ra)-out[qb+"|car"].astype(int)
         # Only observed modeled rushing TDs are available in the drive matrix.
