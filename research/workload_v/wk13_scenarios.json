@@ -1,0 +1,3992 @@
+{
+ "season": 2026,
+ "week": 13,
+ "lam_a": 0.3,
+ "lam_w": 30.0,
+ "train_events": 805,
+ "players": [
+  {
+   "player": "Marvin Harrison Jr.",
+   "gsis_id": "00-0039849",
+   "team": "ARI",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 8,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.737,
+    "car_sh": 0.0,
+    "tgt_sh": 0.083,
+    "late_sh": 0.037,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.895,
+     "expected_mult_if_active": {
+      "snap_sh": 0.911,
+      "car_sh": 0.714,
+      "tgt_sh": 0.9,
+      "late_sh": 0.91,
+      "gl_car_sh": 0.548
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.105
+      },
+      "limited": {
+       "p": 0.141,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.589,
+       "mult_tgt_sh": 0.356,
+       "mult_late_sh": 0.491,
+       "mult_gl_car_sh": 0.502
+      },
+      "partial": {
+       "p": 0.242,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.65,
+       "mult_tgt_sh": 0.708,
+       "mult_late_sh": 0.731,
+       "mult_gl_car_sh": 0.533
+      },
+      "full": {
+       "p": 0.512,
+       "mult_snap_sh": 1.181,
+       "mult_car_sh": 0.778,
+       "mult_tgt_sh": 1.142,
+       "mult_late_sh": 1.109,
+       "mult_gl_car_sh": 0.568
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.435,
+     "expected_mult_if_active": {
+      "snap_sh": 0.83,
+      "car_sh": 0.652,
+      "tgt_sh": 0.895,
+      "late_sh": 0.822,
+      "gl_car_sh": 0.563
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.565
+      },
+      "limited": {
+       "p": 0.087,
+       "mult_snap_sh": 0.269,
+       "mult_car_sh": 0.545,
+       "mult_tgt_sh": 0.407,
+       "mult_late_sh": 0.462,
+       "mult_gl_car_sh": 0.525
+      },
+      "partial": {
+       "p": 0.131,
+       "mult_snap_sh": 0.685,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.744,
+       "mult_late_sh": 0.705,
+       "mult_gl_car_sh": 0.55
+      },
+      "full": {
+       "p": 0.217,
+       "mult_snap_sh": 1.141,
+       "mult_car_sh": 0.725,
+       "mult_tgt_sh": 1.182,
+       "mult_late_sh": 1.037,
+       "mult_gl_car_sh": 0.586
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.301,
+     "expected_mult_if_active": {
+      "snap_sh": 0.868,
+      "car_sh": 0.716,
+      "tgt_sh": 0.83,
+      "late_sh": 0.865,
+      "gl_car_sh": 0.57
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.699
+      },
+      "limited": {
+       "p": 0.058,
+       "mult_snap_sh": 0.299,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.362,
+       "mult_late_sh": 0.488,
+       "mult_gl_car_sh": 0.53
+      },
+      "partial": {
+       "p": 0.082,
+       "mult_snap_sh": 0.698,
+       "mult_car_sh": 0.665,
+       "mult_tgt_sh": 0.631,
+       "mult_late_sh": 0.693,
+       "mult_gl_car_sh": 0.561
+      },
+      "full": {
+       "p": 0.161,
+       "mult_snap_sh": 1.158,
+       "mult_car_sh": 0.782,
+       "mult_tgt_sh": 1.098,
+       "mult_late_sh": 1.088,
+       "mult_gl_car_sh": 0.589
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Jahan Dotson",
+   "gsis_id": "00-0037741",
+   "team": "ATL",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.71,
+    "car_sh": 0.0,
+    "tgt_sh": 0.132,
+    "late_sh": 0.09,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Elijah Sarratt",
+   "gsis_id": "00-0040876",
+   "team": "BAL",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 8,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.36,
+    "car_sh": 0.0,
+    "tgt_sh": 0.069,
+    "late_sh": 0.0,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.895,
+     "expected_mult_if_active": {
+      "snap_sh": 0.911,
+      "car_sh": 0.714,
+      "tgt_sh": 0.9,
+      "late_sh": 0.91,
+      "gl_car_sh": 0.548
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.105
+      },
+      "limited": {
+       "p": 0.141,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.589,
+       "mult_tgt_sh": 0.356,
+       "mult_late_sh": 0.491,
+       "mult_gl_car_sh": 0.502
+      },
+      "partial": {
+       "p": 0.242,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.65,
+       "mult_tgt_sh": 0.708,
+       "mult_late_sh": 0.731,
+       "mult_gl_car_sh": 0.533
+      },
+      "full": {
+       "p": 0.512,
+       "mult_snap_sh": 1.181,
+       "mult_car_sh": 0.778,
+       "mult_tgt_sh": 1.142,
+       "mult_late_sh": 1.109,
+       "mult_gl_car_sh": 0.568
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.435,
+     "expected_mult_if_active": {
+      "snap_sh": 0.83,
+      "car_sh": 0.652,
+      "tgt_sh": 0.895,
+      "late_sh": 0.822,
+      "gl_car_sh": 0.563
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.565
+      },
+      "limited": {
+       "p": 0.087,
+       "mult_snap_sh": 0.269,
+       "mult_car_sh": 0.545,
+       "mult_tgt_sh": 0.407,
+       "mult_late_sh": 0.462,
+       "mult_gl_car_sh": 0.525
+      },
+      "partial": {
+       "p": 0.131,
+       "mult_snap_sh": 0.685,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.744,
+       "mult_late_sh": 0.705,
+       "mult_gl_car_sh": 0.55
+      },
+      "full": {
+       "p": 0.217,
+       "mult_snap_sh": 1.141,
+       "mult_car_sh": 0.725,
+       "mult_tgt_sh": 1.182,
+       "mult_late_sh": 1.037,
+       "mult_gl_car_sh": 0.586
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.301,
+     "expected_mult_if_active": {
+      "snap_sh": 0.868,
+      "car_sh": 0.716,
+      "tgt_sh": 0.83,
+      "late_sh": 0.865,
+      "gl_car_sh": 0.57
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.699
+      },
+      "limited": {
+       "p": 0.058,
+       "mult_snap_sh": 0.299,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.362,
+       "mult_late_sh": 0.488,
+       "mult_gl_car_sh": 0.53
+      },
+      "partial": {
+       "p": 0.082,
+       "mult_snap_sh": 0.698,
+       "mult_car_sh": 0.665,
+       "mult_tgt_sh": 0.631,
+       "mult_late_sh": 0.693,
+       "mult_gl_car_sh": 0.561
+      },
+      "full": {
+       "p": 0.161,
+       "mult_snap_sh": 1.158,
+       "mult_car_sh": 0.782,
+       "mult_tgt_sh": 1.098,
+       "mult_late_sh": 1.088,
+       "mult_gl_car_sh": 0.589
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Skyler Bell",
+   "gsis_id": "00-0041443",
+   "team": "BUF",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 2,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.467,
+    "car_sh": 0.0,
+    "tgt_sh": 0.048,
+    "late_sh": 0.083,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.947,
+     "expected_mult_if_active": {
+      "snap_sh": 0.925,
+      "car_sh": 0.723,
+      "tgt_sh": 0.952,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.611
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.053
+      },
+      "limited": {
+       "p": 0.144,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.39,
+       "mult_late_sh": 0.509,
+       "mult_gl_car_sh": 0.56
+      },
+      "partial": {
+       "p": 0.246,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.651,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.701,
+       "mult_gl_car_sh": 0.591
+      },
+      "full": {
+       "p": 0.558,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.632
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.62,
+     "expected_mult_if_active": {
+      "snap_sh": 0.844,
+      "car_sh": 0.661,
+      "tgt_sh": 0.947,
+      "late_sh": 0.827,
+      "gl_car_sh": 0.626
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.38
+      },
+      "limited": {
+       "p": 0.122,
+       "mult_snap_sh": 0.281,
+       "mult_car_sh": 0.552,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.467,
+       "mult_gl_car_sh": 0.586
+      },
+      "partial": {
+       "p": 0.181,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.611,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.676,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.316,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.732,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.053,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.477,
+     "expected_mult_if_active": {
+      "snap_sh": 0.882,
+      "car_sh": 0.725,
+      "tgt_sh": 0.88,
+      "late_sh": 0.87,
+      "gl_car_sh": 0.633
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.523
+      },
+      "limited": {
+       "p": 0.088,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.607,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.59
+      },
+      "partial": {
+       "p": 0.128,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.672,
+       "mult_tgt_sh": 0.679,
+       "mult_late_sh": 0.699,
+       "mult_gl_car_sh": 0.624
+      },
+      "full": {
+       "p": 0.261,
+       "mult_snap_sh": 1.166,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 1.14,
+       "mult_late_sh": 1.083,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Roschon Johnson",
+   "gsis_id": "00-0039021",
+   "team": "CHI",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.283,
+    "car_sh": 0.221,
+    "tgt_sh": 0.066,
+    "late_sh": 0.092,
+    "gl_car_sh": 0.134
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.932,
+     "expected_mult_if_active": {
+      "snap_sh": 0.938,
+      "car_sh": 0.91,
+      "tgt_sh": 0.943,
+      "late_sh": 1.024,
+      "gl_car_sh": 0.646
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.068
+      },
+      "limited": {
+       "p": 0.133,
+       "mult_snap_sh": 0.312,
+       "mult_car_sh": 0.8,
+       "mult_tgt_sh": 0.334,
+       "mult_late_sh": 0.597,
+       "mult_gl_car_sh": 0.592
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.693,
+       "mult_car_sh": 0.837,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.819,
+       "mult_gl_car_sh": 0.627
+      },
+      "full": {
+       "p": 0.562,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.967,
+       "mult_tgt_sh": 1.173,
+       "mult_late_sh": 1.211,
+       "mult_gl_car_sh": 0.668
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.556,
+     "expected_mult_if_active": {
+      "snap_sh": 0.857,
+      "car_sh": 0.846,
+      "tgt_sh": 0.938,
+      "late_sh": 0.923,
+      "gl_car_sh": 0.662
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.444
+      },
+      "limited": {
+       "p": 0.108,
+       "mult_snap_sh": 0.291,
+       "mult_car_sh": 0.735,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.552,
+       "mult_gl_car_sh": 0.622
+      },
+      "partial": {
+       "p": 0.156,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.792,
+       "mult_tgt_sh": 0.76,
+       "mult_late_sh": 0.761,
+       "mult_gl_car_sh": 0.647
+      },
+      "full": {
+       "p": 0.291,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.917,
+       "mult_tgt_sh": 1.216,
+       "mult_late_sh": 1.15,
+       "mult_gl_car_sh": 0.685
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.412,
+     "expected_mult_if_active": {
+      "snap_sh": 0.895,
+      "car_sh": 0.912,
+      "tgt_sh": 0.871,
+      "late_sh": 0.972,
+      "gl_car_sh": 0.669
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.588
+      },
+      "limited": {
+       "p": 0.071,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.371,
+       "mult_late_sh": 0.578,
+       "mult_gl_car_sh": 0.623
+      },
+      "partial": {
+       "p": 0.11,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.857,
+       "mult_tgt_sh": 0.675,
+       "mult_late_sh": 0.797,
+       "mult_gl_car_sh": 0.655
+      },
+      "full": {
+       "p": 0.231,
+       "mult_snap_sh": 1.171,
+       "mult_car_sh": 0.977,
+       "mult_tgt_sh": 1.12,
+       "mult_late_sh": 1.178,
+       "mult_gl_car_sh": 0.69
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Tee Higgins",
+   "gsis_id": "00-0036410",
+   "team": "CIN",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.825,
+    "car_sh": 0.0,
+    "tgt_sh": 0.167,
+    "late_sh": 0.162,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Audric Estim\u00e9",
+   "gsis_id": "00-0039373",
+   "team": "CLE",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 5,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.3,
+    "car_sh": 0.391,
+    "tgt_sh": 0.0,
+    "late_sh": 0.071,
+    "gl_car_sh": 1.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.867,
+     "expected_mult_if_active": {
+      "snap_sh": 0.924,
+      "car_sh": 0.901,
+      "tgt_sh": 0.892,
+      "late_sh": 1.018,
+      "gl_car_sh": 0.583
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.133
+      },
+      "limited": {
+       "p": 0.131,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.78,
+       "mult_tgt_sh": 0.341,
+       "mult_late_sh": 0.616,
+       "mult_gl_car_sh": 0.533
+      },
+      "partial": {
+       "p": 0.225,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.826,
+       "mult_tgt_sh": 0.678,
+       "mult_late_sh": 0.803,
+       "mult_gl_car_sh": 0.564
+      },
+      "full": {
+       "p": 0.51,
+       "mult_snap_sh": 1.184,
+       "mult_car_sh": 0.965,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.216,
+       "mult_gl_car_sh": 0.604
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.371,
+     "expected_mult_if_active": {
+      "snap_sh": 0.843,
+      "car_sh": 0.837,
+      "tgt_sh": 0.887,
+      "late_sh": 0.918,
+      "gl_car_sh": 0.598
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.629
+      },
+      "limited": {
+       "p": 0.073,
+       "mult_snap_sh": 0.279,
+       "mult_car_sh": 0.727,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.55,
+       "mult_gl_car_sh": 0.559
+      },
+      "partial": {
+       "p": 0.11,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.73,
+       "mult_late_sh": 0.783,
+       "mult_gl_car_sh": 0.585
+      },
+      "full": {
+       "p": 0.188,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.909,
+       "mult_tgt_sh": 1.167,
+       "mult_late_sh": 1.139,
+       "mult_gl_car_sh": 0.622
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.248,
+     "expected_mult_if_active": {
+      "snap_sh": 0.881,
+      "car_sh": 0.902,
+      "tgt_sh": 0.821,
+      "late_sh": 0.966,
+      "gl_car_sh": 0.605
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.752
+      },
+      "limited": {
+       "p": 0.047,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.353,
+       "mult_late_sh": 0.584,
+       "mult_gl_car_sh": 0.564
+      },
+      "partial": {
+       "p": 0.066,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.847,
+       "mult_tgt_sh": 0.625,
+       "mult_late_sh": 0.796,
+       "mult_gl_car_sh": 0.596
+      },
+      "full": {
+       "p": 0.136,
+       "mult_snap_sh": 1.165,
+       "mult_car_sh": 0.969,
+       "mult_tgt_sh": 1.078,
+       "mult_late_sh": 1.181,
+       "mult_gl_car_sh": 0.624
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Raheim Sanders",
+   "gsis_id": "00-0040466",
+   "team": "CLE",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 6,
+    "reserve_stint": true,
+    "latest_roster_status": "ACT",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.312,
+    "car_sh": 0.096,
+    "tgt_sh": 0.073,
+    "late_sh": 0.14,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.988,
+     "expected_mult_if_active": {
+      "snap_sh": 0.928,
+      "car_sh": 0.891,
+      "tgt_sh": 0.953,
+      "late_sh": 1.014,
+      "gl_car_sh": 0.608
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.012
+      },
+      "limited": {
+       "p": 0.146,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.767,
+       "mult_tgt_sh": 0.369,
+       "mult_late_sh": 0.606,
+       "mult_gl_car_sh": 0.557
+      },
+      "partial": {
+       "p": 0.255,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.817,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.804,
+       "mult_gl_car_sh": 0.589
+      },
+      "full": {
+       "p": 0.587,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.953,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.208,
+       "mult_gl_car_sh": 0.63
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.881,
+     "expected_mult_if_active": {
+      "snap_sh": 0.846,
+      "car_sh": 0.827,
+      "tgt_sh": 0.947,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.624
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.119
+      },
+      "limited": {
+       "p": 0.174,
+       "mult_snap_sh": 0.283,
+       "mult_car_sh": 0.717,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.547,
+       "mult_gl_car_sh": 0.584
+      },
+      "partial": {
+       "p": 0.258,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.776,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.759,
+       "mult_gl_car_sh": 0.61
+      },
+      "full": {
+       "p": 0.449,
+       "mult_snap_sh": 1.151,
+       "mult_car_sh": 0.899,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.146,
+       "mult_gl_car_sh": 0.647
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.806,
+     "expected_mult_if_active": {
+      "snap_sh": 0.884,
+      "car_sh": 0.893,
+      "tgt_sh": 0.88,
+      "late_sh": 0.963,
+      "gl_car_sh": 0.631
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.194
+      },
+      "limited": {
+       "p": 0.147,
+       "mult_snap_sh": 0.305,
+       "mult_car_sh": 0.773,
+       "mult_tgt_sh": 0.393,
+       "mult_late_sh": 0.594,
+       "mult_gl_car_sh": 0.587
+      },
+      "partial": {
+       "p": 0.217,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.838,
+       "mult_tgt_sh": 0.689,
+       "mult_late_sh": 0.788,
+       "mult_gl_car_sh": 0.622
+      },
+      "full": {
+       "p": 0.442,
+       "mult_snap_sh": 1.167,
+       "mult_car_sh": 0.959,
+       "mult_tgt_sh": 1.135,
+       "mult_late_sh": 1.172,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Denzel Boston",
+   "gsis_id": "00-0041037",
+   "team": "CLE",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.87,
+    "car_sh": 0.0,
+    "tgt_sh": 0.199,
+    "late_sh": 0.193,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Jake Ferguson",
+   "gsis_id": "00-0038041",
+   "team": "DAL",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.373,
+    "car_sh": 0.0,
+    "tgt_sh": 0.038,
+    "late_sh": 0.017,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.92,
+     "expected_mult_if_active": {
+      "snap_sh": 0.965,
+      "car_sh": 0.88,
+      "tgt_sh": 0.928,
+      "late_sh": 0.971,
+      "gl_car_sh": 0.608
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.08
+      },
+      "limited": {
+       "p": 0.126,
+       "mult_snap_sh": 0.331,
+       "mult_car_sh": 0.761,
+       "mult_tgt_sh": 0.318,
+       "mult_late_sh": 0.523,
+       "mult_gl_car_sh": 0.557
+      },
+      "partial": {
+       "p": 0.218,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.808,
+       "mult_tgt_sh": 0.73,
+       "mult_late_sh": 0.792,
+       "mult_gl_car_sh": 0.58
+      },
+      "full": {
+       "p": 0.576,
+       "mult_snap_sh": 1.204,
+       "mult_car_sh": 0.934,
+       "mult_tgt_sh": 1.137,
+       "mult_late_sh": 1.136,
+       "mult_gl_car_sh": 0.63
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.509,
+     "expected_mult_if_active": {
+      "snap_sh": 0.883,
+      "car_sh": 0.817,
+      "tgt_sh": 0.923,
+      "late_sh": 0.877,
+      "gl_car_sh": 0.623
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.491
+      },
+      "limited": {
+       "p": 0.093,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.697,
+       "mult_tgt_sh": 0.428,
+       "mult_late_sh": 0.508,
+       "mult_gl_car_sh": 0.58
+      },
+      "partial": {
+       "p": 0.138,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.764,
+       "mult_tgt_sh": 0.725,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.615
+      },
+      "full": {
+       "p": 0.278,
+       "mult_snap_sh": 1.168,
+       "mult_car_sh": 0.884,
+       "mult_tgt_sh": 1.187,
+       "mult_late_sh": 1.089,
+       "mult_gl_car_sh": 0.642
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.368,
+     "expected_mult_if_active": {
+      "snap_sh": 0.921,
+      "car_sh": 0.882,
+      "tgt_sh": 0.857,
+      "late_sh": 0.921,
+      "gl_car_sh": 0.63
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.632
+      },
+      "limited": {
+       "p": 0.057,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.764,
+       "mult_tgt_sh": 0.323,
+       "mult_late_sh": 0.508,
+       "mult_gl_car_sh": 0.58
+      },
+      "partial": {
+       "p": 0.098,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.81,
+       "mult_tgt_sh": 0.657,
+       "mult_late_sh": 0.72,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.213,
+       "mult_snap_sh": 1.187,
+       "mult_car_sh": 0.947,
+       "mult_tgt_sh": 1.092,
+       "mult_late_sh": 1.125,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Jonathan Mingo",
+   "gsis_id": "00-0039062",
+   "team": "DAL",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.277,
+    "car_sh": 0.0,
+    "tgt_sh": 0.032,
+    "late_sh": 0.033,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.947,
+     "expected_mult_if_active": {
+      "snap_sh": 0.925,
+      "car_sh": 0.723,
+      "tgt_sh": 0.952,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.611
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.053
+      },
+      "limited": {
+       "p": 0.144,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.39,
+       "mult_late_sh": 0.509,
+       "mult_gl_car_sh": 0.56
+      },
+      "partial": {
+       "p": 0.246,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.651,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.701,
+       "mult_gl_car_sh": 0.591
+      },
+      "full": {
+       "p": 0.558,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.632
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.62,
+     "expected_mult_if_active": {
+      "snap_sh": 0.844,
+      "car_sh": 0.661,
+      "tgt_sh": 0.947,
+      "late_sh": 0.827,
+      "gl_car_sh": 0.626
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.38
+      },
+      "limited": {
+       "p": 0.122,
+       "mult_snap_sh": 0.281,
+       "mult_car_sh": 0.552,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.467,
+       "mult_gl_car_sh": 0.586
+      },
+      "partial": {
+       "p": 0.181,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.611,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.676,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.316,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.732,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.053,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.477,
+     "expected_mult_if_active": {
+      "snap_sh": 0.882,
+      "car_sh": 0.725,
+      "tgt_sh": 0.88,
+      "late_sh": 0.87,
+      "gl_car_sh": 0.633
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.523
+      },
+      "limited": {
+       "p": 0.088,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.607,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.59
+      },
+      "partial": {
+       "p": 0.128,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.672,
+       "mult_tgt_sh": 0.679,
+       "mult_late_sh": 0.699,
+       "mult_gl_car_sh": 0.624
+      },
+      "full": {
+       "p": 0.261,
+       "mult_snap_sh": 1.166,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 1.14,
+       "mult_late_sh": 1.083,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Josh Jacobs",
+   "gsis_id": "00-0035700",
+   "team": "GB",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 2,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.46,
+    "car_sh": 0.505,
+    "tgt_sh": 0.107,
+    "late_sh": 0.212,
+    "gl_car_sh": 0.667
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.932,
+     "expected_mult_if_active": {
+      "snap_sh": 0.938,
+      "car_sh": 0.91,
+      "tgt_sh": 0.943,
+      "late_sh": 1.024,
+      "gl_car_sh": 0.646
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.068
+      },
+      "limited": {
+       "p": 0.133,
+       "mult_snap_sh": 0.312,
+       "mult_car_sh": 0.8,
+       "mult_tgt_sh": 0.334,
+       "mult_late_sh": 0.597,
+       "mult_gl_car_sh": 0.592
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.693,
+       "mult_car_sh": 0.837,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.819,
+       "mult_gl_car_sh": 0.627
+      },
+      "full": {
+       "p": 0.562,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.967,
+       "mult_tgt_sh": 1.173,
+       "mult_late_sh": 1.211,
+       "mult_gl_car_sh": 0.668
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.556,
+     "expected_mult_if_active": {
+      "snap_sh": 0.857,
+      "car_sh": 0.846,
+      "tgt_sh": 0.938,
+      "late_sh": 0.923,
+      "gl_car_sh": 0.662
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.444
+      },
+      "limited": {
+       "p": 0.108,
+       "mult_snap_sh": 0.291,
+       "mult_car_sh": 0.735,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.552,
+       "mult_gl_car_sh": 0.622
+      },
+      "partial": {
+       "p": 0.156,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.792,
+       "mult_tgt_sh": 0.76,
+       "mult_late_sh": 0.761,
+       "mult_gl_car_sh": 0.647
+      },
+      "full": {
+       "p": 0.291,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.917,
+       "mult_tgt_sh": 1.216,
+       "mult_late_sh": 1.15,
+       "mult_gl_car_sh": 0.685
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.412,
+     "expected_mult_if_active": {
+      "snap_sh": 0.895,
+      "car_sh": 0.912,
+      "tgt_sh": 0.871,
+      "late_sh": 0.972,
+      "gl_car_sh": 0.669
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.588
+      },
+      "limited": {
+       "p": 0.071,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.371,
+       "mult_late_sh": 0.578,
+       "mult_gl_car_sh": 0.623
+      },
+      "partial": {
+       "p": 0.11,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.857,
+       "mult_tgt_sh": 0.675,
+       "mult_late_sh": 0.797,
+       "mult_gl_car_sh": 0.655
+      },
+      "full": {
+       "p": 0.231,
+       "mult_snap_sh": 1.171,
+       "mult_car_sh": 0.977,
+       "mult_tgt_sh": 1.12,
+       "mult_late_sh": 1.178,
+       "mult_gl_car_sh": 0.69
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Pierre Strong",
+   "gsis_id": "00-0038098",
+   "team": "GB",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 2,
+    "reserve_stint": false,
+    "latest_roster_status": "DEV",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.312,
+    "car_sh": 0.189,
+    "tgt_sh": 0.056,
+    "late_sh": 0.09,
+    "gl_car_sh": 0.125
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.932,
+     "expected_mult_if_active": {
+      "snap_sh": 0.938,
+      "car_sh": 0.91,
+      "tgt_sh": 0.943,
+      "late_sh": 1.024,
+      "gl_car_sh": 0.646
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.068
+      },
+      "limited": {
+       "p": 0.133,
+       "mult_snap_sh": 0.312,
+       "mult_car_sh": 0.8,
+       "mult_tgt_sh": 0.334,
+       "mult_late_sh": 0.597,
+       "mult_gl_car_sh": 0.592
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.693,
+       "mult_car_sh": 0.837,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.819,
+       "mult_gl_car_sh": 0.627
+      },
+      "full": {
+       "p": 0.562,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.967,
+       "mult_tgt_sh": 1.173,
+       "mult_late_sh": 1.211,
+       "mult_gl_car_sh": 0.668
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.556,
+     "expected_mult_if_active": {
+      "snap_sh": 0.857,
+      "car_sh": 0.846,
+      "tgt_sh": 0.938,
+      "late_sh": 0.923,
+      "gl_car_sh": 0.662
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.444
+      },
+      "limited": {
+       "p": 0.108,
+       "mult_snap_sh": 0.291,
+       "mult_car_sh": 0.735,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.552,
+       "mult_gl_car_sh": 0.622
+      },
+      "partial": {
+       "p": 0.156,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.792,
+       "mult_tgt_sh": 0.76,
+       "mult_late_sh": 0.761,
+       "mult_gl_car_sh": 0.647
+      },
+      "full": {
+       "p": 0.291,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.917,
+       "mult_tgt_sh": 1.216,
+       "mult_late_sh": 1.15,
+       "mult_gl_car_sh": 0.685
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.412,
+     "expected_mult_if_active": {
+      "snap_sh": 0.895,
+      "car_sh": 0.912,
+      "tgt_sh": 0.871,
+      "late_sh": 0.972,
+      "gl_car_sh": 0.669
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.588
+      },
+      "limited": {
+       "p": 0.071,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.371,
+       "mult_late_sh": 0.578,
+       "mult_gl_car_sh": 0.623
+      },
+      "partial": {
+       "p": 0.11,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.857,
+       "mult_tgt_sh": 0.675,
+       "mult_late_sh": 0.797,
+       "mult_gl_car_sh": 0.655
+      },
+      "full": {
+       "p": 0.231,
+       "mult_snap_sh": 1.171,
+       "mult_car_sh": 0.977,
+       "mult_tgt_sh": 1.12,
+       "mult_late_sh": 1.178,
+       "mult_gl_car_sh": 0.69
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Kayshon Boutte",
+   "gsis_id": "00-0038608",
+   "team": "HOU",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.465,
+    "car_sh": 0.0,
+    "tgt_sh": 0.078,
+    "late_sh": 0.056,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Cade Stover",
+   "gsis_id": "00-0039359",
+   "team": "HOU",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 4,
+    "reserve_stint": false,
+    "latest_roster_status": "ACT",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.253,
+    "car_sh": 0.031,
+    "tgt_sh": 0.019,
+    "late_sh": 0.071,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.844,
+     "expected_mult_if_active": {
+      "snap_sh": 0.951,
+      "car_sh": 0.871,
+      "tgt_sh": 0.877,
+      "late_sh": 0.965,
+      "gl_car_sh": 0.545
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.156
+      },
+      "limited": {
+       "p": 0.118,
+       "mult_snap_sh": 0.321,
+       "mult_car_sh": 0.758,
+       "mult_tgt_sh": 0.283,
+       "mult_late_sh": 0.531,
+       "mult_gl_car_sh": 0.498
+      },
+      "partial": {
+       "p": 0.209,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.799,
+       "mult_tgt_sh": 0.67,
+       "mult_late_sh": 0.75,
+       "mult_gl_car_sh": 0.516
+      },
+      "full": {
+       "p": 0.517,
+       "mult_snap_sh": 1.197,
+       "mult_car_sh": 0.926,
+       "mult_tgt_sh": 1.097,
+       "mult_late_sh": 1.151,
+       "mult_gl_car_sh": 0.568
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.329,
+     "expected_mult_if_active": {
+      "snap_sh": 0.869,
+      "car_sh": 0.808,
+      "tgt_sh": 0.872,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.56
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.671
+      },
+      "limited": {
+       "p": 0.063,
+       "mult_snap_sh": 0.3,
+       "mult_car_sh": 0.694,
+       "mult_tgt_sh": 0.395,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.521
+      },
+      "partial": {
+       "p": 0.089,
+       "mult_snap_sh": 0.698,
+       "mult_car_sh": 0.754,
+       "mult_tgt_sh": 0.677,
+       "mult_late_sh": 0.687,
+       "mult_gl_car_sh": 0.552
+      },
+      "full": {
+       "p": 0.177,
+       "mult_snap_sh": 1.159,
+       "mult_car_sh": 0.875,
+       "mult_tgt_sh": 1.141,
+       "mult_late_sh": 1.1,
+       "mult_gl_car_sh": 0.579
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.215,
+     "expected_mult_if_active": {
+      "snap_sh": 0.907,
+      "car_sh": 0.873,
+      "tgt_sh": 0.807,
+      "late_sh": 0.916,
+      "gl_car_sh": 0.567
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.785
+      },
+      "limited": {
+       "p": 0.036,
+       "mult_snap_sh": 0.311,
+       "mult_car_sh": 0.75,
+       "mult_tgt_sh": 0.312,
+       "mult_late_sh": 0.506,
+       "mult_gl_car_sh": 0.523
+      },
+      "partial": {
+       "p": 0.057,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.808,
+       "mult_tgt_sh": 0.612,
+       "mult_late_sh": 0.745,
+       "mult_gl_car_sh": 0.552
+      },
+      "full": {
+       "p": 0.123,
+       "mult_snap_sh": 1.178,
+       "mult_car_sh": 0.939,
+       "mult_tgt_sh": 1.042,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.587
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Will Mallory",
+   "gsis_id": "00-0038394",
+   "team": "IND",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 4,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.337,
+    "car_sh": 0.0,
+    "tgt_sh": 0.1,
+    "late_sh": 0.024,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.844,
+     "expected_mult_if_active": {
+      "snap_sh": 0.951,
+      "car_sh": 0.871,
+      "tgt_sh": 0.877,
+      "late_sh": 0.965,
+      "gl_car_sh": 0.545
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.156
+      },
+      "limited": {
+       "p": 0.118,
+       "mult_snap_sh": 0.321,
+       "mult_car_sh": 0.758,
+       "mult_tgt_sh": 0.283,
+       "mult_late_sh": 0.531,
+       "mult_gl_car_sh": 0.498
+      },
+      "partial": {
+       "p": 0.209,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.799,
+       "mult_tgt_sh": 0.67,
+       "mult_late_sh": 0.75,
+       "mult_gl_car_sh": 0.516
+      },
+      "full": {
+       "p": 0.517,
+       "mult_snap_sh": 1.197,
+       "mult_car_sh": 0.926,
+       "mult_tgt_sh": 1.097,
+       "mult_late_sh": 1.151,
+       "mult_gl_car_sh": 0.568
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.329,
+     "expected_mult_if_active": {
+      "snap_sh": 0.869,
+      "car_sh": 0.808,
+      "tgt_sh": 0.872,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.56
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.671
+      },
+      "limited": {
+       "p": 0.063,
+       "mult_snap_sh": 0.3,
+       "mult_car_sh": 0.694,
+       "mult_tgt_sh": 0.395,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.521
+      },
+      "partial": {
+       "p": 0.089,
+       "mult_snap_sh": 0.698,
+       "mult_car_sh": 0.754,
+       "mult_tgt_sh": 0.677,
+       "mult_late_sh": 0.687,
+       "mult_gl_car_sh": 0.552
+      },
+      "full": {
+       "p": 0.177,
+       "mult_snap_sh": 1.159,
+       "mult_car_sh": 0.875,
+       "mult_tgt_sh": 1.141,
+       "mult_late_sh": 1.1,
+       "mult_gl_car_sh": 0.579
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.215,
+     "expected_mult_if_active": {
+      "snap_sh": 0.907,
+      "car_sh": 0.873,
+      "tgt_sh": 0.807,
+      "late_sh": 0.916,
+      "gl_car_sh": 0.567
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.785
+      },
+      "limited": {
+       "p": 0.036,
+       "mult_snap_sh": 0.311,
+       "mult_car_sh": 0.75,
+       "mult_tgt_sh": 0.312,
+       "mult_late_sh": 0.506,
+       "mult_gl_car_sh": 0.523
+      },
+      "partial": {
+       "p": 0.057,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.808,
+       "mult_tgt_sh": 0.612,
+       "mult_late_sh": 0.745,
+       "mult_gl_car_sh": 0.552
+      },
+      "full": {
+       "p": 0.123,
+       "mult_snap_sh": 1.178,
+       "mult_car_sh": 0.939,
+       "mult_tgt_sh": 1.042,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.587
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Seth McGowan",
+   "gsis_id": "00-0041125",
+   "team": "IND",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.258,
+    "car_sh": 0.278,
+    "tgt_sh": 0.017,
+    "late_sh": 0.042,
+    "gl_car_sh": 0.5
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.95,
+     "expected_mult_if_active": {
+      "snap_sh": 0.958,
+      "car_sh": 0.886,
+      "tgt_sh": 0.944,
+      "late_sh": 1.025,
+      "gl_car_sh": 0.577
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.05
+      },
+      "limited": {
+       "p": 0.132,
+       "mult_snap_sh": 0.327,
+       "mult_car_sh": 0.762,
+       "mult_tgt_sh": 0.338,
+       "mult_late_sh": 0.599,
+       "mult_gl_car_sh": 0.527
+      },
+      "partial": {
+       "p": 0.229,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.818,
+       "mult_tgt_sh": 0.738,
+       "mult_late_sh": 0.822,
+       "mult_gl_car_sh": 0.546
+      },
+      "full": {
+       "p": 0.59,
+       "mult_snap_sh": 1.2,
+       "mult_car_sh": 0.94,
+       "mult_tgt_sh": 1.16,
+       "mult_late_sh": 1.2,
+       "mult_gl_car_sh": 0.6
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.635,
+     "expected_mult_if_active": {
+      "snap_sh": 0.877,
+      "car_sh": 0.823,
+      "tgt_sh": 0.939,
+      "late_sh": 0.925,
+      "gl_car_sh": 0.592
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.365
+      },
+      "limited": {
+       "p": 0.12,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.707,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.541,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.172,
+       "mult_snap_sh": 0.702,
+       "mult_car_sh": 0.769,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.739,
+       "mult_gl_car_sh": 0.583
+      },
+      "full": {
+       "p": 0.343,
+       "mult_snap_sh": 1.165,
+       "mult_car_sh": 0.89,
+       "mult_tgt_sh": 1.21,
+       "mult_late_sh": 1.153,
+       "mult_gl_car_sh": 0.611
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.493,
+     "expected_mult_if_active": {
+      "snap_sh": 0.915,
+      "car_sh": 0.888,
+      "tgt_sh": 0.872,
+      "late_sh": 0.974,
+      "gl_car_sh": 0.599
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.507
+      },
+      "limited": {
+       "p": 0.078,
+       "mult_snap_sh": 0.308,
+       "mult_car_sh": 0.763,
+       "mult_tgt_sh": 0.335,
+       "mult_late_sh": 0.558,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.131,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.821,
+       "mult_tgt_sh": 0.682,
+       "mult_late_sh": 0.79,
+       "mult_gl_car_sh": 0.58
+      },
+      "full": {
+       "p": 0.284,
+       "mult_snap_sh": 1.182,
+       "mult_car_sh": 0.953,
+       "mult_tgt_sh": 1.107,
+       "mult_late_sh": 1.173,
+       "mult_gl_car_sh": 0.621
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Parker Washington",
+   "gsis_id": "00-0038606",
+   "team": "JAX",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.735,
+    "car_sh": 0.008,
+    "tgt_sh": 0.255,
+    "late_sh": 0.217,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Bhayshul Tuten",
+   "gsis_id": "00-0040719",
+   "team": "JAX",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.497,
+    "car_sh": 0.571,
+    "tgt_sh": 0.075,
+    "late_sh": 0.115,
+    "gl_car_sh": 0.667
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.95,
+     "expected_mult_if_active": {
+      "snap_sh": 0.958,
+      "car_sh": 0.886,
+      "tgt_sh": 0.944,
+      "late_sh": 1.025,
+      "gl_car_sh": 0.577
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.05
+      },
+      "limited": {
+       "p": 0.132,
+       "mult_snap_sh": 0.327,
+       "mult_car_sh": 0.762,
+       "mult_tgt_sh": 0.338,
+       "mult_late_sh": 0.599,
+       "mult_gl_car_sh": 0.527
+      },
+      "partial": {
+       "p": 0.229,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.818,
+       "mult_tgt_sh": 0.738,
+       "mult_late_sh": 0.822,
+       "mult_gl_car_sh": 0.546
+      },
+      "full": {
+       "p": 0.59,
+       "mult_snap_sh": 1.2,
+       "mult_car_sh": 0.94,
+       "mult_tgt_sh": 1.16,
+       "mult_late_sh": 1.2,
+       "mult_gl_car_sh": 0.6
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.635,
+     "expected_mult_if_active": {
+      "snap_sh": 0.877,
+      "car_sh": 0.823,
+      "tgt_sh": 0.939,
+      "late_sh": 0.925,
+      "gl_car_sh": 0.592
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.365
+      },
+      "limited": {
+       "p": 0.12,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.707,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.541,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.172,
+       "mult_snap_sh": 0.702,
+       "mult_car_sh": 0.769,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.739,
+       "mult_gl_car_sh": 0.583
+      },
+      "full": {
+       "p": 0.343,
+       "mult_snap_sh": 1.165,
+       "mult_car_sh": 0.89,
+       "mult_tgt_sh": 1.21,
+       "mult_late_sh": 1.153,
+       "mult_gl_car_sh": 0.611
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.493,
+     "expected_mult_if_active": {
+      "snap_sh": 0.915,
+      "car_sh": 0.888,
+      "tgt_sh": 0.872,
+      "late_sh": 0.974,
+      "gl_car_sh": 0.599
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.507
+      },
+      "limited": {
+       "p": 0.078,
+       "mult_snap_sh": 0.308,
+       "mult_car_sh": 0.763,
+       "mult_tgt_sh": 0.335,
+       "mult_late_sh": 0.558,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.131,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.821,
+       "mult_tgt_sh": 0.682,
+       "mult_late_sh": 0.79,
+       "mult_gl_car_sh": 0.58
+      },
+      "full": {
+       "p": 0.284,
+       "mult_snap_sh": 1.182,
+       "mult_car_sh": 0.953,
+       "mult_tgt_sh": 1.107,
+       "mult_late_sh": 1.173,
+       "mult_gl_car_sh": 0.621
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Kenneth Walker III",
+   "gsis_id": "00-0038134",
+   "team": "KC",
+   "pos": "RB",
+   "evidence": {
+    "practice": "FP",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": true
+   },
+   "baseline": {
+    "snap_sh": 0.735,
+    "car_sh": 0.84,
+    "tgt_sh": 0.132,
+    "late_sh": 0.223,
+    "gl_car_sh": 0.889
+   },
+   "if_report": {
+    "as_published": {
+     "p_active": 0.932,
+     "expected_mult_if_active": {
+      "snap_sh": 0.938,
+      "car_sh": 0.91,
+      "tgt_sh": 0.943,
+      "late_sh": 1.024,
+      "gl_car_sh": 0.646
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.068
+      },
+      "limited": {
+       "p": 0.133,
+       "mult_snap_sh": 0.312,
+       "mult_car_sh": 0.8,
+       "mult_tgt_sh": 0.334,
+       "mult_late_sh": 0.597,
+       "mult_gl_car_sh": 0.592
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.693,
+       "mult_car_sh": 0.837,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.819,
+       "mult_gl_car_sh": 0.627
+      },
+      "full": {
+       "p": 0.562,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.967,
+       "mult_tgt_sh": 1.173,
+       "mult_late_sh": 1.211,
+       "mult_gl_car_sh": 0.668
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Brock Bowers",
+   "gsis_id": "00-0039338",
+   "team": "LV",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 2,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.723,
+    "car_sh": 0.017,
+    "tgt_sh": 0.228,
+    "late_sh": 0.182,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.92,
+     "expected_mult_if_active": {
+      "snap_sh": 0.965,
+      "car_sh": 0.88,
+      "tgt_sh": 0.928,
+      "late_sh": 0.971,
+      "gl_car_sh": 0.608
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.08
+      },
+      "limited": {
+       "p": 0.126,
+       "mult_snap_sh": 0.331,
+       "mult_car_sh": 0.761,
+       "mult_tgt_sh": 0.318,
+       "mult_late_sh": 0.523,
+       "mult_gl_car_sh": 0.557
+      },
+      "partial": {
+       "p": 0.218,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.808,
+       "mult_tgt_sh": 0.73,
+       "mult_late_sh": 0.792,
+       "mult_gl_car_sh": 0.58
+      },
+      "full": {
+       "p": 0.576,
+       "mult_snap_sh": 1.204,
+       "mult_car_sh": 0.934,
+       "mult_tgt_sh": 1.137,
+       "mult_late_sh": 1.136,
+       "mult_gl_car_sh": 0.63
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.509,
+     "expected_mult_if_active": {
+      "snap_sh": 0.883,
+      "car_sh": 0.817,
+      "tgt_sh": 0.923,
+      "late_sh": 0.877,
+      "gl_car_sh": 0.623
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.491
+      },
+      "limited": {
+       "p": 0.093,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.697,
+       "mult_tgt_sh": 0.428,
+       "mult_late_sh": 0.508,
+       "mult_gl_car_sh": 0.58
+      },
+      "partial": {
+       "p": 0.138,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.764,
+       "mult_tgt_sh": 0.725,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.615
+      },
+      "full": {
+       "p": 0.278,
+       "mult_snap_sh": 1.168,
+       "mult_car_sh": 0.884,
+       "mult_tgt_sh": 1.187,
+       "mult_late_sh": 1.089,
+       "mult_gl_car_sh": 0.642
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.368,
+     "expected_mult_if_active": {
+      "snap_sh": 0.921,
+      "car_sh": 0.882,
+      "tgt_sh": 0.857,
+      "late_sh": 0.921,
+      "gl_car_sh": 0.63
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.632
+      },
+      "limited": {
+       "p": 0.057,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.764,
+       "mult_tgt_sh": 0.323,
+       "mult_late_sh": 0.508,
+       "mult_gl_car_sh": 0.58
+      },
+      "partial": {
+       "p": 0.098,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.81,
+       "mult_tgt_sh": 0.657,
+       "mult_late_sh": 0.72,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.213,
+       "mult_snap_sh": 1.187,
+       "mult_car_sh": 0.947,
+       "mult_tgt_sh": 1.092,
+       "mult_late_sh": 1.125,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Jordan Addison",
+   "gsis_id": "00-0038994",
+   "team": "MIN",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.932,
+    "car_sh": 0.02,
+    "tgt_sh": 0.173,
+    "late_sh": 0.133,
+    "gl_car_sh": null
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.947,
+     "expected_mult_if_active": {
+      "snap_sh": 0.925,
+      "car_sh": 0.723,
+      "tgt_sh": 0.952,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.611
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.053
+      },
+      "limited": {
+       "p": 0.144,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.39,
+       "mult_late_sh": 0.509,
+       "mult_gl_car_sh": 0.56
+      },
+      "partial": {
+       "p": 0.246,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.651,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.701,
+       "mult_gl_car_sh": 0.591
+      },
+      "full": {
+       "p": 0.558,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.632
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.62,
+     "expected_mult_if_active": {
+      "snap_sh": 0.844,
+      "car_sh": 0.661,
+      "tgt_sh": 0.947,
+      "late_sh": 0.827,
+      "gl_car_sh": 0.626
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.38
+      },
+      "limited": {
+       "p": 0.122,
+       "mult_snap_sh": 0.281,
+       "mult_car_sh": 0.552,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.467,
+       "mult_gl_car_sh": 0.586
+      },
+      "partial": {
+       "p": 0.181,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.611,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.676,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.316,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.732,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.053,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.477,
+     "expected_mult_if_active": {
+      "snap_sh": 0.882,
+      "car_sh": 0.725,
+      "tgt_sh": 0.88,
+      "late_sh": 0.87,
+      "gl_car_sh": 0.633
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.523
+      },
+      "limited": {
+       "p": 0.088,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.607,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.59
+      },
+      "partial": {
+       "p": 0.128,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.672,
+       "mult_tgt_sh": 0.679,
+       "mult_late_sh": 0.699,
+       "mult_gl_car_sh": 0.624
+      },
+      "full": {
+       "p": 0.261,
+       "mult_snap_sh": 1.166,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 1.14,
+       "mult_late_sh": 1.083,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Juwan Johnson",
+   "gsis_id": "00-0036040",
+   "team": "NO",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.537,
+    "car_sh": 0.0,
+    "tgt_sh": 0.064,
+    "late_sh": 0.084,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.941,
+     "expected_mult_if_active": {
+      "snap_sh": 0.985,
+      "car_sh": 0.857,
+      "tgt_sh": 0.929,
+      "late_sh": 0.972,
+      "gl_car_sh": 0.539
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.059
+      },
+      "limited": {
+       "p": 0.127,
+       "mult_snap_sh": 0.35,
+       "mult_car_sh": 0.738,
+       "mult_tgt_sh": 0.309,
+       "mult_late_sh": 0.506,
+       "mult_gl_car_sh": 0.496
+      },
+      "partial": {
+       "p": 0.212,
+       "mult_snap_sh": 0.711,
+       "mult_car_sh": 0.779,
+       "mult_tgt_sh": 0.732,
+       "mult_late_sh": 0.804,
+       "mult_gl_car_sh": 0.507
+      },
+      "full": {
+       "p": 0.601,
+       "mult_snap_sh": 1.217,
+       "mult_car_sh": 0.909,
+       "mult_tgt_sh": 1.13,
+       "mult_late_sh": 1.131,
+       "mult_gl_car_sh": 0.56
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.591,
+     "expected_mult_if_active": {
+      "snap_sh": 0.904,
+      "car_sh": 0.793,
+      "tgt_sh": 0.924,
+      "late_sh": 0.878,
+      "gl_car_sh": 0.554
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.409
+      },
+      "limited": {
+       "p": 0.1,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.673,
+       "mult_tgt_sh": 0.411,
+       "mult_late_sh": 0.479,
+       "mult_gl_car_sh": 0.511
+      },
+      "partial": {
+       "p": 0.157,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.733,
+       "mult_tgt_sh": 0.723,
+       "mult_late_sh": 0.7,
+       "mult_gl_car_sh": 0.539
+      },
+      "full": {
+       "p": 0.334,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.857,
+       "mult_tgt_sh": 1.172,
+       "mult_late_sh": 1.082,
+       "mult_gl_car_sh": 0.575
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.447,
+     "expected_mult_if_active": {
+      "snap_sh": 0.942,
+      "car_sh": 0.859,
+      "tgt_sh": 0.858,
+      "late_sh": 0.923,
+      "gl_car_sh": 0.561
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.553
+      },
+      "limited": {
+       "p": 0.064,
+       "mult_snap_sh": 0.315,
+       "mult_car_sh": 0.748,
+       "mult_tgt_sh": 0.27,
+       "mult_late_sh": 0.491,
+       "mult_gl_car_sh": 0.509
+      },
+      "partial": {
+       "p": 0.111,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 0.651,
+       "mult_late_sh": 0.713,
+       "mult_gl_car_sh": 0.541
+      },
+      "full": {
+       "p": 0.272,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.912,
+       "mult_tgt_sh": 1.079,
+       "mult_late_sh": 1.11,
+       "mult_gl_car_sh": 0.582
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "CJ Donaldson",
+   "gsis_id": "00-0041326",
+   "team": "NO",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.315,
+    "car_sh": 0.115,
+    "tgt_sh": 0.044,
+    "late_sh": 0.036,
+    "gl_car_sh": 0.05
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.95,
+     "expected_mult_if_active": {
+      "snap_sh": 0.958,
+      "car_sh": 0.886,
+      "tgt_sh": 0.944,
+      "late_sh": 1.025,
+      "gl_car_sh": 0.577
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.05
+      },
+      "limited": {
+       "p": 0.132,
+       "mult_snap_sh": 0.327,
+       "mult_car_sh": 0.762,
+       "mult_tgt_sh": 0.338,
+       "mult_late_sh": 0.599,
+       "mult_gl_car_sh": 0.527
+      },
+      "partial": {
+       "p": 0.229,
+       "mult_snap_sh": 0.699,
+       "mult_car_sh": 0.818,
+       "mult_tgt_sh": 0.738,
+       "mult_late_sh": 0.822,
+       "mult_gl_car_sh": 0.546
+      },
+      "full": {
+       "p": 0.59,
+       "mult_snap_sh": 1.2,
+       "mult_car_sh": 0.94,
+       "mult_tgt_sh": 1.16,
+       "mult_late_sh": 1.2,
+       "mult_gl_car_sh": 0.6
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.635,
+     "expected_mult_if_active": {
+      "snap_sh": 0.877,
+      "car_sh": 0.823,
+      "tgt_sh": 0.939,
+      "late_sh": 0.925,
+      "gl_car_sh": 0.592
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.365
+      },
+      "limited": {
+       "p": 0.12,
+       "mult_snap_sh": 0.304,
+       "mult_car_sh": 0.707,
+       "mult_tgt_sh": 0.449,
+       "mult_late_sh": 0.541,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.172,
+       "mult_snap_sh": 0.702,
+       "mult_car_sh": 0.769,
+       "mult_tgt_sh": 0.741,
+       "mult_late_sh": 0.739,
+       "mult_gl_car_sh": 0.583
+      },
+      "full": {
+       "p": 0.343,
+       "mult_snap_sh": 1.165,
+       "mult_car_sh": 0.89,
+       "mult_tgt_sh": 1.21,
+       "mult_late_sh": 1.153,
+       "mult_gl_car_sh": 0.611
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.493,
+     "expected_mult_if_active": {
+      "snap_sh": 0.915,
+      "car_sh": 0.888,
+      "tgt_sh": 0.872,
+      "late_sh": 0.974,
+      "gl_car_sh": 0.599
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.507
+      },
+      "limited": {
+       "p": 0.078,
+       "mult_snap_sh": 0.308,
+       "mult_car_sh": 0.763,
+       "mult_tgt_sh": 0.335,
+       "mult_late_sh": 0.558,
+       "mult_gl_car_sh": 0.551
+      },
+      "partial": {
+       "p": 0.131,
+       "mult_snap_sh": 0.697,
+       "mult_car_sh": 0.821,
+       "mult_tgt_sh": 0.682,
+       "mult_late_sh": 0.79,
+       "mult_gl_car_sh": 0.58
+      },
+      "full": {
+       "p": 0.284,
+       "mult_snap_sh": 1.182,
+       "mult_car_sh": 0.953,
+       "mult_tgt_sh": 1.107,
+       "mult_late_sh": 1.173,
+       "mult_gl_car_sh": 0.621
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Theo Johnson",
+   "gsis_id": "00-0039847",
+   "team": "NYG",
+   "pos": "TE",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.285,
+    "car_sh": 0.0,
+    "tgt_sh": 0.043,
+    "late_sh": 0.04,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.941,
+     "expected_mult_if_active": {
+      "snap_sh": 0.985,
+      "car_sh": 0.857,
+      "tgt_sh": 0.929,
+      "late_sh": 0.972,
+      "gl_car_sh": 0.539
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.059
+      },
+      "limited": {
+       "p": 0.127,
+       "mult_snap_sh": 0.35,
+       "mult_car_sh": 0.738,
+       "mult_tgt_sh": 0.309,
+       "mult_late_sh": 0.506,
+       "mult_gl_car_sh": 0.496
+      },
+      "partial": {
+       "p": 0.212,
+       "mult_snap_sh": 0.711,
+       "mult_car_sh": 0.779,
+       "mult_tgt_sh": 0.732,
+       "mult_late_sh": 0.804,
+       "mult_gl_car_sh": 0.507
+      },
+      "full": {
+       "p": 0.601,
+       "mult_snap_sh": 1.217,
+       "mult_car_sh": 0.909,
+       "mult_tgt_sh": 1.13,
+       "mult_late_sh": 1.131,
+       "mult_gl_car_sh": 0.56
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.591,
+     "expected_mult_if_active": {
+      "snap_sh": 0.904,
+      "car_sh": 0.793,
+      "tgt_sh": 0.924,
+      "late_sh": 0.878,
+      "gl_car_sh": 0.554
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.409
+      },
+      "limited": {
+       "p": 0.1,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.673,
+       "mult_tgt_sh": 0.411,
+       "mult_late_sh": 0.479,
+       "mult_gl_car_sh": 0.511
+      },
+      "partial": {
+       "p": 0.157,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.733,
+       "mult_tgt_sh": 0.723,
+       "mult_late_sh": 0.7,
+       "mult_gl_car_sh": 0.539
+      },
+      "full": {
+       "p": 0.334,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.857,
+       "mult_tgt_sh": 1.172,
+       "mult_late_sh": 1.082,
+       "mult_gl_car_sh": 0.575
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.447,
+     "expected_mult_if_active": {
+      "snap_sh": 0.942,
+      "car_sh": 0.859,
+      "tgt_sh": 0.858,
+      "late_sh": 0.923,
+      "gl_car_sh": 0.561
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.553
+      },
+      "limited": {
+       "p": 0.064,
+       "mult_snap_sh": 0.315,
+       "mult_car_sh": 0.748,
+       "mult_tgt_sh": 0.27,
+       "mult_late_sh": 0.491,
+       "mult_gl_car_sh": 0.509
+      },
+      "partial": {
+       "p": 0.111,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 0.651,
+       "mult_late_sh": 0.713,
+       "mult_gl_car_sh": 0.541
+      },
+      "full": {
+       "p": 0.272,
+       "mult_snap_sh": 1.19,
+       "mult_car_sh": 0.912,
+       "mult_tgt_sh": 1.079,
+       "mult_late_sh": 1.11,
+       "mult_gl_car_sh": 0.582
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Omar Cooper Jr.",
+   "gsis_id": "00-0041511",
+   "team": "NYJ",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 2,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.572,
+    "car_sh": 0.0,
+    "tgt_sh": 0.135,
+    "late_sh": 0.138,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.947,
+     "expected_mult_if_active": {
+      "snap_sh": 0.925,
+      "car_sh": 0.723,
+      "tgt_sh": 0.952,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.611
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.053
+      },
+      "limited": {
+       "p": 0.144,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.39,
+       "mult_late_sh": 0.509,
+       "mult_gl_car_sh": 0.56
+      },
+      "partial": {
+       "p": 0.246,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.651,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.701,
+       "mult_gl_car_sh": 0.591
+      },
+      "full": {
+       "p": 0.558,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.632
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.62,
+     "expected_mult_if_active": {
+      "snap_sh": 0.844,
+      "car_sh": 0.661,
+      "tgt_sh": 0.947,
+      "late_sh": 0.827,
+      "gl_car_sh": 0.626
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.38
+      },
+      "limited": {
+       "p": 0.122,
+       "mult_snap_sh": 0.281,
+       "mult_car_sh": 0.552,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.467,
+       "mult_gl_car_sh": 0.586
+      },
+      "partial": {
+       "p": 0.181,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.611,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.676,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.316,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.732,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.053,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.477,
+     "expected_mult_if_active": {
+      "snap_sh": 0.882,
+      "car_sh": 0.725,
+      "tgt_sh": 0.88,
+      "late_sh": 0.87,
+      "gl_car_sh": 0.633
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.523
+      },
+      "limited": {
+       "p": 0.088,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.607,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.59
+      },
+      "partial": {
+       "p": 0.128,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.672,
+       "mult_tgt_sh": 0.679,
+       "mult_late_sh": 0.699,
+       "mult_gl_car_sh": 0.624
+      },
+      "full": {
+       "p": 0.261,
+       "mult_snap_sh": 1.166,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 1.14,
+       "mult_late_sh": 1.083,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Emanuel Wilson",
+   "gsis_id": "00-0038797",
+   "team": "SEA",
+   "pos": "RB",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 4,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.497,
+    "car_sh": 0.675,
+    "tgt_sh": 0.083,
+    "late_sh": 0.098,
+    "gl_car_sh": 0.333
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.867,
+     "expected_mult_if_active": {
+      "snap_sh": 0.924,
+      "car_sh": 0.901,
+      "tgt_sh": 0.892,
+      "late_sh": 1.018,
+      "gl_car_sh": 0.583
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.133
+      },
+      "limited": {
+       "p": 0.131,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.78,
+       "mult_tgt_sh": 0.341,
+       "mult_late_sh": 0.616,
+       "mult_gl_car_sh": 0.533
+      },
+      "partial": {
+       "p": 0.225,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.826,
+       "mult_tgt_sh": 0.678,
+       "mult_late_sh": 0.803,
+       "mult_gl_car_sh": 0.564
+      },
+      "full": {
+       "p": 0.51,
+       "mult_snap_sh": 1.184,
+       "mult_car_sh": 0.965,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.216,
+       "mult_gl_car_sh": 0.604
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.371,
+     "expected_mult_if_active": {
+      "snap_sh": 0.843,
+      "car_sh": 0.837,
+      "tgt_sh": 0.887,
+      "late_sh": 0.918,
+      "gl_car_sh": 0.598
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.629
+      },
+      "limited": {
+       "p": 0.073,
+       "mult_snap_sh": 0.279,
+       "mult_car_sh": 0.727,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.55,
+       "mult_gl_car_sh": 0.559
+      },
+      "partial": {
+       "p": 0.11,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.73,
+       "mult_late_sh": 0.783,
+       "mult_gl_car_sh": 0.585
+      },
+      "full": {
+       "p": 0.188,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.909,
+       "mult_tgt_sh": 1.167,
+       "mult_late_sh": 1.139,
+       "mult_gl_car_sh": 0.622
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.248,
+     "expected_mult_if_active": {
+      "snap_sh": 0.881,
+      "car_sh": 0.902,
+      "tgt_sh": 0.821,
+      "late_sh": 0.966,
+      "gl_car_sh": 0.605
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.752
+      },
+      "limited": {
+       "p": 0.047,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 0.353,
+       "mult_late_sh": 0.584,
+       "mult_gl_car_sh": 0.564
+      },
+      "partial": {
+       "p": 0.066,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.847,
+       "mult_tgt_sh": 0.625,
+       "mult_late_sh": 0.796,
+       "mult_gl_car_sh": 0.596
+      },
+      "full": {
+       "p": 0.136,
+       "mult_snap_sh": 1.165,
+       "mult_car_sh": 0.969,
+       "mult_tgt_sh": 1.078,
+       "mult_late_sh": 1.181,
+       "mult_gl_car_sh": 0.624
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Brandin Cooks",
+   "gsis_id": "00-0031236",
+   "team": "SF",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 3,
+    "reserve_stint": false,
+    "latest_roster_status": "DEV",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.51,
+    "car_sh": 0.0,
+    "tgt_sh": 0.077,
+    "late_sh": 0.037,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.947,
+     "expected_mult_if_active": {
+      "snap_sh": 0.925,
+      "car_sh": 0.723,
+      "tgt_sh": 0.952,
+      "late_sh": 0.915,
+      "gl_car_sh": 0.611
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.053
+      },
+      "limited": {
+       "p": 0.144,
+       "mult_snap_sh": 0.31,
+       "mult_car_sh": 0.603,
+       "mult_tgt_sh": 0.39,
+       "mult_late_sh": 0.509,
+       "mult_gl_car_sh": 0.56
+      },
+      "partial": {
+       "p": 0.246,
+       "mult_snap_sh": 0.695,
+       "mult_car_sh": 0.651,
+       "mult_tgt_sh": 0.739,
+       "mult_late_sh": 0.701,
+       "mult_gl_car_sh": 0.591
+      },
+      "full": {
+       "p": 0.558,
+       "mult_snap_sh": 1.185,
+       "mult_car_sh": 0.786,
+       "mult_tgt_sh": 1.191,
+       "mult_late_sh": 1.114,
+       "mult_gl_car_sh": 0.632
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.62,
+     "expected_mult_if_active": {
+      "snap_sh": 0.844,
+      "car_sh": 0.661,
+      "tgt_sh": 0.947,
+      "late_sh": 0.827,
+      "gl_car_sh": 0.626
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.38
+      },
+      "limited": {
+       "p": 0.122,
+       "mult_snap_sh": 0.281,
+       "mult_car_sh": 0.552,
+       "mult_tgt_sh": 0.452,
+       "mult_late_sh": 0.467,
+       "mult_gl_car_sh": 0.586
+      },
+      "partial": {
+       "p": 0.181,
+       "mult_snap_sh": 0.692,
+       "mult_car_sh": 0.611,
+       "mult_tgt_sh": 0.779,
+       "mult_late_sh": 0.676,
+       "mult_gl_car_sh": 0.612
+      },
+      "full": {
+       "p": 0.316,
+       "mult_snap_sh": 1.149,
+       "mult_car_sh": 0.732,
+       "mult_tgt_sh": 1.235,
+       "mult_late_sh": 1.053,
+       "mult_gl_car_sh": 0.65
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.477,
+     "expected_mult_if_active": {
+      "snap_sh": 0.882,
+      "car_sh": 0.725,
+      "tgt_sh": 0.88,
+      "late_sh": 0.87,
+      "gl_car_sh": 0.633
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.523
+      },
+      "limited": {
+       "p": 0.088,
+       "mult_snap_sh": 0.306,
+       "mult_car_sh": 0.607,
+       "mult_tgt_sh": 0.402,
+       "mult_late_sh": 0.493,
+       "mult_gl_car_sh": 0.59
+      },
+      "partial": {
+       "p": 0.128,
+       "mult_snap_sh": 0.701,
+       "mult_car_sh": 0.672,
+       "mult_tgt_sh": 0.679,
+       "mult_late_sh": 0.699,
+       "mult_gl_car_sh": 0.624
+      },
+      "full": {
+       "p": 0.261,
+       "mult_snap_sh": 1.166,
+       "mult_car_sh": 0.791,
+       "mult_tgt_sh": 1.14,
+       "mult_late_sh": 1.083,
+       "mult_gl_car_sh": 0.652
+      }
+     }
+    }
+   }
+  },
+  {
+   "player": "Jordan Watkins",
+   "gsis_id": "00-0040172",
+   "team": "SF",
+   "pos": "WR",
+   "evidence": {
+    "practice": "none",
+    "report": "none",
+    "games_missed": 1,
+    "reserve_stint": false,
+    "latest_roster_status": "INA",
+    "injury_report_published": false
+   },
+   "baseline": {
+    "snap_sh": 0.682,
+    "car_sh": 0.0,
+    "tgt_sh": 0.118,
+    "late_sh": 0.037,
+    "gl_car_sh": 0.0
+   },
+   "if_report": {
+    "FP/none": {
+     "p_active": 0.962,
+     "expected_mult_if_active": {
+      "snap_sh": 0.945,
+      "car_sh": 0.7,
+      "tgt_sh": 0.953,
+      "late_sh": 0.917,
+      "gl_car_sh": 0.542
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.038
+      },
+      "limited": {
+       "p": 0.137,
+       "mult_snap_sh": 0.319,
+       "mult_car_sh": 0.591,
+       "mult_tgt_sh": 0.342,
+       "mult_late_sh": 0.485,
+       "mult_gl_car_sh": 0.491
+      },
+      "partial": {
+       "p": 0.238,
+       "mult_snap_sh": 0.696,
+       "mult_car_sh": 0.635,
+       "mult_tgt_sh": 0.746,
+       "mult_late_sh": 0.707,
+       "mult_gl_car_sh": 0.522
+      },
+      "full": {
+       "p": 0.586,
+       "mult_snap_sh": 1.194,
+       "mult_car_sh": 0.752,
+       "mult_tgt_sh": 1.18,
+       "mult_late_sh": 1.103,
+       "mult_gl_car_sh": 0.562
+      }
+     }
+    },
+    "LP/Questionable": {
+     "p_active": 0.694,
+     "expected_mult_if_active": {
+      "snap_sh": 0.864,
+      "car_sh": 0.638,
+      "tgt_sh": 0.947,
+      "late_sh": 0.828,
+      "gl_car_sh": 0.557
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.306
+      },
+      "limited": {
+       "p": 0.134,
+       "mult_snap_sh": 0.295,
+       "mult_car_sh": 0.528,
+       "mult_tgt_sh": 0.457,
+       "mult_late_sh": 0.455,
+       "mult_gl_car_sh": 0.517
+      },
+      "partial": {
+       "p": 0.189,
+       "mult_snap_sh": 0.694,
+       "mult_car_sh": 0.588,
+       "mult_tgt_sh": 0.75,
+       "mult_late_sh": 0.658,
+       "mult_gl_car_sh": 0.548
+      },
+      "full": {
+       "p": 0.372,
+       "mult_snap_sh": 1.154,
+       "mult_car_sh": 0.704,
+       "mult_tgt_sh": 1.224,
+       "mult_late_sh": 1.049,
+       "mult_gl_car_sh": 0.576
+      }
+     }
+    },
+    "DNP/Questionable": {
+     "p_active": 0.559,
+     "expected_mult_if_active": {
+      "snap_sh": 0.902,
+      "car_sh": 0.701,
+      "tgt_sh": 0.88,
+      "late_sh": 0.872,
+      "gl_car_sh": 0.564
+     },
+     "scenarios": {
+      "inactive": {
+       "p": 0.441
+      },
+      "limited": {
+       "p": 0.095,
+       "mult_snap_sh": 0.309,
+       "mult_car_sh": 0.582,
+       "mult_tgt_sh": 0.376,
+       "mult_late_sh": 0.473,
+       "mult_gl_car_sh": 0.52
+      },
+      "partial": {
+       "p": 0.15,
+       "mult_snap_sh": 0.7,
+       "mult_car_sh": 0.644,
+       "mult_tgt_sh": 0.68,
+       "mult_late_sh": 0.696,
+       "mult_gl_car_sh": 0.549
+      },
+      "full": {
+       "p": 0.314,
+       "mult_snap_sh": 1.177,
+       "mult_car_sh": 0.765,
+       "mult_tgt_sh": 1.128,
+       "mult_late_sh": 1.075,
+       "mult_gl_car_sh": 0.584
+      }
+     }
+    }
+   }
+  }
+ ],
+ "note": "research only; production sim_v7 assumes p_active=1 and ratio=1 for returning players"
+}

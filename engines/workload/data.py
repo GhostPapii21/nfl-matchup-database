@@ -132,6 +132,10 @@ def injuries() -> pd.DataFrame:
 METRICS = ("snap_sh", "car_sh", "tgt_sh", "late_sh", "gl_car_sh")
 
 
+def _v(x):
+    return None if x is None or (isinstance(x, float) and np.isnan(x)) else x
+
+
 def events(min_base_snap=0.25, base_games=4) -> pd.DataFrame:
     """Return-from-absence candidates. For team game r of a skill player who played earlier this season (baseline
     snap share >= min_base_snap over his last <= base_games played games) and missed the previous k >= 1 team games
@@ -178,7 +182,7 @@ def events(min_base_snap=0.25, base_games=4) -> pd.DataFrame:
                 documented, res_stint = False, False
                 for w in missed_weeks:
                     st = rs.get((season, w, team, pid))
-                    rep = inj.report_status.get((season, w, team, pid)) if (season, w, team, pid) in inj.index else None
+                    rep = _v(inj.report_status.get((season, w, team, pid))) if (season, w, team, pid) in inj.index else None
                     if st in ("RES", "INA") or rep in ("Out", "Doubtful"):
                         documented = True
                     if st == "RES":
@@ -188,8 +192,8 @@ def events(min_base_snap=0.25, base_games=4) -> pd.DataFrame:
                 wr = weeks[r]
                 st_r = rs.get((season, wr, team, pid))
                 key = (season, wr, team, pid)
-                rep_r = inj.report_status.get(key) if key in inj.index else None
-                prac_r = inj.practice.get(key) if key in inj.index else None
+                rep_r = _v(inj.report_status.get(key)) if key in inj.index else None
+                prac_r = _v(inj.practice.get(key)) if key in inj.index else None
                 if rep_r == "Out" or st_r in ("RES", "CUT", "RET", "TRD", "TRC", None):
                     continue
                 base = P.loc[pid].loc[prev[-base_games:]]
@@ -212,3 +216,67 @@ def events(min_base_snap=0.25, base_games=4) -> pd.DataFrame:
     E = pd.DataFrame(rows)
     E["k_bin"] = pd.cut(E.k_missed, [0, 1, 3, 99], labels=["1", "2-3", "4+"]).astype(str)
     return E.sort_values(["game_date", "game_id"]).reset_index(drop=True)
+
+
+def events_pending(season: int, week: int, min_base_snap=0.25, base_games=4) -> pd.DataFrame:
+    """Same definition as events() for an upcoming week whose games are not in the play-by-play yet. A reserve-list
+    player counts as a candidate only if that week's injury report lists him without an Out designation (i.e. he
+    is practicing in his return window); the roster snapshot is the latest one before the week."""
+    U = usage()
+    tg = team_games()
+    R = rosters()
+    pos = R.dropna(subset=["gsis_id"]).drop_duplicates("gsis_id", keep="last").set_index("gsis_id").position
+    names = R.dropna(subset=["gsis_id"]).drop_duplicates("gsis_id", keep="last").set_index("gsis_id").full_name
+    Rs = R[(R.season == season) & (R.week < week)]
+    latest = Rs.sort_values("week").drop_duplicates(["team", "gsis_id"], keep="last").set_index(["team", "gsis_id"])
+    rs = R.set_index(["season", "week", "team", "gsis_id"]).status
+    rs = rs[~rs.index.duplicated(keep="last")]
+    inj = injuries().set_index(["season", "week", "team", "gsis_id"])
+    U = U[(U.season == season) & U.gsis_id.map(pos).isin(SKILL) & (U.offense_snaps > 0)]
+    I0 = injuries()
+    pub = set(map(tuple, I0[(I0.season == season) & (I0.week == week)][["season", "week", "team"]].drop_duplicates().values))
+    rows = []
+    for team, g in tg[tg.season == season].groupby("team"):
+        g = g.sort_values("team_game_no")
+        n = len(g)
+        weeks = g.week.tolist()
+        P = U[U.team == team].set_index(["gsis_id", "team_game_no"])
+        for pid, d in P.groupby(level=0):
+            games = sorted(d.index.get_level_values(1))
+            j = games[-1]
+            k = n - 1 - j
+            if k < 1:
+                continue
+            documented = res_stint = False
+            for w in weeks[j + 1:]:
+                st = rs.get((season, w, team, pid))
+                key = (season, w, team, pid)
+                rep = _v(inj.report_status.get(key)) if key in inj.index else None
+                documented |= st in ("RES", "INA") or rep in ("Out", "Doubtful")
+                res_stint |= st == "RES"
+            if not documented:
+                continue
+            key = (season, week, team, pid)
+            rep_r = _v(inj.report_status.get(key)) if key in inj.index else None
+            prac_r = _v(inj.practice.get(key)) if key in inj.index else None
+            st_l = latest.status.get((team, pid)) if (team, pid) in latest.index else None
+            if rep_r == "Out" or st_l in ("CUT", "RET", "TRD", "TRC", None):
+                continue
+            if st_l == "RES" and key not in inj.index:
+                continue
+            base = d.loc[pid].loc[games[-base_games:]]
+            if base.snap_sh.mean() < min_base_snap:
+                continue
+            published = (season, week, team) in pub
+            row = dict(season=season, week=week, team=team, gsis_id=pid, full_name=names.get(pid), game_id=None,
+                       report_published=published,
+                       game_date="9999-12-31", pos=pos.get(pid), k_missed=k, res_stint=res_stint,
+                       report=rep_r or "none", practice=prac_r or ("none" if rep_r is None else "unknown"),
+                       latest_roster_status=st_l, base_games=len(base), played=None)
+            for m in METRICS:
+                row[f"base_{m}"] = float(base[m].mean()) if base[m].notna().any() else np.nan
+            rows.append(row)
+    E = pd.DataFrame(rows)
+    if len(E):
+        E["k_bin"] = pd.cut(E.k_missed, [0, 1, 3, 99], labels=["1", "2-3", "4+"]).astype(str)
+    return E
