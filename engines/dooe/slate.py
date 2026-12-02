@@ -24,6 +24,7 @@ from engines.spatial.slate import frozen_games
 from . import data as D, models as M
 from .build import teams_slate
 from .engine import simulate, Variant, TEAM_STATS
+from engines import dist_archive as _DA
 
 FROZEN = "/mnt/project-files/slate-2026-11-29-inactives/sim_v7_slate"
 LATE = "/mnt/project-files/slate-2026-11-29-late/sim_v7_slate"
@@ -50,6 +51,8 @@ def summarize(x, thresholds=()):
          "trials": int(len(x))}
     if thresholds:
         d["p_over"] = {str(t): float((x > t).mean()) for t in thresholds}
+    if _DA.enabled():
+        d["dense"] = _DA.dense(x)
     return d
 
 

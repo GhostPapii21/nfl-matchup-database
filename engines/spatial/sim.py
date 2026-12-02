@@ -26,6 +26,7 @@ from scipy.special import expit
 from scipy.stats import gamma as G
 
 from .zones import NZ, UNK
+from engines import dist_archive as _DA
 
 QS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
 
@@ -226,4 +227,6 @@ def summarize(x: np.ndarray, thresholds=()) -> dict:
          "trials": int(len(x))}
     if thresholds:
         d["p_over"] = {str(t): float((x > t).mean()) for t in thresholds}
+    if _DA.enabled():
+        d["dense"] = _DA.dense(x)
     return d

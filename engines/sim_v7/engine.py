@@ -37,6 +37,7 @@ import numpy as np
 
 from . import data as D
 from . import calibration_gate as CG
+from engines import dist_archive as _DA
 
 METHODS = ("mc", "bias", "gr")
 PRIMARY_SCENARIOS = ("favorite_controls", "competitive", "underdog_chases")
@@ -622,6 +623,8 @@ def summarize(x: np.ndarray) -> dict:
     d = {f"p{p}": round(float(v), 3) for p, v in zip(PCTS, q)}
     d["median"] = d.pop("p50")
     d.update(mean=round(float(x.mean()), 3), sd=round(float(x.std()), 3))
+    if _DA.enabled():
+        d["dense"] = _DA.dense(x)
     return d
 
 
