@@ -33,7 +33,7 @@ from engines.equations import common as CM, eq_w as W, eq_x as X  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(CM.REPO, "runs", "eq_vwx")
-BT = {"fit": "runs/simv7_wf/bt25.parquet", "explore": "runs/simv7_wf/bt26_fresh.parquet", "indep": "runs/eq_vwx/bt24.parquet"}
+BT = {"fit": "runs/simv7_wf/bt25.parquet", "explore": "runs/simv7_wf/bt26_fresh.parquet", "indep": "research/eq_vwx_2026-12-02/inputs/bt24.parquet"}
 SEASON = {"fit": 2025, "explore": 2026, "indep": 2024}
 SP = "runs/spatial_wf/rows_hinge.parquet"
 N = 2000
@@ -206,6 +206,7 @@ def build(block: str, cfg: dict, only=None, out_tag=None):
 
 # ------------------------------------------------------------------------------------------------ score
 def _probs(qs, lines):
+    lines = np.broadcast_to(np.asarray(lines, float), (len(qs),))
     return np.array([CM.p_over_q(q, L) for q, L in zip(qs, lines)])
 
 
