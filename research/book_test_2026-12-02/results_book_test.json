@@ -1,0 +1,2961 @@
+{
+ "inventory": {
+  "label": "EXPLORATORY (2026 weeks 4-12 already viewed by earlier PRs); small sample (<= 30 games)",
+  "games_with_stored_pregame_lines": 30,
+  "games_by_week": {
+   "10": 1,
+   "11": 13,
+   "12": 16
+  },
+  "props_by_market": {
+   "receiving_yards": 415,
+   "receptions": 376,
+   "rushing_yards": 193
+  },
+  "snapshot_before_kickoff_all": true,
+  "snapshot_lead_minutes_min": 35.5,
+  "snapshot_lead_hours_max": 86.7,
+  "books_per_line_median": 6.0,
+  "sources": "pregame/direct_lines + pregame/grok_lines, last git commit before kickoff (origin/main history), rows with retrieved_utc < kickoff",
+  "model_inputs": "sim_v7 mc cutoff = first game date of the week (game_date < cutoff); W_vol/X_script states use weeks < week; no refit",
+  "props_matched_to_model_rows_by_market": {
+   "receiving_yards": 268,
+   "receptions": 250,
+   "rushing_yards": 97
+  },
+  "unmatched_by_reason": {
+   "no_player_id": 197,
+   "no_engine_row_(e.g._below_10.5_proxy_or_non-RB_rush)": 172
+  },
+  "pushes_removed": 0
+ },
+ "eq_model_by_market": {
+  "rec_yds": "W_vol",
+  "receptions": "W_vol",
+  "rush_yds": "X_script"
+ },
+ "blend": "The frozen QDRE-N+DOOE blend (e47b91a8) starts at 2026 Week 13 (prospective); NOT APPLICABLE to weeks 10-12. sp = stored spatial P(over) shown instead.",
+ "markets": {
+  "rec_yds": {
+   "at_line": {
+    "n_props": 268,
+    "n_games": 28,
+    "over_hit_rate": 0.4888,
+    "LOW_N": true,
+    "book_novig": {
+     "n": 268,
+     "mean_p_over": 0.4996,
+     "brier": 0.25018,
+     "logloss": 0.69351
+    },
+    "mc": {
+     "n": 268,
+     "mean_p_over": 0.4227,
+     "brier": 0.25659,
+     "logloss": 0.70817,
+     "brier_minus_book": {
+      "mean": 0.0064,
+      "lo90": -0.00573,
+      "hi90": 0.01859,
+      "n_items": 268,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.01465,
+      "lo90": -0.0113,
+      "hi90": 0.04048,
+      "n_items": 268,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": 0.06611,
+      "lo90": 0.00931,
+      "hi90": 0.1206,
+      "n_items": 268,
+      "n_games": 28
+     }
+    },
+    "eq": {
+     "n": 268,
+     "mean_p_over": 0.4897,
+     "brier": 0.25118,
+     "logloss": 0.6961,
+     "brier_minus_book": {
+      "mean": 0.001,
+      "lo90": -0.0085,
+      "hi90": 0.00992,
+      "n_items": 268,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.00258,
+      "lo90": -0.01702,
+      "hi90": 0.02114,
+      "n_items": 268,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": -0.00093,
+      "lo90": -0.06099,
+      "hi90": 0.05642,
+      "n_items": 268,
+      "n_games": 28
+     }
+    },
+    "sp": {
+     "n": 267,
+     "mean_p_over": 0.471,
+     "brier": 0.25208,
+     "logloss": 0.69763,
+     "brier_minus_book": {
+      "mean": 0.0019,
+      "lo90": -0.00864,
+      "hi90": 0.01239,
+      "n_items": 267,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.00413,
+      "lo90": -0.01801,
+      "hi90": 0.02591,
+      "n_items": 267,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": 0.01586,
+      "lo90": -0.04354,
+      "hi90": 0.07267,
+      "n_items": 267,
+      "n_games": 28
+     }
+    }
+   },
+   "calibration_buckets": {
+    "book_novig": [
+     {
+      "bin": "0.4-0.5",
+      "n": 64,
+      "predicted": 0.493,
+      "actual": 0.516
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 204,
+      "predicted": 0.502,
+      "actual": 0.48
+     }
+    ],
+    "mc": [
+     {
+      "bin": "0.0-0.3",
+      "n": 26,
+      "predicted": 0.256,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 80,
+      "predicted": 0.353,
+      "actual": 0.45
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 109,
+      "predicted": 0.447,
+      "actual": 0.468
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 44,
+      "predicted": 0.542,
+      "actual": 0.568
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 8,
+      "predicted": 0.635,
+      "actual": 0.75
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 1,
+      "predicted": 0.705,
+      "actual": 0.0
+     }
+    ],
+    "eq": [
+     {
+      "bin": "0.0-0.3",
+      "n": 8,
+      "predicted": 0.269,
+      "actual": 0.625
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 28,
+      "predicted": 0.361,
+      "actual": 0.357
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 110,
+      "predicted": 0.448,
+      "actual": 0.491
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 89,
+      "predicted": 0.544,
+      "actual": 0.449
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 32,
+      "predicted": 0.641,
+      "actual": 0.688
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 1,
+      "predicted": 0.755,
+      "actual": 0.0
+     }
+    ],
+    "sp": [
+     {
+      "bin": "0.0-0.3",
+      "n": 7,
+      "predicted": 0.283,
+      "actual": 0.714
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 52,
+      "predicted": 0.365,
+      "actual": 0.423
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 121,
+      "predicted": 0.449,
+      "actual": 0.471
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 57,
+      "predicted": 0.538,
+      "actual": 0.509
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 22,
+      "predicted": 0.635,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 8,
+      "predicted": 0.734,
+      "actual": 0.75
+     }
+    ]
+   },
+   "roi_best_price": {
+    "mc|edge>=3%": {
+     "bets": 225,
+     "overs": 37,
+     "unders": 188,
+     "games": 28,
+     "wins": 119,
+     "roi": {
+      "mean": 0.01139,
+      "lo90": -0.10073,
+      "hi90": 0.11568,
+      "n_items": 225,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.04303,
+      "lo90": -0.16629,
+      "hi90": 0.2261,
+      "n_items": 37,
+      "n_games": 16
+     },
+     "under_roi": {
+      "mean": 0.00516,
+      "lo90": -0.1226,
+      "hi90": 0.12712,
+      "n_items": 188,
+      "n_games": 28
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 187,
+     "overs": 25,
+     "unders": 162,
+     "games": 28,
+     "wins": 102,
+     "roi": {
+      "mean": 0.04313,
+      "lo90": -0.07689,
+      "hi90": 0.16202,
+      "n_items": 187,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.08484,
+      "lo90": -0.14592,
+      "hi90": 0.26084,
+      "n_items": 25,
+      "n_games": 14
+     },
+     "under_roi": {
+      "mean": 0.03669,
+      "lo90": -0.10137,
+      "hi90": 0.16948,
+      "n_items": 162,
+      "n_games": 27
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 210,
+     "overs": 91,
+     "unders": 119,
+     "games": 28,
+     "wins": 113,
+     "roi": {
+      "mean": 0.03018,
+      "lo90": -0.08299,
+      "hi90": 0.15766,
+      "n_items": 210,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.01236,
+      "lo90": -0.13036,
+      "hi90": 0.16743,
+      "n_items": 91,
+      "n_games": 27
+     },
+     "under_roi": {
+      "mean": 0.0438,
+      "lo90": -0.13568,
+      "hi90": 0.22409,
+      "n_items": 119,
+      "n_games": 28
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 164,
+     "overs": 72,
+     "unders": 92,
+     "games": 28,
+     "wins": 90,
+     "roi": {
+      "mean": 0.05193,
+      "lo90": -0.06251,
+      "hi90": 0.17209,
+      "n_items": 164,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.06797,
+      "lo90": -0.07459,
+      "hi90": 0.21639,
+      "n_items": 72,
+      "n_games": 26
+     },
+     "under_roi": {
+      "mean": 0.03937,
+      "lo90": -0.13283,
+      "hi90": 0.21921,
+      "n_items": 92,
+      "n_games": 27
+     }
+    }
+   },
+   "roi_at_-110_assumption": {
+    "mc|edge>=3%": {
+     "bets": 225,
+     "overs": 37,
+     "unders": 188,
+     "games": 28,
+     "wins": 119,
+     "roi": {
+      "mean": 0.0097,
+      "lo90": -0.10357,
+      "hi90": 0.11299,
+      "n_items": 225,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.03194,
+      "lo90": -0.17445,
+      "hi90": 0.21488,
+      "n_items": 37,
+      "n_games": 16
+     },
+     "under_roi": {
+      "mean": 0.00532,
+      "lo90": -0.12227,
+      "hi90": 0.12643,
+      "n_items": 188,
+      "n_games": 28
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 187,
+     "overs": 25,
+     "unders": 162,
+     "games": 28,
+     "wins": 102,
+     "roi": {
+      "mean": 0.04132,
+      "lo90": -0.07839,
+      "hi90": 0.15801,
+      "n_items": 187,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.06909,
+      "lo90": -0.16,
+      "hi90": 0.24522,
+      "n_items": 25,
+      "n_games": 14
+     },
+     "under_roi": {
+      "mean": 0.03704,
+      "lo90": -0.10088,
+      "hi90": 0.16906,
+      "n_items": 162,
+      "n_games": 27
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 210,
+     "overs": 91,
+     "unders": 119,
+     "games": 28,
+     "wins": 113,
+     "roi": {
+      "mean": 0.02727,
+      "lo90": -0.08579,
+      "hi90": 0.15456,
+      "n_items": 210,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.00699,
+      "lo90": -0.13402,
+      "hi90": 0.15918,
+      "n_items": 91,
+      "n_games": 27
+     },
+     "under_roi": {
+      "mean": 0.04278,
+      "lo90": -0.13589,
+      "hi90": 0.22249,
+      "n_items": 119,
+      "n_games": 28
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 164,
+     "overs": 72,
+     "unders": 92,
+     "games": 28,
+     "wins": 90,
+     "roi": {
+      "mean": 0.04767,
+      "lo90": -0.06692,
+      "hi90": 0.16667,
+      "n_items": 164,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.06061,
+      "lo90": -0.0817,
+      "hi90": 0.20722,
+      "n_items": 72,
+      "n_games": 26
+     },
+     "under_roi": {
+      "mean": 0.03755,
+      "lo90": -0.13403,
+      "hi90": 0.21488,
+      "n_items": 92,
+      "n_games": 27
+     }
+    }
+   },
+   "line+k_calibration": {
+    "line+10": {
+     "n": 268,
+     "actual_hit": 0.347,
+     "mc": {
+      "predicted": 0.3012,
+      "hit_minus_pred": {
+       "mean": 0.04578,
+       "lo90": -0.00296,
+       "hi90": 0.0904,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.65977,
+      "slope": 0.2183
+     },
+     "eq": {
+      "predicted": 0.3537,
+      "hit_minus_pred": {
+       "mean": -0.00671,
+       "lo90": -0.05467,
+       "hi90": 0.03716,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.65268,
+      "slope": 0.2635
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.0071,
+      "lo90": -0.02587,
+      "hi90": 0.01193,
+      "n_items": 268,
+      "n_games": 28
+     }
+    },
+    "line+20": {
+     "n": 268,
+     "actual_hit": 0.2425,
+     "mc": {
+      "predicted": 0.2124,
+      "hit_minus_pred": {
+       "mean": 0.03014,
+       "lo90": -0.01389,
+       "hi90": 0.07199,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.55726,
+      "slope": 0.4756
+     },
+     "eq": {
+      "predicted": 0.2493,
+      "hit_minus_pred": {
+       "mean": -0.00679,
+       "lo90": -0.04828,
+       "hi90": 0.03412,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.55257,
+      "slope": 0.5451
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.00469,
+      "lo90": -0.0247,
+      "hi90": 0.01505,
+      "n_items": 268,
+      "n_games": 28
+     }
+    },
+    "line+30": {
+     "n": 268,
+     "actual_hit": 0.1642,
+     "mc": {
+      "predicted": 0.1489,
+      "hit_minus_pred": {
+       "mean": 0.0153,
+       "lo90": -0.02075,
+       "hi90": 0.04945,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.43572,
+      "slope": 0.8681
+     },
+     "eq": {
+      "predicted": 0.1737,
+      "hit_minus_pred": {
+       "mean": -0.00949,
+       "lo90": -0.04326,
+       "hi90": 0.02436,
+       "n_items": 268,
+       "n_games": 28
+      },
+      "logloss": 0.43283,
+      "slope": 0.9458
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.0029,
+      "lo90": -0.01779,
+      "hi90": 0.01143,
+      "n_items": 268,
+      "n_games": 28
+     }
+    }
+   },
+   "by_tier": {
+    "A": {
+     "at_line": {
+      "n_props": 26,
+      "n_games": 16,
+      "over_hit_rate": 0.5769,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 26,
+       "mean_p_over": 0.5008,
+       "brier": 0.25004,
+       "logloss": 0.69323
+      },
+      "mc": {
+       "n": 26,
+       "mean_p_over": 0.4106,
+       "brier": 0.28891,
+       "logloss": 0.77641,
+       "brier_minus_book": {
+        "mean": 0.03887,
+        "lo90": -0.00077,
+        "hi90": 0.07795,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "logloss_minus_book": {
+        "mean": 0.08318,
+        "lo90": -0.00019,
+        "hi90": 0.16673,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "hit_minus_pred": {
+        "mean": 0.16632,
+        "lo90": 0.00112,
+        "hi90": 0.33126,
+        "n_items": 26,
+        "n_games": 16
+       }
+      },
+      "eq": {
+       "n": 26,
+       "mean_p_over": 0.4839,
+       "brier": 0.23574,
+       "logloss": 0.664,
+       "brier_minus_book": {
+        "mean": -0.0143,
+        "lo90": -0.04075,
+        "hi90": 0.01314,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "logloss_minus_book": {
+        "mean": -0.02923,
+        "lo90": -0.08272,
+        "hi90": 0.02658,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "hit_minus_pred": {
+        "mean": 0.09301,
+        "lo90": -0.05747,
+        "hi90": 0.24022,
+        "n_items": 26,
+        "n_games": 16
+       }
+      }
+     },
+     "line+20": {
+      "n": 26,
+      "actual_hit": 0.4231,
+      "mc": {
+       "predicted": 0.2743,
+       "hit_minus_pred": {
+        "mean": 0.14876,
+        "lo90": 0.0083,
+        "hi90": 0.27897,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "logloss": 0.78502,
+       "slope": -0.8765
+      },
+      "eq": {
+       "predicted": 0.3302,
+       "hit_minus_pred": {
+        "mean": 0.09283,
+        "lo90": -0.0346,
+        "hi90": 0.21476,
+        "n_items": 26,
+        "n_games": 16
+       },
+       "logloss": 0.65991,
+       "slope": 1.9886
+      },
+      "eq_minus_mc_logloss": {
+       "mean": -0.12512,
+       "lo90": -0.19723,
+       "hi90": -0.05784,
+       "n_items": 26,
+       "n_games": 16
+      }
+     }
+    },
+    "B": {
+     "at_line": {
+      "n_props": 60,
+      "n_games": 26,
+      "over_hit_rate": 0.5167,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 60,
+       "mean_p_over": 0.4997,
+       "brier": 0.25029,
+       "logloss": 0.69373
+      },
+      "mc": {
+       "n": 60,
+       "mean_p_over": 0.3906,
+       "brier": 0.26562,
+       "logloss": 0.72821,
+       "brier_minus_book": {
+        "mean": 0.01532,
+        "lo90": -0.01225,
+        "hi90": 0.04817,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "logloss_minus_book": {
+        "mean": 0.03447,
+        "lo90": -0.02666,
+        "hi90": 0.1085,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "hit_minus_pred": {
+        "mean": 0.12603,
+        "lo90": 0.00996,
+        "hi90": 0.24411,
+        "n_items": 60,
+        "n_games": 26
+       }
+      },
+      "eq": {
+       "n": 60,
+       "mean_p_over": 0.4611,
+       "brier": 0.25875,
+       "logloss": 0.71146,
+       "brier_minus_book": {
+        "mean": 0.00846,
+        "lo90": -0.01522,
+        "hi90": 0.02866,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "logloss_minus_book": {
+        "mean": 0.01773,
+        "lo90": -0.03188,
+        "hi90": 0.05962,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "hit_minus_pred": {
+        "mean": 0.05553,
+        "lo90": -0.06808,
+        "hi90": 0.17467,
+        "n_items": 60,
+        "n_games": 26
+       }
+      }
+     },
+     "line+20": {
+      "n": 60,
+      "actual_hit": 0.2833,
+      "mc": {
+       "predicted": 0.224,
+       "hit_minus_pred": {
+        "mean": 0.05934,
+        "lo90": -0.00797,
+        "hi90": 0.13044,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "logloss": 0.6051,
+       "slope": 0.5175
+      },
+      "eq": {
+       "predicted": 0.2682,
+       "hit_minus_pred": {
+        "mean": 0.01511,
+        "lo90": -0.05625,
+        "hi90": 0.08786,
+        "n_items": 60,
+        "n_games": 26
+       },
+       "logloss": 0.62067,
+       "slope": -0.3016
+      },
+      "eq_minus_mc_logloss": {
+       "mean": 0.01556,
+       "lo90": -0.02423,
+       "hi90": 0.04986,
+       "n_items": 60,
+       "n_games": 26
+      }
+     }
+    },
+    "C": {
+     "at_line": {
+      "n_props": 182,
+      "n_games": 28,
+      "over_hit_rate": 0.467,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 182,
+       "mean_p_over": 0.4994,
+       "brier": 0.25017,
+       "logloss": 0.69348
+      },
+      "mc": {
+       "n": 182,
+       "mean_p_over": 0.435,
+       "brier": 0.24899,
+       "logloss": 0.69181,
+       "brier_minus_book": {
+        "mean": -0.00117,
+        "lo90": -0.01295,
+        "hi90": 0.01022,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": -0.00167,
+        "lo90": -0.02655,
+        "hi90": 0.02271,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.03204,
+        "lo90": -0.02037,
+        "hi90": 0.08361,
+        "n_items": 182,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 182,
+       "mean_p_over": 0.5,
+       "brier": 0.25089,
+       "logloss": 0.69561,
+       "brier_minus_book": {
+        "mean": 0.00072,
+        "lo90": -0.00978,
+        "hi90": 0.01119,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.00213,
+        "lo90": -0.01964,
+        "hi90": 0.02414,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": -0.03297,
+        "lo90": -0.09059,
+        "hi90": 0.025,
+        "n_items": 182,
+        "n_games": 28
+       }
+      }
+     },
+     "line+20": {
+      "n": 182,
+      "actual_hit": 0.2033,
+      "mc": {
+       "predicted": 0.1997,
+       "hit_minus_pred": {
+        "mean": 0.00356,
+        "lo90": -0.04572,
+        "hi90": 0.05264,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "logloss": 0.50894,
+       "slope": 0.3459
+      },
+      "eq": {
+       "predicted": 0.2315,
+       "hit_minus_pred": {
+        "mean": -0.02824,
+        "lo90": -0.07632,
+        "hi90": 0.02027,
+        "n_items": 182,
+        "n_games": 28
+       },
+       "logloss": 0.51479,
+       "slope": 0.1947
+      },
+      "eq_minus_mc_logloss": {
+       "mean": 0.00584,
+       "lo90": -0.01292,
+       "hi90": 0.02456,
+       "n_items": 182,
+       "n_games": 28
+      }
+     }
+    }
+   },
+   "by_position": {
+    "RB": {
+     "at_line": {
+      "n_props": 47,
+      "n_games": 28,
+      "over_hit_rate": 0.4681,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 47,
+       "mean_p_over": 0.5006,
+       "brier": 0.24973,
+       "logloss": 0.69261
+      },
+      "mc": {
+       "n": 47,
+       "mean_p_over": 0.4341,
+       "brier": 0.25103,
+       "logloss": 0.69581,
+       "brier_minus_book": {
+        "mean": 0.0013,
+        "lo90": -0.0299,
+        "hi90": 0.034,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.00319,
+        "lo90": -0.06236,
+        "hi90": 0.07242,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.03401,
+        "lo90": -0.08677,
+        "hi90": 0.15948,
+        "n_items": 47,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 47,
+       "mean_p_over": 0.4848,
+       "brier": 0.24543,
+       "logloss": 0.68372,
+       "brier_minus_book": {
+        "mean": -0.00431,
+        "lo90": -0.01849,
+        "hi90": 0.01058,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": -0.00889,
+        "lo90": -0.03754,
+        "hi90": 0.02142,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": -0.01668,
+        "lo90": -0.13199,
+        "hi90": 0.10145,
+        "n_items": 47,
+        "n_games": 28
+       }
+      }
+     },
+     "line+20": {
+      "n": 47,
+      "actual_hit": 0.1489,
+      "mc": {
+       "predicted": 0.1742,
+       "hit_minus_pred": {
+        "mean": -0.02527,
+        "lo90": -0.10479,
+        "hi90": 0.05521,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "logloss": 0.42186,
+       "slope": 0.557
+      },
+      "eq": {
+       "predicted": 0.1919,
+       "hit_minus_pred": {
+        "mean": -0.04299,
+        "lo90": -0.122,
+        "hi90": 0.03818,
+        "n_items": 47,
+        "n_games": 28
+       },
+       "logloss": 0.42668,
+       "slope": 0.566
+      },
+      "eq_minus_mc_logloss": {
+       "mean": 0.00482,
+       "lo90": -0.02414,
+       "hi90": 0.03312,
+       "n_items": 47,
+       "n_games": 28
+      }
+     }
+    },
+    "TE": {
+     "at_line": {
+      "n_props": 68,
+      "n_games": 27,
+      "over_hit_rate": 0.5,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 68,
+       "mean_p_over": 0.4995,
+       "brier": 0.25048,
+       "logloss": 0.69411
+      },
+      "mc": {
+       "n": 68,
+       "mean_p_over": 0.4376,
+       "brier": 0.252,
+       "logloss": 0.69882,
+       "brier_minus_book": {
+        "mean": 0.00152,
+        "lo90": -0.02031,
+        "hi90": 0.02391,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "logloss_minus_book": {
+        "mean": 0.00472,
+        "lo90": -0.04158,
+        "hi90": 0.05228,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "hit_minus_pred": {
+        "mean": 0.06239,
+        "lo90": -0.02459,
+        "hi90": 0.15299,
+        "n_items": 68,
+        "n_games": 27
+       }
+      },
+      "eq": {
+       "n": 68,
+       "mean_p_over": 0.5122,
+       "brier": 0.25791,
+       "logloss": 0.70944,
+       "brier_minus_book": {
+        "mean": 0.00743,
+        "lo90": -0.00707,
+        "hi90": 0.0221,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "logloss_minus_book": {
+        "mean": 0.01533,
+        "lo90": -0.01427,
+        "hi90": 0.04509,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "hit_minus_pred": {
+        "mean": -0.01222,
+        "lo90": -0.10872,
+        "hi90": 0.0862,
+        "n_items": 68,
+        "n_games": 27
+       }
+      }
+     },
+     "line+20": {
+      "n": 68,
+      "actual_hit": 0.1912,
+      "mc": {
+       "predicted": 0.1975,
+       "hit_minus_pred": {
+        "mean": -0.0063,
+        "lo90": -0.08374,
+        "hi90": 0.07945,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "logloss": 0.49726,
+       "slope": 0.1145
+      },
+      "eq": {
+       "predicted": 0.2424,
+       "hit_minus_pred": {
+        "mean": -0.05124,
+        "lo90": -0.12782,
+        "hi90": 0.03428,
+        "n_items": 68,
+        "n_games": 27
+       },
+       "logloss": 0.49983,
+       "slope": 0.3002
+      },
+      "eq_minus_mc_logloss": {
+       "mean": 0.00257,
+       "lo90": -0.03327,
+       "hi90": 0.0354,
+       "n_items": 68,
+       "n_games": 27
+      }
+     }
+    },
+    "WR": {
+     "at_line": {
+      "n_props": 153,
+      "n_games": 28,
+      "over_hit_rate": 0.4902,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 153,
+       "mean_p_over": 0.4993,
+       "brier": 0.25019,
+       "logloss": 0.69353
+      },
+      "mc": {
+       "n": 153,
+       "mean_p_over": 0.4126,
+       "brier": 0.26033,
+       "logloss": 0.71612,
+       "brier_minus_book": {
+        "mean": 0.01014,
+        "lo90": -0.00705,
+        "hi90": 0.02766,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.02259,
+        "lo90": -0.01421,
+        "hi90": 0.05955,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.07763,
+        "lo90": 0.00363,
+        "hi90": 0.14529,
+        "n_items": 153,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 153,
+       "mean_p_over": 0.4813,
+       "brier": 0.24996,
+       "logloss": 0.69396,
+       "brier_minus_book": {
+        "mean": -0.00023,
+        "lo90": -0.01316,
+        "hi90": 0.01213,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.00044,
+        "lo90": -0.02623,
+        "hi90": 0.02583,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.00892,
+        "lo90": -0.06667,
+        "hi90": 0.07685,
+        "n_items": 153,
+        "n_games": 28
+       }
+      }
+     },
+     "line+20": {
+      "n": 153,
+      "actual_hit": 0.2941,
+      "mc": {
+       "predicted": 0.2308,
+       "hit_minus_pred": {
+        "mean": 0.06335,
+        "lo90": 0.01009,
+        "hi90": 0.11396,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "logloss": 0.62551,
+       "slope": 0.2291
+      },
+      "eq": {
+       "predicted": 0.27,
+       "hit_minus_pred": {
+        "mean": 0.02408,
+        "lo90": -0.02476,
+        "hi90": 0.06963,
+        "n_items": 153,
+        "n_games": 28
+       },
+       "logloss": 0.61468,
+       "slope": 0.2896
+      },
+      "eq_minus_mc_logloss": {
+       "mean": -0.01083,
+       "lo90": -0.04056,
+       "hi90": 0.019,
+       "n_items": 153,
+       "n_games": 28
+      }
+     }
+    }
+   }
+  },
+  "receptions": {
+   "at_line": {
+    "n_props": 250,
+    "n_games": 28,
+    "over_hit_rate": 0.46,
+    "LOW_N": true,
+    "book_novig": {
+     "n": 250,
+     "mean_p_over": 0.4892,
+     "brier": 0.24345,
+     "logloss": 0.67999
+    },
+    "mc": {
+     "n": 250,
+     "mean_p_over": 0.3946,
+     "brier": 0.25997,
+     "logloss": 0.71702,
+     "brier_minus_book": {
+      "mean": 0.01652,
+      "lo90": 0.00112,
+      "hi90": 0.03364,
+      "n_items": 250,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.03703,
+      "lo90": 0.00316,
+      "hi90": 0.07551,
+      "n_items": 250,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": 0.06539,
+      "lo90": 0.01751,
+      "hi90": 0.11396,
+      "n_items": 250,
+      "n_games": 28
+     }
+    },
+    "eq": {
+     "n": 250,
+     "mean_p_over": 0.4689,
+     "brier": 0.25124,
+     "logloss": 0.69632,
+     "brier_minus_book": {
+      "mean": 0.00779,
+      "lo90": -0.00274,
+      "hi90": 0.01898,
+      "n_items": 250,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.01633,
+      "lo90": -0.00613,
+      "hi90": 0.04034,
+      "n_items": 250,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": -0.00887,
+      "lo90": -0.06041,
+      "hi90": 0.0418,
+      "n_items": 250,
+      "n_games": 28
+     }
+    }
+   },
+   "calibration_buckets": {
+    "book_novig": [
+     {
+      "bin": "0.4-0.5",
+      "n": 148,
+      "predicted": 0.45,
+      "actual": 0.385
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 102,
+      "predicted": 0.546,
+      "actual": 0.569
+     }
+    ],
+    "mc": [
+     {
+      "bin": "0.0-0.3",
+      "n": 49,
+      "predicted": 0.234,
+      "actual": 0.449
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 84,
+      "predicted": 0.352,
+      "actual": 0.452
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 71,
+      "predicted": 0.444,
+      "actual": 0.423
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 35,
+      "predicted": 0.538,
+      "actual": 0.6
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 8,
+      "predicted": 0.641,
+      "actual": 0.25
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 3,
+      "predicted": 0.722,
+      "actual": 0.667
+     }
+    ],
+    "eq": [
+     {
+      "bin": "0.0-0.3",
+      "n": 18,
+      "predicted": 0.246,
+      "actual": 0.333
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 47,
+      "predicted": 0.358,
+      "actual": 0.383
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 84,
+      "predicted": 0.45,
+      "actual": 0.536
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 73,
+      "predicted": 0.541,
+      "actual": 0.397
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 19,
+      "predicted": 0.629,
+      "actual": 0.632
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 9,
+      "predicted": 0.743,
+      "actual": 0.556
+     }
+    ]
+   },
+   "roi_best_price": {
+    "mc|edge>=3%": {
+     "bets": 210,
+     "overs": 29,
+     "unders": 181,
+     "games": 28,
+     "wins": 114,
+     "roi": {
+      "mean": 0.04036,
+      "lo90": -0.06164,
+      "hi90": 0.14224,
+      "n_items": 210,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.09132,
+      "lo90": -0.31983,
+      "hi90": 0.18314,
+      "n_items": 29,
+      "n_games": 15
+     },
+     "under_roi": {
+      "mean": 0.06146,
+      "lo90": -0.04189,
+      "hi90": 0.16539,
+      "n_items": 181,
+      "n_games": 28
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 186,
+     "overs": 18,
+     "unders": 168,
+     "games": 28,
+     "wins": 99,
+     "roi": {
+      "mean": 0.01832,
+      "lo90": -0.08577,
+      "hi90": 0.12785,
+      "n_items": 186,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.10637,
+      "lo90": -0.40535,
+      "hi90": 0.28644,
+      "n_items": 18,
+      "n_games": 11
+     },
+     "under_roi": {
+      "mean": 0.03167,
+      "lo90": -0.07772,
+      "hi90": 0.14456,
+      "n_items": 168,
+      "n_games": 28
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 192,
+     "overs": 79,
+     "unders": 113,
+     "games": 28,
+     "wins": 96,
+     "roi": {
+      "mean": -0.03573,
+      "lo90": -0.15542,
+      "hi90": 0.08421,
+      "n_items": 192,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.15805,
+      "lo90": -0.30551,
+      "hi90": 0.02215,
+      "n_items": 79,
+      "n_games": 26
+     },
+     "under_roi": {
+      "mean": 0.04978,
+      "lo90": -0.10516,
+      "hi90": 0.20497,
+      "n_items": 113,
+      "n_games": 27
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 167,
+     "overs": 65,
+     "unders": 102,
+     "games": 28,
+     "wins": 86,
+     "roi": {
+      "mean": -0.01168,
+      "lo90": -0.14512,
+      "hi90": 0.12053,
+      "n_items": 167,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.09865,
+      "lo90": -0.26614,
+      "hi90": 0.0891,
+      "n_items": 65,
+      "n_games": 24
+     },
+     "under_roi": {
+      "mean": 0.04373,
+      "lo90": -0.11997,
+      "hi90": 0.20337,
+      "n_items": 102,
+      "n_games": 27
+     }
+    }
+   },
+   "roi_at_-110_assumption": {
+    "mc|edge>=3%": {
+     "bets": 210,
+     "overs": 29,
+     "unders": 181,
+     "games": 28,
+     "wins": 114,
+     "roi": {
+      "mean": 0.03636,
+      "lo90": -0.0589,
+      "hi90": 0.13131,
+      "n_items": 210,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.1442,
+      "lo90": -0.34375,
+      "hi90": 0.1014,
+      "n_items": 29,
+      "n_games": 15
+     },
+     "under_roi": {
+      "mean": 0.06529,
+      "lo90": -0.03922,
+      "hi90": 0.16506,
+      "n_items": 181,
+      "n_games": 28
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 186,
+     "overs": 18,
+     "unders": 168,
+     "games": 28,
+     "wins": 99,
+     "roi": {
+      "mean": 0.01613,
+      "lo90": -0.08008,
+      "hi90": 0.11624,
+      "n_items": 186,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.15152,
+      "lo90": -0.41259,
+      "hi90": 0.17483,
+      "n_items": 18,
+      "n_games": 11
+     },
+     "under_roi": {
+      "mean": 0.03409,
+      "lo90": -0.07212,
+      "hi90": 0.14545,
+      "n_items": 168,
+      "n_games": 28
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 192,
+     "overs": 79,
+     "unders": 113,
+     "games": 28,
+     "wins": 96,
+     "roi": {
+      "mean": -0.04545,
+      "lo90": -0.16162,
+      "hi90": 0.06797,
+      "n_items": 192,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.17837,
+      "lo90": -0.32082,
+      "hi90": -0.00722,
+      "n_items": 79,
+      "n_games": 26
+     },
+     "under_roi": {
+      "mean": 0.04747,
+      "lo90": -0.09727,
+      "hi90": 0.19549,
+      "n_items": 113,
+      "n_games": 27
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 167,
+     "overs": 65,
+     "unders": 102,
+     "games": 28,
+     "wins": 86,
+     "roi": {
+      "mean": -0.01688,
+      "lo90": -0.14465,
+      "hi90": 0.1075,
+      "n_items": 167,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": -0.11888,
+      "lo90": -0.2802,
+      "hi90": 0.05734,
+      "n_items": 65,
+      "n_games": 24
+     },
+     "under_roi": {
+      "mean": 0.04813,
+      "lo90": -0.10511,
+      "hi90": 0.2,
+      "n_items": 102,
+      "n_games": 27
+     }
+    }
+   },
+   "by_position": {
+    "RB": {
+     "at_line": {
+      "n_props": 45,
+      "n_games": 28,
+      "over_hit_rate": 0.6444,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 45,
+       "mean_p_over": 0.4851,
+       "brier": 0.25333,
+       "logloss": 0.69982
+      },
+      "mc": {
+       "n": 45,
+       "mean_p_over": 0.4118,
+       "brier": 0.31079,
+       "logloss": 0.8284,
+       "brier_minus_book": {
+        "mean": 0.05746,
+        "lo90": 0.0251,
+        "hi90": 0.0894,
+        "n_items": 45,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.12858,
+        "lo90": 0.05806,
+        "hi90": 0.19812,
+        "n_items": 45,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.23267,
+        "lo90": 0.10703,
+        "hi90": 0.35867,
+        "n_items": 45,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 45,
+       "mean_p_over": 0.4691,
+       "brier": 0.27696,
+       "logloss": 0.75238,
+       "brier_minus_book": {
+        "mean": 0.02363,
+        "lo90": -0.00612,
+        "hi90": 0.05212,
+        "n_items": 45,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.05257,
+        "lo90": -0.0104,
+        "hi90": 0.11358,
+        "n_items": 45,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.17532,
+        "lo90": 0.04759,
+        "hi90": 0.29949,
+        "n_items": 45,
+        "n_games": 28
+       }
+      }
+     }
+    },
+    "TE": {
+     "at_line": {
+      "n_props": 64,
+      "n_games": 27,
+      "over_hit_rate": 0.4062,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 64,
+       "mean_p_over": 0.4987,
+       "brier": 0.23056,
+       "logloss": 0.65403
+      },
+      "mc": {
+       "n": 64,
+       "mean_p_over": 0.4193,
+       "brier": 0.23252,
+       "logloss": 0.65663,
+       "brier_minus_book": {
+        "mean": 0.00195,
+        "lo90": -0.02455,
+        "hi90": 0.03006,
+        "n_items": 64,
+        "n_games": 27
+       },
+       "logloss_minus_book": {
+        "mean": 0.00261,
+        "lo90": -0.0533,
+        "hi90": 0.06308,
+        "n_items": 64,
+        "n_games": 27
+       },
+       "hit_minus_pred": {
+        "mean": -0.01302,
+        "lo90": -0.10231,
+        "hi90": 0.07651,
+        "n_items": 64,
+        "n_games": 27
+       }
+      },
+      "eq": {
+       "n": 64,
+       "mean_p_over": 0.4941,
+       "brier": 0.24022,
+       "logloss": 0.67279,
+       "brier_minus_book": {
+        "mean": 0.00965,
+        "lo90": -0.00795,
+        "hi90": 0.02774,
+        "n_items": 64,
+        "n_games": 27
+       },
+       "logloss_minus_book": {
+        "mean": 0.01876,
+        "lo90": -0.01717,
+        "hi90": 0.05592,
+        "n_items": 64,
+        "n_games": 27
+       },
+       "hit_minus_pred": {
+        "mean": -0.08781,
+        "lo90": -0.18392,
+        "hi90": 0.0078,
+        "n_items": 64,
+        "n_games": 27
+       }
+      }
+     }
+    },
+    "WR": {
+     "at_line": {
+      "n_props": 141,
+      "n_games": 28,
+      "over_hit_rate": 0.4255,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 141,
+       "mean_p_over": 0.4862,
+       "brier": 0.24614,
+       "logloss": 0.68545
+      },
+      "mc": {
+       "n": 141,
+       "mean_p_over": 0.3779,
+       "brier": 0.25621,
+       "logloss": 0.70888,
+       "brier_minus_book": {
+        "mean": 0.01007,
+        "lo90": -0.00689,
+        "hi90": 0.02785,
+        "n_items": 141,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.02343,
+        "lo90": -0.01474,
+        "hi90": 0.06324,
+        "n_items": 141,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.04759,
+        "lo90": -0.0153,
+        "hi90": 0.10764,
+        "n_items": 141,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 141,
+       "mean_p_over": 0.4573,
+       "brier": 0.24804,
+       "logloss": 0.6891,
+       "brier_minus_book": {
+        "mean": 0.0019,
+        "lo90": -0.01122,
+        "hi90": 0.01535,
+        "n_items": 141,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.00366,
+        "lo90": -0.02513,
+        "hi90": 0.03313,
+        "n_items": 141,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": -0.03181,
+        "lo90": -0.09329,
+        "hi90": 0.02775,
+        "n_items": 141,
+        "n_games": 28
+       }
+      }
+     }
+    }
+   }
+  },
+  "rush_yds": {
+   "at_line": {
+    "n_props": 97,
+    "n_games": 28,
+    "over_hit_rate": 0.5361,
+    "LOW_N": true,
+    "book_novig": {
+     "n": 97,
+     "mean_p_over": 0.4997,
+     "brier": 0.25011,
+     "logloss": 0.69336
+    },
+    "mc": {
+     "n": 97,
+     "mean_p_over": 0.4455,
+     "brier": 0.26204,
+     "logloss": 0.73737,
+     "brier_minus_book": {
+      "mean": 0.01194,
+      "lo90": -0.01424,
+      "hi90": 0.03892,
+      "n_items": 97,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.04401,
+      "lo90": -0.02499,
+      "hi90": 0.11841,
+      "n_items": 97,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": 0.09062,
+      "lo90": 0.00839,
+      "hi90": 0.17058,
+      "n_items": 97,
+      "n_games": 28
+     }
+    },
+    "eq": {
+     "n": 97,
+     "mean_p_over": 0.5098,
+     "brier": 0.26258,
+     "logloss": 0.73219,
+     "brier_minus_book": {
+      "mean": 0.01247,
+      "lo90": -0.00965,
+      "hi90": 0.03429,
+      "n_items": 97,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.03883,
+      "lo90": -0.021,
+      "hi90": 0.10323,
+      "n_items": 97,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": 0.02631,
+      "lo90": -0.05803,
+      "hi90": 0.10616,
+      "n_items": 97,
+      "n_games": 28
+     }
+    },
+    "sp": {
+     "n": 91,
+     "mean_p_over": 0.5578,
+     "brier": 0.25739,
+     "logloss": 0.71393,
+     "brier_minus_book": {
+      "mean": 0.00733,
+      "lo90": -0.02604,
+      "hi90": 0.04062,
+      "n_items": 91,
+      "n_games": 28
+     },
+     "logloss_minus_book": {
+      "mean": 0.02064,
+      "lo90": -0.05405,
+      "hi90": 0.09372,
+      "n_items": 91,
+      "n_games": 28
+     },
+     "hit_minus_pred": {
+      "mean": -0.01933,
+      "lo90": -0.10774,
+      "hi90": 0.06975,
+      "n_items": 91,
+      "n_games": 28
+     }
+    }
+   },
+   "calibration_buckets": {
+    "book_novig": [
+     {
+      "bin": "0.4-0.5",
+      "n": 22,
+      "predicted": 0.495,
+      "actual": 0.591
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 75,
+      "predicted": 0.501,
+      "actual": 0.52
+     }
+    ],
+    "mc": [
+     {
+      "bin": "0.0-0.3",
+      "n": 19,
+      "predicted": 0.199,
+      "actual": 0.368
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 18,
+      "predicted": 0.354,
+      "actual": 0.556
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 20,
+      "predicted": 0.459,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 22,
+      "predicted": 0.538,
+      "actual": 0.682
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 14,
+      "predicted": 0.642,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 4,
+      "predicted": 0.767,
+      "actual": 0.75
+     }
+    ],
+    "eq": [
+     {
+      "bin": "0.0-0.3",
+      "n": 8,
+      "predicted": 0.177,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 13,
+      "predicted": 0.351,
+      "actual": 0.692
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 22,
+      "predicted": 0.46,
+      "actual": 0.364
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 27,
+      "predicted": 0.548,
+      "actual": 0.593
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 18,
+      "predicted": 0.644,
+      "actual": 0.556
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 9,
+      "predicted": 0.775,
+      "actual": 0.556
+     }
+    ],
+    "sp": [
+     {
+      "bin": "0.0-0.3",
+      "n": 2,
+      "predicted": 0.226,
+      "actual": 0.5
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 11,
+      "predicted": 0.345,
+      "actual": 0.273
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 23,
+      "predicted": 0.468,
+      "actual": 0.565
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 20,
+      "predicted": 0.544,
+      "actual": 0.6
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 18,
+      "predicted": 0.644,
+      "actual": 0.611
+     },
+     {
+      "bin": "0.7-1.0",
+      "n": 17,
+      "predicted": 0.781,
+      "actual": 0.529
+     }
+    ]
+   },
+   "roi_best_price": {
+    "mc|edge>=3%": {
+     "bets": 79,
+     "overs": 31,
+     "unders": 48,
+     "games": 28,
+     "wins": 45,
+     "roi": {
+      "mean": 0.08888,
+      "lo90": -0.06737,
+      "hi90": 0.25358,
+      "n_items": 79,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.17438,
+      "lo90": -0.09316,
+      "hi90": 0.47493,
+      "n_items": 31,
+      "n_games": 19
+     },
+     "under_roi": {
+      "mean": 0.03366,
+      "lo90": -0.14859,
+      "hi90": 0.22773,
+      "n_items": 48,
+      "n_games": 25
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 69,
+     "overs": 24,
+     "unders": 45,
+     "games": 28,
+     "wins": 38,
+     "roi": {
+      "mean": 0.05381,
+      "lo90": -0.13939,
+      "hi90": 0.24668,
+      "n_items": 69,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.20035,
+      "lo90": -0.11525,
+      "hi90": 0.50122,
+      "n_items": 24,
+      "n_games": 16
+     },
+     "under_roi": {
+      "mean": -0.02435,
+      "lo90": -0.23546,
+      "hi90": 0.18341,
+      "n_items": 45,
+      "n_games": 24
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 76,
+     "overs": 43,
+     "unders": 33,
+     "games": 27,
+     "wins": 42,
+     "roi": {
+      "mean": 0.05497,
+      "lo90": -0.08697,
+      "hi90": 0.19374,
+      "n_items": 76,
+      "n_games": 27
+     },
+     "over_roi": {
+      "mean": 0.15447,
+      "lo90": -0.05932,
+      "hi90": 0.36844,
+      "n_items": 43,
+      "n_games": 23
+     },
+     "under_roi": {
+      "mean": -0.07468,
+      "lo90": -0.25926,
+      "hi90": 0.12563,
+      "n_items": 33,
+      "n_games": 21
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 67,
+     "overs": 39,
+     "unders": 28,
+     "games": 27,
+     "wins": 37,
+     "roi": {
+      "mean": 0.05405,
+      "lo90": -0.08318,
+      "hi90": 0.18666,
+      "n_items": 67,
+      "n_games": 27
+     },
+     "over_roi": {
+      "mean": 0.17432,
+      "lo90": -0.04904,
+      "hi90": 0.3926,
+      "n_items": 39,
+      "n_games": 22
+     },
+     "under_roi": {
+      "mean": -0.11346,
+      "lo90": -0.32317,
+      "hi90": 0.09293,
+      "n_items": 28,
+      "n_games": 19
+     }
+    }
+   },
+   "roi_at_-110_assumption": {
+    "mc|edge>=3%": {
+     "bets": 79,
+     "overs": 31,
+     "unders": 48,
+     "games": 28,
+     "wins": 45,
+     "roi": {
+      "mean": 0.08746,
+      "lo90": -0.06874,
+      "hi90": 0.24916,
+      "n_items": 79,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.17009,
+      "lo90": -0.09583,
+      "hi90": 0.46853,
+      "n_items": 31,
+      "n_games": 19
+     },
+     "under_roi": {
+      "mean": 0.03409,
+      "lo90": -0.147,
+      "hi90": 0.2303,
+      "n_items": 48,
+      "n_games": 25
+     }
+    },
+    "mc|edge>=5%": {
+     "bets": 69,
+     "overs": 24,
+     "unders": 45,
+     "games": 28,
+     "wins": 38,
+     "roi": {
+      "mean": 0.05138,
+      "lo90": -0.14229,
+      "hi90": 0.2438,
+      "n_items": 69,
+      "n_games": 28
+     },
+     "over_roi": {
+      "mean": 0.19318,
+      "lo90": -0.11919,
+      "hi90": 0.49407,
+      "n_items": 24,
+      "n_games": 16
+     },
+     "under_roi": {
+      "mean": -0.02424,
+      "lo90": -0.23636,
+      "hi90": 0.18182,
+      "n_items": 45,
+      "n_games": 24
+     }
+    },
+    "eq|edge>=3%": {
+     "bets": 76,
+     "overs": 43,
+     "unders": 33,
+     "games": 27,
+     "wins": 42,
+     "roi": {
+      "mean": 0.05502,
+      "lo90": -0.08579,
+      "hi90": 0.19318,
+      "n_items": 76,
+      "n_games": 27
+     },
+     "over_roi": {
+      "mean": 0.15433,
+      "lo90": -0.06292,
+      "hi90": 0.36364,
+      "n_items": 43,
+      "n_games": 23
+     },
+     "under_roi": {
+      "mean": -0.07438,
+      "lo90": -0.25775,
+      "hi90": 0.13131,
+      "n_items": 33,
+      "n_games": 21
+     }
+    },
+    "eq|edge>=5%": {
+     "bets": 67,
+     "overs": 39,
+     "unders": 28,
+     "games": 27,
+     "wins": 37,
+     "roi": {
+      "mean": 0.05427,
+      "lo90": -0.08264,
+      "hi90": 0.18927,
+      "n_items": 67,
+      "n_games": 27
+     },
+     "over_roi": {
+      "mean": 0.17483,
+      "lo90": -0.04545,
+      "hi90": 0.39312,
+      "n_items": 39,
+      "n_games": 22
+     },
+     "under_roi": {
+      "mean": -0.11364,
+      "lo90": -0.32276,
+      "hi90": 0.09143,
+      "n_items": 28,
+      "n_games": 19
+     }
+    }
+   },
+   "line+k_calibration": {
+    "line+10": {
+     "n": 97,
+     "actual_hit": 0.3918,
+     "mc": {
+      "predicted": 0.3202,
+      "hit_minus_pred": {
+       "mean": 0.07152,
+       "lo90": -0.01791,
+       "hi90": 0.15904,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.74046,
+      "slope": 0.0626
+     },
+     "eq": {
+      "predicted": 0.386,
+      "hit_minus_pred": {
+       "mean": 0.00579,
+       "lo90": -0.08046,
+       "hi90": 0.0889,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.7334,
+      "slope": -0.0323
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.00706,
+      "lo90": -0.06519,
+      "hi90": 0.04614,
+      "n_items": 97,
+      "n_games": 28
+     }
+    },
+    "line+20": {
+     "n": 97,
+     "actual_hit": 0.299,
+     "mc": {
+      "predicted": 0.224,
+      "hit_minus_pred": {
+       "mean": 0.07498,
+       "lo90": -0.01242,
+       "hi90": 0.16597,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.64852,
+      "slope": 0.2935
+     },
+     "eq": {
+      "predicted": 0.2865,
+      "hit_minus_pred": {
+       "mean": 0.01247,
+       "lo90": -0.06933,
+       "hi90": 0.09721,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.62336,
+      "slope": 0.3345
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.02515,
+      "lo90": -0.09676,
+      "hi90": 0.03872,
+      "n_items": 97,
+      "n_games": 28
+     }
+    },
+    "line+30": {
+     "n": 97,
+     "actual_hit": 0.1959,
+     "mc": {
+      "predicted": 0.1539,
+      "hit_minus_pred": {
+       "mean": 0.04196,
+       "lo90": -0.03041,
+       "hi90": 0.11455,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.54673,
+      "slope": 0.0659
+     },
+     "eq": {
+      "predicted": 0.211,
+      "hit_minus_pred": {
+       "mean": -0.01515,
+       "lo90": -0.0821,
+       "hi90": 0.05372,
+       "n_items": 97,
+       "n_games": 28
+      },
+      "logloss": 0.50283,
+      "slope": 0.3731
+     },
+     "eq_minus_mc_logloss": {
+      "mean": -0.0439,
+      "lo90": -0.12862,
+      "hi90": 0.02731,
+      "n_items": 97,
+      "n_games": 28
+     }
+    }
+   },
+   "by_tier": {
+    "A": {
+     "at_line": {
+      "n_props": 10,
+      "n_games": 10,
+      "over_hit_rate": 0.7,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 10,
+       "mean_p_over": 0.4997,
+       "brier": 0.25031,
+       "logloss": 0.69376
+      },
+      "mc": {
+       "n": 10,
+       "mean_p_over": 0.5362,
+       "brier": 0.19699,
+       "logloss": 0.58408,
+       "brier_minus_book": {
+        "mean": -0.05332,
+        "lo90": -0.1,
+        "hi90": -0.00032,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "logloss_minus_book": {
+        "mean": -0.10968,
+        "lo90": -0.20715,
+        "hi90": 0.00016,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "hit_minus_pred": {
+        "mean": 0.16376,
+        "lo90": -0.05125,
+        "hi90": 0.36513,
+        "n_items": 10,
+        "n_games": 10
+       }
+      },
+      "eq": {
+       "n": 10,
+       "mean_p_over": 0.5826,
+       "brier": 0.21565,
+       "logloss": 0.62126,
+       "brier_minus_book": {
+        "mean": -0.03466,
+        "lo90": -0.08252,
+        "hi90": 0.01295,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "logloss_minus_book": {
+        "mean": -0.0725,
+        "lo90": -0.17067,
+        "hi90": 0.02585,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "hit_minus_pred": {
+        "mean": 0.11743,
+        "lo90": -0.11093,
+        "hi90": 0.33718,
+        "n_items": 10,
+        "n_games": 10
+       }
+      }
+     },
+     "line+20": {
+      "n": 10,
+      "actual_hit": 0.6,
+      "mc": {
+       "predicted": 0.3625,
+       "hit_minus_pred": {
+        "mean": 0.23753,
+        "lo90": 0.00163,
+        "hi90": 0.45931,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "logloss": 0.71501,
+       "slope": 2.015
+      },
+      "eq": {
+       "predicted": 0.3978,
+       "hit_minus_pred": {
+        "mean": 0.20219,
+        "lo90": -0.06033,
+        "hi90": 0.4324,
+        "n_items": 10,
+        "n_games": 10
+       },
+       "logloss": 0.7471,
+       "slope": 1.1169
+      },
+      "eq_minus_mc_logloss": {
+       "mean": 0.03209,
+       "lo90": -0.07431,
+       "hi90": 0.13348,
+       "n_items": 10,
+       "n_games": 10
+      }
+     }
+    },
+    "B": {
+     "at_line": {
+      "n_props": 28,
+      "n_games": 20,
+      "over_hit_rate": 0.5357,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 28,
+       "mean_p_over": 0.4996,
+       "brier": 0.24965,
+       "logloss": 0.69244
+      },
+      "mc": {
+       "n": 28,
+       "mean_p_over": 0.4196,
+       "brier": 0.25045,
+       "logloss": 0.70332,
+       "brier_minus_book": {
+        "mean": 0.00081,
+        "lo90": -0.04503,
+        "hi90": 0.0499,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "logloss_minus_book": {
+        "mean": 0.01087,
+        "lo90": -0.09235,
+        "hi90": 0.12097,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "hit_minus_pred": {
+        "mean": 0.11614,
+        "lo90": -0.04559,
+        "hi90": 0.287,
+        "n_items": 28,
+        "n_games": 20
+       }
+      },
+      "eq": {
+       "n": 28,
+       "mean_p_over": 0.5336,
+       "brier": 0.2628,
+       "logloss": 0.71816,
+       "brier_minus_book": {
+        "mean": 0.01315,
+        "lo90": -0.02499,
+        "hi90": 0.05711,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "logloss_minus_book": {
+        "mean": 0.02572,
+        "lo90": -0.05614,
+        "hi90": 0.1196,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "hit_minus_pred": {
+        "mean": 0.00211,
+        "lo90": -0.1656,
+        "hi90": 0.17818,
+        "n_items": 28,
+        "n_games": 20
+       }
+      }
+     },
+     "line+20": {
+      "n": 28,
+      "actual_hit": 0.3214,
+      "mc": {
+       "predicted": 0.228,
+       "hit_minus_pred": {
+        "mean": 0.09342,
+        "lo90": -0.08312,
+        "hi90": 0.28153,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "logloss": 0.76289,
+       "slope": -0.7862
+      },
+      "eq": {
+       "predicted": 0.3417,
+       "hit_minus_pred": {
+        "mean": -0.02025,
+        "lo90": -0.18977,
+        "hi90": 0.1514,
+        "n_items": 28,
+        "n_games": 20
+       },
+       "logloss": 0.67641,
+       "slope": -0.1763
+      },
+      "eq_minus_mc_logloss": {
+       "mean": -0.08648,
+       "lo90": -0.27894,
+       "hi90": 0.08206,
+       "n_items": 28,
+       "n_games": 20
+      }
+     }
+    },
+    "C": {
+     "at_line": {
+      "n_props": 59,
+      "n_games": 25,
+      "over_hit_rate": 0.5085,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 59,
+       "mean_p_over": 0.4997,
+       "brier": 0.25029,
+       "logloss": 0.69373
+      },
+      "mc": {
+       "n": 59,
+       "mean_p_over": 0.4424,
+       "brier": 0.27857,
+       "logloss": 0.77952,
+       "brier_minus_book": {
+        "mean": 0.02828,
+        "lo90": -0.01086,
+        "hi90": 0.06397,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "logloss_minus_book": {
+        "mean": 0.08579,
+        "lo90": -0.01878,
+        "hi90": 0.18841,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "hit_minus_pred": {
+        "mean": 0.06612,
+        "lo90": -0.04223,
+        "hi90": 0.16639,
+        "n_items": 59,
+        "n_games": 25
+       }
+      },
+      "eq": {
+       "n": 59,
+       "mean_p_over": 0.4861,
+       "brier": 0.27043,
+       "logloss": 0.75764,
+       "brier_minus_book": {
+        "mean": 0.02014,
+        "lo90": -0.01037,
+        "hi90": 0.05069,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "logloss_minus_book": {
+        "mean": 0.06392,
+        "lo90": -0.02243,
+        "hi90": 0.15758,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "hit_minus_pred": {
+        "mean": 0.02235,
+        "lo90": -0.07859,
+        "hi90": 0.11616,
+        "n_items": 59,
+        "n_games": 25
+       }
+      }
+     },
+     "line+20": {
+      "n": 59,
+      "actual_hit": 0.2373,
+      "mc": {
+       "predicted": 0.1986,
+       "hit_minus_pred": {
+        "mean": 0.03868,
+        "lo90": -0.03599,
+        "hi90": 0.11657,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "logloss": 0.58297,
+       "slope": 0.2074
+      },
+      "eq": {
+       "predicted": 0.2415,
+       "hit_minus_pred": {
+        "mean": -0.00416,
+        "lo90": -0.07381,
+        "hi90": 0.06982,
+        "n_items": 59,
+        "n_games": 25
+       },
+       "logloss": 0.57722,
+       "slope": 0.1368
+      },
+      "eq_minus_mc_logloss": {
+       "mean": -0.00575,
+       "lo90": -0.08123,
+       "hi90": 0.06506,
+       "n_items": 59,
+       "n_games": 25
+      }
+     }
+    }
+   },
+   "by_position": {
+    "RB": {
+     "at_line": {
+      "n_props": 97,
+      "n_games": 28,
+      "over_hit_rate": 0.5361,
+      "LOW_N": true,
+      "book_novig": {
+       "n": 97,
+       "mean_p_over": 0.4997,
+       "brier": 0.25011,
+       "logloss": 0.69336
+      },
+      "mc": {
+       "n": 97,
+       "mean_p_over": 0.4455,
+       "brier": 0.26204,
+       "logloss": 0.73737,
+       "brier_minus_book": {
+        "mean": 0.01194,
+        "lo90": -0.01424,
+        "hi90": 0.03892,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.04401,
+        "lo90": -0.02499,
+        "hi90": 0.11841,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.09062,
+        "lo90": 0.00839,
+        "hi90": 0.17058,
+        "n_items": 97,
+        "n_games": 28
+       }
+      },
+      "eq": {
+       "n": 97,
+       "mean_p_over": 0.5098,
+       "brier": 0.26258,
+       "logloss": 0.73219,
+       "brier_minus_book": {
+        "mean": 0.01247,
+        "lo90": -0.00965,
+        "hi90": 0.03429,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "logloss_minus_book": {
+        "mean": 0.03883,
+        "lo90": -0.021,
+        "hi90": 0.10323,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "hit_minus_pred": {
+        "mean": 0.02631,
+        "lo90": -0.05803,
+        "hi90": 0.10616,
+        "n_items": 97,
+        "n_games": 28
+       }
+      }
+     },
+     "line+20": {
+      "n": 97,
+      "actual_hit": 0.299,
+      "mc": {
+       "predicted": 0.224,
+       "hit_minus_pred": {
+        "mean": 0.07498,
+        "lo90": -0.01242,
+        "hi90": 0.16597,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "logloss": 0.64852,
+       "slope": 0.2935
+      },
+      "eq": {
+       "predicted": 0.2865,
+       "hit_minus_pred": {
+        "mean": 0.01247,
+        "lo90": -0.06933,
+        "hi90": 0.09721,
+        "n_items": 97,
+        "n_games": 28
+       },
+       "logloss": 0.62336,
+       "slope": 0.3345
+      },
+      "eq_minus_mc_logloss": {
+       "mean": -0.02515,
+       "lo90": -0.09676,
+       "hi90": 0.03872,
+       "n_items": 97,
+       "n_games": 28
+      }
+     }
+    }
+   }
+  }
+ },
+ "alt_ladders_wk8_9": {
+  "source": "FanDuel alt-over ladders, 2026 wk8-9, T-90 min (data/odds_history/alt_ladders_wk8_9); one-sided prices, so the book number is the VIG-INCLUSIVE break-even (no no-vig possible)",
+  "rec_yds": {
+   "rungs": 2912,
+   "player_games": 270,
+   "games": 29,
+   "actual_hit": 0.3984,
+   "book_breakeven_vig": {
+    "predicted": 0.4361,
+    "brier": 0.16054,
+    "logloss": 0.48914
+   },
+   "mc": {
+    "predicted": 0.3365,
+    "brier": 0.17069,
+    "logloss": 0.51265,
+    "brier_minus_book": {
+     "mean": 0.01015,
+     "lo90": 0.00201,
+     "hi90": 0.01783,
+     "n_items": 2912,
+     "n_games": 29
+    }
+   },
+   "W_vol": {
+    "predicted": 0.3856,
+    "brier": 0.1634,
+    "logloss": 0.49636,
+    "brier_minus_book": {
+     "mean": 0.00287,
+     "lo90": -0.00353,
+     "hi90": 0.00897,
+     "n_items": 2912,
+     "n_games": 29
+    }
+   },
+   "mc|edge>=3%_over_vs_breakeven": {
+    "bets": 178,
+    "games": 17,
+    "wins": 54,
+    "roi": {
+     "mean": -0.0148,
+     "lo90": -0.59207,
+     "hi90": 0.60313,
+     "n_items": 178,
+     "n_games": 17
+    }
+   },
+   "mc|edge>=5%_over_vs_breakeven": {
+    "bets": 105,
+    "games": 14,
+    "wins": 36,
+    "roi": {
+     "mean": 0.15719,
+     "lo90": -0.55199,
+     "hi90": 0.83717,
+     "n_items": 105,
+     "n_games": 14
+    }
+   },
+   "W_vol|edge>=3%_over_vs_breakeven": {
+    "bets": 330,
+    "games": 27,
+    "wins": 111,
+    "roi": {
+     "mean": -0.05707,
+     "lo90": -0.34843,
+     "hi90": 0.29344,
+     "n_items": 330,
+     "n_games": 27
+    }
+   },
+   "W_vol|edge>=5%_over_vs_breakeven": {
+    "bets": 243,
+    "games": 23,
+    "wins": 87,
+    "roi": {
+     "mean": 0.06421,
+     "lo90": -0.30792,
+     "hi90": 0.5108,
+     "n_items": 243,
+     "n_games": 23
+    }
+   }
+  },
+  "rush_yds": {
+   "rungs": 1030,
+   "player_games": 98,
+   "games": 29,
+   "actual_hit": 0.399,
+   "book_breakeven_vig": {
+    "predicted": 0.4375,
+    "brier": 0.15207,
+    "logloss": 0.46854
+   },
+   "mc": {
+    "predicted": 0.3485,
+    "brier": 0.16625,
+    "logloss": 0.50148,
+    "brier_minus_book": {
+     "mean": 0.01418,
+     "lo90": -0.0021,
+     "hi90": 0.03083,
+     "n_items": 1030,
+     "n_games": 29
+    }
+   },
+   "X_script": {
+    "predicted": 0.3798,
+    "brier": 0.17511,
+    "logloss": 0.52292,
+    "brier_minus_book": {
+     "mean": 0.02304,
+     "lo90": 0.00851,
+     "hi90": 0.03785,
+     "n_items": 1030,
+     "n_games": 29
+    }
+   },
+   "mc|edge>=3%_over_vs_breakeven": {
+    "bets": 157,
+    "games": 16,
+    "wins": 49,
+    "roi": {
+     "mean": -0.26175,
+     "lo90": -0.54911,
+     "hi90": 0.15692,
+     "n_items": 157,
+     "n_games": 16
+    }
+   },
+   "mc|edge>=5%_over_vs_breakeven": {
+    "bets": 119,
+    "games": 13,
+    "wins": 28,
+    "roi": {
+     "mean": -0.45091,
+     "lo90": -0.7048,
+     "hi90": -0.11716,
+     "n_items": 119,
+     "n_games": 13
+    }
+   },
+   "X_script|edge>=3%_over_vs_breakeven": {
+    "bets": 196,
+    "games": 22,
+    "wins": 61,
+    "roi": {
+     "mean": -0.18931,
+     "lo90": -0.56951,
+     "hi90": 0.16467,
+     "n_items": 196,
+     "n_games": 22
+    }
+   },
+   "X_script|edge>=5%_over_vs_breakeven": {
+    "bets": 153,
+    "games": 16,
+    "wins": 43,
+    "roi": {
+     "mean": -0.25249,
+     "lo90": -0.6186,
+     "hi90": 0.13746,
+     "n_items": 153,
+     "n_games": 16
+    }
+   }
+  }
+ }
+}
