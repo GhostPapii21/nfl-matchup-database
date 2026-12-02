@@ -62,3 +62,11 @@ def test_conditional_starter_override_only_touches_named_team():
                           {"label": "mac", "starter_qbs": {"SF": "Mac Jones"}})
     assert cfg["starter_qbs"] == {"SF": "Mac Jones", "NYG": "J.J. McCarthy"}
     assert cfg["personnel_scenario"]["starter_qbs"] == {"SF": "Mac Jones"}
+
+
+def test_starter_override_replaces_board_stable_id():
+    base = {"exclude": [], "returning": [], "starter_qbs": {"SF": "Brock Purdy"}, "starter_qb_ids": {"SF": "00-0037834", "NYG": "x"}}
+    cfg = apply_personnel(base, {"starter_qbs": {"SF": "Mac Jones"}, "starter_qb_ids": {"SF": "00-0036972"}})
+    assert cfg["starter_qb_ids"] == {"SF": "00-0036972", "NYG": "x"}
+    cfg = apply_personnel(base, {"starter_qbs": {"SF": "Mac Jones"}})
+    assert "SF" not in cfg["starter_qb_ids"] and cfg["starter_qb_ids"]["NYG"] == "x"

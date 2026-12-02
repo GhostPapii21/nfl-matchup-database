@@ -1,0 +1,98 @@
+{
+  "artifacts": {
+    "receiving": {
+      "csv_gz": {
+        "bytes": 1648696,
+        "path": "receiving.csv.gz",
+        "sha256": "b27ea9457962ee211957816a627ff38a107faa3d6afacdc995befdf3df858e05"
+      },
+      "json_gz": {
+        "bytes": 3172587,
+        "path": "receiving.json.gz",
+        "sha256": "4696fbc9576086c13cd53f609297838ba52d51ce0669e8ec64ee95be9747d75c"
+      }
+    },
+    "rushing": {
+      "csv_gz": {
+        "bytes": 731408,
+        "path": "rushing.csv.gz",
+        "sha256": "b651182dd74f86db2aba5fbdef720b9a8ac3a212e448deef7ddca98f77b6ade5"
+      },
+      "json_gz": {
+        "bytes": 1287021,
+        "path": "rushing.json.gz",
+        "sha256": "c9634cb067f674ad207d4b96940fc668c967eb463598abcfda8d5bd05e37eeb3"
+      }
+    }
+  },
+  "cutoff_rule": "all pregame predictors use records whose game_date is strictly earlier than the current game date; same-day games are excluded",
+  "definitions": {
+    "2026_w4_w12": "exploratory only, not untouched evaluation",
+    "deep_target": "air yards at least 20",
+    "explosive_reception": "completed reception for at least 20 receiving yards",
+    "explosive_rush": "explicitly classified designed rush for at least 10 yards; unavailable when source classifications are missing",
+    "prospective_evaluation": "none; no future labeled games in available sources",
+    "scrambles_and_kneels": "kept separate from designed rushes when source flags are present"
+  },
+  "limitations": [
+    "2025 input is an existing repository fixture parquet with no verified upstream provenance or license context",
+    "2024 input has no adjacent source provenance sidecar",
+    "no full routes-run, route participation, separation, individual coverage or measured pressure-time fields are present in nflverse PBP",
+    "snapshot data currently ends at week 12; verify official final status before treating as latest"
+  ],
+  "rows": {
+    "receiving": 11864,
+    "rushing": 6154
+  },
+  "schema": "nfl-historical-tail-features/2",
+  "sources": [
+    {
+      "data_through_week": 22,
+      "license": null,
+      "path": "data/historical/nflverse/play_by_play_2024.parquet",
+      "provenance_path": null,
+      "publisher": null,
+      "rows": 49492,
+      "seasons": [
+        2024
+      ],
+      "sha256": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+      "source_url": null,
+      "status": "AVAILABLE_EXISTING_NFLVERSE_COMPATIBLE_PBP",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2024
+    },
+    {
+      "data_through_week": 22,
+      "license": null,
+      "path": "fixtures/week8/phase_walk/src/pbp25.parquet",
+      "provenance_path": null,
+      "publisher": null,
+      "rows": 48771,
+      "seasons": [
+        2025
+      ],
+      "sha256": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+      "source_url": null,
+      "status": "AVAILABLE_UNVERIFIED_LOCAL_FIXTURE",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2025
+    },
+    {
+      "data_through_week": 12,
+      "license": null,
+      "path": "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+      "provenance_path": null,
+      "publisher": null,
+      "rows": 31236,
+      "seasons": [
+        2026
+      ],
+      "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
+      "source_url": null,
+      "status": "AVAILABLE_EXISTING_NFLVERSE_COMPATIBLE_PBP",
+      "upstream_retrieved_at": "UNKNOWN",
+      "year": 2026
+    }
+  ]
+}

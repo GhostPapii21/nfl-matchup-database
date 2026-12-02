@@ -112,9 +112,8 @@ def _flags(root):
     return json.loads((root / "known_flags" / "KNOWN_LIMITATIONS.json").read_text())
 
 
-def pillars(root: Path = ROOT, market_rows=None):
+def pillars(root: Path = ROOT, market_rows=None, evidence=None):
     f = _flags(root)
-    ev = json.loads((root / "evaluation" / "EVALUATION.json").read_text())
     proto = json.loads((root / "evaluation" / "PRISTINE_EVALUATION_PROTOCOL.json").read_text())
     src = "known_flags/KNOWN_LIMITATIONS.json"
     p = []
@@ -162,9 +161,14 @@ def pillars(root: Path = ROOT, market_rows=None):
     if f.get("production_validated") is not True:
         p4_fail.append(f"production_validated={f.get('production_validated')!r} ({src})")
     mc = proto.get("min_coverage", {})
-    if ev.get("games_scored", 0) < mc.get("games_scored", 30) or len(ev.get("weeks_scored") or []) < mc.get("weeks", 3):
-        p4_fail.append(f"pristine evaluation status={ev.get('status')!r}, games_scored={ev.get('games_scored')}, "
-                       f"weeks_scored={ev.get('weeks_scored')} vs min {mc} (evaluation/EVALUATION.json)")
+    evidence = evidence or evidence_boundary(root)
+    validated_games = evidence.get("pristine_games_scored", 0)
+    validated_weeks = evidence.get("pristine_weeks_scored") or []
+    if (evidence.get("protocol_validation_error") or
+            validated_games < mc.get("games_scored", 30) or len(validated_weeks) < mc.get("weeks", 3)):
+        p4_fail.append(f"live protocol-validated pristine coverage games={validated_games}, "
+                       f"weeks={validated_weeks}, validation_error={evidence.get('protocol_validation_error')} "
+                       f"vs min {mc} (snapshots/*/LOCK.json + SCORE.json)")
     if f.get("pristine_protocol_complete") is not True:
         p4_fail.append(f"pristine_protocol_complete={f.get('pristine_protocol_complete')!r} ({src})")
     p.append({"pillar": "NFL-49 P4 end-to-end acceptance", "pass": not p4_fail, "evidence": [], "blockers": p4_fail})
@@ -228,7 +232,7 @@ def _packet_kickoff_utc(packet_dir: Path):
 
 
 def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
-    """Live boundary derived from committed EVALUATION.json + snapshot LOCKs + packet dirs.
+    """Live boundary derived from protocol-validated LOCK/SCORE evidence + packet dirs.
 
     Draft PRs and price-freeze directories never count. Arithmetic is recomputed each run so new
     Week 12/13 LOCKs cannot leave a stale hard-coded coverage ceiling in a regenerated report.
@@ -237,8 +241,23 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
     ev = json.loads((root / "evaluation" / "EVALUATION.json").read_text())
     proto = json.loads((root / "evaluation" / "PRISTINE_EVALUATION_PROTOCOL.json").read_text())
     need = proto.get("min_coverage") or {"games_scored": 30, "weeks": 3}
-    scored = [g for g in (ev.get("games") or []) if g.get("status") == "SCORED"]
-    scored_ids = [g["game_id"] for g in scored]
+    # Revalidate the committed ledger against the actual current LOCK/SCORE files.
+    # This catches a changed input hash, after-kickoff lock, duplicate game lock,
+    # or protocol-freeze mismatch instead of allowing a stale EVALUATION.json
+    # count to inflate the live boundary.
+    from evaluation import protocol as pristine_protocol
+    protocol_error = None
+    try:
+        validated = pristine_protocol.evaluate(root)
+    except (OSError, ValueError, KeyError, SystemExit) as exc:
+        validated = {"games": []}
+        protocol_error = f"{type(exc).__name__}: {exc}"
+    scored = [g for g in (validated.get("games") or []) if g.get("status") == "SCORED"]
+    scored_ids = sorted({g["game_id"] for g in scored if g.get("game_id")})
+    stored_scored_ids = sorted({g["game_id"] for g in (ev.get("games") or [])
+                                if g.get("status") == "SCORED" and g.get("game_id")})
+    ledger_only_ids = sorted(set(stored_scored_ids) - set(scored_ids))
+    validated_only_ids = sorted(set(scored_ids) - set(stored_scored_ids))
     n_scored = len(scored_ids)
     weeks_scored = sorted({gid.split("_")[1] for gid in scored_ids if len(gid.split("_")) > 1})
     lock_ids = _snapshot_lock_game_ids(root)
@@ -265,8 +284,8 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
         freeze_dirs = sum(1 for p in fr.iterdir() if p.is_dir())
 
     parts = [
-        f"Holdout coverage is only SCORED rows from committed evaluation/EVALUATION.json "
-        f"(discovered via snapshots/*/*/LOCK.json): {n_scored} scored, weeks {weeks_scored}.",
+        f"Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json "
+        f"and SCORE.json: {n_scored} scored, weeks {weeks_scored}.",
         f"Committed snapshot LOCKs cover weeks {snap_weeks or '[]'} ({len(lock_ids)} game ids).",
         f"Week 12 pregame packets on this tree: {len(w12_packets)}; with LOCK: {len(w12_locked)}; "
         f"already scored: {len(w12_scored)}.",
@@ -292,14 +311,22 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
         )
     else:
         parts.append(f"Ceiling {ceiling} meets games_scored floor {need.get('games_scored')}; week floor still checked separately.")
+    if protocol_error:
+        parts.append(f"Protocol evidence validation failed ({protocol_error}); validated game count is fail-closed.")
+    if ledger_only_ids or validated_only_ids:
+        parts.append("Stored EVALUATION.json differs from live protocol validation; unvalidated stored rows do not count.")
     parts.append("All readiness flags stay fail-closed.")
 
     return {
-        "evaluated_from": "committed evaluation/EVALUATION.json + snapshots/*/LOCK.json + pregame/packets on this tree",
+        "evaluated_from": "live evaluation.protocol validation of snapshots/*/LOCK.json + SCORE.json, plus pregame/packets",
         "derived_live": True,
+        "protocol_validation_error": protocol_error,
         "pristine_games_scored": n_scored,
         "pristine_weeks_scored": weeks_scored,
         "pristine_scored_game_ids": scored_ids,
+        "stored_evaluation_scored_game_ids": stored_scored_ids,
+        "stored_evaluation_only_game_ids_rejected": ledger_only_ids,
+        "live_validated_only_game_ids": validated_only_ids,
         "snapshot_lock_game_ids": sorted(lock_ids),
         "snapshot_lock_weeks": snap_weeks,
         "w12_packet_count": len(w12_packets),
@@ -323,7 +350,8 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
 def evaluate(root: Path = ROOT, results_dir: Path | None = None):
     sp, excl = spots(results_dir or root / "grading" / "results")
     mt = market_table(sp)
-    pl = pillars(root, mt)
+    eb = evidence_boundary(root)
+    pl = pillars(root, mt, eb)
     c56 = nfl56_criteria(root)
     gate49 = all(p["pass"] for p in pl)
     gate56 = all(c["pass"] for c in c56)
@@ -333,7 +361,7 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
             "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
-            "evidence_boundary": evidence_boundary(root)}
+            "evidence_boundary": eb}
 
 
 def render(r: dict) -> str:
@@ -350,7 +378,7 @@ def render(r: dict) -> str:
         L += ["## Evidence boundary (derived live)", "",
               f"- Stamp: `{r['evaluated_utc']}` UTC. Counts only committed files on this tree (`derived_live={eb.get('derived_live')}`).",
               f"- Pristine holdout cited: **{n}** scored games, weeks "
-              f"**{eb.get('pristine_weeks_scored')}** (`evaluation/EVALUATION.json`).",
+              f"**{eb.get('pristine_weeks_scored')}** (revalidated from current LOCK/SCORE artifacts).",
               f"- Snapshot LOCKs on tree: **{len(eb.get('snapshot_lock_game_ids') or [])}** game ids, weeks "
               f"**{eb.get('snapshot_lock_weeks')}**.",
               f"- Week 12 packets: **{eb.get('w12_packet_count')}**; with LOCK: **{len(eb.get('w12_with_lock') or [])}**; "
