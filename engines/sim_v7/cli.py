@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+from engines.exact_market import require_fresh_output, retained
+
 from . import data as D
 from . import engine as E
 from . import defensive as DEF
@@ -364,7 +366,7 @@ def book_lines(board: dict, ctxs: dict) -> dict:
     return out
 
 
-def _player_series(X: dict, ctx) -> dict:
+def _player_series(X: dict, ctx, *, exact_markets=False) -> dict:
     res = {}
     for gs, role in zip(ctx.players.gsis, ctx.players.role):
         stats = E.QB_STATS if role == "QB" else E.SK_STATS
@@ -373,10 +375,12 @@ def _player_series(X: dict, ctx) -> dict:
         if role != "QB":
             res[(gs, "anytime_td")] = (X[f"{gs}|rectd"] + X[f"{gs}|rushtd"] > 0).astype(np.float32)
             res[(gs, "rush_rec_yds")] = X[f"{gs}|recyds"] + X[f"{gs}|rushyds"]
+            if exact_markets:
+                res[(gs, "touchdowns")] = X[f"{gs}|rectd"] + X[f"{gs}|rushtd"]
     return res
 
 
-def _game_records(X, cfg, fav, dog, lines):
+def _game_records(X, cfg, fav, dog, lines, *, exact_markets=False):
     h, a = cfg["home"], cfg["away"]
     recs = []
     hq = np.stack([X[f"{h}|q{i}"] for i in (1, 2, 3, 4)], 1)
@@ -394,7 +398,8 @@ def _game_records(X, cfg, fav, dog, lines):
             lp = [dict(book=L["book"], line=L["line"], side=s0,
                        p_cover=round(float(((v if s0 == h else -v) + L["line"] > 0).mean()), 5),
                        p_push=round(float(((v if s0 == h else -v) + L["line"] == 0).mean()), 5)) for L in lines["spread"]["lines"]]
-        recs.append(dict(player_id=None, market=k, distribution=E.summarize(v), line_probabilities=lp))
+        recs.append(dict(player_id=None, market=k, distribution=E.summarize(v), line_probabilities=lp,
+                         **retained(exact_markets, v, stat_basis="native_regulation_scores_no_overtime")))
     def wl(x, y):
         return dict(home=round(float((x > y).mean()), 5), away=round(float((x < y).mean()), 5), tie=round(float((x == y).mean()), 5))
     for i in range(4):
@@ -492,7 +497,8 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
-                  as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None) -> dict:
+                  as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None,
+                  exact_markets: bool = False) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     scenario = (personnel or {}).get(game_id)
@@ -523,6 +529,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     residual_records = []
     unconditional_records = []
     for method in methods:
+        keep_exact = exact_markets and method in {"mc", "gr"}
         R = run["results"][method]
         if "cells" not in R:
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
@@ -539,16 +546,17 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                           scenario_frequency=(R.get("scenario_frequency") or {}).get(s),
                           is_residual=is_res)
             bucket = residual_records if is_res else records
-            for r in _game_records(X, cfg, run["fav"], run["dog"], lines):
+            for r in _game_records(X, cfg, run["fav"], run["dog"], lines, exact_markets=keep_exact):
                 cs = _calib_status(method, r["market"], calib, is_res)
                 bucket.append(dict(common, **r, calibration_status=cs))
             for ctx in ctxs.values():
-                for (gs, mk), v in _player_series(X, ctx).items():
+                for (gs, mk), v in _player_series(X, ctx, exact_markets=keep_exact).items():
                     cs = _calib_status(method, mk, calib, is_res)
                     nm, team, pos = names[gs]
                     bucket.append(dict(common, player_id=gs, player_name=nm, team=team, position=pos, market=mk,
                                        distribution=E.summarize(v), line_probabilities=E.line_probs(v, lines.get((gs, mk), [])),
-                                       calibration_status=cs))
+                                       calibration_status=cs,
+                                       **retained(keep_exact, v, stat_basis="native_regulation_player_no_overtime")))
         def series_fn(X):
             out = {}
             h, a = cfg["home"], cfg["away"]
@@ -557,7 +565,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             out["total_points"] = X[f"{h}|pts"] + X[f"{a}|pts"]
             out["home_margin"] = X[f"{h}|pts"] - X[f"{a}|pts"]
             for ctx in ctxs.values():
-                for (gs, mk), v in _player_series(X, ctx).items():
+                for (gs, mk), v in _player_series(X, ctx, exact_markets=keep_exact).items():
                     out[(gs, mk)] = v
             return out
         for u in _unconditional_from_cells(R, series_fn):
@@ -576,7 +584,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                        line_probabilities=lp,
                        calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED",
                        scenario_frequency=R.get("scenario_frequency"),
-                       note=u.get("note"))
+                       note=u.get("note"),
+                       **retained(keep_exact and draws is not None, draws,
+                                  stat_basis=("native_regulation_mixture_player_no_overtime" if pid else
+                                              "native_regulation_mixture_scores_no_overtime")))
             # Pre-register actual simulation-draw probabilities at fixed research
             # thresholds. Never infer hit rates from quantile summaries or books.
             if draws is not None and pid is not None:
@@ -764,6 +775,7 @@ def main(argv=None):
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
+    r.add_argument("--exact-markets", action="store_true", help="retain exact native research counts; does not alter draws")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -791,9 +803,11 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
+            if a.exact_markets:
+                require_fresh_output(a.out, gid)
             pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers, exact_markets=a.exact_markets)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

@@ -141,10 +141,10 @@ def _invariants(value: object) -> bool:
     return value is not False
 
 
-def _verify(stage: str, case: Path, request: dict, scen: dict) -> dict:
+def _verify(stage: str, case: Path, request: dict, scen: dict, *, spatial_dir: str = "spatial") -> dict:
     game = request["game_id"]
     suffix = {"sim_v7": "sim_v7", "spatial": "sp", "dooe": "dooe"}[stage]
-    f = case / stage / f"{game}.{suffix}.json"
+    f = case / (spatial_dir if stage == "spatial" else stage) / f"{game}.{suffix}.json"
     try:
         digest = _seal(f)
     except OSError as exc:
