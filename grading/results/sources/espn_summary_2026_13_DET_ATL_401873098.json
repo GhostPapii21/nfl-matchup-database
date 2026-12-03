@@ -121,7 +121,7 @@
    }
   ]
  },
- "bytes_full_response": 121613,
+ "bytes_full_response": 160211,
  "event": "401873098",
  "game_id": "2026_13_DET_ATL",
  "header": {
@@ -635,28 +635,28 @@
       "awayTeamOdds": {
        "current": {
         "moneyLine": {
-         "alternateDisplayValue": "-242",
-         "american": "-242",
-         "decimal": 1.41,
-         "displayValue": "50/121",
-         "fraction": "50/121",
-         "value": 1.41
+         "alternateDisplayValue": "-245",
+         "american": "-245",
+         "decimal": 1.4,
+         "displayValue": "20/49",
+         "fraction": "20/49",
+         "value": 1.4
         },
         "pointSpread": {
-         "alternateDisplayValue": "-4.5",
-         "american": "-4.5"
+         "alternateDisplayValue": "-5.5",
+         "american": "-5.5"
         },
         "spread": {
-         "alternateDisplayValue": "-120",
-         "american": "-120",
-         "decimal": 1.83,
-         "displayValue": "5/6",
-         "fraction": "5/6",
-         "value": 1.83
+         "alternateDisplayValue": "-105",
+         "american": "-105",
+         "decimal": 1.95,
+         "displayValue": "20/21",
+         "fraction": "20/21",
+         "value": 1.95
         }
        },
        "favorite": true,
-       "moneyLine": -242,
+       "moneyLine": -245,
        "open": {
         "favorite": true,
         "moneyLine": {
@@ -680,7 +680,7 @@
          "value": 1.9
         }
        },
-       "spreadOdds": -120.0,
+       "spreadOdds": -105.0,
        "team": {
         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/8?lang=en&region=us"
        },
@@ -711,28 +711,28 @@
       "homeTeamOdds": {
        "current": {
         "moneyLine": {
-         "alternateDisplayValue": "+199",
-         "american": "+199",
-         "decimal": 2.99,
-         "displayValue": "199/100",
-         "fraction": "199/100",
-         "value": 2.99
+         "alternateDisplayValue": "+202",
+         "american": "+202",
+         "decimal": 3.02,
+         "displayValue": "101/50",
+         "fraction": "101/50",
+         "value": 3.02
         },
         "pointSpread": {
-         "alternateDisplayValue": "+4.5",
-         "american": "+4.5"
+         "alternateDisplayValue": "+5.5",
+         "american": "+5.5"
         },
         "spread": {
-         "alternateDisplayValue": "+100",
-         "american": "+100",
-         "decimal": 2.0,
-         "displayValue": "1/1",
-         "fraction": "1/1",
-         "value": 2.0
+         "alternateDisplayValue": "-115",
+         "american": "-115",
+         "decimal": 1.86,
+         "displayValue": "20/23",
+         "fraction": "20/23",
+         "value": 1.86
         }
        },
        "favorite": false,
-       "moneyLine": 199,
+       "moneyLine": 202,
        "open": {
         "favorite": false,
         "moneyLine": {
@@ -756,7 +756,7 @@
          "value": 1.9
         }
        },
-       "spreadOdds": 100.0,
+       "spreadOdds": -115.0,
        "team": {
         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/1?lang=en&region=us"
        },
@@ -783,12 +783,6 @@
        },
        {
         "type": {
-         "id": "8",
-         "name": "Total Passing Yards (incl. overtime)"
-        }
-       },
-       {
-        "type": {
          "id": "9",
          "name": "Total Pass Completions (incl. overtime)"
         }
@@ -893,6 +887,12 @@
         "type": {
          "id": "12",
          "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
         }
        },
        {
@@ -1199,8 +1199,8 @@
   "week": 13
  },
  "note": "header + boxscore kept from the full public response; nothing edited",
- "retrieved_utc": "2026-12-03T14:39:08+00:00",
+ "retrieved_utc": "2026-12-03T17:29:30+00:00",
  "schema": "grading.espn_summary.v1",
- "sha256_full_response": "2b0a4de61cd3bb060e27018b6889e1e650a5cf8e611c6ac79b411659d6055e97",
+ "sha256_full_response": "f340f9b3e8aa1983d1eb7e7aa04763c6c7e58ab92666ec7d1ff4a3a2cf838494",
  "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873098"
 }

@@ -121,7 +121,7 @@
    }
   ]
  },
- "bytes_full_response": 140215,
+ "bytes_full_response": 180721,
  "event": "401873096",
  "game_id": "2026_13_KC_LA",
  "header": {
@@ -627,8 +627,10 @@
     ],
     "conferenceCompetition": false,
     "date": "2026-12-04T01:15Z",
+    "guid": "ecaf86f7-a08f-38df-8b73-198862289355",
     "id": "401873096",
     "liveAvailable": false,
+    "marquee": true,
     "neutralSite": false,
     "odds": [
      {
@@ -688,24 +690,24 @@
       },
       "current": {
        "over": {
-        "alternateDisplayValue": "-102",
-        "american": "-102",
-        "decimal": 1.98,
-        "displayValue": "50/51",
-        "fraction": "50/51",
-        "value": 1.98
+        "alternateDisplayValue": "-107",
+        "american": "-107",
+        "decimal": 1.93,
+        "displayValue": "100/107",
+        "fraction": "100/107",
+        "value": 1.93
        },
        "total": {
         "alternateDisplayValue": "43.5",
         "american": "43.5"
        },
        "under": {
-        "alternateDisplayValue": "-118",
-        "american": "-118",
-        "decimal": 1.84,
-        "displayValue": "50/59",
-        "fraction": "50/59",
-        "value": 1.84
+        "alternateDisplayValue": "-112",
+        "american": "-112",
+        "decimal": 1.89,
+        "displayValue": "25/28",
+        "fraction": "25/28",
+        "value": 1.89
        }
       },
       "homeTeamOdds": {
@@ -1201,6 +1203,86 @@
     "text": "Tickets"
    }
   ],
+  "marquee": {
+   "animation": {
+    "mode": "LOOP",
+    "url": "https://www.espn.com/redesign/assets/img/gameblockheader_prelive_v02.riv"
+   },
+   "colors": {
+    "primary": "8B9497",
+    "primaryDark": "8B9497",
+    "secondary": "8B9497",
+    "secondaryDark": "8B9497"
+   },
+   "countdown": {
+    "colors": {
+     "border": "32BCAD",
+     "borderDark": "32BCAD"
+    },
+    "enabled": true
+   },
+   "eventIcon": {
+    "href": "https://www.espn.com/redesign/assets/img/NFL-Lombardi-Trophy.png",
+    "rel": [
+     "default"
+    ]
+   },
+   "eventIconDark": {
+    "href": "https://www.espn.com/redesign/assets/img/NFL-Lombardi-Trophy.png",
+    "rel": [
+     "dark"
+    ]
+   },
+   "links": [
+    {
+     "href": "https://www.espn.com/nfl/super-bowl/",
+     "rel": [
+      "hq",
+      "desktop",
+      "event",
+      "homefeed"
+     ],
+     "shortText": "HQ",
+     "text": "HQ"
+    },
+    {
+     "href": "sportscenter://x-callback-url/loadURLInWebview?url=https%3A%2F%2Fwww.espn.com%2Fnfl%2Fsuper-bowl%2F",
+     "rel": [
+      "hq",
+      "sportscenter",
+      "app",
+      "event",
+      "homefeed"
+     ],
+     "shortText": "HQ",
+     "text": "HQ"
+    },
+    {
+     "href": "https://www.espn.com/nfl/game/_/gameId/401873096/chiefs-rams",
+     "rel": [
+      "summary",
+      "desktop",
+      "event",
+      "pivot"
+     ],
+     "shortText": "Summary",
+     "text": "Gamecast"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showGame?sportName=football&leagueAbbrev=nfl&gameId=401873096",
+     "rel": [
+      "summary",
+      "sportscenter",
+      "app",
+      "event",
+      "pivot"
+     ],
+     "shortText": "Gamecast",
+     "text": "Gamecast"
+    }
+   ],
+   "title": "Thursday Night Football"
+  },
   "season": {
    "current": true,
    "type": 2,
@@ -1211,8 +1293,8 @@
   "week": 13
  },
  "note": "header + boxscore kept from the full public response; nothing edited",
- "retrieved_utc": "2026-12-03T14:39:16+00:00",
+ "retrieved_utc": "2026-12-03T17:29:36+00:00",
  "schema": "grading.espn_summary.v1",
- "sha256_full_response": "fecc1ca13e8e64ad4d5cb35442c36ab4f82bae65e883dd39fa5b8d5cd99eba94",
+ "sha256_full_response": "1e9602dfa67516b9c82dcacc1008454805c7c9455743e24bfcf0fe24946d561d",
  "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
 }
