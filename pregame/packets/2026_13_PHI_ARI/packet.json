@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-02T12:09:28+00:00",
+ "generated_utc": "2026-12-03T14:06:25+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -34,8 +34,8 @@
   "home_spread": 4.5,
   "total": 38.5,
   "moneyline": {
-   "PHI": -204.0,
-   "ARI": 171.0
+   "PHI": -220.0,
+   "ARI": 183.0
   }
  },
  "data_freshness": {
@@ -55,17 +55,20 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-02T12:03:33Z",
+  "retrieved_utc": "2026-12-03T14:01:04Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-02T12:03:33Z",
-   "betmgm": "2026-12-02T12:03:33Z",
-   "betrivers": "2026-12-02T12:03:33Z",
-   "consensus": "2026-12-02T12:03:33Z",
-   "draftkings": "2026-12-02T12:03:33Z",
-   "fanduel": "2026-12-02T12:03:33Z",
-   "open": "2026-12-02T12:03:33Z",
-   "pinnacle": "2026-12-02T12:03:33Z",
-   "williamhill_us": "2026-12-02T12:03:33Z"
+   "bet365": "2026-12-03T14:01:04Z",
+   "betmgm": "2026-12-03T14:01:04Z",
+   "betonlineag": "2026-12-03T14:01:04Z",
+   "betrivers": "2026-12-03T14:01:04Z",
+   "bovada": "2026-12-03T14:01:04Z",
+   "consensus": "2026-12-03T14:01:04Z",
+   "draftkings": "2026-12-03T14:01:04Z",
+   "fanatics": "2026-12-03T14:01:04Z",
+   "fanduel": "2026-12-03T14:01:04Z",
+   "open": "2026-12-03T14:01:04Z",
+   "pinnacle": "2026-12-03T14:01:04Z",
+   "williamhill_us": "2026-12-03T14:01:04Z"
   },
   "markets": {
    "spread": {
@@ -85,7 +88,7 @@
        "PHI": 0.5
       },
       "hold": 0.061,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -99,7 +102,7 @@
        "PHI": 0.5
       },
       "hold": 0.0291,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "consensus": {
@@ -113,7 +116,7 @@
        "PHI": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -127,7 +130,21 @@
        "PHI": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 4.5,
+      "prices": {
+       "ARI": -113.0,
+       "PHI": -110.0
+      },
+      "no_vig": {
+       "ARI": 0.5032,
+       "PHI": 0.4968
+      },
+      "hold": 0.0543,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -141,7 +158,7 @@
        "PHI": 0.4978
       },
       "hold": 0.043,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -155,7 +172,7 @@
        "PHI": 0.5022
       },
       "hold": 0.0476,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -169,21 +186,7 @@
        "PHI": 0.5043
       },
       "hold": 0.0475,
-      "last_update": "2026-12-02T12:03:33+00:00",
-      "source": "direct"
-     },
-     "betrivers": {
-      "line": 5.5,
-      "prices": {
-       "ARI": -112.0,
-       "PHI": -110.0
-      },
-      "no_vig": {
-       "ARI": 0.5021,
-       "PHI": 0.4979
-      },
-      "hold": 0.0521,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "open": {
@@ -197,7 +200,7 @@
        "PHI": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      }
     },
@@ -209,13 +212,13 @@
       "PHI": 0.5
      }
     },
-    "books_agree_on_line": false,
+    "books_agree_on_line": true,
     "consensus": {
      "line": 4.5,
-     "n_books_at_line": 5,
+     "n_books_at_line": 6,
      "no_vig": {
-      "ARI": 0.4991,
-      "PHI": 0.5009
+      "ARI": 0.4998,
+      "PHI": 0.5002
      }
     },
     "best_retail_price": {
@@ -242,15 +245,15 @@
      "fanduel": {
       "line": 38.5,
       "prices": {
-       "Over": -113.0,
-       "Under": -113.0
+       "Over": -108.0,
+       "Under": -118.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.4896,
+       "Under": 0.5104
       },
-      "hold": 0.061,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0605,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -264,21 +267,21 @@
        "Under": 0.4955
       },
       "hold": 0.0337,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": 38.5,
       "prices": {
-       "Over": -107.0,
-       "Under": -111.0
+       "Over": -104.0,
+       "Under": -115.0
       },
       "no_vig": {
-       "Over": 0.4956,
-       "Under": 0.5044
+       "Over": 0.488,
+       "Under": 0.512
       },
-      "hold": 0.043,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0447,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -292,7 +295,7 @@
        "Under": 0.512
       },
       "hold": 0.0447,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -306,21 +309,21 @@
        "Under": 0.5108
       },
       "hold": 0.0471,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": 37.5,
       "prices": {
        "Over": -114.0,
-       "Under": -109.0
+       "Under": -108.0
       },
       "no_vig": {
-       "Over": 0.5053,
-       "Under": 0.4947
+       "Over": 0.5064,
+       "Under": 0.4936
       },
-      "hold": 0.0542,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0519,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "open": {
@@ -334,7 +337,7 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -348,7 +351,7 @@
        "Under": 0.4978
       },
       "hold": 0.043,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -362,7 +365,7 @@
        "Under": 0.5065
       },
       "hold": 0.0474,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      }
     },
@@ -379,8 +382,8 @@
      "line": 38.5,
      "n_books_at_line": 3,
      "no_vig": {
-      "Over": 0.4924,
-      "Under": 0.5076
+      "Over": 0.4889,
+      "Under": 0.5111
      }
     },
     "best_retail_price": {
@@ -391,9 +394,9 @@
       "break_even": 0.5098
      },
      "Under": {
-      "book": "betmgm",
+      "book": "betrivers",
       "price": -108.0,
-      "line": 38.0,
+      "line": 37.5,
       "break_even": 0.5192
      }
     }
@@ -407,15 +410,15 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "ARI": 180.0,
-       "PHI": -215.0
+       "ARI": 184.0,
+       "PHI": -220.0
       },
       "no_vig": {
-       "ARI": 0.3435,
-       "PHI": 0.6565
+       "ARI": 0.3387,
+       "PHI": 0.6613
       },
-      "hold": 0.0397,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0396,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -429,21 +432,21 @@
        "PHI": 0.6681
       },
       "hold": 0.0319,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
-       "ARI": 180.0,
-       "PHI": -217.0
+       "ARI": 184.0,
+       "PHI": -225.0
       },
       "no_vig": {
-       "ARI": 0.3429,
-       "PHI": 0.6571
+       "ARI": 0.3371,
+       "PHI": 0.6629
       },
-      "hold": 0.0417,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0444,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "open": {
@@ -457,63 +460,63 @@
        "PHI": 0.7659
       },
       "hold": 0.0419,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "ARI": 171.0,
-       "PHI": -204.0
+       "ARI": 183.0,
+       "PHI": -220.0
       },
       "no_vig": {
-       "ARI": 0.3548,
-       "PHI": 0.6452
+       "ARI": 0.3395,
+       "PHI": 0.6605
       },
-      "hold": 0.0401,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0409,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": null,
       "prices": {
-       "ARI": 185.0,
-       "PHI": -235.0
+       "ARI": 170.0,
+       "PHI": -210.0
       },
       "no_vig": {
-       "ARI": 0.3334,
-       "PHI": 0.6666
+       "ARI": 0.3535,
+       "PHI": 0.6465
       },
-      "hold": 0.0524,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0478,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": null,
       "prices": {
-       "ARI": 180.0,
-       "PHI": -220.0
+       "ARI": 185.0,
+       "PHI": -225.0
       },
       "no_vig": {
-       "ARI": 0.3419,
-       "PHI": 0.6581
+       "ARI": 0.3364,
+       "PHI": 0.6636
       },
-      "hold": 0.0446,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0432,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": null,
       "prices": {
-       "ARI": 180.0,
-       "PHI": -220.0
+       "ARI": 185.0,
+       "PHI": -230.0
       },
       "no_vig": {
-       "ARI": 0.3419,
-       "PHI": 0.6581
+       "ARI": 0.3349,
+       "PHI": 0.6651
       },
-      "hold": 0.0446,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "hold": 0.0478,
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -527,7 +530,7 @@
        "PHI": 0.6636
       },
       "hold": 0.0432,
-      "last_update": "2026-12-02T12:03:33+00:00",
+      "last_update": "2026-12-03T14:01:04+00:00",
       "source": "direct"
      }
     },
@@ -544,22 +547,428 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "ARI": 0.342,
-      "PHI": 0.658
+      "ARI": 0.3399,
+      "PHI": 0.6601
      }
     },
     "best_retail_price": {
      "ARI": {
-      "book": "betrivers",
+      "book": "betmgm",
       "price": 185.0,
       "line": null,
       "break_even": 0.3509
      },
      "PHI": {
-      "book": "draftkings",
-      "price": -204.0,
+      "book": "betrivers",
+      "price": -210.0,
       "line": null,
-      "break_even": 0.6711
+      "break_even": 0.6774
+     }
+    }
+   },
+   "receptions|DeVonta Smith": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 6.5,
+      "prices": {
+       "Over": 101.0,
+       "Under": -129.0
+      },
+      "no_vig": {
+       "Over": 0.469,
+       "Under": 0.531
+      },
+      "hold": 0.0608,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 6.5,
+      "prices": {
+       "Over": 102.0,
+       "Under": -132.0
+      },
+      "no_vig": {
+       "Over": 0.4653,
+       "Under": 0.5347
+      },
+      "hold": 0.064,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "betonlineag": {
+      "line": 6.5,
+      "prices": {
+       "Over": -102.0,
+       "Under": -127.0
+      },
+      "no_vig": {
+       "Over": 0.4744,
+       "Under": 0.5256
+      },
+      "hold": 0.0644,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 6.5,
+      "prices": {
+       "Over": 100.0,
+       "Under": -130.0
+      },
+      "no_vig": {
+       "Over": 0.4694,
+       "Under": 0.5306
+      },
+      "hold": 0.0652,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 6.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.4695,
+      "Under": 0.5305
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "williamhill_us",
+      "price": 102.0,
+      "line": 6.5,
+      "break_even": 0.495
+     },
+     "Under": {
+      "book": "betonlineag",
+      "price": -127.0,
+      "line": 6.5,
+      "break_even": 0.5595
+     }
+    }
+   },
+   "receiving_yards|DeVonta Smith": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 75.5,
+      "prices": {
+       "Over": -113.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.5021,
+       "Under": 0.4979
+      },
+      "hold": 0.0566,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 75.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "betonlineag": {
+      "line": 75.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5031,
+       "Under": 0.4969
+      },
+      "hold": 0.0632,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 75.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 75.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.5015,
+      "Under": 0.4985
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -113.0,
+      "line": 75.5,
+      "break_even": 0.5305
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -111.0,
+      "line": 75.5,
+      "break_even": 0.5261
+     }
+    }
+   },
+   "receptions|Makai Lemon": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "betonlineag": {
+      "line": 3.5,
+      "prices": {
+       "Over": -149.0,
+       "Under": 115.0
+      },
+      "no_vig": {
+       "Over": 0.5627,
+       "Under": 0.4373
+      },
+      "hold": 0.0635,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 3.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5627,
+      "Under": 0.4373
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betonlineag",
+      "price": -149.0,
+      "line": 3.5,
+      "break_even": 0.5984
+     },
+     "Under": {
+      "book": "betonlineag",
+      "price": 115.0,
+      "line": 3.5,
+      "break_even": 0.4651
+     }
+    }
+   },
+   "receiving_yards|Makai Lemon": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "betonlineag": {
+      "line": 41.5,
+      "prices": {
+       "Over": -116.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.5052,
+       "Under": 0.4948
+      },
+      "hold": 0.0631,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 41.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5052,
+      "Under": 0.4948
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betonlineag",
+      "price": -116.0,
+      "line": 41.5,
+      "break_even": 0.537
+     },
+     "Under": {
+      "book": "betonlineag",
+      "price": -111.0,
+      "line": 41.5,
+      "break_even": 0.5261
+     }
+    }
+   },
+   "receptions|Darius Cooper": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "betonlineag": {
+      "line": 2.5,
+      "prices": {
+       "Over": 107.0,
+       "Under": -139.0
+      },
+      "no_vig": {
+       "Over": 0.4537,
+       "Under": 0.5463
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "fanatics": {
+      "line": 2.5,
+      "prices": {
+       "Over": 100.0,
+       "Under": -135.0
+      },
+      "no_vig": {
+       "Over": 0.4653,
+       "Under": 0.5347
+      },
+      "hold": 0.0745,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.4595,
+      "Under": 0.5405
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betonlineag",
+      "price": 107.0,
+      "line": 2.5,
+      "break_even": 0.4831
+     },
+     "Under": {
+      "book": "fanatics",
+      "price": -135.0,
+      "line": 2.5,
+      "break_even": 0.5745
+     }
+    }
+   },
+   "receiving_yards|Darius Cooper": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "betonlineag": {
+      "line": 28.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5123,
+       "Under": 0.4877
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     },
+     "fanatics": {
+      "line": 25.5,
+      "prices": {
+       "Over": -125.0,
+       "Under": -105.0
+      },
+      "no_vig": {
+       "Over": 0.5203,
+       "Under": 0.4797
+      },
+      "hold": 0.0678,
+      "last_update": "2026-12-03T14:01:04+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 25.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5203,
+      "Under": 0.4797
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betonlineag",
+      "price": -120.0,
+      "line": 28.5,
+      "break_even": 0.5455
+     },
+     "Under": {
+      "book": "fanatics",
+      "price": -105.0,
+      "line": 25.5,
+      "break_even": 0.5122
      }
     }
    }
@@ -567,10 +976,239 @@
   "dropped": [],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
+  "prop_check": {
+   "note": "baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.",
+   "rows": [
+    {
+     "player": "Darius Cooper",
+     "stat": "receiving_yards",
+     "book": "fanatics",
+     "line": 25.5,
+     "prices": {
+      "Over": -125.0,
+      "Under": -105.0
+     },
+     "no_vig_over": 0.5203,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.5,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 4.0
+    },
+    {
+     "player": "Darius Cooper",
+     "stat": "receiving_yards",
+     "book": "betonlineag",
+     "line": 28.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -108.0
+     },
+     "no_vig_over": 0.5123,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.5,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 1.0
+    },
+    {
+     "player": "Makai Lemon",
+     "stat": "receptions",
+     "book": "betonlineag",
+     "line": 3.5,
+     "prices": {
+      "Over": -149.0,
+      "Under": 115.0
+     },
+     "no_vig_over": 0.5627,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.4,
+     "baseline_median": 4.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.9
+    },
+    {
+     "player": "Makai Lemon",
+     "stat": "receiving_yards",
+     "book": "betonlineag",
+     "line": 41.5,
+     "prices": {
+      "Over": -116.0,
+      "Under": -111.0
+     },
+     "no_vig_over": 0.5052,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 40.8,
+     "baseline_median": 46.2,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.7
+    },
+    {
+     "player": "Darius Cooper",
+     "stat": "receptions",
+     "book": "betonlineag",
+     "line": 2.5,
+     "prices": {
+      "Over": 107.0,
+      "Under": -139.0
+     },
+     "no_vig_over": 0.4537,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.0,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.5
+    },
+    {
+     "player": "Darius Cooper",
+     "stat": "receptions",
+     "book": "fanatics",
+     "line": 2.5,
+     "prices": {
+      "Over": 100.0,
+      "Under": -135.0
+     },
+     "no_vig_over": 0.4653,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.0,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.5
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 6.5,
+     "prices": {
+      "Over": 101.0,
+      "Under": -129.0
+     },
+     "no_vig_over": 0.469,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 6.5,
+     "prices": {
+      "Over": 102.0,
+      "Under": -132.0
+     },
+     "no_vig_over": 0.4653,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receptions",
+     "book": "betonlineag",
+     "line": 6.5,
+     "prices": {
+      "Over": -102.0,
+      "Under": -127.0
+     },
+     "no_vig_over": 0.4744,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 6.5,
+     "prices": {
+      "Over": 100.0,
+      "Under": -130.0
+     },
+     "no_vig_over": 0.4694,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 75.5,
+     "prices": {
+      "Over": -113.0,
+      "Under": -111.0
+     },
+     "no_vig_over": 0.5021,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 75.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receiving_yards",
+     "book": "betonlineag",
+     "line": 75.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5031,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "DeVonta Smith",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 75.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    }
+   ]
+  },
   "freeze": {
-   "pulled_utc": "2026-12-02T12:03:33Z",
+   "pulled_utc": "2026-12-03T14:01:04Z",
    "files": [
-    "pregame/price_freezes/2026-12-06_PHI@ARI/freeze_20261202T120929Z.json"
+    "pregame/price_freezes/2026-12-06_PHI@ARI/freeze_20261203T140626Z.json"
    ]
   }
  },
@@ -578,7 +1216,7 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/PSR/152,62/forecast/hourly",
-  "retrieved_utc": "2026-12-02T12:09:26+00:00",
+  "retrieved_utc": "2026-12-03T14:06:24+00:00",
   "kickoff_utc": "2026-12-06T21:05:00+00:00",
   "roof": "not listed (may be retractable: confirm open or closed)",
   "at_kickoff": {
@@ -767,7 +1405,7 @@
      "pressure_rate": {
       "rank": 21,
       "of": 32,
-      "league_avg": 0.15645989486673492
+      "league_avg": 0.15655487966916654
      },
      "third_down_rate": {
       "rank": 19,
@@ -787,7 +1425,7 @@
      "rush_epa_per_carry": {
       "rank": 21,
       "of": 32,
-      "league_avg": -0.034073411803431965
+      "league_avg": -0.03407341180343196
      },
      "takeaways_pg": {
       "rank": 30,
@@ -1547,7 +2185,7 @@
      "pressure_rate": {
       "rank": 19,
       "of": 32,
-      "league_avg": 0.15503217925008794
+      "league_avg": 0.155132019505679
      },
      "third_down_rate": {
       "rank": 32,
@@ -1562,12 +2200,12 @@
      "pass_epa_per_dropback": {
       "rank": 27,
       "of": 32,
-      "league_avg": 0.030437924150050304
+      "league_avg": 0.0304379241500503
      },
      "rush_epa_per_carry": {
       "rank": 31,
       "of": 32,
-      "league_avg": -0.04003859700181408
+      "league_avg": -0.04003859700181407
      },
      "takeaways_pg": {
       "rank": 3,
@@ -2510,7 +3148,7 @@
        "sacks": 15,
        "yards_per_attempt": 7.541176470588235,
        "avg_depth_of_target": 11.91764705882353,
-       "epa_per_dropback": -0.08052382021671409,
+       "epa_per_dropback": -0.08052382021671406,
        "pressure_rate_faced": 0.19,
        "log": [
         {
@@ -2725,7 +3363,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-02T07:01:13Z",
+    "as_of": "2026-12-03T07:01:06Z",
     "starters": [
      {
       "slot": "WR",
@@ -2866,11 +3504,19 @@
     "second_string": [
      {
       "slot": "WR",
-      "player": "Darius Cooper"
+      "player": "Makai Lemon"
+     },
+     {
+      "slot": "LT",
+      "player": "Markel Bell"
      },
      {
       "slot": "LG",
       "player": "Willie Lampkin"
+     },
+     {
+      "slot": "C",
+      "player": "Landon Dickerson"
      },
      {
       "slot": "RG",
@@ -2947,65 +3593,172 @@
     ]
    },
    "injuries": {
-    "official_report": [],
-    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
-    "espn_live": [
+    "official_report": [
      {
-      "player": "Cooper DeJean",
-      "position": "CB",
-      "status": "Questionable",
-      "date": "2026-11-26T22:08Z",
-      "comment": "DeJean has entered the league's concussion protocol and has been ruled out for the rest of Thursday's game against the Cowboys.",
-      "team": "PHI"
-     },
-     {
-      "player": "Saquon Barkley",
-      "position": "RB",
-      "status": "Questionable",
-      "date": "2026-11-26T22:49Z",
-      "comment": "Barkley suffered a stinger during Thursday's game in Dallas.",
-      "team": "PHI"
-     },
-     {
-      "player": "Marcus Epps",
-      "position": "S",
-      "status": "Questionable",
-      "date": "2026-11-27T00:13Z",
-      "comment": "Epps (foot) has been ruled out for the remainder of Philadelphia's matchup versus the Cowboys on Thursday, Mike Kaye of ESPN.com reports.",
-      "team": "PHI"
-     },
-     {
-      "player": "Gabe Hall",
-      "position": "DT",
-      "status": "Questionable",
-      "date": "2026-11-27T00:46Z",
-      "comment": "Hall (wrist) is questionable to return to the Eagles' matchup against the Cowboys on Sunday.",
-      "team": "PHI"
-     },
-     {
-      "player": "Dallas Goedert",
-      "position": "TE",
-      "status": "Questionable",
-      "date": "2026-11-27T02:30Z",
-      "comment": "Goedert (shoulder) had his right arm in a sling following Thursday's 39-38 victory over the Cowboys, Jimmy Kempski of PhillyVoice.com reports.",
-      "team": "PHI"
-     },
-     {
-      "player": "DeVonta Smith",
-      "position": "WR",
-      "status": "Questionable",
-      "date": "2026-11-27T02:39Z",
-      "comment": "Smith (back) was seen limping badly in the locker room after Thursday's 39-38 win over the Cowboys, Martin Frank of the Delaware News Journal reports.",
-      "team": "PHI"
+      "player": "Drew Kendall",
+      "position": "C",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
      },
      {
       "player": "Jonathan Jones",
       "position": "CB",
-      "status": "Questionable",
-      "date": "2026-12-01T12:33Z",
-      "comment": "questionable",
-      "team": "PHI"
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
      },
+     {
+      "player": "Cooper DeJean",
+      "position": "CB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Jonathan Greenard",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Saquon Barkley",
+      "position": "RB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Marcus Epps",
+      "position": "S",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Markel Bell",
+      "position": "T",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Dallas Goedert",
+      "position": "TE",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "DeVonta Smith",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Britain Covey",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Michael Carter II",
+      "position": "CB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Gabe Hall",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Arnold Ebiketie",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Jalyx Hunt",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Smael Mondon Jr.",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Tanner McKee",
+      "position": "QB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Tank Bigsby",
+      "position": "RB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Will Shipley",
+      "position": "RB",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     }
+    ],
+    "official_report_status": "OK",
+    "espn_live": [
      {
       "player": "Arnold Ebiketie",
       "position": "LB",
@@ -3015,51 +3768,99 @@
       "team": "PHI"
      },
      {
-      "player": "Quinyon Mitchell",
-      "position": "CB",
-      "status": "Active",
-      "date": "2026-11-25T22:21Z",
-      "comment": "Mitchell (hamstring) doesn't have an injury designation for Thursday's game against the Cowboys.",
+      "player": "Dallas Goedert",
+      "position": "TE",
+      "status": "Doubtful",
+      "date": "2026-12-02T18:26Z",
+      "comment": "Goedert (shoulder) is expected to miss Sunday's game against the Cardinals and is considered week-to-week, Ian Rapoport of NFL Network reports.",
+      "team": "PHI"
+     },
+     {
+      "player": "DeVonta Smith",
+      "position": "WR",
+      "status": "Questionable",
+      "date": "2026-12-02T20:08Z",
+      "comment": "Smith wasn't spotted at Wednesday's practice after he fell hard on his tailbone midway through the fourth quarter of last Thursday's 39-38 win over the Cowboys, EJ Smith of The Philadelphia Inquirer r",
+      "team": "PHI"
+     },
+     {
+      "player": "Markel Bell",
+      "position": "OT",
+      "status": "Questionable",
+      "date": "2026-12-02T22:52Z",
+      "comment": "questionable",
+      "team": "PHI"
+     },
+     {
+      "player": "Drew Kendall",
+      "position": "C",
+      "status": "Questionable",
+      "date": "2026-12-02T22:53Z",
+      "comment": "questionable",
       "team": "PHI"
      },
      {
       "player": "Smael Mondon Jr.",
       "position": "LB",
-      "status": "Active",
-      "date": "2026-11-26T03:00Z",
-      "comment": "Mondon (ankle) does not carry an injury designation into Thursday's game against the Cowboys.",
+      "status": "Questionable",
+      "date": "2026-12-02T22:53Z",
+      "comment": "questionable",
       "team": "PHI"
      },
      {
-      "player": "Joe Milton III",
-      "position": "QB",
-      "status": "Active",
-      "date": "2026-11-27T01:48Z",
-      "comment": "Milton completed 21 of 31 passes for 331 yards and three touchdowns with one interception in Thursday's 39-38 win over the Cowboys. He added 15 yards and a TD on three carries.",
+      "player": "Michael Carter II",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-02T22:53Z",
+      "comment": "questionable",
+      "team": "PHI"
+     },
+     {
+      "player": "Saquon Barkley",
+      "position": "RB",
+      "status": "Questionable",
+      "date": "2026-12-02T22:59Z",
+      "comment": "Barkley (neck) was listed as a limited participant on Wednesday's injury report.",
       "team": "PHI"
      },
      {
       "player": "Will Shipley",
       "position": "RB",
-      "status": "Active",
-      "date": "2026-11-27T01:52Z",
-      "comment": "Shipley carried the ball 10 times for 46 yards and failed to catch his only target in Thursday's 39-38 win over the Cowboys.",
+      "status": "Questionable",
+      "date": "2026-12-02T23:29Z",
+      "comment": "Shipley (foot) was a limited participant in Wednesday's practice.",
       "team": "PHI"
      },
      {
-      "player": "Makai Lemon",
-      "position": "WR",
-      "status": "Active",
-      "date": "2026-11-27T01:57Z",
-      "comment": "Lemon caught five of six targets for 51 yards and a touchdown in Thursday's 39-38 win over the Cowboys.",
+      "player": "Tank Bigsby",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "date": "2026-12-02T23:35Z",
+      "comment": "Bigsby (abdomen) was a limited participant in Wednesday's practice.",
       "team": "PHI"
      },
      {
-      "player": "Jake Elliott",
-      "position": "PK",
-      "status": "Active",
-      "date": "2026-11-27T02:33Z",
-      "comment": "Elliott converted both of his field-goal attempts and all three of his extra-point attempts during the Eagles' 39-38 win over the Cowboys on Thursday.",
+      "player": "Marcus Epps",
+      "position": "S",
+      "status": "Questionable",
+      "date": "2026-12-03T01:54Z",
+      "comment": "Epps (foot) didn't participate in Philadelphia's practice Wednesday.",
+      "team": "PHI"
+     },
+     {
+      "player": "Cooper DeJean",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-03T01:58Z",
+      "comment": "DeJean (concussion) was a limited participant in Wednesday's practice,",
+      "team": "PHI"
+     },
+     {
+      "player": "Jonathan Jones",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-03T01:59Z",
+      "comment": "Jones (ankle) didn't participate in Philadelphia's practice Wednesday.",
       "team": "PHI"
      },
      {
@@ -3149,6 +3950,14 @@
       "date": "2026-11-30T16:33Z",
       "comment": "",
       "team": "PHI"
+     },
+     {
+      "player": "Gabe Hall",
+      "position": "DT",
+      "status": "Active",
+      "date": "2026-12-03T03:12Z",
+      "comment": "Hall (wrist) was a full participant at the Eagles' practice Wednesday.",
+      "team": "PHI"
      }
     ],
     "espn_live_status": "OK",
@@ -3157,7 +3966,14 @@
    },
    "roster_moves": {
     "window_weeks": 4,
-    "arrivals_from_other_teams": [],
+    "arrivals_from_other_teams": [
+     {
+      "player": "AJ Dillon",
+      "position": "RB",
+      "from": "CAR",
+      "status": "DEV"
+     }
+    ],
     "departures_to_other_teams": [
      {
       "player": "Fred Johnson",
@@ -3354,7 +4170,7 @@
      "pressure_rate": {
       "rank": 25,
       "of": 32,
-      "league_avg": 0.15645989486673492
+      "league_avg": 0.15655487966916654
      },
      "third_down_rate": {
       "rank": 26,
@@ -3374,7 +4190,7 @@
      "rush_epa_per_carry": {
       "rank": 17,
       "of": 32,
-      "league_avg": -0.034073411803431965
+      "league_avg": -0.03407341180343196
      },
      "takeaways_pg": {
       "rank": 32,
@@ -3795,85 +4611,97 @@
       8,
       9,
       10,
-      11
+      11,
+      12
      ],
      "coverage": [
       {
        "player": "Denzel Burke",
-       "games": 7,
-       "targets": 31,
-       "completions": 15,
-       "yards": 191,
-       "yards_per_target": 6.161290322580645,
+       "games": 8,
+       "targets": 36,
+       "completions": 19,
+       "yards": 211,
+       "yards_per_target": 5.861111111111111,
        "td_allowed": 2,
        "interceptions": 0,
        "missed_tackles": 1
       },
       {
        "player": "Mack Wilson",
-       "games": 7,
-       "targets": 27,
-       "completions": 19,
-       "yards": 230,
-       "yards_per_target": 8.518518518518519,
+       "games": 8,
+       "targets": 30,
+       "completions": 22,
+       "yards": 264,
+       "yards_per_target": 8.8,
        "td_allowed": 2,
+       "interceptions": 1,
+       "missed_tackles": 4
+      },
+      {
+       "player": "Kei'Trel Clark",
+       "games": 8,
+       "targets": 28,
+       "completions": 16,
+       "yards": 196,
+       "yards_per_target": 7.0,
+       "td_allowed": 0,
        "interceptions": 0,
        "missed_tackles": 3
       },
       {
-       "player": "Kei'Trel Clark",
-       "games": 7,
-       "targets": 26,
-       "completions": 15,
-       "yards": 178,
-       "yards_per_target": 6.846153846153846,
-       "td_allowed": 0,
+       "player": "Budda Baker",
+       "games": 8,
+       "targets": 28,
+       "completions": 17,
+       "yards": 176,
+       "yards_per_target": 6.285714285714286,
+       "td_allowed": 3,
        "interceptions": 0,
-       "missed_tackles": 2
+       "missed_tackles": 4
       },
       {
        "player": "Jack Gibbens",
-       "games": 7,
-       "targets": 25,
-       "completions": 16,
-       "yards": 122,
-       "yards_per_target": 4.88,
+       "games": 8,
+       "targets": 27,
+       "completions": 17,
+       "yards": 133,
+       "yards_per_target": 4.925925925925926,
        "td_allowed": 1,
        "interceptions": 0,
        "missed_tackles": 5
       },
       {
-       "player": "Budda Baker",
-       "games": 7,
-       "targets": 24,
-       "completions": 13,
-       "yards": 135,
-       "yards_per_target": 5.625,
-       "td_allowed": 3,
-       "interceptions": 0,
-       "missed_tackles": 3
-      },
-      {
        "player": "Kalen King",
-       "games": 6,
-       "targets": 21,
-       "completions": 16,
-       "yards": 205,
-       "yards_per_target": 9.761904761904763,
+       "games": 7,
+       "targets": 27,
+       "completions": 21,
+       "yards": 230,
+       "yards_per_target": 8.518518518518519,
        "td_allowed": 1,
        "interceptions": 0,
        "missed_tackles": 2
       },
       {
        "player": "Max Melton",
-       "games": 5,
-       "targets": 20,
+       "games": 6,
+       "targets": 22,
        "completions": 11,
        "yards": 123,
-       "yards_per_target": 6.15,
+       "yards_per_target": 5.590909090909091,
        "td_allowed": 1,
        "interceptions": 0,
        "missed_tackles": 3
+      },
+      {
+       "player": "Cody Simon",
+       "games": 7,
+       "targets": 10,
+       "completions": 9,
+       "yards": 56,
+       "yards_per_target": 5.6,
+       "td_allowed": 0,
+       "interceptions": 1,
+       "missed_tackles": 2
       },
       {
        "player": "Garrett Williams",
@@ -3887,23 +4715,12 @@
        "missed_tackles": 3
       },
       {
-       "player": "Cody Simon",
-       "games": 6,
-       "targets": 9,
-       "completions": 9,
-       "yards": 56,
-       "yards_per_target": 6.222222222222222,
-       "td_allowed": 0,
-       "interceptions": 1,
-       "missed_tackles": 2
-      },
-      {
        "player": "Baron Browning",
-       "games": 6,
-       "targets": 8,
+       "games": 7,
+       "targets": 9,
        "completions": 4,
        "yards": 83,
-       "yards_per_target": 10.375,
+       "yards_per_target": 9.222222222222221,
        "td_allowed": 1,
        "interceptions": 0,
        "missed_tackles": 2
@@ -3912,31 +4729,31 @@
      "pass_rush": [
       {
        "player": "Josh Sweat",
-       "games": 6,
-       "pressures": 7,
-       "sacks": 2.0,
+       "games": 7,
+       "pressures": 8,
+       "sacks": 3.0,
        "hurries": 1,
-       "blitzes": 1
+       "blitzes": 2
+      },
+      {
+       "player": "L.J. Collier",
+       "games": 5,
+       "pressures": 6,
+       "sacks": 2.0,
+       "hurries": 2,
+       "blitzes": 0
       },
       {
        "player": "Darius Robinson",
-       "games": 4,
+       "games": 5,
        "pressures": 6,
        "sacks": 1.0,
        "hurries": 0,
        "blitzes": 0
       },
       {
-       "player": "L.J. Collier",
-       "games": 4,
-       "pressures": 5,
-       "sacks": 2.0,
-       "hurries": 2,
-       "blitzes": 0
-      },
-      {
        "player": "Zaven Collins",
-       "games": 7,
+       "games": 8,
        "pressures": 5,
        "sacks": 2.0,
        "hurries": 2,
@@ -3944,19 +4761,27 @@
       },
       {
        "player": "Mack Wilson",
-       "games": 7,
-       "pressures": 3,
+       "games": 8,
+       "pressures": 4,
        "sacks": 0.0,
        "hurries": 1,
        "blitzes": 28
       },
       {
        "player": "Budda Baker",
-       "games": 7,
+       "games": 8,
        "pressures": 3,
        "sacks": 2.0,
        "hurries": 0,
-       "blitzes": 22
+       "blitzes": 23
+      },
+      {
+       "player": "Baron Browning",
+       "games": 7,
+       "pressures": 2,
+       "sacks": 1.0,
+       "hurries": 1,
+       "blitzes": 7
       },
       {
        "player": "Walter Nolen",
@@ -3964,14 +4789,6 @@
        "pressures": 2,
        "sacks": 1.0,
        "hurries": 0,
-       "blitzes": 0
-      },
-      {
-       "player": "Jordan Burch",
-       "games": 3,
-       "pressures": 2,
-       "sacks": 0.0,
-       "hurries": 2,
        "blitzes": 0
       }
      ]
@@ -4003,8 +4820,8 @@
      "takeaways_pg": 1.375,
      "sacks": 25,
      "sack_rate": 0.07987220447284345,
-     "qb_hits": 59,
-     "pressure_rate": 0.19169329073482427,
+     "qb_hits": 60,
+     "pressure_rate": 0.19488817891373802,
      "avg_depth_of_target": 7.799283154121864,
      "deep_attempts_pg": 4.625,
      "deep_completion_rate": 0.2702702702702703,
@@ -4133,7 +4950,7 @@
      "pressure_rate": {
       "rank": 28,
       "of": 32,
-      "league_avg": 0.15503217925008794
+      "league_avg": 0.155132019505679
      },
      "third_down_rate": {
       "rank": 23,
@@ -4148,12 +4965,12 @@
      "pass_epa_per_dropback": {
       "rank": 28,
       "of": 32,
-      "league_avg": 0.030437924150050304
+      "league_avg": 0.0304379241500503
      },
      "rush_epa_per_carry": {
       "rank": 17,
       "of": 32,
-      "league_avg": -0.04003859700181408
+      "league_avg": -0.04003859700181407
      },
      "takeaways_pg": {
       "rank": 20,
@@ -5177,7 +5994,7 @@
        "sacks": 4,
        "yards_per_attempt": 7.08,
        "avg_depth_of_target": 6.84,
-       "epa_per_dropback": 0.15769046836737963,
+       "epa_per_dropback": 0.1576904683673797,
        "pressure_rate_faced": 0.09259259259259259,
        "log": [
         {
@@ -5231,19 +6048,19 @@
     "offense_by_formation": [
      {
       "formation": "Shotgun",
-      "plays": 283,
-      "share": 0.575,
-      "pass_rate": 0.802,
-      "yards_per_play": 5.13,
-      "epa_per_play": -0.121
+      "plays": 284,
+      "share": 0.577,
+      "pass_rate": 0.799,
+      "yards_per_play": 5.11,
+      "epa_per_play": -0.134
      },
      {
       "formation": "Under center",
-      "plays": 163,
-      "share": 0.331,
-      "pass_rate": 0.294,
-      "yards_per_play": 4.02,
-      "epa_per_play": -0.077
+      "plays": 162,
+      "share": 0.329,
+      "pass_rate": 0.296,
+      "yards_per_play": 4.05,
+      "epa_per_play": -0.054
      },
      {
       "formation": "No huddle",
@@ -5307,18 +6124,18 @@
     "defense_vs_formation": [
      {
       "formation": "Under center",
-      "plays": 248,
-      "share": 0.494,
-      "pass_rate": 0.315,
+      "plays": 247,
+      "share": 0.492,
+      "pass_rate": 0.316,
       "yards_per_play": 4.82,
-      "epa_per_play": 0.044
+      "epa_per_play": 0.043
      },
      {
       "formation": "Shotgun",
-      "plays": 228,
-      "share": 0.454,
-      "pass_rate": 0.772,
-      "yards_per_play": 6.28,
+      "plays": 229,
+      "share": 0.456,
+      "pass_rate": 0.769,
+      "yards_per_play": 6.27,
       "epa_per_play": 0.192
      },
      {
@@ -5383,7 +6200,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-02T07:01:13Z",
+    "as_of": "2026-12-03T07:01:06Z",
     "starters": [
      {
       "slot": "WR",
@@ -5617,39 +6434,115 @@
     ]
    },
    "injuries": {
-    "official_report": [],
-    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
-    "espn_live": [
+    "official_report": [
+     {
+      "player": "Hjalte Froholdt",
+      "position": "C",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Isaac Seumalo",
+      "position": "G",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Josh Sweat",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Zaven Collins",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
      {
       "player": "Carson Beck",
       "position": "QB",
-      "status": "Questionable",
-      "date": "2026-11-30T22:06Z",
-      "comment": "Head coach Mike LaFleur said Monday that Beck (back) will start Sunday's game against the Eagles if the quarterback is healthy, Josh Weinfuss of ESPN.com reports.",
-      "team": "ARI"
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
      },
      {
-      "player": "Jeremiyah Love",
-      "position": "RB",
-      "status": "Injured Reserve",
-      "date": "2026-11-30T22:13Z",
-      "comment": "Head coach Mike LaFleur said Monday that Love (ankle) is expected to return to practice Thursday, Josh Weinfuss of ESPN.com reports.",
-      "team": "ARI"
+      "player": "Budda Baker",
+      "position": "S",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
      },
+     {
+      "player": "Jon Gaines II",
+      "position": "G",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Eku Leota",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Cody Simon",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Bam Knight",
+      "position": "RB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Harrison Wallace III",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     }
+    ],
+    "official_report_status": "OK",
+    "espn_live": [
      {
       "player": "Bam Knight",
       "position": "RB",
       "status": "Doubtful",
       "date": "2026-11-30T22:53Z",
       "comment": "Cardinals coach Mike LaFleur said Knight (back) is unlikely to play next Sunday against the Eagles, Dani Sureck of the Cardinals' official site reports.",
-      "team": "ARI"
-     },
-     {
-      "player": "Harrison Wallace III",
-      "position": "WR",
-      "status": "Questionable",
-      "date": "2026-11-30T23:12Z",
-      "comment": "Wallace (quadriceps) is considered day-to-day, Tyler Drake of ArizonaSports.com reports.",
       "team": "ARI"
      },
      {
@@ -5677,19 +6570,43 @@
       "team": "ARI"
      },
      {
-      "player": "Karson Sharar",
-      "position": "LB",
-      "status": "Active",
-      "date": "2026-11-29T20:01Z",
-      "comment": "",
+      "player": "Carson Beck",
+      "position": "QB",
+      "status": "Doubtful",
+      "date": "2026-12-02T19:04Z",
+      "comment": "Beck (back) won't practice Wednesday, and coach Mike LaFleur said the Cardinals are proceeding as if Kedon Slovis will start Sunday against the Eagles, Darren Urban of the Cardinals' official site rep",
       "team": "ARI"
      },
      {
-      "player": "Hunter Long",
-      "position": "TE",
-      "status": "Active",
-      "date": "2026-11-29T20:16Z",
-      "comment": "Long (ankle) is active for Sunday's game against the Commanders, Darren Urban of the Cardinals' official site reports.",
+      "player": "Jeremiyah Love",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "date": "2026-12-02T19:07Z",
+      "comment": "Love (ankle) will have his practice window opened this week, but he won't play until after the Cardinals' Week 14 bye, Josh Weinfuss of ESPN.com reports.",
+      "team": "ARI"
+     },
+     {
+      "player": "Eku Leota",
+      "position": "LB",
+      "status": "Questionable",
+      "date": "2026-12-02T23:31Z",
+      "comment": "questionable",
+      "team": "ARI"
+     },
+     {
+      "player": "Harrison Wallace III",
+      "position": "WR",
+      "status": "Questionable",
+      "date": "2026-12-03T02:11Z",
+      "comment": "Wallace (quadriceps) was a Darren Urban of the Cardinals' official site in Wednesday's practice.",
+      "team": "ARI"
+     },
+     {
+      "player": "Zachary Carter",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "date": "2026-12-03T02:43Z",
+      "comment": "The Cardinals activated Carter (knee) from injured reserve Wednesday, Tyler Drake of ArizonaSports.com reports.",
       "team": "ARI"
      },
      {
@@ -5757,14 +6674,6 @@
       "team": "ARI"
      },
      {
-      "player": "Kedon Slovis",
-      "position": "QB",
-      "status": "Active",
-      "date": "2026-11-30T22:44Z",
-      "comment": "Cardinals coach Mike LaFleur said Monday that Slovis would start Sunday's game against the Eagles if Carson Beck (back) is unable to play, Josh Weinfuss of ESPN.com reports.",
-      "team": "ARI"
-     },
-     {
       "player": "Zay Jones",
       "position": "WR",
       "status": "Active",
@@ -5818,6 +6727,14 @@
       "status": "Active",
       "date": "2026-12-02T03:06Z",
       "comment": "Wilson recorded five tackles (four solo) and an interception during the Cardinals' 27-17 loss to the Commanders on Sunday.",
+      "team": "ARI"
+     },
+     {
+      "player": "Kedon Slovis",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-02T19:10Z",
+      "comment": "The Cardinals are proceeding this week as if Slovis will start Sunday's game against the Eagles, Josh Weinfuss of ESPN.com reports.",
       "team": "ARI"
      }
     ],
@@ -5938,7 +6855,7 @@
      "offense_rank": 19,
      "defense_value": 0.13703703703703704,
      "defense_rank": 25,
-     "league_avg": 0.15645989486673492,
+     "league_avg": 0.15655487966916654,
      "why": "PHI offence ranks 19 of 32, ARI defence ranks 25 of 32 (1 = best at its own job)",
      "edge": "ARI DEFENCE WEAK SPOT"
     }
@@ -6571,11 +7488,11 @@
     {
      "area": "pressure (sacks + hits)",
      "is_rate": true,
-     "offense_value": 0.19169329073482427,
+     "offense_value": 0.19488817891373802,
      "offense_rank": 28,
      "defense_value": 0.13975155279503104,
      "defense_rank": 21,
-     "league_avg": 0.15645989486673492,
+     "league_avg": 0.15655487966916654,
      "why": "ARI offence ranks 28 of 32, PHI defence ranks 21 of 32 (1 = best at its own job)",
      "edge": "ARI OFFENCE WEAK SPOT"
     }
@@ -7157,98 +8074,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:54+00:00",
-   "sha256": "4cf582d45fc91b26232bcb4aba47934cc837d09aa1222daaa6b81076aa329d70",
-   "bytes": 524793
+   "retrieved_utc": "2026-12-03T14:05:57+00:00",
+   "sha256": "7fba3c66b866f80513a478525badbb047af1a239316b030e35f8dca88841ed68",
+   "bytes": 524801
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:54+00:00",
-   "sha256": "5421e13e5396cceea5cb28b196f4e34d17bfdab53382460f627fc7fd551f6b27",
-   "bytes": 14310876
+   "retrieved_utc": "2026-12-03T14:05:57+00:00",
+   "sha256": "f7247aaef380813e8c35871b02e0eab2f81f3953f9f7309efa1b86d4e776a255",
+   "bytes": 14310904
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:54+00:00",
-   "sha256": "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1",
-   "bytes": 828093
+   "retrieved_utc": "2026-12-03T14:05:57+00:00",
+   "sha256": "ba3fce3e2229200577f978aa53bc78bda3990d6b494220499223115b9bd513bb",
+   "bytes": 829773
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:54+00:00",
-   "sha256": "ffcf930e13bb0d62bbb7de78ee143c6a6a60c792ae95f9989cb46a863211fc26",
-   "bytes": 74063
+   "retrieved_utc": "2026-12-03T14:05:57+00:00",
+   "sha256": "f22afaa27a75ba0c31a381025f84fefc3de8ba4b00a33ac82a259f3ee8f4e401",
+   "bytes": 76897
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:55+00:00",
-   "sha256": "91fa148cee69a4ff842f161c753721e2d92677b102bc6e6895a8ed8451a0eddc",
-   "bytes": 3796578
+   "retrieved_utc": "2026-12-03T14:05:58+00:00",
+   "sha256": "8f73307152b309f9f494d387d708188acd688b64c585e64fe2e42ad130e3f837",
+   "bytes": 3813950
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:55+00:00",
+   "retrieved_utc": "2026-12-03T14:05:58+00:00",
    "sha256": "9947fca8b7f5b8cc3b990a3cbc884f5474b5395843c82deeaacf0fbf0d14b455",
    "bytes": 167293
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:55+00:00",
+   "retrieved_utc": "2026-12-03T14:05:58+00:00",
    "sha256": "f44b71f97812d6ce2a593364285a59057aa50fda18c32ec35d74cf297930aaf6",
    "bytes": 366589
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:56+00:00",
-   "sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
-   "bytes": 106254
+   "retrieved_utc": "2026-12-03T14:05:58+00:00",
+   "sha256": "e9018d57cc56419c7c345b6e65729dadc312cc47546f9012b8190bfb39d49ced",
+   "bytes": 111467
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:56+00:00",
-   "sha256": "2e7005defe41854aaf0ad5106a24e01fa887b95eb12c3b087843970c220f0dbf",
-   "bytes": 37976
+   "retrieved_utc": "2026-12-03T14:05:58+00:00",
+   "sha256": "c28e9a127dec6c80746d79249fee973959a1e7fd6277e9f3eaa15f4834e9eb3a",
+   "bytes": 39225
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:56+00:00",
-   "sha256": "9fdaab92a6e9a0edfc0aa621446c4867b3f19884f9d672e7f82a2c42391e1b95",
-   "bytes": 30430
+   "retrieved_utc": "2026-12-03T14:05:59+00:00",
+   "sha256": "a7fd5427e7be34e2e44ed8548730129b7f23ef7b9408b64c96942c08b1d458d7",
+   "bytes": 31555
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:57+00:00",
-   "sha256": "51cf88adc8eb741c3df50ee3fd0e44e3db36b4fa68a7f5886b6f350c95bb4785",
-   "bytes": 1186765
+   "retrieved_utc": "2026-12-03T14:05:59+00:00",
+   "sha256": "4746878740e91c705e045789a1357a473cfcbc3c580f9881c7b6903731d05719",
+   "bytes": 1185730
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:57+00:00",
-   "sha256": "435985b3fb85ad308f6e1d1f9831ef3f33972187dd8ae2de8930851d7e5dceaf",
-   "bytes": 408469
+   "retrieved_utc": "2026-12-03T14:05:59+00:00",
+   "sha256": "9a2cb978fb0522ff36a33c6d70646a68b459fa67508a8dc6630702fee2b12a30",
+   "bytes": 408181
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-02T12:08:57+00:00",
-   "sha256": "64a651102b8f0d0043243a5bd799541847708b2e847c3f6c8be0403d31302675",
-   "bytes": 771299
+   "retrieved_utc": "2026-12-03T14:05:59+00:00",
+   "sha256": "7bef67a6839929e861b5733c34c4be990c9288f676c4a0bffd74c5eef17ad68b",
+   "bytes": 771102
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-02T12:08:58+00:00"
+   "retrieved_utc": "2026-12-03T14:06:00+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7324,7 +8241,7 @@
   {
    "phase": 11,
    "name": "Injury and depth chart",
-   "status": "PARTIAL",
+   "status": "AUTO",
    "detail": "Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures."
   },
   {
@@ -7337,7 +8254,7 @@
    "phase": 13,
    "name": "Timestamped book prices",
    "status": "PARTIAL",
-   "detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, no player props in this run. No FTN model, no true opening line."
+   "detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, player props. No FTN model, no true opening line."
   },
   {
    "phase": 14,
@@ -7353,7 +8270,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-02T12:08:58+00:00",
+  "checked_utc": "2026-12-03T14:06:00+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
