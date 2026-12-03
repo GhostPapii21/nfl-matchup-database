@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from personnel.ledger import build_snapshot
+from personnel.tests.test_ledger import evidence, player
 from research_workflow import engine_adapter as A
 from research_workflow.runner import WorkflowError
 
@@ -127,6 +129,27 @@ class AdapterTests(unittest.TestCase):
                         A.execute(self.root, Path(tmp), self.personnel, self.request)
                 self.assertEqual(exc.exception.classification, "ENGINE_RECEIPT_INVALID")
                 self.assertFalse(list(Path(tmp).glob("*/engine-manifest.json")))
+
+    def test_canonical_ledger_is_normalized_and_tampered_fingerprint_refused(self):
+        kc = player(player_id=self.workload_player)
+        la = player(player_id=self.unavailable, team_id="LA",
+                    evidence=(evidence("team-la", "team_id", "LA"),
+                              *[item for item in kc.evidence if item.field != "team_id"]))
+        document = build_snapshot((kc, la), as_of=self.request["as_of"]).to_dict()
+        for tamper in (False, True):
+            body = dict(document)
+            if tamper:
+                body["fingerprint"] = "0" * 64
+            self.personnel.write_text(json.dumps({self.game: {**self.scen, "ledger_snapshot": body}}))
+            self.request["personnel_sha256"] = self.sha(self.personnel)
+            if tamper:
+                with self.assertRaisesRegex(WorkflowError, "fingerprint mismatch"):
+                    A._check_plan(self.root, self.request, self.personnel)
+                continue
+            _, scen = A._check_plan(self.root, self.request, self.personnel)
+            self.assertEqual(scen["exclude_add"], [self.unavailable])
+            self.assertEqual(scen["workload"], self.scen["workload"])
+            self.assertEqual(scen["ledger_fingerprint"], document["fingerprint"])
 
     def test_cli_cannot_default_to_executing_engines(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:

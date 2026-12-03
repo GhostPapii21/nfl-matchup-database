@@ -12,6 +12,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from personnel.scenario_adapter import PersonnelError, scenario_from_snapshot, verified_frozen_personnel
+
 from .runner import WorkflowError, _GAME_ID, _atomic_create, _canonical, _load_json, _lock_until, _sha, _utc
 
 TRIALS = 100_000
@@ -87,9 +89,19 @@ def _check_plan(root: Path, request: dict, personnel: Path) -> tuple[Path, dict]
         raise WorkflowError("ENGINE_PERSONNEL_MISMATCH", "require exactly one pinned game's scenario")
     scen = supplied[gid]
     if (not isinstance(scen, dict) or not scen.get("label") or not scen.get("evidence")
-            or "ledger_snapshot" in scen or not isinstance(scen.get("workload", {}), dict)
+            or not isinstance(scen.get("workload", {}), dict)
             or not isinstance(scen.get("exclude_add", []), list)):
         raise WorkflowError("ENGINE_PERSONNEL_INVALID", "require an explicit scenario/evidence and validated workload")
+    derived = ("ledger_fingerprint", "ledger_as_of", "personnel_scenario_fingerprint", "returning_add")
+    if any(key in scen for key in derived):
+        raise WorkflowError("ENGINE_PERSONNEL_INVALID", "ledger-derived fields must not be supplied")
+    if "ledger_snapshot" in scen:
+        document = scen["ledger_snapshot"]
+        try:
+            return board, scenario_from_snapshot(document, {k: v for k, v in scen.items() if k != "ledger_snapshot"},
+                                                {away, home}, request["as_of"], request["kickoff_utc"])
+        except (PersonnelError, TypeError, ValueError) as exc:
+            raise WorkflowError("ENGINE_PERSONNEL_INVALID", f"invalid canonical ledger: {exc}") from exc
     for pid, workload in (scen.get("workload") or {}).items():
         if (pid in scen.get("exclude_add", []) or not isinstance(workload, dict)
                 or any(k not in {"carry_share", "target_share", "carry", "target"}
@@ -174,16 +186,39 @@ def _verify(stage: str, case: Path, request: dict, scen: dict, *, spatial_dir: s
                 or actual.get("exclude_add") != sorted(scen.get("exclude_add", []))
                 or any(k not in players for k in expected_workload)):
             raise WorkflowError("ENGINE_RECEIPT_INVALID", "SIM V7 did not bind the requested board and personnel")
+        if scen.get("ledger_fingerprint"):
+            try:
+                receipt = verified_frozen_personnel(g)
+            except PersonnelError as exc:
+                raise WorkflowError("ENGINE_RECEIPT_INVALID", "SIM V7 invalid applied personnel receipt") from exc
+            if any(receipt.get(k) != scen[k] for k in
+                   ("ledger_fingerprint", "ledger_as_of", "personnel_scenario_fingerprint")):
+                raise WorkflowError("ENGINE_RECEIPT_INVALID", "SIM V7 did not use the requested canonical ledger")
         independent = [r for r in rows if r.get("method") in {"mc", "gr"}]
         cells = {(r.get("method"), r.get("scenario")) for r in independent}
         if (cells != {(m, s) for m in ("mc", "gr") for s in PRIMARY}
                 or any(r.get("trial_count") != TRIALS or r.get("execution_status") != "OK" for r in independent)):
             raise WorkflowError("ENGINE_RECEIPT_INVALID", "SIM V7 missing a verified 100,000-trial independent cell")
     else:
-        frozen = _seal(case / "sim_v7" / f"{game}.sim_v7.json")
+        frozen_path = case / "sim_v7" / f"{game}.sim_v7.json"
+        frozen = _seal(frozen_path)
         if (meta.get("projection_ready") is not False or meta.get("frozen_input_sha256") != frozen
                 or any(r.get("trial_count") != TRIALS or r.get("projection_ready") is not False for r in rows)):
             raise WorkflowError("ENGINE_RECEIPT_INVALID", f"{stage}: frozen hash/trial/status mismatch")
+        if scen.get("ledger_fingerprint"):
+            with frozen_path.open("rb") as fp:
+                parent = fp.read(OUTPUT_SIZE + 1)
+            if len(parent) > OUTPUT_SIZE or _sha(parent) != frozen:
+                raise WorkflowError("ENGINE_ARTIFACT_CHANGED", "SIM V7 changed during personnel cross-check")
+            parent_game = json.loads(parent)["meta"]["game"]
+            try:
+                receipt = verified_frozen_personnel(parent_game)
+            except PersonnelError as exc:
+                raise WorkflowError("ENGINE_RECEIPT_INVALID", "frozen SIM V7 personnel receipt invalid") from exc
+            if (any(receipt.get(k) != scen[k] for k in
+                    ("ledger_fingerprint", "ledger_as_of", "personnel_scenario_fingerprint"))
+                    or meta.get("personnel_receipt") != receipt):
+                raise WorkflowError("ENGINE_RECEIPT_INVALID", f"{stage}: canonical personnel receipt mismatch")
         if stage == "spatial":
             inv = meta.get("invariants")
             if not inv or not _invariants(inv):
