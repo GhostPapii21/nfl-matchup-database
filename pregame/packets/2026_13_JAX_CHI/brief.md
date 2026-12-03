@@ -4,89 +4,89 @@
 
 Market (schedule consensus, not a timestamped quote): CHI -3, total 45.5.
 
-Generated 2026-12-03T14:06:12+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-03T17:05:49+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-03T14:06:10+00:00 UTC. At kickoff: 52 F, wind 15 mph ENE, 96% chance of precipitation, Rain. During the game: low 52 F, wind up to 20 mph, precipitation chance up to 96%. Roof: outdoors. Flags: WIND_15_PLUS, PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-03T17:05:48+00:00 UTC. At kickoff: 52 F, wind 15 mph ENE, 96% chance of precipitation, Rain. During the game: low 52 F, wind up to 20 mph, precipitation chance up to 96%. Roof: outdoors. Flags: WIND_15_PLUS, PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-03T14:01:04Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-03T17:00:09Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | CHI -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T14:01:04+00:00 |
-| spread | pinnacle | CHI -3 | -106 | -106 | 50.0% | 50.0% | 2.9% | 2026-12-03T14:01:04+00:00 |
-| spread | consensus | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T14:01:04+00:00 |
-| spread | open | CHI -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-03T14:01:04+00:00 |
-| spread | draftkings | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T14:01:04+00:00 |
-| spread | betrivers | CHI -3 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-03T14:01:04+00:00 |
-| spread | betmgm | CHI -3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-03T14:01:04+00:00 |
-| spread | williamhill_us | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T14:01:04+00:00 |
-| spread | bet365 | CHI -2.5 | -128 | +108 | 53.9% | 46.1% | 4.2% | 2026-12-03T14:01:04+00:00 |
-| total | fanduel | Over 44.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-03T14:01:04+00:00 |
-| total | pinnacle | Over 45 | -108 | -106 | 50.2% | 49.8% | 3.4% | 2026-12-03T14:01:04+00:00 |
-| total | consensus | Over 45.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-03T14:01:04+00:00 |
-| total | draftkings | Over 45.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-03T14:01:04+00:00 |
-| total | betmgm | Over 45.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-03T14:01:04+00:00 |
-| total | bet365 | Over 45.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-03T14:01:04+00:00 |
-| total | williamhill_us | Over 45.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-03T14:01:04+00:00 |
-| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T14:01:04+00:00 |
-| moneyline | fanduel | CHI | -164 | +138 | 59.7% | 40.4% | 4.1% | 2026-12-03T14:01:04+00:00 |
-| moneyline | pinnacle | CHI | -165 | +145 | 60.4% | 39.6% | 3.1% | 2026-12-03T14:01:04+00:00 |
-| moneyline | consensus | CHI | -160 | +135 | 59.1% | 40.9% | 4.1% | 2026-12-03T14:01:04+00:00 |
-| moneyline | open | CHI | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-03T14:01:04+00:00 |
-| moneyline | draftkings | CHI | -157 | +132 | 58.6% | 41.4% | 4.2% | 2026-12-03T14:01:04+00:00 |
-| moneyline | betrivers | CHI | -162 | +133 | 59.0% | 41.0% | 4.8% | 2026-12-03T14:01:04+00:00 |
-| moneyline | betmgm | CHI | -160 | +135 | 59.1% | 40.9% | 4.1% | 2026-12-03T14:01:04+00:00 |
-| moneyline | bet365 | CHI | -165 | +140 | 59.9% | 40.1% | 3.9% | 2026-12-03T14:01:04+00:00 |
-| moneyline | williamhill_us | CHI | -159 | +135 | 59.1% | 40.9% | 3.9% | 2026-12-03T14:01:04+00:00 |
+| spread | fanduel | CHI -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| spread | pinnacle | CHI -3 | -106 | -106 | 50.0% | 50.0% | 2.9% | 2026-12-03T17:00:09+00:00 |
+| spread | consensus | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T17:00:09+00:00 |
+| spread | open | CHI -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-03T17:00:09+00:00 |
+| spread | draftkings | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T17:00:09+00:00 |
+| spread | betrivers | CHI -3 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-03T17:00:09+00:00 |
+| spread | betmgm | CHI -3 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-03T17:00:09+00:00 |
+| spread | williamhill_us | CHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-03T17:00:09+00:00 |
+| spread | bet365 | CHI -2.5 | -129 | +109 | 54.1% | 45.9% | 4.2% | 2026-12-03T17:00:09+00:00 |
+| total | fanduel | Over 44.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-03T17:00:09+00:00 |
+| total | pinnacle | Over 45 | -106 | -108 | 49.8% | 50.2% | 3.4% | 2026-12-03T17:00:09+00:00 |
+| total | bet365 | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| total | consensus | Over 45.5 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-03T17:00:09+00:00 |
+| total | draftkings | Over 45.5 | -104 | -115 | 48.8% | 51.2% | 4.5% | 2026-12-03T17:00:09+00:00 |
+| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| total | betmgm | Over 45 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-03T17:00:09+00:00 |
+| total | williamhill_us | Over 45 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| moneyline | fanduel | CHI | -164 | +138 | 59.7% | 40.4% | 4.1% | 2026-12-03T17:00:09+00:00 |
+| moneyline | pinnacle | CHI | -165 | +145 | 60.4% | 39.6% | 3.1% | 2026-12-03T17:00:09+00:00 |
+| moneyline | consensus | CHI | -162 | +135 | 59.2% | 40.8% | 4.4% | 2026-12-03T17:00:09+00:00 |
+| moneyline | open | CHI | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-03T17:00:09+00:00 |
+| moneyline | draftkings | CHI | -157 | +133 | 58.7% | 41.3% | 4.0% | 2026-12-03T17:00:09+00:00 |
+| moneyline | betrivers | CHI | -162 | +133 | 59.0% | 41.0% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| moneyline | betmgm | CHI | -165 | +135 | 59.4% | 40.6% | 4.8% | 2026-12-03T17:00:09+00:00 |
+| moneyline | bet365 | CHI | -165 | +140 | 59.9% | 40.1% | 3.9% | 2026-12-03T17:00:09+00:00 |
+| moneyline | williamhill_us | CHI | -159 | +135 | 59.1% | 40.9% | 3.9% | 2026-12-03T17:00:09+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Rome Odunze | receiving yards | fanduel | 52.5 | -114 / -114 | 50.0% | n/a | 69.3 | 68.2 | 8 | 16.8 |
-| Rome Odunze | receiving yards | draftkings | 52.5 | -111 / -113 | 49.8% | n/a | 69.3 | 68.2 | 8 | 16.8 |
-| Rome Odunze | receiving yards | williamhill_us | 52.5 | -114 / -115 | 49.9% | n/a | 69.3 | 68.2 | 8 | 16.8 |
-| Rome Odunze | receiving yards | betonlineag | 52.5 | -114 / -114 | 50.0% | n/a | 69.3 | 68.2 | 8 | 16.8 |
-| Rome Odunze | receiving yards | bovada | 52.5 | -115 / -115 | 50.0% | n/a | 69.3 | 68.2 | 8 | 16.8 |
+| Rome Odunze | receiving yards | draftkings | 51.5 | -114 / -110 | 50.4% | n/a | 69.3 | 68.2 | 8 | 17.8 |
+| Rome Odunze | receiving yards | betonlineag | 51.5 | -115 / -112 | 50.3% | n/a | 69.3 | 68.2 | 8 | 17.8 |
+| Rome Odunze | receiving yards | bovada | 51.5 | -115 / -115 | 50.0% | n/a | 69.3 | 68.2 | 8 | 17.8 |
+| Rome Odunze | receiving yards | fanduel | 52.5 | -114 / -114 | 50.0% | 50.0% | 69.3 | 68.2 | 8 | 16.8 |
+| Rome Odunze | receiving yards | williamhill_us | 52.5 | -114 / -115 | 49.9% | 50.0% | 69.3 | 68.2 | 8 | 16.8 |
+| Rome Odunze | receiving yards | betrivers | 53.5 | -114 / -117 | 49.7% | n/a | 69.3 | 68.2 | 8 | 15.8 |
 | Rome Odunze | receiving yards | betmgm | 53.5 | -115 / -115 | 50.0% | n/a | 69.3 | 68.2 | 8 | 15.8 |
-| Rome Odunze | receiving yards | betrivers | 54.5 | -113 / -118 | 49.5% | n/a | 69.3 | 68.2 | 8 | 14.8 |
 | Kalif Raymond | receiving yards | betmgm | 25.5 | +100 / -135 | 46.5% | n/a | 15.8 | 14.8 | 8 | -9.7 |
-| Kalif Raymond | receiving yards | fanduel | 23.5 | -114 / -114 | 50.0% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kalif Raymond | receiving yards | draftkings | 23.5 | -115 / -109 | 50.6% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kalif Raymond | receiving yards | williamhill_us | 23.5 | -115 / -114 | 50.1% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kalif Raymond | receiving yards | betonlineag | 23.5 | -116 / -111 | 50.5% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kalif Raymond | receiving yards | betrivers | 23.5 | -117 / -114 | 50.3% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kalif Raymond | receiving yards | bovada | 23.5 | -120 / -110 | 51.0% | n/a | 15.8 | 14.8 | 8 | -7.7 |
-| Kyle Monangai | rushing yards | fanduel | 31.5 | -114 / -114 | 50.0% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | draftkings | 31.5 | -109 / -115 | 49.4% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | williamhill_us | 31.5 | -114 / -115 | 49.9% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | betonlineag | 31.5 | -111 / -116 | 49.5% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | betrivers | 31.5 | -114 / -117 | 49.7% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | betmgm | 31.5 | -115 / -115 | 50.0% | n/a | 39.0 | 15.6 | 3 | 7.5 |
-| Kyle Monangai | rushing yards | bovada | 31.5 | -110 / -120 | 49.0% | n/a | 39.0 | 15.6 | 3 | 7.5 |
+| Kyle Monangai | rushing yards | betrivers | 30.5 | -115 / -115 | 50.0% | n/a | 39.0 | 15.6 | 3 | 8.5 |
+| Kyle Monangai | rushing yards | bovada | 30.5 | -120 / -110 | 51.0% | n/a | 39.0 | 15.6 | 3 | 8.5 |
+| Kalif Raymond | receiving yards | fanduel | 23.5 | -114 / -114 | 50.0% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kalif Raymond | receiving yards | draftkings | 23.5 | -115 / -109 | 50.6% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kalif Raymond | receiving yards | williamhill_us | 23.5 | -115 / -114 | 50.1% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kalif Raymond | receiving yards | betonlineag | 23.5 | -116 / -111 | 50.5% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kalif Raymond | receiving yards | betrivers | 23.5 | -113 / -118 | 49.5% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kalif Raymond | receiving yards | bovada | 23.5 | -120 / -110 | 51.0% | 50.0% | 15.8 | 14.8 | 8 | -7.7 |
+| Kyle Monangai | rushing yards | fanduel | 31.5 | -114 / -114 | 50.0% | 50.0% | 39.0 | 15.6 | 3 | 7.5 |
+| Kyle Monangai | rushing yards | draftkings | 31.5 | -110 / -115 | 49.5% | 50.0% | 39.0 | 15.6 | 3 | 7.5 |
+| Kyle Monangai | rushing yards | williamhill_us | 31.5 | -114 / -115 | 49.9% | 50.0% | 39.0 | 15.6 | 3 | 7.5 |
+| Kyle Monangai | rushing yards | betonlineag | 31.5 | -114 / -114 | 50.0% | 50.0% | 39.0 | 15.6 | 3 | 7.5 |
+| Kyle Monangai | rushing yards | betmgm | 31.5 | -115 / -115 | 50.0% | 50.0% | 39.0 | 15.6 | 3 | 7.5 |
+| Luther Burden | receiving yards | betrivers | 62.5 | -113 / -118 | 49.5% | n/a | 69.2 | 62.9 | 8 | 6.7 |
 | Luther Burden | receiving yards | betmgm | 62.5 | -115 / -115 | 50.0% | n/a | 69.2 | 62.9 | 8 | 6.7 |
-| Luther Burden | receiving yards | betrivers | 63.5 | -114 / -117 | 49.7% | n/a | 69.2 | 62.9 | 8 | 5.7 |
-| Luther Burden | receiving yards | draftkings | 64.5 | -110 / -114 | 49.6% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
-| Luther Burden | receiving yards | williamhill_us | 64.5 | -115 / -114 | 50.1% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
+| Luther Burden | receiving yards | draftkings | 63.5 | -110 / -114 | 49.6% | n/a | 69.2 | 62.9 | 8 | 5.7 |
+| Luther Burden | receiving yards | williamhill_us | 63.5 | -115 / -114 | 50.1% | n/a | 69.2 | 62.9 | 8 | 5.7 |
+| Luther Burden | receiving yards | bovada | 63.5 | -115 / -115 | 50.0% | n/a | 69.2 | 62.9 | 8 | 5.7 |
 | Luther Burden | receiving yards | fanduel | 64.5 | -114 / -114 | 50.0% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
-| Luther Burden | receiving yards | betonlineag | 64.5 | -110 / -118 | 49.2% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
-| Luther Burden | receiving yards | bovada | 64.5 | -115 / -115 | 50.0% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
+| Luther Burden | receiving yards | betonlineag | 64.5 | -112 / -115 | 49.7% | 47.9% | 69.2 | 62.9 | 8 | 4.7 |
 | D'Andre Swift | rushing yards | betrivers | 43.5 | -112 / -120 | 49.2% | n/a | 47.7 | 47.2 | 8 | 4.2 |
-| D'Andre Swift | rushing yards | fanduel | 45.5 | -114 / -114 | 50.0% | n/a | 47.7 | 47.2 | 8 | 2.2 |
-| D'Andre Swift | rushing yards | draftkings | 45.5 | -110 / -114 | 49.6% | n/a | 47.7 | 47.2 | 8 | 2.2 |
-| D'Andre Swift | rushing yards | williamhill_us | 45.5 | -114 / -115 | 49.9% | n/a | 47.7 | 47.2 | 8 | 2.2 |
-| D'Andre Swift | rushing yards | betonlineag | 45.5 | -114 / -114 | 50.0% | n/a | 47.7 | 47.2 | 8 | 2.2 |
-| D'Andre Swift | rushing yards | bovada | 45.5 | -115 / -115 | 50.0% | n/a | 47.7 | 47.2 | 8 | 2.2 |
+| D'Andre Swift | rushing yards | fanduel | 45.5 | -114 / -114 | 50.0% | 49.0% | 47.7 | 47.2 | 8 | 2.2 |
+| D'Andre Swift | rushing yards | draftkings | 45.5 | -114 / -110 | 50.4% | 49.0% | 47.7 | 47.2 | 8 | 2.2 |
+| D'Andre Swift | rushing yards | williamhill_us | 45.5 | -114 / -115 | 49.9% | 49.0% | 47.7 | 47.2 | 8 | 2.2 |
+| D'Andre Swift | rushing yards | betonlineag | 45.5 | -114 / -114 | 50.0% | 49.0% | 47.7 | 47.2 | 8 | 2.2 |
+| D'Andre Swift | rushing yards | bovada | 45.5 | -115 / -115 | 50.0% | 49.0% | 47.7 | 47.2 | 8 | 2.2 |
 | Rome Odunze | receptions | fanduel | 3.5 | -102 / -130 | 47.2% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
-| Rome Odunze | receptions | draftkings | 3.5 | -117 / -109 | 50.8% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
-| Rome Odunze | receptions | williamhill_us | 3.5 | -112 / -118 | 49.4% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
-| Rome Odunze | receptions | betonlineag | 3.5 | -111 / -116 | 49.5% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
+| Rome Odunze | receptions | draftkings | 3.5 | -106 / -120 | 48.5% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
+| Rome Odunze | receptions | williamhill_us | 3.5 | -107 / -122 | 48.5% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
+| Rome Odunze | receptions | betonlineag | 3.5 | -105 / -123 | 48.1% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
 | Rome Odunze | receptions | betmgm | 3.5 | -115 / -115 | 50.0% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
-| Rome Odunze | receptions | bovada | 3.5 | -120 / -110 | 51.0% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
+| Rome Odunze | receptions | bovada | 3.5 | -110 / -120 | 49.0% | 47.0% | 4.8 | 4.5 | 8 | 1.3 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -699,20 +699,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-03T14:05:57+00:00 | 7fba3c66b866 |
-| pbp | OK | 2026-12-03T14:05:57+00:00 | f7247aaef380 |
-| rosters | OK | 2026-12-03T14:05:57+00:00 | ba3fce3e2229 |
-| injuries | OK | 2026-12-03T14:05:57+00:00 | f22afaa27a75 |
-| depth_charts | OK | 2026-12-03T14:05:58+00:00 | 8f73307152b3 |
-| snap_counts | OK | 2026-12-03T14:05:58+00:00 | 9947fca8b7f5 |
-| ftn | OK | 2026-12-03T14:05:58+00:00 | f44b71f97812 |
-| pfr_def | OK | 2026-12-03T14:05:58+00:00 | e9018d57cc56 |
-| pfr_rec | OK | 2026-12-03T14:05:58+00:00 | c28e9a127dec |
-| pfr_rush | OK | 2026-12-03T14:05:59+00:00 | a7fd5427e7be |
-| ngs_receiving | OK | 2026-12-03T14:05:59+00:00 | 4746878740e9 |
-| ngs_rushing | OK | 2026-12-03T14:05:59+00:00 | 9a2cb978fb05 |
-| ngs_passing | OK | 2026-12-03T14:05:59+00:00 | 7bef67a68399 |
-| espn_injuries | OK | 2026-12-03T14:06:00+00:00 |  |
+| games | OK | 2026-12-03T17:05:33+00:00 | 5e1ae969b97e |
+| pbp | OK | 2026-12-03T17:05:33+00:00 | f7247aaef380 |
+| rosters | OK | 2026-12-03T17:05:33+00:00 | ba3fce3e2229 |
+| injuries | OK | 2026-12-03T17:05:34+00:00 | f22afaa27a75 |
+| depth_charts | OK | 2026-12-03T17:05:34+00:00 | 8f73307152b3 |
+| snap_counts | OK | 2026-12-03T17:05:34+00:00 | 9947fca8b7f5 |
+| ftn | OK | 2026-12-03T17:05:34+00:00 | f44b71f97812 |
+| pfr_def | OK | 2026-12-03T17:05:34+00:00 | e9018d57cc56 |
+| pfr_rec | OK | 2026-12-03T17:05:35+00:00 | c28e9a127dec |
+| pfr_rush | OK | 2026-12-03T17:05:35+00:00 | a7fd5427e7be |
+| ngs_receiving | OK | 2026-12-03T17:05:35+00:00 | 4746878740e9 |
+| ngs_rushing | OK | 2026-12-03T17:05:35+00:00 | 9a2cb978fb05 |
+| ngs_passing | OK | 2026-12-03T17:05:35+00:00 | 7bef67a68399 |
+| espn_injuries | OK | 2026-12-03T17:05:37+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
