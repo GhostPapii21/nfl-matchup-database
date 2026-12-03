@@ -1,0 +1,333 @@
+{
+  "scope": "RESEARCH_ONLY_DATA_REFRESH_NOT_QUALIFIED_FOR_LOCK",
+  "projection_ready": false,
+  "pfr_release": {
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
+    "http_last_modified": "Wed, 02 Dec 2026 18:02:22 GMT",
+    "retrieved_at": "2026-12-03T03:23:08.183824+00:00",
+    "bytes": 111016,
+    "sha256": "69c12f0d244dbfe82e58f8617f17dcdc5d0d55022da7b780594eb7eb06a42cce",
+    "rows": 5019,
+    "columns": [
+      "def_adot",
+      "def_air_yards_completed",
+      "def_completion_pct",
+      "def_completions_allowed",
+      "def_ints",
+      "def_missed_tackle_pct",
+      "def_missed_tackles",
+      "def_passer_rating_allowed",
+      "def_pressures",
+      "def_receiving_td_allowed",
+      "def_sacks",
+      "def_tackles_combined",
+      "def_targets",
+      "def_times_blitzed",
+      "def_times_hitqb",
+      "def_times_hurried",
+      "def_yards_after_catch",
+      "def_yards_allowed",
+      "def_yards_allowed_per_cmp",
+      "def_yards_allowed_per_tgt",
+      "game_id",
+      "game_type",
+      "opponent",
+      "pfr_game_id",
+      "pfr_player_id",
+      "pfr_player_name",
+      "season",
+      "team",
+      "week"
+    ],
+    "by_week": {
+      "1": 450,
+      "2": 465,
+      "3": 445,
+      "4": 450,
+      "5": 440,
+      "6": 418,
+      "7": 395,
+      "8": 409,
+      "9": 429,
+      "10": 423,
+      "11": 386,
+      "12": 309
+    },
+    "mode": "SOURCE_RECEIPT_NOT_INGESTED",
+    "projection_ready": false
+  },
+  "espn_news": {
+    "bytes": 8785451,
+    "sha256": "3024441dff310b6a1fe8d0d8c1acd4cf8a234c7d1b3fdc97ac07f923a025900d",
+    "status": "OK",
+    "retrieved_utc": "2026-12-03T03:23:57+00:00",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+  },
+  "NOT_REFRESHED": [
+    "book quotes/four book freeze",
+    "official game-day inactives",
+    "weather outside DET roof correction",
+    "official practice and game-status feed",
+    "final QB confirmation"
+  ],
+  "patches": {
+    "2026_13_BUF_NE": {
+      "original_packet_sha256": "7449755ae988af71cab54e0af88768d93085bb50a151dcbe322237433a648ed6",
+      "isolated_packet_sha256": "b816b69479ee5d4a0caa5b05ebfcb142c2502844a3d16e21f468b08125c784fe",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "BUF": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 1,
+          "espn_items": 25
+        },
+        "NE": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 17,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_CAR_MIN": {
+      "original_packet_sha256": "62c2a7cda9971647e982d6bb3d08d1bb1eda2baa0f3a4a6858ddbb4d8cbd7128",
+      "isolated_packet_sha256": "8d472fe825ce6037b7e5f01648a158e5de2b6db5a2aa477b2291a91c45a6595c",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "CAR": {
+          "pfr_missing_weeks": [
+            12
+          ],
+          "pfr_week12_rows": 0,
+          "espn_items": 25
+        },
+        "MIN": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 13,
+          "espn_items": 25
+        }
+      },
+      "roof": "dome"
+    },
+    "2026_13_CIN_CLE": {
+      "original_packet_sha256": "6d5deb4fa90edfeeb0ae6f50da83a3343d67f671e7d66e34151b51fcb6a2e401",
+      "isolated_packet_sha256": "ac5ce287d2dd3e810268d856ba0aedba78f9e6ca49480285e11740fa17ae9a65",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "CIN": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 16,
+          "espn_items": 25
+        },
+        "CLE": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 11,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_DAL_SEA": {
+      "original_packet_sha256": "a3810185ce187582e0c45266f0fca344d0d4a624a7be6bbf5ee0acdcda262604",
+      "isolated_packet_sha256": "4e5c9869a3a1d28235289ca5f8485aae03186d6ab7dcb44fe18c76868155d3f1",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "DAL": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 5,
+          "espn_items": 25
+        },
+        "SEA": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 11,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_DET_ATL": {
+      "original_packet_sha256": "1e400d15057ce2560bbc51a448e418d9eb496af23c6d5e709ee3a2341dd0fd54",
+      "isolated_packet_sha256": "eb6719c228aecce537782abff706313f572b6f18ce37fca7bf08ee705e6c1a8d",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "DET": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 3,
+          "espn_items": 25
+        },
+        "ATL": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 17,
+          "espn_items": 25
+        }
+      },
+      "roof": "closed"
+    },
+    "2026_13_GB_NO": {
+      "original_packet_sha256": "e108157358d2d4649296f25f069b7ad0af3313af092d95cca405b8db58f4197d",
+      "isolated_packet_sha256": "e0e1b12a898765053679c4cdf33e1e71fc45f0ec5ffc2d52424bb0837b9fa9b9",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "GB": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 1,
+          "espn_items": 25
+        },
+        "NO": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 14,
+          "espn_items": 25
+        }
+      },
+      "roof": "dome"
+    },
+    "2026_13_HOU_PIT": {
+      "original_packet_sha256": "bda698d6aef8a5e9ae5234e31ce58ea1fb0a14247a93b54d9f3c92978f2ab229",
+      "isolated_packet_sha256": "18c73be4ffd4fa6a64a5925ccb44a3fa74116164a0ddcac3fb347bf7929fa7ce",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "HOU": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 12,
+          "espn_items": 25
+        },
+        "PIT": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 2,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_JAX_CHI": {
+      "original_packet_sha256": "5b9ee03cad8e29884f2dba075627030352ad56e196fd096315a65e34a25ffef0",
+      "isolated_packet_sha256": "0cf33bd7377709d1b352a05ba1c6be50ef6289489ff0f3059992bbd0fb5f524d",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "JAX": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 18,
+          "espn_items": 25
+        },
+        "CHI": {
+          "pfr_missing_weeks": [
+            12
+          ],
+          "pfr_week12_rows": 0,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_KC_LA": {
+      "original_packet_sha256": "b8de17584456304ffff0dcda9e2a5c5f7617d55c6b489158670f1873491a93f8",
+      "isolated_packet_sha256": "24a543c5c3f90098c835049b86bec11c1dc57570b5f779e8567bf8378967f059",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "KC": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 3,
+          "espn_items": 25
+        },
+        "LA": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 1,
+          "espn_items": 25
+        }
+      },
+      "roof": "dome"
+    },
+    "2026_13_LAC_TB": {
+      "original_packet_sha256": "33e027ef404e38586d4a5216dbfd836a020ea1af9c94b791d68ecdc32e260c0c",
+      "isolated_packet_sha256": "f0256db55473c89da61aa62c3979580675948cefa6a83dae603dc5dd62f5ca03",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "LAC": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 16,
+          "espn_items": 25
+        },
+        "TB": {
+          "pfr_missing_weeks": [
+            12
+          ],
+          "pfr_week12_rows": 0,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_MIA_DEN": {
+      "original_packet_sha256": "585f4e33d1207ea2002be571e30ece99d48ad2cfe10bd87aeb70ca24848f29bf",
+      "isolated_packet_sha256": "8a59e25d9765987939318c1e6980b77b93e2875023a6c12eb6f7002a028167be",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "MIA": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 14,
+          "espn_items": 25
+        },
+        "DEN": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 1,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_PHI_ARI": {
+      "original_packet_sha256": "8fec668daaf3e6fc25ad1fe5df415f55f41607fc274443bd8e944d7b5e873113",
+      "isolated_packet_sha256": "7834be91504d0e082aa94a51150a4b9e63044a2ad56226409c3bb07cc6b5144a",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "PHI": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 3,
+          "espn_items": 25
+        },
+        "ARI": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 15,
+          "espn_items": 25
+        }
+      },
+      "roof": null
+    },
+    "2026_13_SF_NYG": {
+      "original_packet_sha256": "aafbcf753126fe95b53102f0138c514403ea7cf24350ea170f42a108c687c1f3",
+      "isolated_packet_sha256": "5301896e071540189ee86cc56570d4799b4062dfffbb6d214ec8450558bba511",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "SF": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 17,
+          "espn_items": 25
+        },
+        "NYG": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 13,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    },
+    "2026_13_WAS_TEN": {
+      "original_packet_sha256": "254a6a2c22076e6235e1b851932e8cf35f7b5fb4e443d9f247e57cb9e138e0f4",
+      "isolated_packet_sha256": "55c79d0a87504edb31d2811e2753a38881412638628ec6c5dd52e16feedd5604",
+      "prior_pfr_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+      "teams": {
+        "WAS": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 17,
+          "espn_items": 25
+        },
+        "TEN": {
+          "pfr_missing_weeks": [],
+          "pfr_week12_rows": 13,
+          "espn_items": 25
+        }
+      },
+      "roof": "outdoors"
+    }
+  }
+}

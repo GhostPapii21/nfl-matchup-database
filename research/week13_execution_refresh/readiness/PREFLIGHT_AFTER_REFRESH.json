@@ -1,0 +1,477 @@
+{
+  "checked_utc": "2026-12-03T03:24:35.719239+00:00",
+  "candidate_sha": "41e8387c74d1c11d134adb3ef9e3be572a7cc426",
+  "projection_ready": false,
+  "checked_game_count": 14,
+  "ready_for_new_lock_count": 0,
+  "results": {
+    "2026_13_BUF_NE": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 90.0 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 02:55 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_CAR_MIN": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 90.0 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 02:55 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_CIN_CLE": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_DAL_SEA": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 117.8 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Mon 06:45 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_DET_ATL": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_GB_NO": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_HOU_PIT": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 93.9 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 06:50 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_JAX_CHI": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_KC_LA": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 21.8 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Thu 06:45 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_LAC_TB": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_MIA_DEN": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 89.7 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 02:35 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_PHI_ARI": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 89.7 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 02:35 PM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 1 (Slate, schedule, venue) is MISSING",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is MISSING",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_SF_NYG": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    },
+    "2026_13_WAS_TEN": {
+      "ran": false,
+      "ok": false,
+      "gates": {
+        "G0_entrypoint": "PASS",
+        "G1_flags": "PASS",
+        "G2_nfl43": "PASS",
+        "G3_packet": "PASS",
+        "G4_freshness": "REFUSED",
+        "G5_phases": "REFUSED",
+        "G7_asof": "PASS",
+        "G6_rocket": "NOT_RUN (earlier gates refused)"
+      },
+      "reasons": [
+        "G4: weather STALE: 'weather': not the latest published asset: UNKNOWN_NO_SOURCE_TIMESTAMP: forecast regenerated after our pull; our copy's issue time is unknown",
+        "G4: odds STALE: as-of 2026-12-02T12:03:33+00:00 (live_pull (live endpoint; pull time is the quote time)) is 921 min old; limit is 360 min at 86.6 h to kickoff.",
+        "G4: official_inactives NOT_YET: Inactives post about Sun 11:30 AM ET (T-90); not available yet.",
+        "G4: four_book_prices STALE: 921 min old; limit is 360 min.",
+        "G5: phase 11 (Injury and depth chart) is MISSING",
+        "G5: phase 12 (Weather, roof, travel) is STALE",
+        "G5: phase 13 (Timestamped book prices) is STALE",
+        "G5: phase 15 (Final inactive pregame freeze) is NOT_YET"
+      ],
+      "checked_utc": "2026-12-03T03:24:35+00:00",
+      "entrypoint": {
+        "status": "OK",
+        "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+        "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+        "denied": [
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+          "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+        ]
+      }
+    }
+  }
+}
