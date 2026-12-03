@@ -307,8 +307,18 @@ def test_no_games_matched_exits_1(tmp_path):
                      "--out", str(tmp_path / "out")]) == 1
 
 
+@pytest.fixture
+def _week12_real_index(monkeypatch):
+    """Pin only discovery; real packet loading, CLI, stack and leakage stay exercised."""
+    archived = Path(__file__).parent / "fixtures" / "week12_real_packet_index.json"
+    original_index_path = discover.index_path
+    monkeypatch.setattr(discover, "index_path",
+                        lambda repo: archived if repo.resolve() == ROOT else original_index_path(repo))
+    return archived
+
+
 @pytest.mark.skipif(not DEN_PACKET.is_file(), reason="DEN@PIT packet is not in this checkout")
-def test_den_pit_replay_is_reproducible_and_does_not_read_postgame_files(tmp_path):
+def test_den_pit_replay_is_reproducible_and_does_not_read_postgame_files(tmp_path, _week12_real_index):
     before = hashlib.sha256(FLAGS.read_bytes()).hexdigest()
     out = tmp_path / "den"
     code = cli.main(["replay", "--repo", str(ROOT), "--out", str(out), "--game", "2026_12_DEN_PIT"])
@@ -342,13 +352,18 @@ def test_den_pit_replay_is_reproducible_and_does_not_read_postgame_files(tmp_pat
     assert packet["as_of_utc"].startswith("2026-11-27T04:31:50")
 
 
-def test_real_sunday_slate_writes_every_report(tmp_path):
+def test_real_sunday_slate_writes_every_report(tmp_path, _week12_real_index):
     out = tmp_path / "sunday"
     code = cli.main(["slate", "--repo", str(ROOT), "--out", str(out), "--date", "2026-11-29",
                      "--as-of", "2026-11-29T12:00:00+00:00", "--concurrency", "2"])
     index = json.loads((out / "index.json").read_text())
     assert index["projection_ready"] is False
-    assert len(index["games"]) == 10
+    expected_games = {
+        entry["game_id"] for entry in json.loads(_week12_real_index.read_text())["games"]
+        if entry["date"] == "2026-11-29"
+    }
+    assert len(index["games"]) == len(expected_games) == 10
+    assert {game["game_id"] for game in index["games"]} == expected_games
     assert index["peak_in_flight"] <= 2
     assert index["concurrency_used"] == 2
     for game in index["games"]:
@@ -361,7 +376,6 @@ def test_real_sunday_slate_writes_every_report(tmp_path):
         assert "runner" not in (packet.get("critical_ids") or [])
     assert (out / "INDEX.md").is_file()
     assert code == (2 if index["result"] == "BLOCKED" else 0)
-    discover_count = len(discover.select(
-        json.loads((ROOT / "pregame" / "packets" / "latest.json").read_text())["games"],
-        on_date="2026-11-29"))
-    assert discover_count == 10
+    games, error = discover.load_index(ROOT)
+    assert error is None
+    assert {entry["game_id"] for entry in discover.select(games, on_date="2026-11-29")} == expected_games
