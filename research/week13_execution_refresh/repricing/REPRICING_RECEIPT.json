@@ -1,0 +1,46 @@
+{
+  "status": "EXECUTED_RESEARCH_ONLY",
+  "projection_ready": false,
+  "game_id": "2026_13_KC_LA",
+  "quoted_as_of_utc": "2026-12-03T03:41:53+00:00",
+  "quote_snapshot_sha256": "faac1d8dd03c7b8b04afe44bf5e27a1f0065b810c87c8cc876bace592243e577",
+  "frozen_execution_manifest_sha256": "619503e005c2806dff7d7a6773f5a54f3ef00aa679ed5f1e09f22e3df967db51",
+  "ledger_fingerprint": "81435eb412cf77ace7123b0176b7262630684d11883c436d7bc36b89d5993780",
+  "book_props_two_sided": 147,
+  "scenarios": [
+    "S0_engine_default",
+    "S1_walker_full",
+    "S2_walker_V_median",
+    "S3_walker_V_p25",
+    "S4_kyren_out",
+    "S5_walker_out"
+  ],
+  "checked_model_quote_scenario_combinations": 4410,
+  "status_counts": {
+    "EXACT_RETAINED_THRESHOLD": 2488,
+    "BOUNDED_NOT_POINT_PRICED": 502,
+    "NO_EXACT_THRESHOLD_OR_TWO_SIDED_BOUND": 1216,
+    "NO_MODELED_PLAYER_MARKET": 204
+  },
+  "unique_quote_pairs_by_status": {
+    "EXACT_RETAINED_THRESHOLD": 129,
+    "BOUNDED_NOT_POINT_PRICED": 43,
+    "NO_EXACT_THRESHOLD_OR_TWO_SIDED_BOUND": 88,
+    "NO_MODELED_PLAYER_MARKET": 32
+  },
+  "csv_sha256": "5724a479788fae3be75e7eff5dd270690c33a2c4c37e825b32678d3d840826ee",
+  "notes": [
+    "Quotes are publication-venue observations, not game-day inactives or near-kickoff lock.",
+    "Pinnacle direct; U.S. book quotes mirrored from public feeds.",
+    "Exact saved P(stat > line) only; unseen thresholds are bounded by retained neighbors or left blank. No simulated draw reruns or fitted distributions.",
+    "Spatial matchup only; DOOE variants are two views of one engine; MC and GR separate. MC-derived Bias not counted.",
+    "No W/X promotion, model blending, picks, frozen-input edit, or threshold override.",
+    "Fresh passing and anytime-TD markets were not available in the matched pull. Do not reuse dated quotes as fresh."
+  ],
+  "team_market_status_counts": {
+    "NO_RETAINED_TEAM_PRICE_THRESHOLDS": 96,
+    "EXACT_RETAINED_THRESHOLD": 36,
+    "BOUNDED_NOT_POINT_PRICED": 12
+  },
+  "team_market_csv_sha256": "50ae426365bb91cbeba35ecec28699e4e03983cf05fe6dc9ac9843fe9361c896"
+}
