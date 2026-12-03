@@ -1,0 +1,571 @@
+{
+  "status": "RESEARCH_SCORED_NOT_STRICT_GATE_VALIDATED",
+  "original_pr_head": "0779603f310da7fdb0ffda27f3ac4ed815980428",
+  "pr134_latest_upstream_event_utc": "2026-11-26T14:12:32Z",
+  "draft_off_main": true,
+  "strict_qualifying": false,
+  "strict_blocker": "PR #139: G0\u2013G7 PASS absent; published Week 12 lock candidates do not qualify.",
+  "projection_ready": false,
+  "receipts": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "lock_dir": "20261126T122343Z",
+      "lock_sha256": "57b769dc78e283e7972eb832024c291da5112bb047e0692a72f7dec7248c18e3",
+      "source_code_commit": "f96ad162fd90247764a3674a224638c4487f0fdc",
+      "frozen_arrays_sha256": "043abf59f8a436f65d736e600b3bcc9655aed1a1b2e6bcd140d7a027e83a0456",
+      "score_sha256": "72f4c2d244dd06b0ecc0a2c7a654f3034f5bc9de539cabb1fb20643cccea151e",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039327/gamecenter/abdfd363-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "c2d5924ebfa0d825413eac7cce308b7919e93f4a26da9dc17ae8c15149e02890",
+        "source_bytes": 333362,
+        "kickoff_actual_utc": "2026-11-29T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Minnesota Vikings",
+        "away_team_gamebook": "Atlanta Falcons",
+        "home_score": 28,
+        "away_score": 14,
+        "quarters": {
+          "q1": [
+            14,
+            0
+          ],
+          "q2": [
+            0,
+            7
+          ],
+          "q3": [
+            0,
+            7
+          ],
+          "q4": [
+            14,
+            0
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:46.887564+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.7489834688194038,
+        "win_brier": 0.27789031470830994,
+        "margin_crps": 9.0504154091,
+        "total_crps": 2.8615205794999996,
+        "margin_pit": 0.8633149999999999,
+        "total_pit": 0.49995999999999996,
+        "margin_abs_err": 14.82349,
+        "total_abs_err": 0.40626999999999924,
+        "brier_model_mean_lines": 0.3336711150694367,
+        "brier_book_mean_lines": 0.1910352966666667
+      }
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "lock_dir": "20261126T123448Z",
+      "lock_sha256": "dc2ffe1ab4385d9af89aa4ca2e96f49174691c1d1e2c26be900f472a02192f3b",
+      "source_code_commit": "c02809c6ddc0be63ecbde266d60f96171df07145",
+      "frozen_arrays_sha256": "f4e750a719f1a7bffb6ac937bbd60443a8a52f4aa5930f2a5e597b62994f3a91",
+      "score_sha256": "15584c68e0846f222e68e85a2985e1f8374685ea6dd3d219390f30dad74936b6",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039329/gamecenter/abdfc3c2-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "96fe7c3969575ce751ca000582135d909f1977e85eef3a2604248c31a6761be8",
+        "source_bytes": 360653,
+        "kickoff_actual_utc": "2026-11-29T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Houston Texans",
+        "away_team_gamebook": "Baltimore Ravens",
+        "home_score": 26,
+        "away_score": 23,
+        "quarters": {
+          "q1": [
+            3,
+            7
+          ],
+          "q2": [
+            3,
+            6
+          ],
+          "q3": [
+            7,
+            7
+          ],
+          "q4": [
+            10,
+            3
+          ],
+          "q5": [
+            3,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:46.890250+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.47811033879613907,
+        "win_brier": 0.14443512306298922,
+        "margin_crps": 3.3792106974000005,
+        "total_crps": 3.1164020505999996,
+        "margin_pit": 0.44564,
+        "total_pit": 0.56542,
+        "margin_abs_err": 1.34084,
+        "total_abs_err": 1.674199999999999,
+        "brier_model_mean_lines": 0.20604323449321862,
+        "brier_book_mean_lines": 0.19493477666666664
+      }
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "lock_dir": "20261126T110918Z",
+      "lock_sha256": "e6d759b7e899f2cdc5a2328ee1ad94fbf7e28dcd75c137eab390a33827a198df",
+      "source_code_commit": "2b33647ccd84ef8515e122c291705fdfe7b1d2cd",
+      "frozen_arrays_sha256": "db92d3f24f0eec37e466660ce3ffe6e5114bf82d8d33016355cd8736b2f9c780",
+      "score_sha256": "a11f0ca4c731e38be8eafe9c2823bd742e0e5ac577d364657f4a7c83e96634f3",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "e47d9c0a51ca40e5f66ff155cfc289769053c20a099bc776dff26e123ce8fae2",
+        "source_bytes": 341577,
+        "kickoff_actual_utc": "2026-11-26T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Detroit Lions",
+        "away_team_gamebook": "Chicago Bears",
+        "home_score": 35,
+        "away_score": 39,
+        "quarters": {
+          "q1": [
+            3,
+            0
+          ],
+          "q2": [
+            16,
+            10
+          ],
+          "q3": [
+            7,
+            14
+          ],
+          "q4": [
+            9,
+            15
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:46.844892+00:00"
+      },
+      "metrics": {
+        "win_logloss": 1.254972468221395,
+        "win_brier": 0.5111053203271629,
+        "margin_crps": 7.159161106699999,
+        "total_crps": 15.881391383099999,
+        "margin_pit": 0.20473,
+        "total_pit": 0.95762,
+        "margin_abs_err": 12.01465,
+        "total_abs_err": 22.597589999999997,
+        "brier_model_mean_lines": 0.49025257347572093,
+        "brier_book_mean_lines": 0.24273529277777778
+      }
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "lock_dir": "20261126T112926Z",
+      "lock_sha256": "34c54141ab62f6225bd688ecf3afc5d6f615252af8c61cc3703add220b0ba946",
+      "source_code_commit": "88f8beef5a25012c553eb094c252965ce07ceb38",
+      "frozen_arrays_sha256": "fc7866dd312e003ba7bf0ce701f282c2561d295ce1586222bb08529d8d5ac560",
+      "score_sha256": "e99caba075eeb5c27b4efd7db26997feb7cfdd38b13676e812441d6f946cd911",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2f12-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "e322901be60ce9300c40e03c3284f64ef29868132ca074c93dd56e38f148962d",
+        "source_bytes": 341090,
+        "kickoff_actual_utc": "2026-11-26T21:46:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Dallas Cowboys",
+        "away_team_gamebook": "Philadelphia Eagles",
+        "home_score": 38,
+        "away_score": 39,
+        "quarters": {
+          "q1": [
+            14,
+            0
+          ],
+          "q2": [
+            14,
+            10
+          ],
+          "q3": [
+            3,
+            7
+          ],
+          "q4": [
+            7,
+            22
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:46.854505+00:00"
+      },
+      "metrics": {
+        "win_logloss": 1.66854955593777,
+        "win_brier": 0.6584992944412674,
+        "margin_crps": 7.651831625500001,
+        "total_crps": 25.0168411421,
+        "margin_pit": 0.176405,
+        "total_pit": 0.995495,
+        "margin_abs_err": 12.57557,
+        "total_abs_err": 31.41581,
+        "brier_model_mean_lines": 0.45866290511375585,
+        "brier_book_mean_lines": 0.37524740611111107
+      }
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "lock_dir": "20261126T124612Z",
+      "lock_sha256": "8ffd2697df362d14276e447007aacd1c24aa0896e858d35732562aa120a57113",
+      "source_code_commit": "9e3bcea051c569adc647cc2dbea8b5b4b43be6f7",
+      "frozen_arrays_sha256": "aa2687ca5a33f532ee05b9ce8525d18f871c4f78b3e2a40f0a68f95145374e5c",
+      "score_sha256": "553c2be7f25c4a7634845e6584953564b1b8b3b83d29679070213134f0056fe7",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039327/gamecenter/abbf3917-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "84e429c24126697f01c2f2e73efa11f7cace277516d6e45eb35a849bcbe7bd52",
+        "source_bytes": 332358,
+        "kickoff_actual_utc": "2026-11-29T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Cincinnati Bengals",
+        "away_team_gamebook": "New Orleans Saints",
+        "home_score": 19,
+        "away_score": 9,
+        "quarters": {
+          "q1": [
+            6,
+            0
+          ],
+          "q2": [
+            3,
+            0
+          ],
+          "q3": [
+            3,
+            3
+          ],
+          "q4": [
+            7,
+            6
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:46.858704+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.17654510270838467,
+        "win_brier": 0.026191870021812395,
+        "margin_crps": 3.860366365100001,
+        "total_crps": 16.546722188300002,
+        "margin_pit": 0.383485,
+        "total_pit": 0.026745,
+        "margin_abs_err": 4.2151700000000005,
+        "total_abs_err": 23.366329999999998,
+        "brier_model_mean_lines": 0.17809726808791954,
+        "brier_book_mean_lines": 0.1561239821428571
+      }
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "lock_dir": "20261126T125703Z",
+      "lock_sha256": "59d6cd2c332f04760763322fe3d01a9f95328bdaf9590ca1dc68a8725c805a8b",
+      "source_code_commit": "c0b0c8c8841586459b0bb9444cc3cf9d78f87769",
+      "frozen_arrays_sha256": "cf6a6cbe37b560f3856bd0f1651b206ca5fb16540f79551435a255613da13a66",
+      "score_sha256": "92613bdd93e7b4a91755bd661791adeec93a706c77bc17f0110da91148cc5c9b",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039330/gamecenter/abdfccbb-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "3292133e787649762511dd02f5e1a50c10209dca97b8692bc8d5a5dcc4d62a38",
+        "source_bytes": 339820,
+        "kickoff_actual_utc": "2026-11-29T18:03:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Indianapolis Colts",
+        "away_team_gamebook": "New York Giants",
+        "home_score": 30,
+        "away_score": 34,
+        "quarters": {
+          "q1": [
+            7,
+            6
+          ],
+          "q2": [
+            16,
+            14
+          ],
+          "q3": [
+            0,
+            0
+          ],
+          "q4": [
+            7,
+            14
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:50.532673+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.46456571567738353,
+        "win_brier": 0.13808064890245886,
+        "margin_crps": 3.1695779418,
+        "total_crps": 17.478035897999998,
+        "margin_pit": 0.515155,
+        "total_pit": 0.97383,
+        "margin_abs_err": 0.45340000000000025,
+        "total_abs_err": 23.785339999999998,
+        "brier_model_mean_lines": 0.2197068008420443,
+        "brier_book_mean_lines": 0.18842538411764712
+      }
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "lock_dir": "20261126T130717Z",
+      "lock_sha256": "bba84a2a39baded9e95798e06616722cf8381b3f67d8fd9a639be7e31872eb30",
+      "source_code_commit": "e47f8d76ea3f90a1740ee881ebdb2770a8f202d7",
+      "frozen_arrays_sha256": "b4e10c3ba083368a99148e58922722829ee4dbd3a74dc0f4a09bf11ad06e8ff2",
+      "score_sha256": "6aaff77c45efc3866fa2bfdddacc86a4e1b134ab2df8d7263a7d9b18262a73b7",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039330/gamecenter/abdfd040-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "e3b0eb2a71d37d0a9f43cf7e1de9d956c89bf0097707e557230a569941382ea3",
+        "source_bytes": 339469,
+        "kickoff_actual_utc": "2026-11-29T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Miami Dolphins",
+        "away_team_gamebook": "New York Jets",
+        "home_score": 12,
+        "away_score": 23,
+        "quarters": {
+          "q1": [
+            0,
+            3
+          ],
+          "q2": [
+            3,
+            14
+          ],
+          "q3": [
+            3,
+            0
+          ],
+          "q4": [
+            6,
+            6
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:50.506408+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.3812449559838827,
+        "win_brier": 0.10048230405548815,
+        "margin_crps": 3.7270431962999995,
+        "total_crps": 3.3671608319000006,
+        "margin_pit": 0.34911,
+        "total_pit": 0.352345,
+        "margin_abs_err": 4.84273,
+        "total_abs_err": 4.7664899999999975,
+        "brier_model_mean_lines": 0.1657391621548782,
+        "brier_book_mean_lines": 0.20334272588235291
+      }
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "lock_dir": "20261126T134959Z",
+      "lock_sha256": "bb758c18590cccdb9840c12e15f594e8f7fee384c4e89d6e2ac80d4fdb83d62d",
+      "source_code_commit": "b68cdbf1bc673c358fef26671d2b063e3bcf2512",
+      "frozen_arrays_sha256": "289d9f692cac697ff0390706db2ea98bfa4876d37a47df918b8d04299eb5453d",
+      "score_sha256": "98561bd927396d49f7dc630edd09802ae56f4425cf23367d7c25d7f0d0c23380",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039332/gamecenter/abdfdd00-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "8a4971903e41a385353195dbfe912d151529990ee012e6b747526e311685003c",
+        "source_bytes": 336673,
+        "kickoff_actual_utc": "2026-11-29T21:25:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "San Francisco 49ers",
+        "away_team_gamebook": "Seattle Seahawks",
+        "home_score": 20,
+        "away_score": 17,
+        "quarters": {
+          "q1": [
+            3,
+            0
+          ],
+          "q2": [
+            0,
+            17
+          ],
+          "q3": [
+            7,
+            0
+          ],
+          "q4": [
+            10,
+            0
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:50.573659+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.22624972673202604,
+        "win_brier": 0.040998589781473416,
+        "margin_crps": 5.365962787299999,
+        "total_crps": 8.8700152453,
+        "margin_pit": 0.257555,
+        "total_pit": 0.13316999999999998,
+        "margin_abs_err": 8.59437,
+        "total_abs_err": 14.750869999999999,
+        "brier_model_mean_lines": 0.19513317326049118,
+        "brier_book_mean_lines": 0.2231092838888889
+      }
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "lock_dir": "20261126T131803Z",
+      "lock_sha256": "08252e0faad9dabe98942df94a4fd7de8597523190187d874ddebaadd7f50f71",
+      "source_code_commit": "7d1b8331329ba28212734f36de0946119e09c9ea",
+      "frozen_arrays_sha256": "23ba6f990c4422a5ac8615bd78cb9dfc97191b338a342b2a10a6e4e5209588ca",
+      "score_sha256": "d9aab08241e0a9245f8340cf4ad470353257b8f58ea89712e618126826172258",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039329/gamecenter/abdfd663-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "9d3e6e816bc30ecadaaea6038cfc2456e02df1e8c8ff78d8af6063d8aa3a861c",
+        "source_bytes": 338222,
+        "kickoff_actual_utc": "2026-11-29T18:02:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Jacksonville Jaguars",
+        "away_team_gamebook": "Tennessee Titans",
+        "home_score": 37,
+        "away_score": 20,
+        "quarters": {
+          "q1": [
+            7,
+            7
+          ],
+          "q2": [
+            21,
+            3
+          ],
+          "q3": [
+            3,
+            10
+          ],
+          "q4": [
+            6,
+            0
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:50.572819+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.33961454192743,
+        "win_brier": 0.08291823564168743,
+        "margin_crps": 5.916427141200001,
+        "total_crps": 8.6806185716,
+        "margin_pit": 0.778505,
+        "total_pit": 0.87808,
+        "margin_abs_err": 9.94634,
+        "total_abs_err": 13.680840000000003,
+        "brier_model_mean_lines": 0.35994725521389587,
+        "brier_book_mean_lines": 0.17444947777777775
+      }
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "lock_dir": "20261126T140044Z",
+      "lock_sha256": "0e234ae89747624c486366a4220933aa85b6f1330220f7ef53b2ad01d379b5f7",
+      "source_code_commit": "f853538e5a75401b2b0c7e85e0cc777b2b0ddb50",
+      "frozen_arrays_sha256": "012d527991c36c9af6e02ca25cfea0db645c0ce9243b7d1801bcb6b27668e636",
+      "score_sha256": "67a5df6392a4515e90779171153c20a69a01a70e83d38b6b4ed769c2368e13a1",
+      "final": {
+        "status": "STATUS_FINAL",
+        "source": "https://static.www.nfl.com/image/upload/v1796039332/gamecenter/abdfd959-4feb-11f1-abca-2c54536568a9.pdf",
+        "source_kind": "official_nfl_gamebook",
+        "source_sha256": "3f93a6b5bf72021482e3ef22016bd8026e9fed02fbed516a5ec71e8c70c2d2a8",
+        "source_bytes": 334685,
+        "kickoff_actual_utc": "2026-11-29T21:25:00Z",
+        "actual_kickoff_source": "NFL Game Summary, printed Start Time, with printed timezone",
+        "home_team_gamebook": "Arizona Cardinals",
+        "away_team_gamebook": "Washington Commanders",
+        "home_score": 17,
+        "away_score": 27,
+        "quarters": {
+          "q1": [
+            0,
+            0
+          ],
+          "q2": [
+            7,
+            7
+          ],
+          "q3": [
+            0,
+            3
+          ],
+          "q4": [
+            10,
+            17
+          ],
+          "q5": [
+            0,
+            0
+          ]
+        },
+        "retrieved_utc": "2026-12-03T03:20:50.520826+00:00"
+      },
+      "metrics": {
+        "win_logloss": 0.3720839364377098,
+        "win_brier": 0.0965367376087551,
+        "margin_crps": 3.3747492757999993,
+        "total_crps": 3.2760655972000006,
+        "margin_pit": 0.38019000000000003,
+        "total_pit": 0.6403749999999999,
+        "margin_abs_err": 3.7378,
+        "total_abs_err": 3.6751799999999974,
+        "brier_model_mean_lines": 0.22986697660291833,
+        "brier_book_mean_lines": 0.18679880166666663
+      }
+    }
+  ]
+}
