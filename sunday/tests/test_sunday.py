@@ -201,6 +201,30 @@ def test_stamp_after_as_of_is_leakage(tmp_path):
     assert "leakage" in packet["critical_ids"]
 
 
+@pytest.mark.parametrize("late", [True, False])
+def test_only_admissible_packets_reach_analytical_stack(tmp_path, monkeypatch, late):
+    from sunday import stack
+
+    repo = _repo(tmp_path, future_source=late)
+    out = tmp_path / "execution"
+    calls = []
+
+    def record_stack(**kwargs):
+        calls.append(kwargs["game_id"])
+        return {"result": "PASS", "counts": {"EXECUTED": 1}, "kickoff": {"verification": "VERIFIED"}}
+
+    monkeypatch.setattr(stack, "run_stack", record_stack)
+    packet = execute.run_game(repo=repo, game_id=GID, out_dir=out, as_of=AS_OF,
+                              entry=_row(GID, "AAA", "BBB"), measure_memory=False, invoke_stack=True)
+    assert (out / "report.md").is_file() and packet["projection_ready"] is False
+    if late:
+        assert packet["result"] == "BLOCKED" and "leakage" in packet["critical_ids"]
+        assert calls == [] and "canonical_manifest" not in packet
+    else:
+        assert packet["result"] in {"PASS", "PARTIAL"}
+        assert calls == [GID] and packet["manifest_result"] == "PASS"
+
+
 def test_as_of_after_kickoff_blocks(tmp_path):
     repo = _repo(tmp_path)
     later = iso(AS_OF + timedelta(days=2))
