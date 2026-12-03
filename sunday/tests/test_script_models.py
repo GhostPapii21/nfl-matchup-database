@@ -1,9 +1,10 @@
 """NFL-90: branches stay separate, methods stay under their own names."""
-import inspect
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from pregame import packet as PK
@@ -219,10 +220,47 @@ def test_fake_replay_keeps_branches_and_methods_unpooled(tmp_path):
                             sim100k_run=_sim100k_fake)
 
 
-def test_packet_build_does_not_run_script_models_unless_asked():
-    params = inspect.signature(PK.build).parameters
-    assert params["include_script_models"].default is False
-    assert params["script_model_out"].default is None
+def test_packet_build_does_not_run_script_models_unless_asked(tmp_path, monkeypatch):
+    game = SimpleNamespace(
+        season=2026, week=12, home_team="PIT", away_team="DEN", game_id="2026_12_DEN_PIT",
+        gameday="2026-11-27", weekday="Friday", gametime="20:15", location="Home",
+        stadium_id="PIT00", roof="outdoors", surface="grass", away_rest=7, home_rest=7,
+        div_game=0, away_qb_name="Bo Nix", home_qb_name="Mason Rudolph",
+        away_coach="Sean Payton", home_coach="Mike McCarthy",
+        spread_line=None, total_line=None, home_moneyline=None, away_moneyline=None,
+    )
+    games = pd.DataFrame([dict(vars(game), home_score=None, away_score=None)])
+    plays = pd.DataFrame(columns=sorted({
+        "game_id", "defteam", "posteam", "fixed_drive", "yardline_100", "fixed_drive_result",
+        *PK.M.SUMS,
+    }))
+    out = tmp_path / "historical-replay"
+    calls = []
+
+    def fake_replay(packet, output, **kwargs):
+        calls.append((packet, output, kwargs))
+        return {"models": []}
+
+    def unexpected_attach(*args, **kwargs):
+        pytest.fail("Packet construction invoked the legacy script-model attachment")
+
+    monkeypatch.setattr(SM, "run_historical_replay", fake_replay)
+    monkeypatch.setattr(SM, "attach_to_packet", unexpected_attach)
+
+    packet = PK.build(game, data={"plays": plays, "games": games})
+    assert packet["game"]["game_id"] == game.game_id
+    assert packet["team_projection"]["status"] == "SKIPPED"
+    assert packet["projection_ready"] is False
+    assert "script_models" not in packet and calls == []
+    assert not out.exists()
+
+    packet_path = tmp_path / "packet.json"
+    packet_path.write_text(json.dumps(packet))
+    assert SM.main([
+        "replay", "--game", game.game_id, "--packet", str(packet_path),
+        "--out", str(out), "--possession-n", "2", "--period-n", "4",
+    ]) == 0
+    assert calls == [(packet, out, {"packet_path": packet_path, "possession_n": 2, "period_n": 4})]
 
 
 def test_historical_den_pit_replay_uses_the_real_entrypoints(tmp_path):
