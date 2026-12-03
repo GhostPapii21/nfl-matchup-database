@@ -1,0 +1,1057 @@
+{
+  "census_ref": "1d102fff2d3623777dca0dadaf80a31eb6d6caab",
+  "as_of_date": "2026-12-03",
+  "primary_cutoff": "Before all 12 Sunday games; official final inactives not assumed",
+  "case_rows": 78,
+  "unique_game_player_rows": 63,
+  "counts": {
+    "not_selected_qb": 39,
+    "stale_snapshot_ir": 1,
+    "known_roster_role_unknown": 4,
+    "availability_watch": 4,
+    "conditional_empirical_role": 3,
+    "known_depth_or_special_teams": 5,
+    "admit_depth_role": 1,
+    "already_modeled_alternative": 6
+  },
+  "projection_ready": false,
+  "notes": [
+    "Admit depth role does not mean allocate positive share or mark active on gameday; conditional empirical role is dormant until verified clearance. Current unknowns remain unknown.",
+    "Published on the existing isolated evidence-only branch. No simulation or frozen output changed."
+  ],
+  "rows": [
+    {
+      "game": "2026_13_BUF_NE",
+      "team": "BUF",
+      "gsis": "00-0034577",
+      "player": "Kyle Allen",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "buf_ne_confirmed"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_BUF_NE",
+      "team": "NE",
+      "gsis": "00-0039851",
+      "player": "Drake Maye",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "buf_ne_confirmed"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [
+        "https://www.patriots.com/news/game-preview-patriots-vs-bills-nfl-week-13",
+        "https://www.nfl.com/injuries/league/2026/REG13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_BUF_NE",
+      "team": "NE",
+      "gsis": "00-0041123",
+      "player": "Behren Morton",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "buf_ne_confirmed"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "gsis": "00-0038102",
+      "player": "Kenny Pickett",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "gsis": "00-0039342",
+      "player": "Xavier Legette",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "stale_snapshot_ir",
+      "evidence_note": "Active in older snapshot only; official IR. Already absent from updated feed.",
+      "sources": [
+        "https://www.panthers.com/news/panthers-place-xavier-legette-on-ir-activate-jonathon-brooks"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "gsis": "00-0039344",
+      "player": "Jonathon Brooks",
+      "pos": "RB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_roster_role_unknown",
+      "evidence_note": "Activated to 53 and full practice; does not establish Week 13 offensive split. Watch, not zero-share as fact.",
+      "sources": [
+        "https://www.panthers.com/news/panthers-place-xavier-legette-on-ir-activate-jonathon-brooks",
+        "https://www.nfl.com/injuries/league/2026/REG13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "gsis": "00-0041149",
+      "player": "Haynes King",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "gsis": "00-0032950",
+      "player": "Carson Wentz",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [
+        "https://www.vikings.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "gsis": "00-0035228",
+      "player": "Kyler Murray",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [
+        "https://www.vikings.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "gsis": "00-0035891",
+      "player": "Cody White",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_roster_role_unknown",
+      "evidence_note": "Claim and WR3 verify eligibility context; team expects special-teams contribution and needs offensive onboarding. No quantified offensive usage.",
+      "sources": [
+        "https://www.vikings.com/news/kirk-cousins-reconnecting-jordan-addison-return-to-receivers-mix",
+        "https://www.vikings.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "gsis": "00-0040494",
+      "player": "Max Brosmer",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "car_min_rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [
+        "https://www.vikings.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CIN_CLE",
+      "team": "CIN",
+      "gsis": "00-0026158",
+      "player": "Joe Flacco",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "gsis": "00-0040704",
+      "player": "Dillon Gabriel",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "gsis": "00-0041092",
+      "player": "Taylen Green",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "gsis": "00-0041342",
+      "player": "Dillon Bell",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_roster_role_unknown",
+      "evidence_note": "Signed to active roster Dec 1. No verified offensive role yet.",
+      "sources": [
+        "https://www.clevelandbrowns.com/team/transactions/2026"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_DET_ATL",
+      "team": "DET",
+      "gsis": "00-0033949",
+      "player": "Joshua Dobbs",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_DET_ATL",
+      "team": "ATL",
+      "gsis": "00-0027973",
+      "player": "Andy Dalton",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_DET_ATL",
+      "team": "ATL",
+      "gsis": "00-0041194",
+      "player": "Jack Strand",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_GB_NO",
+      "team": "GB",
+      "gsis": "00-0028118",
+      "player": "Tyrod Taylor",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_GB_NO",
+      "team": "NO",
+      "gsis": "00-0037013",
+      "player": "Zach Wilson",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_GB_NO",
+      "team": "NO",
+      "gsis": "00-0040743",
+      "player": "Tyler Shough",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [
+        "https://www.neworleanssaints.com/news/morning-break-spencer-rattler-expected-to-start-vs-packers-kool-aid-mckinstry-earns-praise-new-orleans-news-headlines-12-2-2026"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "gsis": "00-0036556",
+      "player": "Brevin Jordan",
+      "pos": "TE",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "availability_watch",
+      "evidence_note": "Week 12 OUT (finger/foot); no verified Week 13 return. Prior out is not current designation.",
+      "sources": [
+        "https://www.houstontexans.com/news/week-12-injury-report-texans-vs-ravens"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "gsis": "00-0036898",
+      "player": "Davis Mills",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "gsis": "00-0038608",
+      "player": "Kayshon Boutte",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "conditional_empirical_role",
+      "evidence_note": "Only unmodeled active board candidate; actual season usage verified, but Week 12 OUT and Week 13 practice status not a gameday determination. Admit if cleared using Houston usage and validate feed on new inputs.",
+      "sources": [
+        "https://www.houstontexans.com/team/players-roster/kayshon-boutte/logs/",
+        "https://www.houstontexans.com/news/week-12-injury-report-texans-vs-ravens",
+        "https://www.nfl.com/injuries/league/2026/REG13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "gsis": "00-0040203",
+      "player": "Will Howard",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "gsis": "00-0041397",
+      "player": "Kaden Wetjen",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "known_depth_or_special_teams",
+      "evidence_note": "Depth receiver and return role; inactive Week 12. No verified Week 13 offensive usage.",
+      "sources": [
+        "https://www.steelers.com/team/depth-chart/app",
+        "https://www.steelers.com/news/steelers-inactives-for-week-12-vs-broncos"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "gsis": "00-0041490",
+      "player": "Eli Heidenreich",
+      "pos": "RB",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "known_depth_or_special_teams",
+      "evidence_note": "Depth RB and special teams history; inactive Week 12. No verified Week 13 offensive usage.",
+      "sources": [
+        "https://www.steelers.com/team/depth-chart/app",
+        "https://www.steelers.com/news/steelers-inactives-for-week-12-vs-broncos"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "gsis": "00-0041565",
+      "player": "Drew Allar",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "legacy"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_JAX_CHI",
+      "team": "JAX",
+      "gsis": "00-0040234",
+      "player": "Quinn Ewers",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "gsis": "00-0028986",
+      "player": "Case Keenum",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "gsis": "00-0038416",
+      "player": "Tyson Bagent",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "gsis": "00-0040126",
+      "player": "Colston Loveland",
+      "pos": "TE",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "conditional_empirical_role",
+      "evidence_note": "Established starting tight end, started 11 games; week-to-week knee and DNP. Reintroduce only if cleared and with validated rolling usage.",
+      "sources": [
+        "https://www.chicagobears.com/news/colston-loveland-week-to-week-with-knee-injury",
+        "https://www.chicagobears.com/team/injury-report/"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0035100",
+      "player": "Jake Browning",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0038794",
+      "player": "Jaleel McLaughlin",
+      "pos": "RB",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "admit_depth_role",
+      "evidence_note": "Signed after waivers; charted behind Hampton amid Vidal's expected absence. No Chargers game workload yet, so add eligibility/reserve-depth representation; do not hand-set a split.",
+      "sources": [
+        "https://www.chargers.com/news/claim-running-back-jaleel-mclaughlin-2026",
+        "https://www.chargers.com/news/depth-chart-2026-season",
+        "https://www.chargers.com/news/injury-update-justin-herbert-kimani-vidal-omarion-hampton-fantasy-week-13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0039391",
+      "player": "Kimani Vidal",
+      "pos": "RB",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "availability_watch",
+      "evidence_note": "Coach expects at least two weeks missed; Week 13 DNP. Not a missing active projection.",
+      "sources": [
+        "https://www.chargers.com/news/injury-update-justin-herbert-kimani-vidal-omarion-hampton-fantasy-week-13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0040464",
+      "player": "DJ Uiagalelei",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "herbert_cleared"
+      ],
+      "alternative_feed": [
+        "uiagalelei_if_herbert_out"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0041550",
+      "player": "Brenen Thompson",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "availability_watch",
+      "evidence_note": "Backup WR, hamstring limited practice after missing previous game; no established Week 13 workload.",
+      "sources": [
+        "https://www.chargers.com/news/depth-chart-2026-season",
+        "https://www.nfl.com/injuries/league/2026/REG13"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "TB",
+      "gsis": "00-0035282",
+      "player": "Easton Stick",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "TB",
+      "gsis": "00-0041251",
+      "player": "Jalon Daniels",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "herbert_cleared",
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_LAC_TB",
+      "team": "LAC",
+      "gsis": "00-0036355",
+      "player": "Justin Herbert",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "uiagalelei_if_herbert_out"
+      ],
+      "alternative_feed": [
+        "herbert_cleared"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "gsis": "00-0038728",
+      "player": "Jared Wayne",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_depth_or_special_teams",
+      "evidence_note": "Depth receiver behind Douglas; no validated Week 13 workload.",
+      "sources": [
+        "https://www.miamidolphins.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "gsis": "00-0040398",
+      "player": "Brady Cook",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "gsis": "00-0041077",
+      "player": "Justin Joly",
+      "pos": "TE",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_depth_or_special_teams",
+      "evidence_note": "TE4 on current depth; no verified Week 13 workload.",
+      "sources": [
+        "https://www.miamidolphins.com/team/depth-chart"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "gsis": "00-0035264",
+      "player": "Jarrett Stidham",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "gsis": "00-0036879",
+      "player": "Sam Ehlinger",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "gsis": "00-0041133",
+      "player": "Dallen Bentley",
+      "pos": "TE",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "known_depth_or_special_teams",
+      "evidence_note": "TE4 on current depth; no verified Week 13 workload.",
+      "sources": [
+        "https://www.denverbroncos.com/team/depth-chart/depth-chart-main"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "PHI",
+      "gsis": "00-0038400",
+      "player": "Tanner McKee",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "PHI",
+      "gsis": "00-0040891",
+      "player": "Cole Payton",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0026300",
+      "player": "Josh Johnson",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0037157",
+      "player": "Bam Knight",
+      "pos": "RB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "conditional_empirical_role",
+      "evidence_note": "Arizona RB2, Week 12 had 8 carries for 54 yards, but coach expects him to miss Week 13 and league report DNP. Admit only with contrary clearance evidence.",
+      "sources": [
+        "https://www.azcardinals.com/team/depth-chart-app",
+        "https://www.azcardinals.com/news/zach-carter-activated-to-roster-after-injured-reserve-stint",
+        "https://fantasy-www.nfl.com/players/bam-knight/stats/logs/"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0039577",
+      "player": "Kedon Slovis",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional"
+      ],
+      "alternative_feed": [
+        "phi_ari_slovis_conditional"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0040534",
+      "player": "Ke'Shawn Williams",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "known_roster_role_unknown",
+      "evidence_note": "Claimed to Arizona active roster Dec 1 and charted depth receiver behind Fehoko; no verified workload.",
+      "sources": [
+        "https://www.azcardinals.com/team/depth-chart-app",
+        "https://www.azcardinals.com/team/transactions/2026"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0041203",
+      "player": "Joey Aguilar",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_beck_conditional",
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "gsis": "00-0041561",
+      "player": "Carson Beck",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "phi_ari_slovis_conditional"
+      ],
+      "alternative_feed": [
+        "phi_ari_beck_conditional"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_SF_NYG",
+      "team": "SF",
+      "gsis": "00-0037834",
+      "player": "Brock Purdy",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "sf_nyg_mac_conditional"
+      ],
+      "alternative_feed": [
+        "sf_nyg_purdy_conditional"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_SF_NYG",
+      "team": "SF",
+      "gsis": "00-0040589",
+      "player": "Kurtis Rourke",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "sf_nyg_mac_conditional",
+        "sf_nyg_purdy_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_SF_NYG",
+      "team": "NYG",
+      "gsis": "00-0031503",
+      "player": "Jameis Winston",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "sf_nyg_mac_conditional",
+        "sf_nyg_purdy_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_SF_NYG",
+      "team": "NYG",
+      "gsis": "00-0038998",
+      "player": "Jake Haener",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "sf_nyg_mac_conditional",
+        "sf_nyg_purdy_conditional"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_SF_NYG",
+      "team": "SF",
+      "gsis": "00-0036972",
+      "player": "Mac Jones",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "sf_nyg_purdy_conditional"
+      ],
+      "alternative_feed": [
+        "sf_nyg_mac_conditional"
+      ],
+      "triage": "already_modeled_alternative",
+      "evidence_note": "This QB is already represented in an alternate case of the same game.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "gsis": "00-0032268",
+      "player": "Marcus Mariota",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "gsis": "00-0041040",
+      "player": "Antonio Williams",
+      "pos": "WR",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "availability_watch",
+      "evidence_note": "Coach confirmed meniscus surgery with no clear return timeline; Week 13 DNP.",
+      "sources": [
+        "https://www.commanders.com/news/final-thoughts-updates-at-the-wr-position",
+        "https://www.commanders.com/news/commanders-vs-titans-week-13-injury-report-2026"
+      ],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "gsis": "00-0041117",
+      "player": "Athan Kaliakmanis",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    },
+    {
+      "game": "2026_13_WAS_TEN",
+      "team": "TEN",
+      "gsis": "00-0033869",
+      "player": "Mitchell Trubisky",
+      "pos": "QB",
+      "unmodeled_cases": [
+        "rebuild"
+      ],
+      "alternative_feed": [],
+      "triage": "not_selected_qb",
+      "evidence_note": "This case models a different QB. This audit does not infer a backup start, new eligibility, or a nonzero injury substitution share.",
+      "sources": [],
+      "projected_workload": null
+    }
+  ]
+}
