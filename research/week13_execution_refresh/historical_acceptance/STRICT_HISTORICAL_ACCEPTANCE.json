@@ -1,0 +1,806 @@
+{
+  "schema": "independent-historical-acceptance-audit/1",
+  "result": "FAIL_INSUFFICIENT_PROSPECTIVE_COVERAGE",
+  "audit_is_not_unpublished_codex_validator": true,
+  "source_archive": "bddb124fdc6528857926a689e1d40daf977b2d27",
+  "executable_revision": "41e8387c74d1c11d134adb3ef9e3be572a7cc426",
+  "projection_ready": false,
+  "protocol_bytes_unchanged": true,
+  "archive_bytes_unchanged": true,
+  "legacy_evaluation_status": "UNSCORABLE_INSUFFICIENT_COVERAGE",
+  "legacy_distinct_scored_games": 19,
+  "required_games": 30,
+  "required_weeks": 3,
+  "official_gamebook_bytes_and_result_checked": 19,
+  "new_games_certified_strict": 0,
+  "strict_count": "NOT_CERTIFIED",
+  "upper_bound_fixed_selection_after_confirmed_late_lock": 18,
+  "minimum_shortfall_at_upper_bound": 12,
+  "late_original_selection": [
+    "2026_11_NYJ_LAC"
+  ],
+  "alternate_selected": false,
+  "strict_gamebook_provenance_in_original_score_count": 0,
+  "separate_PR134_research_scores_included": false,
+  "per_game": [
+    {
+      "game_id": "2026_10_BUF_NYJ",
+      "original_selected_lock": "snapshots/2026_10_BUF_NYJ/20261112T172055Z",
+      "lock_sha256": "93f6a0687ce0321d01bfd8f6879559d88d793da69cd2fc655db65dccfca123a5",
+      "official_source": {
+        "game_id": "2026_10_BUF_NYJ",
+        "actual_kickoff_utc": "2026-11-15T18:03:00+00:00",
+        "bytes": "340017",
+        "sha256": "19f04098343b73fd0633519f68469a65e877a9a7270b5e299b167cbbcb947527",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1794829722/gamecenter/ab789ac9-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 12,
+        "away_score": 31,
+        "quarters": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "08b8cee290833378623db9d50baa561515c03e4a",
+        "committed_utc": "2026-11-12T17:27:09Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_10_BUF_NYJ%2F20261112T172055Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_10_WAS_NYG",
+      "original_selected_lock": "snapshots/2026_10_WAS_NYG/20261112T171258Z",
+      "lock_sha256": "3dafbb6e134b85e2fea1dec2b968dde07224bb7ba39b9f0ccd45bdad50ccd53d",
+      "official_source": {
+        "game_id": "2026_10_WAS_NYG",
+        "actual_kickoff_utc": "2026-11-13T01:15:00+00:00",
+        "bytes": "337942",
+        "sha256": "12c818cc26344849773621c74100defb2ad8e5cecfb343b8e28a9df44a8f0d3f",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1794570519/gamecenter/ab5828d9-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 21,
+        "away_score": 24,
+        "quarters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "8c2e60235bdc83d2b309000b0dcc2823f3c4d32a",
+        "committed_utc": "2026-11-12T17:14:35Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_10_WAS_NYG%2F20261112T171258Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_ARI_KC",
+      "original_selected_lock": "snapshots/2026_11_ARI_KC/20261122T124043Z",
+      "lock_sha256": "7459712fd4c7eeb7b3abdfbf7f8e75ab57693179309a27d1a3d16bc59927c0a2",
+      "official_source": {
+        "game_id": "2026_11_ARI_KC",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "333091",
+        "sha256": "1ef30f49428bdb588ed4f361df53ab21a86d72164d287deaf91fefaca7ac086e",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434524/gamecenter/ab999891-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 34,
+        "away_score": 7,
+        "quarters": [
+          [
+            14,
+            0
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "fdd17ef17c01af8c321e8e4a5a438fda2641d70b",
+        "committed_utc": "2026-11-22T12:40:44Z",
+        "github_signature_verified_utc": "2026-11-22T12:40:54Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_ARI_KC%2F20261122T124043Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "original_selected_lock": "snapshots/2026_11_BAL_CAR/20261122T130129Z",
+      "lock_sha256": "5a4bb59f88e76130869f09b87abc63d8f152f03b06c6410e87d4d907147104e4",
+      "official_source": {
+        "game_id": "2026_11_BAL_CAR",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "342970",
+        "sha256": "069c85bd7890102a19db5ca9fef08d5619a7bef3c1dcd3b8ee72e890a7e78eb1",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434528/gamecenter/ab998b7f-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 35,
+        "away_score": 33,
+        "quarters": [
+          [
+            7,
+            12
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            3,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "08b92cb1ba597c5240066808d1784f1191af0968",
+        "committed_utc": "2026-11-22T14:07:57Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_BAL_CAR%2F20261122T130129Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_CIN_WAS",
+      "original_selected_lock": "snapshots/2026_11_CIN_WAS/20261124T004416Z",
+      "lock_sha256": "41163338930631659e9bd90dc837ac12943acc9cd391fa330926775166a6d118",
+      "official_source": {
+        "game_id": "2026_11_CIN_WAS",
+        "actual_kickoff_utc": "2026-11-24T01:16:00+00:00",
+        "bytes": "335077",
+        "sha256": "e15b3e35b67a09ffcff842951835edeecbd41e40f5e1682617088841f972dbc0",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795520925/gamecenter/abbf25b8-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 22,
+        "away_score": 20,
+        "quarters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            3
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "79cad7336375250787b66106d142551cdf1b101d",
+        "committed_utc": "2026-11-24T00:49:10Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_CIN_WAS%2F20261124T004416Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_JAX_NYG",
+      "original_selected_lock": "snapshots/2026_11_JAX_NYG/20261122T132112Z",
+      "lock_sha256": "3bf5261cbddc4563d5662525e93dfdded7c8dd8249e993a0372e4fe737eb9b2a",
+      "official_source": {
+        "game_id": "2026_11_JAX_NYG",
+        "actual_kickoff_utc": "2026-11-22T21:25:00+00:00",
+        "bytes": "342551",
+        "sha256": "aacba8d420e2a5cb6da4dafc580dbd4c8b96171281396d74e86fdf7e6bfce26e",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434530/gamecenter/ab999b80-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 23,
+        "away_score": 18,
+        "quarters": [
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            12
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "08b92cb1ba597c5240066808d1784f1191af0968",
+        "committed_utc": "2026-11-22T14:07:57Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_JAX_NYG%2F20261122T132112Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_LV_DEN",
+      "original_selected_lock": "snapshots/2026_11_LV_DEN/20261122T202826Z",
+      "lock_sha256": "276d6e135956cdd487e21f6d06328650841101b44a04aaa640a72285e5b59078",
+      "official_source": {
+        "game_id": "2026_11_LV_DEN",
+        "actual_kickoff_utc": "2026-11-22T21:25:00+00:00",
+        "bytes": "339243",
+        "sha256": "caf20c979b11db033a0cf336b10fa0b7684e71c8c06e4009185f33e785751252",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434525/gamecenter/ab99a17b-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 38,
+        "away_score": 24,
+        "quarters": [
+          [
+            3,
+            0
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "b2d0f28cf53647d50cce1f05026ea80f58c1c244",
+        "committed_utc": "2026-11-22T20:57:06Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_LV_DEN%2F20261122T202826Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "original_selected_lock": "snapshots/2026_11_MIA_BUF/20261122T134038Z",
+      "lock_sha256": "761e7d332ce7a13f99a02c087293d2b4aaa8e3408c1ed778e59d0698cc29dd7f",
+      "official_source": {
+        "game_id": "2026_11_MIA_BUF",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "335852",
+        "sha256": "0e4104a41b86910d142bf060c6c7239de1dd463a5434b99b297d53d6e51d5041",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434524/gamecenter/ab998769-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 26,
+        "away_score": 9,
+        "quarters": [
+          [
+            6,
+            0
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "bd6c9de6f9a19c9eeb49eb124ee28bc6fc8e09e5",
+        "committed_utc": "2026-11-22T13:40:39Z",
+        "github_signature_verified_utc": "2026-11-22T13:40:42Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_MIA_BUF%2F20261122T134038Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_MIN_SF",
+      "original_selected_lock": "snapshots/2026_11_MIN_SF/20261122T160535Z",
+      "lock_sha256": "32c00d73e1500614974229e0e259c8f86fa0e1ee103d604810ff9ac0af7ce35c",
+      "official_source": {
+        "game_id": "2026_11_MIN_SF",
+        "actual_kickoff_utc": "2026-11-23T01:24:00+00:00",
+        "bytes": "332672",
+        "sha256": "041ad676bc50ffe0691d54367d85fceea930f120ec0b3bc2b6ea1110fdbb49cd",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434527/gamecenter/abbf2213-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 35,
+        "away_score": 10,
+        "quarters": [
+          [
+            7,
+            7
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "b815e5bf02730dc9122e49549c8661ed4df4730f",
+        "committed_utc": "2026-11-22T16:05:35Z",
+        "github_signature_verified_utc": "2026-11-22T16:05:39Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_MIN_SF%2F20261122T160535Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "original_selected_lock": "snapshots/2026_11_NO_CHI/20261122T140056Z",
+      "lock_sha256": "9a0fbf9b2c8cd2fa527bbafa9da3de3ff1f888e41539867d4f6a7a30bf3965c4",
+      "official_source": {
+        "game_id": "2026_11_NO_CHI",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "333909",
+        "sha256": "30fdabea12c57922e9ef2d69fa8e1b35c5c8eeaeb0e3ff07221ce14d94f4fc51",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434525/gamecenter/ab998f5e-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 21,
+        "away_score": 13,
+        "quarters": [
+          [
+            3,
+            0
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "832c5693255e4b481bc1c4bfe12c175fb4173edd",
+        "committed_utc": "2026-11-22T14:00:56Z",
+        "github_signature_verified_utc": "2026-11-22T14:00:59Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_NO_CHI%2F20261122T140056Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_NYJ_LAC",
+      "original_selected_lock": "snapshots/2026_11_NYJ_LAC/20261122T203323Z",
+      "lock_sha256": "88ce6869e24eae59cf2026c76b3d7d8241d73324b74c917812a07c65476c5db5",
+      "official_source": {
+        "game_id": "2026_11_NYJ_LAC",
+        "actual_kickoff_utc": "2026-11-22T21:05:00+00:00",
+        "bytes": "330984",
+        "sha256": "0303150e9e304014ff7c92b679530e37a5c832bf33bfe309491b837ecbb961bd",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434529/gamecenter/ab999e6f-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 24,
+        "away_score": 27,
+        "quarters": [
+          [
+            3,
+            3
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            14,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "dfce2fa622c0d4d4429a2d18a129e82e8eea88fc",
+        "committed_utc": "2026-11-22T21:08:00Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_NYJ_LAC%2F20261122T203323Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "REJECTED_POST_KICKOFF_COMMIT"
+    },
+    {
+      "game_id": "2026_11_PIT_PHI",
+      "original_selected_lock": "snapshots/2026_11_PIT_PHI/20261122T154613Z",
+      "lock_sha256": "e1e0be02126fef857d5378782d44531177024b06c24d3a37f8d711fa8021a944",
+      "official_source": {
+        "game_id": "2026_11_PIT_PHI",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "336718",
+        "sha256": "f34056869fecde110de1eb55cb8c4b4bdbfb7c3ebb21eabc1f67429275402751",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434525/gamecenter/abbf1908-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 19,
+        "away_score": 16,
+        "quarters": [
+          [
+            13,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "c13b9929a4965a684846ff0edbca49e8e0ea9eb2",
+        "committed_utc": "2026-11-22T15:46:14Z",
+        "github_signature_verified_utc": "2026-11-22T15:46:17Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_PIT_PHI%2F20261122T154613Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "original_selected_lock": "snapshots/2026_11_TB_DET/20261122T142118Z",
+      "lock_sha256": "56fcdf3253d2cb965ca9d5e907412f855a0a298b957e09baefd8d142578e8dd2",
+      "official_source": {
+        "game_id": "2026_11_TB_DET",
+        "actual_kickoff_utc": "2026-11-22T18:03:00+00:00",
+        "bytes": "334550",
+        "sha256": "0874a2f9461346e8eae80fa54b6e617d4a8f3ed8f117d3ee4c27fa7077520995",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434527/gamecenter/ab999586-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 31,
+        "away_score": 21,
+        "quarters": [
+          [
+            0,
+            0
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "d8783fac9d9ebae6f7e87b4d8a3fdb0b81c5b163",
+        "committed_utc": "2026-11-22T14:21:19Z",
+        "github_signature_verified_utc": "2026-11-22T14:21:22Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_TB_DET%2F20261122T142118Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "original_selected_lock": "snapshots/2026_11_TEN_DAL/20261122T144305Z",
+      "lock_sha256": "8673e3a887629094a5deace76d11572621cd892af57f8dfacc956bdee3287d1e",
+      "official_source": {
+        "game_id": "2026_11_TEN_DAL",
+        "actual_kickoff_utc": "2026-11-22T18:02:00+00:00",
+        "bytes": "341619",
+        "sha256": "1d2d1bd9f7c386f7fbb9fbb976efae3b1466423fe4afb5f1177fb9b12dd31ca7",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795434524/gamecenter/ab99929a-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 51,
+        "away_score": 30,
+        "quarters": [
+          [
+            13,
+            3
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "92e120bef37d42c5a334d639017e6979f30e47e7",
+        "committed_utc": "2026-11-22T14:43:05Z",
+        "github_signature_verified_utc": "2026-11-22T14:43:09Z",
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_11_TEN_DAL%2F20261122T144305Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "original_selected_lock": "snapshots/2026_12_CAR_TB/20261201T004214Z",
+      "lock_sha256": "6e7df3ea5905c92c0b678881fde1b51f665dfcf57bdae96aa3893ea1361b9d1c",
+      "official_source": {
+        "game_id": "2026_12_CAR_TB",
+        "actual_kickoff_utc": "2026-12-01T01:16:00+00:00",
+        "bytes": "339664",
+        "sha256": "686d47961b1d873e249a4259b7db5708f7c113e8d1b83c0364ecfd69d293f499",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1796125728/gamecenter/abdfe629-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 20,
+        "away_score": 38,
+        "quarters": [
+          [
+            0,
+            3
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "39a8cabbee7aaefcfa71b032e02e840ed560716e",
+        "committed_utc": "2026-12-01T00:46:45Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_12_CAR_TB%2F20261201T004214Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "original_selected_lock": "snapshots/2026_12_DEN_PIT/20261127T111648Z",
+      "lock_sha256": "5e4b814400c0104b04cc9483afe62a3381bf928c7843ffb37571f42fcaed8380",
+      "official_source": {
+        "game_id": "2026_12_DEN_PIT",
+        "actual_kickoff_utc": "2026-11-27T20:02:00+00:00",
+        "bytes": "335126",
+        "sha256": "eea8b624811f8bda6d3c3b18ed08c4b8f4c61cf35ed11acedee91aff675a2ff8",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795866526/gamecenter/abbf352d-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 27,
+        "away_score": 5,
+        "quarters": [
+          [
+            14,
+            0
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "09555ad92e2c2bee90ca94adaa15b8f82d3daa32",
+        "committed_utc": "2026-11-27T11:20:29Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_12_DEN_PIT%2F20261127T111648Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "original_selected_lock": "snapshots/2026_12_KC_BUF/20261127T003024Z",
+      "lock_sha256": "72b47cb683a533548af9e6dba581bafd69cc1a08a263a74450ee8c937b49721d",
+      "official_source": {
+        "game_id": "2026_12_KC_BUF",
+        "actual_kickoff_utc": "2026-11-27T01:29:00+00:00",
+        "bytes": "331942",
+        "sha256": "7672b3cf7750fd512a428abc244871f797ee569d9b2d7c5ba5e7d9d4427cfe27",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf321b-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 13,
+        "away_score": 10,
+        "quarters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "628b746bac1a311edd451f0783c6a92bd04cf5db",
+        "committed_utc": "2026-11-27T00:35:25Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_12_KC_BUF%2F20261127T003024Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "original_selected_lock": "snapshots/2026_12_LV_CLE/20261130T003208Z",
+      "lock_sha256": "766ef1e98b705954df6eecbe3828dd981391de5a3995ae82776e060f0a87a135",
+      "official_source": {
+        "game_id": "2026_12_LV_CLE",
+        "actual_kickoff_utc": "2026-11-30T01:23:00+00:00",
+        "bytes": "336301",
+        "sha256": "8c9f828812801e1b67ed03b113f5684ed5201c8c4f848d5991750e473438e600",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1796039333/gamecenter/abbf3c97-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 13,
+        "away_score": 16,
+        "quarters": [
+          [
+            0,
+            0
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "9de9fc88b03eae9ab8f713ba57450368a38c3cf2",
+        "committed_utc": "2026-11-30T00:37:36Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_12_LV_CLE%2F20261130T003208Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "original_selected_lock": "snapshots/2026_12_NE_LAC/20261129T203541Z",
+      "lock_sha256": "8071be0e11cafe45f3654a00d5ad2a3fd551308353baa999e772921c305a0fa6",
+      "official_source": {
+        "game_id": "2026_12_NE_LAC",
+        "actual_kickoff_utc": "2026-11-29T21:05:00+00:00",
+        "bytes": "337713",
+        "sha256": "31ba886984add54c6e475264eb6bdfdb80da340de8029fc6dc14539129b9bfcd",
+        "official_gamebook_url": "https://static.www.nfl.com/image/upload/v1796039331/gamecenter/abdfe0ab-4feb-11f1-abca-2c54536568a9.pdf",
+        "home_score": 10,
+        "away_score": 35,
+        "quarters": [
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "score_matches_official_final_and_regulation": true,
+      "score_persisted_official_provenance": false,
+      "commit_history": {
+        "sha": "be3bbe4e92a41aa5feb3a198bd65f6a49947edcf",
+        "committed_utc": "2026-11-29T20:39:37Z",
+        "github_signature_verified_utc": null,
+        "source": "https://api.github.com/repos/GhostPapii21/nfl-matchup-database/commits?sha=bddb124fdc6528857926a689e1d40daf977b2d27&path=snapshots%2F2026_12_NE_LAC%2F20261129T203541Z%2FLOCK.json&per_page=50"
+      },
+      "independent_status": "NOT_CERTIFIED_STRICT_VALIDATOR_UNAVAILABLE"
+    }
+  ]
+}
