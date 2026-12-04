@@ -31,6 +31,7 @@ import pandas as pd
 
 from dashboard import extras as X
 from dashboard import opportunity as O
+from sunday.grinder import evaluate as evaluate_grinder
 
 SCHEMA = "sunday-player-board/1"
 ROOT = Path(__file__).resolve().parents[1]
@@ -1023,6 +1024,16 @@ def from_packet(packet: dict, *, situational: dict | None = None, pools: dict | 
             "baselines": baselines, "snap_note": snap_note,
         }
     board = assemble(spec, n=n, seed=seed)
+    grinder_inputs = packet.get("grinder_inputs") or {}
+    # Do not accept profiles belonging to a different matchup.
+    if set((grinder_inputs.get("teams") or {}).keys()) != {home, away}:
+        grinder_inputs = {**grinder_inputs, "teams": {}}
+    env = evaluate_grinder(grinder_inputs, as_of=packet.get("generated_utc"),
+                           kickoff=game.get("kickoff_utc"))
+    board["grinder_environment"] = env
+    for team in board.get("teams") or []:
+        for player in team.get("players") or []:
+            player["grinder_environment_tag"] = env["tag"]
     board["packet_generated_utc"] = packet.get("generated_utc")
     board["packet_status"] = packet.get("status")
     if snap_note:
@@ -1190,6 +1201,9 @@ def render_markdown(board: dict) -> str:
     lines = [f"# Player board {board.get('game_id')}", "",
              f"Schema `{board.get('schema')}`. projection_ready={board.get('projection_ready')}. Research only.",
              f"As of: {board.get('as_of')}.", ""]
+    env = board.get("grinder_environment") or {}
+    lines.append(f"Grinder environment: {env.get('grinder_game_flag')}; {env.get('tag') or 'no active tag'}. Diagnostic only.")
+    lines.append("")
     lines.append("## Models")
     for row in board.get("models") or []:
         flag = "ran" if row.get("invoked") else "not run"
