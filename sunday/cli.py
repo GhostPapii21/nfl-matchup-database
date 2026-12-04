@@ -38,6 +38,7 @@ def parser() -> argparse.ArgumentParser:
     pre.add_argument("--game", required=True, help="schedule game id, for example 2026_12_DEN_PIT")
     game = sub.add_parser("game", parents=[common], help="write one research projection packet")
     game.add_argument("--game", required=True, help="schedule game id, for example 2026_12_DEN_PIT")
+    game.add_argument("--breakout-input", type=Path, help="run only opt-in pregame player breakout research")
     slate = sub.add_parser("slate", parents=[common], help="discover games and run them with bounded concurrency")
     slate.add_argument("--week", type=int, help="limit to this NFL week number")
     slate.add_argument("--date", dest="on_date", help="limit to this calendar date, YYYY-MM-DD")
@@ -71,10 +72,12 @@ def _entry(repo: Path, game_id: str):
 
 
 def _emit_game(packet: dict) -> int:
+    if packet.get("breakout_error"):
+        print(f"sunday: breakout refused: {packet['breakout_error']}")
     wall = (packet.get("runtime") or {}).get("wall_seconds")
     mem = ((packet.get("runtime") or {}).get("memory") or {}).get("detail")
     print(f"sunday: {packet.get('game_id')} {packet.get('result')} wall={wall}s {mem}")
-    return execute.exit_code(str(packet.get("result")))
+    return max(execute.exit_code(str(packet.get("result"))), packet.get("breakout_exit_code") or 0)
 
 
 def main(argv=None) -> int:
@@ -148,14 +151,21 @@ def main(argv=None) -> int:
     _games, entry, code = _entry(repo, args.game)
     if code:
         return code
+    breakout_input = getattr(args, "breakout_input", None)
+    if breakout_input is not None and args.out is None:
+        print("sunday: opt-in breakout requires a separate --out directory")
+        return 1
     out = args.out or (repo / "sunday" / "runs" / args.game)
     command = f"python -m sunday {args.cmd} --game {args.game} --as-of {preflight.iso(as_of)}"
     if args.market:
         command += " --market"
+    if breakout_input is not None:
+        command += " --breakout-input <evidence>"
     packet = execute.run_game(repo=repo, game_id=args.game, out_dir=out, as_of=as_of, market=args.market,
                               min_free_mb=args.min_free_mb, entry=entry, measure_memory=True, command=command,
-                              invoke_stack=args.cmd == "game")
-    print(f"sunday: wrote {out / 'report.md'}")
+                              invoke_stack=args.cmd == "game",
+                              breakout_input=breakout_input)
+    print(f"sunday: wrote {out / ('breakout_research.json' if breakout_input is not None else 'report.md')}")
     return _emit_game(packet)
 
 

@@ -24,6 +24,8 @@ Research only.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import re
 import json
 import math
 import urllib.request
@@ -271,7 +273,165 @@ def six_picks(rs: list, avail: list, k: int = 6) -> list:
 MK = {"receptions": "catches", "receiving_yards": "receiving yards", "rushing_yards": "rushing yards"}
 
 
-def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=None) -> dict:
+_BREAKOUT_METRICS = ("targets", "rec_yds", "rush_yds", "rush_rec_yds")
+
+
+def _breakout_number(value, *, probability=False):
+    if value is None:
+        return None
+    if type(value) not in (float, int) or not math.isfinite(value) or (
+            probability and not 0 <= value <= 1):
+        raise ValueError("nonfinite or invalid breakout metric")
+    return value
+
+
+def _breakout_tail(value):
+    if value is None:
+        return None
+    if (not isinstance(value, dict) or type(value.get("n")) is not int or value["n"] < 1
+            or not isinstance(value.get("basis"), str) or value.get("probability") is None):
+        raise ValueError("invalid breakout probability evidence")
+    return {"probability": _breakout_number(value["probability"], probability=True),
+            "n": value["n"], "basis": value["basis"]}
+
+
+def _breakout_metrics(source):
+    record = {}
+    for metric in _BREAKOUT_METRICS:
+        m = source.get(metric) or {}
+        stats = {k: _breakout_number(m.get(k)) for k in ("expected", "p90", "p95")}
+        stats["evidence_status"] = str(m.get("evidence_status") or "UNAVAILABLE")
+        if metric != "targets":
+            tails = m.get("thresholds_at_least") or {}
+            stats["thresholds_at_least"] = {k: _breakout_tail(tails.get(k)) for k in ("60", "80", "100")}
+            market = m.get("market_line_tails") or {}
+            lines = []
+            for line in market.get("lines") or []:
+                if any(not isinstance(line.get(k), str) or not line[k]
+                       for k in ("book", "source", "observed_utc")):
+                    raise ValueError("breakout line source identity is incomplete")
+                lines.append({"book": line["book"], "source": line["source"],
+                    "observed_utc": line["observed_utc"], "line": _breakout_number(line["line"]),
+                    "over_market_line_by": [{"yards": _breakout_number(x["yards"]),
+                        "threshold_at_least": _breakout_number(x["threshold_at_least"]),
+                        "exact_tail": _breakout_tail(x.get("exact_tail"))}
+                        for x in line["over_market_line_by"]]})
+            stats["market_line_tails"] = {"status": str(market.get("status") or "UNKNOWN_NO_MATCHED_OBSERVED_LINE"),
+                                           "lines": lines}
+            contrast = m.get("primary_tail_contrast") or {}
+            pairs = {}
+            if contrast.get("status") == "EXACT_ALIGNED_NATIVE_DRAWS":
+                for k, x in contrast.get("thresholds_at_least", {}).items():
+                    delta = _breakout_number(x["delta_probability"])
+                    counts = [x.get(a) for a in ("additional_hits", "lost_hits", "n")]
+                    if (k not in {"60", "80", "100"} or delta is None or not -1 <= delta <= 1
+                            or any(type(n) is not int or n < 0 for n in counts)
+                            or counts[2] < 1 or sum(counts[:2]) > counts[2]
+                            or not math.isclose(delta, (counts[0] - counts[1]) / counts[2], abs_tol=1e-12)):
+                        raise ValueError("invalid aligned-primary breakout contrast")
+                    pairs[k] = dict(zip(("additional_hits", "lost_hits", "n"), counts)) | {"delta_probability": delta}
+            stats["primary_tail_contrast"] = {"status": str(contrast.get("status") or "UNAVAILABLE"),
+                                              "thresholds_at_least": pairs}
+        record[metric] = stats
+    return record
+
+
+def _breakout_team_cases(gid, doc, rows):
+    census = {(r["team"], r["player_id"]): r for r in rows}
+    results = doc.get("team_results") or {}
+    if set(results) - {t for t, _ in census} and rows:
+        raise ValueError("wrong-team breakout metrics")
+    for row in rows:
+        row["cases"] = []
+    for team, result in (results.items() if doc["status"] != "REFUSED" else ()):
+        board = result.get("breakout_board")
+        if board is None:
+            continue
+        expected = {p for t, p in census if t == team}
+        if (result.get("status") != "RESEARCH_EXECUTED"
+                or board.get("schema") != "sim-v7-breakout-board/1"
+                or board.get("research_only") is not True or board.get("projection_ready") is not False
+                or not expected or board.get("census_count") != len(expected)):
+            raise ValueError("invalid team breakout research board")
+        seen = set()
+        covered = set()
+        for case in board["rows"]:
+            pid = case["player_id"]
+            key = (team, pid)
+            if (case.get("game_id") != gid or case.get("team") != team or pid not in expected
+                    or case.get("research_only") is not True or case.get("projection_ready") is not False
+                    or case.get("status") not in {"UNAVAILABLE", "CANDIDATE", "CONDITIONAL"}
+                    or case.get("availability") != census[key]["availability"]):
+                raise ValueError("unverified team breakout case identity")
+            case_key = {k: case.get(k) for k in ("method", "scenario", "mode", "case_id")}
+            if any(x is not None and (not isinstance(x, str) or not x) for x in case_key.values()):
+                raise ValueError("invalid breakout case key")
+            signature = (pid, *case_key.values())
+            if signature in seen:
+                raise ValueError("duplicate breakout case")
+            seen.add(signature)
+            covered.add(pid)
+            blocked = case["status"] == "UNAVAILABLE" or census[key]["availability"] == "unavailable"
+            tags = {k: (case.get("tags") or {}).get(k) for k in ("defensive_shell", "alignment", "personnel", "scheme")}
+            census[key]["cases"].append(case_key | {"status": "UNAVAILABLE" if blocked else case["status"],
+                "tags": tags, **_breakout_metrics({} if blocked else case)})
+        if covered != expected:
+            raise ValueError("team breakout board did not retain the full census")
+    if doc["status"] == "RESEARCH_EXECUTED" and not all(row["cases"] for row in rows):
+        raise ValueError("executed breakout sidecar has missing team cases")
+    for row in rows:
+        if not row["cases"]:
+            row["cases"] = [{"status": "UNAVAILABLE", **_breakout_metrics({})}]
+
+
+def _breakout_sidecar(gid: str, path: Path, expected_sha256: str, teams: set[str]) -> dict:
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_sha256 or ""):
+        raise ValueError("breakout board requires an exact SHA-256 pin")
+    with path.open("rb") as fp:
+        raw = fp.read(16 * 1024 * 1024 + 1)
+    if len(raw) > 16 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("breakout board size or SHA-256 mismatch")
+    doc = json.loads(raw)
+    if (not isinstance(doc, dict) or doc.get("schema") != "nfl-sunday-breakout-sidecar/1"
+            or doc.get("game_id") != gid or doc.get("research_only") is not True
+            or doc.get("projection_ready") is not False or doc.get("forecast_changed") is not False):
+        raise ValueError("breakout board must be same-game and research-only")
+    packet = ROOT / "pregame" / "packets" / gid / "packet.json"
+    if hashlib.sha256(packet.read_bytes()).hexdigest() != doc.get("packet_sha256"):
+        raise ValueError("breakout board does not match current packet SHA-256")
+    status = doc.get("status")
+    if status not in {"RESEARCH_EXECUTED", "RESEARCH_PARTIAL", "REFUSED"}:
+        raise ValueError("unsupported breakout board status")
+    rows, seen = [], set()
+    # A refused producer may have only a partial roster. Never display it as a census.
+    if status == "RESEARCH_EXECUTED" and doc.get("census_verified") is not True:
+        raise ValueError("executed breakout board lacks verified census")
+    if doc.get("census_verified") is True:
+        census = doc.get("census")
+        if not isinstance(census, list) or not census:
+            raise ValueError("verified breakout board has an empty census")
+        keys = ("team", "player_id", "player", "position", "availability", "role_status")
+        for row in census:
+            if not isinstance(row, dict) or any(not isinstance(row.get(k), str) or not row[k] for k in keys):
+                raise ValueError("malformed breakout census row")
+            identity = row["team"], row["player_id"]
+            if identity in seen or row["team"] not in teams:
+                raise ValueError("duplicate or wrong-team breakout census row")
+            seen.add(identity)
+            rows.append({k: row[k] for k in keys})
+        if {row["team"] for row in rows} != teams:
+            raise ValueError("verified breakout census must cover both teams")
+    _breakout_team_cases(gid, doc, rows)
+    return {"status": status, "sha256": expected_sha256, "packet_sha256": doc["packet_sha256"],
+            "research_only": True, "projection_ready": False, "census": rows}
+
+
+def _md_cell(value: str) -> str:
+    import html
+    return html.escape(" ".join(value.splitlines())).replace("|", r"\|")
+
+
+def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=None, breakout_board=None, breakout_board_sha256=None) -> dict:
     board = json.loads((ROOT / "dashboard" / "data" / f"{gid}.json").read_text())
     if inactive is None:
         try:
@@ -287,10 +447,17 @@ def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=
     wx = weather_now(board, offline=offline, fetch=fetch)
     av = availability(board, inactive or {})
     rs = reads(board, wx.get("flag"))
-    return {"game_id": gid, "made_utc": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+    brief = {"game_id": gid, "made_utc": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
             "board_built_utc": board.get("board_built_utc"), "game": board.get("game"), "implied_points": board.get("implied_points"),
             "market": board.get("market"), "weather": wx, "inactives_used": inactive or {}, "availability": av,
             "defenses": [defense_card(s, sep, season, int(board["game"].get("week") or 0) or None) for s in board["sides"].values()], "reads": rs, "picks": six_picks(rs, av)}
+
+    if (breakout_board is None) != (breakout_board_sha256 is None):
+        raise ValueError("breakout board path and SHA-256 must be supplied together")
+    if breakout_board is not None:
+        brief["breakout_observations"] = _breakout_sidecar(
+            gid, Path(breakout_board), breakout_board_sha256, {board["game"]["away"], board["game"]["home"]})
+    return brief
 
 
 def _bg(bg):
@@ -342,6 +509,42 @@ def to_md(b: dict) -> str:
         L.append(f"\nAll {len(b['picks'])} hit together about {p:.1%} of the time if they were independent. Smaller entries fit the model better.")
     else:
         L.append("No read clears the bar yet (book lines missing or too close to even).")
+    breakout = b.get("breakout_observations")
+    if breakout:
+        L += ["", "## 6. Breakout eligibility census (research only)",
+              "This section does not change the forecast, strongest reads, or six picks."]
+        if breakout["status"] == "REFUSED":
+            L.append("No breakout projections were accepted by the evidence checks.")
+        if not breakout["census"]:
+            L.append("A complete verified census is unavailable.")
+        else:
+            L += ["| Team | Player | Stable ID | Position | Availability | Role evidence |",
+                  "|---|---|---|---|---|---|"]
+            for row in breakout["census"]:
+                L.append("| " + " | ".join(_md_cell(row[k]) for k in
+                     ("team", "player", "player_id", "position", "availability", "role_status")) + " |")
+            L += ["", "### Per-player research distributions (no ranking)",
+                  "Thresholds are at least 60/80/100 yards. – means no verified estimate.",
+                  "| Team / stable ID | Method / scenario / case | Metric | Mean | P90 | P95 | P(60/80/100+) | Market +20/+30 | vs aligned primary |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+            for row in breakout["census"]:
+                for case in row["cases"]:
+                    label = " / ".join(str(case[k]) for k in ("method", "scenario", "mode", "case_id") if case.get(k))
+                    for key in _BREAKOUT_METRICS:
+                        metric = case[key]
+                        tails = metric.get("thresholds_at_least") or {}
+                        probs = " / ".join(pct((tails.get(k) or {}).get("probability")) for k in ("60", "80", "100")) if tails else "–"
+                        market = "; ".join(f"{line['book']} {line['line']}: " + ", ".join(
+                            f"+{x['yards']}: {pct((x['exact_tail'] or {}).get('probability'))}"
+                            for x in line["over_market_line_by"]) for line in
+                            (metric.get("market_line_tails") or {}).get("lines", []))
+                        primary = "; ".join(f"{k}: {x['delta_probability']:+.1%}" for k, x in
+                            (metric.get("primary_tail_contrast") or {}).get("thresholds_at_least", {}).items())
+                        fmt = lambda x: "–" if x is None else f"{x:.2f}"
+                        L.append("| " + " | ".join(_md_cell(x) for x in (
+                            f"{row['team']} / {row['player_id']}", f"{label or '–'} ({case['status']})",
+                            key, *(fmt(metric[k]) for k in ("expected", "p90", "p95")), probs,
+                            market or "–", primary or "–")) + " |")
     return "\n".join(L) + "\n"
 
 
@@ -350,17 +553,31 @@ def main(argv=None) -> int:
     ap.add_argument("--game", action="append", required=True)
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--cache", default=str(ROOT / "pregame" / ".cache"))
+    ap.add_argument("--breakout-board", type=Path, help="opt-in same-game research sidecar")
+    ap.add_argument("--breakout-board-sha256", help="independently supplied SHA-256 of the sidecar")
     a = ap.parse_args(argv)
+    if (a.breakout_board is None) != (a.breakout_board_sha256 is None):
+        ap.error("--breakout-board and --breakout-board-sha256 must be supplied together")
+    if a.breakout_board and len(a.game) != 1:
+        ap.error("an explicit breakout sidecar must select exactly one game")
     from dashboard import extras as X
     from dashboard.build import _get
     data = X.Data(Path(a.cache), offline=a.offline, fetch=_get)
     for gid in a.game:
-        b = build(gid, offline=a.offline, data=data)
+        try:
+            b = build(gid, offline=a.offline, data=data, breakout_board=a.breakout_board,
+                      breakout_board_sha256=a.breakout_board_sha256)
+        except (ValueError, OSError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+            if a.breakout_board is None:
+                raise
+            ap.error(f"breakout board refused: {exc}")
         d = ROOT / "research" / "briefs" / str(b["game"]["season"]) / gid
         d.mkdir(parents=True, exist_ok=True)
-        (d / "brief.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
-        (d / "BRIEF.md").write_text(to_md(b))
-        print(f"brief: {d.relative_to(ROOT)}/BRIEF.md  picks={len(b['picks'])} weather_flag={'yes' if b['weather'].get('flag') else 'no'}")
+        stem = "-breakout" if a.breakout_board else ""
+        brief_md = f"BRIEF{stem.upper()}.md"
+        (d / f"brief{stem}.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
+        (d / brief_md).write_text(to_md(b))
+        print(f"brief: {d.relative_to(ROOT)}/{brief_md}  picks={len(b['picks'])} weather_flag={'yes' if b['weather'].get('flag') else 'no'}")
     return 0
 
 

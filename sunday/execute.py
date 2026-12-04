@@ -105,7 +105,8 @@ def _write_game(out_dir: Path, packet: dict) -> dict:
 def run_game(*, repo: Path, game_id: str, out_dir: Path, as_of: datetime, market: bool = False,
              min_free_mb: int = 64, entry: dict | None = None, measure_memory: bool = True,
              command: str | None = None, invoke_stack: bool = False, possession_n: int = 24,
-             period_n: int = 400, player_n: int = 400) -> dict:
+             period_n: int = 400, player_n: int = 400,
+             breakout_input: Path | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     started = False
     if measure_memory:
@@ -132,6 +133,18 @@ def run_game(*, repo: Path, game_id: str, out_dir: Path, as_of: datetime, market
             load_error=load_error, entry=entry, as_of=as_of, market=market, out_dir=out_dir,
             min_free_mb=min_free_mb, command=cmd)
         free = packet.pop("_disk_free_bytes", None)
+        if breakout_input is not None:
+            from sunday.breakout_sidecar import build
+            evidence = build(repo, game_id, pk, packet, breakout_input, as_of=as_of, now=now_utc())
+            # Never rewrite an existing sidecar or an original forecast. A
+            # breakout-only run has no call to the standard forecast stack.
+            try:
+                with (out_dir / "breakout_research.json").open("x", encoding="utf-8") as target:
+                    target.write(json.dumps(evidence, indent=1, sort_keys=True, allow_nan=False) + "\n")
+            except (OSError, TypeError, ValueError) as exc:
+                return {**packet, "breakout_exit_code": 2, "breakout_error": str(exc)}
+            return {**packet, "breakout_exit_code": 0 if evidence["status"] == "RESEARCH_EXECUTED" else 2,
+                    "breakout_research": {"path": "breakout_research.json", "status": evidence["status"]}}
         # A rejected or missing preflight must not become an analytical input.
         # Still emit the per-game refusal/report and keep the slate isolated.
         if invoke_stack and pk is not None and packet.get("result") in {"PASS", "PARTIAL"}:
@@ -159,6 +172,8 @@ def run_game(*, repo: Path, game_id: str, out_dir: Path, as_of: datetime, market
             "git_sha": preflight.git_sha(),
         })
         fail["runtime"] = {"wall_seconds": round(time.perf_counter() - t0, 6), "memory": _memory(measure_memory, started)}
+        if breakout_input is not None:
+            return {**fail, "breakout_exit_code": 2, "breakout_error": str(e)}
         return _write_game(out_dir, fail)
     finally:
         if started:

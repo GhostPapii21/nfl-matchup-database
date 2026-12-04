@@ -1,0 +1,31 @@
+{
+  "trials": 100000,
+  "evidence_scope": "Synthetic regression stress only; not actual prices, player forecasts, or fitted defensive effect",
+  "seed": 13,
+  "primary_suppression_fixture": 0.25,
+  "redistribution_fixture": {
+    "low_volume_depth": 3,
+    "slot": 1
+  },
+  "pass_attempts_per_trial": 34,
+  "non_target_attempts_per_trial": 2,
+  "zero_sum_baseline_and_sensitivity": true,
+  "baseline_unchanged": true,
+  "missing_role_has_no_draws": true,
+  "depth_baseline": {
+    "mean_targets": 2.2699,
+    "targets_p90": 5,
+    "targets_p95": 6,
+    "mean_yards": 16.3005,
+    "yards_p95": 57.3344,
+    "prob_60_plus": 0.04314
+  },
+  "depth_counterfactual": {
+    "mean_targets": 5.6946,
+    "targets_p90": 9,
+    "targets_p95": 10,
+    "mean_yards": 40.7193,
+    "yards_p95": 93.1995,
+    "prob_60_plus": 0.22284
+  }
+}
