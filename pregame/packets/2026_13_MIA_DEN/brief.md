@@ -4,52 +4,52 @@
 
 Market (schedule consensus, not a timestamped quote): DEN -16.5, total 36.5.
 
-Generated 2026-12-03T22:36:53+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-04T08:33:38+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-03T22:36:52+00:00 UTC. At kickoff: 35 F, wind 3 mph NNE, 44% chance of precipitation, Chance Light Snow. During the game: low 33 F, wind up to 3 mph, precipitation chance up to 44%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-04T08:33:36+00:00 UTC. At kickoff: 36 F, wind 6 mph N, 51% chance of precipitation, Chance Light Snow. During the game: low 34 F, wind up to 6 mph, precipitation chance up to 51%. Roof: outdoors. Flags: PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-03T22:30:59Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-04T08:27:37Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | DEN -16.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-03T22:30:59+00:00 |
-| spread | pinnacle | DEN -16.5 | -110 | -104 | 50.7% | 49.3% | 3.4% | 2026-12-03T22:30:59+00:00 |
-| spread | consensus | DEN -16.5 | -112 | -106 | 50.7% | 49.3% | 4.3% | 2026-12-03T22:30:59+00:00 |
-| spread | draftkings | DEN -16.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-03T22:30:59+00:00 |
-| spread | betrivers | DEN -16.5 | -112 | -109 | 50.3% | 49.7% | 5.0% | 2026-12-03T22:30:59+00:00 |
-| spread | betmgm | DEN -16.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-03T22:30:59+00:00 |
-| spread | bet365 | DEN -16.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-03T22:30:59+00:00 |
-| spread | williamhill_us | DEN -16.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-03T22:30:59+00:00 |
-| spread | open | DEN -9.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T22:30:59+00:00 |
-| total | fanduel | Over 36.5 | -111 | -115 | 49.6% | 50.4% | 6.1% | 2026-12-03T22:30:59+00:00 |
-| total | pinnacle | Over 36.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-03T22:30:59+00:00 |
-| total | consensus | Over 36.5 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-03T22:30:59+00:00 |
-| total | draftkings | Over 36.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-12-03T22:30:59+00:00 |
-| total | betrivers | Over 36.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-03T22:30:59+00:00 |
-| total | bet365 | Over 36.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-03T22:30:59+00:00 |
-| total | williamhill_us | Over 36.5 | -103 | -118 | 48.4% | 51.6% | 4.9% | 2026-12-03T22:30:59+00:00 |
-| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-03T22:30:59+00:00 |
-| total | betmgm | Over 36 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-03T22:30:59+00:00 |
-| moneyline | fanduel | DEN | -2200 | +1100 | 92.0% | 8.0% | 4.0% | 2026-12-03T22:30:59+00:00 |
-| moneyline | pinnacle | DEN | -1341 | +845 | 89.8% | 10.2% | 3.6% | 2026-12-03T22:30:59+00:00 |
-| moneyline | consensus | DEN | -1414 | +950 | 90.8% | 9.2% | 2.9% | 2026-12-03T22:30:59+00:00 |
-| moneyline | open | DEN | -470 | +360 | 79.1% | 20.9% | 4.2% | 2026-12-03T22:30:59+00:00 |
-| moneyline | draftkings | DEN | -1380 | +810 | 89.5% | 10.5% | 4.2% | 2026-12-03T22:30:59+00:00 |
-| moneyline | betrivers | DEN | -1430 | +800 | 89.4% | 10.6% | 4.6% | 2026-12-03T22:30:59+00:00 |
-| moneyline | betmgm | DEN | -1400 | +950 | 90.7% | 9.3% | 2.9% | 2026-12-03T22:30:59+00:00 |
-| moneyline | bet365 | DEN | -1800 | +975 | 91.1% | 8.9% | 4.0% | 2026-12-03T22:30:59+00:00 |
-| moneyline | williamhill_us | DEN | -1700 | +950 | 90.8% | 9.2% | 4.0% | 2026-12-03T22:30:59+00:00 |
+| spread | fanduel | DEN -16.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-04T08:27:37+00:00 |
+| spread | pinnacle | DEN -16.5 | -110 | -104 | 50.7% | 49.3% | 3.4% | 2026-12-04T08:27:37+00:00 |
+| spread | consensus | DEN -16.5 | -111 | -107 | 50.4% | 49.6% | 4.3% | 2026-12-04T08:27:37+00:00 |
+| spread | draftkings | DEN -16.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-04T08:27:37+00:00 |
+| spread | betrivers | DEN -16.5 | -112 | -109 | 50.3% | 49.7% | 5.0% | 2026-12-04T08:27:37+00:00 |
+| spread | betmgm | DEN -16.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-04T08:27:37+00:00 |
+| spread | bet365 | DEN -16.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-04T08:27:37+00:00 |
+| spread | williamhill_us | DEN -16.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-04T08:27:37+00:00 |
+| spread | open | DEN -9.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-04T08:27:37+00:00 |
+| total | fanduel | Over 36.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-12-04T08:27:37+00:00 |
+| total | pinnacle | Over 36.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-04T08:27:37+00:00 |
+| total | consensus | Over 36.5 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-04T08:27:37+00:00 |
+| total | draftkings | Over 36.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-12-04T08:27:37+00:00 |
+| total | betrivers | Over 36.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-04T08:27:37+00:00 |
+| total | bet365 | Over 36.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-04T08:27:37+00:00 |
+| total | williamhill_us | Over 36.5 | -103 | -118 | 48.4% | 51.6% | 4.9% | 2026-12-04T08:27:37+00:00 |
+| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-04T08:27:37+00:00 |
+| total | betmgm | Over 36 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-04T08:27:37+00:00 |
+| moneyline | fanduel | DEN | -2200 | +1100 | 92.0% | 8.0% | 4.0% | 2026-12-04T08:27:37+00:00 |
+| moneyline | pinnacle | DEN | -1341 | +845 | 89.8% | 10.2% | 3.6% | 2026-12-04T08:27:37+00:00 |
+| moneyline | consensus | DEN | -1414 | +950 | 90.8% | 9.2% | 2.9% | 2026-12-04T08:27:37+00:00 |
+| moneyline | open | DEN | -470 | +360 | 79.1% | 20.9% | 4.2% | 2026-12-04T08:27:37+00:00 |
+| moneyline | draftkings | DEN | -1340 | +800 | 89.3% | 10.7% | 4.2% | 2026-12-04T08:27:37+00:00 |
+| moneyline | betrivers | DEN | -1430 | +800 | 89.4% | 10.6% | 4.6% | 2026-12-04T08:27:37+00:00 |
+| moneyline | betmgm | DEN | -1400 | +950 | 90.7% | 9.3% | 2.9% | 2026-12-04T08:27:37+00:00 |
+| moneyline | bet365 | DEN | -1800 | +975 | 91.1% | 8.9% | 4.0% | 2026-12-04T08:27:37+00:00 |
+| moneyline | williamhill_us | DEN | -1700 | +950 | 90.8% | 9.2% | 4.0% | 2026-12-04T08:27:37+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Ollie Gordon | rushing yards | betmgm | 47.5 | -140 / +105 | 54.5% | n/a | 74.5 | 71.5 | 8 | 27.0 |
 | Ollie Gordon | rushing yards | fanduel | 48.5 | -114 / -114 | 50.0% | n/a | 74.5 | 71.5 | 8 | 26.0 |
-| Ollie Gordon | rushing yards | betmgm | 48.5 | -125 / -105 | 52.0% | n/a | 74.5 | 71.5 | 8 | 26.0 |
 | Ollie Gordon | rushing yards | williamhill_us | 49.5 | -120 / -112 | 50.8% | n/a | 74.5 | 71.5 | 8 | 25.0 |
 | Ollie Gordon | rushing yards | draftkings | 50.5 | -114 / -110 | 50.4% | n/a | 74.5 | 71.5 | 8 | 24.0 |
 | Ollie Gordon | rushing yards | betonlineag | 50.5 | -115 / -112 | 50.3% | n/a | 74.5 | 71.5 | 8 | 24.0 |
@@ -57,37 +57,37 @@ Retrieved 2026-12-03T22:30:59Z UTC from direct pulls (pregame/direct_lines) + Gr
 | Ollie Gordon | rushing yards | betrivers | 51.5 | -115 / -115 | 50.0% | n/a | 74.5 | 71.5 | 8 | 23.0 |
 | Jonah Coleman | rushing yards | betrivers | 78.5 | -114 / -117 | 49.7% | n/a | 62.7 | 58.1 | 5 | -15.8 |
 | Jonah Coleman | rushing yards | draftkings | 77.5 | -111 / -113 | 49.8% | n/a | 62.7 | 58.1 | 5 | -14.8 |
-| Jonah Coleman | rushing yards | betmgm | 77.5 | -115 / -115 | 50.0% | n/a | 62.7 | 58.1 | 5 | -14.8 |
 | Jonah Coleman | rushing yards | bovada | 77.5 | -115 / -115 | 50.0% | n/a | 62.7 | 58.1 | 5 | -14.8 |
 | Caleb Douglas | receiving yards | betrivers | 36.5 | -118 / -113 | 50.5% | n/a | 50.7 | 55.9 | 6 | 14.2 |
 | Jonah Coleman | rushing yards | fanduel | 76.5 | -114 / -114 | 50.0% | 50.0% | 62.7 | 58.1 | 5 | -13.8 |
 | Jonah Coleman | rushing yards | williamhill_us | 76.5 | -113 / -115 | 49.8% | 50.0% | 62.7 | 58.1 | 5 | -13.8 |
 | Jonah Coleman | rushing yards | betonlineag | 76.5 | -114 / -114 | 50.0% | 50.0% | 62.7 | 58.1 | 5 | -13.8 |
-| Caleb Douglas | receiving yards | draftkings | 37.5 | -114 / -110 | 50.4% | n/a | 50.7 | 55.9 | 6 | 13.2 |
-| Caleb Douglas | receiving yards | bovada | 37.5 | -115 / -115 | 50.0% | n/a | 50.7 | 55.9 | 6 | 13.2 |
+| Jonah Coleman | rushing yards | betmgm | 76.5 | -115 / -115 | 50.0% | 50.0% | 62.7 | 58.1 | 5 | -13.8 |
 | Caleb Douglas | receiving yards | fanduel | 38.5 | -114 / -114 | 50.0% | 50.0% | 50.7 | 55.9 | 6 | 12.2 |
-| Caleb Douglas | receiving yards | williamhill_us | 38.5 | -114 / -114 | 50.0% | 50.0% | 50.7 | 55.9 | 6 | 12.2 |
-| Caleb Douglas | receiving yards | betonlineag | 38.5 | -116 / -111 | 50.5% | 50.0% | 50.7 | 55.9 | 6 | 12.2 |
 | Greg Dulcich | receiving yards | fanduel | 22.5 | -114 / -114 | 50.0% | 52.1% | 34.6 | 40.3 | 7 | 12.1 |
-| Greg Dulcich | receiving yards | betonlineag | 22.5 | -115 / -112 | 50.3% | 52.1% | 34.6 | 40.3 | 7 | 12.1 |
-| Caleb Douglas | receiving yards | betmgm | 39.5 | -111 / -120 | 49.1% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Caleb Douglas | receiving yards | draftkings | 39.5 | -111 / -113 | 49.8% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Caleb Douglas | receiving yards | williamhill_us | 39.5 | -114 / -114 | 50.0% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Caleb Douglas | receiving yards | betonlineag | 39.5 | -112 / -115 | 49.7% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Caleb Douglas | receiving yards | betmgm | 39.5 | -115 / -115 | 50.0% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Caleb Douglas | receiving yards | bovada | 39.5 | -115 / -115 | 50.0% | n/a | 50.7 | 55.9 | 6 | 11.2 |
+| Greg Dulcich | receiving yards | draftkings | 23.5 | -116 / -108 | 50.8% | n/a | 34.6 | 40.3 | 7 | 11.1 |
 | Greg Dulcich | receiving yards | williamhill_us | 23.5 | -114 / -114 | 50.0% | n/a | 34.6 | 40.3 | 7 | 11.1 |
+| Greg Dulcich | receiving yards | betonlineag | 23.5 | -116 / -111 | 50.5% | n/a | 34.6 | 40.3 | 7 | 11.1 |
 | Greg Dulcich | receiving yards | betmgm | 23.5 | -115 / -115 | 50.0% | n/a | 34.6 | 40.3 | 7 | 11.1 |
-| Greg Dulcich | receiving yards | draftkings | 24.5 | -112 / -112 | 50.0% | n/a | 34.6 | 40.3 | 7 | 10.1 |
+| Greg Dulcich | receiving yards | bovada | 23.5 | -120 / -110 | 51.0% | n/a | 34.6 | 40.3 | 7 | 11.1 |
+| Caleb Douglas | receiving yards | fanatics | 40.5 | -105 / -125 | 48.0% | n/a | 50.7 | 55.9 | 6 | 10.2 |
 | Greg Dulcich | receiving yards | betrivers | 24.5 | -112 / -120 | 49.2% | n/a | 34.6 | 40.3 | 7 | 10.1 |
-| Greg Dulcich | receiving yards | bovada | 24.5 | -115 / -115 | 50.0% | n/a | 34.6 | 40.3 | 7 | 10.1 |
 | Evan Engram | receiving yards | fanduel | 16.5 | -114 / -114 | 50.0% | 50.0% | 23.6 | 9.5 | 8 | 7.1 |
 | Evan Engram | receiving yards | williamhill_us | 16.5 | -114 / -114 | 50.0% | 50.0% | 23.6 | 9.5 | 8 | 7.1 |
 | Evan Engram | receiving yards | betrivers | 16.5 | -115 / -115 | 50.0% | 50.0% | 23.6 | 9.5 | 8 | 7.1 |
-| Evan Engram | receiving yards | betmgm | 16.5 | -115 / -115 | 50.0% | 50.0% | 23.6 | 9.5 | 8 | 7.1 |
 | Chris Bell | receiving yards | betmgm | 19.5 | -115 / -115 | 50.0% | n/a | 12.8 | 7.5 | 7 | -6.7 |
 | Evan Engram | receiving yards | draftkings | 17.5 | -112 / -112 | 50.0% | n/a | 23.6 | 9.5 | 8 | 6.1 |
-| Evan Engram | receiving yards | betonlineag | 17.5 | -114 / -114 | 50.0% | n/a | 23.6 | 9.5 | 8 | 6.1 |
+| Evan Engram | receiving yards | betonlineag | 17.5 | -115 / -112 | 50.3% | n/a | 23.6 | 9.5 | 8 | 6.1 |
+| Evan Engram | receiving yards | betmgm | 17.5 | -115 / -115 | 50.0% | n/a | 23.6 | 9.5 | 8 | 6.1 |
 | Evan Engram | receiving yards | bovada | 17.5 | -115 / -115 | 50.0% | n/a | 23.6 | 9.5 | 8 | 6.1 |
 | Chris Bell | receiving yards | draftkings | 18.5 | -113 / -111 | 50.2% | n/a | 12.8 | 7.5 | 7 | -5.7 |
 | Chris Bell | receiving yards | betonlineag | 18.5 | -115 / -112 | 50.3% | n/a | 12.8 | 7.5 | 7 | -5.7 |
 | Chris Bell | receiving yards | betrivers | 18.5 | -118 / -112 | 50.6% | n/a | 12.8 | 7.5 | 7 | -5.7 |
-| Chris Bell | receiving yards | bovada | 18.5 | -115 / -115 | 50.0% | n/a | 12.8 | 7.5 | 7 | -5.7 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -172,53 +172,53 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 44% chance of rain at kickoff, wind up to 3 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 51% chance of rain at kickoff, wind up to 6 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### MIA passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 28.4 | 27.1 | 27.8 |
-| Team completion rate | 57.3% | 53.8% | 55.7% |
-| Team completions | 16.2 | 14.6 | 15.5 |
-| Team pass yards | 172.2 | 147.2 | 161.2 |
-| K.McCord completion rate (105 attempts, small sample) | 53.3% | 50.1% | 51.9% |
-| K.McCord yards per attempt | 5.04 | 4.43 | 4.77 |
+| Team pass attempts | 28.4 | 27.1 | 27.7 |
+| Team completion rate | 57.3% | 53.8% | 55.5% |
+| Team completions | 16.2 | 14.6 | 15.4 |
+| Team pass yards | 172.2 | 147.2 | 159.5 |
+| K.McCord completion rate (105 attempts, small sample) | 53.3% | 50.1% | 51.7% |
+| K.McCord yards per attempt | 5.04 | 4.43 | 4.73 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| C.Douglas | WR | 6 | 20% | 7.3 / 3.3 / 55.5 | 7.0 / 3.0 / 47.1 | 7.2 / 3.2 / 51.7 |
-| G.Dulcich | TE | 7 | 17% | 5.3 / 3.4 / 34.3 | 5.1 / 3.1 / 29.0 | 5.2 / 3.3 / 31.9 |
-| M.Washington | WR | 8 | 16% | 4.5 / 3.6 / 36.4 | 4.3 / 3.2 / 30.9 | 4.4 / 3.5 / 33.9 |
-| K.Coleman | WR | 7 | 12% | 3.7 / 1.3 / 12.1 | 3.6 / 1.1 / 10.3 | 3.6 / 1.2 / 11.3 |
-| C.Bell | WR | 7 | 11% | 3.4 / 1.6 / 12.6 | 3.3 / 1.4 / 10.7 | 3.4 / 1.5 / 11.7 |
-| O.Gordon | RB | 7 | 10% | 3.1 / 2.4 / 13.4 | 3.0 / 2.2 / 11.2 | 3.1 / 2.3 / 12.4 |
+| C.Douglas | WR | 6 | 20% | 7.3 / 3.3 / 55.5 | 7.0 / 3.0 / 47.1 | 7.2 / 3.2 / 51.1 |
+| G.Dulcich | TE | 7 | 17% | 5.3 / 3.4 / 34.3 | 5.1 / 3.1 / 29.0 | 5.2 / 3.2 / 31.6 |
+| M.Washington | WR | 8 | 16% | 4.5 / 3.6 / 36.4 | 4.3 / 3.2 / 30.9 | 4.4 / 3.4 / 33.5 |
+| K.Coleman | WR | 7 | 12% | 3.7 / 1.3 / 12.1 | 3.6 / 1.1 / 10.3 | 3.6 / 1.2 / 11.2 |
+| C.Bell | WR | 7 | 11% | 3.4 / 1.6 / 12.6 | 3.3 / 1.4 / 10.7 | 3.4 / 1.5 / 11.6 |
+| O.Gordon | RB | 7 | 10% | 3.1 / 2.4 / 13.4 | 3.0 / 2.2 / 11.2 | 3.1 / 2.3 / 12.3 |
 | W.Kacmarek | TE | 6 | 4% | 1.5 / 0.8 / 8.0 | 1.4 / 0.7 / 6.8 | 1.5 / 0.8 / 7.4 |
-| J.Tolbert | WR | 6 | 4% | 1.3 / 0.8 / 16.0 | 1.3 / 0.7 / 13.6 | 1.3 / 0.8 / 14.9 |
-| J.Wright | RB | 4 | 2% | 1.2 / 0.8 / 4.5 | 1.2 / 0.7 / 3.7 | 1.2 / 0.7 / 4.2 |
+| J.Tolbert | WR | 6 | 4% | 1.3 / 0.8 / 16.0 | 1.3 / 0.7 / 13.6 | 1.3 / 0.8 / 14.7 |
+| J.Wright | RB | 4 | 2% | 1.2 / 0.8 / 4.5 | 1.2 / 0.7 / 3.7 | 1.2 / 0.7 / 4.1 |
 
 ### DEN passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 33.6 | 32.2 | 33.0 |
-| Team completion rate | 59.1% | 55.5% | 57.5% |
-| Team completions | 19.9 | 17.9 | 19.0 |
-| Team pass yards | 189.9 | 162.2 | 177.7 |
-| B.Nix completion rate (269 attempts) | 59.1% | 55.5% | 57.5% |
-| B.Nix yards per attempt | 5.65 | 4.97 | 5.35 |
+| Team pass attempts | 33.6 | 32.2 | 32.9 |
+| Team completion rate | 59.1% | 55.5% | 57.3% |
+| Team completions | 19.9 | 17.9 | 18.8 |
+| Team pass yards | 189.9 | 162.2 | 175.8 |
+| B.Nix completion rate (269 attempts) | 59.1% | 55.5% | 57.3% |
+| B.Nix yards per attempt | 5.65 | 4.97 | 5.3 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| J.Waddle | WR | 8 | 19% | 5.8 / 3.4 / 37.6 | 5.5 / 3.0 / 31.9 | 5.6 / 3.2 / 35.1 |
-| C.Sutton | WR | 8 | 16% | 5.0 / 2.2 / 23.5 | 4.8 / 2.0 / 19.9 | 4.9 / 2.1 / 21.9 |
-| E.Engram | TE | 8 | 13% | 4.0 / 2.2 / 22.9 | 3.8 / 2.0 / 19.4 | 3.9 / 2.1 / 21.3 |
-| J.Coleman | RB | 5 | 11% | 5.2 / 4.4 / 34.6 | 5.0 / 4.0 / 28.8 | 5.1 / 4.2 / 32.0 |
-| P.Bryant | WR | 4 | 8% | 4.8 / 3.5 / 44.2 | 4.5 / 3.1 / 37.5 | 4.7 / 3.3 / 41.2 |
-| M.Mims | WR | 7 | 7% | 2.6 / 1.6 / 18.3 | 2.5 / 1.4 / 15.5 | 2.5 / 1.5 / 17.0 |
-| R.Harvey | RB | 4 | 7% | 4.2 / 3.8 / 38.2 | 4.1 / 3.4 / 31.9 | 4.2 / 3.6 / 35.4 |
-| T.Franklin | WR | 7 | 6% | 2.0 / 1.1 / 7.6 | 1.9 / 1.0 / 6.4 | 2.0 / 1.1 / 7.1 |
-| A.Trautman | TE | 6 | 4% | 1.7 / 1.2 / 10.5 | 1.6 / 1.0 / 8.9 | 1.6 / 1.1 / 9.8 |
+| J.Waddle | WR | 8 | 19% | 5.8 / 3.4 / 37.6 | 5.5 / 3.0 / 31.9 | 5.6 / 3.2 / 34.7 |
+| C.Sutton | WR | 8 | 16% | 5.0 / 2.2 / 23.5 | 4.8 / 2.0 / 19.9 | 4.9 / 2.1 / 21.7 |
+| E.Engram | TE | 8 | 13% | 4.0 / 2.2 / 22.9 | 3.8 / 2.0 / 19.4 | 3.9 / 2.1 / 21.1 |
+| J.Coleman | RB | 5 | 11% | 5.2 / 4.4 / 34.6 | 5.0 / 4.0 / 28.8 | 5.1 / 4.2 / 31.6 |
+| P.Bryant | WR | 4 | 8% | 4.8 / 3.5 / 44.2 | 4.5 / 3.1 / 37.5 | 4.6 / 3.3 / 40.8 |
+| M.Mims | WR | 7 | 7% | 2.6 / 1.6 / 18.3 | 2.5 / 1.4 / 15.5 | 2.5 / 1.5 / 16.8 |
+| R.Harvey | RB | 4 | 7% | 4.2 / 3.8 / 38.2 | 4.1 / 3.4 / 31.9 | 4.2 / 3.6 / 34.9 |
+| T.Franklin | WR | 7 | 6% | 2.0 / 1.1 / 7.6 | 1.9 / 1.0 / 6.4 | 2.0 / 1.1 / 7.0 |
+| A.Trautman | TE | 6 | 4% | 1.7 / 1.2 / 10.5 | 1.6 / 1.0 / 8.9 | 1.6 / 1.1 / 9.7 |
 
 ## MIA (last 8 games: weeks 4, 5, 7, 8, 9, 10, 11, 12)
 
@@ -415,7 +415,7 @@ Neutral-situation pass rate 50.0%; 56.8 plays per game; target share WR 63% / TE
 | defense allows | Deep middle | 9 | 4% | 67% | 24.89 | 4 |
 | defense allows | Deep right | 21 | 9% | 52% | 16.95 | 10 |
 
-### MIA lines (depth chart as of 2026-12-03T07:01:06Z)
+### MIA lines (depth chart as of 2026-12-04T07:01:00Z)
 
 Offensive line: LT Patrick Paul, LG Kadyn Proctor, C Aaron Brewer, RG Jonah Savaiinaea, RT Austin Jackson.  
 Defensive front: LDE Chop Robinson, LDT Keith Cooper Jr., RDT Kenneth Grant, RDE Josh Uche, WLB Jordyn Brooks, SLB Willie Gay Jr..
@@ -431,7 +431,7 @@ Defensive front: LDE Chop Robinson, LDT Keith Cooper Jr., RDT Kenneth Grant, RDE
 | Willie Gay Jr. | LB | yes | none listed | Limited Participation in Practice |  |
 | Jacob Rodriguez | LB | yes | none listed | Limited Participation in Practice |  |
 | Bradley Pinion | P | yes | none listed | Did Not Participate In Practice |  |
-| Ollie Gordon II | RB | yes | none listed | Limited Participation in Practice |  |
+| Ollie Gordon II | RB | yes | none listed | Full Participation in Practice |  |
 | Dante Trader Jr. | S | yes | none listed | Limited Participation in Practice |  |
 | Austin Jackson | T | yes | none listed | Did Not Participate In Practice |  |
 | Greg Dulcich | TE | yes | none listed | Limited Participation in Practice |  |
@@ -439,7 +439,7 @@ Defensive front: LDE Chop Robinson, LDT Keith Cooper Jr., RDT Kenneth Grant, RDE
 | Zayne Anderson | S |  | none listed | Limited Participation in Practice |  |
 | Jared Wayne | WR |  | none listed | Did Not Participate In Practice |  |
 
-ESPN live list (designations only): Malik Willis (QB) Injured Reserve; Bradley Pinion (P) Questionable; Malik Washington (WR) Injured Reserve; Ronnie Harrison Jr. (LB) Injured Reserve; Ollie Gordon II (RB) Questionable; Jaylin Simpson (S) Questionable; Dante Trader Jr. (S) Questionable; Zayne Anderson (S) Questionable; Aaron Brewer (C) Questionable; Greg Dulcich (TE) Questionable; Jared Wayne (WR) Questionable; Jacob Rodriguez (LB) Questionable; Willie Gay Jr. (LB) Questionable; Chris Johnson (CB) Questionable; JuJu Brents (CB) Questionable; Jason Marshall Jr. (CB) Questionable; Austin Jackson (OT) Questionable.
+ESPN live list (designations only): Malik Willis (QB) Injured Reserve; Bradley Pinion (P) Questionable; Malik Washington (WR) Injured Reserve; Ronnie Harrison Jr. (LB) Injured Reserve; Jaylin Simpson (S) Questionable; Dante Trader Jr. (S) Questionable; Zayne Anderson (S) Questionable; Aaron Brewer (C) Questionable; Jared Wayne (WR) Questionable; Jacob Rodriguez (LB) Questionable; Willie Gay Jr. (LB) Questionable; Chris Johnson (CB) Questionable; JuJu Brents (CB) Questionable; Jason Marshall Jr. (CB) Questionable; Austin Jackson (OT) Questionable; Greg Dulcich (TE) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -642,7 +642,7 @@ Neutral-situation pass rate 54.2%; 60.9 plays per game; target share WR 58% / TE
 | defense allows | Deep middle | 9 | 3% | 33% | 8.22 | 2 |
 | defense allows | Deep right | 18 | 6% | 22% | 8.28 | 3 |
 
-### DEN lines (depth chart as of 2026-12-03T07:01:06Z)
+### DEN lines (depth chart as of 2026-12-04T07:01:00Z)
 
 Offensive line: LT Garett Bolles, LG Matt Peart, C Luke Wattenberg, RG Quinn Meinerz, RT Mike McGlinchey.  
 Defensive front: LDE Zach Allen, NT D.J. Jones, RDE Tyler Onyedim, WLB Jonathon Cooper, SLB Nik Bonitto.
@@ -651,13 +651,13 @@ Defensive front: LDE Zach Allen, NT D.J. Jones, RDE Tyler Onyedim, WLB Jonathon 
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| Zach Allen | DE | yes | none listed | Limited Participation in Practice |  |
+| Zach Allen | DE | yes | none listed | Full Participation in Practice |  |
 | Jordan Jackson | DE |  | none listed | Full Participation in Practice |  |
 | RJ Harvey | RB |  | none listed | Full Participation in Practice |  |
 | Taylor Rapp | S |  | none listed | Full Participation in Practice |  |
 | Nate Adkins | TE |  | none listed | Full Participation in Practice |  |
 | Caleb Lohner | TE |  | none listed | Full Participation in Practice |  |
-| Courtland Sutton | WR |  | none listed | Limited Participation in Practice |  |
+| Courtland Sutton | WR |  | none listed | Full Participation in Practice |  |
 
 ESPN live list (designations only): Caleb Lohner (TE) Injured Reserve; Sai'vion Jones (DE) Injured Reserve; RJ Harvey (RB) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
@@ -698,20 +698,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-03T22:36:27+00:00 | 6eab906b4637 |
-| pbp | OK | 2026-12-03T22:36:28+00:00 | f7247aaef380 |
-| rosters | OK | 2026-12-03T22:36:28+00:00 | ba3fce3e2229 |
-| injuries | OK | 2026-12-03T22:36:28+00:00 | f22afaa27a75 |
-| depth_charts | OK | 2026-12-03T22:36:29+00:00 | 8f73307152b3 |
-| snap_counts | OK | 2026-12-03T22:36:29+00:00 | 9947fca8b7f5 |
-| ftn | OK | 2026-12-03T22:36:29+00:00 | f44b71f97812 |
-| pfr_def | OK | 2026-12-03T22:36:30+00:00 | e9018d57cc56 |
-| pfr_rec | OK | 2026-12-03T22:36:30+00:00 | c28e9a127dec |
-| pfr_rush | OK | 2026-12-03T22:36:30+00:00 | a7fd5427e7be |
-| ngs_receiving | OK | 2026-12-03T22:36:31+00:00 | 4746878740e9 |
-| ngs_rushing | OK | 2026-12-03T22:36:31+00:00 | 9a2cb978fb05 |
-| ngs_passing | OK | 2026-12-03T22:36:31+00:00 | 7bef67a68399 |
-| espn_injuries | OK | 2026-12-03T22:36:32+00:00 |  |
+| games | OK | 2026-12-04T08:33:03+00:00 | c033a67b45b1 |
+| pbp | OK | 2026-12-04T08:33:04+00:00 | d729e4594068 |
+| rosters | OK | 2026-12-04T08:33:04+00:00 | b3ec35d8b099 |
+| injuries | OK | 2026-12-04T08:33:04+00:00 | e97a0422fc6d |
+| depth_charts | OK | 2026-12-04T08:33:05+00:00 | 949254431271 |
+| snap_counts | OK | 2026-12-04T08:33:05+00:00 | 9947fca8b7f5 |
+| ftn | OK | 2026-12-04T08:33:05+00:00 | f44b71f97812 |
+| pfr_def | OK | 2026-12-04T08:33:05+00:00 | e9018d57cc56 |
+| pfr_rec | OK | 2026-12-04T08:33:06+00:00 | c28e9a127dec |
+| pfr_rush | OK | 2026-12-04T08:33:06+00:00 | a7fd5427e7be |
+| ngs_receiving | OK | 2026-12-04T08:33:06+00:00 | ae8c7a3ea2c3 |
+| ngs_rushing | OK | 2026-12-04T08:33:07+00:00 | 35c6879ac3d5 |
+| ngs_passing | OK | 2026-12-04T08:33:07+00:00 | b97bd82b5802 |
+| espn_injuries | OK | 2026-12-04T08:33:07+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
