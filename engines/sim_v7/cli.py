@@ -881,10 +881,14 @@ def main(argv=None):
     r.add_argument("--breakout-proxy-plans", help="experimental per-offense-team proxy JSON")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
+    s.add_argument("--as-of", help="shared evidence timestamp for both seeded smoke runs")
     a = ap.parse_args(argv)
     if a.cmd == "smoke":
-        d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
-        d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
+        # The input fingerprint intentionally includes the evidence as-of.
+        # Compare simulations using one snapshot, not two wall-clock instants.
+        as_of = a.as_of or datetime.now(timezone.utc).isoformat()
+        d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None, as_of=as_of)
+        d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None, as_of=as_of)
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1

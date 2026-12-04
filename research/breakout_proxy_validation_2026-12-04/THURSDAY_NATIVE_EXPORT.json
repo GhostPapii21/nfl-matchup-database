@@ -1,0 +1,213 @@
+{
+  "exact_executable_commit": "5be526e30a982e66b7f6bf8d65f69ca866ed8b11",
+  "mode": "retrospective_execution_smoke_no_outcome_grading",
+  "projection_ready": false,
+  "n_team_trial_rows": 800000,
+  "cells": [
+    {
+      "team": "LA",
+      "scenario": "favorite_controls",
+      "n": 100000,
+      "attempts_mean": 35.69962,
+      "receiver_budget_mean": 35.48849,
+      "non_target_mean": 0.21113
+    },
+    {
+      "team": "KC",
+      "scenario": "favorite_controls",
+      "n": 100000,
+      "attempts_mean": 28.61143,
+      "receiver_budget_mean": 28.37331,
+      "non_target_mean": 0.23812
+    },
+    {
+      "team": "LA",
+      "scenario": "competitive",
+      "n": 100000,
+      "attempts_mean": 32.19304,
+      "receiver_budget_mean": 32.00199,
+      "non_target_mean": 0.19105
+    },
+    {
+      "team": "KC",
+      "scenario": "competitive",
+      "n": 100000,
+      "attempts_mean": 31.26226,
+      "receiver_budget_mean": 31.00264,
+      "non_target_mean": 0.25962
+    },
+    {
+      "team": "LA",
+      "scenario": "underdog_chases",
+      "n": 100000,
+      "attempts_mean": 32.39816,
+      "receiver_budget_mean": 32.20557,
+      "non_target_mean": 0.19259
+    },
+    {
+      "team": "KC",
+      "scenario": "underdog_chases",
+      "n": 100000,
+      "attempts_mean": 31.35656,
+      "receiver_budget_mean": 31.09789,
+      "non_target_mean": 0.25867
+    },
+    {
+      "team": "LA",
+      "scenario": "residual",
+      "n": 100000,
+      "attempts_mean": 31.01657,
+      "receiver_budget_mean": 30.83445,
+      "non_target_mean": 0.18212
+    },
+    {
+      "team": "KC",
+      "scenario": "residual",
+      "n": 100000,
+      "attempts_mean": 32.89674,
+      "receiver_budget_mean": 32.6224,
+      "non_target_mean": 0.27434
+    }
+  ],
+  "archive_sha256": "57fcd938a8c833d9184ba154a39b530b258eaa1feba8102e1d5197aed9c2fe5c",
+  "input_hash": "68c87d2d0637c73546308dcbd0cb0f7d25ab22b3ecf6723c0b40ea73d6676b5b",
+  "historical_alignment_available_utc": null,
+  "historical_alignment_label_count_by_team": {
+    "KC": 5,
+    "LA": 7
+  },
+  "historical_share_report": {
+    "KC": {
+      "applied_multiplier": null,
+      "as_of_utc": "2026-12-03T00:00:00-05:00",
+      "conflicting_games": 0,
+      "date_exclusive_eastern": "2026-12-03",
+      "defense": "KC",
+      "game_days_max": "2026-11-30",
+      "projection_ready": false,
+      "roles": {
+        "TE1": {
+          "league_excluding_defense": {
+            "all_targets": 7953,
+            "games": 254,
+            "role_targets": 1184,
+            "target_share": 0.1488746385011945
+          },
+          "league_minus_defense_share": -0.02222802309576366,
+          "opponents_facing_defense": {
+            "all_targets": 263,
+            "games": 8,
+            "role_targets": 45,
+            "target_share": 0.17110266159695817
+          }
+        },
+        "WR1": {
+          "league_excluding_defense": {
+            "all_targets": 7953,
+            "games": 254,
+            "role_targets": 1727,
+            "target_share": 0.21715076071922546
+          },
+          "league_minus_defense_share": 0.049850380491088586,
+          "opponents_facing_defense": {
+            "all_targets": 263,
+            "games": 8,
+            "role_targets": 44,
+            "target_share": 0.16730038022813687
+          }
+        }
+      },
+      "shell_weighted_suppression_proxy": null,
+      "status": "retrospective_unweighted_research"
+    },
+    "LA": {
+      "applied_multiplier": null,
+      "as_of_utc": "2026-12-03T00:00:00-05:00",
+      "conflicting_games": 0,
+      "date_exclusive_eastern": "2026-12-03",
+      "defense": "LA",
+      "game_days_max": "2026-11-30",
+      "projection_ready": false,
+      "roles": {
+        "TE1": {
+          "league_excluding_defense": {
+            "all_targets": 7985,
+            "games": 254,
+            "role_targets": 1188,
+            "target_share": 0.14877896055103318
+          },
+          "league_minus_defense_share": -0.028710216938144323,
+          "opponents_facing_defense": {
+            "all_targets": 231,
+            "games": 8,
+            "role_targets": 41,
+            "target_share": 0.1774891774891775
+          }
+        },
+        "WR1": {
+          "league_excluding_defense": {
+            "all_targets": 7985,
+            "games": 254,
+            "role_targets": 1744,
+            "target_share": 0.2184095178459612
+          },
+          "league_minus_defense_share": 0.10152640096284431,
+          "opponents_facing_defense": {
+            "all_targets": 231,
+            "games": 8,
+            "role_targets": 27,
+            "target_share": 0.11688311688311688
+          }
+        }
+      },
+      "shell_weighted_suppression_proxy": null,
+      "status": "retrospective_unweighted_research"
+    }
+  },
+  "profiles": {
+    "KC": {
+      "adjusted_non_target_rate": 0.00827373730800066,
+      "cutoff": "2026-12-03",
+      "defense": "LA",
+      "labels": "explicit PBP description/spike evidence; unknown description is not a measured subtype",
+      "league_attempts": 46957,
+      "league_qb_hit_rate": 0.09557680431032647,
+      "offense": "KC",
+      "opponent_attempts": 240,
+      "opponent_qb_hit_rate": 0.07265774524756145,
+      "own_attempts": 269,
+      "pressure_basis": "opponent QB-hit rate on documented pass attempts; not charted pressure",
+      "probability_by_event": {
+        "batted_passes": 3.0754570434057734e-05,
+        "other_non_targets": 0.0035094124146055347,
+        "spikes": 0.004380937300714135,
+        "throwaways": 0.00035263302224693345
+      },
+      "team_base_non_target_rate": 0.008377456475694925,
+      "version": "pregame-pbp-hit-mix/1"
+    },
+    "LA": {
+      "adjusted_non_target_rate": 0.005915117432500427,
+      "cutoff": "2026-12-03",
+      "defense": "KC",
+      "labels": "explicit PBP description/spike evidence; unknown description is not a measured subtype",
+      "league_attempts": 46957,
+      "league_qb_hit_rate": 0.09557680431032647,
+      "offense": "LA",
+      "opponent_attempts": 276,
+      "opponent_qb_hit_rate": 0.08764441466326049,
+      "own_attempts": 284,
+      "pressure_basis": "opponent QB-hit rate on documented pass attempts; not charted pressure",
+      "probability_by_event": {
+        "batted_passes": 2.8021121861882054e-05,
+        "other_non_targets": 0.0015318751362961352,
+        "spikes": 0.003991562107355329,
+        "throwaways": 0.0003636590669870804
+      },
+      "team_base_non_target_rate": 0.005981308126888126,
+      "version": "pregame-pbp-hit-mix/1"
+    }
+  },
+  "command": "python -m engines.sim_v7.cli run --game 2026_13_KC_LA --cutoff 2026-12-03 --as-of 2026-12-02T21:52:00Z --n 100000 --research-target-budget --out /new/dir",
+  "verification": "PASS: native attempts equal receiver budget plus non-target attempts; receiver budget equals named plus OTHER; all subtypes conserved"
+}

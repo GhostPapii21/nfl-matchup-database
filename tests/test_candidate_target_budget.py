@@ -66,3 +66,14 @@ def test_suppression_only_moves_share_to_supported_outlets():
     assert validated_proxy_plan(plan, "2025-01-02") == plan
     with pytest.raises(ValueError, match="not available"):
         validated_proxy_plan(plan, "2025-01-01")
+
+
+def test_cli_smoke_runs_share_one_evidence_cutoff(monkeypatch):
+    from engines.sim_v7 import cli
+    used = []
+    def sample(game_id, *, as_of, **kwargs):
+        used.append(as_of)
+        return {"records": [{"as_of": as_of}]}
+    monkeypatch.setattr(cli, "simulate_game", sample)
+    assert cli.main(["smoke"]) == 0
+    assert len(used) == 2 and used[0] is not None and used[0] == used[1]
