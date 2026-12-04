@@ -398,3 +398,23 @@ matched on exact team target budget. It describes where the model's volume went,
 not why a defense covered a player a certain way. It is not a roster census:
 unmodeled receivers remain in OTHER. Historical forecast locks and production
 readiness gates are unchanged.
+
+### Experimental pre-allocation target budgets (MC only)
+
+Run `engines.sim_v7.cli run --research-target-budget` in a fresh output
+directory to review the alternate MC model. It samples non-target attempts
+before joint receiver allocation, using subtype rates from pre-cutoff PBP,
+shrunk to the league and adjusted for opponent QB-hit frequency. The QB-hit
+rate is a partial pressure proxy, not measured pressure. Missing PBP labels
+are not counted as observed throwaways or batted passes. The archive contains
+the native `receiver_target_budget` and `non_target_attempts`; their sum
+must equal pass attempts, and named and OTHER receivers exactly use the budget.
+
+An optional dated `--breakout-proxy-plans` file can supply deterministic
+personnel/aDOT outlet labels and WR1/TE1 suppression sensitivities. See
+`engines/breakout_proxies.py` for input and evidence requirements. These are
+research proxies, not measured alignment or bracket assignments. If an
+eligible shell input is missing, no shell-weighted suppression is applied.
+The experiment does not inherit production calibration or run legacy bias
+adjustment. Replaying completed games for second-look research never creates
+a prospective lock or changes `projection_ready`.

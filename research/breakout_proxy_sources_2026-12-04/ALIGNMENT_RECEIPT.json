@@ -1,0 +1,150 @@
+{
+  "as_of_utc": "2026-12-04T01:15:00Z",
+  "available_at_utc": null,
+  "data_calendar_day_exclusive_eastern": "2026-12-03",
+  "joined_league_targets": 16609,
+  "latest_joined_game_date": "2026-01-04",
+  "observed_player_alignment": null,
+  "point_in_time_verified": false,
+  "projection_ready": false,
+  "schema": "breakout-historical-alignment-receipt/1",
+  "sources": {
+    "participation": {
+      "attested_retrieved_utc": "2026-12-02T10:47:00Z",
+      "path": "data/historical/nflverse/charting/participation_2025.parquet",
+      "sha256": "3b26b9487267f011fdbafbce133800ce964c963fdb8b27725abf65663cc46e0f"
+    },
+    "pbp": {
+      "attested_retrieved_utc": null,
+      "path": "fixtures/week8/phase_walk/src/pbp25.parquet",
+      "sha256": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29"
+    },
+    "roster": {
+      "attested_retrieved_utc": null,
+      "path": "data/historical/nflverse/ros_2025.parquet",
+      "sha256": "902904a0500f066f02ef23f7857e3db35060517e50ffcfe36cc1bc5c6d230f70"
+    }
+  },
+  "teams": {
+    "KC": {
+      "available_at_utc": null,
+      "evidence_tier": "retrospective_deterministic_proxy",
+      "players": {
+        "00-0030506": {
+          "by_personnel": {
+            "11": {
+              "deterministic_alignment_proxy": "slot_proxy",
+              "historical_adot": 5.209677419354839,
+              "historical_targets": 62,
+              "observed_alignment": null
+            },
+            "12": {
+              "deterministic_alignment_proxy": "inline_proxy",
+              "historical_adot": 7.756756756756757,
+              "historical_targets": 37,
+              "observed_alignment": null
+            },
+            "13": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": 12.875,
+              "historical_targets": 8,
+              "observed_alignment": null
+            }
+          },
+          "incomplete_personnel_depth_rows": 1,
+          "joined_targets": 108,
+          "latest_joined_game_date": "2026-01-04"
+        },
+        "00-0038134": {
+          "by_personnel": {
+            "11": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": -1.4,
+              "historical_targets": 20,
+              "observed_alignment": null
+            },
+            "12": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": -0.7272727272727273,
+              "historical_targets": 11,
+              "observed_alignment": null
+            },
+            "13": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": null,
+              "historical_targets": 0,
+              "observed_alignment": null
+            }
+          },
+          "incomplete_personnel_depth_rows": 5,
+          "joined_targets": 36,
+          "latest_joined_game_date": "2026-01-03"
+        },
+        "00-0038997": {
+          "by_personnel": {
+            "11": {
+              "deterministic_alignment_proxy": "slot_proxy",
+              "historical_adot": 7.075,
+              "historical_targets": 80,
+              "observed_alignment": null
+            },
+            "12": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": 8.714285714285714,
+              "historical_targets": 7,
+              "observed_alignment": null
+            },
+            "13": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": null,
+              "historical_targets": 0,
+              "observed_alignment": null
+            }
+          },
+          "incomplete_personnel_depth_rows": 1,
+          "joined_targets": 88,
+          "latest_joined_game_date": "2026-01-04"
+        },
+        "00-0039067": {
+          "by_personnel": {
+            "11": {
+              "deterministic_alignment_proxy": "slot_proxy",
+              "historical_adot": 5.071428571428571,
+              "historical_targets": 56,
+              "observed_alignment": null
+            },
+            "12": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": 2.8421052631578947,
+              "historical_targets": 19,
+              "observed_alignment": null
+            },
+            "13": {
+              "deterministic_alignment_proxy": null,
+              "historical_adot": 0.0,
+              "historical_targets": 3,
+              "observed_alignment": null
+            }
+          },
+          "incomplete_personnel_depth_rows": 0,
+          "joined_targets": 78,
+          "latest_joined_game_date": "2025-12-14"
+        }
+      },
+      "projection_ready": false,
+      "scheme_alignment": {
+        "00-0030506": {
+          "11": "slot_proxy",
+          "12": "inline_proxy"
+        },
+        "00-0038997": {
+          "11": "slot_proxy"
+        },
+        "00-0039067": {
+          "11": "slot_proxy"
+        }
+      },
+      "target_multipliers": {}
+    }
+  }
+}

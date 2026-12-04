@@ -495,12 +495,17 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
     return cfg
 
 
-def _save_target_budgets(directory, run, cfg, input_hash, seed, batch, provenance):
+def _save_target_budgets(directory, run, cfg, input_hash, seed, batch, provenance, alignment_review=None, target_share_review=None):
     from engines.trial_targets import Archive, BUCKETS, partition
 
     with Archive(directory, cfg["game_id"], "sim_v7", input_hash=input_hash,
                  cutoff=cfg["cutoff"], seed=seed, batch_size=batch, provenance=provenance,
                  engine_version=E.ENGINE_VERSION, personnel_receipt=cfg.get("personnel_receipt"),
+                 research_budget_profiles={t: plan["research_target_budget"] for t, plan in run["plans"].items()
+                                           if "research_target_budget" in plan},
+                 breakout_proxy_plans=cfg.get("breakout_proxy_plans"),
+                 historical_alignment_review=alignment_review,
+                 historical_target_share_review=target_share_review,
                  derived_method_note="Bias is derived from MC; no independent budget exported.",
                  target_split_seed_derivation="seed_for(base_seed, game_id, method, target_budget_v1)",
                  p90_note="Same-trial descriptive association. Includes ties at P20 and matches team target volume.") as archive:
@@ -511,6 +516,9 @@ def _save_target_budgets(directory, run, cfg, input_hash, seed, batch, provenanc
                 for team, ctx in run["ctxs"].items():
                     basis = ("native_named_and_other_completions_with_historical_residual_split"
                              if method == "mc" else "replayed_integer_pbp_drive_counts")
+                    native_budget = x.get(f"{team}|budget_receiver_target_budget")
+                    if native_budget is not None:
+                        basis = "experimental_preallocation_pbp_hit_adjusted_split"
                     if cell["execution_status"] != "OK":
                         archive.add(team, method, scenario, basis, unavailable=cell["execution_status"])
                         continue
@@ -522,17 +530,42 @@ def _save_target_budgets(directory, run, cfg, input_hash, seed, batch, provenanc
                     stat = "tgt" if method == "mc" else "budget_native_targets"
                     arr = np.column_stack([x[f"{pid}|{stat}"] for pid in ids]) if ids else np.empty((cell["trial_count"], 0))
                     flags = {k: x[f"{team}|budget_{k}"] for k in BUCKETS}
+                    if native_budget is not None:
+                        flags["batted_passes"] = x[f"{team}|budget_batted_passes"]
                     archive.add(team, method, scenario, basis, partition(
                         ids, arr, x[f"{team}|budget_other_receiver_targets"],
                         pass_attempts=x[f"{team}|budget_pass_attempts"],
-                        non_targets=sum(flags[k] for k in BUCKETS[:3]), **flags))
+                        non_targets=sum(v for k, v in flags.items() if k != "unclassified_attempts"),
+                        receiver_target_budget=native_budget, **flags))
     return archive.receipt()
+
+
+def _historical_target_share_review(cfg, cutoff_et):
+    """Point-in-time-ordered PBP roles, not charting or a suppression multiplier."""
+    import pandas as pd
+    from engines.breakout_proxies import pbp_target_share_fallback
+
+    season = int(cfg["game_id"].split("_", 1)[0])
+    path = os.path.join(D.REPO, D.PBP_FILES[season])
+    cols = ["game_id", "play_id", "game_date", "season_type", "posteam", "defteam",
+            "receiver_player_id", "pass_attempt", "sack", "two_point_attempt"]
+    p = pd.read_parquet(path, columns=cols)
+    p = p[(p.game_date.astype(str) < cfg["cutoff"]) & p.season_type.eq("REG") &
+          p.pass_attempt.eq(1) & p.sack.ne(1) & p.two_point_attempt.ne(1)].dropna(
+          subset=["posteam", "defteam", "receiver_player_id", "play_id"])
+    positions = D.load_players().drop_duplicates("gsis_id", keep=False).set_index("gsis_id")["position_group"]
+    p = p.assign(position=p.receiver_player_id.map(positions), play_id=p.play_id.astype(str),
+                 game_date=p.game_date.astype(str))
+    rows = p.rename(columns={"posteam": "offense", "defteam": "defense", "receiver_player_id": "player_id"}).to_dict("records")
+    return {team: pbp_target_share_fallback(rows, defense=team, as_of_utc=cutoff_et.isoformat())
+            for team in (cfg["home"], cfg["away"])}
 
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
                   as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None,
-                  exact_markets: bool = False, target_budget_dir=None) -> dict:
+                  exact_markets: bool = False, target_budget_dir=None,
+                  research_target_budget: bool = False, breakout_proxy_plans=None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     scenario = (personnel or {}).get(game_id)
@@ -548,13 +581,21 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         from personnel.scenario_adapter import PersonnelError
         raise PersonnelError("ledger-derived fields require a verified ledger_snapshot")
     cfg = apply_personnel(cfg, scenario)
+    if breakout_proxy_plans and not research_target_budget:
+        raise ValueError("proxy plans require research_target_budget")
+    if research_target_budget:
+        cfg["research_target_budget"] = True
+        cfg["breakout_proxy_plans"] = breakout_proxy_plans or {}
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
+    if research_target_budget:
+        calib_gate = dict(calib_gate, eligible=False, research_scope="candidate not calibrated")
     run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual,
-                      **({"save_target_budgets": True} if target_budget_dir is not None else {}))
+                      **({"save_target_budgets": True} if target_budget_dir is not None else {}),
+                      **({"research_target_budget": True} if research_target_budget else {}))
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
@@ -646,6 +687,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},
                 history_games={t: c.game_ids for t, c in ctxs.items()},
                 probability_calibration_gate=calib_gate,
+                **({"experimental_target_budget": {t: p["research_target_budget"] for t,p in run["plans"].items()}}
+                   if research_target_budget else {}),
                 sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
@@ -710,9 +753,25 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import ftn_blitz_target_profiles as FTN
     meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
+    if research_target_budget:
+        from engines.breakout_proxies import historical_alignment_plans
+        ids = {t: [str(r.gsis) for r in c.players.itertuples() if r.role != "QB"] for t, c in ctxs.items()}
+        from zoneinfo import ZoneInfo
+        cutoff_et = datetime.fromisoformat(cfg["cutoff"]).replace(tzinfo=ZoneInfo("America/New_York"))
+        reviews = {
+            "historical_alignment_review": lambda: historical_alignment_plans(D.REPO, ids, cutoff_et.isoformat()),
+            "historical_target_share_review": lambda: _historical_target_share_review(cfg, cutoff_et),
+        }
+        for label, build_review in reviews.items():
+            try:
+                meta[label] = build_review()
+            except (OSError, ValueError, KeyError) as e:
+                meta[label] = {"status": "UNAVAILABLE", "reason": str(e), "projection_ready": False}
     if target_budget_dir is not None:
         meta["trial_target_budgets"] = _save_target_budgets(
-            target_budget_dir, run, cfg, input_hash, seed, batch, meta["provenance"])
+            target_budget_dir, run, cfg, input_hash, seed, batch, meta["provenance"],
+            alignment_review=meta.get("historical_alignment_review"),
+            target_share_review=meta.get("historical_target_share_review"))
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
@@ -817,6 +876,9 @@ def main(argv=None):
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
     r.add_argument("--exact-markets", action="store_true", help="retain exact native research counts; does not alter draws")
     r.add_argument("--no-trial-target-budgets", action="store_true", help="disable the new research artifact")
+    r.add_argument("--research-target-budget", action="store_true",
+                   help="MC only: experimental split before target allocation, no readiness changes")
+    r.add_argument("--breakout-proxy-plans", help="experimental per-offense-team proxy JSON")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -826,6 +888,11 @@ def main(argv=None):
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1
+    if a.breakout_proxy_plans and not a.research_target_budget:
+        ap.error("--breakout-proxy-plans requires --research-target-budget")
+    if a.research_target_budget and a.no_trial_target_budgets:
+        ap.error("the experiment requires a trial target budget export")
+    proxy_plans = json.load(open(a.breakout_proxy_plans)) if a.breakout_proxy_plans else None
     if getattr(a, "cutoff", None):
         SOURCE_CUTOFF = a.cutoff
     games = list(a.game or [])
@@ -849,7 +916,9 @@ def main(argv=None):
             pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
                                 as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers, exact_markets=a.exact_markets,
-                                target_budget_dir=None if a.no_trial_target_budgets else a.out)
+                                target_budget_dir=None if a.no_trial_target_budgets else a.out,
+                                methods=("mc",) if a.research_target_budget else E.METHODS,
+                                research_target_budget=a.research_target_budget, breakout_proxy_plans=proxy_plans)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

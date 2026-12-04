@@ -174,6 +174,47 @@ def _split_mc_residual(residual, completions, drives, rng):
     return counts[:, -1] + completions, counts[:, :-1]
 
 
+def _proxy_target_p(pv, ids, plan, fixed=()):
+    """Transfer suppressed mass to supported secondary receivers, never OTHER."""
+    if not plan or not plan.get("target_multipliers"):
+        return pv
+    multipliers = plan["target_multipliers"]
+    if not set(multipliers).issubset(ids):
+        raise ValueError("suppression plan contains a receiver outside the modeled population")
+    target = np.array([float(multipliers.get(pid, 1.)) for pid in ids])
+    fixed = np.array([pid in fixed for pid in ids], dtype=bool)
+    if not np.isfinite(target).all() or (target <= 0).any() or (target > 1).any():
+        raise ValueError("invalid suppression factor")
+    if (target[fixed] != 1.).any():
+        raise ValueError("proxy cannot override verified workload shares")
+    a = pv.copy()
+    alignment = plan.get("scheme_alignment", {})
+    # A deterministic phase-level hint. It is not a route board and cannot
+    # put positive mass on a player with zero projected workload.
+    outlet = np.array([any(v in ("slot_proxy", "inline_proxy", "checkdown_proxy", "outlet_proxy")
+                           for v in alignment.get(pid, {}).values()) for pid in ids], dtype=bool)
+    secondary = np.where((target == 1.) & ~fixed, pv[:, :-1], 0.)
+    preferred = np.where(outlet, secondary, 0.)
+    secondary = np.where((preferred.sum(1) > 0)[:, None], preferred, secondary)
+    eligible = secondary.sum(1) > 0
+    if eligible.any():
+        old = pv[eligible, :-1]
+        tilted = old * target
+        s = secondary[eligible]
+        a[eligible, :-1] = tilted + s / s.sum(1, keepdims=True) * (old - tilted).sum(1, keepdims=True)
+    return a
+
+
+def validated_proxy_plan(plan, cutoff):
+    from datetime import datetime, timezone
+    if not plan or not (plan.get("target_multipliers") or plan.get("scheme_alignment")):
+        return None
+    stamp = datetime.fromisoformat(plan["available_at_utc"].replace("Z", "+00:00"))
+    if stamp.tzinfo is None or stamp > datetime.fromisoformat(cutoff).replace(tzinfo=timezone.utc):
+        raise ValueError("suppression proxy is not available at the model cutoff")
+    return plan
+
+
 def mc_batch(ctxs: dict, plans: dict, n: int, rng, *, target_rng=None) -> dict:
     """One batch of n MC games. ctxs/plans keyed by team. Returns dict of float32 arrays."""
     teams = list(ctxs)
@@ -246,7 +287,18 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng, *, target_rng=None) -> dict:
             from personnel import workload as CW
             pv = CW.probabilities(pv, rec_ids + [None], canonical, "target")
         PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
-        T = rng.multinomial(PA_i, pv)
+        budget_profile = P.get("research_target_budget")
+        if budget_profile is not None:
+            from . import target_budget_model as TBM
+            if target_rng is None:
+                raise ValueError("research target split requires independent RNG")
+            receiver_budget, non_target_counts = TBM.draw(PA_i, budget_profile, target_rng)
+            fixed = {pid for pid, row in (canonical or {}).items()
+                     if "target" in row or "target_share" in row}
+            pv = _proxy_target_p(pv, rec_ids, P.get("breakout_proxy_plan"), fixed)
+        else:
+            receiver_budget = PA_i
+        T = rng.multinomial(receiver_budget, pv)
         # --- carries (skill only; QB designed added below)
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
                                         opportunity.get("rushers") or {}, reserve=.02,
@@ -314,11 +366,19 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng, *, target_rng=None) -> dict:
             tot_rec += R
             tot_ry += Y
             if g == "_other" and target_rng is not None:
-                other, split = _split_mc_residual(T[:, i], R, ctx.drives, target_rng)
-                out[f"{t}|budget_other_receiver_targets"] = other
-                out[f"{t}|budget_pass_attempts"] = PA_i
-                for j, key in enumerate(BUCKETS):
-                    out[f"{t}|budget_{key}"] = split[:, j]
+                if budget_profile is not None:
+                    out[f"{t}|budget_other_receiver_targets"] = T[:, i]
+                    out[f"{t}|budget_pass_attempts"] = PA_i
+                    out[f"{t}|budget_receiver_target_budget"] = receiver_budget
+                    out[f"{t}|budget_unclassified_attempts"] = np.zeros_like(PA_i)
+                    for j, key in enumerate(TBM.EVENTS):
+                        out[f"{t}|budget_{key}"] = non_target_counts[:, j]
+                else:
+                    other, split = _split_mc_residual(T[:, i], R, ctx.drives, target_rng)
+                    out[f"{t}|budget_other_receiver_targets"] = other
+                    out[f"{t}|budget_pass_attempts"] = PA_i
+                    for j, key in enumerate(BUCKETS):
+                        out[f"{t}|budget_{key}"] = split[:, j]
             if g != "_other":
                 out[f"{g}|tgt"], out[f"{g}|rec"], out[f"{g}|recyds"], out[f"{g}|rectd"] = T[:, i], R, Y, RT[:, i]
         # Consistency: pass_td equals sum of allocated receiving TDs (including _other bucket)
@@ -356,7 +416,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng, *, target_rng=None) -> dict:
         out[f"{qb}|rushtd"] = qb_rush_td
         # Team opportunity totals (DOOE diagnostics). Pure outputs: no RNG draws, so seeded runs are unchanged.
         out[f"{t}|team_dropbacks"] = PA0.astype(np.float32)          # pre-scramble "dropbacks" (sacks not modelled)
-        out[f"{t}|team_targets"] = PA_i.astype(np.float32)           # thrown = targets incl. _other (== QB att)
+        out[f"{t}|team_targets"] = receiver_budget.astype(np.float32)  # legacy equals attempts when split is off
         out[f"{t}|team_scrambles"] = np.asarray(qb_scr_att, np.float32)
         out[f"{t}|team_designed"] = RA.astype(np.float32)            # designed rushes incl. QB designed slice
         out[f"{t}|team_skill_designed"] = RA_skill.astype(np.float32)
@@ -593,7 +653,7 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
               include_residual: bool = True, calibration_eligible: bool = False,
-              save_target_budgets: bool = False) -> dict:
+              save_target_budgets: bool = False, research_target_budget: bool = False) -> dict:
     """Run method x scenario cells for one game. game: game_id, home, away, cutoff, fav, implied{team:pts}, exclude.
 
     Primary scenarios always collected to `n` accepted trials. When include_residual=True, the exhaustive
@@ -612,6 +672,17 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     plans = {t: mc_team_plan(ctxs[t], ctxs[[x for x in ctxs if x != t][0]], imp.get(t)) for t in ctxs}
     defenses = {}
     for t, plan in plans.items():
+        if research_target_budget:
+            from . import target_budget_model as TBM
+            opp = away if t == home else home
+            profile = TBM.fit(t, opp, game["cutoff"])
+            if profile is None:
+                raise ValueError(f"{t}: no pre-cutoff non-target evidence")
+            plan["research_target_budget"] = profile
+            candidate = (game.get("breakout_proxy_plans") or {}).get(t)
+            if candidate and (candidate.get("offense", t) != t or candidate.get("defense", opp) != opp):
+                raise ValueError("proxy plan belongs to a different matchup")
+            plan["breakout_proxy_plan"] = validated_proxy_plan(candidate, game["cutoff"])
         if game.get("workload"):   # opt-in personnel scenario; absent in every production config
             plan["workload"] = dict(game["workload"])
             if game.get("personnel_receipt"):
@@ -633,12 +704,15 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     results = {}
     for method in methods:
         base = "mc" if method == "bias" else method
+        if research_target_budget and method == "bias":
+            results[method] = {"execution_status": "REFUSED_BASELINE_CALIBRATION_NOT_TRANSFERABLE"}
+            continue
         if method == "bias" and not calib:
             results[method] = {"execution_status": "REFUSED_NO_CALIBRATION_ARTIFACT"}
             continue
         rng = np.random.default_rng(seed_for(seed, game["game_id"], method))
         target_rng = (np.random.default_rng(seed_for(seed, game["game_id"], method, "target_budget_v1"))
-                      if save_target_budgets and method == "mc" else None)
+                      if (save_target_budgets or research_target_budget) and method == "mc" else None)
         acc = {s: [] for s in collect}
         have = {s: 0 for s in collect}
         hits = {s: 0 for s in collect}

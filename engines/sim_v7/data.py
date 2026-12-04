@@ -28,7 +28,7 @@ COLS = [
     "game_id", "season", "week", "game_date", "season_type", "home_team", "away_team", "posteam", "defteam",
     "fixed_drive", "fixed_drive_result", "drive_time_of_possession", "qtr", "score_differential",
     "posteam_score", "defteam_score", "posteam_score_post", "defteam_score_post",
-    "play_type", "desc", "qb_spike", "pass_attempt", "rush_attempt", "sack", "two_point_attempt", "complete_pass",
+    "play_type", "desc", "qb_spike", "qb_hit", "pass_attempt", "rush_attempt", "sack", "two_point_attempt", "complete_pass",
     "passer_player_id", "receiver_player_id", "rusher_player_id",
     "passing_yards", "receiving_yards", "rushing_yards", "pass_touchdown", "rush_touchdown", "td_player_id",
     "yardline_100", "total_home_score", "total_away_score", "home_score", "away_score",

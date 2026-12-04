@@ -23,7 +23,8 @@ def _counts(x):
 
 
 def partition(player_ids, targets, other_targets, *, pass_attempts=None, non_targets=None,
-              throwaways=None, spikes=None, other_non_targets=None, unclassified_attempts=None):
+              throwaways=None, spikes=None, other_non_targets=None, unclassified_attempts=None,
+              batted_passes=None, receiver_target_budget=None):
     """Unknown component = omitted, not zero. Targets-only models have no attempts column."""
     ids = list(player_ids)
     t = _counts(targets)
@@ -33,22 +34,29 @@ def partition(player_ids, targets, other_targets, *, pass_attempts=None, non_tar
     arrays = dict(receiver_targets=t, other_receiver_targets=_counts(other_targets), team_target_budget=team)
     pieces = dict(pass_attempts=pass_attempts, non_targets=non_targets, throwaways=throwaways,
                   spikes=spikes, other_non_targets=other_non_targets,
-                  unclassified_attempts=unclassified_attempts)
+                  unclassified_attempts=unclassified_attempts, batted_passes=batted_passes,
+                  receiver_target_budget=receiver_target_budget)
     for k, v in pieces.items():
         if v is not None:
             arrays[k] = _counts(v)
     if any(v.shape != (len(t),) for k, v in arrays.items() if k != "receiver_targets"):
         raise ValueError("unaligned opportunity counts")
+    if receiver_target_budget is not None:
+        if not np.array_equal(team, arrays["receiver_target_budget"]):
+            raise ValueError("receiver allocation exceeds or undershoots the target budget")
+        if non_targets is None:
+            raise ValueError("pre-allocation export requires non-target attempts")
+        arrays["non_target_attempts"] = arrays["non_targets"]
     if pass_attempts is not None:
         if non_targets is None or unclassified_attempts is None:
             raise ValueError("pass partition requires non-target and unclassified counts")
         if not np.array_equal(team.astype(np.int64) + arrays["non_targets"] +
                               arrays["unclassified_attempts"], arrays["pass_attempts"]):
             raise ValueError("pass-attempt conservation failed")
-    known = [arrays[key].astype(np.int64) for key in BUCKETS[:3] if key in arrays]
+    known = [arrays[key].astype(np.int64) for key in (*BUCKETS[:3], "batted_passes") if key in arrays]
     if known:
         if non_targets is None or (sum(known) > arrays["non_targets"]).any() or (
-                len(known) == 3 and not np.array_equal(sum(known), arrays["non_targets"])):
+                all(k in arrays for k in BUCKETS[:3]) and not np.array_equal(sum(known), arrays["non_targets"])):
             raise ValueError("non-target partition failed")
     return ids, arrays
 
