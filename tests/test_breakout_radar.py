@@ -132,3 +132,15 @@ def test_free_sources_exclude_current_or_future_games_and_stay_descriptive():
     leaders=a["player_history"]["KC"]
     assert leaders["main"]["role"]=="WR1" and leaders["alt"]["role"]=="WR2"
     assert leaders["alt"]["participation_status"]=="route_and_on_field_group_unknown"
+
+
+def test_quote_absence_requires_complete_fresh_market_census():
+    now = datetime(2026,12,3,19,tzinfo=timezone.utc)
+    m = {"game_id":"2026_13_KC_LA","book":"draftkings","market":"player_reception_yds",
+         "period":"FULL_GAME","observed_utc":now.isoformat(), "quotes":[
+             {"player_id":"modeled","line":45.5,"over":-110,"under":-110}]}
+    assert board.market_status(m,"modeled","2026_13_KC_LA",now)=="active"
+    assert board.market_status(m,"absent","2026_13_KC_LA",now)=="unknown"
+    assert board.market_status(m|{"complete_player_market":True},"absent","2026_13_KC_LA",now)=="verified_no_line"
+    from datetime import timedelta
+    assert board.market_status(m,"modeled","2026_13_KC_LA",now+timedelta(hours=7))=="unknown"

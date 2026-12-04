@@ -1,0 +1,119 @@
+{
+  "coverage": {
+    "adequate_prior_chart": 3813,
+    "evaluated_depth": 3813,
+    "observed_pat_11_12_13": 1767,
+    "positive_opponent_suppression": 1735,
+    "secondary": 3208
+  },
+  "point_in_time_verified": false,
+  "probabilities_changed": false,
+  "projection_ready": false,
+  "reports": {
+    "2024": {
+      "60": {
+        "hits": 21,
+        "positives": 57,
+        "precision": 0.05982905982905983,
+        "recall": 0.3684210526315789
+      },
+      "80": {
+        "hits": 7,
+        "positives": 19,
+        "precision": 0.019943019943019943,
+        "recall": 0.3684210526315789
+      },
+      "alerts": 351,
+      "equal_alert_budget_on_legacy_supported": {
+        "60": {
+          "both_alert_counts": 286,
+          "legacy_hits": 32,
+          "personnel_suppression_hits": 21,
+          "rows": 1124
+        },
+        "80": {
+          "both_alert_counts": 286,
+          "legacy_hits": 8,
+          "personnel_suppression_hits": 7,
+          "rows": 1124
+        }
+      },
+      "games": 134,
+      "rows": 1904
+    },
+    "2025": {
+      "60": {
+        "hits": 19,
+        "positives": 55,
+        "precision": 0.05053191489361702,
+        "recall": 0.34545454545454546
+      },
+      "80": {
+        "hits": 7,
+        "positives": 23,
+        "precision": 0.018617021276595744,
+        "recall": 0.30434782608695654
+      },
+      "alerts": 376,
+      "equal_alert_budget_on_legacy_supported": {
+        "60": {
+          "both_alert_counts": 317,
+          "legacy_hits": 25,
+          "personnel_suppression_hits": 18,
+          "rows": 1163
+        },
+        "80": {
+          "both_alert_counts": 317,
+          "legacy_hits": 10,
+          "personnel_suppression_hits": 7,
+          "rows": 1163
+        }
+      },
+      "games": 137,
+      "rows": 1909
+    },
+    "pooled": {
+      "60": {
+        "hits": 40,
+        "positives": 112,
+        "precision": 0.055020632737276476,
+        "recall": 0.35714285714285715
+      },
+      "80": {
+        "hits": 14,
+        "positives": 42,
+        "precision": 0.01925722145804677,
+        "recall": 0.3333333333333333
+      },
+      "alerts": 727,
+      "equal_alert_budget_on_legacy_supported": {
+        "60": {
+          "both_alert_counts": 603,
+          "legacy_hits": 54,
+          "personnel_suppression_hits": 39,
+          "rows": 2287
+        },
+        "80": {
+          "both_alert_counts": 603,
+          "legacy_hits": 19,
+          "personnel_suppression_hits": 14,
+          "rows": 2287
+        }
+      },
+      "games": 271,
+      "rows": 3813
+    }
+  },
+  "route_claim": false,
+  "sources": {
+    "data/historical/nflverse/charting/participation_2024.parquet": "5e8cf1f6a11bb2be573c3db1533c28a5658907302d1ad45ca769a4ca35890d7c",
+    "data/historical/nflverse/charting/participation_2025.parquet": "3b26b9487267f011fdbafbce133800ce964c963fdb8b27725abf65663cc46e0f",
+    "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+    "data/historical/nflverse/stats_player_week_2024.parquet": "847569d194ca3d96b5efcf91e6eac5e18780fc47568a713fd545a82d29d155c1",
+    "data/historical/nflverse/stats_player_week_2025.parquet": "2a461becaa9adb3c93a3074a3a31f1e960162a50163371a2d34e28393b5fff10",
+    "fixtures/week8/phase_walk/src/pbp25.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+    "research/breakout_radar_validation_2026-12-04/RADAR_DK_FINAL.json.gz": "dec91afe5f726a19413dcc8edd656f9d9b0ef01ab7be54c8a32041583d2b1d63"
+  },
+  "status": "UNPROMOTED_RETROSPECTIVE_SECOND_LOOK",
+  "strict_receipt_changes": false
+}

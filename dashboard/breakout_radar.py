@@ -172,12 +172,14 @@ def build(repo, *, game_id, bundle, bundle_sha256, board, board_sha256, policy_n
             raise ValueError("opponent evidence does not match this game or cutoff")
         from engines.breakout_radar import number
         available_volume = [v for v in (target_means.get(key), number(hist.get("prior_targets"),0)) if v is not None]
+        price = market_status(market, pid, game_id, cutoff)
         radar = evaluate_player(prior_targets=min(available_volume,default=None),
-                                price_status=market_status(market, pid, game_id, cutoff),
+                                price_status=price,
                                 history=hist, defense=info, legacy=legacy.get(key),
                                 availability=c["availability"])
         out.append({k: c[k] for k in ("team", "player", "player_id", "position", "availability")} | radar |
-                   {"legacy_projected_targets":target_means.get(key), "historical_prior_targets":hist.get("prior_targets")})
+                   {"price_status":price, "legacy_projected_targets":target_means.get(key),
+                    "historical_prior_targets":hist.get("prior_targets")})
     return {"schema":"nfl-breakout-radar/1", "game_id":game_id, "as_of_utc":doc["as_of_utc"],
             "official_kickoff_utc":schedule["kickoff_utc"].isoformat(), "packet_sha256":baseline_board["packet_sha256"],
             "research_only": True, "projection_ready": False, "forecast_changed":False,
@@ -193,11 +195,15 @@ def markdown(doc):
         return "—" if p is None else f"{p:.1%}"
     rows = sorted(doc["rows"], key=lambda r: (not r["flag"], r["team"], r["player"]))
     out = ["## Breakout Radar (research only)",
-           "Flags are additive; Legacy MC remains the only probability output. Missing probabilities are not zero.",
-           "", "| Player | Cohort | Legacy 60+ | Legacy 80+ | Legacy 100+ | Radar |",
-           "|---|---|---:|---:|---:|---|"]
+           "Flags do not change Legacy MC probabilities or rankings. Missing probabilities are not zero."]
+    for team, report in sorted(doc.get("opponent_reports", {}).items()):
+        roles = ", ".join(report.get("trigger_roles") or ()) or "none"
+        hit_or_sack = (report.get("pressure_proxy") or {}).get("rate")
+        out.append(f"- {safe(team)}: primary suppression signals: {safe(roles)}; hit-or-sack proxy: {fmt(hit_or_sack)}.")
+    out += ["", "| Player | Cohort | DK evidence | Legacy 60+ | Legacy 80+ | Legacy 100+ | Radar |",
+            "|---|---|---|---:|---:|---:|---|"]
     for row in rows:
-        out.append("| " + " | ".join([safe(row["player"]), safe(row["cohort"]),
+        out.append("| " + " | ".join([safe(row["player"]), safe(row["cohort"]), safe(row.get("price_status","unknown")),
                     *(fmt(row["legacy_mc"][t]) for t in THRESHOLDS),
                     safe(", ".join(row["reasons"]) or ("unavailable" if row["availability"] != "available" else "—"))]) + " |")
     return "\n".join(out) + "\n"
