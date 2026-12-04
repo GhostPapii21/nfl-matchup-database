@@ -384,7 +384,7 @@ def _breakout_team_cases(gid, doc, rows):
             row["cases"] = [{"status": "UNAVAILABLE", **_breakout_metrics({})}]
 
 
-def _breakout_sidecar(gid: str, path: Path, expected_sha256: str, teams: set[str]) -> dict:
+def _breakout_sidecar(gid: str, path: Path, expected_sha256: str, teams: set[str], *, repo=None) -> dict:
     if not re.fullmatch(r"[0-9a-f]{64}", expected_sha256 or ""):
         raise ValueError("breakout board requires an exact SHA-256 pin")
     with path.open("rb") as fp:
@@ -396,7 +396,7 @@ def _breakout_sidecar(gid: str, path: Path, expected_sha256: str, teams: set[str
             or doc.get("game_id") != gid or doc.get("research_only") is not True
             or doc.get("projection_ready") is not False or doc.get("forecast_changed") is not False):
         raise ValueError("breakout board must be same-game and research-only")
-    packet = ROOT / "pregame" / "packets" / gid / "packet.json"
+    packet = (repo or ROOT) / "pregame" / "packets" / gid / "packet.json"
     if hashlib.sha256(packet.read_bytes()).hexdigest() != doc.get("packet_sha256"):
         raise ValueError("breakout board does not match current packet SHA-256")
     status = doc.get("status")
@@ -423,7 +423,8 @@ def _breakout_sidecar(gid: str, path: Path, expected_sha256: str, teams: set[str
             raise ValueError("verified breakout census must cover both teams")
     _breakout_team_cases(gid, doc, rows)
     return {"status": status, "sha256": expected_sha256, "packet_sha256": doc["packet_sha256"],
-            "research_only": True, "projection_ready": False, "census": rows}
+            "research_only": True, "projection_ready": False, "census": rows,
+            "as_of_utc": doc.get("as_of_utc"), "personnel_fingerprint": doc.get("personnel_fingerprint")}
 
 
 def _md_cell(value: str) -> str:
@@ -431,7 +432,8 @@ def _md_cell(value: str) -> str:
     return html.escape(" ".join(value.splitlines())).replace("|", r"\|")
 
 
-def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=None, breakout_board=None, breakout_board_sha256=None) -> dict:
+def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=None, breakout_board=None,
+          breakout_board_sha256=None, radar_bundle=None, radar_bundle_sha256=None) -> dict:
     board = json.loads((ROOT / "dashboard" / "data" / f"{gid}.json").read_text())
     if inactive is None:
         try:
@@ -457,6 +459,13 @@ def build(gid: str, *, offline=False, fetch=None, data=None, inactive=None, now=
     if breakout_board is not None:
         brief["breakout_observations"] = _breakout_sidecar(
             gid, Path(breakout_board), breakout_board_sha256, {board["game"]["away"], board["game"]["home"]})
+    if (radar_bundle is None) != (radar_bundle_sha256 is None) or (radar_bundle is not None and breakout_board is None):
+        raise ValueError("radar requires bundle and pin plus the verified breakout board and pin")
+    if radar_bundle is not None:
+        from dashboard.breakout_radar import build as radar_build
+        brief["breakout_radar"] = radar_build(ROOT, game_id=gid, bundle=Path(radar_bundle),
+            bundle_sha256=radar_bundle_sha256, board=Path(breakout_board),
+            board_sha256=breakout_board_sha256, policy_now=now)
     return brief
 
 
@@ -545,6 +554,9 @@ def to_md(b: dict) -> str:
                             f"{row['team']} / {row['player_id']}", f"{label or '–'} ({case['status']})",
                             key, *(fmt(metric[k]) for k in ("expected", "p90", "p95")), probs,
                             market or "–", primary or "–")) + " |")
+    if b.get("breakout_radar"):
+        from dashboard.breakout_radar import markdown as radar_markdown
+        L.extend(["", radar_markdown(b["breakout_radar"]).rstrip()])
     return "\n".join(L) + "\n"
 
 
@@ -555,9 +567,15 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", default=str(ROOT / "pregame" / ".cache"))
     ap.add_argument("--breakout-board", type=Path, help="opt-in same-game research sidecar")
     ap.add_argument("--breakout-board-sha256", help="independently supplied SHA-256 of the sidecar")
+    ap.add_argument("--radar-bundle", type=Path, help="opt-in pregame input bundle; leaves the Legacy board untouched")
+    ap.add_argument("--radar-bundle-sha256", help="independent SHA-256 of the radar bundle")
+    ap.add_argument("--radar-out", type=Path, help="new output directory for the additive radar brief")
     a = ap.parse_args(argv)
     if (a.breakout_board is None) != (a.breakout_board_sha256 is None):
         ap.error("--breakout-board and --breakout-board-sha256 must be supplied together")
+    if ((a.radar_bundle is None) != (a.radar_bundle_sha256 is None) or
+            (a.radar_bundle and (a.breakout_board is None or a.radar_out is None))):
+        ap.error("a radar bundle needs its SHA-256, a verified breakout board, and a new --radar-out directory")
     if a.breakout_board and len(a.game) != 1:
         ap.error("an explicit breakout sidecar must select exactly one game")
     from dashboard import extras as X
@@ -566,18 +584,19 @@ def main(argv=None) -> int:
     for gid in a.game:
         try:
             b = build(gid, offline=a.offline, data=data, breakout_board=a.breakout_board,
-                      breakout_board_sha256=a.breakout_board_sha256)
+                      breakout_board_sha256=a.breakout_board_sha256, radar_bundle=a.radar_bundle,
+                      radar_bundle_sha256=a.radar_bundle_sha256)
         except (ValueError, OSError, KeyError, TypeError, AttributeError, OverflowError) as exc:
             if a.breakout_board is None:
                 raise
             ap.error(f"breakout board refused: {exc}")
-        d = ROOT / "research" / "briefs" / str(b["game"]["season"]) / gid
-        d.mkdir(parents=True, exist_ok=True)
-        stem = "-breakout" if a.breakout_board else ""
+        d = a.radar_out if a.radar_bundle else ROOT / "research" / "briefs" / str(b["game"]["season"]) / gid
+        d.mkdir(parents=True, exist_ok=not a.radar_bundle)
+        stem = "-breakout-radar" if a.radar_bundle else "-breakout" if a.breakout_board else ""
         brief_md = f"BRIEF{stem.upper()}.md"
         (d / f"brief{stem}.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
         (d / brief_md).write_text(to_md(b))
-        print(f"brief: {d.relative_to(ROOT)}/{brief_md}  picks={len(b['picks'])} weather_flag={'yes' if b['weather'].get('flag') else 'no'}")
+        print(f"brief: {d / brief_md}  picks={len(b['picks'])} weather_flag={'yes' if b['weather'].get('flag') else 'no'}")
     return 0
 
 
