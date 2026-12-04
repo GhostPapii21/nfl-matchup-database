@@ -6,6 +6,7 @@ files. Emits meet / under / exceed lean for each receiver.
 
 Usage (from repo root):
     python tools/receiver_tier_scorer.py --frozen /path/to/sim_v7_slate --out runs/receiver_flags.json
+    # Optional: --spatial runs/spatial_slate_YYYY-MM-DD to prefer spatial p50/p90
 """
 from __future__ import annotations
 
@@ -13,19 +14,9 @@ import argparse
 import glob
 import json
 import os
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
-# Simple tier thresholds derived from the research blueprint.
-# These can be replaced with a real last-12 table later.
-TIER_RULES = {
-    "volume_alpha": {"min_tgt_share": 0.27, "min_catch_rate": 0.65},
-    "explosive": {"min_adot": 12.0, "min_yards_per_tgt": 9.0},
-    "slot_possession": {"min_catch_rate": 0.70, "max_adot": 10.0},
-    "complementary": {},
-}
-
-# Placeholder last-12 profiles for key Sunday / recent players.
-# In production this would be loaded from a parquet or the opportunity engine.
+# Placeholder last-12 profiles for key players. Replace with real last-12 table later.
 LAST12: Dict[str, Dict] = {
     "Amon-Ra St. Brown": {"tgt_share": 0.295, "catch_rate": 0.72, "adot": 9.0, "ypt": 8.8, "tier": "volume_alpha"},
     "Drake London": {"tgt_share": 0.292, "catch_rate": 0.63, "adot": 10.7, "ypt": 10.2, "tier": "volume_alpha"},
@@ -38,12 +29,12 @@ LAST12: Dict[str, Dict] = {
 }
 
 
-def load_prices(sim_path: str) -> Dict:
+def load_prices(sim_path: str) -> Dict[Tuple[str, str], List[float]]:
     bp = sim_path.replace(".sim_v7.json", ".fanduel_draftkings_prices.json")
     if not os.path.exists(bp):
         return {}
     quotes = json.load(open(bp)).get("quotes", [])
-    out = {}
+    out: Dict[Tuple[str, str], List[float]] = {}
     for q in quotes:
         if q.get("market") in ("rec_yds", "receptions") and q.get("player"):
             key = (q["player"], q["market"])
@@ -51,10 +42,73 @@ def load_prices(sim_path: str) -> Dict:
     return out
 
 
+def load_spatial_projections(spatial_dir: Optional[str], gid: str) -> Dict[str, Dict]:
+    """Return {player_name: {median, p90}} from spatial impact or records if available."""
+    if not spatial_dir:
+        return {}
+    impact_path = os.path.join(spatial_dir, f"{gid}.sp_impact.json")
+    if os.path.exists(impact_path):
+        rows = json.load(open(impact_path))
+        out = {}
+        for r in rows:
+            name = r.get("player")
+            if name and r.get("rec_yds_p50_matchup") is not None:
+                out[name] = {
+                    "median": float(r["rec_yds_p50_matchup"]),
+                    "p90": float(r.get("rec_yds_p90_matchup") or r["rec_yds_p50_matchup"]),
+                    "source": "spatial_impact",
+                }
+        return out
+    # Fallback: try records file
+    rec_path = os.path.join(spatial_dir, f"{gid}.sp.json")
+    if os.path.exists(rec_path):
+        data = json.load(open(rec_path))
+        out = {}
+        for rec in data.get("records", []):
+            if rec.get("market") == "rec_yds" and rec.get("mode") == "matchup" and rec.get("scenario") == "unconditional":
+                dist = rec.get("distribution") or {}
+                name = rec.get("player_name")
+                if name and dist.get("p50") is not None:
+                    out[name] = {
+                        "median": float(dist["p50"]),
+                        "p90": float(dist.get("p90") or dist["p50"]),
+                        "source": "spatial_records",
+                    }
+        return out
+    return {}
+
+
+def extract_sim_projections(fz: Dict) -> Dict[str, Dict]:
+    """Best-effort extraction of median/P90 from a frozen sim_v7 packet.
+
+    Looks for common summary shapes. Returns empty dict if none found.
+    """
+    out: Dict[str, Dict] = {}
+    # Shape 1: top-level players list with stats
+    for side in fz.get("meta", {}).get("players", {}).values():
+        for p in side:
+            name = p.get("name") or p.get("player_name")
+            if not name:
+                continue
+            stats = p.get("stats") or p.get("projections") or {}
+            med = stats.get("rec_yds_median") or stats.get("rec_yds_p50") or stats.get("median")
+            p90 = stats.get("rec_yds_p90") or stats.get("p90")
+            if med is not None:
+                out[name] = {"median": float(med), "p90": float(p90 or med), "source": "sim_v7_meta"}
+    # Shape 2: records array similar to spatial
+    for rec in fz.get("records", []):
+        if rec.get("market") in ("rec_yds", "receiving_yards") and rec.get("scenario", "unconditional") == "unconditional":
+            dist = rec.get("distribution") or {}
+            name = rec.get("player_name") or rec.get("player")
+            if name and dist.get("p50") is not None:
+                out[name] = {"median": float(dist["p50"]), "p90": float(dist.get("p90") or dist["p50"]), "source": "sim_v7_records"}
+    return out
+
+
 def flag_receiver(name: str, proj_median: Optional[float], proj_p90: Optional[float],
-                  line: Optional[float], profile: Dict) -> Dict:
+                  line: Optional[float], profile: Dict, source: str = "none") -> Dict:
     if line is None or proj_median is None:
-        return {"lean": "unknown", "reason": "missing line or projection"}
+        return {"lean": "unknown", "reason": "missing line or projection", "source": source}
 
     tier = profile.get("tier", "complementary")
     edge = proj_median - line
@@ -82,10 +136,11 @@ def flag_receiver(name: str, proj_median: Optional[float], proj_p90: Optional[fl
         "tier": tier,
         "edge_median": round(edge, 1),
         "edge_p90": round(p90_edge, 1),
+        "source": source,
     }
 
 
-def score_slate(frozen_dir: str) -> List[Dict]:
+def score_slate(frozen_dir: str, spatial_dir: Optional[str] = None) -> List[Dict]:
     results = []
     for path in glob.glob(os.path.join(frozen_dir, "*.sim_v7.json")):
         if path.endswith("residual.json"):
@@ -93,25 +148,43 @@ def score_slate(frozen_dir: str) -> List[Dict]:
         gid = os.path.basename(path).split(".")[0]
         fz = json.load(open(path))
         prices = load_prices(path)
-        # Minimal projection extraction: look for player medians if present.
-        # In a full integration this would read the spatial or sim_v7 summary records.
-        players = []
+
+        # Prefer spatial projections if available, else try sim_v7 packet
+        proj = load_spatial_projections(spatial_dir, gid)
+        if not proj:
+            proj = extract_sim_projections(fz)
+
+        # Collect player names from meta
+        names = set()
         for tm, plist in fz.get("meta", {}).get("players", {}).items():
             for p in plist:
                 if p.get("role") in ("SKILL", "QB"):
-                    players.append(p.get("name") or p.get("gsis"))
-        for name in players:
+                    n = p.get("name") or p.get("player_name") or p.get("gsis")
+                    if n:
+                        names.add(n)
+        # Also include anyone who has a price or a projection
+        names.update(p for p, _ in prices.keys())
+        names.update(proj.keys())
+
+        for name in sorted(names):
             profile = LAST12.get(name, {"tier": "complementary"})
             lines = prices.get((name, "rec_yds"), [])
             line = max(lines) if lines else None
-            # Placeholder: real median/P90 would come from the projection records.
-            # For now we emit the structure so the flags can be filled once
-            # the sim summaries are joined.
-            flag = flag_receiver(name, None, None, line, profile)
+            pinfo = proj.get(name, {})
+            flag = flag_receiver(
+                name,
+                pinfo.get("median"),
+                pinfo.get("p90"),
+                line,
+                profile,
+                source=pinfo.get("source", "none"),
+            )
             results.append({
                 "game_id": gid,
                 "player": name,
                 "line": line,
+                "median": pinfo.get("median"),
+                "p90": pinfo.get("p90"),
                 **flag,
             })
     return results
@@ -120,12 +193,18 @@ def score_slate(frozen_dir: str) -> List[Dict]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frozen", required=True, help="Directory containing *.sim_v7.json + prices files")
+    ap.add_argument("--spatial", default=None, help="Optional spatial output dir (*.sp_impact.json / *.sp.json)")
     ap.add_argument("--out", default="runs/receiver_tier_flags.json")
     args = ap.parse_args()
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    flags = score_slate(args.frozen)
+    flags = score_slate(args.frozen, args.spatial)
     json.dump(flags, open(args.out, "w"), indent=2)
     print(f"Wrote {len(flags)} receiver flags to {args.out}")
+    # Quick summary
+    leans = {}
+    for f in flags:
+        leans[f["lean"]] = leans.get(f["lean"], 0) + 1
+    print("Leans:", leans)
 
 
 if __name__ == "__main__":
