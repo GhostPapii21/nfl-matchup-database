@@ -28,7 +28,7 @@ COLS = [
     "game_id", "season", "week", "game_date", "season_type", "home_team", "away_team", "posteam", "defteam",
     "fixed_drive", "fixed_drive_result", "drive_time_of_possession", "qtr", "score_differential",
     "posteam_score", "defteam_score", "posteam_score_post", "defteam_score_post",
-    "play_type", "pass_attempt", "rush_attempt", "sack", "two_point_attempt", "complete_pass",
+    "play_type", "desc", "qb_spike", "pass_attempt", "rush_attempt", "sack", "two_point_attempt", "complete_pass",
     "passer_player_id", "receiver_player_id", "rusher_player_id",
     "passing_yards", "receiving_yards", "rushing_yards", "pass_touchdown", "rush_touchdown", "td_player_id",
     "yardline_100", "total_home_score", "total_away_score", "home_score", "away_score",
@@ -110,6 +110,24 @@ class TeamContext:
 
 
 STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd", "att", "cmp", "passyds", "passtd")
+
+
+def pass_budget_flags(passes: pd.DataFrame) -> pd.DataFrame:
+    """Classify exclusive buckets from existing pre-cutoff play-by-play fields."""
+    from engines.trial_targets import BUCKETS
+    no_receiver = passes.receiver_player_id.isna()
+    incomplete = passes.complete_pass.ne(1)
+    text = passes.get("desc", pd.Series("", index=passes.index)).fillna("").str.lower()
+    spike = incomplete & passes.get("qb_spike", pd.Series(0, index=passes.index)).eq(1)
+    thrown = incomplete & ~spike & no_receiver & text.str.contains(
+        r"\bthrow(?:s|n)? away\b|\bthrows? (?:the )?ball away\b", regex=True)
+    grounding = incomplete & ~spike & ~thrown & no_receiver & text.str.contains(
+        r"\bintentional grounding\b")
+    # A play with a credited receiver is a target, even when description text
+    # is noisy. A missing ID alone is unclassified, including missing credits.
+    spike, thrown = spike & no_receiver, thrown & no_receiver
+    return pd.DataFrame(dict(zip(BUCKETS, (thrown, spike, grounding,
+                           no_receiver & ~(spike | thrown | grounding)))))
 
 
 def _player_stats(df: pd.DataFrame, keys: list) -> pd.DataFrame:
@@ -321,8 +339,19 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
                 extra[name] = qb_drive[c].reindex(idx).fillna(0).to_numpy(float)
             else:
                 extra[name] = wide[(c, gs)].to_numpy(float) if (c, gs) in wide.columns else np.zeros(len(d))
-    dpas = s[(s.pass_attempt == 1) & (s.sack != 1)].groupby(["game_id", "fixed_drive"]).size()
-    tagged = s[(s.pass_attempt == 1) & (s.sack != 1) & s.receiver_player_id.notna()]
+    passes = s[(s.pass_attempt == 1) & (s.sack != 1)]
+    dpas = passes.groupby(["game_id", "fixed_drive"]).size()
+    tagged = passes[passes.receiver_player_id.notna()]
+    flags = pass_budget_flags(passes)
+    split = flags.groupby([passes.game_id, passes.fixed_drive]).sum()
+    for column in split:
+        extra[column] = split[column].reindex(idx, fill_value=0).to_numpy(np.int64)
+    extra["other_tagged_incomplete"] = ((passes.receiver_player_id.notna() &
+        ~passes.receiver_player_id.isin([g for g in ids if g != qb]) & passes.complete_pass.ne(1))
+        .groupby([passes.game_id, passes.fixed_drive]).sum().reindex(idx, fill_value=0).to_numpy(np.int64))
+    extra["unclassified_incomplete"] = ((flags["unclassified_attempts"] &
+        passes.complete_pass.ne(1)).groupby([passes.game_id, passes.fixed_drive]).sum()
+        .reindex(idx, fill_value=0).to_numpy(np.int64))
     dtgt = tagged.groupby(["game_id", "fixed_drive"]).size()
     dra = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).size()
     extra["pa"] = idx.map(dpas).fillna(0).astype(float).to_numpy()

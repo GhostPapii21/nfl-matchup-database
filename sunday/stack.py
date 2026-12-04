@@ -319,7 +319,8 @@ def run_stack(*, repo: Path, game_id: str, packet: dict | None, out_dir: Path, a
     sim_v7_calib = "EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"
     try:
         from engines.sim_v7.cli import simulate_game as sim_v7_simulate, write as sim_v7_write, acceptance_receipt as sim_v7_receipt
-        doc = sim_v7_simulate(game_id, n=_n, seed=20261129, batch=_batch, log=lambda *_: None)
+        doc = sim_v7_simulate(game_id, n=_n, seed=20261129, batch=_batch, log=lambda *_: None,
+                              target_budget_dir=out_dir)
         art = sim_v7_write(doc, str(out_dir))
         receipt = sim_v7_receipt(doc, n_required=_n)
         receipt_sha = _dump(out_dir / "sim_v7_receipt.json", receipt)
@@ -342,6 +343,9 @@ def run_stack(*, repo: Path, game_id: str, packet: dict | None, out_dir: Path, a
             {"path": "sim_v7_receipt.json", "sha256": receipt_sha},
             {"path": "sim_v7_completion_receipt.json", "sha256": comp_sha},
         ]
+        budget = doc["meta"].get("trial_target_budgets")
+        if budget:
+            sim_v7_outputs.append({"path": budget["path"], "sha256": budget["sha256"]})
         res_path = out_dir / f"{game_id}.sim_v7.residual.json"
         if res_path.is_file():
             sim_v7_outputs.append({"path": res_path.name, "sha256": _sha_file(res_path)})

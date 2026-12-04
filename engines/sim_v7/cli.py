@@ -495,10 +495,44 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
     return cfg
 
 
+def _save_target_budgets(directory, run, cfg, input_hash, seed, batch, provenance):
+    from engines.trial_targets import Archive, BUCKETS, partition
+
+    with Archive(directory, cfg["game_id"], "sim_v7", input_hash=input_hash,
+                 cutoff=cfg["cutoff"], seed=seed, batch_size=batch, provenance=provenance,
+                 engine_version=E.ENGINE_VERSION, personnel_receipt=cfg.get("personnel_receipt"),
+                 derived_method_note="Bias is derived from MC; no independent budget exported.",
+                 target_split_seed_derivation="seed_for(base_seed, game_id, method, target_budget_v1)",
+                 p90_note="Same-trial descriptive association. Includes ties at P20 and matches team target volume.") as archive:
+        for method in ("mc", "gr"):
+            result = run["results"].get(method, {})
+            for scenario, cell in result.get("cells", {}).items():
+                x = cell["X"]
+                for team, ctx in run["ctxs"].items():
+                    basis = ("native_named_and_other_completions_with_historical_residual_split"
+                             if method == "mc" else "replayed_integer_pbp_drive_counts")
+                    if cell["execution_status"] != "OK":
+                        archive.add(team, method, scenario, basis, unavailable=cell["execution_status"])
+                        continue
+                    if f"{team}|budget_pass_attempts" not in x:
+                        archive.add(team, method, scenario, basis,
+                                    unavailable="legacy workload reallocates non-target attempts; no recoverable split")
+                        continue
+                    ids = [str(row.gsis) for row in ctx.players.itertuples(index=False) if row.role != "QB"]
+                    stat = "tgt" if method == "mc" else "budget_native_targets"
+                    arr = np.column_stack([x[f"{pid}|{stat}"] for pid in ids]) if ids else np.empty((cell["trial_count"], 0))
+                    flags = {k: x[f"{team}|budget_{k}"] for k in BUCKETS}
+                    archive.add(team, method, scenario, basis, partition(
+                        ids, arr, x[f"{team}|budget_other_receiver_targets"],
+                        pass_attempts=x[f"{team}|budget_pass_attempts"],
+                        non_targets=sum(flags[k] for k in BUCKETS[:3]), **flags))
+    return archive.receipt()
+
+
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
                   as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None,
-                  exact_markets: bool = False) -> dict:
+                  exact_markets: bool = False, target_budget_dir=None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     scenario = (personnel or {}).get(game_id)
@@ -519,7 +553,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
     run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
-                      include_residual=include_residual)
+                      include_residual=include_residual,
+                      **({"save_target_budgets": True} if target_budget_dir is not None else {}))
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
@@ -675,6 +710,9 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import ftn_blitz_target_profiles as FTN
     meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
+    if target_budget_dir is not None:
+        meta["trial_target_budgets"] = _save_target_budgets(
+            target_budget_dir, run, cfg, input_hash, seed, batch, meta["provenance"])
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
@@ -758,6 +796,8 @@ def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
         "source_cutoff": SOURCE_CUTOFF,
         "game_id": doc.get("meta", {}).get("game", {}).get("game_id"),
         "runtime_seconds": doc.get("meta", {}).get("runtime_seconds"),
+        **({"trial_target_budgets": doc["meta"]["trial_target_budgets"]}
+           if doc.get("meta", {}).get("trial_target_budgets") else {}),
     }
 
 
@@ -776,6 +816,7 @@ def main(argv=None):
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
     r.add_argument("--exact-markets", action="store_true", help="retain exact native research counts; does not alter draws")
+    r.add_argument("--no-trial-target-budgets", action="store_true", help="disable the new research artifact")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -803,11 +844,12 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
-            if a.exact_markets:
+            if a.exact_markets or not a.no_trial_target_budgets:
                 require_fresh_output(a.out, gid)
             pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers, exact_markets=a.exact_markets)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers, exact_markets=a.exact_markets,
+                                target_budget_dir=None if a.no_trial_target_budgets else a.out)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

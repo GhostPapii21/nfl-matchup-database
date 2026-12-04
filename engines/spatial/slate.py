@@ -19,6 +19,7 @@ import time
 import numpy as np
 
 from engines.exact_market import require_fresh_output, retained
+from engines.trial_targets import Archive, partition
 
 from . import data as D
 from .build import Context, VARIANTS, team_spec
@@ -59,9 +60,9 @@ def player_markets(o, i, j_rush):
     return m
 
 
-def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, exact_markets=False):
+def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, exact_markets=False, save_target_budgets=True):
     t0 = time.time()
-    if exact_markets:
+    if exact_markets or save_target_budgets:
         require_fresh_output(out_dir, gid)
     fz = json.load(open(path))
     meta = fz["meta"]
@@ -195,6 +196,19 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, exact_markets=False):
                    data_provenance=D.provenance())
     if personnel:
         receipt["personnel_receipt"] = personnel
+    if save_target_budgets:
+        with Archive(out_dir, gid, "sp", seed=seed, cutoff=cutoff,
+                     frozen_input_sha256=receipt["frozen_input_sha256"], provenance=receipt["data_provenance"],
+                     personnel_receipt=personnel or None) as archive:
+            for mode in MODES:
+                for team in (home, away):
+                    native = res[mode][team]
+                    ids = list(specs[team].players)
+                    if ids[-1] != "OTHER" or not np.array_equal(native["targets"].sum(1), native["N_pass"]):
+                        raise ValueError("Spatial target-only accounting failed")
+                    archive.add(team, mode, "unconditional", "native_spatial_targets_only_no_attempt_model",
+                                partition(ids[:-1], native["targets"][:, :-1], native["targets"][:, -1]))
+        receipt["trial_target_budgets"] = archive.receipt()
     json.dump(dict(meta=receipt, records=records), open(os.path.join(out_dir, f"{gid}.sp.json"), "w"))
     json.dump(impact, open(os.path.join(out_dir, f"{gid}.sp_impact.json"), "w"), indent=1)
     json.dump(heat, open(os.path.join(out_dir, f"{gid}.sp_heatmap.json"), "w"))
@@ -214,6 +228,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--games", nargs="*")
     ap.add_argument("--exact-markets", action="store_true", help="retain exact native research counts")
+    ap.add_argument("--no-trial-target-budgets", action="store_true")
     a = ap.parse_args(argv)
     ctx = Context(a.cutoff)
     games = frozen_games(a.frozen, a.late)
@@ -221,7 +236,8 @@ def main(argv=None):
     for gid, path in games.items():
         if a.games and gid not in a.games:
             continue
-        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx, exact_markets=a.exact_markets)
+        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx, exact_markets=a.exact_markets,
+                     save_target_budgets=not a.no_trial_target_budgets)
         man.append({k: r[k] for k in ("game_id", "trials", "runtime_seconds", "frozen_input_sha256", "invariants")})
         print(gid, r["runtime_seconds"], "s", flush=True)
     json.dump(man, open(os.path.join(a.out, "sp_manifest.json"), "w"), indent=1)

@@ -355,3 +355,46 @@ records the exact status.
 For any future sport, use the same append-only schema but a distinct `sport`
 key and game-ID mapping. Each subsequent actual line movement can be compared
 against immutable prior captures for true CLV after a closing quote appears.
+
+### Per-trial target budgets
+
+Fresh CLI runs and the Sunday stack save a separate, immutable
+`<game>.<engine>.trial_targets.npz`. Use a new output directory; the exporter
+will not replace a prior artifact. The original forecast records are unchanged.
+A manifest in the archive identifies the game, engine, method, scenario, team,
+receiver column order, input provenance, and personnel fingerprint when applied.
+The run receipt supplies SHA-256. Read `manifest.json` with `zipfile`; read its
+named NPY arrays with `np.load(path, allow_pickle=False)`. Rows are kept in
+native draw order within each cell; both teams share the index. Use
+`--no-trial-target-budgets` to omit the sidecar in a CLI run.
+
+- **MC:** keeps original named targets and residual completions. Splits only
+  the legacy OTHER incompletions using pre-cutoff counts in the historical drive
+  window, with an independent seed. This is a **modeled split**, not observed
+  or newly fitted receiver/coverage behavior. Legacy summary statistics and
+  calibration are unchanged. Bias is derived from MC and has no independent
+  budget.
+- **GR:** the same sampled drives supply integer attempts, receiver-ID targets,
+  and non-target buckets. Canonical workload can redistribute tagged targets but
+  not non-target attempts. Noncanonical overrides that use all pass attempts as
+  the target pool cannot support a valid split and are marked unavailable.
+- **Spatial:** retains receiver-level targets and the other-receivers pool.
+  Its volume model lacks non-target attempts, so no pass-attempt or throwaway
+  counts are exported.
+- **DOOE:** retains the native targeted, spike, and untargeted counts. The
+  engine does not distinguish throwaways from other untargeted passes; it
+  omits that subtype instead of recording zero.
+
+When an attempts column is present, per row:
+`named targets + other receiver targets + non_targets + unclassified_attempts = pass_attempts`.
+GR uses explicit spike flags or description evidence for throwaways and
+intentional grounding. A missing receiver ID alone remains unclassified. This
+does not infer a target from a lateral or add sacks, scrambles, or conversions
+to the attempts budget. No play-level bracket, progression, or alignment
+assignments are required or inferred.
+
+The manifest reports a same-trial low-primary-target comparison and a comparison
+matched on exact team target budget. It describes where the model's volume went,
+not why a defense covered a player a certain way. It is not a roster census:
+unmodeled receivers remain in OTHER. Historical forecast locks and production
+readiness gates are unchanged.

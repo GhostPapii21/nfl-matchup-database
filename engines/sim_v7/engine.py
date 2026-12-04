@@ -37,6 +37,7 @@ import numpy as np
 
 from . import data as D
 from . import calibration_gate as CG
+from engines.trial_targets import BUCKETS
 
 METHODS = ("mc", "bias", "gr")
 PRIMARY_SCENARIOS = ("favorite_controls", "competitive", "underdog_chases")
@@ -161,7 +162,19 @@ def _rz_td_weights(ctx, ids, team_rz, share_mean, kind: str, opp_allow: float = 
     return w / w.sum()
 
 
-def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
+def _split_mc_residual(residual, completions, drives, rng):
+    """Split only legacy OTHER incompletions, using the pre-cutoff replay window.
+
+    No adjustments to named receivers, scores, completions, or the simulation RNG.
+    """
+    hist = [*BUCKETS[:3], "unclassified_incomplete", "other_tagged_incomplete"]
+    weights = drives[hist].sum().to_numpy(dtype=float)
+    p = weights / weights.sum() if weights.sum() else [0., 0., 0., 1., 0.]
+    counts = rng.multinomial(residual - completions, p)
+    return counts[:, -1] + completions, counts[:, :-1]
+
+
+def mc_batch(ctxs: dict, plans: dict, n: int, rng, *, target_rng=None) -> dict:
     """One batch of n MC games. ctxs/plans keyed by team. Returns dict of float32 arrays."""
     teams = list(ctxs)
     lg = ctxs[teams[0]].league
@@ -300,6 +313,12 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
             tot_rec += R
             tot_ry += Y
+            if g == "_other" and target_rng is not None:
+                other, split = _split_mc_residual(T[:, i], R, ctx.drives, target_rng)
+                out[f"{t}|budget_other_receiver_targets"] = other
+                out[f"{t}|budget_pass_attempts"] = PA_i
+                for j, key in enumerate(BUCKETS):
+                    out[f"{t}|budget_{key}"] = split[:, j]
             if g != "_other":
                 out[f"{g}|tgt"], out[f"{g}|rec"], out[f"{g}|recyds"], out[f"{g}|rectd"] = T[:, i], R, Y, RT[:, i]
         # Consistency: pass_td equals sum of allocated receiving TDs (including _other bucket)
@@ -409,7 +428,7 @@ def _weighted_choice(rng, pool_idx, weights, k):
     return rng.choice(pool_idx, size=k, replace=True, p=w)
 
 
-def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None, canonical: bool = False) -> dict:
+def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None, canonical: bool = False, *, save_target_budgets: bool = False) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
@@ -419,6 +438,19 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     replay_ra = [np.zeros(n, dtype=np.int64) for _ in teams]
     replay_targets = [np.zeros(n, dtype=np.int64) for _ in teams] if canonical else None
     target_pool = [ctxs[t].drives.tagged_targets.to_numpy(dtype=np.int64) for t in teams] if canonical else None
+    raw_budget = []
+    for t in teams:
+        ctx = ctxs[t]
+        overridden = not canonical and any(
+            r != "QB" and {"target", "target_share"} & set((workload or {}).get(pid, {}))
+            for pid, r in zip(ctx.players.gsis, ctx.players.role))
+        if not save_target_budgets or overridden:
+            raw_budget.append(None)
+            continue
+        cols = ["pa", "tagged_targets", *BUCKETS]
+        ids = [pid for pid, role in zip(ctx.players.gsis, ctx.players.role) if role != "QB"]
+        raw_budget.append((ids, ctx.drives[cols + [f"{pid}|tgt" for pid in ids]].to_numpy(dtype=np.int64),
+                           np.zeros((n, len(cols) + len(ids)), dtype=np.int64)))
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -442,6 +474,9 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
                 k = int(sel.sum())
                 if k:
                     idx[sel] = _weighted_choice(rng, pool, P.weights, k)
+            if raw_budget[t] is not None:
+                _, source, totals = raw_budget[t]
+                totals[m] += source[idx]
             st = elapsed[m]
             end = st + P.dur[idx]
             cross = (st < 1800) & (end >= 1800)
@@ -473,6 +508,20 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             from .gr_workload import reallocate_replay
             reallocate_replay(out, ctxs[t], replay_ra[ti], workload, rng, pools[ti].def_factor_yards, canonical=canonical,
                               replay_targets=replay_targets[ti] if canonical else None)
+        if raw_budget[ti] is not None:
+            ids, _, totals = raw_budget[ti]
+            out[f"{t}|budget_pass_attempts"] = totals[:, 0]
+            for j, key in enumerate(BUCKETS, 2):
+                out[f"{t}|budget_{key}"] = totals[:, j]
+            # Canonical overrides already redistribute tagged targets only.
+            # Otherwise keep original integer replay counts (legacy summaries
+            # may scale counting columns as well as yardage).
+            adjusted = canonical and f"{t}|other_targets" in out
+            by_player = (np.column_stack([out[f"{pid}|tgt"] for pid in ids])
+                         if adjusted and ids else totals[:, 2 + len(BUCKETS):])
+            for j, pid in enumerate(ids):
+                out[f"{pid}|budget_native_targets"] = by_player[:, j]
+            out[f"{t}|budget_other_receiver_targets"] = totals[:, 1] - by_player.sum(1)
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -543,7 +592,8 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
 
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
-              include_residual: bool = True, calibration_eligible: bool = False) -> dict:
+              include_residual: bool = True, calibration_eligible: bool = False,
+              save_target_budgets: bool = False) -> dict:
     """Run method x scenario cells for one game. game: game_id, home, away, cutoff, fav, implied{team:pts}, exclude.
 
     Primary scenarios always collected to `n` accepted trials. When include_residual=True, the exhaustive
@@ -587,6 +637,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             results[method] = {"execution_status": "REFUSED_NO_CALIBRATION_ARTIFACT"}
             continue
         rng = np.random.default_rng(seed_for(seed, game["game_id"], method))
+        target_rng = (np.random.default_rng(seed_for(seed, game["game_id"], method, "target_budget_v1"))
+                      if save_target_budgets and method == "mc" else None)
         acc = {s: [] for s in collect}
         have = {s: 0 for s in collect}
         hits = {s: 0 for s in collect}
@@ -596,9 +648,11 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
         while (min(have[s] for s in scenarios) < n or
                (include_residual and have[RESIDUAL_SCENARIO] < n)) and raw < max_raw_mult * n:
             if base == "mc":
-                b = mc_batch(ctxs, plans, batch, rng)
+                b = (mc_batch(ctxs, plans, batch, rng, target_rng=target_rng) if target_rng is not None
+                     else mc_batch(ctxs, plans, batch, rng))
             else:
-                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"), canonical=bool(game.get("personnel_receipt")))
+                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"), canonical=bool(game.get("personnel_receipt")),
+                             **({"save_target_budgets": True} if save_target_budgets else {}))
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
