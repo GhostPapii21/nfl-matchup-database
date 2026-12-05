@@ -1,1 +1,5582 @@
-{"summary":{"packets":28,"teams":32,"week13_depth_teams":28,"player_ids":121,"player_game_rows":759,"defense_game_rows":322,"at_least_12":0,"conflicts":285},"sources":[{"path":"pregame/packets/2026_10_BUF_NYJ/packet.json","sha":"324850b1a1f58b32a2fc648ab50023a051204f44","generated":"2026-11-15T19:53:00+00:00"},{"path":"pregame/packets/2026_10_CAR_NO/packet.json","sha":"b8b9e5c8b44de3c03405dacbfeeafc8e7b02ddc4","generated":"2026-11-15T19:53:02+00:00"},{"path":"pregame/packets/2026_10_HOU_CLE/packet.json","sha":"9d123d5efad38acfc680e85eae5dffa149afc81b","generated":"2026-11-15T19:53:04+00:00"},{"path":"pregame/packets/2026_10_JAX_TEN/packet.json","sha":"be427f478cf3c75ac37904b846ec33688fec920b","generated":"2026-11-15T19:53:07+00:00"},{"path":"pregame/packets/2026_10_KC_ATL/packet.json","sha":"f661593b77cd3271c9f89eef249c2d57603a10b4","generated":"2026-11-15T19:53:09+00:00"},{"path":"pregame/packets/2026_10_LAC_BAL/packet.json","sha":"98f388bf28872a939dd29273d162ecfa97babacc","generated":"2026-11-16T23:41:25+00:00"},{"path":"pregame/packets/2026_10_LA_ARI/packet.json","sha":"ec9c7ad11a12b8dd282ea0641c625c993657986a","generated":"2026-11-15T23:27:20+00:00"},{"path":"pregame/packets/2026_10_MIA_IND/packet.json","sha":"cc11195d1ee68f52f70968c4b525d9ca7ed066c6","generated":"2026-11-15T19:53:11+00:00"},{"path":"pregame/packets/2026_10_MIN_GB/packet.json","sha":"d5fa388a8a785e9af0b546437a12e4261ee5c7ba","generated":"2026-11-15T19:53:14+00:00"},{"path":"pregame/packets/2026_10_NE_DET/packet.json","sha":"72a07da8c163419b95846083726720b3e1cbab52","generated":"2026-11-14T19:43:31+00:00"},{"path":"pregame/packets/2026_10_PIT_CIN/packet.json","sha":"53d50d6858d12b33bcf55745369f1e3d0d35dc98","generated":"2026-11-16T02:57:52+00:00"},{"path":"pregame/packets/2026_10_SEA_LV/packet.json","sha":"bda3f4b8f9ce3996e96e02f9651a3f458c7aee5d","generated":"2026-11-15T23:27:21+00:00"},{"path":"pregame/packets/2026_10_SF_DAL/packet.json","sha":"c5d3976551f27e5bed2fe5542a0f8e452e310f27","generated":"2026-11-15T23:27:23+00:00"},{"path":"pregame/packets/2026_10_WAS_NYG/packet.json","sha":"10e47b3699283d7d73f7940976cafff93191f522","generated":"2026-11-13T02:49:28+00:00"},{"path":"pregame/packets/2026_13_BUF_NE/packet.json","sha":"2c414c4af81b69c9f90f301cc17a9a0f59640a3d","generated":"2026-12-04T11:16:04+00:00"},{"path":"pregame/packets/2026_13_CAR_MIN/packet.json","sha":"86b8adfee7eff66845067fa378ac2f25f7ef44d8","generated":"2026-12-04T11:16:07+00:00"},{"path":"pregame/packets/2026_13_CIN_CLE/packet.json","sha":"e9126511083a63efec4ff9fd7e795368308c42c7","generated":"2026-12-04T11:15:45+00:00"},{"path":"pregame/packets/2026_13_DAL_SEA/packet.json","sha":"37d8e0aaf425e6b748e2d26f04c80694eec263ab","generated":"2026-12-04T11:16:11+00:00"},{"path":"pregame/packets/2026_13_DET_ATL/packet.json","sha":"3000902a0718f3eac47bfde25ae7ce5953762a7f","generated":"2026-12-04T11:15:47+00:00"},{"path":"pregame/packets/2026_13_GB_NO/packet.json","sha":"dd3172dd0ee563e9607c705f04351c64f3abf254","generated":"2026-12-04T11:15:49+00:00"},{"path":"pregame/packets/2026_13_HOU_PIT/packet.json","sha":"af4e4bfdd4c635adcf1e16b9c4adbb3f1ebc40a1","generated":"2026-12-04T11:16:09+00:00"},{"path":"pregame/packets/2026_13_JAX_CHI/packet.json","sha":"99b9a0ca525b091b0949eb81b0c811bd7860519d","generated":"2026-12-04T11:15:51+00:00"},{"path":"pregame/packets/2026_13_KC_LA/packet.json","sha":"ae80a2d95df5d5fabf73212fbbfa3dd8be456ab1","generated":"2026-12-03T22:36:34+00:00"},{"path":"pregame/packets/2026_13_LAC_TB/packet.json","sha":"bbf8e0e1de9b7dd9b7fe79f420be790b91b20497","generated":"2026-12-04T11:15:53+00:00"},{"path":"pregame/packets/2026_13_MIA_DEN/packet.json","sha":"5460042c70205d42b0c7f31c55d9e9eb63258bfd","generated":"2026-12-04T11:16:00+00:00"},{"path":"pregame/packets/2026_13_PHI_ARI/packet.json","sha":"14ff119623c8969484d173b9e92a8ef584e5e453","generated":"2026-12-04T11:16:02+00:00"},{"path":"pregame/packets/2026_13_SF_NYG/packet.json","sha":"31237473d37509503bb03fc9e73e1da3005e75d5","generated":"2026-12-04T11:15:56+00:00"},{"path":"pregame/packets/2026_13_WAS_TEN/packet.json","sha":"a60cb7904b550a9e54932fd095fc798e6c905efb","generated":"2026-12-04T11:15:58+00:00"}],"conflicts":[{"k":"00-0037248/BUF/4","kind":"rushers","old":{"stats":{"week":4,"carries":12,"yards":75},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":4,"carries":12,"yards":75,"official_attempts":12,"official_yards":75}},{"k":"00-0037248/BUF/5","kind":"rushers","old":{"stats":{"week":5,"carries":25,"yards":111},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":5,"carries":25,"yards":111,"official_attempts":25,"official_yards":111}},{"k":"00-0037248/BUF/6","kind":"rushers","old":{"stats":{"week":6,"carries":22,"yards":95},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":6,"carries":22,"yards":95,"official_attempts":22,"official_yards":95}},{"k":"00-0037248/BUF/8","kind":"rushers","old":{"stats":{"week":8,"carries":21,"yards":80},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":8,"carries":21,"yards":80,"official_attempts":21,"official_yards":80}},{"k":"00-0037248/BUF/9","kind":"rushers","old":{"stats":{"week":9,"carries":31,"yards":107},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":9,"carries":31,"yards":107,"official_attempts":31,"official_yards":107}},{"k":"00-0039875/BUF/4","kind":"rushers","old":{"stats":{"week":4,"carries":1,"yards":3},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":4,"carries":1,"yards":3,"official_attempts":1,"official_yards":3}},{"k":"00-0039875/BUF/5","kind":"rushers","old":{"stats":{"week":5,"carries":2,"yards":2},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":5,"carries":2,"yards":2,"official_attempts":2,"official_yards":2}},{"k":"00-0039875/BUF/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":4},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":6,"carries":1,"yards":4,"official_attempts":1,"official_yards":4}},{"k":"00-0039875/BUF/8","kind":"rushers","old":{"stats":{"week":8,"carries":6,"yards":30},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":8,"carries":6,"yards":30,"official_attempts":6,"official_yards":30}},{"k":"00-0039875/BUF/9","kind":"rushers","old":{"stats":{"week":9,"carries":2,"yards":2},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":9,"carries":2,"yards":2,"official_attempts":2,"official_yards":2}},{"k":"00-0035537/BUF/4","kind":"rushers","old":{"stats":{"week":4,"carries":1,"yards":3},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":4,"carries":1,"yards":3,"official_attempts":1,"official_yards":3}},{"k":"00-0035537/BUF/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":3},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":6,"carries":1,"yards":3,"official_attempts":1,"official_yards":3}},{"k":"00-0035537/BUF/8","kind":"rushers","old":{"stats":{"week":8,"carries":4,"yards":4},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":8,"carries":4,"yards":4,"official_attempts":4,"official_yards":4}},{"k":"00-0035537/BUF/9","kind":"rushers","old":{"stats":{"week":9,"carries":1,"yards":1},"source":"pregame/packets/2026_10_BUF_NYJ/packet.json"},"new":{"week":9,"carries":1,"yards":1,"official_attempts":1,"official_yards":1}},{"k":"00-0036875/NE/4","kind":"rushers","old":{"stats":{"week":4,"carries":13,"yards":47},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":4,"carries":13,"yards":47,"official_attempts":13,"official_yards":47}},{"k":"00-0036875/NE/5","kind":"rushers","old":{"stats":{"week":5,"carries":13,"yards":64},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":5,"carries":13,"yards":64,"official_attempts":13,"official_yards":64}},{"k":"00-0036875/NE/6","kind":"rushers","old":{"stats":{"week":6,"carries":14,"yards":36},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":6,"carries":14,"yards":36,"official_attempts":14,"official_yards":36}},{"k":"00-0036875/NE/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":22},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":7,"carries":6,"yards":22,"official_attempts":6,"official_yards":22}},{"k":"00-0036875/NE/8","kind":"rushers","old":{"stats":{"week":8,"carries":19,"yards":82},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":8,"carries":19,"yards":82,"official_attempts":19,"official_yards":82}},{"k":"00-0036875/NE/9","kind":"rushers","old":{"stats":{"week":9,"carries":6,"yards":32},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"carries":6,"yards":32,"official_attempts":6,"official_yards":32}},{"k":"00-0040556/NE/5","kind":"rushers","old":{"stats":{"week":5,"carries":6,"yards":52},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":5,"carries":6,"yards":52,"official_attempts":6,"official_yards":52}},{"k":"00-0040556/NE/6","kind":"rushers","old":{"stats":{"week":6,"carries":11,"yards":57},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":6,"carries":11,"yards":57,"official_attempts":11,"official_yards":57}},{"k":"00-0040556/NE/7","kind":"rushers","old":{"stats":{"week":7,"carries":4,"yards":13},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":7,"carries":4,"yards":13,"official_attempts":4,"official_yards":13}},{"k":"00-0040556/NE/8","kind":"rushers","old":{"stats":{"week":8,"carries":7,"yards":38},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":8,"carries":7,"yards":38,"official_attempts":7,"official_yards":38}},{"k":"00-0040556/NE/9","kind":"rushers","old":{"stats":{"week":9,"carries":8,"yards":55},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"carries":8,"yards":55,"official_attempts":8,"official_yards":55}},{"k":"00-0040734/NE/4","kind":"rushers","old":{"stats":{"week":4,"carries":14,"yards":42},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":4,"carries":14,"yards":42,"official_attempts":14,"official_yards":42}},{"k":"00-0040734/NE/5","kind":"rushers","old":{"stats":{"week":5,"carries":4,"yards":22},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":5,"carries":4,"yards":22,"official_attempts":4,"official_yards":22}},{"k":"00-0040734/NE/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":31},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":6,"carries":7,"yards":31,"official_attempts":7,"official_yards":31}},{"k":"00-0040734/NE/7","kind":"rushers","old":{"stats":{"week":7,"carries":3,"yards":9},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":7,"carries":3,"yards":9,"official_attempts":3,"official_yards":9}},{"k":"00-0040568/NE/8","kind":"rushers","old":{"stats":{"week":8,"carries":2,"yards":6},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":8,"carries":2,"yards":6,"official_attempts":2,"official_yards":6}},{"k":"00-0040568/NE/9","kind":"rushers","old":{"stats":{"week":9,"carries":1,"yards":4},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"carries":1,"yards":4,"official_attempts":1,"official_yards":4}},{"k":"00-0036875/NE/9","kind":"receivers","old":{"stats":{"week":9,"targets":4,"receptions":3,"yards":40},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"targets":4,"receptions":3,"yards":46}},{"k":"00-0036555/CAR/4","kind":"rushers","old":{"stats":{"week":4,"carries":20,"yards":122},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":4,"carries":20,"yards":122,"official_attempts":20,"official_yards":122}},{"k":"00-0036555/CAR/6","kind":"rushers","old":{"stats":{"week":6,"carries":28,"yards":120},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":6,"carries":28,"yards":120,"official_attempts":28,"official_yards":120}},{"k":"00-0036555/CAR/7","kind":"rushers","old":{"stats":{"week":7,"carries":7,"yards":33},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":7,"carries":7,"yards":33,"official_attempts":7,"official_yards":33}},{"k":"00-0036555/CAR/8","kind":"rushers","old":{"stats":{"week":8,"carries":22,"yards":81},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":8,"carries":22,"yards":81,"official_attempts":22,"official_yards":81}},{"k":"00-0036555/CAR/9","kind":"rushers","old":{"stats":{"week":9,"carries":16,"yards":79},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":9,"carries":16,"yards":79,"official_attempts":16,"official_yards":79}},{"k":"00-0040644/CAR/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":-1},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":6,"carries":1,"yards":-1,"official_attempts":1,"official_yards":-1}},{"k":"00-0040644/CAR/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":8},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":7,"carries":6,"yards":8,"official_attempts":6,"official_yards":8}},{"k":"00-0040644/CAR/8","kind":"rushers","old":{"stats":{"week":8,"carries":1,"yards":1},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":8,"carries":1,"yards":1,"official_attempts":1,"official_yards":1}},{"k":"00-0040644/CAR/9","kind":"rushers","old":{"stats":{"week":9,"carries":2,"yards":7},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":9,"carries":2,"yards":7,"official_attempts":2,"official_yards":7}},{"k":"00-0036265/CAR/4","kind":"rushers","old":{"stats":{"week":4,"carries":5,"yards":2},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":4,"carries":5,"yards":2,"official_attempts":5,"official_yards":2}},{"k":"00-0040394/CAR/7","kind":"rushers","old":{"stats":{"week":7,"carries":3,"yards":23},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":7,"carries":3,"yards":23,"official_attempts":3,"official_yards":23}},{"k":"00-0033293/MIN/4","kind":"rushers","old":{"stats":{"week":4,"carries":20,"yards":94},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":4,"carries":20,"yards":94,"official_attempts":20,"official_yards":94}},{"k":"00-0033293/MIN/5","kind":"rushers","old":{"stats":{"week":5,"carries":25,"yards":113},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":5,"carries":25,"yards":113,"official_attempts":25,"official_yards":113}},{"k":"00-0033293/MIN/7","kind":"rushers","old":{"stats":{"week":7,"carries":8,"yards":26},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":7,"carries":8,"yards":26,"official_attempts":8,"official_yards":26}},{"k":"00-0033293/MIN/8","kind":"rushers","old":{"stats":{"week":8,"carries":5,"yards":22},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":8,"carries":5,"yards":22,"official_attempts":5,"official_yards":22}},{"k":"00-0033293/MIN/9","kind":"rushers","old":{"stats":{"week":9,"carries":5,"yards":16},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":9,"carries":5,"yards":16,"official_attempts":5,"official_yards":16}},{"k":"00-0037525/MIN/7","kind":"rushers","old":{"stats":{"week":7,"carries":15,"yards":68},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":7,"carries":15,"yards":68,"official_attempts":15,"official_yards":68}},{"k":"00-0037525/MIN/8","kind":"rushers","old":{"stats":{"week":8,"carries":8,"yards":20},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":8,"carries":8,"yards":20,"official_attempts":8,"official_yards":20}},{"k":"00-0037525/MIN/9","kind":"rushers","old":{"stats":{"week":9,"carries":6,"yards":35},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":9,"carries":6,"yards":35,"official_attempts":6,"official_yards":35}},{"k":"00-0041104/MIN/4","kind":"rushers","old":{"stats":{"week":4,"carries":3,"yards":12},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":4,"carries":3,"yards":12,"official_attempts":3,"official_yards":12}},{"k":"00-0038597/CIN/4","kind":"rushers","old":{"stats":{"week":4,"carries":9,"yards":10},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":4,"carries":9,"yards":10,"official_attempts":9,"official_yards":10}},{"k":"00-0038597/CIN/5","kind":"rushers","old":{"stats":{"week":5,"carries":13,"yards":39},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":5,"carries":13,"yards":39,"official_attempts":13,"official_yards":39}},{"k":"00-0038597/CIN/7","kind":"rushers","old":{"stats":{"week":7,"carries":11,"yards":39},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":7,"carries":11,"yards":39,"official_attempts":11,"official_yards":39}},{"k":"00-0038597/CIN/8","kind":"rushers","old":{"stats":{"week":8,"carries":12,"yards":55},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":8,"carries":12,"yards":55,"official_attempts":12,"official_yards":55}},{"k":"00-0038597/CIN/9","kind":"rushers","old":{"stats":{"week":9,"carries":9,"yards":57},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":9,"carries":9,"yards":57,"official_attempts":9,"official_yards":57}},{"k":"00-0033526/CIN/4","kind":"rushers","old":{"stats":{"week":4,"carries":3,"yards":7},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":4,"carries":3,"yards":7,"official_attempts":3,"official_yards":7}},{"k":"00-0033526/CIN/5","kind":"rushers","old":{"stats":{"week":5,"carries":14,"yards":68},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":5,"carries":14,"yards":68,"official_attempts":14,"official_yards":68}},{"k":"00-0033526/CIN/7","kind":"rushers","old":{"stats":{"week":7,"carries":4,"yards":16},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":7,"carries":4,"yards":16,"official_attempts":4,"official_yards":16}},{"k":"00-0033526/CIN/8","kind":"rushers","old":{"stats":{"week":8,"carries":4,"yards":10},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":8,"carries":4,"yards":10,"official_attempts":4,"official_yards":10}},{"k":"00-0033526/CIN/9","kind":"rushers","old":{"stats":{"week":9,"carries":11,"yards":43},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":9,"carries":11,"yards":43,"official_attempts":11,"official_yards":43}},{"k":"00-0040208/CIN/7","kind":"rushers","old":{"stats":{"week":7,"carries":3,"yards":6},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":7,"carries":3,"yards":6,"official_attempts":3,"official_yards":6}},{"k":"00-0040784/CLE/4","kind":"rushers","old":{"stats":{"week":4,"carries":17,"yards":53},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":4,"carries":17,"yards":53,"official_attempts":17,"official_yards":53}},{"k":"00-0040784/CLE/5","kind":"rushers","old":{"stats":{"week":5,"carries":14,"yards":44},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":5,"carries":14,"yards":44,"official_attempts":14,"official_yards":44}},{"k":"00-0040784/CLE/7","kind":"rushers","old":{"stats":{"week":7,"carries":17,"yards":96},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":7,"carries":17,"yards":96,"official_attempts":17,"official_yards":96}},{"k":"00-0040784/CLE/8","kind":"rushers","old":{"stats":{"week":8,"carries":11,"yards":25},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":8,"carries":11,"yards":25,"official_attempts":11,"official_yards":25}},{"k":"00-0040784/CLE/9","kind":"rushers","old":{"stats":{"week":9,"carries":15,"yards":43},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":9,"carries":15,"yards":43,"official_attempts":15,"official_yards":43}},{"k":"00-0040162/CLE/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":45},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":7,"carries":6,"yards":45,"official_attempts":6,"official_yards":45}},{"k":"00-0040162/CLE/8","kind":"rushers","old":{"stats":{"week":8,"carries":1,"yards":7},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":8,"carries":1,"yards":7,"official_attempts":1,"official_yards":7}},{"k":"00-0040162/CLE/9","kind":"rushers","old":{"stats":{"week":9,"carries":8,"yards":21},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":9,"carries":8,"yards":21,"official_attempts":8,"official_yards":21}},{"k":"00-0038794/CLE/4","kind":"rushers","old":{"stats":{"week":4,"carries":1,"yards":28},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":4,"carries":1,"yards":28,"official_attempts":1,"official_yards":28}},{"k":"00-0038794/CLE/6","kind":"rushers","old":{"stats":{"week":6,"carries":9,"yards":41},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":6,"carries":9,"yards":41,"official_attempts":9,"official_yards":41}},{"k":"00-0039373/CLE/6","kind":"rushers","old":{"stats":{"week":6,"carries":9,"yards":19},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":6,"carries":9,"yards":19,"official_attempts":9,"official_yards":19}},{"k":"00-0036997/DAL/5","kind":"rushers","old":{"stats":{"week":5,"carries":12,"yards":45},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":5,"carries":12,"yards":45,"official_attempts":12,"official_yards":45}},{"k":"00-0036997/DAL/6","kind":"rushers","old":{"stats":{"week":6,"carries":11,"yards":41},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":6,"carries":11,"yards":41,"official_attempts":11,"official_yards":41}},{"k":"00-0036997/DAL/7","kind":"rushers","old":{"stats":{"week":7,"carries":25,"yards":155},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":7,"carries":25,"yards":155,"official_attempts":25,"official_yards":155}},{"k":"00-0036997/DAL/8","kind":"rushers","old":{"stats":{"week":8,"carries":24,"yards":56},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":8,"carries":24,"yards":56,"official_attempts":24,"official_yards":56}},{"k":"00-0036997/DAL/9","kind":"rushers","old":{"stats":{"week":9,"carries":20,"yards":101},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":9,"carries":20,"yards":101,"official_attempts":20,"official_yards":101}},{"k":"00-0037120/DAL/6","kind":"rushers","old":{"stats":{"week":6,"carries":2,"yards":0},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":6,"carries":2,"yards":0,"official_attempts":2,"official_yards":0}},{"k":"00-0037120/DAL/7","kind":"rushers","old":{"stats":{"week":7,"carries":10,"yards":38},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":7,"carries":10,"yards":38,"official_attempts":10,"official_yards":38}},{"k":"00-0037120/DAL/8","kind":"rushers","old":{"stats":{"week":8,"carries":7,"yards":14},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":8,"carries":7,"yards":14,"official_attempts":7,"official_yards":14}},{"k":"00-0037120/DAL/9","kind":"rushers","old":{"stats":{"week":9,"carries":12,"yards":77},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":9,"carries":12,"yards":77,"official_attempts":12,"official_yards":77}},{"k":"00-0038797/SEA/4","kind":"rushers","old":{"stats":{"week":4,"carries":21,"yards":81},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":4,"carries":21,"yards":81,"official_attempts":21,"official_yards":81}},{"k":"00-0038797/SEA/5","kind":"rushers","old":{"stats":{"week":5,"carries":20,"yards":61},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":5,"carries":20,"yards":61,"official_attempts":20,"official_yards":61}},{"k":"00-0038797/SEA/6","kind":"rushers","old":{"stats":{"week":6,"carries":14,"yards":52},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":6,"carries":14,"yards":52,"official_attempts":14,"official_yards":52}},{"k":"00-0038797/SEA/7","kind":"rushers","old":{"stats":{"week":7,"carries":24,"yards":100},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":7,"carries":24,"yards":100,"official_attempts":24,"official_yards":100}},{"k":"00-0039165/SEA/8","kind":"rushers","old":{"stats":{"week":8,"carries":6,"yards":23},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":8,"carries":6,"yards":23,"official_attempts":6,"official_yards":23}},{"k":"00-0039165/SEA/9","kind":"rushers","old":{"stats":{"week":9,"carries":16,"yards":77},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":9,"carries":16,"yards":77,"official_attempts":16,"official_yards":77}},{"k":"00-0041512/SEA/8","kind":"rushers","old":{"stats":{"week":8,"carries":10,"yards":29},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":8,"carries":10,"yards":29,"official_attempts":10,"official_yards":29}},{"k":"00-0041512/SEA/9","kind":"rushers","old":{"stats":{"week":9,"carries":9,"yards":24},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":9,"carries":9,"yards":24,"official_attempts":9,"official_yards":24}},{"k":"00-0039299/SEA/4","kind":"rushers","old":{"stats":{"week":4,"carries":7,"yards":18},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":4,"carries":7,"yards":18,"official_attempts":7,"official_yards":18}},{"k":"00-0039299/SEA/5","kind":"rushers","old":{"stats":{"week":5,"carries":4,"yards":7},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":5,"carries":4,"yards":7,"official_attempts":4,"official_yards":7}},{"k":"00-0039299/SEA/6","kind":"rushers","old":{"stats":{"week":6,"carries":5,"yards":20},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":6,"carries":5,"yards":20,"official_attempts":5,"official_yards":20}},{"k":"00-0039299/SEA/7","kind":"rushers","old":{"stats":{"week":7,"carries":5,"yards":11},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":7,"carries":5,"yards":11,"official_attempts":5,"official_yards":11}},{"k":"00-0039299/SEA/8","kind":"rushers","old":{"stats":{"week":8,"carries":1,"yards":9},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":8,"carries":1,"yards":9,"official_attempts":1,"official_yards":9}},{"k":"00-0037745/SEA/6","kind":"rushers","old":{"stats":{"week":6,"carries":4,"yards":20},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":6,"carries":4,"yards":20,"official_attempts":4,"official_yards":20}},{"k":"00-0037745/SEA/7","kind":"rushers","old":{"stats":{"week":7,"carries":5,"yards":8},"source":"pregame/packets/2026_10_SEA_LV/packet.json"},"new":{"week":7,"carries":5,"yards":8,"official_attempts":5,"official_yards":8}},{"k":"00-0039139/DET/4","kind":"rushers","old":{"stats":{"week":4,"carries":15,"yards":46},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":4,"carries":15,"yards":46,"official_attempts":15,"official_yards":46}},{"k":"00-0039139/DET/5","kind":"rushers","old":{"stats":{"week":5,"carries":25,"yards":151},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":5,"carries":25,"yards":151,"official_attempts":25,"official_yards":151}},{"k":"00-0039139/DET/7","kind":"rushers","old":{"stats":{"week":7,"carries":29,"yards":116},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":7,"carries":29,"yards":116,"official_attempts":29,"official_yards":116}},{"k":"00-0039139/DET/8","kind":"rushers","old":{"stats":{"week":8,"carries":23,"yards":153},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":8,"carries":23,"yards":153,"official_attempts":23,"official_yards":153}},{"k":"00-0039139/DET/9","kind":"rushers","old":{"stats":{"week":9,"carries":20,"yards":74},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"carries":20,"yards":74,"official_attempts":20,"official_yards":74}},{"k":"00-0039364/DET/5","kind":"rushers","old":{"stats":{"week":5,"carries":6,"yards":11},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":5,"carries":6,"yards":11,"official_attempts":6,"official_yards":11}},{"k":"00-0039364/DET/7","kind":"rushers","old":{"stats":{"week":7,"carries":1,"yards":5},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":7,"carries":1,"yards":5,"official_attempts":1,"official_yards":5}},{"k":"00-0039364/DET/8","kind":"rushers","old":{"stats":{"week":8,"carries":11,"yards":65},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":8,"carries":11,"yards":65,"official_attempts":11,"official_yards":65}},{"k":"00-0039364/DET/9","kind":"rushers","old":{"stats":{"week":9,"carries":3,"yards":14},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":9,"carries":3,"yards":14,"official_attempts":3,"official_yards":14}},{"k":"00-0039139/DET/4","kind":"receivers","old":{"stats":{"week":4,"targets":7,"receptions":4,"yards":22},"source":"pregame/packets/2026_10_NE_DET/packet.json"},"new":{"week":4,"targets":7,"receptions":4,"yards":31}},{"k":"00-0038542/ATL/4","kind":"rushers","old":{"stats":{"week":4,"carries":19,"yards":145},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":4,"carries":19,"yards":145,"official_attempts":19,"official_yards":145}},{"k":"00-0038542/ATL/5","kind":"rushers","old":{"stats":{"week":5,"carries":17,"yards":86},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":5,"carries":17,"yards":86,"official_attempts":17,"official_yards":86}},{"k":"00-0038542/ATL/6","kind":"rushers","old":{"stats":{"week":6,"carries":9,"yards":61},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":6,"carries":9,"yards":61,"official_attempts":9,"official_yards":61}},{"k":"00-0038542/ATL/7","kind":"rushers","old":{"stats":{"week":7,"carries":20,"yards":63},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":7,"carries":20,"yards":63,"official_attempts":20,"official_yards":63}},{"k":"00-0038542/ATL/8","kind":"rushers","old":{"stats":{"week":8,"carries":19,"yards":76},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":8,"carries":19,"yards":76,"official_attempts":19,"official_yards":76}},{"k":"00-0038542/ATL/9","kind":"rushers","old":{"stats":{"week":9,"carries":19,"yards":100},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":9,"carries":19,"yards":100,"official_attempts":19,"official_yards":100}},{"k":"00-0037746/ATL/4","kind":"rushers","old":{"stats":{"week":4,"carries":14,"yards":62},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":4,"carries":14,"yards":62,"official_attempts":14,"official_yards":62}},{"k":"00-0037746/ATL/5","kind":"rushers","old":{"stats":{"week":5,"carries":7,"yards":16},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":5,"carries":7,"yards":16,"official_attempts":7,"official_yards":16}},{"k":"00-0037746/ATL/6","kind":"rushers","old":{"stats":{"week":6,"carries":2,"yards":1},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":6,"carries":2,"yards":1,"official_attempts":2,"official_yards":1}},{"k":"00-0036906/ATL/7","kind":"rushers","old":{"stats":{"week":7,"carries":2,"yards":9},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":7,"carries":2,"yards":9,"official_attempts":2,"official_yards":9}},{"k":"00-0036906/ATL/8","kind":"rushers","old":{"stats":{"week":8,"carries":4,"yards":12},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":8,"carries":4,"yards":12,"official_attempts":4,"official_yards":12}},{"k":"00-0036906/ATL/9","kind":"rushers","old":{"stats":{"week":9,"carries":1,"yards":7},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":9,"carries":1,"yards":7,"official_attempts":1,"official_yards":7}},{"k":"00-0038542/ATL/7","kind":"receivers","old":{"stats":{"week":7,"targets":5,"receptions":5,"yards":45},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":7,"targets":5,"receptions":5,"yards":59}},{"k":"00-0040142/GB/4","kind":"rushers","old":{"stats":{"week":4,"carries":8,"yards":42},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":4,"carries":8,"yards":42,"official_attempts":8,"official_yards":42}},{"k":"00-0040142/GB/5","kind":"rushers","old":{"stats":{"week":5,"carries":7,"yards":26},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":5,"carries":7,"yards":26,"official_attempts":7,"official_yards":26}},{"k":"00-0040142/GB/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":-2},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":6,"carries":1,"yards":-2,"official_attempts":1,"official_yards":-2}},{"k":"00-0040142/GB/9","kind":"rushers","old":{"stats":{"week":9,"carries":14,"yards":68},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":9,"carries":14,"yards":68,"official_attempts":14,"official_yards":68}},{"k":"00-0039811/GB/4","kind":"rushers","old":{"stats":{"week":4,"carries":7,"yards":13},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":4,"carries":7,"yards":13,"official_attempts":7,"official_yards":13}},{"k":"00-0039811/GB/5","kind":"rushers","old":{"stats":{"week":5,"carries":10,"yards":31},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":5,"carries":10,"yards":31,"official_attempts":10,"official_yards":31}},{"k":"00-0039811/GB/6","kind":"rushers","old":{"stats":{"week":6,"carries":8,"yards":10},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":6,"carries":8,"yards":10,"official_attempts":8,"official_yards":10}},{"k":"00-0039811/GB/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":20},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":7,"carries":6,"yards":20,"official_attempts":6,"official_yards":20}},{"k":"00-0039811/GB/8","kind":"rushers","old":{"stats":{"week":8,"carries":3,"yards":7},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":8,"carries":3,"yards":7,"official_attempts":3,"official_yards":7}},{"k":"00-0035700/GB/7","kind":"rushers","old":{"stats":{"week":7,"carries":11,"yards":36},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":7,"carries":11,"yards":36,"official_attempts":11,"official_yards":36}},{"k":"00-0035700/GB/8","kind":"rushers","old":{"stats":{"week":8,"carries":21,"yards":39},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":8,"carries":21,"yards":39,"official_attempts":21,"official_yards":39}},{"k":"00-0035700/GB/9","kind":"rushers","old":{"stats":{"week":9,"carries":4,"yards":5},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":9,"carries":4,"yards":5,"official_attempts":4,"official_yards":5}},{"k":"00-0038098/GB/5","kind":"rushers","old":{"stats":{"week":5,"carries":5,"yards":7},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":5,"carries":5,"yards":7,"official_attempts":5,"official_yards":7}},{"k":"00-0038098/GB/6","kind":"rushers","old":{"stats":{"week":6,"carries":11,"yards":28},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":6,"carries":11,"yards":28,"official_attempts":11,"official_yards":28}},{"k":"00-0038098/GB/8","kind":"rushers","old":{"stats":{"week":8,"carries":1,"yards":2},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":8,"carries":1,"yards":2,"official_attempts":1,"official_yards":2}},{"k":"00-0038098/GB/9","kind":"rushers","old":{"stats":{"week":9,"carries":8,"yards":22},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":9,"carries":8,"yards":22,"official_attempts":8,"official_yards":22}},{"k":"00-0039811/GB/7","kind":"receivers","old":{"stats":{"week":7,"targets":2,"receptions":2,"yards":10},"source":"pregame/packets/2026_10_MIN_GB/packet.json"},"new":{"week":7,"targets":2,"receptions":2,"yards":15}},{"k":"00-0038551/NO/4","kind":"rushers","old":{"stats":{"week":4,"carries":6,"yards":9},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":4,"carries":6,"yards":9,"official_attempts":6,"official_yards":9}},{"k":"00-0038551/NO/5","kind":"rushers","old":{"stats":{"week":5,"carries":10,"yards":30},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":5,"carries":10,"yards":30,"official_attempts":10,"official_yards":30}},{"k":"00-0038551/NO/6","kind":"rushers","old":{"stats":{"week":6,"carries":20,"yards":70},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":6,"carries":20,"yards":70,"official_attempts":20,"official_yards":70}},{"k":"00-0038551/NO/7","kind":"rushers","old":{"stats":{"week":7,"carries":8,"yards":6},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":7,"carries":8,"yards":6,"official_attempts":8,"official_yards":6}},{"k":"00-0033906/NO/4","kind":"rushers","old":{"stats":{"week":4,"carries":7,"yards":23},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":4,"carries":7,"yards":23,"official_attempts":7,"official_yards":23}},{"k":"00-0033906/NO/5","kind":"rushers","old":{"stats":{"week":5,"carries":3,"yards":12},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":5,"carries":3,"yards":12,"official_attempts":3,"official_yards":12}},{"k":"00-0033906/NO/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":34},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":6,"carries":7,"yards":34,"official_attempts":7,"official_yards":34}},{"k":"00-0033906/NO/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":5},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":7,"carries":6,"yards":5,"official_attempts":6,"official_yards":5}},{"k":"00-0033906/NO/9","kind":"rushers","old":{"stats":{"week":9,"carries":6,"yards":32},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":9,"carries":6,"yards":32,"official_attempts":6,"official_yards":32}},{"k":"00-0041326/NO/4","kind":"rushers","old":{"stats":{"week":4,"carries":3,"yards":18},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":4,"carries":3,"yards":18,"official_attempts":3,"official_yards":18}},{"k":"00-0041326/NO/5","kind":"rushers","old":{"stats":{"week":5,"carries":4,"yards":13},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":5,"carries":4,"yards":13,"official_attempts":4,"official_yards":13}},{"k":"00-0041326/NO/6","kind":"rushers","old":{"stats":{"week":6,"carries":6,"yards":39},"source":"pregame/packets/2026_10_CAR_NO/packet.json"},"new":{"week":6,"carries":6,"yards":39,"official_attempts":6,"official_yards":39}},{"k":"00-0040583/HOU/4","kind":"rushers","old":{"stats":{"week":4,"carries":6,"yards":22},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":4,"carries":6,"yards":22,"official_attempts":6,"official_yards":22}},{"k":"00-0040583/HOU/5","kind":"rushers","old":{"stats":{"week":5,"carries":15,"yards":62},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":5,"carries":15,"yards":62,"official_attempts":15,"official_yards":62}},{"k":"00-0040583/HOU/6","kind":"rushers","old":{"stats":{"week":6,"carries":15,"yards":56},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":6,"carries":15,"yards":56,"official_attempts":15,"official_yards":56}},{"k":"00-0040583/HOU/7","kind":"rushers","old":{"stats":{"week":7,"carries":19,"yards":66},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":7,"carries":19,"yards":66,"official_attempts":19,"official_yards":66}},{"k":"00-0040583/HOU/9","kind":"rushers","old":{"stats":{"week":9,"carries":18,"yards":70},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":9,"carries":18,"yards":70,"official_attempts":18,"official_yards":70}},{"k":"00-0035685/HOU/4","kind":"rushers","old":{"stats":{"week":4,"carries":10,"yards":24},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":4,"carries":10,"yards":24,"official_attempts":10,"official_yards":24}},{"k":"00-0035685/HOU/5","kind":"rushers","old":{"stats":{"week":5,"carries":5,"yards":11},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":5,"carries":5,"yards":11,"official_attempts":5,"official_yards":11}},{"k":"00-0038705/HOU/9","kind":"rushers","old":{"stats":{"week":9,"carries":6,"yards":16},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":9,"carries":6,"yards":16,"official_attempts":6,"official_yards":16}},{"k":"00-0039405/HOU/6","kind":"rushers","old":{"stats":{"week":6,"carries":6,"yards":43},"source":"pregame/packets/2026_10_HOU_CLE/packet.json"},"new":{"week":6,"carries":6,"yards":43,"official_attempts":6,"official_yards":43}},{"k":"00-0037228/PIT/4","kind":"rushers","old":{"stats":{"week":4,"carries":17,"yards":93},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":4,"carries":17,"yards":93,"official_attempts":17,"official_yards":93}},{"k":"00-0037228/PIT/5","kind":"rushers","old":{"stats":{"week":5,"carries":15,"yards":101},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":5,"carries":15,"yards":101,"official_attempts":15,"official_yards":101}},{"k":"00-0037228/PIT/6","kind":"rushers","old":{"stats":{"week":6,"carries":14,"yards":50},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":6,"carries":14,"yards":50,"official_attempts":14,"official_yards":50}},{"k":"00-0037228/PIT/7","kind":"rushers","old":{"stats":{"week":7,"carries":18,"yards":101},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":7,"carries":18,"yards":101,"official_attempts":18,"official_yards":101}},{"k":"00-0037228/PIT/8","kind":"rushers","old":{"stats":{"week":8,"carries":17,"yards":143},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":8,"carries":17,"yards":143,"official_attempts":17,"official_yards":143}},{"k":"00-0036139/PIT/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":40},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":6,"carries":7,"yards":40,"official_attempts":7,"official_yards":40}},{"k":"00-0036139/PIT/7","kind":"rushers","old":{"stats":{"week":7,"carries":9,"yards":41},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":7,"carries":9,"yards":41,"official_attempts":9,"official_yards":41}},{"k":"00-0036139/PIT/8","kind":"rushers","old":{"stats":{"week":8,"carries":15,"yards":56},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":8,"carries":15,"yards":56,"official_attempts":15,"official_yards":56}},{"k":"00-0038409/PIT/5","kind":"rushers","old":{"stats":{"week":5,"carries":1,"yards":6},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":5,"carries":1,"yards":6,"official_attempts":1,"official_yards":6}},{"k":"00-0035594/PIT/4","kind":"rushers","old":{"stats":{"week":4,"carries":2,"yards":-1},"source":"pregame/packets/2026_10_PIT_CIN/packet.json"},"new":{"week":4,"carries":2,"yards":-1,"official_attempts":2,"official_yards":-1}},{"k":"00-0040719/JAX/4","kind":"rushers","old":{"stats":{"week":4,"carries":17,"yards":73},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":4,"carries":17,"yards":73,"official_attempts":17,"official_yards":73}},{"k":"00-0040719/JAX/5","kind":"rushers","old":{"stats":{"week":5,"carries":22,"yards":72},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":5,"carries":22,"yards":72,"official_attempts":22,"official_yards":72}},{"k":"00-0040719/JAX/6","kind":"rushers","old":{"stats":{"week":6,"carries":12,"yards":39},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":6,"carries":12,"yards":39,"official_attempts":12,"official_yards":39}},{"k":"00-0040719/JAX/8","kind":"rushers","old":{"stats":{"week":8,"carries":16,"yards":104},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":8,"carries":16,"yards":104,"official_attempts":16,"official_yards":104}},{"k":"00-0040719/JAX/9","kind":"rushers","old":{"stats":{"week":9,"carries":12,"yards":29},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":9,"carries":12,"yards":29,"official_attempts":12,"official_yards":29}},{"k":"00-0038611/JAX/4","kind":"rushers","old":{"stats":{"week":4,"carries":6,"yards":35},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":4,"carries":6,"yards":35,"official_attempts":6,"official_yards":35}},{"k":"00-0038611/JAX/5","kind":"rushers","old":{"stats":{"week":5,"carries":2,"yards":5},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":5,"carries":2,"yards":5,"official_attempts":2,"official_yards":5}},{"k":"00-0038611/JAX/6","kind":"rushers","old":{"stats":{"week":6,"carries":11,"yards":55},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":6,"carries":11,"yards":55,"official_attempts":11,"official_yards":55}},{"k":"00-0038611/JAX/8","kind":"rushers","old":{"stats":{"week":8,"carries":6,"yards":41},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":8,"carries":6,"yards":41,"official_attempts":6,"official_yards":41}},{"k":"00-0038611/JAX/9","kind":"rushers","old":{"stats":{"week":9,"carries":10,"yards":19},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":9,"carries":10,"yards":19,"official_attempts":10,"official_yards":19}},{"k":"00-0032104/JAX/8","kind":"rushers","old":{"stats":{"week":8,"carries":6,"yards":13},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":8,"carries":6,"yards":13,"official_attempts":6,"official_yards":13}},{"k":"00-0032104/JAX/9","kind":"rushers","old":{"stats":{"week":9,"carries":7,"yards":30},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":9,"carries":7,"yards":30,"official_attempts":7,"official_yards":30}},{"k":"00-0038134/KC/4","kind":"rushers","old":{"stats":{"week":4,"carries":22,"yards":177},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":4,"carries":22,"yards":177,"official_attempts":22,"official_yards":177}},{"k":"00-0038134/KC/6","kind":"rushers","old":{"stats":{"week":6,"carries":19,"yards":128},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":6,"carries":19,"yards":128,"official_attempts":19,"official_yards":128}},{"k":"00-0038134/KC/7","kind":"rushers","old":{"stats":{"week":7,"carries":14,"yards":36},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":7,"carries":14,"yards":36,"official_attempts":14,"official_yards":36}},{"k":"00-0038134/KC/8","kind":"rushers","old":{"stats":{"week":8,"carries":21,"yards":69},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":8,"carries":21,"yards":69,"official_attempts":21,"official_yards":69}},{"k":"00-0038134/KC/9","kind":"rushers","old":{"stats":{"week":9,"carries":18,"yards":102},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":9,"carries":18,"yards":102,"official_attempts":18,"official_yards":102}},{"k":"00-0041013/KC/6","kind":"rushers","old":{"stats":{"week":6,"carries":3,"yards":6},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":6,"carries":3,"yards":6,"official_attempts":3,"official_yards":6}},{"k":"00-0041013/KC/8","kind":"rushers","old":{"stats":{"week":8,"carries":1,"yards":15},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":8,"carries":1,"yards":15,"official_attempts":1,"official_yards":15}},{"k":"00-0041013/KC/9","kind":"rushers","old":{"stats":{"week":9,"carries":6,"yards":34},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":9,"carries":6,"yards":34,"official_attempts":6,"official_yards":34}},{"k":"00-0040959/KC/9","kind":"rushers","old":{"stats":{"week":9,"carries":3,"yards":19},"source":"pregame/packets/2026_10_KC_ATL/packet.json"},"new":{"week":9,"carries":3,"yards":19,"official_attempts":3,"official_yards":19}},{"k":"00-0037840/LA/4","kind":"rushers","old":{"stats":{"week":4,"carries":16,"yards":80},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":4,"carries":16,"yards":80,"official_attempts":16,"official_yards":80}},{"k":"00-0037840/LA/5","kind":"rushers","old":{"stats":{"week":5,"carries":16,"yards":49},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":5,"carries":16,"yards":49,"official_attempts":16,"official_yards":49}},{"k":"00-0037840/LA/6","kind":"rushers","old":{"stats":{"week":6,"carries":10,"yards":50},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":6,"carries":10,"yards":50,"official_attempts":10,"official_yards":50}},{"k":"00-0037840/LA/7","kind":"rushers","old":{"stats":{"week":7,"carries":16,"yards":99},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":7,"carries":16,"yards":99,"official_attempts":16,"official_yards":99}},{"k":"00-0037840/LA/8","kind":"rushers","old":{"stats":{"week":8,"carries":16,"yards":56},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":8,"carries":16,"yards":56,"official_attempts":16,"official_yards":56}},{"k":"00-0037840/LA/9","kind":"rushers","old":{"stats":{"week":9,"carries":15,"yards":45},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":9,"carries":15,"yards":45,"official_attempts":15,"official_yards":45}},{"k":"00-0039738/LA/4","kind":"rushers","old":{"stats":{"week":4,"carries":5,"yards":14},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":4,"carries":5,"yards":14,"official_attempts":5,"official_yards":14}},{"k":"00-0039738/LA/5","kind":"rushers","old":{"stats":{"week":5,"carries":5,"yards":19},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":5,"carries":5,"yards":19,"official_attempts":5,"official_yards":19}},{"k":"00-0039738/LA/6","kind":"rushers","old":{"stats":{"week":6,"carries":9,"yards":42},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":6,"carries":9,"yards":42,"official_attempts":9,"official_yards":42}},{"k":"00-0039738/LA/7","kind":"rushers","old":{"stats":{"week":7,"carries":17,"yards":93},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":7,"carries":17,"yards":93,"official_attempts":17,"official_yards":93}},{"k":"00-0039738/LA/8","kind":"rushers","old":{"stats":{"week":8,"carries":11,"yards":73},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":8,"carries":11,"yards":73,"official_attempts":11,"official_yards":73}},{"k":"00-0039738/LA/9","kind":"rushers","old":{"stats":{"week":9,"carries":11,"yards":58},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":9,"carries":11,"yards":58,"official_attempts":11,"official_yards":58}},{"k":"00-0040666/LAC/4","kind":"rushers","old":{"stats":{"week":4,"carries":9,"yards":45},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":4,"carries":9,"yards":45,"official_attempts":9,"official_yards":45}},{"k":"00-0040666/LAC/5","kind":"rushers","old":{"stats":{"week":5,"carries":14,"yards":33},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":5,"carries":14,"yards":33,"official_attempts":14,"official_yards":33}},{"k":"00-0040666/LAC/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":18},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":6,"carries":7,"yards":18,"official_attempts":7,"official_yards":18}},{"k":"00-0040666/LAC/8","kind":"rushers","old":{"stats":{"week":8,"carries":9,"yards":20},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":8,"carries":9,"yards":20,"official_attempts":9,"official_yards":20}},{"k":"00-0040666/LAC/9","kind":"rushers","old":{"stats":{"week":9,"carries":13,"yards":60},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":9,"carries":13,"yards":60,"official_attempts":13,"official_yards":60}},{"k":"00-0039391/LAC/4","kind":"rushers","old":{"stats":{"week":4,"carries":5,"yards":25},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":4,"carries":5,"yards":25,"official_attempts":5,"official_yards":25}},{"k":"00-0039391/LAC/5","kind":"rushers","old":{"stats":{"week":5,"carries":8,"yards":57},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":5,"carries":8,"yards":57,"official_attempts":8,"official_yards":57}},{"k":"00-0039391/LAC/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":21},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":6,"carries":7,"yards":21,"official_attempts":7,"official_yards":21}},{"k":"00-0039391/LAC/8","kind":"rushers","old":{"stats":{"week":8,"carries":8,"yards":23},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":8,"carries":8,"yards":23,"official_attempts":8,"official_yards":23}},{"k":"00-0039391/LAC/9","kind":"rushers","old":{"stats":{"week":9,"carries":7,"yards":30},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":9,"carries":7,"yards":30,"official_attempts":7,"official_yards":30}},{"k":"00-0038454/LAC/4","kind":"rushers","old":{"stats":{"week":4,"carries":10,"yards":39},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":4,"carries":10,"yards":39,"official_attempts":10,"official_yards":39}},{"k":"00-0038454/LAC/5","kind":"rushers","old":{"stats":{"week":5,"carries":6,"yards":11},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":5,"carries":6,"yards":11,"official_attempts":6,"official_yards":11}},{"k":"00-0038454/LAC/6","kind":"rushers","old":{"stats":{"week":6,"carries":2,"yards":4},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":6,"carries":2,"yards":4,"official_attempts":2,"official_yards":4}},{"k":"00-0038454/LAC/8","kind":"rushers","old":{"stats":{"week":8,"carries":4,"yards":6},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":8,"carries":4,"yards":6,"official_attempts":4,"official_yards":6}},{"k":"00-0038454/LAC/9","kind":"rushers","old":{"stats":{"week":9,"carries":7,"yards":33},"source":"pregame/packets/2026_10_LAC_BAL/packet.json"},"new":{"week":9,"carries":7,"yards":33,"official_attempts":7,"official_yards":33}},{"k":"00-0040198/MIA/4","kind":"rushers","old":{"stats":{"week":4,"carries":9,"yards":100},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":4,"carries":9,"yards":100,"official_attempts":9,"official_yards":100}},{"k":"00-0040198/MIA/5","kind":"rushers","old":{"stats":{"week":5,"carries":18,"yards":88},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":5,"carries":18,"yards":88,"official_attempts":18,"official_yards":88}},{"k":"00-0040198/MIA/7","kind":"rushers","old":{"stats":{"week":7,"carries":25,"yards":103},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":7,"carries":25,"yards":103,"official_attempts":25,"official_yards":103}},{"k":"00-0040198/MIA/8","kind":"rushers","old":{"stats":{"week":8,"carries":19,"yards":69},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":8,"carries":19,"yards":69,"official_attempts":19,"official_yards":69}},{"k":"00-0040198/MIA/9","kind":"rushers","old":{"stats":{"week":9,"carries":16,"yards":55},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":9,"carries":16,"yards":55,"official_attempts":16,"official_yards":55}},{"k":"00-0039874/MIA/4","kind":"rushers","old":{"stats":{"week":4,"carries":5,"yards":7},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":4,"carries":5,"yards":7,"official_attempts":5,"official_yards":7}},{"k":"00-0039874/MIA/5","kind":"rushers","old":{"stats":{"week":5,"carries":6,"yards":11},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":5,"carries":6,"yards":11,"official_attempts":6,"official_yards":11}},{"k":"00-0039874/MIA/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":8},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":7,"carries":6,"yards":8,"official_attempts":6,"official_yards":8}},{"k":"00-0039874/MIA/8","kind":"rushers","old":{"stats":{"week":8,"carries":2,"yards":5},"source":"pregame/packets/2026_10_MIA_IND/packet.json"},"new":{"week":8,"carries":2,"yards":5,"official_attempts":2,"official_yards":5}},{"k":"00-0037263/ARI/5","kind":"rushers","old":{"stats":{"week":5,"carries":3,"yards":7},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":5,"carries":3,"yards":7,"official_attempts":3,"official_yards":7}},{"k":"00-0037263/ARI/6","kind":"rushers","old":{"stats":{"week":6,"carries":18,"yards":38},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":6,"carries":18,"yards":38,"official_attempts":18,"official_yards":38}},{"k":"00-0037263/ARI/7","kind":"rushers","old":{"stats":{"week":7,"carries":8,"yards":19},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":7,"carries":8,"yards":19,"official_attempts":8,"official_yards":19}},{"k":"00-0037263/ARI/8","kind":"rushers","old":{"stats":{"week":8,"carries":11,"yards":147},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":8,"carries":11,"yards":147,"official_attempts":11,"official_yards":147}},{"k":"00-0037263/ARI/9","kind":"rushers","old":{"stats":{"week":9,"carries":17,"yards":46},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":9,"carries":17,"yards":46,"official_attempts":17,"official_yards":46}},{"k":"00-0037157/ARI/5","kind":"rushers","old":{"stats":{"week":5,"carries":1,"yards":8},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":5,"carries":1,"yards":8,"official_attempts":1,"official_yards":8}},{"k":"00-0037157/ARI/6","kind":"rushers","old":{"stats":{"week":6,"carries":15,"yards":80},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":6,"carries":15,"yards":80,"official_attempts":15,"official_yards":80}},{"k":"00-0037157/ARI/7","kind":"rushers","old":{"stats":{"week":7,"carries":7,"yards":48},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":7,"carries":7,"yards":48,"official_attempts":7,"official_yards":48}},{"k":"00-0037157/ARI/8","kind":"rushers","old":{"stats":{"week":8,"carries":3,"yards":8},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":8,"carries":3,"yards":8,"official_attempts":3,"official_yards":8}},{"k":"00-0041027/ARI/5","kind":"rushers","old":{"stats":{"week":5,"carries":12,"yards":22},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":5,"carries":12,"yards":22,"official_attempts":12,"official_yards":22}},{"k":"00-0041027/ARI/8","kind":"rushers","old":{"stats":{"week":8,"carries":9,"yards":23},"source":"pregame/packets/2026_10_LA_ARI/packet.json"},"new":{"week":8,"carries":9,"yards":23,"official_attempts":9,"official_yards":23}},{"k":"00-0033280/SF/4","kind":"rushers","old":{"stats":{"week":4,"carries":15,"yards":52},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":4,"carries":15,"yards":52,"official_attempts":15,"official_yards":52}},{"k":"00-0033280/SF/5","kind":"rushers","old":{"stats":{"week":5,"carries":11,"yards":68},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":5,"carries":11,"yards":68,"official_attempts":11,"official_yards":68}},{"k":"00-0033280/SF/6","kind":"rushers","old":{"stats":{"week":6,"carries":16,"yards":64},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":6,"carries":16,"yards":64,"official_attempts":16,"official_yards":64}},{"k":"00-0033280/SF/7","kind":"rushers","old":{"stats":{"week":7,"carries":7,"yards":39},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":7,"carries":7,"yards":39,"official_attempts":7,"official_yards":39}},{"k":"00-0033280/SF/9","kind":"rushers","old":{"stats":{"week":9,"carries":18,"yards":68},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":9,"carries":18,"yards":68,"official_attempts":18,"official_yards":68}},{"k":"00-0041052/SF/4","kind":"rushers","old":{"stats":{"week":4,"carries":6,"yards":13},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":4,"carries":6,"yards":13,"official_attempts":6,"official_yards":13}},{"k":"00-0041052/SF/5","kind":"rushers","old":{"stats":{"week":5,"carries":6,"yards":16},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":5,"carries":6,"yards":16,"official_attempts":6,"official_yards":16}},{"k":"00-0041052/SF/6","kind":"rushers","old":{"stats":{"week":6,"carries":8,"yards":34},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":6,"carries":8,"yards":34,"official_attempts":8,"official_yards":34}},{"k":"00-0041052/SF/7","kind":"rushers","old":{"stats":{"week":7,"carries":12,"yards":63},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":7,"carries":12,"yards":63,"official_attempts":12,"official_yards":63}},{"k":"00-0041052/SF/9","kind":"rushers","old":{"stats":{"week":9,"carries":11,"yards":70},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":9,"carries":11,"yards":70,"official_attempts":11,"official_yards":70}},{"k":"00-0040177/SF/7","kind":"rushers","old":{"stats":{"week":7,"carries":1,"yards":6},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":7,"carries":1,"yards":6,"official_attempts":1,"official_yards":6}},{"k":"00-0040177/SF/9","kind":"rushers","old":{"stats":{"week":9,"carries":3,"yards":11},"source":"pregame/packets/2026_10_SF_DAL/packet.json"},"new":{"week":9,"carries":3,"yards":11,"official_attempts":3,"official_yards":11}},{"k":"00-0040715/NYG/4","kind":"rushers","old":{"stats":{"week":4,"carries":18,"yards":58},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":4,"carries":18,"yards":58,"official_attempts":18,"official_yards":58}},{"k":"00-0040715/NYG/5","kind":"rushers","old":{"stats":{"week":5,"carries":13,"yards":59},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":13,"yards":59,"official_attempts":13,"official_yards":59}},{"k":"00-0040715/NYG/7","kind":"rushers","old":{"stats":{"week":7,"carries":17,"yards":124},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":7,"carries":17,"yards":124,"official_attempts":17,"official_yards":124}},{"k":"00-0035250/NYG/6","kind":"rushers","old":{"stats":{"week":6,"carries":4,"yards":14},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":4,"yards":14,"official_attempts":4,"official_yards":14}},{"k":"00-0035250/NYG/7","kind":"rushers","old":{"stats":{"week":7,"carries":5,"yards":41},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":7,"carries":5,"yards":41,"official_attempts":5,"official_yards":41}},{"k":"00-0035250/NYG/9","kind":"rushers","old":{"stats":{"week":9,"carries":21,"yards":31},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":9,"carries":21,"yards":31,"official_attempts":21,"official_yards":31}},{"k":"00-0036893/NYG/4","kind":"rushers","old":{"stats":{"week":4,"carries":9,"yards":30},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":4,"carries":9,"yards":30,"official_attempts":9,"official_yards":30}},{"k":"00-0036893/NYG/5","kind":"rushers","old":{"stats":{"week":5,"carries":5,"yards":9},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":5,"yards":9,"official_attempts":5,"official_yards":9}},{"k":"00-0036893/NYG/6","kind":"rushers","old":{"stats":{"week":6,"carries":4,"yards":2},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":4,"yards":2,"official_attempts":4,"official_yards":2}},{"k":"00-0039384/NYG/4","kind":"rushers","old":{"stats":{"week":4,"carries":1,"yards":-1},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":4,"carries":1,"yards":-1,"official_attempts":1,"official_yards":-1}},{"k":"00-0039384/NYG/5","kind":"rushers","old":{"stats":{"week":5,"carries":3,"yards":6},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":3,"yards":6,"official_attempts":3,"official_yards":6}},{"k":"00-0039384/NYG/6","kind":"rushers","old":{"stats":{"week":6,"carries":6,"yards":18},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":6,"yards":18,"official_attempts":6,"official_yards":18}},{"k":"00-0039384/NYG/7","kind":"rushers","old":{"stats":{"week":7,"carries":6,"yards":15},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":7,"carries":6,"yards":15,"official_attempts":6,"official_yards":15}},{"k":"00-0037256/WAS/5","kind":"rushers","old":{"stats":{"week":5,"carries":7,"yards":18},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":7,"yards":18,"official_attempts":7,"official_yards":18}},{"k":"00-0037256/WAS/6","kind":"rushers","old":{"stats":{"week":6,"carries":7,"yards":27},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":7,"yards":27,"official_attempts":7,"official_yards":27}},{"k":"00-0037256/WAS/8","kind":"rushers","old":{"stats":{"week":8,"carries":11,"yards":55},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":8,"carries":11,"yards":55,"official_attempts":11,"official_yards":55}},{"k":"00-0037256/WAS/9","kind":"rushers","old":{"stats":{"week":9,"carries":7,"yards":28},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":9,"carries":7,"yards":28,"official_attempts":7,"official_yards":28}},{"k":"00-0033699/WAS/4","kind":"rushers","old":{"stats":{"week":4,"carries":4,"yards":29},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":4,"carries":4,"yards":29,"official_attempts":4,"official_yards":29}},{"k":"00-0033699/WAS/5","kind":"rushers","old":{"stats":{"week":5,"carries":3,"yards":-1},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":3,"yards":-1,"official_attempts":3,"official_yards":-1}},{"k":"00-0033699/WAS/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":3},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":1,"yards":3,"official_attempts":1,"official_yards":3}},{"k":"00-0033699/WAS/8","kind":"rushers","old":{"stats":{"week":8,"carries":8,"yards":36},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":8,"carries":8,"yards":36,"official_attempts":8,"official_yards":36}},{"k":"00-0033699/WAS/9","kind":"rushers","old":{"stats":{"week":9,"carries":8,"yards":16},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":9,"carries":8,"yards":16,"official_attempts":8,"official_yards":16}},{"k":"00-0040242/WAS/4","kind":"rushers","old":{"stats":{"week":4,"carries":9,"yards":15},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":4,"carries":9,"yards":15,"official_attempts":9,"official_yards":15}},{"k":"00-0040242/WAS/5","kind":"rushers","old":{"stats":{"week":5,"carries":11,"yards":82},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":5,"carries":11,"yards":82,"official_attempts":11,"official_yards":82}},{"k":"00-0033955/WAS/6","kind":"rushers","old":{"stats":{"week":6,"carries":5,"yards":13},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":6,"carries":5,"yards":13,"official_attempts":5,"official_yards":13}},{"k":"00-0033955/WAS/8","kind":"rushers","old":{"stats":{"week":8,"carries":5,"yards":21},"source":"pregame/packets/2026_10_WAS_NYG/packet.json"},"new":{"week":8,"carries":5,"yards":21,"official_attempts":5,"official_yards":21}},{"k":"00-0035261/TEN/4","kind":"rushers","old":{"stats":{"week":4,"carries":16,"yards":48},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":4,"carries":16,"yards":48,"official_attempts":16,"official_yards":48}},{"k":"00-0035261/TEN/5","kind":"rushers","old":{"stats":{"week":5,"carries":14,"yards":52},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":5,"carries":14,"yards":52,"official_attempts":14,"official_yards":52}},{"k":"00-0035261/TEN/6","kind":"rushers","old":{"stats":{"week":6,"carries":19,"yards":76},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":6,"carries":19,"yards":76,"official_attempts":19,"official_yards":76}},{"k":"00-0035261/TEN/7","kind":"rushers","old":{"stats":{"week":7,"carries":25,"yards":129},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":7,"carries":25,"yards":129,"official_attempts":25,"official_yards":129}},{"k":"00-0035261/TEN/8","kind":"rushers","old":{"stats":{"week":8,"carries":21,"yards":117},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":8,"carries":21,"yards":117,"official_attempts":21,"official_yards":117}},{"k":"00-0039032/TEN/4","kind":"rushers","old":{"stats":{"week":4,"carries":2,"yards":7},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":4,"carries":2,"yards":7,"official_attempts":2,"official_yards":7}},{"k":"00-0039032/TEN/5","kind":"rushers","old":{"stats":{"week":5,"carries":2,"yards":0},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":5,"carries":2,"yards":0,"official_attempts":2,"official_yards":0}},{"k":"00-0039032/TEN/6","kind":"rushers","old":{"stats":{"week":6,"carries":1,"yards":1},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":6,"carries":1,"yards":1,"official_attempts":1,"official_yards":1}},{"k":"00-0036924/TEN/7","kind":"rushers","old":{"stats":{"week":7,"carries":3,"yards":7},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":7,"carries":3,"yards":7,"official_attempts":3,"official_yards":7}},{"k":"00-0040886/TEN/4","kind":"rushers","old":{"stats":{"week":4,"carries":3,"yards":2},"source":"pregame/packets/2026_10_JAX_TEN/packet.json"},"new":{"week":4,"carries":3,"yards":2,"official_attempts":3,"official_yards":2}}],"limitations":["Top-N packet truncation; absent records unknown, not zero","Week 13 has 28 teams; four bye teams use week 10 depth charts, not current","No prior-season appearances or week 13 final stats","No individual contact, score-state, or pass blocking fields","Category thresholds descriptive only; not validated model tiers"]}
+{
+  "summary": {
+    "packets": 28,
+    "teams": 32,
+    "week13_depth_teams": 28,
+    "player_ids": 121,
+    "player_game_rows": 759,
+    "defense_game_rows": 322,
+    "at_least_12": 0,
+    "conflicts": 285,
+    "common_field_conflicts": 4,
+    "official_fields_missing_rows": 229
+  },
+  "sources": [
+    {
+      "path": "pregame/packets/2026_10_BUF_NYJ/packet.json",
+      "sha": "324850b1a1f58b32a2fc648ab50023a051204f44",
+      "generated": "2026-11-15T19:53:00+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_CAR_NO/packet.json",
+      "sha": "b8b9e5c8b44de3c03405dacbfeeafc8e7b02ddc4",
+      "generated": "2026-11-15T19:53:02+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_HOU_CLE/packet.json",
+      "sha": "9d123d5efad38acfc680e85eae5dffa149afc81b",
+      "generated": "2026-11-15T19:53:04+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_JAX_TEN/packet.json",
+      "sha": "be427f478cf3c75ac37904b846ec33688fec920b",
+      "generated": "2026-11-15T19:53:07+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_KC_ATL/packet.json",
+      "sha": "f661593b77cd3271c9f89eef249c2d57603a10b4",
+      "generated": "2026-11-15T19:53:09+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_LAC_BAL/packet.json",
+      "sha": "98f388bf28872a939dd29273d162ecfa97babacc",
+      "generated": "2026-11-16T23:41:25+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_LA_ARI/packet.json",
+      "sha": "ec9c7ad11a12b8dd282ea0641c625c993657986a",
+      "generated": "2026-11-15T23:27:20+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_MIA_IND/packet.json",
+      "sha": "cc11195d1ee68f52f70968c4b525d9ca7ed066c6",
+      "generated": "2026-11-15T19:53:11+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_MIN_GB/packet.json",
+      "sha": "d5fa388a8a785e9af0b546437a12e4261ee5c7ba",
+      "generated": "2026-11-15T19:53:14+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_NE_DET/packet.json",
+      "sha": "72a07da8c163419b95846083726720b3e1cbab52",
+      "generated": "2026-11-14T19:43:31+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_PIT_CIN/packet.json",
+      "sha": "53d50d6858d12b33bcf55745369f1e3d0d35dc98",
+      "generated": "2026-11-16T02:57:52+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_SEA_LV/packet.json",
+      "sha": "bda3f4b8f9ce3996e96e02f9651a3f458c7aee5d",
+      "generated": "2026-11-15T23:27:21+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_SF_DAL/packet.json",
+      "sha": "c5d3976551f27e5bed2fe5542a0f8e452e310f27",
+      "generated": "2026-11-15T23:27:23+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_10_WAS_NYG/packet.json",
+      "sha": "10e47b3699283d7d73f7940976cafff93191f522",
+      "generated": "2026-11-13T02:49:28+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_BUF_NE/packet.json",
+      "sha": "2c414c4af81b69c9f90f301cc17a9a0f59640a3d",
+      "generated": "2026-12-04T11:16:04+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_CAR_MIN/packet.json",
+      "sha": "86b8adfee7eff66845067fa378ac2f25f7ef44d8",
+      "generated": "2026-12-04T11:16:07+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_CIN_CLE/packet.json",
+      "sha": "e9126511083a63efec4ff9fd7e795368308c42c7",
+      "generated": "2026-12-04T11:15:45+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_DAL_SEA/packet.json",
+      "sha": "37d8e0aaf425e6b748e2d26f04c80694eec263ab",
+      "generated": "2026-12-04T11:16:11+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_DET_ATL/packet.json",
+      "sha": "3000902a0718f3eac47bfde25ae7ce5953762a7f",
+      "generated": "2026-12-04T11:15:47+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_GB_NO/packet.json",
+      "sha": "dd3172dd0ee563e9607c705f04351c64f3abf254",
+      "generated": "2026-12-04T11:15:49+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_HOU_PIT/packet.json",
+      "sha": "af4e4bfdd4c635adcf1e16b9c4adbb3f1ebc40a1",
+      "generated": "2026-12-04T11:16:09+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_JAX_CHI/packet.json",
+      "sha": "99b9a0ca525b091b0949eb81b0c811bd7860519d",
+      "generated": "2026-12-04T11:15:51+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_KC_LA/packet.json",
+      "sha": "ae80a2d95df5d5fabf73212fbbfa3dd8be456ab1",
+      "generated": "2026-12-03T22:36:34+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_LAC_TB/packet.json",
+      "sha": "bbf8e0e1de9b7dd9b7fe79f420be790b91b20497",
+      "generated": "2026-12-04T11:15:53+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_MIA_DEN/packet.json",
+      "sha": "5460042c70205d42b0c7f31c55d9e9eb63258bfd",
+      "generated": "2026-12-04T11:16:00+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_PHI_ARI/packet.json",
+      "sha": "14ff119623c8969484d173b9e92a8ef584e5e453",
+      "generated": "2026-12-04T11:16:02+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_SF_NYG/packet.json",
+      "sha": "31237473d37509503bb03fc9e73e1da3005e75d5",
+      "generated": "2026-12-04T11:15:56+00:00"
+    },
+    {
+      "path": "pregame/packets/2026_13_WAS_TEN/packet.json",
+      "sha": "a60cb7904b550a9e54932fd095fc798e6c905efb",
+      "generated": "2026-12-04T11:15:58+00:00"
+    }
+  ],
+  "conflicts": [
+    {
+      "k": "00-0037248/BUF/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 12,
+          "yards": 75
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 12,
+        "yards": 75,
+        "official_attempts": 12,
+        "official_yards": 75
+      }
+    },
+    {
+      "k": "00-0037248/BUF/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 25,
+          "yards": 111
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 25,
+        "yards": 111,
+        "official_attempts": 25,
+        "official_yards": 111
+      }
+    },
+    {
+      "k": "00-0037248/BUF/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 22,
+          "yards": 95
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 22,
+        "yards": 95,
+        "official_attempts": 22,
+        "official_yards": 95
+      }
+    },
+    {
+      "k": "00-0037248/BUF/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 21,
+          "yards": 80
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 21,
+        "yards": 80,
+        "official_attempts": 21,
+        "official_yards": 80
+      }
+    },
+    {
+      "k": "00-0037248/BUF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 31,
+          "yards": 107
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 31,
+        "yards": 107,
+        "official_attempts": 31,
+        "official_yards": 107
+      }
+    },
+    {
+      "k": "00-0039875/BUF/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 1,
+          "yards": 3
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 1,
+        "yards": 3,
+        "official_attempts": 1,
+        "official_yards": 3
+      }
+    },
+    {
+      "k": "00-0039875/BUF/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 2,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 2,
+        "yards": 2,
+        "official_attempts": 2,
+        "official_yards": 2
+      }
+    },
+    {
+      "k": "00-0039875/BUF/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": 4
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": 4,
+        "official_attempts": 1,
+        "official_yards": 4
+      }
+    },
+    {
+      "k": "00-0039875/BUF/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 6,
+          "yards": 30
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 6,
+        "yards": 30,
+        "official_attempts": 6,
+        "official_yards": 30
+      }
+    },
+    {
+      "k": "00-0039875/BUF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 2,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 2,
+        "yards": 2,
+        "official_attempts": 2,
+        "official_yards": 2
+      }
+    },
+    {
+      "k": "00-0035537/BUF/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 1,
+          "yards": 3
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 1,
+        "yards": 3,
+        "official_attempts": 1,
+        "official_yards": 3
+      }
+    },
+    {
+      "k": "00-0035537/BUF/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": 3
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": 3,
+        "official_attempts": 1,
+        "official_yards": 3
+      }
+    },
+    {
+      "k": "00-0035537/BUF/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 4,
+          "yards": 4
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 4,
+        "yards": 4,
+        "official_attempts": 4,
+        "official_yards": 4
+      }
+    },
+    {
+      "k": "00-0035537/BUF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 1,
+          "yards": 1
+        },
+        "source": "pregame/packets/2026_10_BUF_NYJ/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 1,
+        "yards": 1,
+        "official_attempts": 1,
+        "official_yards": 1
+      }
+    },
+    {
+      "k": "00-0036875/NE/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 13,
+          "yards": 47
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 13,
+        "yards": 47,
+        "official_attempts": 13,
+        "official_yards": 47
+      }
+    },
+    {
+      "k": "00-0036875/NE/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 13,
+          "yards": 64
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 13,
+        "yards": 64,
+        "official_attempts": 13,
+        "official_yards": 64
+      }
+    },
+    {
+      "k": "00-0036875/NE/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 14,
+          "yards": 36
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 14,
+        "yards": 36,
+        "official_attempts": 14,
+        "official_yards": 36
+      }
+    },
+    {
+      "k": "00-0036875/NE/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 22,
+        "official_attempts": 6,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0036875/NE/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 19,
+          "yards": 82
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 19,
+        "yards": 82,
+        "official_attempts": 19,
+        "official_yards": 82
+      }
+    },
+    {
+      "k": "00-0036875/NE/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 6,
+          "yards": 32
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 6,
+        "yards": 32,
+        "official_attempts": 6,
+        "official_yards": 32
+      }
+    },
+    {
+      "k": "00-0040556/NE/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 6,
+          "yards": 52
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 6,
+        "yards": 52,
+        "official_attempts": 6,
+        "official_yards": 52
+      }
+    },
+    {
+      "k": "00-0040556/NE/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 11,
+          "yards": 57
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 11,
+        "yards": 57,
+        "official_attempts": 11,
+        "official_yards": 57
+      }
+    },
+    {
+      "k": "00-0040556/NE/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 4,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 4,
+        "yards": 13,
+        "official_attempts": 4,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0040556/NE/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 7,
+          "yards": 38
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 7,
+        "yards": 38,
+        "official_attempts": 7,
+        "official_yards": 38
+      }
+    },
+    {
+      "k": "00-0040556/NE/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 8,
+          "yards": 55
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 8,
+        "yards": 55,
+        "official_attempts": 8,
+        "official_yards": 55
+      }
+    },
+    {
+      "k": "00-0040734/NE/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 14,
+          "yards": 42
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 14,
+        "yards": 42,
+        "official_attempts": 14,
+        "official_yards": 42
+      }
+    },
+    {
+      "k": "00-0040734/NE/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 4,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 4,
+        "yards": 22,
+        "official_attempts": 4,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0040734/NE/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 31
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 31,
+        "official_attempts": 7,
+        "official_yards": 31
+      }
+    },
+    {
+      "k": "00-0040734/NE/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 3,
+          "yards": 9
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 3,
+        "yards": 9,
+        "official_attempts": 3,
+        "official_yards": 9
+      }
+    },
+    {
+      "k": "00-0040568/NE/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 2,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 2,
+        "yards": 6,
+        "official_attempts": 2,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0040568/NE/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 1,
+          "yards": 4
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 1,
+        "yards": 4,
+        "official_attempts": 1,
+        "official_yards": 4
+      }
+    },
+    {
+      "k": "00-0036875/NE/9",
+      "kind": "receivers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "targets": 4,
+          "receptions": 3,
+          "yards": 40
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "targets": 4,
+        "receptions": 3,
+        "yards": 46
+      }
+    },
+    {
+      "k": "00-0036555/CAR/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 20,
+          "yards": 122
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 20,
+        "yards": 122,
+        "official_attempts": 20,
+        "official_yards": 122
+      }
+    },
+    {
+      "k": "00-0036555/CAR/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 28,
+          "yards": 120
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 28,
+        "yards": 120,
+        "official_attempts": 28,
+        "official_yards": 120
+      }
+    },
+    {
+      "k": "00-0036555/CAR/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 7,
+          "yards": 33
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 7,
+        "yards": 33,
+        "official_attempts": 7,
+        "official_yards": 33
+      }
+    },
+    {
+      "k": "00-0036555/CAR/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 22,
+          "yards": 81
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 22,
+        "yards": 81,
+        "official_attempts": 22,
+        "official_yards": 81
+      }
+    },
+    {
+      "k": "00-0036555/CAR/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 16,
+          "yards": 79
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 16,
+        "yards": 79,
+        "official_attempts": 16,
+        "official_yards": 79
+      }
+    },
+    {
+      "k": "00-0040644/CAR/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": -1
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": -1,
+        "official_attempts": 1,
+        "official_yards": -1
+      }
+    },
+    {
+      "k": "00-0040644/CAR/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 8
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 8,
+        "official_attempts": 6,
+        "official_yards": 8
+      }
+    },
+    {
+      "k": "00-0040644/CAR/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 1,
+          "yards": 1
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 1,
+        "yards": 1,
+        "official_attempts": 1,
+        "official_yards": 1
+      }
+    },
+    {
+      "k": "00-0040644/CAR/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 2,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 2,
+        "yards": 7,
+        "official_attempts": 2,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0036265/CAR/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 5,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 5,
+        "yards": 2,
+        "official_attempts": 5,
+        "official_yards": 2
+      }
+    },
+    {
+      "k": "00-0040394/CAR/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 3,
+          "yards": 23
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 3,
+        "yards": 23,
+        "official_attempts": 3,
+        "official_yards": 23
+      }
+    },
+    {
+      "k": "00-0033293/MIN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 20,
+          "yards": 94
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 20,
+        "yards": 94,
+        "official_attempts": 20,
+        "official_yards": 94
+      }
+    },
+    {
+      "k": "00-0033293/MIN/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 25,
+          "yards": 113
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 25,
+        "yards": 113,
+        "official_attempts": 25,
+        "official_yards": 113
+      }
+    },
+    {
+      "k": "00-0033293/MIN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 8,
+          "yards": 26
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 8,
+        "yards": 26,
+        "official_attempts": 8,
+        "official_yards": 26
+      }
+    },
+    {
+      "k": "00-0033293/MIN/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 5,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 5,
+        "yards": 22,
+        "official_attempts": 5,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0033293/MIN/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 5,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 5,
+        "yards": 16,
+        "official_attempts": 5,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0037525/MIN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 15,
+          "yards": 68
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 15,
+        "yards": 68,
+        "official_attempts": 15,
+        "official_yards": 68
+      }
+    },
+    {
+      "k": "00-0037525/MIN/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 8,
+          "yards": 20
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 8,
+        "yards": 20,
+        "official_attempts": 8,
+        "official_yards": 20
+      }
+    },
+    {
+      "k": "00-0037525/MIN/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 6,
+          "yards": 35
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 6,
+        "yards": 35,
+        "official_attempts": 6,
+        "official_yards": 35
+      }
+    },
+    {
+      "k": "00-0041104/MIN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 3,
+          "yards": 12
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 3,
+        "yards": 12,
+        "official_attempts": 3,
+        "official_yards": 12
+      }
+    },
+    {
+      "k": "00-0038597/CIN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 9,
+          "yards": 10
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 9,
+        "yards": 10,
+        "official_attempts": 9,
+        "official_yards": 10
+      }
+    },
+    {
+      "k": "00-0038597/CIN/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 13,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 13,
+        "yards": 39,
+        "official_attempts": 13,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0038597/CIN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 11,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 11,
+        "yards": 39,
+        "official_attempts": 11,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0038597/CIN/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 12,
+          "yards": 55
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 12,
+        "yards": 55,
+        "official_attempts": 12,
+        "official_yards": 55
+      }
+    },
+    {
+      "k": "00-0038597/CIN/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 9,
+          "yards": 57
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 9,
+        "yards": 57,
+        "official_attempts": 9,
+        "official_yards": 57
+      }
+    },
+    {
+      "k": "00-0033526/CIN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 3,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 3,
+        "yards": 7,
+        "official_attempts": 3,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0033526/CIN/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 14,
+          "yards": 68
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 14,
+        "yards": 68,
+        "official_attempts": 14,
+        "official_yards": 68
+      }
+    },
+    {
+      "k": "00-0033526/CIN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 4,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 4,
+        "yards": 16,
+        "official_attempts": 4,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0033526/CIN/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 4,
+          "yards": 10
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 4,
+        "yards": 10,
+        "official_attempts": 4,
+        "official_yards": 10
+      }
+    },
+    {
+      "k": "00-0033526/CIN/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 11,
+          "yards": 43
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 11,
+        "yards": 43,
+        "official_attempts": 11,
+        "official_yards": 43
+      }
+    },
+    {
+      "k": "00-0040208/CIN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 3,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 3,
+        "yards": 6,
+        "official_attempts": 3,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0040784/CLE/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 17,
+          "yards": 53
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 17,
+        "yards": 53,
+        "official_attempts": 17,
+        "official_yards": 53
+      }
+    },
+    {
+      "k": "00-0040784/CLE/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 14,
+          "yards": 44
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 14,
+        "yards": 44,
+        "official_attempts": 14,
+        "official_yards": 44
+      }
+    },
+    {
+      "k": "00-0040784/CLE/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 17,
+          "yards": 96
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 17,
+        "yards": 96,
+        "official_attempts": 17,
+        "official_yards": 96
+      }
+    },
+    {
+      "k": "00-0040784/CLE/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 11,
+          "yards": 25
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 11,
+        "yards": 25,
+        "official_attempts": 11,
+        "official_yards": 25
+      }
+    },
+    {
+      "k": "00-0040784/CLE/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 15,
+          "yards": 43
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 15,
+        "yards": 43,
+        "official_attempts": 15,
+        "official_yards": 43
+      }
+    },
+    {
+      "k": "00-0040162/CLE/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 45
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 45,
+        "official_attempts": 6,
+        "official_yards": 45
+      }
+    },
+    {
+      "k": "00-0040162/CLE/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 1,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 1,
+        "yards": 7,
+        "official_attempts": 1,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0040162/CLE/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 8,
+          "yards": 21
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 8,
+        "yards": 21,
+        "official_attempts": 8,
+        "official_yards": 21
+      }
+    },
+    {
+      "k": "00-0038794/CLE/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 1,
+          "yards": 28
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 1,
+        "yards": 28,
+        "official_attempts": 1,
+        "official_yards": 28
+      }
+    },
+    {
+      "k": "00-0038794/CLE/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 9,
+          "yards": 41
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 9,
+        "yards": 41,
+        "official_attempts": 9,
+        "official_yards": 41
+      }
+    },
+    {
+      "k": "00-0039373/CLE/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 9,
+          "yards": 19
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 9,
+        "yards": 19,
+        "official_attempts": 9,
+        "official_yards": 19
+      }
+    },
+    {
+      "k": "00-0036997/DAL/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 12,
+          "yards": 45
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 12,
+        "yards": 45,
+        "official_attempts": 12,
+        "official_yards": 45
+      }
+    },
+    {
+      "k": "00-0036997/DAL/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 11,
+          "yards": 41
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 11,
+        "yards": 41,
+        "official_attempts": 11,
+        "official_yards": 41
+      }
+    },
+    {
+      "k": "00-0036997/DAL/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 25,
+          "yards": 155
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 25,
+        "yards": 155,
+        "official_attempts": 25,
+        "official_yards": 155
+      }
+    },
+    {
+      "k": "00-0036997/DAL/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 24,
+          "yards": 56
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 24,
+        "yards": 56,
+        "official_attempts": 24,
+        "official_yards": 56
+      }
+    },
+    {
+      "k": "00-0036997/DAL/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 20,
+          "yards": 101
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 20,
+        "yards": 101,
+        "official_attempts": 20,
+        "official_yards": 101
+      }
+    },
+    {
+      "k": "00-0037120/DAL/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 2,
+          "yards": 0
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 2,
+        "yards": 0,
+        "official_attempts": 2,
+        "official_yards": 0
+      }
+    },
+    {
+      "k": "00-0037120/DAL/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 10,
+          "yards": 38
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 10,
+        "yards": 38,
+        "official_attempts": 10,
+        "official_yards": 38
+      }
+    },
+    {
+      "k": "00-0037120/DAL/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 7,
+          "yards": 14
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 7,
+        "yards": 14,
+        "official_attempts": 7,
+        "official_yards": 14
+      }
+    },
+    {
+      "k": "00-0037120/DAL/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 12,
+          "yards": 77
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 12,
+        "yards": 77,
+        "official_attempts": 12,
+        "official_yards": 77
+      }
+    },
+    {
+      "k": "00-0038797/SEA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 21,
+          "yards": 81
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 21,
+        "yards": 81,
+        "official_attempts": 21,
+        "official_yards": 81
+      }
+    },
+    {
+      "k": "00-0038797/SEA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 20,
+          "yards": 61
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 20,
+        "yards": 61,
+        "official_attempts": 20,
+        "official_yards": 61
+      }
+    },
+    {
+      "k": "00-0038797/SEA/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 14,
+          "yards": 52
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 14,
+        "yards": 52,
+        "official_attempts": 14,
+        "official_yards": 52
+      }
+    },
+    {
+      "k": "00-0038797/SEA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 24,
+          "yards": 100
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 24,
+        "yards": 100,
+        "official_attempts": 24,
+        "official_yards": 100
+      }
+    },
+    {
+      "k": "00-0039165/SEA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 6,
+          "yards": 23
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 6,
+        "yards": 23,
+        "official_attempts": 6,
+        "official_yards": 23
+      }
+    },
+    {
+      "k": "00-0039165/SEA/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 16,
+          "yards": 77
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 16,
+        "yards": 77,
+        "official_attempts": 16,
+        "official_yards": 77
+      }
+    },
+    {
+      "k": "00-0041512/SEA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 10,
+          "yards": 29
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 10,
+        "yards": 29,
+        "official_attempts": 10,
+        "official_yards": 29
+      }
+    },
+    {
+      "k": "00-0041512/SEA/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 9,
+          "yards": 24
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 9,
+        "yards": 24,
+        "official_attempts": 9,
+        "official_yards": 24
+      }
+    },
+    {
+      "k": "00-0039299/SEA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 7,
+          "yards": 18
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 7,
+        "yards": 18,
+        "official_attempts": 7,
+        "official_yards": 18
+      }
+    },
+    {
+      "k": "00-0039299/SEA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 4,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 4,
+        "yards": 7,
+        "official_attempts": 4,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0039299/SEA/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 5,
+          "yards": 20
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 5,
+        "yards": 20,
+        "official_attempts": 5,
+        "official_yards": 20
+      }
+    },
+    {
+      "k": "00-0039299/SEA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 5,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 5,
+        "yards": 11,
+        "official_attempts": 5,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0039299/SEA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 1,
+          "yards": 9
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 1,
+        "yards": 9,
+        "official_attempts": 1,
+        "official_yards": 9
+      }
+    },
+    {
+      "k": "00-0037745/SEA/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 4,
+          "yards": 20
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 4,
+        "yards": 20,
+        "official_attempts": 4,
+        "official_yards": 20
+      }
+    },
+    {
+      "k": "00-0037745/SEA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 5,
+          "yards": 8
+        },
+        "source": "pregame/packets/2026_10_SEA_LV/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 5,
+        "yards": 8,
+        "official_attempts": 5,
+        "official_yards": 8
+      }
+    },
+    {
+      "k": "00-0039139/DET/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 15,
+          "yards": 46
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 15,
+        "yards": 46,
+        "official_attempts": 15,
+        "official_yards": 46
+      }
+    },
+    {
+      "k": "00-0039139/DET/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 25,
+          "yards": 151
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 25,
+        "yards": 151,
+        "official_attempts": 25,
+        "official_yards": 151
+      }
+    },
+    {
+      "k": "00-0039139/DET/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 29,
+          "yards": 116
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 29,
+        "yards": 116,
+        "official_attempts": 29,
+        "official_yards": 116
+      }
+    },
+    {
+      "k": "00-0039139/DET/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 23,
+          "yards": 153
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 23,
+        "yards": 153,
+        "official_attempts": 23,
+        "official_yards": 153
+      }
+    },
+    {
+      "k": "00-0039139/DET/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 20,
+          "yards": 74
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 20,
+        "yards": 74,
+        "official_attempts": 20,
+        "official_yards": 74
+      }
+    },
+    {
+      "k": "00-0039364/DET/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 6,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 6,
+        "yards": 11,
+        "official_attempts": 6,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0039364/DET/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 1,
+          "yards": 5
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 1,
+        "yards": 5,
+        "official_attempts": 1,
+        "official_yards": 5
+      }
+    },
+    {
+      "k": "00-0039364/DET/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 11,
+          "yards": 65
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 11,
+        "yards": 65,
+        "official_attempts": 11,
+        "official_yards": 65
+      }
+    },
+    {
+      "k": "00-0039364/DET/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 3,
+          "yards": 14
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 3,
+        "yards": 14,
+        "official_attempts": 3,
+        "official_yards": 14
+      }
+    },
+    {
+      "k": "00-0039139/DET/4",
+      "kind": "receivers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "targets": 7,
+          "receptions": 4,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_NE_DET/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "targets": 7,
+        "receptions": 4,
+        "yards": 31
+      }
+    },
+    {
+      "k": "00-0038542/ATL/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 19,
+          "yards": 145
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 19,
+        "yards": 145,
+        "official_attempts": 19,
+        "official_yards": 145
+      }
+    },
+    {
+      "k": "00-0038542/ATL/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 17,
+          "yards": 86
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 17,
+        "yards": 86,
+        "official_attempts": 17,
+        "official_yards": 86
+      }
+    },
+    {
+      "k": "00-0038542/ATL/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 9,
+          "yards": 61
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 9,
+        "yards": 61,
+        "official_attempts": 9,
+        "official_yards": 61
+      }
+    },
+    {
+      "k": "00-0038542/ATL/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 20,
+          "yards": 63
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 20,
+        "yards": 63,
+        "official_attempts": 20,
+        "official_yards": 63
+      }
+    },
+    {
+      "k": "00-0038542/ATL/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 19,
+          "yards": 76
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 19,
+        "yards": 76,
+        "official_attempts": 19,
+        "official_yards": 76
+      }
+    },
+    {
+      "k": "00-0038542/ATL/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 19,
+          "yards": 100
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 19,
+        "yards": 100,
+        "official_attempts": 19,
+        "official_yards": 100
+      }
+    },
+    {
+      "k": "00-0037746/ATL/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 14,
+          "yards": 62
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 14,
+        "yards": 62,
+        "official_attempts": 14,
+        "official_yards": 62
+      }
+    },
+    {
+      "k": "00-0037746/ATL/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 7,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 7,
+        "yards": 16,
+        "official_attempts": 7,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0037746/ATL/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 2,
+          "yards": 1
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 2,
+        "yards": 1,
+        "official_attempts": 2,
+        "official_yards": 1
+      }
+    },
+    {
+      "k": "00-0036906/ATL/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 2,
+          "yards": 9
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 2,
+        "yards": 9,
+        "official_attempts": 2,
+        "official_yards": 9
+      }
+    },
+    {
+      "k": "00-0036906/ATL/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 4,
+          "yards": 12
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 4,
+        "yards": 12,
+        "official_attempts": 4,
+        "official_yards": 12
+      }
+    },
+    {
+      "k": "00-0036906/ATL/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 1,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 1,
+        "yards": 7,
+        "official_attempts": 1,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0038542/ATL/7",
+      "kind": "receivers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "targets": 5,
+          "receptions": 5,
+          "yards": 45
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "targets": 5,
+        "receptions": 5,
+        "yards": 59
+      }
+    },
+    {
+      "k": "00-0040142/GB/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 8,
+          "yards": 42
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 8,
+        "yards": 42,
+        "official_attempts": 8,
+        "official_yards": 42
+      }
+    },
+    {
+      "k": "00-0040142/GB/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 7,
+          "yards": 26
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 7,
+        "yards": 26,
+        "official_attempts": 7,
+        "official_yards": 26
+      }
+    },
+    {
+      "k": "00-0040142/GB/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": -2
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": -2,
+        "official_attempts": 1,
+        "official_yards": -2
+      }
+    },
+    {
+      "k": "00-0040142/GB/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 14,
+          "yards": 68
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 14,
+        "yards": 68,
+        "official_attempts": 14,
+        "official_yards": 68
+      }
+    },
+    {
+      "k": "00-0039811/GB/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 7,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 7,
+        "yards": 13,
+        "official_attempts": 7,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0039811/GB/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 10,
+          "yards": 31
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 10,
+        "yards": 31,
+        "official_attempts": 10,
+        "official_yards": 31
+      }
+    },
+    {
+      "k": "00-0039811/GB/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 8,
+          "yards": 10
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 8,
+        "yards": 10,
+        "official_attempts": 8,
+        "official_yards": 10
+      }
+    },
+    {
+      "k": "00-0039811/GB/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 20
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 20,
+        "official_attempts": 6,
+        "official_yards": 20
+      }
+    },
+    {
+      "k": "00-0039811/GB/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 3,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 3,
+        "yards": 7,
+        "official_attempts": 3,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0035700/GB/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 11,
+          "yards": 36
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 11,
+        "yards": 36,
+        "official_attempts": 11,
+        "official_yards": 36
+      }
+    },
+    {
+      "k": "00-0035700/GB/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 21,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 21,
+        "yards": 39,
+        "official_attempts": 21,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0035700/GB/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 4,
+          "yards": 5
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 4,
+        "yards": 5,
+        "official_attempts": 4,
+        "official_yards": 5
+      }
+    },
+    {
+      "k": "00-0038098/GB/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 5,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 5,
+        "yards": 7,
+        "official_attempts": 5,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0038098/GB/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 11,
+          "yards": 28
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 11,
+        "yards": 28,
+        "official_attempts": 11,
+        "official_yards": 28
+      }
+    },
+    {
+      "k": "00-0038098/GB/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 1,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 1,
+        "yards": 2,
+        "official_attempts": 1,
+        "official_yards": 2
+      }
+    },
+    {
+      "k": "00-0038098/GB/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 8,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 8,
+        "yards": 22,
+        "official_attempts": 8,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0039811/GB/7",
+      "kind": "receivers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "targets": 2,
+          "receptions": 2,
+          "yards": 10
+        },
+        "source": "pregame/packets/2026_10_MIN_GB/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "targets": 2,
+        "receptions": 2,
+        "yards": 15
+      }
+    },
+    {
+      "k": "00-0038551/NO/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 6,
+          "yards": 9
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 6,
+        "yards": 9,
+        "official_attempts": 6,
+        "official_yards": 9
+      }
+    },
+    {
+      "k": "00-0038551/NO/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 10,
+          "yards": 30
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 10,
+        "yards": 30,
+        "official_attempts": 10,
+        "official_yards": 30
+      }
+    },
+    {
+      "k": "00-0038551/NO/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 20,
+          "yards": 70
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 20,
+        "yards": 70,
+        "official_attempts": 20,
+        "official_yards": 70
+      }
+    },
+    {
+      "k": "00-0038551/NO/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 8,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 8,
+        "yards": 6,
+        "official_attempts": 8,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0033906/NO/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 7,
+          "yards": 23
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 7,
+        "yards": 23,
+        "official_attempts": 7,
+        "official_yards": 23
+      }
+    },
+    {
+      "k": "00-0033906/NO/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 3,
+          "yards": 12
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 3,
+        "yards": 12,
+        "official_attempts": 3,
+        "official_yards": 12
+      }
+    },
+    {
+      "k": "00-0033906/NO/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 34
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 34,
+        "official_attempts": 7,
+        "official_yards": 34
+      }
+    },
+    {
+      "k": "00-0033906/NO/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 5
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 5,
+        "official_attempts": 6,
+        "official_yards": 5
+      }
+    },
+    {
+      "k": "00-0033906/NO/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 6,
+          "yards": 32
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 6,
+        "yards": 32,
+        "official_attempts": 6,
+        "official_yards": 32
+      }
+    },
+    {
+      "k": "00-0041326/NO/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 3,
+          "yards": 18
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 3,
+        "yards": 18,
+        "official_attempts": 3,
+        "official_yards": 18
+      }
+    },
+    {
+      "k": "00-0041326/NO/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 4,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 4,
+        "yards": 13,
+        "official_attempts": 4,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0041326/NO/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 6,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_CAR_NO/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 6,
+        "yards": 39,
+        "official_attempts": 6,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0040583/HOU/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 6,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 6,
+        "yards": 22,
+        "official_attempts": 6,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0040583/HOU/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 15,
+          "yards": 62
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 15,
+        "yards": 62,
+        "official_attempts": 15,
+        "official_yards": 62
+      }
+    },
+    {
+      "k": "00-0040583/HOU/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 15,
+          "yards": 56
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 15,
+        "yards": 56,
+        "official_attempts": 15,
+        "official_yards": 56
+      }
+    },
+    {
+      "k": "00-0040583/HOU/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 19,
+          "yards": 66
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 19,
+        "yards": 66,
+        "official_attempts": 19,
+        "official_yards": 66
+      }
+    },
+    {
+      "k": "00-0040583/HOU/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 18,
+          "yards": 70
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 18,
+        "yards": 70,
+        "official_attempts": 18,
+        "official_yards": 70
+      }
+    },
+    {
+      "k": "00-0035685/HOU/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 10,
+          "yards": 24
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 10,
+        "yards": 24,
+        "official_attempts": 10,
+        "official_yards": 24
+      }
+    },
+    {
+      "k": "00-0035685/HOU/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 5,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 5,
+        "yards": 11,
+        "official_attempts": 5,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0038705/HOU/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 6,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 6,
+        "yards": 16,
+        "official_attempts": 6,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0039405/HOU/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 6,
+          "yards": 43
+        },
+        "source": "pregame/packets/2026_10_HOU_CLE/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 6,
+        "yards": 43,
+        "official_attempts": 6,
+        "official_yards": 43
+      }
+    },
+    {
+      "k": "00-0037228/PIT/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 17,
+          "yards": 93
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 17,
+        "yards": 93,
+        "official_attempts": 17,
+        "official_yards": 93
+      }
+    },
+    {
+      "k": "00-0037228/PIT/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 15,
+          "yards": 101
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 15,
+        "yards": 101,
+        "official_attempts": 15,
+        "official_yards": 101
+      }
+    },
+    {
+      "k": "00-0037228/PIT/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 14,
+          "yards": 50
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 14,
+        "yards": 50,
+        "official_attempts": 14,
+        "official_yards": 50
+      }
+    },
+    {
+      "k": "00-0037228/PIT/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 18,
+          "yards": 101
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 18,
+        "yards": 101,
+        "official_attempts": 18,
+        "official_yards": 101
+      }
+    },
+    {
+      "k": "00-0037228/PIT/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 17,
+          "yards": 143
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 17,
+        "yards": 143,
+        "official_attempts": 17,
+        "official_yards": 143
+      }
+    },
+    {
+      "k": "00-0036139/PIT/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 40
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 40,
+        "official_attempts": 7,
+        "official_yards": 40
+      }
+    },
+    {
+      "k": "00-0036139/PIT/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 9,
+          "yards": 41
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 9,
+        "yards": 41,
+        "official_attempts": 9,
+        "official_yards": 41
+      }
+    },
+    {
+      "k": "00-0036139/PIT/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 15,
+          "yards": 56
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 15,
+        "yards": 56,
+        "official_attempts": 15,
+        "official_yards": 56
+      }
+    },
+    {
+      "k": "00-0038409/PIT/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 1,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 1,
+        "yards": 6,
+        "official_attempts": 1,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0035594/PIT/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 2,
+          "yards": -1
+        },
+        "source": "pregame/packets/2026_10_PIT_CIN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 2,
+        "yards": -1,
+        "official_attempts": 2,
+        "official_yards": -1
+      }
+    },
+    {
+      "k": "00-0040719/JAX/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 17,
+          "yards": 73
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 17,
+        "yards": 73,
+        "official_attempts": 17,
+        "official_yards": 73
+      }
+    },
+    {
+      "k": "00-0040719/JAX/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 22,
+          "yards": 72
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 22,
+        "yards": 72,
+        "official_attempts": 22,
+        "official_yards": 72
+      }
+    },
+    {
+      "k": "00-0040719/JAX/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 12,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 12,
+        "yards": 39,
+        "official_attempts": 12,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0040719/JAX/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 16,
+          "yards": 104
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 16,
+        "yards": 104,
+        "official_attempts": 16,
+        "official_yards": 104
+      }
+    },
+    {
+      "k": "00-0040719/JAX/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 12,
+          "yards": 29
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 12,
+        "yards": 29,
+        "official_attempts": 12,
+        "official_yards": 29
+      }
+    },
+    {
+      "k": "00-0038611/JAX/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 6,
+          "yards": 35
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 6,
+        "yards": 35,
+        "official_attempts": 6,
+        "official_yards": 35
+      }
+    },
+    {
+      "k": "00-0038611/JAX/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 2,
+          "yards": 5
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 2,
+        "yards": 5,
+        "official_attempts": 2,
+        "official_yards": 5
+      }
+    },
+    {
+      "k": "00-0038611/JAX/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 11,
+          "yards": 55
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 11,
+        "yards": 55,
+        "official_attempts": 11,
+        "official_yards": 55
+      }
+    },
+    {
+      "k": "00-0038611/JAX/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 6,
+          "yards": 41
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 6,
+        "yards": 41,
+        "official_attempts": 6,
+        "official_yards": 41
+      }
+    },
+    {
+      "k": "00-0038611/JAX/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 10,
+          "yards": 19
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 10,
+        "yards": 19,
+        "official_attempts": 10,
+        "official_yards": 19
+      }
+    },
+    {
+      "k": "00-0032104/JAX/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 6,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 6,
+        "yards": 13,
+        "official_attempts": 6,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0032104/JAX/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 7,
+          "yards": 30
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 7,
+        "yards": 30,
+        "official_attempts": 7,
+        "official_yards": 30
+      }
+    },
+    {
+      "k": "00-0038134/KC/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 22,
+          "yards": 177
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 22,
+        "yards": 177,
+        "official_attempts": 22,
+        "official_yards": 177
+      }
+    },
+    {
+      "k": "00-0038134/KC/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 19,
+          "yards": 128
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 19,
+        "yards": 128,
+        "official_attempts": 19,
+        "official_yards": 128
+      }
+    },
+    {
+      "k": "00-0038134/KC/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 14,
+          "yards": 36
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 14,
+        "yards": 36,
+        "official_attempts": 14,
+        "official_yards": 36
+      }
+    },
+    {
+      "k": "00-0038134/KC/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 21,
+          "yards": 69
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 21,
+        "yards": 69,
+        "official_attempts": 21,
+        "official_yards": 69
+      }
+    },
+    {
+      "k": "00-0038134/KC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 18,
+          "yards": 102
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 18,
+        "yards": 102,
+        "official_attempts": 18,
+        "official_yards": 102
+      }
+    },
+    {
+      "k": "00-0041013/KC/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 3,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 3,
+        "yards": 6,
+        "official_attempts": 3,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0041013/KC/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 1,
+          "yards": 15
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 1,
+        "yards": 15,
+        "official_attempts": 1,
+        "official_yards": 15
+      }
+    },
+    {
+      "k": "00-0041013/KC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 6,
+          "yards": 34
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 6,
+        "yards": 34,
+        "official_attempts": 6,
+        "official_yards": 34
+      }
+    },
+    {
+      "k": "00-0040959/KC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 3,
+          "yards": 19
+        },
+        "source": "pregame/packets/2026_10_KC_ATL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 3,
+        "yards": 19,
+        "official_attempts": 3,
+        "official_yards": 19
+      }
+    },
+    {
+      "k": "00-0037840/LA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 16,
+          "yards": 80
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 16,
+        "yards": 80,
+        "official_attempts": 16,
+        "official_yards": 80
+      }
+    },
+    {
+      "k": "00-0037840/LA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 16,
+          "yards": 49
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 16,
+        "yards": 49,
+        "official_attempts": 16,
+        "official_yards": 49
+      }
+    },
+    {
+      "k": "00-0037840/LA/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 10,
+          "yards": 50
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 10,
+        "yards": 50,
+        "official_attempts": 10,
+        "official_yards": 50
+      }
+    },
+    {
+      "k": "00-0037840/LA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 16,
+          "yards": 99
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 16,
+        "yards": 99,
+        "official_attempts": 16,
+        "official_yards": 99
+      }
+    },
+    {
+      "k": "00-0037840/LA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 16,
+          "yards": 56
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 16,
+        "yards": 56,
+        "official_attempts": 16,
+        "official_yards": 56
+      }
+    },
+    {
+      "k": "00-0037840/LA/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 15,
+          "yards": 45
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 15,
+        "yards": 45,
+        "official_attempts": 15,
+        "official_yards": 45
+      }
+    },
+    {
+      "k": "00-0039738/LA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 5,
+          "yards": 14
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 5,
+        "yards": 14,
+        "official_attempts": 5,
+        "official_yards": 14
+      }
+    },
+    {
+      "k": "00-0039738/LA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 5,
+          "yards": 19
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 5,
+        "yards": 19,
+        "official_attempts": 5,
+        "official_yards": 19
+      }
+    },
+    {
+      "k": "00-0039738/LA/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 9,
+          "yards": 42
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 9,
+        "yards": 42,
+        "official_attempts": 9,
+        "official_yards": 42
+      }
+    },
+    {
+      "k": "00-0039738/LA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 17,
+          "yards": 93
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 17,
+        "yards": 93,
+        "official_attempts": 17,
+        "official_yards": 93
+      }
+    },
+    {
+      "k": "00-0039738/LA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 11,
+          "yards": 73
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 11,
+        "yards": 73,
+        "official_attempts": 11,
+        "official_yards": 73
+      }
+    },
+    {
+      "k": "00-0039738/LA/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 11,
+          "yards": 58
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 11,
+        "yards": 58,
+        "official_attempts": 11,
+        "official_yards": 58
+      }
+    },
+    {
+      "k": "00-0040666/LAC/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 9,
+          "yards": 45
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 9,
+        "yards": 45,
+        "official_attempts": 9,
+        "official_yards": 45
+      }
+    },
+    {
+      "k": "00-0040666/LAC/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 14,
+          "yards": 33
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 14,
+        "yards": 33,
+        "official_attempts": 14,
+        "official_yards": 33
+      }
+    },
+    {
+      "k": "00-0040666/LAC/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 18
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 18,
+        "official_attempts": 7,
+        "official_yards": 18
+      }
+    },
+    {
+      "k": "00-0040666/LAC/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 9,
+          "yards": 20
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 9,
+        "yards": 20,
+        "official_attempts": 9,
+        "official_yards": 20
+      }
+    },
+    {
+      "k": "00-0040666/LAC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 13,
+          "yards": 60
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 13,
+        "yards": 60,
+        "official_attempts": 13,
+        "official_yards": 60
+      }
+    },
+    {
+      "k": "00-0039391/LAC/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 5,
+          "yards": 25
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 5,
+        "yards": 25,
+        "official_attempts": 5,
+        "official_yards": 25
+      }
+    },
+    {
+      "k": "00-0039391/LAC/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 8,
+          "yards": 57
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 8,
+        "yards": 57,
+        "official_attempts": 8,
+        "official_yards": 57
+      }
+    },
+    {
+      "k": "00-0039391/LAC/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 21
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 21,
+        "official_attempts": 7,
+        "official_yards": 21
+      }
+    },
+    {
+      "k": "00-0039391/LAC/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 8,
+          "yards": 23
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 8,
+        "yards": 23,
+        "official_attempts": 8,
+        "official_yards": 23
+      }
+    },
+    {
+      "k": "00-0039391/LAC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 7,
+          "yards": 30
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 7,
+        "yards": 30,
+        "official_attempts": 7,
+        "official_yards": 30
+      }
+    },
+    {
+      "k": "00-0038454/LAC/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 10,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 10,
+        "yards": 39,
+        "official_attempts": 10,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0038454/LAC/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 6,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 6,
+        "yards": 11,
+        "official_attempts": 6,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0038454/LAC/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 2,
+          "yards": 4
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 2,
+        "yards": 4,
+        "official_attempts": 2,
+        "official_yards": 4
+      }
+    },
+    {
+      "k": "00-0038454/LAC/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 4,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 4,
+        "yards": 6,
+        "official_attempts": 4,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0038454/LAC/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 7,
+          "yards": 33
+        },
+        "source": "pregame/packets/2026_10_LAC_BAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 7,
+        "yards": 33,
+        "official_attempts": 7,
+        "official_yards": 33
+      }
+    },
+    {
+      "k": "00-0040198/MIA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 9,
+          "yards": 100
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 9,
+        "yards": 100,
+        "official_attempts": 9,
+        "official_yards": 100
+      }
+    },
+    {
+      "k": "00-0040198/MIA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 18,
+          "yards": 88
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 18,
+        "yards": 88,
+        "official_attempts": 18,
+        "official_yards": 88
+      }
+    },
+    {
+      "k": "00-0040198/MIA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 25,
+          "yards": 103
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 25,
+        "yards": 103,
+        "official_attempts": 25,
+        "official_yards": 103
+      }
+    },
+    {
+      "k": "00-0040198/MIA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 19,
+          "yards": 69
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 19,
+        "yards": 69,
+        "official_attempts": 19,
+        "official_yards": 69
+      }
+    },
+    {
+      "k": "00-0040198/MIA/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 16,
+          "yards": 55
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 16,
+        "yards": 55,
+        "official_attempts": 16,
+        "official_yards": 55
+      }
+    },
+    {
+      "k": "00-0039874/MIA/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 5,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 5,
+        "yards": 7,
+        "official_attempts": 5,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0039874/MIA/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 6,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 6,
+        "yards": 11,
+        "official_attempts": 6,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0039874/MIA/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 8
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 8,
+        "official_attempts": 6,
+        "official_yards": 8
+      }
+    },
+    {
+      "k": "00-0039874/MIA/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 2,
+          "yards": 5
+        },
+        "source": "pregame/packets/2026_10_MIA_IND/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 2,
+        "yards": 5,
+        "official_attempts": 2,
+        "official_yards": 5
+      }
+    },
+    {
+      "k": "00-0037263/ARI/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 3,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 3,
+        "yards": 7,
+        "official_attempts": 3,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0037263/ARI/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 18,
+          "yards": 38
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 18,
+        "yards": 38,
+        "official_attempts": 18,
+        "official_yards": 38
+      }
+    },
+    {
+      "k": "00-0037263/ARI/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 8,
+          "yards": 19
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 8,
+        "yards": 19,
+        "official_attempts": 8,
+        "official_yards": 19
+      }
+    },
+    {
+      "k": "00-0037263/ARI/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 11,
+          "yards": 147
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 11,
+        "yards": 147,
+        "official_attempts": 11,
+        "official_yards": 147
+      }
+    },
+    {
+      "k": "00-0037263/ARI/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 17,
+          "yards": 46
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 17,
+        "yards": 46,
+        "official_attempts": 17,
+        "official_yards": 46
+      }
+    },
+    {
+      "k": "00-0037157/ARI/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 1,
+          "yards": 8
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 1,
+        "yards": 8,
+        "official_attempts": 1,
+        "official_yards": 8
+      }
+    },
+    {
+      "k": "00-0037157/ARI/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 15,
+          "yards": 80
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 15,
+        "yards": 80,
+        "official_attempts": 15,
+        "official_yards": 80
+      }
+    },
+    {
+      "k": "00-0037157/ARI/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 7,
+          "yards": 48
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 7,
+        "yards": 48,
+        "official_attempts": 7,
+        "official_yards": 48
+      }
+    },
+    {
+      "k": "00-0037157/ARI/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 3,
+          "yards": 8
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 3,
+        "yards": 8,
+        "official_attempts": 3,
+        "official_yards": 8
+      }
+    },
+    {
+      "k": "00-0041027/ARI/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 12,
+          "yards": 22
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 12,
+        "yards": 22,
+        "official_attempts": 12,
+        "official_yards": 22
+      }
+    },
+    {
+      "k": "00-0041027/ARI/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 9,
+          "yards": 23
+        },
+        "source": "pregame/packets/2026_10_LA_ARI/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 9,
+        "yards": 23,
+        "official_attempts": 9,
+        "official_yards": 23
+      }
+    },
+    {
+      "k": "00-0033280/SF/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 15,
+          "yards": 52
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 15,
+        "yards": 52,
+        "official_attempts": 15,
+        "official_yards": 52
+      }
+    },
+    {
+      "k": "00-0033280/SF/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 11,
+          "yards": 68
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 11,
+        "yards": 68,
+        "official_attempts": 11,
+        "official_yards": 68
+      }
+    },
+    {
+      "k": "00-0033280/SF/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 16,
+          "yards": 64
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 16,
+        "yards": 64,
+        "official_attempts": 16,
+        "official_yards": 64
+      }
+    },
+    {
+      "k": "00-0033280/SF/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 7,
+          "yards": 39
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 7,
+        "yards": 39,
+        "official_attempts": 7,
+        "official_yards": 39
+      }
+    },
+    {
+      "k": "00-0033280/SF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 18,
+          "yards": 68
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 18,
+        "yards": 68,
+        "official_attempts": 18,
+        "official_yards": 68
+      }
+    },
+    {
+      "k": "00-0041052/SF/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 6,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 6,
+        "yards": 13,
+        "official_attempts": 6,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0041052/SF/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 6,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 6,
+        "yards": 16,
+        "official_attempts": 6,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0041052/SF/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 8,
+          "yards": 34
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 8,
+        "yards": 34,
+        "official_attempts": 8,
+        "official_yards": 34
+      }
+    },
+    {
+      "k": "00-0041052/SF/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 12,
+          "yards": 63
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 12,
+        "yards": 63,
+        "official_attempts": 12,
+        "official_yards": 63
+      }
+    },
+    {
+      "k": "00-0041052/SF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 11,
+          "yards": 70
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 11,
+        "yards": 70,
+        "official_attempts": 11,
+        "official_yards": 70
+      }
+    },
+    {
+      "k": "00-0040177/SF/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 1,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 1,
+        "yards": 6,
+        "official_attempts": 1,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0040177/SF/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 3,
+          "yards": 11
+        },
+        "source": "pregame/packets/2026_10_SF_DAL/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 3,
+        "yards": 11,
+        "official_attempts": 3,
+        "official_yards": 11
+      }
+    },
+    {
+      "k": "00-0040715/NYG/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 18,
+          "yards": 58
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 18,
+        "yards": 58,
+        "official_attempts": 18,
+        "official_yards": 58
+      }
+    },
+    {
+      "k": "00-0040715/NYG/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 13,
+          "yards": 59
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 13,
+        "yards": 59,
+        "official_attempts": 13,
+        "official_yards": 59
+      }
+    },
+    {
+      "k": "00-0040715/NYG/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 17,
+          "yards": 124
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 17,
+        "yards": 124,
+        "official_attempts": 17,
+        "official_yards": 124
+      }
+    },
+    {
+      "k": "00-0035250/NYG/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 4,
+          "yards": 14
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 4,
+        "yards": 14,
+        "official_attempts": 4,
+        "official_yards": 14
+      }
+    },
+    {
+      "k": "00-0035250/NYG/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 5,
+          "yards": 41
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 5,
+        "yards": 41,
+        "official_attempts": 5,
+        "official_yards": 41
+      }
+    },
+    {
+      "k": "00-0035250/NYG/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 21,
+          "yards": 31
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 21,
+        "yards": 31,
+        "official_attempts": 21,
+        "official_yards": 31
+      }
+    },
+    {
+      "k": "00-0036893/NYG/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 9,
+          "yards": 30
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 9,
+        "yards": 30,
+        "official_attempts": 9,
+        "official_yards": 30
+      }
+    },
+    {
+      "k": "00-0036893/NYG/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 5,
+          "yards": 9
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 5,
+        "yards": 9,
+        "official_attempts": 5,
+        "official_yards": 9
+      }
+    },
+    {
+      "k": "00-0036893/NYG/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 4,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 4,
+        "yards": 2,
+        "official_attempts": 4,
+        "official_yards": 2
+      }
+    },
+    {
+      "k": "00-0039384/NYG/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 1,
+          "yards": -1
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 1,
+        "yards": -1,
+        "official_attempts": 1,
+        "official_yards": -1
+      }
+    },
+    {
+      "k": "00-0039384/NYG/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 3,
+          "yards": 6
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 3,
+        "yards": 6,
+        "official_attempts": 3,
+        "official_yards": 6
+      }
+    },
+    {
+      "k": "00-0039384/NYG/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 6,
+          "yards": 18
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 6,
+        "yards": 18,
+        "official_attempts": 6,
+        "official_yards": 18
+      }
+    },
+    {
+      "k": "00-0039384/NYG/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 6,
+          "yards": 15
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 6,
+        "yards": 15,
+        "official_attempts": 6,
+        "official_yards": 15
+      }
+    },
+    {
+      "k": "00-0037256/WAS/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 7,
+          "yards": 18
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 7,
+        "yards": 18,
+        "official_attempts": 7,
+        "official_yards": 18
+      }
+    },
+    {
+      "k": "00-0037256/WAS/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 7,
+          "yards": 27
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 7,
+        "yards": 27,
+        "official_attempts": 7,
+        "official_yards": 27
+      }
+    },
+    {
+      "k": "00-0037256/WAS/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 11,
+          "yards": 55
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 11,
+        "yards": 55,
+        "official_attempts": 11,
+        "official_yards": 55
+      }
+    },
+    {
+      "k": "00-0037256/WAS/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 7,
+          "yards": 28
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 7,
+        "yards": 28,
+        "official_attempts": 7,
+        "official_yards": 28
+      }
+    },
+    {
+      "k": "00-0033699/WAS/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 4,
+          "yards": 29
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 4,
+        "yards": 29,
+        "official_attempts": 4,
+        "official_yards": 29
+      }
+    },
+    {
+      "k": "00-0033699/WAS/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 3,
+          "yards": -1
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 3,
+        "yards": -1,
+        "official_attempts": 3,
+        "official_yards": -1
+      }
+    },
+    {
+      "k": "00-0033699/WAS/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": 3
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": 3,
+        "official_attempts": 1,
+        "official_yards": 3
+      }
+    },
+    {
+      "k": "00-0033699/WAS/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 8,
+          "yards": 36
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 8,
+        "yards": 36,
+        "official_attempts": 8,
+        "official_yards": 36
+      }
+    },
+    {
+      "k": "00-0033699/WAS/9",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 9,
+          "carries": 8,
+          "yards": 16
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 9,
+        "carries": 8,
+        "yards": 16,
+        "official_attempts": 8,
+        "official_yards": 16
+      }
+    },
+    {
+      "k": "00-0040242/WAS/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 9,
+          "yards": 15
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 9,
+        "yards": 15,
+        "official_attempts": 9,
+        "official_yards": 15
+      }
+    },
+    {
+      "k": "00-0040242/WAS/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 11,
+          "yards": 82
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 11,
+        "yards": 82,
+        "official_attempts": 11,
+        "official_yards": 82
+      }
+    },
+    {
+      "k": "00-0033955/WAS/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 5,
+          "yards": 13
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 5,
+        "yards": 13,
+        "official_attempts": 5,
+        "official_yards": 13
+      }
+    },
+    {
+      "k": "00-0033955/WAS/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 5,
+          "yards": 21
+        },
+        "source": "pregame/packets/2026_10_WAS_NYG/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 5,
+        "yards": 21,
+        "official_attempts": 5,
+        "official_yards": 21
+      }
+    },
+    {
+      "k": "00-0035261/TEN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 16,
+          "yards": 48
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 16,
+        "yards": 48,
+        "official_attempts": 16,
+        "official_yards": 48
+      }
+    },
+    {
+      "k": "00-0035261/TEN/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 14,
+          "yards": 52
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 14,
+        "yards": 52,
+        "official_attempts": 14,
+        "official_yards": 52
+      }
+    },
+    {
+      "k": "00-0035261/TEN/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 19,
+          "yards": 76
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 19,
+        "yards": 76,
+        "official_attempts": 19,
+        "official_yards": 76
+      }
+    },
+    {
+      "k": "00-0035261/TEN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 25,
+          "yards": 129
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 25,
+        "yards": 129,
+        "official_attempts": 25,
+        "official_yards": 129
+      }
+    },
+    {
+      "k": "00-0035261/TEN/8",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 8,
+          "carries": 21,
+          "yards": 117
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 8,
+        "carries": 21,
+        "yards": 117,
+        "official_attempts": 21,
+        "official_yards": 117
+      }
+    },
+    {
+      "k": "00-0039032/TEN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 2,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 2,
+        "yards": 7,
+        "official_attempts": 2,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0039032/TEN/5",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 5,
+          "carries": 2,
+          "yards": 0
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 5,
+        "carries": 2,
+        "yards": 0,
+        "official_attempts": 2,
+        "official_yards": 0
+      }
+    },
+    {
+      "k": "00-0039032/TEN/6",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 6,
+          "carries": 1,
+          "yards": 1
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 6,
+        "carries": 1,
+        "yards": 1,
+        "official_attempts": 1,
+        "official_yards": 1
+      }
+    },
+    {
+      "k": "00-0036924/TEN/7",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 7,
+          "carries": 3,
+          "yards": 7
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 7,
+        "carries": 3,
+        "yards": 7,
+        "official_attempts": 3,
+        "official_yards": 7
+      }
+    },
+    {
+      "k": "00-0040886/TEN/4",
+      "kind": "rushers",
+      "old": {
+        "stats": {
+          "week": 4,
+          "carries": 3,
+          "yards": 2
+        },
+        "source": "pregame/packets/2026_10_JAX_TEN/packet.json"
+      },
+      "new": {
+        "week": 4,
+        "carries": 3,
+        "yards": 2,
+        "official_attempts": 3,
+        "official_yards": 2
+      }
+    }
+  ],
+  "limitations": [
+    "Top-N packet truncation; absent records unknown, not zero",
+    "Week 13 has 28 teams; four bye teams use week 10 depth charts, not current",
+    "No prior-season appearances or week 13 final stats",
+    "No individual contact, score-state, or pass blocking fields",
+    "Category thresholds descriptive only; not validated model tiers",
+    "Older packets lack official attempts/yards: use consistent designed-rush fields, never substitute zero for official data",
+    "Conflicts include schema upgrades; common-field differences remain unreconciled"
+  ]
+}
