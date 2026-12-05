@@ -200,9 +200,22 @@ def _run_chunk(P, lat, preps, var, acc_sd, rng, out, half_margin, s0, e0, max_st
         if preps[t].r:
             rp.append(_dirichlet(rng.random((c, preps[t].r)), sp.rush_a * sp.rshare) if var.role_shocks
                       else np.repeat(sp.rshare[None], c, 0))
+            if sp.canonical_workload:
+                from personnel.workload import probabilities
+                rp[-1] = probabilities(rp[-1], sp.rushers, sp.canonical_workload, "carry", qb=sp.qb)
         else:
             rp.append(None)
     cond = [np.asarray(preps[t].tin.spec.cond) for t in (0, 1)]
+    canonical_target = [None, None]
+    for t in (0, 1):
+        spec = preps[t].tin.spec
+        if spec.canonical_workload:
+            from personnel.workload import has_override, probabilities
+            if has_override(spec.players, spec.canonical_workload, "target"):
+                w = cond[t][None, :, :] * mult[t][:, None, :]
+                w /= np.clip(w.sum(axis=-1, keepdims=True), 1e-300, None)
+                canonical_target[t] = probabilities(w, spec.players, spec.canonical_workload, "target")
+
     # ---- state
     off = rng.integers(0, 2, c).astype(np.int8)
     r0 = off.copy()                                    # opening receiver
@@ -397,8 +410,11 @@ def _run_chunk(P, lat, preps, var, acc_sd, rng, out, half_margin, s0, e0, max_st
                     pr_ = preps[t]
                     zc = np.cumsum(theta[t][i2], 1)
                     zone = np.minimum((rng.random(len(j2))[:, None] > zc).sum(1), NZ - 1)
-                    w = cond[t][zone] * mult[t][i2]
-                    w /= np.clip(w.sum(1, keepdims=True), 1e-300, None)
+                    if canonical_target[t] is not None:
+                        w = canonical_target[t][i2, zone]
+                    else:
+                        w = cond[t][zone] * mult[t][i2]
+                        w /= np.clip(w.sum(1, keepdims=True), 1e-300, None)
                     who = np.minimum((rng.random(len(j2))[:, None] > np.cumsum(w, 1)).sum(1), pr_.k - 1)
                     pc = expit(pr_.logit[zone, who] + Z[i2, t, zi["accuracy"]])
                     pi_ = np.minimum(pint[m][mm], 1 - pc)

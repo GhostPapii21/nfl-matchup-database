@@ -285,7 +285,7 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
         opp_pts = float(g.away_score.iloc[0] if home else g.home_score.iloc[0])
         pas = gg[(gg.pass_attempt == 1) & (gg.sack != 1)]
         rows.append(dict(game_id=gid, date=g.game_date.iloc[0], opp=(g.away_team.iloc[0] if home else g.home_team.iloc[0]),
-                         pa=len(pas), ra=int((gg.rush_attempt == 1).sum()), pts=pts, opp_pts=opp_pts, margin=pts - opp_pts,
+                         pa=len(pas), tagged_targets=int(pas.receiver_player_id.notna().sum()), ra=int((gg.rush_attempt == 1).sum()), pts=pts, opp_pts=opp_pts, margin=pts - opp_pts,
                          pass_td=float(gg.pass_touchdown.sum()), rush_td=float(gg.rush_touchdown.sum()),
                          fg=float(g[(g.posteam == team) & (g.fixed_drive_result == "Field goal")].fixed_drive.nunique()),
                          **_quarter_points(g, team)))
@@ -322,8 +322,11 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
             else:
                 extra[name] = wide[(c, gs)].to_numpy(float) if (c, gs) in wide.columns else np.zeros(len(d))
     dpas = s[(s.pass_attempt == 1) & (s.sack != 1)].groupby(["game_id", "fixed_drive"]).size()
+    tagged = s[(s.pass_attempt == 1) & (s.sack != 1) & s.receiver_player_id.notna()]
+    dtgt = tagged.groupby(["game_id", "fixed_drive"]).size()
     dra = s[s.rush_attempt == 1].groupby(["game_id", "fixed_drive"]).size()
     extra["pa"] = idx.map(dpas).fillna(0).astype(float).to_numpy()
+    extra["tagged_targets"] = idx.map(dtgt).fillna(0).astype(np.int64).to_numpy()
     extra["ra"] = idx.map(dra).fillna(0).astype(float).to_numpy()
     d = pd.concat([d.reset_index(drop=True), pd.DataFrame(extra)], axis=1)
     # --- efficiency samples + red zone
