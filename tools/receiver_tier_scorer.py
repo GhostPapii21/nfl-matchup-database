@@ -4,6 +4,8 @@ Joins last-12 tier flags (volume alpha, explosive, slot/possession, complementar
 to frozen sim_v7 / spatial projections and companion .fanduel_draftkings_prices.json
 files. Emits meet / under / exceed lean for each receiver.
 
+Now includes a light man/zone preference flag for scheme outliers (Cleveland high-man).
+
 Usage (from repo root):
     python tools/receiver_tier_scorer.py --frozen /path/to/sim_v7_slate --out runs/receiver_flags.json
     # Optional: --spatial runs/spatial_slate_YYYY-MM-DD to prefer spatial p50/p90
@@ -26,6 +28,15 @@ LAST12: Dict[str, Dict] = {
     "Matthew Golden": {"tgt_share": 0.274, "catch_rate": 0.56, "adot": 14.1, "ypt": 8.4, "tier": "explosive"},
     "Tee Higgins": {"tgt_share": 0.205, "catch_rate": 0.72, "adot": 12.8, "ypt": 11.4, "tier": "explosive"},
     "Carnell Tate": {"tgt_share": 0.21, "catch_rate": 0.65, "adot": 11.0, "ypt": 8.5, "tier": "complementary"},
+}
+
+# Scheme outliers for Sunday slate (man rate significantly above league ~19%).
+# Cleveland is the clear primary outlier.
+DEFENSE_SCHEME: Dict[str, Dict] = {
+    "CLE": {"man_rate": 0.54, "zone_rate": 0.45, "note": "highest man in NFL; Cover-1 heavy"},
+    "DAL": {"man_rate": 0.46, "zone_rate": 0.54, "note": "elevated man"},
+    "IND": {"man_rate": 0.45, "zone_rate": 0.55, "note": "elevated man"},
+    "CIN": {"man_rate": 0.44, "zone_rate": 0.56, "note": "elevated man"},
 }
 
 
@@ -59,7 +70,6 @@ def load_spatial_projections(spatial_dir: Optional[str], gid: str) -> Dict[str, 
                     "source": "spatial_impact",
                 }
         return out
-    # Fallback: try records file
     rec_path = os.path.join(spatial_dir, f"{gid}.sp.json")
     if os.path.exists(rec_path):
         data = json.load(open(rec_path))
@@ -79,12 +89,8 @@ def load_spatial_projections(spatial_dir: Optional[str], gid: str) -> Dict[str, 
 
 
 def extract_sim_projections(fz: Dict) -> Dict[str, Dict]:
-    """Best-effort extraction of median/P90 from a frozen sim_v7 packet.
-
-    Looks for common summary shapes. Returns empty dict if none found.
-    """
+    """Best-effort extraction of median/P90 from a frozen sim_v7 packet."""
     out: Dict[str, Dict] = {}
-    # Shape 1: top-level players list with stats
     for side in fz.get("meta", {}).get("players", {}).values():
         for p in side:
             name = p.get("name") or p.get("player_name")
@@ -95,7 +101,6 @@ def extract_sim_projections(fz: Dict) -> Dict[str, Dict]:
             p90 = stats.get("rec_yds_p90") or stats.get("p90")
             if med is not None:
                 out[name] = {"median": float(med), "p90": float(p90 or med), "source": "sim_v7_meta"}
-    # Shape 2: records array similar to spatial
     for rec in fz.get("records", []):
         if rec.get("market") in ("rec_yds", "receiving_yards") and rec.get("scenario", "unconditional") == "unconditional":
             dist = rec.get("distribution") or {}
@@ -105,8 +110,36 @@ def extract_sim_projections(fz: Dict) -> Dict[str, Dict]:
     return out
 
 
+def get_defense_scheme(gid: str) -> Optional[Dict]:
+    """Infer opponent defense from game_id if possible (simple team code match)."""
+    # game_id format typically includes teams, e.g. CIN_CLE or similar. Best-effort.
+    for code in DEFENSE_SCHEME:
+        if code in gid.upper():
+            return DEFENSE_SCHEME[code]
+    return None
+
+
+def apply_scheme_adjustment(tier: str, scheme: Optional[Dict], edge: float, p90_edge: float) -> Tuple[str, str]:
+    """Return (lean_modifier, reason_suffix) based on tier + scheme."""
+    if not scheme or scheme.get("man_rate", 0) < 0.40:
+        return "", ""
+    man_rate = scheme["man_rate"]
+    if tier == "explosive" and man_rate >= 0.45:
+        # Slight boost for isolated deep opportunities vs high-man.
+        if p90_edge > 15:
+            return "exceed_boost", " (explosive vs high-man: isolated deep upside)"
+        return "", " (explosive vs high-man: watch deep help)"
+    if tier == "volume_alpha" and man_rate >= 0.45:
+        # Volume holds but intermediate yards can be tighter.
+        return "", " (volume alpha vs high-man: target share holds, yards tighter)"
+    if tier in ("slot_possession", "complementary"):
+        return "", " (slot/possession vs high-man: short routes remain available)"
+    return "", ""
+
+
 def flag_receiver(name: str, proj_median: Optional[float], proj_p90: Optional[float],
-                  line: Optional[float], profile: Dict, source: str = "none") -> Dict:
+                  line: Optional[float], profile: Dict, source: str = "none",
+                  scheme: Optional[Dict] = None) -> Dict:
     if line is None or proj_median is None:
         return {"lean": "unknown", "reason": "missing line or projection", "source": source}
 
@@ -130,6 +163,12 @@ def flag_receiver(name: str, proj_median: Optional[float], proj_p90: Optional[fl
         lean = "meet"
         reason = "neutral edge"
 
+    mod, suffix = apply_scheme_adjustment(tier, scheme, edge, p90_edge)
+    if mod == "exceed_boost" and lean != "exceed":
+        lean = "exceed"
+        reason = "scheme-adjusted: " + reason
+    reason += suffix
+
     return {
         "lean": lean,
         "reason": reason,
@@ -137,6 +176,7 @@ def flag_receiver(name: str, proj_median: Optional[float], proj_p90: Optional[fl
         "edge_median": round(edge, 1),
         "edge_p90": round(p90_edge, 1),
         "source": source,
+        "scheme_man_rate": scheme.get("man_rate") if scheme else None,
     }
 
 
@@ -149,12 +189,12 @@ def score_slate(frozen_dir: str, spatial_dir: Optional[str] = None) -> List[Dict
         fz = json.load(open(path))
         prices = load_prices(path)
 
-        # Prefer spatial projections if available, else try sim_v7 packet
         proj = load_spatial_projections(spatial_dir, gid)
         if not proj:
             proj = extract_sim_projections(fz)
 
-        # Collect player names from meta
+        scheme = get_defense_scheme(gid)
+
         names = set()
         for tm, plist in fz.get("meta", {}).get("players", {}).items():
             for p in plist:
@@ -162,7 +202,6 @@ def score_slate(frozen_dir: str, spatial_dir: Optional[str] = None) -> List[Dict
                     n = p.get("name") or p.get("player_name") or p.get("gsis")
                     if n:
                         names.add(n)
-        # Also include anyone who has a price or a projection
         names.update(p for p, _ in prices.keys())
         names.update(proj.keys())
 
@@ -178,6 +217,7 @@ def score_slate(frozen_dir: str, spatial_dir: Optional[str] = None) -> List[Dict
                 line,
                 profile,
                 source=pinfo.get("source", "none"),
+                scheme=scheme,
             )
             results.append({
                 "game_id": gid,
@@ -200,7 +240,6 @@ def main():
     flags = score_slate(args.frozen, args.spatial)
     json.dump(flags, open(args.out, "w"), indent=2)
     print(f"Wrote {len(flags)} receiver flags to {args.out}")
-    # Quick summary
     leans = {}
     for f in flags:
         leans[f["lean"]] = leans.get(f["lean"], 0) + 1
