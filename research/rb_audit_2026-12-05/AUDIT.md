@@ -281,3 +281,31 @@ their small MAE improvements were noise at n=49 and n=11.
 Calibration slope/intercept and breakout precision/recall by archetype/scheme tier were not computed; splits by tier were
 not run because the main effects were null. CRPS, MAE, bias, coverage, Brier at seven thresholds and ladder rungs, and
 log loss were.
+
+## Addendum: V3 inside Legacy MC behind a flag (Rico approved, 2026-12-05)
+`engines/sim_v7/engine.py`: `RB_V3` (env `SIMV7_RB_V3=1`), **default off**. When on, MC only: RB/FB carry shares are
+recency-weighted (half-life 3 appearances), renormalised over the rushers in the context, and drawn jointly from
+Dirichlet(κ=7); RB/FB yards per carry come from 9 buckets (player counts shrunk to league with k=300, real league
+in-bucket yards, so the 40+ pool keeps the real field-capped tail), times the existing defence and game-efficiency
+factors. Flag off reproduces the current engine draw for draw (checked against HEAD). Tests:
+`engines/sim_v7/tests/test_rb_v3_flag.py`. Backtest: `mc_flag_backtest.py` + `mc_flag_score.py` → `mc_flag_results.json`.
+
+Arms on identical seeds (inactive RBs = modelled backs with no offensive snap, passed via `team_context(exclude=)`):
+
+| Rushing yds, RB-games | base (today) | base + inactives excluded | + RB_V3 flag |
+|---|---|---|---|
+| Dev 2025 wk10-18 (636) CRPS | 15.76 | 15.51 | 15.53 |
+| Eval 2026 wk4-12 (563) CRPS | 16.21 | 16.02 | 15.98 |
+| Eval carries bias / MAE | −1.18 / 3.92 | +0.29 / 3.81 | +0.92 / 3.91 |
+| Eval P(100+) said vs hit 9.6% | 7.7% | 10.3% | 12.3% |
+
+- **Flag effect** (flag − inactives-excluded): dev CRPS +0.02 (CI −0.15..+0.21), eval −0.05 (CI −0.35..+0.21).
+  Carries MAE gets worse (+0.09 dev, +0.10 eval, CIs exclude 0) and 100+ tails become too fat. **No gain.**
+- A "keep the engine's RB mass" variant was worse on dev (CRPS +0.15) and is off.
+- **What helps MC is passing the inactive list** (`exclude=`): CRPS −0.25 dev / −0.18 eval (CIs touch 0), and it
+  removes the carry under-projection (−1.18 → +0.29). The engine already supports this, so Sunday runs should always
+  pass inactives.
+- Why RB-G still beats MC (−0.73 CRPS) is therefore not the share or bucket step. MC's remaining gap is in team rush
+  volume (MC's RA from the market-implied margin) and a ~3% high YPC (4.37–4.39 vs 4.21 actual on eval). That is the
+  next thing to test, not this flag.
+- Recommendation: leave `RB_V3` off. projection_ready stays false.
