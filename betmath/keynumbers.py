@@ -1,9 +1,13 @@
 """NFL margin and total distributions that keep the key numbers, built from historical closing lines + results.
 
-Instead of a smooth normal around the spread, P(margin = m | closing spread s) is the empirical share of games
-with a closing spread near s (triangular kernel), lightly shrunk toward a discretized normal so rare margins are
-never exactly zero. Every game enters twice, once from each side (s, m) and (-s, -m), so the side distribution is
-symmetric by construction and the sample doubles. Totals work the same way on total points vs closing total.
+Default ("ratio"): a discretized normal around the line, multiplied by key-number multipliers learned from every
+game (how much more often each exact margin happens than a normal predicts: about 2.8x for 3, 1.8x for 7, 0.4x for 9), then
+re-centred. Alternative ("kernel"): the empirical share of games with a closing spread near s. Every game enters
+twice, once from each side (s, m) and (-s, -m), so the side distribution is symmetric. Totals work the same way.
+Walk-forward 2016-2025 (research/keynumber_walkforward_2026-12-05): ratio beats both the normal and the kernel on
+exact-margin and win/push/lose log loss; on totals it ties the normal on over/push/under. Known bias: both methods
+UNDER-estimate 6-point teaser legs (ratio: dogs +1.5..+2.5 by ~6 points, favourites -7.5..-8.5 by ~4), so score teasers
+on empirical counts, not this pmf, until a better shape is validated.
 
 Walk-forward: pass `before` (an ISO date) and only games played strictly before it are used.
 Source: data/historical/nflverse/games.csv (nflverse schedule; spread_line > 0 means the home team was favored,
@@ -65,17 +69,29 @@ def _kernel_pmf(pairs: list[tuple[float, int]], target: float, bandwidth: float,
     return {"pmf": {k: v / s for k, v in pmf.items()}, "n_eff": n_eff, "bandwidth": h}
 
 
-def margin_pmf(spread: float, games: list[dict] | None = None, bandwidth: float = 1.5, **load_kw) -> dict:
+def margin_pmf(spread: float, games: list[dict] | None = None, bandwidth: float = 1.5, method: str = "ratio",
+               **load_kw) -> dict:
     """P(margin = m) for the side expected to win by `spread` (positive = favored by that many points).
-    Returns {"pmf": {m: p}, "n_eff", "bandwidth"}; margin is that side's points minus the opponent's."""
+    Returns {"pmf": {m: p}, "n_eff", "bandwidth"}; margin is that side's points minus the opponent's.
+    method "ratio" (default, best walk-forward log loss 2016-2025): normal around the spread times pooled
+    key-number multipliers. method "kernel": empirical share of games with a nearby spread."""
     games = load_games(**load_kw) if games is None else games
+    if method == "ratio":
+        return margin_pmf_ratio(spread, games)
+    if method != "kernel":
+        raise ValueError("method must be 'ratio' or 'kernel'")
     pairs = [(g["spread"], g["margin"]) for g in games] + [(-g["spread"], -g["margin"]) for g in games]
     return _kernel_pmf(pairs, float(spread), bandwidth, SIDE_SD, -70, 70)
 
 
-def total_pmf(total_line: float, games: list[dict] | None = None, bandwidth: float = 1.5, **load_kw) -> dict:
-    """P(total points = t) given the closing total."""
+def total_pmf(total_line: float, games: list[dict] | None = None, bandwidth: float = 1.5, method: str = "ratio",
+              **load_kw) -> dict:
+    """P(total points = t) given the closing total (method as in margin_pmf)."""
     games = load_games(**load_kw) if games is None else games
+    if method == "ratio":
+        return total_pmf_ratio(total_line, games)
+    if method != "kernel":
+        raise ValueError("method must be 'ratio' or 'kernel'")
     pairs = [(g["total_line"], g["points"]) for g in games]
     return _kernel_pmf(pairs, float(total_line), bandwidth, TOTAL_SD, 0, 120)
 
@@ -187,3 +203,51 @@ def teaser_ev(leg_probs: Iterable[Mapping[str, float]], american: float, push_ru
             ev += pr * (american_to_decimal(reduced_prices[live]) - 1)
         # otherwise refund: contributes 0
     return ev
+
+
+# ---------------------------------------------------------------------------------------------- ratio method
+def key_multipliers(pairs: list[tuple[float, int]], sd: float, lo: int, hi: int, smooth: float = 0.0) -> dict[int, float]:
+    """How much more (or less) often each exact outcome happens than a smooth normal around the line predicts,
+    pooled over every game: r(x) = count(x) / sum_g N(x; line_g, sd). r(3) >> 1 for margins, r(9) < 1."""
+    expected = {k: 0.0 for k in range(lo, hi + 1)}
+    cdf = lambda x, c: 0.5 * (1 + math.erf((x - c) / (sd * math.sqrt(2))))
+    by_line: dict[float, int] = {}
+    for x, _ in pairs:
+        by_line[x] = by_line.get(x, 0) + 1
+    for c, n in by_line.items():
+        for k in range(lo, hi + 1):
+            expected[k] += n * (cdf(k + 0.5, c) - cdf(k - 0.5, c))
+    counts: dict[int, float] = {}
+    for _, y in pairs:
+        if lo <= y <= hi:
+            counts[y] = counts.get(y, 0.0) + 1
+    return {k: (counts.get(k, 0.0) + smooth) / (expected[k] + smooth) if expected[k] + smooth > 0 else 1.0
+            for k in range(lo, hi + 1)}
+
+
+def _ratio_pmf(target: float, mult: Mapping[int, float], sd: float, lo: int, hi: int) -> dict:
+    def build(center):
+        base = _normal_pmf(center, sd, lo, hi)
+        raw = {k: base[k] * mult.get(k, 1.0) for k in base}
+        s = sum(raw.values())
+        return {k: v / s for k, v in raw.items()}
+
+    # re-centre so the multipliers reshape mass without moving the mean away from the line
+    center = float(target)
+    for _ in range(30):
+        pmf = build(center)
+        gap = target - sum(k * v for k, v in pmf.items())
+        if abs(gap) < 1e-4:
+            break
+        center += gap
+    return {"pmf": pmf, "n_eff": float("nan"), "bandwidth": float("nan")}
+
+
+def margin_pmf_ratio(spread: float, games: list[dict], smooth: float = 5.0) -> dict:
+    pairs = [(g["spread"], g["margin"]) for g in games] + [(-g["spread"], -g["margin"]) for g in games]
+    return _ratio_pmf(float(spread), key_multipliers(pairs, SIDE_SD, -70, 70, smooth), SIDE_SD, -70, 70)
+
+
+def total_pmf_ratio(total_line: float, games: list[dict], smooth: float = 5.0) -> dict:
+    pairs = [(g["total_line"], g["points"]) for g in games]
+    return _ratio_pmf(float(total_line), key_multipliers(pairs, TOTAL_SD, 0, 120, smooth), TOTAL_SD, 0, 120)

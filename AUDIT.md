@@ -83,8 +83,13 @@ explicitly not beating closing lines. These are compatible if both are scored, s
 ## 5. Key-number check from the new utilities (2015-2025, 3,207 games)
 
 - Share of games decided by exactly 3: 14.8%; by 7: 8.7%; by 10: 4.8%; by 6: 6.9%; by 14: 5.2%; by 4: 4.6%.
-- For a 3-point favourite, 9 to 10% of games land exactly on 3. Buying -3 to -2.5 is worth about 4.6 points of
-  no-push win probability; -2.5 to -2 is worth 1.7.
+- For a 3-point favourite, 9.7% of games land exactly on 3 (walk-forward 2016-2025, n=390; the default model says
+  7.9%, a smooth normal says 3.0%). Buying -3 to -2.5 is worth about 4.1 points of no-push win probability;
+  -2.5 to -2 is worth 1.4.
+- Walk-forward 2016-2025 (2,761 games, `research/keynumber_walkforward_2026-12-05/`): the default key-number
+  model beats a smooth normal on exact-margin log loss in 10 of 10 seasons (3.838 vs 3.964) and on win/push/lose
+  for sides (0.7656 vs 0.7735); on totals it ties the normal for over/push/under (0.7309 both). It
+  under-estimates teaser legs by 4 to 6 points, so teasers will be scored on raw counts until that is fixed.
 - Wong-style 6-point teaser legs, raw 2015-2025 counts: favourites of 7.5 to 8.5 cover the teased line 73.4%
   (n=256; 75.0% 2015-19, 72.2% 2020-25); underdogs of 1.5 to 2.5 cover 77.3% (n=493). A 2-team teaser at -120
   needs 73.9% per leg. So favourite legs are at or below break-even since 2020 and dog legs are a few points above,

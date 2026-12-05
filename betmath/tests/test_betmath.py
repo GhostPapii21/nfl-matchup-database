@@ -185,7 +185,7 @@ def test_key_number_push_and_half_point():
     assert s["push"] == A(p[3]) and s["push"] > 0.1
     assert s["win"] + s["push"] + s["lose"] == A(1)
     # buying from -3 to -2.5 is worth far more than -4 to -3.5
-    assert kn.half_point_value(p, -3)["gain_points"] > 3 * kn.half_point_value(p, -4)["gain_points"]
+    assert kn.half_point_value(p, -3)["gain_points"] > 2 * kn.half_point_value(p, -4)["gain_points"]
     assert kn.side_probs(p, -2.5)["push"] == 0
 
 
@@ -233,3 +233,21 @@ def test_real_history_keeps_key_numbers():
     assert p[3] > 2 * p[2] and p[3] > 2 * p[4]  # 3 is a spike, not a smooth bump
     assert p[7] > p[8] and p[7] > p[5]
     assert kn.half_point_value(p, -3)["gain_points"] > 2 * kn.half_point_value(p, -4.5)["gain_points"]
+
+
+def test_methods_and_bad_method():
+    g = _synthetic_games()
+    for meth in ("ratio", "kernel"):
+        p = kn.margin_pmf(3, g, method=meth)["pmf"]
+        assert sum(p.values()) == A(1.0)
+        assert p[3] > p[2] and p[3] > p[4]
+        t = kn.total_pmf(44, g, method=meth)["pmf"]
+        assert sum(t.values()) == A(1.0)
+    with pytest.raises(ValueError):
+        kn.margin_pmf(3, g, method="smooth")
+
+
+def test_ratio_keeps_mean():
+    g = _synthetic_games()
+    p = kn.margin_pmf(3, g)["pmf"]
+    assert sum(k * v for k, v in p.items()) == A(3.0, abs=0.05)
