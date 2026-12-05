@@ -70,7 +70,7 @@ part that matters most, the book is ahead of us. Layers on top can't fix that.
   median of 0 against lines of 15.5-20.5. At ±10 it is only 53%, so it is not monotone.
 - Fade target spikes: last-3 targets ≥ 1.5 above season → under hit 62% in both markets (n=34).
 - W_vol (`p_eq`) yards edge ≥ 8 pts at the close: 60 bets, 63%, ROI +20% [+2, +35]. The earlier all-books test (`research/book_test_2026-12-02`)
-  books did not clear 0.
+  did not clear 0 for W_vol.
 
 ## What to change
 1. **Bet early, grade by CLV.** Props are up ~83 h before kickoff. Take model leans on the Thursday/Friday line. Stop
