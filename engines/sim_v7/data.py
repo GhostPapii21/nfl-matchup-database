@@ -196,6 +196,12 @@ def league_params(cutoff: str) -> dict:
             lg["opp_cr"][(d, pg)] = float(x.complete_pass.mean() / base.complete_pass.mean())
             lg["opp_ypt"][(d, pg)] = float(x.receiving_yards.fillna(0).mean() / base.receiving_yards.fillna(0).mean())
     lg["opp_ypc"] = {d: float(x.rushing_yards.mean() / ru.rushing_yards.mean()) for d, x in ru.groupby("defteam") if len(x) >= 60}
+    # RB carry-yard buckets for engine.RB_V3 (inert unless that flag is on)
+    rby = ru[ru.rusher_player_id.map(pos).isin(["RB", "FB"])].rushing_yards.dropna().values
+    edges = np.array([-99, 0, 1, 4, 7, 10, 15, 20, 40])
+    b = np.searchsorted(edges, rby, side="right") - 1
+    lg["rb_bucket_probs"] = (np.bincount(b, minlength=9)[:9] / max(len(b), 1)).tolist()
+    lg["rb_bucket_pools"] = [rby[b == k] if (b == k).any() else np.array([float(edges[k])]) for k in range(9)]
     _CACHE[key] = lg
     return lg
 

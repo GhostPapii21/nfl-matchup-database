@@ -1,0 +1,557 @@
+{
+ "dev": {
+  "n_rows": 636,
+  "games": 137,
+  "crps": {
+   "mc": 15.735,
+   "gr": 16.878,
+   "G1_workload_D6": 15.304,
+   "G3_+defense_D2": 15.24,
+   "G4_+game_latent": 15.253
+  },
+  "crps_G3_minus_mc": {
+   "mean": -0.49463,
+   "lo90": -0.88733,
+   "hi90": -0.09672,
+   "n": 636,
+   "games": 137
+  },
+  "crps_G3_minus_gr": {
+   "mean": -1.6376,
+   "lo90": -2.18454,
+   "hi90": -1.06877,
+   "n": 636,
+   "games": 137
+  },
+  "crps_G1_minus_mc": {
+   "mean": -0.43065,
+   "lo90": -0.85712,
+   "hi90": 0.0049,
+   "n": 636,
+   "games": 137
+  },
+  "spatial_subset": {
+   "n": 620,
+   "crps_spatial": 17.024,
+   "crps_G3": 15.289,
+   "crps_mc": 15.734,
+   "G3_minus_spatial": {
+    "mean": -1.73575,
+    "lo90": -2.23789,
+    "hi90": -1.21928,
+    "n": 620,
+    "games": 137
+   }
+  },
+  "mae_median": {
+   "mc": 21.69,
+   "gr": 22.58,
+   "spatial": 23.22,
+   "G1_workload_D6": 20.93,
+   "G3_+defense_D2": 20.88,
+   "G4_+game_latent": 20.93
+  },
+  "bias_mean": {
+   "mc": -1.8,
+   "gr": -2.29,
+   "spatial": -10.67,
+   "G1_workload_D6": -1.85,
+   "G3_+defense_D2": -1.51,
+   "G4_+game_latent": -1.26
+  },
+  "thresholds": {
+   "39.5": {
+    "hit": 0.4324,
+    "said_mc": 0.3875,
+    "said_gr": 0.3832,
+    "said_G3": 0.4067,
+    "brier_mc": 0.1716,
+    "brier_gr": 0.18636,
+    "brier_G3": 0.16721,
+    "G3_minus_mc": {
+     "mean": -0.00439,
+     "lo90": -0.01168,
+     "hi90": 0.00266,
+     "n": 636,
+     "games": 137
+    },
+    "brier_spatial": 0.20372,
+    "said_spatial": 0.2798
+   },
+   "59.5": {
+    "hit": 0.2799,
+    "said_mc": 0.2389,
+    "said_gr": 0.2427,
+    "said_G3": 0.2525,
+    "brier_mc": 0.15812,
+    "brier_gr": 0.16584,
+    "brier_G3": 0.15475,
+    "G3_minus_mc": {
+     "mean": -0.00337,
+     "lo90": -0.00947,
+     "hi90": 0.00262,
+     "n": 636,
+     "games": 137
+    },
+    "brier_spatial": 0.17673,
+    "said_spatial": 0.1467
+   },
+   "79.5": {
+    "hit": 0.1494,
+    "said_mc": 0.1401,
+    "said_gr": 0.1451,
+    "said_G3": 0.1459,
+    "brier_mc": 0.11209,
+    "brier_gr": 0.11546,
+    "brier_G3": 0.10982,
+    "G3_minus_mc": {
+     "mean": -0.00227,
+     "lo90": -0.00749,
+     "hi90": 0.00283,
+     "n": 636,
+     "games": 137
+    },
+    "brier_spatial": 0.11535,
+    "said_spatial": 0.0752
+   },
+   "99.5": {
+    "hit": 0.0739,
+    "said_mc": 0.0795,
+    "said_gr": 0.0829,
+    "said_G3": 0.0802,
+    "brier_mc": 0.06586,
+    "brier_gr": 0.06942,
+    "brier_G3": 0.06468,
+    "G3_minus_mc": {
+     "mean": -0.00118,
+     "lo90": -0.00458,
+     "hi90": 0.00218,
+     "n": 636,
+     "games": 137
+    }
+   },
+   "124.5": {
+    "hit": 0.0377,
+    "said_mc": 0.038,
+    "said_gr": 0.0398,
+    "said_G3": 0.0356,
+    "brier_mc": 0.03593,
+    "brier_gr": 0.03665,
+    "brier_G3": 0.03586,
+    "G3_minus_mc": {
+     "mean": -7e-05,
+     "lo90": -0.00139,
+     "hi90": 0.00139,
+     "n": 636,
+     "games": 137
+    }
+   },
+   "149.5": {
+    "hit": 0.011,
+    "said_mc": 0.0178,
+    "said_gr": 0.019,
+    "said_G3": 0.0149,
+    "brier_mc": 0.01152,
+    "brier_gr": 0.01213,
+    "brier_G3": 0.01081,
+    "G3_minus_mc": {
+     "mean": -0.00071,
+     "lo90": -0.00108,
+     "hi90": -0.00031,
+     "n": 636,
+     "games": 137
+    }
+   }
+  }
+ },
+ "eval": {
+  "n_rows": 554,
+  "games": 129,
+  "crps": {
+   "mc": 16.132,
+   "gr": 18.246,
+   "G1_workload_D6": 15.442,
+   "G3_+defense_D2": 15.399,
+   "G4_+game_latent": 15.371
+  },
+  "crps_G3_minus_mc": {
+   "mean": -0.7335,
+   "lo90": -1.25384,
+   "hi90": -0.2069,
+   "n": 554,
+   "games": 129
+  },
+  "crps_G3_minus_gr": {
+   "mean": -2.84705,
+   "lo90": -3.5992,
+   "hi90": -2.07008,
+   "n": 554,
+   "games": 129
+  },
+  "crps_G1_minus_mc": {
+   "mean": -0.69034,
+   "lo90": -1.2316,
+   "hi90": -0.14597,
+   "n": 554,
+   "games": 129
+  },
+  "spatial_subset": {
+   "n": 531,
+   "crps_spatial": 18.137,
+   "crps_G3": 15.492,
+   "crps_mc": 16.28,
+   "G3_minus_spatial": {
+    "mean": -2.64503,
+    "lo90": -3.55413,
+    "hi90": -1.79239,
+    "n": 531,
+    "games": 129
+   }
+  },
+  "mae_median": {
+   "mc": 22.45,
+   "gr": 24.35,
+   "spatial": 24.53,
+   "G1_workload_D6": 21.45,
+   "G3_+defense_D2": 21.48,
+   "G4_+game_latent": 21.38
+  },
+  "bias_mean": {
+   "mc": -3.19,
+   "gr": -6.5,
+   "spatial": -13.48,
+   "G1_workload_D6": 0.74,
+   "G3_+defense_D2": 1.08,
+   "G4_+game_latent": 1.34
+  },
+  "thresholds": {
+   "39.5": {
+    "hit": 0.4296,
+    "said_mc": 0.3737,
+    "said_gr": 0.3448,
+    "said_G3": 0.4337,
+    "brier_mc": 0.17552,
+    "brier_gr": 0.19754,
+    "brier_G3": 0.16435,
+    "G3_minus_mc": {
+     "mean": -0.01117,
+     "lo90": -0.01955,
+     "hi90": -0.00194,
+     "n": 554,
+     "games": 129
+    },
+    "brier_spatial": 0.20725,
+    "said_spatial": 0.2567
+   },
+   "59.5": {
+    "hit": 0.2617,
+    "said_mc": 0.2274,
+    "said_gr": 0.2195,
+    "said_G3": 0.278,
+    "brier_mc": 0.14966,
+    "brier_gr": 0.15886,
+    "brier_G3": 0.13988,
+    "G3_minus_mc": {
+     "mean": -0.00978,
+     "lo90": -0.01809,
+     "hi90": -0.00154,
+     "n": 554,
+     "games": 129
+    },
+    "brier_spatial": 0.17683,
+    "said_spatial": 0.1341
+   },
+   "79.5": {
+    "hit": 0.1534,
+    "said_mc": 0.1333,
+    "said_gr": 0.1292,
+    "said_G3": 0.1682,
+    "brier_mc": 0.10678,
+    "brier_gr": 0.11406,
+    "brier_G3": 0.10635,
+    "G3_minus_mc": {
+     "mean": -0.00043,
+     "lo90": -0.00685,
+     "hi90": 0.00536,
+     "n": 554,
+     "games": 129
+    },
+    "brier_spatial": 0.12009,
+    "said_spatial": 0.07
+   },
+   "99.5": {
+    "hit": 0.0939,
+    "said_mc": 0.0763,
+    "said_gr": 0.0719,
+    "said_G3": 0.0964,
+    "brier_mc": 0.07359,
+    "brier_gr": 0.07868,
+    "brier_G3": 0.07581,
+    "G3_minus_mc": {
+     "mean": 0.00222,
+     "lo90": -0.0014,
+     "hi90": 0.00578,
+     "n": 554,
+     "games": 129
+    }
+   },
+   "124.5": {
+    "hit": 0.0361,
+    "said_mc": 0.0373,
+    "said_gr": 0.0327,
+    "said_G3": 0.0453,
+    "brier_mc": 0.0336,
+    "brier_gr": 0.03375,
+    "brier_G3": 0.03401,
+    "G3_minus_mc": {
+     "mean": 0.00041,
+     "lo90": -0.00153,
+     "hi90": 0.00231,
+     "n": 554,
+     "games": 129
+    }
+   },
+   "149.5": {
+    "hit": 0.0199,
+    "said_mc": 0.0182,
+    "said_gr": 0.0146,
+    "said_G3": 0.02,
+    "brier_mc": 0.0187,
+    "brier_gr": 0.01831,
+    "brier_G3": 0.01855,
+    "G3_minus_mc": {
+     "mean": -0.00016,
+     "lo90": -0.00119,
+     "hi90": 0.00088,
+     "n": 554,
+     "games": 129
+    }
+   }
+  }
+ },
+ "market_2026": {
+  "main_line": {
+   "n": 104,
+   "games": 28,
+   "over_rate": 0.538,
+   "market_novig": {
+    "brier": 0.25,
+    "logloss": 0.69314,
+    "acc": 0.519,
+    "mean_p": 0.5
+   },
+   "G3": {
+    "brier": 0.25974,
+    "logloss": 0.71948,
+    "acc": 0.538,
+    "mean_p": 0.513,
+    "brier_minus_market": {
+     "mean": 0.00974,
+     "lo90": -0.01177,
+     "hi90": 0.03236,
+     "n": 104,
+     "games": 28
+    }
+   },
+   "mc": {
+    "brier": 0.25939,
+    "logloss": 0.73052,
+    "acc": 0.577,
+    "mean_p": 0.447,
+    "brier_minus_market": {
+     "mean": 0.0094,
+     "lo90": -0.01624,
+     "hi90": 0.03562,
+     "n": 104,
+     "games": 28
+    }
+   },
+   "gr": {
+    "brier": 0.30293,
+    "logloss": 0.9272,
+    "acc": 0.538,
+    "mean_p": 0.454,
+    "brier_minus_market": {
+     "mean": 0.05293,
+     "lo90": 0.0096,
+     "hi90": 0.09538,
+     "n": 104,
+     "games": 28
+    }
+   },
+   "blend_G3_market_50": {
+    "brier": 0.25019,
+    "logloss": 0.6939,
+    "acc": 0.538,
+    "mean_p": 0.506,
+    "brier_minus_market": {
+     "mean": 0.00019,
+     "lo90": -0.0105,
+     "hi90": 0.0111,
+     "n": 104,
+     "games": 28
+    }
+   },
+   "median_proj_minus_line_G3": 0.29
+  },
+  "ladder": [
+   {
+    "delta": -20,
+    "n": 135,
+    "games": 54,
+    "hit": 0.793,
+    "fd_implied": 0.816,
+    "G3_said": 0.744,
+    "brier_fd": 0.15472,
+    "brier_G3": 0.17288,
+    "G3_minus_fd": {
+     "mean": 0.01816,
+     "lo90": -0.00117,
+     "hi90": 0.03643,
+     "n": 135,
+     "games": 54
+    }
+   },
+   {
+    "delta": -10,
+    "n": 162,
+    "games": 58,
+    "hit": 0.66,
+    "fd_implied": 0.695,
+    "G3_said": 0.633,
+    "brier_fd": 0.22385,
+    "brier_G3": 0.25025,
+    "G3_minus_fd": {
+     "mean": 0.0264,
+     "lo90": 0.00771,
+     "hi90": 0.04479,
+     "n": 162,
+     "games": 58
+    }
+   },
+   {
+    "delta": 0,
+    "n": 184,
+    "games": 57,
+    "hit": 0.473,
+    "fd_implied": 0.518,
+    "G3_said": 0.498,
+    "brier_fd": 0.2486,
+    "brier_G3": 0.28379,
+    "G3_minus_fd": {
+     "mean": 0.03519,
+     "lo90": 0.01567,
+     "hi90": 0.05409,
+     "n": 184,
+     "games": 57
+    }
+   },
+   {
+    "delta": 10,
+    "n": 172,
+    "games": 57,
+    "hit": 0.349,
+    "fd_implied": 0.352,
+    "G3_said": 0.363,
+    "brier_fd": 0.22609,
+    "brier_G3": 0.26289,
+    "G3_minus_fd": {
+     "mean": 0.0368,
+     "lo90": 0.02071,
+     "hi90": 0.0525,
+     "n": 172,
+     "games": 57
+    }
+   },
+   {
+    "delta": 20,
+    "n": 154,
+    "games": 55,
+    "hit": 0.247,
+    "fd_implied": 0.258,
+    "G3_said": 0.269,
+    "brier_fd": 0.18297,
+    "brier_G3": 0.21107,
+    "G3_minus_fd": {
+     "mean": 0.0281,
+     "lo90": 0.01602,
+     "hi90": 0.03975,
+     "n": 154,
+     "games": 55
+    }
+   },
+   {
+    "delta": 30,
+    "n": 134,
+    "games": 53,
+    "hit": 0.164,
+    "fd_implied": 0.197,
+    "G3_said": 0.203,
+    "brier_fd": 0.13337,
+    "brier_G3": 0.15593,
+    "G3_minus_fd": {
+     "mean": 0.02256,
+     "lo90": 0.01351,
+     "hi90": 0.03165,
+     "n": 134,
+     "games": 53
+    }
+   }
+  ],
+  "ladder_read_model": {
+   "fd_only": {
+    "n": 1442,
+    "oos_logloss": 0.60788,
+    "oos_brier": 0.20898,
+    "coef_all": [
+     0.884
+    ],
+    "raw_fd_brier_same_rows": 0.2069
+   },
+   "fd+G3_logit_diff": {
+    "n": 1442,
+    "oos_logloss": 0.6216,
+    "oos_brier": 0.21455,
+    "coef_all": [
+     0.867,
+     -0.147
+    ],
+    "raw_fd_brier_same_rows": 0.2069,
+    "brier_minus_fd_only": {
+     "mean": 0.00557,
+     "lo90": 0.00262,
+     "hi90": 0.00859,
+     "n": 1442,
+     "games": 58
+    }
+   },
+   "fd+G3_gap": {
+    "n": 1442,
+    "oos_logloss": 0.61987,
+    "oos_brier": 0.21369,
+    "coef_all": [
+     0.886,
+     -0.433
+    ],
+    "raw_fd_brier_same_rows": 0.2069,
+    "brier_minus_fd_only": {
+     "mean": 0.00471,
+     "lo90": 0.00172,
+     "hi90": 0.00802,
+     "n": 1442,
+     "games": 58
+    }
+   },
+   "fd+mc_logit_diff": {
+    "n": 1331,
+    "oos_logloss": 0.60894,
+    "oos_brier": 0.20955,
+    "coef_all": [
+     0.901,
+     0.237
+    ],
+    "raw_fd_brier_same_rows": 0.20861
+   }
+  }
+ }
+}
