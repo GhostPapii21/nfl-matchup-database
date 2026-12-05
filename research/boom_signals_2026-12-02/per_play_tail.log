@@ -1,0 +1,44 @@
+
+== rush 100+ | carries>=10: 930 player-games, hit rate 0.172
+ fit 2025 -> test 2026 (n=358, hits=67, said G 0.184 E 0.184 EG 0.203) best s=1.0
+   logloss G 0.3286  E 0.3184  EG 0.3207
+   E-G  (-0.0102, -0.0331, 0.0069)   EG-G (-0.0079, -0.0343, 0.012)
+   G bin 0.00-0.02: n  109 G said 0.007 EG said 0.030 hit 0.018
+   G bin 0.02-0.10: n   89 G said 0.053 EG said 0.090 hit 0.045
+   G bin 0.10-0.30: n   74 G said 0.192 EG said 0.217 hit 0.122
+   G bin 0.30-1.01: n   86 G said 0.538 EG said 0.527 hit 0.605
+ fit 2026 -> test 2025 (n=572, hits=93, said G 0.154 E 0.153 EG 0.158) best s=0.5
+   logloss G 0.3896  E 0.3749  EG 0.3721
+   E-G  (-0.0147, -0.033, 0.0017)   EG-G (-0.0175, -0.0358, -0.0017)
+   G bin 0.00-0.02: n  178 G said 0.006 EG said 0.027 hit 0.045
+   G bin 0.02-0.10: n  147 G said 0.053 EG said 0.068 hit 0.075
+   G bin 0.10-0.30: n  137 G said 0.180 EG said 0.169 hit 0.197
+   G bin 0.30-1.01: n  110 G said 0.498 EG said 0.477 hit 0.427
+
+== rec 90+ | receptions>=3: 2956 player-games, hit rate 0.131
+ fit 2025 -> test 2026 (n=1169, hits=161, said G 0.121 E 0.123 EG 0.129) best s=2.0
+   logloss G 0.2606  E 0.2625  EG 0.2618
+   E-G  (0.0019, -0.0017, 0.0053)   EG-G (0.0012, -0.0034, 0.0053)
+   G bin 0.00-0.02: n  502 G said 0.007 EG said 0.013 hit 0.016
+   G bin 0.02-0.10: n  329 G said 0.049 EG said 0.061 hit 0.058
+   G bin 0.10-0.30: n  177 G said 0.179 EG said 0.195 hit 0.215
+   G bin 0.30-1.01: n  161 G said 0.562 EG said 0.561 hit 0.596
+ fit 2026 -> test 2025 (n=1787, hits=226, said G 0.110 E 0.111 EG 0.117) best s=2.0
+   logloss G 0.2356  E 0.2351  EG 0.2344
+   E-G  (-0.0005, -0.003, 0.0019)   EG-G (-0.0012, -0.0044, 0.0017)
+   G bin 0.00-0.02: n  798 G said 0.007 EG said 0.014 hit 0.009
+   G bin 0.02-0.10: n  499 G said 0.048 EG said 0.060 hit 0.064
+   G bin 0.10-0.30: n  281 G said 0.177 EG said 0.189 hit 0.192
+   G bin 0.30-1.01: n  209 G said 0.557 EG said 0.550 hit 0.636
+CAR-TB rush C.Hubbard: n=25 actual 198  P(>= 100 | n) gamma 0.550  league-tail 0.507
+CAR-TB rush B.Irving: n=15 actual 144  P(>= 100 | n) gamma 0.068  league-tail 0.085
+CAR-TB rec C.Godwin: n=5 actual 39  P(>= 90 | n) gamma 0.052  league-tail 0.068
+CAR-TB rec C.Hubbard: n=4 actual 22  P(>= 90 | n) gamma 0.015  league-tail 0.019
+CAR-TB rec K.Gainwell: n=4 actual 23  P(>= 90 | n) gamma 0.008  league-tail 0.015
+CAR-TB rec C.Otton: n=5 actual 60  P(>= 90 | n) gamma 0.029  league-tail 0.065
+CAR-TB rec J.Coker: n=6 actual 162  P(>= 90 | n) gamma 0.195  league-tail 0.215
+CAR-TB rec T.McMillan: n=6 actual 77  P(>= 90 | n) gamma 0.269  league-tail 0.303
+CAR-TB rec E.Egbuka: n=7 actual 74  P(>= 90 | n) gamma 0.389  league-tail 0.404
+CAR-TB rec M.Evans: n=3 actual 19  P(>= 90 | n) gamma 0.003  league-tail 0.007
+CAR-TB rec T.Hurst: n=3 actual 46  P(>= 90 | n) gamma 0.007  league-tail 0.012
+CAR-TB rec B.Sharp: n=3 actual 36  P(>= 90 | n) gamma 0.007  league-tail 0.006
