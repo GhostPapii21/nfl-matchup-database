@@ -1,0 +1,4025 @@
+{
+ "n_rows": 794,
+ "games": 30,
+ "by_split": {
+  "dev": {
+   "rows": 365,
+   "games": 14
+  },
+  "test": {
+   "rows": 429,
+   "games": 16
+  }
+ },
+ "0_open_vs_close": {
+  "receiving_yards": {
+   "n": 398,
+   "brier_open": 0.2501,
+   "brier_close": 0.2502,
+   "line_moved_share": 0.628,
+   "median_hours_open": 82.6,
+   "median_hours_close": 2.5,
+   "follow_the_move_at_open": {
+    "n": 129,
+    "hit": 0.597
+   }
+  },
+  "receptions": {
+   "n": 396,
+   "brier_open": 0.2446,
+   "brier_close": 0.2393,
+   "line_moved_share": 0.096,
+   "median_hours_open": 82.6,
+   "median_hours_close": 2.5,
+   "follow_the_move_at_open": {
+    "n": 137,
+    "hit": 0.657
+   }
+  }
+ },
+ "1_2_bets": {
+  "receiving_yards": {
+   "vf_p": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 183,
+      "games": 14,
+      "overs": 68,
+      "hit": 0.464,
+      "hit_ci": null,
+      "roi": -0.1278,
+      "roi_ci": null,
+      "clv_mean": 0.0073,
+      "clv_ci": null,
+      "clv_pos_share": 0.311,
+      "clv_neg_share": 0.208
+     },
+     "test": {
+      "n": 215,
+      "games": 16,
+      "overs": 103,
+      "hit": 0.488,
+      "hit_ci": [
+       0.4324,
+       0.5509
+      ],
+      "roi": -0.0819,
+      "roi_ci": [
+       -0.2013,
+       0.0382
+      ],
+      "clv_mean": 0.0056,
+      "clv_ci": [
+       -0.0033,
+       0.0154
+      ],
+      "clv_pos_share": 0.437,
+      "clv_neg_share": 0.288
+     },
+     "all": {
+      "n": 398,
+      "games": 30,
+      "overs": 171,
+      "hit": 0.477,
+      "hit_ci": [
+       0.4392,
+       0.5137
+      ],
+      "roi": -0.103,
+      "roi_ci": [
+       -0.1702,
+       -0.0242
+      ],
+      "clv_mean": 0.0064,
+      "clv_ci": [
+       0.0008,
+       0.0118
+      ],
+      "clv_pos_share": 0.379,
+      "clv_neg_share": 0.251
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 183,
+      "games": 14,
+      "overs": 65,
+      "hit": 0.464,
+      "hit_ci": null,
+      "roi": -0.1261,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 215,
+      "games": 16,
+      "overs": 102,
+      "hit": 0.47,
+      "hit_ci": [
+       0.4067,
+       0.5314
+      ],
+      "roi": -0.1129,
+      "roi_ci": [
+       -0.2233,
+       0.0109
+      ]
+     },
+     "all": {
+      "n": 398,
+      "games": 30,
+      "overs": 167,
+      "hit": 0.467,
+      "hit_ci": [
+       0.4263,
+       0.5076
+      ],
+      "roi": -0.119,
+      "roi_ci": [
+       -0.1924,
+       -0.0379
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 128,
+      "games": 14,
+      "overs": 42,
+      "hit": 0.469,
+      "hit_ci": null,
+      "roi": -0.1201,
+      "roi_ci": null,
+      "clv_mean": 0.0066,
+      "clv_ci": null,
+      "clv_pos_share": 0.32,
+      "clv_neg_share": 0.211
+     },
+     "test": {
+      "n": 157,
+      "games": 16,
+      "overs": 73,
+      "hit": 0.497,
+      "hit_ci": [
+       0.4261,
+       0.5752
+      ],
+      "roi": -0.0649,
+      "roi_ci": [
+       -0.1971,
+       0.0768
+      ],
+      "clv_mean": 0.0091,
+      "clv_ci": [
+       -0.0008,
+       0.0192
+      ],
+      "clv_pos_share": 0.465,
+      "clv_neg_share": 0.28
+     },
+     "all": {
+      "n": 285,
+      "games": 30,
+      "overs": 115,
+      "hit": 0.484,
+      "hit_ci": [
+       0.4386,
+       0.5319
+      ],
+      "roi": -0.0897,
+      "roi_ci": [
+       -0.18,
+       -0.0015
+      ],
+      "clv_mean": 0.008,
+      "clv_ci": [
+       0.0025,
+       0.0138
+      ],
+      "clv_pos_share": 0.4,
+      "clv_neg_share": 0.249
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 133,
+      "games": 14,
+      "overs": 43,
+      "hit": 0.466,
+      "hit_ci": null,
+      "roi": -0.1231,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 155,
+      "games": 16,
+      "overs": 68,
+      "hit": 0.484,
+      "hit_ci": [
+       0.4152,
+       0.5528
+      ],
+      "roi": -0.0854,
+      "roi_ci": [
+       -0.2101,
+       0.0441
+      ]
+     },
+     "all": {
+      "n": 288,
+      "games": 30,
+      "overs": 111,
+      "hit": 0.476,
+      "hit_ci": [
+       0.4323,
+       0.52
+      ],
+      "roi": -0.1028,
+      "roi_ci": [
+       -0.1844,
+       -0.0283
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 102,
+      "games": 14,
+      "overs": 32,
+      "hit": 0.48,
+      "hit_ci": null,
+      "roi": -0.0984,
+      "roi_ci": null,
+      "clv_mean": 0.0087,
+      "clv_ci": null,
+      "clv_pos_share": 0.353,
+      "clv_neg_share": 0.186
+     },
+     "test": {
+      "n": 125,
+      "games": 16,
+      "overs": 56,
+      "hit": 0.512,
+      "hit_ci": [
+       0.4231,
+       0.6033
+      ],
+      "roi": -0.0358,
+      "roi_ci": [
+       -0.192,
+       0.1242
+      ],
+      "clv_mean": 0.0132,
+      "clv_ci": [
+       0.0005,
+       0.0255
+      ],
+      "clv_pos_share": 0.504,
+      "clv_neg_share": 0.224
+     },
+     "all": {
+      "n": 227,
+      "games": 30,
+      "overs": 88,
+      "hit": 0.498,
+      "hit_ci": [
+       0.4426,
+       0.5541
+      ],
+      "roi": -0.0639,
+      "roi_ci": [
+       -0.1745,
+       0.0403
+      ],
+      "clv_mean": 0.0112,
+      "clv_ci": [
+       0.0043,
+       0.0184
+      ],
+      "clv_pos_share": 0.436,
+      "clv_neg_share": 0.207
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 102,
+      "games": 14,
+      "overs": 34,
+      "hit": 0.48,
+      "hit_ci": null,
+      "roi": -0.0953,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 125,
+      "games": 16,
+      "overs": 54,
+      "hit": 0.464,
+      "hit_ci": [
+       0.3917,
+       0.5373
+      ],
+      "roi": -0.1227,
+      "roi_ci": [
+       -0.2691,
+       0.0045
+      ]
+     },
+     "all": {
+      "n": 227,
+      "games": 30,
+      "overs": 88,
+      "hit": 0.471,
+      "hit_ci": [
+       0.4234,
+       0.519
+      ],
+      "roi": -0.1104,
+      "roi_ci": [
+       -0.2046,
+       -0.0231
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 67,
+      "games": 14,
+      "overs": 19,
+      "hit": 0.493,
+      "hit_ci": null,
+      "roi": -0.0745,
+      "roi_ci": null,
+      "clv_mean": 0.0081,
+      "clv_ci": null,
+      "clv_pos_share": 0.358,
+      "clv_neg_share": 0.194
+     },
+     "test": {
+      "n": 82,
+      "games": 15,
+      "overs": 28,
+      "hit": 0.561,
+      "hit_ci": [
+       0.4554,
+       0.6709
+      ],
+      "roi": 0.0578,
+      "roi_ci": [
+       -0.1359,
+       0.2554
+      ],
+      "clv_mean": 0.0165,
+      "clv_ci": [
+       0.0016,
+       0.0291
+      ],
+      "clv_pos_share": 0.561,
+      "clv_neg_share": 0.207
+     },
+     "all": {
+      "n": 149,
+      "games": 29,
+      "overs": 47,
+      "hit": 0.53,
+      "hit_ci": [
+       0.4624,
+       0.5903
+      ],
+      "roi": -0.0017,
+      "roi_ci": [
+       -0.124,
+       0.1304
+      ],
+      "clv_mean": 0.0127,
+      "clv_ci": [
+       0.0043,
+       0.0211
+      ],
+      "clv_pos_share": 0.47,
+      "clv_neg_share": 0.201
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 68,
+      "games": 14,
+      "overs": 22,
+      "hit": 0.471,
+      "hit_ci": null,
+      "roi": -0.1142,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 86,
+      "games": 16,
+      "overs": 33,
+      "hit": 0.488,
+      "hit_ci": [
+       0.3924,
+       0.5914
+      ],
+      "roi": -0.0762,
+      "roi_ci": [
+       -0.2507,
+       0.0844
+      ]
+     },
+     "all": {
+      "n": 154,
+      "games": 30,
+      "overs": 55,
+      "hit": 0.481,
+      "hit_ci": [
+       0.4191,
+       0.5417
+      ],
+      "roi": -0.093,
+      "roi_ci": [
+       -0.2161,
+       0.0207
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 38,
+      "games": 13,
+      "overs": 9,
+      "hit": 0.447,
+      "hit_ci": null,
+      "roi": -0.1598,
+      "roi_ci": null,
+      "clv_mean": 0.0081,
+      "clv_ci": null,
+      "clv_pos_share": 0.342,
+      "clv_neg_share": 0.211
+     },
+     "test": {
+      "n": 56,
+      "games": 14,
+      "overs": 19,
+      "hit": 0.589,
+      "hit_ci": [
+       0.4754,
+       0.7031
+      ],
+      "roi": 0.1131,
+      "roi_ci": [
+       -0.0828,
+       0.3317
+      ],
+      "clv_mean": 0.0205,
+      "clv_ci": [
+       0.0066,
+       0.0348
+      ],
+      "clv_pos_share": 0.625,
+      "clv_neg_share": 0.196
+     },
+     "all": {
+      "n": 94,
+      "games": 27,
+      "overs": 28,
+      "hit": 0.532,
+      "hit_ci": [
+       0.4494,
+       0.6196
+      ],
+      "roi": 0.0028,
+      "roi_ci": [
+       -0.1659,
+       0.1562
+      ],
+      "clv_mean": 0.0155,
+      "clv_ci": [
+       0.006,
+       0.025
+      ],
+      "clv_pos_share": 0.511,
+      "clv_neg_share": 0.202
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 38,
+      "games": 13,
+      "overs": 10,
+      "hit": 0.395,
+      "hit_ci": null,
+      "roi": -0.2559,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 52,
+      "games": 15,
+      "overs": 16,
+      "hit": 0.5,
+      "hit_ci": [
+       0.3599,
+       0.638
+      ],
+      "roi": -0.0566,
+      "roi_ci": [
+       -0.2989,
+       0.2004
+      ]
+     },
+     "all": {
+      "n": 90,
+      "games": 28,
+      "overs": 26,
+      "hit": 0.456,
+      "hit_ci": [
+       0.3678,
+       0.5526
+      ],
+      "roi": -0.1408,
+      "roi_ci": [
+       -0.3061,
+       0.0298
+      ]
+     }
+    }
+   },
+   "med_p": {
+    "thr0.05_open": {
+     "dev": {
+      "n": 26,
+      "games": 13,
+      "overs": 16,
+      "hit": 0.692,
+      "hit_ci": null,
+      "roi": 0.3002,
+      "roi_ci": null,
+      "clv_mean": 0.0005,
+      "clv_ci": null,
+      "clv_pos_share": 0.308,
+      "clv_neg_share": 0.346
+     },
+     "test": {
+      "n": 25,
+      "games": 12,
+      "overs": 15,
+      "hit": 0.76,
+      "hit_ci": [
+       0.6427,
+       0.8948
+      ],
+      "roi": 0.4267,
+      "roi_ci": [
+       0.2243,
+       0.6519
+      ],
+      "clv_mean": -0.0051,
+      "clv_ci": [
+       -0.021,
+       0.0125
+      ],
+      "clv_pos_share": 0.36,
+      "clv_neg_share": 0.56
+     },
+     "all": {
+      "n": 51,
+      "games": 25,
+      "overs": 31,
+      "hit": 0.725,
+      "hit_ci": [
+       0.6414,
+       0.8085
+      ],
+      "roi": 0.3622,
+      "roi_ci": [
+       0.2127,
+       0.515
+      ],
+      "clv_mean": -0.0022,
+      "clv_ci": [
+       -0.0118,
+       0.006
+      ],
+      "clv_pos_share": 0.333,
+      "clv_neg_share": 0.451
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 24,
+      "games": 13,
+      "overs": 16,
+      "hit": 0.667,
+      "hit_ci": null,
+      "roi": 0.2545,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 28,
+      "games": 12,
+      "overs": 15,
+      "hit": 0.679,
+      "hit_ci": [
+       0.5312,
+       0.8148
+      ],
+      "roi": 0.2791,
+      "roi_ci": [
+       0.0098,
+       0.5359
+      ]
+     },
+     "all": {
+      "n": 52,
+      "games": 25,
+      "overs": 31,
+      "hit": 0.673,
+      "hit_ci": [
+       0.5818,
+       0.7692
+      ],
+      "roi": 0.2677,
+      "roi_ci": [
+       0.0923,
+       0.4316
+      ]
+     }
+    }
+   },
+   "p_mc": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 54,
+      "games": 14,
+      "overs": 15,
+      "hit": 0.593,
+      "hit_ci": null,
+      "roi": 0.1158,
+      "roi_ci": null,
+      "clv_mean": -0.0009,
+      "clv_ci": null,
+      "clv_pos_share": 0.037,
+      "clv_neg_share": 0.093
+     },
+     "test": {
+      "n": 32,
+      "games": 13,
+      "overs": 4,
+      "hit": 0.594,
+      "hit_ci": [
+       0.4615,
+       0.7107
+      ],
+      "roi": 0.1163,
+      "roi_ci": [
+       -0.1396,
+       0.3394
+      ],
+      "clv_mean": 0.0032,
+      "clv_ci": [
+       0.0004,
+       0.0068
+      ],
+      "clv_pos_share": 0.188,
+      "clv_neg_share": 0.031
+     },
+     "all": {
+      "n": 86,
+      "games": 27,
+      "overs": 19,
+      "hit": 0.593,
+      "hit_ci": [
+       0.5119,
+       0.68
+      ],
+      "roi": 0.116,
+      "roi_ci": [
+       -0.0269,
+       0.2723
+      ],
+      "clv_mean": 0.0006,
+      "clv_ci": [
+       -0.0008,
+       0.0022
+      ],
+      "clv_pos_share": 0.093,
+      "clv_neg_share": 0.07
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 91,
+      "games": 14,
+      "overs": 23,
+      "hit": 0.582,
+      "hit_ci": null,
+      "roi": 0.0995,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 69,
+      "games": 14,
+      "overs": 9,
+      "hit": 0.565,
+      "hit_ci": [
+       0.4627,
+       0.6667
+      ],
+      "roi": 0.0663,
+      "roi_ci": [
+       -0.1361,
+       0.2669
+      ]
+     },
+     "all": {
+      "n": 160,
+      "games": 28,
+      "overs": 32,
+      "hit": 0.575,
+      "hit_ci": [
+       0.5125,
+       0.6424
+      ],
+      "roi": 0.0852,
+      "roi_ci": [
+       -0.0353,
+       0.2006
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 48,
+      "games": 13,
+      "overs": 14,
+      "hit": 0.583,
+      "hit_ci": null,
+      "roi": 0.0985,
+      "roi_ci": null,
+      "clv_mean": -0.0011,
+      "clv_ci": null,
+      "clv_pos_share": 0.042,
+      "clv_neg_share": 0.104
+     },
+     "test": {
+      "n": 29,
+      "games": 13,
+      "overs": 3,
+      "hit": 0.552,
+      "hit_ci": [
+       0.4374,
+       0.6473
+      ],
+      "roi": 0.0376,
+      "roi_ci": [
+       -0.1659,
+       0.2537
+      ],
+      "clv_mean": 0.0035,
+      "clv_ci": [
+       0.0006,
+       0.0074
+      ],
+      "clv_pos_share": 0.207,
+      "clv_neg_share": 0.034
+     },
+     "all": {
+      "n": 77,
+      "games": 26,
+      "overs": 17,
+      "hit": 0.571,
+      "hit_ci": [
+       0.5,
+       0.6534
+      ],
+      "roi": 0.0756,
+      "roi_ci": [
+       -0.0724,
+       0.2289
+      ],
+      "clv_mean": 0.0007,
+      "clv_ci": [
+       -0.0008,
+       0.0024
+      ],
+      "clv_pos_share": 0.104,
+      "clv_neg_share": 0.078
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 74,
+      "games": 14,
+      "overs": 18,
+      "hit": 0.608,
+      "hit_ci": null,
+      "roi": 0.1483,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 56,
+      "games": 14,
+      "overs": 3,
+      "hit": 0.482,
+      "hit_ci": [
+       0.3833,
+       0.5884
+      ],
+      "roi": -0.0901,
+      "roi_ci": [
+       -0.2803,
+       0.1272
+      ]
+     },
+     "all": {
+      "n": 130,
+      "games": 28,
+      "overs": 21,
+      "hit": 0.554,
+      "hit_ci": [
+       0.4828,
+       0.6286
+      ],
+      "roi": 0.0456,
+      "roi_ci": [
+       -0.0862,
+       0.1987
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 38,
+      "games": 12,
+      "overs": 8,
+      "hit": 0.553,
+      "hit_ci": null,
+      "roi": 0.0412,
+      "roi_ci": null,
+      "clv_mean": -0.0018,
+      "clv_ci": null,
+      "clv_pos_share": 0.026,
+      "clv_neg_share": 0.132
+     },
+     "test": {
+      "n": 23,
+      "games": 12,
+      "overs": 2,
+      "hit": 0.478,
+      "hit_ci": [
+       0.3333,
+       0.6154
+      ],
+      "roi": -0.1019,
+      "roi_ci": [
+       -0.3502,
+       0.1621
+      ],
+      "clv_mean": 0.0013,
+      "clv_ci": [
+       -0.0011,
+       0.0039
+      ],
+      "clv_pos_share": 0.13,
+      "clv_neg_share": 0.043
+     },
+     "all": {
+      "n": 61,
+      "games": 24,
+      "overs": 10,
+      "hit": 0.525,
+      "hit_ci": [
+       0.4375,
+       0.6141
+      ],
+      "roi": -0.0128,
+      "roi_ci": [
+       -0.1797,
+       0.1605
+      ],
+      "clv_mean": -0.0006,
+      "clv_ci": [
+       -0.0021,
+       0.0007
+      ],
+      "clv_pos_share": 0.066,
+      "clv_neg_share": 0.098
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 59,
+      "games": 14,
+      "overs": 11,
+      "hit": 0.627,
+      "hit_ci": null,
+      "roi": 0.1847,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 51,
+      "games": 14,
+      "overs": 3,
+      "hit": 0.471,
+      "hit_ci": [
+       0.3684,
+       0.5833
+      ],
+      "roi": -0.113,
+      "roi_ci": [
+       -0.3019,
+       0.1117
+      ]
+     },
+     "all": {
+      "n": 110,
+      "games": 28,
+      "overs": 14,
+      "hit": 0.555,
+      "hit_ci": [
+       0.4818,
+       0.6373
+      ],
+      "roi": 0.0467,
+      "roi_ci": [
+       -0.0895,
+       0.2014
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 30,
+      "games": 11,
+      "overs": 7,
+      "hit": 0.533,
+      "hit_ci": null,
+      "roi": 0.0052,
+      "roi_ci": null,
+      "clv_mean": -0.0018,
+      "clv_ci": null,
+      "clv_pos_share": 0.033,
+      "clv_neg_share": 0.133
+     },
+     "test": {
+      "n": 17,
+      "games": 10,
+      "overs": 1,
+      "hit": 0.471,
+      "hit_ci": [
+       0.2857,
+       0.5882
+      ],
+      "roi": -0.1162,
+      "roi_ci": [
+       -0.4134,
+       0.1267
+      ],
+      "clv_mean": -0.0004,
+      "clv_ci": [
+       -0.0024,
+       0.0021
+      ],
+      "clv_pos_share": 0.059,
+      "clv_neg_share": 0.059
+     },
+     "all": {
+      "n": 47,
+      "games": 21,
+      "overs": 8,
+      "hit": 0.511,
+      "hit_ci": [
+       0.4348,
+       0.6
+      ],
+      "roi": -0.0387,
+      "roi_ci": [
+       -0.1795,
+       0.1187
+      ],
+      "clv_mean": -0.0013,
+      "clv_ci": [
+       -0.0025,
+       -0.0
+      ],
+      "clv_pos_share": 0.043,
+      "clv_neg_share": 0.106
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 46,
+      "games": 13,
+      "overs": 8,
+      "hit": 0.609,
+      "hit_ci": null,
+      "roi": 0.1507,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 40,
+      "games": 14,
+      "overs": 0,
+      "hit": 0.4,
+      "hit_ci": [
+       0.2819,
+       0.5333
+      ],
+      "roi": -0.246,
+      "roi_ci": [
+       -0.4683,
+       0.0114
+      ]
+     },
+     "all": {
+      "n": 86,
+      "games": 27,
+      "overs": 8,
+      "hit": 0.512,
+      "hit_ci": [
+       0.4302,
+       0.5976
+      ],
+      "roi": -0.0338,
+      "roi_ci": [
+       -0.1716,
+       0.1284
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 24,
+      "games": 11,
+      "overs": 4,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0574,
+      "roi_ci": null,
+      "clv_mean": -0.0004,
+      "clv_ci": null,
+      "clv_pos_share": 0.042,
+      "clv_neg_share": 0.083
+     },
+     "test": {
+      "n": 10,
+      "games": 7,
+      "overs": 0,
+      "hit": 0.5,
+      "hit_ci": [
+       0.2222,
+       0.7
+      ],
+      "roi": -0.0606,
+      "roi_ci": [
+       -0.5307,
+       0.3164
+      ],
+      "clv_mean": 0.0013,
+      "clv_ci": [
+       0.0,
+       0.0042
+      ],
+      "clv_pos_share": 0.1,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 34,
+      "games": 18,
+      "overs": 4,
+      "hit": 0.5,
+      "hit_ci": [
+       0.3864,
+       0.6364
+      ],
+      "roi": -0.0583,
+      "roi_ci": [
+       -0.271,
+       0.1831
+      ],
+      "clv_mean": 0.0001,
+      "clv_ci": [
+       -0.0007,
+       0.0009
+      ],
+      "clv_pos_share": 0.059,
+      "clv_neg_share": 0.059
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 35,
+      "games": 13,
+      "overs": 5,
+      "hit": 0.571,
+      "hit_ci": null,
+      "roi": 0.0788,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 24,
+      "games": 10,
+      "overs": 0,
+      "hit": 0.5,
+      "hit_ci": [
+       0.35,
+       0.7038
+      ],
+      "roi": -0.0575,
+      "roi_ci": [
+       -0.3268,
+       0.2854
+      ]
+     },
+     "all": {
+      "n": 59,
+      "games": 23,
+      "overs": 5,
+      "hit": 0.542,
+      "hit_ci": [
+       0.4516,
+       0.6538
+      ],
+      "roi": 0.0233,
+      "roi_ci": [
+       -0.1463,
+       0.236
+      ]
+     }
+    }
+   },
+   "p_eq": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 54,
+      "games": 14,
+      "overs": 23,
+      "hit": 0.481,
+      "hit_ci": null,
+      "roi": -0.0934,
+      "roi_ci": null,
+      "clv_mean": 0.0004,
+      "clv_ci": null,
+      "clv_pos_share": 0.074,
+      "clv_neg_share": 0.056
+     },
+     "test": {
+      "n": 32,
+      "games": 13,
+      "overs": 7,
+      "hit": 0.562,
+      "hit_ci": [
+       0.3782,
+       0.7179
+      ],
+      "roi": 0.0577,
+      "roi_ci": [
+       -0.2822,
+       0.3515
+      ],
+      "clv_mean": 0.0036,
+      "clv_ci": [
+       0.0014,
+       0.0069
+      ],
+      "clv_pos_share": 0.188,
+      "clv_neg_share": 0.031
+     },
+     "all": {
+      "n": 86,
+      "games": 27,
+      "overs": 30,
+      "hit": 0.512,
+      "hit_ci": [
+       0.4246,
+       0.5934
+      ],
+      "roi": -0.0372,
+      "roi_ci": [
+       -0.1936,
+       0.1253
+      ],
+      "clv_mean": 0.0016,
+      "clv_ci": [
+       0.0004,
+       0.003
+      ],
+      "clv_pos_share": 0.116,
+      "clv_neg_share": 0.047
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 91,
+      "games": 14,
+      "overs": 43,
+      "hit": 0.473,
+      "hit_ci": null,
+      "roi": -0.1082,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 69,
+      "games": 14,
+      "overs": 25,
+      "hit": 0.565,
+      "hit_ci": [
+       0.4493,
+       0.7049
+      ],
+      "roi": 0.0671,
+      "roi_ci": [
+       -0.148,
+       0.3281
+      ]
+     },
+     "all": {
+      "n": 160,
+      "games": 28,
+      "overs": 68,
+      "hit": 0.512,
+      "hit_ci": [
+       0.4386,
+       0.5919
+      ],
+      "roi": -0.0326,
+      "roi_ci": [
+       -0.1624,
+       0.106
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 43,
+      "games": 13,
+      "overs": 18,
+      "hit": 0.512,
+      "hit_ci": null,
+      "roi": -0.0362,
+      "roi_ci": null,
+      "clv_mean": 0.0005,
+      "clv_ci": null,
+      "clv_pos_share": 0.093,
+      "clv_neg_share": 0.07
+     },
+     "test": {
+      "n": 27,
+      "games": 13,
+      "overs": 5,
+      "hit": 0.63,
+      "hit_ci": [
+       0.4444,
+       0.7944
+      ],
+      "roi": 0.1822,
+      "roi_ci": [
+       -0.1737,
+       0.4795
+      ],
+      "clv_mean": 0.0044,
+      "clv_ci": [
+       0.0016,
+       0.008
+      ],
+      "clv_pos_share": 0.185,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 70,
+      "games": 26,
+      "overs": 23,
+      "hit": 0.557,
+      "hit_ci": [
+       0.4655,
+       0.6494
+      ],
+      "roi": 0.048,
+      "roi_ci": [
+       -0.1403,
+       0.2329
+      ],
+      "clv_mean": 0.002,
+      "clv_ci": [
+       0.0005,
+       0.0037
+      ],
+      "clv_pos_share": 0.129,
+      "clv_neg_share": 0.043
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 69,
+      "games": 14,
+      "overs": 31,
+      "hit": 0.507,
+      "hit_ci": null,
+      "roi": -0.0424,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 57,
+      "games": 14,
+      "overs": 20,
+      "hit": 0.561,
+      "hit_ci": [
+       0.4561,
+       0.689
+      ],
+      "roi": 0.0592,
+      "roi_ci": [
+       -0.1275,
+       0.2916
+      ]
+     },
+     "all": {
+      "n": 126,
+      "games": 28,
+      "overs": 51,
+      "hit": 0.532,
+      "hit_ci": [
+       0.4662,
+       0.6032
+      ],
+      "roi": 0.0036,
+      "roi_ci": [
+       -0.1274,
+       0.1445
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 32,
+      "games": 13,
+      "overs": 15,
+      "hit": 0.562,
+      "hit_ci": null,
+      "roi": 0.0599,
+      "roi_ci": null,
+      "clv_mean": 0.0006,
+      "clv_ci": null,
+      "clv_pos_share": 0.125,
+      "clv_neg_share": 0.094
+     },
+     "test": {
+      "n": 22,
+      "games": 12,
+      "overs": 4,
+      "hit": 0.636,
+      "hit_ci": [
+       0.4399,
+       0.8126
+      ],
+      "roi": 0.1949,
+      "roi_ci": [
+       -0.1791,
+       0.5204
+      ],
+      "clv_mean": 0.0015,
+      "clv_ci": [
+       0.0,
+       0.0034
+      ],
+      "clv_pos_share": 0.091,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 54,
+      "games": 25,
+      "overs": 19,
+      "hit": 0.593,
+      "hit_ci": [
+       0.5,
+       0.6809
+      ],
+      "roi": 0.1149,
+      "roi_ci": [
+       -0.0586,
+       0.2796
+      ],
+      "clv_mean": 0.001,
+      "clv_ci": [
+       -0.0003,
+       0.0023
+      ],
+      "clv_pos_share": 0.111,
+      "clv_neg_share": 0.056
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 50,
+      "games": 14,
+      "overs": 25,
+      "hit": 0.58,
+      "hit_ci": null,
+      "roi": 0.0953,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 47,
+      "games": 14,
+      "overs": 16,
+      "hit": 0.596,
+      "hit_ci": [
+       0.4667,
+       0.7209
+      ],
+      "roi": 0.1242,
+      "roi_ci": [
+       -0.0956,
+       0.3524
+      ]
+     },
+     "all": {
+      "n": 97,
+      "games": 28,
+      "overs": 41,
+      "hit": 0.588,
+      "hit_ci": [
+       0.5165,
+       0.6569
+      ],
+      "roi": 0.1093,
+      "roi_ci": [
+       -0.0152,
+       0.2384
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 19,
+      "games": 8,
+      "overs": 9,
+      "hit": 0.579,
+      "hit_ci": null,
+      "roi": 0.0923,
+      "roi_ci": null,
+      "clv_mean": -0.0008,
+      "clv_ci": null,
+      "clv_pos_share": 0.105,
+      "clv_neg_share": 0.158
+     },
+     "test": {
+      "n": 9,
+      "games": 7,
+      "overs": 2,
+      "hit": 0.667,
+      "hit_ci": [
+       0.4,
+       0.8889
+      ],
+      "roi": 0.2523,
+      "roi_ci": [
+       -0.2514,
+       0.6703
+      ],
+      "clv_mean": 0.0,
+      "clv_ci": [
+       0.0,
+       0.0
+      ],
+      "clv_pos_share": 0.0,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 28,
+      "games": 15,
+      "overs": 11,
+      "hit": 0.607,
+      "hit_ci": [
+       0.5172,
+       0.7083
+      ],
+      "roi": 0.1438,
+      "roi_ci": [
+       -0.0231,
+       0.3255
+      ],
+      "clv_mean": -0.0005,
+      "clv_ci": [
+       -0.0026,
+       0.0013
+      ],
+      "clv_pos_share": 0.071,
+      "clv_neg_share": 0.107
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 32,
+      "games": 13,
+      "overs": 16,
+      "hit": 0.625,
+      "hit_ci": null,
+      "roi": 0.1813,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 28,
+      "games": 14,
+      "overs": 11,
+      "hit": 0.643,
+      "hit_ci": [
+       0.4583,
+       0.8
+      ],
+      "roi": 0.2138,
+      "roi_ci": [
+       -0.1032,
+       0.5247
+      ]
+     },
+     "all": {
+      "n": 60,
+      "games": 27,
+      "overs": 27,
+      "hit": 0.633,
+      "hit_ci": [
+       0.5455,
+       0.7167
+      ],
+      "roi": 0.1965,
+      "roi_ci": [
+       0.0245,
+       0.352
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 10,
+      "games": 6,
+      "overs": 7,
+      "hit": 0.6,
+      "hit_ci": null,
+      "roi": 0.1353,
+      "roi_ci": null,
+      "clv_mean": -0.0034,
+      "clv_ci": null,
+      "clv_pos_share": 0.0,
+      "clv_neg_share": 0.2
+     },
+     "test": {
+      "n": 3,
+      "games": 3,
+      "overs": 1,
+      "hit": 0.333,
+      "hit_ci": [
+       0.0,
+       0.6667
+      ],
+      "roi": -0.3743,
+      "roi_ci": [
+       -1.0,
+       0.2515
+      ],
+      "clv_mean": 0.0,
+      "clv_ci": [
+       0.0,
+       0.0
+      ],
+      "clv_pos_share": 0.0,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 13,
+      "games": 9,
+      "overs": 8,
+      "hit": 0.538,
+      "hit_ci": [
+       0.3846,
+       0.7273
+      ],
+      "roi": 0.0177,
+      "roi_ci": [
+       -0.2822,
+       0.3695
+      ],
+      "clv_mean": -0.0026,
+      "clv_ci": [
+       -0.0068,
+       0.0
+      ],
+      "clv_pos_share": 0.0,
+      "clv_neg_share": 0.154
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 18,
+      "games": 10,
+      "overs": 10,
+      "hit": 0.556,
+      "hit_ci": null,
+      "roi": 0.0529,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 12,
+      "games": 9,
+      "overs": 5,
+      "hit": 0.583,
+      "hit_ci": [
+       0.3636,
+       0.8
+      ],
+      "roi": 0.0996,
+      "roi_ci": [
+       -0.3146,
+       0.481
+      ]
+     },
+     "all": {
+      "n": 30,
+      "games": 19,
+      "overs": 15,
+      "hit": 0.567,
+      "hit_ci": [
+       0.4516,
+       0.6897
+      ],
+      "roi": 0.0716,
+      "roi_ci": [
+       -0.1529,
+       0.3338
+      ]
+     }
+    }
+   },
+   "p_sp": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 54,
+      "games": 14,
+      "overs": 9,
+      "hit": 0.444,
+      "hit_ci": null,
+      "roi": -0.164,
+      "roi_ci": null,
+      "clv_mean": 0.0006,
+      "clv_ci": null,
+      "clv_pos_share": 0.074,
+      "clv_neg_share": 0.056
+     },
+     "test": {
+      "n": 32,
+      "games": 13,
+      "overs": 10,
+      "hit": 0.656,
+      "hit_ci": [
+       0.5161,
+       0.7827
+      ],
+      "roi": 0.2337,
+      "roi_ci": [
+       -0.0291,
+       0.481
+      ],
+      "clv_mean": -0.0012,
+      "clv_ci": [
+       -0.0038,
+       0.0024
+      ],
+      "clv_pos_share": 0.062,
+      "clv_neg_share": 0.156
+     },
+     "all": {
+      "n": 86,
+      "games": 27,
+      "overs": 19,
+      "hit": 0.523,
+      "hit_ci": [
+       0.4268,
+       0.6334
+      ],
+      "roi": -0.016,
+      "roi_ci": [
+       -0.1996,
+       0.1787
+      ],
+      "clv_mean": -0.0001,
+      "clv_ci": [
+       -0.0013,
+       0.0013
+      ],
+      "clv_pos_share": 0.07,
+      "clv_neg_share": 0.093
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 90,
+      "games": 14,
+      "overs": 18,
+      "hit": 0.489,
+      "hit_ci": null,
+      "roi": -0.079,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 69,
+      "games": 14,
+      "overs": 18,
+      "hit": 0.58,
+      "hit_ci": [
+       0.4674,
+       0.6835
+      ],
+      "roi": 0.0944,
+      "roi_ci": [
+       -0.1016,
+       0.2988
+      ]
+     },
+     "all": {
+      "n": 159,
+      "games": 28,
+      "overs": 36,
+      "hit": 0.528,
+      "hit_ci": [
+       0.4561,
+       0.6063
+      ],
+      "roi": -0.0038,
+      "roi_ci": [
+       -0.1382,
+       0.1421
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 44,
+      "games": 13,
+      "overs": 9,
+      "hit": 0.477,
+      "hit_ci": null,
+      "roi": -0.1023,
+      "roi_ci": null,
+      "clv_mean": 0.0011,
+      "clv_ci": null,
+      "clv_pos_share": 0.091,
+      "clv_neg_share": 0.045
+     },
+     "test": {
+      "n": 25,
+      "games": 12,
+      "overs": 9,
+      "hit": 0.6,
+      "hit_ci": [
+       0.4583,
+       0.7504
+      ],
+      "roi": 0.1266,
+      "roi_ci": [
+       -0.1521,
+       0.3772
+      ],
+      "clv_mean": -0.0023,
+      "clv_ci": [
+       -0.0043,
+       -0.0005
+      ],
+      "clv_pos_share": 0.04,
+      "clv_neg_share": 0.16
+     },
+     "all": {
+      "n": 69,
+      "games": 25,
+      "overs": 18,
+      "hit": 0.522,
+      "hit_ci": [
+       0.4218,
+       0.6267
+      ],
+      "roi": -0.0194,
+      "roi_ci": [
+       -0.2043,
+       0.1752
+      ],
+      "clv_mean": -0.0001,
+      "clv_ci": [
+       -0.0013,
+       0.0011
+      ],
+      "clv_pos_share": 0.072,
+      "clv_neg_share": 0.087
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 73,
+      "games": 13,
+      "overs": 14,
+      "hit": 0.534,
+      "hit_ci": null,
+      "roi": 0.0063,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 55,
+      "games": 14,
+      "overs": 16,
+      "hit": 0.582,
+      "hit_ci": [
+       0.4996,
+       0.6731
+      ],
+      "roi": 0.0988,
+      "roi_ci": [
+       -0.0739,
+       0.2679
+      ]
+     },
+     "all": {
+      "n": 128,
+      "games": 27,
+      "overs": 30,
+      "hit": 0.555,
+      "hit_ci": [
+       0.483,
+       0.6339
+      ],
+      "roi": 0.0461,
+      "roi_ci": [
+       -0.0872,
+       0.1846
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 33,
+      "games": 12,
+      "overs": 4,
+      "hit": 0.424,
+      "hit_ci": null,
+      "roi": -0.2024,
+      "roi_ci": null,
+      "clv_mean": 0.0015,
+      "clv_ci": null,
+      "clv_pos_share": 0.121,
+      "clv_neg_share": 0.061
+     },
+     "test": {
+      "n": 16,
+      "games": 9,
+      "overs": 4,
+      "hit": 0.625,
+      "hit_ci": [
+       0.4375,
+       0.7895
+      ],
+      "roi": 0.1737,
+      "roi_ci": [
+       -0.1944,
+       0.5257
+      ],
+      "clv_mean": -0.002,
+      "clv_ci": [
+       -0.0053,
+       0.0011
+      ],
+      "clv_pos_share": 0.062,
+      "clv_neg_share": 0.125
+     },
+     "all": {
+      "n": 49,
+      "games": 21,
+      "overs": 8,
+      "hit": 0.49,
+      "hit_ci": [
+       0.3556,
+       0.6429
+      ],
+      "roi": -0.0796,
+      "roi_ci": [
+       -0.3309,
+       0.2113
+      ],
+      "clv_mean": 0.0004,
+      "clv_ci": [
+       -0.0015,
+       0.0021
+      ],
+      "clv_pos_share": 0.102,
+      "clv_neg_share": 0.082
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 57,
+      "games": 13,
+      "overs": 7,
+      "hit": 0.526,
+      "hit_ci": null,
+      "roi": -0.0088,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 41,
+      "games": 13,
+      "overs": 11,
+      "hit": 0.61,
+      "hit_ci": [
+       0.5,
+       0.718
+      ],
+      "roi": 0.1508,
+      "roi_ci": [
+       -0.0575,
+       0.3681
+      ]
+     },
+     "all": {
+      "n": 98,
+      "games": 26,
+      "overs": 18,
+      "hit": 0.561,
+      "hit_ci": [
+       0.4694,
+       0.6535
+      ],
+      "roi": 0.058,
+      "roi_ci": [
+       -0.1186,
+       0.2487
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 26,
+      "games": 11,
+      "overs": 3,
+      "hit": 0.462,
+      "hit_ci": null,
+      "roi": -0.1324,
+      "roi_ci": null,
+      "clv_mean": 0.0003,
+      "clv_ci": null,
+      "clv_pos_share": 0.077,
+      "clv_neg_share": 0.077
+     },
+     "test": {
+      "n": 8,
+      "games": 7,
+      "overs": 2,
+      "hit": 0.625,
+      "hit_ci": [
+       0.375,
+       0.875
+      ],
+      "roi": 0.1732,
+      "roi_ci": [
+       -0.1955,
+       0.6425
+      ],
+      "clv_mean": -0.0015,
+      "clv_ci": [
+       -0.0077,
+       0.0036
+      ],
+      "clv_pos_share": 0.125,
+      "clv_neg_share": 0.125
+     },
+     "all": {
+      "n": 34,
+      "games": 18,
+      "overs": 5,
+      "hit": 0.5,
+      "hit_ci": [
+       0.3541,
+       0.7028
+      ],
+      "roi": -0.0605,
+      "roi_ci": [
+       -0.3419,
+       0.3227
+      ],
+      "clv_mean": -0.0001,
+      "clv_ci": [
+       -0.0018,
+       0.0015
+      ],
+      "clv_pos_share": 0.088,
+      "clv_neg_share": 0.088
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 43,
+      "games": 13,
+      "overs": 6,
+      "hit": 0.558,
+      "hit_ci": null,
+      "roi": 0.0509,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 24,
+      "games": 10,
+      "overs": 8,
+      "hit": 0.542,
+      "hit_ci": [
+       0.4,
+       0.68
+      ],
+      "roi": 0.0235,
+      "roi_ci": [
+       -0.2705,
+       0.2865
+      ]
+     },
+     "all": {
+      "n": 67,
+      "games": 23,
+      "overs": 14,
+      "hit": 0.552,
+      "hit_ci": [
+       0.4444,
+       0.6667
+      ],
+      "roi": 0.041,
+      "roi_ci": [
+       -0.1752,
+       0.2691
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 11,
+      "games": 6,
+      "overs": 2,
+      "hit": 0.455,
+      "hit_ci": null,
+      "roi": -0.1446,
+      "roi_ci": null,
+      "clv_mean": -0.0009,
+      "clv_ci": null,
+      "clv_pos_share": 0.091,
+      "clv_neg_share": 0.182
+     },
+     "test": {
+      "n": 4,
+      "games": 4,
+      "overs": 1,
+      "hit": 0.75,
+      "hit_ci": [
+       0.5,
+       1.0
+      ],
+      "roi": 0.4079,
+      "roi_ci": [
+       -0.5307,
+       0.8772
+      ],
+      "clv_mean": 0.0031,
+      "clv_ci": [
+       0.0,
+       0.0094
+      ],
+      "clv_pos_share": 0.25,
+      "clv_neg_share": 0.0
+     },
+     "all": {
+      "n": 15,
+      "games": 10,
+      "overs": 3,
+      "hit": 0.533,
+      "hit_ci": [
+       0.3326,
+       0.7692
+      ],
+      "roi": 0.0027,
+      "roi_ci": [
+       -0.4064,
+       0.4458
+      ],
+      "clv_mean": 0.0002,
+      "clv_ci": [
+       -0.0017,
+       0.0024
+      ],
+      "clv_pos_share": 0.133,
+      "clv_neg_share": 0.133
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 18,
+      "games": 10,
+      "overs": 3,
+      "hit": 0.444,
+      "hit_ci": null,
+      "roi": -0.1651,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 14,
+      "games": 8,
+      "overs": 6,
+      "hit": 0.714,
+      "hit_ci": [
+       0.5,
+       0.9231
+      ],
+      "roi": 0.3506,
+      "roi_ci": [
+       -0.0575,
+       0.7587
+      ]
+     },
+     "all": {
+      "n": 32,
+      "games": 18,
+      "overs": 9,
+      "hit": 0.562,
+      "hit_ci": [
+       0.4074,
+       0.7145
+      ],
+      "roi": 0.0605,
+      "roi_ci": [
+       -0.2461,
+       0.3419
+      ]
+     }
+    }
+   }
+  },
+  "receptions": {
+   "vf_p": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 182,
+      "games": 14,
+      "overs": 75,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0605,
+      "roi_ci": null,
+      "clv_mean": 0.0124,
+      "clv_ci": null,
+      "clv_pos_share": 0.368,
+      "clv_neg_share": 0.159
+     },
+     "test": {
+      "n": 214,
+      "games": 16,
+      "overs": 101,
+      "hit": 0.472,
+      "hit_ci": [
+       0.3889,
+       0.5503
+      ],
+      "roi": -0.118,
+      "roi_ci": [
+       -0.2724,
+       0.0348
+      ],
+      "clv_mean": 0.0101,
+      "clv_ci": [
+       0.0008,
+       0.0207
+      ],
+      "clv_pos_share": 0.444,
+      "clv_neg_share": 0.299
+     },
+     "all": {
+      "n": 396,
+      "games": 30,
+      "overs": 176,
+      "hit": 0.485,
+      "hit_ci": [
+       0.4364,
+       0.5344
+      ],
+      "roi": -0.0916,
+      "roi_ci": [
+       -0.184,
+       0.0039
+      ],
+      "clv_mean": 0.0112,
+      "clv_ci": [
+       0.0054,
+       0.017
+      ],
+      "clv_pos_share": 0.409,
+      "clv_neg_share": 0.235
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 182,
+      "games": 14,
+      "overs": 78,
+      "hit": 0.473,
+      "hit_ci": null,
+      "roi": -0.1212,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 214,
+      "games": 16,
+      "overs": 97,
+      "hit": 0.449,
+      "hit_ci": [
+       0.3732,
+       0.5297
+      ],
+      "roi": -0.1863,
+      "roi_ci": [
+       -0.3368,
+       -0.0492
+      ]
+     },
+     "all": {
+      "n": 396,
+      "games": 30,
+      "overs": 175,
+      "hit": 0.46,
+      "hit_ci": [
+       0.4045,
+       0.5134
+      ],
+      "roi": -0.1564,
+      "roi_ci": [
+       -0.2486,
+       -0.0552
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 144,
+      "games": 14,
+      "overs": 57,
+      "hit": 0.493,
+      "hit_ci": null,
+      "roi": -0.079,
+      "roi_ci": null,
+      "clv_mean": 0.0154,
+      "clv_ci": null,
+      "clv_pos_share": 0.41,
+      "clv_neg_share": 0.139
+     },
+     "test": {
+      "n": 171,
+      "games": 16,
+      "overs": 75,
+      "hit": 0.462,
+      "hit_ci": [
+       0.3693,
+       0.5603
+      ],
+      "roi": -0.1312,
+      "roi_ci": [
+       -0.319,
+       0.0465
+      ],
+      "clv_mean": 0.0101,
+      "clv_ci": [
+       -0.0035,
+       0.0221
+      ],
+      "clv_pos_share": 0.45,
+      "clv_neg_share": 0.287
+     },
+     "all": {
+      "n": 315,
+      "games": 30,
+      "overs": 132,
+      "hit": 0.476,
+      "hit_ci": [
+       0.4202,
+       0.5346
+      ],
+      "roi": -0.1073,
+      "roi_ci": [
+       -0.219,
+       0.0014
+      ],
+      "clv_mean": 0.0125,
+      "clv_ci": [
+       0.0053,
+       0.0194
+      ],
+      "clv_pos_share": 0.432,
+      "clv_neg_share": 0.219
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 139,
+      "games": 14,
+      "overs": 54,
+      "hit": 0.468,
+      "hit_ci": null,
+      "roi": -0.1432,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 175,
+      "games": 16,
+      "overs": 79,
+      "hit": 0.429,
+      "hit_ci": [
+       0.3428,
+       0.5121
+      ],
+      "roi": -0.2183,
+      "roi_ci": [
+       -0.3914,
+       -0.0572
+      ]
+     },
+     "all": {
+      "n": 314,
+      "games": 30,
+      "overs": 133,
+      "hit": 0.446,
+      "hit_ci": [
+       0.3903,
+       0.505
+      ],
+      "roi": -0.185,
+      "roi_ci": [
+       -0.2959,
+       -0.0759
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 120,
+      "games": 14,
+      "overs": 46,
+      "hit": 0.467,
+      "hit_ci": null,
+      "roi": -0.1311,
+      "roi_ci": null,
+      "clv_mean": 0.0133,
+      "clv_ci": null,
+      "clv_pos_share": 0.4,
+      "clv_neg_share": 0.142
+     },
+     "test": {
+      "n": 140,
+      "games": 16,
+      "overs": 58,
+      "hit": 0.479,
+      "hit_ci": [
+       0.3923,
+       0.5776
+      ],
+      "roi": -0.097,
+      "roi_ci": [
+       -0.2939,
+       0.0825
+      ],
+      "clv_mean": 0.0151,
+      "clv_ci": [
+       0.0024,
+       0.0287
+      ],
+      "clv_pos_share": 0.5,
+      "clv_neg_share": 0.264
+     },
+     "all": {
+      "n": 260,
+      "games": 30,
+      "overs": 104,
+      "hit": 0.473,
+      "hit_ci": [
+       0.4154,
+       0.5318
+      ],
+      "roi": -0.1128,
+      "roi_ci": [
+       -0.2222,
+       -0.0033
+      ],
+      "clv_mean": 0.0143,
+      "clv_ci": [
+       0.0067,
+       0.0225
+      ],
+      "clv_pos_share": 0.454,
+      "clv_neg_share": 0.208
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 119,
+      "games": 14,
+      "overs": 45,
+      "hit": 0.462,
+      "hit_ci": null,
+      "roi": -0.1534,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 145,
+      "games": 16,
+      "overs": 61,
+      "hit": 0.441,
+      "hit_ci": [
+       0.3545,
+       0.5271
+      ],
+      "roi": -0.1957,
+      "roi_ci": [
+       -0.3566,
+       -0.0256
+      ]
+     },
+     "all": {
+      "n": 264,
+      "games": 30,
+      "overs": 106,
+      "hit": 0.451,
+      "hit_ci": [
+       0.3978,
+       0.5074
+      ],
+      "roi": -0.1766,
+      "roi_ci": [
+       -0.2866,
+       -0.0683
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 94,
+      "games": 14,
+      "overs": 33,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0549,
+      "roi_ci": null,
+      "clv_mean": 0.0125,
+      "clv_ci": null,
+      "clv_pos_share": 0.404,
+      "clv_neg_share": 0.128
+     },
+     "test": {
+      "n": 111,
+      "games": 16,
+      "overs": 44,
+      "hit": 0.486,
+      "hit_ci": [
+       0.3941,
+       0.5825
+      ],
+      "roi": -0.0608,
+      "roi_ci": [
+       -0.263,
+       0.1408
+      ],
+      "clv_mean": 0.0163,
+      "clv_ci": [
+       0.0015,
+       0.0296
+      ],
+      "clv_pos_share": 0.523,
+      "clv_neg_share": 0.261
+     },
+     "all": {
+      "n": 205,
+      "games": 30,
+      "overs": 77,
+      "hit": 0.493,
+      "hit_ci": [
+       0.4333,
+       0.5569
+      ],
+      "roi": -0.0581,
+      "roi_ci": [
+       -0.1742,
+       0.076
+      ],
+      "clv_mean": 0.0146,
+      "clv_ci": [
+       0.0055,
+       0.0226
+      ],
+      "clv_pos_share": 0.468,
+      "clv_neg_share": 0.2
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 88,
+      "games": 14,
+      "overs": 33,
+      "hit": 0.432,
+      "hit_ci": null,
+      "roi": -0.1953,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 109,
+      "games": 16,
+      "overs": 43,
+      "hit": 0.413,
+      "hit_ci": [
+       0.3186,
+       0.5052
+      ],
+      "roi": -0.2449,
+      "roi_ci": [
+       -0.4214,
+       -0.0509
+      ]
+     },
+     "all": {
+      "n": 197,
+      "games": 30,
+      "overs": 76,
+      "hit": 0.421,
+      "hit_ci": [
+       0.3631,
+       0.4794
+      ],
+      "roi": -0.2227,
+      "roi_ci": [
+       -0.3365,
+       -0.0967
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 59,
+      "games": 14,
+      "overs": 18,
+      "hit": 0.492,
+      "hit_ci": null,
+      "roi": -0.0769,
+      "roi_ci": null,
+      "clv_mean": 0.0161,
+      "clv_ci": null,
+      "clv_pos_share": 0.424,
+      "clv_neg_share": 0.085
+     },
+     "test": {
+      "n": 65,
+      "games": 16,
+      "overs": 22,
+      "hit": 0.477,
+      "hit_ci": [
+       0.4,
+       0.5606
+      ],
+      "roi": -0.0716,
+      "roi_ci": [
+       -0.238,
+       0.1141
+      ],
+      "clv_mean": 0.0294,
+      "clv_ci": [
+       0.0151,
+       0.042
+      ],
+      "clv_pos_share": 0.631,
+      "clv_neg_share": 0.185
+     },
+     "all": {
+      "n": 124,
+      "games": 30,
+      "overs": 40,
+      "hit": 0.484,
+      "hit_ci": [
+       0.425,
+       0.5433
+      ],
+      "roi": -0.0741,
+      "roi_ci": [
+       -0.186,
+       0.0498
+      ],
+      "clv_mean": 0.0231,
+      "clv_ci": [
+       0.0145,
+       0.0312
+      ],
+      "clv_pos_share": 0.532,
+      "clv_neg_share": 0.137
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 58,
+      "games": 14,
+      "overs": 19,
+      "hit": 0.448,
+      "hit_ci": null,
+      "roi": -0.1689,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 65,
+      "games": 15,
+      "overs": 24,
+      "hit": 0.385,
+      "hit_ci": [
+       0.2786,
+       0.5
+      ],
+      "roi": -0.2916,
+      "roi_ci": [
+       -0.4866,
+       -0.0761
+      ]
+     },
+     "all": {
+      "n": 123,
+      "games": 29,
+      "overs": 43,
+      "hit": 0.415,
+      "hit_ci": [
+       0.3361,
+       0.4912
+      ],
+      "roi": -0.2337,
+      "roi_ci": [
+       -0.3702,
+       -0.09
+      ]
+     }
+    }
+   },
+   "med_p": {
+    "thr0.05_open": {
+     "dev": {
+      "n": 117,
+      "games": 14,
+      "overs": 56,
+      "hit": 0.53,
+      "hit_ci": null,
+      "roi": 0.0452,
+      "roi_ci": null,
+      "clv_mean": 0.0123,
+      "clv_ci": null,
+      "clv_pos_share": 0.402,
+      "clv_neg_share": 0.154
+     },
+     "test": {
+      "n": 125,
+      "games": 16,
+      "overs": 64,
+      "hit": 0.48,
+      "hit_ci": [
+       0.4233,
+       0.5403
+      ],
+      "roi": -0.0324,
+      "roi_ci": [
+       -0.1472,
+       0.0872
+      ],
+      "clv_mean": 0.0084,
+      "clv_ci": [
+       -0.0044,
+       0.0211
+      ],
+      "clv_pos_share": 0.408,
+      "clv_neg_share": 0.376
+     },
+     "all": {
+      "n": 242,
+      "games": 30,
+      "overs": 120,
+      "hit": 0.504,
+      "hit_ci": [
+       0.4506,
+       0.5537
+      ],
+      "roi": 0.0051,
+      "roi_ci": [
+       -0.0927,
+       0.119
+      ],
+      "clv_mean": 0.0103,
+      "clv_ci": [
+       0.0025,
+       0.0179
+      ],
+      "clv_pos_share": 0.405,
+      "clv_neg_share": 0.269
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 113,
+      "games": 14,
+      "overs": 52,
+      "hit": 0.487,
+      "hit_ci": null,
+      "roi": -0.0374,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 125,
+      "games": 16,
+      "overs": 66,
+      "hit": 0.432,
+      "hit_ci": [
+       0.3577,
+       0.5175
+      ],
+      "roi": -0.1622,
+      "roi_ci": [
+       -0.3104,
+       -0.0092
+      ]
+     },
+     "all": {
+      "n": 238,
+      "games": 30,
+      "overs": 118,
+      "hit": 0.458,
+      "hit_ci": [
+       0.3928,
+       0.5219
+      ],
+      "roi": -0.1029,
+      "roi_ci": [
+       -0.2355,
+       0.0251
+      ]
+     }
+    }
+   },
+   "p_mc": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 110,
+      "games": 14,
+      "overs": 23,
+      "hit": 0.527,
+      "hit_ci": null,
+      "roi": -0.0332,
+      "roi_ci": null,
+      "clv_mean": 0.0068,
+      "clv_ci": null,
+      "clv_pos_share": 0.3,
+      "clv_neg_share": 0.2
+     },
+     "test": {
+      "n": 106,
+      "games": 14,
+      "overs": 11,
+      "hit": 0.528,
+      "hit_ci": [
+       0.4433,
+       0.6
+      ],
+      "roi": 0.0231,
+      "roi_ci": [
+       -0.1412,
+       0.1761
+      ],
+      "clv_mean": 0.0054,
+      "clv_ci": [
+       -0.0005,
+       0.0116
+      ],
+      "clv_pos_share": 0.472,
+      "clv_neg_share": 0.283
+     },
+     "all": {
+      "n": 216,
+      "games": 28,
+      "overs": 34,
+      "hit": 0.528,
+      "hit_ci": [
+       0.4755,
+       0.5808
+      ],
+      "roi": -0.0056,
+      "roi_ci": [
+       -0.1211,
+       0.1061
+      ],
+      "clv_mean": 0.0061,
+      "clv_ci": [
+       0.0021,
+       0.0101
+      ],
+      "clv_pos_share": 0.384,
+      "clv_neg_share": 0.241
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 120,
+      "games": 14,
+      "overs": 27,
+      "hit": 0.533,
+      "hit_ci": null,
+      "roi": -0.0276,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 121,
+      "games": 14,
+      "overs": 10,
+      "hit": 0.529,
+      "hit_ci": [
+       0.4568,
+       0.6064
+      ],
+      "roi": 0.0035,
+      "roi_ci": [
+       -0.1507,
+       0.1554
+      ]
+     },
+     "all": {
+      "n": 241,
+      "games": 28,
+      "overs": 37,
+      "hit": 0.531,
+      "hit_ci": [
+       0.4803,
+       0.5841
+      ],
+      "roi": -0.012,
+      "roi_ci": [
+       -0.1218,
+       0.0901
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 92,
+      "games": 14,
+      "overs": 17,
+      "hit": 0.522,
+      "hit_ci": null,
+      "roi": -0.0492,
+      "roi_ci": null,
+      "clv_mean": 0.0075,
+      "clv_ci": null,
+      "clv_pos_share": 0.326,
+      "clv_neg_share": 0.228
+     },
+     "test": {
+      "n": 97,
+      "games": 14,
+      "overs": 7,
+      "hit": 0.526,
+      "hit_ci": [
+       0.4457,
+       0.6064
+      ],
+      "roi": 0.0204,
+      "roi_ci": [
+       -0.1318,
+       0.1796
+      ],
+      "clv_mean": 0.0057,
+      "clv_ci": [
+       0.0002,
+       0.0128
+      ],
+      "clv_pos_share": 0.474,
+      "clv_neg_share": 0.268
+     },
+     "all": {
+      "n": 189,
+      "games": 28,
+      "overs": 24,
+      "hit": 0.524,
+      "hit_ci": [
+       0.4608,
+       0.5816
+      ],
+      "roi": -0.0135,
+      "roi_ci": [
+       -0.1305,
+       0.0987
+      ],
+      "clv_mean": 0.0066,
+      "clv_ci": [
+       0.0024,
+       0.011
+      ],
+      "clv_pos_share": 0.402,
+      "clv_neg_share": 0.249
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 95,
+      "games": 14,
+      "overs": 18,
+      "hit": 0.537,
+      "hit_ci": null,
+      "roi": -0.0354,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 110,
+      "games": 14,
+      "overs": 9,
+      "hit": 0.527,
+      "hit_ci": [
+       0.4528,
+       0.5946
+      ],
+      "roi": 0.007,
+      "roi_ci": [
+       -0.1366,
+       0.1507
+      ]
+     },
+     "all": {
+      "n": 205,
+      "games": 28,
+      "overs": 27,
+      "hit": 0.532,
+      "hit_ci": [
+       0.4796,
+       0.5811
+      ],
+      "roi": -0.0127,
+      "roi_ci": [
+       -0.11,
+       0.0818
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 81,
+      "games": 14,
+      "overs": 13,
+      "hit": 0.519,
+      "hit_ci": null,
+      "roi": -0.0583,
+      "roi_ci": null,
+      "clv_mean": 0.006,
+      "clv_ci": null,
+      "clv_pos_share": 0.309,
+      "clv_neg_share": 0.21
+     },
+     "test": {
+      "n": 83,
+      "games": 14,
+      "overs": 4,
+      "hit": 0.518,
+      "hit_ci": [
+       0.4305,
+       0.6133
+      ],
+      "roi": 0.0134,
+      "roi_ci": [
+       -0.1959,
+       0.1988
+      ],
+      "clv_mean": 0.0114,
+      "clv_ci": [
+       0.0053,
+       0.0185
+      ],
+      "clv_pos_share": 0.53,
+      "clv_neg_share": 0.217
+     },
+     "all": {
+      "n": 164,
+      "games": 28,
+      "overs": 17,
+      "hit": 0.518,
+      "hit_ci": [
+       0.4593,
+       0.5789
+      ],
+      "roi": -0.022,
+      "roi_ci": [
+       -0.1487,
+       0.1031
+      ],
+      "clv_mean": 0.0088,
+      "clv_ci": [
+       0.0047,
+       0.013
+      ],
+      "clv_pos_share": 0.421,
+      "clv_neg_share": 0.213
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 85,
+      "games": 14,
+      "overs": 16,
+      "hit": 0.518,
+      "hit_ci": null,
+      "roi": -0.0751,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 95,
+      "games": 14,
+      "overs": 4,
+      "hit": 0.526,
+      "hit_ci": [
+       0.4404,
+       0.6112
+      ],
+      "roi": 0.0065,
+      "roi_ci": [
+       -0.1596,
+       0.1705
+      ]
+     },
+     "all": {
+      "n": 180,
+      "games": 28,
+      "overs": 20,
+      "hit": 0.522,
+      "hit_ci": [
+       0.4655,
+       0.5789
+      ],
+      "roi": -0.032,
+      "roi_ci": [
+       -0.1365,
+       0.0802
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 64,
+      "games": 14,
+      "overs": 10,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0976,
+      "roi_ci": null,
+      "clv_mean": 0.0071,
+      "clv_ci": null,
+      "clv_pos_share": 0.312,
+      "clv_neg_share": 0.188
+     },
+     "test": {
+      "n": 74,
+      "games": 14,
+      "overs": 4,
+      "hit": 0.514,
+      "hit_ci": [
+       0.4058,
+       0.6154
+      ],
+      "roi": 0.0098,
+      "roi_ci": [
+       -0.2069,
+       0.221
+      ],
+      "clv_mean": 0.014,
+      "clv_ci": [
+       0.0086,
+       0.0205
+      ],
+      "clv_pos_share": 0.554,
+      "clv_neg_share": 0.189
+     },
+     "all": {
+      "n": 138,
+      "games": 28,
+      "overs": 14,
+      "hit": 0.507,
+      "hit_ci": [
+       0.4365,
+       0.5694
+      ],
+      "roi": -0.04,
+      "roi_ci": [
+       -0.1832,
+       0.0936
+      ],
+      "clv_mean": 0.0108,
+      "clv_ci": [
+       0.0064,
+       0.0154
+      ],
+      "clv_pos_share": 0.442,
+      "clv_neg_share": 0.188
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 64,
+      "games": 14,
+      "overs": 9,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0939,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 79,
+      "games": 14,
+      "overs": 3,
+      "hit": 0.519,
+      "hit_ci": [
+       0.4305,
+       0.6087
+      ],
+      "roi": -0.0103,
+      "roi_ci": [
+       -0.1896,
+       0.1676
+      ]
+     },
+     "all": {
+      "n": 143,
+      "games": 28,
+      "overs": 12,
+      "hit": 0.51,
+      "hit_ci": [
+       0.4414,
+       0.5794
+      ],
+      "roi": -0.0477,
+      "roi_ci": [
+       -0.1844,
+       0.0777
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 49,
+      "games": 14,
+      "overs": 8,
+      "hit": 0.51,
+      "hit_ci": null,
+      "roi": -0.0711,
+      "roi_ci": null,
+      "clv_mean": 0.0071,
+      "clv_ci": null,
+      "clv_pos_share": 0.265,
+      "clv_neg_share": 0.143
+     },
+     "test": {
+      "n": 46,
+      "games": 14,
+      "overs": 0,
+      "hit": 0.565,
+      "hit_ci": [
+       0.4524,
+       0.6667
+      ],
+      "roi": 0.113,
+      "roi_ci": [
+       -0.1183,
+       0.3481
+      ],
+      "clv_mean": 0.0215,
+      "clv_ci": [
+       0.0144,
+       0.0289
+      ],
+      "clv_pos_share": 0.63,
+      "clv_neg_share": 0.087
+     },
+     "all": {
+      "n": 95,
+      "games": 28,
+      "overs": 8,
+      "hit": 0.537,
+      "hit_ci": [
+       0.4598,
+       0.6136
+      ],
+      "roi": 0.0181,
+      "roi_ci": [
+       -0.1274,
+       0.169
+      ],
+      "clv_mean": 0.0141,
+      "clv_ci": [
+       0.0092,
+       0.0198
+      ],
+      "clv_pos_share": 0.442,
+      "clv_neg_share": 0.116
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 54,
+      "games": 14,
+      "overs": 8,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0989,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 53,
+      "games": 14,
+      "overs": 2,
+      "hit": 0.509,
+      "hit_ci": [
+       0.3898,
+       0.64
+      ],
+      "roi": -0.035,
+      "roi_ci": [
+       -0.2607,
+       0.2173
+      ]
+     },
+     "all": {
+      "n": 107,
+      "games": 28,
+      "overs": 10,
+      "hit": 0.505,
+      "hit_ci": [
+       0.4327,
+       0.5731
+      ],
+      "roi": -0.0673,
+      "roi_ci": [
+       -0.2041,
+       0.0723
+      ]
+     }
+    }
+   },
+   "p_eq": {
+    "thr0.0_open": {
+     "dev": {
+      "n": 110,
+      "games": 14,
+      "overs": 50,
+      "hit": 0.482,
+      "hit_ci": null,
+      "roi": -0.1138,
+      "roi_ci": null,
+      "clv_mean": 0.0054,
+      "clv_ci": null,
+      "clv_pos_share": 0.318,
+      "clv_neg_share": 0.182
+     },
+     "test": {
+      "n": 106,
+      "games": 14,
+      "overs": 41,
+      "hit": 0.547,
+      "hit_ci": [
+       0.4667,
+       0.6382
+      ],
+      "roi": 0.0583,
+      "roi_ci": [
+       -0.1072,
+       0.2383
+      ],
+      "clv_mean": 0.0044,
+      "clv_ci": [
+       -0.0006,
+       0.0095
+      ],
+      "clv_pos_share": 0.434,
+      "clv_neg_share": 0.321
+     },
+     "all": {
+      "n": 216,
+      "games": 28,
+      "overs": 91,
+      "hit": 0.514,
+      "hit_ci": [
+       0.4545,
+       0.567
+      ],
+      "roi": -0.0294,
+      "roi_ci": [
+       -0.1366,
+       0.088
+      ],
+      "clv_mean": 0.0049,
+      "clv_ci": [
+       0.0018,
+       0.0083
+      ],
+      "clv_pos_share": 0.375,
+      "clv_neg_share": 0.25
+     }
+    },
+    "thr0.0_close": {
+     "dev": {
+      "n": 120,
+      "games": 14,
+      "overs": 53,
+      "hit": 0.467,
+      "hit_ci": null,
+      "roi": -0.1479,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 121,
+      "games": 14,
+      "overs": 51,
+      "hit": 0.504,
+      "hit_ci": [
+       0.4354,
+       0.5726
+      ],
+      "roi": -0.0379,
+      "roi_ci": [
+       -0.1842,
+       0.1139
+      ]
+     },
+     "all": {
+      "n": 241,
+      "games": 28,
+      "overs": 104,
+      "hit": 0.485,
+      "hit_ci": [
+       0.4398,
+       0.5319
+      ],
+      "roi": -0.0927,
+      "roi_ci": [
+       -0.1911,
+       0.0041
+      ]
+     }
+    },
+    "thr0.03_open": {
+     "dev": {
+      "n": 82,
+      "games": 14,
+      "overs": 35,
+      "hit": 0.512,
+      "hit_ci": null,
+      "roi": -0.0545,
+      "roi_ci": null,
+      "clv_mean": 0.0085,
+      "clv_ci": null,
+      "clv_pos_share": 0.354,
+      "clv_neg_share": 0.171
+     },
+     "test": {
+      "n": 81,
+      "games": 14,
+      "overs": 28,
+      "hit": 0.543,
+      "hit_ci": [
+       0.4545,
+       0.6338
+      ],
+      "roi": 0.0575,
+      "roi_ci": [
+       -0.1396,
+       0.249
+      ],
+      "clv_mean": 0.0055,
+      "clv_ci": [
+       -0.0001,
+       0.0106
+      ],
+      "clv_pos_share": 0.444,
+      "clv_neg_share": 0.284
+     },
+     "all": {
+      "n": 163,
+      "games": 28,
+      "overs": 63,
+      "hit": 0.528,
+      "hit_ci": [
+       0.4713,
+       0.5909
+      ],
+      "roi": 0.0012,
+      "roi_ci": [
+       -0.1217,
+       0.1334
+      ],
+      "clv_mean": 0.007,
+      "clv_ci": [
+       0.0035,
+       0.0108
+      ],
+      "clv_pos_share": 0.399,
+      "clv_neg_share": 0.227
+     }
+    },
+    "thr0.03_close": {
+     "dev": {
+      "n": 85,
+      "games": 14,
+      "overs": 36,
+      "hit": 0.459,
+      "hit_ci": null,
+      "roi": -0.1724,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 98,
+      "games": 14,
+      "overs": 39,
+      "hit": 0.52,
+      "hit_ci": [
+       0.4314,
+       0.61
+      ],
+      "roi": 0.0009,
+      "roi_ci": [
+       -0.1692,
+       0.1714
+      ]
+     },
+     "all": {
+      "n": 183,
+      "games": 28,
+      "overs": 75,
+      "hit": 0.492,
+      "hit_ci": [
+       0.4245,
+       0.5568
+      ],
+      "roi": -0.0796,
+      "roi_ci": [
+       -0.2023,
+       0.0484
+      ]
+     }
+    },
+    "thr0.05_open": {
+     "dev": {
+      "n": 70,
+      "games": 14,
+      "overs": 29,
+      "hit": 0.486,
+      "hit_ci": null,
+      "roi": -0.1115,
+      "roi_ci": null,
+      "clv_mean": 0.0081,
+      "clv_ci": null,
+      "clv_pos_share": 0.314,
+      "clv_neg_share": 0.171
+     },
+     "test": {
+      "n": 63,
+      "games": 14,
+      "overs": 23,
+      "hit": 0.571,
+      "hit_ci": [
+       0.4997,
+       0.6558
+      ],
+      "roi": 0.1159,
+      "roi_ci": [
+       -0.0467,
+       0.281
+      ],
+      "clv_mean": 0.0079,
+      "clv_ci": [
+       0.001,
+       0.0141
+      ],
+      "clv_pos_share": 0.46,
+      "clv_neg_share": 0.27
+     },
+     "all": {
+      "n": 133,
+      "games": 28,
+      "overs": 52,
+      "hit": 0.526,
+      "hit_ci": [
+       0.4637,
+       0.5929
+      ],
+      "roi": -0.0038,
+      "roi_ci": [
+       -0.1359,
+       0.1258
+      ],
+      "clv_mean": 0.008,
+      "clv_ci": [
+       0.0038,
+       0.0118
+      ],
+      "clv_pos_share": 0.383,
+      "clv_neg_share": 0.218
+     }
+    },
+    "thr0.05_close": {
+     "dev": {
+      "n": 72,
+      "games": 14,
+      "overs": 31,
+      "hit": 0.486,
+      "hit_ci": null,
+      "roi": -0.1162,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 83,
+      "games": 14,
+      "overs": 32,
+      "hit": 0.518,
+      "hit_ci": [
+       0.4382,
+       0.6026
+      ],
+      "roi": -0.002,
+      "roi_ci": [
+       -0.1467,
+       0.1726
+      ]
+     },
+     "all": {
+      "n": 155,
+      "games": 28,
+      "overs": 63,
+      "hit": 0.503,
+      "hit_ci": [
+       0.4429,
+       0.566
+      ],
+      "roi": -0.0551,
+      "roi_ci": [
+       -0.179,
+       0.0654
+      ]
+     }
+    },
+    "thr0.08_open": {
+     "dev": {
+      "n": 46,
+      "games": 14,
+      "overs": 16,
+      "hit": 0.5,
+      "hit_ci": null,
+      "roi": -0.0762,
+      "roi_ci": null,
+      "clv_mean": 0.0114,
+      "clv_ci": null,
+      "clv_pos_share": 0.391,
+      "clv_neg_share": 0.13
+     },
+     "test": {
+      "n": 46,
+      "games": 14,
+      "overs": 15,
+      "hit": 0.565,
+      "hit_ci": [
+       0.4489,
+       0.6977
+      ],
+      "roi": 0.0878,
+      "roi_ci": [
+       -0.1277,
+       0.3356
+      ],
+      "clv_mean": 0.0067,
+      "clv_ci": [
+       -0.0009,
+       0.0139
+      ],
+      "clv_pos_share": 0.457,
+      "clv_neg_share": 0.283
+     },
+     "all": {
+      "n": 92,
+      "games": 28,
+      "overs": 31,
+      "hit": 0.533,
+      "hit_ci": [
+       0.4468,
+       0.6136
+      ],
+      "roi": 0.0058,
+      "roi_ci": [
+       -0.1482,
+       0.1658
+      ],
+      "clv_mean": 0.009,
+      "clv_ci": [
+       0.004,
+       0.0142
+      ],
+      "clv_pos_share": 0.424,
+      "clv_neg_share": 0.207
+     }
+    },
+    "thr0.08_close": {
+     "dev": {
+      "n": 53,
+      "games": 14,
+      "overs": 21,
+      "hit": 0.509,
+      "hit_ci": null,
+      "roi": -0.0662,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 59,
+      "games": 14,
+      "overs": 24,
+      "hit": 0.525,
+      "hit_ci": [
+       0.415,
+       0.6441
+      ],
+      "roi": -0.007,
+      "roi_ci": [
+       -0.226,
+       0.217
+      ]
+     },
+     "all": {
+      "n": 112,
+      "games": 28,
+      "overs": 45,
+      "hit": 0.518,
+      "hit_ci": [
+       0.4403,
+       0.5951
+      ],
+      "roi": -0.035,
+      "roi_ci": [
+       -0.1926,
+       0.1059
+      ]
+     }
+    },
+    "thr0.12_open": {
+     "dev": {
+      "n": 30,
+      "games": 14,
+      "overs": 10,
+      "hit": 0.467,
+      "hit_ci": null,
+      "roi": -0.1303,
+      "roi_ci": null,
+      "clv_mean": 0.0139,
+      "clv_ci": null,
+      "clv_pos_share": 0.467,
+      "clv_neg_share": 0.167
+     },
+     "test": {
+      "n": 21,
+      "games": 13,
+      "overs": 6,
+      "hit": 0.381,
+      "hit_ci": [
+       0.2273,
+       0.55
+      ],
+      "roi": -0.2286,
+      "roi_ci": [
+       -0.5625,
+       0.1275
+      ],
+      "clv_mean": 0.0109,
+      "clv_ci": [
+       0.0037,
+       0.0179
+      ],
+      "clv_pos_share": 0.476,
+      "clv_neg_share": 0.286
+     },
+     "all": {
+      "n": 51,
+      "games": 27,
+      "overs": 16,
+      "hit": 0.431,
+      "hit_ci": [
+       0.3137,
+       0.537
+      ],
+      "roi": -0.1708,
+      "roi_ci": [
+       -0.3803,
+       0.0488
+      ],
+      "clv_mean": 0.0127,
+      "clv_ci": [
+       0.0063,
+       0.0188
+      ],
+      "clv_pos_share": 0.471,
+      "clv_neg_share": 0.216
+     }
+    },
+    "thr0.12_close": {
+     "dev": {
+      "n": 27,
+      "games": 12,
+      "overs": 9,
+      "hit": 0.593,
+      "hit_ci": null,
+      "roi": 0.0721,
+      "roi_ci": null
+     },
+     "test": {
+      "n": 32,
+      "games": 14,
+      "overs": 11,
+      "hit": 0.438,
+      "hit_ci": [
+       0.3214,
+       0.5667
+      ],
+      "roi": -0.1598,
+      "roi_ci": [
+       -0.3988,
+       0.0939
+      ]
+     },
+     "all": {
+      "n": 59,
+      "games": 26,
+      "overs": 20,
+      "hit": 0.508,
+      "hit_ci": [
+       0.4057,
+       0.6112
+      ],
+      "roi": -0.0537,
+      "roi_ci": [
+       -0.2526,
+       0.1475
+      ]
+     }
+    }
+   }
+  }
+ },
+ "2_threshold_dev_to_test": {
+  "receiving_yards": {
+   "chosen_thr": 0.08,
+   "dev": {
+    "n": 67,
+    "games": 14,
+    "overs": 19,
+    "hit": 0.493,
+    "hit_ci": null,
+    "roi": -0.0745,
+    "roi_ci": null,
+    "clv_mean": 0.0081,
+    "clv_ci": null,
+    "clv_pos_share": 0.358,
+    "clv_neg_share": 0.194
+   },
+   "test": {
+    "n": 82,
+    "games": 15,
+    "overs": 28,
+    "hit": 0.561,
+    "hit_ci": [
+     0.4554,
+     0.6709
+    ],
+    "roi": 0.0578,
+    "roi_ci": [
+     -0.1359,
+     0.2554
+    ],
+    "clv_mean": 0.0165,
+    "clv_ci": [
+     0.0016,
+     0.0291
+    ],
+    "clv_pos_share": 0.561,
+    "clv_neg_share": 0.207
+   }
+  },
+  "receptions": {
+   "chosen_thr": 0.08,
+   "dev": {
+    "n": 94,
+    "games": 14,
+    "overs": 33,
+    "hit": 0.5,
+    "hit_ci": null,
+    "roi": -0.0549,
+    "roi_ci": null,
+    "clv_mean": 0.0125,
+    "clv_ci": null,
+    "clv_pos_share": 0.404,
+    "clv_neg_share": 0.128
+   },
+   "test": {
+    "n": 111,
+    "games": 16,
+    "overs": 44,
+    "hit": 0.486,
+    "hit_ci": [
+     0.3941,
+     0.5825
+    ],
+    "roi": -0.0608,
+    "roi_ci": [
+     -0.263,
+     0.1408
+    ],
+    "clv_mean": 0.0163,
+    "clv_ci": [
+     0.0015,
+     0.0296
+    ],
+    "clv_pos_share": 0.523,
+    "clv_neg_share": 0.261
+   }
+  }
+ },
+ "3_market_anchored": {
+  "receiving_yards": {
+   "open": {
+    "coef": {
+     "intercept": 0.009,
+     "model_minus_book_logit": -0.04,
+     "median_gap": 0.049,
+     "target_trend": -0.214
+    },
+    "test_n": 215,
+    "logloss_book": 0.6934,
+    "logloss_anchored": 0.6893,
+    "anchored_minus_book": -0.0042,
+    "anchored_minus_book_ci": [
+     -0.0102,
+     0.0008
+    ],
+    "scratch_minus_book": 0.0124,
+    "scratch_minus_book_ci": [
+     -0.0182,
+     0.0378
+    ],
+    "bets_3pt": {
+     "n": 30,
+     "games": 14,
+     "overs": 17,
+     "hit": 0.5,
+     "hit_ci": [
+      0.3333,
+      0.6923
+     ],
+     "roi": -0.0614,
+     "roi_ci": [
+      -0.3375,
+      0.321
+     ]
+    }
+   },
+   "close": {
+    "coef": {
+     "intercept": -0.019,
+     "model_minus_book_logit": -0.12,
+     "median_gap": 0.039,
+     "target_trend": -0.225
+    },
+    "test_n": 215,
+    "logloss_book": 0.6933,
+    "logloss_anchored": 0.6857,
+    "anchored_minus_book": -0.0075,
+    "anchored_minus_book_ci": [
+     -0.0128,
+     -0.0013
+    ],
+    "scratch_minus_book": 0.0269,
+    "scratch_minus_book_ci": [
+     0.0015,
+     0.0497
+    ],
+    "bets_3pt": {
+     "n": 45,
+     "games": 15,
+     "overs": 16,
+     "hit": 0.556,
+     "hit_ci": [
+      0.4286,
+      0.6982
+     ],
+     "roi": 0.0436,
+     "roi_ci": [
+      -0.186,
+      0.2957
+     ]
+    }
+   }
+  },
+  "receptions": {
+   "open": {
+    "coef": {
+     "intercept": -0.021,
+     "model_minus_book_logit": 0.006,
+     "median_gap": 0.112,
+     "target_trend": -0.155
+    },
+    "test_n": 214,
+    "logloss_book": 0.6802,
+    "logloss_anchored": 0.6808,
+    "anchored_minus_book": 0.0006,
+    "anchored_minus_book_ci": [
+     -0.0059,
+     0.007
+    ],
+    "scratch_minus_book": 0.0421,
+    "scratch_minus_book_ci": [
+     0.0062,
+     0.0746
+    ],
+    "bets_3pt": {
+     "n": 59,
+     "games": 15,
+     "overs": 16,
+     "hit": 0.61,
+     "hit_ci": [
+      0.5135,
+      0.7223
+     ],
+     "roi": 0.0698,
+     "roi_ci": [
+      -0.1082,
+      0.2656
+     ]
+    }
+   },
+   "close": {
+    "coef": {
+     "intercept": -0.029,
+     "model_minus_book_logit": -0.111,
+     "median_gap": 0.076,
+     "target_trend": -0.173
+    },
+    "test_n": 214,
+    "logloss_book": 0.6626,
+    "logloss_anchored": 0.657,
+    "anchored_minus_book": -0.0056,
+    "anchored_minus_book_ci": [
+     -0.0115,
+     0.0003
+    ],
+    "scratch_minus_book": 0.0672,
+    "scratch_minus_book_ci": [
+     0.0259,
+     0.1029
+    ],
+    "bets_3pt": {
+     "n": 44,
+     "games": 16,
+     "overs": 12,
+     "hit": 0.636,
+     "hit_ci": [
+      0.5121,
+      0.7632
+     ],
+     "roi": 0.1005,
+     "roi_ci": [
+      -0.0995,
+      0.3383
+     ]
+    }
+   }
+  }
+ },
+ "4_targets": {
+  "n": 396,
+  "games": 30,
+  "rec_mae_model": 1.548,
+  "rec_mae_market": 1.436,
+  "rec_mae_diff_ci": [
+   0.0649,
+   0.1701
+  ],
+  "tgt_mae_model": 2.019,
+  "tgt_mae_market_implied": 1.919,
+  "tgt_mae_diff_ci": [
+   0.0231,
+   0.177
+  ],
+  "rec_residual_slope": -0.137,
+  "rec_residual_slope_ci": [
+   -0.3919,
+   0.102
+  ],
+  "tgt_residual_slope": 0.034,
+  "tgt_residual_slope_ci": [
+   -0.2118,
+   0.2786
+  ],
+  "model_mean_rec_minus_actual": 0.093,
+  "market_mean_rec_minus_actual": 0.177
+ },
+ "sample_size_note": {
+  "n_for_2pt_edge_at_-110": 1692,
+  "n_for_3pt_edge_at_-110": 752,
+  "n_for_5pt_edge_at_-110": 271
+ }
+}
