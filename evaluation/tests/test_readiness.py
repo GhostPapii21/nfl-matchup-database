@@ -230,3 +230,25 @@ def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
     assert "14+15=29" not in md  # must not keep the pre-W12-lock arithmetic
     assert "no Week 12 snapshot" not in eb["note"].lower()
     assert eb["w12_scored"] == ["2026_12_CHI_DET"]
+
+
+def test_correlated_spots_are_resampled_as_whole_games():
+    # Repeated observations must not make a one-game-dependent edge certain.
+    up, down = [0.5] * 100, [-0.5] * 5
+    assert R._game_boot_ci({"a": up}) == (None, None)
+    lo, hi = R._game_boot_ci({"a": up, "b": down}, n=400)
+    assert lo == -0.5 and hi == 0.5
+    assert R._game_boot_ci({"b": down, "a": up}, n=400) == (lo, hi)
+    # Sampled-game denominators stay attached to each game's spot count.
+    # A mix of one game with two winning spots and one with one losing spot
+    # must yield 1/6, not the mean of the two game edges (zero).
+    class DrawBoth:
+        def __init__(self, seed):
+            self.index = 0
+        def randrange(self, k):
+            i = self.index % 2
+            self.index += 1
+            return i
+    from unittest.mock import patch
+    with patch.object(R.random, "Random", DrawBoth):
+        assert R._game_boot_ci({"a": [0.5, 0.5], "b": [-0.5]}, n=40) == (1/6, 1/6)

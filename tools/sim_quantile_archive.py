@@ -10,11 +10,14 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-QUANTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
+QUANTILES = (1, 5, 10, 15, 20, 25, 50, 75, 90, 95, 99)
+ADDITIVE_QUANTILES = ("p15", "p20")
+ARTIFACT_PATTERNS = ("*.sim_v7.json", "*.sp.json", "*.dooe.json", "*.case_study.json")
 
 
 def sha256(path: Path) -> str:
@@ -36,7 +39,7 @@ def init(conn: sqlite3.Connection) -> None:
         source_sha256 TEXT NOT NULL, source_path TEXT NOT NULL, source_section TEXT NOT NULL,
         record_index INTEGER NOT NULL,
         game_id TEXT, player_id TEXT, team TEXT, market TEXT, method TEXT, scenario TEXT,
-        p01 REAL, p05 REAL, p10 REAL, p25 REAL, p50 REAL, p75 REAL, p90 REAL, p95 REAL, p99 REAL,
+        p01 REAL, p05 REAL, p10 REAL, p15 REAL, p20 REAL, p25 REAL, p50 REAL, p75 REAL, p90 REAL, p95 REAL, p99 REAL,
         mean REAL, sd REAL, trial_count INTEGER, p_over_json TEXT, p_under_json TEXT, p_push_json TEXT,
         scenario_probability REAL, scenario_probabilities_json TEXT, seed INTEGER, source_cutoff TEXT, git_commit TEXT,
         input_checksum TEXT, calibration_version TEXT, execution_timestamp TEXT,
@@ -55,7 +58,44 @@ def init(conn: sqlite3.Connection) -> None:
             insert_columns.append("scenario_probabilities_json"); exprs.append("'{}'")
         conn.execute(f"INSERT OR IGNORE INTO distributions ({','.join(insert_columns)}) SELECT {','.join(exprs)} FROM distributions_legacy")
         conn.execute("DROP TABLE distributions_legacy")
+    if existing and any(key not in existing for key in ADDITIVE_QUANTILES):
+        conn.execute("SAVEPOINT extend_quantiles")
+        try:
+            _extend_quantiles(conn)
+        except Exception:
+            conn.execute("ROLLBACK TO extend_quantiles")
+            conn.execute("RELEASE extend_quantiles")
+            raise
+        conn.execute("RELEASE extend_quantiles")
     conn.commit()
+
+
+def _extend_quantiles(conn: sqlite3.Connection) -> None:
+    """Backfill only quantiles explicitly stored in each original source row."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(distributions)")}
+    for key in ADDITIVE_QUANTILES:
+        if key not in columns:
+            conn.execute(f"ALTER TABLE distributions ADD COLUMN {key} REAL")
+    rows = conn.execute(
+        "SELECT source_sha256,source_section,record_index,source_record_json "
+        "FROM distributions WHERE p15 IS NULL OR p20 IS NULL"
+    )
+    for sha, section, index, raw in rows:
+        try:
+            source = json.loads(raw)
+            dist = source.get("distribution") if isinstance(source, dict) else None
+            if not isinstance(dist, dict):
+                continue
+            values = tuple(dist.get(key) for key in ADDITIVE_QUANTILES)
+            values = tuple(v if type(v) in (int, float) and math.isfinite(v) else None for v in values)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if any(v is not None for v in values):
+            conn.execute(
+                "UPDATE distributions SET p15=COALESCE(p15,?),p20=COALESCE(p20,?) "
+                "WHERE source_sha256=? AND source_section=? AND record_index=?",
+                (*values, sha, section, index)
+            )
 
 
 def _records(path: Path):
@@ -179,6 +219,11 @@ def export(db: Path, json_path: Path, csv_path: Path) -> int:
     return total
 
 
+def discover_paths(root: Path = Path(".")) -> list[Path]:
+    return sorted(path for directory in ("runs", "research") for pattern in ARTIFACT_PATTERNS
+                  for path in (root / directory).rglob(pattern) if path.is_file())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--db", type=Path, default=Path("research/simulation_archive/quantiles.sqlite"))
@@ -186,14 +231,7 @@ def main() -> int:
     ap.add_argument("--csv", type=Path, default=Path("research/simulation_archive/quantiles.csv.gz"))
     ap.add_argument("paths", nargs="*", type=Path, help="simulation JSON artifacts; directories are not traversed")
     args = ap.parse_args()
-    paths = args.paths or (
-        list(Path("runs").glob("**/*.sim_v7.json"))
-        + list(Path("runs").glob("**/*.dooe.json"))
-        + list(Path("runs").glob("**/*.case_study.json"))
-        + list(Path("research").glob("**/*.sim_v7.json"))
-        + list(Path("research").glob("**/*.dooe.json"))
-        + list(Path("research").glob("**/*.case_study.json"))
-    )
+    paths = args.paths or discover_paths()
     inserted = ingest(paths, args.db)
     total = export(args.db, args.json, args.csv)
     print(json.dumps({"inserted": inserted, "archive_rows": total, "db": str(args.db), "json": str(args.json), "csv": str(args.csv), "projection_ready": False}, sort_keys=True))

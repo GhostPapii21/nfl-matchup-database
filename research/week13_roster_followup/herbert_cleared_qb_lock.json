@@ -1,0 +1,88 @@
+{
+  "as_of": "2026-12-02T23:10:19Z",
+  "game_id": "2026_13_LAC_TB",
+  "notes": [
+    "Unweighted, never blended. No official final game-day clearance."
+  ],
+  "roster_snapshot": {
+    "bytes": 828093,
+    "local_path": "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261202T1208Z.parquet",
+    "retrieved_utc": "2026-12-02T12:08:54+00:00",
+    "sha256": "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1",
+    "status": "OK",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "scenario_id": "herbert_cleared",
+  "schema": "simv7-qb-scenario-run/1",
+  "source_cutoff": "2026-12-06",
+  "team_evidence": {
+    "LAC": [
+      {
+        "condition": "Only if Justin Herbert clears concussion protocol and is eligible to start.",
+        "detail": "Team reports Herbert remained in concussion protocol; no game-day clearance established by this source.",
+        "effective_at": "2026-12-02T23:10:19Z",
+        "player_id": "00-0036355",
+        "position": "QB",
+        "published_at": null,
+        "retrieved_at": "2026-12-02T23:10:19Z",
+        "source_kind": "official_coach_statement",
+        "source_url": "https://www.chargers.com/news/injury-update-justin-herbert-kimani-vidal-omarion-hampton-fantasy-week-13",
+        "status": "scenario",
+        "team_id": "LAC"
+      },
+      {
+        "condition": "Only if Herbert is unavailable and D.J. Uiagalelei is named the replacement starter.",
+        "detail": "Team lists D.J. Uiagalelei among backups; he started Week 12. This is not confirmation that he starts Week 13.",
+        "effective_at": "2026-12-02T23:10:19Z",
+        "player_id": "00-0040464",
+        "position": "QB",
+        "published_at": null,
+        "retrieved_at": "2026-12-02T23:10:19Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.chargers.com/news/depth-chart-2026-season",
+        "status": "scenario",
+        "team_id": "LAC"
+      },
+      {
+        "depth_rank": 1,
+        "detail": "Team lists Herbert first on unofficial Week 13 depth chart.",
+        "effective_at": "2026-12-02T23:10:19Z",
+        "player_id": "00-0036355",
+        "position": "QB",
+        "published_at": null,
+        "retrieved_at": "2026-12-02T23:10:19Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.chargers.com/news/depth-chart-2026-season",
+        "status": "depth_one",
+        "team_id": "LAC"
+      }
+    ],
+    "TB": [
+      {
+        "depth_rank": 1,
+        "detail": "Team depth chart lists Baker Mayfield first; subject to game-day status.",
+        "effective_at": "2026-12-02T23:10:19Z",
+        "player_id": "00-0034855",
+        "position": "QB",
+        "published_at": null,
+        "retrieved_at": "2026-12-02T23:10:19Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.buccaneers.com/team/depth-chart",
+        "status": "depth_one",
+        "team_id": "TB"
+      }
+    ]
+  },
+  "team_qbs": {
+    "LAC": {
+      "condition": "Only if Justin Herbert clears concussion protocol and is eligible to start.",
+      "mode": "conditional",
+      "player_id": "00-0036355"
+    },
+    "TB": {
+      "condition": "First-listed before game-day check.",
+      "mode": "expected",
+      "player_id": "00-0034855"
+    }
+  }
+}

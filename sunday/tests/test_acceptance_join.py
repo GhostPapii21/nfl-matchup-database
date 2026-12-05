@@ -100,12 +100,32 @@ def test_sources_locks_and_the_replacement_are_not_sim_v6():
     assert scored["rows"] == 1096
     assert scored["refit"] is False
     assert max(scored["weeks"]) <= 7
-    locks_before = (repo / "snapshots" / "2026_12_DEN_PIT" / "20261127T111648Z" / "LOCK.json").read_bytes()
+    # Derive the expected ledger from committed evidence, not historical counts.
+    locks_before = {
+        path: path.read_bytes() for path in (repo / "snapshots").glob("*/**/LOCK.json")
+    }
+    expected_paths = {}
+    expected_scored = set()
+    for path, raw in locks_before.items():
+        game_id = json.loads(raw).get("game_id") or path.parents[1].name
+        expected_paths.setdefault(game_id, set()).add(str(path.relative_to(repo)))
+        if (path.parent / "GRADE.json").is_file():
+            expected_scored.add(game_id)
+    expected_summaries = {
+        path.name.removesuffix(".summary.json")
+        for path in (repo / "grading" / "results").glob("*.summary.json")
+        if path.is_file()
+    }
     book = ledger(repo)
     assert book["locks_rewritten"] is False
     assert book["new_locks_created"] == 0
-    assert book["games"] == 16
-    assert book["previously_scored_count"] == 14
+    assert book["games"] == len(expected_paths) >= 16
+    assert {r["game_id"]: {s["path"] for s in r["snapshots"]} for r in book["rows"]} == expected_paths
+    assert {r["game_id"] for r in book["rows"] if r["state"] == "scored"} == expected_scored
+    assert book["scored_from_lock_sidecar"] == len(expected_scored)
+    assert book["locked_ungraded"] == len(expected_paths.keys() - expected_scored)
+    assert set(book["previously_scored"]) == expected_summaries
+    assert book["previously_scored_count"] == len(expected_summaries) >= 14
     assert book["training_rows_are_locks"] is False
     assert book["training_game_rows"] > 0
     from pipeline.ftn_charting import coverage, defense_rush_profile
@@ -124,7 +144,7 @@ def test_sources_locks_and_the_replacement_are_not_sim_v6():
     assert blank["pressure"]["value"] is None
     assert book["games"] >= 1
     assert all(row["rewritten"] is False for row in book["rows"])
-    assert (repo / "snapshots" / "2026_12_DEN_PIT" / "20261127T111648Z" / "LOCK.json").read_bytes() == locks_before
+    assert {p: p.read_bytes() for p in (repo / "snapshots").glob("*/**/LOCK.json")} == locks_before
     cell = empirical_cell([1.0, -2.0, 4.0], seed=1, n=100_000)
     assert cell["trials_executed"] == 100_000
     assert cell["scripts_assigned"] is False

@@ -1,0 +1,148 @@
+{
+  "accepted_primary_trials": {
+    "gr": 100000,
+    "mc": 100000
+  },
+  "accepted_residual_trials": {
+    "gr": 100000,
+    "mc": 100000
+  },
+  "as_of": "2026-12-02T16:08:29Z",
+  "base_combined_engine_code_sha": "8c0bb9006506717b9849ba4082346eb4fb82a3c3",
+  "bias_independent": false,
+  "board_input_sha256": "a7e44c029e4ed14ffa52952f3416f19a890909a1a4be5ff51e79f761663db312",
+  "dooe_invariants": {
+    "V3_dynamic": {
+      "NYG": {
+        "carries_conserved": true,
+        "dropbacks_partition": true,
+        "excluded_players_modeled": [],
+        "finite": true,
+        "non_degenerate": true,
+        "off_td_le_rz_or_long": true,
+        "pass_td_eq_sum_rec_td": true,
+        "plays_partition": true,
+        "receptions_le_targets": true,
+        "targets_conserved": true,
+        "team_rec_eq_sum_players": true,
+        "team_rec_yds_eq_sum_players": true,
+        "third_conv_le_att": true
+      },
+      "SF": {
+        "carries_conserved": true,
+        "dropbacks_partition": true,
+        "excluded_players_modeled": [],
+        "finite": true,
+        "non_degenerate": true,
+        "off_td_le_rz_or_long": true,
+        "pass_td_eq_sum_rec_td": true,
+        "plays_partition": true,
+        "receptions_le_targets": true,
+        "targets_conserved": true,
+        "team_rec_eq_sum_players": true,
+        "team_rec_yds_eq_sum_players": true,
+        "third_conv_le_att": true
+      },
+      "game": {
+        "no_tie_without_ot_bookkeeping": true,
+        "trials": 100000
+      }
+    },
+    "V4_full": {
+      "NYG": {
+        "carries_conserved": true,
+        "dropbacks_partition": true,
+        "excluded_players_modeled": [],
+        "finite": true,
+        "non_degenerate": true,
+        "off_td_le_rz_or_long": true,
+        "pass_td_eq_sum_rec_td": true,
+        "plays_partition": true,
+        "receptions_le_targets": true,
+        "targets_conserved": true,
+        "team_rec_eq_sum_players": true,
+        "team_rec_yds_eq_sum_players": true,
+        "third_conv_le_att": true
+      },
+      "SF": {
+        "carries_conserved": true,
+        "dropbacks_partition": true,
+        "excluded_players_modeled": [],
+        "finite": true,
+        "non_degenerate": true,
+        "off_td_le_rz_or_long": true,
+        "pass_td_eq_sum_rec_td": true,
+        "plays_partition": true,
+        "receptions_le_targets": true,
+        "targets_conserved": true,
+        "team_rec_eq_sum_players": true,
+        "team_rec_yds_eq_sum_players": true,
+        "third_conv_le_att": true
+      },
+      "game": {
+        "no_tie_without_ot_bookkeeping": true,
+        "trials": 100000
+      }
+    }
+  },
+  "dooe_sha256": "8d116e7e3731e04257eb86aa76acfcac557abc6f9991cdede52a71f45b94ae79",
+  "dooe_trials_per_variant": 100000,
+  "dooe_variant_names": [
+    "V3_dynamic",
+    "V4_full"
+  ],
+  "exclusions": 29,
+  "feed_artifact": "validation/sf_nyg_purdy_conditional/2026_13_SF_NYG.relocked.research.json.gz",
+  "feed_gzip_sha256": "8902941edf6909633c3997419ae67f21069128ad95d7a7232f8f83c6773fa830",
+  "feed_sha256": "73fb4e9129abe4aad71cba6884f837c1f06f8dfa158075b81ca88f9013be6af9",
+  "game": "2026_13_SF_NYG",
+  "history_overwritten": false,
+  "official_inactives_confirmed": false,
+  "personnel_overlay_sha256": "8aec43c819147b4f25947fd74cf2c4e2d7c023d4aaedbe032196ed30a1b316ca",
+  "primary_cells_per_sim_method": 3,
+  "projection_ready": false,
+  "qb_resolution_fingerprint": "dfe4f8415b23e24501cd238c5ad1f3facbbc0247b3f52275387fde8e8847d4ed",
+  "qb_scenario_sha256": "c88f1805c70238d0ba3c7cf7ebe706aa778ce39d120c606d3dc12b1337203f04",
+  "roster_retrieved_utc": "2026-12-02T12:08:54+00:00",
+  "roster_sha256": "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1",
+  "seed": 20261129,
+  "sim_primary_records": 1764,
+  "sim_sha256": "750cad4a717aeba25a256b65bee0fd4a8dfc0c58d586da5ee7727a95c387b19c",
+  "source_cutoff": "2026-12-06",
+  "sp_sha256": "042c62046dccaed742abfe077d614e748e54697b67c37d58bd8a9cc3e490cc3c",
+  "spatial_invariants": {
+    "NYG": {
+      "carries_conserved": true,
+      "crn_same_volume_across_modes": true,
+      "excluded_players_modeled": [],
+      "receptions_le_targets": true,
+      "script_frequency": {
+        "leading_8plus": 0.14146,
+        "trailing_8plus": 0.45451,
+        "within_7": 0.40403
+      },
+      "targets_conserved": true,
+      "team_rec_td_eq_sum_players": true
+    },
+    "SF": {
+      "carries_conserved": true,
+      "crn_same_volume_across_modes": true,
+      "excluded_players_modeled": [],
+      "receptions_le_targets": true,
+      "script_frequency": {
+        "leading_8plus": 0.45451,
+        "trailing_8plus": 0.14146,
+        "within_7": 0.40403
+      },
+      "targets_conserved": true,
+      "team_rec_td_eq_sum_players": true
+    }
+  },
+  "spatial_trials": 100000,
+  "starter_ids": {
+    "NYG": "00-0039923",
+    "SF": "00-0037834"
+  },
+  "status": "VERIFIED_RESEARCH_ONLY",
+  "tentative_branch_weights": null
+}

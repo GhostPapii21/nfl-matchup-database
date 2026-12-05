@@ -1,0 +1,5 @@
+# Week 13 defense source recovery: official NFL Next Gen Trends
+
+Coverage: 32 NFL team pages, e.g. [Kansas City](https://www.nfl.com/stats/ngs/trends/teams/kansas-city-chiefs) and [LA Rams](https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams). Start at the [official index](https://www.nfl.com/stats/ngs/trends). For each CSV slug append to `https://www.nfl.com/stats/ngs/trends/teams/`. Extract from the team page's **DEFENSIVE IDENTITY** section only. Values are the published rounded percentages, not recalculated or renormalized.
+
+This is a point-of-retrieval **research report only**, not a point-in-time model feature. The observation is Dec 3, 2026, 03:06:12–03:06:30 UTC. The pages have 2026 season context but do not publish a per-metric last-updated timestamp, games-through window, snap denominator, or a reproducible historical snapshot. Do not backdate, blend with Sharp's differently defined values, or ingest into the frozen model. These are team aggregates, not measured play-level pressures or named player coverage. Route alignment, coverage assignments, untargeted routes, and blocker/rusher attribution stay unknown where no validated source exists.

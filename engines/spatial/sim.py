@@ -53,6 +53,7 @@ class TeamSpec:
     rush_a: float = 30.0
     scr_samp: tuple | None = None
     vol: dict = field(default_factory=dict)       # {"pass": (fn(margin)->mean, size), "rush": ..., "scr": ...}
+    canonical_workload: dict = field(default_factory=dict)
 
 
 def _flat(samplers: dict, keys):
@@ -152,6 +153,9 @@ def simulate_team(spec: TeamSpec, margin: np.ndarray, rng_seed: int, mode: str =
         zone = np.minimum(zone, NZ - 1)
         w = spec.cond[None, :, :] * mult[:, None, :]                       # [c, 13, k]
         w = w / np.clip(w.sum(2, keepdims=True), 1e-300, None)
+        if spec.canonical_workload:
+            from personnel.workload import probabilities
+            w = probabilities(w, spec.players, spec.canonical_workload, "target")
         wc = np.cumsum(w, 2)
         wc[:, :, -1] = 1.0 + 1e-9
         rows = np.arange(c)[:, None]
@@ -175,6 +179,9 @@ def simulate_team(spec: TeamSpec, margin: np.ndarray, rng_seed: int, mode: str =
         # rushing
         if r:
             rp = _dirichlet(rng.random((c, r)), spec.rush_a * spec.rshare)
+            if spec.canonical_workload:
+                from personnel.workload import probabilities
+                rp = probabilities(rp, spec.rushers, spec.canonical_workload, "carry", qb=spec.qb)
             Rmax = int(max(Nr.max(), 1))
             ur, um2, uy2 = (rng.random((c, Rmax)) for _ in range(3))
             rl = np.arange(Rmax)[None, :] < Nr[:, None]
