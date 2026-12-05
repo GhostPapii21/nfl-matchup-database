@@ -417,11 +417,50 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
     return out
 
 
+def apply_personnel(cfg: dict, scen: dict | None) -> dict:
+    """Opt-in personnel scenario (research): {"label", "exclude_add": [gsis], "workload": {gsis: {"carry": r, "target": r}},
+    "evidence": [...]}. None -> cfg unchanged (production default). Inactive players are excluded outright."""
+    if not scen:
+        return cfg
+    cfg = dict(cfg)
+    cfg["exclude"] = sorted(set(cfg.get("exclude", ())) | set(scen.get("exclude_add", ())))
+    cfg["returning"] = sorted(set(cfg.get("returning", ())) - set(cfg["exclude"]))
+    if scen.get("starter_qbs"):   # conditional QB branch: {team: name}, with {team: gsis} in starter_qb_ids
+        cfg["starter_qbs"] = {**cfg.get("starter_qbs", {}), **scen["starter_qbs"]}
+        ids = dict(cfg.get("starter_qb_ids") or {})
+        for team in scen["starter_qbs"]:   # a name override never keeps the board's stable id for another player
+            sid = (scen.get("starter_qb_ids") or {}).get(team)
+            if sid:
+                ids[team] = sid
+            else:
+                ids.pop(team, None)
+        cfg["starter_qb_ids"] = ids
+    wl = {k: v for k, v in (scen.get("workload") or {}).items() if k not in cfg["exclude"]}
+    if wl:
+        cfg["workload"] = wl
+    cfg["personnel_scenario"] = {"label": scen.get("label"), "exclude_add": sorted(scen.get("exclude_add", ())),
+                                 "workload": wl, "starter_qbs": scen.get("starter_qbs") or {},
+                                 "evidence": scen.get("evidence", [])}
+    if scen.get("ledger_fingerprint"):
+        cfg["personnel_scenario"]["ledger_fingerprint"] = scen["ledger_fingerprint"]
+        cfg["personnel_scenario"]["ledger_as_of"] = scen["ledger_as_of"]
+    return cfg
+
+
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
-                  as_of: str | None = None, qb_scenario_file: str | None = None) -> dict:
+                  as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
+    scenario = (personnel or {}).get(game_id)
+    if scenario and "ledger_snapshot" in scenario:
+        from personnel.scenario_adapter import scenario_from_snapshot
+        scenario = dict(scenario)
+        snapshot = scenario.pop("ledger_snapshot")
+        scenario = scenario_from_snapshot(snapshot, scenario, {cfg["home"], cfg["away"]},
+                                          as_of or datetime.now(timezone.utc).isoformat(),
+                                          (board.get("weather") or {}).get("kickoff_utc"))
+    cfg = apply_personnel(cfg, scenario)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -677,6 +716,7 @@ def main(argv=None):
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
+    r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -704,8 +744,9 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
+            pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:
