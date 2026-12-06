@@ -3,7 +3,7 @@ import pytest
 
 from data_ingest.odds_history import build as B
 
-SCHED = pd.DataFrame([{"game_id": "2026_10_BUF_NYJ", "week": 10, "gameday": "2026-11-15", "kickoff_utc": "2026-11-15T18:00:00Z",
+SCHED = pd.DataFrame([{"game_id": "2026_10_BUF_NYJ", "season": 2026, "week": 10, "gameday": "2026-11-15", "kickoff_utc": "2026-11-15T18:00:00Z",
                        "away_team": "BUF", "home_team": "NYJ", "away_score": 30, "home_score": 10, "spread_line": -8.5,
                        "total_line": 44.5, "home_moneyline": 330, "away_moneyline": -420, "game_type": "REG"}])
 
@@ -64,3 +64,12 @@ def test_unfinished_game_close_not_final():
             q("pinnacle", "total", "under", 44.5, -110, "2026-11-14T16:00:00Z")]
     oc = B.open_close(B.main_lines(B.assemble(rows, SCHED)), now="2026-11-15T00:00:00Z")
     assert not bool(oc.iloc[0].close_final)
+
+
+def test_events_shapes():
+    ev = {"home_team": "New York Jets", "away_team": "Buffalo Bills", "commence_time": "2026-11-15T18:00:00Z", "bookmakers": []}
+    assert list(B._events({"timestamp": "T", "data": [ev]})) == [("T", ev)]
+    assert list(B._events({"meta": {}, "response": {"timestamp": "T", "data": ev}})) == [("T", ev)]
+    assert list(B._events([ev])) == [(None, ev)]
+    assert list(B._events(ev)) == [(None, ev)]
+    assert list(B._events({"message": "error"})) == []

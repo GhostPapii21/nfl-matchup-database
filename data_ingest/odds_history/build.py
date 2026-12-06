@@ -2,6 +2,8 @@
 
 Raw sources are read in place and never modified:
   A. data/historical/odds_canonical/ghost6_inventory/sportsbook_observations.csv.gz  (Odds API bodies, wk 3-9)
+  G. every saved Odds API v4 body: odds_canonical/blitz_v2/raw_oddsapi, odds_history/alt_ladders_wk8_9/raw
+     (incl. FanDuel props ~15 min before kickoff for 2024 and 2025)
   B. pregame/line_history/*.jsonl                                                  (Odds API, wk 10)
   C. every committed version of pregame/direct_lines/<game>.json in git history    (FanDuel / Pinnacle direct, 11-16 on)
   D. pregame/price_freezes/*/freeze_*.json                                          (Action Network multi-book, wk 12 on)
@@ -11,7 +13,7 @@ Raw sources are read in place and never modified:
 Outputs (rebuilt from raw each run; delete-and-rewrite is safe because nothing here is raw):
   data/odds_history/clean/quotes_game_lines.csv.gz   one row per outcome per snapshot (moneyline/spread/total, full game)
   data/odds_history/clean/quotes_props.csv.gz        same for receiving yards, receptions, rushing yards (main + alt)
-  data/odds_history/clean/results_2026.csv           kickoff and final score per game
+  data/odds_history/clean/results_2024_2026.csv      kickoff and final score per game
   data/odds_history/features/game_lines_open_close.csv  first and last PRE-KICKOFF main line per game x book x market,
                                                      with Pinnacle de-vigged close (betmath) and close lag
   data/odds_history/COVERAGE.md                      what exists by week x book
@@ -43,13 +45,15 @@ from pregame.odds import TEAM  # noqa: E402
 
 OUT = ROOT / "data" / "odds_history"
 ET = ZoneInfo("America/New_York")
+SEASONS = (2024, 2025, 2026)
+RAW_ODDSAPI_DIRS = ("data/historical/odds_canonical/blitz_v2/raw_oddsapi", "data/odds_history/alt_ladders_wk8_9/raw")
 ABBR = set(TEAM.values())
 PROP_MAP = {"player_reception_yds": "receiving_yards", "player_receptions": "receptions", "player_rush_yds": "rushing_yards",
             "receiving_yards": "receiving_yards", "receptions": "receptions", "rushing_yards": "rushing_yards",
             "alt_receiving_yards": "receiving_yards", "alt_rushing_yards": "rushing_yards", "alt_receptions": "receptions"}
 GAME_MAP = {"h2h": "moneyline", "moneyline": "moneyline", "spreads": "spread", "spread": "spread",
             "totals": "total", "total": "total"}
-COLS = ["game_id", "week", "kickoff_utc", "book", "market", "player", "selection", "line", "american", "alt",
+COLS = ["game_id", "season", "week", "kickoff_utc", "book", "market", "player", "selection", "line", "american", "alt",
         "snapshot_utc", "ts_kind", "source", "source_ref"]
 
 
@@ -64,10 +68,10 @@ def _iso(ts) -> str | None:
 
 def schedule() -> pd.DataFrame:
     g = pd.read_csv(ROOT / "data/historical/nflverse/games.csv")
-    g = g[g.season == 2026].copy()
+    g = g[g.season.isin(SEASONS)].copy()
     g["kickoff_utc"] = [datetime.fromisoformat(f"{d}T{t}").replace(tzinfo=ET).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                         if isinstance(t, str) else None for d, t in zip(g.gameday, g.gametime)]
-    return g[["game_id", "week", "gameday", "kickoff_utc", "away_team", "home_team", "away_score", "home_score",
+    return g[["game_id", "season", "week", "gameday", "kickoff_utc", "away_team", "home_team", "away_score", "home_score",
               "spread_line", "total_line", "home_moneyline", "away_moneyline", "game_type"]]
 
 
@@ -266,10 +270,74 @@ def src_oddsapi_backfill(sched) -> list[dict]:
     return rows
 
 
+# ------------------------------------------------------------------------------------------------ source G
+def _events(doc):
+    """Yield (snapshot_utc or None, event) from any Odds API v4 body shape saved in the repo."""
+    if isinstance(doc, dict) and "response" in doc:
+        doc = doc["response"]
+    if isinstance(doc, dict) and "data" in doc:
+        ts = doc.get("timestamp")
+        data = doc["data"]
+        for e in data if isinstance(data, list) else [data]:
+            if isinstance(e, dict):
+                yield ts, e
+    elif isinstance(doc, list):
+        for e in doc:
+            if isinstance(e, dict) and "bookmakers" in e:
+                yield None, e
+    elif isinstance(doc, dict) and "bookmakers" in doc:
+        yield None, doc
+
+
+def src_raw_oddsapi(sched) -> list[dict]:
+    """Every saved Odds API body in the repo (2024-2026): historical bodies carry their snapshot time; live bodies
+    only the book's last update (flagged ts_kind=book_update)."""
+    idx = {(r.away_team, r.home_team, r.gameday): r.game_id for r in sched.itertuples()}
+    rows = []
+    for d in RAW_ODDSAPI_DIRS:
+        for f in sorted(glob.glob(str(ROOT / d / "*.json")) + glob.glob(str(ROOT / d / "*.json.gz"))):
+            try:
+                doc = json.load(gzip.open(f, "rt") if f.endswith(".gz") else open(f))
+            except Exception:
+                continue
+            for ts, ev in _events(doc):
+                home, away = TEAM.get(ev.get("home_team")), TEAM.get(ev.get("away_team"))
+                if not ev.get("commence_time") or not home:
+                    continue
+                day = pd.Timestamp(ev["commence_time"]).tz_convert(ET).strftime("%Y-%m-%d")
+                gid = idx.get((away, home, day))
+                if not gid:
+                    continue
+                for bk in ev.get("bookmakers", []):
+                    for mk in bk.get("markets", []):
+                        key = mk.get("key", "")
+                        alt = key.endswith("_alternate")
+                        base = key[:-len("_alternate")] if alt else key
+                        if base in GAME_MAP:
+                            market = GAME_MAP[base]
+                        elif base in PROP_MAP:
+                            market = "player_" + PROP_MAP[base]
+                        else:
+                            continue
+                        snap, kind = (ts, "capture") if ts else (mk.get("last_update") or bk.get("last_update"), "book_update")
+                        for o in mk.get("outcomes", []):
+                            sel = _sel(o.get("name"), home, away)
+                            if sel is None or o.get("price") is None:
+                                continue
+                            ln = None if market == "moneyline" else o.get("point")
+                            rows.append({"game_id": gid, "book": bk.get("key"), "market": market,
+                                         "player": o.get("description") if market.startswith("player_") else None,
+                                         "selection": sel, "line": ln, "american": float(o["price"]), "alt": alt,
+                                         "snapshot_utc": _iso(snap), "ts_kind": kind, "source": "oddsapi_raw_bodies",
+                                         "source_ref": str(Path(f).relative_to(ROOT))})
+    return rows
+
+
 # ------------------------------------------------------------------------------------------------ assembly
 def assemble(rows: list[dict], sched: pd.DataFrame) -> pd.DataFrame:
     q = pd.DataFrame(rows)
     k = sched.set_index("game_id")
+    q["season"] = q.game_id.map(k.season)
     q["week"] = q.game_id.map(k.week)
     q["kickoff_utc"] = q.game_id.map(k.kickoff_utc)
     q = q.dropna(subset=["snapshot_utc", "kickoff_utc"])
@@ -308,7 +376,7 @@ def main_lines(q: pd.DataFrame) -> pd.DataFrame:
                     best = (score, ra, rb, pa)
         if best:
             _, ra, rb, pa = best
-            out.append({"game_id": gid, "week": ra.week, "kickoff_utc": ra.kickoff_utc, "book": book, "market": mk,
+            out.append({"game_id": gid, "season": ra.season, "week": ra.week, "kickoff_utc": ra.kickoff_utc, "book": book, "market": mk,
                         "line_a": ra.line, "price_a": ra.american, "price_b": rb.american, "novig_a": round(pa, 5),
                         "snapshot_utc": ts, "ts_kind": ra.ts_kind, "source": ra.source})
     return pd.DataFrame(out)
@@ -322,7 +390,7 @@ def open_close(ml: pd.DataFrame, now: str | None = None) -> pd.DataFrame:
     for (gid, book, mk), x in ml.sort_values("snapshot_utc").groupby(["game_id", "book", "market"]):
         o, c = x.iloc[0], x.iloc[-1]
         lag = (pd.Timestamp(c.kickoff_utc) - pd.Timestamp(c.snapshot_utc)).total_seconds() / 60
-        rows.append({"game_id": gid, "week": c.week, "kickoff_utc": c.kickoff_utc, "book": book, "market": mk,
+        rows.append({"game_id": gid, "season": c.season, "week": c.week, "kickoff_utc": c.kickoff_utc, "book": book, "market": mk,
                      "n_snapshots": len(x), "open_utc": o.snapshot_utc, "open_line_a": o.line_a, "open_price_a": o.price_a,
                      "open_price_b": o.price_b, "open_novig_a": o.novig_a, "close_utc": c.snapshot_utc,
                      "close_lag_min": round(lag, 1), "close_line_a": c.line_a, "close_price_a": c.price_a,
@@ -340,29 +408,27 @@ def coverage_md(q: pd.DataFrame, oc: pd.DataFrame) -> str:
              "Pre-kickoff quotes only. Cells = games with at least one main-line quote.", "",
              "## Game lines (moneyline / spread / total), games covered", "",
              "| Week | " + " | ".join(books) + " |", "|---|" + "---:|" * len(books)]
-    for w in sorted(gl.week.dropna().unique()):
-        x = gl[gl.week == w]
-        lines.append(f"| {int(w)} | " + " | ".join(str(x[x.book == b].game_id.nunique() or "") for b in books) + " |")
+    for (sn, w), x in gl.groupby(["season", "week"]):
+        lines.append(f"| {int(sn)} wk {int(w)} | " + " | ".join(str(x[x.book == b].game_id.nunique() or "") for b in books) + " |")
     lines += ["", "## Pinnacle spread: snapshots per game and how close to kickoff the last one is", "",
               "| Week | games (kicked off) | median snapshots | median close lag (min) |", "|---|---:|---:|---:|"]
     p = oc[(oc.book == "pinnacle") & (oc.market == "spread") & oc.close_final]
-    for w in sorted(p.week.unique()):
-        x = p[p.week == w]
-        lines.append(f"| {int(w)} | {len(x)} | {x.n_snapshots.median():.0f} | {x.close_lag_min.median():.0f} |")
+    for (sn, w), x in p.groupby(["season", "week"]):
+        lines.append(f"| {int(sn)} wk {int(w)} | {len(x)} | {x.n_snapshots.median():.0f} | {x.close_lag_min.median():.0f} |")
     lines += ["", "## Player props (receiving yards, receptions, rushing yards), games covered", "",
               "| Week | " + " | ".join(books[:3]) + " | alt rungs (all books) |", "|---|---:|---:|---:|---:|"]
-    for w in sorted(pr.week.dropna().unique()):
-        x = pr[pr.week == w]
-        lines.append(f"| {int(w)} | " + " | ".join(str(x[x.book == b].game_id.nunique() or "") for b in books[:3])
+    for (sn, w), x in pr.groupby(["season", "week"]):
+        lines.append(f"| {int(sn)} wk {int(w)} | " + " | ".join(str(x[x.book == b].game_id.nunique() or "") for b in books[:3])
                      + f" | {int(x.alt.sum())} |")
-    lines += ["", "Weeks with no row have no saved named-book quotes. Weeks 1-2: none anywhere. The Odds API historical "
+    lines += ["", "Weeks with no row have no saved named-book quotes (2026 weeks 1-2: none; 2026 game lines weeks 1-5: none). The Odds API historical "
               "backfill (`data_ingest/odds_backfill`) fills weeks 1-11 once the API key is active."]
     return "\n".join(lines) + "\n"
 
 
 def build(include_git: bool = True) -> dict:
     sched = schedule()
-    rows = src_ghost6(sched) + src_line_history(sched) + src_price_freezes(sched) + src_oddsapi_backfill(sched)
+    rows = (src_ghost6(sched) + src_raw_oddsapi(sched) + src_line_history(sched) + src_price_freezes(sched)
+            + src_oddsapi_backfill(sched))
     if include_git:
         rows += src_direct_lines_git(sched)
     q = assemble(rows, sched)
@@ -374,7 +440,7 @@ def build(include_git: bool = True) -> dict:
                                                 compression={"method": "gzip", "mtime": 0})
     res = sched.copy()
     res["final"] = res.home_score.notna()
-    res.to_csv(OUT / "clean/results_2026.csv", index=False)
+    res.to_csv(OUT / "clean/results_2024_2026.csv", index=False)
     ml = main_lines(q)
     oc = open_close(ml)
     oc.to_csv(OUT / "features/game_lines_open_close.csv", index=False)

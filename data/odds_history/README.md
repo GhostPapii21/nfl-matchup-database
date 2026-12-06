@@ -8,13 +8,13 @@ is every committed version of `pregame/direct_lines`). Coverage by week and book
 | raw | sources listed below, read in place, never modified; `raw/oddsapi_historical/` is written once per snapshot by the backfill | |
 | clean | `clean/quotes_game_lines.csv.gz` | one row per outcome per snapshot: moneyline, spread, total (full game), all books |
 | clean | `clean/quotes_props.csv.gz` | same for receiving yards, receptions, rushing yards, main and alt rungs |
-| clean | `clean/results_2026.csv` | kickoff (UTC) and final score per game (nflverse games.csv) |
+| clean | `clean/results_2024_2026.csv` | kickoff (UTC) and final score per game, 2024-2026 (nflverse games.csv) |
 | features | `features/game_lines_open_close.csv` | first and last pre-kickoff main line per game x book x market, no-vig prob, close lag, `close_final` |
 
 Columns of the quote tables: `game_id, week, kickoff_utc, book, market, player, selection (home/away/over/under),
 line (the selection's own line), american, alt, snapshot_utc, ts_kind, source, source_ref, pregame`.
 
-Raw sources: Odds API bodies weeks 3-9 (`data/historical/odds_canonical/ghost6_inventory`), Odds API line history week
+Raw sources: every saved Odds API v4 body (`data/historical/odds_canonical/blitz_v2/raw_oddsapi`, `alt_ladders_wk8_9/raw`), including FanDuel receiving yards, receptions and rushing yards about 14 minutes before kickoff for 536 games of the 2024 and 2025 seasons; Odds API bodies weeks 3-9 (`data/historical/odds_canonical/ghost6_inventory`), Odds API line history week
 10 (`pregame/line_history`), FanDuel + Pinnacle direct pulls from 2026-11-16 (git history of `pregame/direct_lines`),
 Action Network multi-book price freezes from week 11 (`pregame/price_freezes`), the Odds API historical backfill
 (`raw/oddsapi_historical`, empty until the key is reactivated).
@@ -27,4 +27,4 @@ Leakage rules:
 - `close_final = False` means the game has not kicked off, so the "close" is only the latest quote.
 - "Close" is the last quote this repo saved, not the market close. Check `close_lag_min`: only 18 of 58 played games
   have a Pinnacle spread within 60 minutes of kickoff.
-- nflverse's line in `results_2026.csv` is a single consensus snapshot near the close. Never use it as a bet price.
+- nflverse's line in `results_2024_2026.csv` is a single consensus snapshot near the close. Never use it as a bet price.
