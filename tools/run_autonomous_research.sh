@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PYTHONPATH="$PWD"
+OUT=$(mktemp -d)
+python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py || exit 1
+python -m pytest -q engines/sim_v7/tests || exit 2
+SLATE=$(TZ=America/New_York date +%F)
+python -m tools.refresh_fanduel_draftkings --slate "$SLATE" --out "$OUT/refresh.json" --fetch --fetch-timeout 420
+refresh=$?
+echo "REFRESH_EXIT=$refresh"
+if test -f "$OUT/refresh.json"; then cat "$OUT/refresh.json"; fi
+mkdir -p "$OUT/sim"
+python -m tools.autonomous_engine_adapters --slate "$SLATE" --sim-dir "$OUT/sim" --out "$OUT/audit.json" || exit 3
+python - "$OUT/audit.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+print(json.dumps({"market_games":len(d["markets"]),"books":sorted({b for g in d["markets"] for b in g.get("books_seen",[])}),"football":d["football"],"projection_ready":False}))
+PY
+exit "$refresh"
