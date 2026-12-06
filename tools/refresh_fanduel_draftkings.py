@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pregame import direct_books as DB
 
-BOOKS=("fanduel","draftkings")
+BOOKS=("fanduel","draftkings","betmgm","pinnacle")
 
 
 def _dt(value):
@@ -37,6 +37,9 @@ def update_board(board_path: Path, *, now=None, fetch_audit=None) -> dict:
     if not gid:return {"game_id":None,"status":"REJECTED_NO_GAME_ID"}
     home,away=game.get("home"),game.get("away")
     if not home or not away:return {"game_id":gid,"status":"REJECTED_TEAMS"}
+    kickoff=_dt((board.get("weather") or {}).get("kickoff_utc"))
+    if kickoff is None or now>=kickoff:
+        return {"game_id":gid,"status":"REFUSED_MISSING_OR_PAST_KICKOFF","updated":0}
     source=DB.books_block(gid,home,away,BOOKS)
     if not source:return {"game_id":gid,"status":"NO_DIRECT_PAIRS","updated":0}
     block=board.setdefault("books",{})
@@ -48,10 +51,10 @@ def update_board(board_path: Path, *, now=None, fetch_audit=None) -> dict:
             quote=(market.get("books") or {}).get(book)
             if not quote:continue
             t=_dt(quote.get("last_update"))
-            if t is None or t>now+timedelta(minutes=1) or now-t>timedelta(hours=6):
+            if t is None or t>now or t>=kickoff or now-t>timedelta(hours=6):
                 failures[f"{market_key}:{book}"]="STALE_OR_INVALID_TIMESTAMP"
                 continue
-            if not quote.get("prices") or quote.get("line") is None:
+            if not quote.get("prices") or (quote.get("line") is None and market_key!="moneyline"):
                 failures[f"{market_key}:{book}"]="MISSING_LINE_OR_PRICES"
                 continue
             previous=(existing.get(market_key) or {}).get("books",{}).get(book) or {}
@@ -125,7 +128,7 @@ def main(argv=None):
     print(json.dumps({"games":len(rows),"games_updated":doc["games_updated"],
                       "quotes_updated":doc["quotes_updated"],
                       "fetch_status":log["status"],"audit":str(args.out)}))
-    return 0 if len(rows)==10 else 3
+    return 0 if rows else 3
 
 
 if __name__=="__main__":
