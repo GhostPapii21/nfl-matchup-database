@@ -1,6 +1,6 @@
 # NFL-56 slate ledger
 
-Checked 2026-12-06 18:29 UTC. Research only; `projection_ready` is false.
+Checked 2026-12-06 18:36 UTC. Research only; `projection_ready` is false.
 
 **100k ran for 0 of 13 games; 0 refused.**
 
