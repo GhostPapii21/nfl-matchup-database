@@ -170,6 +170,9 @@ def build(now: str, models: Models, bankroll: float = 100.0) -> pd.DataFrame:
         if isinstance(pkey, str):
             f = fd[(fd.game_id == game_id) & (fd.market == market) & (fd.pkey == pkey) & (fd.selection == sel)
                    & (~fd.alt.astype(bool))]
+            fd_two = fd[(fd.game_id == game_id) & (fd.market == market) & (fd.pkey == pkey) & (~fd.alt.astype(bool))]
+            two_sided = set(fd_two.groupby("line").selection.nunique().loc[lambda x: x == 2].index)
+            f = f[f.line.isin(two_sided)] if two_sided else f
             quotes = []
             for f in f.drop_duplicates("line").sort_values("line").itertuples():
                 fair_fd, note = fair, ""
