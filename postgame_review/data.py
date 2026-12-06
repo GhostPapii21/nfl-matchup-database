@@ -136,6 +136,15 @@ def prop_quotes() -> pd.DataFrame:
     return pd.read_csv(_cached_from_branch("data/odds_history/clean/quotes_props.csv.gz"))
 
 
+# Book market names -> loop market. The last three are not saved yet (12-06: Rico asked to save them going
+# forward; the odds-history thread owns the pulls). Any of these names showing up in quotes_props is graded
+# automatically. Anytime TD is stored as line 0.5, selection over = "yes".
+MARKET_KEYS = {"player_receiving_yards": "rec_yds", "player_receptions": "receptions", "player_rushing_yards": "rush_yds",
+               "player_passing_yards": "pass_yds", "player_pass_yds": "pass_yds",
+               "player_rush_rec_yards": "combined_yds", "player_rush_reception_yds": "combined_yds",
+               "player_anytime_td": "anytime_td", "player_anytime_touchdown": "anytime_td", "player_td_anytime": "anytime_td"}
+
+
 def fd_main_lines() -> pd.DataFrame:
     """FanDuel main (non-alt) line per game/player/market: last pre-kickoff quote.
 
@@ -162,8 +171,7 @@ def fd_main_lines() -> pd.DataFrame:
         return np.where(a > 0, 100 / (np.abs(a) + 100), np.abs(a) / (np.abs(a) + 100))
     po, pu = be(piv.over.fillna(-110).values), be(piv.under.fillna(-110).values)
     piv["nv_over"] = np.where(piv.over.notna() & piv.under.notna(), po / (po + pu), np.nan)
-    piv["mk"] = piv.market.map({"player_receiving_yards": "rec_yds", "player_receptions": "receptions",
-                                "player_rushing_yards": "rush_yds"})
+    piv["mk"] = piv.market.map(MARKET_KEYS)
     piv["nkey"] = piv.player.map(norm_name)
     return piv
 
@@ -175,8 +183,7 @@ def fd_alt_ladders() -> pd.DataFrame:
     q["snapshot_utc"] = pd.to_datetime(q.snapshot_utc, utc=True)
     last = q.groupby(["game_id", "player", "market"]).snapshot_utc.transform("max")
     q = q[q.snapshot_utc == last].drop_duplicates(["game_id", "player", "market", "line"], keep="last")
-    q["mk"] = q.market.map({"player_receiving_yards": "rec_yds", "player_receptions": "receptions",
-                            "player_rushing_yards": "rush_yds"})
+    q["mk"] = q.market.map(MARKET_KEYS)
     q["nkey"] = q.player.map(norm_name)
     return q[["game_id", "season", "week", "player", "nkey", "mk", "line", "american"]]
 

@@ -159,7 +159,9 @@ def finish(G: pd.DataFrame) -> pd.DataFrame:
     G["p_over"] = np.nan
     for i in G.index[has & G.q.notna()]:
         q = G.at[i, "q"]
-        G.at[i, "p_over"] = p_ge(q, G.at[i, "line"] + 1e-6) if G.at[i, "market"] != "spread" else p_ge(q, G.at[i, "line"] + 1e-6)
+        G.at[i, "p_over"] = p_ge(q, G.at[i, "line"] + 1e-6)
+    td = has & (G.market == "anytime_td")
+    G.loc[td, "p_over"] = G.loc[td, "proj_med"]          # P(scores) vs the book's yes price
     G["over_hit"] = np.where(has, np.where(G.actual > G.line, 1.0, np.where(G.actual < G.line, 0.0, np.nan)), np.nan)
     G["model_side"] = np.where(has, np.where(G.p_over >= .5, "over", "under"), None)
     G["model_side_hit"] = np.where(G.over_hit.notna(), np.where(G.model_side == "over", G.over_hit, 1 - G.over_hit), np.nan)
