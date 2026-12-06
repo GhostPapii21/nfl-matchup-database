@@ -120,3 +120,11 @@ Pinnacle snapshot (T-10 min) would fix L5 going forward.
 3. Deliverable 4: scanner (Pinnacle de-vig vs FanDuel and Action Network books, +2% EV flag) and CLV tracker that
    grades every read and slip both ways (CLV + hit rate).
 4. Deliverable 5: one walk-forward harness that the existing research folders can call.
+
+## 8. Progress log
+
+- 2026-12-06: `betmath.blend_log_odds` added with tests; default weight 0 (market only) until HYPOTHESES.md H1
+  passes a walk-forward test.
+- 2026-12-06: deliverable 3 built as `data/odds_history/game_lines/` (raw sources are read in place, not copied or
+  changed). 129 games in weeks 6-14, 100k pre-kickoff quotes, 84 games with a Pinnacle close. L5 confirmed: only 8
+  of those 84 Pinnacle closes were saved within 60 minutes of kickoff. Weeks 1-5 have no timestamped named-book quotes.
