@@ -11,6 +11,7 @@ OUT="${V72_OUT:-/tmp/sim-v72-sunday-2026-11-29}"
 N="${V72_N:-100000}"
 mkdir -p "$OUT/out"
 echo "START repo=$(git rev-parse HEAD) utc=$(date -u +%FT%TZ) n=$N"
+python -m pip install "psycopg[binary]"
 python -m pytest -q engines/sim_v7/tests sunday/tests/test_v7_schedule_ngs_acceptance.py
 # Freeze directional offense-vs-defense diagnostics before simulated forecasts.
 # This records coverage destination and rushing lanes, but never invents pass-rush entry sides.
@@ -21,6 +22,7 @@ python -m tools.walkforward_breakout_research --out "$OUT/breakout_prior_game_ba
 # for the SIM probability/market-price engine until out-of-time calibrated.
 python -m tools.offensive_role_ceiling_research --slate "$SLATE" --out "$OUT/offensive_ceiling_opportunity.json"
 python -m unittest -q tools.tests.test_pregame_directional_defense tools.tests.test_defensive_backtest tools.tests.test_offensive_role_ceiling_research
+if [[ "$(date -u +%F)" == "$SLATE" ]]; then
 python tools/refresh_game_weather.py --slate "$SLATE" --out "$OUT/weather_refresh.json"
 if python tools/refresh_sharp_public_2026.py --out data/coverage/sharp_public_team_scouting_2026.json; then
   echo "SHARP_PUBLIC_2026=CAPTURED"
@@ -33,6 +35,11 @@ if python tools/refresh_fanduel_draftkings.py --slate "$SLATE" --fetch --fetch-t
   python -c 'import json,sys; v=json.load(open(sys.argv[1])); print("BOOK_REFRESH_PROVIDER_STATUS="+str((v.get("fetch") or {}).get("status","UNKNOWN")));print("BOOK_REFRESH_QUOTES_UPDATED="+str(v.get("quotes_updated",0)))' "$OUT/book_refresh.json"
 else
   echo "WARNING: BOOK_REFRESH_ATTEMPT=FAILED; existing quotes remain timestamped and cannot be called current"
+fi
+else
+  echo "HISTORICAL_REPLAY: live weather, coverage and sportsbook refresh disabled"
+  printf '%s\n' '{"status":"HISTORICAL_REPLAY_NO_LIVE_REFRESH","games":[]}' > "$OUT/weather_refresh.json"
+  printf '%s\n' '{"status":"HISTORICAL_REPLAY_NO_LIVE_REFRESH","games":[]}' > "$OUT/book_refresh.json"
 fi
 python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapshot.json"
 # Durable bookmaker history is optional until a database connection and
