@@ -1,0 +1,153 @@
+{
+  "name": "Scanner replay all",
+  "notes": [
+    "Bets = every first flag in the 2026 replay (EV >= 2% under multiplicative, power and Shin de-vig of Pinnacle).",
+    "p_model is Pinnacle's own fair price at bet time, so the probability section asks: was the bet-time Pinnacle number as good as the closing one? It is not a separate model.",
+    "Close = last Pinnacle quote saved before kickoff; often 1-3 hours before kickoff, so 'close' is often stale."
+  ],
+  "leakage_rows": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": "not checked (columns missing)",
+    "close_not_after_bet": "not checked (columns missing)",
+    "rows_in": 394,
+    "rows_dropped": 0
+  },
+  "calibration_market": [
+    {
+      "bucket": "(0.2, 0.3]",
+      "n": 1,
+      "predicted": 0.28949,
+      "actual": 1.0,
+      "lo": 0.9999380193578608,
+      "hi": 1.0
+    },
+    {
+      "bucket": "(0.3, 0.4]",
+      "n": 8,
+      "predicted": 0.3763025,
+      "actual": 0.625,
+      "lo": 0.28951993352808575,
+      "hi": 0.9604800664719142
+    },
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 88,
+      "predicted": 0.45652056818181824,
+      "actual": 0.36363636363636365,
+      "lo": 0.2631282630324708,
+      "hi": 0.4641444642402565
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 115,
+      "predicted": 0.5449654207626846,
+      "actual": 0.4956521739130435,
+      "lo": 0.40427015779807446,
+      "hi": 0.5870341900280125
+    },
+    {
+      "bucket": "(0.6, 0.7]",
+      "n": 17,
+      "predicted": 0.6231235294117647,
+      "actual": 0.8823529411764706,
+      "lo": 0.7291936609713011,
+      "hi": 1.0
+    }
+  ],
+  "probability": {
+    "n": 394,
+    "log_loss_model": 0.6842726393405547,
+    "brier_model": 0.24571909823134017,
+    "n_with_market": 229,
+    "log_loss_model_same_rows": 0.6797871453769193,
+    "log_loss_market": 0.6802593348679594,
+    "brier_model_same_rows": 0.24357131738535323,
+    "brier_market": 0.24362705542412913,
+    "beats_market_log_loss": true,
+    "log_loss_diff_model_minus_market": -0.00047218949104022555,
+    "log_loss_diff_ci": [
+      -0.012562096741429005,
+      0.01238897400126197
+    ]
+  },
+  "calibration_model": [
+    {
+      "bucket": "(0.2, 0.3]",
+      "n": 4,
+      "predicted": 0.2494025,
+      "actual": 0.0,
+      "lo": 0.0,
+      "hi": 3.099032106965012e-05
+    },
+    {
+      "bucket": "(0.3, 0.4]",
+      "n": 11,
+      "predicted": 0.36352999999999996,
+      "actual": 0.8181818181818182,
+      "lo": 0.5902508705143656,
+      "hi": 1.0
+    },
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 115,
+      "predicted": 0.46114373913043477,
+      "actual": 0.3652173913043478,
+      "lo": 0.27721481507391077,
+      "hi": 0.4532199675347849
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 243,
+      "predicted": 0.5460103412687638,
+      "actual": 0.5061728395061729,
+      "lo": 0.44331060134095956,
+      "hi": 0.5690350776713862
+    },
+    {
+      "bucket": "(0.6, 0.7]",
+      "n": 21,
+      "predicted": 0.6274695238095238,
+      "actual": 0.8571428571428571,
+      "lo": 0.7074765616718994,
+      "hi": 1.0
+    }
+  ],
+  "leakage_bets": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": "not checked (columns missing)",
+    "close_not_after_bet": 0,
+    "rows_in": 538,
+    "rows_dropped": 0
+  },
+  "bets": {
+    "bets": 538,
+    "graded": 394,
+    "wins": 192,
+    "pushes": 0,
+    "roi": -0.024477898976191875,
+    "roi_ci": [
+      -0.1942100772768685,
+      0.15208924269245877
+    ],
+    "games": 45,
+    "sample_note": "n=394: under ~1,000 bets; results alone prove very little. Lean on CLV and probability scores.",
+    "n_clv": 250,
+    "clv_prob_points": 0.014010159999999999,
+    "clv_pct": 0.03102584,
+    "beat_close_share": 0.768,
+    "kelly_fraction": 0.25,
+    "stake_cap": 0.02,
+    "slot_cap": 0.1,
+    "start_bankroll": 100.0,
+    "end_bankroll": 92.46912517210419,
+    "max_drawdown": 0.12075040577363975,
+    "slots": 25,
+    "max_slot_exposure_uncapped": 0.95331970147592,
+    "end_bankroll_no_slot_cap": 76.7754835488278,
+    "max_drawdown_no_slot_cap": 0.2763227786122836
+  }
+}

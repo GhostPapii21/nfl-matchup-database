@@ -34,5 +34,9 @@ run .                                   calibration/tests
 run .                                   slips/tests
 run .                                   evaluation/tests
 run .                                   betmath/tests
+run .                                   data_ingest/odds_history/tests
+run .                                   data_ingest/odds_backfill/tests
+run .                                   market_scanner/tests
+run .                                   wf_backtest/tests
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"

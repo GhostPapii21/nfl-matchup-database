@@ -1,0 +1,65 @@
+name: NFL odds history backfill (The Odds API historical)
+
+# Spends Odds API credits. Never below the reserve. Raw snapshots are written once and never overwritten,
+# so a re-run resumes where the last one stopped. Research only; nothing here places bets.
+on:
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: "Weeks, e.g. 1-11"
+        default: "1-11"
+      reserve:
+        description: "Credits to always keep"
+        default: "1500"
+      mode:
+        description: "probe | plan | run"
+        default: "run"
+  push:
+    branches: [claude/project-thread-4huwmz]
+    paths:
+      - "data_ingest/odds_backfill/REQUEST.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read request
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "weeks=${{ inputs.weeks }}" >> "$GITHUB_OUTPUT"
+            echo "reserve=${{ inputs.reserve }}" >> "$GITHUB_OUTPUT"
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          else
+            python3 -c "import json;d=json.load(open('data_ingest/odds_backfill/REQUEST.json'));print('weeks='+d['weeks']);print('reserve='+str(d['reserve']));print('mode='+d['mode'])" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Probe quota and historical access (free + 1 credit)
+        run: python -m data_ingest.odds_backfill.backfill --probe --plan --weeks "${{ steps.req.outputs.weeks }}" | tee probe.json
+      - name: Backfill
+        if: steps.req.outputs.mode == 'run'
+        run: python -m data_ingest.odds_backfill.backfill --run --weeks "${{ steps.req.outputs.weeks }}" --reserve "${{ steps.req.outputs.reserve }}"
+      - name: Commit raw snapshots
+        if: always()
+        run: |
+          mkdir -p data/odds_history/raw/oddsapi_historical
+          cp probe.json data/odds_history/raw/oddsapi_historical/_last_probe.json 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/odds_history/raw/oddsapi_historical
+          git diff --cached --quiet && exit 0
+          git commit -m "odds backfill: raw historical snapshots $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
