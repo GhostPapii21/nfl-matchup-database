@@ -2,6 +2,7 @@
 
 | game | props graded | right side of line | closer than line | step-ups hit | grade |
 |---|---|---|---|---|---|
+| [2026_13_CIN_CLE](2026_13_CIN_CLE.md) | 38 | 57% | 45% | 4/7 | C |
 | [2026_13_DET_ATL](2026_13_DET_ATL.md) | 43 | 55% | 28% | 2/5 | C |
 | [2026_13_GB_NO](2026_13_GB_NO.md) | 41 | 60% | 27% | 0/1 | B |
 | [2026_13_JAX_CHI](2026_13_JAX_CHI.md) | 41 | 62% | 51% | 0/2 | B |

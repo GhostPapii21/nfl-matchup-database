@@ -325,11 +325,21 @@ def log_espn(season: int, have_nflverse: set, g: pd.DataFrame) -> list[str]:
             out.append(f"{r.game_id}: ESPN not reachable ({type(e).__name__})"); continue
         status = js["header"]["competitions"][0]["status"]["type"]
         if not status.get("completed"):
-            out.append(f"{r.game_id}: not final yet ({status.get('name')})"); continue
+            if status.get("state") == "in":
+                # in progress: a working copy of the plays so far (replaced each pull; the final log is kept for good)
+                d.mkdir(parents=True, exist_ok=True)
+                lp = parse_espn(js, r.game_id, season, int(r.week), r.home_team, r.away_team, idmap)
+                lp.to_parquet(d / f"{r.game_id}.espn_live.parquet", index=False, compression="zstd")
+                q = js["header"]["competitions"][0]["status"]
+                out.append(f"{r.game_id}: LIVE, {len(lp)} plays logged so far (Q{q.get('period')} {q.get('displayClock')})")
+            else:
+                out.append(f"{r.game_id}: not started ({status.get('name')})")
+            continue
         d.mkdir(parents=True, exist_ok=True)
         rawf.write_bytes(gzip.compress(json.dumps(js).encode()))
         p = parse_espn(js, r.game_id, season, int(r.week), r.home_team, r.away_team, idmap)
         p.to_parquet(d / f"{r.game_id}.espn.parquet", index=False, compression="zstd")
+        (d / f"{r.game_id}.espn_live.parquet").unlink(missing_ok=True)
         named = p[p.play_type.isin(["pass", "run"])]
         miss = int((named.play_type.eq("run") & named.rusher_player_id.isna()).sum() + (named.play_type.eq("pass") & named.sack.eq(0) & named.receiver_player_name.notna() & named.receiver_player_id.isna()).sum())
         out.append(f"{r.game_id}: ESPN provisional, {len(named)} pass/run plays, {miss} with an unmatched player")

@@ -11,6 +11,11 @@ on:
         description: "Week to review (blank = latest week with a finished game)"
         required: false
   schedule:
+    # during games: every 20 min, logs the plays so far for each live game and grades any game that just ended
+    - cron: "*/20 17-23 * * 0"   # Sunday 1 PM - 7 PM ET
+    - cron: "*/20 0-4 * * 1"     # Sunday 7 PM - midnight ET (late games + SNF)
+    - cron: "*/20 1-4 * * 2"     # Monday night game
+    - cron: "*/20 1-4 * * 5"     # Thursday night game
     - cron: "30 21 * * 0"    # Sunday ~4:30 PM ET: early games final
     - cron: "45 0 * * 1"     # Sunday ~7:45 PM ET: late-afternoon games final
     - cron: "30 4 * * 1"     # Monday ~11:30 PM ET Sunday: SNF final
