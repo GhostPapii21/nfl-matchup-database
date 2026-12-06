@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 export PYTHONPATH="$PWD"
+python -m tools.phase1_film_gamebook_learning || exit 5
 OUT=$(mktemp -d)
 python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py || exit 1
 python -m pytest -q engines/sim_v7/tests || exit 2
