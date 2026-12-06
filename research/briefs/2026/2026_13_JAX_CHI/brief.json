@@ -1,0 +1,561 @@
+{
+ "game_id": "2026_13_JAX_CHI",
+ "made_utc": "2026-12-06T16:51:37+00:00",
+ "board_built_utc": "2026-12-06T14:37:45+00:00",
+ "game": {
+  "game_id": "2026_13_JAX_CHI",
+  "season": 2026,
+  "week": 13,
+  "away": "JAX",
+  "home": "CHI",
+  "date": "2026-12-06",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "CHI98",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 10,
+  "division_game": false,
+  "listed_qbs": {
+   "JAX": "Trevor Lawrence",
+   "CHI": "Caleb Williams"
+  },
+  "coaches": {
+   "JAX": "Liam Coen",
+   "CHI": "Ben Johnson"
+  }
+ },
+ "implied_points": {
+  "CHI": 22.75,
+  "JAX": 19.75
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -3.0,
+  "total": 42.5,
+  "moneyline": {
+   "JAX": 144.0,
+   "CHI": -171.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 15.0,
+   "precip_pct_max": 88,
+   "retrieved_utc": "2026-12-06T14:36:33+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: it is heavy rain and fog/mist at KMDW now. Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 15.0,
+   "precip_pct_max": 88,
+   "summary": "Rain"
+  },
+  "observed_now": {
+   "station": "KMDW",
+   "at": "2026-12-06T15:53:00+00:00",
+   "text": "Heavy Rain and Fog/Mist",
+   "wind_mph": 9.2
+  }
+ },
+ "inactives_used": {},
+ "availability": [],
+ "defenses": [
+  {
+   "defense": "CHI",
+   "man_rate": 0.248,
+   "zone_rate": 0.698,
+   "two_high_rate": 0.486,
+   "coverage_season": 2026,
+   "blitz_rate": 0.325,
+   "blitz_rank": 12,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 4,
+    "by_week": [
+     0.35,
+     0.5,
+     0.39,
+     0.22,
+     0.29,
+     0.51,
+     0.37,
+     0.15,
+     0.25
+    ],
+    "low": 0.154,
+    "high": 0.513,
+    "man_rate": 0.284,
+    "pressure_rate": 0.306,
+    "weeks": "1-9",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 7,
+   "pass_yards_rank": 23,
+   "wr_rank": 24,
+   "te_rank": 11,
+   "rb_rush_rank": 9,
+   "separation": {
+    "vs_norm_yards": -0.23,
+    "rank": 6,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Jaylon Johnson",
+     "pos": "CB",
+     "yards": 316,
+     "targets": 32,
+     "grade": "target"
+    },
+    {
+     "player": "Tyrique Stevenson",
+     "pos": "CB",
+     "yards": 276,
+     "targets": 34,
+     "grade": "neutral"
+    },
+    {
+     "player": "Devin Bush Jr.",
+     "pos": "?",
+     "yards": 189,
+     "targets": 34,
+     "grade": "avoid"
+    }
+   ]
+  },
+  {
+   "defense": "JAX",
+   "man_rate": 0.18,
+   "zone_rate": 0.766,
+   "two_high_rate": 0.534,
+   "coverage_season": 2026,
+   "blitz_rate": 0.319,
+   "blitz_rank": 13,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 3,
+    "by_week": [
+     0.23,
+     0.41,
+     0.14,
+     0.17,
+     0.36,
+     0.31,
+     0.27,
+     0.43,
+     0.28
+    ],
+    "low": 0.135,
+    "high": 0.429,
+    "man_rate": 0.223,
+    "pressure_rate": 0.298,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 23,
+   "pass_yards_rank": 15,
+   "wr_rank": 25,
+   "te_rank": 1,
+   "rb_rush_rank": 5,
+   "separation": {
+    "vs_norm_yards": 0.07,
+    "rank": 21,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Travis Hunter",
+     "pos": "WR",
+     "yards": 360,
+     "targets": 40,
+     "grade": "target"
+    },
+    {
+     "player": "Jarrian Jones",
+     "pos": "CB",
+     "yards": 306,
+     "targets": 44,
+     "grade": "neutral"
+    },
+    {
+     "player": "Foyesade Oluokun",
+     "pos": "LB",
+     "yards": 259,
+     "targets": 39,
+     "grade": "neutral"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "JAX",
+   "player": "Nate Boerkircher",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.59,
+   "p_market": 0.598,
+   "p_blend": 0.594,
+   "rank_score": 0.594,
+   "model_shift_removed": -0.447,
+   "books": 3,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Jakobi Meyers",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 54.5,
+   "side": "Over",
+   "p_model": 0.623,
+   "p_market": 0.499,
+   "p_blend": 0.562,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.482,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "JAX",
+   "player": "Brian Thomas Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.565,
+   "p_market": 0.556,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "D'Andre Swift",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 45.5,
+   "side": "Under",
+   "p_model": 0.642,
+   "p_market": 0.5,
+   "p_blend": 0.572,
+   "rank_score": 0.542,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Josh Cameron",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.592,
+   "p_market": 0.542,
+   "p_blend": 0.567,
+   "rank_score": 0.537,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Luther Burden III",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.471,
+   "p_market": 0.568,
+   "p_blend": 0.52,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.447,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Rome Odunze",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.581,
+   "p_market": 0.454,
+   "p_blend": 0.518,
+   "rank_score": 0.518,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Josh Cameron",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Over",
+   "p_model": 0.529,
+   "p_market": 0.503,
+   "p_blend": 0.516,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.482,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Rome Odunze",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 49.5,
+   "side": "Over",
+   "p_model": 0.531,
+   "p_market": 0.5,
+   "p_blend": 0.516,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.482,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Sam Roush",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.563,
+   "p_market": 0.523,
+   "p_blend": 0.543,
+   "rank_score": 0.513,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Sam Roush",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Under",
+   "p_model": 0.57,
+   "p_market": 0.508,
+   "p_blend": 0.539,
+   "rank_score": 0.509,
+   "model_shift_removed": -0.482,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Kalif Raymond",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.493,
+   "p_market": 0.519,
+   "p_blend": 0.506,
+   "rank_score": 0.506,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Luther Burden III",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 58.5,
+   "side": "Under",
+   "p_model": 0.549,
+   "p_market": 0.5,
+   "p_blend": 0.525,
+   "rank_score": 0.495,
+   "model_shift_removed": -0.482,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Kalif Raymond",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 23.5,
+   "side": "Under",
+   "p_model": 0.543,
+   "p_market": 0.5,
+   "p_blend": 0.522,
+   "rank_score": 0.492,
+   "model_shift_removed": -0.482,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Kyle Monangai",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 31.5,
+   "side": "Under",
+   "p_model": 0.541,
+   "p_market": 0.501,
+   "p_blend": 0.521,
+   "rank_score": 0.491,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Nate Boerkircher",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Under",
+   "p_model": 0.528,
+   "p_market": 0.5,
+   "p_blend": 0.514,
+   "rank_score": 0.484,
+   "model_shift_removed": -0.482,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "JAX",
+   "player": "Chris Rodriguez Jr.",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 46.5,
+   "side": "Under",
+   "p_model": 0.506,
+   "p_market": 0.514,
+   "p_blend": 0.51,
+   "rank_score": 0.48,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Jakobi Meyers",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.475,
+   "p_market": 0.542,
+   "p_blend": 0.509,
+   "rank_score": 0.479,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Travis Hunter",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.549,
+   "p_market": 0.455,
+   "p_blend": 0.502,
+   "rank_score": 0.472,
+   "model_shift_removed": -0.447,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "D'Andre Swift",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.445,
+   "p_market": 0.558,
+   "p_blend": 0.501,
+   "rank_score": 0.471,
+   "model_shift_removed": -0.447,
+   "books": 8,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "JAX",
+   "player": "Nate Boerkircher",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.59,
+   "p_market": 0.598,
+   "p_blend": 0.594,
+   "rank_score": 0.594,
+   "model_shift_removed": -0.447,
+   "books": 3,
+   "flags": []
+  },
+  {
+   "team": "JAX",
+   "player": "Jakobi Meyers",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 54.5,
+   "side": "Over",
+   "p_model": 0.623,
+   "p_market": 0.499,
+   "p_blend": 0.562,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.482,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "JAX",
+   "player": "Brian Thomas Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.565,
+   "p_market": 0.556,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": -0.447,
+   "books": 7,
+   "flags": []
+  }
+ ]
+}
