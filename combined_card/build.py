@@ -161,6 +161,8 @@ def build(now: str, models: Models, bankroll: float = 100.0) -> pd.DataFrame:
             r[kk] = None if v is None else (v if sel == "over" else 1 - v)
         for kk in ("med_mc", "med_sp", "med_rbg", "action", "matchup_call"):
             r[kk] = m.get(kk)
+        pl = models.feed.get((game_id, pkey)) if isinstance(pkey, str) else None
+        r["pos"] = pl.get("pos") if pl else None
         r["engines_split"] = (r["p_mc"] is not None and r["p_sp"] is not None and abs(r["p_mc"] - r["p_sp"]) >= 0.15)
         r["read"] = ("NO READ" if r["p_model"] is None else
                      "AGREE" if r["p_model"] >= AGREE else "DISAGREE" if r["p_model"] <= DISAGREE else "NO READ")
@@ -245,9 +247,31 @@ def to_md(c: pd.DataFrame, now: str, models: Models) -> str:
             L.append(f"| {_et(r.kickoff_utc)} | {pick} | {r.best_book} {int(r.best_price):+d} | {r.fair_pinnacle:.1%} | "
                      f"{_pct(r.best_ev, True)} | {fdq} | {model} | {r.read} | {ctx} | {stake} |")
         L.append("")
+    L += _by_game(c)
     L += ["Stake = 0.25 Kelly at the flagged price, capped at 2% of a 100-unit bankroll. Re-check every price "
           "before acting: the edge is usually a soft book that has not moved yet. Re-run after inactives."]
     return "\n".join(L) + "\n"
+
+
+def _by_game(c: pd.DataFrame) -> list[str]:
+    L = ["## Every flag, game by game", ""]
+    for gid, g in sorted(c.groupby("game_id"), key=lambda kv: (kv[1].kickoff_utc.iloc[0], kv[0])):
+        away, home = gid.split("_")[2:4]
+        L.append(f"**{away} @ {home}** ({_et(g.kickoff_utc.iloc[0])} ET)")
+        for r in g.sort_values("best_ev", ascending=False).itertuples():
+            mk = {"player_receptions": "rec", "player_receiving_yards": "rec yds",
+                  "player_rushing_yards": "rush yds"}.get(r.market, r.market)
+            if isinstance(r.player, str):
+                pos = f" ({r.pos})" if isinstance(r.pos, str) else ""
+                what = f"{r.player}{pos} {r.selection} {r.line:g} {mk}"
+            else:
+                team = {"home": home, "away": away}.get(r.selection, r.selection)
+                what = f"{team} {r.market}{'' if r.market == 'moneyline' else f' {r.line:+g}' if r.market == 'spread' else f' {r.line:g}'}"
+            note = " (spread re-priced, unvalidated)" if not r.validated_method else ""
+            side = "" if r.p_model is None or pd.isna(r.p_model) else f", model {r.p_model:.0%}"
+            L.append(f"- {r.read}: {what}, {r.best_book} {int(r.best_price):+d}, EV {r.best_ev:+.1%}{side}{note}")
+        L.append("")
+    return L
 
 
 def main(argv=None):
