@@ -1,0 +1,6 @@
+receivers (>=30 tgts each half): {'ay': (np.float64(0.872), 204, np.float64(0.932)), 'deep': (np.float64(0.723), 204, np.float64(0.839)), 'e20': (np.float64(0.299), 204, np.float64(0.46)), 'yds': (np.float64(0.341), 204, np.float64(0.509))}
+rushers (>=60 carries each half): {'yards_gained': (np.float64(0.28), 94, np.float64(0.438)), 'e10': (np.float64(0.312), 94, np.float64(0.476)), 'b15': (np.float64(0.22), 94, np.float64(0.361)), 'b30': (np.float64(0.016), 94, np.float64(0.031))}
+100+ rush games: 277; median carries 21.0, share with a 30+ run 0.50, 40+ 0.35; yards from longest run share 0.24
+RB games with 15+ carries: P(100+)=0.313; if longest<20: 0.123; if longest>=30: 0.810
+90+ rec games: 642; median targets 10.0, share with a 40+ catch 0.45; share with <=7 targets 0.23; median share of yds from longest 0.33
+RB breakaway(15+) year-to-year r: 0.19 n 53
