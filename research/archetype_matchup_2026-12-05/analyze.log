@@ -1,0 +1,103 @@
+Receiving-yards main lines with an archetype: 494 (59 games); dev wk8-10 239, held wk11-12 255
+
+== 1. By archetype (main line) ==
+ALPHA  n= 61 over 56% (dev 52% / held 59%) over ROI +4% [-0.135, 0.223]  under ROI -0.257 [-0.515, -0.002] median act-line +4.5; mean-minus-median of season games 3.8
+DEEP   n=125 over 46% (dev 48% / held 45%) over ROI -13% [-0.267, 0.009]  under ROI 0.028 [-0.135, 0.192] median act-line -3.5; mean-minus-median of season games 4.3
+MID    n=138 over 46% (dev 50% / held 43%) over ROI -13% [-0.248, -0.01]  under ROI 0.037 [-0.126, 0.195] median act-line -1.5; mean-minus-median of season games 4.6
+SHORT  n=170 over 51% (dev 55% / held 47%) over ROI -4% [-0.164, 0.084]  under ROI -0.025 [-0.192, 0.136] median act-line +0.5; mean-minus-median of season games 3.6
+
+== 2. Line 10%+ BELOW season average, per archetype ==
+ALPHA  n= 33 over hit 0.606 roi 0.138 [-0.093, 0.378] | line below MEDIAN too: 85%
+DEEP   n= 93 over hit 0.495 roi -0.075 [-0.236, 0.09] | line below MEDIAN too: 72%
+MID    n= 79 over hit 0.456 roi -0.148 [-0.305, 0.006] | line below MEDIAN too: 77%
+SHORT  n= 98 over hit 0.602 roi 0.128 [-0.022, 0.269] | line below MEDIAN too: 78%
+  line also below season median: n=232 over 0.543 roi 0.019 [-0.111, 0.137] (dev 0.589 held 0.504)
+  line at/above season median: n=71 over 0.493 roi -0.084 [-0.266, 0.106] (dev 0.548 held 0.45)
+
+== 3. Defense conditions: over hit at main line (all / dev / held), n ==
+lane_soft (top third: defense weak where thi  ALL:50% n165 (47%/52%)  ALPHA:52% n21 (50%/57%)  DEEP:45% n42 (41%/50%)  MID:61% n46 (59%/62%)  SHORT:47% n57 (48%/47%)
+lane_tough (bottom third)                     ALL:47% n165 (48%/47%)  ALPHA:62% n21 (50%/78%)  DEEP:50% n44 (53%/48%)  MID:41% n46 (44%/39%)  SHORT:47% n58 (50%/43%)
+pass_yds_allowed_pg >= 240                    ALL:41% n197 (43%/38%)  ALPHA:41% n22 (40%/42%)  DEEP:40% n50 (42%/38%)  MID:42% n52 (38%/45%)  SHORT:40% n73 (47%/32%)
+pass_yds_allowed_pg < 200                     ALL:52% n46 (58%/46%)  ALPHA:50% n6 (33%/67%)  DEEP:55% n11 (57%/50%)  MID:57% n14 (60%/56%)  SHORT:47% n15 (67%/17%)
+wrte_yds_allowed_pg >= 200                    ALL:46% n280 (48%/43%)  ALPHA:52% n33 (53%/50%)  DEEP:41% n73 (46%/36%)  MID:47% n76 (52%/45%)  SHORT:46% n98 (47%/45%)
+explosive_rate_allowed top third              ALL:48% n169 (43%/51%)  ALPHA:55% n20 (50%/58%)  DEEP:46% n44 (42%/48%)  MID:56% n48 (50%/59%)  SHORT:40% n57 (35%/43%)
+deep yds/target allowed top third             ALL:51% n168 (47%/56%)  ALPHA:43% n21 (44%/42%)  DEEP:47% n45 (44%/50%)  MID:60% n45 (59%/61%)  SHORT:51% n57 (42%/62%)
+1+ starting CB/S out                          ALL:46% n182 (48%/44%)  ALPHA:50% n22 (50%/50%)  DEEP:45% n47 (33%/47%)  MID:44% n55 (43%/44%)  SHORT:47% n58 (60%/40%)
+2+ starting CB/S out                          ALL:42% n31 (71%/33%)  ALPHA:50% n4 (100%/33%)  DEEP:50% n6 (nan%/50%)  MID:33% n9 (50%/29%)  SHORT:42% n12 (75%/25%)
+1+ starting LB out                            ALL:51% n77 (47%/54%)  ALPHA:62% n8 (60%/67%)  DEEP:38% n16 (33%/40%)  MID:43% n21 (33%/56%)  SHORT:59% n32 (60%/59%)
+CB/S out AND soft lane                        ALL:41% n61 (27%/44%)  ALPHA:57% n7 (50%/60%)  DEEP:37% n19 (20%/43%)  MID:55% n20 (33%/59%)  SHORT:31% n16 (33%/31%)
+man_pct >= 30 (snapshot)                      ALL:50% n12 (62%/25%)  ALPHA:100% n1 (100%/nan%)  DEEP:0% n3 (0%/0%)  MID:33% n3 (50%/0%)  SHORT:80% n5 (75%/100%)
+mofo_pct >= 55, two-high shell (snapshot)     ALL:49% n121 (50%/47%)  ALPHA:46% n13 (29%/67%)  DEEP:50% n30 (50%/50%)  MID:55% n38 (54%/57%)  SHORT:42% n40 (52%/32%)
+(52 archetype x condition cells tested; at 90% CIs expect ~5 false 'hits' by chance)
+
+== 4. Model check: P(over) held-out log loss ==
+  market only                                   train dev->test held 0.6940 | train held->test dev 0.6966
+  market + engine gap                           train dev->test held 0.6933 | train held->test dev 0.6955
+  + archetype                                   train dev->test held 0.6935 | train held->test dev 0.6969
+  + archetype + lane softness (one slope)       train dev->test held 0.6950 | train held->test dev 0.6993
+  + archetype x lane softness                   train dev->test held 0.6955 | train held->test dev 0.6968
+  + archetype x lane + archetype x CB/S out     train dev->test held 0.7001 | train held->test dev 0.6984
+  FanDuel no-vig as-is                          held 0.6931 | dev 0.6852
+
+== 5. Alt-over rungs (FanDuel ladders): hit vs FanDuel break-even ==
+                         n  players    hit  priced    roi  dev_hit  held_hit
+ALPHA mid   line-20   61.0     18.0  0.885   0.852  0.048    1.000     0.844
+            line-10   18.0     18.0  0.722   0.655  0.105    1.000     0.615
+            main      18.0     18.0  0.667   0.544  0.229    0.800     0.615
+            line+10   18.0     18.0  0.556   0.437  0.260    0.800     0.462
+            line+20   92.0     18.0  0.348   0.202  0.774    0.480     0.299
+      soft  line-20   78.0     22.0  0.705   0.834 -0.159    0.708     0.700
+            line-10   22.0     22.0  0.500   0.637 -0.229    0.500     0.500
+            main      22.0     22.0  0.500   0.528 -0.073    0.500     0.500
+            line+10   22.0     22.0  0.364   0.426 -0.165    0.286     0.500
+            line+20  108.0     22.0  0.148   0.191 -0.270    0.101     0.231
+      tough line-20   58.0     17.0  0.741   0.836 -0.112    0.727     0.760
+            line-10   17.0     17.0  0.647   0.633  0.020    0.600     0.714
+            main      17.0     17.0  0.471   0.520 -0.083    0.400     0.571
+            line+10   17.0     17.0  0.412   0.417  0.002    0.400     0.429
+            line+20   84.0     17.0  0.083   0.194 -0.724    0.059     0.121
+DEEP  mid   line-20   73.0     26.0  0.753   0.842 -0.110    0.667     0.853
+            line-10   48.0     31.0  0.604   0.674 -0.103    0.593     0.619
+            main      50.0     33.0  0.460   0.504 -0.062    0.538     0.375
+            line+10   40.0     33.0  0.275   0.364 -0.175    0.350     0.200
+            line+20  159.0     33.0  0.138   0.166 -0.139    0.169     0.110
+      soft  line-20  107.0     37.0  0.794   0.846 -0.061    0.750     0.851
+            line-10   72.0     44.0  0.542   0.679 -0.205    0.553     0.529
+            main      65.0     45.0  0.415   0.518 -0.206    0.429     0.400
+            line+10   53.0     45.0  0.340   0.376 -0.116    0.370     0.308
+            line+20  243.0     45.0  0.136   0.162 -0.241    0.133     0.139
+      tough line-20   68.0     22.0  0.794   0.845 -0.060    0.767     0.840
+            line-10   38.0     26.0  0.684   0.680 -0.008    0.556     0.800
+            main      38.0     27.0  0.579   0.527  0.091    0.500     0.636
+            line+10   32.0     27.0  0.375   0.392 -0.031    0.462     0.316
+            line+20  150.0     27.0  0.133   0.170 -0.320    0.158     0.108
+MID   mid   line-20   82.0     31.0  0.817   0.850 -0.037    0.877     0.680
+            line-10   57.0     34.0  0.544   0.688 -0.216    0.559     0.522
+            main      45.0     34.0  0.489   0.523 -0.039    0.583     0.381
+            line+10   37.0     34.0  0.405   0.384  0.109    0.409     0.400
+            line+20  182.0     34.0  0.104   0.158 -0.388    0.096     0.118
+      soft  line-20  105.0     38.0  0.838   0.849 -0.021    0.791     0.871
+            line-10   58.0     39.0  0.724   0.684  0.048    0.696     0.743
+            main      53.0     40.0  0.604   0.519  0.170    0.667     0.562
+            line+10   42.0     40.0  0.381   0.381  0.010    0.412     0.360
+            line+20  209.0     40.0  0.139   0.161 -0.245    0.190     0.108
+      tough line-20   94.0     34.0  0.851   0.854 -0.002    0.917     0.735
+            line-10   65.0     41.0  0.492   0.695 -0.283    0.613     0.382
+            main      61.0     42.0  0.328   0.517 -0.367    0.367     0.290
+            line+10   50.0     42.0  0.220   0.367 -0.396    0.269     0.167
+            line+20  213.0     42.0  0.047   0.153 -0.728    0.074     0.011
+SHORT mid   line-20   94.0     34.0  0.883   0.857  0.030    0.869     0.909
+            line-10   84.0     55.0  0.690   0.710 -0.027    0.837     0.486
+            main      92.0     57.0  0.554   0.504  0.097    0.636     0.432
+            line+10   80.0     57.0  0.287   0.324 -0.077    0.353     0.172
+            line+20  215.0     57.0  0.060   0.147 -0.700    0.071     0.045
+      soft  line-20   61.0     29.0  0.934   0.867  0.081    0.947     0.913
+            line-10   64.0     38.0  0.672   0.715 -0.071    0.677     0.667
+            main      63.0     39.0  0.492   0.517 -0.061    0.483     0.500
+            line+10   49.0     39.0  0.388   0.345  0.155    0.333     0.440
+            line+20  160.0     39.0  0.119   0.144 -0.125    0.105     0.135
+      tough line-20  107.0     43.0  0.766   0.856 -0.102    0.836     0.674
+            line-10   74.0     49.0  0.635   0.701 -0.092    0.735     0.550
+            main      77.0     52.0  0.455   0.514 -0.115    0.500     0.419
+            line+10   61.0     52.0  0.344   0.351 -0.064    0.444     0.265
+            line+20  232.0     52.0  0.121   0.149 -0.158    0.115     0.126
