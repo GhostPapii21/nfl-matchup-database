@@ -1,6 +1,6 @@
 # Game-day brief: MIA at DEN (2026-12-06 16:05 ET)
 
-Made 2026-12-06T20:06:41+00:00 from the board built 2026-12-06T19:37:32+00:00. Projected score: DEN 27.0, MIA 10.0. Spread (home) -16.5, total 36.5. Research only.
+Made 2026-12-06T20:21:42+00:00 from the board built 2026-12-06T19:37:32+00:00. Projected score: DEN 27.0, MIA 10.0. Spread (home) -16.5, total 36.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 3.0 mph, rain chance up to 53% (forecast 2026-12-06T19:35:28+00:00).
