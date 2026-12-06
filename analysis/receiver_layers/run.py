@@ -19,6 +19,7 @@ from . import features as F
 
 HERE = Path(__file__).resolve().parent
 RNG = np.random.default_rng(20261205)
+L2_WEEKS = range(6, 13)   # weeks for which the layer-2 OLS is fit (OOS re-grade overrides)
 ODDS = (140, 160, 180)
 
 
@@ -219,7 +220,7 @@ def layer2(t, g, st, p):
     # Deviation logged in README: the strict odds cache has no Weeks 1-5 spreads, so a strict-only training set
     # was empty for W6 (beta = 0). Minimum 60 training team-games, else unknown.
     for strict in (True, False):
-        for W in range(6, 13):
+        for W in L2_WEEKS:
             d = tr[(~tr.strict) & (tr.week < W)].dropna(subset=X + ["targets"])
             A = np.column_stack([np.ones(len(d))] + [d[c].values for c in X])
             beta, *_ = np.linalg.lstsq(A, d.targets.values, rcond=None)
@@ -262,7 +263,7 @@ def layer2(t, g, st, p):
         t[f"proj_targets_L2_{tag}"] = t[f"exp_team_targets_{tag}"] * t.pr_player_tgt_share
         t[f"proj_targets_trailing"] = t.pr_targets_pg * t.pr_player_tgt_share
     cf = {f"W{W}": {"n_train": int(coefs[(True, W)][1]), "beta": dict(zip(["const"] + X, np.round(coefs[(True, W)][0], 3).tolist()))}
-          for W in range(6, 13)}
+          for W in L2_WEEKS}
     return t, cf
 
 
@@ -282,7 +283,7 @@ def layer3(t, g, st, p):
     # weather: pregame NWS packet retrieved before kickoff
     wx = {}
     for gid in t.game_id.unique():
-        f = F.ROOT / "pregame/packets" / gid / "packet.json"
+        f = F.PREGAME / "packets" / gid / "packet.json"
         if f.exists():
             w = json.load(open(f)).get("weather") or {}
             if w.get("status") == "OK" and w.get("retrieved_utc") and w.get("kickoff_utc"):
@@ -375,31 +376,16 @@ def layer3(t, g, st, p):
 
 
 # ----------------------------------------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(HERE / "results"))
-    a = ap.parse_args()
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    t = pd.read_csv(F.BOX / "tiered_rows.csv")
-    g = F.games()
-    t["game_id"] = [f"2026_{w:02d}_{x.split('@')[0]}_{x.split('@')[1]}" for w, x in zip(t.week, t.game)]
-    t["game_id"] = t.game_id.where(t.game_id.isin(g.game_id), np.nan)
-    assert t.game_id.notna().all(), t[t.game_id.isna()].game.unique()
-    st, p = F.stats(), F.pbp()
-    t["proj_line"] = t.rec_yds_line
-    t = layer1(t, g)
-    t, cf = layer2(t, g, st, p)
-    t = layer3(t, g, st, p)
+def grade_all(A, sharp_windows=(("W9-12", (9, 12)), ("W8-12", (8, 12)))):
+    """All pre-registered comparisons (+ the labelled exploratory depth proxy). Returns (grades df, up mask, down mask)."""
     res = []
-    A = t
     res.append(grade(A, "proj_line", label="FanDuel line (all)"))
     res.append(grade(A, "proj_tier", "proj_line", label="Tiered (frozen) (all)"))
     # ---- layer 1
     c = A[A.cov_factor_nosharp.notna()]
     res.append(grade(c, "proj_tier", "proj_line", label="L1 rows covered (noSharp): tiered"))
     res.append(grade(c, "proj_L1_nosharp", "proj_tier", label="L1 noSharp (2025 opp mix)"))
-    for lab, wk in (("W9-12", (9, 12)), ("W8-12", (8, 12))):
+    for lab, wk in sharp_windows:
         s = A[A.week.between(*wk) & A.cov_factor_sharp.notna() & A.cov_factor_nosharp.notna()]
         res.append(grade(s, "proj_tier", "proj_line", label=f"Sharp ablation {lab}: tiered"))
         res.append(grade(s, "proj_L1_nosharp", "proj_tier", label=f"Sharp ablation {lab}: L1 without Sharp"))
@@ -435,12 +421,11 @@ def main():
         s = A[A[sig]]
         if len(s):
             res.append(grade(s, "proj_L3", "proj_line", label=f"L3 rows with {sig}", up_mask=up, down_mask=dn))
-    R = pd.DataFrame(res)
-    R.to_csv(out / "grades.csv", index=False)
-    A.to_csv(out / "layer_rows.csv", index=False)
-    meta = {"run_et": datetime.now().astimezone().strftime("%Y-%m-%d %I:%M %p %Z"), "n_rows": len(A),
-            "L2_ols_by_week_strict": cf,
-            "coverage": {
+    return pd.DataFrame(res), up, dn
+
+
+def coverage_meta(A, up, dn):
+    return {
                 "L1_hist_ge30": int((A.hist_n_targets >= 30).sum()), "L1_nosharp": int(A.cov_factor_nosharp.notna().sum()),
                 "L1_sharp": int(A.cov_factor_sharp.notna().sum()),
                 "L1_sharp_by_week": A[A.cov_factor_sharp.notna()].week.value_counts().sort_index().to_dict(),
@@ -450,7 +435,31 @@ def main():
                 "L2_strict_by_week": A[A.script_factor_strict.notna()].week.value_counts().sort_index().to_dict(),
                 "L3_signals": {s: int(A[s].sum()) for s in ("S1", "S2", "S3", "S4", "S5")},
                 "L3_S2_known_rows": int(A.S2_known.sum()), "L3_S2_obs_leaky": int(A.S2_obs_leaky.sum()),
-                "L3_fired": int((A.L3_adj != 0).sum()), "L3_up_calls": int(up.sum()), "L3_down_calls": int(dn.sum())}}
+                "L3_fired": int((A.L3_adj != 0).sum()), "L3_up_calls": int(up.sum()), "L3_down_calls": int(dn.sum())}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(HERE / "results"))
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    t = pd.read_csv(F.BOX / "tiered_rows.csv")
+    g = F.games()
+    t["game_id"] = [f"2026_{w:02d}_{x.split('@')[0]}_{x.split('@')[1]}" for w, x in zip(t.week, t.game)]
+    t["game_id"] = t.game_id.where(t.game_id.isin(g.game_id), np.nan)
+    assert t.game_id.notna().all(), t[t.game_id.isna()].game.unique()
+    st, p = F.stats(), F.pbp()
+    t["proj_line"] = t.rec_yds_line
+    t = layer1(t, g)
+    t, cf = layer2(t, g, st, p)
+    t = layer3(t, g, st, p)
+    A = t
+    R, up, dn = grade_all(A)
+    R.to_csv(out / "grades.csv", index=False)
+    A.to_csv(out / "layer_rows.csv", index=False)
+    meta = {"run_et": datetime.now().astimezone().strftime("%Y-%m-%d %I:%M %p %Z"), "n_rows": len(A),
+            "L2_ols_by_week_strict": cf, "coverage": coverage_meta(A, up, dn)}
     json.dump(meta, open(out / "meta.json", "w"), indent=1, default=str)
     pd.set_option("display.width", 250)
     print(R[["label", "n", "mae", "med_ae", "line_mae_same_rows", "hi_alt_n", "hi_alt_hits", "hi_alt_rate", "hi_alt_ci_lo",

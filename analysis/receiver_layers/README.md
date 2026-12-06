@@ -127,3 +127,27 @@ before kickoff, before most line pulls, so the line has likely already priced S1
 | nflverse release timing | nflverse overwrites release files in place, so first-publish times are not preserved; the cache stores our own pull time, which is the only provable as-of time |
 | Paid pulls needed | spreads/totals for missing W11-12 games and opening/closing player lines (Odds API key deactivated) |
 | Route sources worker (`/workspace/rcv-layer/route_sources/`) | landed 7:17 PM ET: same 2023-25 history and NGS weekly tables plus a 2026 pbp target-depth/location table; no free 2026 route trees or by-coverage separation. The depth proxy above was rebuilt from the same nflverse pbp |
+
+## Out-of-sample re-grade (Rico t1249u) — `regrade_oos.py`
+Same locked rules (PREREGISTRATION.md d7983ea4) and the same frozen layer code (`run.py` was only refactored so the grading
+list is callable and the layer-2 week range is a parameter; re-running Weeks 6-12 reproduces `results/` byte for byte).
+Only games with a posted score and published stats are graded. FanDuel receiving-yards lines must have been captured before
+kickoff: the latest version of `pregame/direct_lines/<game>.json` in git history of `origin/main` with `retrieved_utc` < kickoff;
+otherwise the game is reported MISSING (nothing substituted). The frozen tier math is re-implemented from
+`run_tiered_backtest.py` and matches 815/817 backtest rows exactly (`--selftest`; the 2 misses are the old name-join of snap counts,
+this script joins snaps by gsis id).
+
+Re-run after MNF Week 13 and each week after (cumulative: re-grades every final game in the range; a new dated folder each time):
+
+    git fetch origin && python -m analysis.receiver_layers.regrade_oos --weeks 13 99
+
+Outputs: `oos/<YYYY-MM-DD_HHMM>ET_weeks<lo>-<hi>/` with `SUMMARY.md`, `grades.csv`, `rows.csv`, `games.csv`, `lines_used.csv`,
+`dropped_lines.csv`, `meta.json`. nflverse files are re-downloaded each run (free, sha256 in meta.json); the NGS weekly snapshot is
+refreshed through `ngs_pull`. Caveats: the Sharp snapshot list in `features.py` ends Dec 1, so Week 14+ games use the newest
+legal snapshot and the Sharp column goes stale until a newer snapshot is added; injury-report and weather timing flags from the
+pre-registration still apply.
+
+Weekly NGS auto-pull: workflow file `.github/workflows/ngs-receiving-weekly.yml` (Tuesday 13:30 UTC, Wednesday backstop; commits only
+`data/ngs_snapshots/`, skips when the release file is unchanged). NOT on this branch: the box's GitHub token has no `workflow`
+scope, so GitHub rejected the push; the exact file is `analysis/receiver_layers/ngs-receiving-weekly.yml.proposed` and needs to be
+copied to `.github/workflows/` by someone with workflow scope.

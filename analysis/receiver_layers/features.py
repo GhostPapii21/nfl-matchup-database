@@ -16,6 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 BOX = Path(os.environ.get("RCV_LAYERS_BOX", "/workspace/nfl-sim/backtest/props_wk6_12_2026"))
 NV = BOX / "nflverse"
+PREGAME = ROOT / "pregame"   # overridable (OOS re-grade points this at pre-kickoff versions restored from git history)
 CH = ROOT / "data/historical/nflverse/charting"
 NAME2ABBR = {
     "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -197,7 +198,7 @@ def game_lines(g: pd.DataFrame) -> pd.DataFrame:
         rows.append({"game_id": gid, "home_spread_fav": -float(sp.line.iloc[0]), "total": float(to.line.iloc[0]),
                      "line_pulled_utc": d.ts.max().isoformat(), "line_source": "odds_api_cache_fanduel"})
     have = {r["game_id"] for r in rows}
-    for f in sorted(glob.glob(str(ROOT / "pregame/line_history/*.jsonl"))):
+    for f in sorted(glob.glob(str(PREGAME / "line_history/*.jsonl"))):
         gid = Path(f).stem
         if gid in have or gid not in kick.index:
             continue
@@ -219,7 +220,7 @@ def game_lines(g: pd.DataFrame) -> pd.DataFrame:
         if best:
             rows.append(best)
             have.add(gid)
-    for f in sorted(glob.glob(str(ROOT / "pregame/direct_lines/2026_*.json"))):
+    for f in sorted(glob.glob(str(PREGAME / "direct_lines/2026_*.json"))):
         j = json.load(open(f))
         gid = j.get("game_id") or Path(f).stem
         if gid in have or gid not in kick.index or not j.get("retrieved_utc"):

@@ -32,10 +32,16 @@ KEEP = ["season", "season_type", "week", "player_gsis_id", "player_display_name"
         "avg_yac_above_expectation", "targets", "receptions", "yards"]
 
 
-def pull(snap_dir: Path = SNAP_DIR) -> Path:
+def pull(snap_dir: Path = SNAP_DIR, skip_if_unchanged: bool = False) -> Path | None:
     req = urllib.request.Request(URL, headers={"User-Agent": "receiver-layers/1 (research)"})
     with urllib.request.urlopen(req, timeout=120) as r:
         raw = r.read()
+    sha = hashlib.sha256(raw).hexdigest()
+    if skip_if_unchanged:
+        prev = snapshots(snap_dir)
+        if prev and prev[-1].get("sha256_download") == sha:
+            print(f"unchanged since {prev[-1]['pulled_at_et']}; no new snapshot")
+            return None
     now = datetime.now(ET)
     df = pd.read_parquet(io.BytesIO(raw))
     snap_dir.mkdir(parents=True, exist_ok=True)
@@ -47,7 +53,7 @@ def pull(snap_dir: Path = SNAP_DIR) -> Path:
     reg = df[(df.season_type == "REG") & (df.week >= 1)]
     man = {"file": str(out.relative_to(ROOT)), "source_url": URL, "publisher": "nflverse (CC-BY 4.0), NFL Next Gen Stats",
            "pulled_at_et": now.strftime("%Y-%m-%d %I:%M %p ET"), "pulled_at_iso": now.isoformat(timespec="seconds"),
-           "sha256_download": hashlib.sha256(raw).hexdigest(), "rows": int(len(df)),
+           "sha256_download": sha, "rows": int(len(df)),
            "max_week_by_season_reg": {int(k): int(v) for k, v in reg.groupby("season").week.max().items()},
            "note": "week 0 rows = season totals (include later weeks); never used as features"}
     (snap_dir / f"{stem}.manifest.json").write_text(json.dumps(man, indent=1))
@@ -93,10 +99,12 @@ def player_profile(df: pd.DataFrame, gsis_id: str, min_targets: int = 10) -> dic
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--skip-if-unchanged", action="store_true", help="exit without writing if the release file is byte-identical to the latest snapshot")
     a = ap.parse_args()
     if a.check:
         s = snapshots()
         print(json.dumps({k: v for k, v in s[-1].items() if not k.startswith("_")}, indent=1) if s else "no snapshots")
     else:
-        p = pull()
-        print("wrote", p)
+        p = pull(skip_if_unchanged=a.skip_if_unchanged)
+        if p:
+            print("wrote", p)
