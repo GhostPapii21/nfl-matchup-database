@@ -1862,86 +1862,6 @@
      "openDate": "2026-12-08T01:16:00.000Z",
      "videoAvailable": false,
      "statsAvailable": true
-    },
-    "36387053": {
-     "eventId": 36387053,
-     "name": "Los Angeles Chargers @ Las Vegas Raiders",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T21:06:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387054": {
-     "eventId": 36387054,
-     "name": "Houston Texans @ Washington Commanders",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387055": {
-     "eventId": 36387055,
-     "name": "Tennessee Titans @ Detroit Lions",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387056": {
-     "eventId": 36387056,
-     "name": "Los Angeles Rams @ San Francisco 49ers",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T21:26:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387057": {
-     "eventId": 36387057,
-     "name": "Chicago Bears @ Miami Dolphins",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387058": {
-     "eventId": 36387058,
-     "name": "Buffalo Bills @ Green Bay Packers",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-14T01:21:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387059": {
-     "eventId": 36387059,
-     "name": "Minnesota Vikings @ New England Patriots",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-11T01:16:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387060": {
-     "eventId": 36387060,
-     "name": "Tampa Bay Buccaneers @ Baltimore Ravens",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
     }
    },
    "markets": {
@@ -3282,8 +3202,8 @@
      "bspMarket": false,
      "sgmMarket": true,
      "inPlay": false,
-     "numberOfRunners": 8,
-     "numberOfActiveRunners": 8,
+     "numberOfRunners": 10,
+     "numberOfActiveRunners": 10,
      "numberOfWinners": 1,
      "sortPriority": 18,
      "bettingType": "ODDS",
@@ -3903,8 +3823,7 @@
    "defaultTab": 1,
    "tabsDisplayOrder": [
     1,
-    240,
-    214
+    240
    ],
    "tabs": {
     "1": {
@@ -3921,17 +3840,6 @@
       "body": "Popular american football markets",
       "footer": null
      }
-    },
-    "214": {
-     "id": 214,
-     "title": "Scoring",
-     "cards": [
-      {
-       "id": "..."
-      }
-     ],
-     "isSameGameMulti": false,
-     "description": null
     },
     "240": {
      "id": 240,
@@ -3952,30 +3860,11 @@
      "title": "Popular",
      "marketTypes": [
       "MATCH_SPECIALS_1",
-      "MATCH_SPECIALS_2",
-      "MOST_YARDAGE_PARLAYS"
+      "MATCH_SPECIALS_2"
      ],
      "isSameGameMulti": false,
      "attachmentsDependent": true,
      "attachmentsFullyLoaded": false
-    },
-    "214": {
-     "id": 214,
-     "type": "EVENT_CARD",
-     "title": "Scoring",
-     "marketTypes": [
-      "HIGHEST_SCORING_TEAM"
-     ],
-     "isSameGameMulti": false,
-     "attachmentsDependent": true,
-     "attachmentsFullyLoaded": true,
-     "display": [
-      {
-       "marketLayoutTemplate": "...",
-       "competitionId": "...",
-       "rows": "..."
-      }
-     ]
     },
     "240": {
      "id": 240,
@@ -3988,7 +3877,24 @@
      ],
      "isSameGameMulti": false,
      "attachmentsDependent": true,
-     "attachmentsFullyLoaded": false
+     "attachmentsFullyLoaded": true,
+     "display": [
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      },
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      },
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      }
+     ]
     }
    },
    "marketBlurbs": {
@@ -4109,7 +4015,7 @@
    "events": {
     "28041972": {
      "competitionId": 12282733,
-     "inPlay": false,
+     "inPlay": true,
      "eventId": 28041972,
      "key": "EVENT:28041972",
      "name": "NFL",
@@ -4130,21 +4036,21 @@
     }
    },
    "markets": {
-    "734.201169285": {
-     "marketId": "734.201169285",
+    "734.201178193": {
+     "marketId": "734.201178193",
      "eventTypeId": 6423,
      "competitionId": 12282733,
      "eventId": 28041972,
-     "marketName": "Highest Scoring Team - Sunday Only",
+     "marketName": "NFL Red Zone Specials - Touchdowns",
      "marketTime": "2026-12-06T18:01:00.000Z",
-     "marketType": "HIGHEST_SCORING_TEAM",
+     "marketType": "MATCH_SPECIALS_2",
      "bspMarket": false,
      "sgmMarket": false,
-     "inPlay": false,
-     "numberOfRunners": 23,
-     "numberOfActiveRunners": 23,
+     "inPlay": true,
+     "numberOfRunners": 12,
+     "numberOfActiveRunners": 12,
      "numberOfWinners": 1,
-     "sortPriority": 10,
+     "sortPriority": 4,
      "bettingType": "ODDS",
      "marketStatus": "OPEN",
      "runners": [
@@ -4155,8 +4061,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4167,8 +4071,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4179,8 +4081,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4191,13 +4091,161 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       }
      ],
-     "canTurnInPlay": false,
+     "canTurnInPlay": true,
+     "associatedMarkets": [
+      {
+       "eventId": "...",
+       "eventTypeId": "...",
+       "externalMarketId": "..."
+      }
+     ],
+     "isSuperSubEnabled": false,
+     "isBetProtectEligible": false,
+     "shouldDisplayStatsInRunner": true,
+     "eachwayAvailable": false,
+     "legTypes": [
+      "SIMPLE_SELECTION"
+     ]
+    },
+    "734.201178192": {
+     "marketId": "734.201178192",
+     "eventTypeId": 6423,
+     "competitionId": 12282733,
+     "eventId": 28041972,
+     "marketName": "NFL Red Zone Specials - Quarterbacks",
+     "marketTime": "2026-12-06T18:01:00.000Z",
+     "marketType": "MATCH_SPECIALS_1",
+     "bspMarket": false,
+     "sgmMarket": false,
+     "inPlay": true,
+     "numberOfRunners": 12,
+     "numberOfActiveRunners": 12,
+     "numberOfWinners": 1,
+     "sortPriority": 5,
+     "bettingType": "ODDS",
+     "marketStatus": "OPEN",
+     "runners": [
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      }
+     ],
+     "canTurnInPlay": true,
+     "associatedMarkets": [
+      {
+       "eventId": "...",
+       "eventTypeId": "...",
+       "externalMarketId": "..."
+      }
+     ],
+     "isSuperSubEnabled": false,
+     "isBetProtectEligible": false,
+     "shouldDisplayStatsInRunner": true,
+     "eachwayAvailable": false,
+     "legTypes": [
+      "SIMPLE_SELECTION"
+     ]
+    },
+    "734.201171618": {
+     "marketId": "734.201171618",
+     "eventTypeId": 6423,
+     "competitionId": 12282733,
+     "eventId": 28041972,
+     "marketName": "NFL Red Zone Specials - Featured",
+     "marketTime": "2026-12-06T18:01:00.000Z",
+     "marketType": "MATCH_SPECIALS",
+     "bspMarket": false,
+     "sgmMarket": false,
+     "inPlay": true,
+     "numberOfRunners": 22,
+     "numberOfActiveRunners": 22,
+     "numberOfWinners": 1,
+     "sortPriority": 0,
+     "bettingType": "ODDS",
+     "marketStatus": "OPEN",
+     "runners": [
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      }
+     ],
+     "canTurnInPlay": true,
      "associatedMarkets": [
       {
        "eventId": "...",
@@ -4646,7 +4694,7 @@
  ],
  "pinnacle_markets": [
   {
-   "cutoffAt": "2026-12-08T01:10:00+00:00",
+   "cutoffAt": "2026-12-06T21:00:00+00:00",
    "key": "s;1;m",
    "limits": [
     {
@@ -4654,56 +4702,24 @@
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641577243,
+   "matchupId": 1641495502,
    "period": 1,
    "prices": [
     {
-     "participantId": 1641577244,
-     "price": 1100
+     "participantId": 1641495504,
+     "price": -215
     },
     {
-     "participantId": 1641577245,
+     "participantId": 1641495505,
      "price": 225
     },
     {
-     "participantId": 1641577246,
-     "price": 160
-    },
-    {
-     "participantId": 1641577247,
-     "price": 360
+     "participantId": 1641495506,
+     "price": 2000
     }
    ],
    "type": "moneyline",
-   "version": 6711586836
-  },
-  {
-   "cutoffAt": "2026-12-06T17:55:00+00:00",
-   "key": "s;3;m",
-   "limits": [
-    {
-     "amount": 250,
-     "type": "maxRiskStake"
-    }
-   ],
-   "matchupId": 1641481967,
-   "period": 3,
-   "prices": [
-    {
-     "participantId": 1641481970,
-     "price": -160
-    },
-    {
-     "participantId": 1641481971,
-     "price": 165
-    },
-    {
-     "participantId": 1641481972,
-     "price": 2100
-    }
-   ],
-   "type": "moneyline",
-   "version": 6711363074
+   "version": 6710698294
   },
   {
    "cutoffAt": "2026-12-06T18:00:00+00:00",
@@ -4714,48 +4730,75 @@
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641702190,
+   "matchupId": 1641776180,
    "period": 0,
    "prices": [
     {
-     "participantId": 1641702191,
-     "points": 1.5,
-     "price": -121
+     "participantId": 1641776182,
+     "points": 13.5,
+     "price": -106
     },
     {
-     "participantId": 1641702192,
-     "points": 1.5,
-     "price": -100
+     "participantId": 1641776181,
+     "points": 13.5,
+     "price": -114
     }
    ],
    "type": "total",
-   "version": 6711489683
+   "version": 6710853978
   },
   {
    "cutoffAt": "2026-12-07T01:20:00+00:00",
    "key": "s;0;ou",
    "limits": [
     {
-     "amount": 1000,
+     "amount": 500,
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641539714,
+   "matchupId": 1641540067,
    "period": 0,
    "prices": [
     {
-     "participantId": 1641539715,
-     "points": 215.5,
-     "price": -110
+     "participantId": 1641540068,
+     "points": 2.5,
+     "price": -107
     },
     {
-     "participantId": 1641539716,
-     "points": 215.5,
-     "price": -110
+     "participantId": 1641540069,
+     "points": 2.5,
+     "price": -113
     }
    ],
    "type": "total",
-   "version": 6709947454
+   "version": 6709919118
+  },
+  {
+   "cutoffAt": "2026-12-06T17:55:00+00:00",
+   "key": "s;3;m",
+   "limits": [
+    {
+     "amount": 250,
+     "type": "maxRiskStake"
+    }
+   ],
+   "matchupId": 1641481926,
+   "period": 3,
+   "prices": [
+    {
+     "participantId": 1641481961,
+     "price": 116
+    },
+    {
+     "participantId": 1641481962,
+     "price": 1100
+    },
+    {
+     "participantId": 1641481960,
+     "price": 102
+    }
+   ],
+   "type": "moneyline"
   }
  ],
  "startwho": {
