@@ -608,7 +608,46 @@ def write(doc: dict, out_dir: str) -> str:
         with open(rp, "w") as f:
             json.dump({"meta": doc["meta"], "residual_records": doc["residual_records"],
                        "unconditional_records": doc.get("unconditional_records", [])}, f, default=float)
+    # Rico t580u: every game run also emits the receiver/TE breakdown (receiver_breakdown.{csv,json,md}) beside the
+    # sim output and appends its markdown to <gid>.matchup.md. Observational only: it never changes records, gates or
+    # projection_ready. Fail-soft: a missing hook or input is written down as MISSING, never filled in.
+    _receiver_breakdown(doc, out_dir, mp)
     return p
+
+
+RECEIVER_HOOKS = ("engines.sim_v7.receiver_breakdown", "tools.receiver_breakdown")
+
+
+def _receiver_breakdown(doc: dict, out_dir: str, matchup_md: str | None) -> dict:
+    import importlib
+    gid = doc["meta"]["game"]["game_id"]
+    status = {"schema": "receiver-breakdown-hook/1", "game_id": gid, "projection_ready": False}
+    mod = None
+    for name in RECEIVER_HOOKS:
+        try:
+            mod = importlib.import_module(name)
+            status["hook"] = name
+            break
+        except ImportError:
+            continue
+    if mod is None or not hasattr(mod, "emit"):
+        status.update(status="MISSING", reason="receiver breakdown hook not installed (" + ", ".join(RECEIVER_HOOKS) + ")")
+    else:
+        try:
+            res = mod.emit(doc, out_dir) or {}
+            status.update(status=res.get("status", "OK"), files=res.get("files", []), rows=res.get("rows"))
+            md = res.get("markdown")
+            if md and matchup_md:
+                with open(matchup_md, "a") as f:
+                    f.write("\n\n" + md)
+        except Exception as ex:  # never let the breakdown break the sim run
+            status.update(status="FAILED", reason=repr(ex))
+    if status["status"] != "OK" and matchup_md:
+        with open(matchup_md, "a") as f:
+            f.write(f"\n\n## Receiver/TE breakdown\n\n{status['status']}: {status.get('reason', '')}\n")
+    with open(os.path.join(out_dir, f"{gid}.receiver_breakdown.status.json"), "w") as f:
+        json.dump(status, f, indent=1)
+    return status
 
 
 def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
