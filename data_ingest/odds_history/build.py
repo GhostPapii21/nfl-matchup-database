@@ -50,7 +50,12 @@ RAW_ODDSAPI_DIRS = ("data/historical/odds_canonical/blitz_v2/raw_oddsapi", "data
 ABBR = set(TEAM.values())
 PROP_MAP = {"player_reception_yds": "receiving_yards", "player_receptions": "receptions", "player_rush_yds": "rushing_yards",
             "receiving_yards": "receiving_yards", "receptions": "receptions", "rushing_yards": "rushing_yards",
-            "alt_receiving_yards": "receiving_yards", "alt_rushing_yards": "rushing_yards", "alt_receptions": "receptions"}
+            "alt_receiving_yards": "receiving_yards", "alt_rushing_yards": "rushing_yards", "alt_receptions": "receptions",
+            "player_pass_yds": "passing_yards", "passing_yards": "passing_yards", "alt_passing_yards": "passing_yards",
+            "player_rush_reception_yds": "rush_rec_yards", "rush_rec_yards": "rush_rec_yards",
+            "alt_rush_rec_yards": "rush_rec_yards",
+            # touchdowns: one market, line 0.5 = anytime, 1.5 = 2+; selection over = scores
+            "player_anytime_td": "anytime_td", "anytime_td": "anytime_td", "td_2plus": "anytime_td"}
 GAME_MAP = {"h2h": "moneyline", "moneyline": "moneyline", "spreads": "spread", "spread": "spread",
             "totals": "total", "total": "total"}
 COLS = ["game_id", "season", "week", "kickoff_utc", "book", "market", "player", "selection", "line", "american", "alt",
@@ -163,7 +168,7 @@ def src_direct_lines_git(sched, ref: str = "HEAD") -> list[dict]:
     for ln in log.splitlines():
         if ln.startswith("@"):
             commit = ln[1:]
-        elif re.match(r"^pregame/direct_lines/20\d\d_\d\d_[A-Z]+_[A-Z]+\.json$", ln):
+        elif re.match(r"^pregame/direct_lines/(near_ko/)?20\d\d_\d\d_[A-Z]+_[A-Z]+\.json$", ln):
             pairs.append((commit, ln))
     rows, seen = [], set()
     for commit, path in pairs:
@@ -183,7 +188,7 @@ def src_direct_lines_git(sched, ref: str = "HEAD") -> list[dict]:
             if m in GAME_MAP:
                 market, alt = GAME_MAP[m], False
             elif m in PROP_MAP:
-                market, alt = "player_" + PROP_MAP[m], m.startswith("alt_")
+                market, alt = "player_" + PROP_MAP[m], m.startswith("alt_") or m == "td_2plus"
             else:
                 continue
             sel = _sel(r.get("side"), t["home_team"], t["away_team"])
