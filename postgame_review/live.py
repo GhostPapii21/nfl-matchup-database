@@ -19,6 +19,7 @@ lean shown so a human can see it.
 from __future__ import annotations
 
 import argparse
+import os
 import glob
 import json
 from datetime import datetime, timezone
@@ -80,14 +81,14 @@ def fd_lines(game_id: str):
     return out, lad
 
 
-def live_rows(season, week, inactive=(), weather=None):
+def live_rows(season, week, inactive=(), weather=None, feed_dir=None, games=None):
     g = D.games()
     gi = g[(g.season == season) & (g.week == week)].set_index("game_id")
     rows, Q, ladders = [], {}, []
-    for f in sorted(glob.glob(str(ROOT / f"dashboard/engine_feed/{season}_{week:02d}_*.json"))):
+    for f in sorted(glob.glob(str(Path(feed_dir or ROOT / "dashboard/engine_feed") / f"{season}_{week:02d}_*.json"))):
         feed = json.load(open(f))
         gid = feed["game_id"]
-        if gid not in gi.index:
+        if gid not in gi.index or (games and gid not in games):
             continue
         gr = gi.loc[gid]
         main, lad = fd_lines(gid)
@@ -152,6 +153,10 @@ def main(argv=None):
     ap.add_argument("--thresholds", default=str(ROOT / "research/postgame_review_2026-12-06/results.json"))
     ap.add_argument("--scanner-card", help="market_scanner bet card csv to mark PRICE+READ rows")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--feed-dir", help="engine feed folder (default dashboard/engine_feed)")
+    ap.add_argument("--games", nargs="*", help="only these game ids")
+    ap.add_argument("--retro", action="store_true",
+                    help="run after kickoff from pre-game inputs only (set POSTGAME_ASOF=<game date>); saved as retro_reads, never as pre-game reads")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -161,7 +166,9 @@ def main(argv=None):
     # history: graded + attributed rows (all past weeks)
     G = GR.build()
     A = AT.attribute(G.drop(columns=["q"]))
-    R, Q, lad = live_rows(a.season, a.week, set(a.inactive), weather)
+    if a.retro and not os.environ.get("POSTGAME_ASOF"):
+        raise SystemExit("--retro needs POSTGAME_ASOF=<game date> so no play from that day is visible")
+    R, Q, lad = live_rows(a.season, a.week, set(a.inactive), weather, a.feed_dir, set(a.games or []))
     if R.empty:
         raise SystemExit("no engine feed rows for that week")
     R["absent_tgt_share"] = absent_live(R, set(a.inactive))
@@ -225,7 +232,8 @@ def main(argv=None):
     # keep a dated copy in the repo so the same-night game review can grade these exact pre-game reads
     keep = ROOT / "data/historical/pregame_reads" / f"{a.season}_wk{a.week:02d}"
     keep.mkdir(parents=True, exist_ok=True)
-    M.to_csv(keep / f"live_reads__{datetime.now(timezone.utc):%Y%m%dT%H%MZ}__live_reads_{a.season}_w{a.week}.csv", index=False, float_format="%.3f")
+    kind = "retro_reads" if a.retro else "live_reads"
+    M.to_csv(keep / f"{kind}__{datetime.now(timezone.utc):%Y%m%dT%H%MZ}__live_reads_{a.season}_w{a.week}.csv", index=False, float_format="%.3f")
     md = [f"# Learned reads, {a.season} week {a.week}", "",
           "Research only. Actions switched on only if they passed the dev-weeks test; others show as a lean.", "",
           "| game | player | market | book | season avg | last 3 | engine | learned | P(over) | action | why the number moved |",

@@ -70,7 +70,19 @@ def pbp(season: int) -> pd.DataFrame:
     for c in PBP_COLS:
         if c not in p:
             p[c] = np.nan
-    return p[p.season_type == "REG"].copy()
+    p = p[p.season_type == "REG"]
+    return p[~p.game_id.isin(_after_asof())].copy()
+
+
+@lru_cache(None)
+def _after_asof() -> frozenset:
+    """POSTGAME_ASOF=YYYY-MM-DD hides every game played on or after that date (retroactive pre-game runs)."""
+    asof = os.environ.get("POSTGAME_ASOF")
+    if not asof:
+        return frozenset()
+    from . import pbp_log
+    g = pbp_log.games()
+    return frozenset(g[g.gameday.astype(str) >= asof].game_id)
 
 
 @lru_cache(None)
@@ -85,6 +97,7 @@ def ftn(season: int) -> pd.DataFrame:
 def snaps(season: int) -> pd.DataFrame:
     from . import pbp_log
     s = pd.read_parquet(pbp_log.side_file("snaps", season))
+    s = s[~s.game_id.isin(_after_asof())]
     return s[s.game_type == "REG"] if "game_type" in s else s
 
 

@@ -64,6 +64,9 @@ def snapshot_reads(season: int, week: int) -> dict:
             dst = d / f"{k}__{src[-1].parent.name}__{src[-1].name}"
             shutil.copy2(src[-1], dst)
             found[k] = dst
+    retro = sorted(d.glob("retro_reads__*"), key=lambda f: f.stat().st_mtime)
+    if retro:
+        found["retro_reads"] = retro      # all of them: each covers the games it was run for
     return found
 
 
@@ -125,13 +128,19 @@ def _side_hit(side, line, actual):
 
 def graded_reads(season, week, games, files) -> pd.DataFrame:
     rows = []
-    if "live_reads" in files:
-        lr = pd.read_csv(files["live_reads"])
-        lr = lr[lr.game_id.isin(games)]
+    live = pd.read_csv(files["live_reads"]).assign(src_kind="learning_loop_live_reads") if "live_reads" in files else pd.DataFrame(columns=["game_id"])
+    # games the pre-game run did not cover (no engine feed before kickoff): engines re-run after the game from
+    # pre-game inputs only (POSTGAME_ASOF hides that day's plays). Labeled retro everywhere.
+    for f in files.get("retro_reads", []):
+        rr = pd.read_csv(f)
+        rr = rr[~rr.game_id.isin(set(live.game_id))]
+        live = pd.concat([live, rr.assign(src_kind="retro_reads_pregame_inputs")], ignore_index=True)
+    if len(live):
+        lr = live[live.game_id.isin(games)]
         for r in lr.itertuples():
             act = r.final_action if isinstance(r.final_action, str) else "NO_ACTION"
             side = "over" if act in ("STEP_UP", "TAKE_OVER", "OVER") else ("under" if act in ("TAKE_UNDER", "UNDER") else None)
-            rows.append(dict(source="learning_loop_live_reads", game_id=r.game_id, team=r.team, opp=r.opp, player=r.player, market=r.market,
+            rows.append(dict(source=r.src_kind, game_id=r.game_id, team=r.team, opp=r.opp, player=r.player, market=r.market,
                              line=r.line, proj_med=r.learned_med, engine_med=r.proj_med, action=act, side=side,
                              bet_line=r.bet_line if side else np.nan, american=r.american if side else np.nan, p_model=r.p_model,
                              lean=r.lean_if_not_validated if isinstance(r.lean_if_not_validated, str) else ""))
@@ -213,7 +222,11 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
     prov = E.provisional.max() if "provisional" in E else np.nan
     L.append(f"Play-by-play: {'ESPN same-night log (provisional, nflverse replaces it overnight)' if prov == 1 else 'nflverse'}. "
              "Stats graded from ESPN's official box score. Research only.")
-    lr = E[E.source == "learning_loop_live_reads"]
+    lr = E[E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"])]
+    if (lr.source == "retro_reads_pregame_inputs").any():
+        L.append("**Retro reads:** no engine run was saved before kickoff for this game (its QB was unresolved), so the engines "
+                 "and the learned reads were run after the game using only pre-game inputs (play-by-play through the day before, "
+                 "saved pre-game FanDuel lines, the QB who was announced as the starter). Treat as a check, not as a read we posted.")
     gp = lr[lr.played]
     dirn = gp.proj_side_right.mean() if len(gp) else np.nan
     closer = gp.proj_closer_than_line.mean() if len(gp) else np.nan
@@ -303,7 +316,7 @@ def main(argv=None) -> int:
     if not todo:
         print("nothing new to review (no newly finished games)"); return 0
     files = snapshot_reads(s, w)
-    print("pre-game reads:", {k: str(v.relative_to(ROOT)) for k, v in files.items()})
+    print("pre-game reads:", {k: (str(v.relative_to(ROOT)) if isinstance(v, Path) else [str(x.relative_to(ROOT)) for x in v]) for k, v in files.items()})
     # boxes need the ESPN raw even for games nflverse already posted
     for gid in todo:
         r = sched[sched.game_id == gid].iloc[0]
@@ -323,15 +336,16 @@ def main(argv=None) -> int:
         gm = sched[sched.game_id == gid].iloc[0]
         gm = gm if pd.notna(gm.home_score) else None
         (od / f"{gid}.md").write_text(game_md(gid, E[E.game_id == gid], pk, gm))
-        x = E[(E.game_id == gid) & (E.source == "learning_loop_live_reads") & E.played]
+        x = E[(E.game_id == gid) & E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & E.played]
         print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no live reads")
     # week index
     idx = ["# Week reviews", "", "| game | props graded | right side of line | closer than line | step-ups hit | grade |", "|---|---|---|---|---|---|"]
     allE = pd.read_csv(lf)
-    for gid, x in allE[allE.source == "learning_loop_live_reads"].groupby("game_id"):
+    for gid, x in allE[allE.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"])].groupby("game_id"):
         p = x[x.played.astype(bool)]
         su = x[x.side.notna()]
-        idx.append(f"| [{gid}]({gid}.md) | {len(p)} | {p.proj_side_right.mean():.0%} | {p.proj_closer_than_line.mean():.0%} | "
+        tag = " (retro)" if (x.source == "retro_reads_pregame_inputs").any() else ""
+        idx.append(f"| [{gid}]({gid}.md){tag} | {len(p)} | {p.proj_side_right.mean():.0%} | {p.proj_closer_than_line.mean():.0%} | "
                    f"{int(su.read_hit.sum())}/{int(su.read_hit.notna().sum())} | {letter(p.proj_side_right.mean())} |")
     (od / "README.md").write_text("\n".join(idx) + "\n")
     return 0
