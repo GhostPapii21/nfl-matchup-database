@@ -4,61 +4,53 @@
 
 Market (schedule consensus, not a timestamped quote): NE +8.5, total 44.5.
 
-Generated 2026-12-06T22:02:26+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-06T23:36:05+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-06T22:02:24+00:00 UTC. At kickoff: 43 F, wind 5 mph SE, 0% chance of precipitation, Mostly Cloudy. During the game: low 41 F, wind up to 5 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-06T23:36:02+00:00 UTC. At kickoff: 41 F, wind 3 mph SE, 0% chance of precipitation, Mostly Cloudy. During the game: low 41 F, wind up to 3 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-06T21:59:47Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
+Retrieved 2026-12-06T23:31:02Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | NE +4.5 | -114 | -114 | 50.0% | 50.0% | 6.5% | 2026-12-06T21:59:47+00:00 |
-| spread | pinnacle | NE +6.5 | -104 | -112 | 49.1% | 50.9% | 3.8% | 2026-12-06T21:59:47+00:00 |
-| total | fanduel | Over 51.5 | -106 | -125 | 48.1% | 51.9% | 7.0% | 2026-12-06T21:59:47+00:00 |
-| total | pinnacle | Over 51 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-06T21:59:47+00:00 |
-| moneyline | fanduel | NE | +240 | -330 | 27.7% | 72.3% | 6.2% | 2026-12-06T21:59:47+00:00 |
-| moneyline | pinnacle | NE | +242 | -293 | 28.2% | 71.8% | 3.8% | 2026-12-06T21:59:47+00:00 |
+| spread | fanduel | NE -1.5 | -110 | -120 | 49.0% | 51.0% | 6.9% | 2026-12-06T23:31:02+00:00 |
+| spread | pinnacle | NE -3 | -104 | -112 | 49.1% | 50.9% | 3.8% | 2026-12-06T23:31:02+00:00 |
+| total | fanduel | Over 56.5 | -104 | -128 | 47.6% | 52.4% | 7.1% | 2026-12-06T23:31:02+00:00 |
+| total | pinnacle | Over 54 | -108 | -108 | 50.0% | 50.0% | 3.9% | 2026-12-06T23:31:02+00:00 |
+| moneyline | fanduel | NE | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-06T23:31:02+00:00 |
+| moneyline | pinnacle | NE | -178 | +151 | 61.6% | 38.4% | 3.9% | 2026-12-06T23:31:02+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| James Cook | rushing yards | fanduel | 70.5 | -114 / -114 | 50.0% | n/a | 108.5 | 103.1 | 8 | 38.0 |
-| Eli Raridon | receiving yards | fanduel | 76.5 | -114 / -114 | 50.0% | n/a | 39.3 | 36.2 | 8 | -37.2 |
-| Khalil Shakir | receiving yards | fanduel | 93.5 | -112 / -118 | 49.4% | n/a | 66.5 | 69.8 | 8 | -27.0 |
-| Hunter Henry | receiving yards | fanduel | 20.5 | -114 / -114 | 50.0% | n/a | 47.0 | 46.3 | 8 | 26.5 |
-| Mack Hollins | receiving yards | fanduel | 19.5 | -114 / -114 | 50.0% | n/a | 36.5 | 37.6 | 4 | 17.0 |
-| Rhamondre Stevenson | rushing yards | fanduel | 61.5 | -112 / -118 | 49.4% | n/a | 44.8 | 36.7 | 8 | -16.7 |
-| Corey Kiner | rushing yards | fanduel | 18.5 | -122 / -110 | 51.2% | n/a | 32.6 | 33.6 | 7 | 14.1 |
-| Ty Johnson | receiving yards | fanduel | 16.5 | -114 / -114 | 50.0% | n/a | 30.2 | 23.0 | 8 | 13.7 |
-| D.J. Moore | receiving yards | fanduel | 49.5 | -112 / -118 | 49.4% | n/a | 61.3 | 61.2 | 6 | 11.8 |
-| Demario Douglas | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | n/a | 42.5 | 39.4 | 8 | 9.0 |
-| Dawson Knox | receiving yards | fanduel | 6.5 | -118 / -112 | 50.6% | n/a | 12.0 | 6.0 | 8 | 5.5 |
-| Hunter Henry | receptions | fanduel | 2.5 | +118 / -158 | 42.8% | n/a | 4.2 | 3.7 | 8 | 1.7 |
-| Dalton Kincaid | receiving yards | fanduel | 34.5 | -114 / -114 | 50.0% | n/a | 32.9 | 25.9 | 7 | -1.6 |
-| Eli Raridon | receptions | fanduel | 3.5 | -166 / +124 | 58.3% | n/a | 2.4 | 2.1 | 8 | -1.1 |
-| Mack Hollins | receptions | fanduel | 2.5 | +128 / -172 | 40.9% | n/a | 3.3 | 2.8 | 4 | 0.8 |
-| Dalton Kincaid | receptions | fanduel | 3.5 | +110 / -146 | 44.5% | n/a | 2.7 | 1.9 | 7 | -0.8 |
-| Khalil Shakir | receptions | fanduel | 3.5 | -174 / +134 | 59.8% | n/a | 4.2 | 4.2 | 8 | 0.7 |
-| D.J. Moore | receptions | fanduel | 3.5 | -178 / +140 | 60.6% | n/a | 4.1 | 3.7 | 6 | 0.6 |
-| Demario Douglas | receptions | fanduel | 3.5 | +126 / -168 | 41.4% | n/a | 3.0 | 2.8 | 8 | -0.5 |
-| Ty Johnson | receptions | fanduel | 2.5 | +146 / -198 | 38.0% | n/a | 2.9 | 1.9 | 8 | 0.4 |
-| Dawson Knox | receptions | fanduel | 1.5 | +182 / -250 | 33.2% | n/a | 1.4 | 0.9 | 8 | -0.1 |
-| Romeo Doubs | receiving yards | fanduel | 38.5 | -118 / -112 | 50.6% | n/a | n/a | n/a | n/a | n/a |
-| Kyle Williams | receptions | fanduel | 0.5 | +102 / -136 | 46.2% | n/a | n/a | n/a | n/a | n/a |
-| James Cook | receptions | fanduel | 0.5 | -240 / +172 | 65.8% | n/a | n/a | n/a | n/a | n/a |
-| Rhamondre Stevenson | receiving yards | fanduel | 24.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Kyle Williams | receiving yards | fanduel | 0.5 | +104 / -138 | 45.8% | n/a | n/a | n/a | n/a | n/a |
-| Romeo Doubs | receptions | fanduel | 2.5 | +144 / -194 | 38.3% | n/a | n/a | n/a | n/a | n/a |
-| Rhamondre Stevenson | receptions | fanduel | 4.5 | -118 / -106 | 51.3% | n/a | n/a | n/a | n/a | n/a |
-| James Cook | receiving yards | fanduel | 4.5 | -112 / -120 | 49.2% | n/a | n/a | n/a | n/a | n/a |
-| Tommy DeVito | rushing yards | fanduel | 23.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
-| Ray Davis | rushing yards | fanduel | 4.5 | -104 / -128 | 47.6% | n/a | n/a | n/a | n/a | n/a |
-| Josh Allen | rushing yards | fanduel | 20.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
+| James Cook | rushing yards | fanduel | 46.5 | -118 / -112 | 50.6% | n/a | 108.5 | 103.1 | 8 | 62.0 |
+| D.J. Moore | receiving yards | fanduel | 27.5 | -112 / -118 | 49.4% | n/a | 61.3 | 61.2 | 6 | 33.8 |
+| Khalil Shakir | receiving yards | fanduel | 95.5 | -112 / -118 | 49.4% | n/a | 66.5 | 69.8 | 8 | -29.0 |
+| Ty Johnson | receiving yards | fanduel | 5.5 | -112 / -118 | 49.4% | n/a | 30.2 | 23.0 | 8 | 24.7 |
+| Eli Raridon | receiving yards | fanduel | 61.5 | -112 / -118 | 49.4% | n/a | 39.3 | 36.2 | 8 | -22.2 |
+| Demario Douglas | receiving yards | fanduel | 61.5 | -118 / -112 | 50.6% | n/a | 42.5 | 39.4 | 8 | -19.0 |
+| Dalton Kincaid | receiving yards | fanduel | 42.5 | -114 / -114 | 50.0% | n/a | 32.9 | 25.9 | 7 | -9.6 |
+| Hunter Henry | receiving yards | fanduel | 37.5 | -114 / -114 | 50.0% | n/a | 47.0 | 46.3 | 8 | 9.5 |
+| Rhamondre Stevenson | rushing yards | fanduel | 51.5 | -118 / -112 | 50.6% | n/a | 44.8 | 36.7 | 8 | -6.7 |
+| Mack Hollins | receiving yards | fanduel | 32.5 | -118 / -112 | 50.6% | n/a | 36.5 | 37.6 | 4 | 4.0 |
+| Ty Johnson | receptions | fanduel | 0.5 | -186 / +136 | 60.6% | n/a | 2.9 | 1.9 | 8 | 2.4 |
+| Hunter Henry | receptions | fanduel | 2.5 | -162 / +122 | 57.9% | n/a | 4.2 | 3.7 | 8 | 1.7 |
+| D.J. Moore | receptions | fanduel | 2.5 | -102 / -130 | 47.2% | n/a | 4.1 | 3.7 | 6 | 1.6 |
+| Khalil Shakir | receptions | fanduel | 5.5 | -106 / -125 | 48.1% | n/a | 4.2 | 4.2 | 8 | -1.3 |
+| Mack Hollins | receptions | fanduel | 4.5 | -160 / +120 | 57.5% | n/a | 3.3 | 2.8 | 4 | -1.2 |
+| Dalton Kincaid | receptions | fanduel | 3.5 | -240 / +174 | 65.9% | n/a | 2.7 | 1.9 | 7 | -0.8 |
+| Demario Douglas | receptions | fanduel | 3.5 | -154 / +116 | 56.7% | n/a | 3.0 | 2.8 | 8 | -0.5 |
+| Eli Raridon | receptions | fanduel | 2.5 | -120 / -110 | 51.0% | n/a | 2.4 | 2.1 | 8 | -0.1 |
+| Romeo Doubs | receiving yards | fanduel | 29.5 | +142 / -192 | 38.6% | n/a | n/a | n/a | n/a | n/a |
+| Rhamondre Stevenson | receiving yards | fanduel | 19.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
+| Romeo Doubs | receptions | fanduel | 1.5 | +136 / -182 | 39.6% | n/a | n/a | n/a | n/a | n/a |
+| Rhamondre Stevenson | receptions | fanduel | 3.5 | -205 / +152 | 62.9% | n/a | n/a | n/a | n/a | n/a |
+| Tommy DeVito | rushing yards | fanduel | 21.5 | -110 / -120 | 49.0% | n/a | n/a | n/a | n/a | n/a |
+| Josh Allen | rushing yards | fanduel | 47.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -140,7 +132,7 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 0% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 0% chance of rain at kickoff, wind up to 3 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### BUF passing
 
@@ -674,20 +666,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-06T22:02:14+00:00 | ae9425e4a8c3 |
-| pbp | OK | 2026-12-06T22:02:15+00:00 | bdc387191753 |
-| rosters | OK | 2026-12-06T22:02:15+00:00 | 8e37568265aa |
-| injuries | OK | 2026-12-06T22:02:15+00:00 | cf231bd787de |
-| depth_charts | OK | 2026-12-06T22:02:16+00:00 | e940b2a4e898 |
-| snap_counts | OK | 2026-12-06T22:02:16+00:00 | 936bd4a57a58 |
-| ftn | OK | 2026-12-06T22:02:16+00:00 | 2067ff01ef07 |
-| pfr_def | OK | 2026-12-06T22:02:16+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-06T22:02:17+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-06T22:02:17+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-06T22:02:17+00:00 | 594b9e899158 |
-| ngs_rushing | OK | 2026-12-06T22:02:17+00:00 | 649fc7134c97 |
-| ngs_passing | OK | 2026-12-06T22:02:18+00:00 | 3e401ec070a4 |
-| espn_injuries | OK | 2026-12-06T22:02:19+00:00 |  |
+| games | OK | 2026-12-06T23:35:50+00:00 | 17a7f9e0b8c9 |
+| pbp | OK | 2026-12-06T23:35:50+00:00 | bdc387191753 |
+| rosters | OK | 2026-12-06T23:35:51+00:00 | 8e37568265aa |
+| injuries | OK | 2026-12-06T23:35:51+00:00 | cf231bd787de |
+| depth_charts | OK | 2026-12-06T23:35:51+00:00 | e940b2a4e898 |
+| snap_counts | OK | 2026-12-06T23:35:51+00:00 | 936bd4a57a58 |
+| ftn | OK | 2026-12-06T23:35:51+00:00 | 2067ff01ef07 |
+| pfr_def | OK | 2026-12-06T23:35:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-06T23:35:52+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-06T23:35:52+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-06T23:35:52+00:00 | 594b9e899158 |
+| ngs_rushing | OK | 2026-12-06T23:35:52+00:00 | 649fc7134c97 |
+| ngs_passing | OK | 2026-12-06T23:35:52+00:00 | 3e401ec070a4 |
+| espn_injuries | OK | 2026-12-06T23:35:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

@@ -4,53 +4,31 @@
 
 Market (schedule consensus, not a timestamped quote): DEN -16.5, total 37.5.
 
-Generated 2026-12-06T22:02:21+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-06T23:35:56+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-06T22:02:19+00:00 UTC. At kickoff: 35 F, wind 3 mph NNE, 4% chance of precipitation, Mostly Cloudy. During the game: low 33 F, wind up to 5 mph, precipitation chance up to 11%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-06T23:35:53+00:00 UTC. At kickoff: 35 F, wind 3 mph SW, 4% chance of precipitation, Mostly Cloudy. During the game: low 33 F, wind up to 5 mph, precipitation chance up to 11%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-06T21:59:47Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
+Retrieved 2026-12-06T23:31:02Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | DEN -20.5 | -102 | -130 | 47.2% | 52.8% | 7.0% | 2026-12-06T21:59:47+00:00 |
-| total | fanduel | Over 40.5 | -118 | -112 | 50.6% | 49.4% | 7.0% | 2026-12-06T21:59:47+00:00 |
-| moneyline | fanduel | DEN | -7000 | +1500 | 94.0% | 6.0% | 4.8% | 2026-12-06T21:59:47+00:00 |
+| spread | fanduel | DEN -38.5 | +152 | -200 | 37.3% | 62.7% | 6.3% | 2026-12-06T23:31:02+00:00 |
+| total | fanduel | Over 49.5 | -102 | -130 | 47.2% | 52.8% | 7.0% | 2026-12-06T23:31:02+00:00 |
+| total | pinnacle | Over 46.5 | -120 | -101 | 52.0% | 47.9% | 4.8% | 2026-12-06T23:31:02+00:00 |
+| moneyline | fanduel | DEN | -100000 | +10000 | 99.0% | 1.0% | 0.9% | 2026-12-06T23:31:02+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Caleb Douglas | receiving yards | fanduel | 72.5 | -112 / -118 | 49.4% | n/a | 50.7 | 55.9 | 6 | -21.8 |
-| Jaylen Waddle | receiving yards | fanduel | 56.5 | -114 / -114 | 50.0% | n/a | 38.1 | 35.6 | 8 | -18.4 |
-| Evan Engram | receiving yards | fanduel | 8.5 | -122 / -108 | 51.4% | n/a | 23.6 | 9.5 | 8 | 15.1 |
-| Greg Dulcich | receiving yards | fanduel | 23.5 | -114 / -118 | 49.6% | n/a | 34.6 | 40.3 | 7 | 11.1 |
-| Courtland Sutton | receiving yards | fanduel | 12.5 | -118 / -112 | 50.6% | n/a | 22.6 | 17.8 | 8 | 10.1 |
-| Jonah Coleman | rushing yards | fanduel | 55.5 | -114 / -114 | 50.0% | n/a | 62.7 | 58.1 | 5 | 7.2 |
-| Jaylen Waddle | receptions | fanduel | 5.5 | -160 / +120 | 57.5% | n/a | 3.1 | 3.2 | 8 | -2.4 |
-| Chris Bell | receiving yards | fanduel | 14.5 | -110 / -120 | 49.0% | n/a | 12.8 | 7.5 | 7 | -1.7 |
-| Caleb Douglas | receptions | fanduel | 4.5 | -146 / +110 | 55.5% | n/a | 3.2 | 2.9 | 6 | -1.3 |
-| Evan Engram | receptions | fanduel | 1.5 | +142 / -192 | 38.6% | n/a | 2.5 | 1.6 | 8 | 1.0 |
-| Courtland Sutton | receptions | fanduel | 1.5 | +116 / -154 | 43.3% | n/a | 2.1 | 1.8 | 8 | 0.6 |
-| Chris Bell | receptions | fanduel | 1.5 | -130 / -102 | 52.8% | n/a | 1.7 | 1.0 | 7 | 0.2 |
-| Greg Dulcich | receptions | fanduel | 3.5 | +110 / -146 | 44.5% | n/a | 3.7 | 4.4 | 7 | 0.2 |
-| Kevin Coleman Jr. | receptions | fanduel | 1.5 | +104 / -138 | 45.8% | n/a | n/a | n/a | n/a | n/a |
-| Jonah Coleman | receiving yards | fanduel | 11.5 | -120 / -110 | 51.0% | n/a | n/a | n/a | n/a | n/a |
-| Pat Bryant | receptions | fanduel | 4.5 | +116 / -154 | 43.3% | n/a | n/a | n/a | n/a | n/a |
-| Jonah Coleman | receptions | fanduel | 2.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
-| Pat Bryant | receiving yards | fanduel | 61.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| RJ Harvey | receptions | fanduel | 4.5 | -128 / -104 | 52.4% | n/a | n/a | n/a | n/a | n/a |
-| RJ Harvey | receiving yards | fanduel | 24.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Kevin Coleman Jr. | receiving yards | fanduel | 9.5 | -120 / -110 | 51.0% | n/a | n/a | n/a | n/a | n/a |
-| Ollie Gordon II | receiving yards | fanduel | 15.5 | -122 / -108 | 51.4% | n/a | n/a | n/a | n/a | n/a |
-| Ollie Gordon II | receptions | fanduel | 4.5 | +114 / -152 | 43.6% | n/a | n/a | n/a | n/a | n/a |
-| Ollie Gordon II | rushing yards | fanduel | 48.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Jaylen Wright | rushing yards | fanduel | 3.5 | -120 / -110 | 51.0% | n/a | n/a | n/a | n/a | n/a |
-| Bo Nix | rushing yards | fanduel | 3.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
-| RJ Harvey | rushing yards | fanduel | 31.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
+| Caleb Douglas | receiving yards | fanduel | 54.5 | +172 / -235 | 34.4% | n/a | 50.7 | 55.9 | 6 | -3.8 |
+| Greg Dulcich | receptions | fanduel | 1.5 | +172 / -235 | 34.4% | n/a | 3.7 | 4.4 | 7 | 2.2 |
+| Caleb Douglas | receptions | fanduel | 3.5 | +168 / -230 | 34.9% | n/a | 3.2 | 2.9 | 6 | -0.3 |
+| Jaylen Wright | rushing yards | fanduel | 5.5 | -120 / -110 | 51.0% | n/a | n/a | n/a | n/a | n/a |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -402,7 +380,7 @@ Defensive front: LDE Chop Robinson, LDT Keith Cooper Jr., RDT Kenneth Grant, RDE
 | Austin Jackson | T |  | Out | Did Not Participate In Practice | Elbow |
 | Jared Wayne | WR |  | Out | Did Not Participate In Practice | Quadricep |
 
-ESPN live list (designations only): Malik Washington (WR) Injured Reserve; Ronnie Harrison Jr. (LB) Injured Reserve; Malik Willis (QB) Injured Reserve; Bradley Pinion (P) Out; Jared Wayne (WR) Out; Christian Haynes (G) Out; Austin Jackson (OT) Out; Justin Joly (TE) Out; JuJu Brents (CB) Out; Willie Gay Jr. (LB) Out.
+ESPN live list (designations only): Malik Washington (WR) Injured Reserve; Ronnie Harrison Jr. (LB) Injured Reserve; Malik Willis (QB) Injured Reserve; Bradley Pinion (P) Out; Jared Wayne (WR) Out; Christian Haynes (G) Out; Austin Jackson (OT) Out; Justin Joly (TE) Out; JuJu Brents (CB) Out; Willie Gay Jr. (LB) Out; Seydou Traore (TE) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -661,20 +639,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-06T22:02:14+00:00 | ae9425e4a8c3 |
-| pbp | OK | 2026-12-06T22:02:15+00:00 | bdc387191753 |
-| rosters | OK | 2026-12-06T22:02:15+00:00 | 8e37568265aa |
-| injuries | OK | 2026-12-06T22:02:15+00:00 | cf231bd787de |
-| depth_charts | OK | 2026-12-06T22:02:16+00:00 | e940b2a4e898 |
-| snap_counts | OK | 2026-12-06T22:02:16+00:00 | 936bd4a57a58 |
-| ftn | OK | 2026-12-06T22:02:16+00:00 | 2067ff01ef07 |
-| pfr_def | OK | 2026-12-06T22:02:16+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-06T22:02:17+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-06T22:02:17+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-06T22:02:17+00:00 | 594b9e899158 |
-| ngs_rushing | OK | 2026-12-06T22:02:17+00:00 | 649fc7134c97 |
-| ngs_passing | OK | 2026-12-06T22:02:18+00:00 | 3e401ec070a4 |
-| espn_injuries | OK | 2026-12-06T22:02:19+00:00 |  |
+| games | OK | 2026-12-06T23:35:50+00:00 | 17a7f9e0b8c9 |
+| pbp | OK | 2026-12-06T23:35:50+00:00 | bdc387191753 |
+| rosters | OK | 2026-12-06T23:35:51+00:00 | 8e37568265aa |
+| injuries | OK | 2026-12-06T23:35:51+00:00 | cf231bd787de |
+| depth_charts | OK | 2026-12-06T23:35:51+00:00 | e940b2a4e898 |
+| snap_counts | OK | 2026-12-06T23:35:51+00:00 | 936bd4a57a58 |
+| ftn | OK | 2026-12-06T23:35:51+00:00 | 2067ff01ef07 |
+| pfr_def | OK | 2026-12-06T23:35:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-06T23:35:52+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-06T23:35:52+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-06T23:35:52+00:00 | 594b9e899158 |
+| ngs_rushing | OK | 2026-12-06T23:35:52+00:00 | 649fc7134c97 |
+| ngs_passing | OK | 2026-12-06T23:35:52+00:00 | 3e401ec070a4 |
+| espn_injuries | OK | 2026-12-06T23:35:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
