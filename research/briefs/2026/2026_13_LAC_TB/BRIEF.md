@@ -1,6 +1,6 @@
 # Game-day brief: LAC at TB (2026-12-06 13:00 ET)
 
-Made 2026-12-06T16:51:55+00:00 from the board built 2026-12-06T14:37:55+00:00. Projected score: TB 23.75, LAC 17.75. Spread (home) -6.0, total 41.5. Research only.
+Made 2026-12-06T17:06:36+00:00 from the board built 2026-12-06T14:37:55+00:00. Projected score: TB 23.75, LAC 17.75. Spread (home) -6.0, total 41.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 7.0 mph, rain chance up to 1% (forecast 2026-12-06T14:36:35+00:00).
