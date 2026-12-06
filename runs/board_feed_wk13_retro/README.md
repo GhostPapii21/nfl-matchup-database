@@ -10,5 +10,4 @@ same-night game review had no learned reads to grade. Run on 2026-12-06 after th
 
 sim_v7 cutoff 2026-12-06 (no play from that day); POSTGAME_ASOF hides every 12-06 game from the learning loop's history;
 lines are the FanDuel prices saved before kickoff (pregame/direct_lines). QBs the engine used: Purdy / McCarthy,
-Milton / Slovis, Allen / DeVito. DOOE skipped (not used by the reads). sim_v7 and spatial raw outputs are not
-committed (16 MB); the feed keeps every quantile the reads use. Labeled retro in every review; never posted as a read.
+Milton / Slovis, Allen / DeVito. DOOE skipped (not used by the reads). Raw sim_v7 and spatial outputs are in sim_v7/ and sp/ for audit. Labeled retro in every review; never posted as a read.
