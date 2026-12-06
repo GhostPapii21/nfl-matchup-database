@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -221,6 +222,10 @@ def main(argv=None):
                (["price_and_read"] if "price_and_read" in M else [])
     M = M[cols_out].sort_values(["game_id", "market", "ev"], ascending=[True, True, False])
     M.to_csv(out / f"live_reads_{a.season}_w{a.week}.csv", index=False, float_format="%.3f")
+    # keep a dated copy in the repo so the same-night game review can grade these exact pre-game reads
+    keep = ROOT / "data/historical/pregame_reads" / f"{a.season}_wk{a.week:02d}"
+    keep.mkdir(parents=True, exist_ok=True)
+    M.to_csv(keep / f"live_reads__{datetime.now(timezone.utc):%Y%m%dT%H%MZ}__live_reads_{a.season}_w{a.week}.csv", index=False, float_format="%.3f")
     md = [f"# Learned reads, {a.season} week {a.week}", "",
           "Research only. Actions switched on only if they passed the dev-weeks test; others show as a lean.", "",
           "| game | player | market | book | season avg | last 3 | engine | learned | P(over) | action | why the number moved |",
