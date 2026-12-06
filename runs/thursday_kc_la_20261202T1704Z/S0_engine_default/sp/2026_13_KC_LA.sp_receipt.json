@@ -1,0 +1,57 @@
+{
+ "game_id": "2026_13_KC_LA",
+ "method": "sp (spatial play-level Monte Carlo)",
+ "trials": 100000,
+ "seed": 20261129,
+ "modes": [
+  "neutral",
+  "opp_only",
+  "matchup"
+ ],
+ "frozen_input": "runs/thursday_kc_la_20261202T1704Z/S0_engine_default/sim_v7/2026_13_KC_LA.sim_v7.json",
+ "frozen_input_sha256": "ba93ea3038cc4656263cf93ed0a1a22641b7529909d6cbfc1c1b3313b2421648",
+ "cutoff": "2026-12-03",
+ "margin_mu_home": -2.5,
+ "invariants": {
+  "LA": {
+   "targets_conserved": true,
+   "carries_conserved": true,
+   "receptions_le_targets": true,
+   "crn_same_volume_across_modes": true,
+   "excluded_players_modeled": [],
+   "team_rec_td_eq_sum_players": true,
+   "script_frequency": {
+    "trailing_8plus": 0.34015,
+    "within_7": 0.44157,
+    "leading_8plus": 0.21828
+   }
+  },
+  "KC": {
+   "targets_conserved": true,
+   "carries_conserved": true,
+   "receptions_le_targets": true,
+   "crn_same_volume_across_modes": true,
+   "excluded_players_modeled": [],
+   "team_rec_td_eq_sum_players": true,
+   "script_frequency": {
+    "trailing_8plus": 0.21828,
+    "within_7": 0.44157,
+    "leading_8plus": 0.34015
+   }
+  }
+ },
+ "runtime_seconds": 42.3,
+ "projection_ready": false,
+ "data_provenance": {
+  "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+  "fixtures/week8/phase_walk/src/pbp25.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+  "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
+  "data/historical/nflverse/charting/ftn_charting_2025.parquet": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+  "data/historical/nflverse/charting/ftn_charting_2026.parquet": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+  "data/historical/nflverse/charting/ngs_receiving.parquet": "70d728d91ac99bf4fd1ea78006f90b71e2ac1bcc9156820a9e0dbf82190c088f",
+  "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+  "data/historical/nflverse/snap_counts_2024.parquet": "9ec66a0c755939b329d4eba3f90e716bb874b5a6544f325ba220f003991ff99f",
+  "data/historical/nflverse/snaps_2025.parquet": "47220218fecda7af7ee5b0272a8ecce7c1bfb1f4e1f0a2c8c90047571728ce20",
+  "data/historical/nflverse/snaps_2026_w1_12_pulled_20261201T1507Z.parquet": "9947fca8b7f5b8cc3b990a3cbc884f5474b5395843c82deeaacf0fbf0d14b455"
+ }
+}
