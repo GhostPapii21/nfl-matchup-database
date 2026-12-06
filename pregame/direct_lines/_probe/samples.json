@@ -1862,86 +1862,6 @@
      "openDate": "2026-12-08T01:16:00.000Z",
      "videoAvailable": false,
      "statsAvailable": true
-    },
-    "36387053": {
-     "eventId": 36387053,
-     "name": "Los Angeles Chargers @ Las Vegas Raiders",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T21:06:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387054": {
-     "eventId": 36387054,
-     "name": "Houston Texans @ Washington Commanders",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387055": {
-     "eventId": 36387055,
-     "name": "Tennessee Titans @ Detroit Lions",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387056": {
-     "eventId": 36387056,
-     "name": "Los Angeles Rams @ San Francisco 49ers",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T21:26:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387057": {
-     "eventId": 36387057,
-     "name": "Chicago Bears @ Miami Dolphins",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387058": {
-     "eventId": 36387058,
-     "name": "Buffalo Bills @ Green Bay Packers",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-14T01:21:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387059": {
-     "eventId": 36387059,
-     "name": "Minnesota Vikings @ New England Patriots",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-11T01:16:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
-    },
-    "36387060": {
-     "eventId": 36387060,
-     "name": "Tampa Bay Buccaneers @ Baltimore Ravens",
-     "eventTypeId": 6423,
-     "competitionId": 12282733,
-     "countryCode": "GB",
-     "openDate": "2026-12-13T18:01:00.000Z",
-     "videoAvailable": false,
-     "statsAvailable": true
     }
    },
    "markets": {
@@ -3282,8 +3202,8 @@
      "bspMarket": false,
      "sgmMarket": true,
      "inPlay": false,
-     "numberOfRunners": 8,
-     "numberOfActiveRunners": 8,
+     "numberOfRunners": 10,
+     "numberOfActiveRunners": 10,
      "numberOfWinners": 1,
      "sortPriority": 18,
      "bettingType": "ODDS",
@@ -3903,8 +3823,7 @@
    "defaultTab": 1,
    "tabsDisplayOrder": [
     1,
-    240,
-    214
+    240
    ],
    "tabs": {
     "1": {
@@ -3921,17 +3840,6 @@
       "body": "Popular american football markets",
       "footer": null
      }
-    },
-    "214": {
-     "id": 214,
-     "title": "Scoring",
-     "cards": [
-      {
-       "id": "..."
-      }
-     ],
-     "isSameGameMulti": false,
-     "description": null
     },
     "240": {
      "id": 240,
@@ -3952,30 +3860,11 @@
      "title": "Popular",
      "marketTypes": [
       "MATCH_SPECIALS_1",
-      "MATCH_SPECIALS_2",
-      "MOST_YARDAGE_PARLAYS"
+      "MATCH_SPECIALS_2"
      ],
      "isSameGameMulti": false,
      "attachmentsDependent": true,
      "attachmentsFullyLoaded": false
-    },
-    "214": {
-     "id": 214,
-     "type": "EVENT_CARD",
-     "title": "Scoring",
-     "marketTypes": [
-      "HIGHEST_SCORING_TEAM"
-     ],
-     "isSameGameMulti": false,
-     "attachmentsDependent": true,
-     "attachmentsFullyLoaded": true,
-     "display": [
-      {
-       "marketLayoutTemplate": "...",
-       "competitionId": "...",
-       "rows": "..."
-      }
-     ]
     },
     "240": {
      "id": 240,
@@ -3988,7 +3877,24 @@
      ],
      "isSameGameMulti": false,
      "attachmentsDependent": true,
-     "attachmentsFullyLoaded": false
+     "attachmentsFullyLoaded": true,
+     "display": [
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      },
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      },
+      {
+       "marketLayoutTemplate": "...",
+       "competitionId": "...",
+       "rows": "..."
+      }
+     ]
     }
    },
    "marketBlurbs": {
@@ -4109,7 +4015,7 @@
    "events": {
     "28041972": {
      "competitionId": 12282733,
-     "inPlay": false,
+     "inPlay": true,
      "eventId": 28041972,
      "key": "EVENT:28041972",
      "name": "NFL",
@@ -4130,21 +4036,21 @@
     }
    },
    "markets": {
-    "734.201169285": {
-     "marketId": "734.201169285",
+    "734.201178193": {
+     "marketId": "734.201178193",
      "eventTypeId": 6423,
      "competitionId": 12282733,
      "eventId": 28041972,
-     "marketName": "Highest Scoring Team - Sunday Only",
+     "marketName": "NFL Red Zone Specials - Touchdowns",
      "marketTime": "2026-12-06T18:01:00.000Z",
-     "marketType": "HIGHEST_SCORING_TEAM",
+     "marketType": "MATCH_SPECIALS_2",
      "bspMarket": false,
      "sgmMarket": false,
-     "inPlay": false,
-     "numberOfRunners": 23,
-     "numberOfActiveRunners": 23,
+     "inPlay": true,
+     "numberOfRunners": 12,
+     "numberOfActiveRunners": 12,
      "numberOfWinners": 1,
-     "sortPriority": 10,
+     "sortPriority": 4,
      "bettingType": "ODDS",
      "marketStatus": "OPEN",
      "runners": [
@@ -4155,8 +4061,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4167,8 +4071,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4179,8 +4081,6 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       },
@@ -4191,13 +4091,161 @@
        "sortPriority": "...",
        "result": "...",
        "runnerStatus": "...",
-       "logo": "...",
-       "nameAbbr": "...",
        "winRunnerOdds": "...",
        "previousWinRunnerOdds": "..."
       }
      ],
-     "canTurnInPlay": false,
+     "canTurnInPlay": true,
+     "associatedMarkets": [
+      {
+       "eventId": "...",
+       "eventTypeId": "...",
+       "externalMarketId": "..."
+      }
+     ],
+     "isSuperSubEnabled": false,
+     "isBetProtectEligible": false,
+     "shouldDisplayStatsInRunner": true,
+     "eachwayAvailable": false,
+     "legTypes": [
+      "SIMPLE_SELECTION"
+     ]
+    },
+    "734.201178192": {
+     "marketId": "734.201178192",
+     "eventTypeId": 6423,
+     "competitionId": 12282733,
+     "eventId": 28041972,
+     "marketName": "NFL Red Zone Specials - Quarterbacks",
+     "marketTime": "2026-12-06T18:01:00.000Z",
+     "marketType": "MATCH_SPECIALS_1",
+     "bspMarket": false,
+     "sgmMarket": false,
+     "inPlay": true,
+     "numberOfRunners": 12,
+     "numberOfActiveRunners": 12,
+     "numberOfWinners": 1,
+     "sortPriority": 5,
+     "bettingType": "ODDS",
+     "marketStatus": "OPEN",
+     "runners": [
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      }
+     ],
+     "canTurnInPlay": true,
+     "associatedMarkets": [
+      {
+       "eventId": "...",
+       "eventTypeId": "...",
+       "externalMarketId": "..."
+      }
+     ],
+     "isSuperSubEnabled": false,
+     "isBetProtectEligible": false,
+     "shouldDisplayStatsInRunner": true,
+     "eachwayAvailable": false,
+     "legTypes": [
+      "SIMPLE_SELECTION"
+     ]
+    },
+    "734.201171618": {
+     "marketId": "734.201171618",
+     "eventTypeId": 6423,
+     "competitionId": 12282733,
+     "eventId": 28041972,
+     "marketName": "NFL Red Zone Specials - Featured",
+     "marketTime": "2026-12-06T18:01:00.000Z",
+     "marketType": "MATCH_SPECIALS",
+     "bspMarket": false,
+     "sgmMarket": false,
+     "inPlay": true,
+     "numberOfRunners": 22,
+     "numberOfActiveRunners": 22,
+     "numberOfWinners": 1,
+     "sortPriority": 0,
+     "bettingType": "ODDS",
+     "marketStatus": "OPEN",
+     "runners": [
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      },
+      {
+       "selectionId": "...",
+       "handicap": "...",
+       "runnerName": "...",
+       "sortPriority": "...",
+       "result": "...",
+       "runnerStatus": "...",
+       "winRunnerOdds": "...",
+       "previousWinRunnerOdds": "..."
+      }
+     ],
+     "canTurnInPlay": true,
      "associatedMarkets": [
       {
        "eventId": "...",
@@ -4226,316 +4274,7 @@
    "hasBetshare": false,
    "hasLive": true,
    "hasMarkets": true,
-   "id": 1641539957,
-   "isBetshareEnabled": false,
-   "isFeatured": false,
-   "isHighlighted": false,
-   "isLive": false,
-   "isPromoted": false,
-   "league": {
-    "ageLimit": 0,
-    "featureOrder": 0,
-    "group": "USA",
-    "id": 889,
-    "isFeatured": true,
-    "isHidden": false,
-    "isPromoted": false,
-    "isSticky": false,
-    "matchupCount": 23,
-    "matchupCountSE": 23,
-    "name": "NFL",
-    "sequence": 1,
-    "sport": {
-     "featureOrder": 2,
-     "id": 15,
-     "isFeatured": true,
-     "isHidden": false,
-     "isSticky": false,
-     "matchupCount": 25,
-     "matchupCountSE": 25,
-     "name": "Football",
-     "primaryMarketType": "spread"
-    }
-   },
-   "liveMode": null,
-   "parent": {
-    "hasMarkets": true,
-    "id": 1640850562,
-    "isLive": false,
-    "participants": [
-     {
-      "alignment": "home",
-      "name": "Pittsburgh Steelers",
-      "order": 1,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     },
-     {
-      "alignment": "away",
-      "name": "Houston Texans",
-      "order": 0,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     }
-    ],
-    "startTime": "2026-12-07T01:20:00Z",
-    "state": {}
-   },
-   "parentId": 1640850562,
-   "parlayRestriction": null,
-   "participants": [
-    {
-     "alignment": "neutral",
-     "id": 1641539958,
-     "name": "Over",
-     "order": 0,
-     "rotation": 473
-    },
-    {
-     "alignment": "neutral",
-     "id": 1641539959,
-     "name": "Under",
-     "order": 0,
-     "rotation": 474
-    }
-   ],
-   "periods": [
-    {
-     "cutoffAt": "2026-12-07T01:20:00Z",
-     "period": 0,
-     "status": "open"
-    }
-   ],
-   "rotation": 473,
-   "special": {
-    "category": "Player Props",
-    "description": "Mason Rudolph Total Passing Yards"
-   },
-   "startTime": "2026-12-07T01:20:00Z",
-   "state": {}
-  },
-  {
-   "ageLimit": 0,
-   "altTeaser": false,
-   "featureOrder": -1,
-   "hasAltSpread": false,
-   "hasAltTotal": false,
-   "hasBetshare": false,
-   "hasLive": true,
-   "hasMarkets": true,
-   "id": 1641621498,
-   "isBetshareEnabled": false,
-   "isFeatured": false,
-   "isHighlighted": false,
-   "isLive": false,
-   "isPromoted": false,
-   "league": {
-    "ageLimit": 0,
-    "featureOrder": 0,
-    "group": "USA",
-    "id": 889,
-    "isFeatured": true,
-    "isHidden": false,
-    "isPromoted": false,
-    "isSticky": false,
-    "matchupCount": 23,
-    "matchupCountSE": 23,
-    "name": "NFL",
-    "sequence": 1,
-    "sport": {
-     "featureOrder": 2,
-     "id": 15,
-     "isFeatured": true,
-     "isHidden": false,
-     "isSticky": false,
-     "matchupCount": 25,
-     "matchupCountSE": 25,
-     "name": "Football",
-     "primaryMarketType": "spread"
-    }
-   },
-   "liveMode": null,
-   "parent": {
-    "hasMarkets": true,
-    "id": 1640800535,
-    "isLive": false,
-    "participants": [
-     {
-      "alignment": "home",
-      "name": "New Orleans Saints",
-      "order": 1,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     },
-     {
-      "alignment": "away",
-      "name": "Green Bay Packers",
-      "order": 0,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     }
-    ],
-    "startTime": "2026-12-06T18:00:00Z",
-    "state": {}
-   },
-   "parentId": 1640800535,
-   "parlayRestriction": null,
-   "participants": [
-    {
-     "alignment": "neutral",
-     "id": 1641621499,
-     "name": "Over",
-     "order": 0,
-     "rotation": 457
-    },
-    {
-     "alignment": "neutral",
-     "id": 1641621500,
-     "name": "Under",
-     "order": 0,
-     "rotation": 458
-    }
-   ],
-   "periods": [
-    {
-     "cutoffAt": "2026-12-06T18:00:00Z",
-     "period": 0,
-     "status": "open"
-    }
-   ],
-   "rotation": 457,
-   "special": {
-    "category": "Player Props",
-    "description": "Savion Williams Total Receptions"
-   },
-   "startTime": "2026-12-06T18:00:00Z",
-   "state": {}
-  },
-  {
-   "ageLimit": 0,
-   "altTeaser": false,
-   "featureOrder": -1,
-   "hasAltSpread": false,
-   "hasAltTotal": false,
-   "hasBetshare": false,
-   "hasLive": true,
-   "hasMarkets": true,
-   "id": 1641539241,
-   "isBetshareEnabled": false,
-   "isFeatured": false,
-   "isHighlighted": false,
-   "isLive": false,
-   "isPromoted": false,
-   "league": {
-    "ageLimit": 0,
-    "featureOrder": 0,
-    "group": "USA",
-    "id": 889,
-    "isFeatured": true,
-    "isHidden": false,
-    "isPromoted": false,
-    "isSticky": false,
-    "matchupCount": 23,
-    "matchupCountSE": 23,
-    "name": "NFL",
-    "sequence": 1,
-    "sport": {
-     "featureOrder": 2,
-     "id": 15,
-     "isFeatured": true,
-     "isHidden": false,
-     "isSticky": false,
-     "matchupCount": 25,
-     "matchupCountSE": 25,
-     "name": "Football",
-     "primaryMarketType": "spread"
-    }
-   },
-   "liveMode": null,
-   "parent": {
-    "hasMarkets": true,
-    "id": 1640800535,
-    "isLive": false,
-    "participants": [
-     {
-      "alignment": "home",
-      "name": "New Orleans Saints",
-      "order": 1,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     },
-     {
-      "alignment": "away",
-      "name": "Green Bay Packers",
-      "order": 0,
-      "stats": [
-       "...",
-       "...",
-       "..."
-      ]
-     }
-    ],
-    "startTime": "2026-12-06T18:00:00Z",
-    "state": {}
-   },
-   "parentId": 1640800535,
-   "parlayRestriction": null,
-   "participants": [
-    {
-     "alignment": "neutral",
-     "id": 1641539242,
-     "name": "Over",
-     "order": 0,
-     "rotation": 457
-    },
-    {
-     "alignment": "neutral",
-     "id": 1641539243,
-     "name": "Under",
-     "order": 0,
-     "rotation": 458
-    }
-   ],
-   "periods": [
-    {
-     "cutoffAt": "2026-12-06T18:00:00Z",
-     "period": 0,
-     "status": "open"
-    }
-   ],
-   "rotation": 457,
-   "special": {
-    "category": "Player Props",
-    "description": "Jordan Love Total Pass Attempts"
-   },
-   "startTime": "2026-12-06T18:00:00Z",
-   "state": {}
-  },
-  {
-   "ageLimit": 0,
-   "altTeaser": false,
-   "featureOrder": -1,
-   "hasAltSpread": false,
-   "hasAltTotal": false,
-   "hasBetshare": false,
-   "hasLive": true,
-   "hasMarkets": true,
-   "id": 1641621672,
+   "id": 1641577273,
    "isBetshareEnabled": false,
    "isFeatured": false,
    "isHighlighted": false,
@@ -4601,17 +4340,31 @@
    "participants": [
     {
      "alignment": "neutral",
-     "id": 1641621673,
-     "name": "Over",
+     "id": 1641577274,
+     "name": "Dallas Cowboys By 1 - 6",
      "order": 0,
      "rotation": 475
     },
     {
      "alignment": "neutral",
-     "id": 1641621674,
-     "name": "Under",
+     "id": 1641577275,
+     "name": "Dallas Cowboys By 7 - 13",
      "order": 0,
      "rotation": 476
+    },
+    {
+     "alignment": "neutral",
+     "id": 1641577276,
+     "name": "Dallas Cowboys By 14 - 20",
+     "order": 0,
+     "rotation": 477
+    },
+    {
+     "alignment": "neutral",
+     "id": 1641577277,
+     "name": "Dallas Cowboys By 21 - 27",
+     "order": 0,
+     "rotation": 478
     }
    ],
    "periods": [
@@ -4623,38 +4376,350 @@
    ],
    "rotation": 475,
    "special": {
-    "category": "Player Props",
-    "description": "Dak Prescott Total Pass Completions"
+    "category": "Game Props",
+    "description": "Winning Margin Range"
    },
    "startTime": "2026-12-08T01:15:00Z",
+   "state": {}
+  },
+  {
+   "ageLimit": 0,
+   "altTeaser": false,
+   "featureOrder": -1,
+   "hasAltSpread": false,
+   "hasAltTotal": false,
+   "hasBetshare": false,
+   "hasLive": true,
+   "hasMarkets": true,
+   "id": 1641495379,
+   "isBetshareEnabled": false,
+   "isFeatured": false,
+   "isHighlighted": false,
+   "isLive": false,
+   "isPromoted": false,
+   "league": {
+    "ageLimit": 0,
+    "featureOrder": 0,
+    "group": "USA",
+    "id": 889,
+    "isFeatured": true,
+    "isHidden": false,
+    "isPromoted": false,
+    "isSticky": false,
+    "matchupCount": 23,
+    "matchupCountSE": 23,
+    "name": "NFL",
+    "sequence": 1,
+    "sport": {
+     "featureOrder": 2,
+     "id": 15,
+     "isFeatured": true,
+     "isHidden": false,
+     "isSticky": false,
+     "matchupCount": 25,
+     "matchupCountSE": 25,
+     "name": "Football",
+     "primaryMarketType": "spread"
+    }
+   },
+   "liveMode": null,
+   "parent": {
+    "hasMarkets": true,
+    "id": 1640836439,
+    "isLive": false,
+    "participants": [
+     {
+      "alignment": "home",
+      "name": "Arizona Cardinals",
+      "order": 1,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     },
+     {
+      "alignment": "away",
+      "name": "Philadelphia Eagles",
+      "order": 0,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     }
+    ],
+    "startTime": "2026-12-06T21:05:00Z",
+    "state": {}
+   },
+   "parentId": 1640836439,
+   "parlayRestriction": null,
+   "participants": [
+    {
+     "alignment": "neutral",
+     "id": 1641495382,
+     "name": "Odd",
+     "order": 0,
+     "rotation": 467
+    },
+    {
+     "alignment": "neutral",
+     "id": 1641495383,
+     "name": "Even",
+     "order": 0,
+     "rotation": 468
+    }
+   ],
+   "periods": [
+    {
+     "cutoffAt": "2026-12-06T21:05:00Z",
+     "period": 0,
+     "status": "open"
+    }
+   ],
+   "rotation": 467,
+   "special": {
+    "category": "Game Props",
+    "description": "Arizona Cardinals Points Odd/Even"
+   },
+   "startTime": "2026-12-06T21:05:00Z",
+   "state": {}
+  },
+  {
+   "ageLimit": 0,
+   "altTeaser": false,
+   "featureOrder": -1,
+   "hasAltSpread": false,
+   "hasAltTotal": false,
+   "hasBetshare": false,
+   "hasLive": true,
+   "hasMarkets": true,
+   "id": 1641836409,
+   "isBetshareEnabled": false,
+   "isFeatured": false,
+   "isHighlighted": false,
+   "isLive": false,
+   "isPromoted": false,
+   "league": {
+    "ageLimit": 0,
+    "featureOrder": 0,
+    "group": "USA",
+    "id": 889,
+    "isFeatured": true,
+    "isHidden": false,
+    "isPromoted": false,
+    "isSticky": false,
+    "matchupCount": 23,
+    "matchupCountSE": 23,
+    "name": "NFL",
+    "sequence": 1,
+    "sport": {
+     "featureOrder": 2,
+     "id": 15,
+     "isFeatured": true,
+     "isHidden": false,
+     "isSticky": false,
+     "matchupCount": 25,
+     "matchupCountSE": 25,
+     "name": "Football",
+     "primaryMarketType": "spread"
+    }
+   },
+   "liveMode": null,
+   "parent": {
+    "hasMarkets": true,
+    "id": 1640784077,
+    "isLive": false,
+    "participants": [
+     {
+      "alignment": "home",
+      "name": "Tennessee Titans",
+      "order": 1,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     },
+     {
+      "alignment": "away",
+      "name": "Washington Commanders",
+      "order": 0,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     }
+    ],
+    "startTime": "2026-12-06T18:00:00Z",
+    "state": {}
+   },
+   "parentId": 1640784077,
+   "parlayRestriction": null,
+   "participants": [
+    {
+     "alignment": "neutral",
+     "id": 1641836410,
+     "name": "Over",
+     "order": 0,
+     "rotation": 463
+    },
+    {
+     "alignment": "neutral",
+     "id": 1641836411,
+     "name": "Under",
+     "order": 0,
+     "rotation": 464
+    }
+   ],
+   "periods": [
+    {
+     "cutoffAt": "2026-12-06T18:00:00Z",
+     "period": 0,
+     "status": "open"
+    }
+   ],
+   "rotation": 463,
+   "special": {
+    "category": "Player Props",
+    "description": "Van Jefferson Total Receptions"
+   },
+   "startTime": "2026-12-06T18:00:00Z",
+   "state": {}
+  },
+  {
+   "ageLimit": 0,
+   "altTeaser": false,
+   "featureOrder": -1,
+   "hasAltSpread": false,
+   "hasAltTotal": false,
+   "hasBetshare": false,
+   "hasLive": true,
+   "hasMarkets": true,
+   "id": 1641778651,
+   "isBetshareEnabled": false,
+   "isFeatured": false,
+   "isHighlighted": false,
+   "isLive": false,
+   "isPromoted": false,
+   "league": {
+    "ageLimit": 0,
+    "featureOrder": 0,
+    "group": "USA",
+    "id": 889,
+    "isFeatured": true,
+    "isHidden": false,
+    "isPromoted": false,
+    "isSticky": false,
+    "matchupCount": 23,
+    "matchupCountSE": 23,
+    "name": "NFL",
+    "sequence": 1,
+    "sport": {
+     "featureOrder": 2,
+     "id": 15,
+     "isFeatured": true,
+     "isHidden": false,
+     "isSticky": false,
+     "matchupCount": 25,
+     "matchupCountSE": 25,
+     "name": "Football",
+     "primaryMarketType": "spread"
+    }
+   },
+   "liveMode": null,
+   "parent": {
+    "hasMarkets": true,
+    "id": 1640836439,
+    "isLive": false,
+    "participants": [
+     {
+      "alignment": "home",
+      "name": "Arizona Cardinals",
+      "order": 1,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     },
+     {
+      "alignment": "away",
+      "name": "Philadelphia Eagles",
+      "order": 0,
+      "stats": [
+       "...",
+       "...",
+       "..."
+      ]
+     }
+    ],
+    "startTime": "2026-12-06T21:05:00Z",
+    "state": {}
+   },
+   "parentId": 1640836439,
+   "parlayRestriction": null,
+   "participants": [
+    {
+     "alignment": "neutral",
+     "id": 1641778652,
+     "name": "Over",
+     "order": 0,
+     "rotation": 467
+    },
+    {
+     "alignment": "neutral",
+     "id": 1641778653,
+     "name": "Under",
+     "order": 0,
+     "rotation": 468
+    }
+   ],
+   "periods": [
+    {
+     "cutoffAt": "2026-12-06T21:05:00Z",
+     "period": 0,
+     "status": "open"
+    }
+   ],
+   "rotation": 467,
+   "special": {
+    "category": "Player Props",
+    "description": "Jake Elliott Total Field Goals"
+   },
+   "startTime": "2026-12-06T21:05:00Z",
    "state": {}
   }
  ],
  "pinnacle_markets": [
   {
-   "cutoffAt": "2026-12-06T21:25:00+00:00",
-   "key": "s;0;ou",
+   "cutoffAt": "2026-12-06T21:00:00+00:00",
+   "key": "s;1;m",
    "limits": [
     {
-     "amount": 500,
+     "amount": 250,
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641539457,
-   "period": 0,
+   "matchupId": 1641495502,
+   "period": 1,
    "prices": [
     {
-     "participantId": 1641539458,
-     "points": 0.5,
-     "price": -195
+     "participantId": 1641495504,
+     "price": -215
     },
     {
-     "participantId": 1641539459,
-     "points": 0.5,
-     "price": 159
+     "participantId": 1641495505,
+     "price": 225
+    },
+    {
+     "participantId": 1641495506,
+     "price": 2000
     }
    ],
-   "type": "total"
+   "type": "moneyline",
+   "version": 6710698294
   },
   {
    "cutoffAt": "2026-12-06T18:00:00+00:00",
@@ -4665,25 +4730,25 @@
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641621252,
+   "matchupId": 1641776180,
    "period": 0,
    "prices": [
     {
-     "participantId": 1641621253,
-     "points": 21.5,
-     "price": 108
+     "participantId": 1641776182,
+     "points": 13.5,
+     "price": -106
     },
     {
-     "participantId": 1641621254,
-     "points": 21.5,
-     "price": -131
+     "participantId": 1641776181,
+     "points": 13.5,
+     "price": -114
     }
    ],
    "type": "total",
-   "version": 6710912186
+   "version": 6710853978
   },
   {
-   "cutoffAt": "2026-12-06T21:25:00+00:00",
+   "cutoffAt": "2026-12-07T01:20:00+00:00",
    "key": "s;0;ou",
    "limits": [
     {
@@ -4691,47 +4756,49 @@
      "type": "maxRiskStake"
     }
    ],
-   "matchupId": 1641836830,
+   "matchupId": 1641540067,
    "period": 0,
    "prices": [
     {
-     "participantId": 1641836832,
-     "points": 0.5,
-     "price": -252
-    },
-    {
-     "participantId": 1641836831,
-     "points": 0.5,
-     "price": 194
-    }
-   ],
-   "type": "total"
-  },
-  {
-   "cutoffAt": "2026-12-06T18:00:00+00:00",
-   "key": "s;0;ou",
-   "limits": [
-    {
-     "amount": 500,
-     "type": "maxRiskStake"
-    }
-   ],
-   "matchupId": 1641621213,
-   "period": 0,
-   "prices": [
-    {
-     "participantId": 1641621214,
-     "points": 7.5,
-     "price": -113
-    },
-    {
-     "participantId": 1641621215,
-     "points": 7.5,
+     "participantId": 1641540068,
+     "points": 2.5,
      "price": -107
+    },
+    {
+     "participantId": 1641540069,
+     "points": 2.5,
+     "price": -113
     }
    ],
    "type": "total",
-   "version": 6711144747
+   "version": 6709919118
+  },
+  {
+   "cutoffAt": "2026-12-06T17:55:00+00:00",
+   "key": "s;3;m",
+   "limits": [
+    {
+     "amount": 250,
+     "type": "maxRiskStake"
+    }
+   ],
+   "matchupId": 1641481926,
+   "period": 3,
+   "prices": [
+    {
+     "participantId": 1641481961,
+     "price": 116
+    },
+    {
+     "participantId": 1641481962,
+     "price": 1100
+    },
+    {
+     "participantId": 1641481960,
+     "price": 102
+    }
+   ],
+   "type": "moneyline"
   }
  ],
  "startwho": {
@@ -5061,7 +5128,7 @@
       "fantasyPoints": 19.2
      }
     ],
-    "locked": false
+    "locked": true
    }
   ],
   "lastUpdated": "Dec 6, 2026, 5:00 PM UTC"
