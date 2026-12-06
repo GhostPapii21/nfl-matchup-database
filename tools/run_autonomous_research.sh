@@ -4,6 +4,7 @@ export PYTHONPATH="$PWD"
 OUT=$(mktemp -d)
 python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py || exit 1
 python -m pytest -q engines/sim_v7/tests || exit 2
+python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4
 SLATE=$(TZ=America/New_York date +%F)
 python -m tools.refresh_fanduel_draftkings --slate "$SLATE" --out "$OUT/refresh.json" --fetch --fetch-timeout 420
 refresh=$?
