@@ -9,8 +9,12 @@ recorded as refused; this module does not try to get around a refusal (FanDuel s
 parser looks for markets by name, so a renamed market is skipped, never guessed. Every run records what each book
 returned, and a book that fails is listed as failed, not filled in. Research only.
 
-Markets kept: spread, total, moneyline, and player receiving yards, receptions, rushing yards, and alternate (X+)
-receiving and rushing yards. Each row: book, market, player (props), side, line, American price, break-even.
+Markets kept: spread, total, moneyline (full game, halves, quarters), and player receiving yards, receptions, rushing
+yards, passing yards, rushing + receiving yards, their alternate (X+) ladders, anytime touchdown (line 0.5, side Over =
+scores) and 2+ touchdowns (line 1.5). Each row: book, market, player (props), side, line, American price, break-even.
+
+    python -m pregame.sportsbooks --books pinnacle --out-subdir near_ko   # fast Pinnacle-only snapshot near kickoff
+
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ FD_AK = "FhMFpcPWXMeyZxOx"
 FD_PAGE = "https://sbapi.{st}.sportsbook.fanduel.com/api/content-managed-page?page=CUSTOM&customPageId=nfl&pbHorizontal=false&_ak={ak}&timezone=America%2FNew_York"
 FD_EVENT = "https://sbapi.{st}.sportsbook.fanduel.com/api/event-page?_ak={ak}&eventId={eid}&tab={tab}&timezone=America%2FNew_York"
 FD_TABS = ("player-receiving", "player-rushing", "receiving-props", "rushing-props", "player-props", "rushing-receiving-props",
+           "passing-props", "player-passing", "td-scorer-props", "touchdown-scorers",
            "player-combos", "combo-props", "popular", "game-lines", "alternates", "half", "1st-half", "2nd-half", "quarters",
            "1st-quarter", "2nd-quarter", "3rd-quarter", "4th-quarter", "spreads-totals", "team-props")
 PAUSE = 0.6     # seconds between calls: a handful of requests a run, nothing more
@@ -97,8 +102,14 @@ def kind_of(name: str) -> str | None:
     n = (name or "").lower()
     if any(k in n for k, _ in PERIODS) or "alternate spread" in n or "alternate total" in n or "alt spread" in n or "alt total" in n:
         return game_kind(n)
-    if "special" in n:
-        return None
+    if "special" in n or re.search(r"\bmost\b|\bdrive \d|regular season|sunday only|\bfirst\b|\blast\b", n):
+        return None                                   # "Most Receiving Yards", "Drive 1 ...", season-long, first/last TD
+    if re.search(r"\b2\+ (touchdowns|tds)\b|to score 2\+|2 or more (touchdowns|tds)", n):
+        return "td_2plus"
+    if re.search(r"any ?time (touchdown|td)", n):
+        return "anytime_td"
+    if ("passing yds" in n or "passing yards" in n or "pass yds" in n) and "td" not in n and "touchdown" not in n:
+        return "alt_passing_yards" if re.search(r"\balt(ernate)?\b|\d+\+", n) else "passing_yards"
     if "rush" in n and "rec" in n and "yd" in n.replace("yard", "yd"):   # combined rushing + receiving yards
         return "alt_rush_rec_yards" if re.search(r"\balt(ernate)?\b|\d+\+", n) else "rush_rec_yards"
     if re.search(r"\balt(ernate)?\b|\d+\+", n) and "receiving" in n and "yd" in n.replace("yard", "yd"):
@@ -146,7 +157,7 @@ def draftkings(probe: dict | None = None) -> dict:
         probe["draftkings_league"] = lg
     pages = [lg]
     subs = lg.get("subcategories") or []
-    want = [s for s in subs if re.search(r"receiv|recept|rush", str(s.get("name", "")), re.I)]
+    want = [s for s in subs if re.search(r"receiv|recept|rush|pass|touchdown|td scorer", str(s.get("name", "")), re.I)]
     for s in want[:8]:
         time.sleep(PAUSE)
         try:
@@ -247,7 +258,12 @@ def fanduel(probe: dict | None = None) -> dict:
                 if lad:                                  # ladder runner, e.g. "David Njoku 3+ Receptions"
                     player = name[:lad.start()].strip()
                     line, side = float(lad.group(1)) - 0.5, "Over"
-                elif kind in ("receiving_yards", "receptions", "rushing_yards"):
+                elif kind in ("anytime_td", "td_2plus"):           # runner = the player; price to score
+                    if re.search(r"no (touchdown|td)", name, re.I) or (team_of(name) and len(name.split()) <= 3 and not
+                                                                          re.search(r"\b[A-Z][a-z]+ [A-Z]", name)):
+                        continue                         # "No Touchdown Scorer" / team D-ST runners
+                    player, side, line = name.strip(), "Over", (0.5 if kind == "anytime_td" else 1.5)
+                elif kind in ("receiving_yards", "receptions", "rushing_yards", "passing_yards", "rush_rec_yards"):
                     player = re.sub(r"\s*-\s*.*$", "", m.get("marketName", ""))
                     side = "Over" if "over" in name.lower() else "Under" if "under" in name.lower() else name
                     mm = re.search(r"(\d+(?:\.\d+)?)", name)
@@ -550,11 +566,17 @@ def game_ids(index: Path) -> dict:
     return ids
 
 
-def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "packets" / "latest.json") -> dict:
+BOOK_FUNCS = {"draftkings": draftkings, "fanduel": fanduel, "pinnacle": pinnacle, "caesars": caesars, "startwho": startwho,
+              "actionnetwork": actionnetwork}
+
+
+def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "packets" / "latest.json",
+        only: list[str] | None = None) -> dict:
+    """only: pull just these books (a partial run must use its own out_dir so it never replaces a full game file)."""
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     pr = {} if probe else None
-    books = {"draftkings": draftkings(pr), "fanduel": fanduel(pr), "pinnacle": pinnacle(pr), "caesars": caesars(pr), "startwho": startwho(pr), "actionnetwork": actionnetwork(pr)}
-    if books["fanduel"]["status"] == "OK":       # FanDuel's own feed is primary; Action Network's FanDuel copy is only a fallback
+    books = {k: f(pr) for k, f in BOOK_FUNCS.items() if not only or k in only}
+    if "fanduel" in books and "actionnetwork" in books and books["fanduel"]["status"] == "OK":       # FanDuel's own feed is primary; Action Network's FanDuel copy is only a fallback
         books["actionnetwork"]["rows"] = [r for r in books["actionnetwork"]["rows"] if r["book"] != "fanduel"]
     ids = game_ids(index)
     per_game = {}
@@ -588,8 +610,13 @@ def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "pack
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--probe", action="store_true", help="also keep truncated raw responses for checking the parser")
+    ap.add_argument("--books", default="", help="comma list of books to pull (default all); needs --out-subdir")
+    ap.add_argument("--out-subdir", default="", help="write under pregame/direct_lines/<subdir>/ instead")
     a = ap.parse_args(argv)
-    s = run(probe=a.probe)
+    only = [b.strip() for b in a.books.split(",") if b.strip()] or None
+    if only and not a.out_subdir:
+        ap.error("--books needs --out-subdir so a partial pull never overwrites the full game files")
+    s = run(probe=a.probe, out_dir=OUT / a.out_subdir if a.out_subdir else OUT, only=only)
     for k, v in s["books"].items():
         print(f"sportsbooks: {k}: {v['status']} ({v['rows']} rows, {v['events']} events)")
     print(f"sportsbooks: {len(s['games'])} slate games matched")
