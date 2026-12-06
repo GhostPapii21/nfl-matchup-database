@@ -1,0 +1,103 @@
+{
+  "name": "Model v1 live_2026",
+  "notes": [
+    "Model v1.0: market-anchored ridge on score_diff, epa_diff, mkt_diff, qb_epa_diff, qb_change_diff, rest_diff (side) and pts_sum, epa_sum, pace_sum, mkt_total_rating, qb_epa_sum, wind_out, cold, dome (total).",
+    "No threshold passed validation; 2% shown.",
+    "Bets are at the nflverse closing consensus price, so CLV is zero by construction; ROI is the test here.",
+    "Market for probability scores = nflverse de-vigged closing consensus (not Pinnacle)."
+  ],
+  "leakage_rows": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": 0,
+    "close_not_after_bet": "not checked (columns missing)",
+    "rows_in": 172,
+    "rows_dropped": 0
+  },
+  "calibration_market": [
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 94,
+      "predicted": 0.49058613663522876,
+      "actual": 0.43617021276595747,
+      "lo": 0.3359179568387757,
+      "hi": 0.5364224686931393
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 78,
+      "predicted": 0.5117148313356201,
+      "actual": 0.44871794871794873,
+      "lo": 0.3383399749703639,
+      "hi": 0.5590959224655336
+    }
+  ],
+  "probability": {
+    "n": 172,
+    "log_loss_model": 0.6923301938085006,
+    "brier_model": 0.2495958714002889,
+    "n_with_market": 172,
+    "log_loss_model_same_rows": 0.6923301938085006,
+    "log_loss_market": 0.6929766860090311,
+    "brier_model_same_rows": 0.2495958714002889,
+    "brier_market": 0.24991470453904457,
+    "beats_market_log_loss": true,
+    "log_loss_diff_model_minus_market": -0.0006464922005306842,
+    "log_loss_diff_ci": [
+      -0.010044279245263986,
+      0.008260559717217253
+    ]
+  },
+  "calibration_model": [
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 96,
+      "predicted": 0.4744524581861174,
+      "actual": 0.4791666666666667,
+      "lo": 0.3792326968578011,
+      "hi": 0.5791006364755322
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 76,
+      "predicted": 0.5197743040735446,
+      "actual": 0.39473684210526316,
+      "lo": 0.2848425271444402,
+      "hi": 0.5046311570660861
+    }
+  ],
+  "leakage_bets": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": 0,
+    "close_not_after_bet": "not checked (columns missing)",
+    "rows_in": 206,
+    "rows_dropped": 0
+  },
+  "bets": {
+    "bets": 206,
+    "graded": 190,
+    "wins": 80,
+    "pushes": 2,
+    "roi": -0.003641733106848748,
+    "roi_ci": [
+      -0.19968865439496658,
+      0.20604630735188323
+    ],
+    "games": 120,
+    "sample_note": "n=190: under ~1,000 bets; results alone prove very little. Lean on CLV and probability scores.",
+    "n_clv": 0,
+    "kelly_fraction": 0.25,
+    "stake_cap": 0.02,
+    "slot_cap": 0.1,
+    "start_bankroll": 100.0,
+    "end_bankroll": 99.41342714876703,
+    "max_drawdown": 0.16753298791929852,
+    "slots": 59,
+    "max_slot_exposure_uncapped": 0.1201232871214087,
+    "end_bankroll_no_slot_cap": 98.33383247693381,
+    "max_drawdown_no_slot_cap": 0.16753298791929852
+  }
+}

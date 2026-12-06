@@ -1,6 +1,6 @@
 # Odds history coverage
 
-Built 2026-12-06 00:00Z by `python -m data_ingest.odds_history.build`. Pre-kickoff quotes only. Cells = games with at least one main-line quote.
+Built 2026-12-06 12:56Z by `python -m data_ingest.odds_history.build`. Pre-kickoff quotes only. Cells = games with at least one main-line quote.
 
 ## Game lines (moneyline / spread / total), games covered
 
@@ -78,6 +78,6 @@ Built 2026-12-06 00:00Z by `python -m data_ingest.odds_history.build`. Pre-kicko
 | 2026 wk 10 |  | 1 |  | 212 |
 | 2026 wk 11 | 13 | 13 | 13 | 46622 |
 | 2026 wk 12 | 16 | 16 | 16 | 42093 |
-| 2026 wk 13 | 14 | 14 | 14 | 20216 |
+| 2026 wk 13 | 14 | 14 | 14 | 24683 |
 
 Weeks with no row have no saved named-book quotes (2026 weeks 1-2: none; 2026 game lines weeks 1-5: none). The Odds API historical backfill (`data_ingest/odds_backfill`) fills weeks 1-11 once the API key is active.

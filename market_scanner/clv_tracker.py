@@ -1,7 +1,8 @@
 """CLV tracker (deliverable 4): grade bets against the de-vigged Pinnacle close, plus actual results.
 
 close = the last Pinnacle main pair saved strictly before kickoff (`close_lag_min` says how stale it is; only games
-that have kicked off count). CLV for a bet at its own line: if the close is on a different spread/total line the
+that have kicked off count). The close must be a later snapshot than the one the bet was priced from; otherwise the bet
+gets clv_status "close_not_after_bet" and no CLV (it would only echo the flagged edge). CLV for a bet at its own line: if the close is on a different spread/total line the
 key-number pmf is re-calibrated to the close and read at the bet's line. Props: same line only.
 Results: game lines from nflverse scores; props from nflverse play-by-play (receiving yards, receptions, rushing
 yards) mapped to full names through the weekly rosters.
@@ -39,12 +40,19 @@ def grade_clv(bets: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
             out.append({**row, "clv_status": "no_close"})
             continue
         cl = c.loc[key]
+        # a close must come after the bet decision (soft quote and the sharp quote it was priced from); otherwise
+        # "CLV" just re-measures the edge we flagged against the same Pinnacle snapshot
+        sharp_t = getattr(b, "sharp_snapshot_utc", None)
+        decided = max(str(b.snapshot_utc), str(sharp_t) if isinstance(sharp_t, str) else "")
+        if str(cl.snapshot_utc) <= decided:
+            out.append({**row, "clv_status": "close_not_after_bet", "close_snapshot_utc": cl.snapshot_utc})
+            continue
         fp = fair_probs(b.market, b.selection, b.line, {"line_a": cl.line_a, "novig_a": cl.novig_a})
         if fp is None:
             out.append({**row, "clv_status": "close_not_comparable"})
             continue
         r = clv(b.american, fp["win"], fp["push"])
-        out.append({**row, "clv_status": "ok", "close_lag_min": round(cl.close_lag_min, 1), "close_line_a": cl.line_a,
+        out.append({**row, "clv_status": "ok", "close_snapshot_utc": cl.snapshot_utc, "close_lag_min": round(cl.close_lag_min, 1), "close_line_a": cl.line_a,
                     "close_novig_a": round(cl.novig_a, 5), "p_close_win": round(fp["win"], 5),
                     "clv_prob_points": round(r["prob_points"], 5), "clv_pct": round(r["pct"], 5),
                     "beat_close": bool(r["beat_close"])})

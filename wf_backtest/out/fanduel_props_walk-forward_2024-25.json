@@ -1,0 +1,159 @@
+{
+  "name": "FanDuel props walk-forward 2024-25",
+  "notes": [
+    "2024-25 FanDuel receiving yards, receptions and rushing yards, main line ~14 min before kickoff (saved Odds API bodies).",
+    "Market = FanDuel's own no-vig price (multiplicative); no Pinnacle prop history exists for these seasons, so CLV cannot be measured and the market baseline is a soft book.",
+    "Model = per-market logistic on logit(market) + trailing-8 median/mean gap vs line, refit every week on earlier weeks only, shrunk toward the market (L2 to coefficient 1 on the market logit).",
+    "Bets = either side with EV >= 2% at FanDuel's price. Players with no stat line (inactive) are void."
+  ],
+  "leakage_rows": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": 0,
+    "close_not_after_bet": "not checked (columns missing)",
+    "rows_in": 11835,
+    "rows_dropped": 0
+  },
+  "calibration_market": [
+    {
+      "bucket": "(0.2, 0.3]",
+      "n": 1,
+      "predicted": 0.27149321266968324,
+      "actual": 1.0,
+      "lo": 0.9999380193578608,
+      "hi": 1.0
+    },
+    {
+      "bucket": "(0.3, 0.4]",
+      "n": 341,
+      "predicted": 0.3808484536813103,
+      "actual": 0.31085043988269795,
+      "lo": 0.26172444409716505,
+      "hi": 0.35997643566823084
+    },
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 9423,
+      "predicted": 0.487991162403408,
+      "actual": 0.46757932717818107,
+      "lo": 0.4575049876936286,
+      "hi": 0.47765366666273357
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 1936,
+      "predicted": 0.5450196354524832,
+      "actual": 0.53099173553719,
+      "lo": 0.5087618347983227,
+      "hi": 0.5532216362760574
+    },
+    {
+      "bucket": "(0.6, 0.7]",
+      "n": 134,
+      "predicted": 0.6178037851894099,
+      "actual": 0.664179104477612,
+      "lo": 0.5842140690445855,
+      "hi": 0.7441441399106384
+    }
+  ],
+  "probability": {
+    "n": 11835,
+    "log_loss_model": 0.6878485901952398,
+    "brier_model": 0.2473733070949801,
+    "n_with_market": 11835,
+    "log_loss_model_same_rows": 0.6878485901952398,
+    "log_loss_market": 0.687833257206189,
+    "brier_model_same_rows": 0.2473733070949801,
+    "brier_market": 0.24736730576502583,
+    "beats_market_log_loss": false,
+    "log_loss_diff_model_minus_market": 1.5332989050837268e-05,
+    "log_loss_diff_ci": [
+      -0.000849288550622984,
+      0.0009140603556715195
+    ]
+  },
+  "calibration_model": [
+    {
+      "bucket": "(0.1, 0.2]",
+      "n": 1,
+      "predicted": 0.18588879345238632,
+      "actual": 1.0,
+      "lo": 0.9999380193578608,
+      "hi": 1.0
+    },
+    {
+      "bucket": "(0.2, 0.3]",
+      "n": 14,
+      "predicted": 0.2826232574685248,
+      "actual": 0.35714285714285715,
+      "lo": 0.1061448491826345,
+      "hi": 0.6081408651030797
+    },
+    {
+      "bucket": "(0.3, 0.4]",
+      "n": 674,
+      "predicted": 0.37354549251599595,
+      "actual": 0.36350148367952523,
+      "lo": 0.32718716379738677,
+      "hi": 0.3998158035616637
+    },
+    {
+      "bucket": "(0.4, 0.5]",
+      "n": 6413,
+      "predicted": 0.46981928518035826,
+      "actual": 0.45953531888351784,
+      "lo": 0.4473378825872343,
+      "hi": 0.4717327551798014
+    },
+    {
+      "bucket": "(0.5, 0.6]",
+      "n": 4595,
+      "predicted": 0.5273668127433668,
+      "actual": 0.5085963003264418,
+      "lo": 0.49414126615195103,
+      "hi": 0.5230513345009326
+    },
+    {
+      "bucket": "(0.6, 0.7]",
+      "n": 138,
+      "predicted": 0.6178655330607616,
+      "actual": 0.6884057971014492,
+      "lo": 0.6111317831150689,
+      "hi": 0.7656798110878296
+    }
+  ],
+  "leakage_bets": {
+    "bet_after_kickoff": 0,
+    "model_after_bet": "not checked (columns missing)",
+    "feature_after_bet": 0,
+    "trained_on_future": 0,
+    "close_not_after_bet": "not checked (columns missing)",
+    "rows_in": 1037,
+    "rows_dropped": 0
+  },
+  "bets": {
+    "bets": 1037,
+    "graded": 1037,
+    "wins": 520,
+    "pushes": 0,
+    "roi": -0.0393038286454453,
+    "roi_ci": [
+      -0.09741027549619047,
+      0.021552110093696505
+    ],
+    "games": 320,
+    "sample_note": "n=1037: large enough for results to start meaning something (still check CLV).",
+    "n_clv": 0,
+    "kelly_fraction": 0.25,
+    "stake_cap": 0.02,
+    "slot_cap": 0.1,
+    "start_bankroll": 100.0,
+    "end_bankroll": 71.48016622930828,
+    "max_drawdown": 0.3928873584029982,
+    "slots": 177,
+    "max_slot_exposure_uncapped": 1.0204817477709665,
+    "end_bankroll_no_slot_cap": 60.568791777199934,
+    "max_drawdown_no_slot_cap": 0.5187174094767347
+  }
+}
