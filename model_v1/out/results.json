@@ -1,0 +1,293 @@
+{
+  "version": "v1.0",
+  "side_features": [
+    "score_diff",
+    "epa_diff",
+    "mkt_diff",
+    "qb_epa_diff",
+    "qb_change_diff",
+    "rest_diff"
+  ],
+  "total_features": [
+    "pts_sum",
+    "epa_sum",
+    "pace_sum",
+    "mkt_total_rating",
+    "qb_epa_sum",
+    "wind_out",
+    "cold",
+    "dome"
+  ],
+  "probability": {
+    "validation_2017_2020:spread": {
+      "n": 1042,
+      "ll_model": 0.6942,
+      "ll_market": 0.6922,
+      "ll_diff": 0.002,
+      "ll_diff_ci": [
+        -0.0017,
+        0.0058
+      ],
+      "brier_model": 0.2505,
+      "brier_market": 0.2495
+    },
+    "validation_2017_2020:total": {
+      "n": 1060,
+      "ll_model": 0.6949,
+      "ll_market": 0.6935,
+      "ll_diff": 0.0014,
+      "ll_diff_ci": [
+        -0.0037,
+        0.0066
+      ],
+      "brier_model": 0.2509,
+      "brier_market": 0.2502
+    },
+    "validation_2017_2020:moneyline": {
+      "n": 1065,
+      "ll_model": 0.6047,
+      "ll_market": 0.6032,
+      "ll_diff": 0.0015,
+      "ll_diff_ci": [
+        -0.0018,
+        0.0049
+      ],
+      "brier_model": 0.2084,
+      "brier_market": 0.2078
+    },
+    "holdout_2021_2025:spread": {
+      "n": 1391,
+      "ll_model": 0.6943,
+      "ll_market": 0.6927,
+      "ll_diff": 0.0016,
+      "ll_diff_ci": [
+        -0.0017,
+        0.0051
+      ],
+      "brier_model": 0.2506,
+      "brier_market": 0.2498
+    },
+    "holdout_2021_2025:total": {
+      "n": 1411,
+      "ll_model": 0.6944,
+      "ll_market": 0.6926,
+      "ll_diff": 0.0018,
+      "ll_diff_ci": [
+        -0.0027,
+        0.006
+      ],
+      "brier_model": 0.2506,
+      "brier_market": 0.2497
+    },
+    "holdout_2021_2025:moneyline": {
+      "n": 1420,
+      "ll_model": 0.6121,
+      "ll_market": 0.6103,
+      "ll_diff": 0.0019,
+      "ll_diff_ci": [
+        -0.0017,
+        0.0051
+      ],
+      "brier_model": 0.2122,
+      "brier_market": 0.2115
+    },
+    "live_2026_nflverse_line:spread": {
+      "n": 172,
+      "ll_model": 0.6923,
+      "ll_market": 0.693,
+      "ll_diff": -0.0006,
+      "ll_diff_ci": [
+        -0.01,
+        0.0083
+      ],
+      "brier_model": 0.2496,
+      "brier_market": 0.2499
+    },
+    "live_2026_nflverse_line:total": {
+      "n": 179,
+      "ll_model": 0.6913,
+      "ll_market": 0.6935,
+      "ll_diff": -0.0022,
+      "ll_diff_ci": [
+        -0.0114,
+        0.0071
+      ],
+      "brier_model": 0.2491,
+      "brier_market": 0.2502
+    },
+    "live_2026_nflverse_line:moneyline": {
+      "n": 178,
+      "ll_model": 0.6114,
+      "ll_market": 0.6094,
+      "ll_diff": 0.0021,
+      "ll_diff_ci": [
+        -0.0073,
+        0.0104
+      ],
+      "brier_model": 0.2112,
+      "brier_market": 0.2104
+    },
+    "live_2026_pinnacle_close:moneyline": {
+      "n": 45,
+      "ll_model": 0.5792,
+      "ll_market": 0.5802,
+      "ll_diff": -0.001,
+      "ll_diff_ci": [
+        -0.0205,
+        0.0177
+      ],
+      "brier_model": 0.1995,
+      "brier_market": 0.2007
+    },
+    "live_2026_pinnacle_close:spread": {
+      "n": 57,
+      "ll_model": 0.6988,
+      "ll_market": 0.6987,
+      "ll_diff": 0.0001,
+      "ll_diff_ci": [
+        -0.0154,
+        0.0146
+      ],
+      "brier_model": 0.2528,
+      "brier_market": 0.2527
+    }
+  },
+  "threshold_search_validation": [
+    {
+      "ev_threshold": 0.01,
+      "bets": 1850,
+      "roi": -0.0323243747065315,
+      "lo": -0.09100916090578214,
+      "hi": 0.027900845807817192
+    },
+    {
+      "ev_threshold": 0.02,
+      "bets": 1572,
+      "roi": -0.031290538645344125,
+      "lo": -0.09615717221425743,
+      "hi": 0.03579933740548937
+    },
+    {
+      "ev_threshold": 0.03,
+      "bets": 1286,
+      "roi": -0.03323426406292159,
+      "lo": -0.1038035853967739,
+      "hi": 0.04097009490849928
+    },
+    {
+      "ev_threshold": 0.04,
+      "bets": 1046,
+      "roi": -0.022777033308746076,
+      "lo": -0.10464714644980345,
+      "hi": 0.06014154721699734
+    },
+    {
+      "ev_threshold": 0.05,
+      "bets": 842,
+      "roi": -0.030780503811556278,
+      "lo": -0.11853646774969992,
+      "hi": 0.06447273820970605
+    },
+    {
+      "ev_threshold": 0.075,
+      "bets": 500,
+      "roi": -0.03375261249396045,
+      "lo": -0.15479150414367132,
+      "hi": 0.08783454846477796
+    }
+  ],
+  "ev_threshold": null,
+  "independent_vs_market_mae": {
+    "independent_model": 10.113,
+    "market_line": 9.762,
+    "anchored_model": 9.788
+  },
+  "last_fold_coefficients": {
+    "side": {
+      "const": 0.0087,
+      "spread_line": 0.9853,
+      "score_diff (per sd)": -0.3156,
+      "epa_diff (per sd)": 0.0643,
+      "mkt_diff (per sd)": 0.7376,
+      "qb_epa_diff (per sd)": -0.0993,
+      "qb_change_diff (per sd)": -0.2243,
+      "rest_diff (per sd)": 0.2056
+    },
+    "total": {
+      "const": -2.2002,
+      "total_line": 1.0579,
+      "pts_sum (per sd)": -0.5694,
+      "epa_sum (per sd)": -0.0858,
+      "pace_sum (per sd)": 0.0622,
+      "mkt_total_rating (per sd)": 0.1695,
+      "qb_epa_sum (per sd)": -0.1861,
+      "wind_out (per sd)": -0.897,
+      "cold (per sd)": -0.0684,
+      "dome (per sd)": 0.0824
+    },
+    "side_resid_sd": 12.66118693062981,
+    "n": 3144
+  },
+  "open_line_clv_2026": {
+    "n_games": 58,
+    "corr_model_lean_vs_line_move": 0.367,
+    "mean_abs_move_pts": 0.71,
+    "share_moves_toward_model": 0.548,
+    "games_line_moved": 31,
+    "bets_ev_ge_thr": 24,
+    "bet_clv_prob_points": 0.0076,
+    "bet_beat_close": 0.458
+  },
+  "bets_holdout_2021_2025": {
+    "bets": 1896,
+    "graded": 1896,
+    "roi": -0.03194668748430598,
+    "roi_ci": [
+      -0.0951620538229161,
+      0.029534484928011723
+    ],
+    "end_bankroll": 66.3122761694104,
+    "max_drawdown": 0.611067746304179,
+    "sample_note": "n=1896: large enough for results to start meaning something (still check CLV).",
+    "by_market": {
+      "moneyline": {
+        "n": 723,
+        "roi": -0.0493
+      },
+      "spread": {
+        "n": 547,
+        "roi": -0.0148
+      },
+      "total": {
+        "n": 626,
+        "roi": -0.0269
+      }
+    }
+  },
+  "bets_live_2026": {
+    "bets": 206,
+    "graded": 190,
+    "roi": -0.003641733106848748,
+    "roi_ci": [
+      -0.19968865439496658,
+      0.20604630735188323
+    ],
+    "end_bankroll": 99.41342714876703,
+    "max_drawdown": 0.16753298791929852,
+    "sample_note": "n=190: under ~1,000 bets; results alone prove very little. Lean on CLV and probability scores.",
+    "by_market": {
+      "moneyline": {
+        "n": 85,
+        "roi": -0.0587
+      },
+      "spread": {
+        "n": 49,
+        "roi": -0.0005
+      },
+      "total": {
+        "n": 56,
+        "roi": 0.0771
+      }
+    }
+  }
+}
