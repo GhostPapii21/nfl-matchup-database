@@ -1,6 +1,6 @@
 # Game-day brief: JAX at CHI (2026-12-06 13:00 ET)
 
-Made 2026-12-06T16:51:37+00:00 from the board built 2026-12-06T14:37:45+00:00. Projected score: CHI 22.75, JAX 19.75. Spread (home) -3.0, total 42.5. Research only.
+Made 2026-12-06T17:06:37+00:00 from the board built 2026-12-06T14:37:45+00:00. Projected score: CHI 22.75, JAX 19.75. Spread (home) -3.0, total 42.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 15.0 mph, rain chance up to 88% (forecast 2026-12-06T14:36:33+00:00).
