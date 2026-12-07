@@ -149,6 +149,32 @@ own. Log every model version and score (MODEL_LOG.md per CLAUDE.md).
 - Sample size every time. Under about 1,000 bets, results prove very little;
   say so plainly. If something cannot be validated, say that instead of guessing.
 
+## 6b. When Rico asks for slips ("make me slips", "give me a parlay")
+
+Build them **his way**, with better legs. His style, from his own FanDuel slips
+(`rico_slips/README.md`, log in `rico_slips/data/`):
+- 8-11 leg FanDuel "Same Game Parlay+" around +2,000 to +3,000, built from 2-4 leg
+  same-game blocks across 3-4 games plus a few singles. $5-$15 stakes, Bet Protect+.
+- Mostly alt yardage rungs (rush, rec, pass, rush+rec) and alt receptions, written
+  as FanDuel shows them ("Bucky Irving 80+ rush yds"). Pregame he steps down below
+  the line; he also builds slips live.
+- He likes TD legs (anytime, 2+, first half). Those are what kill his slips:
+  on 12-06 blocks without a TD leg hit 9/11, blocks with one hit 2/8.
+
+Run `python -m rico_slips.generate --games <game ids> [--inactive ...]` and give
+him the blocks and the stacked SGP+. Rules (keep them unless a backtest beats them):
+1. No overs on FADE players. Anchor on STEP UP players' alt-down rungs.
+2. Each block near his price (default +250) with the highest hit chance at that price.
+3. One leg per player; never the same leg on two slips.
+4. At most one TD leg per slip, anytime only, 45%+ by `rico_slips/td_model.py`, and only
+   if FanDuel pays more than our fair price. No 2+ TD or first-half TD legs. If he asks
+   for them anyway, give our chance and fair price next to it.
+5. Re-run after inactives. Show every leg as: player, FanDuel rung, price, our chance, why.
+6. Say the slip's real chance and that FanDuel's SGP price is shorter than the leg product.
+   Never promise profit: alt rungs are priced 3-7 points above their hit rate.
+After the games, add his settled slips to `rico_slips/data/` (new file per day) and run
+`python -m rico_slips.analyze` so the hit rates by leg type keep growing.
+
 ## 7. Lessons already learned (as of 2026-12-06; re-check, do not just trust)
 
 Proven or strongest evidence:
