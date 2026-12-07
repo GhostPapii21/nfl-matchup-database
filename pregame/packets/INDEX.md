@@ -4,4 +4,4 @@ Research only. `projection_ready` is false. Start with `pregame/ANALYST_PROMPT.m
 
 | Game | Slot | Kickoff (ET) | Brief | Data | Updated (UTC) | Book prices | Weather | Play-by-play |
 |---|---|---|---|---|---|---|---|---|
-| DAL at SEA (week 13) | Monday Night Football | 2026-12-07 20:15 | [brief](2026_13_DAL_SEA/brief.md) | [json](2026_13_DAL_SEA/packet.json) | 2026-12-07T15:06:21+00:00 | OK | OK | current |
+| DAL at SEA (week 13) | Monday Night Football | 2026-12-07 20:15 | [brief](2026_13_DAL_SEA/brief.md) | [json](2026_13_DAL_SEA/packet.json) | 2026-12-07T22:36:16+00:00 | OK | OK | current |
