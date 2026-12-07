@@ -42,13 +42,15 @@ def ridge_pred(m, X):
     return m["b0"] + ((X - m["mu"]) / m["sd"]) @ m["beta"]
 
 
-def feature_cols(drop_groups=()):
-    return [c for g, cs in GROUPS.items() if g not in drop_groups for c in cs]
+def feature_cols(drop_groups=(), groups=None):
+    return [c for g, cs in (groups or GROUPS).items() if g not in drop_groups for c in cs]
 
 
-def walk_forward(F: pd.DataFrame, drop_groups=(), markets=CONT, log_coefs=False):
-    """Returns F with column 'adj' (predicted correction, 0 where no history) and a coef log."""
-    cols = feature_cols(drop_groups)
+def walk_forward(F: pd.DataFrame, drop_groups=(), markets=CONT, log_coefs=False, groups=None):
+    """Returns F with column 'adj' (predicted correction, 0 where no history) and a coef log.
+
+    groups: feature groups to use (default features.GROUPS); pass GROUPS | PFR_GROUPS to test the PFR features."""
+    cols = feature_cols(drop_groups, groups)
     F = F.copy()
     adj = np.zeros(len(F))
     coefs = []
