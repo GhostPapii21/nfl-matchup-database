@@ -1,0 +1,112 @@
+       market      rung     k  fd_rungs   weeks  median_odds  odds_p10  odds_p90  break_even  need_roi5  need_roi10  blind_hit  model_over_calls  model_hit  model_lo  model_hi  model_gap_pts  model_roi     flag
+      rec yds   line-15 -15.0       674    6-13         -360      -240      -700       0.783      0.822       0.861      0.737               197      0.726     0.660     0.783         -5.743     -0.070         
+      rec yds   line-10 -10.0       820    6-13         -250      -182      -420       0.714      0.750       0.786      0.666               203      0.665     0.598     0.726         -4.529     -0.058         
+      rec yds main line   0.0      1738    3-13         -113      -113      -113       0.531      0.557       0.584      0.520               204      0.495     0.427     0.563         -3.542     -0.067         
+      rec yds   line+10  10.0       946    6-13          178       270       134       0.360      0.378       0.396      0.352                61      0.393     0.281     0.519         -0.148     -0.003     thin
+      rec yds   line+15  15.0       878    6-13          240       410       168       0.294      0.309       0.324      0.300                29      0.310     0.173     0.492         -4.235     -0.132 too thin
+   receptions    line-2  -2.0       271     6-9         -750      -440     -1450       0.882      0.926       0.971      0.834                 0        NaN       NaN       NaN            NaN        NaN too thin
+   receptions    line-1  -1.0       488     6-9         -310      -198      -600       0.756      0.794       0.832      0.689                 0        NaN       NaN       NaN            NaN        NaN too thin
+   receptions main line   0.0      1187    6-13         -108       134      -172       0.519      0.545       0.571      0.497               146      0.445     0.367     0.526         -9.995     -0.200     thin
+   receptions    line+1   1.0       516     6-9          220       350       140       0.312      0.328       0.344      0.304                 0        NaN       NaN       NaN            NaN        NaN too thin
+   receptions    line+2   2.0       503     6-9          430       750       270       0.189      0.198       0.208      0.165                 0        NaN       NaN       NaN            NaN        NaN too thin
+     rush yds   line-15 -15.0       295    6-13         -380      -240      -957       0.792      0.831       0.871      0.708                87      0.713     0.610     0.797         -6.126     -0.070     thin
+     rush yds   line-10 -10.0       357    6-13         -275      -180      -550       0.733      0.770       0.807      0.669                80      0.675     0.566     0.768         -4.467     -0.060     thin
+     rush yds main line   0.0       836    3-13         -113      -113      -114       0.531      0.557       0.584      0.476                78      0.500     0.392     0.608         -3.052     -0.058     thin
+     rush yds   line+10  10.0       447    6-13          198       360       134       0.336      0.352       0.369      0.324                28      0.214     0.102     0.395        -17.378     -0.457 too thin
+     rush yds   line+15  15.0       442    6-13          280       580       168       0.263      0.276       0.289      0.244                16      0.250     0.102     0.495         -7.483     -0.242 too thin
+ rush+rec yds main line   NaN       308 3-8, 13         -113      -111      -115       0.531      0.557       0.584        NaN                33      0.576     0.408     0.728          4.524        NaN too thin
+anytime TD 1+  line 0.5   NaN       186      13          495      1550       117       0.168      0.176       0.185      0.247                18      0.444     0.246     0.663        -12.119     -0.251 too thin
+       2+ TDs  line 1.5   NaN       177      13         5000     20000       780       0.020      0.021       0.022      0.017                14      0.000     0.000     0.215        -22.474     -1.000 too thin
+       market      rung  legs  leg_odds  slip_odds  need_per_leg_no_haircut  need_per_leg_haircut  need_per_leg_roi10_haircut  model_hit  slip_hit_if_model_rate
+      rec yds   line-15     3      -360        109                    0.783                 0.802                       0.828      0.726                   0.356
+      rec yds   line-15     4      -360        167                    0.783                 0.797                       0.816      0.726                   0.258
+      rec yds   line-10     3      -250        174                    0.714                 0.732                       0.755      0.665                   0.274
+      rec yds   line-10     4      -250        284                    0.714                 0.727                       0.745      0.665                   0.182
+      rec yds main line     3      -113        570                    0.531                 0.544                       0.561      0.495                   0.113
+      rec yds main line     4      -113       1162                    0.531                 0.540                       0.553      0.495                   0.056
+      rec yds   line+10     3       178       2048                    0.360                 0.369                       0.380      0.393                   0.057
+      rec yds   line+10     4       178       5873                    0.360                 0.366                       0.375      0.393                   0.022
+      rec yds   line+15     3       240       3830                    0.294                 0.301                       0.311      0.310                   0.028
+      rec yds   line+15     4       240      13263                    0.294                 0.300                       0.307      0.310                   0.009
+   receptions    line-2     3      -750       -219                    0.882                 0.904                       0.933        NaN                     NaN
+   receptions    line-2     4      -750       -154                    0.882                 0.899                       0.920        NaN                     NaN
+   receptions    line-1     3      -310        131                    0.756                 0.775                       0.800        NaN                     NaN
+   receptions    line-1     4      -310        206                    0.756                 0.770                       0.789        NaN                     NaN
+   receptions main line     3      -108        614                    0.519                 0.532                       0.549      0.445                   0.082
+   receptions main line     4      -108       1276                    0.519                 0.529                       0.541      0.445                   0.037
+   receptions    line+1     3       220       3177                    0.312                 0.320                       0.330        NaN                     NaN
+   receptions    line+1     4       220      10386                    0.312                 0.318                       0.326        NaN                     NaN
+   receptions    line+2     3       430      14788                    0.189                 0.193                       0.200        NaN                     NaN
+   receptions    line+2     4       430      78805                    0.189                 0.192                       0.197        NaN                     NaN
+     rush yds   line-15     3      -380        102                    0.792                 0.811                       0.837      0.713                   0.337
+     rush yds   line-15     4      -380        155                    0.792                 0.806                       0.826      0.713                   0.240
+     rush yds   line-10     3      -275        154                    0.733                 0.751                       0.776      0.675                   0.286
+     rush yds   line-10     4      -275        246                    0.733                 0.747                       0.765      0.675                   0.193
+     rush yds main line     3      -113        570                    0.531                 0.544                       0.561      0.500                   0.116
+     rush yds main line     4      -113       1162                    0.531                 0.540                       0.553      0.500                   0.058
+     rush yds   line+10     3       198       2546                    0.336                 0.344                       0.355      0.214                   0.009
+     rush yds   line+10     4       198       7786                    0.336                 0.342                       0.350      0.214                   0.002
+     rush yds   line+15     3       280       5387                    0.263                 0.270                       0.278      0.250                   0.015
+     rush yds   line+15     4       280      20751                    0.263                 0.268                       0.274      0.250                   0.004
+ rush+rec yds main line     3      -113        570                    0.531                 0.544                       0.561      0.576                   0.178
+ rush+rec yds main line     4      -113       1162                    0.531                 0.540                       0.553      0.576                   0.102
+anytime TD 1+  line 0.5     3       495      20960                    0.168                 0.172                       0.178      0.444                   0.082
+anytime TD 1+  line 0.5     4       495     125198                    0.168                 0.171                       0.175      0.444                   0.036
+       2+ TDs  line 1.5     3      5000   13265000                    0.020                 0.020                       0.021      0.000                   0.000
+       2+ TDs  line 1.5     4      5000  676520000                    0.020                 0.020                       0.020      0.000                   0.000
+{
+ "player_receiving_yards": {
+  "k": -15,
+  "rates_2024_25": {
+   "0": 0.4907233687721493,
+   "-5": 0.5899520533666875,
+   "-10": 0.6964769647696477,
+   "-15": 0.7888263498019595,
+   "-20": 0.8574108818011257,
+   "-25": 0.9038982697519283
+  }
+ },
+ "player_receptions": {
+  "k": -1,
+  "rates_2024_25": {
+   "0": 0.4718492854049372,
+   "-1": 0.7000866175833694,
+   "-2": 0.8726721524469467,
+   "-3": 0.9634040710264183
+  }
+ },
+ "player_rushing_yards": {
+  "k": -15,
+  "rates_2024_25": {
+   "0": 0.48756001745962463,
+   "-5": 0.5984286337843736,
+   "-10": 0.6957660410301179,
+   "-15": 0.7752073330423396,
+   "-20": 0.8398079441292012,
+   "-25": 0.8895678742907027
+  }
+ }
+}
+                                         plan  legs  slips_sampled  leg_pool  leg_hit  slip_hit  slip_break_even_avg  slip_roi  median_slip_odds
+        tiered (rung per market from 2024-25)     2           2250       284    0.722     0.540                0.608    -0.099              -151
+        tiered (rung per market from 2024-25)     3           2250       284    0.722     0.377                0.472    -0.189               113
+        tiered (rung per market from 2024-25)     4           2250       284    0.722     0.268                0.370    -0.254               175
+flat line-10 for every market (receptions -1)     2           2250       283    0.668     0.421                0.507    -0.157              -102
+flat line-10 for every market (receptions -1)     3           2250       283    0.668     0.284                0.362    -0.201               180
+flat line-10 for every market (receptions -1)     4           2250       283    0.668     0.193                0.258    -0.232               289
+                               flat main line     2           2250       428    0.479     0.219                0.288    -0.246               255
+                               flat main line     3           2250       428    0.479     0.102                0.154    -0.346               570
+                               flat main line     4           2250       428    0.479     0.043                0.082    -0.478              1162
+tiered (rung per market from 2024-25)                               n    hit  price
+mk                     k                     
+player_receiving_yards -15  197  0.726 -350.0
+player_rushing_yards   -15   87  0.713 -330.0
+flat line-10 for every market (receptions -1)                               n    hit  price
+mk                     k                     
+player_receiving_yards -10  203  0.665 -245.0
+player_rushing_yards   -10   80  0.675 -245.0
+flat main line                             n    hit  price
+mk                     k                   
+player_receiving_yards 0  204  0.495 -113.0
+player_receptions      0  146  0.445 -119.0
+player_rushing_yards   0   78  0.500 -113.0
