@@ -1,6 +1,7 @@
 # What the graded games teach: breakout triggers, case studies, markets for slips (2026-12-07)
 
-Research only. Nothing here changes a model, the board or a default. Rico's questions (12-07): learn from the graded
+Research, plus one new package: `sweetspot/` (section E) adds a confidence board and tiered slips that run off any
+engine's numbers. It changes no existing model or default. Rico's questions (12-07): learn from the graded
 games, find patterns in games and players, understand how the books move (teams, weather, environment), find pre-game
 signs that a player will break out, explain the week-13 cases, explain why target counts swing, how QBs handle the
 blitz on 3rd/4th down, and rank which markets we do best and worst in so slips are built from the right ones.
@@ -20,6 +21,123 @@ blitz on 3rd/4th down, and rank which markets we do best and worst in so slips a
 - Every input is something known before kickoff: last-8-game role and stats, team total and spread, the opponent's
   yards allowed in earlier weeks, wind/dome, rest. Teammates out and the starting QB are known at inactives
   (~90 min before kickoff); in the data they are inferred from the play-by-play (see `build.py`).
+
+## E. Where the hit rate has to be to make money, the sweet-spot board, and tiered slips (12-07, latest)
+
+### E1. Hit rate needed per market and rung at FanDuel's posted price
+
+`breakeven.py` -> `breakeven_singles.csv`, `breakeven_slips.csv`. Prices = every 2026 FanDuel alt-over rung we saved
+(last snapshot before kickoff, weeks 6-13; receptions alt ladders only weeks 6-9). Break-even = 1 / decimal odds of
+the posted price (no de-vig, because that is the price you bet). "Model" = pre-game packet calls (42 graded games) that
+said over at that exact FanDuel rung, graded at its real price. **FanDuel's alt ladders only sell overs**, so an
+"under line+10" call cannot be bet there.
+
+| market | rung | typical FD price | break-even | need for +5% ROI | need for +10% ROI | model hit (n) | model ROI |
+|---|---|---|---|---|---|---|---|
+| rec yds | line-15 | -360 | 78% | 82% | 86% | 73% (197) | -7% |
+| rec yds | line-10 | -250 | 71% | 75% | 79% | 67% (203) | -6% |
+| rec yds | main | -113 | 53% | 56% | 58% | 50% (204) | -7% |
+| rec yds | line+10 | +178 | 36% | 38% | 40% | 39% (61, thin) | 0% |
+| rec yds | line+15 | +240 | 29% | 31% | 32% | 31% (29, too thin) | -13% |
+| rush yds | line-15 | -380 | 79% | 83% | 87% | 71% (87, thin) | -7% |
+| rush yds | line-10 | -275 | 73% | 77% | 81% | 68% (80, thin) | -6% |
+| rush yds | main | -113 | 53% | 56% | 58% | 50% (78, thin) | -6% |
+| rush yds | line+10 | +198 | 34% | 35% | 37% | 21% (28, too thin) | -46% |
+| rush yds | line+15 | +280 | 26% | 28% | 29% | 25% (16, too thin) | -24% |
+| receptions | line-2 | -750 | 88% | 93% | 97% | no priced calls | |
+| receptions | line-1 | -310 | 76% | 79% | 83% | no priced calls | |
+| receptions | main | -108 | 52% | 55% | 57% | 45% (146, thin) | -20% |
+| receptions | line+1 | +220 | 31% | 33% | 34% | no priced calls | |
+| receptions | line+2 | +430 | 19% | 20% | 21% | no priced calls | |
+| combined yds | main | -113 | 53% | 56% | 58% | 58% (33, too thin) | not priced |
+| anytime TD | 1+ | +495 median | 17% | 18% | 19% | 44% (18 picks, too thin) | -25% |
+| 2+ TDs | 2+ | +5000 median | 2% | 2% | 2% | 0 of 14 | -100% |
+
+Plain reading:
+- **Rico's 40% on over line+10 receiving is not bad: at +178 the break-even is 36%.** 40% would be about +10% ROI.
+  Our 61 priced calls hit 39% and came out flat (0%). Receiving yards step-ups are the closest any market is to paying.
+  Rushing step-ups are far off (21% vs 34% needed).
+- **Step-downs hit a lot but are priced heavier than they hit.** Line-15 needs 78-79% just to break even and the
+  model hits 71-73%; line-10 needs 71-73% and the model hits 67-68%. Each is 4-8 points short.
+- **No market has proven positive ROI yet.** What we have proven is high hit rates on low rungs, which FanDuel prices
+  heavy. Anytime TD looks good on hit rate (44% on +495 legs) but it is 18 picks from one week, and the ROI on them was
+  -25% because the hits were the short-priced players.
+- Combined yards: only main lines are saved (no alt ladder), 33 calls. Receptions alt ladders exist only for weeks 6-9,
+  before the packets, so the receptions step-down and step-up rows have no priced model calls.
+
+**Slips (legs from different games, FanDuel pays the product of the prices).** On paper a slip breaks even when each
+leg hits at its own break-even. Our measured slips land at ~0.93x the product of their legs (same-day correlation and
+over-confidence), so each leg needs about 2 points more:
+
+| legs at | 3-leg slip price | per-leg rate needed | 4-leg slip price | per-leg rate needed |
+|---|---|---|---|---|
+| rec yds line-15 (-360) | +109 | 80% | +167 | 80% |
+| rec yds line-10 (-250) | +174 | 73% | +284 | 73% |
+| rush yds line-10 (-275) | +154 | 75% | +246 | 75% |
+| receptions line-1 (-310) | +131 | 78% | +206 | 77% |
+| receptions line-2 (-750) | -219 | 90% | -154 | 90% |
+| rec yds line+10 (+178) | +2048 | 37% | +5873 | 37% |
+
+For +10% ROI on a 3-leg slip add about 2-3 more points per leg (`need_per_leg_roi10_haircut`).
+
+### E2. The sweet-spot layer (`sweetspot/` package, runs off any engine)
+
+- `sweetspot/confidence.py`: P(player clears line + k) for k = -15, -10, 0, +10, +15 (receptions -2, -1, 0, +1, +2),
+  from the line, FanDuel's main-line price (receptions only: 2024-25 yardage lines were all -110/-110 so the price term
+  can't be learned for yards) and the engine's median through the gap weight already tested in the parlay-reads work
+  (0.468). Fitted on 2024-25 only (`sweetspot_fit.py` -> `sweetspot/coef.json`). Any engine's median can be passed in.
+  Combined yards borrow the receiving coefficients and are marked PROVISIONAL.
+- `python -m sweetspot.board --reads <live_reads csv> --quotes <quotes_props.csv.gz> --out DIR` writes every player-rung
+  with its side, confidence, band (below 60% / 60-70% SWEET SPOT / 70-80% / 80%+), and FanDuel's nearest alt price and
+  break-even when saved. Rungs below FanDuel's ladder (under 10 yards, under 2 catches) are dropped.
+
+**Is the confidence honest? (games the model never saw)**
+
+| check | band | n | said | hit |
+|---|---|---|---|---|
+| 2026 FanDuel lines wk3-13, price only | step-down overs 60-70% | 1,380 | 65% | 64% |
+| | step-down overs 70-80% | 1,662 | 75% | 71% |
+| | step-down overs 80%+ | 3,545 | 90% | 91% |
+| | step-up unders 60-70% | 2,950 | 66% | 65% |
+| 42 pre-game packets (wk10-13) | step-down overs 60-70% | 308 | 65% | 61% |
+| | step-down overs 70-80% | 347 | 75% | 70% |
+| | step-down overs 80%+ | 471 | 88% | 83% |
+| wk13 live reads (saved pre-kick) | step-down overs 60-70% | 93 | 65% | 61% |
+| | step-down overs 70-80% | 126 | 75% | 71% |
+| | step-down overs 80%+ | 263 | 90% | 89% |
+
+The confidence runs about 3-5 points high in the 60-80% range and is on target at 80%+. **The model never puts an
+over at line+10 or line+15 in the 60-70% band**: step-up overs top out below 60%, so they are not in Rico's sweet spot.
+What qualifies, by rung: rec yds and rush yds over line-10 and line-15, receptions over line-1 and line-2, and unders at
+line+10 / line+15 (unders only bettable at the main line on FanDuel). Rush yds samples are thin (80-90 calls a rung).
+
+### E3. Tiered slips (Rico's idea: lead with the strongest markets, push weaker markets lower)
+
+Rule in `sweetspot.board.pick_legs`: every market stays in. For each player the leg is the over rung **closest to the
+line** whose confidence still reaches the floor, so markets the model reads well keep legs near the line and markets it
+reads poorly are pushed to deeper, safer rungs automatically. Slips take the strongest legs first, one leg per game.
+`tiered_eval.py` grades it (3,000 random slips per size from legs in different games of the same week; ROI only on
+slips whose legs all had a FanDuel price):
+
+| source | floor | legs (games) | leg said / hit | 2-leg hit | 3-leg hit | 4-leg hit | 3-leg ROI |
+|---|---|---|---|---|---|---|---|
+| 42 packets wk10-13 | 60% | 518 (42) | 69% / 65% | 42% | 27% | 18% | -32% |
+| 42 packets wk10-13 | 70% | 421 (42) | 77% / 73% | 52% | 36% | 26% | -11% |
+| 42 packets wk10-13 | 80% | 178 (42) | 85% / 84% | 68% | 57% | 45% | -24% |
+| wk13 live reads | 70% | 120 (10) | 77% / 71% | 54% | 37% | 27% | -17% |
+| wk13 live reads | 80% | 41 (10) | 85% / 90% | 82% | 74% | 65% | (8 priced slips) |
+
+- The floor matters far more than leg count: 80%+ legs give 3-leg slips that hit 57% (packets) to 74% (wk13, small),
+  70% legs give 36-37%, 60% legs give 26-27%.
+- Earlier flat rules for comparison (`breakeven.py`, packet legs at FanDuel rungs): everything at the main line, 3-leg
+  10%; everything at line-10, 28%; per-market rung from 2024-25 (line-15 yards), 38%.
+- At 80%+ the priced legs hit 79% against a 80% break-even (67 legs, -2% ROI): closest to paying, still not proven.
+- Week 13's 80% slips are re-drawn from only 41 legs in 10 games: treat 74% as an upper bound, not a forecast.
+
+**Bottom line for Rico:** for hit rate, build slips from legs the board rates 80%+ (mostly receptions line-2 and
+receiving line-15) and keep slips to 2-3 legs. The 60-70% band is honest (says 65%, hits 61-64%), but a 3-leg slip of
+65% legs hits about 1 in 4. To make money the step-downs need 4-8 more points of accuracy than the model has now, and
+the receiving line+10 over needs to move from 39% to 40%+ on a real sample (61 calls so far).
 
 ## A. Rico's sweet spot: alt lines 10 and 15 yards above and below the line (12-07)
 
@@ -468,6 +586,11 @@ scikit-learn`, then:
     python research/breakout_triggers_2026-12-07/sweetspot.py      # line +/-10, +/-15 accuracy, spreads/totals (needs PR 134 locks scored), TDs
     python research/breakout_triggers_2026-12-07/environment.py    # in-game breakout environment + pre-game environment triggers
     python research/breakout_triggers_2026-12-07/accuracy.py       # hit rates, calibration, safe legs, slip hit rates (needs parlay-reads legs_scored.csv)
+    python research/breakout_triggers_2026-12-07/breakeven.py      # break-even per market/rung at FanDuel prices, slips, flat vs tiered
+    python research/breakout_triggers_2026-12-07/sweetspot_fit.py  # fit sweetspot/coef.json on 2024-25, check on 2026 (needs live13.csv = wk13 pre-kick live reads)
+    python research/breakout_triggers_2026-12-07/tiered_eval.py    # grade the board and tiered slips on packets + wk13 reads
+    python -m sweetspot.board --reads live_reads_2026_w14.csv --quotes quotes_props.csv.gz --out DIR   # game day
 
-Outputs (`out/`): trigger_table.csv, model_test.json, rung_table.csv, markets.json, A_props_graded.csv,
+Outputs (`out/`): breakeven_singles.csv, breakeven_slips.csv, tiers.json, sweetspot_validation.csv,
+board_bands_graded.csv, tiered_legs_graded.csv, tiered_slips_graded.csv, sweetspot_board_wk13.md/csv, trigger_table.csv, model_test.json, rung_table.csv, markets.json, A_props_graded.csv,
 B_rungs_graded.csv, ladder_pricing.csv, anytime_td_wk13.csv, qb_blitz_3rd4th_2026.csv, context.json, cases.txt and logs.
