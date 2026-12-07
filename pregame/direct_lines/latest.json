@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-07T04:28:00+00:00",
+ "retrieved_utc": "2026-12-07T08:10:41+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,8 +8,8 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 4227,
-   "events": 17,
+   "rows": 4501,
+   "events": 19,
    "state": "nj",
    "market_names": {
     "1st Half Alt Total Points": null,
@@ -82,8 +82,10 @@
     "DAL Cowboys Total Points": null,
     "Dak Prescott Drive 1 Passing Yds DAL Cowboys": null,
     "Dak Prescott Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
+    "Emanuel Wilson Drive 1 Rushing Yds SEA Seahawks": "rushing_yards",
     "Featured": null,
     "George Pickens Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
+    "Jashaun Corbin Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
     "Javonte Williams Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
     "Javonte Williams Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
     "Jaxon Smith-Njigba Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
@@ -151,8 +153,8 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 1054,
-   "events": 4,
+   "rows": 1528,
+   "events": 5,
    "prop_types": [
     "RB:anytime_td",
     "RB:receiving_yds",
@@ -174,19 +176,19 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "238a25a4082da7467ae4c99e308897677ea00c13229917b77691d752f0b27fee",
-     "bytes": 453560,
-     "fetched_utc": "2026-12-07T04:32:08+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261207T043208Z_238a25a4082d.json.gz"
+     "sha256": "65fa73e0701164406b17234713534e38c077017a2d0e497b2d3755e80a6ff5e8",
+     "bytes": 277687,
+     "fetched_utc": "2026-12-07T08:15:04+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261207T081504Z_65fa73e07011.json.gz"
     }
    ]
   }
  },
  "games": {
-  "2026_14_ATL_CLE": {
+  "2026_14_PIT_JAX": {
    "draftkings": 0,
    "fanduel": 6,
-   "pinnacle": 104,
+   "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -201,7 +203,7 @@
   },
   "2026_13_DAL_SEA": {
    "draftkings": 56,
-   "fanduel": 802,
+   "fanduel": 813,
    "pinnacle": 148,
    "caesars": 50,
    "startwho": 0,
@@ -215,18 +217,18 @@
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_14_TB_BAL": {
+  "2026_14_HOU_WAS": {
    "draftkings": 0,
    "fanduel": 6,
-   "pinnacle": 104,
+   "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_14_BUF_GB": {
+  "2026_14_TB_BAL": {
    "draftkings": 0,
    "fanduel": 6,
-   "pinnacle": 106,
+   "pinnacle": 104,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -271,6 +273,14 @@
    "startwho": 0,
    "actionnetwork": 0
   },
+  "2026_14_BUF_GB": {
+   "draftkings": 0,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
   "2026_14_TEN_DET": {
    "draftkings": 0,
    "fanduel": 6,
@@ -291,6 +301,14 @@
    "draftkings": 0,
    "fanduel": 748,
    "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_14_ATL_CLE": {
+   "draftkings": 0,
+   "fanduel": 6,
+   "pinnacle": 104,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
