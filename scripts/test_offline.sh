@@ -39,5 +39,6 @@ run .                                   data_ingest/odds_backfill/tests
 run .                                   market_scanner/tests
 run .                                   wf_backtest/tests
 run .                                   model_v1/tests
+run .                                   sweetspot/tests
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"

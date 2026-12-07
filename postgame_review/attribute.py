@@ -67,7 +67,8 @@ def team_context() -> pd.DataFrame:
     d = dg[["game_id", "team", "pass_yds_allowed", "rush_yds_allowed", "prior_pass_yds_allowed", "prior_rush_yds_allowed",
             "prior_sd_pass_yds_allowed", "prior_sd_rush_yds_allowed"]].rename(columns={"team": "opp"})
     t = tg[["game_id", "team", "opp", "qb_id", "qb_change", "dropbacks", "plays", "prior_dropbacks", "prior_plays",
-            "margin", "exp_margin", "script_resid", "pass_oe", "turnovers", "wind", "temp", "precip", "roof", "total_line", "points"]]
+            "margin", "exp_margin", "script_resid", "pass_oe", "turnovers", "wind", "temp", "precip", "roof", "total_line", "points",
+            "lead9_share", "trail9_share", "garbage_share", "halftime_margin", "qb_in_game_change", "provisional"]]
     return t.merge(d, on=["game_id", "opp"], how="left")
 
 
@@ -102,7 +103,8 @@ def attribute(G: pd.DataFrame) -> pd.DataFrame:
     keep = ["game_id", "player_id", "targets", "receptions", "carries", "pass_att", "rec_long", "rush_long", "drops",
             "snap_pct", "prior3_snap_pct", "tgt_share", "prior3_tgt_share", "car_share", "prior3_car_share",
             "rz_targets", "rz_carries", "team_targets", "team_carries", "prior_season_rec_yds", "prior_season_rush_yds",
-            "prior_season_receptions", "prior_season_pass_yds", "prior3_rec_yds", "prior3_rush_yds"]
+            "prior_season_receptions", "prior_season_pass_yds", "prior3_rec_yds", "prior3_rush_yds",
+            "garbage_opp_share", "trail9_opp_share", "lead9_opp_share"]
     A = G.merge(hb[keep], on=["game_id", "player_id"], how="left")
     A = A.merge(tc, on=["game_id", "team"], how="left", suffixes=("", "_tc"))
     A = A.merge(ab, on=["game_id", "team"], how="left")
@@ -143,6 +145,7 @@ def explain(r) -> str:
         out = []
         if r.turnovers == r.turnovers and r.turnovers >= 3: out.append("turnovers")
         if r.qb_change == 1: out.append("qb_change")
+        if r.qb_in_game_change == 1: out.append("qb_left_game")
         if r.weather_bad == 1: out.append("weather")
         return ";".join(out) or "no_visible_reason"
     if not r.played or (r.snap_pct != r.snap_pct and r.vol_act != r.vol_act):
@@ -162,6 +165,17 @@ def explain(r) -> str:
         vol_reasons.append("snaps_up" if r.snap_delta > 0 else "snaps_down")
     if r.script_tag:
         vol_reasons.append(r.script_tag)
+    # in-game state from the play-by-play (not just the final score): who was chasing, and was it garbage time
+    if r.trail9_share == r.trail9_share and r.trail9_share >= .5:
+        vol_reasons.append("trailed_by_9plus_most_of_game")
+    elif r.lead9_share == r.lead9_share and r.lead9_share >= .5:
+        vol_reasons.append("led_by_9plus_most_of_game")
+    if r.garbage_opp_share == r.garbage_opp_share and r.garbage_opp_share >= .35 and sgn > 0:
+        vol_reasons.append("garbage_time_volume")
+    elif r.garbage_share == r.garbage_share and r.garbage_share >= .35 and sgn < 0:
+        vol_reasons.append("blowout_rested_or_clock_killed")
+    if r.qb_in_game_change == 1:
+        vol_reasons.append("qb_left_game")
     if r.team_volume_delta == r.team_volume_delta and abs(r.team_volume_delta) >= 8:
         vol_reasons.append("team_pass_volume_up" if r.team_volume_delta > 0 else "team_pass_volume_down")
     if r.qb_change == 1:

@@ -1,0 +1,172 @@
+A: FanDuel props graded: 647 games 42 weeks [np.int64(10), np.int64(11), np.int64(12), np.int64(13)]
+
+== A by market
+     market_type   n  games   hit  ci_lo  ci_hi  break_even    roi                     call
+  passing_yards   2      1 0.500  0.095  0.905       0.531 -0.058                 too thin
+receiving_yards 269     42 0.480  0.421  0.539       0.531 -0.096           can't tell yet
+     receptions 253     42 0.482  0.421  0.544       0.555 -0.149 clearly below break-even
+  rushing_yards 123     42 0.472  0.386  0.559       0.531 -0.111           can't tell yet
+
+== A by market_side
+     market_type  side   n  games   hit  ci_lo  ci_hi  break_even    roi                     call
+  passing_yards  Over   1      1 1.000  0.207  1.000       0.531  0.885                 too thin
+  passing_yards Under   1      1 0.000  0.000  0.793       0.531 -1.000                 too thin
+receiving_yards  Over 214     42 0.495  0.429  0.562       0.531 -0.066           can't tell yet
+receiving_yards Under  55     29 0.418  0.297  0.550       0.531 -0.212                 too thin
+     receptions  Over 160     42 0.444  0.369  0.521       0.545 -0.206 clearly below break-even
+     receptions Under  93     38 0.548  0.447  0.646       0.571 -0.052                 too thin
+  rushing_yards  Over  80     39 0.488  0.381  0.595       0.531 -0.081                 too thin
+  rushing_yards Under  43     29 0.442  0.304  0.589       0.531 -0.167                 too thin
+
+== A by position
+     market_type pos   n  games   hit  ci_lo  ci_hi  break_even    roi                     call
+  passing_yards  QB   2      1 0.500  0.095  0.905       0.531 -0.058                 too thin
+receiving_yards  RB   7      7 0.429  0.158  0.750       0.531 -0.192                 too thin
+receiving_yards  TE  85     41 0.482  0.379  0.587       0.531 -0.091                 too thin
+receiving_yards  WR 177     42 0.480  0.408  0.553       0.531 -0.095           can't tell yet
+     receptions  RB   7      7 0.429  0.158  0.750       0.511 -0.275                 too thin
+     receptions  TE  79     40 0.506  0.398  0.614       0.568 -0.136                 too thin
+     receptions  WR 167     42 0.473  0.399  0.549       0.550 -0.150 clearly below break-even
+  rushing_yards  RB 123     42 0.472  0.386  0.559       0.531 -0.111           can't tell yet
+
+== A by gap
+     market_type    gap   n  games   hit  ci_lo  ci_hi  break_even    roi           call
+  passing_yards   <10%   2      1 0.500  0.095  0.905       0.531 -0.058       too thin
+receiving_yards   <10%  65     30 0.446  0.332  0.567       0.531 -0.159       too thin
+receiving_yards 10-25%  76     36 0.513  0.403  0.622       0.531 -0.033       too thin
+receiving_yards   25%+ 128     37 0.477  0.392  0.563       0.531 -0.102 can't tell yet
+     receptions   <10%  79     39 0.430  0.327  0.540       0.537 -0.217       too thin
+     receptions 10-25%  96     40 0.448  0.352  0.547       0.555 -0.222       too thin
+     receptions   25%+  78     37 0.577  0.466  0.680       0.572  0.010       too thin
+  rushing_yards   <10%  45     31 0.622  0.476  0.749       0.531  0.173       too thin
+  rushing_yards 10-25%  32     25 0.312  0.180  0.486       0.531 -0.411       too thin
+  rushing_yards   25%+  46     31 0.435  0.302  0.578       0.531 -0.180       too thin
+
+== A by role
+     market_type        role   n  games   hit  ci_lo  ci_hi  break_even    roi                     call
+  passing_yards  close game   2      1 0.500  0.095  0.905       0.531 -0.058                 too thin
+receiving_yards  close game  45      7 0.556  0.412  0.691       0.531  0.047                 too thin
+receiving_yards favorite 3+ 113     35 0.451  0.363  0.543       0.531 -0.149           can't tell yet
+receiving_yards underdog 3+ 111     35 0.477  0.387  0.570       0.531 -0.100           can't tell yet
+     receptions  close game  41      7 0.659  0.505  0.784       0.561  0.185                 too thin
+     receptions favorite 3+ 104     35 0.442  0.351  0.538       0.557 -0.223 clearly below break-even
+     receptions underdog 3+ 108     35 0.454  0.363  0.548       0.550 -0.205 clearly below break-even
+  rushing_yards  close game  22      7 0.455  0.269  0.653       0.531 -0.143                 too thin
+  rushing_yards favorite 3+  57     35 0.456  0.334  0.584       0.531 -0.140                 too thin
+  rushing_yards underdog 3+  44     31 0.500  0.358  0.642       0.531 -0.058                 too thin
+
+== A by team_total
+     market_type team_total  n  games   hit  ci_lo  ci_hi  break_even    roi     call
+  passing_yards        <20  1      1 0.000  0.000  0.793       0.531 -1.000 too thin
+  passing_yards      20-24  1      1 1.000  0.207  1.000       0.531  0.885 too thin
+receiving_yards        <20 93     28 0.527  0.426  0.625       0.531 -0.007 too thin
+receiving_yards      20-24 94     25 0.457  0.360  0.558       0.531 -0.138 too thin
+receiving_yards        24+ 82     24 0.451  0.348  0.559       0.531 -0.149 too thin
+     receptions        <20 90     28 0.467  0.367  0.569       0.554 -0.193 too thin
+     receptions      20-24 88     25 0.545  0.442  0.645       0.557 -0.025 too thin
+     receptions        24+ 75     24 0.427  0.321  0.539       0.552 -0.241 too thin
+  rushing_yards        <20 36     24 0.333  0.202  0.497       0.531 -0.372 too thin
+  rushing_yards      20-24 47     25 0.574  0.433  0.705       0.531  0.083 too thin
+  rushing_yards        24+ 40     24 0.475  0.329  0.625       0.531 -0.105 too thin
+
+== A by week
+  week   n  games   hit  ci_lo  ci_hi  break_even    roi                     call
+   10  21      1 0.667  0.454  0.828       0.536  0.254                 too thin
+   11 190     12 0.437  0.368  0.508       0.539 -0.196 clearly below break-even
+   12 246     16 0.472  0.410  0.534       0.536 -0.128 clearly below break-even
+   13 190     13 0.511  0.440  0.581       0.547 -0.073           can't tell yet
+
+== A by all
+         kind   n  games   hit  ci_lo  ci_hi  break_even   roi                     call
+flagged_prop 647     42 0.479  0.441  0.518        0.54 -0.12 clearly below break-even
+
+B: week-13 ladder rungs graded: 1265 games 11
+
+== B by rung
+     stat    rung   n  games   hit  ci_lo  ci_hi  break_even    roi           call  implied
+ rec_yds    100+  43     11 0.186  0.097  0.326       0.153  0.261       too thin    0.153
+ rec_yds     60+  87     11 0.299  0.213  0.402       0.271  0.087       too thin    0.271
+ rec_yds     70+  77     11 0.273  0.186  0.381       0.228  0.327       too thin    0.228
+ rec_yds     80+  65     11 0.246  0.158  0.363       0.198  0.328       too thin    0.198
+ rec_yds     90+  56     11 0.232  0.141  0.358       0.168  0.736       too thin    0.168
+ rec_yds line+10 123     11 0.423  0.339  0.511       0.366  0.150 can't tell yet    0.366
+ rec_yds line+20 123     11 0.268  0.198  0.353       0.252  0.020 can't tell yet    0.252
+ rec_yds line-10 102     11 0.696  0.601  0.777       0.717 -0.029 can't tell yet    0.717
+ rec_yds line-20  73     11 0.808  0.703  0.882       0.835 -0.034       too thin    0.835
+ rec_yds    main 123     11 0.577  0.489  0.661       0.530  0.091 can't tell yet    0.530
+rush_yds    100+  26     11 0.154  0.061  0.335       0.198 -0.101       too thin    0.198
+rush_yds     60+  36     11 0.306  0.180  0.469       0.392  0.046       too thin    0.392
+rush_yds     70+  32     11 0.312  0.180  0.486       0.342  0.488       too thin    0.342
+rush_yds     80+  29     11 0.276  0.147  0.457       0.295 -0.173       too thin    0.295
+rush_yds     90+  27     11 0.259  0.132  0.447       0.246  0.103       too thin    0.246
+rush_yds line+10  55     11 0.364  0.249  0.496       0.356  0.035       too thin    0.356
+rush_yds line+20  54     11 0.241  0.146  0.369       0.248 -0.020       too thin    0.248
+rush_yds line-10  47     11 0.638  0.495  0.760       0.731 -0.140       too thin    0.731
+rush_yds line-20  32     11 0.781  0.612  0.890       0.833 -0.071       too thin    0.833
+rush_yds    main  55     11 0.509  0.381  0.636       0.531 -0.041       too thin    0.531
+
+== B by action
+  action   n  games   hit  ci_lo  ci_hi  break_even    roi           call  implied
+  AGREE 516     11 0.419  0.377  0.462       0.413  0.084 can't tell yet    0.413
+   FADE 618     11 0.426  0.387  0.465       0.398  0.189 can't tell yet    0.398
+STEP_UP 131      8 0.359  0.282  0.444       0.418 -0.188 can't tell yet    0.418
+
+== B by action_rung
+  action    rung  n  games   hit  ci_lo  ci_hi  break_even    roi     call  implied
+  AGREE    100+ 31     11 0.129  0.051  0.289       0.185 -0.423 too thin    0.185
+  AGREE     60+ 51     11 0.353  0.236  0.490       0.334  0.208 too thin    0.334
+  AGREE     70+ 48     11 0.333  0.217  0.475       0.276  0.593 too thin    0.276
+  AGREE     80+ 42     11 0.286  0.172  0.436       0.240  0.175 too thin    0.240
+  AGREE     90+ 38     11 0.237  0.130  0.392       0.204  0.340 too thin    0.204
+  AGREE line+10 67     11 0.418  0.307  0.537       0.377  0.127 too thin    0.377
+  AGREE line+20 66     11 0.273  0.180  0.390       0.264 -0.043 too thin    0.264
+  AGREE line-10 61     11 0.639  0.514  0.748       0.716 -0.110 too thin    0.716
+  AGREE line-20 45     11 0.822  0.687  0.907       0.829 -0.019 too thin    0.829
+  AGREE    main 67     11 0.522  0.405  0.637       0.531 -0.015 too thin    0.531
+   FADE    100+ 31     11 0.226  0.114  0.398       0.147  0.707 too thin    0.147
+   FADE     60+ 58     11 0.293  0.192  0.420       0.279  0.143 too thin    0.279
+   FADE     70+ 50     11 0.260  0.159  0.396       0.238  0.355 too thin    0.238
+   FADE     80+ 43     11 0.233  0.132  0.377       0.203  0.253 too thin    0.203
+   FADE     90+ 37     11 0.270  0.154  0.430       0.171  0.921 too thin    0.171
+   FADE line+10 92     11 0.391  0.298  0.493       0.353  0.095 too thin    0.353
+   FADE line+20 92     11 0.261  0.182  0.359       0.241  0.097 too thin    0.241
+   FADE line-10 74     11 0.730  0.619  0.818       0.730 -0.000 too thin    0.730
+   FADE line-20 49     11 0.796  0.664  0.885       0.839 -0.048 too thin    0.839
+   FADE    main 92     11 0.576  0.474  0.672       0.529  0.092 too thin    0.529
+STEP_UP    100+  7      6 0.143  0.026  0.513       0.207 -0.029 too thin    0.207
+STEP_UP     60+ 14      8 0.143  0.040  0.399       0.321 -0.689 too thin    0.321
+STEP_UP     70+ 11      8 0.182  0.051  0.477       0.308 -0.493 too thin    0.308
+STEP_UP     80+  9      7 0.222  0.063  0.547       0.285 -0.211 too thin    0.285
+STEP_UP     90+  8      6 0.125  0.022  0.471       0.246 -0.375 too thin    0.246
+STEP_UP line+10 19      8 0.421  0.231  0.637       0.365  0.159 too thin    0.365
+STEP_UP line+20 19      8 0.211  0.085  0.433       0.252 -0.248 too thin    0.252
+STEP_UP line-10 14      8 0.571  0.326  0.786       0.700 -0.200 too thin    0.700
+STEP_UP line-20 11      7 0.727  0.434  0.903       0.837 -0.142 too thin    0.837
+STEP_UP    main 19      8 0.579  0.363  0.769       0.534  0.082 too thin    0.534
+
+== B by value
+                   value    n  games   hit  ci_lo  ci_hi  break_even    roi           call  implied
+   our read above price   33      7 0.273  0.151  0.442       0.295 -0.240       too thin    0.295
+our read at/below price 1232     11 0.420  0.392  0.447       0.409  0.116 can't tell yet    0.409
+
+== B by value_rung
+                   value    rung   n  games   hit  ci_lo  ci_hi  break_even    roi           call  implied
+   our read above price    100+   2      2 0.500  0.095  0.905       0.119  2.400       too thin    0.119
+   our read above price     60+   5      4 0.000 -0.000  0.434       0.137 -1.000       too thin    0.137
+   our read above price     70+   3      3 0.000  0.000  0.562       0.128 -1.000       too thin    0.128
+   our read above price     80+   2      2 0.000  0.000  0.658       0.113 -1.000       too thin    0.113
+   our read above price     90+   1      1 0.000  0.000  0.793       0.118 -1.000       too thin    0.118
+   our read above price line+10   6      5 0.333  0.097  0.700       0.320 -0.002       too thin    0.320
+   our read above price line+20   6      5 0.167  0.030  0.564       0.199 -0.300       too thin    0.199
+   our read above price line-10   3      3 0.667  0.208  0.939       0.763 -0.148       too thin    0.763
+   our read above price    main   5      4 0.600  0.231  0.882       0.537  0.109       too thin    0.537
+our read at/below price    100+  67     11 0.164  0.094  0.271       0.172  0.057       too thin    0.172
+our read at/below price     60+ 118     11 0.314  0.237  0.402       0.314  0.121 can't tell yet    0.314
+our read at/below price     70+ 106     11 0.292  0.214  0.385       0.265  0.413 can't tell yet    0.265
+our read at/below price     80+  92     11 0.261  0.182  0.359       0.230  0.199       too thin    0.230
+our read at/below price     90+  82     11 0.244  0.164  0.347       0.194  0.549       too thin    0.194
+our read at/below price line+10 172     11 0.407  0.336  0.482       0.365  0.118 can't tell yet    0.365
+our read at/below price line+20 171     11 0.263  0.203  0.334       0.253  0.019 can't tell yet    0.253
+our read at/below price line-10 146     11 0.678  0.599  0.748       0.721 -0.062 can't tell yet    0.721
+our read at/below price line-20 105     11 0.800  0.714  0.865       0.835 -0.046 can't tell yet    0.835
+our read at/below price    main 173     11 0.555  0.480  0.627       0.530  0.049 can't tell yet    0.530

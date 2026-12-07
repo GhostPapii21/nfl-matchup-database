@@ -34,9 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NV = ROOT / "data/historical/nflverse"
 CACHE = Path(os.environ.get("POSTGAME_CACHE", "/tmp/postgame_cache"))
 ODDS_BRANCH = os.environ.get("ODDS_HISTORY_BRANCH", "origin/claude/project-thread-4huwmz")
-PBP_2026 = NV / "pbp_2026_w1_12_pulled_20261201T1507Z.parquet"
-PBP_DIR = Path(os.environ.get("NFLVERSE_PBP_DIR", "/tmp/nfldata"))
-GAMES = ROOT / "runs/simv7_wf/games_fresh_20261201.csv"
+PBP_DIR = Path(os.environ.get("NFLVERSE_PBP_DIR", "/tmp/nfldata"))   # only a fallback now: every season is in the repo
+GAMES_LEGACY = ROOT / "runs/simv7_wf/games_fresh_20261201.csv"
 
 PBP_COLS = [
     "game_id", "season", "week", "season_type", "posteam", "defteam", "home_team", "away_team",
@@ -46,6 +45,7 @@ PBP_COLS = [
     "interception", "fumble_lost", "two_point_attempt", "epa", "yardline_100",
     "air_yards", "pass_location", "pass_oe", "score_differential", "posteam_score_post",
     "defteam_score_post", "weather", "roof", "wind", "temp", "play_id",
+    "qtr", "wp", "game_seconds_remaining", "source",
 ]
 
 
@@ -57,30 +57,47 @@ def norm_name(s) -> str:
 
 @lru_cache(None)
 def pbp(season: int) -> pd.DataFrame:
-    if season == 2026:
-        f = PBP_2026
-    else:
+    """Every logged play of the season (postgame_review.pbp_log): the full nflverse file for past seasons; for the
+    current season every game nflverse has posted plus ESPN same-night plays (source='espn_provisional') for the rest."""
+    from . import pbp_log
+    try:
+        p = pbp_log.load_season(season, columns=PBP_COLS)
+    except FileNotFoundError:
         f = PBP_DIR / f"play_by_play_{season}.parquet"
         if not f.exists():
-            raise FileNotFoundError(
-                f"{f} missing. Download: curl -L -o {f} "
-                f"https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.parquet")
-    cols = [c for c in PBP_COLS if c]
-    p = pd.read_parquet(f, columns=cols)
-    return p[p.season_type == "REG"].copy()
+            raise
+        p = pd.read_parquet(f, columns=[c for c in PBP_COLS if c != "source"]).assign(source="nflverse")
+    for c in PBP_COLS:
+        if c not in p:
+            p[c] = np.nan
+    p = p[p.season_type == "REG"]
+    return p[~p.game_id.isin(_after_asof())].copy()
+
+
+@lru_cache(None)
+def _after_asof() -> frozenset:
+    """POSTGAME_ASOF=YYYY-MM-DD hides every game played on or after that date (retroactive pre-game runs)."""
+    asof = os.environ.get("POSTGAME_ASOF")
+    if not asof:
+        return frozenset()
+    from . import pbp_log
+    g = pbp_log.games()
+    return frozenset(g[g.gameday.astype(str) >= asof].game_id)
 
 
 @lru_cache(None)
 def ftn(season: int) -> pd.DataFrame:
-    f = NV / f"charting/ftn_charting_{season}.parquet"
+    from . import pbp_log
+    f = pbp_log.side_file("ftn_charting", season)
     return pd.read_parquet(f, columns=["nflverse_game_id", "nflverse_play_id", "is_drop", "is_catchable_ball",
                                        "n_blitzers", "is_play_action", "is_screen_pass"])
 
 
 @lru_cache(None)
 def snaps(season: int) -> pd.DataFrame:
-    f = NV / ("snaps_2026_w1_12_pulled_20261201T1507Z.parquet" if season == 2026 else f"snaps_{season}.parquet")
-    s = pd.read_parquet(f)
+    from . import pbp_log
+    s = pd.read_parquet(pbp_log.side_file("snaps", season))
+    s = s[~s.game_id.isin(_after_asof())]
     return s[s.game_type == "REG"] if "game_type" in s else s
 
 
@@ -91,7 +108,8 @@ def roster(season: int) -> pd.DataFrame:
 
 @lru_cache(None)
 def games() -> pd.DataFrame:
-    g = pd.read_csv(GAMES)
+    from . import pbp_log
+    g = pbp_log.games()                       # committed games.csv + newest current-season pull (scores, lines, weather)
     return g[(g.game_type == "REG") & g.season.isin([2025, 2026])].copy()
 
 
