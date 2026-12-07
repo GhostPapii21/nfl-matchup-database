@@ -1,0 +1,25 @@
+=== role rules found on 2025, checked on 2026 and 2024 (miss = hit - board read) ===
+                                                 n   said    hit   miss   n_26  said_26  hit_26  miss_26   n_24  said_24  hit_24  miss_24  holds
+market                 role         rung_type                                                                                                   
+player_receiving_yards RB_BACKUP    step-up    248  0.262  0.190 -0.073  250.0    0.249   0.232   -0.017  354.0    0.261   0.257   -0.004  False
+                       RB_COMMITTEE step-up    464  0.269  0.209 -0.060  346.0    0.260   0.228   -0.032  492.0    0.268   0.295    0.027  False
+                       WR_DEEP      step-down  565  0.688  0.607 -0.081  357.0    0.671   0.667   -0.004  590.0    0.657   0.688    0.031  False
+player_receptions      RB_COMMITTEE main line  229  0.481  0.428 -0.053  108.0    0.465   0.426   -0.039  225.0    0.473   0.502    0.029  False
+                                    step-down  160  0.718  0.650 -0.068   76.0    0.722   0.763    0.041  208.0    0.700   0.721    0.021  False
+                                    step-up    458  0.221  0.170 -0.051  230.0    0.202   0.196   -0.006  450.0    0.200   0.253    0.054  False
+                       WR_DEEP      main line  357  0.465  0.384 -0.082  172.0    0.459   0.465    0.006  339.0    0.454   0.460    0.006  False
+                                    step-down  442  0.735  0.670 -0.065  162.0    0.715   0.673   -0.042  432.0    0.706   0.731    0.026  False
+                                    step-up    716  0.223  0.172 -0.051  376.0    0.204   0.181   -0.023  678.0    0.200   0.218    0.018  False
+player_rushing_yards   RB_COMMITTEE step-down  606  0.647  0.703  0.056  372.0    0.651   0.672    0.021  557.0    0.639   0.625   -0.014  False
+                       RB_LEAD      step-up    552  0.383  0.321 -0.062  276.0    0.365   0.341   -0.024  510.0    0.347   0.384    0.037  False
+packets matched to features: 596 props, 40 games
+
+=== 42 graded games: board with engine vs board + splits ===
+               family  rungs  games  board_logloss  d_logloss   ci_lo  ci_hi  legs70  legs70_hit  legs70_said
+          player type   2703     40         0.6235     0.0016 -0.0025 0.0054     359      0.7214       0.7666
+                   QB   2703     40         0.6235     0.0010 -0.0017 0.0038     354      0.7175       0.7681
+              defense   2703     40         0.6235     0.0009 -0.0013 0.0036     361      0.7258       0.7666
+    offense structure   2703     40         0.6235     0.0008 -0.0033 0.0046     349      0.7192       0.7650
+ matchup interactions   2703     40         0.6235    -0.0024 -0.0058 0.0005     354      0.7232       0.7670
+                  all   2703     40         0.6235     0.0011 -0.0070 0.0092     357      0.7255       0.7678
+board (engine) itself   2703     40         0.6235     0.0000  0.0000 0.0000     356      0.7303       0.7655
