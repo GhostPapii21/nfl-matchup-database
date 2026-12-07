@@ -1,0 +1,9 @@
++ /usr/local/bin/python -m engines.sim_v7.cli run --game 2026_13_SF_NYG --n 100000 --out runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06
++ /usr/local/bin/python -m engines.spatial.slate --frozen runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/board_feed_wk13_retro/sp --games 2026_13_SF_NYG
+2026_13_SF_NYG: FAILED, see runs/board_feed_wk13_retro/engines.log
++ /usr/local/bin/python -m engines.sim_v7.cli run --game 2026_13_PHI_ARI --n 100000 --out runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06
++ /usr/local/bin/python -m engines.spatial.slate --frozen runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/board_feed_wk13_retro/sp --games 2026_13_PHI_ARI
++ /usr/local/bin/python -m engines.sim_v7.cli run --game 2026_13_BUF_NE --n 100000 --out runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06
++ /usr/local/bin/python -m engines.spatial.slate --frozen runs/board_feed_wk13_retro/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/board_feed_wk13_retro/sp --games 2026_13_BUF_NE
+wrote runs/board_feed_wk13_retro/feed/2026_13_PHI_ARI.json
+wrote runs/board_feed_wk13_retro/feed/2026_13_BUF_NE.json
