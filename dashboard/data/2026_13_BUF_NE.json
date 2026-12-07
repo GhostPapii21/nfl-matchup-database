@@ -28,11 +28,11 @@
  },
  "result": null,
  "implied_points": {
-  "NE": 22.25,
-  "BUF": 28.75
+  "NE": 28.5,
+  "BUF": 25.5
  },
- "generated_utc": "2026-12-06T22:02:26+00:00",
- "board_built_utc": "2026-12-06T22:03:10+00:00",
+ "generated_utc": "2026-12-06T23:36:05+00:00",
+ "board_built_utc": "2026-12-06T23:37:16+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": 8.5,
@@ -45,10 +45,10 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-06T21:59:47Z",
+  "retrieved_utc": "2026-12-06T23:31:02Z",
   "book_retrieved_utc": {
-   "fanduel": "2026-12-06T21:59:47Z",
-   "pinnacle": "2026-12-06T21:59:47Z"
+   "fanduel": "2026-12-06T23:31:02Z",
+   "pinnacle": "2026-12-06T23:31:02Z"
   },
   "markets": {
    "spread": {
@@ -58,21 +58,21 @@
     ],
     "books": {
      "fanduel": {
-      "line": 4.5,
+      "line": -1.5,
       "prices": {
-       "NE": -114.0,
-       "BUF": -114.0
+       "NE": -110.0,
+       "BUF": -120.0
       },
       "no_vig": {
-       "NE": 0.5,
-       "BUF": 0.5
+       "NE": 0.4899,
+       "BUF": 0.5101
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0693,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      },
      "pinnacle": {
-      "line": 6.5,
+      "line": -3.0,
       "prices": {
        "NE": -104.0,
        "BUF": -112.0
@@ -82,13 +82,13 @@
        "BUF": 0.5089
       },
       "hold": 0.0381,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
     "reference": {
      "book": "pinnacle",
-     "line": 6.5,
+     "line": -3.0,
      "no_vig": {
       "NE": 0.4911,
       "BUF": 0.5089
@@ -96,25 +96,25 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 4.5,
+     "line": -1.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "NE": 0.5,
-      "BUF": 0.5
+      "NE": 0.4899,
+      "BUF": 0.5101
      }
     },
     "best_retail_price": {
      "NE": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 4.5,
-      "break_even": 0.5327
+      "price": -110.0,
+      "line": -1.5,
+      "break_even": 0.5238
      },
      "BUF": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 4.5,
-      "break_even": 0.5327
+      "price": -120.0,
+      "line": -1.5,
+      "break_even": 0.5455
      }
     }
    },
@@ -127,29 +127,29 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "NE": 240.0,
-       "BUF": -330.0
+       "NE": -122.0,
+       "BUF": -104.0
       },
       "no_vig": {
-       "NE": 0.2771,
-       "BUF": 0.7229
+       "NE": 0.5188,
+       "BUF": 0.4812
       },
-      "hold": 0.0616,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0594,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": null,
       "prices": {
-       "NE": 242.0,
-       "BUF": -293.0
+       "NE": -178.0,
+       "BUF": 151.0
       },
       "no_vig": {
-       "NE": 0.2817,
-       "BUF": 0.7183
+       "NE": 0.6164,
+       "BUF": 0.3836
       },
-      "hold": 0.0379,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0387,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -157,8 +157,8 @@
      "book": "pinnacle",
      "line": null,
      "no_vig": {
-      "NE": 0.2817,
-      "BUF": 0.7183
+      "NE": 0.6164,
+      "BUF": 0.3836
      }
     },
     "books_agree_on_line": true,
@@ -166,22 +166,22 @@
      "line": null,
      "n_books_at_line": 1,
      "no_vig": {
-      "NE": 0.2771,
-      "BUF": 0.7229
+      "NE": 0.5188,
+      "BUF": 0.4812
      }
     },
     "best_retail_price": {
      "NE": {
       "book": "fanduel",
-      "price": 240.0,
+      "price": -122.0,
       "line": null,
-      "break_even": 0.2941
+      "break_even": 0.5495
      },
      "BUF": {
       "book": "fanduel",
-      "price": -330.0,
+      "price": -104.0,
       "line": null,
-      "break_even": 0.7674
+      "break_even": 0.5098
      }
     }
    },
@@ -192,63 +192,63 @@
     ],
     "books": {
      "fanduel": {
-      "line": 51.5,
+      "line": 56.5,
       "prices": {
-       "Over": -106.0,
-       "Under": -125.0
+       "Over": -104.0,
+       "Under": -128.0
       },
       "no_vig": {
-       "Over": 0.4808,
-       "Under": 0.5192
+       "Over": 0.4759,
+       "Under": 0.5241
       },
-      "hold": 0.0701,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0712,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      },
      "pinnacle": {
-      "line": 51.0,
+      "line": 54.0,
       "prices": {
-       "Over": -112.0,
+       "Over": -108.0,
        "Under": -108.0
       },
       "no_vig": {
-       "Over": 0.5043,
-       "Under": 0.4957
+       "Over": 0.5,
+       "Under": 0.5
       },
-      "hold": 0.0475,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0385,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
     "reference": {
      "book": "pinnacle",
-     "line": 51.0,
+     "line": 54.0,
      "no_vig": {
-      "Over": 0.5043,
-      "Under": 0.4957
+      "Over": 0.5,
+      "Under": 0.5
      }
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 51.5,
+     "line": 56.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4808,
-      "Under": 0.5192
+      "Over": 0.4759,
+      "Under": 0.5241
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -106.0,
-      "line": 51.5,
-      "break_even": 0.5146
+      "price": -104.0,
+      "line": 56.5,
+      "break_even": 0.5098
      },
      "Under": {
       "book": "fanduel",
-      "price": -125.0,
-      "line": 51.5,
-      "break_even": 0.5556
+      "price": -128.0,
+      "line": 56.5,
+      "break_even": 0.5614
      }
     }
    },
@@ -259,66 +259,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": -166.0,
-       "Under": 124.0
-      },
-      "no_vig": {
-       "Over": 0.583,
-       "Under": 0.417
-      },
-      "hold": 0.0705,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.583,
-      "Under": 0.417
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -166.0,
-      "line": 3.5,
-      "break_even": 0.6241
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 124.0,
-      "line": 3.5,
-      "break_even": 0.4464
-     }
-    }
-   },
-   "receptions|Mack Hollins": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
       "line": 2.5,
       "prices": {
-       "Over": 128.0,
-       "Under": -172.0
+       "Over": -120.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.4095,
-       "Under": 0.5905
+       "Over": 0.5101,
+       "Under": 0.4899
       },
-      "hold": 0.0709,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0693,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -331,22 +282,71 @@
      "line": 2.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4095,
-      "Under": 0.5905
+      "Over": 0.5101,
+      "Under": 0.4899
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 128.0,
+      "price": -120.0,
       "line": 2.5,
-      "break_even": 0.4386
+      "break_even": 0.5455
      },
      "Under": {
       "book": "fanduel",
-      "price": -172.0,
+      "price": -110.0,
       "line": 2.5,
-      "break_even": 0.6324
+      "break_even": 0.5238
+     }
+    }
+   },
+   "receptions|Mack Hollins": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 4.5,
+      "prices": {
+       "Over": -160.0,
+       "Under": 120.0
+      },
+      "no_vig": {
+       "Over": 0.5752,
+       "Under": 0.4248
+      },
+      "hold": 0.0699,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 4.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5752,
+      "Under": 0.4248
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -160.0,
+      "line": 4.5,
+      "break_even": 0.6154
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": 120.0,
+      "line": 4.5,
+      "break_even": 0.4545
      }
     }
    },
@@ -357,17 +357,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 33.5,
+      "line": 61.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -118.0,
+       "Under": -112.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.5061,
+       "Under": 0.4939
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -377,25 +377,25 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 33.5,
+     "line": 61.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.5061,
+      "Under": 0.4939
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 33.5,
-      "break_even": 0.5327
+      "price": -118.0,
+      "line": 61.5,
+      "break_even": 0.5413
      },
      "Under": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 33.5,
-      "break_even": 0.5327
+      "price": -112.0,
+      "line": 61.5,
+      "break_even": 0.5283
      }
     }
    },
@@ -406,7 +406,7 @@
     ],
     "books": {
      "fanduel": {
-      "line": 20.5,
+      "line": 37.5,
       "prices": {
        "Over": -114.0,
        "Under": -114.0
@@ -416,7 +416,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -426,7 +426,7 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 20.5,
+     "line": 37.5,
      "n_books_at_line": 1,
      "no_vig": {
       "Over": 0.5,
@@ -437,13 +437,13 @@
      "Over": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 20.5,
+      "line": 37.5,
       "break_even": 0.5327
      },
      "Under": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 20.5,
+      "line": 37.5,
       "break_even": 0.5327
      }
     }
@@ -457,15 +457,15 @@
      "fanduel": {
       "line": 3.5,
       "prices": {
-       "Over": 110.0,
-       "Under": -146.0
+       "Over": -240.0,
+       "Under": 174.0
       },
       "no_vig": {
-       "Over": 0.4452,
-       "Under": 0.5548
+       "Over": 0.6592,
+       "Under": 0.3408
       },
-      "hold": 0.0697,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0708,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -478,22 +478,22 @@
      "line": 3.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4452,
-      "Under": 0.5548
+      "Over": 0.6592,
+      "Under": 0.3408
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 110.0,
+      "price": -240.0,
       "line": 3.5,
-      "break_even": 0.4762
+      "break_even": 0.7059
      },
      "Under": {
       "book": "fanduel",
-      "price": -146.0,
+      "price": 174.0,
       "line": 3.5,
-      "break_even": 0.5935
+      "break_even": 0.365
      }
     }
    },
@@ -504,164 +504,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": -178.0,
-       "Under": 140.0
-      },
-      "no_vig": {
-       "Over": 0.6058,
-       "Under": 0.3942
-      },
-      "hold": 0.057,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.6058,
-      "Under": 0.3942
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -178.0,
-      "line": 3.5,
-      "break_even": 0.6403
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 140.0,
-      "line": 3.5,
-      "break_even": 0.4167
-     }
-    }
-   },
-   "receiving_yards|D.J. Moore": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 49.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -118.0
-      },
-      "no_vig": {
-       "Over": 0.4939,
-       "Under": 0.5061
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 49.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4939,
-      "Under": 0.5061
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 49.5,
-      "break_even": 0.5283
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 49.5,
-      "break_even": 0.5413
-     }
-    }
-   },
-   "receiving_yards|Romeo Doubs": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 38.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 38.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 38.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 38.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "receptions|Ty Johnson": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
       "line": 2.5,
       "prices": {
-       "Over": 146.0,
-       "Under": -198.0
+       "Over": -102.0,
+       "Under": -130.0
       },
       "no_vig": {
-       "Over": 0.3796,
-       "Under": 0.6204
+       "Over": 0.4718,
+       "Under": 0.5282
       },
-      "hold": 0.0709,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0702,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -674,43 +527,43 @@
      "line": 2.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.3796,
-      "Under": 0.6204
+      "Over": 0.4718,
+      "Under": 0.5282
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 146.0,
+      "price": -102.0,
       "line": 2.5,
-      "break_even": 0.4065
+      "break_even": 0.505
      },
      "Under": {
       "book": "fanduel",
-      "price": -198.0,
+      "price": -130.0,
       "line": 2.5,
-      "break_even": 0.6644
+      "break_even": 0.5652
      }
     }
    },
-   "receptions|Dawson Knox": {
+   "receiving_yards|D.J. Moore": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 1.5,
+      "line": 27.5,
       "prices": {
-       "Over": 182.0,
-       "Under": -250.0
+       "Over": -112.0,
+       "Under": -118.0
       },
       "no_vig": {
-       "Over": 0.3318,
-       "Under": 0.6682
+       "Over": 0.4939,
+       "Under": 0.5061
       },
-      "hold": 0.0689,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -720,25 +573,123 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 1.5,
+     "line": 27.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.3318,
-      "Under": 0.6682
+      "Over": 0.4939,
+      "Under": 0.5061
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 182.0,
-      "line": 1.5,
-      "break_even": 0.3546
+      "price": -112.0,
+      "line": 27.5,
+      "break_even": 0.5283
      },
      "Under": {
       "book": "fanduel",
-      "price": -250.0,
-      "line": 1.5,
-      "break_even": 0.7143
+      "price": -118.0,
+      "line": 27.5,
+      "break_even": 0.5413
+     }
+    }
+   },
+   "receiving_yards|Romeo Doubs": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 29.5,
+      "prices": {
+       "Over": 142.0,
+       "Under": -192.0
+      },
+      "no_vig": {
+       "Over": 0.3859,
+       "Under": 0.6141
+      },
+      "hold": 0.0708,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 29.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3859,
+      "Under": 0.6141
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 142.0,
+      "line": 29.5,
+      "break_even": 0.4132
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -192.0,
+      "line": 29.5,
+      "break_even": 0.6575
+     }
+    }
+   },
+   "receptions|Ty Johnson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 0.5,
+      "prices": {
+       "Over": -186.0,
+       "Under": 136.0
+      },
+      "no_vig": {
+       "Over": 0.6055,
+       "Under": 0.3945
+      },
+      "hold": 0.0741,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 0.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.6055,
+      "Under": 0.3945
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -186.0,
+      "line": 0.5,
+      "break_even": 0.6503
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": 136.0,
+      "line": 0.5,
+      "break_even": 0.4237
      }
     }
    },
@@ -751,15 +702,15 @@
      "fanduel": {
       "line": 3.5,
       "prices": {
-       "Over": 126.0,
-       "Under": -168.0
+       "Over": -154.0,
+       "Under": 116.0
       },
       "no_vig": {
-       "Over": 0.4138,
-       "Under": 0.5862
+       "Over": 0.567,
+       "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -772,71 +723,22 @@
      "line": 3.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4138,
-      "Under": 0.5862
+      "Over": 0.567,
+      "Under": 0.433
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 126.0,
+      "price": -154.0,
       "line": 3.5,
-      "break_even": 0.4425
+      "break_even": 0.6063
      },
      "Under": {
       "book": "fanduel",
-      "price": -168.0,
+      "price": 116.0,
       "line": 3.5,
-      "break_even": 0.6269
-     }
-    }
-   },
-   "receptions|Kyle Williams": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": 102.0,
-       "Under": -136.0
-      },
-      "no_vig": {
-       "Over": 0.4621,
-       "Under": 0.5379
-      },
-      "hold": 0.0713,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4621,
-      "Under": 0.5379
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 102.0,
-      "line": 0.5,
-      "break_even": 0.495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -136.0,
-      "line": 0.5,
-      "break_even": 0.5763
+      "break_even": 0.463
      }
     }
    },
@@ -847,17 +749,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 3.5,
+      "line": 5.5,
       "prices": {
-       "Over": -174.0,
-       "Under": 134.0
+       "Over": -106.0,
+       "Under": -125.0
       },
       "no_vig": {
-       "Over": 0.5977,
-       "Under": 0.4023
+       "Over": 0.4808,
+       "Under": 0.5192
       },
-      "hold": 0.0624,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0701,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -867,74 +769,25 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 3.5,
+     "line": 5.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5977,
-      "Under": 0.4023
+      "Over": 0.4808,
+      "Under": 0.5192
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -174.0,
-      "line": 3.5,
-      "break_even": 0.635
+      "price": -106.0,
+      "line": 5.5,
+      "break_even": 0.5146
      },
      "Under": {
       "book": "fanduel",
-      "price": 134.0,
-      "line": 3.5,
-      "break_even": 0.4274
-     }
-    }
-   },
-   "receptions|James Cook": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": -240.0,
-       "Under": 172.0
-      },
-      "no_vig": {
-       "Over": 0.6575,
-       "Under": 0.3425
-      },
-      "hold": 0.0735,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.6575,
-      "Under": 0.3425
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -240.0,
-      "line": 0.5,
-      "break_even": 0.7059
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 172.0,
-      "line": 0.5,
-      "break_even": 0.3676
+      "price": -125.0,
+      "line": 5.5,
+      "break_even": 0.5556
      }
     }
    },
@@ -945,311 +798,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 24.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 24.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 24.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 24.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Kyle Williams": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 0.5,
-      "prices": {
-       "Over": 104.0,
-       "Under": -138.0
-      },
-      "no_vig": {
-       "Over": 0.4581,
-       "Under": 0.5419
-      },
-      "hold": 0.07,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 0.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4581,
-      "Under": 0.5419
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 104.0,
-      "line": 0.5,
-      "break_even": 0.4902
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -138.0,
-      "line": 0.5,
-      "break_even": 0.5798
-     }
-    }
-   },
-   "receptions|Hunter Henry": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": 118.0,
-       "Under": -158.0
-      },
-      "no_vig": {
-       "Over": 0.4283,
-       "Under": 0.5717
-      },
-      "hold": 0.0711,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4283,
-      "Under": 0.5717
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 118.0,
-      "line": 2.5,
-      "break_even": 0.4587
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -158.0,
-      "line": 2.5,
-      "break_even": 0.6124
-     }
-    }
-   },
-   "receptions|Romeo Doubs": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": 144.0,
-       "Under": -194.0
-      },
-      "no_vig": {
-       "Over": 0.3831,
-       "Under": 0.6169
-      },
-      "hold": 0.0697,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.3831,
-      "Under": 0.6169
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 144.0,
-      "line": 2.5,
-      "break_even": 0.4098
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -194.0,
-      "line": 2.5,
-      "break_even": 0.6599
-     }
-    }
-   },
-   "receiving_yards|Ty Johnson": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 16.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 16.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 16.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 16.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Eli Raridon": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 76.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 76.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 76.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 76.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Mack Hollins": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
       "line": 19.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -112.0,
+       "Under": -118.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.4939,
+       "Under": 0.5061
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1262,190 +821,43 @@
      "line": 19.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 19.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 19.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Dawson Knox": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 6.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 6.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 6.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 6.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "receptions|Rhamondre Stevenson": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -106.0
-      },
-      "no_vig": {
-       "Over": 0.5127,
-       "Under": 0.4873
-      },
-      "hold": 0.0558,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5127,
-      "Under": 0.4873
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 4.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -106.0,
-      "line": 4.5,
-      "break_even": 0.5146
-     }
-    }
-   },
-   "receiving_yards|James Cook": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -120.0
-      },
-      "no_vig": {
-       "Over": 0.492,
-       "Under": 0.508
-      },
-      "hold": 0.0738,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.492,
-      "Under": 0.508
+      "Over": 0.4939,
+      "Under": 0.5061
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
       "price": -112.0,
-      "line": 4.5,
+      "line": 19.5,
       "break_even": 0.5283
      },
      "Under": {
       "book": "fanduel",
-      "price": -120.0,
-      "line": 4.5,
-      "break_even": 0.5455
+      "price": -118.0,
+      "line": 19.5,
+      "break_even": 0.5413
      }
     }
    },
-   "receiving_yards|Dalton Kincaid": {
+   "receptions|Hunter Henry": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 34.5,
+      "line": 2.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -162.0,
+       "Under": 122.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.5785,
+       "Under": 0.4215
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0688,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1455,36 +867,85 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 34.5,
+     "line": 2.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.5785,
+      "Under": 0.4215
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 34.5,
-      "break_even": 0.5327
+      "price": -162.0,
+      "line": 2.5,
+      "break_even": 0.6183
      },
      "Under": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 34.5,
-      "break_even": 0.5327
+      "price": 122.0,
+      "line": 2.5,
+      "break_even": 0.4505
      }
     }
    },
-   "receiving_yards|Khalil Shakir": {
+   "receptions|Romeo Doubs": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 93.5,
+      "line": 1.5,
+      "prices": {
+       "Over": 136.0,
+       "Under": -182.0
+      },
+      "no_vig": {
+       "Over": 0.3963,
+       "Under": 0.6037
+      },
+      "hold": 0.0691,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 1.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.3963,
+      "Under": 0.6037
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 136.0,
+      "line": 1.5,
+      "break_even": 0.4237
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -182.0,
+      "line": 1.5,
+      "break_even": 0.6454
+     }
+    }
+   },
+   "receiving_yards|Ty Johnson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 5.5,
       "prices": {
        "Over": -112.0,
        "Under": -118.0
@@ -1494,7 +955,7 @@
        "Under": 0.5061
       },
       "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1504,7 +965,7 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 93.5,
+     "line": 5.5,
      "n_books_at_line": 1,
      "no_vig": {
       "Over": 0.4939,
@@ -1515,165 +976,18 @@
      "Over": {
       "book": "fanduel",
       "price": -112.0,
-      "line": 93.5,
+      "line": 5.5,
       "break_even": 0.5283
      },
      "Under": {
       "book": "fanduel",
       "price": -118.0,
-      "line": 93.5,
+      "line": 5.5,
       "break_even": 0.5413
      }
     }
    },
-   "rushing_yards|Tommy DeVito": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 23.5,
-      "prices": {
-       "Over": -108.0,
-       "Under": -122.0
-      },
-      "no_vig": {
-       "Over": 0.4858,
-       "Under": 0.5142
-      },
-      "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 23.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4858,
-      "Under": 0.5142
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -108.0,
-      "line": 23.5,
-      "break_even": 0.5192
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 23.5,
-      "break_even": 0.5495
-     }
-    }
-   },
-   "rushing_yards|Ray Davis": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": -104.0,
-       "Under": -128.0
-      },
-      "no_vig": {
-       "Over": 0.4759,
-       "Under": 0.5241
-      },
-      "hold": 0.0712,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4759,
-      "Under": 0.5241
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -104.0,
-      "line": 4.5,
-      "break_even": 0.5098
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -128.0,
-      "line": 4.5,
-      "break_even": 0.5614
-     }
-    }
-   },
-   "rushing_yards|Corey Kiner": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 18.5,
-      "prices": {
-       "Over": -122.0,
-       "Under": -110.0
-      },
-      "no_vig": {
-       "Over": 0.512,
-       "Under": 0.488
-      },
-      "hold": 0.0734,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 18.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.512,
-      "Under": 0.488
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 18.5,
-      "break_even": 0.5495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 18.5,
-      "break_even": 0.5238
-     }
-    }
-   },
-   "rushing_yards|Rhamondre Stevenson": {
+   "receiving_yards|Eli Raridon": {
     "sides": [
      "Over",
      "Under"
@@ -1690,7 +1004,7 @@
        "Under": 0.5061
       },
       "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1722,24 +1036,24 @@
      }
     }
    },
-   "rushing_yards|James Cook": {
+   "receiving_yards|Mack Hollins": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 70.5,
+      "line": 32.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -118.0,
+       "Under": -112.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.5061,
+       "Under": 0.4939
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1749,7 +1063,105 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 70.5,
+     "line": 32.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 32.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 32.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "receptions|Rhamondre Stevenson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 3.5,
+      "prices": {
+       "Over": -205.0,
+       "Under": 152.0
+      },
+      "no_vig": {
+       "Over": 0.6288,
+       "Under": 0.3712
+      },
+      "hold": 0.069,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 3.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.6288,
+      "Under": 0.3712
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -205.0,
+      "line": 3.5,
+      "break_even": 0.6721
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": 152.0,
+      "line": 3.5,
+      "break_even": 0.3968
+     }
+    }
+   },
+   "receiving_yards|Dalton Kincaid": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 42.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 42.5,
      "n_books_at_line": 1,
      "no_vig": {
       "Over": 0.5,
@@ -1760,14 +1172,210 @@
      "Over": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 70.5,
+      "line": 42.5,
       "break_even": 0.5327
      },
      "Under": {
       "book": "fanduel",
       "price": -114.0,
-      "line": 70.5,
+      "line": 42.5,
       "break_even": 0.5327
+     }
+    }
+   },
+   "receiving_yards|Khalil Shakir": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 95.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4939,
+       "Under": 0.5061
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 95.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.4939,
+      "Under": 0.5061
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 95.5,
+      "break_even": 0.5283
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 95.5,
+      "break_even": 0.5413
+     }
+    }
+   },
+   "rushing_yards|Tommy DeVito": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 21.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 21.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.4899,
+      "Under": 0.5101
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -110.0,
+      "line": 21.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -120.0,
+      "line": 21.5,
+      "break_even": 0.5455
+     }
+    }
+   },
+   "rushing_yards|Rhamondre Stevenson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 51.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 51.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 51.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 51.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "rushing_yards|James Cook": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 46.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 46.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5061,
+      "Under": 0.4939
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -118.0,
+      "line": 46.5,
+      "break_even": 0.5413
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -112.0,
+      "line": 46.5,
+      "break_even": 0.5283
      }
     }
    },
@@ -1778,7 +1386,7 @@
     ],
     "books": {
      "fanduel": {
-      "line": 20.5,
+      "line": 47.5,
       "prices": {
        "Over": -108.0,
        "Under": -122.0
@@ -1788,7 +1396,7 @@
        "Under": 0.5142
       },
       "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -1798,7 +1406,7 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 20.5,
+     "line": 47.5,
      "n_books_at_line": 1,
      "no_vig": {
       "Over": 0.4858,
@@ -1809,13 +1417,13 @@
      "Over": {
       "book": "fanduel",
       "price": -108.0,
-      "line": 20.5,
+      "line": 47.5,
       "break_even": 0.5192
      },
      "Under": {
       "book": "fanduel",
       "price": -122.0,
-      "line": 20.5,
+      "line": 47.5,
       "break_even": 0.5495
      }
     }
@@ -1831,135 +1439,23 @@
      "player": "James Cook",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 70.5,
+     "line": 46.5,
      "prices": {
-      "Over": -114.0,
-      "Under": -114.0
+      "Over": -118.0,
+      "Under": -112.0
      },
-     "no_vig_over": 0.5,
+     "no_vig_over": 0.5061,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 108.5,
      "baseline_median": 103.1,
      "baseline_games": 8,
-     "baseline_minus_line": 38.0
-    },
-    {
-     "player": "Eli Raridon",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 76.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 39.3,
-     "baseline_median": 36.2,
-     "baseline_games": 8,
-     "baseline_minus_line": -37.2
-    },
-    {
-     "player": "Khalil Shakir",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 93.5,
-     "prices": {
-      "Over": -112.0,
-      "Under": -118.0
-     },
-     "no_vig_over": 0.4939,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 66.5,
-     "baseline_median": 69.8,
-     "baseline_games": 8,
-     "baseline_minus_line": -27.0
-    },
-    {
-     "player": "Hunter Henry",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 20.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 47.0,
-     "baseline_median": 46.3,
-     "baseline_games": 8,
-     "baseline_minus_line": 26.5
-    },
-    {
-     "player": "Mack Hollins",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 19.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 36.5,
-     "baseline_median": 37.6,
-     "baseline_games": 4,
-     "baseline_minus_line": 17.0
-    },
-    {
-     "player": "Rhamondre Stevenson",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 61.5,
-     "prices": {
-      "Over": -112.0,
-      "Under": -118.0
-     },
-     "no_vig_over": 0.4939,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 44.8,
-     "baseline_median": 36.7,
-     "baseline_games": 8,
-     "baseline_minus_line": -16.7
-    },
-    {
-     "player": "Corey Kiner",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 18.5,
-     "prices": {
-      "Over": -122.0,
-      "Under": -110.0
-     },
-     "no_vig_over": 0.512,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 32.6,
-     "baseline_median": 33.6,
-     "baseline_games": 7,
-     "baseline_minus_line": 14.1
-    },
-    {
-     "player": "Ty Johnson",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 16.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 30.2,
-     "baseline_median": 23.0,
-     "baseline_games": 8,
-     "baseline_minus_line": 13.7
+     "baseline_minus_line": 62.0
     },
     {
      "player": "D.J. Moore",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 49.5,
+     "line": 27.5,
      "prices": {
       "Over": -112.0,
       "Under": -118.0
@@ -1969,61 +1465,77 @@
      "baseline_weighted_mean": 61.3,
      "baseline_median": 61.2,
      "baseline_games": 6,
-     "baseline_minus_line": 11.8
+     "baseline_minus_line": 33.8
+    },
+    {
+     "player": "Khalil Shakir",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 95.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 66.5,
+     "baseline_median": 69.8,
+     "baseline_games": 8,
+     "baseline_minus_line": -29.0
+    },
+    {
+     "player": "Ty Johnson",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 5.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 30.2,
+     "baseline_median": 23.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 24.7
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 61.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 39.3,
+     "baseline_median": 36.2,
+     "baseline_games": 8,
+     "baseline_minus_line": -22.2
     },
     {
      "player": "Demario Douglas",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 33.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 42.5,
-     "baseline_median": 39.4,
-     "baseline_games": 8,
-     "baseline_minus_line": 9.0
-    },
-    {
-     "player": "Dawson Knox",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 6.5,
+     "line": 61.5,
      "prices": {
       "Over": -118.0,
       "Under": -112.0
      },
      "no_vig_over": 0.5061,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 12.0,
-     "baseline_median": 6.0,
+     "baseline_weighted_mean": 42.5,
+     "baseline_median": 39.4,
      "baseline_games": 8,
-     "baseline_minus_line": 5.5
-    },
-    {
-     "player": "Hunter Henry",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 2.5,
-     "prices": {
-      "Over": 118.0,
-      "Under": -158.0
-     },
-     "no_vig_over": 0.4283,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 4.2,
-     "baseline_median": 3.7,
-     "baseline_games": 8,
-     "baseline_minus_line": 1.7
+     "baseline_minus_line": -19.0
     },
     {
      "player": "Dalton Kincaid",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 34.5,
+     "line": 42.5,
      "prices": {
       "Over": -114.0,
       "Under": -114.0
@@ -2033,39 +1545,135 @@
      "baseline_weighted_mean": 32.9,
      "baseline_median": 25.9,
      "baseline_games": 7,
-     "baseline_minus_line": -1.6
+     "baseline_minus_line": -9.6
     },
     {
-     "player": "Eli Raridon",
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 37.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 47.0,
+     "baseline_median": 46.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 9.5
+    },
+    {
+     "player": "Rhamondre Stevenson",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 51.5,
+     "prices": {
+      "Over": -118.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5061,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 44.8,
+     "baseline_median": 36.7,
+     "baseline_games": 8,
+     "baseline_minus_line": -6.7
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 32.5,
+     "prices": {
+      "Over": -118.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5061,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 36.5,
+     "baseline_median": 37.6,
+     "baseline_games": 4,
+     "baseline_minus_line": 4.0
+    },
+    {
+     "player": "Ty Johnson",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 3.5,
+     "line": 0.5,
      "prices": {
-      "Over": -166.0,
-      "Under": 124.0
+      "Over": -186.0,
+      "Under": 136.0
      },
-     "no_vig_over": 0.583,
+     "no_vig_over": 0.6055,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.4,
-     "baseline_median": 2.1,
+     "baseline_weighted_mean": 2.9,
+     "baseline_median": 1.9,
      "baseline_games": 8,
-     "baseline_minus_line": -1.1
+     "baseline_minus_line": 2.4
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": -162.0,
+      "Under": 122.0
+     },
+     "no_vig_over": 0.5785,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.2,
+     "baseline_median": 3.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 1.7
+    },
+    {
+     "player": "D.J. Moore",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": -102.0,
+      "Under": -130.0
+     },
+     "no_vig_over": 0.4718,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.7,
+     "baseline_games": 6,
+     "baseline_minus_line": 1.6
+    },
+    {
+     "player": "Khalil Shakir",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 5.5,
+     "prices": {
+      "Over": -106.0,
+      "Under": -125.0
+     },
+     "no_vig_over": 0.4808,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.2,
+     "baseline_median": 4.2,
+     "baseline_games": 8,
+     "baseline_minus_line": -1.3
     },
     {
      "player": "Mack Hollins",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 2.5,
+     "line": 4.5,
      "prices": {
-      "Over": 128.0,
-      "Under": -172.0
+      "Over": -160.0,
+      "Under": 120.0
      },
-     "no_vig_over": 0.4095,
+     "no_vig_over": 0.5752,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 3.3,
      "baseline_median": 2.8,
      "baseline_games": 4,
-     "baseline_minus_line": 0.8
+     "baseline_minus_line": -1.2
     },
     {
      "player": "Dalton Kincaid",
@@ -2073,10 +1681,10 @@
      "book": "fanduel",
      "line": 3.5,
      "prices": {
-      "Over": 110.0,
-      "Under": -146.0
+      "Over": -240.0,
+      "Under": 174.0
      },
-     "no_vig_over": 0.4452,
+     "no_vig_over": 0.6592,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 2.7,
      "baseline_median": 1.9,
@@ -2084,47 +1692,15 @@
      "baseline_minus_line": -0.8
     },
     {
-     "player": "Khalil Shakir",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 3.5,
-     "prices": {
-      "Over": -174.0,
-      "Under": 134.0
-     },
-     "no_vig_over": 0.5977,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 4.2,
-     "baseline_median": 4.2,
-     "baseline_games": 8,
-     "baseline_minus_line": 0.7
-    },
-    {
-     "player": "D.J. Moore",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 3.5,
-     "prices": {
-      "Over": -178.0,
-      "Under": 140.0
-     },
-     "no_vig_over": 0.6058,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 4.1,
-     "baseline_median": 3.7,
-     "baseline_games": 6,
-     "baseline_minus_line": 0.6
-    },
-    {
      "player": "Demario Douglas",
      "stat": "receptions",
      "book": "fanduel",
      "line": 3.5,
      "prices": {
-      "Over": 126.0,
-      "Under": -168.0
+      "Over": -154.0,
+      "Under": 116.0
      },
-     "no_vig_over": 0.4138,
+     "no_vig_over": 0.567,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 3.0,
      "baseline_median": 2.8,
@@ -2132,34 +1708,18 @@
      "baseline_minus_line": -0.5
     },
     {
-     "player": "Ty Johnson",
+     "player": "Eli Raridon",
      "stat": "receptions",
      "book": "fanduel",
      "line": 2.5,
      "prices": {
-      "Over": 146.0,
-      "Under": -198.0
+      "Over": -120.0,
+      "Under": -110.0
      },
-     "no_vig_over": 0.3796,
+     "no_vig_over": 0.5101,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.9,
-     "baseline_median": 1.9,
-     "baseline_games": 8,
-     "baseline_minus_line": 0.4
-    },
-    {
-     "player": "Dawson Knox",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": 182.0,
-      "Under": -250.0
-     },
-     "no_vig_over": 0.3318,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 1.4,
-     "baseline_median": 0.9,
+     "baseline_weighted_mean": 2.4,
+     "baseline_median": 2.1,
      "baseline_games": 8,
      "baseline_minus_line": -0.1
     },
@@ -2167,44 +1727,12 @@
      "player": "Romeo Doubs",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 38.5,
+     "line": 29.5,
      "prices": {
-      "Over": -118.0,
-      "Under": -112.0
+      "Over": 142.0,
+      "Under": -192.0
      },
-     "no_vig_over": 0.5061,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Kyle Williams",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": 102.0,
-      "Under": -136.0
-     },
-     "no_vig_over": 0.4621,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "James Cook",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": -240.0,
-      "Under": 172.0
-     },
-     "no_vig_over": 0.6575,
+     "no_vig_over": 0.3859,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2215,28 +1743,12 @@
      "player": "Rhamondre Stevenson",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 24.5,
+     "line": 19.5,
      "prices": {
-      "Over": -114.0,
-      "Under": -114.0
+      "Over": -112.0,
+      "Under": -118.0
      },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Kyle Williams",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 0.5,
-     "prices": {
-      "Over": 104.0,
-      "Under": -138.0
-     },
-     "no_vig_over": 0.4581,
+     "no_vig_over": 0.4939,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2247,12 +1759,12 @@
      "player": "Romeo Doubs",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 2.5,
+     "line": 1.5,
      "prices": {
-      "Over": 144.0,
-      "Under": -194.0
+      "Over": 136.0,
+      "Under": -182.0
      },
-     "no_vig_over": 0.3831,
+     "no_vig_over": 0.3963,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2263,28 +1775,12 @@
      "player": "Rhamondre Stevenson",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 4.5,
+     "line": 3.5,
      "prices": {
-      "Over": -118.0,
-      "Under": -106.0
+      "Over": -205.0,
+      "Under": 152.0
      },
-     "no_vig_over": 0.5127,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "James Cook",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": -112.0,
-      "Under": -120.0
-     },
-     "no_vig_over": 0.492,
+     "no_vig_over": 0.6288,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2295,28 +1791,12 @@
      "player": "Tommy DeVito",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 23.5,
+     "line": 21.5,
      "prices": {
-      "Over": -108.0,
-      "Under": -122.0
+      "Over": -110.0,
+      "Under": -120.0
      },
-     "no_vig_over": 0.4858,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Ray Davis",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": -104.0,
-      "Under": -128.0
-     },
-     "no_vig_over": 0.4759,
+     "no_vig_over": 0.4899,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -2327,7 +1807,7 @@
      "player": "Josh Allen",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 20.5,
+     "line": 47.5,
      "prices": {
       "Over": -108.0,
       "Under": -122.0
@@ -2342,9 +1822,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-12-06T21:59:47Z",
+   "pulled_utc": "2026-12-06T23:31:02Z",
    "files": [
-    "pregame/price_freezes/2026-12-06_BUF@NE/freeze_20261206T220226Z.json"
+    "pregame/price_freezes/2026-12-06_BUF@NE/freeze_20261206T233606Z.json"
    ]
   }
  },
@@ -2352,26 +1832,26 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/BOX/67,88/forecast/hourly",
-  "retrieved_utc": "2026-12-06T22:02:24+00:00",
+  "retrieved_utc": "2026-12-06T23:36:02+00:00",
   "kickoff_utc": "2026-12-06T21:25:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
-   "temp_f": 43,
-   "wind_mph": 5.0,
+   "temp_f": 41,
+   "wind_mph": 3.0,
    "wind_dir": "SE",
    "precip_chance_pct": 0,
    "summary": "Mostly Cloudy"
   },
   "during_game": {
    "temp_f_min": 41,
-   "wind_mph_max": 5.0,
+   "wind_mph_max": 3.0,
    "precip_chance_pct_max": 1
   },
   "flags": []
  },
  "weather_verdict": {
   "level": "good",
-  "headline": "Clean conditions: 1% rain, wind up to 5 mph.",
+  "headline": "Clean conditions: 1% rain, wind up to 3 mph.",
   "details": [
    "NWS alert: Wind Advisory: Wind Advisory issued December 6 at 12:25PM EST until December 7 at 11:00PM EST by NWS Boston/Norton MA"
   ]
@@ -2778,34 +2258,30 @@
  "game_bets": {
   "picks": [
    {
-    "market": "h1_spread",
-    "period": "1st half",
+    "market": "q3_spread",
+    "period": "3rd quarter",
     "kind": "spread",
     "best": {
      "book": "fanduel",
-     "side": "BUF",
-     "line": -5.5,
-     "american": 250,
-     "break_even": 0.2857,
-     "p_model": 0.456,
-     "p_market": 0.419,
-     "p_bet": 0.437,
+     "side": "NE",
+     "line": 3.5,
+     "american": 320,
+     "break_even": 0.2381,
+     "p_model": 0.668,
+     "p_market": 0.622,
+     "p_bet": 0.645,
      "p_push": 0.0,
-     "ev_per_dollar": 0.5309,
+     "ev_per_dollar": 1.7094,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 40,
+    "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 3.5,
-    "vs_fanduel_main": {
-     "line": -3.5,
-     "american": 164,
-     "ev_gain": 0.1836
-    },
+    "main_line_home_or_over": 1.5,
+    "vs_fanduel_main": null,
     "flags": []
    },
    {
@@ -2814,60 +2290,52 @@
     "kind": "spread",
     "best": {
      "book": "fanduel",
-     "side": "BUF",
-     "line": -8.5,
-     "american": 188,
-     "break_even": 0.3472,
-     "p_model": 0.46,
-     "p_market": 0.416,
-     "p_bet": 0.438,
+     "side": "NE",
+     "line": -6.5,
+     "american": 360,
+     "break_even": 0.2174,
+     "p_model": 0.336,
+     "p_market": 0.374,
+     "p_bet": 0.355,
      "p_push": 0.0,
-     "ev_per_dollar": 0.2615,
+     "ev_per_dollar": 0.631,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 92,
+    "n_prices": 60,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 6.5,
-    "vs_fanduel_main": {
-     "line": -6.5,
-     "american": -102,
-     "ev_gain": 0.2029
-    },
+    "main_line_home_or_over": -3.0,
+    "vs_fanduel_main": null,
     "flags": []
    },
    {
-    "market": "h1_moneyline",
-    "period": "1st half",
-    "kind": "moneyline",
+    "market": "total",
+    "period": "Game",
+    "kind": "total",
     "best": {
      "book": "fanduel",
-     "side": "BUF",
-     "line": null,
-     "american": -130,
-     "break_even": 0.5652,
-     "p_model": 0.668,
-     "p_market": 0.66,
-     "p_bet": 0.664,
-     "p_push": 0.024,
-     "ev_per_dollar": 0.171,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "side": "Under",
+     "line": 51.5,
+     "american": 260,
+     "break_even": 0.2778,
+     "p_model": 0.448,
+     "p_market": 0.364,
+     "p_bet": 0.405,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.4596,
+     "alt": true,
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 72,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": -130,
-     "ev_gain": 0.0
-    },
+    "main_line_home_or_over": 54.0,
+    "vs_fanduel_main": null,
     "flags": []
    },
    {
@@ -2877,55 +2345,59 @@
     "best": {
      "book": "fanduel",
      "side": "Over",
-     "line": 28.5,
-     "american": 290,
-     "break_even": 0.2564,
-     "p_model": 0.336,
-     "p_market": 0.238,
-     "p_bet": 0.284,
+     "line": 34.5,
+     "american": 370,
+     "break_even": 0.2128,
+     "p_model": 0.252,
+     "p_market": 0.246,
+     "p_bet": 0.249,
      "p_push": 0.0,
-     "ev_per_dollar": 0.1095,
+     "ev_per_dollar": 0.1701,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 61,
+    "n_prices": 51,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 21.5,
+    "main_line_home_or_over": 26.5,
     "vs_fanduel_main": {
-     "line": 21.5,
-     "american": -118,
-     "ev_gain": 0.0639
+     "line": 26.5,
+     "american": -110,
+     "ev_gain": 0.2538
     },
     "flags": []
    },
    {
-    "market": "total",
+    "market": "moneyline",
     "period": "Game",
-    "kind": "total",
+    "kind": "moneyline",
     "best": {
      "book": "fanduel",
-     "side": "Over",
-     "line": 59.5,
-     "american": 280,
-     "break_even": 0.2632,
-     "p_model": 0.28,
-     "p_market": 0.299,
-     "p_bet": 0.289,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0995,
-     "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "side": "NE",
+     "line": null,
+     "american": -122,
+     "break_even": 0.5495,
+     "p_model": 0.636,
+     "p_market": 0.616,
+     "p_bet": 0.626,
+     "p_push": 0.032,
+     "ev_per_dollar": 0.1355,
+     "alt": false,
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 96,
+    "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 51.0,
-    "vs_fanduel_main": null,
+    "main_line_home_or_over": null,
+    "vs_fanduel_main": {
+     "line": null,
+     "american": -122,
+     "ev_gain": 0.0
+    },
     "flags": []
    },
    {
@@ -2935,29 +2407,31 @@
     "best": {
      "book": "fanduel",
      "side": "NE",
-     "line": -3.5,
-     "american": 400,
-     "break_even": 0.2,
-     "p_model": 0.22,
-     "p_market": 0.219,
-     "p_bet": 0.22,
+     "line": 3.5,
+     "american": 360,
+     "break_even": 0.2174,
+     "p_model": 0.66,
+     "p_market": 0.264,
+     "p_bet": 0.455,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0985,
+     "ev_per_dollar": 1.0926,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 44,
+    "n_prices": 38,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 4.5,
+    "main_line_home_or_over": 8.5,
     "vs_fanduel_main": {
-     "line": 4.5,
-     "american": -122,
-     "ev_gain": 0.153
+     "line": 8.5,
+     "american": -116,
+     "ev_gain": 0.7904
     },
-    "flags": []
+    "flags": [
+     "model 66% vs market 26%: a big disagreement, check news"
+    ]
    },
    {
     "market": "q4_moneyline",
@@ -2967,15 +2441,15 @@
      "book": "fanduel",
      "side": "NE",
      "line": null,
-     "american": 176,
-     "break_even": 0.3623,
-     "p_model": 0.392,
-     "p_market": 0.339,
-     "p_bet": 0.365,
-     "p_push": 0.072,
-     "ev_per_dollar": 0.0076,
+     "american": 380,
+     "break_even": 0.2083,
+     "p_model": 0.529,
+     "p_market": 0.196,
+     "p_bet": 0.343,
+     "p_push": 0.1,
+     "ev_per_dollar": 0.5823,
      "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
     "n_prices": 2,
@@ -2985,100 +2459,11 @@
     "main_line_home_or_over": null,
     "vs_fanduel_main": {
      "line": null,
-     "american": 176,
+     "american": 380,
      "ev_gain": 0.0
     },
-    "flags": []
-   },
-   {
-    "market": "q2_spread",
-    "period": "2nd quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "BUF",
-     "line": -1.5,
-     "american": 102,
-     "break_even": 0.495,
-     "p_model": 0.532,
-     "p_market": 0.464,
-     "p_bet": 0.498,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0056,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 1.5,
-    "vs_fanduel_main": {
-     "line": -1.5,
-     "american": 102,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "q2_total",
-    "period": "2nd quarter",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Over",
-     "line": 14.5,
-     "american": -106,
-     "break_even": 0.5146,
-     "p_model": 0.556,
-     "p_market": 0.478,
-     "p_bet": 0.517,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0052,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 14.5,
-    "vs_fanduel_main": {
-     "line": 14.5,
-     "american": -106,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "h1_total",
-    "period": "1st half",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Under",
-     "line": 23.5,
-     "american": 390,
-     "break_even": 0.2041,
-     "p_model": 0.42,
-     "p_market": 0.265,
-     "p_bet": 0.338,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.656,
-     "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 50,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 28.0,
-    "vs_fanduel_main": null,
     "flags": [
-     "model 42% vs market 26%: a big disagreement, check news"
+     "model 53% vs market 20%: a big disagreement, check news"
     ]
    },
    {
@@ -3088,30 +2473,26 @@
     "best": {
      "book": "fanduel",
      "side": "Over",
-     "line": 7.5,
-     "american": -118,
-     "break_even": 0.5413,
-     "p_model": 0.712,
-     "p_market": 0.513,
-     "p_bet": 0.617,
+     "line": 10.5,
+     "american": 162,
+     "break_even": 0.3817,
+     "p_model": 0.596,
+     "p_market": 0.402,
+     "p_bet": 0.499,
      "p_push": 0.0,
-     "ev_per_dollar": 0.1406,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "ev_per_dollar": 0.3067,
+     "alt": true,
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
     "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 7.5,
-    "vs_fanduel_main": {
-     "line": 7.5,
-     "american": -118,
-     "ev_gain": 0.0
-    },
+    "main_line_home_or_over": 10.0,
+    "vs_fanduel_main": null,
     "flags": [
-     "model 71% vs market 51%: a big disagreement, check news"
+     "model 60% vs market 40%: a big disagreement, check news"
     ]
    },
    {
@@ -3121,69 +2502,36 @@
     "best": {
      "book": "fanduel",
      "side": "NE",
-     "line": 2.5,
-     "american": -104,
-     "break_even": 0.5098,
-     "p_model": 0.596,
-     "p_market": 0.474,
-     "p_bet": 0.536,
+     "line": 5.5,
+     "american": -110,
+     "break_even": 0.5238,
+     "p_model": 0.792,
+     "p_market": 0.49,
+     "p_bet": 0.657,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0507,
+     "ev_per_dollar": 0.2535,
      "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 4,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 2.5,
-    "vs_fanduel_main": {
-     "line": 2.5,
-     "american": -104,
-     "ev_gain": 0.0
-    },
-    "flags": [
-     "model 60% vs market 47%: a big disagreement, check news"
-    ]
-   },
-   {
-    "market": "q3_moneyline",
-    "period": "3rd quarter",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "BUF",
-     "line": null,
-     "american": -186,
-     "break_even": 0.6503,
-     "p_model": 0.718,
-     "p_market": 0.585,
-     "p_bet": 0.655,
-     "p_push": 0.092,
-     "ev_per_dollar": 0.0061,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
     "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": null,
+    "main_line_home_or_over": 5.5,
     "vs_fanduel_main": {
-     "line": null,
-     "american": -186,
+     "line": 5.5,
+     "american": -110,
      "ev_gain": 0.0
     },
     "flags": [
-     "model 72% vs market 58%: a big disagreement, check news"
+     "model 79% vs market 49%: a big disagreement, check news"
     ]
    }
   ],
   "implied_points": {
-   "home": 22.2,
-   "away": 28.8
+   "home": 28.5,
+   "away": 25.5
   },
   "neighbors": 250,
   "method": "250 most similar games 2022-2026 by implied points, blended with the market's fair price at each line"
@@ -4673,7 +4021,7 @@
    "rain": {
     "status": "OK",
     "rain_chance": 0.0,
-    "wind_mph": 5.0,
+    "wind_mph": 3.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -7674,14 +7022,14 @@
    "opportunity": {
     "team": "BUF",
     "vs": "NE",
-    "team_pass_attempts": 28.6,
-    "team_rush_attempts": 34.5,
+    "team_pass_attempts": 28.8,
+    "team_rush_attempts": 33.4,
     "backup_qb": null,
     "plays": 62.8,
     "pass_ratio": 0.464,
-    "script_pass_multiplier": 0.982,
+    "script_pass_multiplier": 0.987,
     "weather_attempts_multiplier": 1.0,
-    "implied_margin": 6.5,
+    "implied_margin": -3.0,
     "missing_target_share": 0.142,
     "missing_carry_share": 0.0,
     "receivers": [
@@ -7717,7 +7065,7 @@
       },
       "player_id": "00-0037261",
       "sim": {
-       "targets_raw": 6.854,
+       "targets_raw": 6.894,
        "k": 50.0,
        "catch_rate": 0.7219,
        "ypr": 15.096,
@@ -7727,32 +7075,32 @@
       },
       "targets_mean": 6.1,
       "receptions_mean": 4.4,
-      "yards_mean": 66.7,
+      "yards_mean": 67.1,
       "yards_median": 58.6,
       "yards_p25_p75": [
        32.0,
        92.0
       ],
       "yards": {
-       "20": 0.867,
-       "30": 0.772,
-       "40": 0.715,
-       "50": 0.619,
-       "60": 0.513,
-       "70": 0.354,
-       "80": 0.292,
+       "20": 0.868,
+       "30": 0.773,
+       "40": 0.716,
+       "50": 0.626,
+       "60": 0.517,
+       "70": 0.357,
+       "80": 0.295,
        "90": 0.206,
        "100": 0.147,
-       "120": 0.123
+       "120": 0.125
       },
       "receptions": {
-       "2": 0.904,
-       "3": 0.774,
-       "4": 0.608,
-       "5": 0.436,
-       "6": 0.293,
-       "7": 0.185,
-       "8": 0.111
+       "2": 0.906,
+       "3": 0.773,
+       "4": 0.609,
+       "5": 0.442,
+       "6": 0.298,
+       "7": 0.186,
+       "8": 0.11
       },
       "targets_needed": {
        "50": 5,
@@ -7762,23 +7110,23 @@
        "100": 10
       },
       "targets_needed_chance": {
-       "50": 0.673,
-       "60": 0.532,
-       "70": 0.397,
-       "80": 0.289,
-       "100": 0.132
+       "50": 0.677,
+       "60": 0.539,
+       "70": 0.406,
+       "80": 0.291,
+       "100": 0.135
       },
       "yards_sim": {
-       "20": 0.867,
-       "30": 0.772,
-       "40": 0.715,
-       "50": 0.619,
-       "60": 0.513,
-       "70": 0.426,
-       "80": 0.349,
+       "20": 0.868,
+       "30": 0.773,
+       "40": 0.716,
+       "50": 0.626,
+       "60": 0.517,
+       "70": 0.431,
+       "80": 0.353,
        "90": 0.276,
-       "100": 0.218,
-       "120": 0.123
+       "100": 0.219,
+       "120": 0.125
       },
       "recal": {
        "snap_share": 0.665,
@@ -7788,49 +7136,49 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 92.5
+         "fanduel": 95.5
         },
-        "median": 92.5,
+        "median": 95.5,
         "n": 1,
-        "fair_over": 0.506,
-        "fair_line": 92.5,
+        "fair_over": 0.494,
+        "fair_line": 95.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 58.6,
-        "model_minus_median": -33.9
+        "model_minus_median": -36.9
        },
        "receptions": {
         "books": {
-         "fanduel": 3.5
+         "fanduel": 5.5
         },
-        "median": 3.5,
+        "median": 5.5,
         "n": 1,
-        "fair_over": 0.598,
-        "fair_line": 3.5,
+        "fair_over": 0.481,
+        "fair_line": 5.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [],
         "model": 4.4,
-        "model_minus_median": 0.9
+        "model_minus_median": -1.1
        }
       },
       "lean": {
        "lean": "receptions",
-       "edge_receptions": 0.01,
-       "edge_yards": -0.316,
-       "difference": 0.326,
+       "edge_receptions": -0.183,
+       "edge_yards": -0.322,
+       "difference": 0.139,
        "receptions": {
-        "line": 3.5,
-        "model": 0.608,
-        "market": 0.598
+        "line": 5.5,
+        "model": 0.298,
+        "market": 0.481
        },
        "yards": {
-        "line": 92.5,
-        "model": 0.19,
-        "market": 0.506
+        "line": 95.5,
+        "model": 0.172,
+        "market": 0.494
        }
       }
      },
@@ -7866,7 +7214,7 @@
       },
       "player_id": "00-0034827",
       "sim": {
-       "targets_raw": 7.251,
+       "targets_raw": 7.293,
        "k": 45.0,
        "catch_rate": 0.6541,
        "ypr": 14.78,
@@ -7874,34 +7222,34 @@
        "rain_catch": 1.0,
        "pool": "WR"
       },
-      "targets_mean": 6.4,
+      "targets_mean": 6.5,
       "receptions_mean": 4.2,
-      "yards_mean": 62.1,
-      "yards_median": 53.8,
+      "yards_mean": 62.2,
+      "yards_median": 55.0,
       "yards_p25_p75": [
-       29.0,
-       85.0
+       30.0,
+       87.0
       ],
       "yards": {
-       "20": 0.84,
-       "30": 0.748,
-       "40": 0.675,
-       "50": 0.578,
-       "60": 0.473,
-       "70": 0.271,
-       "80": 0.226,
-       "90": 0.148,
-       "100": 0.104,
+       "20": 0.842,
+       "30": 0.75,
+       "40": 0.677,
+       "50": 0.583,
+       "60": 0.475,
+       "70": 0.273,
+       "80": 0.227,
+       "90": 0.15,
+       "100": 0.106,
        "120": 0.102
       },
       "receptions": {
        "2": 0.889,
-       "3": 0.746,
-       "4": 0.569,
-       "5": 0.4,
-       "6": 0.262,
-       "7": 0.164,
-       "8": 0.096
+       "3": 0.745,
+       "4": 0.573,
+       "5": 0.407,
+       "6": 0.267,
+       "7": 0.16,
+       "8": 0.094
       },
       "targets_needed": {
        "50": 6,
@@ -7911,22 +7259,22 @@
        "100": 11
       },
       "targets_needed_chance": {
-       "50": 0.575,
-       "60": 0.447,
-       "70": 0.328,
-       "80": 0.232,
-       "100": 0.106
+       "50": 0.581,
+       "60": 0.45,
+       "70": 0.334,
+       "80": 0.237,
+       "100": 0.105
       },
       "yards_sim": {
-       "20": 0.84,
-       "30": 0.748,
-       "40": 0.675,
-       "50": 0.578,
-       "60": 0.473,
-       "70": 0.387,
-       "80": 0.304,
-       "90": 0.24,
-       "100": 0.183,
+       "20": 0.842,
+       "30": 0.75,
+       "40": 0.677,
+       "50": 0.583,
+       "60": 0.475,
+       "70": 0.391,
+       "80": 0.307,
+       "90": 0.244,
+       "100": 0.187,
        "120": 0.102
       },
       "recal": {
@@ -7937,19 +7285,49 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 49.5
+         "fanduel": 27.5
         },
-        "median": 49.5,
+        "median": 27.5,
         "n": 1,
         "fair_over": 0.494,
-        "fair_line": 49.5,
+        "fair_line": 27.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
-        "model": 53.8,
-        "model_minus_median": 4.3
+        "model": 55.0,
+        "model_minus_median": 27.5
+       },
+       "receptions": {
+        "books": {
+         "fanduel": 2.5
+        },
+        "median": 2.5,
+        "n": 1,
+        "fair_over": 0.472,
+        "fair_line": 2.5,
+        "outliers": [],
+        "alt_only_books": [],
+        "alt_books": [],
+        "model": 4.2,
+        "model_minus_median": 1.7
+       }
+      },
+      "lean": {
+       "lean": null,
+       "edge_receptions": 0.273,
+       "edge_yards": 0.282,
+       "difference": -0.009,
+       "receptions": {
+        "line": 2.5,
+        "model": 0.745,
+        "market": 0.472
+       },
+       "yards": {
+        "line": 27.5,
+        "model": 0.776,
+        "market": 0.494
        }
       }
      },
@@ -7990,7 +7368,7 @@
       },
       "player_id": "00-0038933",
       "sim": {
-       "targets_raw": 3.901,
+       "targets_raw": 3.924,
        "k": 7.43,
        "catch_rate": 0.6815,
        "ypr": 10.723,
@@ -8000,32 +7378,32 @@
       },
       "targets_mean": 3.5,
       "receptions_mean": 2.4,
-      "yards_mean": 25.4,
+      "yards_mean": 25.5,
       "yards_median": 20.1,
       "yards_p25_p75": [
        7.0,
-       37.0
+       38.0
       ],
       "yards": {
        "20": 0.505,
-       "30": 0.338,
-       "40": 0.258,
-       "50": 0.16,
-       "60": 0.101,
-       "70": 0.057,
-       "80": 0.039,
-       "90": 0.022,
-       "100": 0.012,
-       "120": 0.004
+       "30": 0.341,
+       "40": 0.26,
+       "50": 0.161,
+       "60": 0.1,
+       "70": 0.06,
+       "80": 0.043,
+       "90": 0.024,
+       "100": 0.013,
+       "120": 0.003
       },
       "receptions": {
-       "2": 0.628,
+       "2": 0.627,
        "3": 0.403,
-       "4": 0.236,
-       "5": 0.125,
+       "4": 0.237,
+       "5": 0.129,
        "6": 0.065,
-       "7": 0.031,
-       "8": 0.014
+       "7": 0.032,
+       "8": 0.017
       },
       "targets_needed": {
        "50": 7,
@@ -8037,21 +7415,21 @@
       "targets_needed_chance": {
        "50": 0.114,
        "60": 0.039,
-       "70": 0.021,
-       "80": 0.011,
+       "70": 0.022,
+       "80": 0.013,
        "100": 0.002
       },
       "yards_sim": {
        "20": 0.505,
-       "30": 0.338,
-       "40": 0.258,
-       "50": 0.16,
-       "60": 0.101,
-       "70": 0.058,
-       "80": 0.034,
-       "90": 0.02,
-       "100": 0.012,
-       "120": 0.004
+       "30": 0.341,
+       "40": 0.26,
+       "50": 0.161,
+       "60": 0.1,
+       "70": 0.062,
+       "80": 0.038,
+       "90": 0.022,
+       "100": 0.013,
+       "120": 0.003
       },
       "recal": {
        "snap_share": 0.574,
@@ -8061,49 +7439,19 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 34.5
+         "fanduel": 42.5
         },
-        "median": 34.5,
+        "median": 42.5,
         "n": 1,
         "fair_over": 0.5,
-        "fair_line": 34.5,
+        "fair_line": 42.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 20.1,
-        "model_minus_median": -14.4
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 3.5
-        },
-        "median": 3.5,
-        "n": 1,
-        "fair_over": 0.445,
-        "fair_line": 3.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.4,
-        "model_minus_median": -1.1
-       }
-      },
-      "lean": {
-       "lean": null,
-       "edge_receptions": -0.209,
-       "edge_yards": -0.2,
-       "difference": -0.009,
-       "receptions": {
-        "line": 3.5,
-        "model": 0.236,
-        "market": 0.445
-       },
-       "yards": {
-        "line": 34.5,
-        "model": 0.3,
-        "market": 0.5
+        "model_minus_median": -22.4
        }
       }
      },
@@ -8139,7 +7487,7 @@
       },
       "player_id": "00-0035537",
       "sim": {
-       "targets_raw": 3.43,
+       "targets_raw": 3.45,
        "k": 4.85,
        "catch_rate": 0.8737,
        "ypr": 9.605,
@@ -8149,32 +7497,32 @@
       },
       "targets_mean": 3.0,
       "receptions_mean": 2.6,
-      "yards_mean": 25.3,
+      "yards_mean": 25.4,
       "yards_median": 18.2,
       "yards_p25_p75": [
        5.0,
-       36.0
+       38.0
       ],
       "yards": {
-       "20": 0.462,
-       "30": 0.314,
-       "40": 0.256,
-       "50": 0.172,
-       "60": 0.116,
-       "70": 0.068,
-       "80": 0.048,
-       "90": 0.033,
+       "20": 0.466,
+       "30": 0.319,
+       "40": 0.258,
+       "50": 0.174,
+       "60": 0.117,
+       "70": 0.069,
+       "80": 0.046,
+       "90": 0.032,
        "100": 0.024,
        "120": 0.009
       },
       "receptions": {
-       "2": 0.655,
-       "3": 0.44,
+       "2": 0.654,
+       "3": 0.45,
        "4": 0.282,
-       "5": 0.17,
+       "5": 0.171,
        "6": 0.1,
-       "7": 0.055,
-       "8": 0.03
+       "7": 0.056,
+       "8": 0.032
       },
       "targets_needed": {
        "50": 6,
@@ -8184,22 +7532,22 @@
        "100": 12
       },
       "targets_needed_chance": {
-       "50": 0.141,
-       "60": 0.048,
+       "50": 0.139,
+       "60": 0.049,
        "70": 0.029,
-       "80": 0.016,
+       "80": 0.017,
        "100": 0.006
       },
       "yards_sim": {
-       "20": 0.462,
-       "30": 0.314,
-       "40": 0.256,
-       "50": 0.172,
-       "60": 0.116,
-       "70": 0.08,
-       "80": 0.054,
-       "90": 0.035,
-       "100": 0.024,
+       "20": 0.466,
+       "30": 0.319,
+       "40": 0.258,
+       "50": 0.174,
+       "60": 0.117,
+       "70": 0.081,
+       "80": 0.052,
+       "90": 0.034,
+       "100": 0.023,
        "120": 0.009
       },
       "recal": {
@@ -8210,19 +7558,19 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 16.5
+         "fanduel": 5.5
         },
-        "median": 16.5,
+        "median": 5.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 16.5,
+        "fair_over": 0.494,
+        "fair_line": 5.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 18.2,
-        "model_minus_median": 1.7
+        "model_minus_median": 12.7
        }
       }
      },
@@ -8258,7 +7606,7 @@
       },
       "player_id": "00-0035689",
       "sim": {
-       "targets_raw": 2.566,
+       "targets_raw": 2.581,
        "k": 50.0,
        "catch_rate": 0.627,
        "ypr": 9.4,
@@ -8267,18 +7615,18 @@
        "pool": "TE"
       },
       "targets_mean": 2.3,
-      "receptions_mean": 1.4,
-      "yards_mean": 13.5,
+      "receptions_mean": 1.5,
+      "yards_mean": 13.7,
       "yards_median": 9.3,
       "yards_p25_p75": [
        0.0,
        20.0
       ],
       "yards": {
-       "20": 0.261,
-       "30": 0.128,
-       "40": 0.071,
-       "50": 0.034,
+       "20": 0.266,
+       "30": 0.134,
+       "40": 0.075,
+       "50": 0.035,
        "60": 0.015,
        "70": 0.012,
        "80": 0.006,
@@ -8287,13 +7635,13 @@
        "120": 0.0
       },
       "receptions": {
-       "2": 0.412,
-       "3": 0.186,
-       "4": 0.07,
-       "5": 0.024,
+       "2": 0.423,
+       "3": 0.189,
+       "4": 0.073,
+       "5": 0.025,
        "6": 0.007,
        "7": 0.002,
-       "8": 0.001
+       "8": 0.0
       },
       "targets_needed": {
        "50": 9,
@@ -8310,10 +7658,10 @@
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.261,
-       "30": 0.128,
-       "40": 0.071,
-       "50": 0.034,
+       "20": 0.266,
+       "30": 0.134,
+       "40": 0.075,
+       "50": 0.035,
        "60": 0.015,
        "70": 0.007,
        "80": 0.003,
@@ -8325,24 +7673,6 @@
        "snap_share": 0.681,
        "snap_share_last3": 0.677,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 6.5
-        },
-        "median": 6.5,
-        "n": 1,
-        "fair_over": 0.506,
-        "fair_line": 6.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 9.3,
-        "model_minus_median": 2.8
-       }
       }
      },
      {
@@ -8377,7 +7707,7 @@
       },
       "player_id": "00-0037248",
       "sim": {
-       "targets_raw": 1.675,
+       "targets_raw": 1.685,
        "k": 50.0,
        "catch_rate": 0.8064,
        "ypr": 8.926,
@@ -8391,23 +7721,23 @@
       "yards_median": 6.0,
       "yards_p25_p75": [
        0.0,
-       17.0
+       16.0
       ],
       "yards": {
-       "20": 0.193,
-       "30": 0.1,
-       "40": 0.061,
+       "20": 0.192,
+       "30": 0.102,
+       "40": 0.062,
        "50": 0.034,
        "60": 0.019,
        "70": 0.014,
-       "80": 0.007,
+       "80": 0.008,
        "90": 0.004,
        "100": 0.002,
        "120": 0.0
       },
       "receptions": {
-       "2": 0.343,
-       "3": 0.132,
+       "2": 0.34,
+       "3": 0.131,
        "4": 0.043,
        "5": 0.012,
        "6": 0.003,
@@ -8422,20 +7752,20 @@
        "100": 14
       },
       "targets_needed_chance": {
-       "50": 0.003,
+       "50": 0.002,
        "60": 0.0,
        "70": 0.0,
        "80": 0.0,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.193,
-       "30": 0.1,
-       "40": 0.061,
+       "20": 0.192,
+       "30": 0.102,
+       "40": 0.062,
        "50": 0.034,
        "60": 0.019,
        "70": 0.011,
-       "80": 0.005,
+       "80": 0.006,
        "90": 0.003,
        "100": 0.002,
        "120": 0.0
@@ -8444,24 +7774,6 @@
        "snap_share": 0.601,
        "snap_share_last3": 0.587,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.492,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 6.0,
-        "model_minus_median": 1.5
-       }
       }
      }
     ],
@@ -8488,51 +7800,51 @@
       },
       "player_id": "00-0037248",
       "sim": {
-       "carries_raw": 25.204,
+       "carries_raw": 24.34,
        "k": 26.02,
        "ypc": 4.488
       },
-      "carries_mean": 20.7,
-      "yards_mean": 93.0,
-      "yards_median": 85.8,
+      "carries_mean": 20.0,
+      "yards_mean": 89.7,
+      "yards_median": 82.8,
       "yards_p25_p75": [
-       59.0,
-       119.0
+       57.0,
+       115.0
       ],
       "yards": {
-       "30": 0.956,
-       "40": 0.902,
-       "50": 0.822,
-       "60": 0.733,
-       "70": 0.644,
-       "80": 0.553,
-       "100": 0.379,
-       "120": 0.241
+       "30": 0.948,
+       "40": 0.89,
+       "50": 0.808,
+       "60": 0.715,
+       "70": 0.621,
+       "80": 0.526,
+       "100": 0.353,
+       "120": 0.221
       },
       "carries": {
-       "8": 0.979,
-       "10": 0.949,
-       "12": 0.9,
-       "15": 0.765,
-       "18": 0.62,
-       "20": 0.514
+       "8": 0.976,
+       "10": 0.937,
+       "12": 0.887,
+       "15": 0.74,
+       "18": 0.584,
+       "20": 0.475
       },
       "book_lines": {
        "rushing_yards": {
         "books": {
-         "fanduel": 70.5
+         "fanduel": 46.5
         },
-        "median": 70.5,
+        "median": 46.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 70.5,
+        "fair_over": 0.506,
+        "fair_line": 46.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
-        "model": 85.8,
-        "model_minus_median": 15.3
+        "model": 82.8,
+        "model_minus_median": 36.3
        }
       }
      },
@@ -8558,21 +7870,21 @@
       },
       "player_id": "00-0039875",
       "sim": {
-       "carries_raw": 2.773,
+       "carries_raw": 2.678,
        "k": 9.72,
        "ypc": 3.981
       },
-      "carries_mean": 2.8,
-      "yards_mean": 11.2,
+      "carries_mean": 2.7,
+      "yards_mean": 11.0,
       "yards_median": 7.3,
       "yards_p25_p75": [
        2.0,
        16.0
       ],
       "yards": {
-       "30": 0.081,
-       "40": 0.038,
-       "50": 0.035,
+       "30": 0.075,
+       "40": 0.039,
+       "50": 0.034,
        "60": 0.021,
        "70": 0.013,
        "80": 0.007,
@@ -8580,30 +7892,12 @@
        "120": 0.0
       },
       "carries": {
-       "8": 0.028,
-       "10": 0.007,
-       "12": 0.005,
+       "8": 0.025,
+       "10": 0.006,
+       "12": 0.004,
        "15": 0.002,
        "18": 0.0,
        "20": 0.0
-      },
-      "book_lines": {
-       "rushing_yards": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.476,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 7.3,
-        "model_minus_median": 2.8
-       }
       }
      },
      {
@@ -8628,29 +7922,29 @@
       },
       "player_id": "00-0035537",
       "sim": {
-       "carries_raw": 1.888,
+       "carries_raw": 1.823,
        "k": 12.8,
        "ypc": 4.022
       },
       "carries_mean": 2.1,
-      "yards_mean": 8.5,
-      "yards_median": 5.4,
+      "yards_mean": 8.3,
+      "yards_median": 5.0,
       "yards_p25_p75": [
-       1.0,
+       0.0,
        12.0
       ],
       "yards": {
-       "30": 0.048,
-       "40": 0.024,
-       "50": 0.022,
-       "60": 0.013,
+       "30": 0.045,
+       "40": 0.022,
+       "50": 0.02,
+       "60": 0.012,
        "70": 0.007,
        "80": 0.003,
        "100": 0.0,
        "120": 0.0
       },
       "carries": {
-       "8": 0.007,
+       "8": 0.006,
        "10": 0.001,
        "12": 0.001,
        "15": 0.001,
@@ -8675,35 +7969,23 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.31,
-      "p100": 0.159,
-      "stars": 3,
+      "p80": 0.284,
+      "p100": 0.142,
+      "stars": 0,
       "targets": 6.7,
       "yds_pg": 59.8,
       "ex_pg": 0.75,
       "why": [
-       "team expected to score 29",
        "NE has allowed 9 receivers 80+ in 11 games",
-       "a teammate's absence adds targets",
-       "the FanDuel price moves this from 1 to 3 stars",
-       "model 31% vs FanDuel 75%: a big disagreement, check the QB and his role"
+       "a teammate's absence adds targets"
       ],
       "shadow": {
-       "p80": 0.333,
+       "p80": 0.306,
        "stars": 1,
        "season_share": 0.2,
        "last_game_share": 0.3,
        "candidate": "rising role"
       },
-      "book80": {
-       "book": "fanduel",
-       "american": -300,
-       "break_even": 0.75,
-       "blend": 0.537,
-       "model_minus_price": -0.44
-      },
-      "stars_model": 1,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "soft",
        "rank": 30,
@@ -8718,33 +8000,32 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.304,
-      "p100": 0.158,
+      "p80": 0.278,
+      "p100": 0.141,
       "stars": 0,
       "targets": 7.3,
       "yds_pg": 52.3,
       "ex_pg": 0.67,
       "why": [
-       "team expected to score 29",
        "NE has allowed 9 receivers 80+ in 11 games",
        "a teammate's absence adds targets",
-       "the FanDuel price moves this from 1 to 0 stars"
+       "model 28% vs FanDuel 8%: a big disagreement, check the QB and his role"
       ],
       "shadow": {
-       "p80": 0.325,
-       "stars": 1,
+       "p80": 0.299,
+       "stars": 0,
        "season_share": 0.203,
        "last_game_share": 0.3,
        "candidate": "rising role"
       },
       "book80": {
        "book": "fanduel",
-       "american": 320,
-       "break_even": 0.2381,
-       "blend": 0.27,
-       "model_minus_price": 0.066
+       "american": 1100,
+       "break_even": 0.0833,
+       "blend": 0.158,
+       "model_minus_price": 0.195
       },
-      "stars_model": 1,
+      "stars_model": 0,
       "star_basis": "model + FanDuel price",
       "gate": {
        "label": "soft",
@@ -8760,20 +8041,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.075,
-      "p100": 0.025,
+      "p80": 0.067,
+      "p100": 0.022,
       "stars": 0,
       "targets": 3.6,
       "yds_pg": 33.9,
       "ex_pg": 0.43,
       "why": [
-       "team expected to score 29",
        "NE has allowed 9 receivers 80+ in 11 games",
        "a teammate's absence adds targets",
        "back after missing 1 game(s); working back in (38% of snaps last game vs 62% before)"
       ],
       "shadow": {
-       "p80": 0.07,
+       "p80": 0.063,
        "stars": 0,
        "season_share": 0.144,
        "last_game_share": 0.1,
@@ -8793,10 +8073,10 @@
       },
       "book80": {
        "book": "fanduel",
-       "american": 850,
-       "break_even": 0.1053,
-       "blend": 0.089,
-       "model_minus_price": -0.03
+       "american": 1100,
+       "break_even": 0.0833,
+       "blend": 0.075,
+       "model_minus_price": -0.016
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -8814,19 +8094,18 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.016,
+      "p80": 0.014,
       "p100": 0.004,
       "stars": 0,
       "targets": 2.5,
       "yds_pg": 12.5,
       "ex_pg": 0.12,
       "why": [
-       "team expected to score 29",
        "NE has allowed 9 receivers 80+ in 11 games",
        "a teammate's absence adds targets"
       ],
       "shadow": {
-       "p80": 0.014,
+       "p80": 0.012,
        "stars": 0,
        "season_share": 0.089,
        "last_game_share": 0.05,
@@ -8846,22 +8125,22 @@
       "player": "James Cook",
       "player_id": "00-0037248",
       "pos": "RB",
-      "p80": 0.554,
-      "p100": 0.399,
-      "stars": 2,
+      "p80": 0.518,
+      "p100": 0.379,
+      "stars": 0,
       "carries": 22.6,
       "yds_pg": 103.9,
       "why": [
        "22.6 carries a game",
-       "favored by about 6",
-       "the FanDuel price moves this from 3 to 2 stars"
+       "the FanDuel price moves this from 3 to 0 stars",
+       "model 52% vs FanDuel 13%: a big disagreement, check the QB and his role"
       ],
       "book80": {
        "book": "fanduel",
-       "american": 132,
-       "break_even": 0.431,
-       "blend": 0.492,
-       "model_minus_price": 0.123
+       "american": 680,
+       "break_even": 0.1282,
+       "blend": 0.284,
+       "model_minus_price": 0.39
       },
       "stars_model": 3,
       "star_basis": "model + FanDuel price",
@@ -8877,7 +8156,7 @@
     "context": {
      "pass_yards_last5": 227.0,
      "pass_offense_rank": 18,
-     "implied": 28.75,
+     "implied": 25.5,
      "defense_g80_rank": 5,
      "defense_explosive_rank": 4
     },
@@ -8941,32 +8220,34 @@
       "best": {
        "book": "fanduel",
        "side": "Over",
-       "line": 99.5,
-       "american": 290,
-       "break_even": 0.2564,
-       "p_model": 0.383,
-       "p_market": 0.238,
-       "p_bet": 0.306,
-       "edge": 0.0493,
-       "ev_per_dollar": 0.1924,
+       "line": 69.5,
+       "american": 400,
+       "break_even": 0.2,
+       "p_model": 0.626,
+       "p_market": 0.194,
+       "p_bet": 0.388,
+       "edge": 0.1881,
+       "ev_per_dollar": 0.9407,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": true,
        "ladder": true
       },
-      "market_line": 70.5,
-      "market_fair_over_at_main": 0.5,
+      "market_line": 46.5,
+      "market_fair_over_at_main": 0.506,
       "books": [
        "fanduel"
       ],
-      "n_prices": 10,
+      "n_prices": 9,
       "same_line_prices": 0,
       "vs_fanduel_main": {
-       "fanduel_line": 70.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.1201
+       "fanduel_line": 46.5,
+       "fanduel_american": -118,
+       "ev_gain": 0.6483
       },
-      "flags": []
+      "flags": [
+       "model and market disagree on his role (model 84% vs market 51% over 46.5): check injury news and his role before betting"
+      ]
      },
      {
       "player": "DJ Moore",
@@ -8976,175 +8257,33 @@
       "best": {
        "book": "fanduel",
        "side": "Over",
-       "line": 59.5,
-       "american": 152,
-       "break_even": 0.3968,
-       "p_model": 0.478,
-       "p_market": 0.377,
-       "p_bet": 0.427,
-       "edge": 0.0303,
-       "ev_per_dollar": 0.0764,
+       "line": 49.5,
+       "american": 320,
+       "break_even": 0.2381,
+       "p_model": 0.588,
+       "p_market": 0.226,
+       "p_bet": 0.392,
+       "edge": 0.1541,
+       "ev_per_dollar": 0.6474,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": true,
        "ladder": true
       },
-      "market_line": 49.5,
+      "market_line": 27.5,
       "market_fair_over_at_main": 0.494,
       "books": [
        "fanduel"
       ],
-      "n_prices": 12,
+      "n_prices": 10,
       "same_line_prices": 0,
       "vs_fanduel_main": {
-       "fanduel_line": 49.5,
+       "fanduel_line": 27.5,
        "fanduel_american": -112,
-       "ev_gain": 0.0565
-      },
-      "flags": []
-     },
-     {
-      "player": "Dawson Knox",
-      "player_id": "00-0035689",
-      "pos": "TE",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 1.5,
-       "american": 182,
-       "break_even": 0.3546,
-       "p_model": 0.412,
-       "p_market": 0.332,
-       "p_bet": 0.371,
-       "edge": 0.0164,
-       "ev_per_dollar": 0.0462,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 1.5,
-      "market_fair_over_at_main": 0.332,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 3,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 1.5,
-       "fanduel_american": 182,
-       "ev_gain": 0.0
-      },
-      "flags": []
-     },
-     {
-      "player": "Ty Johnson",
-      "player_id": "00-0035537",
-      "pos": "RB",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 2.5,
-       "american": 146,
-       "break_even": 0.4065,
-       "p_model": 0.44,
-       "p_market": 0.38,
-       "p_bet": 0.409,
-       "edge": 0.0029,
-       "ev_per_dollar": 0.0072,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 2.5,
-      "market_fair_over_at_main": 0.38,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 6,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 2.5,
-       "fanduel_american": 146,
-       "ev_gain": 0.0
-      },
-      "flags": []
-     },
-     {
-      "player": "Khalil Shakir",
-      "player_id": "00-0037261",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 92.5,
-       "american": -112,
-       "break_even": 0.5283,
-       "p_model": 0.81,
-       "p_market": 0.494,
-       "p_bet": 0.671,
-       "edge": 0.1429,
-       "ev_per_dollar": 0.2705,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 92.5,
-      "market_fair_over_at_main": 0.506,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 9,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 92.5,
-       "fanduel_american": -112,
-       "ev_gain": 0.0
+       "ev_gain": 0.4214
       },
       "flags": [
-       "model and market disagree on his role (model 19% vs market 51% over 92.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Dalton Kincaid",
-      "player_id": "00-0038933",
-      "pos": "TE",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 34.5,
-       "american": -114,
-       "break_even": 0.5327,
-       "p_model": 0.7,
-       "p_market": 0.5,
-       "p_bet": 0.604,
-       "edge": 0.0714,
-       "ev_per_dollar": 0.134,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 34.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 13,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 34.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 30% vs market 50% over 34.5): check injury news and his role before betting"
+       "model and market disagree on his role (model 78% vs market 49% over 27.5): check injury news and his role before betting"
       ]
      },
      {
@@ -9156,32 +8295,180 @@
        "book": "fanduel",
        "side": "Under",
        "line": 3.5,
-       "american": -146,
-       "break_even": 0.5935,
-       "p_model": 0.764,
-       "p_market": 0.555,
-       "p_bet": 0.668,
-       "edge": 0.0741,
-       "ev_per_dollar": 0.1249,
+       "american": 174,
+       "break_even": 0.365,
+       "p_model": 0.763,
+       "p_market": 0.341,
+       "p_bet": 0.563,
+       "edge": 0.1984,
+       "ev_per_dollar": 0.5436,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
       "market_line": 3.5,
-      "market_fair_over_at_main": 0.445,
+      "market_fair_over_at_main": 0.659,
       "books": [
        "fanduel"
       ],
-      "n_prices": 7,
+      "n_prices": 5,
       "same_line_prices": 1,
       "vs_fanduel_main": {
        "fanduel_line": 3.5,
-       "fanduel_american": -146,
+       "fanduel_american": 174,
        "ev_gain": 0.0
       },
       "flags": [
-       "model and market disagree on his role (model 24% vs market 45% over 3.5): check injury news and his role before betting"
+       "model and market disagree on his role (model 24% vs market 66% over 3.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "Khalil Shakir",
+      "player_id": "00-0037261",
+      "pos": "WR",
+      "market": "receiving_yards",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 95.5,
+       "american": -118,
+       "break_even": 0.5413,
+       "p_model": 0.828,
+       "p_market": 0.506,
+       "p_bet": 0.69,
+       "edge": 0.1485,
+       "ev_per_dollar": 0.2744,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 95.5,
+      "market_fair_over_at_main": 0.494,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 5,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 95.5,
+       "fanduel_american": -118,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 17% vs market 49% over 95.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "DJ Moore",
+      "player_id": "00-0034827",
+      "pos": "WR",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Over",
+       "line": 2.5,
+       "american": -102,
+       "break_even": 0.505,
+       "p_model": 0.745,
+       "p_market": 0.472,
+       "p_bet": 0.618,
+       "edge": 0.1127,
+       "ev_per_dollar": 0.2232,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 2.5,
+      "market_fair_over_at_main": 0.472,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 6,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 2.5,
+       "fanduel_american": -102,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 74% vs market 47% over 2.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "Dalton Kincaid",
+      "player_id": "00-0038933",
+      "pos": "TE",
+      "market": "receiving_yards",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 42.5,
+       "american": -114,
+       "break_even": 0.5327,
+       "p_model": 0.768,
+       "p_market": 0.5,
+       "p_bet": 0.645,
+       "edge": 0.1126,
+       "ev_per_dollar": 0.2114,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 42.5,
+      "market_fair_over_at_main": 0.5,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 8,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 42.5,
+       "fanduel_american": -114,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 23% vs market 50% over 42.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "Khalil Shakir",
+      "player_id": "00-0037261",
+      "pos": "WR",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 5.5,
+       "american": -125,
+       "break_even": 0.5556,
+       "p_model": 0.702,
+       "p_market": 0.519,
+       "p_bet": 0.615,
+       "edge": 0.0591,
+       "ev_per_dollar": 0.1063,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 5.5,
+      "market_fair_over_at_main": 0.481,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 5,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 5.5,
+       "fanduel_american": -125,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 30% vs market 48% over 5.5): check injury news and his role before betting"
       ]
      }
     ],
@@ -15136,7 +14423,7 @@
    "rain": {
     "status": "OK",
     "rain_chance": 0.0,
-    "wind_mph": 5.0,
+    "wind_mph": 3.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -18051,8 +17338,8 @@
    "opportunity": {
     "team": "NE",
     "vs": "BUF",
-    "team_pass_attempts": 30.2,
-    "team_rush_attempts": 28.3,
+    "team_pass_attempts": 30.0,
+    "team_rush_attempts": 29.3,
     "backup_qb": {
      "starter": "Tommy DeVito",
      "usual": "D.Maye",
@@ -18062,9 +17349,9 @@
     },
     "plays": 59.4,
     "pass_ratio": 0.514,
-    "script_pass_multiplier": 0.989,
+    "script_pass_multiplier": 0.984,
     "weather_attempts_multiplier": 1.0,
-    "implied_margin": -6.5,
+    "implied_margin": 3.0,
     "missing_target_share": 0.096,
     "missing_carry_share": 0.146,
     "receivers": [
@@ -18100,7 +17387,7 @@
       },
       "player_id": "00-0038621",
       "sim": {
-       "targets_raw": 5.756,
+       "targets_raw": 5.723,
        "k": 19.14,
        "catch_rate": 0.5882,
        "ypr": 13.3,
@@ -18110,29 +17397,29 @@
       },
       "targets_mean": 5.1,
       "receptions_mean": 3.0,
-      "yards_mean": 36.4,
+      "yards_mean": 36.2,
       "yards_median": 29.7,
       "yards_p25_p75": [
-       14.0,
+       13.0,
        52.0
       ],
       "yards": {
-       "20": 0.657,
-       "30": 0.5,
-       "40": 0.417,
+       "20": 0.652,
+       "30": 0.499,
+       "40": 0.415,
        "50": 0.295,
-       "60": 0.207,
-       "70": 0.141,
-       "80": 0.101,
-       "90": 0.068,
+       "60": 0.209,
+       "70": 0.14,
+       "80": 0.1,
+       "90": 0.066,
        "100": 0.04,
-       "120": 0.016
+       "120": 0.015
       },
       "receptions": {
-       "2": 0.755,
-       "3": 0.545,
-       "4": 0.35,
-       "5": 0.208,
+       "2": 0.753,
+       "3": 0.541,
+       "4": 0.348,
+       "5": 0.207,
        "6": 0.114,
        "7": 0.058,
        "8": 0.028
@@ -18146,22 +17433,22 @@
       },
       "targets_needed_chance": {
        "50": 0.185,
-       "60": 0.119,
-       "70": 0.075,
-       "80": 0.025,
+       "60": 0.12,
+       "70": 0.076,
+       "80": 0.027,
        "100": 0.005
       },
       "yards_sim": {
-       "20": 0.657,
-       "30": 0.5,
-       "40": 0.417,
+       "20": 0.652,
+       "30": 0.499,
+       "40": 0.415,
        "50": 0.295,
-       "60": 0.207,
-       "70": 0.142,
-       "80": 0.097,
-       "90": 0.067,
-       "100": 0.04,
-       "120": 0.016
+       "60": 0.209,
+       "70": 0.141,
+       "80": 0.096,
+       "90": 0.065,
+       "100": 0.041,
+       "120": 0.015
       },
       "recal": {
        "snap_share": 0.59,
@@ -18171,19 +17458,19 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 33.5
+         "fanduel": 61.5
         },
-        "median": 33.5,
+        "median": 61.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 33.5,
+        "fair_over": 0.506,
+        "fair_line": 61.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 29.7,
-        "model_minus_median": -3.8
+        "model_minus_median": -31.8
        },
        "receptions": {
         "books": {
@@ -18191,7 +17478,7 @@
         },
         "median": 3.5,
         "n": 1,
-        "fair_over": 0.414,
+        "fair_over": 0.567,
         "fair_line": 3.5,
         "outliers": [],
         "alt_only_books": [],
@@ -18201,19 +17488,19 @@
        }
       },
       "lean": {
-       "lean": null,
-       "edge_receptions": -0.064,
-       "edge_yards": -0.029,
-       "difference": -0.035,
+       "lean": "receptions",
+       "edge_receptions": -0.219,
+       "edge_yards": -0.309,
+       "difference": 0.09,
        "receptions": {
         "line": 3.5,
-        "model": 0.35,
-        "market": 0.414
+        "model": 0.348,
+        "market": 0.567
        },
        "yards": {
-        "line": 33.5,
-        "model": 0.471,
-        "market": 0.5
+        "line": 61.5,
+        "model": 0.197,
+        "market": 0.506
        },
        "qb_depth": "Tommy DeVito throws 2.0 yards shorter than D.Maye: fewer yards per catch, catches hold"
       }
@@ -18250,7 +17537,7 @@
       },
       "player_id": "00-0033090",
       "sim": {
-       "targets_raw": 4.508,
+       "targets_raw": 4.483,
        "k": 50.0,
        "catch_rate": 0.7728,
        "ypr": 11.292,
@@ -18260,31 +17547,31 @@
       },
       "targets_mean": 4.0,
       "receptions_mean": 3.1,
-      "yards_mean": 32.1,
+      "yards_mean": 32.0,
       "yards_median": 27.3,
       "yards_p25_p75": [
        13.0,
        46.0
       ],
       "yards": {
-       "20": 0.632,
-       "30": 0.459,
-       "40": 0.354,
-       "50": 0.232,
-       "60": 0.144,
+       "20": 0.631,
+       "30": 0.457,
+       "40": 0.348,
+       "50": 0.23,
+       "60": 0.145,
        "70": 0.097,
-       "80": 0.061,
+       "80": 0.062,
        "90": 0.04,
-       "100": 0.022,
+       "100": 0.021,
        "120": 0.005
       },
       "receptions": {
-       "2": 0.784,
-       "3": 0.571,
-       "4": 0.377,
-       "5": 0.221,
-       "6": 0.122,
-       "7": 0.059,
+       "2": 0.781,
+       "3": 0.573,
+       "4": 0.371,
+       "5": 0.222,
+       "6": 0.118,
+       "7": 0.06,
        "8": 0.027
       },
       "targets_needed": {
@@ -18295,22 +17582,22 @@
        "100": 13
       },
       "targets_needed_chance": {
-       "50": 0.144,
-       "60": 0.082,
-       "70": 0.042,
-       "80": 0.01,
-       "100": 0.003
+       "50": 0.141,
+       "60": 0.081,
+       "70": 0.043,
+       "80": 0.011,
+       "100": 0.002
       },
       "yards_sim": {
-       "20": 0.632,
-       "30": 0.459,
-       "40": 0.354,
-       "50": 0.232,
-       "60": 0.144,
-       "70": 0.089,
-       "80": 0.052,
+       "20": 0.631,
+       "30": 0.457,
+       "40": 0.348,
+       "50": 0.23,
+       "60": 0.145,
+       "70": 0.088,
+       "80": 0.053,
        "90": 0.033,
-       "100": 0.019,
+       "100": 0.018,
        "120": 0.005
       },
       "recal": {
@@ -18321,19 +17608,19 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 20.5
+         "fanduel": 37.5
         },
-        "median": 20.5,
+        "median": 37.5,
         "n": 1,
         "fair_over": 0.5,
-        "fair_line": 20.5,
+        "fair_line": 37.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 27.3,
-        "model_minus_median": 6.8
+        "model_minus_median": -10.2
        },
        "receptions": {
         "books": {
@@ -18341,7 +17628,7 @@
         },
         "median": 2.5,
         "n": 1,
-        "fair_over": 0.428,
+        "fair_over": 0.579,
         "fair_line": 2.5,
         "outliers": [],
         "alt_only_books": [],
@@ -18351,18 +17638,18 @@
        }
       },
       "lean": {
-       "lean": null,
-       "edge_receptions": 0.143,
-       "edge_yards": 0.124,
-       "difference": 0.019,
+       "lean": "receptions",
+       "edge_receptions": -0.006,
+       "edge_yards": -0.126,
+       "difference": 0.12,
        "receptions": {
         "line": 2.5,
-        "model": 0.571,
-        "market": 0.428
+        "model": 0.573,
+        "market": 0.579
        },
        "yards": {
-        "line": 20.5,
-        "model": 0.624,
+        "line": 37.5,
+        "model": 0.374,
         "market": 0.5
        },
        "qb_depth": "Tommy DeVito throws 2.0 yards shorter than D.Maye: fewer yards per catch, catches hold"
@@ -18400,7 +17687,7 @@
       },
       "player_id": "00-0041395",
       "sim": {
-       "targets_raw": 3.784,
+       "targets_raw": 3.762,
        "k": 50.0,
        "catch_rate": 0.6565,
        "ypr": 12.935,
@@ -18408,34 +17695,34 @@
        "rain_catch": 1.0,
        "pool": "TE"
       },
-      "targets_mean": 3.4,
+      "targets_mean": 3.3,
       "receptions_mean": 2.2,
-      "yards_mean": 25.9,
+      "yards_mean": 25.6,
       "yards_median": 20.9,
       "yards_p25_p75": [
        8.0,
-       38.0
+       37.0
       ],
       "yards": {
-       "20": 0.507,
-       "30": 0.354,
-       "40": 0.26,
-       "50": 0.16,
-       "60": 0.101,
+       "20": 0.502,
+       "30": 0.352,
+       "40": 0.253,
+       "50": 0.158,
+       "60": 0.1,
        "70": 0.068,
-       "80": 0.044,
-       "90": 0.026,
-       "100": 0.013,
-       "120": 0.004
+       "80": 0.042,
+       "90": 0.024,
+       "100": 0.012,
+       "120": 0.003
       },
       "receptions": {
-       "2": 0.621,
-       "3": 0.372,
-       "4": 0.193,
-       "5": 0.086,
-       "6": 0.037,
-       "7": 0.015,
-       "8": 0.006
+       "2": 0.61,
+       "3": 0.365,
+       "4": 0.189,
+       "5": 0.087,
+       "6": 0.035,
+       "7": 0.013,
+       "8": 0.005
       },
       "targets_needed": {
        "50": 7,
@@ -18445,23 +17732,23 @@
        "100": 13
       },
       "targets_needed_chance": {
-       "50": 0.078,
-       "60": 0.039,
+       "50": 0.076,
+       "60": 0.037,
        "70": 0.008,
-       "80": 0.004,
+       "80": 0.003,
        "100": 0.001
       },
       "yards_sim": {
-       "20": 0.507,
-       "30": 0.354,
-       "40": 0.26,
-       "50": 0.16,
-       "60": 0.101,
+       "20": 0.502,
+       "30": 0.352,
+       "40": 0.253,
+       "50": 0.158,
+       "60": 0.1,
        "70": 0.059,
-       "80": 0.035,
-       "90": 0.021,
-       "100": 0.012,
-       "120": 0.004
+       "80": 0.033,
+       "90": 0.019,
+       "100": 0.011,
+       "120": 0.003
       },
       "recal": {
        "snap_share": 0.624,
@@ -18471,49 +17758,49 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 76.5
+         "fanduel": 61.5
         },
-        "median": 76.5,
+        "median": 61.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 76.5,
+        "fair_over": 0.494,
+        "fair_line": 61.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 20.9,
-        "model_minus_median": -55.6
+        "model_minus_median": -40.6
        },
        "receptions": {
         "books": {
-         "fanduel": 3.5
+         "fanduel": 2.5
         },
-        "median": 3.5,
+        "median": 2.5,
         "n": 1,
-        "fair_over": 0.583,
-        "fair_line": 3.5,
+        "fair_over": 0.51,
+        "fair_line": 2.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [],
         "model": 2.2,
-        "model_minus_median": -1.3
+        "model_minus_median": -0.3
        }
       },
       "lean": {
        "lean": "receptions",
-       "edge_receptions": -0.39,
-       "edge_yards": -0.449,
-       "difference": 0.059,
+       "edge_receptions": -0.145,
+       "edge_yards": -0.4,
+       "difference": 0.255,
        "receptions": {
-        "line": 3.5,
-        "model": 0.193,
-        "market": 0.583
+        "line": 2.5,
+        "model": 0.365,
+        "market": 0.51
        },
        "yards": {
-        "line": 76.5,
-        "model": 0.051,
-        "market": 0.5
+        "line": 61.5,
+        "model": 0.094,
+        "market": 0.494
        },
        "qb_depth": "Tommy DeVito throws 2.0 yards shorter than D.Maye: fewer yards per catch, catches hold"
       }
@@ -18550,7 +17837,7 @@
       },
       "player_id": "00-0036875",
       "sim": {
-       "targets_raw": 3.932,
+       "targets_raw": 3.909,
        "k": 50.0,
        "catch_rate": 0.7789,
        "ypr": 8.707,
@@ -18560,32 +17847,32 @@
       },
       "targets_mean": 3.5,
       "receptions_mean": 2.7,
-      "yards_mean": 21.5,
-      "yards_median": 17.1,
+      "yards_mean": 21.4,
+      "yards_median": 16.1,
       "yards_p25_p75": [
        6.0,
        31.0
       ],
       "yards": {
-       "20": 0.435,
-       "30": 0.255,
-       "40": 0.179,
-       "50": 0.107,
-       "60": 0.061,
-       "70": 0.043,
+       "20": 0.431,
+       "30": 0.253,
+       "40": 0.175,
+       "50": 0.104,
+       "60": 0.059,
+       "70": 0.045,
        "80": 0.029,
-       "90": 0.015,
+       "90": 0.016,
        "100": 0.007,
        "120": 0.002
       },
       "receptions": {
-       "2": 0.726,
+       "2": 0.723,
        "3": 0.497,
-       "4": 0.297,
-       "5": 0.159,
-       "6": 0.078,
+       "4": 0.292,
+       "5": 0.155,
+       "6": 0.077,
        "7": 0.034,
-       "8": 0.015
+       "8": 0.014
       },
       "targets_needed": {
        "50": 9,
@@ -18595,22 +17882,22 @@
        "100": 17
       },
       "targets_needed_chance": {
-       "50": 0.022,
-       "60": 0.01,
+       "50": 0.021,
+       "60": 0.009,
        "70": 0.002,
        "80": 0.001,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.435,
-       "30": 0.255,
-       "40": 0.179,
-       "50": 0.107,
-       "60": 0.061,
-       "70": 0.035,
+       "20": 0.431,
+       "30": 0.253,
+       "40": 0.175,
+       "50": 0.104,
+       "60": 0.059,
+       "70": 0.036,
        "80": 0.021,
        "90": 0.011,
-       "100": 0.005,
+       "100": 0.006,
        "120": 0.002
       },
       "recal": {
@@ -18621,51 +17908,20 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 24.5
+         "fanduel": 19.5
         },
-        "median": 24.5,
+        "median": 19.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 24.5,
+        "fair_over": 0.494,
+        "fair_line": 19.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
-        "model": 17.1,
-        "model_minus_median": -7.4
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.513,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.7,
-        "model_minus_median": -1.8
+        "model": 16.1,
+        "model_minus_median": -3.4
        }
-      },
-      "lean": {
-       "lean": "yards",
-       "edge_receptions": -0.354,
-       "edge_yards": -0.152,
-       "difference": -0.202,
-       "receptions": {
-        "line": 4.5,
-        "model": 0.159,
-        "market": 0.513
-       },
-       "yards": {
-        "line": 24.5,
-        "model": 0.348,
-        "market": 0.5
-       },
-       "qb_depth": "Tommy DeVito throws 2.0 yards shorter than D.Maye: fewer yards per catch, catches hold"
       }
      },
      {
@@ -18700,7 +17956,7 @@
       },
       "player_id": "00-0040563",
       "sim": {
-       "targets_raw": 3.956,
+       "targets_raw": 3.933,
        "k": 6.67,
        "catch_rate": 0.6021,
        "ypr": 11.792,
@@ -18710,31 +17966,31 @@
       },
       "targets_mean": 3.5,
       "receptions_mean": 2.1,
-      "yards_mean": 22.5,
-      "yards_median": 17.0,
+      "yards_mean": 22.4,
+      "yards_median": 16.1,
       "yards_p25_p75": [
        5.0,
        33.0
       ],
       "yards": {
        "20": 0.438,
-       "30": 0.288,
+       "30": 0.286,
        "40": 0.211,
-       "50": 0.134,
-       "60": 0.08,
-       "70": 0.044,
+       "50": 0.136,
+       "60": 0.082,
+       "70": 0.045,
        "80": 0.032,
-       "90": 0.019,
-       "100": 0.01,
+       "90": 0.018,
+       "100": 0.009,
        "120": 0.003
       },
       "receptions": {
-       "2": 0.564,
-       "3": 0.342,
-       "4": 0.186,
+       "2": 0.567,
+       "3": 0.335,
+       "4": 0.183,
        "5": 0.095,
        "6": 0.045,
-       "7": 0.019,
+       "7": 0.021,
        "8": 0.009
       },
       "targets_needed": {
@@ -18746,21 +18002,21 @@
       },
       "targets_needed_chance": {
        "50": 0.069,
-       "60": 0.021,
-       "70": 0.012,
-       "80": 0.004,
+       "60": 0.024,
+       "70": 0.014,
+       "80": 0.005,
        "100": 0.001
       },
       "yards_sim": {
        "20": 0.438,
-       "30": 0.288,
+       "30": 0.286,
        "40": 0.211,
-       "50": 0.134,
-       "60": 0.08,
-       "70": 0.047,
+       "50": 0.136,
+       "60": 0.082,
+       "70": 0.048,
        "80": 0.027,
-       "90": 0.017,
-       "100": 0.01,
+       "90": 0.016,
+       "100": 0.009,
        "120": 0.003
       },
       "recal": {
@@ -18806,7 +18062,7 @@
       },
       "player_id": "00-0033555",
       "sim": {
-       "targets_raw": 5.121,
+       "targets_raw": 5.092,
        "k": 50.0,
        "catch_rate": 0.583,
        "ypr": 12.196,
@@ -18816,32 +18072,32 @@
       },
       "targets_mean": 4.5,
       "receptions_mean": 2.6,
-      "yards_mean": 29.1,
+      "yards_mean": 28.9,
       "yards_median": 23.7,
       "yards_p25_p75": [
        10.0,
-       42.0
+       41.0
       ],
       "yards": {
-       "20": 0.565,
-       "30": 0.395,
-       "40": 0.31,
-       "50": 0.204,
-       "60": 0.127,
-       "70": 0.073,
-       "80": 0.051,
-       "90": 0.027,
+       "20": 0.567,
+       "30": 0.392,
+       "40": 0.303,
+       "50": 0.202,
+       "60": 0.125,
+       "70": 0.072,
+       "80": 0.05,
+       "90": 0.026,
        "100": 0.014,
        "120": 0.005
       },
       "receptions": {
-       "2": 0.705,
-       "3": 0.471,
-       "4": 0.277,
-       "5": 0.146,
-       "6": 0.07,
+       "2": 0.698,
+       "3": 0.473,
+       "4": 0.274,
+       "5": 0.14,
+       "6": 0.069,
        "7": 0.031,
-       "8": 0.012
+       "8": 0.014
       },
       "targets_needed": {
        "50": 8,
@@ -18851,21 +18107,21 @@
        "100": 16
       },
       "targets_needed_chance": {
-       "50": 0.121,
+       "50": 0.117,
        "60": 0.036,
-       "70": 0.021,
+       "70": 0.02,
        "80": 0.005,
-       "100": 0.0
+       "100": 0.001
       },
       "yards_sim": {
-       "20": 0.565,
-       "30": 0.395,
-       "40": 0.31,
-       "50": 0.204,
-       "60": 0.127,
-       "70": 0.08,
-       "80": 0.048,
-       "90": 0.03,
+       "20": 0.567,
+       "30": 0.392,
+       "40": 0.303,
+       "50": 0.202,
+       "60": 0.125,
+       "70": 0.079,
+       "80": 0.046,
+       "90": 0.029,
        "100": 0.018,
        "120": 0.005
       },
@@ -18877,34 +18133,51 @@
       "book_lines": {
        "receiving_yards": {
         "books": {
-         "fanduel": 19.5
+         "fanduel": 32.5
         },
-        "median": 19.5,
+        "median": 32.5,
         "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 19.5,
+        "fair_over": 0.506,
+        "fair_line": 32.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 23.7,
-        "model_minus_median": 4.2
+        "model_minus_median": -8.8
        },
        "receptions": {
         "books": {
-         "fanduel": 2.5
+         "fanduel": 4.5
         },
-        "median": 2.5,
+        "median": 4.5,
         "n": 1,
-        "fair_over": 0.41,
-        "fair_line": 2.5,
+        "fair_over": 0.575,
+        "fair_line": 4.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [],
         "model": 2.6,
-        "model_minus_median": 0.1
+        "model_minus_median": -1.9
        }
+      },
+      "lean": {
+       "lean": "yards",
+       "edge_receptions": -0.435,
+       "edge_yards": -0.137,
+       "difference": -0.298,
+       "receptions": {
+        "line": 4.5,
+        "model": 0.14,
+        "market": 0.575
+       },
+       "yards": {
+        "line": 32.5,
+        "model": 0.369,
+        "market": 0.506
+       },
+       "qb_depth": "Tommy DeVito throws 2.0 yards shorter than D.Maye: fewer yards per catch, catches hold"
       }
      },
      {
@@ -18939,7 +18212,7 @@
       },
       "player_id": "00-0037816",
       "sim": {
-       "targets_raw": 4.224,
+       "targets_raw": 4.2,
        "k": 3.0,
        "catch_rate": 0.549,
        "ypr": 12.838,
@@ -18949,29 +18222,29 @@
       },
       "targets_mean": 3.8,
       "receptions_mean": 2.1,
-      "yards_mean": 24.4,
-      "yards_median": 16.6,
+      "yards_mean": 24.2,
+      "yards_median": 15.7,
       "yards_p25_p75": [
-       4.0,
+       3.0,
        36.0
       ],
       "yards": {
-       "20": 0.442,
-       "30": 0.313,
-       "40": 0.249,
-       "50": 0.17,
-       "60": 0.119,
+       "20": 0.441,
+       "30": 0.309,
+       "40": 0.244,
+       "50": 0.164,
+       "60": 0.113,
        "70": 0.053,
-       "80": 0.044,
-       "90": 0.024,
+       "80": 0.045,
+       "90": 0.023,
        "100": 0.013,
-       "120": 0.01
+       "120": 0.009
       },
       "receptions": {
-       "2": 0.526,
-       "3": 0.327,
-       "4": 0.194,
-       "5": 0.112,
+       "2": 0.522,
+       "3": 0.322,
+       "4": 0.189,
+       "5": 0.107,
        "6": 0.061,
        "7": 0.034,
        "8": 0.018
@@ -18984,46 +18257,28 @@
        "100": 16
       },
       "targets_needed_chance": {
-       "50": 0.116,
+       "50": 0.113,
        "60": 0.055,
-       "70": 0.038,
+       "70": 0.039,
        "80": 0.017,
-       "100": 0.005
+       "100": 0.006
       },
       "yards_sim": {
-       "20": 0.442,
-       "30": 0.313,
-       "40": 0.249,
-       "50": 0.17,
-       "60": 0.119,
-       "70": 0.078,
-       "80": 0.051,
-       "90": 0.035,
-       "100": 0.022,
-       "120": 0.01
+       "20": 0.441,
+       "30": 0.309,
+       "40": 0.244,
+       "50": 0.164,
+       "60": 0.113,
+       "70": 0.077,
+       "80": 0.052,
+       "90": 0.034,
+       "100": 0.023,
+       "120": 0.009
       },
       "recal": {
        "snap_share": 0.577,
        "snap_share_last3": 0.5,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 38.5
-        },
-        "median": 38.5,
-        "n": 1,
-        "fair_over": 0.506,
-        "fair_line": 38.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 16.6,
-        "model_minus_median": -21.9
-       }
       }
      },
      {
@@ -19058,7 +18313,7 @@
       },
       "player_id": "00-0040131",
       "sim": {
-       "targets_raw": 1.706,
+       "targets_raw": 1.696,
        "k": 50.0,
        "catch_rate": 0.5086,
        "ypr": 15.103,
@@ -19066,32 +18321,32 @@
        "rain_catch": 1.0,
        "pool": "WR"
       },
-      "targets_mean": 1.6,
+      "targets_mean": 1.5,
       "receptions_mean": 0.8,
-      "yards_mean": 11.0,
+      "yards_mean": 10.9,
       "yards_median": 3.3,
       "yards_p25_p75": [
        0.0,
        16.0
       ],
       "yards": {
-       "20": 0.204,
+       "20": 0.202,
        "30": 0.116,
-       "40": 0.082,
-       "50": 0.045,
-       "60": 0.024,
+       "40": 0.08,
+       "50": 0.043,
+       "60": 0.023,
        "70": 0.014,
        "80": 0.009,
        "90": 0.004,
-       "100": 0.003,
+       "100": 0.002,
        "120": 0.001
       },
       "receptions": {
-       "2": 0.19,
-       "3": 0.053,
-       "4": 0.011,
+       "2": 0.188,
+       "3": 0.052,
+       "4": 0.012,
        "5": 0.002,
-       "6": 0.001,
+       "6": 0.0,
        "7": 0.0,
        "8": 0.0
       },
@@ -19110,53 +18365,21 @@
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.204,
+       "20": 0.202,
        "30": 0.116,
-       "40": 0.082,
-       "50": 0.045,
-       "60": 0.024,
-       "70": 0.013,
-       "80": 0.008,
+       "40": 0.08,
+       "50": 0.043,
+       "60": 0.023,
+       "70": 0.012,
+       "80": 0.007,
        "90": 0.004,
-       "100": 0.003,
+       "100": 0.002,
        "120": 0.001
       },
       "recal": {
        "snap_share": 0.509,
        "snap_share_last3": 0.623,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 0.5
-        },
-        "median": 0.5,
-        "n": 1,
-        "fair_over": 0.458,
-        "fair_line": 0.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 3.3,
-        "model_minus_median": 2.8
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 0.5
-        },
-        "median": 0.5,
-        "n": 1,
-        "fair_over": 0.462,
-        "fair_line": 0.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 0.8,
-        "model_minus_median": 0.3
-       }
       }
      }
     ],
@@ -19183,51 +18406,51 @@
       },
       "player_id": "00-0036875",
       "sim": {
-       "carries_raw": 15.588,
+       "carries_raw": 16.149,
        "k": 8.53,
        "ypc": 4.029
       },
-      "carries_mean": 13.0,
-      "yards_mean": 52.4,
-      "yards_median": 45.2,
+      "carries_mean": 13.5,
+      "yards_mean": 54.3,
+      "yards_median": 46.9,
       "yards_p25_p75": [
-       27.0,
-       70.0
+       28.0,
+       73.0
       ],
       "yards": {
-       "30": 0.711,
-       "40": 0.572,
-       "50": 0.473,
-       "60": 0.366,
-       "70": 0.278,
-       "80": 0.207,
-       "100": 0.097,
-       "120": 0.048
+       "30": 0.726,
+       "40": 0.589,
+       "50": 0.489,
+       "60": 0.385,
+       "70": 0.298,
+       "80": 0.225,
+       "100": 0.108,
+       "120": 0.057
       },
       "carries": {
-       "8": 0.795,
-       "10": 0.665,
-       "12": 0.603,
-       "15": 0.392,
-       "18": 0.219,
-       "20": 0.154
+       "8": 0.811,
+       "10": 0.69,
+       "12": 0.627,
+       "15": 0.415,
+       "18": 0.238,
+       "20": 0.171
       },
       "book_lines": {
        "rushing_yards": {
         "books": {
-         "fanduel": 61.5
+         "fanduel": 51.5
         },
-        "median": 61.5,
+        "median": 51.5,
         "n": 1,
-        "fair_over": 0.494,
-        "fair_line": 61.5,
+        "fair_over": 0.506,
+        "fair_line": 51.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
-        "model": 45.2,
-        "model_minus_median": -16.3
+        "model": 46.9,
+        "model_minus_median": -4.6
        }
       }
      },
@@ -19253,52 +18476,34 @@
       },
       "player_id": "00-0040556",
       "sim": {
-       "carries_raw": 10.823,
+       "carries_raw": 11.212,
        "k": 50.0,
        "ypc": 4.449
       },
-      "carries_mean": 9.2,
-      "yards_mean": 41.2,
-      "yards_median": 36.1,
+      "carries_mean": 9.6,
+      "yards_mean": 42.8,
+      "yards_median": 37.6,
       "yards_p25_p75": [
-       23.0,
-       54.0
+       24.0,
+       56.0
       ],
       "yards": {
-       "30": 0.612,
-       "40": 0.434,
-       "50": 0.335,
-       "60": 0.233,
-       "70": 0.157,
-       "80": 0.105,
-       "100": 0.033,
-       "120": 0.013
+       "30": 0.63,
+       "40": 0.46,
+       "50": 0.359,
+       "60": 0.252,
+       "70": 0.171,
+       "80": 0.116,
+       "100": 0.038,
+       "120": 0.017
       },
       "carries": {
-       "8": 0.632,
-       "10": 0.427,
-       "12": 0.348,
-       "15": 0.138,
-       "18": 0.034,
-       "20": 0.015
-      },
-      "book_lines": {
-       "rushing_yards": {
-        "books": {
-         "fanduel": 18.5
-        },
-        "median": 18.5,
-        "n": 1,
-        "fair_over": 0.512,
-        "fair_line": 18.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 36.1,
-        "model_minus_median": 17.6
-       }
+       "8": 0.661,
+       "10": 0.462,
+       "12": 0.377,
+       "15": 0.158,
+       "18": 0.043,
+       "20": 0.021
       }
      },
      {
@@ -19323,18 +18528,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.138,
-      "p100": 0.061,
+      "p80": 0.17,
+      "p100": 0.077,
       "stars": 0,
       "targets": 5.4,
       "yds_pg": 48.6,
       "ex_pg": 0.88,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.137,
+       "p80": 0.168,
        "stars": 0,
        "season_share": 0.167,
        "last_game_share": 0.15,
@@ -19342,10 +18548,10 @@
       },
       "book80": {
        "book": "fanduel",
-       "american": 920,
-       "break_even": 0.098,
-       "blend": 0.117,
-       "model_minus_price": 0.04
+       "american": 450,
+       "break_even": 0.1818,
+       "blend": 0.176,
+       "model_minus_price": -0.012
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -19363,18 +18569,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.107,
-      "p100": 0.044,
+      "p80": 0.132,
+      "p100": 0.056,
       "stars": 0,
       "targets": 4.9,
       "yds_pg": 42.2,
       "ex_pg": 0.75,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.107,
+       "p80": 0.132,
        "stars": 0,
        "season_share": 0.161,
        "last_game_share": 0.15,
@@ -19394,18 +18601,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.086,
-      "p100": 0.033,
+      "p80": 0.107,
+      "p100": 0.042,
       "stars": 0,
       "targets": 4.2,
       "yds_pg": 43.8,
       "ex_pg": 0.5,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.096,
+       "p80": 0.119,
        "stars": 0,
        "season_share": 0.154,
        "last_game_share": 0.25,
@@ -19425,19 +18633,20 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.082,
-      "p100": 0.031,
+      "p80": 0.101,
+      "p100": 0.04,
       "stars": 0,
       "targets": 4.3,
       "yds_pg": 38.7,
       "ex_pg": 0.33,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%",
        "listed Questionable (Shoulder): wait for the inactives before betting"
       ],
       "shadow": {
-       "p80": 0.062,
+       "p80": 0.078,
        "stars": 0,
        "season_share": 0.134,
        "last_game_share": 0.033,
@@ -19449,15 +18658,6 @@
         "listed Questionable (Shoulder): wait for the inactives before betting"
        ]
       },
-      "book80": {
-       "book": "fanduel",
-       "american": 1000,
-       "break_even": 0.0909,
-       "blend": 0.086,
-       "model_minus_price": -0.009
-      },
-      "stars_model": 0,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "tough",
        "rank": 6,
@@ -19472,19 +18672,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.052,
-      "p100": 0.018,
+      "p80": 0.065,
+      "p100": 0.023,
       "stars": 0,
       "targets": 3.6,
       "yds_pg": 33.5,
       "ex_pg": 0.5,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
-       "rain/wind in the forecast cuts his yards about 9%",
-       "model 5% vs FanDuel 46%: a big disagreement, check the QB and his role"
+       "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.054,
+       "p80": 0.068,
        "stars": 0,
        "season_share": 0.123,
        "last_game_share": 0.15,
@@ -19492,10 +18692,10 @@
       },
       "book80": {
        "book": "fanduel",
-       "american": 118,
-       "break_even": 0.4587,
-       "blend": 0.177,
-       "model_minus_price": -0.407
+       "american": 490,
+       "break_even": 0.1695,
+       "blend": 0.106,
+       "model_minus_price": -0.105
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -19513,18 +18713,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.05,
-      "p100": 0.018,
+      "p80": 0.063,
+      "p100": 0.023,
       "stars": 0,
       "targets": 3.8,
       "yds_pg": 28.7,
       "ex_pg": 0.29,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.041,
+       "p80": 0.052,
        "stars": 0,
        "season_share": 0.111,
        "last_game_share": 0.038,
@@ -19544,18 +18745,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.009,
-      "p100": 0.002,
+      "p80": 0.011,
+      "p100": 0.003,
       "stars": 0,
       "targets": 1.6,
       "yds_pg": 18.2,
       "ex_pg": 0.38,
       "why": [
+       "team expected to score 28",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.009,
+       "p80": 0.011,
        "stars": 0,
        "season_share": 0.053,
        "last_game_share": 0.05,
@@ -19575,21 +18777,22 @@
       "player": "Rhamondre Stevenson",
       "player_id": "00-0036875",
       "pos": "RB",
-      "p80": 0.159,
-      "p100": 0.096,
+      "p80": 0.172,
+      "p100": 0.112,
       "stars": 0,
       "carries": 12.5,
       "yds_pg": 49.5,
       "why": [
        "12.5 carries a game",
+       "favored by about 3",
        "a teammate's absence adds carries"
       ],
       "book80": {
        "book": "fanduel",
-       "american": 235,
-       "break_even": 0.2985,
-       "blend": 0.221,
-       "model_minus_price": -0.139
+       "american": 580,
+       "break_even": 0.1471,
+       "blend": 0.159,
+       "model_minus_price": 0.025
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -19605,7 +18808,7 @@
     "context": {
      "pass_yards_last5": 231.0,
      "pass_offense_rank": 13,
-     "implied": 22.25,
+     "implied": 28.5,
      "defense_g80_rank": 16,
      "defense_explosive_rank": 18
     },
@@ -19662,37 +18865,72 @@
    "best_bets": {
     "picks": [
      {
-      "player": "Hunter Henry",
-      "player_id": "00-0033090",
-      "pos": "TE",
-      "market": "receiving_yards",
+      "player": "Romeo Doubs",
+      "player_id": "00-0037816",
+      "pos": "WR",
+      "market": "receptions",
       "best": {
        "book": "fanduel",
        "side": "Over",
-       "line": 39.5,
-       "american": 320,
-       "break_even": 0.2381,
-       "p_model": 0.359,
-       "p_market": 0.22,
-       "p_bet": 0.285,
-       "edge": 0.0466,
-       "ev_per_dollar": 0.1957,
+       "line": 1.5,
+       "american": 136,
+       "break_even": 0.4237,
+       "p_model": 0.522,
+       "p_market": 0.396,
+       "p_bet": 0.459,
+       "edge": 0.0348,
+       "ev_per_dollar": 0.0821,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
       },
-      "market_line": 21.5,
-      "market_fair_over_at_main": 0.49,
+      "market_line": 1.5,
+      "market_fair_over_at_main": 0.396,
       "books": [
        "fanduel"
       ],
-      "n_prices": 10,
-      "same_line_prices": 0,
+      "n_prices": 3,
+      "same_line_prices": 1,
       "vs_fanduel_main": {
-       "fanduel_line": 21.5,
+       "fanduel_line": 1.5,
+       "fanduel_american": 136,
+       "ev_gain": 0.0
+      },
+      "flags": []
+     },
+     {
+      "player": "Eli Raridon",
+      "player_id": "00-0041395",
+      "pos": "TE",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 2.5,
+       "american": -110,
+       "break_even": 0.5238,
+       "p_model": 0.635,
+       "p_market": 0.49,
+       "p_bet": 0.564,
+       "edge": 0.04,
+       "ev_per_dollar": 0.0764,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 2.5,
+      "market_fair_over_at_main": 0.51,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 4,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 2.5,
        "fanduel_american": -110,
-       "ev_gain": 0.1473
+       "ev_gain": 0.0
       },
       "flags": []
      },
@@ -19703,61 +18941,30 @@
       "market": "receiving_yards",
       "best": {
        "book": "fanduel",
-       "side": "Over",
-       "line": 39.5,
-       "american": 350,
-       "break_even": 0.2222,
-       "p_model": 0.314,
-       "p_market": 0.214,
-       "p_bet": 0.261,
-       "edge": 0.0387,
-       "ev_per_dollar": 0.1741,
+       "side": "Under",
+       "line": 32.5,
+       "american": -112,
+       "break_even": 0.5283,
+       "p_model": 0.631,
+       "p_market": 0.494,
+       "p_bet": 0.564,
+       "edge": 0.0355,
+       "ev_per_dollar": 0.0672,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 19.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 6,
-      "same_line_prices": 0,
-      "vs_fanduel_main": null,
-      "flags": []
-     },
-     {
-      "player": "Hunter Henry",
-      "player_id": "00-0033090",
-      "pos": "TE",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 2.5,
-       "american": 118,
-       "break_even": 0.4587,
-       "p_model": 0.571,
-       "p_market": 0.428,
-       "p_bet": 0.5,
-       "edge": 0.0409,
-       "ev_per_dollar": 0.0892,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
-      "market_line": 2.5,
-      "market_fair_over_at_main": 0.428,
+      "market_line": 32.5,
+      "market_fair_over_at_main": 0.506,
       "books": [
        "fanduel"
       ],
-      "n_prices": 6,
+      "n_prices": 7,
       "same_line_prices": 1,
       "vs_fanduel_main": {
-       "fanduel_line": 2.5,
-       "fanduel_american": 118,
+       "fanduel_line": 32.5,
+       "fanduel_american": -112,
        "ev_gain": 0.0
       },
       "flags": []
@@ -19769,32 +18976,98 @@
       "market": "rushing_yards",
       "best": {
        "book": "fanduel",
-       "side": "Under",
-       "line": 61.5,
-       "american": -118,
-       "break_even": 0.5413,
-       "p_model": 0.648,
-       "p_market": 0.506,
-       "p_bet": 0.579,
-       "edge": 0.0374,
-       "ev_per_dollar": 0.069,
+       "side": "Over",
+       "line": 69.5,
+       "american": 320,
+       "break_even": 0.2381,
+       "p_model": 0.302,
+       "p_market": 0.211,
+       "p_bet": 0.254,
+       "edge": 0.016,
+       "ev_per_dollar": 0.0672,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": true,
+       "ladder": true
+      },
+      "market_line": 51.5,
+      "market_fair_over_at_main": 0.506,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 9,
+      "same_line_prices": 0,
+      "vs_fanduel_main": {
+       "fanduel_line": 51.5,
+       "fanduel_american": -118,
+       "ev_gain": 0.1627
+      },
+      "flags": []
+     },
+     {
+      "player": "Hunter Henry",
+      "player_id": "00-0033090",
+      "pos": "TE",
+      "market": "receiving_yards",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 37.5,
+       "american": -114,
+       "break_even": 0.5327,
+       "p_model": 0.626,
+       "p_market": 0.5,
+       "p_bet": 0.564,
+       "edge": 0.0312,
+       "ev_per_dollar": 0.0585,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
-      "market_line": 61.5,
+      "market_line": 37.5,
+      "market_fair_over_at_main": 0.5,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 6,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 37.5,
+       "fanduel_american": -114,
+       "ev_gain": 0.0
+      },
+      "flags": []
+     },
+     {
+      "player": "Rhamondre Stevenson",
+      "player_id": "00-0036875",
+      "pos": "RB",
+      "market": "receiving_yards",
+      "best": {
+       "book": "fanduel",
+       "side": "Over",
+       "line": 29.5,
+       "american": 320,
+       "break_even": 0.2381,
+       "p_model": 0.261,
+       "p_market": 0.223,
+       "p_bet": 0.241,
+       "edge": 0.003,
+       "ev_per_dollar": 0.0127,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": true,
+       "ladder": true
+      },
+      "market_line": 19.5,
       "market_fair_over_at_main": 0.494,
       "books": [
        "fanduel"
       ],
-      "n_prices": 10,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 61.5,
-       "fanduel_american": -118,
-       "ev_gain": 0.0
-      },
+      "n_prices": 4,
+      "same_line_prices": 0,
+      "vs_fanduel_main": null,
       "flags": []
      },
      {
@@ -19804,33 +19077,35 @@
       "market": "receptions",
       "best": {
        "book": "fanduel",
-       "side": "Over",
-       "line": 2.5,
-       "american": 128,
-       "break_even": 0.4386,
-       "p_model": 0.471,
-       "p_market": 0.41,
-       "p_bet": 0.44,
-       "edge": 0.0014,
-       "ev_per_dollar": 0.0033,
+       "side": "Under",
+       "line": 4.5,
+       "american": 120,
+       "break_even": 0.4545,
+       "p_model": 0.86,
+       "p_market": 0.425,
+       "p_bet": 0.681,
+       "edge": 0.226,
+       "ev_per_dollar": 0.4971,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
-      "market_line": 2.5,
-      "market_fair_over_at_main": 0.41,
+      "market_line": 4.5,
+      "market_fair_over_at_main": 0.575,
       "books": [
        "fanduel"
       ],
-      "n_prices": 6,
+      "n_prices": 4,
       "same_line_prices": 1,
       "vs_fanduel_main": {
-       "fanduel_line": 2.5,
-       "fanduel_american": 128,
+       "fanduel_line": 4.5,
+       "fanduel_american": 120,
        "ev_gain": 0.0
       },
-      "flags": []
+      "flags": [
+       "model and market disagree on his role (model 14% vs market 58% over 4.5): check injury news and his role before betting"
+      ]
      },
      {
       "player": "Eli Raridon",
@@ -19840,181 +19115,144 @@
       "best": {
        "book": "fanduel",
        "side": "Under",
-       "line": 76.5,
-       "american": -114,
-       "break_even": 0.5327,
-       "p_model": 0.949,
-       "p_market": 0.5,
-       "p_bet": 0.811,
-       "edge": 0.2786,
-       "ev_per_dollar": 0.523,
+       "line": 61.5,
+       "american": -118,
+       "break_even": 0.5413,
+       "p_model": 0.906,
+       "p_market": 0.506,
+       "p_bet": 0.758,
+       "edge": 0.2168,
+       "ev_per_dollar": 0.4006,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
-      "market_line": 76.5,
-      "market_fair_over_at_main": 0.5,
+      "market_line": 61.5,
+      "market_fair_over_at_main": 0.494,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 6,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 61.5,
+       "fanduel_american": -118,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 9% vs market 49% over 61.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "Rhamondre Stevenson",
+      "player_id": "00-0036875",
+      "pos": "RB",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 3.5,
+       "american": 152,
+       "break_even": 0.3968,
+       "p_model": 0.708,
+       "p_market": 0.371,
+       "p_bet": 0.545,
+       "edge": 0.1479,
+       "ev_per_dollar": 0.3727,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 3.5,
+      "market_fair_over_at_main": 0.629,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 5,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 3.5,
+       "fanduel_american": 152,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 29% vs market 63% over 3.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "DeMario Douglas",
+      "player_id": "00-0038621",
+      "pos": "WR",
+      "market": "receiving_yards",
+      "best": {
+       "book": "fanduel",
+       "side": "Under",
+       "line": 61.5,
+       "american": -112,
+       "break_even": 0.5283,
+       "p_model": 0.803,
+       "p_market": 0.494,
+       "p_bet": 0.666,
+       "edge": 0.1376,
+       "ev_per_dollar": 0.2604,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 61.5,
+      "market_fair_over_at_main": 0.506,
       "books": [
        "fanduel"
       ],
       "n_prices": 7,
       "same_line_prices": 1,
       "vs_fanduel_main": {
-       "fanduel_line": 76.5,
-       "fanduel_american": -114,
+       "fanduel_line": 61.5,
+       "fanduel_american": -112,
        "ev_gain": 0.0
       },
       "flags": [
-       "model and market disagree on his role (model 5% vs market 50% over 76.5): check injury news and his role before betting"
+       "model and market disagree on his role (model 20% vs market 51% over 61.5): check injury news and his role before betting"
       ]
      },
      {
-      "player": "Eli Raridon",
-      "player_id": "00-0041395",
-      "pos": "TE",
+      "player": "DeMario Douglas",
+      "player_id": "00-0038621",
+      "pos": "WR",
       "market": "receptions",
       "best": {
        "book": "fanduel",
        "side": "Under",
        "line": 3.5,
-       "american": 124,
-       "break_even": 0.4464,
-       "p_model": 0.807,
-       "p_market": 0.417,
-       "p_bet": 0.634,
-       "edge": 0.1872,
-       "ev_per_dollar": 0.4193,
+       "american": 116,
+       "break_even": 0.463,
+       "p_model": 0.652,
+       "p_market": 0.433,
+       "p_bet": 0.545,
+       "edge": 0.0817,
+       "ev_per_dollar": 0.1764,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
       "market_line": 3.5,
-      "market_fair_over_at_main": 0.583,
+      "market_fair_over_at_main": 0.567,
       "books": [
        "fanduel"
       ],
-      "n_prices": 6,
+      "n_prices": 4,
       "same_line_prices": 1,
       "vs_fanduel_main": {
        "fanduel_line": 3.5,
-       "fanduel_american": 124,
+       "fanduel_american": 116,
        "ev_gain": 0.0
       },
       "flags": [
-       "model and market disagree on his role (model 19% vs market 58% over 3.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Rhamondre Stevenson",
-      "player_id": "00-0036875",
-      "pos": "RB",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 4.5,
-       "american": -106,
-       "break_even": 0.5146,
-       "p_model": 0.841,
-       "p_market": 0.487,
-       "p_bet": 0.692,
-       "edge": 0.177,
-       "ev_per_dollar": 0.344,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 4.5,
-      "market_fair_over_at_main": 0.513,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 6,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 4.5,
-       "fanduel_american": -106,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 16% vs market 51% over 4.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Romeo Doubs",
-      "player_id": "00-0037816",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 38.5,
-       "american": -112,
-       "break_even": 0.5283,
-       "p_model": 0.742,
-       "p_market": 0.494,
-       "p_bet": 0.626,
-       "edge": 0.0979,
-       "ev_per_dollar": 0.1853,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 38.5,
-      "market_fair_over_at_main": 0.506,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 9,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 38.5,
-       "fanduel_american": -112,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 26% vs market 51% over 38.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Rhamondre Stevenson",
-      "player_id": "00-0036875",
-      "pos": "RB",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 24.5,
-       "american": -114,
-       "break_even": 0.5327,
-       "p_model": 0.652,
-       "p_market": 0.5,
-       "p_bet": 0.578,
-       "edge": 0.0449,
-       "ev_per_dollar": 0.0844,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 24.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 8,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 24.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 35% vs market 50% over 24.5): check injury news and his role before betting"
+       "model and market disagree on his role (model 35% vs market 57% over 3.5): check injury news and his role before betting"
       ]
      }
     ],
@@ -26079,98 +25317,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:14+00:00",
-   "sha256": "ae9425e4a8c3307e5884076a64652e0371747e0c6f1ae7f4689a611b50fc9c03",
-   "bytes": 524769
+   "retrieved_utc": "2026-12-06T23:35:50+00:00",
+   "sha256": "17a7f9e0b8c900e621bf9f8e5796e87d674f5bbe7e11114602e9641a74375cf7",
+   "bytes": 524885
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:50+00:00",
    "sha256": "bdc387191753f51547b3fb425e669cbb7904248b17ac2de51931bddaf031874e",
    "bytes": 14922106
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "8e37568265aa2dd228fdda1b843dbfdae1b0a52725edd6c2cf19463d4ef16088",
    "bytes": 830325
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "cf231bd787de26990bd48b6194e2136ff233699fc405eb25f1ca8cc31e51bb99",
    "bytes": 77839
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "e940b2a4e898b7709d566602457bf213c9840810cf7f4754ff358c94022de065",
    "bytes": 3849425
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "936bd4a57a584bbacdc2322aee6315112c5b6d50aa540baacd9e8bf928a41e7f",
    "bytes": 167997
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "2067ff01ef075bd43eab0de043e50f2cc4f08988d8f54acfead9af8987fc21b4",
    "bytes": 368359
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "16f4d3ba113bcc76797fa4d1652afedeee2bcf50001162d2816249ba6d3568e5",
    "bytes": 111964
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "7bdd793c3ec18e6552c687f1763c5698487d52155bc8e953af8fb72af71952b1",
    "bytes": 39373
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "e2bb2a3b16b792e80986f42f45f656f631a81994ba35f4b60643181027fbe594",
    "bytes": 31662
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "594b9e899158af82bfd3be810cc692e8f5a4f9fff901df4a74d882ec859f73ab",
    "bytes": 1186080
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "649fc7134c97ecfb2e10dc6f7dfc5ee0a8dc5ff44c62643f7534b48338b11ed2",
    "bytes": 408376
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:18+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "3e401ec070a42bfb143d9089ca64f1c832907492ea33c0ad7816127eb299a201",
    "bytes": 771273
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-06T22:02:19+00:00"
+   "retrieved_utc": "2026-12-06T23:35:53+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",

@@ -4,7 +4,7 @@
 
 Market (schedule consensus, not a timestamped quote): MIN -6.5, total 44.5.
 
-Generated 2026-12-06T22:02:28+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-06T23:36:09+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,53 +12,39 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-06T21:59:47Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
+Retrieved 2026-12-06T23:31:02Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | MIN -16.5 | -108 | -122 | 48.6% | 51.4% | 6.9% | 2026-12-06T21:59:47+00:00 |
-| spread | pinnacle | MIN -13 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-06T21:59:47+00:00 |
-| total | fanduel | Over 44.5 | -110 | -120 | 49.0% | 51.0% | 6.9% | 2026-12-06T21:59:47+00:00 |
-| total | pinnacle | Over 46.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-06T21:59:47+00:00 |
-| moneyline | fanduel | MIN | -1800 | +800 | 89.5% | 10.5% | 5.9% | 2026-12-06T21:59:47+00:00 |
-| moneyline | pinnacle | MIN | -788 | +586 | 85.9% | 14.1% | 3.3% | 2026-12-06T21:59:47+00:00 |
+| spread | fanduel | MIN -21.5 | -110 | -120 | 49.0% | 51.0% | 6.9% | 2026-12-06T23:31:02+00:00 |
+| total | fanduel | Over 39.5 | -125 | -106 | 51.9% | 48.1% | 7.0% | 2026-12-06T23:31:02+00:00 |
+| moneyline | fanduel | MIN | -50000 | +3500 | 97.3% | 2.7% | 2.6% | 2026-12-06T23:31:02+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Justin Jefferson | receiving yards | fanduel | 148.5 | -114 / -114 | 50.0% | n/a | 70.6 | 79.4 | 7 | -77.9 |
-| Chuba Hubbard | rushing yards | fanduel | 56.5 | -118 / -112 | 50.6% | n/a | 122.0 | 117.7 | 8 | 65.5 |
-| Tetairoa McMillan | receiving yards | fanduel | 44.5 | -114 / -114 | 50.0% | n/a | 63.5 | 57.3 | 8 | 19.0 |
-| Aaron Jones | rushing yards | fanduel | 60.5 | -114 / -114 | 50.0% | n/a | 44.9 | 35.6 | 8 | -15.6 |
-| Jalen Coker | receiving yards | fanduel | 39.5 | -114 / -114 | 50.0% | n/a | 51.5 | 32.0 | 7 | 12.0 |
-| T.J. Hockenson | receiving yards | fanduel | 41.5 | -114 / -114 | 50.0% | n/a | 52.8 | 54.2 | 7 | 11.3 |
-| Darren Waller | receiving yards | fanduel | 18.5 | -114 / -114 | 50.0% | n/a | 28.7 | 25.5 | 8 | 10.2 |
-| Jordan Mason | rushing yards | fanduel | 56.5 | -114 / -114 | 50.0% | n/a | 47.5 | 48.9 | 6 | -9.0 |
-| Jordan Addison | receiving yards | fanduel | 35.5 | -114 / -114 | 50.0% | n/a | 43.8 | 42.9 | 4 | 8.3 |
-| Tommy Tremble | receiving yards | fanduel | 24.5 | -114 / -114 | 50.0% | n/a | 18.8 | 15.7 | 8 | -5.7 |
-| Tetairoa McMillan | receptions | fanduel | 3.5 | -136 / +102 | 53.8% | n/a | 5.3 | 5.5 | 8 | 1.8 |
-| Jordan Addison | receptions | fanduel | 4.5 | +118 / -158 | 42.8% | n/a | 2.9 | 2.8 | 4 | -1.6 |
-| T.J. Hockenson | receptions | fanduel | 3.5 | -174 / +130 | 59.4% | n/a | 5.1 | 4.1 | 7 | 1.6 |
-| Tai Felton | receiving yards | fanduel | 19.5 | -118 / -112 | 50.6% | n/a | 20.8 | 22.0 | 6 | 1.3 |
-| Darren Waller | receptions | fanduel | 1.5 | -162 / +122 | 57.9% | n/a | 2.2 | 1.3 | 8 | 0.7 |
-| Justin Jefferson | receptions | fanduel | 7.5 | -128 / -104 | 52.4% | n/a | 7.0 | 6.8 | 7 | -0.5 |
-| Tommy Tremble | receptions | fanduel | 2.5 | -158 / +118 | 57.2% | n/a | 2.1 | 2.2 | 8 | -0.4 |
-| Jalen Coker | receptions | fanduel | 3.5 | +126 / -168 | 41.4% | n/a | 3.1 | 3.7 | 7 | -0.4 |
-| Tai Felton | receptions | fanduel | 2.5 | +128 / -172 | 40.9% | n/a | 2.4 | 1.7 | 6 | -0.1 |
-| Aaron Jones | receiving yards | fanduel | 3.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| John Metchie III | receiving yards | fanduel | 3.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
-| John Metchie III | receptions | fanduel | 0.5 | -148 / +112 | 55.9% | n/a | n/a | n/a | n/a | n/a |
-| Chuba Hubbard | receptions | fanduel | 2.5 | +102 / -136 | 46.2% | n/a | n/a | n/a | n/a | n/a |
-| Mitchell Evans | receiving yards | fanduel | 9.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
-| Jordan Mason | receptions | fanduel | 0.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Mitchell Evans | receptions | fanduel | 1.5 | +128 / -172 | 40.9% | n/a | n/a | n/a | n/a | n/a |
-| Aaron Jones | receptions | fanduel | 0.5 | -210 / +154 | 63.2% | n/a | n/a | n/a | n/a | n/a |
-| Chuba Hubbard | receiving yards | fanduel | 13.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Jordan Mason | receiving yards | fanduel | 0.5 | +136 / -182 | 39.6% | n/a | n/a | n/a | n/a | n/a |
-| Bryce Young | rushing yards | fanduel | 1.5 | -110 / -120 | 49.0% | n/a | n/a | n/a | n/a | n/a |
-| Jonathon Brooks | rushing yards | fanduel | 3.5 | -118 / -112 | 50.6% | n/a | n/a | n/a | n/a | n/a |
-| Kirk Cousins | rushing yards | fanduel | 4.5 | +144 / -194 | 38.3% | n/a | n/a | n/a | n/a | n/a |
+| Justin Jefferson | receiving yards | fanduel | 197.5 | -120 / -110 | 51.0% | n/a | 70.6 | 79.4 | 7 | -126.9 |
+| Chuba Hubbard | rushing yards | fanduel | 51.5 | -125 / -106 | 51.9% | n/a | 122.0 | 117.7 | 8 | 70.5 |
+| Tetairoa McMillan | receiving yards | fanduel | 34.5 | -118 / -112 | 50.6% | n/a | 63.5 | 57.3 | 8 | 29.0 |
+| Jalen Coker | receiving yards | fanduel | 23.5 | -118 / -112 | 50.6% | n/a | 51.5 | 32.0 | 7 | 28.0 |
+| Jordan Addison | receiving yards | fanduel | 21.5 | +110 / -146 | 44.5% | n/a | 43.8 | 42.9 | 4 | 22.3 |
+| Aaron Jones | rushing yards | fanduel | 66.5 | -112 / -118 | 49.4% | n/a | 44.9 | 35.6 | 8 | -21.6 |
+| T.J. Hockenson | receiving yards | fanduel | 72.5 | -118 / -112 | 50.6% | n/a | 52.8 | 54.2 | 7 | -19.7 |
+| Jordan Mason | rushing yards | fanduel | 34.5 | -120 / -110 | 51.0% | n/a | 47.5 | 48.9 | 6 | 13.0 |
+| Tai Felton | receiving yards | fanduel | 29.5 | +164 / -225 | 35.4% | n/a | 20.8 | 22.0 | 6 | -8.7 |
+| Darren Waller | receiving yards | fanduel | 22.5 | -118 / -112 | 50.6% | n/a | 28.7 | 25.5 | 8 | 6.2 |
+| Tommy Tremble | receiving yards | fanduel | 13.5 | -118 / -112 | 50.6% | n/a | 18.8 | 15.7 | 8 | 5.3 |
+| Justin Jefferson | receptions | fanduel | 10.5 | +130 / -174 | 40.6% | n/a | 7.0 | 6.8 | 7 | -3.5 |
+| Tetairoa McMillan | receptions | fanduel | 2.5 | -136 / +102 | 53.8% | n/a | 5.3 | 5.5 | 8 | 2.8 |
+| Jordan Addison | receptions | fanduel | 4.5 | +108 / -144 | 44.9% | n/a | 2.9 | 2.8 | 4 | -1.6 |
+| Darren Waller | receptions | fanduel | 1.5 | -166 / +124 | 58.3% | n/a | 2.2 | 1.3 | 8 | 0.7 |
+| Jalen Coker | receptions | fanduel | 2.5 | +122 / -162 | 42.1% | n/a | 3.1 | 3.7 | 7 | 0.6 |
+| T.J. Hockenson | receptions | fanduel | 4.5 | -166 / +126 | 58.5% | n/a | 5.1 | 4.1 | 7 | 0.6 |
+| Chuba Hubbard | receptions | fanduel | 3.5 | +142 / -192 | 38.6% | n/a | n/a | n/a | n/a | n/a |
+| Mitchell Evans | receiving yards | fanduel | 28.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Mitchell Evans | receptions | fanduel | 2.5 | -130 / -102 | 52.8% | n/a | n/a | n/a | n/a | n/a |
+| Chuba Hubbard | receiving yards | fanduel | 15.5 | -106 / -125 | 48.1% | n/a | n/a | n/a | n/a | n/a |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -586,7 +572,7 @@ Defensive front: LDE Levi Drake Rodriguez, NT Caleb Banks, RDE Jalen Redmond, WL
 | Kyle Van Noy | LB |  | none listed | Limited Participation in Practice |  |
 | Jordan Addison | WR |  | Questionable | Limited Participation in Practice | Thumb |
 
-ESPN live list (designations only): Isaiah Rodgers (CB) Out; Henry Byrd (G) Out; Blake Cashman (LB) Out; Max Brosmer (QB) Out; Carson Wentz (QB) Out; Myles Price (WR) Out.
+ESPN live list (designations only): Isaiah Rodgers (CB) Out; Henry Byrd (G) Out; Blake Cashman (LB) Out; Max Brosmer (QB) Out; Carson Wentz (QB) Out; Myles Price (WR) Out; Andrew Van Ginkel (LB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -630,20 +616,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-06T22:02:14+00:00 | ae9425e4a8c3 |
-| pbp | OK | 2026-12-06T22:02:15+00:00 | bdc387191753 |
-| rosters | OK | 2026-12-06T22:02:15+00:00 | 8e37568265aa |
-| injuries | OK | 2026-12-06T22:02:15+00:00 | cf231bd787de |
-| depth_charts | OK | 2026-12-06T22:02:16+00:00 | e940b2a4e898 |
-| snap_counts | OK | 2026-12-06T22:02:16+00:00 | 936bd4a57a58 |
-| ftn | OK | 2026-12-06T22:02:16+00:00 | 2067ff01ef07 |
-| pfr_def | OK | 2026-12-06T22:02:16+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-06T22:02:17+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-06T22:02:17+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-06T22:02:17+00:00 | 594b9e899158 |
-| ngs_rushing | OK | 2026-12-06T22:02:17+00:00 | 649fc7134c97 |
-| ngs_passing | OK | 2026-12-06T22:02:18+00:00 | 3e401ec070a4 |
-| espn_injuries | OK | 2026-12-06T22:02:19+00:00 |  |
+| games | OK | 2026-12-06T23:35:50+00:00 | 17a7f9e0b8c9 |
+| pbp | OK | 2026-12-06T23:35:50+00:00 | bdc387191753 |
+| rosters | OK | 2026-12-06T23:35:51+00:00 | 8e37568265aa |
+| injuries | OK | 2026-12-06T23:35:51+00:00 | cf231bd787de |
+| depth_charts | OK | 2026-12-06T23:35:51+00:00 | e940b2a4e898 |
+| snap_counts | OK | 2026-12-06T23:35:51+00:00 | 936bd4a57a58 |
+| ftn | OK | 2026-12-06T23:35:51+00:00 | 2067ff01ef07 |
+| pfr_def | OK | 2026-12-06T23:35:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-06T23:35:52+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-06T23:35:52+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-06T23:35:52+00:00 | 594b9e899158 |
+| ngs_rushing | OK | 2026-12-06T23:35:52+00:00 | 649fc7134c97 |
+| ngs_passing | OK | 2026-12-06T23:35:52+00:00 | 3e401ec070a4 |
+| espn_injuries | OK | 2026-12-06T23:35:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

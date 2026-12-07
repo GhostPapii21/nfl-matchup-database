@@ -28,11 +28,11 @@
  },
  "result": null,
  "implied_points": {
-  "DEN": 27.0,
-  "MIA": 10.5
+  "DEN": 31.5,
+  "MIA": 15.0
  },
- "generated_utc": "2026-12-06T22:02:21+00:00",
- "board_built_utc": "2026-12-06T22:02:49+00:00",
+ "generated_utc": "2026-12-06T23:35:56+00:00",
+ "board_built_utc": "2026-12-06T23:36:41+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": -16.5,
@@ -45,9 +45,10 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-06T21:59:47Z",
+  "retrieved_utc": "2026-12-06T23:31:02Z",
   "book_retrieved_utc": {
-   "fanduel": "2026-12-06T21:59:47Z"
+   "fanduel": "2026-12-06T23:31:02Z",
+   "pinnacle": "2026-12-06T23:31:02Z"
   },
   "markets": {
    "total": {
@@ -57,45 +58,63 @@
     ],
     "books": {
      "fanduel": {
-      "line": 40.5,
+      "line": 49.5,
       "prices": {
-       "Over": -118.0,
-       "Under": -112.0
+       "Over": -102.0,
+       "Under": -130.0
       },
       "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
+       "Over": 0.4718,
+       "Under": 0.5282
       },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0702,
+      "last_update": "2026-12-06T23:31:02+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 46.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -101.0
+      },
+      "no_vig": {
+       "Over": 0.5205,
+       "Under": 0.4795
+      },
+      "hold": 0.0479,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": 46.5,
+     "no_vig": {
+      "Over": 0.5205,
+      "Under": 0.4795
+     }
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 40.5,
+     "line": 49.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
+      "Over": 0.4718,
+      "Under": 0.5282
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -118.0,
-      "line": 40.5,
-      "break_even": 0.5413
+      "price": -102.0,
+      "line": 49.5,
+      "break_even": 0.505
      },
      "Under": {
       "book": "fanduel",
-      "price": -112.0,
-      "line": 40.5,
-      "break_even": 0.5283
+      "price": -130.0,
+      "line": 49.5,
+      "break_even": 0.5652
      }
     }
    },
@@ -106,17 +125,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": -20.5,
+      "line": -38.5,
       "prices": {
-       "DEN": -102.0,
-       "MIA": -130.0
+       "DEN": 152.0,
+       "MIA": -200.0
       },
       "no_vig": {
-       "DEN": 0.4718,
-       "MIA": 0.5282
+       "DEN": 0.3731,
+       "MIA": 0.6269
       },
-      "hold": 0.0702,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0635,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -126,25 +145,25 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": -20.5,
+     "line": -38.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "DEN": 0.4718,
-      "MIA": 0.5282
+      "DEN": 0.3731,
+      "MIA": 0.6269
      }
     },
     "best_retail_price": {
      "DEN": {
       "book": "fanduel",
-      "price": -102.0,
-      "line": -20.5,
-      "break_even": 0.505
+      "price": 152.0,
+      "line": -38.5,
+      "break_even": 0.3968
      },
      "MIA": {
       "book": "fanduel",
-      "price": -130.0,
-      "line": -20.5,
-      "break_even": 0.5652
+      "price": -200.0,
+      "line": -38.5,
+      "break_even": 0.6667
      }
     }
    },
@@ -157,15 +176,15 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "DEN": -7000.0,
-       "MIA": 1500.0
+       "DEN": -100000.0,
+       "MIA": 10000.0
       },
       "no_vig": {
-       "DEN": 0.9404,
-       "MIA": 0.0596
+       "DEN": 0.9902,
+       "MIA": 0.0098
       },
-      "hold": 0.0484,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0089,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -178,71 +197,22 @@
      "line": null,
      "n_books_at_line": 1,
      "no_vig": {
-      "DEN": 0.9404,
-      "MIA": 0.0596
+      "DEN": 0.9902,
+      "MIA": 0.0098
      }
     },
     "best_retail_price": {
      "DEN": {
       "book": "fanduel",
-      "price": -7000.0,
+      "price": -100000.0,
       "line": null,
-      "break_even": 0.9859
+      "break_even": 0.999
      },
      "MIA": {
       "book": "fanduel",
-      "price": 1500.0,
+      "price": 10000.0,
       "line": null,
-      "break_even": 0.0625
-     }
-    }
-   },
-   "receptions|Kevin Coleman Jr.": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": 104.0,
-       "Under": -138.0
-      },
-      "no_vig": {
-       "Over": 0.4581,
-       "Under": 0.5419
-      },
-      "hold": 0.07,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4581,
-      "Under": 0.5419
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 104.0,
-      "line": 1.5,
-      "break_even": 0.4902
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -138.0,
-      "line": 1.5,
-      "break_even": 0.5798
+      "break_even": 0.0099
      }
     }
    },
@@ -253,17 +223,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 4.5,
+      "line": 3.5,
       "prices": {
-       "Over": -146.0,
-       "Under": 110.0
+       "Over": 168.0,
+       "Under": -230.0
       },
       "no_vig": {
-       "Over": 0.5548,
-       "Under": 0.4452
+       "Over": 0.3487,
+       "Under": 0.6513
       },
-      "hold": 0.0697,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0701,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -273,46 +243,46 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 4.5,
+     "line": 3.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5548,
-      "Under": 0.4452
+      "Over": 0.3487,
+      "Under": 0.6513
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -146.0,
-      "line": 4.5,
-      "break_even": 0.5935
+      "price": 168.0,
+      "line": 3.5,
+      "break_even": 0.3731
      },
      "Under": {
       "book": "fanduel",
-      "price": 110.0,
-      "line": 4.5,
-      "break_even": 0.4762
+      "price": -230.0,
+      "line": 3.5,
+      "break_even": 0.697
      }
     }
    },
-   "receiving_yards|Chris Bell": {
+   "receptions|Greg Dulcich": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 14.5,
+      "line": 1.5,
       "prices": {
-       "Over": -110.0,
-       "Under": -120.0
+       "Over": 172.0,
+       "Under": -235.0
       },
       "no_vig": {
-       "Over": 0.4899,
-       "Under": 0.5101
+       "Over": 0.3439,
+       "Under": 0.6561
       },
-      "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0691,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -322,46 +292,46 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 14.5,
+     "line": 1.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.4899,
-      "Under": 0.5101
+      "Over": 0.3439,
+      "Under": 0.6561
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -110.0,
-      "line": 14.5,
-      "break_even": 0.5238
+      "price": 172.0,
+      "line": 1.5,
+      "break_even": 0.3676
      },
      "Under": {
       "book": "fanduel",
-      "price": -120.0,
-      "line": 14.5,
-      "break_even": 0.5455
+      "price": -235.0,
+      "line": 1.5,
+      "break_even": 0.7015
      }
     }
    },
-   "receiving_yards|Jaylen Waddle": {
+   "receiving_yards|Caleb Douglas": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 56.5,
+      "line": 54.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": 172.0,
+       "Under": -235.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.3439,
+       "Under": 0.6561
       },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "hold": 0.0691,
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -371,36 +341,36 @@
     },
     "books_agree_on_line": true,
     "consensus": {
-     "line": 56.5,
+     "line": 54.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.3439,
+      "Under": 0.6561
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 56.5,
-      "break_even": 0.5327
+      "price": 172.0,
+      "line": 54.5,
+      "break_even": 0.3676
      },
      "Under": {
       "book": "fanduel",
-      "price": -114.0,
-      "line": 56.5,
-      "break_even": 0.5327
+      "price": -235.0,
+      "line": 54.5,
+      "break_even": 0.7015
      }
     }
    },
-   "receiving_yards|Jonah Coleman": {
+   "rushing_yards|Jaylen Wright": {
     "sides": [
      "Over",
      "Under"
     ],
     "books": {
      "fanduel": {
-      "line": 11.5,
+      "line": 5.5,
       "prices": {
        "Over": -120.0,
        "Under": -110.0
@@ -410,301 +380,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 11.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5101,
-      "Under": 0.4899
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 11.5,
-      "break_even": 0.5455
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 11.5,
-      "break_even": 0.5238
-     }
-    }
-   },
-   "receptions|Evan Engram": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": 142.0,
-       "Under": -192.0
-      },
-      "no_vig": {
-       "Over": 0.3859,
-       "Under": 0.6141
-      },
-      "hold": 0.0708,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.3859,
-      "Under": 0.6141
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 142.0,
-      "line": 1.5,
-      "break_even": 0.4132
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -192.0,
-      "line": 1.5,
-      "break_even": 0.6575
-     }
-    }
-   },
-   "receptions|Chris Bell": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": -130.0,
-       "Under": -102.0
-      },
-      "no_vig": {
-       "Over": 0.5282,
-       "Under": 0.4718
-      },
-      "hold": 0.0702,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5282,
-      "Under": 0.4718
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -130.0,
-      "line": 1.5,
-      "break_even": 0.5652
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -102.0,
-      "line": 1.5,
-      "break_even": 0.505
-     }
-    }
-   },
-   "receptions|Pat Bryant": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": 116.0,
-       "Under": -154.0
-      },
-      "no_vig": {
-       "Over": 0.433,
-       "Under": 0.567
-      },
-      "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.433,
-      "Under": 0.567
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 116.0,
-      "line": 4.5,
-      "break_even": 0.463
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -154.0,
-      "line": 4.5,
-      "break_even": 0.6063
-     }
-    }
-   },
-   "receptions|Jonah Coleman": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 2.5,
-      "prices": {
-       "Over": -108.0,
-       "Under": -122.0
-      },
-      "no_vig": {
-       "Over": 0.4858,
-       "Under": 0.5142
-      },
-      "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 2.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4858,
-      "Under": 0.5142
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -108.0,
-      "line": 2.5,
-      "break_even": 0.5192
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 2.5,
-      "break_even": 0.5495
-     }
-    }
-   },
-   "receiving_yards|Evan Engram": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 8.5,
-      "prices": {
-       "Over": -122.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5142,
-       "Under": 0.4858
-      },
-      "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 8.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5142,
-      "Under": 0.4858
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 8.5,
-      "break_even": 0.5495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -108.0,
-      "line": 8.5,
-      "break_even": 0.5192
-     }
-    }
-   },
-   "receptions|Jaylen Waddle": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 5.5,
-      "prices": {
-       "Over": -160.0,
-       "Under": 120.0
-      },
-      "no_vig": {
-       "Over": 0.5752,
-       "Under": 0.4248
-      },
-      "hold": 0.0699,
-      "last_update": "2026-12-06T21:59:47+00:00",
+      "last_update": "2026-12-06T23:31:02+00:00",
       "source": "direct"
      }
     },
@@ -717,349 +393,6 @@
      "line": 5.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5752,
-      "Under": 0.4248
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -160.0,
-      "line": 5.5,
-      "break_even": 0.6154
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": 120.0,
-      "line": 5.5,
-      "break_even": 0.4545
-     }
-    }
-   },
-   "receiving_yards|Greg Dulcich": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 23.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -118.0
-      },
-      "no_vig": {
-       "Over": 0.496,
-       "Under": 0.504
-      },
-      "hold": 0.074,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 23.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.496,
-      "Under": 0.504
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 23.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 23.5,
-      "break_even": 0.5413
-     }
-    }
-   },
-   "receptions|Greg Dulcich": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": 110.0,
-       "Under": -146.0
-      },
-      "no_vig": {
-       "Over": 0.4452,
-       "Under": 0.5548
-      },
-      "hold": 0.0697,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4452,
-      "Under": 0.5548
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 110.0,
-      "line": 3.5,
-      "break_even": 0.4762
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -146.0,
-      "line": 3.5,
-      "break_even": 0.5935
-     }
-    }
-   },
-   "receiving_yards|Pat Bryant": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 61.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 61.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 61.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 61.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receptions|Courtland Sutton": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 1.5,
-      "prices": {
-       "Over": 116.0,
-       "Under": -154.0
-      },
-      "no_vig": {
-       "Over": 0.433,
-       "Under": 0.567
-      },
-      "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 1.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.433,
-      "Under": 0.567
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 116.0,
-      "line": 1.5,
-      "break_even": 0.463
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -154.0,
-      "line": 1.5,
-      "break_even": 0.6063
-     }
-    }
-   },
-   "receptions|RJ Harvey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": -128.0,
-       "Under": -104.0
-      },
-      "no_vig": {
-       "Over": 0.5241,
-       "Under": 0.4759
-      },
-      "hold": 0.0712,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5241,
-      "Under": 0.4759
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -128.0,
-      "line": 4.5,
-      "break_even": 0.5614
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -104.0,
-      "line": 4.5,
-      "break_even": 0.5098
-     }
-    }
-   },
-   "receiving_yards|RJ Harvey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 24.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 24.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 24.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 24.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "receiving_yards|Kevin Coleman Jr.": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 9.5,
-      "prices": {
-       "Over": -120.0,
-       "Under": -110.0
-      },
-      "no_vig": {
-       "Over": 0.5101,
-       "Under": 0.4899
-      },
-      "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 9.5,
-     "n_books_at_line": 1,
-     "no_vig": {
       "Over": 0.5101,
       "Under": 0.4899
      }
@@ -1068,455 +401,14 @@
      "Over": {
       "book": "fanduel",
       "price": -120.0,
-      "line": 9.5,
+      "line": 5.5,
       "break_even": 0.5455
      },
      "Under": {
       "book": "fanduel",
       "price": -110.0,
-      "line": 9.5,
+      "line": 5.5,
       "break_even": 0.5238
-     }
-    }
-   },
-   "receiving_yards|Ollie Gordon II": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 15.5,
-      "prices": {
-       "Over": -122.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5142,
-       "Under": 0.4858
-      },
-      "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 15.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5142,
-      "Under": 0.4858
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 15.5,
-      "break_even": 0.5495
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -108.0,
-      "line": 15.5,
-      "break_even": 0.5192
-     }
-    }
-   },
-   "receiving_yards|Courtland Sutton": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 12.5,
-      "prices": {
-       "Over": -118.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5061,
-       "Under": 0.4939
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 12.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5061,
-      "Under": 0.4939
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 12.5,
-      "break_even": 0.5413
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 12.5,
-      "break_even": 0.5283
-     }
-    }
-   },
-   "receptions|Ollie Gordon II": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 4.5,
-      "prices": {
-       "Over": 114.0,
-       "Under": -152.0
-      },
-      "no_vig": {
-       "Over": 0.4365,
-       "Under": 0.5635
-      },
-      "hold": 0.0705,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 4.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4365,
-      "Under": 0.5635
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": 114.0,
-      "line": 4.5,
-      "break_even": 0.4673
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -152.0,
-      "line": 4.5,
-      "break_even": 0.6032
-     }
-    }
-   },
-   "receiving_yards|Caleb Douglas": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 72.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -118.0
-      },
-      "no_vig": {
-       "Over": 0.4939,
-       "Under": 0.5061
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 72.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4939,
-      "Under": 0.5061
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 72.5,
-      "break_even": 0.5283
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 72.5,
-      "break_even": 0.5413
-     }
-    }
-   },
-   "rushing_yards|Jonah Coleman": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 55.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 55.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 55.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 55.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "rushing_yards|Ollie Gordon II": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 48.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -114.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0654,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 48.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 48.5,
-      "break_even": 0.5327
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -114.0,
-      "line": 48.5,
-      "break_even": 0.5327
-     }
-    }
-   },
-   "rushing_yards|Jaylen Wright": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": -120.0,
-       "Under": -110.0
-      },
-      "no_vig": {
-       "Over": 0.5101,
-       "Under": 0.4899
-      },
-      "hold": 0.0693,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.5101,
-      "Under": 0.4899
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -120.0,
-      "line": 3.5,
-      "break_even": 0.5455
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -110.0,
-      "line": 3.5,
-      "break_even": 0.5238
-     }
-    }
-   },
-   "rushing_yards|Bo Nix": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 3.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -118.0
-      },
-      "no_vig": {
-       "Over": 0.4939,
-       "Under": 0.5061
-      },
-      "hold": 0.0696,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 3.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4939,
-      "Under": 0.5061
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -112.0,
-      "line": 3.5,
-      "break_even": 0.5283
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -118.0,
-      "line": 3.5,
-      "break_even": 0.5413
-     }
-    }
-   },
-   "rushing_yards|RJ Harvey": {
-    "sides": [
-     "Over",
-     "Under"
-    ],
-    "books": {
-     "fanduel": {
-      "line": 31.5,
-      "prices": {
-       "Over": -108.0,
-       "Under": -122.0
-      },
-      "no_vig": {
-       "Over": 0.4858,
-       "Under": 0.5142
-      },
-      "hold": 0.0688,
-      "last_update": "2026-12-06T21:59:47+00:00",
-      "source": "direct"
-     }
-    },
-    "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
-    },
-    "books_agree_on_line": true,
-    "consensus": {
-     "line": 31.5,
-     "n_books_at_line": 1,
-     "no_vig": {
-      "Over": 0.4858,
-      "Under": 0.5142
-     }
-    },
-    "best_retail_price": {
-     "Over": {
-      "book": "fanduel",
-      "price": -108.0,
-      "line": 31.5,
-      "break_even": 0.5192
-     },
-     "Under": {
-      "book": "fanduel",
-      "price": -122.0,
-      "line": 31.5,
-      "break_even": 0.5495
      }
     }
    }
@@ -1531,428 +423,60 @@
      "player": "Caleb Douglas",
      "stat": "receiving_yards",
      "book": "fanduel",
-     "line": 72.5,
+     "line": 54.5,
      "prices": {
-      "Over": -112.0,
-      "Under": -118.0
+      "Over": 172.0,
+      "Under": -235.0
      },
-     "no_vig_over": 0.4939,
+     "no_vig_over": 0.3439,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 50.7,
      "baseline_median": 55.9,
      "baseline_games": 6,
-     "baseline_minus_line": -21.8
-    },
-    {
-     "player": "Jaylen Waddle",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 56.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 38.1,
-     "baseline_median": 35.6,
-     "baseline_games": 8,
-     "baseline_minus_line": -18.4
-    },
-    {
-     "player": "Evan Engram",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 8.5,
-     "prices": {
-      "Over": -122.0,
-      "Under": -108.0
-     },
-     "no_vig_over": 0.5142,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 23.6,
-     "baseline_median": 9.5,
-     "baseline_games": 8,
-     "baseline_minus_line": 15.1
+     "baseline_minus_line": -3.8
     },
     {
      "player": "Greg Dulcich",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 23.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -118.0
-     },
-     "no_vig_over": 0.496,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 34.6,
-     "baseline_median": 40.3,
-     "baseline_games": 7,
-     "baseline_minus_line": 11.1
-    },
-    {
-     "player": "Courtland Sutton",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 12.5,
-     "prices": {
-      "Over": -118.0,
-      "Under": -112.0
-     },
-     "no_vig_over": 0.5061,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 22.6,
-     "baseline_median": 17.8,
-     "baseline_games": 8,
-     "baseline_minus_line": 10.1
-    },
-    {
-     "player": "Jonah Coleman",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 55.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 62.7,
-     "baseline_median": 58.1,
-     "baseline_games": 5,
-     "baseline_minus_line": 7.2
-    },
-    {
-     "player": "Jaylen Waddle",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 5.5,
+     "line": 1.5,
      "prices": {
-      "Over": -160.0,
-      "Under": 120.0
+      "Over": 172.0,
+      "Under": -235.0
      },
-     "no_vig_over": 0.5752,
+     "no_vig_over": 0.3439,
      "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 3.1,
-     "baseline_median": 3.2,
-     "baseline_games": 8,
-     "baseline_minus_line": -2.4
-    },
-    {
-     "player": "Chris Bell",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 14.5,
-     "prices": {
-      "Over": -110.0,
-      "Under": -120.0
-     },
-     "no_vig_over": 0.4899,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 12.8,
-     "baseline_median": 7.5,
+     "baseline_weighted_mean": 3.7,
+     "baseline_median": 4.4,
      "baseline_games": 7,
-     "baseline_minus_line": -1.7
+     "baseline_minus_line": 2.2
     },
     {
      "player": "Caleb Douglas",
      "stat": "receptions",
      "book": "fanduel",
-     "line": 4.5,
+     "line": 3.5,
      "prices": {
-      "Over": -146.0,
-      "Under": 110.0
+      "Over": 168.0,
+      "Under": -230.0
      },
-     "no_vig_over": 0.5548,
+     "no_vig_over": 0.3487,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": 3.2,
      "baseline_median": 2.9,
      "baseline_games": 6,
-     "baseline_minus_line": -1.3
-    },
-    {
-     "player": "Evan Engram",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": 142.0,
-      "Under": -192.0
-     },
-     "no_vig_over": 0.3859,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.5,
-     "baseline_median": 1.6,
-     "baseline_games": 8,
-     "baseline_minus_line": 1.0
-    },
-    {
-     "player": "Courtland Sutton",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": 116.0,
-      "Under": -154.0
-     },
-     "no_vig_over": 0.433,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 2.1,
-     "baseline_median": 1.8,
-     "baseline_games": 8,
-     "baseline_minus_line": 0.6
-    },
-    {
-     "player": "Chris Bell",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": -130.0,
-      "Under": -102.0
-     },
-     "no_vig_over": 0.5282,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 1.7,
-     "baseline_median": 1.0,
-     "baseline_games": 7,
-     "baseline_minus_line": 0.2
-    },
-    {
-     "player": "Greg Dulcich",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 3.5,
-     "prices": {
-      "Over": 110.0,
-      "Under": -146.0
-     },
-     "no_vig_over": 0.4452,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": 3.7,
-     "baseline_median": 4.4,
-     "baseline_games": 7,
-     "baseline_minus_line": 0.2
-    },
-    {
-     "player": "Kevin Coleman Jr.",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 1.5,
-     "prices": {
-      "Over": 104.0,
-      "Under": -138.0
-     },
-     "no_vig_over": 0.4581,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Jonah Coleman",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 11.5,
-     "prices": {
-      "Over": -120.0,
-      "Under": -110.0
-     },
-     "no_vig_over": 0.5101,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Pat Bryant",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": 116.0,
-      "Under": -154.0
-     },
-     "no_vig_over": 0.433,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Jonah Coleman",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 2.5,
-     "prices": {
-      "Over": -108.0,
-      "Under": -122.0
-     },
-     "no_vig_over": 0.4858,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Pat Bryant",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 61.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "RJ Harvey",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": -128.0,
-      "Under": -104.0
-     },
-     "no_vig_over": 0.5241,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "RJ Harvey",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 24.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Kevin Coleman Jr.",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 9.5,
-     "prices": {
-      "Over": -120.0,
-      "Under": -110.0
-     },
-     "no_vig_over": 0.5101,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Ollie Gordon II",
-     "stat": "receiving_yards",
-     "book": "fanduel",
-     "line": 15.5,
-     "prices": {
-      "Over": -122.0,
-      "Under": -108.0
-     },
-     "no_vig_over": 0.5142,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Ollie Gordon II",
-     "stat": "receptions",
-     "book": "fanduel",
-     "line": 4.5,
-     "prices": {
-      "Over": 114.0,
-      "Under": -152.0
-     },
-     "no_vig_over": 0.4365,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Ollie Gordon II",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 48.5,
-     "prices": {
-      "Over": -114.0,
-      "Under": -114.0
-     },
-     "no_vig_over": 0.5,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
+     "baseline_minus_line": -0.3
     },
     {
      "player": "Jaylen Wright",
      "stat": "rushing_yards",
      "book": "fanduel",
-     "line": 3.5,
+     "line": 5.5,
      "prices": {
       "Over": -120.0,
       "Under": -110.0
      },
      "no_vig_over": 0.5101,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "Bo Nix",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 3.5,
-     "prices": {
-      "Over": -112.0,
-      "Under": -118.0
-     },
-     "no_vig_over": 0.4939,
-     "sharp_no_vig_over": null,
-     "baseline_weighted_mean": null,
-     "baseline_median": null,
-     "baseline_games": null,
-     "baseline_minus_line": null
-    },
-    {
-     "player": "RJ Harvey",
-     "stat": "rushing_yards",
-     "book": "fanduel",
-     "line": 31.5,
-     "prices": {
-      "Over": -108.0,
-      "Under": -122.0
-     },
-     "no_vig_over": 0.4858,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -1962,9 +486,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-12-06T21:59:47Z",
+   "pulled_utc": "2026-12-06T23:31:02Z",
    "files": [
-    "pregame/price_freezes/2026-12-06_MIA@DEN/freeze_20261206T220221Z.json"
+    "pregame/price_freezes/2026-12-06_MIA@DEN/freeze_20261206T233557Z.json"
    ]
   }
  },
@@ -1972,13 +496,13 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/BOU/62,62/forecast/hourly",
-  "retrieved_utc": "2026-12-06T22:02:19+00:00",
+  "retrieved_utc": "2026-12-06T23:35:53+00:00",
   "kickoff_utc": "2026-12-06T21:05:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
    "temp_f": 35,
    "wind_mph": 3.0,
-   "wind_dir": "NNE",
+   "wind_dir": "SW",
    "precip_chance_pct": 4,
    "summary": "Mostly Cloudy"
   },
@@ -2407,157 +931,33 @@
  "game_bets": {
   "picks": [
    {
-    "market": "h1_total",
-    "period": "1st half",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Under",
-     "line": 21.5,
-     "american": 225,
-     "break_even": 0.3077,
-     "p_model": 0.448,
-     "p_market": 0.447,
-     "p_bet": 0.447,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.4536,
-     "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 42,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 23.5,
-    "vs_fanduel_main": {
-     "line": 23.5,
-     "american": -142,
-     "ev_gain": 0.5005
-    },
-    "flags": []
-   },
-   {
-    "market": "h1_spread",
-    "period": "1st half",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "MIA",
-     "line": 12.5,
-     "american": 154,
-     "break_even": 0.3937,
-     "p_model": 0.592,
-     "p_market": 0.477,
-     "p_bet": 0.535,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.3589,
-     "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 36,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -13.5,
-    "vs_fanduel_main": {
-     "line": 13.5,
-     "american": -122,
-     "ev_gain": 0.3097
-    },
-    "flags": []
-   },
-   {
-    "market": "h2_spread",
-    "period": "2nd half",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "DEN",
-     "line": -11.5,
-     "american": 270,
-     "break_even": 0.2703,
-     "p_model": 0.352,
-     "p_market": 0.292,
-     "p_bet": 0.321,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.1892,
-     "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 44,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -6.5,
-    "vs_fanduel_main": {
-     "line": -6.5,
-     "american": -118,
-     "ev_gain": 0.1949
-    },
-    "flags": []
-   },
-   {
     "market": "spread",
     "period": "Game",
     "kind": "spread",
     "best": {
      "book": "fanduel",
-     "side": "DEN",
-     "line": -27.5,
-     "american": 310,
-     "break_even": 0.2439,
-     "p_model": 0.26,
-     "p_market": 0.317,
-     "p_bet": 0.288,
+     "side": "MIA",
+     "line": 37.5,
+     "american": 390,
+     "break_even": 0.2041,
+     "p_model": 0.624,
+     "p_market": 0.585,
+     "p_bet": 0.605,
      "p_push": 0.0,
-     "ev_per_dollar": 0.1801,
+     "ev_per_dollar": 1.9634,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 86,
+    "n_prices": 24,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": -19.5,
+    "main_line_home_or_over": -38.5,
     "vs_fanduel_main": {
-     "line": -19.5,
-     "american": -128,
-     "ev_gain": 0.2842
-    },
-    "flags": []
-   },
-   {
-    "market": "q4_spread",
-    "period": "4th quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "DEN",
-     "line": -3.5,
-     "american": -102,
-     "break_even": 0.505,
-     "p_model": 0.552,
-     "p_market": 0.472,
-     "p_bet": 0.512,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.014,
-     "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -3.5,
-    "vs_fanduel_main": {
-     "line": -3.5,
-     "american": -102,
-     "ev_gain": 0.0
+     "line": 38.5,
+     "american": -205,
+     "ev_gain": 2.0028
     },
     "flags": []
    },
@@ -2567,64 +967,126 @@
     "kind": "total",
     "best": {
      "book": "fanduel",
-     "side": "Over",
-     "line": 21.5,
-     "american": 220,
-     "break_even": 0.3125,
-     "p_model": 0.448,
-     "p_market": 0.311,
-     "p_bet": 0.377,
+     "side": "Under",
+     "line": 27.5,
+     "american": -158,
+     "break_even": 0.6124,
+     "p_model": 0.648,
+     "p_market": 0.706,
+     "p_bet": 0.677,
      "p_push": 0.0,
-     "ev_per_dollar": 0.206,
+     "ev_per_dollar": 0.1063,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 55,
+    "n_prices": 26,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 16.5,
+    "main_line_home_or_over": 24.5,
     "vs_fanduel_main": {
-     "line": 16.5,
-     "american": -128,
-     "ev_gain": 0.1297
+     "line": 24.5,
+     "american": -132,
+     "ev_gain": 0.2117
     },
-    "flags": [
-     "model 45% vs market 31%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
-    "market": "q3_total",
-    "period": "3rd quarter",
-    "kind": "total",
+    "market": "moneyline",
+    "period": "Game",
+    "kind": "moneyline",
     "best": {
      "book": "fanduel",
-     "side": "Over",
-     "line": 7.5,
-     "american": 124,
-     "break_even": 0.4464,
-     "p_model": 0.576,
-     "p_market": 0.416,
-     "p_bet": 0.496,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.1107,
+     "side": "DEN",
+     "line": null,
+     "american": -100000,
+     "break_even": 0.999,
+     "p_model": 1.0,
+     "p_market": 0.99,
+     "p_bet": 0.999,
+     "p_push": 0.004,
+     "ev_per_dollar": 0.0,
      "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
     "n_prices": 2,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 7.5,
+    "main_line_home_or_over": null,
     "vs_fanduel_main": {
-     "line": 7.5,
-     "american": 124,
+     "line": null,
+     "american": -100000,
+     "ev_gain": 0.0
+    },
+    "flags": []
+   },
+   {
+    "market": "q4_total",
+    "period": "4th quarter",
+    "kind": "total",
+    "best": {
+     "book": "fanduel",
+     "side": "Over",
+     "line": 10.5,
+     "american": -108,
+     "break_even": 0.5192,
+     "p_model": 0.716,
+     "p_market": 0.482,
+     "p_bet": 0.605,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.1654,
+     "alt": false,
+     "t": "2026-12-06T23:31:02+00:00",
+     "source": "direct"
+    },
+    "n_prices": 2,
+    "books": [
+     "fanduel"
+    ],
+    "main_line_home_or_over": 10.5,
+    "vs_fanduel_main": {
+     "line": 10.5,
+     "american": -108,
      "ev_gain": 0.0
     },
     "flags": [
-     "model 58% vs market 42%: a big disagreement, check news"
+     "model 72% vs market 48%: a big disagreement, check news"
+    ]
+   },
+   {
+    "market": "q4_spread",
+    "period": "4th quarter",
+    "kind": "spread",
+    "best": {
+     "book": "fanduel",
+     "side": "DEN",
+     "line": -7.5,
+     "american": 142,
+     "break_even": 0.4132,
+     "p_model": 0.556,
+     "p_market": 0.387,
+     "p_bet": 0.471,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.1387,
+     "alt": false,
+     "t": "2026-12-06T23:31:02+00:00",
+     "source": "direct"
+    },
+    "n_prices": 2,
+    "books": [
+     "fanduel"
+    ],
+    "main_line_home_or_over": -7.5,
+    "vs_fanduel_main": {
+     "line": -7.5,
+     "american": 142,
+     "ev_gain": 0.0
+    },
+    "flags": [
+     "model 56% vs market 39%: a big disagreement, check news"
     ]
    },
    {
@@ -2634,69 +1096,69 @@
     "best": {
      "book": "fanduel",
      "side": "Over",
-     "line": 43.5,
-     "american": 140,
-     "break_even": 0.4167,
-     "p_model": 0.52,
-     "p_market": 0.393,
-     "p_bet": 0.456,
+     "line": 47.5,
+     "american": 114,
+     "break_even": 0.4673,
+     "p_model": 0.692,
+     "p_market": 0.333,
+     "p_bet": 0.514,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0933,
+     "ev_per_dollar": 0.1008,
      "alt": true,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 88,
+    "n_prices": 32,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": 40.5,
+    "main_line_home_or_over": 46.5,
     "vs_fanduel_main": {
-     "line": 40.5,
-     "american": -114,
-     "ev_gain": 0.023
+     "line": 46.5,
+     "american": -180,
+     "ev_gain": 0.1349
     },
     "flags": [
-     "model 52% vs market 39%: a big disagreement, check news"
+     "model 69% vs market 33%: a big disagreement, check news"
     ]
    },
    {
-    "market": "q2_spread",
-    "period": "2nd quarter",
+    "market": "h2_spread",
+    "period": "2nd half",
     "kind": "spread",
     "best": {
      "book": "fanduel",
      "side": "MIA",
-     "line": 10.5,
-     "american": -122,
-     "break_even": 0.5495,
-     "p_model": 0.648,
-     "p_market": 0.512,
-     "p_bet": 0.582,
+     "line": 21.5,
+     "american": -186,
+     "break_even": 0.6503,
+     "p_model": 0.776,
+     "p_market": 0.605,
+     "p_bet": 0.698,
      "p_push": 0.0,
-     "ev_per_dollar": 0.0582,
+     "ev_per_dollar": 0.0725,
      "alt": false,
-     "t": "2026-12-06T21:59:47+00:00",
+     "t": "2026-12-06T23:31:02+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 8,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": -10.5,
+    "main_line_home_or_over": -21.5,
     "vs_fanduel_main": {
-     "line": 10.5,
-     "american": -122,
+     "line": 21.5,
+     "american": -186,
      "ev_gain": 0.0
     },
     "flags": [
-     "model 65% vs market 51%: a big disagreement, check news"
+     "model 78% vs market 60%: a big disagreement, check news"
     ]
    }
   ],
   "implied_points": {
-   "home": 30.5,
-   "away": 10.0
+   "home": 42.5,
+   "away": 4.0
   },
   "neighbors": 250,
   "method": "250 most similar games 2022-2026 by implied points, blended with the market's fair price at each line"
@@ -4640,148 +3102,24 @@
   ],
   "book_edges": [
    {
-    "player": "Pat Bryant",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 61.5,
-    "books": {
-     "fanduel": 61.5
-    },
-    "book_median": 61.5,
-    "market_over": 0.5,
-    "engine_over": 0.108,
-    "by_engine": {
-     "sim_v7_mc": 0.13,
-     "spatial": 0.087,
-     "dooe": 0.093
-    },
-    "edge": -0.392,
-    "lean": null,
-    "role_check": true,
-    "engine_median": 21.8,
-    "engine_mid": [
-     8.1,
-     41.1
-    ],
-    "board_median": 28.9,
-    "ceiling": null,
-    "defense_explosive_rank": 6,
-    "defense_g80_rank": 7
-   },
-   {
-    "player": "Jaylen Waddle",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 56.5,
-    "books": {
-     "fanduel": 56.5
-    },
-    "book_median": 56.5,
-    "market_over": 0.5,
-    "engine_over": 0.205,
-    "by_engine": {
-     "sim_v7_mc": 0.188,
-     "spatial": 0.221,
-     "dooe": 0.236
-    },
-    "edge": -0.295,
-    "lean": null,
-    "role_check": true,
-    "engine_median": 29.5,
-    "engine_mid": [
-     11.1,
-     50.5
-    ],
-    "board_median": 33.2,
-    "ceiling": null,
-    "defense_explosive_rank": 6,
-    "defense_g80_rank": 7
-   },
-   {
-    "player": "Caleb Douglas",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 72.5,
-    "books": {
-     "fanduel": 72.5
-    },
-    "book_median": 72.5,
-    "market_over": 0.494,
-    "engine_over": 0.241,
-    "by_engine": {
-     "sim_v7_mc": 0.182,
-     "spatial": 0.3,
-     "dooe": 0.251
-    },
-    "edge": -0.253,
-    "lean": null,
-    "role_check": true,
-    "engine_median": 44.5,
-    "engine_mid": [
-     22.5,
-     71.1
-    ],
-    "board_median": 43.5,
-    "ceiling": "lean",
-    "defense_explosive_rank": 22,
-    "defense_g80_rank": 10
-   },
-   {
-    "player": "Courtland Sutton",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 12.5,
-    "books": {
-     "fanduel": 12.5
-    },
-    "book_median": 12.5,
-    "market_over": 0.506,
-    "engine_over": 0.688,
-    "by_engine": {
-     "sim_v7_mc": 0.658,
-     "spatial": 0.717,
-     "dooe": 0.767
-    },
-    "edge": 0.182,
-    "lean": "over",
-    "role_check": false,
-    "engine_median": 25.6,
-    "engine_mid": [
-     9.4,
-     43.5
-    ],
-    "board_median": 27.8,
-    "ceiling": null,
-    "defense_explosive_rank": 6,
-    "defense_g80_rank": 7
-   },
-   {
     "player": "Jaylen Wright",
     "team": "MIA",
     "vs": "DEN",
     "pos": "RB",
     "market": "rush_yds",
-    "line": 3.5,
+    "line": 5.5,
     "books": {
-     "fanduel": 3.5
+     "fanduel": 5.5
     },
-    "book_median": 3.5,
+    "book_median": 5.5,
     "market_over": 0.51,
-    "engine_over": 0.679,
+    "engine_over": 0.606,
     "by_engine": {
-     "sim_v7_mc": 0.608,
-     "spatial": 0.75,
-     "dooe": 0.812
+     "sim_v7_mc": 0.533,
+     "spatial": 0.679,
+     "dooe": 0.753
     },
-    "edge": 0.169,
+    "edge": 0.096,
     "lean": "over",
     "role_check": false,
     "engine_median": 10.7,
@@ -4793,254 +3131,6 @@
     "ceiling": null,
     "defense_explosive_rank": null,
     "defense_g80_rank": null
-   },
-   {
-    "player": "Ollie Gordon II",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "RB",
-    "market": "rec_yds",
-    "line": 15.5,
-    "books": {
-     "fanduel": 15.5
-    },
-    "book_median": 15.5,
-    "market_over": 0.514,
-    "engine_over": 0.358,
-    "by_engine": {
-     "sim_v7_mc": 0.39,
-     "spatial": 0.325,
-     "dooe": 0.325
-    },
-    "edge": -0.156,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 9.4,
-    "engine_mid": [
-     1.4,
-     21.1
-    ],
-    "board_median": 13.2,
-    "ceiling": null,
-    "defense_explosive_rank": 22,
-    "defense_g80_rank": 10
-   },
-   {
-    "player": "Evan Engram",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "TE",
-    "market": "rec_yds",
-    "line": 8.5,
-    "books": {
-     "fanduel": 8.5
-    },
-    "book_median": 8.5,
-    "market_over": 0.514,
-    "engine_over": 0.667,
-    "by_engine": {
-     "sim_v7_mc": 0.685,
-     "spatial": 0.65,
-     "dooe": 0.7
-    },
-    "edge": 0.153,
-    "lean": "over",
-    "role_check": false,
-    "engine_median": 16.6,
-    "engine_mid": [
-     5.4,
-     31.9
-    ],
-    "board_median": 20.6,
-    "ceiling": null,
-    "defense_explosive_rank": 6,
-    "defense_g80_rank": 7
-   },
-   {
-    "player": "Jonah Coleman",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "RB",
-    "market": "rec_yds",
-    "line": 11.5,
-    "books": {
-     "fanduel": 11.5
-    },
-    "book_median": 11.5,
-    "market_over": 0.51,
-    "engine_over": 0.654,
-    "by_engine": {
-     "sim_v7_mc": 0.683,
-     "spatial": 0.625,
-     "dooe": 0.682
-    },
-    "edge": 0.144,
-    "lean": "over",
-    "role_check": false,
-    "engine_median": 19.7,
-    "engine_mid": [
-     7.7,
-     36.5
-    ],
-    "board_median": 22.5,
-    "ceiling": null,
-    "defense_explosive_rank": 6,
-    "defense_g80_rank": 7
-   },
-   {
-    "player": "Jonah Coleman",
-    "team": "DEN",
-    "vs": "MIA",
-    "pos": "RB",
-    "market": "rush_yds",
-    "line": 55.5,
-    "books": {
-     "fanduel": 55.5
-    },
-    "book_median": 55.5,
-    "market_over": 0.5,
-    "engine_over": 0.398,
-    "by_engine": {
-     "sim_v7_mc": 0.389,
-     "spatial": 0.408,
-     "dooe": 0.283
-    },
-    "edge": -0.102,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 46.3,
-    "engine_mid": [
-     32.4,
-     68.8
-    ],
-    "board_median": 58.2,
-    "ceiling": null,
-    "defense_explosive_rank": null,
-    "defense_g80_rank": null
-   },
-   {
-    "player": "Ollie Gordon II",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "RB",
-    "market": "rush_yds",
-    "line": 48.5,
-    "books": {
-     "fanduel": 48.5
-    },
-    "book_median": 48.5,
-    "market_over": 0.5,
-    "engine_over": 0.569,
-    "by_engine": {
-     "sim_v7_mc": 0.649,
-     "spatial": 0.488,
-     "dooe": 0.635
-    },
-    "edge": 0.069,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 56.7,
-    "engine_mid": [
-     36.1,
-     78.3
-    ],
-    "board_median": 70.2,
-    "ceiling": null,
-    "defense_explosive_rank": null,
-    "defense_g80_rank": null
-   },
-   {
-    "player": "Greg Dulcich",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "TE",
-    "market": "rec_yds",
-    "line": 23.5,
-    "books": {
-     "fanduel": 23.5
-    },
-    "book_median": 23.5,
-    "market_over": 0.496,
-    "engine_over": 0.547,
-    "by_engine": {
-     "sim_v7_mc": 0.495,
-     "spatial": 0.6,
-     "dooe": 0.583
-    },
-    "edge": 0.051,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 27.5,
-    "engine_mid": [
-     12.6,
-     46.3
-    ],
-    "board_median": 26.3,
-    "ceiling": null,
-    "defense_explosive_rank": 22,
-    "defense_g80_rank": 10
-   },
-   {
-    "player": "Chris Bell",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 14.5,
-    "books": {
-     "fanduel": 14.5
-    },
-    "book_median": 14.5,
-    "market_over": 0.49,
-    "engine_over": 0.524,
-    "by_engine": {
-     "sim_v7_mc": 0.453,
-     "spatial": 0.596,
-     "dooe": 0.583
-    },
-    "edge": 0.034,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 17.1,
-    "engine_mid": [
-     3.5,
-     33.6
-    ],
-    "board_median": 15.6,
-    "ceiling": null,
-    "defense_explosive_rank": 22,
-    "defense_g80_rank": 10
-   },
-   {
-    "player": "Kevin Coleman Jr.",
-    "team": "MIA",
-    "vs": "DEN",
-    "pos": "WR",
-    "market": "rec_yds",
-    "line": 9.5,
-    "books": {
-     "fanduel": 9.5
-    },
-    "book_median": 9.5,
-    "market_over": 0.51,
-    "engine_over": 0.484,
-    "by_engine": {
-     "sim_v7_mc": 0.444,
-     "spatial": 0.523,
-     "dooe": 0.523
-    },
-    "edge": -0.026,
-    "lean": null,
-    "role_check": false,
-    "engine_median": 9.4,
-    "engine_mid": [
-     0.0,
-     24.3
-    ],
-    "board_median": 14.1,
-    "ceiling": null,
-    "defense_explosive_rank": 22,
-    "defense_g80_rank": 10
    }
   ],
   "book_edge_rule": {
@@ -8344,6 +6434,20 @@
      "status_level": 2
     },
     {
+     "player": "Seydou Traore",
+     "position": "TE",
+     "game_status": null,
+     "practice": null,
+     "injury": null,
+     "espn": "Questionable",
+     "espn_comment": "Traore (calf) has been ruled out for the remainder of Sunday's contest against the Broncos.",
+     "starter_slot": null,
+     "snap_share": null,
+     "next_up": null,
+     "impact": "low",
+     "status_level": 2
+    },
+    {
      "player": "Jacob Rodriguez",
      "position": "LB",
      "game_status": null,
@@ -8392,7 +6496,7 @@
      "practice": "Full Participation in Practice",
      "injury": null,
      "espn": "Active",
-     "espn_comment": "Gordon (ankle) was a full participant in Thursday's practice, David Furones of the South Florida Sun Sentinel reports.",
+     "espn_comment": "Gordon (left ankle) returned Sunday's game at Denver, Chris Perkins of the South Florida Sun Sentinel reports.",
      "starter_slot": "RB",
      "snap_share": 0.731,
      "next_up": "Jaylen Wright",
@@ -8438,20 +6542,6 @@
      "starter_slot": "FB",
      "snap_share": 0.411,
      "next_up": null,
-     "impact": "low",
-     "status_level": 1
-    },
-    {
-     "player": "Kevin Coleman Jr.",
-     "position": "WR",
-     "game_status": null,
-     "practice": null,
-     "injury": null,
-     "espn": "Active",
-     "espn_comment": "Coleman caught one pass for zero yards on four targets in Sunday's 23-12 loss to the Jets.",
-     "starter_slot": "PR",
-     "snap_share": 0.386,
-     "next_up": "Malik Washington",
      "impact": "low",
      "status_level": 1
     },
@@ -9272,7 +7362,7 @@
      "practice": "Full Participation in Practice",
      "injury": null,
      "espn": "Active",
-     "espn_comment": "Adkins caught one pass for six yards on two targets in Friday's loss to the Steelers.",
+     "espn_comment": "",
      "starter_slot": null,
      "snap_share": 0.326,
      "next_up": null,
@@ -9614,54 +7704,6 @@
        "snap_share": 0.812,
        "snap_share_last3": 0.817,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 72.5
-        },
-        "median": 72.5,
-        "n": 1,
-        "fair_over": 0.494,
-        "fair_line": 72.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 43.5,
-        "model_minus_median": -29.0
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.555,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 3.9,
-        "model_minus_median": -0.6
-       }
-      },
-      "lean": {
-       "lean": null,
-       "edge_receptions": -0.197,
-       "edge_yards": -0.242,
-       "difference": 0.045,
-       "receptions": {
-        "line": 4.5,
-        "model": 0.358,
-        "market": 0.555
-       },
-       "yards": {
-        "line": 72.5,
-        "model": 0.252,
-        "market": 0.494
-       }
       }
      },
      {
@@ -9763,54 +7805,6 @@
        "snap_share": 0.641,
        "snap_share_last3": 0.63,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 23.5
-        },
-        "median": 23.5,
-        "n": 1,
-        "fair_over": 0.496,
-        "fair_line": 23.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 26.3,
-        "model_minus_median": 2.8
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 3.5
-        },
-        "median": 3.5,
-        "n": 1,
-        "fair_over": 0.445,
-        "fair_line": 3.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 3.3,
-        "model_minus_median": -0.2
-       }
-      },
-      "lean": {
-       "lean": "yards",
-       "edge_receptions": -0.023,
-       "edge_yards": 0.057,
-       "difference": -0.08,
-       "receptions": {
-        "line": 3.5,
-        "model": 0.422,
-        "market": 0.445
-       },
-       "yards": {
-        "line": 23.5,
-        "model": 0.553,
-        "market": 0.496
-       }
       }
      },
      {
@@ -9917,38 +7911,6 @@
        "snap_share": 0.386,
        "snap_share_last3": 0.447,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 9.5
-        },
-        "median": 9.5,
-        "n": 1,
-        "fair_over": 0.51,
-        "fair_line": 9.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 14.1,
-        "model_minus_median": 4.6
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 1.5
-        },
-        "median": 1.5,
-        "n": 1,
-        "fair_over": 0.458,
-        "fair_line": 1.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 1.9,
-        "model_minus_median": 0.4
-       }
       }
      },
      {
@@ -10050,38 +8012,6 @@
        "snap_share": 0.672,
        "snap_share_last3": 0.657,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 14.5
-        },
-        "median": 14.5,
-        "n": 1,
-        "fair_over": 0.49,
-        "fair_line": 14.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 15.6,
-        "model_minus_median": 1.1
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 1.5
-        },
-        "median": 1.5,
-        "n": 1,
-        "fair_over": 0.528,
-        "fair_line": 1.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.0,
-        "model_minus_median": 0.5
-       }
       }
      },
      {
@@ -10183,38 +8113,6 @@
        "snap_share": 0.731,
        "snap_share_last3": 0.757,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 15.5
-        },
-        "median": 15.5,
-        "n": 1,
-        "fair_over": 0.514,
-        "fair_line": 15.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 13.2,
-        "model_minus_median": -2.3
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.437,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.6,
-        "model_minus_median": -1.9
-       }
       }
      },
      {
@@ -10471,24 +8369,6 @@
        "15": 0.635,
        "18": 0.442,
        "20": 0.334
-      },
-      "book_lines": {
-       "rushing_yards": {
-        "books": {
-         "fanduel": 48.5
-        },
-        "median": 48.5,
-        "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 48.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 70.2,
-        "model_minus_median": 21.7
-       }
       }
      },
      {
@@ -10545,19 +8425,19 @@
       "book_lines": {
        "rushing_yards": {
         "books": {
-         "fanduel": 3.5
+         "fanduel": 5.5
         },
-        "median": 3.5,
+        "median": 5.5,
         "n": 1,
         "fair_over": 0.51,
-        "fair_line": 3.5,
+        "fair_line": 5.5,
         "outliers": [],
         "alt_only_books": [],
         "alt_books": [
          "fanduel"
         ],
         "model": 10.7,
-        "model_minus_median": 7.2
+        "model_minus_median": 5.2
        }
       }
      }
@@ -10578,21 +8458,20 @@
       "pos": "WR",
       "tier": "tier B",
       "style": "volume",
-      "p80": 0.184,
-      "p100": 0.101,
+      "p80": 0.212,
+      "p100": 0.119,
       "stars": 0,
       "targets": 8.3,
       "yds_pg": 55.5,
       "ex_pg": 0.83,
       "why": [
        "tier B receiver: 7.3 targets and 56 yards a game",
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
-       "rain/wind in the forecast cuts his yards about 10%",
-       "model 18% vs FanDuel 43%: a big disagreement, check the QB and his role"
+       "rain/wind in the forecast cuts his yards about 10%"
       ],
       "shadow": {
-       "p80": 0.183,
+       "p80": 0.211,
        "stars": 0,
        "season_share": 0.249,
        "last_game_share": 0.225,
@@ -10600,10 +8479,10 @@
       },
       "book80": {
        "book": "fanduel",
-       "american": 130,
-       "break_even": 0.4348,
-       "blend": 0.294,
-       "model_minus_price": -0.251
+       "american": 880,
+       "break_even": 0.102,
+       "blend": 0.149,
+       "model_minus_price": 0.11
       },
       "stars_model": 0,
       "star_basis": "model + FanDuel price",
@@ -10621,19 +8500,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.057,
-      "p100": 0.024,
+      "p80": 0.067,
+      "p100": 0.028,
       "stars": 0,
       "targets": 5.1,
       "yds_pg": 34.3,
       "ex_pg": 0.29,
       "why": [
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 10%"
       ],
       "shadow": {
-       "p80": 0.059,
+       "p80": 0.07,
        "stars": 0,
        "season_share": 0.182,
        "last_game_share": 0.2,
@@ -10653,19 +8532,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.014,
-      "p100": 0.005,
+      "p80": 0.017,
+      "p100": 0.006,
       "stars": 0,
       "targets": 4.0,
       "yds_pg": 12.1,
       "ex_pg": 0.29,
       "why": [
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 9%"
       ],
       "shadow": {
-       "p80": 0.014,
+       "p80": 0.016,
        "stars": 0,
        "season_share": 0.131,
        "last_game_share": 0.1,
@@ -10685,20 +8564,20 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.013,
+      "p80": 0.016,
       "p100": 0.005,
       "stars": 0,
       "targets": 3.8,
       "yds_pg": 12.6,
       "ex_pg": 0.0,
       "why": [
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 10%",
        "back after missing 1 game(s); full workload again (71% of snaps last game vs 62% before)"
       ],
       "shadow": {
-       "p80": 0.014,
+       "p80": 0.016,
        "stars": 0,
        "season_share": 0.128,
        "last_game_share": 0.125,
@@ -10730,14 +8609,14 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.004,
+      "p80": 0.005,
       "p100": 0.001,
       "stars": 0,
       "targets": 1.4,
       "yds_pg": 16.0,
       "ex_pg": 0.33,
       "why": [
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 10%"
       ],
@@ -10769,7 +8648,7 @@
       "yds_pg": 8.0,
       "ex_pg": 0.0,
       "why": [
-       "team only expected to score 10",
+       "team only expected to score 15",
        "a teammate's absence adds targets",
        "rain/wind in the forecast cuts his yards about 11%"
       ],
@@ -10794,25 +8673,14 @@
       "player": "Ollie Gordon II",
       "player_id": "00-0040198",
       "pos": "RB",
-      "p80": 0.332,
-      "p100": 0.165,
-      "stars": 0,
+      "p80": 0.315,
+      "p100": 0.185,
+      "stars": 1,
       "carries": 15.9,
       "yds_pg": 78.1,
       "why": [
-       "15.9 carries a game",
-       "the FanDuel price moves this from 1 to 0 stars",
-       "model 33% vs FanDuel 15%: a big disagreement, check the QB and his role"
+       "15.9 carries a game"
       ],
-      "book80": {
-       "book": "fanduel",
-       "american": 550,
-       "break_even": 0.1538,
-       "blend": 0.231,
-       "model_minus_price": 0.178
-      },
-      "stars_model": 1,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "middle",
        "rank": 15,
@@ -10825,7 +8693,7 @@
     "context": {
      "pass_yards_last5": 190.0,
      "pass_offense_rank": 31,
-     "implied": 10.5,
+     "implied": 15.0,
      "defense_g80_rank": 10,
      "defense_explosive_rank": 22
     },
@@ -10882,252 +8750,112 @@
    "best_bets": {
     "picks": [
      {
-      "player": "Kevin Coleman Jr.",
-      "player_id": "00-0041529",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 24.5,
-       "american": 350,
-       "break_even": 0.2222,
-       "p_model": 0.315,
-       "p_market": 0.208,
-       "p_bet": 0.258,
-       "edge": 0.0354,
-       "ev_per_dollar": 0.1594,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 9.5,
-      "market_fair_over_at_main": 0.51,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 3,
-      "same_line_prices": 0,
-      "vs_fanduel_main": null,
-      "flags": []
-     },
-     {
-      "player": "Greg Dulcich",
-      "player_id": "00-0037252",
-      "pos": "TE",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 39.5,
-       "american": 300,
-       "break_even": 0.25,
-       "p_model": 0.327,
-       "p_market": 0.236,
-       "p_bet": 0.279,
-       "edge": 0.0295,
-       "ev_per_dollar": 0.1179,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 23.5,
-      "market_fair_over_at_main": 0.496,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 8,
-      "same_line_prices": 0,
-      "vs_fanduel_main": {
-       "fanduel_line": 23.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.1328
-      },
-      "flags": []
-     },
-     {
-      "player": "Kevin Coleman Jr.",
-      "player_id": "00-0041529",
-      "pos": "WR",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 1.5,
-       "american": 104,
-       "break_even": 0.4902,
-       "p_model": 0.53,
-       "p_market": 0.458,
-       "p_bet": 0.494,
-       "edge": 0.0038,
-       "ev_per_dollar": 0.0078,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 1.5,
-      "market_fair_over_at_main": 0.458,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 4,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 1.5,
-       "fanduel_american": 104,
-       "ev_gain": 0.0
-      },
-      "flags": []
-     },
-     {
-      "player": "Ollie Gordon II",
-      "player_id": "00-0040198",
-      "pos": "RB",
-      "market": "rushing_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 69.5,
-       "american": 320,
-       "break_even": 0.2381,
-       "p_model": 0.515,
-       "p_market": 0.224,
-       "p_bet": 0.356,
-       "edge": 0.1182,
-       "ev_per_dollar": 0.4966,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 48.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 10,
-      "same_line_prices": 0,
-      "vs_fanduel_main": {
-       "fanduel_line": 48.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.3134
-      },
-      "flags": [
-       "model and market disagree on his role (model 74% vs market 50% over 48.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Ollie Gordon II",
-      "player_id": "00-0040198",
-      "pos": "RB",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 4.5,
-       "american": -152,
-       "break_even": 0.6032,
-       "p_model": 0.839,
-       "p_market": 0.563,
-       "p_bet": 0.722,
-       "edge": 0.1185,
-       "ev_per_dollar": 0.1965,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 4.5,
-      "market_fair_over_at_main": 0.437,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 4.5,
-       "fanduel_american": -152,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 16% vs market 44% over 4.5): check injury news and his role before betting"
-      ]
-     },
-     {
       "player": "Caleb Douglas",
       "player_id": "00-0041523",
       "pos": "WR",
       "market": "receiving_yards",
       "best": {
        "book": "fanduel",
-       "side": "Under",
-       "line": 72.5,
-       "american": -118,
-       "break_even": 0.5413,
-       "p_model": 0.748,
-       "p_market": 0.506,
-       "p_bet": 0.636,
-       "edge": 0.0943,
-       "ev_per_dollar": 0.1743,
+       "side": "Over",
+       "line": 54.5,
+       "american": 172,
+       "break_even": 0.3676,
+       "p_model": 0.418,
+       "p_market": 0.344,
+       "p_bet": 0.38,
+       "edge": 0.0125,
+       "ev_per_dollar": 0.034,
        "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
        "alt": false,
        "ladder": false
       },
-      "market_line": 72.5,
-      "market_fair_over_at_main": 0.494,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 9,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 72.5,
-       "fanduel_american": -118,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 25% vs market 49% over 72.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Caleb Douglas",
-      "player_id": "00-0041523",
-      "pos": "WR",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 4.5,
-       "american": 110,
-       "break_even": 0.4762,
-       "p_model": 0.642,
-       "p_market": 0.445,
-       "p_bet": 0.545,
-       "edge": 0.0692,
-       "ev_per_dollar": 0.1452,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 4.5,
-      "market_fair_over_at_main": 0.555,
+      "market_line": 54.5,
+      "market_fair_over_at_main": 0.344,
       "books": [
        "fanduel"
       ],
       "n_prices": 6,
       "same_line_prices": 1,
       "vs_fanduel_main": {
-       "fanduel_line": 4.5,
-       "fanduel_american": 110,
+       "fanduel_line": 54.5,
+       "fanduel_american": 172,
+       "ev_gain": 0.0
+      },
+      "flags": []
+     },
+     {
+      "player": "Greg Dulcich",
+      "player_id": "00-0037252",
+      "pos": "TE",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Over",
+       "line": 1.5,
+       "american": 172,
+       "break_even": 0.3676,
+       "p_model": 0.812,
+       "p_market": 0.344,
+       "p_bet": 0.601,
+       "edge": 0.2331,
+       "ev_per_dollar": 0.634,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 1.5,
+      "market_fair_over_at_main": 0.344,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 3,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 1.5,
+       "fanduel_american": 172,
        "ev_gain": 0.0
       },
       "flags": [
-       "model and market disagree on his role (model 36% vs market 55% over 4.5): check injury news and his role before betting"
+       "model and market disagree on his role (model 81% vs market 34% over 1.5): check injury news and his role before betting"
+      ]
+     },
+     {
+      "player": "Caleb Douglas",
+      "player_id": "00-0041523",
+      "pos": "WR",
+      "market": "receptions",
+      "best": {
+       "book": "fanduel",
+       "side": "Over",
+       "line": 3.5,
+       "american": 168,
+       "break_even": 0.3731,
+       "p_model": 0.528,
+       "p_market": 0.349,
+       "p_bet": 0.436,
+       "edge": 0.0631,
+       "ev_per_dollar": 0.1692,
+       "source": "own feed",
+       "retrieved_utc": "2026-12-06T23:31:02+00:00",
+       "alt": false,
+       "ladder": false
+      },
+      "market_line": 3.5,
+      "market_fair_over_at_main": 0.349,
+      "books": [
+       "fanduel"
+      ],
+      "n_prices": 3,
+      "same_line_prices": 1,
+      "vs_fanduel_main": {
+       "fanduel_line": 3.5,
+       "fanduel_american": 168,
+       "ev_gain": 0.0
+      },
+      "flags": [
+       "model and market disagree on his role (model 53% vs market 35% over 3.5): check injury news and his role before betting"
       ]
      }
     ],
@@ -18532,7 +16260,7 @@
      "practice": "Full Participation in Practice",
      "injury": null,
      "espn": "Active",
-     "espn_comment": "Adkins caught one pass for six yards on two targets in Friday's loss to the Steelers.",
+     "espn_comment": "",
      "starter_slot": null,
      "snap_share": 0.326,
      "next_up": null,
@@ -19247,6 +16975,20 @@
      "status_level": 2
     },
     {
+     "player": "Seydou Traore",
+     "position": "TE",
+     "game_status": null,
+     "practice": null,
+     "injury": null,
+     "espn": "Questionable",
+     "espn_comment": "Traore (calf) has been ruled out for the remainder of Sunday's contest against the Broncos.",
+     "starter_slot": null,
+     "snap_share": null,
+     "next_up": null,
+     "impact": "low",
+     "status_level": 2
+    },
+    {
      "player": "Jacob Rodriguez",
      "position": "LB",
      "game_status": null,
@@ -19295,7 +17037,7 @@
      "practice": "Full Participation in Practice",
      "injury": null,
      "espn": "Active",
-     "espn_comment": "Gordon (ankle) was a full participant in Thursday's practice, David Furones of the South Florida Sun Sentinel reports.",
+     "espn_comment": "Gordon (left ankle) returned Sunday's game at Denver, Chris Perkins of the South Florida Sun Sentinel reports.",
      "starter_slot": "RB",
      "snap_share": 0.731,
      "next_up": "Jaylen Wright",
@@ -19341,20 +17083,6 @@
      "starter_slot": "FB",
      "snap_share": 0.411,
      "next_up": null,
-     "impact": "low",
-     "status_level": 1
-    },
-    {
-     "player": "Kevin Coleman Jr.",
-     "position": "WR",
-     "game_status": null,
-     "practice": null,
-     "injury": null,
-     "espn": "Active",
-     "espn_comment": "Coleman caught one pass for zero yards on four targets in Sunday's 23-12 loss to the Jets.",
-     "starter_slot": "PR",
-     "snap_share": 0.386,
-     "next_up": "Malik Washington",
      "impact": "low",
      "status_level": 1
     },
@@ -19693,54 +17421,6 @@
        "snap_share": 0.546,
        "snap_share_last3": 0.46,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 56.5
-        },
-        "median": 56.5,
-        "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 56.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 33.2,
-        "model_minus_median": -23.3
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 5.5
-        },
-        "median": 5.5,
-        "n": 1,
-        "fair_over": 0.575,
-        "fair_line": 5.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 3.1,
-        "model_minus_median": -2.4
-       }
-      },
-      "lean": {
-       "lean": "yards",
-       "edge_receptions": -0.463,
-       "edge_yards": -0.231,
-       "difference": -0.232,
-       "receptions": {
-        "line": 5.5,
-        "model": 0.112,
-        "market": 0.575
-       },
-       "yards": {
-        "line": 56.5,
-        "model": 0.269,
-        "market": 0.5
-       }
       }
      },
      {
@@ -19842,38 +17522,6 @@
        "snap_share": 0.755,
        "snap_share_last3": 0.74,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 12.5
-        },
-        "median": 12.5,
-        "n": 1,
-        "fair_over": 0.506,
-        "fair_line": 12.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 27.8,
-        "model_minus_median": 15.3
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 1.5
-        },
-        "median": 1.5,
-        "n": 1,
-        "fair_over": 0.433,
-        "fair_line": 1.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.7,
-        "model_minus_median": 1.2
-       }
       }
      },
      {
@@ -19975,24 +17623,6 @@
        "snap_share": 0.505,
        "snap_share_last3": 0.5,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 8.5
-        },
-        "median": 8.5,
-        "n": 1,
-        "fair_over": 0.514,
-        "fair_line": 8.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 20.6,
-        "model_minus_median": 12.1
-       }
       }
      },
      {
@@ -20094,38 +17724,6 @@
        "snap_share": 0.556,
        "snap_share_last3": 0.76,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 11.5
-        },
-        "median": 11.5,
-        "n": 1,
-        "fair_over": 0.51,
-        "fair_line": 11.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 22.5,
-        "model_minus_median": 11.0
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 2.5
-        },
-        "median": 2.5,
-        "n": 1,
-        "fair_over": 0.486,
-        "fair_line": 2.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 3.8,
-        "model_minus_median": 1.3
-       }
       }
      },
      {
@@ -20227,54 +17825,6 @@
        "snap_share": 0.59,
        "snap_share_last3": 0.607,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 61.5
-        },
-        "median": 61.5,
-        "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 61.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 28.9,
-        "model_minus_median": -32.6
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.433,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 2.6,
-        "model_minus_median": -1.9
-       }
-      },
-      "lean": {
-       "lean": null,
-       "edge_receptions": -0.287,
-       "edge_yards": -0.312,
-       "difference": 0.025,
-       "receptions": {
-        "line": 4.5,
-        "model": 0.146,
-        "market": 0.433
-       },
-       "yards": {
-        "line": 61.5,
-        "model": 0.188,
-        "market": 0.5
-       }
       }
      },
      {
@@ -20477,54 +18027,6 @@
        "snap_share": 0.39,
        "snap_share_last3": 0.343,
        "basis": "simulation recalibrated with snap share (dashboard/opportunity_recal.py)"
-      },
-      "book_lines": {
-       "receiving_yards": {
-        "books": {
-         "fanduel": 24.5
-        },
-        "median": 24.5,
-        "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 24.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 20.5,
-        "model_minus_median": -4.0
-       },
-       "receptions": {
-        "books": {
-         "fanduel": 4.5
-        },
-        "median": 4.5,
-        "n": 1,
-        "fair_over": 0.524,
-        "fair_line": 4.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [],
-        "model": 3.5,
-        "model_minus_median": -1.0
-       }
-      },
-      "lean": {
-       "lean": "yards",
-       "edge_receptions": -0.236,
-       "edge_yards": -0.045,
-       "difference": -0.191,
-       "receptions": {
-        "line": 4.5,
-        "model": 0.288,
-        "market": 0.524
-       },
-       "yards": {
-        "line": 24.5,
-        "model": 0.455,
-        "market": 0.5
-       }
       }
      },
      {
@@ -20781,24 +18283,6 @@
        "15": 0.552,
        "18": 0.368,
        "20": 0.282
-      },
-      "book_lines": {
-       "rushing_yards": {
-        "books": {
-         "fanduel": 55.5
-        },
-        "median": 55.5,
-        "n": 1,
-        "fair_over": 0.5,
-        "fair_line": 55.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 58.2,
-        "model_minus_median": 2.7
-       }
       }
      },
      {
@@ -20856,24 +18340,6 @@
        "15": 0.005,
        "18": 0.0,
        "20": 0.0
-      },
-      "book_lines": {
-       "rushing_yards": {
-        "books": {
-         "fanduel": 31.5
-        },
-        "median": 31.5,
-        "n": 1,
-        "fair_over": 0.486,
-        "fair_line": 31.5,
-        "outliers": [],
-        "alt_only_books": [],
-        "alt_books": [
-         "fanduel"
-        ],
-        "model": 17.1,
-        "model_minus_median": -14.4
-       }
       }
      },
      {
@@ -20945,32 +18411,23 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.131,
-      "p100": 0.051,
+      "p80": 0.152,
+      "p100": 0.061,
       "stars": 0,
       "targets": 5.2,
       "yds_pg": 37.6,
       "ex_pg": 0.62,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.134,
+       "p80": 0.156,
        "stars": 0,
        "season_share": 0.189,
        "last_game_share": 0.2,
        "candidate": "rising role"
       },
-      "book80": {
-       "book": "fanduel",
-       "american": 320,
-       "break_even": 0.2381,
-       "blend": 0.178,
-       "model_minus_price": -0.107
-      },
-      "stars_model": 0,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "middle",
        "rank": 11,
@@ -20985,32 +18442,23 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.126,
-      "p100": 0.047,
+      "p80": 0.147,
+      "p100": 0.056,
       "stars": 0,
       "targets": 4.4,
       "yds_pg": 44.2,
       "ex_pg": 0.75,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.135,
+       "p80": 0.157,
        "stars": 0,
        "season_share": 0.132,
        "last_game_share": 0.175,
        "candidate": "rising role"
       },
-      "book80": {
-       "book": "fanduel",
-       "american": 300,
-       "break_even": 0.25,
-       "blend": 0.18,
-       "model_minus_price": -0.124
-      },
-      "stars_model": 0,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "middle",
        "rank": 11,
@@ -21025,18 +18473,18 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.082,
-      "p100": 0.03,
+      "p80": 0.096,
+      "p100": 0.036,
       "stars": 0,
       "targets": 5.2,
       "yds_pg": 23.5,
       "ex_pg": 0.25,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.087,
+       "p80": 0.102,
        "stars": 0,
        "season_share": 0.164,
        "last_game_share": 0.2,
@@ -21056,18 +18504,18 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.053,
-      "p100": 0.017,
+      "p80": 0.062,
+      "p100": 0.021,
       "stars": 0,
       "targets": 4.1,
       "yds_pg": 22.9,
       "ex_pg": 0.25,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.044,
+       "p80": 0.052,
        "stars": 0,
        "season_share": 0.131,
        "last_game_share": 0.05,
@@ -21087,18 +18535,18 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.022,
-      "p100": 0.006,
+      "p80": 0.026,
+      "p100": 0.007,
       "stars": 0,
       "targets": 2.4,
       "yds_pg": 18.3,
       "ex_pg": 0.29,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.021,
+       "p80": 0.024,
        "stars": 0,
        "season_share": 0.088,
        "last_game_share": 0.062,
@@ -21118,18 +18566,18 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.006,
-      "p100": 0.001,
+      "p80": 0.007,
+      "p100": 0.002,
       "stars": 0,
       "targets": 2.0,
       "yds_pg": 7.6,
       "ex_pg": 0.0,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.005,
+       "p80": 0.006,
        "stars": 0,
        "season_share": 0.068,
        "last_game_share": 0.025,
@@ -21149,18 +18597,18 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.006,
-      "p100": 0.001,
+      "p80": 0.007,
+      "p100": 0.002,
       "stars": 0,
       "targets": 1.7,
       "yds_pg": 10.5,
       "ex_pg": 0.17,
       "why": [
-       "team expected to score 27",
+       "team expected to score 32",
        "MIA has allowed 8 receivers 80+ in 11 games"
       ],
       "shadow": {
-       "p80": 0.006,
+       "p80": 0.008,
        "stars": 0,
        "season_share": 0.051,
        "last_game_share": 0.05,
@@ -21180,28 +18628,17 @@
       "player": "Jonah Coleman",
       "player_id": "00-0041496",
       "pos": "RB",
-      "p80": 0.448,
-      "p100": 0.24,
-      "stars": 1,
+      "p80": 0.429,
+      "p100": 0.265,
+      "stars": 2,
       "carries": 18.2,
       "yds_pg": 57.8,
       "why": [
        "18.2 carries a game",
        "favored by about 16",
        "MIA allows 109 rushing yards a game to backs",
-       "a teammate's absence adds carries",
-       "the FanDuel price moves this from 2 to 1 stars",
-       "model 45% vs FanDuel 24%: a big disagreement, check the QB and his role"
+       "a teammate's absence adds carries"
       ],
-      "book80": {
-       "book": "fanduel",
-       "american": 320,
-       "break_even": 0.2381,
-       "blend": 0.335,
-       "model_minus_price": 0.21
-      },
-      "stars_model": 2,
-      "star_basis": "model + FanDuel price",
       "gate": {
        "label": "soft",
        "rank": 25,
@@ -21214,7 +18651,7 @@
     "context": {
      "pass_yards_last5": 215.0,
      "pass_offense_rank": 28,
-     "implied": 27.0,
+     "implied": 31.5,
      "defense_g80_rank": 7,
      "defense_explosive_rank": 6
     },
@@ -21269,504 +18706,7 @@
     }
    },
    "best_bets": {
-    "picks": [
-     {
-      "player": "Evan Engram",
-      "player_id": "00-0033881",
-      "pos": "TE",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 24.5,
-       "american": 390,
-       "break_even": 0.2041,
-       "p_model": 0.428,
-       "p_market": 0.189,
-       "p_bet": 0.295,
-       "edge": 0.0904,
-       "ev_per_dollar": 0.4431,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 8.5,
-      "market_fair_over_at_main": 0.514,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 3,
-      "same_line_prices": 0,
-      "vs_fanduel_main": null,
-      "flags": []
-     },
-     {
-      "player": "Jonah Coleman",
-      "player_id": "00-0041496",
-      "pos": "RB",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 24.5,
-       "american": 320,
-       "break_even": 0.2381,
-       "p_model": 0.472,
-       "p_market": 0.22,
-       "p_bet": 0.334,
-       "edge": 0.0963,
-       "ev_per_dollar": 0.4043,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 11.5,
-      "market_fair_over_at_main": 0.51,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 4,
-      "same_line_prices": 0,
-      "vs_fanduel_main": null,
-      "flags": []
-     },
-     {
-      "player": "Courtland Sutton",
-      "player_id": "00-0034348",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 29.5,
-       "american": 310,
-       "break_even": 0.2439,
-       "p_model": 0.475,
-       "p_market": 0.226,
-       "p_bet": 0.34,
-       "edge": 0.0957,
-       "ev_per_dollar": 0.3924,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 12.5,
-      "market_fair_over_at_main": 0.506,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 0,
-      "vs_fanduel_main": null,
-      "flags": []
-     },
-     {
-      "player": "RJ Harvey",
-      "player_id": "00-0040730",
-      "pos": "RB",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 39.5,
-       "american": 370,
-       "break_even": 0.2128,
-       "p_model": 0.308,
-       "p_market": 0.2,
-       "p_bet": 0.25,
-       "edge": 0.0374,
-       "ev_per_dollar": 0.1758,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 24.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 6,
-      "same_line_prices": 0,
-      "vs_fanduel_main": {
-       "fanduel_line": 24.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.28
-      },
-      "flags": []
-     },
-     {
-      "player": "Jonah Coleman",
-      "player_id": "00-0041496",
-      "pos": "RB",
-      "market": "rushing_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 79.5,
-       "american": 320,
-       "break_even": 0.2381,
-       "p_model": 0.323,
-       "p_market": 0.234,
-       "p_bet": 0.277,
-       "edge": 0.0384,
-       "ev_per_dollar": 0.1614,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": true,
-       "ladder": true
-      },
-      "market_line": 55.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 10,
-      "same_line_prices": 0,
-      "vs_fanduel_main": {
-       "fanduel_line": 55.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.1789
-      },
-      "flags": []
-     },
-     {
-      "player": "Jaylen Waddle",
-      "player_id": "00-0036613",
-      "pos": "WR",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 5.5,
-       "american": 120,
-       "break_even": 0.4545,
-       "p_model": 0.888,
-       "p_market": 0.425,
-       "p_bet": 0.708,
-       "edge": 0.2531,
-       "ev_per_dollar": 0.5567,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 5.5,
-      "market_fair_over_at_main": 0.575,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 5.5,
-       "fanduel_american": 120,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 11% vs market 58% over 5.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Evan Engram",
-      "player_id": "00-0033881",
-      "pos": "TE",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 1.5,
-       "american": 142,
-       "break_even": 0.4132,
-       "p_model": 0.707,
-       "p_market": 0.386,
-       "p_bet": 0.552,
-       "edge": 0.1386,
-       "ev_per_dollar": 0.3355,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 1.5,
-      "market_fair_over_at_main": 0.386,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 4,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 1.5,
-       "fanduel_american": 142,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 71% vs market 39% over 1.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Pat Bryant",
-      "player_id": "00-0040134",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 61.5,
-       "american": -114,
-       "break_even": 0.5327,
-       "p_model": 0.812,
-       "p_market": 0.5,
-       "p_bet": 0.675,
-       "edge": 0.1422,
-       "ev_per_dollar": 0.267,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 61.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 9,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 61.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 19% vs market 50% over 61.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Courtland Sutton",
-      "player_id": "00-0034348",
-      "pos": "WR",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 1.5,
-       "american": 116,
-       "break_even": 0.463,
-       "p_model": 0.718,
-       "p_market": 0.433,
-       "p_bet": 0.582,
-       "edge": 0.1194,
-       "ev_per_dollar": 0.2579,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 1.5,
-      "market_fair_over_at_main": 0.433,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 4,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 1.5,
-       "fanduel_american": 116,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 72% vs market 43% over 1.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Pat Bryant",
-      "player_id": "00-0040134",
-      "pos": "WR",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 4.5,
-       "american": -154,
-       "break_even": 0.6063,
-       "p_model": 0.854,
-       "p_market": 0.567,
-       "p_bet": 0.735,
-       "edge": 0.1283,
-       "ev_per_dollar": 0.2116,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 4.5,
-      "market_fair_over_at_main": 0.433,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 4.5,
-       "fanduel_american": -154,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 15% vs market 43% over 4.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "RJ Harvey",
-      "player_id": "00-0040730",
-      "pos": "RB",
-      "market": "rushing_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 31.5,
-       "american": -122,
-       "break_even": 0.5495,
-       "p_model": 0.784,
-       "p_market": 0.514,
-       "p_bet": 0.662,
-       "edge": 0.1123,
-       "ev_per_dollar": 0.2043,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 31.5,
-      "market_fair_over_at_main": 0.486,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 31.5,
-       "fanduel_american": -122,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 22% vs market 49% over 31.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "RJ Harvey",
-      "player_id": "00-0040730",
-      "pos": "RB",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 4.5,
-       "american": -104,
-       "break_even": 0.5098,
-       "p_model": 0.712,
-       "p_market": 0.476,
-       "p_bet": 0.6,
-       "edge": 0.0899,
-       "ev_per_dollar": 0.1764,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 4.5,
-      "market_fair_over_at_main": 0.524,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 5,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 4.5,
-       "fanduel_american": -104,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 29% vs market 52% over 4.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Jaylen Waddle",
-      "player_id": "00-0036613",
-      "pos": "WR",
-      "market": "receiving_yards",
-      "best": {
-       "book": "fanduel",
-       "side": "Under",
-       "line": 56.5,
-       "american": -114,
-       "break_even": 0.5327,
-       "p_model": 0.731,
-       "p_market": 0.5,
-       "p_bet": 0.622,
-       "edge": 0.0895,
-       "ev_per_dollar": 0.168,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 56.5,
-      "market_fair_over_at_main": 0.5,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 10,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 56.5,
-       "fanduel_american": -114,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 27% vs market 50% over 56.5): check injury news and his role before betting"
-      ]
-     },
-     {
-      "player": "Jonah Coleman",
-      "player_id": "00-0041496",
-      "pos": "RB",
-      "market": "receptions",
-      "best": {
-       "book": "fanduel",
-       "side": "Over",
-       "line": 2.5,
-       "american": -108,
-       "break_even": 0.5192,
-       "p_model": 0.648,
-       "p_market": 0.486,
-       "p_bet": 0.569,
-       "edge": 0.0495,
-       "ev_per_dollar": 0.0954,
-       "source": "own feed",
-       "retrieved_utc": "2026-12-06T21:59:47+00:00",
-       "alt": false,
-       "ladder": false
-      },
-      "market_line": 2.5,
-      "market_fair_over_at_main": 0.486,
-      "books": [
-       "fanduel"
-      ],
-      "n_prices": 6,
-      "same_line_prices": 1,
-      "vs_fanduel_main": {
-       "fanduel_line": 2.5,
-       "fanduel_american": -108,
-       "ev_gain": 0.0
-      },
-      "flags": [
-       "model and market disagree on his role (model 65% vs market 49% over 2.5): check injury news and his role before betting"
-      ]
-     }
-    ],
+    "picks": [],
     "method": "p_bet = logit average of model and market fair chance at the exact line; best = highest EV per $1"
    },
    "visual": {
@@ -27996,98 +24936,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:14+00:00",
-   "sha256": "ae9425e4a8c3307e5884076a64652e0371747e0c6f1ae7f4689a611b50fc9c03",
-   "bytes": 524769
+   "retrieved_utc": "2026-12-06T23:35:50+00:00",
+   "sha256": "17a7f9e0b8c900e621bf9f8e5796e87d674f5bbe7e11114602e9641a74375cf7",
+   "bytes": 524885
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:50+00:00",
    "sha256": "bdc387191753f51547b3fb425e669cbb7904248b17ac2de51931bddaf031874e",
    "bytes": 14922106
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "8e37568265aa2dd228fdda1b843dbfdae1b0a52725edd6c2cf19463d4ef16088",
    "bytes": 830325
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:15+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "cf231bd787de26990bd48b6194e2136ff233699fc405eb25f1ca8cc31e51bb99",
    "bytes": 77839
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "e940b2a4e898b7709d566602457bf213c9840810cf7f4754ff358c94022de065",
    "bytes": 3849425
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "936bd4a57a584bbacdc2322aee6315112c5b6d50aa540baacd9e8bf928a41e7f",
    "bytes": 167997
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "2067ff01ef075bd43eab0de043e50f2cc4f08988d8f54acfead9af8987fc21b4",
    "bytes": 368359
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:16+00:00",
+   "retrieved_utc": "2026-12-06T23:35:51+00:00",
    "sha256": "16f4d3ba113bcc76797fa4d1652afedeee2bcf50001162d2816249ba6d3568e5",
    "bytes": 111964
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "7bdd793c3ec18e6552c687f1763c5698487d52155bc8e953af8fb72af71952b1",
    "bytes": 39373
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "e2bb2a3b16b792e80986f42f45f656f631a81994ba35f4b60643181027fbe594",
    "bytes": 31662
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "594b9e899158af82bfd3be810cc692e8f5a4f9fff901df4a74d882ec859f73ab",
    "bytes": 1186080
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:17+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "649fc7134c97ecfb2e10dc6f7dfc5ee0a8dc5ff44c62643f7534b48338b11ed2",
    "bytes": 408376
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-06T22:02:18+00:00",
+   "retrieved_utc": "2026-12-06T23:35:52+00:00",
    "sha256": "3e401ec070a42bfb143d9089ca64f1c832907492ea33c0ad7816127eb299a201",
    "bytes": 771273
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-06T22:02:19+00:00"
+   "retrieved_utc": "2026-12-06T23:35:53+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
