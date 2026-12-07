@@ -21,7 +21,76 @@ blitz on 3rd/4th down, and rank which markets we do best and worst in so slips a
   yards allowed in earlier weeks, wind/dome, rest. Teammates out and the starting QB are known at inactives
   (~90 min before kickoff); in the data they are inferred from the play-by-play (see `build.py`).
 
-## Short answers
+## 0. Accuracy view (Rico's goal, 12-07): how often the model's calls hit
+
+Rico's correction: the goal is not beating FanDuel's price. It's knowing how often our calls are right in the markets
+he bets, so a parlay of our picks hits as often as possible. Everything in this section is hit rate and calibration
+(`accuracy.py` -> `accuracy.json`, `accuracy.log`). 95% ranges.
+
+**Main-line over/under calls (packet projection vs FanDuel line, 42 graded games): a coin flip so far.**
+
+| market | calls | right | range |
+|---|---|---|---|
+| receiving yds | 269 | 48.0% | 42-54% |
+| receiving yds overs | 214 | 49.5% | 43-56% |
+| receptions | 253 | 48.2% | 42-54% |
+| receptions overs | 160 | 44.4% | 37-52% |
+| receptions unders | 93 | 54.8% | 45-65% (too thin) |
+| rushing yds | 123 | 47.2% | 39-56% |
+| all | 647 | 47.9% | 44-52% |
+
+Being further from the line did not make the call more accurate (rec yds 50%+ off the line: 57% of 49; 25-50% off:
+42% of 79). Main-line over/under calls are **not safe parlay legs** yet.
+
+**Rung reads ("clears X yards", FanDuel ladder price + our engine gap): calibrated.** When the read says X%, it hits
+about X%. Weeks 8-12 are out-of-sample halves (9,082 rungs); week 13 is a true forward test (reads saved before kickoff).
+
+| read says | wk8-12 rungs | hit | wk13 rungs | hit |
+|---|---|---|---|---|
+| 60-70% | 740 | 64.7% | 96 | 70.8% |
+| 70-80% | 695 | 73.7% | 77 | 72.7% |
+| 80-90% | 661 | 82.3% | 50 | 84.0% |
+| 90%+ | 249 | 91.2% | 7 | 7/7 |
+| 20-50% | 2,782 | 27-46% (on target) | 408 | 38-55% (week 13 ran hot: big receiving Sunday) |
+
+Same story for receiving and rushing separately (every bucket within about 3 points). Our engines **alone** are
+under-confident: when they say 65% the rung hits 73%, when they say 45% it hits 50%. The read (FanDuel + our gap) is the
+version to trust for leg chances.
+
+**Which legs are safe.** Nearly all high-chance legs are step-down rungs (15+ yards below the line):
+
+| leg | n | read said | hit |
+|---|---|---|---|
+| rec yds step down 15+, read 80%+ | 635 | 87% | 86% |
+| rush yds step down 15+, read 80%+ | 251 | 87% | 86% |
+| any rung, read 90%+ | 256 | 92% | 91% |
+| any rung, read 70%+ | 1,739 | 82% | 80% |
+| step down 5-15, read 80%+ | 54 | 84% | 69-72% (reads run high here, thin) |
+| main line, read 60%+ | 65 | 64% | 58-60% |
+
+**How often slips of those legs hit** (random same-week slips, one leg per game, legs the read rated 80%+):
+
+| legs | hit | read predicted |
+|---|---|---|
+| 2 | 76% | 78% |
+| 3 | 63% | 68% |
+| 4 | 58% | 60% |
+| 6 | 41% | 47% |
+
+Slips hit a few points less than the product of the reads (legs on the same Sunday move together), so take ~3-6 points
+off the slip chance the reads give. The hard part is the math of long slips: even perfect 80% legs make an 8-leg slip
+hit about 17% of the time. For a slip that hits often, use 3-4 legs at 80%+ each.
+
+**TD calls.** The red-zone usage model (fit on 2024) is calibrated on 2025 and 2026: 30-40% calls hit 34-35%, 50-60%
+calls hit 52-54%. Even the best TD calls are about coin flips, so TD legs are the riskiest leg type. On week 13 (186
+players) FanDuel's price was slightly more accurate than our model (Brier 0.168 vs 0.174; its top 10 scored 6, ours 5).
+
+**Ranking for slips, most to least reliable:** (1) step-down rungs with a 80-90%+ read (86-91%, large sample);
+(2) any rung with a 70-80% read (74%); (3) TD legs for players with heavy red-zone use (~40-55%); (4) main-line
+over/under calls (48%, coin flip); (5) receptions overs at the main line (44%). Too thin to rank: passing yds,
+receptions alt rungs, 2+ TD, first-half TD (no saved pre-game model calls).
+
+## Short answers (price view, before the 12-07 reframe)
 
 1. **No pre-game trigger finds breakouts the book hasn't priced.** Of 16 triggers x 3 markets, one held up as a
    pattern (teammate out -> more receptions breakouts, lift 1.2x in all three seasons), and FanDuel already prices it:
@@ -256,6 +325,7 @@ scikit-learn`, then:
     python research/breakout_triggers_2026-12-07/ladder_pricing.py # which rungs are taxed
     python research/breakout_triggers_2026-12-07/cases.py          # case-study facts
     python research/breakout_triggers_2026-12-07/context.py        # targets, blitz, backup QBs, line moves
+    python research/breakout_triggers_2026-12-07/accuracy.py       # hit rates, calibration, safe legs, slip hit rates (needs parlay-reads legs_scored.csv)
 
 Outputs (`out/`): trigger_table.csv, model_test.json, rung_table.csv, markets.json, A_props_graded.csv,
 B_rungs_graded.csv, ladder_pricing.csv, anytime_td_wk13.csv, qb_blitz_3rd4th_2026.csv, context.json, cases.txt and logs.
