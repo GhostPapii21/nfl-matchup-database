@@ -1,0 +1,172 @@
+=== held-out log loss vs the board (negative = split helps); 95% CI by resampling games ===
+fold                 market               family     n  board_logloss  d_logloss   ci_lo  ci_hi  d_brier         verdict
+   A player_receiving_yards          player type 11299         0.6374     0.0017  0.0002 0.0035   0.0007           HURTS
+   A player_receiving_yards                   QB 11299         0.6374     0.0012 -0.0004 0.0028   0.0005 no clear effect
+   A player_receiving_yards              defense 11299         0.6374     0.0012  0.0002 0.0023   0.0006           HURTS
+   A player_receiving_yards    offense structure 11299         0.6374    -0.0002 -0.0011 0.0007  -0.0001 no clear effect
+   A player_receiving_yards matchup interactions 11299         0.6374     0.0001 -0.0015 0.0019   0.0000 no clear effect
+   A player_receiving_yards     defense man/zone 11299         0.6374     0.0001 -0.0005 0.0006   0.0000 no clear effect
+   A player_receiving_yards                  all 11299         0.6374     0.0042  0.0005 0.0083   0.0018           HURTS
+   A      player_receptions          player type 11372         0.5605     0.0031  0.0009 0.0049   0.0012           HURTS
+   A      player_receptions                   QB 11372         0.5605     0.0010 -0.0002 0.0022   0.0003 no clear effect
+   A      player_receptions              defense 11372         0.5605     0.0009 -0.0010 0.0028   0.0003 no clear effect
+   A      player_receptions    offense structure 11372         0.5605     0.0001 -0.0004 0.0006   0.0000 no clear effect
+   A      player_receptions matchup interactions 11372         0.5605     0.0006 -0.0006 0.0019   0.0002 no clear effect
+   A      player_receptions     defense man/zone 11372         0.5605     0.0030  0.0013 0.0043   0.0012           HURTS
+   A      player_receptions                  all 11372         0.5605     0.0101  0.0066 0.0144   0.0039           HURTS
+   A   player_rushing_yards          player type  5655         0.6313     0.0033 -0.0002 0.0070   0.0015 no clear effect
+   A   player_rushing_yards                   QB  5655         0.6313     0.0004 -0.0013 0.0022   0.0001 no clear effect
+   A   player_rushing_yards              defense  5655         0.6313     0.0031  0.0003 0.0060   0.0014           HURTS
+   A   player_rushing_yards    offense structure  5655         0.6313     0.0024 -0.0005 0.0052   0.0011 no clear effect
+   A   player_rushing_yards matchup interactions  5655         0.6313     0.0026 -0.0009 0.0068   0.0005 no clear effect
+   A   player_rushing_yards     defense man/zone  5655         0.6313     0.0019 -0.0002 0.0041   0.0008 no clear effect
+   A   player_rushing_yards                  all  5655         0.6313     0.0126  0.0059 0.0189   0.0048           HURTS
+   A                    ALL          player type 28326         0.6053     0.0026  0.0010 0.0042   0.0011           HURTS
+   A                    ALL                   QB 28326         0.6053     0.0010  0.0001 0.0021   0.0004           HURTS
+   A                    ALL              defense 28326         0.6053     0.0015  0.0002 0.0027   0.0006           HURTS
+   A                    ALL    offense structure 28326         0.6053     0.0004 -0.0002 0.0012   0.0002 no clear effect
+   A                    ALL matchup interactions 28326         0.6053     0.0008 -0.0005 0.0021   0.0002 no clear effect
+   A                    ALL     defense man/zone 28326         0.6053     0.0016  0.0008 0.0025   0.0006           HURTS
+   A                    ALL                  all 28326         0.6053     0.0083  0.0053 0.0113   0.0032           HURTS
+   B player_receiving_yards          player type  6784         0.6454     0.0009 -0.0013 0.0029   0.0004 no clear effect
+   B player_receiving_yards                   QB  6784         0.6454    -0.0000 -0.0012 0.0012  -0.0000 no clear effect
+   B player_receiving_yards              defense  6784         0.6454     0.0007 -0.0001 0.0017   0.0003 no clear effect
+   B player_receiving_yards    offense structure  6784         0.6454    -0.0004 -0.0019 0.0010  -0.0001 no clear effect
+   B player_receiving_yards matchup interactions  6784         0.6454     0.0008 -0.0012 0.0027   0.0003 no clear effect
+   B player_receiving_yards                  all  6784         0.6454     0.0018 -0.0019 0.0055   0.0008 no clear effect
+   B      player_receptions          player type  4660         0.5657     0.0018 -0.0005 0.0043   0.0007 no clear effect
+   B      player_receptions                   QB  4660         0.5657     0.0008 -0.0007 0.0026   0.0003 no clear effect
+   B      player_receptions              defense  4660         0.5657     0.0008 -0.0009 0.0024   0.0003 no clear effect
+   B      player_receptions    offense structure  4660         0.5657    -0.0004 -0.0016 0.0007  -0.0002 no clear effect
+   B      player_receptions matchup interactions  4660         0.5657    -0.0012 -0.0027 0.0003  -0.0005 no clear effect
+   B      player_receptions                  all  4660         0.5657     0.0018 -0.0023 0.0057   0.0007 no clear effect
+   B   player_rushing_yards          player type  3254         0.6166     0.0010 -0.0024 0.0044   0.0006 no clear effect
+   B   player_rushing_yards                   QB  3254         0.6166     0.0030  0.0004 0.0055   0.0013           HURTS
+   B   player_rushing_yards              defense  3254         0.6166     0.0010 -0.0011 0.0033   0.0004 no clear effect
+   B   player_rushing_yards    offense structure  3254         0.6166     0.0011 -0.0014 0.0041   0.0006 no clear effect
+   B   player_rushing_yards matchup interactions  3254         0.6166     0.0018 -0.0007 0.0043   0.0006 no clear effect
+   B   player_rushing_yards                  all  3254         0.6166     0.0033 -0.0020 0.0094   0.0016 no clear effect
+   B                    ALL          player type 14698         0.6138     0.0012 -0.0005 0.0030   0.0005 no clear effect
+   B                    ALL                   QB 14698         0.6138     0.0009 -0.0002 0.0021   0.0004 no clear effect
+   B                    ALL              defense 14698         0.6138     0.0008 -0.0001 0.0016   0.0003 no clear effect
+   B                    ALL    offense structure 14698         0.6138    -0.0000 -0.0011 0.0009   0.0000 no clear effect
+   B                    ALL matchup interactions 14698         0.6138     0.0004 -0.0009 0.0016   0.0001 no clear effect
+   B                    ALL                  all 14698         0.6138     0.0021 -0.0008 0.0045   0.0009 no clear effect
+
+=== board said vs hit, by player type (held-out seasons) ===
+                                                 gap           hit              n          said       
+season                                          2025   2026   2025   2026    2025   2026   2025   2026
+market                 role         rung_type                                                         
+player_receiving_yards RB_BACKUP    main line -0.086 -0.023  0.416  0.479    89.0   71.0  0.502  0.502
+                                    step-up   -0.073 -0.017  0.190  0.232   248.0  250.0  0.262  0.249
+                       RB_COMMITTEE main line -0.038  0.006  0.464  0.505   192.0  111.0  0.502  0.498
+                                    step-down -0.106 -0.102  0.614  0.596    44.0   52.0  0.720  0.698
+                                    step-up   -0.060 -0.032  0.209  0.228   464.0  346.0  0.269  0.260
+                       RB_LEAD      main line  0.012 -0.050  0.514  0.445   222.0  110.0  0.501  0.496
+                                    step-down -0.006 -0.052  0.699  0.649   143.0   77.0  0.705  0.701
+                                    step-up   -0.019 -0.013  0.267  0.263   510.0  270.0  0.286  0.276
+                       TE1          main line -0.042  0.033  0.459  0.516   340.0  182.0  0.500  0.484
+                                    step-down  0.011  0.008  0.703  0.679   650.0  340.0  0.692  0.672
+                                    step-up   -0.047 -0.003  0.297  0.326   680.0  368.0  0.344  0.329
+                       TE2          main line -0.015 -0.012  0.486  0.483   257.0  176.0  0.501  0.495
+                                    step-down -0.001 -0.124  0.718  0.577   227.0  149.0  0.719  0.701
+                                    step-up    0.030  0.030  0.325  0.304   548.0  464.0  0.295  0.274
+                       WR_ALPHA     main line -0.049  0.054  0.450  0.527   302.0  129.0  0.500  0.474
+                                    step-down -0.038 -0.006  0.596  0.609   604.0  258.0  0.634  0.614
+                                    step-up   -0.039  0.051  0.344  0.419   604.0  258.0  0.384  0.368
+                       WR_DEEP      main line -0.035  0.027  0.466  0.515   363.0  266.0  0.501  0.488
+                                    step-down -0.081 -0.004  0.607  0.667   565.0  357.0  0.688  0.671
+                                    step-up   -0.020  0.079  0.309  0.387   750.0  574.0  0.329  0.307
+                       WR_MID       main line -0.016  0.043  0.484  0.530   601.0  317.0  0.501  0.487
+                                    step-down -0.041  0.038  0.649  0.711   890.0  474.0  0.690  0.673
+                                    step-up   -0.010  0.060  0.316  0.374  1244.0  658.0  0.326  0.314
+                       WR_SHORT     main line  0.018  0.005  0.519  0.496   160.0  113.0  0.501  0.491
+                                    step-down -0.024 -0.005  0.676  0.682   213.0  148.0  0.701  0.688
+                                    step-up    0.020  0.060  0.333  0.360   342.0  242.0  0.313  0.300
+player_receptions      RB_BACKUP    main line  0.020  0.059  0.495  0.513   111.0   78.0  0.475  0.454
+                                    step-down -0.101    NaN  0.621    NaN    66.0    NaN  0.722    NaN
+                                    step-up   -0.030  0.045  0.186  0.232   226.0  168.0  0.216  0.187
+                       RB_COMMITTEE main line -0.053 -0.039  0.428  0.426   229.0  108.0  0.481  0.465
+                                    step-down -0.068  0.041  0.650  0.763   160.0   76.0  0.718  0.722
+                                    step-up   -0.051 -0.006  0.170  0.196   458.0  230.0  0.221  0.202
+                       RB_LEAD      main line  0.002  0.080  0.482  0.548   257.0   93.0  0.481  0.468
+                                    step-down -0.002 -0.057  0.727  0.677   286.0   99.0  0.729  0.734
+                                    step-up   -0.024 -0.025  0.208  0.186   518.0  188.0  0.232  0.211
+                       TE1          main line -0.011 -0.076  0.468  0.392   342.0  120.0  0.478  0.468
+                                    step-down -0.002 -0.015  0.741  0.714   642.0  217.0  0.744  0.729
+                                    step-up   -0.005 -0.001  0.244  0.238   684.0  240.0  0.249  0.238
+                       TE2          main line -0.001  0.036  0.469  0.507   277.0  140.0  0.471  0.471
+                                    step-down -0.004 -0.106  0.721  0.600   229.0   85.0  0.725  0.706
+                                    step-up   -0.010  0.038  0.207  0.241   556.0  328.0  0.216  0.203
+                       WR_ALPHA     main line -0.036  0.099  0.444  0.560   302.0   91.0  0.479  0.462
+                                    step-down -0.045  0.061  0.673  0.758   600.0  182.0  0.718  0.697
+                                    step-up   -0.032  0.039  0.235  0.302   604.0  182.0  0.267  0.263
+                       WR_DEEP      main line -0.082  0.006  0.384  0.465   357.0  172.0  0.465  0.459
+                                    step-down -0.065 -0.042  0.670  0.673   442.0  162.0  0.735  0.715
+                                    step-up   -0.051 -0.023  0.172  0.181   716.0  376.0  0.223  0.204
+                       WR_MID       main line -0.002  0.022  0.479  0.479   597.0  213.0  0.481  0.457
+                                    step-down -0.023  0.031  0.717  0.748   766.0  266.0  0.740  0.717
+                                    step-up   -0.026  0.018  0.210  0.229  1198.0  442.0  0.236  0.210
+                       WR_SHORT     main line  0.027  0.016  0.503  0.482   167.0   85.0  0.476  0.467
+                                    step-down  0.005  0.019  0.749  0.756   211.0   90.0  0.744  0.737
+                                    step-up   -0.011  0.018  0.220  0.230   336.0  174.0  0.231  0.212
+player_rushing_yards   QB           main line  0.021 -0.112  0.502  0.377   323.0  159.0  0.481  0.489
+                                    step-down  0.021 -0.025  0.672  0.662   271.0  130.0  0.650  0.686
+                                    step-up   -0.008 -0.055  0.239  0.180   870.0  516.0  0.247  0.236
+                       RB_BACKUP    main line -0.030  0.005  0.453  0.494   265.0  172.0  0.483  0.489
+                                    step-down -0.029 -0.044  0.619  0.629   315.0  140.0  0.648  0.673
+                                    step-up    0.009  0.022  0.300  0.287   550.0  408.0  0.291  0.265
+                       RB_COMMITTEE main line  0.031  0.003  0.519  0.485   324.0  206.0  0.488  0.483
+                                    step-down  0.056  0.021  0.703  0.672   606.0  372.0  0.647  0.651
+                                    step-up    0.016  0.000  0.360  0.328   648.0  412.0  0.343  0.327
+                       RB_LEAD      main line -0.039 -0.000  0.453  0.478   276.0  138.0  0.492  0.478
+                                    step-down -0.043  0.009  0.595  0.623   548.0  276.0  0.638  0.614
+                                    step-up   -0.062 -0.024  0.321  0.341   552.0  276.0  0.383  0.365
+                       WR_SHORT     step-up   -0.035    NaN  0.143    NaN    42.0    NaN  0.178    NaN
+
+=== 2026 held-out tiered 3-leg slips (one leg per game) ===
+                               legs  leg_hit  leg_said  slip_hit  slip_said  avg_rung_yds
+0.60 | board                 2291.0    0.662     0.664     0.282      0.292       -11.129
+0.60 | player type           2253.0    0.655     0.669     0.279      0.298       -11.006
+0.60 | QB                    2263.0    0.662     0.666     0.289      0.293       -11.030
+0.60 | defense               2284.0    0.661     0.667     0.284      0.295       -10.943
+0.60 | offense structure     2274.0    0.662     0.665     0.293      0.293       -11.112
+0.60 | matchup interactions  2236.0    0.665     0.666     0.295      0.293       -11.023
+0.60 | all                   2220.0    0.663     0.675     0.298      0.307       -10.667
+0.70 | board                 1291.0    0.743     0.749     0.408      0.415       -15.027
+0.70 | player type           1328.0    0.727     0.754     0.390      0.424       -14.605
+0.70 | QB                    1265.0    0.738     0.748     0.386      0.414       -14.925
+0.70 | defense               1352.0    0.736     0.749     0.381      0.415       -14.846
+0.70 | offense structure     1280.0    0.751     0.749     0.419      0.417       -14.953
+0.70 | matchup interactions  1321.0    0.737     0.750     0.388      0.416       -14.674
+0.70 | all                   1352.0    0.717     0.754     0.346      0.425       -13.868
+0.80 | board                  282.0    0.840     0.838     0.585      0.590       -19.735
+0.80 | player type            311.0    0.830     0.842     0.632      0.598       -17.634
+0.80 | QB                     277.0    0.830     0.839     0.550      0.590       -19.501
+0.80 | defense                283.0    0.834     0.841     0.569      0.597       -19.634
+0.80 | offense structure      280.0    0.850     0.839     0.630      0.593       -19.629
+0.80 | matchup interactions   292.0    0.832     0.837     0.516      0.584       -18.885
+0.80 | all                    379.0    0.821     0.840     0.522      0.589       -17.090
+
+=== flat 50+ receiving yards: hit rate by FanDuel line (2024-26) ===
+line_bucket    n  hit50
+     <=20.5 2761  0.083
+    21-30.5 1326  0.206
+    31-40.5 1079  0.325
+    41-50.5  748  0.433
+    51-60.5  548  0.538
+    61-70.5  414  0.686
+        71+  329  0.766
+role         RB_BACKUP  RB_COMMITTEE  RB_LEAD   TE1   TE2  WR_ALPHA  WR_DEEP  WR_MID  WR_SHORT
+line_bucket                                                                                   
+<=20.5            0.06          0.07     0.04   NaN  0.10       NaN     0.11    0.13      0.12
+21-30.5            NaN          0.16     0.18  0.22  0.20       NaN     0.20    0.21      0.25
+31-40.5            NaN           NaN     0.34  0.32  0.36       NaN     0.32    0.32      0.33
+41-50.5            NaN           NaN      NaN  0.43   NaN      0.50     0.42    0.43      0.51
+51-60.5            NaN           NaN      NaN  0.54   NaN      0.60     0.58    0.48       NaN
+61-70.5            NaN           NaN      NaN  0.74   NaN      0.70     0.67    0.65       NaN
+71+                NaN           NaN      NaN   NaN   NaN      0.75      NaN    0.80       NaN
+           player  games  avg_line  hit50  hit_line_minus15
+Amon-Ra St. Brown      9    78.500  0.667             0.667
+  Savion Williams      6    17.667  0.000             0.833
+       Tre Tucker      8    39.500  0.375             0.875
