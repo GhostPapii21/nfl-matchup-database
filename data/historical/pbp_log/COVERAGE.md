@@ -1,4 +1,4 @@
-# Play-by-play log coverage (2026-12-07T02:30:36+00:00)
+# Play-by-play log coverage (2026-12-07T04:41:03+00:00)
 
 Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_review.pbp_log.load_season(season)`.
 
@@ -31,7 +31,7 @@ Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_revie
 | 10 | 14 | 14 | 14 | 0 | - | 14 | 14 |
 | 11 | 13 | 13 | 13 | 0 | - | 13 | 13 |
 | 12 | 16 | 16 | 16 | 0 | - | 16 | 16 |
-| 13 | 14 | 12 | 1 | 11 | - | 1 | 1 |
+| 13 | 14 | 13 | 1 | 12 | - | 1 | 1 |
 
 ESPN provisional = parsed from ESPN's play log the same night; no EPA, air yards or FTN charting until nflverse posts the game (usually overnight), then the nflverse file replaces it automatically.
 Not reachable: nflverse `pbp_participation_2026` (404, not published), so 2026 has no per-play coverage/route/pressure charting. 2023-2025 participation is stored under `data/historical/nflverse/charting/`.
