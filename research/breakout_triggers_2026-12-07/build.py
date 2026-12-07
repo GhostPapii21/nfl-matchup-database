@@ -294,6 +294,8 @@ def main():
     rows = w.merge(pg, left_on=["game_id", "nkey"], right_on=["game_id", "nkey"], how="left", suffixes=("", "_pg"))
     print("lines", len(w), "joined", rows.pid.notna().sum())
     rows = rows[rows.pid.notna()].copy()
+    # FanDuel sometimes lists one player under two spellings (D.J. Moore / DJ Moore): keep one row per player-market
+    rows = rows.drop_duplicates(["game_id", "pid", "market"])
     rows["actual"] = rows.apply(lambda r: r[r.stat], axis=1)
     rows.to_parquet(f"{a.out}/rows.parquet")
     print(rows.groupby(["season", "market"]).size())

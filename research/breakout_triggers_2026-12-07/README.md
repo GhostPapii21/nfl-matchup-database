@@ -21,6 +21,146 @@ blitz on 3rd/4th down, and rank which markets we do best and worst in so slips a
   yards allowed in earlier weeks, wind/dome, rest. Teammates out and the starting QB are known at inactives
   (~90 min before kickoff); in the data they are inferred from the play-by-play (see `build.py`).
 
+## A. Rico's sweet spot: alt lines 10 and 15 yards above and below the line (12-07)
+
+`sweetspot.py` -> `sweetspot.csv`. A call at a rung = the model's side of it (over if our number, or our read, is above
+the rung). **Saved before kickoff** = pregame packets (42 graded games) and the week-13 ladder reads.
+**Built after** = weeks 8-12 ladder reads (built from walk-forward inputs, no results used, but not saved before
+kickoff). Receptions use 1 and 2 catches as the nearest equivalent rungs. 95% ranges.
+
+| market | rung | model right (saved pre-kick, packets) | calls | model right (ladder reads, built after, wk8-12) | calls | wk13 ladder reads (saved pre-kick) |
+|---|---|---|---|---|---|---|
+| receiving yds | line-15 | **72.5%** (67-77) | 269 | 73.0% (68-78) | 315 | no -15 rung saved |
+| receiving yds | line-10 | **64.7%** (59-70) | 269 | 63.0% (59-67) | 460 | 69.6% (60-78), 102 |
+| receiving yds | main | 48.0% (42-54) | 269 | | | |
+| receiving yds | line+10 | 55.8% (50-62) | 269 | 68.0% (64-72) | 518 | 57.7% (49-66), 123 |
+| receiving yds | line+15 | 62.5% (57-68) | 269 | 75.2% (70-80) | 335 | no +15 rung saved |
+| rushing yds | line-15 | 69.9% (61-77) | 123 (thin) | 74.6% (66-82) | 118 | no -15 rung saved |
+| rushing yds | line-10 | 61.0% (52-69) | 123 (thin) | 63.8% (57-70) | 188 | 63.8% (50-76), 47 (too thin) |
+| rushing yds | main | 47.2% (39-56) | 123 | | | |
+| rushing yds | line+10 | **43.1%** (35-52) | 123 (thin) | 68.1% (62-74) | 248 | 63.6% (50-75), 55 |
+| rushing yds | line+15 | 52.0% (43-61) | 123 (thin) | 75.9% (69-82) | 170 | no +15 rung saved |
+| receptions | line-2 | **87.0%** (82-91) | 253 | no receptions ladders | | |
+| receptions | line-1 | 65.2% (59-71) | 253 | | | |
+| receptions | main | 48.2% (42-54) | 253 | | | |
+| receptions | line+1 | 65.6% (60-71) | 253 | | | |
+| receptions | line+2 | 83.8% (79-88) | 253 | | | |
+| rush+rec yds | line-15 / -10 / main / +10 / +15 | 58% / 61% / 58% / 58% / 70% | 33 each (**too thin**) | no ladders | | |
+
+How to read this, plainly:
+- **The model almost always takes the obvious side of these rungs**: over the step-down, under the step-up. Its
+  accuracy there is just how often players land within 10-15 yards of FanDuel's line. Taking the same obvious side
+  blindly on every FanDuel line in 2026 is right 72% (rec yds over line-10), 81% (over line-15), 64% (under line+10)
+  and 70% (under line+15). The model does not beat that yet.
+- **When the model went against the obvious side, it was usually wrong.** Packet calls to go OVER line+10: rec yds hit
+  40% (101 calls), rush yds 24% (38). Calls to go OVER line+15: 36% and 17%. Our "step up" overs are the weakest calls
+  we make.
+- **Best rungs for legs: line-15 (rec yds 73%, rush yds 70-75%) and receptions line-2 (87%).** line-10 is 61-70%.
+- Rush+rec (combined) yds: FanDuel's combined line is saved only for week 13 (13 games), so 33 calls; too thin to say
+  anything. No combined ladders saved.
+
+## B. Spreads, totals, moneyline (31 locked game-model games) and TDs
+
+Game-model locks (saved before kickoff, scored against FanDuel's saved line; 23-24 of the 31 have a FanDuel quote with a
+win/loss result):
+
+| market | calls | model right | range | note |
+|---|---|---|---|---|
+| spread (side) | 23 | 52.2% | 33-71% | too thin |
+| total (over/under) | 24 | **25.0%** | 12-45% | too thin, but clearly the worst |
+| moneyline (winner) | 24 | 54.2% | 35-72% | too thin |
+
+TDs: **no TD call was saved before kickoff** for any graded game (the packets carry no TD probability). The numbers
+below are the red-zone TD model, fit on 2024 and run on 2026 weeks 10-13 (built after, no results used):
+
+| market | calls | model right | range |
+|---|---|---|---|
+| anytime TD, yes/no on every RB/WR/TE | 879 | 79.5% | 77-82% (mostly correct "no" calls) |
+| anytime TD, the model's 40%+ players | 97 | 51.5% scored | 42-61% |
+| 2+ TDs, yes/no | 879 | 96.2% | 95-97% (almost all "no") |
+| 2+ TDs, the model's 10%+ players | 78 | 19.2% scored | 12-29% |
+
+A "yes" TD call is about a coin flip even for the best red-zone roles; 2+ TD legs hit about 1 in 5 at best.
+
+## C. The model's starting reads and what the learning loop took from its misses
+
+- **Week-13 Sunday (the games reviewed last night):** 483 graded props, our pre-game number on the right side of the
+  line **50%**; 10 games with reads saved before kickoff went **142/279 = 51%**; 3 games (BUF-NE, PHI-ARI, SF-NYG)
+  were re-run after the fact. Step-up reads hit 17 of 56. Card AGREE reads 4/10, DISAGREE 3/3. Best games: PHI-ARI
+  68% (retro), JAX-CHI 62%, GB-NO 60%. Worst: BUF-NE 27% (retro), CAR-MIN 30%, LAC-TB 37%.
+- **Weeks 10-13 (42 games, packets):** 47.9% of 647 props on the right side.
+- **What the loop learned** (`postgame_review`, walk-forward over 2025-26): it tested player, role-trend, defense,
+  team and game-script corrections in rec yds, receptions, rush yds, pass yds, combined yds and anytime TD. **Every
+  one was "not proven"** (confidence range includes zero); role trends **hurt** rushing. The only lesson that held was
+  "move our number 70-80% of the way toward FanDuel's line" (lower average miss, but not more right sides).
+- **Checked again on week 13's late games** (`lessons_check`): the posted model was right 44% of 205; moving toward the
+  book line 44%; per-market bias from the early games 42%. **No lesson from the early games improved the late games.**
+- What the misses had in common (game reviews): QB left the game, team passed more than expected, garbage-time
+  volume and one big play were the most common reasons. All of those happen during the game.
+
+## D. Why breakouts happen: the game environment (play-by-play, 2026 weeks 10-13)
+
+`environment.py` -> `ingame_breakdown.csv`, `breakouts_tagged.csv`, `ingame_summary.csv`. 195 breakouts (cleared the line
+by 50% and 15+ yards) and 206 capped games (half the line or less) among every RB/WR/TE/QB with a FanDuel line.
+
+| what we checked | breakouts | capped | over (not breakout) |
+|---|---|---|---|
+| targets/carries vs his last-8 average (median) | **1.33x rec, 1.46x rush** | **0.51x rec, 0.60x rush** | 1.07x |
+| share of his yards from his single longest play | 50% rec, 37% rush | (few yards) | 63% / 47% |
+| longest play (median) | 26 rec, 23 rush | 3 | 15 / 12 |
+| cleared the line even without his longest play | **69% rec, 83% rush** | | 10% / 36% |
+| yards after catch share (wk10-12) | 49% | | 62% |
+| YAC over expected per game (tackling proxy) | +4.5 yds | -4.2 | -1.0 |
+| opponent DB starters out (avg) | 0.25 | 0.32 | 0.22 |
+| opponent DL starters out (avg) | 0.05-0.09 | 0.05-0.07 | 0.02-0.04 |
+
+Tags on the 195 breakouts: **more volume than usual 55%**, one big play (25+ yards, 35%+ of his yards) 38%, mostly
+after the catch 18%, a defense with a top-25% history of allowing explosive plays 28% (about the 25% you'd expect by
+chance), 2+ defensive starters out **4%**.
+
+Answers to Rico's list:
+- **One broken tackle for 30 yards?** Can't see broken tackles: no missed-tackle or yards-after-contact data exists in
+  the repo (that's PFF/PFR charting). Big single plays explain 38% of breakouts, but **7 in 10 breakouts would still
+  have cleared the line without their longest play.** Breakouts are mostly extra volume, not one lucky play.
+- **One or two bad coverages for a 25-35 yard catch?** 2026 per-play coverage isn't published (nflverse 2026
+  participation returns 404), so a blown coverage can't be identified. Receiving breakouts had a median longest catch of
+  26 yards, so about half had a 25+ yard catch of the kind Rico describes, usually on top of extra targets.
+- **Defenses that miss tackles / give up explosives?** Breakout players gained ~4.5 more yards after the catch than
+  expected, so in-game tackling matters. But a defense's **history** of allowing explosive passes, explosive runs or
+  YAC does not predict breakouts on held-out seasons (table below).
+- **Pass or run protection?** A team's protection history (pressure allowed) doesn't predict breakouts either.
+- **Secondary / linebacker / D-line injuries?** Only 4% of breakouts came against 2+ missing defensive starters, and
+  capped players faced slightly more missing DBs (0.32) than breakout players (0.25). No signal.
+- **What limits players:** volume. Capped players got about half their usual targets or carries (median 0.51-0.60x),
+  and their longest play was 3 yards. Game script (trailing teams abandoning the run, leading teams running out the
+  clock), a QB leaving, and teammates eating the work are the usual causes (see the case studies).
+
+**Pre-game versions, held-out test** (`environment_triggers.csv`; dev 2024, held out 2025 + 2026; lift = breakout
+rate when true / when false):
+
+| pre-game signal | market | 2024 | 2025 | 2026 | holds? |
+|---|---|---|---|---|---|
+| opponent allows explosive passes (top 25%) | rec yds | 1.01 | 1.07 | 0.96 | no |
+| opponent allows explosive passes | receptions | 0.79 | 1.28 | 1.09 | no |
+| opponent poor tackling after the catch (YACOE top 25%) | rec yds | 1.06 | 1.06 | 0.96 | no |
+| opponent allows explosive runs (top 25%) | rush yds | 0.87 | 0.94 | 1.19 | no |
+| own pass protection strong (pressure allowed bottom 25%) | rec yds | 1.00 | 1.08 | 0.90 | no |
+| own protection strong | rush yds | 1.24 | 1.15 | 0.75 | no |
+| opponent pass rush weak | rec yds | 1.05 | 1.00 | 1.14 | no |
+| opponent 2+ DB starters out | rec yds | 1.22 | 0.93 | 1.02 | no (n~100/season) |
+| opponent LB starter out | rush yds | 1.03 | 1.07 | 1.01 | no |
+| opponent LB starter out | receptions | 0.83 | 0.78 | 0.72 | fewer breakouts, not proven |
+| own 2+ OL starters out | receptions | 1.06 | 1.42 | 1.53 | lead, not proven (CI 0.88-2.11) |
+| opponent 2+ DL starters out | rush yds | 3 games | 0 | 2 | too rare to test |
+
+None holds. The environment that produces a breakout shows up during the game (volume, script, one play), not in the
+pre-game numbers we have.
+
+**Missing data that would let us test Rico's ideas properly:** missed tackles / yards after contact (PFF or PFR),
+2026 per-play coverage and pressure (nflverse participation not published for 2026), true starter/inactive lists at
+kickoff (we infer starters from snap shares and outs from the Wednesday-Friday report), saved pre-game TD
+probabilities, combined-yds and receptions alt ladders, and +/-15 rungs for week 13.
+
 ## 0. Accuracy view (Rico's goal, 12-07): how often the model's calls hit
 
 Rico's correction: the goal is not beating FanDuel's price. It's knowing how often our calls are right in the markets
@@ -325,6 +465,8 @@ scikit-learn`, then:
     python research/breakout_triggers_2026-12-07/ladder_pricing.py # which rungs are taxed
     python research/breakout_triggers_2026-12-07/cases.py          # case-study facts
     python research/breakout_triggers_2026-12-07/context.py        # targets, blitz, backup QBs, line moves
+    python research/breakout_triggers_2026-12-07/sweetspot.py      # line +/-10, +/-15 accuracy, spreads/totals (needs PR 134 locks scored), TDs
+    python research/breakout_triggers_2026-12-07/environment.py    # in-game breakout environment + pre-game environment triggers
     python research/breakout_triggers_2026-12-07/accuracy.py       # hit rates, calibration, safe legs, slip hit rates (needs parlay-reads legs_scored.csv)
 
 Outputs (`out/`): trigger_table.csv, model_test.json, rung_table.csv, markets.json, A_props_graded.csv,
