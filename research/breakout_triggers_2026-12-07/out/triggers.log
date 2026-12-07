@@ -1,0 +1,70 @@
+rows 15451                                size   mean
+season market                             
+2024   player_receiving_yards  2167  0.261
+       player_receptions       2028  0.095
+       player_rushing_yards     988  0.215
+2025   player_receiving_yards  2630  0.232
+       player_receptions       2590  0.071
+       player_rushing_yards    1303  0.216
+2026   player_receiving_yards  1727  0.267
+       player_receptions       1196  0.071
+       player_rushing_yards     822  0.193
+                        trigger           market  dev24_n  dev24_lift  ho25_n  ho25_lift  ho26_n  ho26_lift  ho_lift_lo  ho_lift_hi  ho_over  ho_roi  holds  suppresses
+0   teammate_out_vacated_volume  receiving_yards      569        1.02     872       1.13     524       0.90        0.93        1.12     0.48   -0.09  False       False
+1   teammate_out_vacated_volume    rushing_yards      178        0.93     287       0.94     212       0.90        0.77        1.08     0.48   -0.09  False       False
+2   teammate_out_vacated_volume       receptions      528        1.14     863       1.26     322       1.20        1.02        1.51     0.48   -0.09   True       False
+3           qb_change_this_week  receiving_yards      407        1.19     491       0.95     325       1.00        0.87        1.09     0.51   -0.04  False       False
+4           qb_change_this_week    rushing_yards      165        0.99     234       1.16     153       1.23        0.99        1.40     0.51   -0.04  False       False
+5           qb_change_this_week       receptions      378        1.41     473       1.09     237       0.94        0.79        1.30     0.46   -0.12  False       False
+6             role_rising_last3  receiving_yards      125        0.76     207       0.98     101       0.81        0.75        1.08     0.44   -0.17  False       False
+7             role_rising_last3    rushing_yards       52        0.61      91       1.47      74       1.37        1.12        1.72     0.53   -0.00  False       False
+8             role_rising_last3       receptions      122        0.68     207       1.10      73       1.17        0.75        1.53     0.44   -0.19  False       False
+9       median_30pct_above_line  receiving_yards      472        0.88     574       0.92     448       1.19        0.95        1.16     0.52   -0.01  False       False
+10      median_30pct_above_line    rushing_yards      203        1.01     299       1.13     184       1.01        0.92        1.27     0.54    0.02  False       False
+11      median_30pct_above_line       receptions      279        0.57     438       0.96     247       0.96        0.72        1.21     0.55   -0.03  False       False
+12       has_2x_line_game_last8  receiving_yards     1370        1.02    1909       1.00    1336       1.17        0.97        1.20     0.50   -0.05  False       False
+13       has_2x_line_game_last8    rushing_yards      509        0.84     852       0.96     534       0.94        0.83        1.10     0.48   -0.08  False       False
+14       has_2x_line_game_last8       receptions      938        0.76    1424       0.84     759       0.78        0.68        0.99     0.50   -0.07  False        True
+15         high_variance_player  receiving_yards      992        0.98    1319       1.05    1039       1.05        0.98        1.17     0.51   -0.04  False       False
+16         high_variance_player    rushing_yards      337        0.80     550       0.99     371       0.91        0.83        1.10     0.50   -0.05  False       False
+17         high_variance_player       receptions      366        0.78     520       0.78     341       0.67        0.56        0.94     0.54   -0.02  False        True
+18            team_total_26plus  receiving_yards      377        1.15     507       1.00     340       1.23        0.99        1.23     0.53   -0.00  False       False
+19            team_total_26plus    rushing_yards      170        1.26     248       1.03     156       0.91        0.81        1.17     0.50   -0.04  False       False
+20            team_total_26plus       receptions      350        0.82     493       0.76     255       1.37        0.73        1.21     0.48   -0.08  False       False
+21           big_underdog_7plus  receiving_yards      259        1.13     367       0.76     228       0.78        0.66        0.89     0.44   -0.17  False       False
+22           big_underdog_7plus    rushing_yards      114        0.84     176       1.12     111       1.37        0.99        1.44     0.47   -0.11  False       False
+23           big_underdog_7plus       receptions      243        0.95     381       0.79     163       1.25        0.67        1.20     0.42   -0.19  False       False
+24           big_favorite_7plus  receiving_yards      285        1.22     421       0.88     247       1.04        0.83        1.06     0.51   -0.03  False       False
+25           big_favorite_7plus    rushing_yards      128        1.02     212       1.06     104       0.83        0.81        1.19     0.47   -0.10  False       False
+26           big_favorite_7plus       receptions      271        0.59     401       0.78     178       1.03        0.62        1.12     0.45   -0.14  False       False
+27     soft_defense_vs_position  receiving_yards      418        0.96     542       0.99     345       1.12        0.94        1.16     0.52   -0.02  False       False
+28     soft_defense_vs_position    rushing_yards      180        1.04     160       0.95     102       0.90        0.73        1.13     0.43   -0.18  False       False
+29     soft_defense_vs_position       receptions      393        1.16     536       0.87     246       1.04        0.72        1.16     0.49   -0.08  False       False
+30      lone_back_vs_soft_run_D    rushing_yards       45        0.61      44       0.52      29       1.64        0.56        1.32     0.42   -0.20  False       False
+31                  wind_15plus  receiving_yards      122        0.78     186       0.85       0        NaN        0.61        1.01     0.40   -0.24  False       False
+32                  wind_15plus    rushing_yards       56        1.09      96       1.06       0        NaN        0.77        1.48     0.52   -0.01  False       False
+33                  wind_15plus       receptions      112        1.04     181       0.37       0        NaN        0.14        0.67     0.40   -0.22  False       False
+34                         dome  receiving_yards      702        1.02     822       1.00     464       0.99        0.90        1.08     0.49   -0.07  False       False
+35                         dome    rushing_yards      317        1.23     414       0.94     224       1.12        0.86        1.17     0.50   -0.05  False       False
+36                         dome       receptions      652        1.06     828       1.37     342       0.93        0.99        1.49     0.48   -0.09  False       False
+37          line_moved_up_3plus  receiving_yards        0         NaN       0        NaN      83       0.95        0.70        1.40     0.47   -0.11  False       False
+38          line_moved_up_3plus    rushing_yards        0         NaN       0        NaN      36       1.16        0.54        1.66     0.39   -0.27  False       False
+39          line_moved_up_3plus       receptions        0         NaN       0        NaN       0        NaN         NaN         NaN      NaN     NaN  False       False
+40        line_moved_down_3plus  receiving_yards        0         NaN       0        NaN     102       1.07        0.85        1.46     0.51   -0.04  False       False
+41        line_moved_down_3plus    rushing_yards        0         NaN       0        NaN      56       0.92        0.47        1.28     0.52   -0.02  False       False
+42        line_moved_down_3plus       receptions        0         NaN       0        NaN       0        NaN         NaN         NaN      NaN     NaN  False       False
+43                   short_rest  receiving_yards      195        1.07     213       1.01     165       0.92        0.82        1.13     0.45   -0.15  False       False
+44                   short_rest    rushing_yards       88        1.07     112       0.99      76       0.59        0.61        1.05     0.46   -0.11  False       False
+45                   short_rest       receptions      179        1.34     210       1.23     127       1.12        0.83        1.57     0.50   -0.06  False       False
+player_receiving_yards breakout_2025 {'n': 2630, 'rate': 0.2319, 'll_market': 0.544, 'll_triggers': 0.5451, 'gain': -0.0011, 'gain_ci90': [-0.0033779151050412335, 0.001275178149641093], 'top5pct_rate': 0.2061, 'top5pct_n': 131, 'top5pct_market_pred': 0.2611}
+player_receiving_yards breakout_2026 {'n': 1727, 'rate': 0.2669, 'll_market': 0.5804, 'll_triggers': 0.5867, 'gain': -0.0063, 'gain_ci90': [-0.009296071900993309, -0.0031551089904292497], 'top5pct_rate': 0.2209, 'top5pct_n': 86, 'top5pct_market_pred': 0.2579}
+player_receiving_yards supp_2025 {'n': 2630, 'rate': 0.2654, 'll_market': 0.5727, 'll_triggers': 0.5761, 'gain': -0.0034, 'gain_ci90': [-0.006876683888312261, -7.70161688123433e-05], 'top5pct_rate': 0.313, 'top5pct_n': 131, 'top5pct_market_pred': 0.3803}
+player_receiving_yards supp_2026 {'n': 1727, 'rate': 0.2571, 'll_market': 0.5704, 'll_triggers': 0.5827, 'gain': -0.0123, 'gain_ci90': [-0.017211617243366215, -0.007574449949869259], 'top5pct_rate': 0.2674, 'top5pct_n': 86, 'top5pct_market_pred': 0.4465}
+player_rushing_yards breakout_2025 {'n': 1303, 'rate': 0.2164, 'll_market': 0.5217, 'll_triggers': 0.5293, 'gain': -0.0076, 'gain_ci90': [-0.013210529596252596, -0.002387775785949239], 'top5pct_rate': 0.1692, 'top5pct_n': 65, 'top5pct_market_pred': 0.2142}
+player_rushing_yards breakout_2026 {'n': 822, 'rate': 0.1934, 'll_market': 0.4912, 'll_triggers': 0.5029, 'gain': -0.0117, 'gain_ci90': [-0.019232233900384383, -0.0042568526138990655], 'top5pct_rate': 0.1707, 'top5pct_n': 41, 'top5pct_market_pred': 0.2116}
+player_rushing_yards supp_2025 {'n': 1303, 'rate': 0.2394, 'll_market': 0.5443, 'll_triggers': 0.5491, 'gain': -0.0047, 'gain_ci90': [-0.00891716832907246, -0.00046499730441201446], 'top5pct_rate': 0.4, 'top5pct_n': 65, 'top5pct_market_pred': 0.5595}
+player_rushing_yards supp_2026 {'n': 822, 'rate': 0.2652, 'll_market': 0.5687, 'll_triggers': 0.5677, 'gain': 0.001, 'gain_ci90': [-0.004672131755992639, 0.006520985958616705], 'top5pct_rate': 0.4634, 'top5pct_n': 41, 'top5pct_market_pred': 0.6034}
+player_receptions breakout_2025 {'n': 2590, 'rate': 0.071, 'll_market': 0.252, 'll_triggers': 0.2528, 'gain': -0.0008, 'gain_ci90': [-0.0036937941780813056, 0.001890715549442033], 'top5pct_rate': 0.1705, 'top5pct_n': 129, 'top5pct_market_pred': 0.1666}
+player_receptions breakout_2026 {'n': 1196, 'rate': 0.0711, 'll_market': 0.2556, 'll_triggers': 0.2608, 'gain': -0.0051, 'gain_ci90': [-0.009358281352461386, -0.0012230778896373492], 'top5pct_rate': 0.1695, 'top5pct_n': 59, 'top5pct_market_pred': 0.1736}
+player_receptions supp_2025 {'n': 2590, 'rate': 0.2108, 'll_market': 0.508, 'll_triggers': 0.511, 'gain': -0.0029, 'gain_ci90': [-0.004536722515738118, -0.0014005330381956717], 'top5pct_rate': 0.2248, 'top5pct_n': 129, 'top5pct_market_pred': 0.2703}
+player_receptions supp_2026 {'n': 1196, 'rate': 0.2074, 'll_market': 0.5082, 'll_triggers': 0.5112, 'gain': -0.0031, 'gain_ci90': [-0.005186811615171386, -0.0008416253495363957], 'top5pct_rate': 0.1525, 'top5pct_n': 59, 'top5pct_market_pred': 0.3022}
