@@ -86,3 +86,13 @@ Sample for HOU @ PIT and DAL @ SEA: `out/SLIPS.md` (copy in project files `rico-
 - Live betting: no saved live prices, so live legs cannot be graded on value.
 - No parlay structure beats the vig on its own. Every alt rung we have measured is priced 3-7 points above its hit rate,
   and an 8-leg slip compounds that. These slips are built to **hit more often than his current ones**, not to profit.
+
+## 6. His history, Sep 25 to Dec 6 (added 12-07)
+`python -m rico_slips.history` grades every leg we can find from his old slips (Mr. Pay to Play board, ATL@NO ticket text,
+postmortems, wk8 playlog, CAR-TB 11-30 screenshots, 12-06) by sport, market, rung, book, timing and leg count.
+Full write-up: [out/HISTORY.md](out/HISTORY.md). Data: `data/history_*.csv`; tables: `out/history_*.csv`.
+- NFL legs 176/261 (67%); NFL tickets cashed 5/43. Leg count, not leg picking, is the leak.
+- Yardage alt rungs held in all four stretches (72% overall). 2+ TD 4/14. Receptions 6+ 8/18.
+- Against the price (40 legs with a saved pregame price): 50% hit vs 51% needed.
+- NHL (28/33) and WNBA (7/10) are one night each: not used.
+Builder changes from it: receptions 6+ rungs only on STEP UP players; each leg shows his record on that market and rung.

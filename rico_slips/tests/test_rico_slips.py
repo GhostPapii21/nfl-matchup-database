@@ -78,3 +78,28 @@ def test_best_block_hits_target_and_one_leg_per_player():
     # FADE legs are never used
     c.loc[c.player == "P4", "action"] = "FADE"
     assert "P4" not in set(best_block(c, 4, 250, 0.4, set()).player)
+
+
+def test_wilson_and_rungs():
+    from rico_slips.history import rung_bucket, wilson, _threshold
+    lo, hi = wilson(8, 18)
+    assert 0.24 < lo < 0.25 and 0.66 < hi < 0.67
+    assert rung_bucket(pd.Series(dict(market="receptions", threshold=6))) == "6+"
+    assert rung_bucket(pd.Series(dict(market="rec_yds", threshold=25))) == "under 30"
+    assert _threshold("Matthew Golden over 39.5 rec yds") == 40
+    assert _threshold("Trey McBride over 7 receptions") == 7      # whole-number PrizePicks line: 7 pushes
+    assert _threshold("CeeDee Lamb 90+ receiving yds") == 90
+
+
+def test_history_files_and_record():
+    from rico_slips.history import load_legs, rico_record, ticket_note
+    legs = load_legs()
+    assert legs.result.isin(["hit", "miss", "push"]).all()
+    assert set(legs.sport) <= {"NFL", "NHL", "WNBA"}
+    assert "/" in rico_record("receptions", 6) and "%" in rico_record("rec_yds", 40)
+    assert "cashed" in ticket_note(8)
+
+
+def test_receptions_high_rung_needs_step_up():
+    from rico_slips import generate
+    assert generate.REC_HIGH_RUNG == 6

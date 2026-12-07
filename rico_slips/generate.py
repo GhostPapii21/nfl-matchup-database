@@ -11,6 +11,9 @@ What this generator changes (each rule is backed by a backtest in this repo, see
   5. TD legs: at most one per slip, anytime only, only when our TD model gives >= 45%. Never 2+ TD or 1st-half TD
      (2+ TD hits ~4-21% even for top backs; 1H TD tops out near 35%).
   6. No legs on players marked out/questionable (--inactive).
+  7. Receptions rungs of 6+ only on STEP UP players. Rico's own history (history.py, Sep-Dec 2026): receptions
+     6+ hit 8/18 (44%) vs 1-5 rungs 23/31; the 6+ miss showed up in 3 of 4 periods (Waddle 6+ killed two slips 12-06).
+  Each leg also shows Rico's own record on that market and rung (out/history_nfl_rungs.csv), for context only.
 Prices: FanDuel's pregame alt ladders saved in pregame/direct_lines. The slip price shown is the product of leg prices;
 FanDuel's real SGP price is usually SHORTER (they adjust for correlation and add margin). Check it in the app.
 """
@@ -27,11 +30,13 @@ import pandas as pd
 from rico_slips import prices as P
 from rico_slips.boxscore import norm_name
 from rico_slips.common import HERE, action, dec, engine_medians, gap_rel, p_read, to_american
+from rico_slips.history import rico_record, ticket_note
 from rico_slips.td_model import predict_2026
 
 MIN_P = 0.70
 TD_MIN = 0.45
 MAX_LEGS_SGP = 4
+REC_HIGH_RUNG = 6   # receptions rungs at or above this need a STEP UP read (rule 7)
 MIN_PRICE = -700     # no juice-dump legs (5+ yds at -1400): they add nothing to the payout
 
 
@@ -59,6 +64,8 @@ def candidate_legs(game: str, reads_dir: Path, before: datetime | None, inactive
             g = gap_rel(m, line)
             act = action(g)
         for r in P.fd_ladder(df, player, stat).itertuples():
+            if stat == "receptions" and r.line + 0.5 >= REC_HIGH_RUNG and act != "STEP_UP":
+                continue
             p = p_read(r.be, g)
             rows.append(dict(game=game, player=player, stat=stat, rung=r.line, label=f"{int(r.line + 0.5)}+",
                              american=r.american, be=round(r.be, 3), p=round(p, 3), edge=round(p - r.be, 3),
@@ -133,14 +140,15 @@ def render(name: str, legs: pd.DataFrame, note: str = "") -> str:
     lines = [f"### {name}", f"{s['legs']} legs. Product of FanDuel leg prices **{s['price_if_independent']:+d}** "
              f"(FanDuel's SGP price will be shorter). Our chance **{s['our_chance']:.1%}** "
              f"(fair {s['fair_price']:+d}). Expected return per $1 at the product price: {s['ev_per_dollar_if_paid_full']:+.2f}.",
-             "", "| game | player | leg | FanDuel | our chance | why |", "|---|---|---|---|---|---|"]
+             "", "| game | player | leg | FanDuel | our chance | why | Rico's record here |", "|---|---|---|---|---|---|---|"]
     for r in legs.itertuples():
         stat = {"rec_yds": "rec yds", "rush_yds": "rush yds", "receptions": "receptions"}.get(r.stat, r.stat)
         why = {"STEP_UP": f"STEP UP: engine {r.engine_median:.0f} vs line {r.main_line}",
                "AGREE": f"AGREE: engine {r.engine_median:.0f} vs line {r.main_line}, safe rung"}.get(r.action, r.action)
         if not r.validated:
             why += " (receptions read not backtested)"
-        lines.append(f"| {r.game[8:]} | {r.player} | {r.label} {stat} | {int(r.american):+d} | {r.p:.0%} | {why} |")
+        lines.append(f"| {r.game[8:]} | {r.player} | {r.label} {stat} | {int(r.american):+d} | {r.p:.0%} | {why} | "
+                     f"{rico_record(r.stat, r.rung + 0.5)} |")
     if note:
         lines += ["", note]
     return "\n".join(lines)
@@ -194,8 +202,8 @@ def main(argv=None):
     for r in td.head(6).itertuples():
         md.append(f"| {r.full_name} | {r.team} | {r.p_anytime:.0%} | {r.fair_american:+d} | {r.p_2plus:.0%} | "
                   f"{'yes, if FanDuel pays more than fair' if r.ok else 'no (under 45%)'} |")
-    md += ["", "Rules used: no FADE overs, anchor legs read >= {:.0%}, style legs >= 55%, one leg per player, STEP UP alt-downs as anchors, "
-           "no 2+ TD / 1st-half TD legs, max one TD leg. Every alt rung at FanDuel is priced 3-7 points above its real "
+    md += ["", ticket_note(a.legs), "", "Rules used: no FADE overs, anchor legs read >= {:.0%}, style legs >= 55%, one leg per player, STEP UP alt-downs as anchors, "
+           "no 2+ TD / 1st-half TD legs, max one TD leg, receptions 6+ only on STEP UP players. Every alt rung at FanDuel is priced 3-7 points above its real "
            "hit rate, so the expected return stays negative: these slips are built to HIT more often, not to be +EV."
            .format(a.min_p)]
     pd.concat(allc).to_csv(out / "candidate_legs.csv", index=False)
