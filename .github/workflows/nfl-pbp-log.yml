@@ -22,6 +22,7 @@ on:
     - cron: "30 4 * * 2"     # Tuesday ~11:30 PM ET Monday: MNF final
     - cron: "30 13 * * 2"    # Tuesday ~8:30 AM ET: nflverse posts the full week (replaces the ESPN logs)
     - cron: "30 13 * * 3"    # Wednesday retry (nflverse sometimes posts late)
+    - cron: "30 13 * * 4"    # Thursday: PFR advanced stats (contact, coverage) for Monday's game
     - cron: "30 4 * * 5"     # Friday ~11:30 PM ET Thursday: TNF final
 
 permissions:
@@ -53,6 +54,10 @@ jobs:
           if [ -n "${{ inputs.week }}" ]; then args+=(--week "${{ inputs.week }}"); fi
           python -m postgame_review.game_review --no-refresh "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           for f in research/game_reviews/*/README.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+      - name: Contact and coverage (PFR advanced stats, posted 1-2 days after each game)
+        continue-on-error: true
+        run: |
+          python -m postgame_review.contact_review --season 2026 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

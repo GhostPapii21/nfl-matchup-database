@@ -411,6 +411,12 @@ def coverage(season_from: int = 2018, current: int = 2026) -> dict:
         ids = set(x.game_id)
         rep["current"][int(w)] = {"scheduled": len(x), "final": len(played), "nflverse": len(nv & ids), "espn_provisional": len(es & ids),
                                   "missing": sorted(set(played.game_id) - nv - es), "ftn_charting": len(ftn_g & ids), "snaps": len(sn_g & ids)}
+    from . import pfr_adv
+    pfr = pfr_adv.coverage_rows(range(season_from, current + 1))
+    pfr_cur = (pfr[-1].get("def") or {}).get("games_by_week", {})
+    for w, v in rep["current"].items():
+        v["pfr_adv"] = pfr_cur.get(int(w), 0)
+    rep["pfr_advstats"] = pfr
     rep["files"] = {"ftn_charting": ftn.name if ftn else None, "snaps": sn.name if sn else None}
     LOG.mkdir(parents=True, exist_ok=True)
     (LOG / "coverage.json").write_text(json.dumps(rep, indent=1, default=str) + "\n")
@@ -419,11 +425,18 @@ def coverage(season_from: int = 2018, current: int = 2026) -> dict:
          "## Completed seasons (full nflverse files)", "", "| season | file | regular-season games logged / scheduled | plays (incl. playoffs) |", "|---|---|---|---|"]
     for s, v in rep["seasons"].items():
         L.append(f"| {s} | {v.get('file') or 'NOT STORED'} | {v.get('reg_games', 0)} / {v.get('scheduled', '-')} | {v.get('plays', 0):,} |")
-    L += ["", f"## {current} by week", "", "| week | scheduled | final | nflverse | ESPN provisional | missing | FTN charting | snap counts |", "|---|---|---|---|---|---|---|---|"]
+    L += ["", f"## {current} by week", "", "| week | scheduled | final | nflverse | ESPN provisional | missing | FTN charting | snap counts | PFR adv |", "|---|---|---|---|---|---|---|---|---|"]
     for w, v in rep["current"].items():
-        L.append(f"| {w} | {v['scheduled']} | {v['final']} | {v['nflverse']} | {v['espn_provisional']} | {', '.join(v['missing']) or '-'} | {v['ftn_charting']} | {v['snaps']} |")
+        L.append(f"| {w} | {v['scheduled']} | {v['final']} | {v['nflverse']} | {v['espn_provisional']} | {', '.join(v['missing']) or '-'} | {v['ftn_charting']} | {v['snaps']} | {v.get('pfr_adv', 0)} |")
     L += ["", "ESPN provisional = parsed from ESPN's play log the same night; no EPA, air yards or FTN charting until nflverse posts the game (usually overnight), then the nflverse file replaces it automatically.",
+          "PFR adv = games with Pro Football Reference advanced stats (nflverse `pfr_advstats`: yards after contact, broken tackles, per-defender coverage allowed, missed tackles). Usually posted 1-2 days after the game.",
           f"Not reachable: nflverse `pbp_participation_{current}` (404, not published), so {current} has no per-play coverage/route/pressure charting. 2023-2025 participation is stored under `data/historical/nflverse/charting/`."]
+    L += ["", "## Pro Football Reference advanced stats (one row per player per game)", "",
+          "Loader: `postgame_review.pfr_adv` (`offense_games`, `defense_games`, `team_defense_games`). Files: `data/historical/nflverse/pfr_advstats/`.", "",
+          "| season | rushing (contact yds, broken tackles) | receiving (broken tackles, drops) | defense (coverage allowed, missed tackles) | passing |", "|---|---|---|---|---|"]
+    for r in pfr:
+        cell = lambda k: "NOT STORED" if not r.get(k) else f"{r[k]['games']} games, wk1-{r[k]['max_week']}"
+        L.append(f"| {r['season']} | {cell('rush')} | {cell('rec')} | {cell('def')} | {cell('pass')} |")
     (LOG / "COVERAGE.md").write_text("\n".join(L) + "\n")
     return rep
 
@@ -442,6 +455,9 @@ def main(argv=None) -> int:
         new, have = log_nflverse_games(a.season)
         print(f"nflverse: {len(new)} new games logged ({', '.join(new[:20])}{' ...' if len(new) > 20 else ''})")
         for k, v in pull_side(a.season).items():
+            print(f"{k}: {v}")
+        from . import pfr_adv
+        for k, v in pfr_adv.refresh(a.season).items():
             print(f"{k}: {v}")
         if not a.no_espn:
             for line in log_espn(a.season, have, g):

@@ -49,6 +49,7 @@ python -m pytest -q postgame_review/tests
 | starting QB before kickoff | `derived_pit/depth_qb1_snapshots_2025_2026.csv` | both |
 | book lines | FanDuel main + alt from `data/odds_history/clean/quotes_props.csv.gz` (PR #214 branch) | 2025 all, 2026 wk3-12 (alt wk6+) |
 | spread/total | nflverse closing `spread_line`, `total_line` | all |
+| contact / tackling / coverage (review section + opt-in features) | PFR advanced stats via nflverse, `postgame_review.pfr_adv`, `data/historical/nflverse/pfr_advstats/` | 2018-2026 |
 
 ## Leakage rules
 
