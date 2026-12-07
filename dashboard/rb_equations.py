@@ -148,3 +148,181 @@ def joint_yards(rushing,receiving):
     if any(not isinstance(k,tuple) or len(k)!=6 or any(v is None for v in k) for k in rushing): raise ValueError("full identity including run ID required")
     if any(not isfinite(v) for d in (rushing,receiving) for v in d.values()): raise ValueError("nonfinite yards")
     return {k:rushing[k]+receiving[k] for k in rushing}
+
+
+# =====================================================================================================================
+# V3 (2026-12-05 independent audit, research/rb_audit_2026-12-05/AUDIT.md). Research only: nothing below is imported by
+# a production path, and importing this module changes no forecast. Coefficients are the values SELECTED ON 2025
+# wk10-18 and scored once on 2026 wk4-12; see FITTED for provenance. PROJECTION_READY stays False.
+# =====================================================================================================================
+PROJECTION_READY = False
+FITTED = {
+    "source": "research/rb_audit_2026-12-05 (dev 2025 wk10-18, frozen eval 2026 wk4-12)",
+    "k_player_ypc": 300,        # pseudo-carries; player W13 overall residual (lane-specific skill rejected, split-half r~0)
+    "k_defense_ypc": 1000,      # pseudo-carries; defence last-13 overall residual (lane-specific vulnerability rejected)
+    "k_explosive": 300,         # pseudo-carries for player / defence 10+ and stuff-rate offsets in the bucket model
+    "lane_alpha": 50,           # prior strength of the offence lane mix in a player's lane distribution (descriptive only)
+    "beta_vulnerability": 0.0,  # D3 coordinator adaptation to defensive lane residual: selected 0 by lane-choice likelihood
+    "theta_early": 0.0,         # D7 early-success response after score/time/down control: ~0 (CI -0.02..0.04)
+    "kappa_rb_share": 7.0,      # Dirichlet concentration of active-RB carry shares (dispersion 3.9x multinomial)
+    "kappa_rb_target_share": 7.0,
+    "team_rb_carry_var_over_mean": 1.9,
+    "sigma_game_efficiency": 0.25,  # optional game latent on bucket logits; CRPS gain not significant (kept off by default)
+    "rho_role_latent": 0.0,     # D8 carry-share/target-share copula; residual corr 0.2-0.37 but no CRPS gain
+}
+BUCKET_EDGES = (-99, 0, 1, 4, 7, 10, 15, 20, 40)  # neg, 0, 1-3, 4-6, 7-9, 10-14, 15-19, 20-39, 40+
+
+
+def _finite(*xs):
+    for x in xs:
+        if x is None or not isfinite(float(x)): raise ValueError("nonfinite input")
+
+
+def eb_effect(resid_sum, n, k):
+    """Empirical-Bayes shrunk residual: sum(y - expected) / (n + k). Prior mean 0 because expected already holds the
+    league baseline (never subtract the baseline twice)."""
+    _finite(resid_sum, n, k)
+    if n < 0 or k <= 0: raise ValueError("invalid exposure")
+    return resid_sum / (n + k)
+
+
+def matchup_ypc(league_lane_mean, lane_weights_, player_resid_sum, player_n, def_resid_sum, def_n, k_player=None, k_def=None):
+    """D1+D2 collapsed (V3): expected YPC = sum_l w_l * league_l + player overall effect + defence overall effect.
+    Lane enters only through the league lane baseline and the lane MIX; lane-specific player or defence deviations are
+    NOT used (out of sample they made carry error worse, CI excluding 0). Defence residuals must be computed against
+    league + opposing-rusher expectations (schedule-adjusted) before being passed in."""
+    k_player = FITTED["k_player_ypc"] if k_player is None else k_player
+    k_def = FITTED["k_defense_ypc"] if k_def is None else k_def
+    if len(league_lane_mean) != len(lane_weights_): raise ValueError("lane mismatch")
+    if any(w < 0 for w in lane_weights_) or abs(sum(lane_weights_) - 1) > 1e-9: raise ValueError("lane weights must sum to 1")
+    base = sum(w * m for w, m in zip(lane_weights_, league_lane_mean))
+    return base + eb_effect(player_resid_sum, player_n, k_player) + eb_effect(def_resid_sum, def_n, k_def)
+
+
+def lane_mix(player_counts, offense_counts, league_share, alpha=None, gamma=0.0, defense_faced_share=None):
+    """Descriptive lane distribution (where he runs). Player W13 counts smoothed toward the offence's lane mix.
+    gamma tilts toward lanes opponents have run at against this defence (gamma 0.25 gave +0.005 nats/carry, no yardage
+    value because lane efficiency is not predictive). Coordinator 'vulnerability' adaptation (beta) is deliberately absent."""
+    alpha = FITTED["lane_alpha"] if alpha is None else alpha
+    if not (len(player_counts) == len(offense_counts) == len(league_share)): raise ValueError("lane mismatch")
+    if any(x < 0 for x in (*player_counts, *offense_counts)) or alpha < 0: raise ValueError("invalid counts")
+    so = sum(offense_counts)
+    osh = [(o + 5 * l) / (so + 5) for o, l in zip(offense_counts, league_share)]
+    sp = sum(player_counts)
+    w = [(p + alpha * o) / (sp + alpha) for p, o in zip(player_counts, osh)]
+    if gamma and defense_faced_share is not None:
+        w = [x * (d / l) ** gamma for x, d, l in zip(w, defense_faced_share, league_share)]
+    s = sum(w)
+    return [x / s for x in w]
+
+
+def bucket_probs_from_logits(logits):
+    """Softmax over the 9 carry buckets (one multinomial: monotone exceedance by construction, no threshold crossing)."""
+    if len(logits) != len(BUCKET_EDGES): raise ValueError("nine buckets required")
+    _finite(*logits)
+    m = max(logits); e = [exp(z - m) for z in logits]; s = sum(e)
+    return [x / s for x in e]
+
+
+def exceedance(probs):
+    """P(Y>=10), P(Y>=15), P(Y>=20), P(Y>=40) from bucket probabilities; validates the distribution."""
+    if len(probs) != 9 or any(p < 0 for p in probs) or abs(sum(probs) - 1) > 1e-9: raise ValueError("invalid bucket distribution")
+    return [sum(probs[5:]), sum(probs[6:]), sum(probs[7:]), probs[8]]
+
+
+def sample_carry_yards(rng, probs, bucket_values, yards_to_goal, n=1):
+    """Draw carry yards: bucket from probs, then an empirical within-bucket value; never beyond the goal line.
+    bucket_values: 9 non-empty arrays of historical yards per bucket (the 40+ bucket keeps its real heavy tail)."""
+    if len(bucket_values) != 9 or any(len(v) == 0 for v in bucket_values): raise ValueError("empty bucket")
+    exceedance(probs)
+    if not 0 < yards_to_goal <= 99: raise ValueError("invalid field position")
+    b = rng.choice(9, size=n, p=np.asarray(probs, float))
+    y = np.array([rng.choice(bucket_values[k]) for k in b], dtype=float)
+    return np.minimum(y, yards_to_goal)
+
+
+def active_shares(shares, active):
+    """D6 V3: renormalise recency-weighted shares over the ACTIVE RB set (inactives known ~90 min pre-kickoff).
+    This single step removed the -3.6 carry bias in role-change games and cut carry MAE 0.45 (eval, CI excl 0)."""
+    if len(shares) != len(active) or any((not isfinite(s)) or s < 0 for s in shares): raise ValueError("invalid shares")
+    w = [s if a else 0.0 for s, a in zip(shares, active)]
+    t = sum(w)
+    if t <= 0: raise ValueError("no active RB with positive share")
+    return [x / t for x in w]
+
+
+def recency_share(shares_oldest_first, half_life=3.0):
+    """Exponentially weighted carry share over the W13 appearance window (zero-carry appearances included)."""
+    if not shares_oldest_first: return None
+    if half_life <= 0: raise ValueError("invalid half-life")
+    n = len(shares_oldest_first)
+    w = [0.5 ** ((n - 1 - i) / half_life) for i in range(n)]
+    return sum(a * b for a, b in zip(w, shares_oldest_first)) / sum(w)
+
+
+def simulate_rb_game(rng, ids, team_rb_carry_mean, team_rb_target_mean, carry_shares, target_shares, active, bucket_probs,
+                     bucket_values, rec_yards_per_target, yards_to_goal=75, n_trials=2000, kappa=None, kappa_t=None,
+                     team_var_over_mean=None):
+    """RB-G (V3 master model, compact form). One trial = one team game: team RB carry budget (NB), active-set Dirichlet
+    shares, multinomial carries (exact conservation), per-carry bucket draws, team RB target budget split by Dirichlet
+    target shares, receiving yards per target. Rushing and receiving for a player come from the SAME trial index.
+    ids: list of (player_id, game_id, scenario_id, engine_id, run_id) per RB; output keyed by ids + (trial,)."""
+    kappa = FITTED["kappa_rb_share"] if kappa is None else kappa
+    kappa_t = FITTED["kappa_rb_target_share"] if kappa_t is None else kappa_t
+    vm = FITTED["team_rb_carry_var_over_mean"] if team_var_over_mean is None else team_var_over_mean
+    k = len(ids)
+    if not (len(carry_shares) == len(target_shares) == len(active) == len(bucket_probs) == k): raise ValueError("roster mismatch")
+    if len({i[1] for i in ids}) != 1: raise ValueError("mixed game identities")
+    if any(len(i) != 5 or any(v is None for v in i) for i in ids): raise ValueError("incomplete identity")
+    _finite(team_rb_carry_mean, team_rb_target_mean)
+    if team_rb_carry_mean <= 0 or team_rb_target_mean < 0 or vm <= 1: raise ValueError("invalid team budget")
+    cs, ts = np.array(active_shares(carry_shares, active)), np.array(active_shares(target_shares, active))
+    act = np.array(active, bool)
+    rush = np.zeros((k, n_trials)); rec = np.zeros((k, n_trials)); car = np.zeros((k, n_trials), int); tgt = np.zeros((k, n_trials), int)
+    r_nb = team_rb_carry_mean / (vm - 1)
+    budget = rng.negative_binomial(r_nb, 1 / vm, n_trials)
+    tbud = rng.poisson(team_rb_target_mean, n_trials) if team_rb_target_mean > 0 else np.zeros(n_trials, int)
+    for m in range(n_trials):
+        car[act, m] = rng.multinomial(budget[m], rng.dirichlet(kappa * cs[act]))
+        tgt[act, m] = rng.multinomial(tbud[m], rng.dirichlet(kappa_t * ts[act]))
+    for i in range(k):
+        if not act[i]: continue
+        tot = int(car[i].sum())
+        if tot:
+            draws = sample_carry_yards(rng, bucket_probs[i], bucket_values, yards_to_goal, tot)
+            idx = np.repeat(np.arange(n_trials), car[i]); rush[i] = np.bincount(idx, weights=draws, minlength=n_trials)
+        tt = int(tgt[i].sum())
+        if tt:
+            d = rng.choice(np.asarray(rec_yards_per_target, float), tt)
+            idx = np.repeat(np.arange(n_trials), tgt[i]); rec[i] = np.bincount(idx, weights=d, minlength=n_trials)
+    assert (car.sum(0) == budget).all() and (tgt.sum(0) == tbud).all() and not car[~act].any() and not tgt[~act].any()
+    return {"carries": car, "rush_yards": rush, "targets": tgt, "rec_yards": rec, "combined": rush + rec,
+            "carry_budget": budget, "target_budget": tbud, "ids": [tuple(i) for i in ids]}
+
+
+def threshold_probs(samples, line=None, thresholds=(60, 80, 100, 125, 150), offsets=(10, 20, 30)):
+    """P(Y >= t) for fixed thresholds and P(Y > line + d). Whole-number lines report push probability separately and
+    over/under exclude pushes (pushes are never graded as unders)."""
+    y = np.asarray(samples, float)
+    if y.size == 0 or not np.isfinite(y).all(): raise ValueError("invalid samples")
+    out = {f"p_ge_{t}": float((y >= t).mean()) for t in thresholds}
+    if line is not None:
+        _finite(line)
+        push = float((y == line).mean()) if float(line).is_integer() else 0.0
+        out.update({"p_over": float((y > line).mean()), "p_under": float((y < line).mean()), "p_push": push})
+        out.update({f"p_over_line_plus_{d}": float((y > line + d).mean()) for d in offsets})
+    return out
+
+
+def market_flags(w13_avg, line, share_ew, share_active, team_rb_carry_change=0.0):
+    """Market-board situation labels; descriptive, never a bet signal by themselves (avg >= line+15% hit 45% of overs on
+    2026 wk8-12 FanDuel rushing mains, n=83)."""
+    _finite(w13_avg, line, share_ew, share_active)
+    flags = []
+    gap = (w13_avg - line) / max(line, 10)
+    if share_active / max(share_ew, 0.02) >= 1.3: flags.append("ROLE_PROMOTION")
+    if share_active / max(share_ew, 0.02) <= 0.77: flags.append("ROLE_DEMOTION")
+    if gap >= 0.15: flags.append("AVG_ABOVE_LINE_CHECK_SUPPRESSION")
+    if gap <= -0.15: flags.append("LINE_ABOVE_AVG_CHECK_ROLE")
+    if abs(team_rb_carry_change) >= 3: flags.append("TEAM_VOLUME_SHIFT")
+    return flags
