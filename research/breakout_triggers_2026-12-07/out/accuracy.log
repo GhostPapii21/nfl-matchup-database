@@ -1,0 +1,195 @@
+
+== main-line calls by market
+     market_type   n  games   hit  ci_lo  ci_hi             call
+  passing_yards   2      1 0.500  0.095  0.905         too thin
+receiving_yards 269     42 0.480  0.421  0.539 coin flip so far
+     receptions 253     42 0.482  0.421  0.544 coin flip so far
+  rushing_yards 123     42 0.472  0.386  0.559 coin flip so far
+
+== main-line calls by market_side
+     market_type  side   n  games   hit  ci_lo  ci_hi             call
+  passing_yards  Over   1      1 1.000  0.207  1.000         too thin
+  passing_yards Under   1      1 0.000  0.000  0.793         too thin
+receiving_yards  Over 214     42 0.495  0.429  0.562 coin flip so far
+receiving_yards Under  55     29 0.418  0.297  0.550         too thin
+     receptions  Over 160     42 0.444  0.369  0.521 coin flip so far
+     receptions Under  93     38 0.548  0.447  0.646         too thin
+  rushing_yards  Over  80     39 0.488  0.381  0.595         too thin
+  rushing_yards Under  43     29 0.442  0.304  0.589         too thin
+
+== main-line calls by position
+     market_type pos   n  games   hit  ci_lo  ci_hi             call
+  passing_yards  QB   2      1 0.500  0.095  0.905         too thin
+receiving_yards  RB   7      7 0.429  0.158  0.750         too thin
+receiving_yards  TE  85     41 0.482  0.379  0.587         too thin
+receiving_yards  WR 177     42 0.480  0.408  0.553 coin flip so far
+     receptions  RB   7      7 0.429  0.158  0.750         too thin
+     receptions  TE  79     40 0.506  0.398  0.614         too thin
+     receptions  WR 167     42 0.473  0.399  0.549 coin flip so far
+  rushing_yards  RB 123     42 0.472  0.386  0.559 coin flip so far
+
+== main-line calls by confidence
+     market_type    confidence  n  games   hit  ci_lo  ci_hi     call
+  passing_yards <10% off line  2      1 0.500  0.095  0.905 too thin
+receiving_yards        10-25% 76     36 0.513  0.403  0.622 too thin
+receiving_yards        25-50% 79     32 0.418  0.315  0.528 too thin
+receiving_yards          50%+ 49     26 0.571  0.433  0.700 too thin
+receiving_yards <10% off line 65     30 0.446  0.332  0.567 too thin
+     receptions        10-25% 96     40 0.448  0.352  0.547 too thin
+     receptions        25-50% 62     33 0.581  0.457  0.695 too thin
+     receptions          50%+ 16     14 0.562  0.332  0.769 too thin
+     receptions <10% off line 79     39 0.430  0.327  0.540 too thin
+  rushing_yards        10-25% 32     25 0.312  0.180  0.486 too thin
+  rushing_yards        25-50% 22     18 0.455  0.269  0.653 too thin
+  rushing_yards          50%+ 24     19 0.417  0.245  0.612 too thin
+  rushing_yards <10% off line 45     31 0.622  0.476  0.749 too thin
+
+== main-line calls by week
+  week   n  games   hit  ci_lo  ci_hi             call
+   10  21      1 0.667  0.454  0.828         too thin
+   11 190     12 0.437  0.368  0.508 coin flip so far
+   12 246     16 0.472  0.410  0.534 coin flip so far
+   13 190     13 0.511  0.440  0.581 coin flip so far
+
+== main-line calls by all
+         kind   n  games   hit  ci_lo  ci_hi             call
+flagged_prop 647     42 0.479  0.441  0.518 coin flip so far
+
+== calibration read_wk8_12
+       says    n  said_avg   hit  ci_lo  ci_hi  calibrated
+(0.0, 0.1] 1440     0.073 0.062  0.050  0.075        True
+(0.1, 0.2] 1778     0.145 0.133  0.118  0.149        True
+(0.2, 0.3] 1160     0.249 0.272  0.247  0.298        True
+(0.3, 0.4]  905     0.348 0.365  0.334  0.397        True
+(0.4, 0.5]  717     0.446 0.464  0.428  0.501        True
+(0.5, 0.6]  737     0.548 0.556  0.520  0.592        True
+(0.6, 0.7]  740     0.651 0.647  0.612  0.681        True
+(0.7, 0.8]  695     0.752 0.737  0.703  0.768        True
+(0.8, 0.9]  661     0.851 0.823  0.792  0.850       False
+(0.9, 1.0]  249     0.916 0.912  0.870  0.941        True
+
+== calibration engine_only_wk8_12
+       says    n  said_avg   hit  ci_lo  ci_hi  calibrated
+(0.0, 0.1] 1921     0.045 0.081  0.069  0.094       False
+(0.1, 0.2] 1351     0.148 0.172  0.153  0.194       False
+(0.2, 0.3] 1047     0.248 0.278  0.252  0.306       False
+(0.3, 0.4]  948     0.349 0.395  0.364  0.426       False
+(0.4, 0.5]  909     0.448 0.495  0.463  0.528       False
+(0.5, 0.6]  766     0.548 0.604  0.569  0.638       False
+(0.6, 0.7]  784     0.649 0.726  0.693  0.756       False
+(0.7, 0.8]  658     0.748 0.801  0.769  0.830       False
+(0.8, 0.9]  338     0.841 0.867  0.826  0.899        True
+(0.9, 1.0]   27     0.915 0.889  0.719  0.961        True
+
+== calibration fanduel_only_wk8_12
+       says    n  said_avg   hit  ci_lo  ci_hi  calibrated
+(0.0, 0.1] 1392     0.073 0.055  0.044  0.069       False
+(0.1, 0.2] 1756     0.144 0.130  0.115  0.146        True
+(0.2, 0.3] 1085     0.248 0.269  0.244  0.296        True
+(0.3, 0.4]  944     0.347 0.357  0.327  0.388        True
+(0.4, 0.5]  751     0.452 0.458  0.423  0.494        True
+(0.5, 0.6]  657     0.552 0.521  0.482  0.559        True
+(0.6, 0.7]  724     0.651 0.637  0.601  0.671        True
+(0.7, 0.8]  694     0.749 0.709  0.674  0.742       False
+(0.8, 0.9]  710     0.846 0.807  0.776  0.834       False
+(0.9, 1.0]  369     0.919 0.892  0.856  0.919        True
+
+== calibration read_wk13_forward
+       says   n  said_avg   hit  ci_lo  ci_hi  calibrated
+(0.0, 0.1]  14     0.090 0.071  0.013  0.315        True
+(0.1, 0.2]  80     0.161 0.150  0.088  0.244        True
+(0.2, 0.3] 125     0.255 0.376  0.296  0.463       False
+(0.3, 0.4] 122     0.345 0.434  0.350  0.523       False
+(0.4, 0.5] 161     0.457 0.553  0.476  0.627       False
+(0.5, 0.6]  55     0.540 0.491  0.364  0.619        True
+(0.6, 0.7]  96     0.655 0.708  0.611  0.790        True
+(0.7, 0.8]  77     0.749 0.727  0.619  0.814        True
+(0.8, 0.9]  50     0.843 0.840  0.715  0.917        True
+(0.9, 1.0]   7     0.914 1.000  0.646  1.000        True
+
+== read calibration by market wk8-12
+       mk       says    n  said_avg   hit  ci_lo  ci_hi  calibrated
+ rec_yds (0.0, 0.1] 1029     0.073 0.057  0.045  0.073        True
+ rec_yds (0.1, 0.2] 1215     0.145 0.123  0.105  0.142       False
+ rec_yds (0.2, 0.3]  802     0.250 0.273  0.243  0.305        True
+ rec_yds (0.3, 0.4]  636     0.348 0.363  0.327  0.401        True
+ rec_yds (0.4, 0.5]  519     0.446 0.468  0.426  0.511        True
+ rec_yds (0.5, 0.6]  521     0.548 0.557  0.514  0.599        True
+ rec_yds (0.6, 0.7]  542     0.651 0.655  0.614  0.694        True
+ rec_yds (0.7, 0.8]  498     0.751 0.727  0.686  0.764        True
+ rec_yds (0.8, 0.9]  469     0.851 0.821  0.784  0.853        True
+ rec_yds (0.9, 1.0]  165     0.916 0.927  0.877  0.958        True
+rush_yds (0.0, 0.1]  411     0.073 0.073  0.052  0.102        True
+rush_yds (0.1, 0.2]  563     0.145 0.155  0.127  0.187        True
+rush_yds (0.2, 0.3]  358     0.249 0.268  0.225  0.316        True
+rush_yds (0.3, 0.4]  269     0.349 0.368  0.313  0.427        True
+rush_yds (0.4, 0.5]  198     0.444 0.455  0.387  0.524        True
+rush_yds (0.5, 0.6]  216     0.547 0.556  0.489  0.620        True
+rush_yds (0.6, 0.7]  198     0.649 0.626  0.557  0.691        True
+rush_yds (0.7, 0.8]  197     0.752 0.761  0.697  0.816        True
+rush_yds (0.8, 0.9]  192     0.851 0.828  0.768  0.875        True
+rush_yds (0.9, 1.0]   84     0.916 0.881  0.795  0.934        True
+
+== legs by read threshold
+  read_at_least  weeks   market           rung    n  read_avg   hit  ci_lo  ci_hi
+           0.6   wk13  rec_yds  step down 15+   73     0.794 0.808  0.703  0.882
+           0.6   wk13  rec_yds step down 5-15   86     0.681 0.721  0.618  0.805
+           0.6   wk13 rush_yds  step down 15+   32     0.792 0.781  0.612  0.890
+           0.6   wk13 rush_yds step down 5-15   37     0.703 0.676  0.515  0.804
+           0.6 wk8-12  rec_yds           main   40     0.637 0.575  0.422  0.715
+           0.6 wk8-12  rec_yds  step down 15+ 1063     0.810 0.805  0.780  0.828
+           0.6 wk8-12  rec_yds step down 5-15  571     0.685 0.658  0.619  0.696
+           0.6 wk8-12 rush_yds           main   25     0.652 0.600  0.407  0.766
+           0.6 wk8-12 rush_yds  step down 15+  406     0.820 0.818  0.777  0.852
+           0.6 wk8-12 rush_yds step down 5-15  240     0.700 0.667  0.605  0.723
+           0.6    all      all            all 2576     0.763 0.752  0.734  0.768
+           0.7   wk13  rec_yds  step down 15+   66     0.806 0.803  0.692  0.881
+           0.7   wk13  rec_yds step down 5-15   25     0.750 0.680  0.484  0.828
+           0.7   wk13 rush_yds  step down 15+   28     0.810 0.786  0.605  0.898
+           0.7 wk8-12  rec_yds  step down 15+  943     0.828 0.814  0.788  0.838
+           0.7 wk8-12  rec_yds step down 5-15  187     0.760 0.701  0.631  0.762
+           0.7 wk8-12 rush_yds  step down 15+  366     0.837 0.842  0.801  0.875
+           0.7 wk8-12 rush_yds step down 5-15  103     0.771 0.709  0.615  0.788
+           0.7    all      all            all 1739     0.816 0.798  0.779  0.816
+           0.8   wk13  rec_yds  step down 15+   30     0.862 0.900  0.744  0.965
+           0.8 wk8-12  rec_yds  step down 15+  605     0.870 0.856  0.826  0.882
+           0.8 wk8-12  rec_yds step down 5-15   29     0.835 0.690  0.508  0.827
+           0.8 wk8-12 rush_yds  step down 15+  251     0.874 0.857  0.808  0.895
+           0.8 wk8-12 rush_yds step down 5-15   25     0.841 0.720  0.524  0.857
+           0.8    all      all            all  968     0.868 0.848  0.824  0.869
+           0.9 wk8-12  rec_yds  step down 15+  165     0.916 0.927  0.877  0.958
+           0.9 wk8-12 rush_yds  step down 15+   83     0.916 0.880  0.792  0.933
+           0.9    all      all            all  256     0.916 0.914  0.873  0.943
+
+== random slips from different games
+  legs_read_at_least  legs  slips_sampled   hit  read_said
+                0.7     2           2000 0.680      0.731
+                0.7     3           2000 0.574      0.622
+                0.7     4           2000 0.476      0.535
+                0.7     6           2000 0.336      0.392
+                0.8     2           2000 0.756      0.776
+                0.8     3           2000 0.633      0.682
+                0.8     4           2000 0.581      0.602
+                0.8     6           2000 0.408      0.468
+
+== TD model calibration (fit 2024)
+  season       says    n  said_avg   hit  ci_lo  ci_hi  calibrated
+   2025 (0.0, 0.1]  219     0.088 0.073  0.045  0.115        True
+   2025 (0.1, 0.2] 1852     0.152 0.135  0.120  0.151       False
+   2025 (0.2, 0.3] 1185     0.246 0.229  0.206  0.253        True
+   2025 (0.3, 0.4]  641     0.345 0.345  0.309  0.382        True
+   2025 (0.4, 0.5]  286     0.443 0.378  0.323  0.435       False
+   2025 (0.5, 0.6]  154     0.545 0.539  0.460  0.616        True
+   2025 (0.6, 0.7]   56     0.638 0.589  0.459  0.708        True
+   2025 (0.7, 0.8]   16     0.737 0.750  0.505  0.898        True
+   2026 (0.0, 0.1]  116     0.088 0.112  0.067  0.182        True
+   2026 (0.1, 0.2] 1269     0.152 0.129  0.112  0.149       False
+   2026 (0.2, 0.3]  815     0.242 0.248  0.219  0.279        True
+   2026 (0.3, 0.4]  392     0.342 0.337  0.292  0.385        True
+   2026 (0.4, 0.5]  163     0.440 0.405  0.333  0.482        True
+   2026 (0.5, 0.6]  101     0.545 0.515  0.419  0.610        True
+   2026 (0.6, 0.7]   53     0.641 0.717  0.584  0.820        True
+   2026 (0.7, 0.8]   16     0.749 0.750  0.505  0.898        True
+
+== TD wk13
+ {'n': 186, 'model_brier': 0.17388306317407304, 'fanduel_brier': 0.1680516207352169, 'top10_by_model_hit': 0.5, 'top10_by_fanduel_hit': 0.6}

@@ -1,0 +1,17 @@
+..........................................................s............. [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+engines/spatial/tests/test_ext.py::test_coverage_tilt_off_leaves_v3_unchanged
+engines/spatial/tests/test_ext.py::test_coverage_tilt_off_leaves_v3_unchanged
+engines/spatial/tests/test_ext.py::test_coverage_tilt_off_leaves_v3_unchanged
+  /tmp/nfl-vwx/engines/spatial/fit.py:472: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+    m = v[[f"off_{col}", f"def_{col}"]].notna().all(1) & (v[col] > 0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+449 passed, 1 skipped, 3 warnings in 77.00s (0:01:17)
+exit 0

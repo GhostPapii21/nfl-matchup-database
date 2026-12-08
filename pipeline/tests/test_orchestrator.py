@@ -327,9 +327,17 @@ def test_single_game_run_invokes_real_components(tmp_path):
     assert mods["sim100k_preflight"]["output"]["ran"] is False
     assert mods["sim100k_preflight"]["status"] == "REFUSED"
     assert mods["sim100k_preflight"]["analytical_executed"] is False
-    assert mods["sim_v6_contract"]["status"] == "BLOCKED"
-    assert mods["sim_v6_contract"]["output"]["reason"] == "MODULE_ABSENT"
-    assert mods["sim_v6_contract"]["output"]["subject_invoked"] is False
+    sim_v6 = mods["sim_v6_contract"]
+    assert sim_v6["analytical_executed"] is False
+    assert sim_v6["output"]["subject_invoked"] is False
+    assert sim_v6["output"]["receipt_only"] is True
+    # main now has tools/sim_v6.py. This run still does not execute it.
+    if (Path(__file__).resolve().parents[2] / "tools" / "sim_v6.py").is_file():
+        assert sim_v6["status"] == "FAILED"
+        assert sim_v6["output"]["reason"] == "PRESENT_BUT_NOT_WIRED"
+    else:
+        assert sim_v6["status"] == "BLOCKED"
+        assert sim_v6["output"]["reason"] == "MODULE_ABSENT"
     assert (Path(game["artifact_dir"]) / "manifest.json").is_file()
     # A second identical invocation must not execute the real modules again.
     again = run_games(

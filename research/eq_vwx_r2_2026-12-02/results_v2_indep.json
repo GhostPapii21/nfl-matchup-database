@@ -1,0 +1,286 @@
+{
+ "block": "second-look holdout (block previously viewed): 2024 season return events",
+ "n_events": {
+  "game_back1": 142,
+  "game_back2": 111
+ },
+ "practice_trajectory": "UNAVAILABLE (one practice status per player-week in the nflverse injury file); substitute = final practice status",
+ "metrics": {
+  "snap": {
+   "game_back1": {
+    "n": 142,
+    "n_games": 109,
+    "crps": {
+     "V2": 0.1086,
+     "V_round1": 0.1127,
+     "B1_pooled": 0.1139,
+     "B0_point": 0.1657
+    },
+    "rmse_of_mean": {
+     "V2": 0.1926,
+     "V_round1": 0.1976,
+     "B1_pooled": 0.1992,
+     "B0_point": 0.2146
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": -0.00415,
+     "lo90": -0.00849,
+     "hi90": 0.00046,
+     "n_items": 142,
+     "n_games": 109
+    },
+    "crps_V2_minus_B1": {
+     "mean": -0.00534,
+     "lo90": -0.01045,
+     "hi90": 7e-05,
+     "n_items": 142,
+     "n_games": 109
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.05706,
+     "lo90": -0.0704,
+     "hi90": -0.04355,
+     "n_items": 142,
+     "n_games": 109
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": -0.00197,
+     "lo90": -0.00441,
+     "hi90": 0.00059,
+     "n_items": 142,
+     "n_games": 109
+    }
+   },
+   "game_back2": {
+    "n": 111,
+    "n_games": 86,
+    "crps": {
+     "V2": 0.1105,
+     "V_round1": 0.1192,
+     "B1_pooled": 0.1189,
+     "B0_point": 0.1507
+    },
+    "rmse_of_mean": {
+     "V2": 0.1967,
+     "V_round1": 0.2087,
+     "B1_pooled": 0.2082,
+     "B0_point": 0.1979
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": -0.00865,
+     "lo90": -0.01419,
+     "hi90": -0.00286,
+     "n_items": 111,
+     "n_games": 86
+    },
+    "crps_V2_minus_B1": {
+     "mean": -0.00839,
+     "lo90": -0.01443,
+     "hi90": -0.00227,
+     "n_items": 111,
+     "n_games": 86
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.04022,
+     "lo90": -0.05077,
+     "hi90": -0.02997,
+     "n_items": 111,
+     "n_games": 86
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": -0.00488,
+     "lo90": -0.00903,
+     "hi90": -0.0007,
+     "n_items": 111,
+     "n_games": 86
+    }
+   }
+  },
+  "target": {
+   "game_back1": {
+    "n": 67,
+    "n_games": 61,
+    "crps": {
+     "V2": 0.0441,
+     "V_round1": 0.0441,
+     "B1_pooled": 0.0439,
+     "B0_point": 0.0626
+    },
+    "rmse_of_mean": {
+     "V2": 0.073,
+     "V_round1": 0.0732,
+     "B1_pooled": 0.0732,
+     "B0_point": 0.0754
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": -4e-05,
+     "lo90": -0.00091,
+     "hi90": 0.00083,
+     "n_items": 67,
+     "n_games": 61
+    },
+    "crps_V2_minus_B1": {
+     "mean": 0.00018,
+     "lo90": -0.00052,
+     "hi90": 0.0009,
+     "n_items": 67,
+     "n_games": 61
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.0185,
+     "lo90": -0.02492,
+     "hi90": -0.0127,
+     "n_items": 67,
+     "n_games": 61
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": -3e-05,
+     "lo90": -0.00017,
+     "hi90": 0.0001,
+     "n_items": 67,
+     "n_games": 61
+    }
+   },
+   "game_back2": {
+    "n": 58,
+    "n_games": 50,
+    "crps": {
+     "V2": 0.0487,
+     "V_round1": 0.0504,
+     "B1_pooled": 0.0504,
+     "B0_point": 0.067
+    },
+    "rmse_of_mean": {
+     "V2": 0.0832,
+     "V_round1": 0.0869,
+     "B1_pooled": 0.087,
+     "B0_point": 0.0834
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": -0.0017,
+     "lo90": -0.00294,
+     "hi90": -0.00046,
+     "n_items": 58,
+     "n_games": 50
+    },
+    "crps_V2_minus_B1": {
+     "mean": -0.00174,
+     "lo90": -0.00292,
+     "hi90": -0.0006,
+     "n_items": 58,
+     "n_games": 50
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.01838,
+     "lo90": -0.02466,
+     "hi90": -0.0124,
+     "n_items": 58,
+     "n_games": 50
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": -0.00063,
+     "lo90": -0.00118,
+     "hi90": -0.0001,
+     "n_items": 58,
+     "n_games": 50
+    }
+   }
+  },
+  "carry": {
+   "game_back1": {
+    "n": 29,
+    "n_games": 28,
+    "crps": {
+     "V2": 0.1038,
+     "V_round1": 0.1036,
+     "B1_pooled": 0.1028,
+     "B0_point": 0.1617
+    },
+    "rmse_of_mean": {
+     "V2": 0.1779,
+     "V_round1": 0.1719,
+     "B1_pooled": 0.1717,
+     "B0_point": 0.1922
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": 0.00018,
+     "lo90": -0.00922,
+     "hi90": 0.01045,
+     "n_items": 29,
+     "n_games": 28
+    },
+    "crps_V2_minus_B1": {
+     "mean": 0.00106,
+     "lo90": -0.00854,
+     "hi90": 0.01153,
+     "n_items": 29,
+     "n_games": 28
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.05792,
+     "lo90": -0.08734,
+     "hi90": -0.03039,
+     "n_items": 29,
+     "n_games": 28
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": 0.0021,
+     "lo90": -0.00148,
+     "hi90": 0.00594,
+     "n_items": 29,
+     "n_games": 28
+    }
+   },
+   "game_back2": {
+    "n": 26,
+    "n_games": 25,
+    "crps": {
+     "V2": 0.1418,
+     "V_round1": 0.139,
+     "B1_pooled": 0.1394,
+     "B0_point": 0.1784
+    },
+    "rmse_of_mean": {
+     "V2": 0.2383,
+     "V_round1": 0.2335,
+     "B1_pooled": 0.2342,
+     "B0_point": 0.2334
+    },
+    "crps_V2_minus_V_round1": {
+     "mean": 0.00275,
+     "lo90": -0.01788,
+     "hi90": 0.02474,
+     "n_items": 26,
+     "n_games": 25
+    },
+    "crps_V2_minus_B1": {
+     "mean": 0.00233,
+     "lo90": -0.01893,
+     "hi90": 0.02462,
+     "n_items": 26,
+     "n_games": 25
+    },
+    "crps_V2_minus_B0": {
+     "mean": -0.03666,
+     "lo90": -0.05233,
+     "hi90": -0.02071,
+     "n_items": 26,
+     "n_games": 25
+    },
+    "sqerr_V2_minus_V_round1": {
+     "mean": 0.00225,
+     "lo90": -0.00933,
+     "hi90": 0.01476,
+     "n_items": 26,
+     "n_games": 25
+    }
+   }
+  }
+ },
+ "rule": {
+  "snap_crps_superior": false,
+  "noninf_target": true,
+  "noninf_carry": false,
+  "PASS": false
+ }
+}

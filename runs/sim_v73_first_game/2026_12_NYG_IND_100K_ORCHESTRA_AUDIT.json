@@ -1,0 +1,179 @@
+{
+  "schema": "sim-v73-nyg-ind-pregame-execution-audit/1",
+  "date": "2026-11-29",
+  "game_id": "2026_12_NYG_IND",
+  "source_commit": "be450844488dac5ac1c02e7b5ec4d04c1c36195a",
+  "simulations": {
+    "methods": [
+      "mc",
+      "bias",
+      "gr"
+    ],
+    "accepted_trials_per_method_scenario": 100000,
+    "scenarios_per_method": 4,
+    "execution_verified": true,
+    "orchestra_modules_executed": 14,
+    "orchestra_modules_expected": 14,
+    "calibrated": false,
+    "projection_ready": false,
+    "team_points_means": {
+      "mc": {
+        "NYG": 23.54,
+        "IND": 18.04
+      },
+      "bias": {
+        "NYG": 23.51,
+        "IND": 17.98
+      },
+      "gr": {
+        "NYG": 22.3,
+        "IND": 18.31
+      }
+    }
+  },
+  "opponent_defense": {
+    "team": "IND",
+    "zone_rate": 0.697,
+    "man_rate": 0.24,
+    "blitz_rate": 0.204,
+    "pressure_rate": 0.294,
+    "rush_yards_allowed_per_game": 118.875,
+    "yards_per_carry_allowed": 4.617,
+    "wr_receiving_yards_allowed_per_game": 136.25,
+    "te_receiving_yards_allowed_per_game": 37,
+    "rb_receiving_yards_allowed_per_game": 38.75,
+    "pass_yds_allowed_per_game": 213.625
+  },
+  "nyg_last_five": {
+    "Nabers": {
+      "targets": 51,
+      "receptions": 36,
+      "receiving_yards": 418,
+      "target_share": 0.28814,
+      "catch_rate": 0.70588
+    },
+    "Likely": {
+      "targets": 35,
+      "receptions": 23,
+      "receiving_yards": 326,
+      "target_share": 0.19774,
+      "catch_rate": 0.65714
+    },
+    "Skattebo": {
+      "targets": 12,
+      "receptions": 7,
+      "receiving_yards": 55,
+      "carries": 49,
+      "rushing_yards": 236,
+      "carry_share": 0.35766
+    }
+  },
+  "player_mean_projection": {
+    "Nabers": {
+      "receiving_yards": {
+        "mc": 72.3,
+        "bias": 71.3,
+        "gr": 76
+      },
+      "receptions": {
+        "mc": 5.9,
+        "bias": 5.8,
+        "gr": 6.7
+      }
+    },
+    "Likely": {
+      "receiving_yards": {
+        "mc": 50.1,
+        "bias": 49.2,
+        "gr": 56.5
+      },
+      "receptions": {
+        "mc": 4.4,
+        "bias": 4.3,
+        "gr": 4.7
+      }
+    },
+    "Skattebo": {
+      "rushing_yards": {
+        "mc": 56.7,
+        "bias": 56.6,
+        "gr": 49.6
+      },
+      "receiving_yards": {
+        "mc": 15,
+        "bias": 14.8,
+        "gr": 13.6
+      },
+      "rush_attempts": {
+        "mc": 13.6,
+        "bias": 13.6,
+        "gr": 11.9
+      }
+    }
+  },
+  "qb_ftn_2026": {
+    "starter": "J.J. McCarthy",
+    "joined_dropbacks": 148,
+    "blitz": {
+      "dropbacks": 51,
+      "sacks": 8,
+      "identified_targets": 42,
+      "Nabers": 11,
+      "Likely": 8,
+      "Skattebo": 7,
+      "charted_checkdown_targets": 2
+    },
+    "nonblitz": {
+      "dropbacks": 97,
+      "sacks": 3,
+      "identified_targets": 92,
+      "Nabers": 28,
+      "Likely": 16,
+      "Skattebo": 5,
+      "charted_checkdown_targets": 8
+    },
+    "qb_hit": {
+      "dropbacks": 23,
+      "sacks": 10,
+      "identified_targets": 11,
+      "Nabers": 1,
+      "Likely": 3,
+      "Skattebo": 2,
+      "epa_per_dropback": -0.5911
+    }
+  },
+  "ngs": {
+    "Nabers": {
+      "five_available_NGS_weeks": 5,
+      "latest_week": 7,
+      "weighted_adot": 11.228,
+      "avg_separation_yards": 3.08
+    },
+    "Likely": {
+      "five_available_NGS_weeks": 5,
+      "latest_week": 6,
+      "weighted_adot": 7.987,
+      "avg_separation_yards": 2.637
+    }
+  },
+  "market_comparison": {
+    "quotes_explored": 58,
+    "verified_current_quotes": 0,
+    "actionable_bets": 0,
+    "quote_decisions": "STALE_OR_INVALID_QUOTE",
+    "draftkings_earlier_lines": {
+      "Nabers_receiving_yards": 65.5,
+      "Nabers_receptions": 5.5,
+      "Likely_receiving_yards": 50.5,
+      "Likely_receptions": 4.5,
+      "Skattebo_rushing_yards": 73.5
+    }
+  },
+  "limitations": [
+    "historical NGS receiver data through weeks 6-7, not verified live route charting",
+    "CB/S defensive aggregates do not establish route-level matchup assignment",
+    "true play-level pressure and zone/man assignment unavailable",
+    "weather stadium roof status unverified; simulated weather effect not calibrated",
+    "probabilities not independent-outcome holdout certified; no actionable betting edges"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "v73-scheduled-run-rehearsal/1",
+  "run_date": "2026-11-28",
+  "type": "FORCED_TEST_NOT_SUNDAY_FULL_RUN",
+  "repo_commit": "c51ba2c9bd897fc43662b2feec7f463698d4736e",
+  "engine": "sim_v7.3.0-opportunity-last5",
+  "tests_passed": 36,
+  "smoke_deterministic": true,
+  "games_verified": 10,
+  "expected_games": 10,
+  "cells_per_game": 12,
+  "accepted_per_cell": 2000,
+  "weather_refreshed": 8,
+  "weather_unavailable": [
+    "2026_12_ATL_MIN",
+    "2026_12_NE_LAC"
+  ],
+  "game_checksums": [
+    [
+      "2026_12_ATL_MIN",
+      "3855e1a5c82a6469"
+    ],
+    [
+      "2026_12_BAL_HOU",
+      "25677df561e10f9e"
+    ],
+    [
+      "2026_12_LV_CLE",
+      "42be7476cc88b0bb"
+    ],
+    [
+      "2026_12_NE_LAC",
+      "f260943b312fff1b"
+    ],
+    [
+      "2026_12_NO_CIN",
+      "1aba7def01bc1c9c"
+    ],
+    [
+      "2026_12_NYG_IND",
+      "66b753fc74057f0e"
+    ],
+    [
+      "2026_12_NYJ_MIA",
+      "b7078a300f39e373"
+    ],
+    [
+      "2026_12_SEA_SF",
+      "2b1e7b1dda573ae7"
+    ],
+    [
+      "2026_12_TEN_JAX",
+      "aceffa3ff4809902"
+    ],
+    [
+      "2026_12_WAS_ARI",
+      "fa352f6cf63c561f"
+    ]
+  ],
+  "chase_illustration": {
+    "targets_last5_pg": 11.6,
+    "share_last5": 0.30366,
+    "catch_rate_last5": 0.72414,
+    "required_targets_for_80yd": 9,
+    "mc_median_targets": 10
+  },
+  "uncertified": [
+    "route participation",
+    "11/12/21 personnel",
+    "CB/S route assignments",
+    "official game-day inactives",
+    "V7.3 holdout calibration"
+  ],
+  "projection_ready": false
+}

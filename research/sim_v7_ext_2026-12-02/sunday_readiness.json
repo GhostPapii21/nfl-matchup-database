@@ -1,0 +1,320 @@
+{
+ "built_utc": "2026-12-02T11:21:41.665872+00:00",
+ "profiles_all_32_defenses": true,
+ "games": {
+  "2026_13_DET_ATL": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "retractable: open/closed UNCONFIRMED until team announces",
+   "weather": {
+    "temp_f_min": 68,
+    "wind_mph_max": 10.0,
+    "precip_chance_pct_max": 80
+   },
+   "gust_mph_max": 23.0,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:33:32+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_DET_ATL --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_DET_ATL",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_DET_ATL",
+    "python3 -m engines.spatial.case_study --game 2026_13_DET_ATL --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_DET_ATL.case_study.json --teams DET ATL --out runs/sun/dashboard_2026_13_DET_ATL"
+   ]
+  },
+  "2026_13_JAX_CHI": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 50,
+    "wind_mph_max": 15.0,
+    "precip_chance_pct_max": 91
+   },
+   "gust_mph_max": 25.3,
+   "wind_15_rule_applies": true,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:36:45+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_JAX_CHI --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_JAX_CHI",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_JAX_CHI",
+    "python3 -m engines.spatial.case_study --game 2026_13_JAX_CHI --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_JAX_CHI.case_study.json --teams JAX CHI --out runs/sun/dashboard_2026_13_JAX_CHI"
+   ]
+  },
+  "2026_13_CIN_CLE": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 53,
+    "wind_mph_max": 9.0,
+    "precip_chance_pct_max": 74
+   },
+   "gust_mph_max": 13.8,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:39:53+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_CIN_CLE --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_CIN_CLE",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_CIN_CLE",
+    "python3 -m engines.spatial.case_study --game 2026_13_CIN_CLE --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_CIN_CLE.case_study.json --teams CIN CLE --out runs/sun/dashboard_2026_13_CIN_CLE"
+   ]
+  },
+  "2026_13_GB_NO": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "fixed dome",
+   "weather": null,
+   "gust_mph_max": null,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:43:07+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_GB_NO --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_GB_NO",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_GB_NO",
+    "python3 -m engines.spatial.case_study --game 2026_13_GB_NO --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_GB_NO.case_study.json --teams GB NO --out runs/sun/dashboard_2026_13_GB_NO"
+   ]
+  },
+  "2026_13_SF_NYG": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 50,
+    "wind_mph_max": 5.0,
+    "precip_chance_pct_max": 4
+   },
+   "gust_mph_max": 10.4,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": false,
+   "feed_built_utc": null,
+   "feed_engines": [],
+   "status": "BLOCKED_NO_FEED: no engine feed on main yet; earlier notes say sim_v7 stops when the listed starting QB is excluded (Purdy, Beck, Maye) - check the board QB, then run the commands below",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_SF_NYG --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_SF_NYG",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_SF_NYG",
+    "python3 -m engines.spatial.case_study --game 2026_13_SF_NYG --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_SF_NYG.case_study.json --teams SF NYG --out runs/sun/dashboard_2026_13_SF_NYG"
+   ]
+  },
+  "2026_13_LAC_TB": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 81,
+    "wind_mph_max": 7.0,
+    "precip_chance_pct_max": 1
+   },
+   "gust_mph_max": 12.7,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:46:13+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_LAC_TB --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_LAC_TB",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_LAC_TB",
+    "python3 -m engines.spatial.case_study --game 2026_13_LAC_TB --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_LAC_TB.case_study.json --teams LAC TB --out runs/sun/dashboard_2026_13_LAC_TB"
+   ]
+  },
+  "2026_13_WAS_TEN": {
+   "kickoff_et": "2026-12-06 13:00",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 68,
+    "wind_mph_max": 15.0,
+    "precip_chance_pct_max": 100
+   },
+   "gust_mph_max": 29.9,
+   "wind_15_rule_applies": true,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:49:32+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_WAS_TEN --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_WAS_TEN",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_WAS_TEN",
+    "python3 -m engines.spatial.case_study --game 2026_13_WAS_TEN --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_WAS_TEN.case_study.json --teams WAS TEN --out runs/sun/dashboard_2026_13_WAS_TEN"
+   ]
+  },
+  "2026_13_PHI_ARI": {
+   "kickoff_et": "2026-12-06 16:05",
+   "roof": "retractable: open/closed UNCONFIRMED until team announces",
+   "weather": {
+    "temp_f_min": 59,
+    "wind_mph_max": 0.0,
+    "precip_chance_pct_max": 0
+   },
+   "gust_mph_max": 5.8,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": false,
+   "feed_built_utc": null,
+   "feed_engines": [],
+   "status": "BLOCKED_NO_FEED: no engine feed on main yet; earlier notes say sim_v7 stops when the listed starting QB is excluded (Purdy, Beck, Maye) - check the board QB, then run the commands below",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_PHI_ARI --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_PHI_ARI",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_PHI_ARI",
+    "python3 -m engines.spatial.case_study --game 2026_13_PHI_ARI --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_PHI_ARI.case_study.json --teams PHI ARI --out runs/sun/dashboard_2026_13_PHI_ARI"
+   ]
+  },
+  "2026_13_MIA_DEN": {
+   "kickoff_et": "2026-12-06 16:05",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 31,
+    "wind_mph_max": 3.0,
+    "precip_chance_pct_max": 34
+   },
+   "gust_mph_max": 10.4,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:52:51+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_MIA_DEN --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_MIA_DEN",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_MIA_DEN",
+    "python3 -m engines.spatial.case_study --game 2026_13_MIA_DEN --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_MIA_DEN.case_study.json --teams MIA DEN --out runs/sun/dashboard_2026_13_MIA_DEN"
+   ]
+  },
+  "2026_13_CAR_MIN": {
+   "kickoff_et": "2026-12-06 16:25",
+   "roof": "fixed dome",
+   "weather": null,
+   "gust_mph_max": null,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T18:56:42+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_CAR_MIN --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_CAR_MIN",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_CAR_MIN",
+    "python3 -m engines.spatial.case_study --game 2026_13_CAR_MIN --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_CAR_MIN.case_study.json --teams CAR MIN --out runs/sun/dashboard_2026_13_CAR_MIN"
+   ]
+  },
+  "2026_13_BUF_NE": {
+   "kickoff_et": "2026-12-06 16:25",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 38,
+    "wind_mph_max": 3.0,
+    "precip_chance_pct_max": 6
+   },
+   "gust_mph_max": 8.1,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": false,
+   "feed_built_utc": null,
+   "feed_engines": [],
+   "status": "BLOCKED_NO_FEED: no engine feed on main yet; earlier notes say sim_v7 stops when the listed starting QB is excluded (Purdy, Beck, Maye) - check the board QB, then run the commands below",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_BUF_NE --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_BUF_NE",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_BUF_NE",
+    "python3 -m engines.spatial.case_study --game 2026_13_BUF_NE --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_BUF_NE.case_study.json --teams BUF NE --out runs/sun/dashboard_2026_13_BUF_NE"
+   ]
+  },
+  "2026_13_HOU_PIT": {
+   "kickoff_et": "2026-12-06 20:20",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 49,
+    "wind_mph_max": 13.0,
+    "precip_chance_pct_max": 98
+   },
+   "gust_mph_max": 23.0,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": true,
+   "feed_built_utc": "2026-12-01T19:00:39+00:00",
+   "feed_engines": [
+    "sim_v7_mc",
+    "spatial",
+    "dooe"
+   ],
+   "status": "READY_FOR_RERUN_AFTER_INACTIVES",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_HOU_PIT --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_HOU_PIT",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_HOU_PIT",
+    "python3 -m engines.spatial.case_study --game 2026_13_HOU_PIT --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_HOU_PIT.case_study.json --teams HOU PIT --out runs/sun/dashboard_2026_13_HOU_PIT"
+   ]
+  },
+  "2026_13_DAL_SEA": {
+   "kickoff_et": "2026-12-07 20:15",
+   "roof": "outdoors",
+   "weather": {
+    "temp_f_min": 44,
+    "wind_mph_max": 1.0,
+    "precip_chance_pct_max": 3
+   },
+   "gust_mph_max": 2.3,
+   "wind_15_rule_applies": false,
+   "engine_feed_on_main": false,
+   "feed_built_utc": null,
+   "feed_engines": [],
+   "status": "BLOCKED_NO_FEED: no engine feed on main yet; earlier notes say sim_v7 stops when the listed starting QB is excluded (Purdy, Beck, Maye) - check the board QB, then run the commands below",
+   "rerun": [
+    "python3 -m engines.sim_v7.cli run --game 2026_13_DAL_SEA --n 100000 --out runs/sun/sim_v7 --cutoff 2026-12-06",
+    "python3 -m engines.spatial.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/sp --games 2026_13_DAL_SEA",
+    "PYTHONPATH=. python3 -m engines.dooe.slate --frozen runs/sun/sim_v7 --cutoff 2026-12-06 --n 100000 --out runs/sun/dooe --games 2026_13_DAL_SEA",
+    "python3 -m engines.spatial.case_study --game 2026_13_DAL_SEA --sim-dir runs/sun/sim_v7 --dooe-dir runs/sun/dooe --cutoff 2026-12-06 --out runs/sun/case",
+    "python3 -m engines.spatial.heatmap_page --profiles runs/sun/profiles --case runs/sun/case/2026_13_DAL_SEA.case_study.json --teams DAL SEA --out runs/sun/dashboard_2026_13_DAL_SEA"
+   ]
+  }
+ }
+}

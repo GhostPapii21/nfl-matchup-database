@@ -1,0 +1,69 @@
+{
+  "schema": "sim-v73-opportunity-trigger-execution/1",
+  "source_commit": "10d5b5ce9658648e2ad2f5910a550d106a8826a0",
+  "engine": "sim_v7.3.0-opportunity-last5",
+  "tests_passed": 33,
+  "deterministic_smoke": true,
+  "verified_games": 10,
+  "expected_games": 10,
+  "trials_per_method_scenario": 2000,
+  "cells_per_game": 12,
+  "games": [
+    {
+      "id": "2026_12_NO_CIN",
+      "sha256": "eba282ceb69a0cec582784797d1e642e5ad02ad8b3dff943ac34503a90272e68"
+    },
+    {
+      "id": "2026_12_ATL_MIN",
+      "sha256": "88889f9b89a6c300af490838eb6b4b000e2956314c742452e0546fc4527231aa"
+    },
+    {
+      "id": "2026_12_BAL_HOU",
+      "sha256": "f572efe03539e41e4ef742858518373696c12047ada24fc9a0f65e32b4ac7b54"
+    },
+    {
+      "id": "2026_12_LV_CLE",
+      "sha256": "8a0193c5b10b08c4f76801cda1eb79b1129e0155417b52b328d20e4a0eccdd25"
+    },
+    {
+      "id": "2026_12_NE_LAC",
+      "sha256": "a169909228ad02494b819b583c1a33db163f17ba3318c53637d15e8769aba807"
+    },
+    {
+      "id": "2026_12_NYG_IND",
+      "sha256": "56f55f72071cd05990ad9c59300bea71d549c3676716c7ea69634194f57594f1"
+    },
+    {
+      "id": "2026_12_NYJ_MIA",
+      "sha256": "5ccbd3edb52681d37c68b8f3d5177f4b5e8961ee55ffd986504b30700f2a7745"
+    },
+    {
+      "id": "2026_12_SEA_SF",
+      "sha256": "047f2e7eff55001c1f622bee4cae4fa56139bb922c6df88bfad36988d6f6b172"
+    },
+    {
+      "id": "2026_12_TEN_JAX",
+      "sha256": "a7165e37d59236c3d3d9805d2bdf161e180267c455250ec8c8fb87f7c80de5b1"
+    },
+    {
+      "id": "2026_12_WAS_ARI",
+      "sha256": "1b2a742b140ecd62794b42abaab985879fbaa9d6b0ad44b0f6a847110831783a"
+    }
+  ],
+  "no_cin_missing": {
+    "CIN": [
+      "receiver_routes_participation",
+      "offense_personnel_packages",
+      "secondary_route_assignments",
+      "verified_official_inactives"
+    ],
+    "NO": [
+      "receiver_routes_participation",
+      "offense_personnel_packages",
+      "secondary_route_assignments",
+      "verified_official_inactives"
+    ]
+  },
+  "projection_ready": false,
+  "limits": "No live route/personnel/individual coverage assignments; full holdout recalibration not run."
+}

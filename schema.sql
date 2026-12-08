@@ -1,3 +1,7 @@
+CREATE TABLE audited_concurrent_roster_versions(version_id TEXT PRIMARY KEY, source_database_sha256 TEXT, previous_row TEXT, current_source_row TEXT, columns_json TEXT);
+
+CREATE TABLE audited_source_versions(game_id TEXT,sha256 TEXT,retrieved_at TEXT,source_url TEXT,raw_path TEXT,PRIMARY KEY(game_id,sha256));
+
 CREATE TABLE espn_boxscores(game_id TEXT PRIMARY KEY,week INTEGER,source_url TEXT,retrieved_at TEXT,raw_path TEXT,data TEXT);
 
 CREATE TABLE external_fetches(fetch_id TEXT PRIMARY KEY,source_id TEXT,source_url TEXT,retrieved_at TEXT,source_updated_at TEXT,status TEXT,raw_hash TEXT,raw_path TEXT,detail TEXT);
@@ -19,6 +23,8 @@ CREATE TABLE ngs_carry_charts(season INTEGER,week INTEGER,ngs_esb_id TEXT,positi
 CREATE TABLE ngs_carry_visual_notes(season INTEGER,week INTEGER,ngs_esb_id TEXT,data TEXT,PRIMARY KEY(season,week,ngs_esb_id));
 
 CREATE TABLE ngs_route_charts(season INTEGER,week INTEGER,ngs_esb_id TEXT,game_id TEXT,team_id TEXT,espn_player_id TEXT,source_url TEXT,image_path TEXT,data TEXT,PRIMARY KEY(season,week,ngs_esb_id));
+
+CREATE TABLE official_gamebook_observations(observation_id TEXT PRIMARY KEY,game_id TEXT,game_date TEXT,data TEXT);
 
 CREATE TABLE player_stats(game_id TEXT,team TEXT,player_id TEXT,player TEXT,category TEXT,data TEXT,PRIMARY KEY(game_id,team,player_id,category));
 

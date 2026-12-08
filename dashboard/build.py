@@ -248,7 +248,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
                                                                   data.get("pbp", season), team, weeks), weeks),
             "roles": X.receiver_roles(tp["offense"]["players"], snap_off, id_to_name),
             "returning": X.returning_players(snaps, games, season, team, g["date"]),
-            "injuries": X.injury_impact(tp, snap_off, snap_def),
+            "injuries": X.injury_impact(tp, snap_off, snap_def, X.roster_reserve(rosters, team, int(g["week"]))),
             "roster_moves": tp.get("roster_moves", {}),
             "defenders": X.defenders_with_positions(tp["defense"].get("defenders", {}), rosters, team, pfr_def, weeks),
             "coverage_profile": X.coverage_profile(data, season, team, weeks),
@@ -291,6 +291,11 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
             sd["opportunity"] = OP.board_side(sd, g, imp, pools, out_names, seed=sum(map(ord, g["game_id"] + key))) if pools else None
         except Exception as e:  # noqa: BLE001 - the board still renders without this section
             sd["opportunity"] = {"error": f"{type(e).__name__}: {e}"[:200]}
+        try:   # recalibrated pass-catcher chances with snap share (dashboard/opportunity_recal.py)
+            from dashboard import opportunity_recal as RC
+            RC.attach(sd, snaps, int(g.get("week") or grow.get("week") or 0))
+        except Exception:  # noqa: BLE001 - keeps the simulation's own chances
+            pass
     try:  # 80-yard watch: stars from the fitted weights (dashboard/watch_model.json); the board renders without it
         model = WT.load_model()
         dctx = WT.defense_context(data.get("pbp", season), rosters, int(g["week"]))
@@ -326,6 +331,12 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
     except Exception as e:  # noqa: BLE001 - the board still renders without the visual views
         for sd in sides.values():
             sd["visual_error"] = f"{type(e).__name__}: {e}"[:200]
+    try:  # research engines (sim_v7, spatial, DOOE) from dashboard/engine_feed/, written offline by engines/board_feed.py
+        from dashboard import engine_board as EB
+        engines = EB.load(g["game_id"])
+        EB.attach_book_edges(engines, sides)   # engine range vs every book's main line (needs book_lines above)
+    except Exception as e:  # noqa: BLE001 - the board renders without the engine check
+        engines = {"error": f"{type(e).__name__}: {e}"[:200]}
     alerts = X.nws_alerts(home, g.get("roof"), offline=offline, fetch_json=_get_json)
     return _clean({
         "schema": "game-board/1",
@@ -335,6 +346,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
         "context": X.schedule_context(games, grow, pk),
         "h2h": X.head_to_head(games, data, grow, pk, rosters),
         "game_bets": game_bets,
+        "engines": engines,
         "sides": sides,
         "teams": {t: {"name": X.TEAM_NAMES.get(t, t), "roster_moves": ex_team[t]["roster_moves"], "window": ex_team[t]["window"],
                       "depth_chart": ex_team[t]["depth_chart"],

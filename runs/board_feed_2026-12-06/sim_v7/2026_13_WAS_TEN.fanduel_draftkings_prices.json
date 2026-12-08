@@ -1,0 +1,53 @@
+{
+  "schema": "sim-v73-price-aware-research/1",
+  "game_id": "2026_13_WAS_TEN",
+  "quotes": [
+    {
+      "book": "fanduel",
+      "board_market": "total",
+      "player": null,
+      "market": "total",
+      "line": 48.5,
+      "prices": {
+        "Over": -115.0,
+        "Under": -111.0
+      },
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct",
+      "age_hours": 4.415,
+      "quote_eligible": true,
+      "issues": [],
+      "comparisons": [],
+      "decision_status": "UNMATCHED_SIM_PLAYER_MARKET_OR_LINE",
+      "actionable_edge": false
+    },
+    {
+      "book": "draftkings",
+      "board_market": "total",
+      "player": null,
+      "market": "total",
+      "line": 48.5,
+      "prices": {
+        "Over": -110.0,
+        "Under": -109.0
+      },
+      "last_update": "2026-12-01T11:00:56+00:00",
+      "source": "direct",
+      "age_hours": 4.415,
+      "quote_eligible": true,
+      "issues": [],
+      "comparisons": [],
+      "decision_status": "UNMATCHED_SIM_PLAYER_MARKET_OR_LINE",
+      "actionable_edge": false
+    }
+  ],
+  "calibrated": false,
+  "actionable_bets": 0,
+  "notes": [
+    "Use actual FanDuel/DraftKings Over/Under prices, line and same-book timestamps.",
+    "No-vig line probability is market baseline, not model calibration.",
+    "EV uses p(win)*net-profit minus p(loss), push returns stake.",
+    "Only corresponding lines are compared; outdated lines are not current betting edges.",
+    "Validate probability against chronological settled games at historically captured book prices."
+  ]
+}
