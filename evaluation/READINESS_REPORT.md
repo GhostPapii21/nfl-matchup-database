@@ -1,17 +1,17 @@
 # Readiness report (report only)
 
-Evaluated 2026-12-03T17:28:22+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
+Evaluated 2026-12-08T23:28:08+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
 
 ## Evidence boundary (derived live)
 
-- Stamp: `2026-12-03T17:28:22+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
-- Pristine holdout cited: **19** scored games, weeks **['10', '11', '12']** (revalidated from current LOCK/SCORE artifacts).
-- Snapshot LOCKs on tree: **19** game ids, weeks **['10', '11', '12']**.
-- Week 12 packets: **16**; with LOCK: **5**; scored: **5**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **11**.
-- Open drafts / price freezes do **not** count (`price_freeze_dir_count=43`).
-- Ceiling if all remaining pre-kickoff W12 packets lock+score: **19+0=19** (shortfall vs min games at ceiling: **11**; min_coverage={'games_scored': 30, 'weeks': 3}).
+- Stamp: `2026-12-08T23:28:08+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
+- Pristine holdout cited: **31** scored games, weeks **['10', '11', '12', '13']** (revalidated from current LOCK/SCORE artifacts).
+- Snapshot LOCKs on tree: **31** game ids, weeks **['10', '11', '12', '13']**.
+- Week 12 packets: **16**; with LOCK: **15**; scored: **15**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **1**.
+- Open drafts / price freezes do **not** count (`price_freeze_dir_count=58`).
+- Ceiling if all remaining pre-kickoff W12 packets lock+score: **31+0=31** (shortfall vs min games at ceiling: **0**; min_coverage={'games_scored': 30, 'weeks': 3}).
 - Pristine requires: `snapshots/<game_id>/<lock>/LOCK.json scored under the frozen protocol (pre-kickoff, n=100000, code_dirty=false, asof_checks=PASS, intact file hashes, SCORE.json)`.
-- Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json and SCORE.json: 19 scored, weeks ['10', '11', '12']. Committed snapshot LOCKs cover weeks ['10', '11', '12'] (19 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 5; already scored: 5. Price-freeze directories and open draft PRs never count toward pristine coverage. 11 Week 12 packet(s) already past kickoff without a LOCK (2026_12_ATL_MIN, 2026_12_BAL_HOU, 2026_12_CHI_DET, 2026_12_GB_LA, 2026_12_NO_CIN, 2026_12_NYG_IND, 2026_12_NYJ_MIA, 2026_12_PHI_DAL, 2026_12_SEA_SF, 2026_12_TEN_JAX, 2026_12_WAS_ARI) — cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Even at that ceiling, shortfall vs min_coverage {'games_scored': 30, 'weeks': 3} is 11 game(s) — later-week eligible LOCKs (e.g. Week 13+) are still required. All readiness flags stay fail-closed.
+- Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json and SCORE.json: 31 scored, weeks ['10', '11', '12', '13']. Committed snapshot LOCKs cover weeks ['10', '11', '12', '13'] (31 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 15; already scored: 15. Price-freeze directories and open draft PRs never count toward pristine coverage. 1 Week 12 packet(s) already past kickoff without a LOCK (2026_12_GB_LA) — cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Ceiling 31 meets games_scored floor 30; week floor still checked separately. All readiness flags stay fail-closed.
 
 ## NFL-49: FAIL
 
@@ -20,7 +20,7 @@ Evaluated 2026-12-03T17:28:22+00:00 UTC by `python -m evaluation.readiness`. pro
 | NFL-49 P1 source freshness/completeness | PASS | Phase15='AUTO' (known_flags/KNOWN_LIMITATIONS.json); quotes='FREE_FEED_ACCEPTED' (known_flags/KNOWN_LIMITATIONS.json); per-game freshness is checked live by pipeline/freshness.py (publisher as-of time, NFL-56) |
 | NFL-49 P2 integrated sim accounting | PASS | entrypoint_enforced=True (known_flags/KNOWN_LIMITATIONS.json); NFL-43 review: ACCEPTED by Ghost6 for SEMANTICS_BOUNDS.md sha256 975e84cc... at 32b9b92 (Nov 12 ~3:05 PM ; still unsupported (bounded, enforced): ['kick-play fouls', 'joint_producer penalties/return yards', 'blocked kicks/onside/fakes']; SHARED_ACCOUNTING: core/possession_engine_v0/shared_accounting.py; contaminated validator superseded by core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/validate.py |
 | NFL-49 P3 calibration evidence | FAIL | calibration_fitted_claim=False (known_flags/KNOWN_LIMITATIONS.json); no fitted calibration (NFL-45); no market meets Rico's market-readiness rule (see market table) |
-| NFL-49 P4 end-to-end acceptance | FAIL | full_integration_acceptance=False (known_flags/KNOWN_LIMITATIONS.json); production_validated=False (known_flags/KNOWN_LIMITATIONS.json); live protocol-validated pristine coverage games=19, weeks=['10', '11', '12'], validation_error=None vs min {'games_scored': 30, 'weeks': 3} (snapshots/*/LOCK.json + SCORE.json); pristine_protocol_complete=False (known_flags/KNOWN_LIMITATIONS.json) |
+| NFL-49 P4 end-to-end acceptance | FAIL | full_integration_acceptance=False (known_flags/KNOWN_LIMITATIONS.json); production_validated=False (known_flags/KNOWN_LIMITATIONS.json); pristine_protocol_complete=False (known_flags/KNOWN_LIMITATIONS.json) |
 
 ## NFL-56: PASS
 
