@@ -129,7 +129,7 @@ def walk_allowed(root="data/gamebooks/2026", roster="research/public_data/roster
     totals = defaultdict(lambda: defaultdict(float))
     by_game = {}
     seen_games = defaultdict(set)
-    fields = ("wr", "te", "rb_rec", "rb_rush", "wr1", "outside_wr", "receiving_rb", *STYLES, "mixed", "not_enough_prior")
+    fields = ("wr", "te", "rb_rec", "rb_rush", "wr1", "outside_wr", "receiving_rb", *STYLES, "mixed", "not_enough_prior", "pass_left", "pass_middle", "pass_right", "rush_left", "rush_middle", "rush_right")
     for event in events:
         key = (event["offense"], event["player"])
         if event["game_id"] not in seen_games[key]:
@@ -165,6 +165,12 @@ def walk_allowed(root="data/gamebooks/2026", roster="research/public_data/roster
                 if prior and prior["receiving_per_game"] >= 20:
                     totals[event["defense"]]["receiving_rb"] += event["yards"]
                     bucket["receiving_rb"] += event["yards"]
+        if event["complete"] and event["kind"] == "pass":
+            totals[event["defense"]]["pass_" + event["side"]] += event["yards"]
+            bucket["pass_" + event["side"]] += event["yards"]
+        elif event["kind"] == "rush":
+            totals[event["defense"]]["rush_" + event["side"]] += event["yards"]
+            bucket["rush_" + event["side"]] += event["yards"]
         _add(history[key], event)
         history[key]["position"] = event["position"] or history[key].get("position")
     rows = []

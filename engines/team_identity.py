@@ -20,10 +20,18 @@ PAIRS = (
     ("outside_receiving", "outside_receiving_back_leak_persists", "outside_receiving_back_strength_persists", "Outside backs who catch"),
     ("inside_runner", "inside_runner_leak_persists", "inside_runner_strength_persists", "Inside runners"),
     ("inside_receiving", "inside_receiving_back_leak_persists", "inside_receiving_back_strength_persists", "Inside backs who catch"),
+    ("pass_left", "pass_left_leak_persists", "pass_left_strength_persists", "Left-side passing"),
+    ("pass_middle", "pass_middle_leak_persists", "pass_middle_strength_persists", "Middle passing"),
+    ("pass_right", "pass_right_leak_persists", "pass_right_strength_persists", "Right-side passing"),
+    ("rush_left", "rush_left_leak_persists", "rush_left_strength_persists", "Left-side rushing"),
+    ("rush_middle", "rush_middle_leak_persists", "rush_middle_strength_persists", "Middle rushing"),
+    ("rush_right", "rush_right_leak_persists", "rush_right_strength_persists", "Right-side rushing"),
 )
 
 
 def _rows_for(games, field, strength):
+    if not games or field not in games[0]:
+        return []
     rows = []
     for game in games:
         yards = float(game[field])
@@ -73,6 +81,8 @@ def team_cards(games, lessons, coverage, injuries):
         by_team.setdefault(game["team"], []).append(game)
     league = {}
     for field, _leak, _strength, _label in PAIRS:
+        if not games or field not in games[0]:
+            continue
         values = [float(game[field]) for game in games]
         league[field] = sum(values) / len(values) if values else 0.0
     status = {lesson["signal_id"]: lesson["status"] for lesson in lessons}
@@ -81,6 +91,8 @@ def team_cards(games, lessons, coverage, injuries):
         weaknesses = []
         strengths = []
         for field, leak_id, strength_id, label in PAIRS:
+            if field not in rows[0]:
+                continue
             per_game = sum(float(row[field]) for row in rows) / len(rows)
             gap = round(per_game - league[field], 1)
             item = {

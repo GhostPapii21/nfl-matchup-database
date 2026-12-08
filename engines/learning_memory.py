@@ -230,6 +230,21 @@ TRACK_SIGNALS = {
         "direction": 1,
         "claim": "A defense that has already allowed fewer rush yards to inside backs who also catch than the league allows fewer of those yards than its own trailing mean.",
     },
+    "pass_left_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more passing yards to the left than the league allows more left-side passing yards than its own trailing mean."},
+    "pass_left_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer passing yards to the left than the league allows fewer left-side passing yards than its own trailing mean."},
+    "pass_middle_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more passing yards to the middle than the league allows more middle passing yards than its own trailing mean."},
+    "pass_middle_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer passing yards to the middle than the league allows fewer middle passing yards than its own trailing mean."},
+    "pass_right_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more passing yards to the right than the league allows more right-side passing yards than its own trailing mean."},
+    "pass_right_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer passing yards to the right than the league allows fewer right-side passing yards than its own trailing mean."},
+    "rush_left_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more rushing yards to the left than the league allows more left-side rushing yards than its own trailing mean."},
+    "rush_left_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer rushing yards to the left than the league allows fewer left-side rushing yards than its own trailing mean."},
+    "rush_middle_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more rushing yards up the middle than the league allows more middle rushing yards than its own trailing mean."},
+    "rush_middle_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer rushing yards up the middle than the league allows fewer middle rushing yards than its own trailing mean."},
+    "rush_right_leak_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed more rushing yards to the right than the league allows more right-side rushing yards than its own trailing mean."},
+    "rush_right_strength_persists": {"engine": "defense", "role": "defense", "direction": 1, "claim": "A defense that has already allowed fewer rushing yards to the right than the league allows fewer right-side rushing yards than its own trailing mean."},
+    "soft_defense_receiver_clears_average": {"engine": "receiving_yards", "role": "receiver", "direction": 1, "claim": "A receiver facing a defense that has already allowed more receiver yards than the league clears his own prior yards-per-game average."},
+    "soft_defense_tight_end_clears_average": {"engine": "receiving_yards", "role": "tight_end", "direction": 1, "claim": "A tight end facing a defense that has already allowed more tight-end yards than the league clears his own prior yards-per-game average."},
+    "soft_defense_back_clears_average": {"engine": "rushing_yards", "role": "rusher", "direction": 1, "claim": "A running back facing a defense that has already allowed more rushing yards to backs than the league clears his own prior rushing average."},
 }
 ALL_SIGNALS = {**QB_SIGNALS, **TRACK_SIGNALS}
 SHRINK_K = 8.0

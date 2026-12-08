@@ -64,6 +64,21 @@ VOLUME = {
     "inside_runner_strength_persists": 0,
     "inside_receiving_back_leak_persists": 0,
     "inside_receiving_back_strength_persists": 0,
+    "pass_left_leak_persists": 0,
+    "pass_left_strength_persists": 0,
+    "pass_middle_leak_persists": 0,
+    "pass_middle_strength_persists": 0,
+    "pass_right_leak_persists": 0,
+    "pass_right_strength_persists": 0,
+    "rush_left_leak_persists": 0,
+    "rush_left_strength_persists": 0,
+    "rush_middle_leak_persists": 0,
+    "rush_middle_strength_persists": 0,
+    "rush_right_leak_persists": 0,
+    "rush_right_strength_persists": 0,
+    "soft_defense_receiver_clears_average": 0,
+    "soft_defense_tight_end_clears_average": 0,
+    "soft_defense_back_clears_average": 0,
 }
 DEFENSIVE = {"CB", "S", "FS", "SS", "LB", "ILB", "OLB", "MLB", "DE", "DT", "NT", "DL", "DB", "EDGE"}
 PASS_RESULT = re.compile(r"\bpass\b.*? for (-?\d+) yards?(?: \(([^)]+)\))?", re.I)
@@ -746,6 +761,8 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     doc["player_tier_study"] = player_tiers
     from engines.team_identity import engrain
     identity = engrain(doc, root, source_sha=source_sha)
+    from engines.clearance_study import engrain_clearance
+    clearance = engrain_clearance(doc, root)
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
@@ -780,6 +797,10 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         "team_identity": {
             "teams": len(identity["teams"]),
             "active_signals": identity["active_signals"],
+            "projection_ready": False,
+        },
+        "clearance": {
+            "positions": {key: value.get("cleared_rate") for key, value in clearance["positions"].items()},
             "projection_ready": False,
         },
         "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
