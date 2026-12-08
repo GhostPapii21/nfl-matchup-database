@@ -44,6 +44,26 @@ VOLUME = {
     "named_tackler_on_pass_20_40": 0,
     "short_gain_tackler_limits_explosives": 0,
     "prior_highlight_blown_or_missed_tackle": 0,
+    "receiver_yards_leak_persists": 0,
+    "receiver_yards_strength_persists": 0,
+    "tight_end_yards_leak_persists": 0,
+    "tight_end_yards_strength_persists": 0,
+    "outside_receiver_leak_persists": 0,
+    "outside_receiver_strength_persists": 0,
+    "number_one_receiver_leak_persists": 0,
+    "number_one_receiver_strength_persists": 0,
+    "receiving_back_leak_persists": 0,
+    "receiving_back_strength_persists": 0,
+    "rush_yards_leak_persists": 0,
+    "rush_yards_strength_persists": 0,
+    "outside_runner_leak_persists": 0,
+    "outside_runner_strength_persists": 0,
+    "outside_receiving_back_leak_persists": 0,
+    "outside_receiving_back_strength_persists": 0,
+    "inside_runner_leak_persists": 0,
+    "inside_runner_strength_persists": 0,
+    "inside_receiving_back_leak_persists": 0,
+    "inside_receiving_back_strength_persists": 0,
 }
 DEFENSIVE = {"CB", "S", "FS", "SS", "LB", "ILB", "OLB", "MLB", "DE", "DT", "NT", "DL", "DB", "EDGE"}
 PASS_RESULT = re.compile(r"\bpass\b.*? for (-?\d+) yards?(?: \(([^)]+)\))?", re.I)
@@ -724,6 +744,8 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     _tier_games, tier_rows = load_performances(root)
     player_tiers = tier_summary(study_rows(tier_rows))
     doc["player_tier_study"] = player_tiers
+    from engines.team_identity import engrain
+    identity = engrain(doc, root, source_sha=source_sha)
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
@@ -755,6 +777,11 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         "grading": grading,
         "big_games": big_games,
         "player_tiers": player_tiers,
+        "team_identity": {
+            "teams": len(identity["teams"]),
+            "active_signals": identity["active_signals"],
+            "projection_ready": False,
+        },
         "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
         "production_weight_changed": False,
         "projection_ready": False,

@@ -83,7 +83,8 @@ def _snapshot(history):
     }
 
 
-def allowed_by_type(root="data/gamebooks/2026", roster="research/public_data/roster_2026.csv", before_week=None):
+def walk_allowed(root="data/gamebooks/2026", roster="research/public_data/roster_2026.csv", before_week=None):
+    """Season rates plus one row per defense-game. Both use only earlier games for player type."""
     week_pos, season_pos = _roster_positions(roster)
     events = []
     games = defaultdict(set)
@@ -126,7 +127,9 @@ def allowed_by_type(root="data/gamebooks/2026", roster="research/public_data/ros
     events.sort(key=lambda item: (item["week"], item["game_id"]))
     history = defaultdict(lambda: {"games": 0, "targets": 0, "rec": 0, "rec_out": 0, "rush": 0, "rush_att": 0, "rush_mid": 0, "rush_out": 0})
     totals = defaultdict(lambda: defaultdict(float))
+    by_game = {}
     seen_games = defaultdict(set)
+    fields = ("wr", "te", "rb_rec", "rb_rush", "wr1", "outside_wr", "receiving_rb", *STYLES, "mixed", "not_enough_prior")
     for event in events:
         key = (event["offense"], event["player"])
         if event["game_id"] not in seen_games[key]:
@@ -134,34 +137,52 @@ def allowed_by_type(root="data/gamebooks/2026", roster="research/public_data/ros
                 history[key]["games"] += 1
             seen_games[key].add(event["game_id"])
         prior = _snapshot(history[key]) if history[key]["games"] else None
+        game_key = (event["defense"], event["game_id"], event["week"])
+        bucket = by_game.setdefault(game_key, {field: 0.0 for field in fields})
         if event["complete"] and event["position"] == "WR":
             totals[event["defense"]]["wr"] += event["yards"]
+            bucket["wr"] += event["yards"]
             if prior and prior["targets"] >= 8 and history[key]["position"] == "WR":
                 if _wr1(history, event["offense"]) == event["player"]:
                     totals[event["defense"]]["wr1"] += event["yards"]
+                    bucket["wr1"] += event["yards"]
                 if prior["outside_catch_share"] >= 0.65:
                     totals[event["defense"]]["outside_wr"] += event["yards"]
+                    bucket["outside_wr"] += event["yards"]
         elif event["complete"] and event["position"] == "TE":
             totals[event["defense"]]["te"] += event["yards"]
+            bucket["te"] += event["yards"]
         elif event["position"] == "RB":
             if event["kind"] == "rush":
                 totals[event["defense"]]["rb_rush"] += event["yards"]
+                bucket["rb_rush"] += event["yards"]
                 if prior:
                     totals[event["defense"]][prior["style"]] += event["yards"]
+                    bucket[prior["style"]] += event["yards"]
             elif event["complete"]:
                 totals[event["defense"]]["rb_rec"] += event["yards"]
+                bucket["rb_rec"] += event["yards"]
                 if prior and prior["receiving_per_game"] >= 20:
                     totals[event["defense"]]["receiving_rb"] += event["yards"]
+                    bucket["receiving_rb"] += event["yards"]
         _add(history[key], event)
         history[key]["position"] = event["position"] or history[key].get("position")
     rows = []
     for team, count in games.items():
         games_n = len(count) or 1
         item = {"team": team, "games": games_n}
-        for field in ("wr", "te", "rb_rec", "rb_rush", "wr1", "outside_wr", "receiving_rb", *STYLES, "mixed", "not_enough_prior"):
+        for field in fields:
             item[field] = round(totals[team][field] / games_n, 1)
         rows.append(item)
-    return mark_type_stars(rows)
+    game_rows = []
+    for (team, game_id, week), bucket in by_game.items():
+        game_rows.append({"team": team, "game_id": game_id, "week": week, **bucket})
+    return mark_type_stars(rows), game_rows
+
+
+def allowed_by_type(root="data/gamebooks/2026", roster="research/public_data/roster_2026.csv", before_week=None):
+    rows, _games = walk_allowed(root, roster, before_week)
+    return rows
 
 
 def _wr1(history, offense):
