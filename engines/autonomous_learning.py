@@ -39,6 +39,15 @@ def freeze(row):
             raise ValueError("unverified pregame feature")
     if stamp(row["forecast_at"]) >= kickoff:
         raise ValueError("late forecast")
+    recall = row.get("lesson_recall")
+    if recall is not None:
+        if recall.get("silent_bypass") is not False or not recall.get("recall_id") or not recall.get("memory_hash"):
+            raise ValueError("silent lesson bypass")
+        if stamp(recall["recalled_at"]) > stamp(row["forecast_at"]):
+            raise ValueError("recall after forecast")
+        for lesson in recall.get("lessons") or []:
+            if stamp(lesson["evidence_as_of"]) > stamp(row["forecast_at"]) and lesson.get("disposition") != "rejected":
+                raise ValueError("lesson evidence after forecast")
     probability(row["p"])
     probability(row["baseline_p"])
     for q in row["quotes"]:
