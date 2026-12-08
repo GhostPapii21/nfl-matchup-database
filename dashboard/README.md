@@ -74,3 +74,36 @@ Every factor was fitted, so ones that do not predict (the defense's big-play rat
 context. Stars: 3 = 50%+ for 80 yards, 2 = 40%+, 1 = 30%+. The board shows them on the home screen, at the top of each
 game's Overview, and next to the name on player cards. Refit with
 `python3 research/watch_model_2026-11-16/fit.py --data DIR`. Research only; not graded against prices.
+
+## Engine check (ceiling leans)
+
+When `dashboard/engine_feed/<game_id>.json` exists, each game's Overview shows an **Engine check** card, and Home lists
+**Ceiling leans** across the slate. The card shows sim_v7, spatial and DOOE medians side by side, and the ceiling flags.
+
+A ceiling lean is a player whose chance at 90+ receiving yards (sim_v7 and spatial averaged, cut 12%) or 100+ rushing
+yards (sim_v7, cut 18%) clears the tested cut. Strong means twice the cut.
+
+The cuts were chosen on 2025 and checked on 2026 weeks 4–12:
+- **Receiving:** flags hit 31% (base 7%) and caught 68% of 90-yard games. The old rule caught 35%.
+- **Rushing:** flags hit 36% (base 7%) and caught 49% of 100-yard games. The old rule caught none.
+
+The engines take a few minutes a game, so the feed is written offline. The board renders without it.
+
+```
+python -m engines.board_feed run --games <game_id> ... --cutoff <game date> --work runs/board_feed_<date>
+python -m engines.board_feed build --sim-v7 <dir> --sp <dir> --dooe <dir>      # from existing engine outputs
+```
+
+**Model vs the books** (same card, plus "Stronger leans than the books" on Home): for every player with book lines, the
+engines' median and middle half, and their chance of the over at the books' main line (sim_v7 and spatial averaged)
+against the books' no-vig chance. An over gap of 8+ points is called a stronger over lean than the book. A gap of 25+
+points, or medians 20+ yards apart, is listed under "check the news": in the backtest the books were right on those.
+Under leans are not shown because they were a coin flip.
+
+Backtest on every stored pregame price (`research/book_edge_backtest_2026-12-01/`):
+- **Main lines, 2026 weeks 10–12** (28 games, 487 player-lines): the books were more accurate overall (Brier 0.250 vs
+  0.270), and the engines run about 8 points low. Over leans won 29 of 50, +12% flat at the best price, but the 90% CI
+  of −6% to +30% includes zero. Under leans went 85 of 168.
+- **FanDuel alt-over rungs, weeks 8–9** (29 games): the engines' "value" rungs lost 13%.
+
+Backtests: `research/mnf_grade_2026-12-01/`. Research only (`projection_ready` false).

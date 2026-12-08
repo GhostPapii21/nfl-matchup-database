@@ -19,7 +19,9 @@ TABLES = {'games', 'plays', 'player_stats', 'profiles', 'external_fetches',
           'external_observations', 'external_profile_links', 'external_gaps',
           'external_rosters', 'espn_boxscores', 'historical_game_audits',
           'supplemental_records', 'supplemental_play_links', 'ngs_route_charts',
-          'ngs_carry_charts', 'ngs_carry_visual_notes'}
+          'ngs_carry_charts', 'ngs_carry_visual_notes',
+          'audited_concurrent_roster_versions', 'audited_source_versions',
+          'official_gamebook_observations'}
 LOCAL_PATH = re.compile(r'(?:/Users/|/private/var/folders/|/var/folders/|/tmp/)[^\s"\u0027<>]*')
 SECRET = re.compile(r'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
 

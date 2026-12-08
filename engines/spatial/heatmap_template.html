@@ -1,0 +1,272 @@
+<title>Chiefs–Rams Matchup Field</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: broadcast-booth board. Field (offense bottom, attacking up) is the hero; a narrow stat rail sits beside it. Single dark look by choice. */
+:root{
+  --bg:#0c1712; --panel:#13221b; --line:#24392e; --fg:#e8efe9; --muted:#97ab9e;
+  --turf:#1c4630; --turf2:#183d2a; --chalk:rgba(255,255,255,.55);
+  --hot:#f0a03a; --cold:#5b8fd6; --off:#d9474f; --def:#4f7fd1; --los:#f3d36b;
+  --ok:#6cc48a; --warn:#e7b952; --bad:#e06a5a;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:34px;letter-spacing:.01em;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:.03em;text-transform:uppercase;margin:0;color:var(--fg)}
+.sub{color:var(--muted);max-width:75ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+select,button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--los);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--turf);color:#fff}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.views button{cursor:pointer;font-size:13px;padding:6px 10px}
+.views button[aria-pressed="true"]{background:var(--hot);color:#1a1206;border-color:var(--hot);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fieldbox{background:var(--turf2);border-radius:14px;padding:10px;min-width:0}
+svg.field{width:100%;height:auto;display:block}
+.cap{font-size:12px;color:var(--muted);padding:8px 4px 0}
+.rail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-variant-numeric:tabular-nums}
+.kv div:nth-child(odd){color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.m{border-color:var(--ok);color:var(--ok)} .chip.i{border-color:var(--warn);color:var(--warn)} .chip.s{border-color:var(--cold);color:var(--cold)} .chip.u{border-color:var(--bad);color:var(--bad)}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 6.2em;gap:8px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:9px;border-radius:5px;background:var(--off)}
+.bar i.b{background:var(--def)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px;width:100%}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+tr.sel td{background:rgba(240,160,58,.10)}
+tbody tr{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:12px;color:var(--muted)}
+.ramp{height:10px;border-radius:5px;flex:1;min-width:120px}
+@media (prefers-reduced-motion:no-preference){.cell{transition:fill-opacity .25s,fill .25s}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1 id="title">Chiefs at Rams · Matchup Field</h1>
+    <div class="sub" id="subtitle"></div>
+    <div class="chips">
+      <span class="chip m">Measured: target locations, targeted routes, blitz, 2025 coverage</span>
+      <span class="chip s">Schematic: route shapes</span>
+      <span class="chip i">Inferred: defender encounters, pressure (2026 proxy)</span>
+      <span class="chip u">Unavailable: routes run, alignment, 2026 play-level coverage</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="ctl"><label>Offense</label><div class="seg" id="offSeg"></div></div>
+    <div class="ctl"><label for="win">Window</label><select id="win"></select></div>
+    <div class="ctl"><label for="split">Situation</label><select id="split"></select></div>
+    <div class="ctl"><label for="dpos">Defense vs</label><select id="dpos"><option value="ALL">All targets</option><option value="WR">Wide receivers</option><option value="TE">Tight ends</option><option value="RB">Running backs</option></select></div>
+    <div class="ctl"><label for="rcv">Receiver</label><select id="rcv"></select></div>
+  </div>
+  <div class="views" id="views" role="group" aria-label="Field view"></div>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="fieldbox"><svg class="field" id="field" viewBox="-34 -16 600 556" role="img" aria-label="Football field heatmap"></svg>
+        <div class="cap" id="cap"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="rail">
+      <div class="card" id="qbCard"></div>
+      <div class="card" id="defCard"></div>
+      <div class="card" id="rcvCard"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Player projections · three independent 100k simulations</h2>
+    <div class="note">Receiving yards. sp = spatial engine; mc and gr = sim_v7's two independent methods; DOOE where it ran. Exact-line probabilities use the books' main line where one was captured. Research only, not betting advice. Click a row to load that receiver on the field.</div>
+    <div class="tablewrap"><table id="proj"></table></div>
+  </div>
+  <div class="note" id="sources"></div>
+</div>
+
+<script>
+const B=/*__DATA__*/null;
+const SX={L:[0,177.7],M:[177.7,355.3],R:[355.3,533]};
+const DY={"0":[-5,0],"1":[0,10],"2":[10,20],"3":[20,40]};
+const Y=v=>440-(v+5)*10;   // yards downfield -> svg y (LOS at y=390)
+const VIEWS=[["freq","QB target frequency"],["eff","QB efficiency"],["routes","Receiver route tree"],["vuln","Defensive vulnerability"],["enc","Defender encounters"],["combo","Opportunity vs vulnerability"],["press","Pressure-conditioned targets"],["expl","Explosive-play map"]];
+const SPLITS=[["all|all","All dropbacks"],["pressure_proxy|yes","Pressured (sack/hit proxy)"],["pressure_proxy|no","Not pressured"],["blitz|yes","Vs blitz"],["blitz|no","Vs 4-man / no blitz"],["play_action|yes","Play action"],["play_action|no","No play action"],["man_zone|man","Vs man (2025 charting)"],["man_zone|zone","Vs zone (2025 charting)"],["shell|single_high","Vs single-high (2025)"],["shell|split","Vs split-safety (2025)"]];
+const WNAME={L3:"Last 3",L5:"Last 5",L6:"Last 6",L7:"Last 7",L10:"Last 10",season:"2026 season",prior_season:"2025 season"};
+const S={off:B.game.away,view:"freq",win:"L10",split:"all|all",dpos:"ALL",rcv:null};
+try{const s=JSON.parse(localStorage.getItem("mf_state")||"{}");Object.assign(S,s)}catch(e){}
+const $=id=>document.getElementById(id);
+const pct=v=>v==null?"–":(100*v).toFixed(0)+"%";
+const f1=v=>v==null?"–":(+v).toFixed(1);
+const f2=v=>v==null?"–":(+v).toFixed(2);
+const sgn=v=>v==null?"–":(v>=0?"+":"")+(+v).toFixed(1);
+function opp(){return S.off===B.game.home?B.game.away:B.game.home}
+function save(){try{localStorage.setItem("mf_state",JSON.stringify(S))}catch(e){}}
+function mix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=p(a),C=p(b);return"rgb("+A.map((v,i)=>Math.round(v+(C[i]-v)*t)).join(",")+")"}
+function div(v,scale){const t=Math.max(-1,Math.min(1,(v||0)/scale));return t>=0?mix("#2b5a40","#f0a03a",t):mix("#2b5a40","#5b8fd6",-t)}
+function heat(t){t=Math.max(0,Math.min(1,t));return t<.5?mix("#2b5a40","#c98a2e",t*2):mix("#c98a2e","#ffd27a",(t-.5)*2)}
+
+function el(tag,attrs,parent){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(x,y,s,attrs,parent){const t=el("text",Object.assign({x,y,fill:"#fff","text-anchor":"middle","font-family":"Barlow Condensed, Arial Narrow, sans-serif"},attrs||{}),parent);t.textContent=s;return t}
+
+function drawField(svg){
+  svg.innerHTML="";
+  const d=el("defs",{},svg);
+  const g=el("radialGradient",{id:"glow"},d);el("stop",{offset:"0%","stop-color":"#fff","stop-opacity":.35},g);el("stop",{offset:"100%","stop-color":"#fff","stop-opacity":0},g);
+  el("rect",{x:-34,y:-16,width:600,height:556,fill:"#183d2a",rx:12},svg);
+  for(let i=0;i<10;i++)el("rect",{x:0,y:Y(-5+i*5)-50,width:533,height:50,fill:i%2?"#1c4630":"#1a422d"},svg);
+  for(let yd=-5;yd<=40;yd+=5){el("line",{x1:0,x2:533,y1:Y(yd),y2:Y(yd),stroke:"rgba(255,255,255,"+(yd%10?.22:.45)+")","stroke-width":yd%10?1:1.6},svg);
+    if(yd%10===0&&yd!==0){txt(-14,Y(yd)+5,yd>0?String(yd):"",{fill:"rgba(255,255,255,.6)","font-size":14},svg)}}
+  for(let yd=-5;yd<40;yd++){[187,346].forEach(x=>el("line",{x1:x-6,x2:x+6,y1:Y(yd),y2:Y(yd),stroke:"rgba(255,255,255,.35)"},svg))}
+  el("line",{x1:0,x2:533,y1:Y(0),y2:Y(0),stroke:"#f3d36b","stroke-width":3,"stroke-dasharray":"12 8"},svg);
+  txt(548,Y(0)+5,"LOS",{fill:"#f3d36b","font-size":13,"font-weight":600},svg);
+  [["0–9",5],["10–19",15],["20+",30],["Behind",-2.5]].forEach(([s,y])=>txt(548,Y(y)+4,s,{fill:"rgba(255,255,255,.6)","font-size":12},svg));
+  [["LEFT",88],["MIDDLE",266],["RIGHT",444]].forEach(([s,x])=>txt(x,532,s,{fill:"rgba(255,255,255,.55)","font-size":12,"letter-spacing":"2"},svg));
+}
+function cellRect(z){const s=z[0],k=z[1];const [x0,x1]=SX[s],[y0,y1]=DY[k];return {x:x0+4,y:Y(y1)+3,w:x1-x0-8,h:Y(y0)-Y(y1)-6,cx:(x0+x1)/2,cy:(Y(y0)+Y(y1))/2}}
+function paintCells(svg,fn){B.zones.filter(z=>z!=="UNK").forEach(z=>{const r=cellRect(z);const o=fn(z);if(!o)return;
+  const g=el("g",{},svg);const rc=el("rect",{class:"cell",x:r.x,y:r.y,width:r.w,height:r.h,rx:10,fill:o.fill,"fill-opacity":o.op??.85,stroke:"rgba(255,255,255,.25)"},g);
+  const t=el("title",{},rc);t.textContent=o.tip||"";
+  if(o.big)txt(r.cx,r.cy+(o.small?2:7),o.big,{"font-size":Math.min(26,r.h*.45),"font-weight":700},g);
+  if(o.small)txt(r.cx,r.cy+20,o.small,{"font-size":12.5,fill:"rgba(255,255,255,.88)","font-family":"Inter, sans-serif"},g)})}
+function players(svg,team){const P=[["WR",30,Y(0)],["SLOT",150,Y(0)],["TE",383,Y(0)],["WR",503,Y(0)],["QB",266,462],["RB",320,490]];
+  P.forEach(([l,x,y],i)=>{el("circle",{cx:x,cy:y,r:7,fill:"#d9474f",stroke:"#fff","stroke-width":1.5},svg);if(i>=4)txt(x+20,y+4,l,{"font-size":11,fill:"rgba(255,255,255,.8)","text-anchor":"start"},svg)})}
+
+function qbKey(){const w=S.split.startsWith("man_zone")||S.split.startsWith("shell")?"prior_season":S.win;return S.split+"|"+w}
+function qbZones(){return (B.qb[S.off]||{}).zones?.[qbKey()]}
+function defZones(split){const k=(split||"all|all")+"|"+(S.win==="L3"||S.win==="L5"||S.win==="L7"||S.win==="L10"?"L6":S.win)+"|"+S.dpos;return (B.defense[opp()]||{}).zones?.[k]}
+
+const ROUTE_GLYPH={screen:[[0,0],[-30,-2]],flat:[[0,0],[10,25],[70,32]],slant:[[0,0],[0,20],[60,70]],crosser:[[0,0],[0,20],[200,45]],out:[[0,0],[0,80],[-60,80]],in_dig:[[0,0],[0,110],[110,110]],hitch_curl:[[0,0],[0,90],[8,75]],corner:[[0,0],[0,100],[-70,190]],post:[[0,0],[0,100],[70,210]],go_fade:[[0,0],[0,310]],angle_texas:[[0,0],[40,25],[0,70]],wheel:[[0,0],[-40,20],[-50,240]],other:[[0,0],[20,50]],unknown:null};
+function drawRoutes(svg,p){
+  const rr=p.routes.prior_season||p.routes.L10||p.routes.season;
+  const start=p.pos==="TE"?[345,Y(-1)]:p.pos==="RB"?[320,490]:[165,Y(-1)];
+  if(!rr){txt(266,200,"No charted targeted routes for "+p.name,{"font-size":18},svg);txt(266,224,"(2026 route charting is not published; this player has no 2025 sample)",{"font-size":13,fill:"rgba(255,255,255,.7)","font-family":"Inter"},svg);return}
+  const mx=Math.max(...rr.map(r=>r.share||0));
+  rr.filter(r=>ROUTE_GLYPH[r.route]).sort((a,b)=>a.share-b.share).forEach(r=>{
+    const pts=ROUTE_GLYPH[r.route].map(([dx,dy])=>[start[0]+dx*(start[0]>300?-1:1),start[1]-dy]);
+    const w=2+14*(r.share/mx);const c=mix("#f3d36b","#f0a03a",r.share/mx);
+    el("polyline",{points:pts.map(q=>q.join(",")).join(" "),fill:"none",stroke:c,"stroke-width":w,"stroke-linecap":"round","stroke-linejoin":"round","stroke-opacity":.35+.6*r.share/mx},svg);
+    const e=pts[pts.length-1];txt(e[0],e[1]-8,r.route.replace("_","/")+" "+pct(r.share),{"font-size":13,"font-weight":600},svg)});
+  el("circle",{cx:start[0],cy:start[1],r:12,fill:"#d9474f",stroke:"#fff","stroke-width":2},svg);
+  txt(start[0],start[1]+28,p.name,{"font-size":13,"font-weight":600},svg);
+}
+function drawEnc(svg,p){
+  const groups={CB:[[70,Y(9)],[463,Y(9)]],S:[[150,Y(24)],[383,Y(24)]],LB:[[210,Y(5)],[323,Y(5)]]};
+  const encs=p.encounters.filter(e=>!e.defender.startsWith("unknown"));const mx=Math.max(.001,...encs.map(e=>e.prob));
+  const placed={CB:0,S:0,LB:0};
+  const slots={CB:[[70,Y(9)],[463,Y(9)],[40,Y(16)],[493,Y(16)]],S:[[180,Y(24)],[353,Y(24)],[266,Y(31)],[120,Y(30)]],LB:[[215,Y(5)],[318,Y(5)],[266,Y(11)],[150,Y(4)]]};
+  encs.forEach(e=>{const grp=slots[e.group]?e.group:"LB";const k=placed[grp]++;const [x,y]=slots[grp][k%4];
+    el("circle",{cx:x,cy:y,r:26,fill:"url(#glow)"},svg);
+    el("circle",{cx:x,cy:y,r:12,fill:"#4f7fd1","fill-opacity":.25+.75*e.prob/mx,stroke:"#fff","stroke-width":1.5},svg);
+    txt(x,y-18,e.defender+" ("+e.group+") "+pct(e.prob),{"font-size":13},svg)});
+  const unk=p.encounters.find(e=>e.defender.startsWith("unknown"));
+  txt(266,Y(36),"Unknown / no credited defender: "+pct(unk?unk.prob:null),{"font-size":15,fill:"#e7b952"},svg);
+  const start=p.pos==="TE"?[345,Y(-1)]:p.pos==="RB"?[320,490]:[165,Y(-1)];
+  el("circle",{cx:start[0],cy:start[1],r:12,fill:"#d9474f",stroke:"#fff","stroke-width":2},svg);txt(start[0],start[1]+28,p.name,{"font-size":13},svg);
+}
+
+function render(){
+  save();
+  const svg=$("field");drawField(svg);
+  const q=qbZones(),qa=(B.qb[S.off]||{}).zones?.["all|all|"+S.win];
+  const p=B.players.find(x=>x.id===S.rcv)||B.players.find(x=>x.team===S.off);
+  const lg=$("legend");lg.innerHTML="";let cap="";
+  const swin=WNAME[qbKey().split("|")[2]];
+  if(S.view==="freq"){paintCells(svg,z=>{const c=q?.cells?.[z];if(!c)return{fill:"#2b5a40",op:.35,big:"–"};return{fill:heat((c.share||0)/.2),big:pct(c.share),small:c.att+" att",tip:`${z}: ${c.att} targets`}});
+    cap=`${B.qb[S.off].name}: share of targeted passes by field zone · ${swin} · ${labelSplit()} · n=${q?.n??0}. Measured.`}
+  if(S.view==="eff"){paintCells(svg,z=>{const c=q?.cells?.[z];if(!c||c.att<3)return{fill:"#2b5a40",op:.35,big:c?"n="+c.att:"–"};return{fill:div(c.epa,0.6),big:f2(c.epa)+" EPA",small:`${pct(c.cmp)} cmp · ${f1(c.ypa)} y/a`,tip:`${z}: ${c.att} att`}});
+    cap=`EPA per target by zone (orange = good for the offense). Cells under 3 attempts are greyed. ${swin} · ${labelSplit()}.`}
+  if(S.view==="vuln"||S.view==="combo"||S.view==="expl"){
+    const d=defZones(S.view==="vuln"&&S.split.match(/^(man_zone|blitz)/)?S.split:null);
+    paintCells(svg,z=>{const c=d?.cells?.[z],qc=qa?.cells?.[z];if(!c)return{fill:"#2b5a40",op:.35,big:"–"};
+      if(S.view==="vuln")return{fill:div(c.adj,2.5),big:sgn(c.adj),small:`${c.att} tgt · ${f1(c.ypa)} y/t`,tip:"adjusted yds/target vs expectation"};
+      if(S.view==="combo")return{fill:div(c.adj,2.5),op:.25+.75*Math.min(1,(qc?.share||0)/.2),big:pct(qc?.share),small:"def "+sgn(c.adj)+" y/t"};
+      return{fill:heat((c.expl||0)/.25),big:pct(qc?.expl),small:"allows "+pct(c.expl)+" 20+",tip:"QB explosive rate vs defense explosive allowed"}});
+    if(S.view==="vuln")cap=`${opp()} defense: yards per target allowed versus expectation for that zone and position, after removing the quality of the passers and receivers it faced, shrunk toward zero. Orange = vulnerable, blue = resistant. ${S.dpos} · n=${d?.n??0}.`;
+    if(S.view==="combo")cap=`Opacity = ${B.qb[S.off].name}'s target share (${WNAME[S.win]}); color = ${opp()}'s adjusted yards/target allowed (last 6). Bright orange cells are where his volume meets their weakness.`;
+    if(S.view==="expl")cap=`Big number = ${B.qb[S.off].name}'s 20+ yard completion rate per target in that zone; color = share of ${opp()}'s targets allowed there that went 20+ (last 6).`}
+  if(S.view==="press"){const pr=B.qb[S.off].zones["pressure_proxy|yes|"+S.win],cl=B.qb[S.off].zones["pressure_proxy|no|"+S.win];
+    paintCells(svg,z=>{const a=pr?.cells?.[z]?.share||0,b=cl?.cells?.[z]?.share||0;return{fill:div((a-b)*100,8),big:sgn((a-b)*100)+" pts",small:`${pct(a)} hit vs ${pct(b)} clean`}});
+    cap=`Change in target share when the QB is sacked or hit on the play (2026 proxy for pressure) versus clean, ${WNAME[S.win]}. n pressured=${pr?.n??0}, clean=${cl?.n??0}. Held-out test: a pressure tilt did not improve zone forecasts, so the model does not apply it.`}
+  if(S.view==="routes"){drawRoutes(svg,p);cap=`${p.name}: targeted-route mix, ${p.routes.prior_season?"2025 season":"2026"} (NGS charting via nflverse). Line width = share of his TARGETS on that route. Shapes are schematic, not tracking paths. Routes run without a target are not published.`}
+  if(S.view==="enc"){drawEnc(svg,p);cap=`Inferred: who reaches the ball on ${p.name}'s targets, from ${opp()}'s credited pass defenders on targets to that position and depth, weighted by his projected target zones and their current snap mix. Positions on the field are schematic. Verified assignments: 0%.`}
+  if(["freq","eff","combo","expl","press","vuln"].includes(S.view))players(svg);
+  $("cap").textContent=cap;
+  lg.innerHTML=`<span><span class="dot" style="background:var(--off)"></span>Offense</span><span><span class="dot" style="background:var(--def)"></span>Defender (inferred)</span><span style="display:flex;align-items:center;gap:6px">resistant<span class="ramp" style="background:linear-gradient(90deg,#5b8fd6,#2b5a40,#f0a03a)"></span>vulnerable</span>`;
+  rails(p);table(p);
+}
+function labelSplit(){return (SPLITS.find(s=>s[0]===S.split)||[0,S.split])[1]}
+function rails(p){
+  const Q=B.qb[S.off],R=Q.response[S.win]||{},Rp=Q.response.prior_season||{},L=Q.ledger;
+  $("qbCard").innerHTML=`<h2>${Q.name} · dropbacks</h2>
+  <div class="kv">${Q.dooe?`<div>DOOE dropbacks / sacks / scrambles</div><div>${f1(Q.dooe.dropbacks.mean)} / ${f1(Q.dooe.sacks.mean)} / ${f1(Q.dooe.scrambles.mean)}</div>
+  <div>DOOE targets / red-zone trips / off. TDs</div><div>${f1(Q.dooe.targets.mean)} / ${f1(Q.dooe.rz_poss.mean)} / ${f1(Q.dooe.off_td.mean)}</div>`:""}
+  <div>New ledger dropbacks (P10–P90)</div><div>${L.dropbacks.p50} (${L.dropbacks.p10}–${L.dropbacks.p90})</div>
+  <div>New ledger sacks / throwaways / scrambles</div><div>${f1(L.sacks.mean)} / ${f1(L.throwaways.mean)} / ${f1(L.scrambles.mean)}</div>
+  <div>Hit-or-sacked rate, matchup (league)</div><div>${pct(L.pi_pressure_matchup)} (${pct(L.league_pressure)})</div>
+  <div>${WNAME[S.win]}: EPA / dropback</div><div>${f2(R.epa_per_db)}</div>
+  <div>Hit/sack rate → sack</div><div>${pct(R.pressure_proxy_rate)} → ${pct(R.pressure_proxy_to_sack)}</div>
+  <div>Blitz vs no-blitz EPA</div><div>${f2(R.blitz_epa_db)} / ${f2(R.non_blitz_epa_db)}</div>
+  <div>Play action vs not EPA</div><div>${f2(R.play_action_epa_db)} / ${f2(R.non_play_action_epa_db)}</div>
+  <div>2025 measured pressure → sack</div><div>${pct(Rp.pressure_rate)} → ${pct(Rp.pressure_to_sack)}</div>
+  <div>2025 man / zone EPA</div><div>${f2(Rp.man_epa_db)} / ${f2(Rp.zone_epa_db)}</div>
+  <div>Time to throw (NGS)</div><div>${f2(R.time_to_throw_ngs_weekly)} s</div>
+  <div>Designed runs / game</div><div>${f1(R.designed_runs_per_game)}</div></div>
+  <div class="note">DOOE's dropback model is the tested one. The new pressure-conditioned ledger did not beat it on held-out weeks, so it is shown for comparison only.</div>`;
+  const D=B.defense[opp()],T6=D.tendency.L6||{},T25=D.tendency.prior_season||{},sh=D.sharp_2026||{};
+  const covs=["COVER_0","COVER_1","COVER_2","2_MAN","COVER_3","COVER_4","COVER_6"].map(c=>[c.replace("COVER_","Cover ").replace("2_MAN","2-Man"),T25["rate_"+c]]);
+  $("defCard").innerHTML=`<h2>${opp()} defense · tendencies</h2>
+  <div class="kv"><div>2026 man / zone (Sharp, ${sh.source_updated||""})</div><div>${f1(sh.man_pct)}% / ${f1(sh.zone_pct)}%</div>
+  <div>2026 single-high / two-high (Sharp)</div><div>${f1(sh.mofc_pct)}% / ${f1(sh.mofo_pct)}%</div>
+  <div>Blitz rate, last 6 (FTN)</div><div>${pct(T6.blitz_rate)}</div><div>4-man rush rate, last 6</div><div>${pct(T6.four_man_rate)}</div>
+  <div>Hit-or-sack rate, last 6</div><div>${pct(T6.pressure_proxy_rate)}</div><div>Sack rate, last 6</div><div>${pct(T6.sack_rate)}</div>
+  <div>Scramble yds allowed / game</div><div>${f1(T6.scramble_yds_allowed_pg)}</div>
+  <div>2025 measured pressure rate</div><div>${pct(T25.pressure_rate)}</div><div>2025 nickel / dime</div><div>${pct(T25.pkg_nickel)} / ${pct(T25.pkg_dime)}</div></div>
+  <div class="note">2025 coverage mix (play-level charting; 2026 not published)</div>
+  <div class="bars">${covs.map(([n,v])=>`<div class="bar"><span>${n}</span><i class="b" style="width:${(v||0)*250}%"></i><span>${pct(v)}</span></div>`).join("")}</div>`;
+  const tg=(Q.receivers["all|all|"+S.win]||[]),tp=(Q.receivers["pressure_proxy|yes|"+S.win]||[]);
+  $("rcvCard").innerHTML=`<h2>${Q.name} · who gets the ball</h2><div class="note">Share of targets, ${WNAME[S.win]}. Hit/sacked plays in brackets.</div>
+  <div class="bars">${tg.map(r=>{const z=tp.find(x=>x.name===r.name);return`<div class="bar"><span>${r.name} · ${r.pos}</span><i style="width:${(r.share||0)*300}%"></i><span>${pct(r.share)} <span style="color:var(--muted)">(${pct(z?.share)})</span></span></div>`}).join("")}</div>`;
+}
+function table(p){
+  const rows=B.players.filter(x=>x.markets.rec_yds&&(x.markets.rec_yds.sp?.mean||0)>3).sort((a,b)=>(b.markets.rec_yds.sp.mean)-(a.markets.rec_yds.sp.mean));
+  const cell=d=>d?`${f1(d.p10)} / <b>${f1(d.p50)}</b> / ${f1(d.p90)}`:"–";
+  $("proj").innerHTML=`<thead><tr><th>Player</th><th>Team</th><th>Targets sp</th><th>sp P10/P50/P90</th><th>mc P10/P50/P90</th><th>gr P10/P50/P90</th><th>DOOE P50</th><th>Line</th><th>sp over / under / push</th><th>P(20+ catch)</th></tr></thead><tbody>${rows.map(r=>{const m=r.markets.rec_yds,L=m.sp.lines?.[0];const e=r.markets.rec_explosive_20plus?.sp;
+    return`<tr data-id="${r.id}" class="${r.id===p.id?"sel":""}"><td>${r.name}</td><td>${r.team}</td><td>${f1(r.markets.targets?.sp?.mean)}</td><td>${cell(m.sp)}</td><td>${cell(m.sim_v7_mc)}</td><td>${cell(m.sim_v7_gr)}</td><td>${f1(m.dooe?.p50)}</td><td>${L?L.line:"–"}</td><td>${L?pct(L.p_over)+" / "+pct(L.p_under)+" / "+pct(L.p_push):"–"}</td><td>${pct(e?.p_ge1)}</td></tr>`}).join("")}</tbody>`;
+  document.querySelectorAll("#proj tbody tr").forEach(tr=>tr.onclick=()=>{S.rcv=tr.dataset.id;const pl=B.players.find(x=>x.id===S.rcv);S.off=pl.team;init(false);render()});
+}
+function init(first){
+  $("subtitle").textContent=`Thursday ${B.game.cutoff} · SoFi Stadium (indoor). Data cutoff before kickoff; ${B.game.trials_per_method.toLocaleString()} trials per simulation method. Research only.`;
+  $("offSeg").innerHTML=[B.game.away,B.game.home].map(t=>`<button type="button" aria-pressed="${S.off===t}" data-t="${t}">${t} offense</button>`).join("");
+  $("offSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.off=b.dataset.t;S.rcv=null;init(false);render()});
+  $("win").innerHTML=B.windows.map(w=>`<option value="${w}" ${w===S.win?"selected":""}>${WNAME[w]}</option>`).join("");
+  $("split").innerHTML=SPLITS.map(([k,n])=>`<option value="${k}" ${k===S.split?"selected":""}>${n}</option>`).join("");
+  $("dpos").value=S.dpos;
+  const ps=B.players.filter(x=>x.team===S.off&&x.pos!=="QB").sort((a,b)=>(b.markets.targets?.sp?.mean||0)-(a.markets.targets?.sp?.mean||0));
+  if(!ps.find(x=>x.id===S.rcv))S.rcv=ps[0]?.id;
+  $("rcv").innerHTML=ps.map(x=>`<option value="${x.id}" ${x.id===S.rcv?"selected":""}>${x.name} (${x.pos})</option>`).join("");
+  $("views").innerHTML=VIEWS.map(([k,n])=>`<button type="button" aria-pressed="${S.view===k}" data-v="${k}">${n}</button>`).join("");
+  $("views").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;init(false);render()});
+  if(first){["win","split","dpos","rcv"].forEach(id=>$(id).onchange=e=>{S[id]=e.target.value;render()});
+    $("sources").innerHTML="Sources: "+Object.entries(B.sources).map(([k,v])=>`<b>${k}</b>: ${v}`).join(" · ")}
+}
+init(true);render();
+</script>

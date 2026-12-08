@@ -1,0 +1,1556 @@
+{
+  "as_of": "2026-12-02T16:08:29Z",
+  "game_board_sha256": "41e3352c363d145e8d1abbdba592e152cd58fe2e7de6866f56ef5da78871b2b0",
+  "game_id": "2026_13_BUF_NE",
+  "injury_uncertainty": {
+    "NE": {
+      "injury": "broken fibula",
+      "name": "Drake Maye",
+      "note": "Mike Vrabel confirmed Tommy DeVito as starter. Game-day inactive list still pending.",
+      "player_id": "00-0039851",
+      "week12_roster_status": "INA",
+      "week13_status": "reported season-ending / DeVito starter statement"
+    }
+  },
+  "input_manifest_sha256": "5b37cb85c8451af478c7b29f75b8abf10413a29b7f371699405ff9d826ca34d3",
+  "limitations": [
+    "qb_hit is recorded-contact evidence, not all pressure; contact can occur after the throw.",
+    "FTN n_blitzers is blitz evidence, not pressure origin or blocker-rusher matchup.",
+    "FTN read_thrown CHK is a charted checkdown label; no coverage assignment is supplied.",
+    "Only 2026 current-season evidence through Week 12 is included; conditional QB branches are not weighted.",
+    "No injury or active-status probability is assigned; see injury_uncertainty separately."
+  ],
+  "qb_resolution_fingerprint": "ea6871cd125e11b85d995d7d7807de61b167df9a85d055adc468bd991ff81bfd",
+  "quarterbacks": {
+    "BUF": {
+      "ftn_blitz_checkdown_profile": {
+        "blitz_definition": "FTN number of additional blitzers >= 1",
+        "checkdown_definition": "FTN read_thrown CHK, not short-pass approximation",
+        "coverage_charted": false,
+        "ftn_play_join_matched": 346,
+        "ftn_play_join_missing": 0,
+        "invalid_blitzer_count": 0,
+        "pressure_charted": false,
+        "qb_dropbacks": 346,
+        "season": 2026,
+        "season_week_exclusive": 13,
+        "starting_qb": "Josh Allen",
+        "states": {
+          "blitz": {
+            "actual_pressure_status": "UNAVAILABLE_NOT_THE_SAME_AS_BLITZ",
+            "all_target_destinations": [
+              {
+                "avg_target_air_yards": 5.04,
+                "catch_rate": 0.6957,
+                "catches": 16,
+                "charted_checkdowns": 2,
+                "player": "K.Shakir",
+                "receiving_yards": 221,
+                "screens": 4,
+                "target_share": 0.215,
+                "targets": 23
+              },
+              {
+                "avg_target_air_yards": 13.89,
+                "catch_rate": 0.5789,
+                "catches": 11,
+                "charted_checkdowns": 0,
+                "player": "K.Coleman",
+                "receiving_yards": 123,
+                "screens": 0,
+                "target_share": 0.1776,
+                "targets": 19
+              },
+              {
+                "avg_target_air_yards": 9.12,
+                "catch_rate": 0.7647,
+                "catches": 13,
+                "charted_checkdowns": 1,
+                "player": "D.Kincaid",
+                "receiving_yards": 172,
+                "screens": 1,
+                "target_share": 0.1589,
+                "targets": 17
+              },
+              {
+                "avg_target_air_yards": 12.14,
+                "catch_rate": 0.5714,
+                "catches": 8,
+                "charted_checkdowns": 0,
+                "player": "D.Moore",
+                "receiving_yards": 88,
+                "screens": 1,
+                "target_share": 0.1308,
+                "targets": 14
+              },
+              {
+                "avg_target_air_yards": 3.36,
+                "catch_rate": 0.6364,
+                "catches": 7,
+                "charted_checkdowns": 2,
+                "player": "D.Knox",
+                "receiving_yards": 51,
+                "screens": 1,
+                "target_share": 0.1028,
+                "targets": 11
+              },
+              {
+                "avg_target_air_yards": -0.22,
+                "catch_rate": 0.7778,
+                "catches": 7,
+                "charted_checkdowns": 5,
+                "player": "J.Cook",
+                "receiving_yards": 66,
+                "screens": 1,
+                "target_share": 0.0841,
+                "targets": 9
+              },
+              {
+                "avg_target_air_yards": -2.43,
+                "catch_rate": 1.0,
+                "catches": 7,
+                "charted_checkdowns": 2,
+                "player": "T.Johnson",
+                "receiving_yards": 55,
+                "screens": 4,
+                "target_share": 0.0654,
+                "targets": 7
+              },
+              {
+                "avg_target_air_yards": -0.67,
+                "catch_rate": 0.3333,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "R.Davis",
+                "receiving_yards": 31,
+                "screens": 1,
+                "target_share": 0.028,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 19.5,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "J.Palmer",
+                "receiving_yards": 43,
+                "screens": 0,
+                "target_share": 0.0187,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 1.0,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Hawes",
+                "receiving_yards": 8,
+                "screens": 0,
+                "target_share": 0.0187,
+                "targets": 2
+              }
+            ],
+            "charted_checkdown_targets": 14,
+            "checkdown_destinations": [
+              {
+                "avg_target_air_yards": 0.0,
+                "catch_rate": 0.6,
+                "catches": 3,
+                "charted_checkdowns": 5,
+                "player": "J.Cook",
+                "receiving_yards": 25,
+                "screens": 0,
+                "target_share": 0.3571,
+                "targets": 5
+              },
+              {
+                "avg_target_air_yards": -1.0,
+                "catch_rate": 1.0,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "T.Johnson",
+                "receiving_yards": 7,
+                "screens": 0,
+                "target_share": 0.1429,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": -3.5,
+                "catch_rate": 1.0,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "K.Shakir",
+                "receiving_yards": 22,
+                "screens": 0,
+                "target_share": 0.1429,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 4.5,
+                "catch_rate": 1.0,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "D.Knox",
+                "receiving_yards": 14,
+                "screens": 0,
+                "target_share": 0.1429,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 2.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "D.Kincaid",
+                "receiving_yards": 6,
+                "screens": 0,
+                "target_share": 0.0714,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": -3.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 1,
+                "player": "R.Davis",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0714,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 1.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Hawes",
+                "receiving_yards": 8,
+                "screens": 0,
+                "target_share": 0.0714,
+                "targets": 1
+              }
+            ],
+            "coverage_vs_man_zone": "UNAVAILABLE",
+            "dropbacks": 128,
+            "epa_per_dropback": -0.0428,
+            "identified_targets": 107,
+            "sack_rate": 0.1172,
+            "sacks": 15
+          },
+          "not_blitz": {
+            "actual_pressure_status": "UNAVAILABLE_NOT_THE_SAME_AS_BLITZ",
+            "all_target_destinations": [
+              {
+                "avg_target_air_yards": 15.12,
+                "catch_rate": 0.625,
+                "catches": 25,
+                "charted_checkdowns": 0,
+                "player": "D.Moore",
+                "receiving_yards": 393,
+                "screens": 3,
+                "target_share": 0.201,
+                "targets": 40
+              },
+              {
+                "avg_target_air_yards": 7.0,
+                "catch_rate": 0.6757,
+                "catches": 25,
+                "charted_checkdowns": 1,
+                "player": "K.Shakir",
+                "receiving_yards": 336,
+                "screens": 9,
+                "target_share": 0.1859,
+                "targets": 37
+              },
+              {
+                "avg_target_air_yards": 9.0,
+                "catch_rate": 0.8077,
+                "catches": 21,
+                "charted_checkdowns": 1,
+                "player": "D.Kincaid",
+                "receiving_yards": 328,
+                "screens": 4,
+                "target_share": 0.1307,
+                "targets": 26
+              },
+              {
+                "avg_target_air_yards": 15.09,
+                "catch_rate": 0.6818,
+                "catches": 15,
+                "charted_checkdowns": 0,
+                "player": "K.Coleman",
+                "receiving_yards": 224,
+                "screens": 1,
+                "target_share": 0.1106,
+                "targets": 22
+              },
+              {
+                "avg_target_air_yards": 0.86,
+                "catch_rate": 0.9524,
+                "catches": 20,
+                "charted_checkdowns": 3,
+                "player": "T.Johnson",
+                "receiving_yards": 226,
+                "screens": 9,
+                "target_share": 0.1055,
+                "targets": 21
+              },
+              {
+                "avg_target_air_yards": 4.46,
+                "catch_rate": 0.6923,
+                "catches": 9,
+                "charted_checkdowns": 1,
+                "player": "D.Knox",
+                "receiving_yards": 66,
+                "screens": 0,
+                "target_share": 0.0653,
+                "targets": 13
+              },
+              {
+                "avg_target_air_yards": -0.69,
+                "catch_rate": 0.6154,
+                "catches": 8,
+                "charted_checkdowns": 8,
+                "player": "J.Cook",
+                "receiving_yards": 55,
+                "screens": 1,
+                "target_share": 0.0653,
+                "targets": 13
+              },
+              {
+                "avg_target_air_yards": 26.6,
+                "catch_rate": 0.3,
+                "catches": 3,
+                "charted_checkdowns": 1,
+                "player": "J.Palmer",
+                "receiving_yards": 74,
+                "screens": 0,
+                "target_share": 0.0503,
+                "targets": 10
+              },
+              {
+                "avg_target_air_yards": -3.0,
+                "catch_rate": 0.75,
+                "catches": 3,
+                "charted_checkdowns": 1,
+                "player": "R.Davis",
+                "receiving_yards": 15,
+                "screens": 1,
+                "target_share": 0.0201,
+                "targets": 4
+              },
+              {
+                "avg_target_air_yards": 12.75,
+                "catch_rate": 0.25,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "K.Latu",
+                "receiving_yards": 25,
+                "screens": 0,
+                "target_share": 0.0201,
+                "targets": 4
+              },
+              {
+                "avg_target_air_yards": 16.33,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "S.Bell",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0151,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 35.5,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "T.Shavers",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0101,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 20.0,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Hawes",
+                "receiving_yards": 7,
+                "screens": 0,
+                "target_share": 0.0101,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": -8.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Allen",
+                "receiving_yards": 1,
+                "screens": 0,
+                "target_share": 0.005,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 45.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "G.Dortch",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.005,
+                "targets": 1
+              }
+            ],
+            "charted_checkdown_targets": 18,
+            "checkdown_destinations": [
+              {
+                "avg_target_air_yards": -1.88,
+                "catch_rate": 0.75,
+                "catches": 6,
+                "charted_checkdowns": 8,
+                "player": "J.Cook",
+                "receiving_yards": 17,
+                "screens": 0,
+                "target_share": 0.4444,
+                "targets": 8
+              },
+              {
+                "avg_target_air_yards": 0.33,
+                "catch_rate": 1.0,
+                "catches": 3,
+                "charted_checkdowns": 3,
+                "player": "T.Johnson",
+                "receiving_yards": 11,
+                "screens": 0,
+                "target_share": 0.1667,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 0.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 1,
+                "player": "J.Palmer",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 0.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "K.Shakir",
+                "receiving_yards": 8,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": -8.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Allen",
+                "receiving_yards": 1,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 2.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "R.Davis",
+                "receiving_yards": 5,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 4.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Hawes",
+                "receiving_yards": 7,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 4.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "D.Kincaid",
+                "receiving_yards": 4,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 2.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "D.Knox",
+                "receiving_yards": 8,
+                "screens": 0,
+                "target_share": 0.0556,
+                "targets": 1
+              }
+            ],
+            "coverage_vs_man_zone": "UNAVAILABLE",
+            "dropbacks": 218,
+            "epa_per_dropback": 0.1613,
+            "identified_targets": 199,
+            "sack_rate": 0.0367,
+            "sacks": 8
+          },
+          "not_recorded_qb_hit": {
+            "actual_pressure_status": "UNAVAILABLE_NOT_THE_SAME_AS_BLITZ",
+            "all_target_destinations": [
+              {
+                "avg_target_air_yards": 6.07,
+                "catch_rate": 0.6897,
+                "catches": 40,
+                "charted_checkdowns": 3,
+                "player": "K.Shakir",
+                "receiving_yards": 545,
+                "screens": 13,
+                "target_share": 0.2035,
+                "targets": 58
+              },
+              {
+                "avg_target_air_yards": 14.16,
+                "catch_rate": 0.6078,
+                "catches": 31,
+                "charted_checkdowns": 0,
+                "player": "D.Moore",
+                "receiving_yards": 458,
+                "screens": 4,
+                "target_share": 0.1789,
+                "targets": 51
+              },
+              {
+                "avg_target_air_yards": 8.6,
+                "catch_rate": 0.8095,
+                "catches": 34,
+                "charted_checkdowns": 2,
+                "player": "D.Kincaid",
+                "receiving_yards": 500,
+                "screens": 5,
+                "target_share": 0.1474,
+                "targets": 42
+              },
+              {
+                "avg_target_air_yards": 13.31,
+                "catch_rate": 0.6857,
+                "catches": 24,
+                "charted_checkdowns": 0,
+                "player": "K.Coleman",
+                "receiving_yards": 323,
+                "screens": 1,
+                "target_share": 0.1228,
+                "targets": 35
+              },
+              {
+                "avg_target_air_yards": -0.22,
+                "catch_rate": 0.963,
+                "catches": 26,
+                "charted_checkdowns": 5,
+                "player": "T.Johnson",
+                "receiving_yards": 252,
+                "screens": 13,
+                "target_share": 0.0947,
+                "targets": 27
+              },
+              {
+                "avg_target_air_yards": 3.78,
+                "catch_rate": 0.6522,
+                "catches": 15,
+                "charted_checkdowns": 3,
+                "player": "D.Knox",
+                "receiving_yards": 105,
+                "screens": 1,
+                "target_share": 0.0807,
+                "targets": 23
+              },
+              {
+                "avg_target_air_yards": -0.37,
+                "catch_rate": 0.7368,
+                "catches": 14,
+                "charted_checkdowns": 11,
+                "player": "J.Cook",
+                "receiving_yards": 112,
+                "screens": 1,
+                "target_share": 0.0667,
+                "targets": 19
+              },
+              {
+                "avg_target_air_yards": 24.6,
+                "catch_rate": 0.3,
+                "catches": 3,
+                "charted_checkdowns": 1,
+                "player": "J.Palmer",
+                "receiving_yards": 74,
+                "screens": 0,
+                "target_share": 0.0351,
+                "targets": 10
+              },
+              {
+                "avg_target_air_yards": -2.0,
+                "catch_rate": 0.5714,
+                "catches": 4,
+                "charted_checkdowns": 2,
+                "player": "R.Davis",
+                "receiving_yards": 46,
+                "screens": 2,
+                "target_share": 0.0246,
+                "targets": 7
+              },
+              {
+                "avg_target_air_yards": 10.5,
+                "catch_rate": 0.5,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "J.Hawes",
+                "receiving_yards": 15,
+                "screens": 0,
+                "target_share": 0.014,
+                "targets": 4
+              },
+              {
+                "avg_target_air_yards": 16.33,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "S.Bell",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0105,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 8.67,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "K.Latu",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0105,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": -8.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Allen",
+                "receiving_yards": 1,
+                "screens": 0,
+                "target_share": 0.0035,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 45.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "G.Dortch",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0035,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 36.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "T.Shavers",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0035,
+                "targets": 1
+              }
+            ],
+            "charted_checkdown_targets": 30,
+            "checkdown_destinations": [
+              {
+                "avg_target_air_yards": -1.45,
+                "catch_rate": 0.7273,
+                "catches": 8,
+                "charted_checkdowns": 11,
+                "player": "J.Cook",
+                "receiving_yards": 33,
+                "screens": 0,
+                "target_share": 0.3667,
+                "targets": 11
+              },
+              {
+                "avg_target_air_yards": -0.2,
+                "catch_rate": 1.0,
+                "catches": 5,
+                "charted_checkdowns": 5,
+                "player": "T.Johnson",
+                "receiving_yards": 18,
+                "screens": 0,
+                "target_share": 0.1667,
+                "targets": 5
+              },
+              {
+                "avg_target_air_yards": -2.33,
+                "catch_rate": 1.0,
+                "catches": 3,
+                "charted_checkdowns": 3,
+                "player": "K.Shakir",
+                "receiving_yards": 30,
+                "screens": 0,
+                "target_share": 0.1,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 3.67,
+                "catch_rate": 1.0,
+                "catches": 3,
+                "charted_checkdowns": 3,
+                "player": "D.Knox",
+                "receiving_yards": 22,
+                "screens": 0,
+                "target_share": 0.1,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 3.0,
+                "catch_rate": 1.0,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "D.Kincaid",
+                "receiving_yards": 10,
+                "screens": 0,
+                "target_share": 0.0667,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": -0.5,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 2,
+                "player": "R.Davis",
+                "receiving_yards": 5,
+                "screens": 0,
+                "target_share": 0.0667,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 2.5,
+                "catch_rate": 1.0,
+                "catches": 2,
+                "charted_checkdowns": 2,
+                "player": "J.Hawes",
+                "receiving_yards": 15,
+                "screens": 0,
+                "target_share": 0.0667,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": -8.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 1,
+                "player": "J.Allen",
+                "receiving_yards": 1,
+                "screens": 0,
+                "target_share": 0.0333,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 0.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 1,
+                "player": "J.Palmer",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0333,
+                "targets": 1
+              }
+            ],
+            "coverage_vs_man_zone": "UNAVAILABLE",
+            "dropbacks": 294,
+            "epa_per_dropback": 0.18,
+            "identified_targets": 285,
+            "sack_rate": 0.0,
+            "sacks": 0
+          },
+          "recorded_qb_hit": {
+            "actual_pressure_status": "UNAVAILABLE_NOT_THE_SAME_AS_BLITZ",
+            "all_target_destinations": [
+              {
+                "avg_target_air_yards": 21.67,
+                "catch_rate": 0.3333,
+                "catches": 2,
+                "charted_checkdowns": 0,
+                "player": "K.Coleman",
+                "receiving_yards": 24,
+                "screens": 0,
+                "target_share": 0.2857,
+                "targets": 6
+              },
+              {
+                "avg_target_air_yards": -1.33,
+                "catch_rate": 0.3333,
+                "catches": 1,
+                "charted_checkdowns": 2,
+                "player": "J.Cook",
+                "receiving_yards": 9,
+                "screens": 1,
+                "target_share": 0.1429,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 17.67,
+                "catch_rate": 0.6667,
+                "catches": 2,
+                "charted_checkdowns": 0,
+                "player": "D.Moore",
+                "receiving_yards": 23,
+                "screens": 0,
+                "target_share": 0.1429,
+                "targets": 3
+              },
+              {
+                "avg_target_air_yards": 29.5,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "J.Palmer",
+                "receiving_yards": 43,
+                "screens": 0,
+                "target_share": 0.0952,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 11.5,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "K.Shakir",
+                "receiving_yards": 12,
+                "screens": 0,
+                "target_share": 0.0952,
+                "targets": 2
+              },
+              {
+                "avg_target_air_yards": 28.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "D.Kincaid",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0476,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 7.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "T.Johnson",
+                "receiving_yards": 29,
+                "screens": 0,
+                "target_share": 0.0476,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 25.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "K.Latu",
+                "receiving_yards": 25,
+                "screens": 0,
+                "target_share": 0.0476,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 8.0,
+                "catch_rate": 1.0,
+                "catches": 1,
+                "charted_checkdowns": 0,
+                "player": "D.Knox",
+                "receiving_yards": 12,
+                "screens": 0,
+                "target_share": 0.0476,
+                "targets": 1
+              },
+              {
+                "avg_target_air_yards": 35.0,
+                "catch_rate": 0.0,
+                "catches": 0,
+                "charted_checkdowns": 0,
+                "player": "T.Shavers",
+                "receiving_yards": 0,
+                "screens": 0,
+                "target_share": 0.0476,
+                "targets": 1
+              }
+            ],
+            "charted_checkdown_targets": 2,
+            "checkdown_destinations": [
+              {
+                "avg_target_air_yards": 0.5,
+                "catch_rate": 0.5,
+                "catches": 1,
+                "charted_checkdowns": 2,
+                "player": "J.Cook",
+                "receiving_yards": 9,
+                "screens": 0,
+                "target_share": 1.0,
+                "targets": 2
+              }
+            ],
+            "coverage_vs_man_zone": "UNAVAILABLE",
+            "dropbacks": 52,
+            "epa_per_dropback": -0.4468,
+            "identified_targets": 21,
+            "sack_rate": 0.4423,
+            "sacks": 23
+          }
+        },
+        "status": "MEASURED_FTN_BLITZ_READS_WITHOUT_PRESSURE_OR_COVERAGE",
+        "team": "BUF"
+      },
+      "player_id": "00-0034857",
+      "player_name": "Josh Allen",
+      "qb_hit_contact_profile": {
+        "blitz_charting_available": false,
+        "contact_dropback_fraction": 0.1503,
+        "contact_indicator": "nflverse qb_hit==1 (NOT equal to all pressures; contact may be after throw)",
+        "coverage_by_play_available": false,
+        "dropbacks": 346,
+        "qb": "J.Allen",
+        "quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+        "read_progression_charting_available": false,
+        "season": 2026,
+        "short_target_proxy": "air_yards <= 5; NOT a measured checkdown or first read",
+        "states": {
+          "no_recorded_qb_hit": {
+            "destinations": [
+              {
+                "catch_rate": 0.6897,
+                "catches": 40,
+                "mean_air_yards": 6.07,
+                "player": "K.Shakir",
+                "share_of_intended_targets": 0.2035,
+                "short_target_count": 39,
+                "targets": 58,
+                "yards": 545.0
+              },
+              {
+                "catch_rate": 0.6078,
+                "catches": 31,
+                "mean_air_yards": 14.16,
+                "player": "D.Moore",
+                "share_of_intended_targets": 0.1789,
+                "short_target_count": 15,
+                "targets": 51,
+                "yards": 458.0
+              },
+              {
+                "catch_rate": 0.8095,
+                "catches": 34,
+                "mean_air_yards": 8.6,
+                "player": "D.Kincaid",
+                "share_of_intended_targets": 0.1474,
+                "short_target_count": 21,
+                "targets": 42,
+                "yards": 500.0
+              },
+              {
+                "catch_rate": 0.6857,
+                "catches": 24,
+                "mean_air_yards": 13.31,
+                "player": "K.Coleman",
+                "share_of_intended_targets": 0.1228,
+                "short_target_count": 10,
+                "targets": 35,
+                "yards": 323.0
+              },
+              {
+                "catch_rate": 0.963,
+                "catches": 26,
+                "mean_air_yards": -0.22,
+                "player": "T.Johnson",
+                "share_of_intended_targets": 0.0947,
+                "short_target_count": 25,
+                "targets": 27,
+                "yards": 252.0
+              },
+              {
+                "catch_rate": 0.6522,
+                "catches": 15,
+                "mean_air_yards": 3.78,
+                "player": "D.Knox",
+                "share_of_intended_targets": 0.0807,
+                "short_target_count": 16,
+                "targets": 23,
+                "yards": 105.0
+              },
+              {
+                "catch_rate": 0.7368,
+                "catches": 14,
+                "mean_air_yards": -0.37,
+                "player": "J.Cook",
+                "share_of_intended_targets": 0.0667,
+                "short_target_count": 19,
+                "targets": 19,
+                "yards": 112.0
+              },
+              {
+                "catch_rate": 0.3,
+                "catches": 3,
+                "mean_air_yards": 24.6,
+                "player": "J.Palmer",
+                "share_of_intended_targets": 0.0351,
+                "short_target_count": 2,
+                "targets": 10,
+                "yards": 74.0
+              },
+              {
+                "catch_rate": 0.5714,
+                "catches": 4,
+                "mean_air_yards": -2.0,
+                "player": "R.Davis",
+                "share_of_intended_targets": 0.0246,
+                "short_target_count": 6,
+                "targets": 7,
+                "yards": 46.0
+              },
+              {
+                "catch_rate": 0.5,
+                "catches": 2,
+                "mean_air_yards": 10.5,
+                "player": "J.Hawes",
+                "share_of_intended_targets": 0.014,
+                "short_target_count": 3,
+                "targets": 4,
+                "yards": 15.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 16.33,
+                "player": "S.Bell",
+                "share_of_intended_targets": 0.0105,
+                "short_target_count": 0,
+                "targets": 3,
+                "yards": 0.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 8.67,
+                "player": "K.Latu",
+                "share_of_intended_targets": 0.0105,
+                "short_target_count": 1,
+                "targets": 3,
+                "yards": 0.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": -8.0,
+                "player": "J.Allen",
+                "share_of_intended_targets": 0.0035,
+                "short_target_count": 1,
+                "targets": 1,
+                "yards": 1.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 45.0,
+                "player": "G.Dortch",
+                "share_of_intended_targets": 0.0035,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 0.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 36.0,
+                "player": "T.Shavers",
+                "share_of_intended_targets": 0.0035,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 0.0
+              }
+            ],
+            "dropbacks": 294,
+            "epa_per_dropback": 0.18,
+            "mean_target_air_yards": 8.41,
+            "overall_receiver_catch_rate": 0.6807,
+            "passes_with_identified_receiver": 285,
+            "sack_rate": 0.0,
+            "sacks": 0,
+            "short_targets_all": 158
+          },
+          "recorded_qb_hit": {
+            "destinations": [
+              {
+                "catch_rate": 0.3333,
+                "catches": 2,
+                "mean_air_yards": 21.67,
+                "player": "K.Coleman",
+                "share_of_intended_targets": 0.2857,
+                "short_target_count": 0,
+                "targets": 6,
+                "yards": 24.0
+              },
+              {
+                "catch_rate": 0.3333,
+                "catches": 1,
+                "mean_air_yards": -1.33,
+                "player": "J.Cook",
+                "share_of_intended_targets": 0.1429,
+                "short_target_count": 3,
+                "targets": 3,
+                "yards": 9.0
+              },
+              {
+                "catch_rate": 0.6667,
+                "catches": 2,
+                "mean_air_yards": 17.67,
+                "player": "D.Moore",
+                "share_of_intended_targets": 0.1429,
+                "short_target_count": 1,
+                "targets": 3,
+                "yards": 23.0
+              },
+              {
+                "catch_rate": 0.5,
+                "catches": 1,
+                "mean_air_yards": 29.5,
+                "player": "J.Palmer",
+                "share_of_intended_targets": 0.0952,
+                "short_target_count": 0,
+                "targets": 2,
+                "yards": 43.0
+              },
+              {
+                "catch_rate": 0.5,
+                "catches": 1,
+                "mean_air_yards": 11.5,
+                "player": "K.Shakir",
+                "share_of_intended_targets": 0.0952,
+                "short_target_count": 0,
+                "targets": 2,
+                "yards": 12.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 28.0,
+                "player": "D.Kincaid",
+                "share_of_intended_targets": 0.0476,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 0.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 7.0,
+                "player": "T.Johnson",
+                "share_of_intended_targets": 0.0476,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 29.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 25.0,
+                "player": "K.Latu",
+                "share_of_intended_targets": 0.0476,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 25.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 8.0,
+                "player": "D.Knox",
+                "share_of_intended_targets": 0.0476,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 12.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 35.0,
+                "player": "T.Shavers",
+                "share_of_intended_targets": 0.0476,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 0.0
+              }
+            ],
+            "dropbacks": 52,
+            "epa_per_dropback": -0.447,
+            "mean_target_air_yards": 17.33,
+            "overall_receiver_catch_rate": 0.4762,
+            "passes_with_identified_receiver": 21,
+            "sack_rate": 0.4423,
+            "sacks": 23,
+            "short_targets_all": 4
+          }
+        },
+        "target_classification": "receiver_player_id present, pass_attempt==1, sack!=1",
+        "team": "BUF",
+        "true_pressure_charting_available": false,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "resolution": {
+        "as_of": "2026-12-02T16:08:29Z",
+        "evidence": [
+          {
+            "condition": null,
+            "depth_rank": 1,
+            "detail": "Buffalo Bills official Week 13 depth chart lists Josh Allen first at QB; live page observed at cutoff, source update timestamp not displayed.",
+            "effective_at": "2026-12-02T16:08:29Z",
+            "player_id": "00-0034857",
+            "position": "QB",
+            "probability": null,
+            "published_at": null,
+            "retrieved_at": "2026-12-02T16:08:29Z",
+            "source_kind": "official_depth_chart",
+            "source_url": "https://www.buffalobills.com/team/depth-chart",
+            "status": "depth_one",
+            "team_id": "BUF"
+          },
+          {
+            "condition": null,
+            "depth_rank": null,
+            "detail": "Latest available weekly roster; nflverse publication time is not exposed in the packet, so retrieval time is the conservative first-known timestamp. Membership does not establish next-game start.",
+            "effective_at": "2026-12-01T11:05:31+00:00",
+            "player_id": "00-0034857",
+            "position": "QB",
+            "probability": null,
+            "published_at": "2026-12-01T11:05:31+00:00",
+            "retrieved_at": "2026-12-01T11:05:31+00:00",
+            "source_kind": "nflverse_roster",
+            "source_url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
+            "status": "active_roster",
+            "team_id": "BUF"
+          }
+        ],
+        "fingerprint": "a2afe8f5d60c6effba4f2d0ec35cb8c2c4361dccde61761c588c68a893d8c0e7",
+        "probability": null,
+        "reasons": [
+          "starter comes from depth-one chart evidence; monitor for a newer announcement"
+        ],
+        "scenarios": [],
+        "selected_condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+        "selected_mode": "expected",
+        "selected_player_id": "00-0034857",
+        "starter_name": "Josh Allen",
+        "starter_player_id": "00-0034857",
+        "status": "EXPECTED_STARTER",
+        "team_id": "BUF"
+      }
+    },
+    "NE": {
+      "ftn_blitz_checkdown_profile": {
+        "blitz_definition": "FTN number of additional blitzers >= 1",
+        "checkdown_definition": "FTN read_thrown CHK, not short-pass approximation",
+        "coverage_charted": false,
+        "ftn_play_join_matched": 36,
+        "ftn_play_join_missing": 24,
+        "invalid_blitzer_count": 24,
+        "pressure_charted": false,
+        "qb_dropbacks": 60,
+        "season": 2026,
+        "season_week_exclusive": 13,
+        "starting_qb": "Tommy DeVito",
+        "states": {},
+        "status": "INCOMPLETE_FTN_JOIN_OR_INVALID_BLITZ_CHARTING",
+        "team": "NE"
+      },
+      "player_id": "00-0038476",
+      "player_name": "Tommy DeVito",
+      "qb_hit_contact_profile": {
+        "blitz_charting_available": false,
+        "contact_dropback_fraction": 0.1167,
+        "contact_indicator": "nflverse qb_hit==1 (NOT equal to all pressures; contact may be after throw)",
+        "coverage_by_play_available": false,
+        "dropbacks": 60,
+        "qb": "T.DeVito",
+        "quality_gate": "DESCRIPTIVE_HIT_PROXY_ONLY",
+        "read_progression_charting_available": false,
+        "season": 2026,
+        "short_target_proxy": "air_yards <= 5; NOT a measured checkdown or first read",
+        "states": {
+          "no_recorded_qb_hit": {
+            "destinations": [
+              {
+                "catch_rate": 0.7778,
+                "catches": 7,
+                "mean_air_yards": 8.33,
+                "player": "M.Hollins",
+                "share_of_intended_targets": 0.18,
+                "short_target_count": 5,
+                "targets": 9,
+                "yards": 54.0
+              },
+              {
+                "catch_rate": 0.4286,
+                "catches": 3,
+                "mean_air_yards": 10.14,
+                "player": "D.Douglas",
+                "share_of_intended_targets": 0.14,
+                "short_target_count": 3,
+                "targets": 7,
+                "yards": 22.0
+              },
+              {
+                "catch_rate": 0.8333,
+                "catches": 5,
+                "mean_air_yards": -3.17,
+                "player": "R.Stevenson",
+                "share_of_intended_targets": 0.12,
+                "short_target_count": 6,
+                "targets": 6,
+                "yards": 32.0
+              },
+              {
+                "catch_rate": 0.3333,
+                "catches": 2,
+                "mean_air_yards": 11.0,
+                "player": "A.Brown",
+                "share_of_intended_targets": 0.12,
+                "short_target_count": 1,
+                "targets": 6,
+                "yards": 27.0
+              },
+              {
+                "catch_rate": 0.8,
+                "catches": 4,
+                "mean_air_yards": 5.8,
+                "player": "E.Raridon",
+                "share_of_intended_targets": 0.1,
+                "short_target_count": 2,
+                "targets": 5,
+                "yards": 75.0
+              },
+              {
+                "catch_rate": 0.8,
+                "catches": 4,
+                "mean_air_yards": 7.8,
+                "player": "H.Henry",
+                "share_of_intended_targets": 0.1,
+                "short_target_count": 3,
+                "targets": 5,
+                "yards": 33.0
+              },
+              {
+                "catch_rate": 0.6667,
+                "catches": 2,
+                "mean_air_yards": 10.0,
+                "player": "E.Chism",
+                "share_of_intended_targets": 0.06,
+                "short_target_count": 1,
+                "targets": 3,
+                "yards": 22.0
+              },
+              {
+                "catch_rate": 0.0,
+                "catches": 0,
+                "mean_air_yards": 30.33,
+                "player": "K.Williams",
+                "share_of_intended_targets": 0.06,
+                "short_target_count": 0,
+                "targets": 3,
+                "yards": 0.0
+              },
+              {
+                "catch_rate": 0.6667,
+                "catches": 2,
+                "mean_air_yards": 2.0,
+                "player": "L.Larison",
+                "share_of_intended_targets": 0.06,
+                "short_target_count": 3,
+                "targets": 3,
+                "yards": 15.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": -3.0,
+                "player": "C.Kiner",
+                "share_of_intended_targets": 0.02,
+                "short_target_count": 1,
+                "targets": 1,
+                "yards": 9.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 17.0,
+                "player": "R.Doubs",
+                "share_of_intended_targets": 0.02,
+                "short_target_count": 0,
+                "targets": 1,
+                "yards": 20.0
+              },
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 0.0,
+                "player": "R.Gilliam",
+                "share_of_intended_targets": 0.02,
+                "short_target_count": 1,
+                "targets": 1,
+                "yards": 6.0
+              }
+            ],
+            "dropbacks": 53,
+            "epa_per_dropback": -0.014,
+            "mean_target_air_yards": 8.04,
+            "overall_receiver_catch_rate": 0.64,
+            "passes_with_identified_receiver": 50,
+            "sack_rate": 0.0,
+            "sacks": 0,
+            "short_targets_all": 26
+          },
+          "recorded_qb_hit": {
+            "destinations": [
+              {
+                "catch_rate": 1.0,
+                "catches": 1,
+                "mean_air_yards": 3.0,
+                "player": "H.Henry",
+                "share_of_intended_targets": 1.0,
+                "short_target_count": 1,
+                "targets": 1,
+                "yards": 5.0
+              }
+            ],
+            "dropbacks": 7,
+            "epa_per_dropback": -0.913,
+            "mean_target_air_yards": 3.0,
+            "overall_receiver_catch_rate": 1.0,
+            "passes_with_identified_receiver": 1,
+            "sack_rate": 0.8571,
+            "sacks": 6,
+            "short_targets_all": 1
+          }
+        },
+        "target_classification": "receiver_player_id present, pass_attempt==1, sack!=1",
+        "team": "NE",
+        "true_pressure_charting_available": false,
+        "weeks": [
+          3,
+          9,
+          10,
+          12
+        ]
+      },
+      "resolution": {
+        "as_of": "2026-12-02T16:08:29Z",
+        "evidence": [
+          {
+            "condition": null,
+            "depth_rank": null,
+            "detail": "Mike Vrabel said: \u201cTommy\u2019s our starter.\u201d NFL.com published Nov. 24, 2026 at 06:16 ET (11:16Z); report also describes Drake Maye\u2019s broken fibula.",
+            "effective_at": "2026-11-24T11:16:00Z",
+            "player_id": "00-0038476",
+            "position": "QB",
+            "probability": null,
+            "published_at": "2026-11-24T11:16:00Z",
+            "retrieved_at": "2026-12-02T16:08:29Z",
+            "source_kind": "official_coach_statement",
+            "source_url": "https://amp.nfl.com/news/why-the-patriots-aren-t-pursuing-daniel-jones-tommy-devito-s-our-starter",
+            "status": "confirmed_starter",
+            "team_id": "NE"
+          },
+          {
+            "condition": null,
+            "depth_rank": null,
+            "detail": "Latest available weekly roster; nflverse publication time is not exposed in the packet, so retrieval time is the conservative first-known timestamp. Membership does not establish next-game start.",
+            "effective_at": "2026-12-01T11:05:31+00:00",
+            "player_id": "00-0038476",
+            "position": "QB",
+            "probability": null,
+            "published_at": "2026-12-01T11:05:31+00:00",
+            "retrieved_at": "2026-12-01T11:05:31+00:00",
+            "source_kind": "nflverse_roster",
+            "source_url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
+            "status": "active_roster",
+            "team_id": "NE"
+          }
+        ],
+        "fingerprint": "b0852587da875ddd97cee6540fd5313b1bc53ae0d462211d6786257f4509cf9b",
+        "probability": null,
+        "reasons": [],
+        "scenarios": [],
+        "selected_condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+        "selected_mode": "confirmed",
+        "selected_player_id": "00-0038476",
+        "starter_name": "Tommy DeVito",
+        "starter_player_id": "00-0038476",
+        "status": "EXPECTED_STARTER",
+        "team_id": "NE"
+      }
+    }
+  },
+  "scenario_id": "buf_ne_confirmed",
+  "schema": "simv7-qb-scenario-profiles/1",
+  "season_week_exclusive": 13,
+  "source_cutoff_first_excluded": "2026-12-06",
+  "sources": [
+    {
+      "local_path": "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+      "retrieved_utc": "2026-12-01T15:07Z",
+      "sha256": "a1ac625b5bc388f495837f4dd2b55e8479e2f1d4a50ba5fd26153c25476f8f5a",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+    },
+    {
+      "latest_source_pulled_utc": "2026-11-30T02:30Z",
+      "license": "nflverse (nflverse-data releases, CC-BY 4.0; FTN charting CC-BY-SA 4.0)",
+      "local_path": "data/historical/nflverse/charting/ftn_charting_2026.parquet",
+      "max_week_file": 12,
+      "retrieved_utc": "2026-11-30T02:30Z",
+      "rows": 28477,
+      "sha256": "a6675e49550bddc0ea40202c339fcbe4934a2ca5e54ce53880eac04607fd19a6",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet"
+    }
+  ]
+}

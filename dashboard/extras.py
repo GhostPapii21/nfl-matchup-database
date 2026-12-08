@@ -619,8 +619,34 @@ def returning_players(snaps: pd.DataFrame | None, games: pd.DataFrame, season: i
     return out[:10]
 
 
-def injury_impact(team_pk: dict, snap_share: dict, def_snaps: dict) -> list[dict]:
-    """Official report plus ESPN, one row per player, with how much that player plays and who is next up."""
+# nflverse weekly roster codes for players who cannot play. ESPN's live feed and the official report drop most players once
+# they go on IR (Week 13: Puka Nacua, on reserve since week 10, was missing from both), so the roster fills that hole.
+RESERVE_LABELS = {"R01": "Injured Reserve", "R48": "Injured Reserve", "R02": "Physically Unable to Perform",
+                  "R04": "Non-Football Injury", "R03": "Non-Football Illness"}
+
+
+def roster_reserve(rosters: pd.DataFrame | None, team: str, before_week: int) -> dict[str, dict]:
+    """Players whose latest weekly roster row (before this game's week) puts them on a reserve list or suspended."""
+    if rosters is None or not len(rosters) or "status" not in rosters:
+        return {}
+    r = rosters[(rosters.team == team) & (rosters.week < before_week)]
+    if not len(r):
+        return {}
+    last = r[r.week == r.week.max()]
+    out = {}
+    for x in last.itertuples():
+        st, code = str(getattr(x, "status", "") or ""), str(getattr(x, "status_description_abbr", "") or "")
+        if st not in ("RES", "SUS"):
+            continue
+        label = "Suspended" if st == "SUS" else RESERVE_LABELS.get(code, "Reserve list")
+        out[x.full_name] = {"label": label, "code": code, "week": int(x.week), "position": x.position}
+    return out
+
+
+def injury_impact(team_pk: dict, snap_share: dict, def_snaps: dict, reserve: dict | None = None) -> list[dict]:
+    """Official report plus ESPN, one row per player, with how much that player plays and who is next up. Players on a
+    reserve list in the latest weekly roster who still have a snap share in the window, and who neither report names,
+    are added as out."""
     rows = {}
     starters = {s["player"]: s["slot"] for s in team_pk.get("depth_chart", {}).get("starters", [])}
     second = {}
@@ -633,6 +659,12 @@ def injury_impact(team_pk: dict, snap_share: dict, def_snaps: dict) -> list[dict
         x = rows.setdefault(r["player"], {"player": r["player"], "position": r.get("position"), "game_status": None,
                                           "practice": None, "injury": None})
         x["espn"] = r.get("status"); x["espn_comment"] = r.get("comment")
+    for name, rv in (reserve or {}).items():
+        if name in rows or not (snap_share.get(name) or def_snaps.get(name)):
+            continue
+        rows[name] = {"player": name, "position": rv.get("position"), "game_status": None, "practice": None, "injury": None,
+                      "espn": rv["label"], "espn_comment": f"nflverse weekly roster, week {rv['week']}: {rv['label']} ({rv['code']})",
+                      "source": "weekly_roster"}
     out = []
     for name, x in rows.items():
         share = snap_share.get(name) or def_snaps.get(name)
@@ -641,7 +673,8 @@ def injury_impact(team_pk: dict, snap_share: dict, def_snaps: dict) -> list[dict
         x["snap_share"] = share
         x["next_up"] = second.get(slot) if slot else None
         # The stronger of the two reports wins: a Friday "Questionable" that ESPN has since moved to "Out" is out.
-        lvl = lambda st: 3 if st in ("out", "injured reserve", "doubtful") else 2 if st == "questionable" else 1
+        lvl = lambda st: 3 if st in ("out", "injured reserve", "doubtful", "suspended", "reserve list", "physically unable to perform",
+                                     "non-football injury", "non-football illness") else 2 if st == "questionable" else 1
         weight = max(lvl((x.get("game_status") or "").lower()), lvl((x.get("espn") or "").lower()))
         imp = (share or 0) + (0.5 if slot else 0)
         x["impact"] = "high" if imp >= 0.9 and weight >= 2 else "medium" if imp >= 0.5 and weight >= 2 else "low"

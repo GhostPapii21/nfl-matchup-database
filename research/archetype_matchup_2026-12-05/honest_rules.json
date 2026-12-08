@@ -1,0 +1,971 @@
+{
+ "search wk8-10 -> grade wk11-12": {
+  "n_rules_found": 22,
+  "rules": [
+   {
+    "arch": "DEEP",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.267,
+    "train_n": 15
+   },
+   {
+    "arch": "DEEP",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.304,
+    "train_n": 23
+   },
+   {
+    "arch": "ALL",
+    "cond": "engine STEP UP",
+    "side": "over",
+    "train_hit": 0.682,
+    "train_n": 22
+   },
+   {
+    "arch": "MID",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.318,
+    "train_n": 22
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "over",
+    "train_hit": 0.667,
+    "train_n": 18
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 48
+   },
+   {
+    "arch": "DEEP",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 18
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line 10%+ under season avg",
+    "side": "over",
+    "train_hit": 0.66,
+    "train_n": 47
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line 10%+ under season median",
+    "side": "over",
+    "train_hit": 0.645,
+    "train_n": 31
+   },
+   {
+    "arch": "MID",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.636,
+    "train_n": 22
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "over",
+    "train_hit": 0.625,
+    "train_n": 48
+   },
+   {
+    "arch": "ALL",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.393,
+    "train_n": 84
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.4,
+    "train_n": 20
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit good (top third)",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 25
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting CB/S out",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 20
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting LB out",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 15
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "game total top third",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17
+   },
+   {
+    "arch": "MID",
+    "cond": "lane soft (top third)",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17
+   },
+   {
+    "arch": "ALL",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.587,
+    "train_n": 75
+   },
+   {
+    "arch": "MID",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24
+   },
+   {
+    "arch": "SHORT",
+    "cond": "lane soft (top third)",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit bad (bottom third)",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24
+   }
+  ],
+  "graded": {
+   "over": {
+    "n": 129,
+    "hit": 0.558,
+    "roi": 0.053,
+    "roi_ci": [
+     -0.061,
+     0.168
+    ]
+   },
+   "under": {
+    "n": 114,
+    "hit": 0.605,
+    "roi": 0.139,
+    "roi_ci": [
+     0.006,
+     0.278
+    ]
+   }
+  },
+  "per_rule": [
+   {
+    "arch": "DEEP",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.267,
+    "train_n": 15,
+    "test_n": 19,
+    "test_hit": 0.421,
+    "held_same_direction": true
+   },
+   {
+    "arch": "DEEP",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.304,
+    "train_n": 23,
+    "test_n": 22,
+    "test_hit": 0.5,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "engine STEP UP",
+    "side": "over",
+    "train_hit": 0.682,
+    "train_n": 22,
+    "test_n": 26,
+    "test_hit": 0.538,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.318,
+    "train_n": 22,
+    "test_n": 16,
+    "test_hit": 0.25,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "over",
+    "train_hit": 0.667,
+    "train_n": 18,
+    "test_n": 11,
+    "test_hit": 0.455,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 48,
+    "test_n": 68,
+    "test_hit": 0.338,
+    "held_same_direction": true
+   },
+   {
+    "arch": "DEEP",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 18,
+    "test_n": 24,
+    "test_hit": 0.5,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line 10%+ under season avg",
+    "side": "over",
+    "train_hit": 0.66,
+    "train_n": 47,
+    "test_n": 51,
+    "test_hit": 0.549,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line 10%+ under season median",
+    "side": "over",
+    "train_hit": 0.645,
+    "train_n": 31,
+    "test_n": 37,
+    "test_hit": 0.541,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.636,
+    "train_n": 22,
+    "test_n": 34,
+    "test_hit": 0.5,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "over",
+    "train_hit": 0.625,
+    "train_n": 48,
+    "test_n": 38,
+    "test_hit": 0.474,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALL",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.393,
+    "train_n": 84,
+    "test_n": 74,
+    "test_hit": 0.405,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.4,
+    "train_n": 20,
+    "test_n": 21,
+    "test_hit": 0.19,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit good (top third)",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 25,
+    "test_n": 25,
+    "test_hit": 0.6,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting CB/S out",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 20,
+    "test_n": 38,
+    "test_hit": 0.395,
+    "held_same_direction": false
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting LB out",
+    "side": "over",
+    "train_hit": 0.6,
+    "train_n": 15,
+    "test_n": 17,
+    "test_hit": 0.588,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "game total top third",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17,
+    "test_n": 13,
+    "test_hit": 0.615,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "lane soft (top third)",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17,
+    "test_n": 29,
+    "test_hit": 0.621,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.587,
+    "train_n": 75,
+    "test_n": 102,
+    "test_hit": 0.549,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24,
+    "test_n": 21,
+    "test_hit": 0.429,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "lane soft (top third)",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24,
+    "test_n": 27,
+    "test_hit": 0.481,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit bad (bottom third)",
+    "side": "under",
+    "train_hit": 0.417,
+    "train_n": 24,
+    "test_n": 20,
+    "test_hit": 0.25,
+    "held_same_direction": true
+   }
+  ]
+ },
+ "search wk11-12 -> grade wk8-10": {
+  "n_rules_found": 32,
+  "rules": [
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.2,
+    "train_n": 15
+   },
+   {
+    "arch": "MID",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.261,
+    "train_n": 23
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "line 10%+ under season avg",
+    "side": "over",
+    "train_hit": 0.733,
+    "train_n": 15
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line above season avg",
+    "side": "under",
+    "train_hit": 0.273,
+    "train_n": 22
+   },
+   {
+    "arch": "MID",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.278,
+    "train_n": 18
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit bad (bottom third)",
+    "side": "under",
+    "train_hit": 0.28,
+    "train_n": 25
+   },
+   {
+    "arch": "MID",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.296,
+    "train_n": 27
+   },
+   {
+    "arch": "SHORT",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.323,
+    "train_n": 31
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "team underdog 3.5+",
+    "side": "over",
+    "train_hit": 0.667,
+    "train_n": 15
+   },
+   {
+    "arch": "DEEP",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 21
+   },
+   {
+    "arch": "ALL",
+    "cond": "line above season avg",
+    "side": "under",
+    "train_hit": 0.34,
+    "train_n": 50
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.344,
+    "train_n": 32
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.358,
+    "train_n": 53
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit good (top third)",
+    "side": "over",
+    "train_hit": 0.636,
+    "train_n": 22
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.375,
+    "train_n": 16
+   },
+   {
+    "arch": "MID",
+    "cond": "lane soft (top third)",
+    "side": "over",
+    "train_hit": 0.621,
+    "train_n": 29
+   },
+   {
+    "arch": "ALL",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.38,
+    "train_n": 92
+   },
+   {
+    "arch": "MID",
+    "cond": "lane tough (bottom third)",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26
+   },
+   {
+    "arch": "MID",
+    "cond": "engine FADE",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26
+   },
+   {
+    "arch": "SHORT",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26
+   },
+   {
+    "arch": "SHORT",
+    "cond": "game total bottom third",
+    "side": "over",
+    "train_hit": 0.613,
+    "train_n": 31
+   },
+   {
+    "arch": "SHORT",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.613,
+    "train_n": 31
+   },
+   {
+    "arch": "ALL",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.388,
+    "train_n": 85
+   },
+   {
+    "arch": "DEEP",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.389,
+    "train_n": 18
+   },
+   {
+    "arch": "DEEP",
+    "cond": "coverage fit good (top third)",
+    "side": "under",
+    "train_hit": 0.389,
+    "train_n": 18
+   },
+   {
+    "arch": "SHORT",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.394,
+    "train_n": 33
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting CB/S out",
+    "side": "under",
+    "train_hit": 0.395,
+    "train_n": 38
+   },
+   {
+    "arch": "MID",
+    "cond": "line 10%+ under season avg",
+    "side": "under",
+    "train_hit": 0.396,
+    "train_n": 48
+   },
+   {
+    "arch": "ALL",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.402,
+    "train_n": 87
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.404,
+    "train_n": 52
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "any",
+    "side": "over",
+    "train_hit": 0.594,
+    "train_n": 32
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting LB out",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17
+   }
+  ],
+  "graded": {
+   "over": {
+    "n": 39,
+    "hit": 0.564,
+    "roi": 0.048,
+    "roi_ci": [
+     -0.166,
+     0.272
+    ]
+   },
+   "under": {
+    "n": 4,
+    "hit": 0.25,
+    "roi": -0.529,
+    "roi_ci": null
+   }
+  },
+  "per_rule": [
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.2,
+    "train_n": 15,
+    "test_n": 18,
+    "test_hit": 0.389,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.261,
+    "train_n": 23,
+    "test_n": 11,
+    "test_hit": 0.545,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "line 10%+ under season avg",
+    "side": "over",
+    "train_hit": 0.733,
+    "train_n": 15,
+    "test_n": 18,
+    "test_hit": 0.5,
+    "held_same_direction": false
+   },
+   {
+    "arch": "SHORT",
+    "cond": "line above season avg",
+    "side": "under",
+    "train_hit": 0.273,
+    "train_n": 22,
+    "test_n": 25,
+    "test_hit": 0.52,
+    "held_same_direction": false
+   },
+   {
+    "arch": "MID",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.278,
+    "train_n": 18,
+    "test_n": 22,
+    "test_hit": 0.318,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit bad (bottom third)",
+    "side": "under",
+    "train_hit": 0.28,
+    "train_n": 25,
+    "test_n": 26,
+    "test_hit": 0.423,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.296,
+    "train_n": 27,
+    "test_n": 25,
+    "test_hit": 0.44,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.323,
+    "train_n": 31,
+    "test_n": 35,
+    "test_hit": 0.486,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "team underdog 3.5+",
+    "side": "over",
+    "train_hit": 0.667,
+    "train_n": 15,
+    "test_n": 8,
+    "test_hit": 0.5,
+    "held_same_direction": false
+   },
+   {
+    "arch": "DEEP",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.333,
+    "train_n": 21,
+    "test_n": 17,
+    "test_hit": 0.471,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "line above season avg",
+    "side": "under",
+    "train_hit": 0.34,
+    "train_n": 50,
+    "test_n": 65,
+    "test_hit": 0.462,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.344,
+    "train_n": 32,
+    "test_n": 31,
+    "test_hit": 0.548,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g top fifth",
+    "side": "under",
+    "train_hit": 0.358,
+    "train_n": 53,
+    "test_n": 43,
+    "test_hit": 0.302,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "coverage fit good (top third)",
+    "side": "over",
+    "train_hit": 0.636,
+    "train_n": 22,
+    "test_n": 22,
+    "test_hit": 0.591,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.375,
+    "train_n": 16,
+    "test_n": 23,
+    "test_hit": 0.696,
+    "held_same_direction": false
+   },
+   {
+    "arch": "MID",
+    "cond": "lane soft (top third)",
+    "side": "over",
+    "train_hit": 0.621,
+    "train_n": 29,
+    "test_n": 17,
+    "test_hit": 0.588,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "game total top third",
+    "side": "under",
+    "train_hit": 0.38,
+    "train_n": 92,
+    "test_n": 106,
+    "test_hit": 0.481,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "lane tough (bottom third)",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26,
+    "test_n": 23,
+    "test_hit": 0.435,
+    "held_same_direction": true
+   },
+   {
+    "arch": "MID",
+    "cond": "engine FADE",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26,
+    "test_n": 30,
+    "test_hit": 0.533,
+    "held_same_direction": false
+   },
+   {
+    "arch": "SHORT",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.385,
+    "train_n": 26,
+    "test_n": 22,
+    "test_hit": 0.545,
+    "held_same_direction": false
+   },
+   {
+    "arch": "SHORT",
+    "cond": "game total bottom third",
+    "side": "over",
+    "train_hit": 0.613,
+    "train_n": 31,
+    "test_n": 27,
+    "test_hit": 0.593,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "team favorite 3.5+",
+    "side": "over",
+    "train_hit": 0.613,
+    "train_n": 31,
+    "test_n": 25,
+    "test_hit": 0.56,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "def faces most pass att (top third)",
+    "side": "under",
+    "train_hit": 0.388,
+    "train_n": 85,
+    "test_n": 84,
+    "test_hit": 0.393,
+    "held_same_direction": true
+   },
+   {
+    "arch": "DEEP",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.389,
+    "train_n": 18,
+    "test_n": 14,
+    "test_hit": 0.5,
+    "held_same_direction": true
+   },
+   {
+    "arch": "DEEP",
+    "cond": "coverage fit good (top third)",
+    "side": "under",
+    "train_hit": 0.389,
+    "train_n": 18,
+    "test_n": 12,
+    "test_hit": 0.5,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "team underdog 3.5+",
+    "side": "under",
+    "train_hit": 0.394,
+    "train_n": 33,
+    "test_n": 28,
+    "test_hit": 0.536,
+    "held_same_direction": false
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting CB/S out",
+    "side": "under",
+    "train_hit": 0.395,
+    "train_n": 38,
+    "test_n": 20,
+    "test_hit": 0.6,
+    "held_same_direction": false
+   },
+   {
+    "arch": "MID",
+    "cond": "line 10%+ under season avg",
+    "side": "under",
+    "train_hit": 0.396,
+    "train_n": 48,
+    "test_n": 31,
+    "test_hit": 0.548,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALL",
+    "cond": "dome",
+    "side": "under",
+    "train_hit": 0.402,
+    "train_n": 87,
+    "test_n": 58,
+    "test_hit": 0.466,
+    "held_same_direction": true
+   },
+   {
+    "arch": "ALL",
+    "cond": "def pass yds/g bottom fifth",
+    "side": "under",
+    "train_hit": 0.404,
+    "train_n": 52,
+    "test_n": 60,
+    "test_hit": 0.617,
+    "held_same_direction": false
+   },
+   {
+    "arch": "ALPHA",
+    "cond": "any",
+    "side": "over",
+    "train_hit": 0.594,
+    "train_n": 32,
+    "test_n": 29,
+    "test_hit": 0.517,
+    "held_same_direction": true
+   },
+   {
+    "arch": "SHORT",
+    "cond": "1+ starting LB out",
+    "side": "over",
+    "train_hit": 0.588,
+    "train_n": 17,
+    "test_n": 15,
+    "test_hit": 0.6,
+    "held_same_direction": true
+   }
+  ]
+ }
+}

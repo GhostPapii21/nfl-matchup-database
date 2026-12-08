@@ -1,0 +1,351 @@
+{
+ "markets": {
+  "moneyline": {
+   "best_retail_price": {
+    "NYG": {
+     "book": "fanduel",
+     "break_even": 0.3125,
+     "line": null,
+     "price": 220.0
+    },
+    "SF": {
+     "book": "fanduel",
+     "break_even": 0.7297,
+     "line": null,
+     "price": -270.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.0422,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": null,
+     "no_vig": {
+      "NYG": 0.2998,
+      "SF": 0.7002
+     },
+     "prices": {
+      "NYG": 220.0,
+      "SF": -270.0
+     },
+     "source": "direct"
+    },
+    "pinnacle": {
+     "hold": 0.0333,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": null,
+     "no_vig": {
+      "NYG": 0.2959,
+      "SF": 0.7041
+     },
+     "prices": {
+      "NYG": 227.0,
+      "SF": -267.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": null,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "NYG": 0.2998,
+     "SF": 0.7002
+    }
+   },
+   "reference": {
+    "book": "pinnacle",
+    "line": null,
+    "no_vig": {
+     "NYG": 0.2959,
+     "SF": 0.7041
+    }
+   },
+   "sides": [
+    "NYG",
+    "SF"
+   ]
+  },
+  "spread": {
+   "best_retail_price": {
+    "NYG": {
+     "book": "fanduel",
+     "break_even": 0.5192,
+     "line": 5.5,
+     "price": -108.0
+    },
+    "SF": {
+     "book": "fanduel",
+     "break_even": 0.5413,
+     "line": 5.5,
+     "price": -118.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.0605,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": 5.5,
+     "no_vig": {
+      "NYG": 0.4896,
+      "SF": 0.5104
+     },
+     "prices": {
+      "NYG": -108.0,
+      "SF": -118.0
+     },
+     "source": "direct"
+    },
+    "pinnacle": {
+     "hold": 0.029,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": 6.0,
+     "no_vig": {
+      "NYG": 0.5046,
+      "SF": 0.4954
+     },
+     "prices": {
+      "NYG": -108.0,
+      "SF": -104.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": 5.5,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "NYG": 0.4896,
+     "SF": 0.5104
+    }
+   },
+   "reference": {
+    "book": "pinnacle",
+    "line": 6.0,
+    "no_vig": {
+     "NYG": 0.5046,
+     "SF": 0.4954
+    }
+   },
+   "sides": [
+    "NYG",
+    "SF"
+   ]
+  },
+  "total": {
+   "best_retail_price": {
+    "Over": {
+     "book": "fanduel",
+     "break_even": 0.5349,
+     "line": 46.5,
+     "price": -115.0
+    },
+    "Under": {
+     "book": "fanduel",
+     "break_even": 0.5261,
+     "line": 46.5,
+     "price": -111.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.061,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": 46.5,
+     "no_vig": {
+      "Over": 0.5042,
+      "Under": 0.4958
+     },
+     "prices": {
+      "Over": -115.0,
+      "Under": -111.0
+     },
+     "source": "direct"
+    },
+    "pinnacle": {
+     "hold": 0.0338,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": 46.0,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     },
+     "prices": {
+      "Over": -107.0,
+      "Under": -107.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": 46.5,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "Over": 0.5042,
+     "Under": 0.4958
+    }
+   },
+   "reference": {
+    "book": "pinnacle",
+    "line": 46.0,
+    "no_vig": {
+     "Over": 0.5,
+     "Under": 0.5
+    }
+   },
+   "sides": [
+    "Over",
+    "Under"
+   ]
+  }
+ },
+ "meta": {
+  "as_of_note": "these feeds publish no per-price update time; a book's as-of time is its pull time",
+  "book_retrieved_utc": {
+   "fanduel": "2026-12-01T05:37:47Z",
+   "pinnacle": "2026-12-01T05:37:47Z"
+  },
+  "books": [
+   "fanduel"
+  ],
+  "dropped": 0,
+  "fetch_log": [
+   {
+    "bytes": 459386,
+    "fetched_utc": "2026-12-01T05:42:18+00:00",
+    "file": "pregame/direct_lines/raw/actionnetwork_20261201T054218Z_c8a42ca7dbb7.json.gz",
+    "sha256": "c8a42ca7dbb7076916735bc14705925ef5a67700882e14ce6cd1f30544ef3b80",
+    "source": "actionnetwork",
+    "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event"
+   }
+  ],
+  "game": "SF@NYG",
+  "game_id": "2026_13_SF_NYG",
+  "pulled_utc": "2026-12-01T05:37:47Z",
+  "raw_sha256": "b0e880542f884ec21313797fb2ad432c3f63b0bd7f89e3214508d4a198f25a96",
+  "research_only": true,
+  "schema": "price-freeze/direct-2",
+  "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
+  "source_files": [
+   {
+    "file": "pregame/direct_lines/2026_13_SF_NYG.json",
+    "sha256": "8206b6a2d8bd3cd41d7516d7d2b4ffc8211abfae1fbe1bb197a23bcdb5d2452d"
+   }
+  ],
+  "status": "OK",
+  "written_utc": "2026-12-01T05:42:52Z"
+ },
+ "rows": [
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.0422,
+   "implied_a": 0.7297,
+   "implied_b": 0.3125,
+   "line": null,
+   "market": "h2h",
+   "novig_a": 0.7002,
+   "novig_b": 0.2998,
+   "player": null,
+   "price_a": -270,
+   "price_b": 220,
+   "reference_only": false,
+   "side_a": "San Francisco 49ers",
+   "side_b": "New York Giants"
+  },
+  {
+   "book": "pinnacle",
+   "book_label": "pinnacle",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.0333,
+   "implied_a": 0.7275,
+   "implied_b": 0.3058,
+   "line": null,
+   "market": "h2h",
+   "novig_a": 0.7041,
+   "novig_b": 0.2959,
+   "player": null,
+   "price_a": -267,
+   "price_b": 227,
+   "reference_only": true,
+   "side_a": "San Francisco 49ers",
+   "side_b": "New York Giants"
+  },
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.0605,
+   "implied_a": 0.5413,
+   "implied_b": 0.5192,
+   "line": -5.5,
+   "market": "spreads",
+   "novig_a": 0.5104,
+   "novig_b": 0.4896,
+   "player": null,
+   "price_a": -118,
+   "price_b": -108,
+   "reference_only": false,
+   "side_a": "San Francisco 49ers",
+   "side_b": "New York Giants"
+  },
+  {
+   "book": "pinnacle",
+   "book_label": "pinnacle",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.029,
+   "implied_a": 0.5098,
+   "implied_b": 0.5192,
+   "line": -6.0,
+   "market": "spreads",
+   "novig_a": 0.4954,
+   "novig_b": 0.5046,
+   "player": null,
+   "price_a": -104,
+   "price_b": -108,
+   "reference_only": true,
+   "side_a": "San Francisco 49ers",
+   "side_b": "New York Giants"
+  },
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.061,
+   "implied_a": 0.5349,
+   "implied_b": 0.5261,
+   "line": 46.5,
+   "market": "totals",
+   "novig_a": 0.5042,
+   "novig_b": 0.4958,
+   "player": null,
+   "price_a": -115,
+   "price_b": -111,
+   "reference_only": false,
+   "side_a": "Over",
+   "side_b": "Under"
+  },
+  {
+   "book": "pinnacle",
+   "book_label": "pinnacle",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.0338,
+   "implied_a": 0.5169,
+   "implied_b": 0.5169,
+   "line": 46.0,
+   "market": "totals",
+   "novig_a": 0.5,
+   "novig_b": 0.5,
+   "player": null,
+   "price_a": -107,
+   "price_b": -107,
+   "reference_only": true,
+   "side_a": "Over",
+   "side_b": "Under"
+  }
+ ]
+}

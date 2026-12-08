@@ -1,0 +1,562 @@
+{
+ "game_id": "2026_12_NYG_IND",
+ "made_utc": "2026-11-29T17:40:46+00:00",
+ "board_built_utc": "2026-11-29T15:57:43+00:00",
+ "game": {
+  "game_id": "2026_12_NYG_IND",
+  "season": 2026,
+  "week": 12,
+  "away": "NYG",
+  "home": "IND",
+  "date": "2026-11-29",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "IND00",
+  "roof": null,
+  "surface": "fieldturf",
+  "away_rest_days": 7,
+  "home_rest_days": 10,
+  "division_game": false,
+  "listed_qbs": {
+   "NYG": "J.J. McCarthy",
+   "IND": "Anthony Richardson"
+  },
+  "coaches": {
+   "NYG": "John Harbaugh",
+   "IND": "Shane Steichen"
+  }
+ },
+ "implied_points": {
+  "IND": 18.75,
+  "NYG": 23.25
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 4.5,
+  "total": 41.5,
+  "moneyline": {
+   "NYG": -255.0,
+   "IND": 210.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 10.0,
+   "precip_pct_max": 100,
+   "retrieved_utc": "2026-11-29T15:56:51+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: it is light rain and fog/mist at KIND now. Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 10.0,
+   "precip_pct_max": 100,
+   "summary": "Rain Showers"
+  },
+  "observed_now": {
+   "station": "KIND",
+   "at": "2026-11-29T16:23:00+00:00",
+   "text": "Light Rain and Fog/Mist",
+   "wind_mph": 10.3
+  }
+ },
+ "inactives_used": {
+  "NYG": [
+   "Elijah Campbell",
+   "J.C. Davis",
+   "Shelby Harris",
+   "Theo Johnson",
+   "Dru Phillips",
+   "Jason Pinnock",
+   "Josh Sills"
+  ],
+  "IND": [
+   "Charvarius Ward Sr.",
+   "Seth McGowan",
+   "Jalen Travis",
+   "Will Mallory",
+   "Jerry Tillery"
+  ]
+ },
+ "availability": [
+  {
+   "team": "NYG",
+   "player": "Isaiah Likely",
+   "flag": "ROLE IN DOUBT",
+   "note": "8% of targets last game vs 24% on the season, not on the report: his targets may go elsewhere"
+  },
+  {
+   "team": "NYG",
+   "player": "Theo Johnson",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  },
+  {
+   "team": "IND",
+   "player": "Laquon Treadwell",
+   "flag": "ROLE IN DOUBT",
+   "note": "4% of targets last game vs 12% on the season, not on the report: his targets may go elsewhere"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "IND",
+   "man_rate": 0.24,
+   "zone_rate": 0.697,
+   "two_high_rate": 0.464,
+   "coverage_season": 2026,
+   "blitz_rate": 0.204,
+   "blitz_rank": 29,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 1,
+    "by_week": [
+     0.45,
+     0.2,
+     0.16,
+     0.12,
+     0.15,
+     0.22,
+     0.28,
+     0.14,
+     0.18,
+     0.27
+    ],
+    "low": 0.122,
+    "high": 0.448,
+    "man_rate": 0.28,
+    "pressure_rate": 0.268,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 16,
+   "pass_yards_rank": 6,
+   "wr_rank": 12,
+   "te_rank": 2,
+   "rb_rush_rank": 26,
+   "separation": {
+    "vs_norm_yards": -0.2,
+    "rank": 6,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "A.J. Haulcy",
+     "pos": "S",
+     "yards": 215,
+     "targets": 22,
+     "grade": "target"
+    },
+    {
+     "player": "Charvarius Ward",
+     "pos": "CB",
+     "yards": 204,
+     "targets": 36,
+     "grade": "avoid"
+    },
+    {
+     "player": "Sauce Gardner",
+     "pos": "CB",
+     "yards": 200,
+     "targets": 20,
+     "grade": "target"
+    }
+   ]
+  },
+  {
+   "defense": "NYG",
+   "man_rate": 0.256,
+   "zone_rate": 0.691,
+   "two_high_rate": 0.494,
+   "coverage_season": 2026,
+   "blitz_rate": 0.417,
+   "blitz_rank": 4,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 4,
+    "by_week": [
+     0.17,
+     0.25,
+     0.25,
+     0.51,
+     0.62,
+     0.53,
+     0.33,
+     0.34,
+     0.46
+    ],
+    "low": 0.167,
+    "high": 0.622,
+    "man_rate": 0.321,
+    "pressure_rate": 0.253,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 19,
+   "pass_yards_rank": 3,
+   "wr_rank": 7,
+   "te_rank": 5,
+   "rb_rush_rank": 12,
+   "separation": {
+    "vs_norm_yards": -0.31,
+    "rank": 2,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Andru Phillips",
+     "pos": "CB",
+     "yards": 270,
+     "targets": 41,
+     "grade": "neutral"
+    },
+    {
+     "player": "Deonte Banks",
+     "pos": "CB",
+     "yards": 187,
+     "targets": 44,
+     "grade": "neutral"
+    },
+    {
+     "player": "Greg Newsome II",
+     "pos": "CB",
+     "yards": 186,
+     "targets": 30,
+     "grade": "neutral"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "IND",
+   "player": "Laquon Treadwell",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Under",
+   "p_model": 0.766,
+   "p_market": 0.492,
+   "p_blend": 0.64,
+   "rank_score": 0.61,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "IND",
+   "player": "Deion Burks",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.679,
+   "p_market": 0.521,
+   "p_blend": 0.603,
+   "rank_score": 0.573,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Anthony Gould",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.546,
+   "p_market": 0.592,
+   "p_blend": 0.569,
+   "rank_score": 0.569,
+   "model_shift_removed": -0.432,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Cam Skattebo",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 75.5,
+   "side": "Under",
+   "p_model": 0.682,
+   "p_market": 0.5,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Isaiah Likely",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 50.5,
+   "side": "Under",
+   "p_model": 0.675,
+   "p_market": 0.5,
+   "p_blend": 0.59,
+   "rank_score": 0.56,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "IND",
+   "player": "Jonathan Taylor",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.667,
+   "p_market": 0.439,
+   "p_blend": 0.556,
+   "rank_score": 0.556,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Malachi Fields",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.592,
+   "p_market": 0.578,
+   "p_blend": 0.585,
+   "rank_score": 0.555,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Ashton Dulin",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.641,
+   "p_market": 0.463,
+   "p_blend": 0.554,
+   "rank_score": 0.554,
+   "model_shift_removed": -0.432,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Tyler Warren",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 28.5,
+   "side": "Under",
+   "p_model": 0.652,
+   "p_market": 0.5,
+   "p_blend": 0.578,
+   "rank_score": 0.548,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "NYG",
+   "player": "Malachi Fields",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 29.5,
+   "side": "Under",
+   "p_model": 0.638,
+   "p_market": 0.5,
+   "p_blend": 0.57,
+   "rank_score": 0.54,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "NYG",
+   "player": "Cam Skattebo",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.573,
+   "p_market": 0.539,
+   "p_blend": 0.556,
+   "rank_score": 0.526,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Darnell Mooney",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.533,
+   "p_market": 0.509,
+   "p_blend": 0.521,
+   "rank_score": 0.521,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Malik Nabers",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 65.5,
+   "side": "Under",
+   "p_model": 0.599,
+   "p_market": 0.5,
+   "p_blend": 0.55,
+   "rank_score": 0.52,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "IND",
+   "player": "Laquon Treadwell",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.475,
+   "p_market": 0.553,
+   "p_blend": 0.514,
+   "rank_score": 0.514,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Tyler Warren",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.541,
+   "p_market": 0.476,
+   "p_blend": 0.508,
+   "rank_score": 0.508,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Jonathan Taylor",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 69.5,
+   "side": "Under",
+   "p_model": 0.561,
+   "p_market": 0.5,
+   "p_blend": 0.53,
+   "rank_score": 0.5,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Malik Nabers",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Under",
+   "p_model": 0.558,
+   "p_market": 0.495,
+   "p_blend": 0.526,
+   "rank_score": 0.496,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Isaiah Likely",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.555,
+   "p_market": 0.453,
+   "p_blend": 0.504,
+   "rank_score": 0.474,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "IND",
+   "player": "Deion Burks",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.679,
+   "p_market": 0.521,
+   "p_blend": 0.603,
+   "rank_score": 0.573,
+   "model_shift_removed": -0.432,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "IND",
+   "player": "Anthony Gould",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.546,
+   "p_market": 0.592,
+   "p_blend": 0.569,
+   "rank_score": 0.569,
+   "model_shift_removed": -0.432,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "NYG",
+   "player": "Cam Skattebo",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 75.5,
+   "side": "Under",
+   "p_model": 0.682,
+   "p_market": 0.5,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": 0.0,
+   "books": 7,
+   "flags": []
+  }
+ ]
+}

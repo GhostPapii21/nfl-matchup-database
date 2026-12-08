@@ -1,0 +1,194 @@
+{
+ "game_id": "2026_12_LV_CLE",
+ "home": "CLE",
+ "away": "LV",
+ "method": "dooe (dynamic mechanistic possession/play engine)",
+ "variants": [
+  "V3_dynamic",
+  "V4_full"
+ ],
+ "trials_per_variant": 100000,
+ "seed": 20261129,
+ "cutoff": "2026-11-29",
+ "frozen_input": "/mnt/project-files/slate-2026-11-29-late/sim_v7_slate/2026_12_LV_CLE.sim_v7.json",
+ "frozen_input_sha256": "b89b06e79957526f12347ff8929aee29b312adabc082931de05fa49cf0253e36",
+ "inputs": {
+  "CLE": {
+   "coach": "Todd Monken",
+   "qb": "00-0033537",
+   "vac_rush": 0.08636970963708399,
+   "vac_tgt": 0.0,
+   "receivers": [
+    "00-0036407",
+    "00-0036630",
+    "00-0038710",
+    "00-0038794",
+    "00-0039920",
+    "00-0040162",
+    "00-0040663",
+    "00-0040782",
+    "00-0040784",
+    "00-0041037",
+    "00-0041547"
+   ],
+   "rushers": [
+    "00-0033537",
+    "00-0038794",
+    "00-0040162",
+    "00-0040784"
+   ]
+  },
+  "LV": {
+   "coach": "Klint Kubiak",
+   "qb": "00-0041562",
+   "vac_rush": 0.0,
+   "vac_tgt": 0.0,
+   "receivers": [
+    "00-0034365",
+    "00-0035891",
+    "00-0037093",
+    "00-0037291",
+    "00-0037304",
+    "00-0038563",
+    "00-0039066",
+    "00-0039338",
+    "00-0039407",
+    "00-0040122",
+    "00-0040581",
+    "00-0040729",
+    "00-0040878",
+    "00-0040894"
+   ],
+   "rushers": [
+    "00-0037304",
+    "00-0039407",
+    "00-0040122",
+    "00-0040878",
+    "00-0041562"
+   ]
+  }
+ },
+ "per_variant": {
+  "V3_dynamic": {
+   "seconds": 71.1,
+   "steps_max": 221,
+   "invariants": {
+    "CLE": {
+     "targets_conserved": true,
+     "carries_conserved": true,
+     "receptions_le_targets": true,
+     "team_rec_eq_sum_players": true,
+     "team_rec_yds_eq_sum_players": true,
+     "pass_td_eq_sum_rec_td": true,
+     "dropbacks_partition": true,
+     "plays_partition": true,
+     "third_conv_le_att": true,
+     "off_td_le_rz_or_long": true,
+     "finite": true,
+     "non_degenerate": true,
+     "excluded_players_modeled": []
+    },
+    "LV": {
+     "targets_conserved": true,
+     "carries_conserved": true,
+     "receptions_le_targets": true,
+     "team_rec_eq_sum_players": true,
+     "team_rec_yds_eq_sum_players": true,
+     "pass_td_eq_sum_rec_td": true,
+     "dropbacks_partition": true,
+     "plays_partition": true,
+     "third_conv_le_att": true,
+     "off_td_le_rz_or_long": true,
+     "finite": true,
+     "non_degenerate": true,
+     "excluded_players_modeled": []
+    },
+    "game": {
+     "no_tie_without_ot_bookkeeping": true,
+     "trials": 100000
+    }
+   },
+   "script_frequency": {
+    "CLE": {
+     "trailing_8plus": 0.2069,
+     "within_7": 0.48445,
+     "leading_8plus": 0.30865
+    },
+    "LV": {
+     "trailing_8plus": 0.30865,
+     "within_7": 0.48445,
+     "leading_8plus": 0.2069
+    }
+   },
+   "peak_rss_mb_after": 1525.0
+  },
+  "V4_full": {
+   "seconds": 69.48,
+   "steps_max": 217,
+   "invariants": {
+    "CLE": {
+     "targets_conserved": true,
+     "carries_conserved": true,
+     "receptions_le_targets": true,
+     "team_rec_eq_sum_players": true,
+     "team_rec_yds_eq_sum_players": true,
+     "pass_td_eq_sum_rec_td": true,
+     "dropbacks_partition": true,
+     "plays_partition": true,
+     "third_conv_le_att": true,
+     "off_td_le_rz_or_long": true,
+     "finite": true,
+     "non_degenerate": true,
+     "excluded_players_modeled": []
+    },
+    "LV": {
+     "targets_conserved": true,
+     "carries_conserved": true,
+     "receptions_le_targets": true,
+     "team_rec_eq_sum_players": true,
+     "team_rec_yds_eq_sum_players": true,
+     "pass_td_eq_sum_rec_td": true,
+     "dropbacks_partition": true,
+     "plays_partition": true,
+     "third_conv_le_att": true,
+     "off_td_le_rz_or_long": true,
+     "finite": true,
+     "non_degenerate": true,
+     "excluded_players_modeled": []
+    },
+    "game": {
+     "no_tie_without_ot_bookkeeping": true,
+     "trials": 100000
+    }
+   },
+   "script_frequency": {
+    "CLE": {
+     "trailing_8plus": 0.2082,
+     "within_7": 0.48367,
+     "leading_8plus": 0.30813
+    },
+    "LV": {
+     "trailing_8plus": 0.30813,
+     "within_7": 0.48367,
+     "leading_8plus": 0.2082
+    }
+   },
+   "peak_rss_mb_after": 1525.0
+  }
+ },
+ "runtime_seconds": 152.1,
+ "projection_ready": false,
+ "independent_of": [
+  "mc",
+  "gr",
+  "sp"
+ ],
+ "derived": false,
+ "note": "DOOE shares the spatial allocation structures (zones, P(i|zone), pools) but generates its own team volume, clock and drives; it is a distinct method from sp's NegBin volume model.",
+ "data_provenance": {
+  "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+  "fixtures/week8/phase_walk/src/pbp25.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+  "data/historical/nflverse/pbp_2026_w1_12_pulled_20261130T0230Z.parquet": "6a1d6f90ad6ca9a79a133d2b6bd61b2f30ade73390f4e06c44f786854c98a084"
+ },
+ "output_sha256": "0461fd35daa1818045d341c4665ba0f67e21bf83a7fcfa87289560a89ea66222"
+}

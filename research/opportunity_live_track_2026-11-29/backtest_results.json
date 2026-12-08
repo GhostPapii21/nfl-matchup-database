@@ -1,0 +1,1193 @@
+{
+ "sim_rec_70": {
+  "n": 383,
+  "predicted_avg": 0.121,
+  "hit_rate": 0.138,
+  "brier": 0.1,
+  "brier_flat": 0.1192,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 230,
+    "predicted": 0.035,
+    "hit": 0.048
+   },
+   {
+    "bucket": "10-20%",
+    "n": 79,
+    "predicted": 0.143,
+    "hit": 0.152
+   },
+   {
+    "bucket": "20-30%",
+    "n": 28,
+    "predicted": 0.245,
+    "hit": 0.25
+   },
+   {
+    "bucket": "30-40%",
+    "n": 19,
+    "predicted": 0.338,
+    "hit": 0.632
+   },
+   {
+    "bucket": "40-50%",
+    "n": 15,
+    "predicted": 0.449,
+    "hit": 0.267
+   },
+   {
+    "bucket": "50-60%",
+    "n": 7,
+    "predicted": 0.53,
+    "hit": 0.429
+   },
+   {
+    "bucket": "60-100%",
+    "n": 5,
+    "predicted": 0.655,
+    "hit": 0.8
+   }
+  ]
+ },
+ "sim_rec_80": {
+  "n": 383,
+  "predicted_avg": 0.09,
+  "hit_rate": 0.094,
+  "brier": 0.0746,
+  "brier_flat": 0.0852,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 273,
+    "predicted": 0.03,
+    "hit": 0.029
+   },
+   {
+    "bucket": "10-20%",
+    "n": 54,
+    "predicted": 0.135,
+    "hit": 0.222
+   },
+   {
+    "bucket": "20-30%",
+    "n": 28,
+    "predicted": 0.245,
+    "hit": 0.25
+   },
+   {
+    "bucket": "30-40%",
+    "n": 14,
+    "predicted": 0.357,
+    "hit": 0.286
+   },
+   {
+    "bucket": "40-50%",
+    "n": 9,
+    "predicted": 0.441,
+    "hit": 0.222
+   },
+   {
+    "bucket": "50-60%",
+    "n": 4,
+    "predicted": 0.567,
+    "hit": 0.75
+   },
+   {
+    "bucket": "60-100%",
+    "n": 1,
+    "predicted": 0.618,
+    "hit": 0
+   }
+  ]
+ },
+ "sim_rec_90": {
+  "n": 383,
+  "predicted_avg": 0.066,
+  "hit_rate": 0.07,
+  "brier": 0.0568,
+  "brier_flat": 0.0655,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 307,
+    "predicted": 0.026,
+    "hit": 0.026
+   },
+   {
+    "bucket": "10-20%",
+    "n": 41,
+    "predicted": 0.149,
+    "hit": 0.195
+   },
+   {
+    "bucket": "20-30%",
+    "n": 17,
+    "predicted": 0.253,
+    "hit": 0.294
+   },
+   {
+    "bucket": "30-40%",
+    "n": 13,
+    "predicted": 0.352,
+    "hit": 0.231
+   },
+   {
+    "bucket": "40-50%",
+    "n": 3,
+    "predicted": 0.483,
+    "hit": 0.667
+   },
+   {
+    "bucket": "50-60%",
+    "n": 2,
+    "predicted": 0.538,
+    "hit": 0.5
+   }
+  ]
+ },
+ "sim_rec_100": {
+  "n": 383,
+  "predicted_avg": 0.049,
+  "hit_rate": 0.044,
+  "brier": 0.0358,
+  "brier_flat": 0.0424,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 324,
+    "predicted": 0.02,
+    "hit": 0.009
+   },
+   {
+    "bucket": "10-20%",
+    "n": 32,
+    "predicted": 0.14,
+    "hit": 0.25
+   },
+   {
+    "bucket": "20-30%",
+    "n": 16,
+    "predicted": 0.24,
+    "hit": 0.125
+   },
+   {
+    "bucket": "30-40%",
+    "n": 6,
+    "predicted": 0.317,
+    "hit": 0.167
+   },
+   {
+    "bucket": "40-50%",
+    "n": 5,
+    "predicted": 0.435,
+    "hit": 0.6
+   }
+  ]
+ },
+ "sim_rec_median_bias": {
+  "n": 383,
+  "actual_minus_median_mean": 7.1,
+  "actual_minus_median_median": 0.0,
+  "actual_minus_mean_mean": 1.0
+ },
+ "sim_rec_top_median_bias": {
+  "n": 30,
+  "actual_minus_median_mean": 5.2,
+  "actual_minus_mean_mean": -3.2
+ },
+ "vs_book_rec": {
+  "n": 223,
+  "model_median_minus_line": -3.8,
+  "actual_minus_line_mean": 3.5,
+  "actual_minus_line_median": -1.5,
+  "over_hit": 0.475,
+  "mae_model_median": 20.0,
+  "mae_book_line": 19.3,
+  "mae_avg_of_both": 19.4,
+  "when_model_below_line_by_10plus": {
+   "n": 46,
+   "under_hit": 0.565
+  },
+  "when_model_above_line_by_10plus": {
+   "n": 11,
+   "over_hit": 0.545
+  }
+ },
+ "sim_rush_70": {
+  "n": 120,
+  "predicted_avg": 0.214,
+  "hit_rate": 0.275,
+  "brier": 0.1549,
+  "brier_flat": 0.1994,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 44,
+    "predicted": 0.041,
+    "hit": 0.091
+   },
+   {
+    "bucket": "10-20%",
+    "n": 24,
+    "predicted": 0.145,
+    "hit": 0.208
+   },
+   {
+    "bucket": "20-30%",
+    "n": 14,
+    "predicted": 0.254,
+    "hit": 0.214
+   },
+   {
+    "bucket": "30-40%",
+    "n": 17,
+    "predicted": 0.35,
+    "hit": 0.412
+   },
+   {
+    "bucket": "40-50%",
+    "n": 12,
+    "predicted": 0.451,
+    "hit": 0.417
+   },
+   {
+    "bucket": "50-60%",
+    "n": 5,
+    "predicted": 0.543,
+    "hit": 1
+   },
+   {
+    "bucket": "60-100%",
+    "n": 4,
+    "predicted": 0.68,
+    "hit": 1
+   }
+  ]
+ },
+ "sim_rush_80": {
+  "n": 120,
+  "predicted_avg": 0.163,
+  "hit_rate": 0.192,
+  "brier": 0.1182,
+  "brier_flat": 0.1549,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 55,
+    "predicted": 0.037,
+    "hit": 0.036
+   },
+   {
+    "bucket": "10-20%",
+    "n": 23,
+    "predicted": 0.141,
+    "hit": 0.174
+   },
+   {
+    "bucket": "20-30%",
+    "n": 19,
+    "predicted": 0.252,
+    "hit": 0.316
+   },
+   {
+    "bucket": "30-40%",
+    "n": 13,
+    "predicted": 0.347,
+    "hit": 0.231
+   },
+   {
+    "bucket": "40-50%",
+    "n": 6,
+    "predicted": 0.439,
+    "hit": 0.667
+   },
+   {
+    "bucket": "50-60%",
+    "n": 2,
+    "predicted": 0.52,
+    "hit": 1
+   },
+   {
+    "bucket": "60-100%",
+    "n": 2,
+    "predicted": 0.647,
+    "hit": 1
+   }
+  ]
+ },
+ "sim_rush_90": {
+  "n": 120,
+  "predicted_avg": 0.122,
+  "hit_rate": 0.15,
+  "brier": 0.1054,
+  "brier_flat": 0.1275,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 68,
+    "predicted": 0.033,
+    "hit": 0.059
+   },
+   {
+    "bucket": "10-20%",
+    "n": 21,
+    "predicted": 0.146,
+    "hit": 0.143
+   },
+   {
+    "bucket": "20-30%",
+    "n": 19,
+    "predicted": 0.244,
+    "hit": 0.158
+   },
+   {
+    "bucket": "30-40%",
+    "n": 7,
+    "predicted": 0.337,
+    "hit": 0.714
+   },
+   {
+    "bucket": "40-50%",
+    "n": 3,
+    "predicted": 0.419,
+    "hit": 0.667
+   },
+   {
+    "bucket": "50-60%",
+    "n": 2,
+    "predicted": 0.56,
+    "hit": 0.5
+   }
+  ]
+ },
+ "sim_rush_100": {
+  "n": 120,
+  "predicted_avg": 0.091,
+  "hit_rate": 0.117,
+  "brier": 0.0904,
+  "brier_flat": 0.1031,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 77,
+    "predicted": 0.028,
+    "hit": 0.065
+   },
+   {
+    "bucket": "10-20%",
+    "n": 25,
+    "predicted": 0.147,
+    "hit": 0.08
+   },
+   {
+    "bucket": "20-30%",
+    "n": 12,
+    "predicted": 0.234,
+    "hit": 0.25
+   },
+   {
+    "bucket": "30-40%",
+    "n": 4,
+    "predicted": 0.333,
+    "hit": 0.75
+   },
+   {
+    "bucket": "40-50%",
+    "n": 2,
+    "predicted": 0.471,
+    "hit": 0.5
+   }
+  ]
+ },
+ "sim_rush_median_bias": {
+  "n": 120,
+  "actual_minus_median_mean": 8.3,
+  "actual_minus_median_median": 1.0,
+  "actual_minus_mean_mean": 2.0
+ },
+ "sim_rush_top_median_bias": {
+  "n": 30,
+  "actual_minus_median_mean": 13.6,
+  "actual_minus_mean_mean": 6.5
+ },
+ "vs_book_rush": {
+  "n": 72,
+  "model_median_minus_line": -3.9,
+  "actual_minus_line_mean": 6.6,
+  "actual_minus_line_median": 1.0,
+  "over_hit": 0.5,
+  "mae_model_median": 26.1,
+  "mae_book_line": 25.0,
+  "mae_avg_of_both": 25.2,
+  "when_model_below_line_by_10plus": {
+   "n": 17,
+   "under_hit": 0.471
+  },
+  "when_model_above_line_by_10plus": {
+   "n": 3,
+   "over_hit": 0.667
+  }
+ },
+ "watch_rec_80": {
+  "n": 180,
+  "predicted_avg": 0.123,
+  "hit_rate": 0.1,
+  "brier": 0.0745,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 109,
+    "predicted": 0.041,
+    "hit": 0.018
+   },
+   {
+    "bucket": "10-20%",
+    "n": 34,
+    "predicted": 0.144,
+    "hit": 0.088
+   },
+   {
+    "bucket": "20-30%",
+    "n": 13,
+    "predicted": 0.242,
+    "hit": 0.385
+   },
+   {
+    "bucket": "30-40%",
+    "n": 15,
+    "predicted": 0.336,
+    "hit": 0.333
+   },
+   {
+    "bucket": "40-50%",
+    "n": 5,
+    "predicted": 0.446,
+    "hit": 0
+   },
+   {
+    "bucket": "50-60%",
+    "n": 2,
+    "predicted": 0.546,
+    "hit": 0.5
+   },
+   {
+    "bucket": "60-100%",
+    "n": 2,
+    "predicted": 0.644,
+    "hit": 1
+   }
+  ]
+ },
+ "watch_rec_100": {
+  "n": 180,
+  "predicted_avg": 0.063,
+  "hit_rate": 0.056,
+  "brier": 0.0416,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 144,
+    "predicted": 0.026,
+    "hit": 0.014
+   },
+   {
+    "bucket": "10-20%",
+    "n": 23,
+    "predicted": 0.153,
+    "hit": 0.174
+   },
+   {
+    "bucket": "20-30%",
+    "n": 7,
+    "predicted": 0.243,
+    "hit": 0.143
+   },
+   {
+    "bucket": "30-40%",
+    "n": 3,
+    "predicted": 0.318,
+    "hit": 0.333
+   },
+   {
+    "bucket": "40-50%",
+    "n": 3,
+    "predicted": 0.46,
+    "hit": 0.667
+   }
+  ]
+ },
+ "watch_rush_80": {
+  "n": 38,
+  "predicted_avg": 0.288,
+  "hit_rate": 0.368,
+  "brier": 0.2056,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 2,
+    "predicted": 0.057,
+    "hit": 0
+   },
+   {
+    "bucket": "10-20%",
+    "n": 11,
+    "predicted": 0.135,
+    "hit": 0.273
+   },
+   {
+    "bucket": "20-30%",
+    "n": 6,
+    "predicted": 0.247,
+    "hit": 0.333
+   },
+   {
+    "bucket": "30-40%",
+    "n": 7,
+    "predicted": 0.336,
+    "hit": 0.143
+   },
+   {
+    "bucket": "40-50%",
+    "n": 11,
+    "predicted": 0.437,
+    "hit": 0.636
+   },
+   {
+    "bucket": "60-100%",
+    "n": 1,
+    "predicted": 0.676,
+    "hit": 1
+   }
+  ]
+ },
+ "watch_rush_100": {
+  "n": 38,
+  "predicted_avg": 0.171,
+  "hit_rate": 0.237,
+  "brier": 0.1711,
+  "calibration": [
+   {
+    "bucket": "0-10%",
+    "n": 13,
+    "predicted": 0.061,
+    "hit": 0.154
+   },
+   {
+    "bucket": "10-20%",
+    "n": 11,
+    "predicted": 0.15,
+    "hit": 0.091
+   },
+   {
+    "bucket": "20-30%",
+    "n": 11,
+    "predicted": 0.261,
+    "hit": 0.364
+   },
+   {
+    "bucket": "30-40%",
+    "n": 2,
+    "predicted": 0.343,
+    "hit": 1
+   },
+   {
+    "bucket": "50-60%",
+    "n": 1,
+    "predicted": 0.5,
+    "hit": 0
+   }
+  ]
+ },
+ "stars": {
+  "1": {
+   "n": 21,
+   "pred80": 0.348,
+   "hit80": 0.238,
+   "hit100": 0.143,
+   "players": [
+    [
+     "DeVonta Smith",
+     "12_PHI_DAL",
+     200
+    ],
+    [
+     "Parker Washington",
+     "11_JAX_NYG",
+     103
+    ],
+    [
+     "Chris Olave",
+     "11_NO_CHI",
+     102
+    ],
+    [
+     "Omarion Hampton",
+     "11_NYJ_LAC",
+     89
+    ],
+    [
+     "Justin Jefferson",
+     "11_MIN_SF",
+     86
+    ],
+    [
+     "Braelon Allen",
+     "11_NYJ_LAC",
+     75
+    ],
+    [
+     "Zay Flowers",
+     "10_LAC_BAL",
+     74
+    ],
+    [
+     "Tetairoa McMillan",
+     "11_BAL_CAR",
+     71
+    ],
+    [
+     "Christian Watson",
+     "12_GB_LA",
+     65
+    ],
+    [
+     "Nico Collins",
+     "11_IND_HOU",
+     58
+    ],
+    [
+     "Carnell Tate",
+     "11_TEN_DAL",
+     58
+    ],
+    [
+     "Malik Nabers",
+     "11_JAX_NYG",
+     55
+    ],
+    [
+     "Rashee Rice",
+     "11_ARI_KC",
+     53
+    ],
+    [
+     "D'Andre Swift",
+     "11_NO_CHI",
+     51
+    ],
+    [
+     "Jaylen Warren",
+     "12_DEN_PIT",
+     46
+    ],
+    [
+     "Luther Burden III",
+     "12_CHI_DET",
+     44
+    ],
+    [
+     "Garrett Wilson",
+     "11_NYJ_LAC",
+     39
+    ],
+    [
+     "Bhayshul Tuten",
+     "11_JAX_NYG",
+     33
+    ],
+    [
+     "Kyle Monangai",
+     "11_NO_CHI",
+     18
+    ],
+    [
+     "Derrick Henry",
+     "10_LAC_BAL",
+     10
+    ],
+    [
+     "Luther Burden III",
+     "11_NO_CHI",
+     10
+    ]
+   ]
+  },
+  "2": {
+   "n": 15,
+   "pred80": 0.444,
+   "hit80": 0.4,
+   "hit100": 0.333,
+   "players": [
+    [
+     "Amon-Ra St. Brown",
+     "12_CHI_DET",
+     146
+    ],
+    [
+     "Chuba Hubbard",
+     "11_BAL_CAR",
+     120
+    ],
+    [
+     "Tony Pollard",
+     "11_TEN_DAL",
+     110
+    ],
+    [
+     "Emmett Johnson",
+     "11_ARI_KC",
+     105
+    ],
+    [
+     "Javonte Williams",
+     "12_PHI_DAL",
+     101
+    ],
+    [
+     "Jahmyr Gibbs",
+     "11_TB_DET",
+     98
+    ],
+    [
+     "Emmett Johnson",
+     "12_KC_BUF",
+     72
+    ],
+    [
+     "Bucky Irving",
+     "11_TB_DET",
+     68
+    ],
+    [
+     "Javonte Williams",
+     "11_TEN_DAL",
+     67
+    ],
+    [
+     "George Pickens",
+     "12_PHI_DAL",
+     67
+    ],
+    [
+     "Tee Higgins",
+     "11_CIN_WAS",
+     43
+    ],
+    [
+     "DeVonta Smith",
+     "11_PIT_PHI",
+     41
+    ],
+    [
+     "Matthew Golden",
+     "12_GB_LA",
+     39
+    ],
+    [
+     "Amon-Ra St. Brown",
+     "11_TB_DET",
+     37
+    ],
+    [
+     "Jaylen Warren",
+     "11_PIT_PHI",
+     28
+    ]
+   ]
+  },
+  "3": {
+   "n": 7,
+   "pred80": 0.603,
+   "hit80": 0.857,
+   "hit100": 0.714,
+   "players": [
+    [
+     "Jahmyr Gibbs",
+     "12_CHI_DET",
+     205
+    ],
+    [
+     "CeeDee Lamb",
+     "12_PHI_DAL",
+     134
+    ],
+    [
+     "CeeDee Lamb",
+     "11_TEN_DAL",
+     132
+    ],
+    [
+     "James Cook",
+     "12_KC_BUF",
+     117
+    ],
+    [
+     "George Pickens",
+     "11_TEN_DAL",
+     102
+    ],
+    [
+     "James Cook",
+     "11_MIA_BUF",
+     89
+    ],
+    [
+     "Ja'Marr Chase",
+     "11_CIN_WAS",
+     31
+    ]
+   ]
+  }
+ },
+ "missed_80_games_not_starred": [
+  [
+   "Antonio Williams",
+   "11_CIN_WAS",
+   122,
+   0.079,
+   0.063
+  ],
+  [
+   "Jonah Coleman",
+   "11_LV_DEN",
+   111,
+   0.279,
+   0.222
+  ],
+  [
+   "Mike Evans",
+   "11_MIN_SF",
+   109,
+   0.297,
+   0.254
+  ],
+  [
+   "David Montgomery",
+   "11_IND_HOU",
+   107,
+   0.17,
+   0.187
+  ],
+  [
+   "Omarion Hampton",
+   "10_LAC_BAL",
+   105,
+   0.12,
+   0.102
+  ],
+  [
+   "Khalil Shakir",
+   "11_MIA_BUF",
+   101,
+   0.175,
+   0.107
+  ],
+  [
+   "Zay Flowers",
+   "11_BAL_CAR",
+   97,
+   0.257,
+   0.153
+  ],
+  [
+   "Derrick Henry",
+   "11_BAL_CAR",
+   94,
+   0.21,
+   0.201
+  ],
+  [
+   "Jameson Williams",
+   "11_TB_DET",
+   93,
+   0.209,
+   0.137
+  ],
+  [
+   "DJ Moore",
+   "11_MIA_BUF",
+   91,
+   0.258,
+   0.16
+  ],
+  [
+   "Rome Odunze",
+   "12_CHI_DET",
+   87,
+   0.232,
+   0.157
+  ],
+  [
+   "Tre Harris",
+   "10_LAC_BAL",
+   86,
+   0.112,
+   0.148
+  ],
+  [
+   "Breece Hall",
+   "11_NYJ_LAC",
+   86,
+   0.186,
+   0.171
+  ],
+  [
+   "Jakobi Meyers",
+   "11_JAX_NYG",
+   85,
+   0.154,
+   0.087
+  ],
+  [
+   "Mark Andrews",
+   "10_LAC_BAL",
+   82,
+   0.05,
+   0.021
+  ]
+ ],
+ "fd_rec_80": {
+  "n": 116,
+  "book_break_even_avg": 0.197,
+  "hit_rate": 0.138,
+  "sim_avg": 0.141,
+  "brier_book": 0.1032,
+  "brier_sim": 0.1047,
+  "brier_blend": 0.1021,
+  "watch_n": 105,
+  "brier_watch": 0.1048,
+  "brier_book_same_rows": 0.1045,
+  "sim_edge5_bets": {
+   "n": 7,
+   "hit": 0.143,
+   "roi": 0.858
+  },
+  "blend_edge3_bets": {
+   "n": 2,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "fd_rush_80": {
+  "n": 47,
+  "book_break_even_avg": 0.293,
+  "hit_rate": 0.319,
+  "sim_avg": 0.223,
+  "brier_book": 0.1547,
+  "brier_sim": 0.1836,
+  "brier_blend": 0.1666,
+  "watch_n": 35,
+  "brier_watch": 0.2172,
+  "brier_book_same_rows": 0.1917,
+  "sim_edge5_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  },
+  "blend_edge3_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "fd_rec_100": {
+  "n": 75,
+  "book_break_even_avg": 0.16,
+  "hit_rate": 0.12,
+  "sim_avg": 0.112,
+  "brier_book": 0.0955,
+  "brier_sim": 0.0943,
+  "brier_blend": 0.0933,
+  "watch_n": 72,
+  "brier_watch": 0.0929,
+  "brier_book_same_rows": 0.099,
+  "sim_edge5_bets": {
+   "n": 5,
+   "hit": 0,
+   "roi": -1
+  },
+  "blend_edge3_bets": {
+   "n": 3,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "fd_rush_100": {
+  "n": 38,
+  "book_break_even_avg": 0.208,
+  "hit_rate": 0.263,
+  "sim_avg": 0.147,
+  "brier_book": 0.1721,
+  "brier_sim": 0.199,
+  "brier_blend": 0.1854,
+  "watch_n": 34,
+  "brier_watch": 0.1891,
+  "brier_book_same_rows": 0.1716,
+  "sim_edge5_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  },
+  "blend_edge3_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "fd_rec_70": {
+  "n": 134,
+  "book_break_even_avg": 0.23,
+  "hit_rate": 0.172,
+  "sim_avg": 0.169,
+  "brier_book": 0.1256,
+  "brier_sim": 0.1286,
+  "brier_blend": 0.1249,
+  "sim_edge5_bets": {
+   "n": 5,
+   "hit": 0.2,
+   "roi": 0.701
+  },
+  "blend_edge3_bets": {
+   "n": 4,
+   "hit": 0.25,
+   "roi": 1.126
+  }
+ },
+ "fd_rush_70": {
+  "n": 50,
+  "book_break_even_avg": 0.355,
+  "hit_rate": 0.42,
+  "sim_avg": 0.275,
+  "brier_book": 0.2043,
+  "brier_sim": 0.2371,
+  "brier_blend": 0.2179,
+  "sim_edge5_bets": {
+   "n": 4,
+   "hit": 0.25,
+   "roi": 0.55
+  },
+  "blend_edge3_bets": {
+   "n": 1,
+   "hit": 1,
+   "roi": 5.2
+  }
+ },
+ "fd_rec_90": {
+  "n": 97,
+  "book_break_even_avg": 0.173,
+  "hit_rate": 0.134,
+  "sim_avg": 0.122,
+  "brier_book": 0.105,
+  "brier_sim": 0.1065,
+  "brier_blend": 0.1044,
+  "sim_edge5_bets": {
+   "n": 4,
+   "hit": 0,
+   "roi": -1
+  },
+  "blend_edge3_bets": {
+   "n": 3,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "fd_rush_90": {
+  "n": 46,
+  "book_break_even_avg": 0.233,
+  "hit_rate": 0.261,
+  "sim_avg": 0.17,
+  "brier_book": 0.1502,
+  "brier_sim": 0.1794,
+  "brier_blend": 0.1638,
+  "sim_edge5_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  },
+  "blend_edge3_bets": {
+   "n": 1,
+   "hit": 0,
+   "roi": -1
+  }
+ },
+ "focus_history": [
+  {
+   "player": "Chris Olave",
+   "game_id": "2026_10_CAR_NO",
+   "proj_median": 69.7,
+   "main_line": null,
+   "actual": 30,
+   "w_p80": null,
+   "stars": null,
+   "p80_sim": 0.412,
+   "p100_sim": 0.273
+  },
+  {
+   "player": "Ja'Marr Chase",
+   "game_id": "2026_10_PIT_CIN",
+   "proj_median": 64.6,
+   "main_line": null,
+   "actual": 231,
+   "w_p80": null,
+   "stars": null,
+   "p80_sim": 0.381,
+   "p100_sim": 0.256
+  },
+  {
+   "player": "Tee Higgins",
+   "game_id": "2026_10_PIT_CIN",
+   "proj_median": 60.2,
+   "main_line": null,
+   "actual": 66,
+   "w_p80": null,
+   "stars": null,
+   "p80_sim": 0.345,
+   "p100_sim": 0.226
+  },
+  {
+   "player": "Jaxon Smith-Njigba",
+   "game_id": "2026_10_SEA_LV",
+   "proj_median": 93.7,
+   "main_line": null,
+   "actual": 171,
+   "w_p80": null,
+   "stars": null,
+   "p80_sim": 0.596,
+   "p100_sim": 0.451
+  },
+  {
+   "player": "Ja'Marr Chase",
+   "game_id": "2026_11_CIN_WAS",
+   "proj_median": 85.2,
+   "main_line": 100.5,
+   "actual": 31,
+   "w_p80": 0.576,
+   "stars": 3,
+   "p80_sim": 0.561,
+   "p100_sim": 0.417
+  },
+  {
+   "player": "Tee Higgins",
+   "game_id": "2026_11_CIN_WAS",
+   "proj_median": 59.2,
+   "main_line": 75.5,
+   "actual": 43,
+   "w_p80": 0.407,
+   "stars": 2,
+   "p80_sim": 0.353,
+   "p100_sim": 0.227
+  },
+  {
+   "player": "Chris Olave",
+   "game_id": "2026_11_NO_CHI",
+   "proj_median": 51.8,
+   "main_line": 68.5,
+   "actual": 102,
+   "w_p80": 0.316,
+   "stars": 1,
+   "p80_sim": 0.254,
+   "p100_sim": 0.145
+  }
+ ]
+}

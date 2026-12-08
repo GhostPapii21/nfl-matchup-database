@@ -1,0 +1,61 @@
+{
+  "schema": "v73-sharp-ngs-pff-audit-final/1",
+  "tested_branch_commit": "6dbbc497ea2022a9659ea8b63b0e3d52cdc0d4bd",
+  "game": "2026_12_NO_CIN",
+  "full_game_100k": {
+    "passed": true,
+    "cells": 12,
+    "trials_per_cell": 100000,
+    "sha256": "cd490c752348d25a5745520c64db3466c3700f5ba70c61d727b74eb774ec1b0e"
+  },
+  "scouting": {
+    "CIN": {
+      "sharp_2026": "MEASURED_PUBLIC_2026",
+      "pressure_allowed": 0.304,
+      "11_personnel": 0.52,
+      "qb_ngs_ttt": 2.6616,
+      "qb_ngs_latest_week": 8,
+      "pff_pass_block_status": "MISSING_LICENSED_EXPORT"
+    },
+    "NO": {
+      "sharp_2026": "MEASURED_PUBLIC_2026",
+      "pressure_allowed": 0.362,
+      "11_personnel": 0.71,
+      "qb_ngs_ttt": 2.6956,
+      "qb_ngs_latest_week": 7,
+      "pff_pass_block_status": "MISSING_LICENSED_EXPORT"
+    }
+  },
+  "scheduled_rehearsal": {
+    "tests_passed": 44,
+    "games_passed": 10,
+    "games_required": 10,
+    "all_ok": true,
+    "cells_per_game": 12,
+    "n_per_cell": 2000,
+    "weather_refreshed": 8,
+    "weather_source_missing": [
+      "2026_12_ATL_MIN",
+      "2026_12_NE_LAC"
+    ],
+    "game_output_checksums": {
+      "2026_12_ATL_MIN": "b9e574a8ffe26e59",
+      "2026_12_BAL_HOU": "5b4fb73f761f1120",
+      "2026_12_LV_CLE": "17cfceeb2067e365",
+      "2026_12_NE_LAC": "b53652a7b7e1afb6",
+      "2026_12_NO_CIN": "8808fa9e4933ab61",
+      "2026_12_NYG_IND": "a08e5f575f1daf05",
+      "2026_12_NYJ_MIA": "df1f04d99313c302",
+      "2026_12_SEA_SF": "9055efa1876c1c31",
+      "2026_12_TEN_JAX": "baf505179648b27c",
+      "2026_12_WAS_ARI": "84c9bfab5d3ed95a"
+    }
+  },
+  "not_verified": [
+    "licensed PFF detailed OL grades / first-read / all-routes depth",
+    "current week 12 NGS completeness",
+    "V7.3 holdout calibration",
+    "live inactives, lineup and odds refresh"
+  ],
+  "projection_ready": false
+}

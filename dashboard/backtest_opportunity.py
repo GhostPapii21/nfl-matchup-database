@@ -30,8 +30,8 @@ if str(ROOT) not in sys.path:
 from dashboard import opportunity as O  # noqa: E402
 
 CACHE = ROOT / "pregame" / ".cache"
-REC_T = {"yards": (40, 60, 70, 80, 100), "receptions": (4, 6)}
-RUSH_T = {"yards": (50, 70, 90), "carries": (12, 15)}
+REC_T = {"yards": (40, 60, 70, 80, 90, 100), "receptions": (4, 6)}
+RUSH_T = {"yards": (50, 70, 80, 90, 100), "carries": (12, 15)}
 WINDOW = 8
 NS = 4000
 
@@ -121,7 +121,7 @@ def run_season(season, prev_season, rng_seed=0):
                                                  ypr=ypr * O.def_factor(d_ypr, pools["ypr"][P]), pool=pools["catch"][P], n=NS, seed=zlib.crc32(f'{season}{g.game_id}{pid}'.encode()))
                 act_y = float(now_rec.yards.get(pid, 0.0)) if pid in now_rec.index else 0.0
                 act_r = int(now_rec.receptions.get(pid, 0)) if pid in now_rec.index else 0
-                row = {"season": season, "week": int(g.week), "kind": "rec", "pos": P, "player": pid, "exp_targets": exp_t,
+                row = {"season": season, "week": int(g.week), "game_id": g.game_id, "team": team, "opp": opp, "kind": "rec", "pos": P, "player": pid, "exp_targets": exp_t,
                        "pred_yards_mean": float(yd.mean()), "actual_yards": act_y,
                        "actual_targets": int(now_rec.targets.get(pid, 0)) if pid in now_rec.index else 0, "games_prior": len(h), "share": su}
                 for t in REC_T["yards"]:
@@ -147,7 +147,7 @@ def run_season(season, prev_season, rng_seed=0):
                                             seed=zlib.crc32(f'{season}{g.game_id}{pid}r'.encode()))
                 act_y = float(now_ru.yards.get(pid, 0.0)) if pid in now_ru.index else 0.0
                 act_c = int(now_ru.carries.get(pid, 0)) if pid in now_ru.index else 0
-                row = {"season": season, "week": int(g.week), "kind": "rush", "pos": "RB", "player": pid, "exp_carries": exp_c,
+                row = {"season": season, "week": int(g.week), "game_id": g.game_id, "team": team, "opp": opp, "kind": "rush", "pos": "RB", "player": pid, "exp_carries": exp_c,
                        "pred_yards_mean": float(yd.mean()), "actual_yards": act_y,
                        "actual_carries": act_c, "games_prior": len(h), "share": su}
                 for t in RUSH_T["yards"]:

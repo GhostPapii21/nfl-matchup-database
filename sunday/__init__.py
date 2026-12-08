@@ -1,3 +1,5 @@
-"""Sunday research vertical slice. Research only; projection_ready stays false."""
+"""Local Sunday research commands (NFL-92).
 
-__all__ = ["decision"]
+`projection_ready` stays false. Nothing here schedules a job or calls GitHub Actions.
+The research-only decision board is `sunday.decision`.
+"""
