@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -19,6 +19,14 @@ THREE = {
     "2026_12_TEN_JAX": "2026-11-29T18:00:00+00:00",
     "2026_12_NE_LAC": "2026-11-29T21:05:00+00:00",
 }
+
+
+def _conflicting_games_csv(repo, game_id, agreed):
+    path = repo / "data" / "historical" / "nflverse" / "games.csv"
+    path.parent.mkdir(parents=True)
+    wrong = kickoff.parse_utc(agreed) + timedelta(hours=1)
+    path.write_text(f"game_id,gameday,gametime\n{game_id},{wrong.astimezone(kickoff.ET):%Y-%m-%d,%H:%M}\n")
+    return path, wrong.isoformat()
 
 
 @pytest.mark.parametrize("game_id,agreed", list(THREE.items()))
@@ -37,8 +45,6 @@ def test_official_schedule_is_canonical_and_not_a_pregame_capture(game_id, agree
     assert got["capture_before_this_kickoff"] is True
     assert got["originals"]["espn_event_date"]["kickoff_utc"] == agreed
     assert got["originals"]["possession_config"]["kickoff_utc"] == agreed
-    assert got["originals"]["nflverse_games_csv"]["kickoff_utc"] != agreed
-    assert any({row["left"], row["right"]} == {"nflverse_games_csv", "nfl_official_schedule"} for row in got["conflicts"])
     assert got["config_file_rewritten"] is False
     for path, raw in snapshots.items():
         assert path.read_bytes() == raw
@@ -53,11 +59,17 @@ def test_nfl_schedule_capture_is_the_only_canonical_clock(tmp_path):
         "games": {"2026_12_LV_CLE": "2026-11-30T01:20:00+00:00"},
     }))
     packet = json.loads((ROOT / "pregame" / "packets" / "2026_12_LV_CLE" / "packet.json").read_text())
-    got = kickoff.resolve(ROOT, "2026_12_LV_CLE", packet, nfl_schedule_path=capture)
+    schedule, wrong = _conflicting_games_csv(tmp_path, "2026_12_LV_CLE", "2026-11-30T01:20:00+00:00")
+    original = schedule.read_bytes()
+    got = kickoff.resolve(tmp_path, "2026_12_LV_CLE", packet, nfl_schedule_path=capture)
     assert got["verification"] == "VERIFIED"
     assert got["source"] == "nfl_official_schedule"
     assert got["canonical_kickoff_utc"] == "2026-11-30T01:20:00+00:00"
-    assert any(row["left"] == "nflverse_games_csv" for row in got["conflicts"])
+    assert got["originals"]["nflverse_games_csv"]["kickoff_utc"] == wrong
+    assert any({row["left"], row["right"]} == {"nflverse_games_csv", "nfl_official_schedule"}
+               for row in got["conflicts"])
+    assert got["schedule_file_rewritten"] is False
+    assert schedule.read_bytes() == original
 
 
 def test_blocked_component_is_not_executed_or_pass(tmp_path):

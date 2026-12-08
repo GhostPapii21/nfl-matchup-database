@@ -9,12 +9,12 @@ at least +3 points over break-even, a 95% CI on the edge above zero, and at leas
   * spot      = a grading/results/<game>.jsonl row of kind flagged_prop or team_market with result win/loss
                 (pushes and 'unknown' excluded) AND a numeric bet_price whose pull time is before kickoff
   * never saw = weeks >= HOLDOUT_FIRST_WEEK (the protocol says weeks 1-9 of 2026 were seen during development)
-  * edge      = mean(win - break_even), in points; CI = percentile bootstrap, 20,000 resamples, seed 0
+  * edge      = mean(win - break_even), in points; CI = whole-game percentile bootstrap, 20,000 resamples, seed 0
 Every number in the report is computed from committed files and cites them; missing data is 'unknown', never 0.
 """
 from __future__ import annotations
 
-import argparse, json, random, re
+import argparse, json, math, random, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,7 +60,7 @@ def spots(results_dir: Path = RESULTS):
                 excluded["push_or_unknown"] += 1; continue
             bp = r.get("bet_price") or {}
             price = bp.get("value")
-            if not isinstance(price, (int, float)) or abs(price) < 100:
+            if not isinstance(price, (int, float)) or not math.isfinite(price) or abs(price) < 100:
                 excluded["no_real_price"] += 1; continue
             pulled, ko = _utc(bp.get("pulled_utc")), _utc(r.get("kickoff_utc"))
             if pulled is None or ko is None or pulled >= ko:
@@ -74,12 +74,26 @@ def spots(results_dir: Path = RESULTS):
     return out, excluded
 
 
-def _boot_ci(vals, n=20000, seed=0):
-    if len(vals) < 2:
+def _game_boot_ci(clusters, n=20000, seed=0):
+    """Keep all correlated quote observations together within each draw.
+
+    Recompute the spot-weighted edge with the sampled denominator, rather
+    than taking an unweighted mean of game means for unequal game sizes.
+    """
+    totals = [(math.fsum(v), len(v)) for _, v in sorted(clusters.items())]
+    k = len(totals)
+    if k < 2:
         return None, None
     rng = random.Random(seed)
-    k = len(vals)
-    means = sorted(sum(vals[rng.randrange(k)] for _ in range(k)) / k for _ in range(n))
+    means = []
+    for _ in range(n):
+        num, den = 0.0, 0
+        for _ in range(k):
+            total, count = totals[rng.randrange(k)]
+            num += total
+            den += count
+        means.append(num / den)
+    means.sort()
     return means[int(0.025 * n)], means[int(0.975 * n) - 1]
 
 
@@ -93,13 +107,16 @@ def market_table(sp):
         n = len(ss)
         diffs = [(1.0 if s["win"] else 0.0) - s["break_even"] for s in ss]
         edge = 100 * sum(diffs) / n if n else None
-        lo, hi = _boot_ci(diffs)
+        clusters = {}
+        for spot, delta in zip(ss, diffs):
+            clusters.setdefault(spot["game_id"], []).append(delta)
+        lo, hi = _game_boot_ci(clusters)
         weeks = sorted({s["week"] for s in ss})
         checks = {"spots>=30": n >= RULE["min_spots"],
                   "edge>=+3pts": edge is not None and edge >= RULE["min_edge_points"],
                   "ci_lower>0": lo is not None and lo > RULE["ci_lower_above"],
                   "weeks>=4": len(weeks) >= RULE["min_weeks"]}
-        rows.append({"market": m, "spots": n, "wins": sum(s["win"] for s in ss),
+        rows.append({"market": m, "spots": n, "independent_games": len(clusters), "wins": sum(s["win"] for s in ss),
                      "hit_rate": None if not n else round(sum(s["win"] for s in ss) / n, 4),
                      "mean_break_even": None if not n else round(sum(s["break_even"] for s in ss) / n, 4),
                      "edge_points": None if edge is None else round(edge, 2),
@@ -360,7 +377,7 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
             "report_only": True, "projection_ready_flag": flags.get("projection_ready"),
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
-            "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
+            "market_rule": RULE, "edge_ci_method": "whole_game_percentile_bootstrap_20000_seed0", "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
             "evidence_boundary": eb}
 
 
@@ -398,9 +415,9 @@ def render(r: dict) -> str:
         L.append(f"| {c['criterion']} | {yn(c['pass'])} | {c['evidence']} | {c['note']} |")
     L += ["", "## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, "
           "CI > 0, >= 4 weeks)", "", f"Unseen = week >= {r['holdout_first_week']}. Excluded rows: {r['spots_excluded']}.", "",
-          "| Market | Spots | Hit | Mean BE | Edge (pts) | 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+          "| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for m in r["markets"]:
-        L.append(f"| {m['market']} | {m['spots']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
+        L.append(f"| {m['market']} | {m['spots']} | {m['independent_games']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
                  f"{m['mean_break_even'] if m['mean_break_even'] is not None else 'unknown'} | "
                  f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m['ci95_points'] or 'unknown'} | "
                  f"{','.join(map(str, m['weeks'])) or '-'} | {'YES' if m['live'] else 'no'} |")

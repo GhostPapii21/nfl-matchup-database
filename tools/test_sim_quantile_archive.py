@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.sim_quantile_archive import _records, export, ingest
+from tools.sim_quantile_archive import _records, discover_paths, export, ingest, init
 
 
 class QuantileArchiveTests(unittest.TestCase):
@@ -115,6 +115,36 @@ class QuantileArchiveTests(unittest.TestCase):
                 init(conn)
                 migrated = conn.execute("SELECT source_section,method,raw_samples_status FROM distributions").fetchone()
             self.assertEqual(migrated, ("records", "mc", "NOT_STORED"))
+
+
+    def test_discovers_raw_spatial_excluding_receipts(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "runs" / "week13"
+            path.mkdir(parents=True)
+            spatial = path / "sample.sp.json"
+            spatial.write_text(json.dumps({"records": [
+                {"method": "sp", "distribution": {"p15": 8, "p20": 13}},
+                {"method": "sp", "execution_status": "REFUSED", "distribution": None}
+            ]}))
+            (path / "sample.sp_receipt.json").write_text("{}")
+            self.assertEqual(discover_paths(Path(td)), [spatial])
+            db = path / "archive.sqlite"
+            self.assertEqual(ingest([spatial], db), 1)
+            self.assertEqual(ingest([spatial], db), 0)
+            with sqlite3.connect(db) as conn:
+                self.assertEqual(conn.execute("SELECT p15,p20,p99 FROM distributions").fetchall(), [(8, 13, None)])
+
+    def test_additive_migration_preserves_legacy_source_bytes_and_unknowns(self):
+        raw = ['{"distribution":{"p15":1,"p20":2}}', '{"distribution":{"p15":3}}', "bad-json"]
+        with sqlite3.connect(":memory:") as conn:
+            conn.execute("""CREATE TABLE distributions (
+              source_sha256 TEXT, source_section TEXT, record_index INTEGER,
+              scenario_probabilities_json TEXT, source_record_json TEXT,
+              PRIMARY KEY(source_sha256,source_section,record_index))""")
+            conn.executemany("INSERT INTO distributions VALUES ('sha','records',?,'{}',?)", enumerate(raw))
+            init(conn); init(conn)
+            rows = conn.execute("SELECT p15,p20,source_record_json FROM distributions ORDER BY record_index").fetchall()
+        self.assertEqual(rows, [(1, 2, raw[0]), (3, None, raw[1]), (None, None, raw[2])])
 
 
 if __name__ == "__main__":

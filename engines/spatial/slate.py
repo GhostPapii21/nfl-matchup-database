@@ -18,6 +18,8 @@ import time
 
 import numpy as np
 
+from engines.exact_market import require_fresh_output, retained
+
 from . import data as D
 from .build import Context, VARIANTS, team_spec
 from .census import census
@@ -57,11 +59,17 @@ def player_markets(o, i, j_rush):
     return m
 
 
-def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
+def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, exact_markets=False):
     t0 = time.time()
+    if exact_markets:
+        require_fresh_output(out_dir, gid)
     fz = json.load(open(path))
     meta = fz["meta"]
     g = meta["game"]
+    personnel = {}
+    if g.get("personnel_receipt") or (g.get("personnel_scenario") or {}).get("ledger_fingerprint"):
+        from personnel.scenario_adapter import verified_frozen_personnel
+        personnel = verified_frozen_personnel(g)
     home, away = g["home"], g["away"]
     exclude = set(g.get("exclude", []))
     implied = g.get("implied", {})
@@ -86,6 +94,12 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         qbs[tm] = qb
         specs[tm] = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS["V3_plus_def_completion"])
+        if g.get("workload"):   # opt-in personnel scenario carried in the frozen sim_v7 JSON (absent by default)
+            from .workload import apply_workload
+            if g.get("personnel_receipt"):
+                specs[tm].canonical_workload = dict(g["workload"])
+            else:
+                specs[tm] = apply_workload(specs[tm], g["workload"])
     res = {m: simulate_game(specs[home], specs[away], mu, ctx.vol.margin_sd, n, seed, mode=m) for m in MODES}
     checks = {}
     records, impact, heat = [], [], {}
@@ -117,13 +131,16 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
                 base_rec = dict(game_id=gid, player_id=pid, player_name=nm, team=tm, position=sp.pos[i],
                                 method="sp", market=market, trial_count=n, seed=seed, source_cutoff=cutoff,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
+                keep = exact_markets and not (market == "rush_rec_yds" and j is None)
                 for mode in MODES:
                     records.append({**base_rec, "mode": mode, "scenario": "unconditional",
-                                    "distribution": summarize(mk[mode][market], lines)})
+                                    "distribution": summarize(mk[mode][market], lines),
+                                    **retained(keep, mk[mode][market], stat_basis="native_spatial_player")})
                 for k in range(3):
                     records.append({**base_rec, "mode": "matchup", "scenario": SCRIPTS[k],
                                     "scenario_frequency": float((scr == k).mean()),
-                                    "distribution": summarize(x[scr == k], lines)})
+                                    "distribution": summarize(x[scr == k], lines),
+                                    **retained(keep, x[scr == k], stat_basis="native_spatial_player")})
             # paired (CRN) matchup impact, decomposed: opportunity (direction tilt) vs completion/efficiency
             y = {m: mk[m]["rec_yds"] for m in MODES}
             t = {m: mk[m]["targets"] for m in MODES}
@@ -142,6 +159,33 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
                 p_suppressed_below_half_line=float((y["matchup"] <= 0.5 * L).mean()) if L else None,
                 p_over_line_matchup=float((y["matchup"] > L).mean()) if L else None,
                 p_over_line_neutral=float((y["neutral"] > L).mean()) if L else None))
+        if exact_markets and qbs[tm] in sp.rushers:
+            qb = qbs[tm]
+            j_qb = sp.rushers.index(qb)
+            for mode, ar in o.items():
+                # The Spatial team model omits non-targeted pass attempts and
+                # scramble TDs. Neither receives a manufactured market row.
+                qb_series = {
+                    "pass_cmp": ar["rec"].sum(1),
+                    "pass_yds": ar["rec_yds"].sum(1),
+                    "pass_td": ar["rec_td"].sum(1),
+                    "rush_att": ar["carries"][:, j_qb] + ar["scr"],
+                    "rush_yds": ar["rush_yds"][:, j_qb] + ar["scr_yds"],
+                }
+                for market, values in qb_series.items():
+                    base = dict(game_id=gid, player_id=qb, player_name=names.get(qb, qb), team=tm, position="QB",
+                                method="sp", market=market, mode=mode, trial_count=n, seed=seed,
+                                source_cutoff=cutoff, projection_ready=False,
+                                calibration_status="EXPERIMENTAL_UNVALIDATED")
+                    def append(scenario, values, **extra):
+                        records.append({**base, **extra, "scenario": scenario, "distribution": summarize(values, []),
+                                        **retained(True, values, stat_basis="native_spatial_player")})
+                    append("unconditional", values)
+                    if mode == "matchup":
+                        for k, scenario in enumerate(SCRIPTS):
+                            mask = scr == k
+                            if mask.any():
+                                append(scenario, values[mask], scenario_frequency=float(mask.mean()))
         tt = int(o["matchup"]["rec_td"].sum())
         checks[tm]["team_rec_td_eq_sum_players"] = bool(tt == int(o["matchup"]["rec_td"].sum(1).sum()))
     os.makedirs(out_dir, exist_ok=True)
@@ -149,6 +193,8 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
                    frozen_input=path, frozen_input_sha256=_sha(path), cutoff=cutoff, margin_mu_home=mu,
                    invariants=checks, runtime_seconds=round(time.time() - t0, 1), projection_ready=False,
                    data_provenance=D.provenance())
+    if personnel:
+        receipt["personnel_receipt"] = personnel
     json.dump(dict(meta=receipt, records=records), open(os.path.join(out_dir, f"{gid}.sp.json"), "w"))
     json.dump(impact, open(os.path.join(out_dir, f"{gid}.sp_impact.json"), "w"), indent=1)
     json.dump(heat, open(os.path.join(out_dir, f"{gid}.sp_heatmap.json"), "w"))
@@ -167,6 +213,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261129)
     ap.add_argument("--out", required=True)
     ap.add_argument("--games", nargs="*")
+    ap.add_argument("--exact-markets", action="store_true", help="retain exact native research counts")
     a = ap.parse_args(argv)
     ctx = Context(a.cutoff)
     games = frozen_games(a.frozen, a.late)
@@ -174,7 +221,7 @@ def main(argv=None):
     for gid, path in games.items():
         if a.games and gid not in a.games:
             continue
-        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx)
+        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx, exact_markets=a.exact_markets)
         man.append({k: r[k] for k in ("game_id", "trials", "runtime_seconds", "frozen_input_sha256", "invariants")})
         print(gid, r["runtime_seconds"], "s", flush=True)
     json.dump(man, open(os.path.join(a.out, "sp_manifest.json"), "w"), indent=1)

@@ -18,6 +18,7 @@ import time
 
 import numpy as np
 
+from engines.exact_market import require_fresh_output, retained
 from engines.spatial.build import Context
 from engines.spatial.data import player_names
 from engines.spatial.slate import frozen_games
@@ -109,9 +110,15 @@ def invariants(r, tins, home, away):
     return inv
 
 
-def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
+def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None, *, exact_markets=False):
+    if exact_markets:
+        require_fresh_output(out_dir, gid)
     fz = json.load(open(path))
     meta = fz["meta"]
+    personnel = {}
+    if meta["game"].get("personnel_receipt") or (meta["game"].get("personnel_scenario") or {}).get("ledger_fingerprint"):
+        from personnel.scenario_adapter import verified_frozen_personnel
+        personnel = verified_frozen_personnel(meta["game"])
     tins, home, away = teams_slate(ctx, gid, meta, CUTOFF)
     excl = set(meta["game"].get("exclude", []))
     names = player_names()
@@ -124,6 +131,13 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
         sec = time.time() - t0
         mg = r[home]["points"] - r[away]["points"]
         inv = invariants(r, tins, home, away)
+        if exact_markets:
+            for market, values in (("home_margin", mg), ("total_points", r[home]["points"] + r[away]["points"])):
+                recs.append(dict(game_id=gid, player_id=None, market=market, method=vn,
+                                 trial_count=n, seed=seed, source_cutoff=CUTOFF, projection_ready=False,
+                                 calibration_status="EXPERIMENTAL_UNVALIDATED", scenario="unconditional",
+                                 distribution=summarize(values),
+                                 **retained(True, values, stat_basis="native_dooe_scores_including_simulated_overtime")))
         for tm in (home, away):
             inv[tm]["excluded_players_modeled"] = sorted(set(tins[tm].spec.players) & excl)
         script_freq = {}
@@ -137,23 +151,37 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                 base = dict(game_id=gid, team=tm, player_id=None, market=f"team_{m}", method=vn, trial_count=n,
                             seed=seed, source_cutoff=CUTOFF, projection_ready=False,
                             calibration_status="EXPERIMENTAL_UNVALIDATED")
-                recs.append({**base, "scenario": "unconditional", "distribution": summarize(ts[m])})
+                recs.append({**base, "scenario": "unconditional", "distribution": summarize(ts[m]),
+                             **retained(exact_markets and m == "points", ts[m],
+                                        stat_basis="native_dooe_scores_including_simulated_overtime")})
                 for k in range(3):
                     recs.append({**base, "scenario": SCRIPTS[k], "scenario_frequency": float((sc == k).mean()),
-                                 "distribution": summarize(ts[m][sc == k]) if (sc == k).sum() > 1 else None})
+                                 "distribution": summarize(ts[m][sc == k]) if (sc == k).sum() > 1 else None,
+                                 **retained(exact_markets and m == "points", ts[m][sc == k],
+                                            stat_basis="native_dooe_scores_including_simulated_overtime")})
             sp = tins[tm].spec
             for i, pid in enumerate(sp.players[:-1]):
                 j = sp.rushers.index(pid) if pid in sp.rushers else None
                 ps = player_series(o, i, j, pid == tins[tm].qb)
-                for m in PLAYER_MARKETS:
+                markets = PLAYER_MARKETS
+                if exact_markets:
+                    ps["touchdowns"] = ps["rec_td"] + ps["rush_td"]
+                    markets += ("touchdowns",)
+                    if j is not None:
+                        ps["rush_rec_yds"] = ps["rec_yds"] + ps["rush_yds"]
+                        markets += ("rush_rec_yds",)
+                for m in markets:
+                    keep = exact_markets and not (j is None and m in {"rush_att", "rush_yds", "rush_td"})
                     base = dict(game_id=gid, team=tm, player_id=pid, player_name=names.get(pid, pid), position=sp.pos[i],
                                 market=m, method=vn, trial_count=n, seed=seed, source_cutoff=CUTOFF,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
-                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(ps[m], THRESH.get(m, ()))})
+                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(ps[m], THRESH.get(m, ())),
+                                 **retained(keep, ps[m], stat_basis="native_dooe_player")})
                     for k in range(3):
                         msk = sc == k
                         recs.append({**base, "scenario": SCRIPTS[k], "scenario_frequency": float(msk.mean()),
-                                     "distribution": summarize(ps[m][msk], THRESH.get(m, ())) if msk.sum() > 1 else None})
+                                     "distribution": summarize(ps[m][msk], THRESH.get(m, ())) if msk.sum() > 1 else None,
+                                     **retained(keep, ps[m][msk], stat_basis="native_dooe_player")})
             # QB who is not a receiver: rushing only
             qb = tins[tm].qb
             if qb not in sp.players and qb in sp.rushers:
@@ -165,7 +193,15 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                     base = dict(game_id=gid, team=tm, player_id=qb, player_name=names.get(qb, qb), position="QB",
                                 market=m, method=vn, trial_count=n, seed=seed, source_cutoff=CUTOFF,
                                 projection_ready=False, calibration_status="EXPERIMENTAL_UNVALIDATED")
-                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(v, THRESH.get(m, ()))})
+                    recs.append({**base, "scenario": "unconditional", "distribution": summarize(v, THRESH.get(m, ())),
+                                 **retained(exact_markets, v, stat_basis="native_dooe_player")})
+                    if exact_markets:
+                        for k, scenario in enumerate(SCRIPTS):
+                            mask = sc == k
+                            if mask.any():
+                                recs.append({**base, "scenario": scenario, "scenario_frequency": float(mask.mean()),
+                                             "distribution": summarize(v[mask], THRESH.get(m, ())),
+                                             **retained(True, v[mask], stat_basis="native_dooe_player")})
         res[vn] = dict(seconds=round(sec, 2), steps_max=r["steps_max"], invariants=inv, script_frequency=script_freq,
                        peak_rss_mb_after=round(rss_mb(), 1))
         if keep_dir:
@@ -196,6 +232,8 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                    note="DOOE shares the spatial allocation structures (zones, P(i|zone), pools) but generates its own "
                         "team volume, clock and drives; it is a distinct method from sp's NegBin volume model.",
                    data_provenance=D.provenance())
+    if personnel:
+        receipt["personnel_receipt"] = personnel
     json.dump(dict(meta=receipt, records=recs), open(doc_path, "w"))
     receipt["output_sha256"] = hashlib.sha256(open(doc_path, "rb").read()).hexdigest()
     json.dump(receipt, open(os.path.join(out_dir, f"{gid}.dooe_receipt.json"), "w"), indent=1, default=str)
@@ -212,6 +250,7 @@ def main(argv=None):
     ap.add_argument("--frozen", default=None, help="frozen sim_v7 dir (default: the Week 12 Sunday slate)")
     ap.add_argument("--late", default=None)
     ap.add_argument("--cutoff", default=None, help="first date NOT used by any fitted input")
+    ap.add_argument("--exact-markets", action="store_true", help="retain exact native research counts")
     a = ap.parse_args(argv)
     global FROZEN, LATE, CUTOFF
     if a.frozen:
@@ -229,7 +268,7 @@ def main(argv=None):
     for gid, path in frozen_games(FROZEN, LATE).items():
         if a.games and gid not in a.games:
             continue
-        r = run_game(gid, path, a.n, a.seed, a.out, ctx, fits, lats, a.keep)
+        r = run_game(gid, path, a.n, a.seed, a.out, ctx, fits, lats, a.keep, exact_markets=a.exact_markets)
         man["games"].append(dict(game_id=gid, runtime_seconds=r["runtime_seconds"],
                                  per_variant={k: {kk: v[kk] for kk in ("seconds", "steps_max", "peak_rss_mb_after")}
                                               for k, v in r["per_variant"].items()},

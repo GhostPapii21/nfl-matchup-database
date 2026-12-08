@@ -132,7 +132,9 @@ def run_game(*, repo: Path, game_id: str, out_dir: Path, as_of: datetime, market
             load_error=load_error, entry=entry, as_of=as_of, market=market, out_dir=out_dir,
             min_free_mb=min_free_mb, command=cmd)
         free = packet.pop("_disk_free_bytes", None)
-        if invoke_stack and pk is not None:
+        # A rejected or missing preflight must not become an analytical input.
+        # Still emit the per-game refusal/report and keep the slate isolated.
+        if invoke_stack and pk is not None and packet.get("result") in {"PASS", "PARTIAL"}:
             from sunday.stack import run_stack
             manifest = run_stack(repo=repo, game_id=game_id, packet=pk, out_dir=out_dir, as_of=as_of,
                                  command=cmd, possession_n=possession_n, period_n=period_n, player_n=player_n)
