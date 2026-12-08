@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-07T22:31:06+00:00",
+ "retrieved_utc": "2026-12-07T23:59:11+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,10 +8,11 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 12176,
+   "rows": 14006,
    "events": 19,
    "state": "nj",
    "market_names": {
+    "1st DAL Cowboys TD Scorer": null,
     "1st Half ATL Falcons Total Points": null,
     "1st Half Alt Total Points": null,
     "1st Half Alternate Spread": "h1_spread",
@@ -51,6 +52,8 @@
     "1st Half WAS Commanders Total Points": null,
     "1st Half Winner": "h1_moneyline",
     "1st Half Winner (3-Way)": null,
+    "1st MIN Vikings TD Scorer": null,
+    "1st NE Patriots TD Scorer": null,
     "1st Quarter Both Teams to Score": null,
     "1st Quarter Spread": "q1_spread",
     "1st Quarter Total": "q1_total",
@@ -58,6 +61,8 @@
     "1st Quarter Touchdown (Yes/No)": null,
     "1st Quarter Winner": "q1_moneyline",
     "1st Quarter Winner (3-Way)": null,
+    "1st SEA Seahawks TD Scorer": null,
+    "1st Touchdown Scorer": null,
     "2nd Half ATL Falcons Total Points": null,
     "2nd Half Alt Total Points": null,
     "2nd Half Alternate Spread": "h2_spread",
@@ -111,7 +116,7 @@
     "4th Quarter Total": "q4_total",
     "4th Quarter Winner": "q4_moneyline",
     "4th Quarter Winner (3-Way)": null,
-    "AJ Barner Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
+    "AJ Barner Drive 1 Receiving Yds SEA Seahawks": null,
     "AP NFL Coach of the Year 2026-2027": null,
     "AP NFL Comeback Player of the Year 2026-27": null,
     "AP NFL Defensive Player Of The Year 2026-27": null,
@@ -122,22 +127,23 @@
     "ATL Falcons Alternate Total": null,
     "ATL Falcons Total Points": null,
     "Alt Passing TDs": null,
-    "Alt Passing Yds": null,
+    "Alt Passing Yds": "alt_passing_yards",
     "Alt Receiving Yds": "alt_receiving_yards",
     "Alt Receptions": "receptions",
     "Alt Rushing Yds": "alt_rushing_yards",
     "Alternate Spread": "spread",
     "Alternate Total Points": "total",
     "Any Quarter Score": null,
-    "Any Time Touchdown Scorer": null,
+    "Any Time Touchdown Scorer": "anytime_td",
     "Anytime 1st Half TD Scorer": null,
     "Anytime 2nd Half TD Scorer": null,
+    "Anytime Touchdown Scorer": "anytime_td",
     "BAL Ravens": null,
     "BAL Ravens Alternate Total": null,
     "BAL Ravens Total Points": null,
     "BUF Bills Alternate Total": null,
     "BUF Bills Total Points": null,
-    "Brevyn Spann-Ford Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
+    "Brevyn Spann-Ford Drive 1 Receiving Yds DAL Cowboys": null,
     "CAR Panthers": null,
     "CAR Panthers Alternate Total": null,
     "CAR Panthers Total Points": null,
@@ -149,8 +155,8 @@
     "CLE Browns": null,
     "CLE Browns Alternate Total": null,
     "CLE Browns Total Points": null,
-    "CeeDee Lamb Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
-    "Cooper Kupp Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
+    "CeeDee Lamb Drive 1 Receiving Yds DAL Cowboys": null,
+    "Cooper Kupp Drive 1 Receiving Yds SEA Seahawks": null,
     "DAL Cowboys Alternate Total": null,
     "DAL Cowboys Total Points": null,
     "DEN Broncos Alternate Total": null,
@@ -159,16 +165,18 @@
     "DET Lions Alternate Total": null,
     "DET Lions Total Points": null,
     "Dak Prescott Drive 1 Passing Yds DAL Cowboys": null,
-    "Dak Prescott Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
-    "Emanuel Wilson Drive 1 Rushing Yds SEA Seahawks": "rushing_yards",
+    "Dak Prescott Drive 1 Rushing Yds DAL Cowboys": null,
+    "Defensive Player Any Time Touchdown Scorer": "anytime_td",
+    "Emanuel Wilson Drive 1 Rushing Yds SEA Seahawks": null,
     "Featured": null,
     "Final Score": null,
     "First Half Score": null,
     "First Quarter Score": null,
+    "First Touchdown Scorer": null,
     "GB Packers": null,
     "GB Packers Alternate Total": null,
     "GB Packers Total Points": null,
-    "George Pickens Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
+    "George Pickens Drive 1 Receiving Yds DAL Cowboys": null,
     "HOU Texans Alternate Total": null,
     "HOU Texans Total Points": null,
     "IND Colts Alternate Total": null,
@@ -176,12 +184,12 @@
     "JAX Jaguars": null,
     "JAX Jaguars Alternate Total": null,
     "JAX Jaguars Total Points": null,
-    "Javonte Williams Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
-    "Javonte Williams Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
-    "Jaxon Smith-Njigba Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
+    "Javonte Williams Drive 1 Receiving Yds DAL Cowboys": null,
+    "Javonte Williams Drive 1 Rushing Yds DAL Cowboys": null,
+    "Jaxon Smith-Njigba Drive 1 Receiving Yds SEA Seahawks": null,
     "KC Chiefs Alternate Total": null,
     "KC Chiefs Total Points": null,
-    "Kendre Miller Drive 1 Rushing Yds DAL Cowboys": "rushing_yards",
+    "Kendre Miller Drive 1 Rushing Yds DAL Cowboys": null,
     "Kicking": null,
     "LA Chargers Alternate Total": null,
     "LA Chargers Total Points": null,
@@ -198,8 +206,8 @@
     "MIN Vikings Total Points": null,
     "Moneyline": "moneyline",
     "Most Passing Yards": null,
-    "Most Receiving Yards": "receiving_yards",
-    "Most Rushing Yards": "rushing_yards",
+    "Most Receiving Yards": null,
+    "Most Rushing Yards": null,
     "NE Patriots": null,
     "NE Patriots Alternate Total": null,
     "NE Patriots Total Points": null,
@@ -218,7 +226,7 @@
     "PIT Steelers Total Points": null,
     "Passing": null,
     "Passing TDs": null,
-    "Passing Yds": null,
+    "Passing Yds": "passing_yards",
     "Player To Record A Sack": null,
     "Player To Record a 20+ Yard Reception": null,
     "Player To Record a 30+ Yard Reception": null,
@@ -226,14 +234,14 @@
     "Player to Record a 10+ Yard Reception": null,
     "Player to Record a 15+ Yard Reception": null,
     "Popular": null,
-    "Rashid Shaheed Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
+    "Rashid Shaheed Drive 1 Receiving Yds SEA Seahawks": null,
     "Receiving": null,
     "Receiving Yds": "receiving_yards",
     "Regular Season Wins 2026-27": null,
     "Rushing": null,
     "Rushing + Receiving Yds": "rush_rec_yards",
     "Rushing Yds": "rushing_yards",
-    "Ryan Flournoy Drive 1 Receiving Yds DAL Cowboys": "receiving_yards",
+    "Ryan Flournoy Drive 1 Receiving Yds DAL Cowboys": null,
     "SEA Seahawks": null,
     "SEA Seahawks Alternate Total": null,
     "SEA Seahawks Total Points": null,
@@ -251,11 +259,11 @@
     "To Make the Playoffs NFC 2026-27": null,
     "To Miss the Playoffs AFC 2026-27": null,
     "To Miss the Playoffs NFC 2026-27": null,
-    "To Score 2+ Touchdowns": null,
+    "To Score 2+ Touchdowns": "td_2plus",
     "To Score 3+ Touchdowns": null,
     "To Score 4+ Touchdowns": null,
     "To Score a TD": null,
-    "Tory Horton Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
+    "Tory Horton Drive 1 Receiving Yds SEA Seahawks": null,
     "Total Points": "total",
     "Total Receptions": "receptions",
     "Touchdowns": null,
@@ -264,13 +272,13 @@
     "WAS Commanders Total Points": null,
     "Will there be Overtime?": null,
     "Worst Regular Season Record 2026-27": null,
-    "Zach Charbonnet Drive 1 Receiving Yds SEA Seahawks": "receiving_yards",
-    "Zach Charbonnet Drive 1 Rushing Yds SEA Seahawks": "rushing_yards"
+    "Zach Charbonnet Drive 1 Receiving Yds SEA Seahawks": null,
+    "Zach Charbonnet Drive 1 Rushing Yds SEA Seahawks": null
    }
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1632,
+   "rows": 1634,
    "events": 15
   },
   "caesars": {
@@ -280,7 +288,7 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 356,
+   "rows": 366,
    "events": 1,
    "prop_types": [
     "RB:anytime_td",
@@ -292,28 +300,61 @@
     "TE:receptions",
     "WR:anytime_td",
     "WR:receiving_yds",
-    "WR:receptions"
+    "WR:receptions",
+    "WR:rushing_yds"
    ]
   },
   "actionnetwork": {
    "status": "OK",
-   "rows": 42,
-   "events": 1,
+   "rows": 672,
+   "events": 16,
    "fetch": [
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "26477d9de291535d22fdc7b01a6576baf20542f58d04780ca4dd2f7704f6825d",
-     "bytes": 407354,
-     "fetched_utc": "2026-12-07T22:36:07+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261207T223607Z_26477d9de291.json.gz"
+     "sha256": "215e9d33c9c8f18babe864555f947a4442fc3762f163df8214d57eaa2960e6a9",
+     "bytes": 407361,
+     "fetched_utc": "2026-12-08T00:05:11+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261208T000511Z_215e9d33c9c8.json.gz"
+    },
+    {
+     "source": "actionnetwork_next",
+     "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=14&season=2026",
+     "sha256": "f5797c848a20ec58b0062b7145f3346963d4f7b160789686b44bb83e7fd8424a",
+     "bytes": 473189,
+     "fetched_utc": "2026-12-08T00:05:11+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261208T000511Z_f5797c848a20.json.gz"
     }
    ]
   }
  },
  "games": {
+  "2026_13_DAL_SEA": {
+   "draftkings": 60,
+   "fanduel": 921,
+   "pinnacle": 158,
+   "caesars": 54,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_14_MIN_NE": {
+   "draftkings": 6,
+   "fanduel": 816,
+   "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_14_LA_SF": {
+   "draftkings": 6,
+   "fanduel": 863,
+   "pinnacle": 104,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
   "2026_14_PIT_JAX": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 461,
    "pinnacle": 104,
    "caesars": 0,
@@ -321,23 +362,15 @@
    "actionnetwork": 0
   },
   "2026_14_DEN_NYJ": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 462,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_13_DAL_SEA": {
-   "draftkings": 58,
-   "fanduel": 833,
-   "pinnacle": 156,
-   "caesars": 52,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
   "2026_14_NYG_SEA": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 463,
    "pinnacle": 0,
    "caesars": 0,
@@ -345,7 +378,7 @@
    "actionnetwork": 0
   },
   "2026_14_HOU_WAS": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 468,
    "pinnacle": 106,
    "caesars": 0,
@@ -353,23 +386,15 @@
    "actionnetwork": 0
   },
   "2026_14_TB_BAL": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 465,
    "pinnacle": 104,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_14_LA_SF": {
-   "draftkings": 0,
-   "fanduel": 473,
-   "pinnacle": 104,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
   "2026_14_NO_CAR": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 471,
    "pinnacle": 106,
    "caesars": 0,
@@ -377,7 +402,7 @@
    "actionnetwork": 0
   },
   "2026_14_KC_CIN": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 472,
    "pinnacle": 106,
    "caesars": 0,
@@ -385,7 +410,7 @@
    "actionnetwork": 0
   },
   "2026_14_CHI_MIA": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 460,
    "pinnacle": 106,
    "caesars": 0,
@@ -393,7 +418,7 @@
    "actionnetwork": 0
   },
   "2026_14_LAC_LV": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 464,
    "pinnacle": 106,
    "caesars": 0,
@@ -401,7 +426,7 @@
    "actionnetwork": 0
   },
   "2026_14_BUF_GB": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 475,
    "pinnacle": 106,
    "caesars": 0,
@@ -409,7 +434,7 @@
    "actionnetwork": 0
   },
   "2026_14_TEN_DET": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 483,
    "pinnacle": 104,
    "caesars": 0,
@@ -417,23 +442,15 @@
    "actionnetwork": 0
   },
   "2026_14_IND_PHI": {
-   "draftkings": 0,
-   "fanduel": 465,
-   "pinnacle": 106,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_14_MIN_NE": {
-   "draftkings": 0,
-   "fanduel": 744,
+   "draftkings": 6,
+   "fanduel": 464,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_14_ATL_CLE": {
-   "draftkings": 0,
+   "draftkings": 6,
    "fanduel": 456,
    "pinnacle": 106,
    "caesars": 0,

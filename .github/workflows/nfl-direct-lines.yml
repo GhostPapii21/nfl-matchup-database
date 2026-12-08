@@ -12,9 +12,13 @@ on:
         required: false
         default: "false"
   push:
+    branches: [main]
     paths: ["pregame/sportsbooks.py", ".github/workflows/nfl-direct-lines.yml"]
   schedule:
     - cron: "0 15 * * 2,4,6"     # Tue/Thu/Sat ~10 AM ET
+    # Opening-line watch: every 3 h Mon-Sat (ET 2 AM, 5 AM, ..., 11 PM), so next week's game lines, props, alt ladders
+    # and TD prices are saved within ~3 h of posting (first_seen.csv) and tracked open -> close.
+    - cron: "40 1-23/3 * * 1-6"
     - cron: "15 * * * 0,1,4"     # hourly on game days (GitHub may start these late)
     - cron: "45 16,17,19,20 * * 0"   # full pull ~15 min before Sunday 1 PM / 4 PM kickoffs (EDT and EST)
     - cron: "45 23 * * 0,1,4"        # full pull before SNF / MNF / TNF (EDT)
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20       # the FanDuel props/ladder/TD tabs take ~7 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

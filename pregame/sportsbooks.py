@@ -455,7 +455,21 @@ def actionnetwork(probe: dict | None = None) -> dict:
     out["fetch"].append(save_raw("actionnetwork", body, url, now))
     if probe is not None:
         probe["actionnetwork"] = {k: doc.get(k) for k in ("league",)} | {"games": (doc.get("games") or [])[:1]}
-    for g in doc.get("games") or []:
+    games = list(doc.get("games") or [])
+    # The default scoreboard is only the current week. Next week's lines (DraftKings, BetMGM, FanDuel and Action
+    # Network's opening line) are posted days earlier, so pull the next week too: that is how we see when they open.
+    weeks = [int(g["week"]) for g in games if str(g.get("week", "")).isdigit()]
+    seasons = [int(g["season"]) for g in games if str(g.get("season", "")).isdigit()]
+    if weeks and seasons and max(weeks) < 18:
+        url2 = f"{url}&week={max(weeks) + 1}&season={max(seasons)}"
+        try:
+            time.sleep(PAUSE)
+            body2 = _get_bytes(url2)
+            games += list(json.loads(body2.decode("utf-8", "replace")).get("games") or [])
+            out["fetch"].append(save_raw("actionnetwork_next", body2, url2, now))
+        except Exception as e:  # noqa: BLE001 - next week is optional; recorded
+            out.setdefault("errors", []).append(f"next week: {type(e).__name__}: {e}"[:160])
+    for g in games:
         if g.get("status") not in ("scheduled", "pre_game", None):       # pregame lines only
             continue
         teams = {t["id"]: t.get("abbr") for t in g.get("teams") or []}
@@ -601,10 +615,33 @@ def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "pack
         (out_dir / f"{gid}.json").write_text(json.dumps(rec, indent=1) + "\n")
         summary["games"][gid] = {b: sum(1 for r in rows if r["book"] == b) for b in books}
     (out_dir / "latest.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if out_dir == OUT:
+        log_first_seen(out_dir / "first_seen.csv", per_game, now)
     if probe:
         (out_dir / "_probe").mkdir(exist_ok=True)
         (out_dir / "_probe" / "samples.json").write_text(json.dumps(_truncate(pr), indent=1, default=str)[:400_000] + "\n")
     return summary
+
+
+def log_first_seen(path: Path, per_game: dict, now: str) -> int:
+    """Append-only record of the first pull that saw each (game, book, market). Rows are never rewritten, so this file
+    answers "when did FanDuel post Thursday's alt ladders?" to within one pull, without walking the git history."""
+    import csv
+    have = set()
+    if path.exists():
+        with path.open() as f:
+            have = {(r["game_id"], r["book"], r["market"]) for r in csv.DictReader(f)}
+    new = sorted({(gid, r.get("book"), r.get("market")) for gid, rows in per_game.items() for r in rows.values()} - have)
+    if not new:
+        return 0
+    first = not path.exists()
+    with path.open("a", newline="") as f:
+        w = csv.writer(f)
+        if first:
+            w.writerow(["game_id", "book", "market", "first_seen_utc"])
+        for gid, book, market in new:
+            w.writerow([gid, book, market, now])
+    return len(new)
 
 
 def main(argv=None) -> int:
