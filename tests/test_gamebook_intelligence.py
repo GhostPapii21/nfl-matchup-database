@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from engines.gamebook_intelligence import adverse_weather, gate_signal, highlight_next_week, learn_gamebooks
+from engines.gamebook_intelligence import adverse_weather, gate_signal, grade_learned_rows, highlight_next_week, learn_gamebooks
 from engines.learning_memory import append_lesson, empty_ledger
 
 
@@ -108,6 +108,8 @@ def test_book_names_tackler_and_highlight_is_not_used_on_the_same_game(tmp_path)
     assert report["film"]["broken_tackle_counts_of_3_or_4"] == 0
     assert report["film"]["lines_naming_a_lineup_defender"] == 1
     assert report["projection_ready"] is False
+    assert report["grading"]["film_used_as_pregame_feature"] is False
+    assert all(row["pregame_feature"] is False for row in doc["coverage_checks"])
     games = [{"week": 1, "away": "ARI", "home": "LAC", "game_id": "2026_01_ARI_LAC", "kickoff": "2026-09-13T17:00:00Z"}]
     players = [{
         "week": 2, "game_id": "next", "player_id": "LAC:E.Molden", "player_name": "E.Molden",
@@ -121,3 +123,45 @@ def test_book_names_tackler_and_highlight_is_not_used_on_the_same_game(tmp_path)
     assert by_week[1] == 0
     assert by_week[2] == 1
     assert summary["broken_tackle_counts_of_3_or_4"] == 0
+
+
+def test_book_rows_are_graded_and_film_and_weather_stay_out_of_forecasts():
+    features = {
+        "signal_id": "named_tackler_on_pass_20_40",
+        "prior_n": 4,
+        "prior_rate": 0.4,
+        "league_rate": 0.1,
+        "observed_at": "2026-10-09T15:00:00Z",
+        "source_hash": "abc",
+        "same_game_film": False,
+    }
+    row = {
+        "player_id": "LAC:E.Molden",
+        "game_id": "2026_10_ARI_LAC",
+        "y": 1,
+        "baseline_p": 0.5,
+        "features": features,
+        "forecast_at": "2026-10-10T15:00:00Z",
+        "kickoff": "2026-10-10T17:00:00Z",
+        "engine": "defense",
+        "subject_role": "defense",
+        "pregame_safe": True,
+        "time_basis": "test",
+    }
+    weather = dict(row)
+    weather["pregame_safe"] = False
+    weather["features"] = dict(features, signal_id="official_book_adverse_weather")
+    doc = empty_ledger()
+    out = grade_learned_rows(doc, {
+        "named_tackler_on_pass_20_40": [row],
+        "official_book_adverse_weather": [weather],
+    })
+    assert out["graded_pregame_rows"] == 1
+    assert out["weather_rows_not_forecast"] == 1
+    assert out["film_used_as_pregame_feature"] is False
+    assert doc["grades"][0]["projection_ready"] is False
+    assert doc["grades"][0]["shift"] == 0
+    leaked = dict(row)
+    leaked["features"] = dict(features, same_game_film=True)
+    with pytest.raises(ValueError, match="same-game film"):
+        grade_learned_rows(empty_ledger(), {"named_tackler_on_pass_20_40": [leaked]})

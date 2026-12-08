@@ -179,6 +179,7 @@ def load_gamebooks(root):
                 "weather_text": meta.get("game_weather") or "",
                 "wind_text": meta.get("wind_printed") or "",
                 "explosive": explosive_meta,
+                "book_dir": str(game_dir),
             })
             if not complete:
                 continue
@@ -262,10 +263,25 @@ def _player(week, gid, row, role, stat, volume, numer, denom, kickoff, stat_name
     }
 
 
+def _collapse(rows):
+    grouped = {}
+    for row in rows:
+        key = (row["game_id"], row["player_id"], row.get("stat_name"))
+        item = grouped.get(key)
+        if item is None:
+            grouped[key] = dict(row)
+            continue
+        item["stat"] += row["stat"]
+        item["volume"] += row["volume"]
+        item["rate_numer"] += row["rate_numer"]
+        item["rate_denom"] += row["rate_denom"]
+    return list(grouped.values())
+
+
 def score_signal(rows, signal_id):
     spec = TRACK_SIGNALS[signal_id]
     minimum = VOLUME[signal_id]
-    ordered = sorted(rows, key=lambda row: (row["week"], row["game_id"], row["player_id"]))
+    ordered = sorted(_collapse(rows), key=lambda row: (row["week"], row["game_id"], row["player_id"]))
     weeks = sorted({row["week"] for row in ordered})
     if len(weeks) < 3:
         return []
@@ -323,12 +339,14 @@ def score_signal(rows, signal_id):
                             "league_rate": league_rate,
                             "observed_at": _plus(kickoff, -26),
                             "source_hash": digest(sorted(item["game_id"] + ":" + item["player_id"] for item in prior)),
+                            "same_game_film": False,
                         },
                         "forecast_at": _plus(kickoff, -2),
                         "kickoff": kickoff,
                         "engine": spec["engine"],
                         "subject_role": spec["role"],
                         "pregame_safe": not weather,
+                        "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
                     })
         seen.extend(current)
     return scored
@@ -550,6 +568,115 @@ def reconcile_film(games, film_path):
     }
 
 
+def grade_learned_rows(doc, scored):
+    """Recall and grade book rows. Weather and same-game film never become a forecast."""
+    from engines.learning_memory import closed_loop, recall
+
+    graded = 0
+    applied = 0
+    skipped_weather = 0
+    for signal_id, rows in scored.items():
+        for row in rows:
+            if row["features"].get("same_game_film"):
+                raise ValueError("same-game film cannot enter a forecast")
+            if not row["pregame_safe"] or signal_id in NOT_PREGAME:
+                skipped_weather += 1
+                continue
+            receipt = recall(
+                doc,
+                engine=row["engine"],
+                subject_role=row["subject_role"],
+                subject_id=row["player_id"],
+                situation=signal_id,
+                forecast_at=row["forecast_at"],
+                kickoff=row["kickoff"],
+                features=row["features"],
+            )
+            if receipt["silent_bypass"] is not False:
+                raise ValueError("silent lesson bypass")
+            forecast = {
+                "game_id": row["game_id"],
+                "market_id": f"{signal_id}|{row['engine']}|{row['player_id']}|{row['game_id']}",
+                "kickoff": row["kickoff"],
+                "forecast_at": row["forecast_at"],
+                "p": row["baseline_p"],
+                "baseline_p": row["baseline_p"],
+                "features": [row["features"]],
+                "quotes": [],
+                "lesson_recall": receipt,
+                "subject_role": row["subject_role"],
+                "subject_id": row["player_id"],
+                "engine": row["engine"],
+                "time_basis": row["time_basis"],
+            }
+            result = {"observed_at": _plus(row["kickoff"], 4), "outcome": row["y"], "forecast_hash": ""}
+            out = closed_loop(doc, forecast, result)
+            graded += 1
+            applied += int(out["shift"] != 0)
+    return {
+        "graded_pregame_rows": graded,
+        "applied_shifts": applied,
+        "weather_rows_not_forecast": skipped_weather,
+        "film_used_as_pregame_feature": False,
+        "projection_ready": False,
+    }
+
+
+_COVERAGE_WORDS = ("blown coverage", "blown communication", "completely uncovered", "coverage bust", "uncovered")
+_NOT_PASS = ("punt", "illegal formation", "a-gap", "a-gaps", "offensive tackle uncovered")
+_NAME = re.compile(r"\b([A-Z][a-z]{3,}(?:-[A-Z][a-z]+)?)\b")
+_STOP = {
+    "Coverage", "Breakdown", "Observed", "Touchdown", "Explosive", "Play", "Route", "Result",
+    "Tactics", "Concept", "Defense", "Offense", "Secondary", "First", "Second", "Third", "Fourth",
+    "Zone", "Man", "Deep", "Left", "Right", "Red", "Goal", "Exact", "Multiple", "Jets", "Notes",
+}
+
+
+def coverage_checks(games, film_path):
+    """Postgame only. A highlight line is checked against the book and is not a forecast input."""
+    path = Path(film_path)
+    if not path.exists():
+        return []
+    document = json.loads(path.read_text())
+    index = {(int(row["week"]), canon(row["away"]), canon(row["home"])): row for row in document["rows"]}
+    books = {}
+    for game in games:
+        book = Path(game["book_dir"]) / "parsed" / "play_by_play.csv"
+        if book.exists():
+            books[(game["week"], game["away"], game["home"])] = _rows(book)
+    checks = []
+    for game in games:
+        film = index.get((game["week"], game["away"], game["home"]))
+        if film is None:
+            continue
+        plays = books.get((game["week"], game["away"], game["home"]), [])
+        for line in (film.get("analysis") or "").splitlines():
+            low = line.lower()
+            if not any(word in low for word in _COVERAGE_WORDS):
+                continue
+            kind = "not_pass_coverage" if any(word in low for word in _NOT_PASS) else "pass_coverage_claim"
+            names = [name for name in _NAME.findall(line) if name not in _STOP]
+            matched = []
+            for name in names:
+                hits = [row for row in plays if name.lower() in (row.get("description") or "").lower() and "pass" in (row.get("description") or "").lower()]
+                if not hits:
+                    continue
+                td = any("TOUCHDOWN" in (row.get("description") or "") for row in hits)
+                tackler = any("(" in (row.get("description") or "") and name.lower() not in (row.get("description") or "").split("(")[-1].lower() for row in hits)
+                matched.append({"name": name, "plays": len(hits), "touchdown": td, "book_names_a_tackler": tackler})
+            checks.append({
+                "week": game["week"],
+                "away": game["away"],
+                "home": game["home"],
+                "kind": kind,
+                "inferred_or_unknown": "inferred" in low or "unknown" in low,
+                "line": line.strip()[:240],
+                "book_matches": matched,
+                "pregame_feature": False,
+            })
+    return checks
+
+
 def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     games, players = load_gamebooks(root)
     populations = {
@@ -582,7 +709,10 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         for key, value in game.get("explosive", {}).get("by_receiver_position", {}).items():
             receiver_positions[key] = receiver_positions.get(key, 0) + value
     film["explosive_20_40_by_receiver_position"] = receiver_positions
+    checks = coverage_checks(games, film_path)
     doc["film_summary"] = film
+    doc["coverage_checks"] = checks
+    grading = grade_learned_rows(doc, scored)
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
@@ -610,6 +740,8 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
             for lesson in lessons
         ],
         "film": film,
+        "coverage_checks": len(checks),
+        "grading": grading,
         "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
         "production_weight_changed": False,
         "projection_ready": False,
