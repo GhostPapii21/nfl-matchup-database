@@ -1,0 +1,47 @@
+{
+  "mode": "SYNTHETIC_QA_NON_BOARD",
+  "commit": "cb6b9a2292dbeec10c2181091439c716257f8511",
+  "frozen_input_sha256": "8cde5072f882a1d7d61aca3585d51127ae04a88b3ac8b7382ff77ff07c2fe285",
+  "personnel_receipt": {
+    "ledger_fingerprint": "68f75235756eb8e01ddf489ce2783928e581e3e7a02a7482f0f7c458466513e9",
+    "ledger_as_of": "2026-12-02T20:00:00Z",
+    "personnel_scenario_fingerprint": "91fd47f2357d132ac1e56b65dadc54a807dd410d20e60178a6ff4348e308c16d",
+    "applied_personnel_fingerprint": "c2b53f618f503285ab3723af7dc8442e72f6eb896c5a44f9326bb074640cfa79"
+  },
+  "stages": {
+    "sp": {
+      "status": "PASS",
+      "records": 1368,
+      "draws": 400,
+      "zero_target_rec_td_cells": 18,
+      "conditional_trials": [
+        79,
+        157,
+        164
+      ],
+      "invariant_failures": [],
+      "observed_skill_carry_shares": {},
+      "output_sha256": "c334ca24f441bb8e1b3937db8ecfe3a32f9c4695d7a45dc08f5a7b82ebd380f6"
+    },
+    "dooe": {
+      "status": "PASS",
+      "records": 1868,
+      "draws": 400,
+      "zero_target_rec_td_cells": 24,
+      "conditional_trials": [
+        83,
+        91,
+        92,
+        115,
+        202,
+        217
+      ],
+      "invariant_failures": [],
+      "observed_skill_carry_shares": {
+        "V3_dynamic": 0.5513385293120975,
+        "V4_full": 0.5490082357035146
+      },
+      "output_sha256": "cfa988904fc6045d1c2dff49e4ce37a25c3b650900e7edad7e6adbbcb43a8905"
+    }
+  }
+}

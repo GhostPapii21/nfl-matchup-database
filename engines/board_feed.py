@@ -27,6 +27,10 @@ import os
 import subprocess
 import sys
 from datetime import datetime, timezone
+from hashlib import sha256
+
+from personnel.ledger import PersonnelError
+from personnel.scenario_adapter import verified_frozen_personnel
 
 MARKETS = ("targets", "receptions", "rec_yds", "rush_att", "rush_yds")
 CEILING_V2 = {
@@ -122,7 +126,7 @@ def _load(path):
         return json.load(f)
 
 
-def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None) -> dict:
+def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None, *, documents=None) -> dict:
     """Per-player, per-market engine summaries for one game."""
     players: dict[str, dict] = {}
 
@@ -132,8 +136,13 @@ def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None) -> dict:
         return p
 
     engines_used = {}
-    if sim_v7_path and os.path.exists(sim_v7_path):
-        doc = _load(sim_v7_path)
+    inputs = documents if documents is not None else {
+        key: _load(path) for key, path in
+        (("sim_v7", sim_v7_path), ("spatial", sp_path), ("dooe", dooe_path))
+        if path and os.path.exists(path)
+    }
+    if "sim_v7" in inputs:
+        doc = inputs["sim_v7"]
         engines_used["sim_v7_mc"] = {"source_cutoff": next((r.get("source_cutoff") for r in doc["unconditional_records"]), None)}
         for r in doc["unconditional_records"]:
             if r.get("method") != "mc" or r.get("market") not in MARKETS or not r.get("player_id"):
@@ -142,8 +151,8 @@ def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None) -> dict:
             ex = {a["threshold"]: a["probability"] for a in r.get("audit_threshold_probabilities", [])}
             m = slot(r["player_id"], r.get("player_name"), r.get("team"), r.get("position"))["markets"].setdefault(r["market"], {})
             m["sim_v7_mc"] = dict(_summ(d), _ex=ex, _d=d)
-    if sp_path and os.path.exists(sp_path):
-        doc = _load(sp_path)
+    if "spatial" in inputs:
+        doc = inputs["spatial"]
         engines_used["spatial"] = {"source_cutoff": doc["meta"].get("cutoff"), "mode": "matchup"}
         for r in doc["records"]:
             if r.get("method") != "sp" or r.get("scenario") != "unconditional" or r.get("mode") != "matchup" or r.get("market") not in MARKETS:
@@ -151,8 +160,8 @@ def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None) -> dict:
             d = r["distribution"]
             m = slot(r.get("player_id"), r.get("player_name"), r.get("team"), r.get("position"))["markets"].setdefault(r["market"], {})
             m["spatial"] = dict(_summ(d), _ex=None, _d=d)
-    if dooe_path and os.path.exists(dooe_path):
-        doc = _load(dooe_path)
+    if "dooe" in inputs:
+        doc = inputs["dooe"]
         engines_used["dooe"] = {"source_cutoff": doc["meta"].get("cutoff"), "variant": "V3_dynamic"}
         for r in doc["records"]:
             if r.get("method") != "V3_dynamic" or r.get("scenario") != "unconditional" or r.get("market") not in MARKETS or not r.get("player_id"):
@@ -215,14 +224,53 @@ def finish(gid: str, col: dict, built_from: dict) -> dict:
             "ceiling_flags": flags, "players": out}
 
 
-def build(gid, sim_dir=None, sp_dir=None, dooe_dir=None, out_dir="dashboard/engine_feed") -> str:
+def _personnel_binding(gid, documents, digests, supplied, require_full):
+    sim_game = documents.get("sim_v7", {}).get("meta", {}).get("game", {})
+    scenario = sim_game.get("personnel_scenario") or {}
+    downstream = {name: d.get("meta", {}) for name, d in documents.items() if name != "sim_v7"}
+    marker = ("personnel_receipt" in sim_game or "ledger_fingerprint" in scenario or
+              any("personnel_receipt" in meta for meta in downstream.values()))
+    if not (require_full or marker):
+        return None
+    if supplied - documents.keys():
+        raise PersonnelError(f"{gid}: missing supplied canonical feed artifact")
+    if require_full and set(documents) != {"sim_v7", "spatial", "dooe"}:
+        raise PersonnelError(f"{gid}: canonical feed requires SIM V7, Spatial and DOOE")
+    receipt = verified_frozen_personnel(sim_game)
+    if not receipt or sim_game.get("game_id") != gid or not sim_game.get("cutoff"):
+        raise PersonnelError(f"{gid}: canonical feed lacks matching verified SIM V7")
+    for name, meta in downstream.items():
+        if (meta.get("personnel_receipt") != receipt or meta.get("game_id") != gid or
+                meta.get("cutoff") != sim_game["cutoff"] or
+                meta.get("frozen_input_sha256") != digests["sim_v7"]):
+            raise PersonnelError(f"{gid}: {name} receipt does not match frozen SIM V7")
+    return {"personnel_receipt": receipt, "source_artifact_sha256": digests,
+            "personnel_binding_complete": set(documents) == {"sim_v7", "spatial", "dooe"}}
+
+
+def build(gid, sim_dir=None, sp_dir=None, dooe_dir=None, out_dir="dashboard/engine_feed",
+          *, require_personnel_binding=False) -> str:
     paths = {"sim_v7": sim_dir and os.path.join(sim_dir, f"{gid}.sim_v7.json"),
              "spatial": sp_dir and os.path.join(sp_dir, f"{gid}.sp.json"),
              "dooe": dooe_dir and os.path.join(dooe_dir, f"{gid}.dooe.json")}
-    col = collect(gid, paths["sim_v7"], paths["spatial"], paths["dooe"])
+    supplied = {name for name, path in paths.items() if path}
+    existing = {name: path for name, path in paths.items() if path and os.path.exists(path)}
+    documents, digests = {}, {}
+    for name, path in existing.items():
+        with open(path, "rb") as f:
+            raw = f.read()
+        documents[name], digests[name] = json.loads(raw), sha256(raw).hexdigest()
+    binding = _personnel_binding(gid, documents, digests, supplied, require_personnel_binding)
+    col = collect(gid, documents=documents)
     if not col["players"]:
         raise SystemExit(f"{gid}: no engine output found in {paths}")
-    doc = finish(gid, col, {k: v for k, v in paths.items() if v and os.path.exists(v)})
+    if binding:
+        excluded = set(documents["sim_v7"]["meta"]["game"].get("exclude", ()))
+        if any(row["player_id"] in excluded for row in col["players"]):
+            raise PersonnelError(f"{gid}: canonical feed includes excluded player")
+    doc = finish(gid, col, existing)
+    if binding:
+        doc.update(binding)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"{gid}.json")
     with open(path, "w") as f:
@@ -253,7 +301,7 @@ def run(games, cutoff, n, work, out_dir, skip_dooe=False):
             if not skip_dooe and not os.path.exists(os.path.join(do, f"{g}.dooe.json")):
                 _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", g], log)
             wrote.append(build(g, sim, sp, None if skip_dooe else do, out_dir))
-        except (subprocess.CalledProcessError, SystemExit) as e:
+        except (subprocess.CalledProcessError, SystemExit, PersonnelError) as e:
             failed[g] = str(e)[:300]
             print(f"{g}: FAILED, see {log}", flush=True)
     if failed:
@@ -278,6 +326,8 @@ def main(argv=None):
     b.add_argument("--dooe")
     b.add_argument("--games", nargs="*")
     b.add_argument("--out", default="dashboard/engine_feed")
+    b.add_argument("--require-personnel-binding", action="store_true",
+                   help="Refuse legacy/partial inputs; require matched SIM V7, Spatial and DOOE evidence")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         for p in run(a.games, a.cutoff, a.n, a.work, a.out, a.skip_dooe):
@@ -288,7 +338,8 @@ def main(argv=None):
             src = a.sim_v7 or a.sp or a.dooe
             games = sorted({f.split(".")[0] for f in os.listdir(src) if f.endswith(".json") and f.count("_") >= 3 and f[:4].isdigit()})
         for g in games:
-            print("wrote", build(g, a.sim_v7, a.sp, a.dooe, a.out))
+            print("wrote", build(g, a.sim_v7, a.sp, a.dooe, a.out,
+                                 require_personnel_binding=a.require_personnel_binding))
 
 
 if __name__ == "__main__":

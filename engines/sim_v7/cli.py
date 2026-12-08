@@ -54,10 +54,20 @@ RESERVE_STATUSES = {"RES", "SUS", "PUP", "NON", "EXE"}
 ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
 
 
-def _latest_roster(week: int, teams: set):
-    """Each team's latest published nflverse weekly roster up to `week` (the upcoming week's is usually not out)."""
+ROSTER_2026_REFRESH = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261202T1208Z.parquet"
+ROSTER_SOURCE_URL = "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+PINNED_ROSTERS = {
+    "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653":
+        (ROSTER_2026, "2026-12-01T15:07:00+00:00"),
+    "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1":
+        (ROSTER_2026_REFRESH, "2026-12-02T12:08:54+00:00"),
+}
+
+
+def _latest_roster(week: int, teams: set, relpath: str = ROSTER_2026):
+    """Each team's latest published nflverse weekly roster up to `week`."""
     import pandas as pd
-    r = pd.read_parquet(os.path.join(D.REPO, ROSTER_2026))
+    r = pd.read_parquet(os.path.join(D.REPO, relpath))
     r = r[r.team.map(lambda t: D.NV.get(t, t)).isin(teams) & (r.week <= week) & r.gsis_id.notna()]
     last = r.groupby("team").week.transform("max")
     return r[r.week == last]
@@ -115,15 +125,6 @@ def game_config(game_id: str, as_of: str | None = None,
     for side in b.get("sides", {}).values():
         for inj in side.get("offense_injuries", []) or []:
             listed[norm(inj.get("player"))] = str(inj.get("espn") or inj.get("game_status") or "").lower()
-    returning = set()
-    ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
-    for x in ros.itertuples(index=False):
-        st = listed.get(norm(x.full_name))
-        if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
-            excl.add(x.gsis_id)
-        elif x.status in ("INA", "RES") and st in ("active", "questionable", "probable"):
-            returning.add(x.gsis_id)
-    returning -= excl
 
     # Stable GSIS identities come from the current (latest available) weekly
     # roster. If the listed QB is unavailable or missing, only a structured,
@@ -135,24 +136,56 @@ def game_config(game_id: str, as_of: str | None = None,
     source_as_of = as_of or datetime.now(timezone.utc).isoformat()
     qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of)
     source_manifest = b.get("sources") or {}
-    roster_source = source_manifest.get("rosters") or {}
-    if qb_scenario is not None:
-        declared_roster = qb_scenario.get("roster_snapshot") or {}
-        if (declared_roster.get("sha256") != roster_source.get("sha256") or
-                declared_roster.get("retrieved_utc") != roster_source.get("retrieved_utc")):
-            raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
-                "scenario roster snapshot does not match the game board source manifest")
-    roster_snapshot_available = True
+    board_roster = source_manifest.get("rosters") or {}
+    declared_roster = (qb_scenario or {}).get("roster_snapshot") or {}
+    board_hash = board_roster.get("sha256")
+    if qb_scenario is not None and (
+            board_hash not in PINNED_ROSTERS
+            or declared_roster.get("sha256") != board_hash
+            or declared_roster.get("retrieved_utc") != board_roster.get("retrieved_utc")):
+        raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
+            "scenario roster snapshot does not match a pinned game board roster")
+    # The latest board and the resolver's local file are distinct inputs.
+    # Report the actual file, and never pair unverified bytes with a board hash.
+    actual_hash = board_hash if board_hash in PINNED_ROSTERS else next(iter(PINNED_ROSTERS))
+    actual_path, pinned_as_of = PINNED_ROSTERS[actual_hash]
+    roster_observed = board_roster.get("retrieved_utc") if actual_hash == board_hash else pinned_as_of
+    roster_source = {"url": ROSTER_SOURCE_URL, "retrieved_utc": roster_observed,
+                     "sha256": actual_hash, "local_path": actual_path}
+    absolute_roster = os.path.join(D.REPO, actual_path)
+    if not os.path.isfile(absolute_roster) or D.sha256_file(absolute_roster) != actual_hash:
+        raise QBResolutionError("QB_ROSTER_BYTES_MISMATCH",
+            f"local roster bytes do not match the pinned checksum: {actual_path}")
     try:
-        roster_retrieved = datetime.fromisoformat(
-            str(roster_source["retrieved_utc"]).replace("Z", "+00:00"))
+        roster_retrieved = datetime.fromisoformat(str(roster_observed).replace("Z", "+00:00"))
         point_in_time = datetime.fromisoformat(source_as_of.replace("Z", "+00:00"))
-        if roster_retrieved.tzinfo is None or point_in_time.tzinfo is None:
-            roster_snapshot_available = False
-        else:
-            roster_snapshot_available = roster_retrieved <= point_in_time
-    except (KeyError, TypeError, ValueError):
+        roster_snapshot_available = (
+            roster_retrieved.tzinfo is not None and point_in_time.tzinfo is not None
+            and roster_retrieved <= point_in_time)
+    except (TypeError, ValueError):
         roster_snapshot_available = False
+    if qb_scenario is not None and not roster_snapshot_available:
+        raise QBResolutionError("QB_SCENARIO_ROSTER_AFTER_CUTOFF",
+            "pinned roster was not observed by the scenario cutoff")
+    returning = set()
+    week = int(game_id.split("_")[1])
+    if roster_snapshot_available:
+        ros = _latest_roster(week, {home, away}, actual_path)
+        previous = _latest_roster(week - 1, {home, away}, actual_path)
+        previous_status = dict(zip(previous.gsis_id, previous.status))
+    else:
+        ros = ()
+        previous_status = {}
+    for x in (ros.itertuples(index=False) if roster_snapshot_available else []):
+        st = listed.get(norm(x.full_name))
+        if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
+            excl.add(x.gsis_id)
+        elif (
+            (x.status in ("INA", "RES") or previous_status.get(x.gsis_id) in ("INA", "RES"))
+            and st in ("active", "questionable", "probable")
+        ):
+            returning.add(x.gsis_id)
+    returning -= excl
     roster_qbs: dict[str, list[dict]] = {home: [], away: []}
     for row in (ros.itertuples(index=False) if roster_snapshot_available else []):
         team = D.NV.get(str(getattr(row, "team", "")), str(getattr(row, "team", "")))
@@ -292,6 +325,7 @@ def game_config(game_id: str, as_of: str | None = None,
                returning=sorted(returning),
                starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
                starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
+               qb_roster_source=roster_source,
                qb_scenario_id=(qb_scenario or {}).get("scenario_id"),
                qb_scenario_file=(os.path.relpath(qb_scenario_file, D.REPO)
                                  if qb_scenario_file and os.path.commonpath([os.path.abspath(qb_scenario_file), D.REPO]) == D.REPO
@@ -417,11 +451,63 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
     return out
 
 
+def apply_personnel(cfg: dict, scen: dict | None) -> dict:
+    """Opt-in personnel scenario (research): {"label", "exclude_add": [gsis], "workload": {gsis: {"carry": r, "target": r}},
+    "evidence": [...]}. None -> cfg unchanged (production default). Inactive players are excluded outright."""
+    if not scen:
+        return cfg
+    cfg = dict(cfg)
+    cfg["exclude"] = sorted(set(cfg.get("exclude", ())) | set(scen.get("exclude_add", ())))
+    extra_return = set(scen.get("returning_add", ())) if scen.get("ledger_fingerprint") else set()
+    cfg["returning"] = sorted((set(cfg.get("returning", ())) | extra_return) - set(cfg["exclude"]))
+    if scen.get("starter_qbs"):   # conditional QB branch: {team: name}, with {team: gsis} in starter_qb_ids
+        cfg["starter_qbs"] = {**cfg.get("starter_qbs", {}), **scen["starter_qbs"]}
+        ids = dict(cfg.get("starter_qb_ids") or {})
+        for team in scen["starter_qbs"]:   # a name override never keeps the board's stable id for another player
+            sid = (scen.get("starter_qb_ids") or {}).get(team)
+            if sid:
+                ids[team] = sid
+            else:
+                ids.pop(team, None)
+        cfg["starter_qb_ids"] = ids
+    if scen.get("ledger_fingerprint"):
+        from personnel.scenario_adapter import PersonnelError
+        conflicts = set(scen.get("workload") or {}) & set(cfg["exclude"])
+        if conflicts:
+            raise PersonnelError(f"ledger scenario contradicts base exclusions: {sorted(conflicts)}")
+    wl = {k: v for k, v in (scen.get("workload") or {}).items() if k not in cfg["exclude"]}
+    if wl:
+        cfg["workload"] = wl
+    cfg["personnel_scenario"] = {"label": scen.get("label"), "exclude_add": sorted(scen.get("exclude_add", ())),
+                                 "workload": wl, "starter_qbs": scen.get("starter_qbs") or {},
+                                 "evidence": scen.get("evidence", [])}
+    if scen.get("ledger_fingerprint"):
+        cfg["personnel_scenario"]["ledger_fingerprint"] = scen["ledger_fingerprint"]
+        cfg["personnel_scenario"]["ledger_as_of"] = scen["ledger_as_of"]
+        cfg["personnel_scenario"]["personnel_scenario_fingerprint"] = scen["personnel_scenario_fingerprint"]
+        from personnel.scenario_adapter import applied_personnel_receipt
+        cfg["personnel_receipt"] = applied_personnel_receipt(cfg)
+    return cfg
+
+
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
-                  as_of: str | None = None, qb_scenario_file: str | None = None) -> dict:
+                  as_of: str | None = None, qb_scenario_file: str | None = None, personnel: dict | None = None) -> dict:
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
+    scenario = (personnel or {}).get(game_id)
+    if scenario and "ledger_snapshot" in scenario:
+        from personnel.scenario_adapter import scenario_from_snapshot
+        scenario = dict(scenario)
+        snapshot = scenario.pop("ledger_snapshot")
+        scenario = scenario_from_snapshot(snapshot, scenario, {cfg["home"], cfg["away"]},
+                                          as_of or datetime.now(timezone.utc).isoformat(),
+                                          (board.get("weather") or {}).get("kickoff_utc"))
+    elif scenario and {"ledger_fingerprint", "ledger_as_of", "personnel_scenario_fingerprint",
+                       "returning_add"} & set(scenario):
+        from personnel.scenario_adapter import PersonnelError
+        raise PersonnelError("ledger-derived fields require a verified ledger_snapshot")
+    cfg = apply_personnel(cfg, scenario)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -716,6 +802,7 @@ def main(argv=None):
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
+    r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -743,8 +830,9 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
+            pers = json.load(open(a.personnel)) if getattr(a, "personnel", None) else None
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, personnel=pers)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:
