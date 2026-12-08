@@ -1674,6 +1674,3944 @@
       "week": 12
     }
   ],
+  "defense_rankings": {
+    "coverage_rule": "Every rate is a percentage of how often that defense has played the look. Man, zone, one-high, and two-high are Sharp Football on December 1, all 32 teams. Cover 2 and Cover 3 are StatRankings on December 7\u20138 and only the public top 25. A blank shell was not published. It is not zero, and it is not filled in. The two companies do not chart the same way, so the percentages are not added together.",
+    "depth_rule": "Depth charts are the ESPN chart via nflverse, December 8 against November 24, with Los Angeles and Washington mapped to LAR and WSH. That is the published chart with a timestamp, not a club's own printed sheet. Only rank-1 starter changes in that window are listed. A name that is also a skill-position starter on another team in the same snapshot is a chart error, not a roster move.",
+    "explosive_rule": "Explosive plays are official-book gains of 10 or more and 20 or more per game, split by air and ground. The side is where that defense has allowed the most pass yards. The position called out is the player type farthest above the league, plus the type with the most raw yards. That count is what the model keeps for the next time this defense plays. It is not a charted blown-coverage note from a highlight.",
+    "production_weight_changed": false,
+    "projection_ready": false,
+    "rank_rule": "Overall rank 1 allows the fewest total yards. Ranks 1\u20134 are the top four and rank 5 completes the top five. Ranks 1\u201310 are the top 10. Top 15 is ranks 11\u201315. Top 20 is ranks 16\u201320. Bottom is ranks 21\u201332. A highlighted leak is a top-10 total in that column, so a good defense can still give up a lot to one position.",
+    "research_only": true,
+    "teams": {
+      "ARI": {
+        "bands": [
+          "top 20"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 20.5,
+        "categories": {
+          "inside_receiving": {
+            "gap": 9.0,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 6,
+            "yards_per_game": 16.8
+          },
+          "outside_receiver": {
+            "gap": 20.5,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 7,
+            "yards_per_game": 99.8
+          },
+          "outside_receiving": {
+            "gap": 5.5,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 10,
+            "yards_per_game": 24.8
+          },
+          "receiver": {
+            "gap": -1.6,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 18,
+            "yards_per_game": 136.4
+          },
+          "receiving_back": {
+            "gap": 4.9,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 7,
+            "yards_per_game": 18.8
+          },
+          "tight_end": {
+            "gap": -0.2,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 15,
+            "yards_per_game": 52.2
+          },
+          "wr1": {
+            "gap": 6.5,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 9,
+            "yards_per_game": 57.4
+          },
+          "wr3": {
+            "gap": -1.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 17,
+            "yards_per_game": 10.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 28.7,
+          "cover_3_pct": 24.8,
+          "man_pct": 9.9,
+          "one_high_pct": 36.6,
+          "two_high_pct": 57.5,
+          "zone_pct": 81.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Harrison Wallace III",
+              "position": "WR",
+              "was": "Simi Fehoko"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Carson Beck",
+          "rb1": "Tyler Allgeier",
+          "rb2": "Bam Knight",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Trey McBride",
+          "wr1": "Harrison Wallace III",
+          "wr2": "Reggie Virgil",
+          "wr3": "Simi Fehoko"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.0,
+          "air_20_plus_per_game": 2.75,
+          "ground_10_plus_per_game": 2.75
+        },
+        "holds": [],
+        "leaks": [
+          "Number-one receiver",
+          "Outside receiver",
+          "Receiving backs",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "most_yards": 136.4,
+        "most_yards_position": "Receivers",
+        "rank": 19,
+        "tier": "top 20",
+        "total": 354.3,
+        "worst_position": "Outside receiver",
+        "worst_side": "right",
+        "worst_side_yards": 86.8
+      },
+      "ATL": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 20.9,
+        "categories": {
+          "inside_receiving": {
+            "gap": 2.5,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 8,
+            "yards_per_game": 10.3
+          },
+          "outside_receiver": {
+            "gap": -1.4,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 20,
+            "yards_per_game": 77.9
+          },
+          "outside_receiving": {
+            "gap": 1.2,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 15,
+            "yards_per_game": 20.5
+          },
+          "receiver": {
+            "gap": 20.9,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 6,
+            "yards_per_game": 158.9
+          },
+          "receiving_back": {
+            "gap": 4.9,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 8,
+            "yards_per_game": 18.8
+          },
+          "tight_end": {
+            "gap": 1.6,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 13,
+            "yards_per_game": 54.0
+          },
+          "wr1": {
+            "gap": -2.6,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 20,
+            "yards_per_game": 48.3
+          },
+          "wr3": {
+            "gap": -7.4,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 25,
+            "yards_per_game": 4.5
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": 26.4,
+          "man_pct": 21.7,
+          "one_high_pct": 60.7,
+          "two_high_pct": 33.3,
+          "zone_pct": 70.3
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Harold Perkins Jr.",
+              "position": "RILB",
+              "was": "Divine Deablo"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Michael Penix Jr.",
+          "rb1": "Bijan Robinson",
+          "rb2": "Khalil Herbert",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Kyle Pitts Sr.",
+          "wr1": "Drake London",
+          "wr2": "Jahan Dotson",
+          "wr3": "Zachariah Branch"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.81,
+          "air_20_plus_per_game": 3.18,
+          "ground_10_plus_per_game": 3.63
+        },
+        "holds": [
+          "Third receiver"
+        ],
+        "leaks": [
+          "Receivers",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "most_yards": 158.9,
+        "most_yards_position": "Receivers",
+        "rank": 25,
+        "tier": "bottom",
+        "total": 363.7,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 104.4
+      },
+      "BAL": {
+        "bands": [
+          "top 15"
+        ],
+        "biggest_leak": "Number-one receiver",
+        "biggest_leak_gap": 30.1,
+        "categories": {
+          "inside_receiving": {
+            "gap": -6.0,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 27,
+            "yards_per_game": 1.8
+          },
+          "outside_receiver": {
+            "gap": 21.4,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 5,
+            "yards_per_game": 100.7
+          },
+          "outside_receiving": {
+            "gap": 3.1,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 11,
+            "yards_per_game": 22.4
+          },
+          "receiver": {
+            "gap": 21.4,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 5,
+            "yards_per_game": 159.4
+          },
+          "receiving_back": {
+            "gap": -9.8,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 32,
+            "yards_per_game": 4.1
+          },
+          "tight_end": {
+            "gap": -1.8,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 17,
+            "yards_per_game": 50.6
+          },
+          "wr1": {
+            "gap": 30.1,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 1,
+            "yards_per_game": 81.0
+          },
+          "wr3": {
+            "gap": -11.3,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 29,
+            "yards_per_game": 0.6
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 26.1,
+          "cover_3_pct": 24.9,
+          "man_pct": 15.8,
+          "one_high_pct": 40.0,
+          "two_high_pct": 57.3,
+          "zone_pct": 77.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "T.J. Tampa",
+              "position": "RCB",
+              "was": "Marlon Humphrey"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Jacoby Brissett",
+          "rb1": "Derrick Henry",
+          "rb2": "Justice Hill",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Mark Andrews",
+          "wr1": "Zay Flowers",
+          "wr2": "Rashod Bateman",
+          "wr3": "Ja'Kobi Lane"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.67,
+          "air_20_plus_per_game": 2.83,
+          "ground_10_plus_per_game": 2.25
+        },
+        "holds": [
+          "Third receiver",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver"
+        ],
+        "most_yards": 159.4,
+        "most_yards_position": "Receivers",
+        "rank": 13,
+        "tier": "top 15",
+        "total": 342.0,
+        "worst_position": "Number-one receiver",
+        "worst_side": "left",
+        "worst_side_yards": 85.7
+      },
+      "BUF": {
+        "bands": [
+          "top 10"
+        ],
+        "biggest_leak": "Inside backs who catch",
+        "biggest_leak_gap": 9.8,
+        "categories": {
+          "inside_receiving": {
+            "gap": 9.8,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 4,
+            "yards_per_game": 17.6
+          },
+          "outside_receiver": {
+            "gap": 7.8,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 8,
+            "yards_per_game": 87.1
+          },
+          "outside_receiving": {
+            "gap": -10.8,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 28,
+            "yards_per_game": 8.5
+          },
+          "receiver": {
+            "gap": -15.4,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 25,
+            "yards_per_game": 122.6
+          },
+          "receiving_back": {
+            "gap": 8.1,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 2,
+            "yards_per_game": 22.0
+          },
+          "tight_end": {
+            "gap": 5.3,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 10,
+            "yards_per_game": 57.7
+          },
+          "wr1": {
+            "gap": -8.1,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 26,
+            "yards_per_game": 42.8
+          },
+          "wr3": {
+            "gap": -11.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 30,
+            "yards_per_game": 0.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 25.4,
+          "cover_3_pct": 26.3,
+          "man_pct": 19.4,
+          "one_high_pct": 46.6,
+          "two_high_pct": 48.9,
+          "zone_pct": 73.6
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Josh Allen",
+          "rb1": "James Cook III",
+          "rb2": "Ty Johnson",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Dalton Kincaid",
+          "wr1": "DJ Moore",
+          "wr2": "Khalil Shakir",
+          "wr3": "Keon Coleman"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.82,
+          "air_20_plus_per_game": 3.18,
+          "ground_10_plus_per_game": 2.46
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Third receiver",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Outside receiver",
+          "Tight ends",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "most_yards": 122.6,
+        "most_yards_position": "Receivers",
+        "rank": 7,
+        "tier": "top 10",
+        "total": 326.3,
+        "worst_position": "Inside backs who catch",
+        "worst_side": "right",
+        "worst_side_yards": 91.8
+      },
+      "CAR": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 5.1,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.8,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 23,
+            "yards_per_game": 4.0
+          },
+          "outside_receiver": {
+            "gap": 5.1,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 11,
+            "yards_per_game": 84.4
+          },
+          "outside_receiving": {
+            "gap": -5.0,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 24,
+            "yards_per_game": 14.3
+          },
+          "receiver": {
+            "gap": 0.9,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 14,
+            "yards_per_game": 138.9
+          },
+          "receiving_back": {
+            "gap": -2.1,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 21,
+            "yards_per_game": 11.8
+          },
+          "tight_end": {
+            "gap": -3.7,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 20,
+            "yards_per_game": 48.7
+          },
+          "wr1": {
+            "gap": -7.0,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 24,
+            "yards_per_game": 43.9
+          },
+          "wr3": {
+            "gap": -2.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 19,
+            "yards_per_game": 9.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 22.3,
+          "cover_3_pct": 35.8,
+          "man_pct": 9.0,
+          "one_high_pct": 52.7,
+          "two_high_pct": 42.8,
+          "zone_pct": 86.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Bryce Young",
+          "rb1": "Chuba Hubbard",
+          "rb2": "Jonathon Brooks",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Tommy Tremble",
+          "wr1": "Tetairoa McMillan",
+          "wr2": "Jalen Coker",
+          "wr3": "John Metchie III"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.45,
+          "air_20_plus_per_game": 2.09,
+          "ground_10_plus_per_game": 3.28
+        },
+        "holds": [
+          "Number-one receiver",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "leaks": [],
+        "most_yards": 138.9,
+        "most_yards_position": "Receivers",
+        "rank": 24,
+        "tier": "bottom",
+        "total": 363.0,
+        "worst_position": "Outside receiver",
+        "worst_side": "right",
+        "worst_side_yards": 92.1
+      },
+      "CHI": {
+        "bands": [
+          "top 20"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 35.9,
+        "categories": {
+          "inside_receiving": {
+            "gap": -1.1,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 16,
+            "yards_per_game": 6.7
+          },
+          "outside_receiver": {
+            "gap": 35.9,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 2,
+            "yards_per_game": 115.2
+          },
+          "outside_receiving": {
+            "gap": 1.6,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 13,
+            "yards_per_game": 20.9
+          },
+          "receiver": {
+            "gap": 5.1,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 13,
+            "yards_per_game": 143.1
+          },
+          "receiving_back": {
+            "gap": -3.3,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 23,
+            "yards_per_game": 10.6
+          },
+          "tight_end": {
+            "gap": -4.9,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 21,
+            "yards_per_game": 47.5
+          },
+          "wr1": {
+            "gap": 10.6,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 5,
+            "yards_per_game": 61.5
+          },
+          "wr3": {
+            "gap": 2.7,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 12,
+            "yards_per_game": 14.6
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 29.6,
+          "cover_3_pct": 21.8,
+          "man_pct": 24.8,
+          "one_high_pct": 46.5,
+          "two_high_pct": 48.6,
+          "zone_pct": 69.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Malik Muhammad",
+              "position": "RCB",
+              "was": "Tyrique Stevenson"
+            },
+            {
+              "now": "Noah Sewell",
+              "position": "SLB",
+              "was": "D'Marco Jackson"
+            },
+            {
+              "now": "Rome Odunze",
+              "position": "WR",
+              "was": "Luther Burden III"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Caleb Williams",
+          "rb1": "D'Andre Swift",
+          "rb2": "Kyle Monangai",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Colston Loveland",
+          "wr1": "Rome Odunze",
+          "wr2": "Luther Burden III",
+          "wr3": "Kalif Raymond"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.63,
+          "air_20_plus_per_game": 2.91,
+          "ground_10_plus_per_game": 2.63
+        },
+        "holds": [
+          "Receiving backs"
+        ],
+        "leaks": [
+          "Number-one receiver",
+          "Outside receiver"
+        ],
+        "most_yards": 143.1,
+        "most_yards_position": "Receivers",
+        "rank": 17,
+        "tier": "top 20",
+        "total": 348.5,
+        "worst_position": "Outside receiver",
+        "worst_side": "left",
+        "worst_side_yards": 94.9
+      },
+      "CIN": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Tight ends",
+        "biggest_leak_gap": 16.7,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.5,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 20,
+            "yards_per_game": 4.3
+          },
+          "outside_receiver": {
+            "gap": -0.2,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 18,
+            "yards_per_game": 79.1
+          },
+          "outside_receiving": {
+            "gap": 1.3,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 14,
+            "yards_per_game": 20.6
+          },
+          "receiver": {
+            "gap": -0.9,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 17,
+            "yards_per_game": 137.1
+          },
+          "receiving_back": {
+            "gap": -6.5,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 28,
+            "yards_per_game": 7.4
+          },
+          "tight_end": {
+            "gap": 16.7,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 3,
+            "yards_per_game": 69.1
+          },
+          "wr1": {
+            "gap": 0.9,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 13,
+            "yards_per_game": 51.8
+          },
+          "wr3": {
+            "gap": 13.6,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 3,
+            "yards_per_game": 25.5
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 27.6,
+          "cover_3_pct": null,
+          "man_pct": 27.1,
+          "one_high_pct": 52.3,
+          "two_high_pct": 43.3,
+          "zone_pct": 66.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Dax Hill",
+              "position": "LCB",
+              "was": "Tacario Davis"
+            },
+            {
+              "now": "Josh Newton",
+              "position": "NB",
+              "was": "Dax Hill"
+            },
+            {
+              "now": "Swayze Bozeman",
+              "position": "SLB",
+              "was": "Jack Kiser"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Joe Burrow",
+          "rb1": "Chase Brown",
+          "rb2": "Samaje Perine",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Mike Gesicki",
+          "wr1": "Ja'Marr Chase",
+          "wr2": "Tee Higgins",
+          "wr3": "Andrei Iosivas"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 10.27,
+          "air_20_plus_per_game": 3.54,
+          "ground_10_plus_per_game": 3.64
+        },
+        "holds": [
+          "Receiving backs"
+        ],
+        "leaks": [
+          "Third receiver",
+          "Tight ends"
+        ],
+        "most_yards": 137.1,
+        "most_yards_position": "Receivers",
+        "rank": 29,
+        "tier": "bottom",
+        "total": 376.0,
+        "worst_position": "Tight ends",
+        "worst_side": "right",
+        "worst_side_yards": 99.5
+      },
+      "CLE": {
+        "bands": [
+          "top 15"
+        ],
+        "biggest_leak": "Inside backs who catch",
+        "biggest_leak_gap": 16.1,
+        "categories": {
+          "inside_receiving": {
+            "gap": 16.1,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 1,
+            "yards_per_game": 23.9
+          },
+          "outside_receiver": {
+            "gap": -29.2,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 30,
+            "yards_per_game": 50.1
+          },
+          "outside_receiving": {
+            "gap": -4.2,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 22,
+            "yards_per_game": 15.1
+          },
+          "receiver": {
+            "gap": -5.3,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 20,
+            "yards_per_game": 132.7
+          },
+          "receiving_back": {
+            "gap": -0.7,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 17,
+            "yards_per_game": 13.2
+          },
+          "tight_end": {
+            "gap": 1.2,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 14,
+            "yards_per_game": 53.6
+          },
+          "wr1": {
+            "gap": -2.2,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 18,
+            "yards_per_game": 48.7
+          },
+          "wr3": {
+            "gap": -7.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 26,
+            "yards_per_game": 4.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": null,
+          "man_pct": 42.7,
+          "one_high_pct": 73.0,
+          "two_high_pct": 24.0,
+          "zone_pct": 53.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Easton Mascarenas-Arnold",
+              "position": "MLB",
+              "was": "Carson Schwesinger"
+            },
+            {
+              "now": "Shedeur Sanders",
+              "position": "QB",
+              "was": "Deshaun Watson"
+            },
+            {
+              "now": "Quincy Williams",
+              "position": "WLB",
+              "was": "Easton Mascarenas-Arnold"
+            }
+          ],
+          "chart_errors": [
+            {
+              "now": "Justin Jefferson",
+              "position": "SLB",
+              "was": "Quincy Williams"
+            }
+          ],
+          "compared_with": "2026-11-24",
+          "qb": "Shedeur Sanders",
+          "rb1": "Quinshon Judkins",
+          "rb2": "Dylan Sampson",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Harold Fannin Jr.",
+          "wr1": "Denzel Boston",
+          "wr2": "KC Concepcion",
+          "wr3": "Jerry Jeudy"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.73,
+          "air_20_plus_per_game": 3.09,
+          "ground_10_plus_per_game": 4.09
+        },
+        "holds": [
+          "Outside receiver",
+          "Third receiver"
+        ],
+        "leaks": [
+          "Inside backs who catch"
+        ],
+        "most_yards": 132.7,
+        "most_yards_position": "Receivers",
+        "rank": 12,
+        "tier": "top 15",
+        "total": 336.7,
+        "worst_position": "Inside backs who catch",
+        "worst_side": "right",
+        "worst_side_yards": 85.4
+      },
+      "DAL": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 23.6,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.9,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 24,
+            "yards_per_game": 3.9
+          },
+          "outside_receiver": {
+            "gap": -3.3,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 21,
+            "yards_per_game": 76.0
+          },
+          "outside_receiving": {
+            "gap": -14.0,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 29,
+            "yards_per_game": 5.3
+          },
+          "receiver": {
+            "gap": 23.6,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 4,
+            "yards_per_game": 161.6
+          },
+          "receiving_back": {
+            "gap": 5.2,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 6,
+            "yards_per_game": 19.1
+          },
+          "tight_end": {
+            "gap": -6.2,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 22,
+            "yards_per_game": 46.2
+          },
+          "wr1": {
+            "gap": -17.6,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 30,
+            "yards_per_game": 33.3
+          },
+          "wr3": {
+            "gap": 1.1,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 14,
+            "yards_per_game": 13.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 19.0,
+          "cover_3_pct": null,
+          "man_pct": 22.6,
+          "one_high_pct": 55.5,
+          "two_high_pct": 40.0,
+          "zone_pct": 69.5
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Jalen Thompson",
+              "position": "SS",
+              "was": "P.J. Locke"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Dak Prescott",
+          "rb1": "Javonte Williams",
+          "rb2": "Kendre Miller",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Jake Ferguson",
+          "wr1": "CeeDee Lamb",
+          "wr2": "George Pickens",
+          "wr3": "Ryan Flournoy"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 10.17,
+          "air_20_plus_per_game": 3.58,
+          "ground_10_plus_per_game": 2.92
+        },
+        "holds": [
+          "Number-one receiver",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers",
+          "Receiving backs"
+        ],
+        "most_yards": 161.6,
+        "most_yards_position": "Receivers",
+        "rank": 31,
+        "tier": "bottom",
+        "total": 398.7,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 116.2
+      },
+      "DEN": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Inside backs who catch",
+        "biggest_leak_gap": 11.8,
+        "categories": {
+          "inside_receiving": {
+            "gap": 11.8,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 2,
+            "yards_per_game": 19.6
+          },
+          "outside_receiver": {
+            "gap": 4.5,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 15,
+            "yards_per_game": 83.8
+          },
+          "outside_receiving": {
+            "gap": -6.4,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 26,
+            "yards_per_game": 12.9
+          },
+          "receiver": {
+            "gap": -16.0,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 26,
+            "yards_per_game": 122.0
+          },
+          "receiving_back": {
+            "gap": 7.4,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 3,
+            "yards_per_game": 21.3
+          },
+          "tight_end": {
+            "gap": 9.6,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 5,
+            "yards_per_game": 62.0
+          },
+          "wr1": {
+            "gap": 5.4,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 11,
+            "yards_per_game": 56.3
+          },
+          "wr3": {
+            "gap": 1.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 13,
+            "yards_per_game": 13.8
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": 21.0,
+          "man_pct": 23.7,
+          "one_high_pct": 50.0,
+          "two_high_pct": 46.4,
+          "zone_pct": 72.2
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Tyler Onyedim",
+              "position": "RDE",
+              "was": "Malcolm Roach"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Bo Nix",
+          "rb1": "Jonah Coleman",
+          "rb2": "RJ Harvey",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Evan Engram",
+          "wr1": "Jaylen Waddle",
+          "wr2": "Pat Bryant",
+          "wr3": "Courtland Sutton"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.64,
+          "air_20_plus_per_game": 2.81,
+          "ground_10_plus_per_game": 3.27
+        },
+        "holds": [
+          "Receivers",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Tight ends",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "most_yards": 122.0,
+        "most_yards_position": "Receivers",
+        "rank": 27,
+        "tier": "bottom",
+        "total": 365.9,
+        "worst_position": "Inside backs who catch",
+        "worst_side": "right",
+        "worst_side_yards": 100.6
+      },
+      "DET": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Tight ends",
+        "biggest_leak_gap": 19.0,
+        "categories": {
+          "inside_receiving": {
+            "gap": -7.4,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 30,
+            "yards_per_game": 0.4
+          },
+          "outside_receiver": {
+            "gap": 0.1,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 17,
+            "yards_per_game": 79.4
+          },
+          "outside_receiving": {
+            "gap": 0.6,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 16,
+            "yards_per_game": 19.9
+          },
+          "receiver": {
+            "gap": 9.7,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 11,
+            "yards_per_game": 147.7
+          },
+          "receiving_back": {
+            "gap": -3.5,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 24,
+            "yards_per_game": 10.4
+          },
+          "tight_end": {
+            "gap": 19.0,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 2,
+            "yards_per_game": 71.4
+          },
+          "wr1": {
+            "gap": -2.4,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 19,
+            "yards_per_game": 48.5
+          },
+          "wr3": {
+            "gap": -11.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 31,
+            "yards_per_game": 0.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 22.0,
+          "cover_3_pct": 27.1,
+          "man_pct": 22.1,
+          "one_high_pct": 48.6,
+          "two_high_pct": 48.6,
+          "zone_pct": 73.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Chuck Clark",
+              "position": "FS",
+              "was": "Kerby Joseph"
+            },
+            {
+              "now": "Devin White",
+              "position": "MLB",
+              "was": "Malcolm Rodriguez"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Jared Goff",
+          "rb1": "Jahmyr Gibbs",
+          "rb2": "Sione Vaki",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Sam LaPorta",
+          "wr1": "Amon-Ra St. Brown",
+          "wr2": "Jameson Williams",
+          "wr3": "Isaac TeSlaa"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.91,
+          "air_20_plus_per_game": 3.64,
+          "ground_10_plus_per_game": 2.73
+        },
+        "holds": [
+          "Third receiver",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Tight ends"
+        ],
+        "most_yards": 147.7,
+        "most_yards_position": "Receivers",
+        "rank": 23,
+        "tier": "bottom",
+        "total": 362.5,
+        "worst_position": "Tight ends",
+        "worst_side": "right",
+        "worst_side_yards": 122.8
+      },
+      "GB": {
+        "bands": [
+          "top 15"
+        ],
+        "biggest_leak": "Outside backs who catch",
+        "biggest_leak_gap": 11.3,
+        "categories": {
+          "inside_receiving": {
+            "gap": -0.1,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 13,
+            "yards_per_game": 7.7
+          },
+          "outside_receiver": {
+            "gap": 6.1,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 9,
+            "yards_per_game": 85.4
+          },
+          "outside_receiving": {
+            "gap": 11.3,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 4,
+            "yards_per_game": 30.6
+          },
+          "receiver": {
+            "gap": -5.5,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 21,
+            "yards_per_game": 132.5
+          },
+          "receiving_back": {
+            "gap": 5.3,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 5,
+            "yards_per_game": 19.2
+          },
+          "tight_end": {
+            "gap": -12.5,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 31,
+            "yards_per_game": 39.9
+          },
+          "wr1": {
+            "gap": 11.1,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 4,
+            "yards_per_game": 62.0
+          },
+          "wr3": {
+            "gap": 7.3,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 8,
+            "yards_per_game": 19.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 33.5,
+          "cover_3_pct": 23.4,
+          "man_pct": 13.5,
+          "one_high_pct": 35.8,
+          "two_high_pct": 60.2,
+          "zone_pct": 78.4
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Jordan Love",
+          "rb1": "Josh Jacobs",
+          "rb2": "Kaleb Johnson",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Tucker Kraft",
+          "wr1": "Christian Watson",
+          "wr2": "Matthew Golden",
+          "wr3": "Savion Williams"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.64,
+          "air_20_plus_per_game": 2.36,
+          "ground_10_plus_per_game": 2.73
+        },
+        "holds": [
+          "Tight ends"
+        ],
+        "leaks": [
+          "Number-one receiver",
+          "Outside receiver",
+          "Third receiver",
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "most_yards": 132.5,
+        "most_yards_position": "Receivers",
+        "rank": 14,
+        "tier": "top 15",
+        "total": 342.1,
+        "worst_position": "Outside backs who catch",
+        "worst_side": "left",
+        "worst_side_yards": 91.5
+      },
+      "HOU": {
+        "bands": [
+          "top 20"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 15.3,
+        "categories": {
+          "inside_receiving": {
+            "gap": -0.5,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 14,
+            "yards_per_game": 7.3
+          },
+          "outside_receiver": {
+            "gap": -7.9,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 23,
+            "yards_per_game": 71.4
+          },
+          "outside_receiving": {
+            "gap": -2.8,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 20,
+            "yards_per_game": 16.5
+          },
+          "receiver": {
+            "gap": 15.3,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 8,
+            "yards_per_game": 153.3
+          },
+          "receiving_back": {
+            "gap": -5.3,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 26,
+            "yards_per_game": 8.6
+          },
+          "tight_end": {
+            "gap": -3.3,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 19,
+            "yards_per_game": 49.1
+          },
+          "wr1": {
+            "gap": -0.3,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 15,
+            "yards_per_game": 50.6
+          },
+          "wr3": {
+            "gap": -4.7,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 22,
+            "yards_per_game": 7.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 21.7,
+          "cover_3_pct": 27.4,
+          "man_pct": 13.9,
+          "one_high_pct": 55.9,
+          "two_high_pct": 42.9,
+          "zone_pct": 81.7
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "C.J. Stroud",
+          "rb1": "David Montgomery",
+          "rb2": "Woody Marks",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Dalton Schultz",
+          "wr1": "Nico Collins",
+          "wr2": "Xavier Hutchinson",
+          "wr3": "Marvin Harrison Jr."
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.91,
+          "air_20_plus_per_game": 3.63,
+          "ground_10_plus_per_game": 2.0
+        },
+        "holds": [
+          "Outside receiver",
+          "Receiving backs"
+        ],
+        "leaks": [
+          "Receivers"
+        ],
+        "most_yards": 153.3,
+        "most_yards_position": "Receivers",
+        "rank": 16,
+        "tier": "top 20",
+        "total": 346.5,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 95.8
+      },
+      "IND": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 12.1,
+        "categories": {
+          "inside_receiving": {
+            "gap": -6.6,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 29,
+            "yards_per_game": 1.2
+          },
+          "outside_receiver": {
+            "gap": 2.0,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 16,
+            "yards_per_game": 81.3
+          },
+          "outside_receiving": {
+            "gap": -1.9,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 19,
+            "yards_per_game": 17.4
+          },
+          "receiver": {
+            "gap": 12.1,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 10,
+            "yards_per_game": 150.1
+          },
+          "receiving_back": {
+            "gap": 3.9,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 11,
+            "yards_per_game": 17.8
+          },
+          "tight_end": {
+            "gap": -7.6,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 25,
+            "yards_per_game": 44.8
+          },
+          "wr1": {
+            "gap": -3.4,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 21,
+            "yards_per_game": 47.5
+          },
+          "wr3": {
+            "gap": -1.3,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 15,
+            "yards_per_game": 10.6
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 22.7,
+          "cover_3_pct": 21.1,
+          "man_pct": 23.0,
+          "one_high_pct": 47.2,
+          "two_high_pct": 48.0,
+          "zone_pct": 70.3
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Austin Ajiake",
+              "position": "WLB",
+              "was": "Tahj Chambers"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Anthony Richardson Sr.",
+          "rb1": "Jonathan Taylor",
+          "rb2": "Seth McGowan",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Tyler Warren",
+          "wr1": "Laquon Treadwell",
+          "wr2": "Anthony Gould",
+          "wr3": "Deion Burks"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.09,
+          "air_20_plus_per_game": 3.58,
+          "ground_10_plus_per_game": 3.25
+        },
+        "holds": [
+          "Tight ends",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers"
+        ],
+        "most_yards": 150.1,
+        "most_yards_position": "Receivers",
+        "rank": 28,
+        "tier": "bottom",
+        "total": 375.1,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 102.2
+      },
+      "JAX": {
+        "bands": [
+          "top 10"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 19.5,
+        "categories": {
+          "inside_receiving": {
+            "gap": -5.8,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 26,
+            "yards_per_game": 2.0
+          },
+          "outside_receiver": {
+            "gap": -19.2,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 25,
+            "yards_per_game": 60.1
+          },
+          "outside_receiving": {
+            "gap": -17.2,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 30,
+            "yards_per_game": 2.1
+          },
+          "receiver": {
+            "gap": 19.5,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 7,
+            "yards_per_game": 157.5
+          },
+          "receiving_back": {
+            "gap": -6.4,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 27,
+            "yards_per_game": 7.5
+          },
+          "tight_end": {
+            "gap": -19.0,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 32,
+            "yards_per_game": 33.4
+          },
+          "wr1": {
+            "gap": -6.1,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 22,
+            "yards_per_game": 44.8
+          },
+          "wr3": {
+            "gap": 12.3,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 4,
+            "yards_per_game": 24.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 28.1,
+          "cover_3_pct": 24.2,
+          "man_pct": 18.0,
+          "one_high_pct": 43.7,
+          "two_high_pct": 53.4,
+          "zone_pct": 76.6
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Jourdan Lewis",
+              "position": "NB",
+              "was": "Jarrian Jones"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Trevor Lawrence",
+          "rb1": "Bhayshul Tuten",
+          "rb2": "J.K. Dobbins",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Brenton Strange",
+          "wr1": "Parker Washington",
+          "wr2": "Jakobi Meyers",
+          "wr3": "Josh Cameron"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.81,
+          "air_20_plus_per_game": 2.46,
+          "ground_10_plus_per_game": 2.0
+        },
+        "holds": [
+          "Outside receiver",
+          "Tight ends",
+          "Receiving backs",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers",
+          "Third receiver"
+        ],
+        "most_yards": 157.5,
+        "most_yards_position": "Receivers",
+        "rank": 8,
+        "tier": "top 10",
+        "total": 327.8,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 93.2
+      },
+      "KC": {
+        "bands": [
+          "top 4",
+          "top 5",
+          "top 10"
+        ],
+        "biggest_leak": "Tight ends",
+        "biggest_leak_gap": 7.5,
+        "categories": {
+          "inside_receiving": {
+            "gap": 1.3,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 9,
+            "yards_per_game": 9.1
+          },
+          "outside_receiver": {
+            "gap": -21.8,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 28,
+            "yards_per_game": 57.5
+          },
+          "outside_receiving": {
+            "gap": 1.8,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 12,
+            "yards_per_game": 21.1
+          },
+          "receiver": {
+            "gap": -36.9,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 31,
+            "yards_per_game": 101.1
+          },
+          "receiving_back": {
+            "gap": 4.8,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 9,
+            "yards_per_game": 18.7
+          },
+          "tight_end": {
+            "gap": 7.5,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 8,
+            "yards_per_game": 59.9
+          },
+          "wr1": {
+            "gap": -11.8,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 28,
+            "yards_per_game": 39.1
+          },
+          "wr3": {
+            "gap": -3.7,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 20,
+            "yards_per_game": 8.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": null,
+          "man_pct": 20.4,
+          "one_high_pct": 40.0,
+          "two_high_pct": 56.7,
+          "zone_pct": 75.3
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Patrick Mahomes",
+          "rb1": "Kenneth Walker III",
+          "rb2": "Emmett Johnson",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Travis Kelce",
+          "wr1": "Rashee Rice",
+          "wr2": "Xavier Worthy",
+          "wr3": "Josh Downs"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.46,
+          "air_20_plus_per_game": 2.45,
+          "ground_10_plus_per_game": 2.46
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver"
+        ],
+        "leaks": [
+          "Tight ends",
+          "Receiving backs",
+          "Inside backs who catch"
+        ],
+        "most_yards": 101.1,
+        "most_yards_position": "Receivers",
+        "rank": 3,
+        "tier": "top 4",
+        "total": 310.2,
+        "worst_position": "Tight ends",
+        "worst_side": "left",
+        "worst_side_yards": 81.0
+      },
+      "LAC": {
+        "bands": [
+          "top 20"
+        ],
+        "biggest_leak": "Inside backs who catch",
+        "biggest_leak_gap": 11.7,
+        "categories": {
+          "inside_receiving": {
+            "gap": 11.7,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 3,
+            "yards_per_game": 19.5
+          },
+          "outside_receiver": {
+            "gap": -21.2,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 27,
+            "yards_per_game": 58.1
+          },
+          "outside_receiving": {
+            "gap": -8.9,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 27,
+            "yards_per_game": 10.4
+          },
+          "receiver": {
+            "gap": -4.1,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 19,
+            "yards_per_game": 133.9
+          },
+          "receiving_back": {
+            "gap": -8.4,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 31,
+            "yards_per_game": 5.5
+          },
+          "tight_end": {
+            "gap": 8.4,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 6,
+            "yards_per_game": 60.8
+          },
+          "wr1": {
+            "gap": -10.3,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 27,
+            "yards_per_game": 40.6
+          },
+          "wr3": {
+            "gap": -11.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 32,
+            "yards_per_game": 0.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 22.4,
+          "cover_3_pct": 26.2,
+          "man_pct": 13.2,
+          "one_high_pct": 45.3,
+          "two_high_pct": 49.9,
+          "zone_pct": 74.9
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "David Njoku",
+              "position": "TE",
+              "was": "Charlie Kolar"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Justin Herbert",
+          "rb1": "Omarion Hampton",
+          "rb2": "Keaton Mitchell",
+          "source": "ESPN depth chart via nflverse",
+          "te": "David Njoku",
+          "wr1": "Ladd McConkey",
+          "wr2": "Quentin Johnston",
+          "wr3": "Tre' Harris"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.91,
+          "air_20_plus_per_game": 2.73,
+          "ground_10_plus_per_game": 2.82
+        },
+        "holds": [
+          "Number-one receiver",
+          "Outside receiver",
+          "Third receiver",
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Tight ends",
+          "Inside backs who catch"
+        ],
+        "most_yards": 133.9,
+        "most_yards_position": "Receivers",
+        "rank": 18,
+        "tier": "top 20",
+        "total": 352.2,
+        "worst_position": "Inside backs who catch",
+        "worst_side": "right",
+        "worst_side_yards": 95.5
+      },
+      "LAR": {
+        "bands": [
+          "top 4",
+          "top 5",
+          "top 10"
+        ],
+        "biggest_leak": "Receiving backs",
+        "biggest_leak_gap": 1.9,
+        "categories": {
+          "inside_receiving": {
+            "gap": -6.4,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 28,
+            "yards_per_game": 1.4
+          },
+          "outside_receiver": {
+            "gap": -30.7,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 31,
+            "yards_per_game": 48.6
+          },
+          "outside_receiving": {
+            "gap": -17.4,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 31,
+            "yards_per_game": 1.9
+          },
+          "receiver": {
+            "gap": -34.5,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 30,
+            "yards_per_game": 103.5
+          },
+          "receiving_back": {
+            "gap": 1.9,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 13,
+            "yards_per_game": 15.8
+          },
+          "tight_end": {
+            "gap": -6.9,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 24,
+            "yards_per_game": 45.5
+          },
+          "wr1": {
+            "gap": -21.4,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 31,
+            "yards_per_game": 29.5
+          },
+          "wr3": {
+            "gap": -5.7,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 23,
+            "yards_per_game": 6.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 31.4,
+          "cover_3_pct": null,
+          "man_pct": 22.5,
+          "one_high_pct": 36.1,
+          "two_high_pct": 59.7,
+          "zone_pct": 70.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Kobie Turner",
+              "position": "LDE",
+              "was": "Braden Fiske"
+            },
+            {
+              "now": "Blake Corum",
+              "position": "RB",
+              "was": "Kyren Williams"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Matthew Stafford",
+          "rb1": "Blake Corum",
+          "rb2": "Kyren Williams",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Tyler Higbee",
+          "wr1": "Konata Mumpfield",
+          "wr2": "CJ Daniels",
+          "wr3": "Xavier Smith"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 7.27,
+          "air_20_plus_per_game": 2.37,
+          "ground_10_plus_per_game": 2.19
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver",
+          "Third receiver",
+          "Tight ends",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "leaks": [],
+        "most_yards": 103.5,
+        "most_yards_position": "Receivers",
+        "rank": 2,
+        "tier": "top 4",
+        "total": 287.7,
+        "worst_position": "Receiving backs",
+        "worst_side": "right",
+        "worst_side_yards": 73.8
+      },
+      "LV": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 25.8,
+        "categories": {
+          "inside_receiving": {
+            "gap": 9.6,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 5,
+            "yards_per_game": 17.4
+          },
+          "outside_receiver": {
+            "gap": 25.8,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 3,
+            "yards_per_game": 105.1
+          },
+          "outside_receiving": {
+            "gap": 7.2,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 6,
+            "yards_per_game": 26.5
+          },
+          "receiver": {
+            "gap": 24.7,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 3,
+            "yards_per_game": 162.7
+          },
+          "receiving_back": {
+            "gap": -1.1,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 20,
+            "yards_per_game": 12.8
+          },
+          "tight_end": {
+            "gap": 2.1,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 12,
+            "yards_per_game": 54.5
+          },
+          "wr1": {
+            "gap": -0.7,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 17,
+            "yards_per_game": 50.2
+          },
+          "wr3": {
+            "gap": 20.3,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 1,
+            "yards_per_game": 32.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 28.0,
+          "cover_3_pct": 25.8,
+          "man_pct": 23.5,
+          "one_high_pct": 49.2,
+          "two_high_pct": 46.0,
+          "zone_pct": 68.3
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Fernando Mendoza",
+          "rb1": "Ashton Jeanty",
+          "rb2": "Mike Washington Jr.",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Brock Bowers",
+          "wr1": "Tre Tucker",
+          "wr2": "Jalen Nailor",
+          "wr3": "Jack Bech"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 10.08,
+          "air_20_plus_per_game": 3.25,
+          "ground_10_plus_per_game": 3.92
+        },
+        "holds": [],
+        "leaks": [
+          "Receivers",
+          "Outside receiver",
+          "Third receiver",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "most_yards": 162.7,
+        "most_yards_position": "Receivers",
+        "rank": 30,
+        "tier": "bottom",
+        "total": 390.8,
+        "worst_position": "Outside receiver",
+        "worst_side": "left",
+        "worst_side_yards": 99.1
+      },
+      "MIA": {
+        "bands": [
+          "top 15"
+        ],
+        "biggest_leak": "Third receiver",
+        "biggest_leak_gap": 7.2,
+        "categories": {
+          "inside_receiving": {
+            "gap": 1.2,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 10,
+            "yards_per_game": 9.0
+          },
+          "outside_receiver": {
+            "gap": -17.8,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 24,
+            "yards_per_game": 61.5
+          },
+          "outside_receiving": {
+            "gap": 7.0,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 7,
+            "yards_per_game": 26.3
+          },
+          "receiver": {
+            "gap": -20.5,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 28,
+            "yards_per_game": 117.5
+          },
+          "receiving_back": {
+            "gap": 1.0,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 14,
+            "yards_per_game": 14.9
+          },
+          "tight_end": {
+            "gap": 4.8,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 11,
+            "yards_per_game": 57.2
+          },
+          "wr1": {
+            "gap": -7.4,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 25,
+            "yards_per_game": 43.5
+          },
+          "wr3": {
+            "gap": 7.2,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 9,
+            "yards_per_game": 19.1
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 34.2,
+          "cover_3_pct": 27.6,
+          "man_pct": 13.7,
+          "one_high_pct": 42.7,
+          "two_high_pct": 51.5,
+          "zone_pct": 76.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Caleb Douglas",
+              "position": "WR",
+              "was": "Malik Washington"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Kyle McCord",
+          "rb1": "Ollie Gordon II",
+          "rb2": "Jaylen Wright",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Greg Dulcich",
+          "wr1": "Caleb Douglas",
+          "wr2": "Chris Bell",
+          "wr3": "Kevin Coleman Jr."
+        },
+        "explosive": {
+          "air_10_plus_per_game": 7.91,
+          "air_20_plus_per_game": 2.91,
+          "ground_10_plus_per_game": 3.0
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver"
+        ],
+        "leaks": [
+          "Third receiver",
+          "Outside backs who catch",
+          "Inside backs who catch"
+        ],
+        "most_yards": 117.5,
+        "most_yards_position": "Receivers",
+        "rank": 11,
+        "tier": "top 15",
+        "total": 333.4,
+        "worst_position": "Third receiver",
+        "worst_side": "right",
+        "worst_side_yards": 91.6
+      },
+      "MIN": {
+        "bands": [
+          "top 4",
+          "top 5",
+          "top 10"
+        ],
+        "biggest_leak": "Outside backs who catch",
+        "biggest_leak_gap": 23.5,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.5,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 21,
+            "yards_per_game": 4.3
+          },
+          "outside_receiver": {
+            "gap": -27.8,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 29,
+            "yards_per_game": 51.5
+          },
+          "outside_receiving": {
+            "gap": 23.5,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 1,
+            "yards_per_game": 42.8
+          },
+          "receiver": {
+            "gap": -18.5,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 27,
+            "yards_per_game": 119.5
+          },
+          "receiving_back": {
+            "gap": 2.3,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 12,
+            "yards_per_game": 16.2
+          },
+          "tight_end": {
+            "gap": -8.8,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 27,
+            "yards_per_game": 43.6
+          },
+          "wr1": {
+            "gap": 7.3,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 8,
+            "yards_per_game": 58.2
+          },
+          "wr3": {
+            "gap": -8.5,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 28,
+            "yards_per_game": 3.4
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 32.4,
+          "cover_3_pct": 25.9,
+          "man_pct": 4.9,
+          "one_high_pct": 27.3,
+          "two_high_pct": 66.6,
+          "zone_pct": 86.1
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Kirk Cousins",
+          "rb1": "Jordan Mason",
+          "rb2": "Aaron Jones Sr.",
+          "source": "ESPN depth chart via nflverse",
+          "te": "T.J. Hockenson",
+          "wr1": "Justin Jefferson",
+          "wr2": "Jordan Addison",
+          "wr3": "Tai Felton"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 7.73,
+          "air_20_plus_per_game": 2.19,
+          "ground_10_plus_per_game": 3.27
+        },
+        "holds": [
+          "Receivers",
+          "Outside receiver",
+          "Third receiver",
+          "Tight ends"
+        ],
+        "leaks": [
+          "Number-one receiver",
+          "Outside backs who catch"
+        ],
+        "most_yards": 119.5,
+        "most_yards_position": "Receivers",
+        "rank": 4,
+        "tier": "top 4",
+        "total": 312.1,
+        "worst_position": "Outside backs who catch",
+        "worst_side": "right",
+        "worst_side_yards": 80.9
+      },
+      "NE": {
+        "bands": [
+          "top 20"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 12.7,
+        "categories": {
+          "inside_receiving": {
+            "gap": -5.3,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 25,
+            "yards_per_game": 2.5
+          },
+          "outside_receiver": {
+            "gap": -0.6,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 19,
+            "yards_per_game": 78.7
+          },
+          "outside_receiving": {
+            "gap": 8.4,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 5,
+            "yards_per_game": 27.7
+          },
+          "receiver": {
+            "gap": 12.7,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 9,
+            "yards_per_game": 150.7
+          },
+          "receiving_back": {
+            "gap": 5.4,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 4,
+            "yards_per_game": 19.3
+          },
+          "tight_end": {
+            "gap": -11.8,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 30,
+            "yards_per_game": 40.6
+          },
+          "wr1": {
+            "gap": 10.6,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 6,
+            "yards_per_game": 61.5
+          },
+          "wr3": {
+            "gap": -4.6,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 21,
+            "yards_per_game": 7.3
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 29.0,
+          "cover_3_pct": 24.0,
+          "man_pct": 26.0,
+          "one_high_pct": 47.6,
+          "two_high_pct": 48.1,
+          "zone_pct": 67.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Romeo Doubs",
+              "position": "WR",
+              "was": "A.J. Brown"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Tommy DeVito",
+          "rb1": "Rhamondre Stevenson",
+          "rb2": "Corey Kiner",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Hunter Henry",
+          "wr1": "Romeo Doubs",
+          "wr2": "Mack Hollins",
+          "wr3": "DeMario Douglas"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.81,
+          "air_20_plus_per_game": 3.36,
+          "ground_10_plus_per_game": 3.09
+        },
+        "holds": [
+          "Tight ends",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers",
+          "Number-one receiver",
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "most_yards": 150.7,
+        "most_yards_position": "Receivers",
+        "rank": 20,
+        "tier": "top 20",
+        "total": 354.8,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 93.4
+      },
+      "NO": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Outside backs who catch",
+        "biggest_leak_gap": 6.3,
+        "categories": {
+          "inside_receiving": {
+            "gap": 0.4,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 11,
+            "yards_per_game": 8.2
+          },
+          "outside_receiver": {
+            "gap": -6.0,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 22,
+            "yards_per_game": 73.3
+          },
+          "outside_receiving": {
+            "gap": 6.3,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 8,
+            "yards_per_game": 25.6
+          },
+          "receiver": {
+            "gap": -11.5,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 23,
+            "yards_per_game": 126.5
+          },
+          "receiving_back": {
+            "gap": 4.8,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 10,
+            "yards_per_game": 18.7
+          },
+          "tight_end": {
+            "gap": 5.9,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 9,
+            "yards_per_game": 58.3
+          },
+          "wr1": {
+            "gap": -0.1,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 14,
+            "yards_per_game": 50.8
+          },
+          "wr3": {
+            "gap": -1.7,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 16,
+            "yards_per_game": 10.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": 29.1,
+          "man_pct": 17.0,
+          "one_high_pct": 63.7,
+          "two_high_pct": 32.1,
+          "zone_pct": 74.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Tyler Shough",
+          "rb1": "Travis Etienne Jr.",
+          "rb2": "Audric Estime",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Juwan Johnson",
+          "wr1": "Chris Olave",
+          "wr2": "Jordyn Tyson",
+          "wr3": "Devaughn Vele"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.72,
+          "air_20_plus_per_game": 3.0,
+          "ground_10_plus_per_game": 3.45
+        },
+        "holds": [
+          "Receivers"
+        ],
+        "leaks": [
+          "Tight ends",
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "most_yards": 126.5,
+        "most_yards_position": "Receivers",
+        "rank": 22,
+        "tier": "bottom",
+        "total": 360.7,
+        "worst_position": "Outside backs who catch",
+        "worst_side": "left",
+        "worst_side_yards": 96.1
+      },
+      "NYG": {
+        "bands": [
+          "top 10"
+        ],
+        "biggest_leak": "Third receiver",
+        "biggest_leak_gap": 7.8,
+        "categories": {
+          "inside_receiving": {
+            "gap": 0.4,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 12,
+            "yards_per_game": 8.2
+          },
+          "outside_receiver": {
+            "gap": 5.1,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 12,
+            "yards_per_game": 84.4
+          },
+          "outside_receiving": {
+            "gap": -4.2,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 23,
+            "yards_per_game": 15.1
+          },
+          "receiver": {
+            "gap": -12.2,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 24,
+            "yards_per_game": 125.8
+          },
+          "receiving_back": {
+            "gap": -6.8,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 29,
+            "yards_per_game": 7.1
+          },
+          "tight_end": {
+            "gap": -6.2,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 23,
+            "yards_per_game": 46.2
+          },
+          "wr1": {
+            "gap": -0.5,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 16,
+            "yards_per_game": 50.4
+          },
+          "wr3": {
+            "gap": 7.8,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 6,
+            "yards_per_game": 19.7
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 20.8,
+          "cover_3_pct": null,
+          "man_pct": 24.0,
+          "one_high_pct": 47.2,
+          "two_high_pct": 49.9,
+          "zone_pct": 71.0
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Paulson Adebo",
+              "position": "RCB",
+              "was": "Greg Newsome II"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "J.J. McCarthy",
+          "rb1": "Cam Skattebo",
+          "rb2": "Devin Singletary",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Isaiah Likely",
+          "wr1": "Malik Nabers",
+          "wr2": "Malachi Fields",
+          "wr3": "Darnell Mooney"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.82,
+          "air_20_plus_per_game": 2.55,
+          "ground_10_plus_per_game": 3.18
+        },
+        "holds": [
+          "Receivers",
+          "Tight ends",
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Third receiver"
+        ],
+        "most_yards": 125.8,
+        "most_yards_position": "Receivers",
+        "rank": 9,
+        "tier": "top 10",
+        "total": 330.1,
+        "worst_position": "Third receiver",
+        "worst_side": "left",
+        "worst_side_yards": 78.1
+      },
+      "NYJ": {
+        "bands": [
+          "top 15"
+        ],
+        "biggest_leak": "Third receiver",
+        "biggest_leak_gap": 15.4,
+        "categories": {
+          "inside_receiving": {
+            "gap": -0.9,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 15,
+            "yards_per_game": 6.9
+          },
+          "outside_receiver": {
+            "gap": -19.9,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 26,
+            "yards_per_game": 59.4
+          },
+          "outside_receiving": {
+            "gap": 5.7,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 9,
+            "yards_per_game": 25.0
+          },
+          "receiver": {
+            "gap": -25.8,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 29,
+            "yards_per_game": 112.2
+          },
+          "receiving_back": {
+            "gap": -0.7,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 18,
+            "yards_per_game": 13.2
+          },
+          "tight_end": {
+            "gap": 7.9,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 7,
+            "yards_per_game": 60.3
+          },
+          "wr1": {
+            "gap": -16.9,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 29,
+            "yards_per_game": 34.0
+          },
+          "wr3": {
+            "gap": 15.4,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 2,
+            "yards_per_game": 27.3
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 33.3,
+          "cover_3_pct": null,
+          "man_pct": 24.8,
+          "one_high_pct": 44.4,
+          "two_high_pct": 50.2,
+          "zone_pct": 66.3
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "T'Vondre Sweat",
+              "position": "LDT",
+              "was": "Darrell Jackson Jr."
+            },
+            {
+              "now": "D'Angelo Ponds",
+              "position": "NB",
+              "was": "Malachi Moore"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Geno Smith",
+          "rb1": "Breece Hall",
+          "rb2": "Braelon Allen",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Mason Taylor",
+          "wr1": "Garrett Wilson",
+          "wr2": "Adonai Mitchell",
+          "wr3": "Omar Cooper Jr."
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.17,
+          "air_20_plus_per_game": 2.41,
+          "ground_10_plus_per_game": 3.59
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver"
+        ],
+        "leaks": [
+          "Third receiver",
+          "Tight ends",
+          "Outside backs who catch"
+        ],
+        "most_yards": 112.2,
+        "most_yards_position": "Receivers",
+        "rank": 15,
+        "tier": "top 15",
+        "total": 342.2,
+        "worst_position": "Third receiver",
+        "worst_side": "right",
+        "worst_side_yards": 85.8
+      },
+      "PHI": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 50.9,
+        "categories": {
+          "inside_receiving": {
+            "gap": 4.6,
+            "gives_up_a_lot": true,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 7,
+            "yards_per_game": 12.4
+          },
+          "outside_receiver": {
+            "gap": 50.9,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 1,
+            "yards_per_game": 130.2
+          },
+          "outside_receiving": {
+            "gap": -0.8,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 17,
+            "yards_per_game": 18.5
+          },
+          "receiver": {
+            "gap": 43.5,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 2,
+            "yards_per_game": 181.5
+          },
+          "receiving_back": {
+            "gap": -7.3,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 30,
+            "yards_per_game": 6.6
+          },
+          "tight_end": {
+            "gap": -10.3,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 28,
+            "yards_per_game": 42.1
+          },
+          "wr1": {
+            "gap": 6.2,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 10,
+            "yards_per_game": 57.1
+          },
+          "wr3": {
+            "gap": 4.3,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 11,
+            "yards_per_game": 16.2
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": 24.6,
+          "man_pct": 18.0,
+          "one_high_pct": 51.7,
+          "two_high_pct": 42.1,
+          "zone_pct": 73.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Joe Milton III",
+          "rb1": "Saquon Barkley",
+          "rb2": "Will Shipley",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Dallas Goedert",
+          "wr1": "DeVonta Smith",
+          "wr2": "Makai Lemon",
+          "wr3": "Darius Cooper"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.82,
+          "air_20_plus_per_game": 3.45,
+          "ground_10_plus_per_game": 3.09
+        },
+        "holds": [
+          "Tight ends",
+          "Receiving backs"
+        ],
+        "leaks": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver",
+          "Inside backs who catch"
+        ],
+        "most_yards": 181.5,
+        "most_yards_position": "Receivers",
+        "rank": 26,
+        "tier": "bottom",
+        "total": 365.2,
+        "worst_position": "Outside receiver",
+        "worst_side": "right",
+        "worst_side_yards": 103.4
+      },
+      "PIT": {
+        "bands": [
+          "top 10"
+        ],
+        "biggest_leak": "Receiving backs",
+        "biggest_leak_gap": 8.7,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.7,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 22,
+            "yards_per_game": 4.1
+          },
+          "outside_receiver": {
+            "gap": 4.6,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 13,
+            "yards_per_game": 83.9
+          },
+          "outside_receiving": {
+            "gap": -5.3,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 25,
+            "yards_per_game": 14.0
+          },
+          "receiver": {
+            "gap": 0.4,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 15,
+            "yards_per_game": 138.4
+          },
+          "receiving_back": {
+            "gap": 8.7,
+            "gives_up_a_lot": true,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 1,
+            "yards_per_game": 22.6
+          },
+          "tight_end": {
+            "gap": -2.9,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 18,
+            "yards_per_game": 49.5
+          },
+          "wr1": {
+            "gap": 1.8,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 12,
+            "yards_per_game": 52.7
+          },
+          "wr3": {
+            "gap": -6.9,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 24,
+            "yards_per_game": 5.0
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 23.1,
+          "cover_3_pct": 29.2,
+          "man_pct": 14.2,
+          "one_high_pct": 44.9,
+          "two_high_pct": 50.7,
+          "zone_pct": 79.7
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Daylen Everette",
+              "position": "LCB",
+              "was": "Asante Samuel Jr."
+            },
+            {
+              "now": "Yahya Black",
+              "position": "LDE",
+              "was": "Derrick Harmon"
+            },
+            {
+              "now": "Mason Rudolph",
+              "position": "QB",
+              "was": "Aaron Rodgers"
+            },
+            {
+              "now": "Robert Spears-Jennings",
+              "position": "SS",
+              "was": "DeShon Elliott"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Mason Rudolph",
+          "rb1": "Jaylen Warren",
+          "rb2": "Rico Dowdle",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Pat Freiermuth",
+          "wr1": "DK Metcalf",
+          "wr2": "Germie Bernard",
+          "wr3": "Michael Pittman Jr."
+        },
+        "explosive": {
+          "air_10_plus_per_game": 9.09,
+          "air_20_plus_per_game": 3.18,
+          "ground_10_plus_per_game": 1.91
+        },
+        "holds": [
+          "Third receiver",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Receiving backs"
+        ],
+        "most_yards": 138.4,
+        "most_yards_position": "Receivers",
+        "rank": 6,
+        "tier": "top 10",
+        "total": 324.2,
+        "worst_position": "Receiving backs",
+        "worst_side": "left",
+        "worst_side_yards": 108.5
+      },
+      "SEA": {
+        "bands": [
+          "top 4",
+          "top 5",
+          "top 10"
+        ],
+        "biggest_leak": "Receiving backs",
+        "biggest_leak_gap": 0.5,
+        "categories": {
+          "inside_receiving": {
+            "gap": -3.0,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 19,
+            "yards_per_game": 4.8
+          },
+          "outside_receiver": {
+            "gap": -36.1,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 32,
+            "yards_per_game": 43.2
+          },
+          "outside_receiving": {
+            "gap": -2.9,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 21,
+            "yards_per_game": 16.4
+          },
+          "receiver": {
+            "gap": -52.2,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 32,
+            "yards_per_game": 85.8
+          },
+          "receiving_back": {
+            "gap": 0.5,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 15,
+            "yards_per_game": 14.4
+          },
+          "tight_end": {
+            "gap": -8.2,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 26,
+            "yards_per_game": 44.2
+          },
+          "wr1": {
+            "gap": -23.0,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 32,
+            "yards_per_game": 27.9
+          },
+          "wr3": {
+            "gap": -8.4,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 27,
+            "yards_per_game": 3.5
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 37.0,
+          "cover_3_pct": 28.4,
+          "man_pct": 9.0,
+          "one_high_pct": 39.6,
+          "two_high_pct": 57.9,
+          "zone_pct": 85.8
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Sam Darnold",
+          "rb1": "Zach Charbonnet",
+          "rb2": "Emanuel Wilson",
+          "source": "ESPN depth chart via nflverse",
+          "te": "AJ Barner",
+          "wr1": "Jaxon Smith-Njigba",
+          "wr2": "Rashid Shaheed",
+          "wr3": "Cooper Kupp"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 5.55,
+          "air_20_plus_per_game": 1.82,
+          "ground_10_plus_per_game": 1.82
+        },
+        "holds": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver",
+          "Third receiver",
+          "Tight ends"
+        ],
+        "leaks": [],
+        "most_yards": 85.8,
+        "most_yards_position": "Receivers",
+        "rank": 1,
+        "tier": "top 4",
+        "total": 258.7,
+        "worst_position": "Receiving backs",
+        "worst_side": "right",
+        "worst_side_yards": 59.4
+      },
+      "SF": {
+        "bands": [
+          "top 5",
+          "top 10"
+        ],
+        "biggest_leak": "Outside receiver",
+        "biggest_leak_gap": 21.3,
+        "categories": {
+          "inside_receiving": {
+            "gap": -1.1,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 17,
+            "yards_per_game": 6.7
+          },
+          "outside_receiver": {
+            "gap": 21.3,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 6,
+            "yards_per_game": 100.6
+          },
+          "outside_receiving": {
+            "gap": -17.6,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 32,
+            "yards_per_game": 1.7
+          },
+          "receiver": {
+            "gap": -8.4,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 22,
+            "yards_per_game": 129.6
+          },
+          "receiving_back": {
+            "gap": -3.5,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 25,
+            "yards_per_game": 10.4
+          },
+          "tight_end": {
+            "gap": -0.7,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 16,
+            "yards_per_game": 51.7
+          },
+          "wr1": {
+            "gap": 9.4,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 7,
+            "yards_per_game": 60.3
+          },
+          "wr3": {
+            "gap": 5.9,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 10,
+            "yards_per_game": 17.8
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 20.3,
+          "cover_3_pct": 31.7,
+          "man_pct": 10.8,
+          "one_high_pct": 53.2,
+          "two_high_pct": 42.9,
+          "zone_pct": 83.5
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [
+            {
+              "now": "Marques Sigle",
+              "position": "SS",
+              "was": "Malik Mustapha"
+            }
+          ],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Brock Purdy",
+          "rb1": "Christian McCaffrey",
+          "rb2": "Kaelon Black",
+          "source": "ESPN depth chart via nflverse",
+          "te": "George Kittle",
+          "wr1": "Mike Evans",
+          "wr2": "Deebo Samuel",
+          "wr3": "Keenan Allen"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.09,
+          "air_20_plus_per_game": 2.73,
+          "ground_10_plus_per_game": 0.9
+        },
+        "holds": [
+          "Receiving backs",
+          "Outside backs who catch"
+        ],
+        "leaks": [
+          "Number-one receiver",
+          "Outside receiver",
+          "Third receiver"
+        ],
+        "most_yards": 129.6,
+        "most_yards_position": "Receivers",
+        "rank": 5,
+        "tier": "top 5",
+        "total": 322.7,
+        "worst_position": "Outside receiver",
+        "worst_side": "left",
+        "worst_side_yards": 100.6
+      },
+      "TB": {
+        "bands": [
+          "top 10"
+        ],
+        "biggest_leak": "Outside backs who catch",
+        "biggest_leak_gap": 21.2,
+        "categories": {
+          "inside_receiving": {
+            "gap": -7.8,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 31,
+            "yards_per_game": 0.0
+          },
+          "outside_receiver": {
+            "gap": 5.7,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 10,
+            "yards_per_game": 85.0
+          },
+          "outside_receiving": {
+            "gap": 21.2,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 2,
+            "yards_per_game": 40.5
+          },
+          "receiver": {
+            "gap": 5.6,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 12,
+            "yards_per_game": 143.6
+          },
+          "receiving_back": {
+            "gap": -2.9,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 22,
+            "yards_per_game": 11.0
+          },
+          "tight_end": {
+            "gap": 9.8,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 4,
+            "yards_per_game": 62.2
+          },
+          "wr1": {
+            "gap": -6.5,
+            "gives_up_a_lot": false,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 23,
+            "yards_per_game": 44.4
+          },
+          "wr3": {
+            "gap": 7.9,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 5,
+            "yards_per_game": 19.8
+          }
+        },
+        "coverage": {
+          "cover_2_pct": null,
+          "cover_3_pct": 37.9,
+          "man_pct": 14.5,
+          "one_high_pct": 62.3,
+          "two_high_pct": 35.4,
+          "zone_pct": 79.7
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Baker Mayfield",
+          "rb1": "Bucky Irving",
+          "rb2": "Sean Tucker",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Cade Otton",
+          "wr1": "Emeka Egbuka",
+          "wr2": "Chris Godwin Jr.",
+          "wr3": "Ted Hurst III"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 8.45,
+          "air_20_plus_per_game": 2.55,
+          "ground_10_plus_per_game": 2.18
+        },
+        "holds": [
+          "Number-one receiver",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Outside receiver",
+          "Third receiver",
+          "Tight ends",
+          "Outside backs who catch"
+        ],
+        "most_yards": 143.6,
+        "most_yards_position": "Receivers",
+        "rank": 10,
+        "tier": "top 10",
+        "total": 332.4,
+        "worst_position": "Outside backs who catch",
+        "worst_side": "left",
+        "worst_side_yards": 88.5
+      },
+      "TEN": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Receivers",
+        "biggest_leak_gap": 54.3,
+        "categories": {
+          "inside_receiving": {
+            "gap": -7.8,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 32,
+            "yards_per_game": 0.0
+          },
+          "outside_receiver": {
+            "gap": 21.6,
+            "gives_up_a_lot": true,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 4,
+            "yards_per_game": 100.9
+          },
+          "outside_receiving": {
+            "gap": 15.3,
+            "gives_up_a_lot": true,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 3,
+            "yards_per_game": 34.6
+          },
+          "receiver": {
+            "gap": 54.3,
+            "gives_up_a_lot": true,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 1,
+            "yards_per_game": 192.3
+          },
+          "receiving_back": {
+            "gap": -0.6,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 16,
+            "yards_per_game": 13.3
+          },
+          "tight_end": {
+            "gap": -10.5,
+            "gives_up_a_lot": false,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 29,
+            "yards_per_game": 41.9
+          },
+          "wr1": {
+            "gap": 28.6,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 2,
+            "yards_per_game": 79.5
+          },
+          "wr3": {
+            "gap": -2.4,
+            "gives_up_a_lot": false,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 18,
+            "yards_per_game": 9.5
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 22.5,
+          "cover_3_pct": 22.5,
+          "man_pct": 16.9,
+          "one_high_pct": 47.7,
+          "two_high_pct": 47.2,
+          "zone_pct": 74.7
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Cam Ward",
+          "rb1": "Tony Pollard",
+          "rb2": "Nicholas Singleton",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Gunnar Helm",
+          "wr1": "Carnell Tate",
+          "wr2": "Elic Ayomanor",
+          "wr3": "Xavier Restrepo"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 11.82,
+          "air_20_plus_per_game": 4.09,
+          "ground_10_plus_per_game": 2.99
+        },
+        "holds": [
+          "Tight ends",
+          "Inside backs who catch"
+        ],
+        "leaks": [
+          "Receivers",
+          "Number-one receiver",
+          "Outside receiver",
+          "Outside backs who catch"
+        ],
+        "most_yards": 192.3,
+        "most_yards_position": "Receivers",
+        "rank": 32,
+        "tier": "bottom",
+        "total": 411.3,
+        "worst_position": "Receivers",
+        "worst_side": "right",
+        "worst_side_yards": 114.3
+      },
+      "WSH": {
+        "bands": [
+          "bottom"
+        ],
+        "biggest_leak": "Tight ends",
+        "biggest_leak_gap": 26.7,
+        "categories": {
+          "inside_receiving": {
+            "gap": -1.5,
+            "gives_up_a_lot": false,
+            "label": "Inside backs who catch",
+            "league": 7.8,
+            "leak_rank": 18,
+            "yards_per_game": 6.3
+          },
+          "outside_receiver": {
+            "gap": 4.6,
+            "gives_up_a_lot": false,
+            "label": "Outside receiver",
+            "league": 79.3,
+            "leak_rank": 14,
+            "yards_per_game": 83.9
+          },
+          "outside_receiving": {
+            "gap": -1.1,
+            "gives_up_a_lot": false,
+            "label": "Outside backs who catch",
+            "league": 19.3,
+            "leak_rank": 18,
+            "yards_per_game": 18.2
+          },
+          "receiver": {
+            "gap": -0.6,
+            "gives_up_a_lot": false,
+            "label": "Receivers",
+            "league": 138.0,
+            "leak_rank": 16,
+            "yards_per_game": 137.4
+          },
+          "receiving_back": {
+            "gap": -0.8,
+            "gives_up_a_lot": false,
+            "label": "Receiving backs",
+            "league": 13.9,
+            "leak_rank": 19,
+            "yards_per_game": 13.1
+          },
+          "tight_end": {
+            "gap": 26.7,
+            "gives_up_a_lot": true,
+            "label": "Tight ends",
+            "league": 52.4,
+            "leak_rank": 1,
+            "yards_per_game": 79.1
+          },
+          "wr1": {
+            "gap": 19.6,
+            "gives_up_a_lot": true,
+            "label": "Number-one receiver",
+            "league": 50.9,
+            "leak_rank": 3,
+            "yards_per_game": 70.5
+          },
+          "wr3": {
+            "gap": 7.8,
+            "gives_up_a_lot": true,
+            "label": "Third receiver",
+            "league": 11.9,
+            "leak_rank": 7,
+            "yards_per_game": 19.7
+          }
+        },
+        "coverage": {
+          "cover_2_pct": 35.3,
+          "cover_3_pct": 24.9,
+          "man_pct": 14.3,
+          "one_high_pct": 34.5,
+          "two_high_pct": 60.3,
+          "zone_pct": 78.2
+        },
+        "depth": {
+          "as_of": "2026-12-08",
+          "changes_last_two_weeks": [],
+          "chart_errors": [],
+          "compared_with": "2026-11-24",
+          "qb": "Jayden Daniels",
+          "rb1": "Jacory Croskey-Merritt",
+          "rb2": "Austin Ekeler",
+          "source": "ESPN depth chart via nflverse",
+          "te": "Chig Okonkwo",
+          "wr1": "Stefon Diggs",
+          "wr2": "Antonio Williams",
+          "wr3": "Treylon Burks"
+        },
+        "explosive": {
+          "air_10_plus_per_game": 10.08,
+          "air_20_plus_per_game": 3.09,
+          "ground_10_plus_per_game": 2.27
+        },
+        "holds": [],
+        "leaks": [
+          "Number-one receiver",
+          "Third receiver",
+          "Tight ends"
+        ],
+        "most_yards": 137.4,
+        "most_yards_position": "Receivers",
+        "rank": 21,
+        "tier": "bottom",
+        "total": 360.3,
+        "worst_position": "Tight ends",
+        "worst_side": "right",
+        "worst_side_yards": 96.2
+      }
+    }
+  },
   "defense_side_study": {
     "coverage_shell_available": false,
     "defenses": [
