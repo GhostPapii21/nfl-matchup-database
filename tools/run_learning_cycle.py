@@ -26,6 +26,7 @@ from engines.learning_memory import (
     recurring,
     save,
 )
+from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
@@ -103,6 +104,14 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             result = {"observed_at": _after(row["kickoff"]), "outcome": row["y"], "forecast_hash": ""}
             closed_loop(doc, forecast, result)
             graded_n += 1
+    if GAMEBOOK_ROOT.exists():
+        gamebooks = learn_gamebooks(doc, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
+    else:
+        gamebooks = {
+            "status": "GAMEBOOKS_ABSENT",
+            "projection_ready": False,
+            "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
+        }
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
     for row in doc["grades"]:
@@ -136,7 +145,9 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "checklist": checks,
         "time_basis": "week_index_proxy_not_official_kickoff",
         "market_prices": "not_in_public_player_file_baseline_is_trailing_mean",
-        "tracks_not_written": ["rushing", "receiving", "tight_end", "defense"],
+        "roles_in_memory": sorted({row["subject_role"] for row in current_lessons(doc)}),
+        "gamebooks": gamebooks,
+        "film_used_as_pregame_feature": False,
         "projection_ready": False,
         "ran_at": now_iso(),
         "ledger_hash": digest({"lessons": sorted(row["lesson_id"] for row in doc["lessons"]), "grades": len(doc["grades"])}),

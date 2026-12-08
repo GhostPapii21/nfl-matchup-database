@@ -22,22 +22,96 @@ ENGINES = (
     "rushing_yards",
     "combined_yards",
     "touchdowns",
+    "defense",
 )
-# This track registers quarterback passing and quarterback touchdowns only.
-# Rushing, receiving, tight end, and defensive lessons are a separate track.
-REGISTERED_WRITERS = {"quarterback": {"passing_yards", "touchdowns"}}
+# Lesson writes are limited to pre-registered signals. Quarterback passing and
+# touchdowns stay on this track. Rusher, receiver, tight end, defense, and
+# weather signals are registered below and still cannot set projection_ready.
+REGISTERED_WRITERS = {
+    "quarterback": {"passing_yards", "touchdowns"},
+    "rusher": {"rushing_yards"},
+    "receiver": {"receiving_yards", "receptions"},
+    "tight_end": {"receiving_yards", "receptions"},
+    "defense": {"defense"},
+    "weather": {"passing_yards"},
+}
 QB_SIGNALS = {
     "prior_sack_rate_above_league": {
         "engine": "passing_yards",
+        "role": "quarterback",
         "direction": -1,
         "claim": "A quarterback with an above-league prior sack rate finishes under his own trailing passing-yard mean more often than a coin flip.",
     },
     "prior_td_rate_above_league": {
         "engine": "touchdowns",
+        "role": "quarterback",
         "direction": 1,
         "claim": "A quarterback with an above-league prior touchdown rate finishes over his own trailing touchdown mean more often than a coin flip.",
     },
 }
+TRACK_SIGNALS = {
+    "prior_rush_ypc_above_league": {
+        "engine": "rushing_yards",
+        "role": "rusher",
+        "direction": 1,
+        "claim": "A rusher with an above-league prior yards per carry finishes over his own trailing rushing-yard mean more often than a coin flip.",
+    },
+    "prior_rec_ypt_above_league": {
+        "engine": "receiving_yards",
+        "role": "receiver",
+        "direction": 1,
+        "claim": "A receiver with an above-league prior yards per target finishes over his own trailing receiving-yard mean more often than a coin flip.",
+    },
+    "prior_receptions_per_target_above_league": {
+        "engine": "receptions",
+        "role": "receiver",
+        "direction": 1,
+        "claim": "A receiver with an above-league prior catch rate finishes over his own trailing reception total more often than a coin flip.",
+    },
+    "prior_te_ypt_above_league": {
+        "engine": "receiving_yards",
+        "role": "tight_end",
+        "direction": 1,
+        "claim": "A tight end with an above-league prior yards per target finishes over his own trailing receiving-yard mean more often than a coin flip.",
+    },
+    "prior_te_receptions_per_target_above_league": {
+        "engine": "receptions",
+        "role": "tight_end",
+        "direction": 1,
+        "claim": "A tight end with an above-league prior catch rate finishes over his own trailing reception total more often than a coin flip.",
+    },
+    "prior_team_sacks_above_league": {
+        "engine": "defense",
+        "role": "defense",
+        "direction": 1,
+        "claim": "A defense with an above-league prior sack total finishes over its own trailing sack total more often than a coin flip.",
+    },
+    "official_book_adverse_weather": {
+        "engine": "passing_yards",
+        "role": "weather",
+        "direction": -1,
+        "claim": "When the official game book prints rain, snow, or wind of at least 15 mph, team passing yards finish under that team's trailing mean more often than a coin flip. Printed weather describes the book, not an independent pregame forecast.",
+    },
+    "named_tackler_on_pass_20_40": {
+        "engine": "defense",
+        "role": "defense",
+        "direction": 1,
+        "claim": "A defender named in the official play-by-play as the tackler on an above-league share of 20-to-40-yard completions is the tackler on more of those plays than his own trailing count. The name means he was at the catch, not that the highlight proved blown coverage.",
+    },
+    "short_gain_tackler_limits_explosives": {
+        "engine": "defense",
+        "role": "defense",
+        "direction": -1,
+        "claim": "A defender with an above-league count of tackles on completions of 9 yards or fewer finishes under his own trailing count of 20-to-40-yard tackles. This is a short-gain tackle record, not a coverage-chart grade.",
+    },
+    "prior_highlight_blown_or_missed_tackle": {
+        "engine": "defense",
+        "role": "defense",
+        "direction": 1,
+        "claim": "A defender named in an observed highlight note for blown coverage or a missed or broken tackle is the official tackler on more 20-to-40-yard completions the next week than his trailing count. Notes published after their own kickoff are not used on that same game.",
+    },
+}
+ALL_SIGNALS = {**QB_SIGNALS, **TRACK_SIGNALS}
 SHRINK_K = 8.0
 MIN_SUPPORT = 8
 MIN_WEEKS = 3
@@ -123,10 +197,7 @@ def memory_hash(doc):
 def assert_writer(role, engine):
     allowed = REGISTERED_WRITERS.get(role)
     if not allowed or engine not in allowed:
-        raise PermissionError(
-            f"{role}/{engine} is not registered on this track; "
-            "rushing, receiving, tight end, and defense stay on their own track"
-        )
+        raise PermissionError(f"{role}/{engine} is not a registered intelligence writer")
     if engine not in ENGINES:
         raise ValueError("unknown engine")
 
@@ -136,7 +207,7 @@ def _clamp(value, limit=MAX_SHIFT):
 
 
 def authorized_shift(lesson, features):
-    spec = QB_SIGNALS.get(lesson.get("signal_id"))
+    spec = ALL_SIGNALS.get(lesson.get("signal_id"))
     if spec is None or lesson.get("engine") != spec["engine"]:
         raise ValueError("unregistered or mismatched signal")
     if features.get("signal_id") != lesson["signal_id"]:
@@ -182,6 +253,8 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
             disposition, reason = "rejected", "evidence_after_lock"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
+        elif lesson.get("pregame_safe") is False:
+            disposition, reason = "rejected", "not_pregame_feature"
         elif not features or feature_signal != lesson["signal_id"]:
             disposition, reason = "held", "not_applicable"
         elif float(features["prior_rate"]) <= float(features["league_rate"]):
@@ -319,8 +392,8 @@ def recurring(doc, minimum=3):
 
 def append_lesson(doc, lesson):
     assert_writer(lesson["subject_role"], lesson["engine"])
-    spec = QB_SIGNALS.get(lesson["signal_id"])
-    if spec is None or spec["engine"] != lesson["engine"]:
+    spec = ALL_SIGNALS.get(lesson["signal_id"])
+    if spec is None or spec["engine"] != lesson["engine"] or spec.get("role", "quarterback") != lesson["subject_role"]:
         raise ValueError("signal is not pre-registered for this engine")
     if lesson.get("projection_ready") is not False:
         raise ValueError("lesson cannot be projection ready")
@@ -364,7 +437,7 @@ def constraint_checklist(doc, meta):
     active = [row for row in current_lessons(doc) if row["status"] == "active"]
     evidence_hashes = [row["evidence_hash"] for row in current_lessons(doc)]
     checks = {
-        "pre_registered_signals_only": all(row["signal_id"] in QB_SIGNALS for row in lessons),
+        "pre_registered_signals_only": all(row["signal_id"] in ALL_SIGNALS for row in lessons),
         "walk_forward_only": meta.get("used_future_weeks") is False,
         "shrinkage_applied": all(row["shrink_k"] == SHRINK_K for row in lessons),
         "sample_gate": all(row["support_n"] + row["oppose_n"] >= MIN_SUPPORT and row["week_span"] >= MIN_WEEKS for row in active),
@@ -374,7 +447,10 @@ def constraint_checklist(doc, meta):
         "recall_not_silent": meta.get("silent_bypass_count", 1) == 0 and meta.get("unrecalled_forecasts", 1) == 0,
         "deduplicated": len(evidence_hashes) == len(set(evidence_hashes)),
         "shift_capped": all(abs(float(row["weight"])) <= MAX_SHIFT for row in lessons),
-        "quarterback_track_only": all(row["subject_role"] == "quarterback" for row in lessons),
+        "registered_roles_only": all(
+            row["subject_role"] in REGISTERED_WRITERS and row["engine"] in REGISTERED_WRITERS[row["subject_role"]]
+            for row in lessons
+        ),
         "immutable_linkage": len({row["forecast_hash"] for row in doc["grades"]}) == len(doc["grades"]),
     }
     checks["passed"] = all(checks.values())

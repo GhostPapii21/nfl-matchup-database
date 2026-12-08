@@ -3,7 +3,7 @@ set -uo pipefail
 export PYTHONPATH="$PWD"
 python -m tools.phase1_film_gamebook_learning || exit 5
 OUT=$(mktemp -d)
-python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py tests/test_learning_memory.py tests/test_qb_learning.py || exit 1
+python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py || exit 1
 python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json || exit 6
 python -m pytest -q engines/sim_v7/tests || exit 2
 python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4
