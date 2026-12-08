@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import numpy as np
@@ -72,9 +73,13 @@ def test_methods_are_distinct(doc):
 
 
 def test_deterministic_seed():
-    a = cli.simulate_game(GAME, n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
-    b = cli.simulate_game(GAME, n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
-    assert json.dumps(a["records"], default=float) == json.dumps(b["records"], default=float)
+    # Personnel lookup time is an input. Pin it for a reproducible comparison.
+    kw = dict(n=1000, seed=5, batch=8000, methods=("mc", "gr"),
+              log=lambda *_: None, as_of="2026-12-02T18:00:00Z")
+    a = cli.simulate_game(GAME, **kw)
+    b = cli.simulate_game(GAME, **kw)
+    digest = lambda d: hashlib.sha256(json.dumps(d["records"], default=float).encode()).hexdigest()
+    assert digest(a) == digest(b)
 
 
 def test_player_production_tied_to_team_scoring():
