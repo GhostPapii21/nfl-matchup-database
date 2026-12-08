@@ -3,7 +3,7 @@ name: Autonomous learning research
 on:
   workflow_dispatch:
   push:
-    branches: [research/autonomous-learning-20261206]
+    branches: [research/autonomous-learning-20261206, research/codex-engine-integration-20261208]
     paths:
       - "engines/learning_memory.py"
       - "engines/qb_learning.py"
@@ -19,6 +19,7 @@ on:
       - "engines/clearance_study.py"
       - "engines/defense_rankings.py"
       - "engines/forecast_accuracy.py"
+      - "engines/positional_memory.py"
       - "engines/gradient_adapt.py"
       - "engines/autonomous_learning.py"
       - "tools/run_learning_cycle.py"
@@ -36,6 +37,7 @@ on:
       - "tests/test_team_identity.py"
       - "tests/test_clearance_study.py"
       - "tests/test_forecast_accuracy.py"
+      - "tests/test_positional_memory.py"
       - "tests/test_gradient_adapt.py"
       - "tests/test_autonomous_learning.py"
       - "research/learning_memory/**"
@@ -54,6 +56,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Research learning tests
-        run: python -m pip install --disable-pip-version-check pytest && python -m pytest -q tests/test_autonomous_learning.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py
+        run: python -m pip install --disable-pip-version-check pytest && python -m pytest -q tests/test_autonomous_learning.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py tests/test_positional_memory.py engines/sim_v7/tests/test_shared_intelligence.py
       - name: Same learning cycle Render runs
         run: python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json
