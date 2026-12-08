@@ -120,5 +120,47 @@ class ExecutionTests(unittest.TestCase):
             self.assertTrue(final.exists())
 
 
+class EngineTests(unittest.TestCase):
+    def test_a_named_engine_with_trials_is_recorded_and_a_missing_recall_is_not(self):
+        import numpy as np
+        from research_workflow.runner import ROOT
+
+        def numpy_test_double(packet):
+            draws = np.random.default_rng(3).normal(50, 12, size=200)
+            return {"engine_id": "numpy-test-double", "trials": int(draws.size), "seed": 3,
+                    "mean": float(draws.mean())}
+
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            base = Path(tmp)
+            packet = ExecutionTests.packet("2026_13_KC_LA", 13)
+            packet["lesson_recall"] = {"recall_id": "recall-1", "recalled_at": "2026-12-01T11:00:00Z"}
+            packet_path = base / "packet.json"
+            packet_path.write_text(json.dumps(packet))
+            index = base / "index.json"
+            index.write_text(json.dumps({"season": 2026, "games": [
+                {"game_id": "2026_13_KC_LA", "week": 13, "packet": str(packet_path)}
+            ]}))
+            result = execute(season=2026, week=13, as_of_text="2026-12-02T12:00:00Z",
+                             index_path=index, out_dir=base / "out",
+                             engine=numpy_test_double, require_engine=True)
+            self.assertTrue(result["engine_invoked"])
+            self.assertEqual(result["games"][0]["engine"]["trials"], 200)
+            self.assertEqual(result["games"][0]["engine"]["engine_id"], "numpy-test-double")
+            self.assertFalse(result["projection_ready"])
+
+            bare = ExecutionTests.packet("2026_13_BUF_NE", 13)
+            bare_path = base / "bare.json"
+            bare_path.write_text(json.dumps(bare))
+            bare_index = base / "bare-index.json"
+            bare_index.write_text(json.dumps({"season": 2026, "games": [
+                {"game_id": "2026_13_BUF_NE", "week": 13, "packet": str(bare_path)}
+            ]}))
+            blocked = execute(season=2026, week=13, as_of_text="2026-12-02T12:00:00Z",
+                              index_path=bare_index, out_dir=base / "blocked",
+                              engine=numpy_test_double, require_engine=True)
+            self.assertFalse(blocked["engine_invoked"])
+            self.assertEqual(blocked["games"][0]["classification"], "MISSING_LESSON_RECALL")
+
+
 if __name__ == "__main__":
     unittest.main()

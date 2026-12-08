@@ -1,8 +1,9 @@
 """Idempotent local-packet workflow suitable for a Render cron command.
 
-It inventories one season/week from the repository's existing packet index,
-validates point-in-time provenance, and runs only the established pure packet
-adapters. It does not fetch missing data or invoke a projection engine.
+It inventories one season/week from the repository's existing packet index
+and validates point-in-time provenance. A simulation runs only when
+require_engine is set and a callable returns a named engine plus a positive
+trial count. A checkpoint is not a simulation. projection_ready stays false.
 """
 from __future__ import annotations
 
@@ -172,7 +173,34 @@ def _registry():
     )
 
 
-def _run_game(game_id: str, packet: dict, as_of_text: str, attempt: int, game_dir: Path) -> dict:
+def _invoke_engine(packet, engine):
+    """Call one engine. No named engine and trial count means it did not run."""
+    recall = packet.get("lesson_recall")
+    if not isinstance(recall, dict) or not recall.get("recall_id"):
+        raise WorkflowError("MISSING_LESSON_RECALL", "pregame lesson recall is required before a simulation")
+    if engine is None:
+        raise WorkflowError("ENGINE_UNAVAILABLE", "no simulation callable was supplied")
+    started = datetime.now(timezone.utc)
+    output = engine(packet)
+    if not isinstance(output, dict):
+        raise WorkflowError("ENGINE_OUTPUT_INVALID", "simulation did not return an object")
+    trials = output.get("trials")
+    engine_id = output.get("engine_id")
+    if not isinstance(trials, int) or trials < 1 or not engine_id:
+        raise WorkflowError("ENGINE_OUTPUT_INVALID", "simulation did not name an engine and a positive trial count")
+    return {
+        "engine_invoked": True,
+        "engine_id": engine_id,
+        "trials": trials,
+        "seed": output.get("seed"),
+        "summary": {key: value for key, value in output.items() if key != "draws"},
+        "started_utc": started.isoformat(),
+        "finished_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def _run_game(game_id: str, packet: dict, as_of_text: str, attempt: int, game_dir: Path,
+              engine=None, require_engine: bool = False) -> dict:
     rows: list[dict] = []
     completed: set[str] = set()
     for module_id, execution_class, fn, dependencies in _registry():
@@ -194,14 +222,25 @@ def _run_game(game_id: str, packet: dict, as_of_text: str, attempt: int, game_di
                          "error": f"{type(exc).__name__}: {exc}"})
     failed = [row for row in rows if row["status"] in {"FAILED", "SKIPPED", "BLOCKED"}]
     status = "FAILED" if failed else ("PARTIAL" if any(row["status"] == "PARTIAL" for row in rows) else "PASS")
+    receipt = None
+    if require_engine and status != "FAILED":
+        try:
+            receipt = _invoke_engine(packet, engine)
+        except WorkflowError as exc:
+            return {"game_id": game_id, "attempt": attempt, "status": "FAILED",
+                    "classification": exc.classification, "error": str(exc),
+                    "modules": rows, "engine_invoked": False,
+                    "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
     return {"game_id": game_id, "attempt": attempt, "status": status,
             "classification": "MODULE_EXCEPTION" if failed else None,
-            "modules": rows, "engine_invoked": False,
+            "modules": rows, "engine_invoked": bool(receipt and receipt["engine_invoked"]),
+            "engine": receipt,
             "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
 
 
 def execute(*, season: int, week: int, as_of_text: str, index_path: Path = DEFAULT_INDEX,
-            out_dir: Path = DEFAULT_OUT, max_attempts: int = 2, resume: bool = False) -> dict:
+            out_dir: Path = DEFAULT_OUT, max_attempts: int = 2, resume: bool = False,
+            engine=None, require_engine: bool = False) -> dict:
     as_of = _utc(as_of_text, field="--as-of")
     try:
         index_path = index_path.resolve(strict=True)
@@ -233,7 +272,9 @@ def execute(*, season: int, week: int, as_of_text: str, index_path: Path = DEFAU
     command_fingerprint = {"files": _source_fingerprint(), "revision": _revision()}
     run_seed = {"schema": SCHEMA, "season": season, "week": week, "as_of": as_of.isoformat(),
                 "index_sha256": _sha(index_bytes), "packet_sha256": packet_hashes,
-                "input_errors": input_errors, "implementation": command_fingerprint}
+                "input_errors": input_errors, "implementation": command_fingerprint,
+                "require_engine": require_engine,
+                "engine_name": getattr(engine, "__name__", None) if require_engine else None}
     run_id = _sha(_canonical(run_seed))[:20]
     root = out_dir.resolve() / run_id
     root.mkdir(parents=True, exist_ok=True)
@@ -286,17 +327,13 @@ def execute(*, season: int, week: int, as_of_text: str, index_path: Path = DEFAU
                         if _sha(raw) != packet_hashes[game_id]:
                             raise WorkflowError("INPUT_CHANGED_DURING_RUN", "packet changed after run identity was computed")
                         _validate_packet(packet, entry, season, week, as_of)
-                        result = _run_game(game_id, packet, as_of_text, attempt, game_dir)
+                        result = _run_game(game_id, packet, as_of_text, attempt, game_dir,
+                                           engine=engine, require_engine=require_engine)
                         del packet
                     except WorkflowError as exc:
                         result = {"game_id": game_id, "attempt": attempt, "status": "FAILED",
                                   "classification": exc.classification, "error": str(exc),
                                   "engine_invoked": False, "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
-                    except Exception as exc:  # unexpected failure remains scoped to this game
-                        result = {"game_id": game_id, "attempt": attempt, "status": "FAILED",
-                                  "classification": "GAME_EXECUTION_EXCEPTION",
-                                  "error": f"{type(exc).__name__}: {exc}", "engine_invoked": False,
-                                  "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
                     except Exception as exc:  # unexpected failure remains scoped to this game
                         result = {"game_id": game_id, "attempt": attempt, "status": "FAILED",
                                   "classification": "GAME_EXECUTION_EXCEPTION",
@@ -314,7 +351,9 @@ def execute(*, season: int, week: int, as_of_text: str, index_path: Path = DEFAU
                   "input_index_sha256": _sha(index_bytes), "packet_sha256": packet_hashes,
                   "games_expected": len(entries), "games_checkpointed": len(game_results),
                   "games": game_results, "projection_ready": False, "research_only": True,
-                  "engine_invoked": False, "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
+                  "require_engine": require_engine,
+                  "engine_invoked": require_engine and bool(game_results) and all(g.get("engine_invoked") for g in game_results),
+                  "unsupported_stages": list(UNIMPLEMENTED_STAGES)}
         if len(game_results) == len(entries) and all((root / "games" / str(g.get("game_id")) / f"attempt-{int(g.get('attempt') or 1):03d}.json").exists() for g in game_results):
             _atomic_create(final_path, result)
         return result
@@ -329,19 +368,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--max-attempts", type=int, default=2)
     parser.add_argument("--resume", action="store_true", help="resume an incomplete matching run")
+    parser.add_argument("--require-engine", action="store_true",
+                        help="fail the game unless a simulation callable returns trials")
     args = parser.parse_args(argv)
     if not 1 <= args.week <= 22 or args.season < 1999 or args.max_attempts < 1:
         parser.error("season/week/max-attempts outside supported bounds")
     try:
         result = execute(season=args.season, week=args.week, as_of_text=args.as_of,
                          index_path=args.index, out_dir=args.out,
-                         max_attempts=args.max_attempts, resume=args.resume)
+                         max_attempts=args.max_attempts, resume=args.resume,
+                         require_engine=args.require_engine)
     except WorkflowError as exc:
         print(json.dumps({"status": "FAILED", "classification": exc.classification, "error": str(exc)}, sort_keys=True))
         return 2
     print(json.dumps({"run_id": result["run_id"], "status": result["status"],
                       "games_completed": result["games_checkpointed"], "games_expected": result["games_expected"],
-                      "projection_ready": False, "engine_invoked": False,
+                      "projection_ready": False, "engine_invoked": result["engine_invoked"],
                       "result": str(args.out.resolve() / result["run_id"] / "result.json")}, sort_keys=True))
     return 0 if result["status"] in {"PASS", "PARTIAL"} else 1
 
