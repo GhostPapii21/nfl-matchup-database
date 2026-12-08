@@ -1,0 +1,359 @@
+{
+ "block": "explore",
+ "season": 2026,
+ "return_events": 93,
+ "return_events_with_evidence": 68,
+ "workload": {
+  "snap": {
+   "n": 68,
+   "n_games": 49,
+   "mean_ratio_observed": 0.884,
+   "crps": {
+    "B0_point_baseline": 0.1606,
+    "B1_pooled": 0.1142,
+    "V": 0.1137
+   },
+   "crps_V_minus_B0": {
+    "mean": -0.04693,
+    "lo90": -0.05979,
+    "hi90": -0.03345,
+    "n_items": 68,
+    "n_games": 49
+   },
+   "crps_V_minus_B1": {
+    "mean": -0.00057,
+    "lo90": -0.00318,
+    "hi90": 0.00205,
+    "n_items": 68,
+    "n_games": 49
+   },
+   "full_workload_(>=80%_of_baseline)": {
+    "base_rate": 0.574,
+    "B0_brier": 0.4265,
+    "B1": {
+     "brier": 0.2447,
+     "logloss": 0.6826
+    },
+    "V": {
+     "brier": 0.2377,
+     "logloss": 0.6684
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.01423,
+     "lo90": -0.03077,
+     "hi90": 0.00224,
+     "n_items": 68,
+     "n_games": 49
+    }
+   },
+   "limited_(<50%_of_baseline)": {
+    "base_rate": 0.162,
+    "B1": {
+     "brier": 0.1418,
+     "logloss": 0.4612
+    },
+    "V": {
+     "brier": 0.136,
+     "logloss": 0.4449
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.01632,
+     "lo90": -0.03746,
+     "hi90": 0.00519,
+     "n_items": 68,
+     "n_games": 49
+    }
+   }
+  },
+  "carry": {
+   "n": 13,
+   "n_games": 12,
+   "mean_ratio_observed": 1.118,
+   "crps": {
+    "B0_point_baseline": 0.1317,
+    "B1_pooled": 0.1113,
+    "V": 0.1114
+   },
+   "crps_V_minus_B0": {
+    "mean": -0.02025,
+    "lo90": -0.05262,
+    "hi90": 0.00803,
+    "n_items": 13,
+    "n_games": 12
+   },
+   "crps_V_minus_B1": {
+    "mean": 0.00012,
+    "lo90": -0.00076,
+    "hi90": 0.00103,
+    "n_items": 13,
+    "n_games": 12
+   },
+   "full_workload_(>=80%_of_baseline)": {
+    "base_rate": 0.769,
+    "B0_brier": 0.2308,
+    "B1": {
+     "brier": 0.2854,
+     "logloss": 0.7644
+    },
+    "V": {
+     "brier": 0.29,
+     "logloss": 0.7737
+    },
+    "V_minus_B1_logloss": {
+     "mean": 0.00936,
+     "lo90": -0.00485,
+     "hi90": 0.02459,
+     "n_items": 13,
+     "n_games": 12
+    }
+   },
+   "limited_(<50%_of_baseline)": {
+    "base_rate": 0.0,
+    "B1": {
+     "brier": 0.1106,
+     "logloss": 0.4042
+    },
+    "V": {
+     "brier": 0.1109,
+     "logloss": 0.4049
+    },
+    "V_minus_B1_logloss": {
+     "mean": 0.00071,
+     "lo90": -0.00929,
+     "hi90": 0.00947,
+     "n_items": 13,
+     "n_games": 12
+    }
+   }
+  },
+  "target": {
+   "n": 29,
+   "n_games": 24,
+   "mean_ratio_observed": 0.876,
+   "crps": {
+    "B0_point_baseline": 0.0677,
+    "B1_pooled": 0.0487,
+    "V": 0.0481
+   },
+   "crps_V_minus_B0": {
+    "mean": -0.0196,
+    "lo90": -0.03148,
+    "hi90": -0.00765,
+    "n_items": 29,
+    "n_games": 24
+   },
+   "crps_V_minus_B1": {
+    "mean": -0.00065,
+    "lo90": -0.00124,
+    "hi90": -9e-05,
+    "n_items": 29,
+    "n_games": 24
+   },
+   "full_workload_(>=80%_of_baseline)": {
+    "base_rate": 0.552,
+    "B0_brier": 0.4483,
+    "B1": {
+     "brier": 0.2541,
+     "logloss": 0.7013
+    },
+    "V": {
+     "brier": 0.2466,
+     "logloss": 0.6863
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.01496,
+     "lo90": -0.02575,
+     "hi90": -0.00362,
+     "n_items": 29,
+     "n_games": 24
+    }
+   },
+   "limited_(<50%_of_baseline)": {
+    "base_rate": 0.172,
+    "B1": {
+     "brier": 0.1529,
+     "logloss": 0.488
+    },
+    "V": {
+     "brier": 0.1515,
+     "logloss": 0.4839
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.00414,
+     "lo90": -0.01392,
+     "hi90": 0.00538,
+     "n_items": 29,
+     "n_games": 24
+    }
+   }
+  },
+  "third": {
+   "n": 37,
+   "n_games": 29,
+   "mean_ratio_observed": 0.717,
+   "crps": {
+    "B0_point_baseline": 0.1053,
+    "B1_pooled": 0.0625,
+    "V": 0.0627
+   },
+   "crps_V_minus_B0": {
+    "mean": -0.04257,
+    "lo90": -0.05611,
+    "hi90": -0.02939,
+    "n_items": 37,
+    "n_games": 29
+   },
+   "crps_V_minus_B1": {
+    "mean": 0.00022,
+    "lo90": -0.00065,
+    "hi90": 0.00126,
+    "n_items": 37,
+    "n_games": 29
+   },
+   "full_workload_(>=80%_of_baseline)": {
+    "base_rate": 0.405,
+    "B0_brier": 0.5946,
+    "B1": {
+     "brier": 0.2427,
+     "logloss": 0.6786
+    },
+    "V": {
+     "brier": 0.2439,
+     "logloss": 0.681
+    },
+    "V_minus_B1_logloss": {
+     "mean": 0.00242,
+     "lo90": -0.00649,
+     "hi90": 0.01249,
+     "n_items": 37,
+     "n_games": 29
+    }
+   },
+   "limited_(<50%_of_baseline)": {
+    "base_rate": 0.432,
+    "B1": {
+     "brier": 0.2457,
+     "logloss": 0.6846
+    },
+    "V": {
+     "brier": 0.2452,
+     "logloss": 0.6836
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.00106,
+     "lo90": -0.0093,
+     "hi90": 0.0087,
+     "n_items": 37,
+     "n_games": 29
+    }
+   }
+  },
+  "goal": {
+   "n": 10,
+   "n_games": 10,
+   "mean_ratio_observed": 0.292,
+   "crps": {
+    "B0_point_baseline": 0.3228,
+    "B1_pooled": 0.1112,
+    "V": 0.1058
+   },
+   "crps_V_minus_B0": {
+    "mean": -0.21699,
+    "lo90": -0.30497,
+    "hi90": -0.13317,
+    "n_items": 10,
+    "n_games": 10
+   },
+   "crps_V_minus_B1": {
+    "mean": -0.00533,
+    "lo90": -0.01329,
+    "hi90": 0.00035,
+    "n_items": 10,
+    "n_games": 10
+   },
+   "full_workload_(>=80%_of_baseline)": {
+    "base_rate": 0.1,
+    "B0_brier": 0.9,
+    "B1": {
+     "brier": 0.1021,
+     "logloss": 0.3683
+    },
+    "V": {
+     "brier": 0.0939,
+     "logloss": 0.3433
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.02508,
+     "lo90": -0.06119,
+     "hi90": -0.00212,
+     "n_items": 10,
+     "n_games": 10
+    }
+   },
+   "limited_(<50%_of_baseline)": {
+    "base_rate": 0.9,
+    "B1": {
+     "brier": 0.1315,
+     "logloss": 0.4448
+    },
+    "V": {
+     "brier": 0.1208,
+     "logloss": 0.419
+    },
+    "V_minus_B1_logloss": {
+     "mean": -0.02577,
+     "lo90": -0.04955,
+     "hi90": -0.00521,
+     "n_items": 10,
+     "n_games": 10
+    }
+   }
+  }
+ },
+ "availability": {
+  "n": 336,
+  "n_questionable": 160,
+  "played_rate": 0.3095,
+  "status_only": {
+   "brier": 0.10899,
+   "logloss": 0.31231
+  },
+  "V": {
+   "brier": 0.10705,
+   "logloss": 0.3071
+  },
+  "V_minus_status_logloss": {
+   "mean": -0.00522,
+   "lo90": -0.0095,
+   "hi90": -0.00104,
+   "n_items": 336,
+   "n_games": 181
+  },
+  "questionable_only": {
+   "status_only_logloss": 0.65036,
+   "V_logloss": 0.64117,
+   "V_minus_status": {
+    "mean": -0.00919,
+    "lo90": -0.01782,
+    "hi90": -0.00021,
+    "n_items": 160,
+    "n_games": 117
+   },
+   "reliability_V": [
+    {
+     "bin": "0.60-0.70",
+     "n": 92,
+     "said": 0.6636,
+     "hit": 0.5978
+    },
+    {
+     "bin": "0.70-0.80",
+     "n": 68,
+     "said": 0.7227,
+     "hit": 0.7206
+    }
+   ]
+  }
+ },
+ "routes": "UNAVAILABLE (no 2026 participation data; fail closed)"
+}

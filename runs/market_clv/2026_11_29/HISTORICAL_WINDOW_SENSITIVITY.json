@@ -1,0 +1,60 @@
+{
+  "schema": "nfl-market-priors-window-sensitivity/1",
+  "source": "data/historical/nflverse/games.csv",
+  "forecast_season": 2026,
+  "completed_game_definition": "regular season, finalized, forecast season excluded",
+  "neutral_excluded_from_home_advantage": true,
+  "columns": {
+    "home_win": "home_score > away_score at true home; tied games excluded",
+    "favorite_win": "favorite team wins outright; ties excluded",
+    "favorite_ats": "favorite covers published nflverse consensus spread; pushes excluded",
+    "large_favorite_10_5": "abs(spread_line) >= 10.5, no verified book close timestamp"
+  },
+  "windows": [
+    {
+      "years": 3,
+      "regular_games": 816,
+      "home_win_rate": 0.5401,
+      "favorite_win_rate": 0.68221,
+      "favorite_ats_cover_rate": 0.51568,
+      "favorites_10_5_plus_wins": 62,
+      "favorites_10_5_plus_decisions": 68,
+      "favorites_10_5_plus_ats_cover_rate": 0.58824
+    },
+    {
+      "years": 5,
+      "regular_games": 1359,
+      "home_win_rate": 0.5395,
+      "favorite_win_rate": 0.66642,
+      "favorite_ats_cover_rate": 0.49321,
+      "favorites_10_5_plus_wins": 123,
+      "favorites_10_5_plus_decisions": 140,
+      "favorites_10_5_plus_ats_cover_rate": 0.54412
+    },
+    {
+      "years": 10,
+      "regular_games": 2639,
+      "true_home_games": 2593,
+      "neutral_games": 46,
+      "home_win_rate": 0.54721,
+      "favorite_win_rate": 0.66629,
+      "favorite_ats_cover_rate": 0.48833,
+      "favorites_10_5_plus_wins": 233,
+      "favorites_10_5_plus_decisions": 267,
+      "favorites_10_5_plus_ats_cover_rate": 0.52852
+    }
+  ],
+  "decision": "REPORT_ONLY_NO_PARAM_REWEIGHT",
+  "reason": "Difference in three versus ten-year prior highlights concept drift; not independently validated as a predictive signal",
+  "missing": [
+    "same-book timestamped actual closing quotes",
+    "licensed verified ticket/handle percentages",
+    "durable ongoing intraday capture"
+  ],
+  "first_game_integration": {
+    "NO_CIN_passed": true,
+    "regression_tests_passed": 81,
+    "sunday_10_game_entrypoint_rehearsal_passed": true,
+    "book_quote_rows": 418
+  }
+}

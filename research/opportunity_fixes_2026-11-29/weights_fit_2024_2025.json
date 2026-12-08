@@ -1,0 +1,169 @@
+{
+ "stage": "S2: recalibrated chance + snap-share role",
+ "fit_seasons": [
+  2024,
+  2025
+ ],
+ "thresholds": {
+  "rec": {
+   "fill": {
+    "snap_w": 0.6000000000000001,
+    "tps_w": 0.09975611348140587
+   },
+   "70": {
+    "coef": {
+     "const": 0.13919,
+     "logit_p": 0.7527,
+     "ln_volume": -0.27595,
+     "snap_share": 2.18044,
+     "snap_last3_minus_window": 0.31661,
+     "ln_targets_per_snap": 0.68925
+    },
+    "z": {
+     "const": 0.14,
+     "logit_p": 7.95,
+     "ln_volume": -0.78,
+     "snap_share": 4.99,
+     "snap_last3_minus_window": 0.57,
+     "ln_targets_per_snap": 2.4
+    },
+    "n": 5514
+   },
+   "80": {
+    "coef": {
+     "const": -0.54466,
+     "logit_p": 0.79825,
+     "ln_volume": -0.06316,
+     "snap_share": 1.5083,
+     "snap_last3_minus_window": -0.12563,
+     "ln_targets_per_snap": 0.31727
+    },
+    "z": {
+     "const": -0.47,
+     "logit_p": 8.0,
+     "ln_volume": -0.16,
+     "snap_share": 3.21,
+     "snap_last3_minus_window": -0.21,
+     "ln_targets_per_snap": 1.0
+    },
+    "n": 5514
+   },
+   "90": {
+    "coef": {
+     "const": -0.13064,
+     "logit_p": 0.78748,
+     "ln_volume": -0.19463,
+     "snap_share": 1.65769,
+     "snap_last3_minus_window": -0.04473,
+     "ln_targets_per_snap": 0.5088
+    },
+    "z": {
+     "const": -0.1,
+     "logit_p": 7.43,
+     "ln_volume": -0.46,
+     "snap_share": 3.18,
+     "snap_last3_minus_window": -0.07,
+     "ln_targets_per_snap": 1.41
+    },
+    "n": 5514
+   },
+   "100": {
+    "coef": {
+     "const": -0.28586,
+     "logit_p": 0.71341,
+     "ln_volume": -0.05571,
+     "snap_share": 1.35774,
+     "snap_last3_minus_window": -0.13563,
+     "ln_targets_per_snap": 0.63398
+    },
+    "z": {
+     "const": -0.19,
+     "logit_p": 6.2,
+     "ln_volume": -0.12,
+     "snap_share": 2.33,
+     "snap_last3_minus_window": -0.19,
+     "ln_targets_per_snap": 1.54
+    },
+    "n": 5514
+   }
+  },
+  "rush": {
+   "fill": {
+    "snap_w": 0.45416666666666666,
+    "tps_w": 0.07628453085954884
+   },
+   "70": {
+    "coef": {
+     "const": -0.4924,
+     "logit_p": 0.74623,
+     "ln_volume": -0.15379,
+     "snap_share": 1.42015,
+     "snap_last3_minus_window": 0.28659
+    },
+    "z": {
+     "const": -0.38,
+     "logit_p": 4.83,
+     "ln_volume": -0.34,
+     "snap_share": 2.76,
+     "snap_last3_minus_window": 0.43
+    },
+    "n": 1629
+   },
+   "80": {
+    "coef": {
+     "const": -0.45701,
+     "logit_p": 0.7422,
+     "ln_volume": -0.23321,
+     "snap_share": 1.56389,
+     "snap_last3_minus_window": 0.09842
+    },
+    "z": {
+     "const": -0.32,
+     "logit_p": 4.67,
+     "ln_volume": -0.48,
+     "snap_share": 2.85,
+     "snap_last3_minus_window": 0.14
+    },
+    "n": 1629
+   },
+   "90": {
+    "coef": {
+     "const": -1.12998,
+     "logit_p": 0.68019,
+     "ln_volume": 0.02085,
+     "snap_share": 1.1985,
+     "snap_last3_minus_window": 0.61091
+    },
+    "z": {
+     "const": -0.71,
+     "logit_p": 4.17,
+     "ln_volume": 0.04,
+     "snap_share": 2.04,
+     "snap_last3_minus_window": 0.83
+    },
+    "n": 1629
+   },
+   "100": {
+    "coef": {
+     "const": -0.88226,
+     "logit_p": 0.70529,
+     "ln_volume": 0.02407,
+     "snap_share": 0.75127,
+     "snap_last3_minus_window": 0.44218
+    },
+    "z": {
+     "const": -0.5,
+     "logit_p": 4.24,
+     "ln_volume": 0.04,
+     "snap_share": 1.21,
+     "snap_last3_minus_window": 0.58
+    },
+    "n": 1629
+   }
+  }
+ },
+ "apply": [
+  "rec"
+ ],
+ "apply_note": "backs: improved the 2026 backtest (374 games) but not the weeks 10-12 boards (120 games); not applied"
+}

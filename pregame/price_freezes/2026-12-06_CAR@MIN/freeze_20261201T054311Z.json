@@ -1,0 +1,242 @@
+{
+ "markets": {
+  "moneyline": {
+   "best_retail_price": {
+    "CAR": {
+     "book": "fanduel",
+     "break_even": 0.2985,
+     "line": null,
+     "price": 235.0
+    },
+    "MIN": {
+     "book": "fanduel",
+     "break_even": 0.7436,
+     "line": null,
+     "price": -290.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.0421,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": null,
+     "no_vig": {
+      "CAR": 0.2864,
+      "MIN": 0.7136
+     },
+     "prices": {
+      "CAR": 235.0,
+      "MIN": -290.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": null,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "CAR": 0.2864,
+     "MIN": 0.7136
+    }
+   },
+   "reference": {
+    "book": null,
+    "note": "Pinnacle did not list this market"
+   },
+   "sides": [
+    "MIN",
+    "CAR"
+   ]
+  },
+  "spread": {
+   "best_retail_price": {
+    "CAR": {
+     "book": "fanduel",
+     "break_even": 0.5349,
+     "line": -6.5,
+     "price": -115.0
+    },
+    "MIN": {
+     "book": "fanduel",
+     "break_even": 0.5261,
+     "line": -6.5,
+     "price": -111.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.061,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": -6.5,
+     "no_vig": {
+      "CAR": 0.5042,
+      "MIN": 0.4958
+     },
+     "prices": {
+      "CAR": -115.0,
+      "MIN": -111.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": -6.5,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "CAR": 0.5042,
+     "MIN": 0.4958
+    }
+   },
+   "reference": {
+    "book": null,
+    "note": "Pinnacle did not list this market"
+   },
+   "sides": [
+    "MIN",
+    "CAR"
+   ]
+  },
+  "total": {
+   "best_retail_price": {
+    "Over": {
+     "book": "fanduel",
+     "break_even": 0.5455,
+     "line": 42.5,
+     "price": -120.0
+    },
+    "Under": {
+     "book": "fanduel",
+     "break_even": 0.5146,
+     "line": 42.5,
+     "price": -106.0
+    }
+   },
+   "books": {
+    "fanduel": {
+     "hold": 0.06,
+     "last_update": "2026-12-01T05:37:47+00:00",
+     "line": 42.5,
+     "no_vig": {
+      "Over": 0.5146,
+      "Under": 0.4854
+     },
+     "prices": {
+      "Over": -120.0,
+      "Under": -106.0
+     },
+     "source": "direct"
+    }
+   },
+   "books_agree_on_line": true,
+   "consensus": {
+    "line": 42.5,
+    "n_books_at_line": 1,
+    "no_vig": {
+     "Over": 0.5146,
+     "Under": 0.4854
+    }
+   },
+   "reference": {
+    "book": null,
+    "note": "Pinnacle did not list this market"
+   },
+   "sides": [
+    "Over",
+    "Under"
+   ]
+  }
+ },
+ "meta": {
+  "as_of_note": "these feeds publish no per-price update time; a book's as-of time is its pull time",
+  "book_retrieved_utc": {
+   "fanduel": "2026-12-01T05:37:47Z"
+  },
+  "books": [
+   "fanduel"
+  ],
+  "dropped": 0,
+  "fetch_log": [
+   {
+    "bytes": 459386,
+    "fetched_utc": "2026-12-01T05:42:18+00:00",
+    "file": "pregame/direct_lines/raw/actionnetwork_20261201T054218Z_c8a42ca7dbb7.json.gz",
+    "sha256": "c8a42ca7dbb7076916735bc14705925ef5a67700882e14ce6cd1f30544ef3b80",
+    "source": "actionnetwork",
+    "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event"
+   }
+  ],
+  "game": "CAR@MIN",
+  "game_id": "2026_13_CAR_MIN",
+  "pulled_utc": "2026-12-01T05:37:47Z",
+  "raw_sha256": "9e590954e48f685396966f5db6c0012a10b41318bf5a513f24bde08d87c1511f",
+  "research_only": true,
+  "schema": "price-freeze/direct-2",
+  "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
+  "source_files": [
+   {
+    "file": "pregame/direct_lines/2026_13_CAR_MIN.json",
+    "sha256": "d8575a92ecb9e0a9b039288c6ea49b445fb4b7b06d83c659c502f0c06c750ef4"
+   }
+  ],
+  "status": "OK",
+  "written_utc": "2026-12-01T05:43:11Z"
+ },
+ "rows": [
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.0421,
+   "implied_a": 0.2985,
+   "implied_b": 0.7436,
+   "line": null,
+   "market": "h2h",
+   "novig_a": 0.2864,
+   "novig_b": 0.7136,
+   "player": null,
+   "price_a": 235,
+   "price_b": -290,
+   "reference_only": false,
+   "side_a": "Carolina Panthers",
+   "side_b": "Minnesota Vikings"
+  },
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.061,
+   "implied_a": 0.5349,
+   "implied_b": 0.5261,
+   "line": 6.5,
+   "market": "spreads",
+   "novig_a": 0.5042,
+   "novig_b": 0.4958,
+   "player": null,
+   "price_a": -115,
+   "price_b": -111,
+   "reference_only": false,
+   "side_a": "Carolina Panthers",
+   "side_b": "Minnesota Vikings"
+  },
+  {
+   "book": "fanduel",
+   "book_label": "fanduel",
+   "book_last_update": "2026-12-01T05:37:47+00:00",
+   "hold": 0.06,
+   "implied_a": 0.5455,
+   "implied_b": 0.5146,
+   "line": 42.5,
+   "market": "totals",
+   "novig_a": 0.5146,
+   "novig_b": 0.4854,
+   "player": null,
+   "price_a": -120,
+   "price_b": -106,
+   "reference_only": false,
+   "side_a": "Over",
+   "side_b": "Under"
+  }
+ ]
+}

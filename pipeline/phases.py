@@ -126,7 +126,8 @@ def phase15_status(pk: dict, now: datetime | None = None, hook_impls=None) -> di
             "reason": "Both clubs' official Inactives articles pulled after T-90."}
 
 
-def run_phase(n: int, pk: dict, fresh_rows: list[dict], gate: dict | None = None, p15: dict | None = None) -> dict:
+def run_phase(n: int, pk: dict, fresh_rows: list[dict], gate: dict | None = None, p15: dict | None = None,
+              exec_ev: dict | None = None) -> dict:
     name, inputs, sources, unavailable = PHASES[n]
     built = {r["phase"]: r for r in pk.get("phase_ledger") or []}.get(n, {})
     filled, missing, stale, gap, not_yet = [], [], [], [], []
@@ -152,6 +153,13 @@ def run_phase(n: int, pk: dict, fresh_rows: list[dict], gate: dict | None = None
         g = gate or {}
         if not g.get("ran"):
             not_yet.append("100k entry point refused: " + "; ".join(r.rstrip(".") for r in (g.get("reasons") or ["gate not evaluated"])))
+        if exec_ev is not None:
+            # Execution evidence from the outputs themselves (pipeline/execution_evidence.py), not file existence.
+            for m, v in exec_ev.get("methods", {}).items():
+                line = f"{m}: {v['status']}" + (f" ({'; '.join(v['reasons'])})" if v.get("reasons") else "")
+                (filled if v["status"] in ("VERIFIED", "DERIVED_FROM_MC") else missing).append(line)
+            if not exec_ev.get("three_distinct_methods"):
+                missing.append(f"only {exec_ev.get('independent_methods_verified', 0)} independently verified methods (need 3; bias counts as mc)")
     if n == 15 and p15 is not None:
         # NFL-46: Phase 15 is decided by the official-inactives pull, never by the packet's PENDING placeholder.
         status = p15["status"]
@@ -181,14 +189,15 @@ def run_phase(n: int, pk: dict, fresh_rows: list[dict], gate: dict | None = None
             "command": f"python -m pipeline.phases --game {(pk.get('game') or {}).get('game_id')} --phase {n}"}
 
 
-def ledger(pk: dict, now: datetime | None = None, phases=None, hook_impls=None, gate: dict | None = None) -> dict:
+def ledger(pk: dict, now: datetime | None = None, phases=None, hook_impls=None, gate: dict | None = None,
+           exec_ev: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     rows = freshness.check(pk, now, hook_impls)
     if gate is None and (phases is None or 14 in phases):
         from . import sim100k  # local import: sim100k imports this module
         gate = sim100k.preflight(pk, now=now, hook_impls=hook_impls, include_phases=False)
     p15 = phase15_status(pk, now, hook_impls)
-    out = [run_phase(n, pk, rows, gate, p15) for n in (phases or PHASES)]
+    out = [run_phase(n, pk, rows, gate, p15, exec_ev) for n in (phases or PHASES)]
     return {"schema": "nfl56-phase-ledger/1", "game_id": (pk.get("game") or {}).get("game_id"),
             "checked_utc": now.isoformat(timespec="seconds"), "packet_generated_utc": pk.get("generated_utc"),
             "projection_ready": False, "research_only": True, "phase15": p15, "freshness": rows, "phases": out,
@@ -223,13 +232,19 @@ def main(argv=None) -> int:
     ap.add_argument("--phase", type=int, action="append", choices=sorted(PHASES))
     ap.add_argument("--write", action="store_true", help="write pipeline/ledgers/<game>.json and .md")
     ap.add_argument("--strict", action="store_true", help="exit 3 if any selected phase is MISSING, STALE, GAP or NOT_YET")
+    ap.add_argument("--sim-dir", type=Path, help="sim_v7 output dir: Phase 14 then requires execution evidence from outputs")
+    ap.add_argument("--sp-dir", type=Path, help="spatial (sp) output dir with <game>.sp_receipt.json")
     a = ap.parse_args(argv)
     try:
         pk = load_packet(a.game, a.packet)
     except (OSError, ValueError) as e:
         print(f"phases: MISSING packet for {a.game}: {e}. Build it with `python -m pregame.build_packets --game {a.game}`.")
         return 2
-    led = ledger(pk, phases=a.phase)
+    ev = None
+    if a.sim_dir or a.sp_dir:
+        from .execution_evidence import evidence
+        ev = evidence(a.game, a.sim_dir, a.sp_dir)
+    led = ledger(pk, phases=a.phase, exec_ev=ev)
     print(render(led))
     if a.write:
         LEDGERS.mkdir(parents=True, exist_ok=True)

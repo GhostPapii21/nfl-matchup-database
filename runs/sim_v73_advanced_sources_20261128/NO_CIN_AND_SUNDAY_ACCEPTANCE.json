@@ -1,0 +1,97 @@
+{
+  "schema": "sim-v73-advanced-scouting-acceptance/1",
+  "branch": "claude/sim-v7-three-method-engine-20261128",
+  "source_commit": "a5dd32b7d8e1b13307ba982c642fa5cc7e176789",
+  "engine": "sim_v7.3.0-opportunity-last5",
+  "regression_tests": {
+    "passed": 40,
+    "failed": 0
+  },
+  "first_game": {
+    "id": "2026_12_NO_CIN",
+    "run": "100000 accepted trials per scenario/method",
+    "verifier_all_ok": true,
+    "primary_cells": 9,
+    "residual_cells": 3,
+    "sha256": "551ec83db7a36c228354bbd3298643fc5a780b997b4561a0b670e3f473426134"
+  },
+  "advanced": {
+    "CIN": {
+      "ngs_qb_ttt": 2.6616,
+      "ngs_latest_week": 8,
+      "pff_qb_status": "MISSING_LICENSED_EXPORT",
+      "pass_blocking_status": "MISSING_LICENSED_EXPORT",
+      "personnel_status": "HISTORICAL_ONLY",
+      "receiver_count": 9
+    },
+    "NO": {
+      "ngs_qb_ttt": 2.6956,
+      "ngs_latest_week": 7,
+      "pff_qb_status": "MISSING_LICENSED_EXPORT",
+      "pass_blocking_status": "MISSING_LICENSED_EXPORT",
+      "personnel_status": "HISTORICAL_ONLY",
+      "receiver_count": 9
+    }
+  },
+  "scheduled_rehearsal": {
+    "exit": 0,
+    "games_verified": 10,
+    "expected_games": 10,
+    "n_per_cell": 2000,
+    "weather_refreshed": 8,
+    "weather_unavailable": [
+      "2026_12_ATL_MIN",
+      "2026_12_NE_LAC"
+    ],
+    "checksums": [
+      [
+        "2026_12_ATL_MIN",
+        "46ef83e7f441495d"
+      ],
+      [
+        "2026_12_BAL_HOU",
+        "f7dd4ec6fa86d892"
+      ],
+      [
+        "2026_12_LV_CLE",
+        "a77ca9b2bf718441"
+      ],
+      [
+        "2026_12_NE_LAC",
+        "fe3772de9b6319e3"
+      ],
+      [
+        "2026_12_NO_CIN",
+        "14dc45cb9bc80a59"
+      ],
+      [
+        "2026_12_NYG_IND",
+        "0c430d70b2fc0fd6"
+      ],
+      [
+        "2026_12_NYJ_MIA",
+        "1500fdefad93f88e"
+      ],
+      [
+        "2026_12_SEA_SF",
+        "07cdbb5ba4783a1a"
+      ],
+      [
+        "2026_12_TEN_JAX",
+        "678a98bd76061574"
+      ],
+      [
+        "2026_12_WAS_ARI",
+        "f4e4c73988bf8987"
+      ]
+    ]
+  },
+  "missing": [
+    "PFF licensed first-read and routes/route depths",
+    "PFF pass-blocking grades/efficiency",
+    "current-year personnel grouping",
+    "current-week NGS complete coverage"
+  ],
+  "projection_ready": false,
+  "calibration": "HOLDOUT_NOT_VALIDATED_AFTER_V73"
+}

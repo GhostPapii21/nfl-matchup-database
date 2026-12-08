@@ -1,0 +1,18 @@
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+________________ test_evidence_boundary_derived_live_from_repo _________________
+
+    def test_evidence_boundary_derived_live_from_repo():
+        """Live boundary uses committed LOCKs/EVALUATION; drafts and freezes never inflate counts."""
+        r = R.evaluate()
+        eb = r["evidence_boundary"]
+        assert eb["derived_live"] is True
+        assert eb["open_draft_prs_do_not_count"] is True
+        assert eb["price_freezes_do_not_count"] is True
+>       assert eb["pristine_games_scored"] == 14
+E       assert 19 == 14
+
+evaluation/tests/test_readiness.py:97: AssertionError
+=========================== short test summary info ============================
+FAILED evaluation/tests/test_readiness.py::test_evidence_boundary_derived_live_from_repo
+1 failed, 6 passed in 24.87s

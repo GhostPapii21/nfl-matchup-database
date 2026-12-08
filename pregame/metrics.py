@@ -249,6 +249,15 @@ def kneel_credit(pbp: pd.DataFrame) -> pd.DataFrame:
     return (k.assign(_y=y).groupby(["game_id", "rusher_player_id"]).agg(kneels=("_y", "size"), kneel_yds=("_y", "sum")).reset_index())
 
 
+def _latest_identity_value(rows, column, weeks):
+    """Use the latest observed non-null label, never a label as a player key."""
+    known = rows.loc[rows[column].notna(), ["game_id", column]].copy()
+    if known.empty:
+        return None
+    known["_week"] = known.game_id.map(weeks)
+    return known.sort_values("_week", kind="stable")[column].iloc[-1]
+
+
 def offense_players(p: pd.DataFrame, team: str, game_ids: list[str], games: pd.DataFrame, kneels: pd.DataFrame | None = None) -> dict:
     """Usage and production for the team's skill players over the window, with per-game logs.
     Rushers: carries / carry_share / yards are designed runs (the carry-share basis). rush_attempts_official and
@@ -258,10 +267,12 @@ def offense_players(p: pd.DataFrame, team: str, game_ids: list[str], games: pd.D
     order = sorted(game_ids, key=lambda g: wk[g])
     team_tgt, team_carry, team_air = d.tgt.sum(), d.carry.sum(), d.air[d.tgt == 1].sum()
     rz = d.yardline_100 <= 20
-    rec = d[d.tgt == 1].groupby(["receiver_player_id", "receiver_player_name", "rec_pos"], dropna=False)
+    rec = d[(d.tgt == 1) & d.receiver_player_id.notna()].groupby("receiver_player_id", dropna=True)
     recs = []
     lat = d[d.lat_rec_id.notna()].groupby(["lat_rec_id", "game_id"]).lat_rec_yds.sum() if "lat_rec_id" in d else pd.Series(dtype=float)
-    for (pid, nm, ps), x in rec:
+    for pid, x in rec:
+        nm = _latest_identity_value(x, "receiver_player_name", wk)
+        ps = _latest_identity_value(x, "rec_pos", wk)
         by = x.groupby("game_id").agg(t=("tgt", "sum"), c=("cmp", "sum"), y=("rec_credit_yds", "sum"))
         by["y"] = by.y + pd.Series({g: float(lat.get((pid, g), 0.0)) for g in by.index}, dtype=float)   # yards after taking a lateral
         log = [{"week": int(wk[g]), "targets": int(by.t.get(g, 0)), "receptions": int(by.c.get(g, 0)), "yards": int(by.y.get(g, 0))} for g in order if g in by.index]
@@ -271,10 +282,12 @@ def offense_players(p: pd.DataFrame, team: str, game_ids: list[str], games: pd.D
                      "air_yards_share": _div(x.air.sum(), team_air), "avg_depth_of_target": _div(x.air.sum(), x.tgt.sum()),
                      "yards_per_target": _div(yds, x.tgt.sum()), "explosive": int(x.xpl_pass.sum()),
                      "red_zone_targets": int(x.tgt[rz.loc[x.index]].sum()), "log": log})
-    rush = d[(d.carry == 1) | (d.scramble == 1)].groupby(["rusher_player_id", "rusher_player_name", "rush_pos"], dropna=False)
+    rush = d[((d.carry == 1) | (d.scramble == 1)) & d.rusher_player_id.notna()].groupby("rusher_player_id", dropna=True)
     kn = None if kneels is None else kneels[kneels.game_id.isin(game_ids)].set_index(["rusher_player_id", "game_id"])
     rushers = []
-    for (pid, nm, ps), x in rush:
+    for pid, x in rush:
+        nm = _latest_identity_value(x, "rusher_player_name", wk)
+        ps = _latest_identity_value(x, "rush_pos", wk)
         by = x.groupby("game_id").agg(c=("carry", "sum"), y=("rush_yds", "sum"), s=("scramble", "sum"), oy=("rush_credit_yds", "sum"))
         kc = {g: (int(kn.kneels.get((pid, g), 0)), float(kn.kneel_yds.get((pid, g), 0.0))) for g in by.index} if kn is not None else {}
         log = [{"week": int(wk[g]), "carries": int(by.c.get(g, 0)), "yards": int(by.y.get(g, 0)),

@@ -1,0 +1,107 @@
+{
+ "what": "2024 wk10-18: states built from the real play-by-play vs from a copy where every 2024 play at week >= the target week is corrupted (yards +37, air yards +11, completions flipped, run/pass flipped, score diff flipped, receivers/rushers shuffled). Identical hashes = the state reads nothing from the target week or later.",
+ "weeks": {
+  "10": {
+   "plays_corrupted": 23265,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "11": {
+   "plays_corrupted": 20867,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "12": {
+   "plays_corrupted": 18452,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "13": {
+   "plays_corrupted": 16171,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "14": {
+   "plays_corrupted": 13335,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "15": {
+   "plays_corrupted": 11070,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "16": {
+   "plays_corrupted": 8294,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "17": {
+   "plays_corrupted": 5536,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": 19
+  },
+  "18": {
+   "plays_corrupted": 2776,
+   "n_state_items": 20,
+   "items_changed": [],
+   "control_items_changed_at_week+1_cutoff": null
+  }
+ },
+ "all_identical": true,
+ "simv7_cutoffs": {
+  "10": {
+   "cutoff": "2024-11-07",
+   "first_gameday": "2024-11-07",
+   "cutoff_le_first_gameday": true
+  },
+  "11": {
+   "cutoff": "2024-11-14",
+   "first_gameday": "2024-11-14",
+   "cutoff_le_first_gameday": true
+  },
+  "12": {
+   "cutoff": "2024-11-21",
+   "first_gameday": "2024-11-21",
+   "cutoff_le_first_gameday": true
+  },
+  "13": {
+   "cutoff": "2024-11-28",
+   "first_gameday": "2024-11-28",
+   "cutoff_le_first_gameday": true
+  },
+  "14": {
+   "cutoff": "2024-12-05",
+   "first_gameday": "2024-12-05",
+   "cutoff_le_first_gameday": true
+  },
+  "15": {
+   "cutoff": "2024-12-12",
+   "first_gameday": "2024-12-12",
+   "cutoff_le_first_gameday": true
+  },
+  "16": {
+   "cutoff": "2024-12-19",
+   "first_gameday": "2024-12-19",
+   "cutoff_le_first_gameday": true
+  },
+  "17": {
+   "cutoff": "2024-12-25",
+   "first_gameday": "2024-12-25",
+   "cutoff_le_first_gameday": true
+  },
+  "18": {
+   "cutoff": "2025-01-04",
+   "first_gameday": "2025-01-04",
+   "cutoff_le_first_gameday": true
+  }
+ }
+}

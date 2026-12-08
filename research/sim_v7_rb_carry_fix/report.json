@@ -1,0 +1,104 @@
+{
+ "n_trials_per_mode": 100000,
+ "seed": 20261130,
+ "boards": 37,
+ "method": "mc only",
+ "all_rbs_w10_11": {
+  "rb_games": 136,
+  "car_bias_before": 0.272,
+  "car_mae_before": 3.312,
+  "car_bias_after": 0.64,
+  "car_mae_after": 3.395,
+  "yds_bias_before": 1.403,
+  "yds_mae_before": 18.089,
+  "yds_bias_after": 2.998,
+  "yds_mae_after": 18.275,
+  "yds_mae_change": 0.186,
+  "yds_mae_change_ci90": [
+   -0.6,
+   0.853
+  ]
+ },
+ "all_rbs_w12_not_holdout": {
+  "rb_games": 83,
+  "car_bias_before": -1.389,
+  "car_mae_before": 3.534,
+  "car_bias_after": -1.044,
+  "car_mae_after": 3.39,
+  "yds_bias_before": -5.549,
+  "yds_mae_before": 17.494,
+  "yds_bias_after": -4.046,
+  "yds_mae_after": 17.302,
+  "yds_mae_change": -0.192,
+  "yds_mae_change_ci90": [
+   -0.846,
+   0.465
+  ]
+ },
+ "lead_rb_w10_11": {
+  "rb_games": 46,
+  "car_bias_before": -0.664,
+  "car_mae_before": 4.77,
+  "car_bias_after": 0.108,
+  "car_mae_after": 4.845,
+  "yds_bias_before": -3.352,
+  "yds_mae_before": 27.484,
+  "yds_bias_after": -0.031,
+  "yds_mae_after": 27.028,
+  "yds_mae_change": -0.456,
+  "yds_mae_change_ci90": [
+   -2.501,
+   1.168
+  ]
+ },
+ "lead_rb_w12_not_holdout": {
+  "rb_games": 28,
+  "car_bias_before": -3.913,
+  "car_mae_before": 5.157,
+  "car_bias_after": -3.214,
+  "car_mae_after": 4.701,
+  "yds_bias_before": -15.082,
+  "yds_mae_before": 24.582,
+  "yds_bias_after": -11.991,
+  "yds_mae_after": 23.734,
+  "yds_mae_change": -0.848,
+  "yds_mae_change_ci90": [
+   -2.446,
+   1.023
+  ]
+ },
+ "lead_rb_all": {
+  "rb_games": 74,
+  "car_bias_before": -1.894,
+  "car_mae_before": 4.916,
+  "car_bias_after": -1.149,
+  "car_mae_after": 4.79,
+  "yds_bias_before": -7.791,
+  "yds_mae_before": 26.386,
+  "yds_bias_after": -4.557,
+  "yds_mae_after": 25.782,
+  "yds_mae_change": -0.604,
+  "yds_mae_change_ci90": [
+   -2.051,
+   0.674
+  ]
+ },
+ "all_rbs_all": {
+  "rb_games": 219,
+  "car_bias_before": -0.357,
+  "car_mae_before": 3.396,
+  "car_bias_after": 0.002,
+  "car_mae_after": 3.393,
+  "yds_bias_before": -1.232,
+  "yds_mae_before": 17.863,
+  "yds_bias_after": 0.328,
+  "yds_mae_after": 17.906,
+  "yds_mae_change": 0.043,
+  "yds_mae_change_ci90": [
+   -0.515,
+   0.545
+  ]
+ },
+ "changed_rows": 83,
+ "note": "week 12 boards were examined in the spatial forensics before this fix; weeks 10-11 were not used to design it"
+}

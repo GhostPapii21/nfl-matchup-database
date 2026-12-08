@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-02T12:05:00Z",
+  "commands": [
+    "/private/tmp/nfl-simv7-test-venv/bin/python -m engines.sim_v7.cli run --game 2026_13_SF_NYG --game 2026_13_PHI_ARI --game 2026_13_BUF_NE --game 2026_13_DAL_SEA --n 100000 --as-of 2026-12-02T12:05:00Z --out runs/simv7_qb_receipts_2026-12-02",
+    "/private/tmp/nfl-simv7-test-venv/bin/python -m pytest -q engines/sim_v7/tests/test_qb_resolver.py engines/sim_v7/tests/test_sunday_qb_identity_repair.py"
+  ],
+  "games": {
+    "2026_13_BUF_NE": {
+      "reason": "QB_STARTER_UNRESOLVED: current roster candidates exist, but no verified point-in-time replacement-starter evidence identifies one",
+      "status": "REFUSED"
+    },
+    "2026_13_DAL_SEA": {
+      "engine": "sim_v7.3.1-rush-fill-reserve",
+      "input_hash": "31510aabbc51b1513856b8c42d09bcef20e896a282b4929f78fdbe02d438c6b8",
+      "methods": {
+        "bias": 25.9,
+        "gr": 28.64,
+        "mc": 24.24
+      },
+      "path": "runs/simv7_qb_receipts_2026-12-02/2026_13_DAL_SEA.sim_v7.json",
+      "records": 1845,
+      "runtime_seconds": 79.2,
+      "sha256": "004c3ce9c08323f814e8c8cd928a12ae4344107b5e15c8115e635d67809e0695",
+      "status": "SIMULATED",
+      "status_note": "Monday Dec 7, outside Sunday slate; included only because explicitly listed in requested blockers",
+      "trials_per_method": 100000
+    },
+    "2026_13_PHI_ARI": {
+      "reason": "QB_STARTER_UNRESOLVED: current roster candidates exist, but no verified point-in-time replacement-starter evidence identifies one",
+      "status": "REFUSED"
+    },
+    "2026_13_SF_NYG": {
+      "reason": "QB_STARTER_UNRESOLVED: current roster candidates exist, but no verified point-in-time replacement-starter evidence identifies one",
+      "status": "REFUSED"
+    }
+  },
+  "projection_ready": false,
+  "schema": "simv7-qb-execution-receipt/1",
+  "tests": {
+    "qb_resolver_and_sunday_identity_pytest": "17 passed"
+  }
+}

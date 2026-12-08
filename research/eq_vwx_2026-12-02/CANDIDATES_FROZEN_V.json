@@ -1,0 +1,22 @@
+{
+ "what": "Equation V candidate (workload cells + availability cells fitted on 2025), frozen before the independent 2024 block is scored.",
+ "frozen_utc": "2026-12-02T12:19:10Z",
+ "workload_spec": "prac|pos",
+ "workload_k": 50.0,
+ "availability_k": 50.0,
+ "fit_block": "2025 regular season (spec and k chosen on a weeks 1-9 -> 10-18 split)",
+ "exploratory_block": "2026 weeks 1-10",
+ "independent_block": "2024 regular season",
+ "prospective_block": "2026 weeks 13-16",
+ "baselines": {
+  "workload": "B0 return at pre-absence baseline (engine behaviour since PR #186); B1 pooled ratio distribution",
+  "availability": "report-status-only rates"
+ },
+ "decision_rule": "V beats a baseline on a block only if the 90% paired game-bootstrap interval of (V - baseline) CRPS (workload) or log loss (availability) is entirely below 0.",
+ "code_sha256": {
+  "engines/equations/eq_v.py": "6349ba4a4ca78aaf7a49f5b2d17f112ae0c52045d09f991bb47ce4124f5faf1c",
+  "engines/equations/common.py": "0d95b967220b45685d50462cddf28d3a0e78f7dc1a1e70b87af8267d5c7f1a5e",
+  "research/eq_vwx_2026-12-02/run_v.py": "a35e4579ec34f9e55afffee6cfb3e3a2024eaed4e699842b49c8b44e549b247c",
+  "research/eq_vwx_2026-12-02/v_model_2025.json": "77686bcd7fb2492d23f37fd62f965696b342a51aa6ef6a44916bf179659ef1ca"
+ }
+}
