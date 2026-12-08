@@ -31,6 +31,7 @@ empirical scenario frequency (acceptance_rate / sum of rates over the exhaustive
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 
 import numpy as np
@@ -55,6 +56,62 @@ ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
 # (see opportunity.allocate_means). False reproduces the pre-fix engine for before/after comparisons.
 RUSH_FILL_RESERVE = True
+
+# RB V3 (research/rb_audit_2026-12-05, NFL-60). DEFAULT OFF. When on, MC only:
+#  * RB/FB carry shares = recency-weighted (half-life 3 appearances) share of team rushes over the player's own
+#    appearances in the window, renormalised over the rushers in ctx (pass inactives through team_context(exclude=)),
+#    drawn JOINTLY from Dirichlet(kappa * means) instead of independent Betas (kappa=7 fitted on 2025 dev).
+#  * RB/FB yards per carry = 9-bucket distribution (<0,0,1-3,4-6,7-9,10-14,15-19,20-39,40+), player counts shrunk
+#    to league with k=300 pseudo-carries, values drawn from the league's real in-bucket RB yards (the 40+ pool holds
+#    the real field-capped tail, so no draw exceeds an observed run), then x defence and game-efficiency factors.
+# Non-RB rushers, GR and every other market are unchanged. Set env SIMV7_RB_V3=1 or engine.RB_V3=True.
+RB_V3 = os.environ.get("SIMV7_RB_V3", "0") == "1"
+RB_V3_KAPPA = 7.0
+RB_V3_KEEP_RB_MASS = os.environ.get("SIMV7_RB_V3_KEEP_MASS", "0") == "1"  # off: worse on 2025 dev
+RB_V3_K_BUCKET = 300.0
+RB_V3_HALF_LIFE = 3.0
+RB_BUCKET_EDGES = np.array([-99, 0, 1, 4, 7, 10, 15, 20, 40])
+
+
+def _rb_v3_shares(ctx, ids):
+    """Recency-weighted share of team rushes over each player's appearances (rows with any touch) in the window."""
+    pg = ctx.pgame
+    g = ctx.games.set_index("game_id")
+    out = []
+    for gs in ids:
+        x = pg[(pg.gsis == gs) & ((pg.car + pg.tgt) > 0)].set_index("game_id")
+        x = x.loc[[i for i in ctx.game_ids if i in x.index]]
+        if x.empty:
+            out.append(0.02)
+            continue
+        s = (x.car / g.ra.reindex(x.index).clip(lower=1)).values
+        w = 0.5 ** ((len(s) - 1 - np.arange(len(s))) / RB_V3_HALF_LIFE)
+        out.append(float((w * s).sum() / w.sum()))
+    return out
+
+
+def _rb_v3_rush_yards(rng, carries, player_yards, lg, factor):
+    """Sum of per-carry bucket draws for one player across n trials (carries: int array length n)."""
+    pool = lg.get("rb_bucket_pools")
+    if pool is None:
+        raise ValueError("RB_V3 needs league rb_bucket_pools (data.league_params)")
+    lp = np.asarray(lg["rb_bucket_probs"], float)
+    ys = np.asarray(player_yards, float)
+    cnt = np.bincount(np.searchsorted(RB_BUCKET_EDGES, ys, side="right") - 1, minlength=9)[:9] if len(ys) else np.zeros(9)
+    p = (cnt + RB_V3_K_BUCKET * lp) / (cnt.sum() + RB_V3_K_BUCKET)
+    tot = int(carries.sum())
+    out = np.zeros(len(carries))
+    if tot == 0:
+        return out
+    b = rng.choice(9, size=tot, p=p / p.sum())
+    y = np.empty(tot)
+    for k in range(9):
+        m = b == k
+        if m.any():
+            y[m] = rng.choice(pool[k], m.sum())
+    idx = np.repeat(np.arange(len(carries)), carries.astype(int))
+    out = np.bincount(idx, weights=y, minlength=len(carries))
+    return out * factor
 
 
 def seed_for(base: int, *parts) -> int:
@@ -233,9 +290,27 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                                         opportunity.get("rushers") or {}, reserve=.02,
                                         recent_five=OW.shares(ctx, rush_ids, "carry"),
                                         fill_reserve=RUSH_FILL_RESERVE)
-        shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
-        tot = shr.sum(1, keepdims=True)
-        shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
+        posmap = ctx.players.set_index("gsis").pos
+        rb_mask = np.array([posmap.get(g_, "") in ("RB", "FB") for g_ in rush_ids], bool)
+        if RB_V3 and rush_ids and rb_mask.any():
+            v3 = _rb_v3_shares(ctx, rush_ids)
+            hist = [(v3[i], 0.0) if rb_mask[i] else (rush_means[i][0], 0.0) for i in range(len(rush_ids))]
+            m3 = np.array([m for m, _ in OP.allocate_means(hist, rush_ids, opportunity.get("rushers") or {}, reserve=.02,
+                                                          fill_reserve=True)])
+            m3 = np.clip(m3, 1e-3, None)
+            if RB_V3_KEEP_RB_MASS:  # redistribute among RBs only; total RB carry mass stays the base engine's
+                base_mass = sum(rush_means[i][0] for i in range(len(rush_ids)) if rb_mask[i])
+                m3[rb_mask] = m3[rb_mask] * base_mass / max(m3[rb_mask].sum(), 1e-9)
+                m3[~rb_mask] = [rush_means[i][0] for i in range(len(rush_ids)) if not rb_mask[i]]
+            alpha = RB_V3_KAPPA * np.r_[m3, max(1 - m3.sum(), 0.02)] / max(m3.sum() + max(1 - m3.sum(), 0.02), 1e-9)
+            dd = rng.dirichlet(np.maximum(alpha, 0.05), n)
+            dd = np.where(np.isfinite(dd), dd, 0.0)
+            dd = dd / np.maximum(dd.sum(1, keepdims=True), 1e-12)
+            shr = dd[:, :-1] * (1 - 1e-9)
+        else:
+            shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
+            tot = shr.sum(1, keepdims=True)
+            shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
         # Reserve a designed-QB slice from RA so scrambles are not double-counted into RA shares
         qb_des = rng.poisson(np.clip(designed_mu * pace, 0, 8)) if designed_mu > 0 else np.zeros(n, dtype=int)
         RA_skill = np.maximum(RA - qb_des, 0)
@@ -295,7 +370,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             y_m = (ys.sum() + 60 * lg["ypc"]) / (k + 60)
             y_v = ((ys.var() if k > 1 else lg["ypc_var"]) * k + lg["ypc_var"] * 60) / (k + 60)
             out[f"{g}|car"] = C[:, i]
-            out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e
+            if RB_V3 and rb_mask[i]:
+                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, a_ypc * e)
+            else:
+                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e
             out[f"{g}|rushtd"] = UT[:, i]
         # QB: designed runs + scrambles (no double-count with skill RA)
         qb_des_yds = _gamma_sum(rng, qb_des, designed_ypc * a_ypc, max(lg["ypc_var"], 9.0), shift=3.0) * e
@@ -521,6 +599,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     ctxs = {t: D.team_context(t, game["cutoff"],
                                exclude=set(game.get("exclude", ())),
                                starter_qb=(game.get("starter_qbs") or {}).get(t),
+                               starter_qb_id=(game.get("starter_qb_ids") or {}).get(t),
                                returning=set(game.get("returning", ())))
             for t in (home, away)}
     fav = game["fav"]

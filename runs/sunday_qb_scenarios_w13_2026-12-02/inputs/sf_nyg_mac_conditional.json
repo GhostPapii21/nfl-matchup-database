@@ -1,0 +1,100 @@
+{
+  "as_of": "2026-12-02T16:08:29Z",
+  "game_id": "2026_13_SF_NYG",
+  "injury_uncertainty": {
+    "SF": {
+      "injury": "ankle",
+      "name": "Brock Purdy",
+      "note": "Week 12 INA is not a Week 13 inactive and is not carried forward. Shanahan said return to practice was not guaranteed; Purdy scenario assumes medically cleared. Mac Jones branch is separate and has no probability.",
+      "player_id": "00-0037834",
+      "week12_roster_status": "INA",
+      "week13_status": "unresolved as of cutoff"
+    }
+  },
+  "notes": [
+    "This is an independent conditional configuration; outputs are not blended or probability-weighted.",
+    "No Week 13 game-day inactives are available at this cutoff.",
+    "Week 12 roster status confirms historical team/identity membership only, not Week 13 health."
+  ],
+  "roster_snapshot": {
+    "local_path": "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet",
+    "note": "Latest rows are Week 12. ACT/INA is participation/roster snapshot only; INA is not a Week 13 inactive designation.",
+    "retrieved_utc": "2026-12-01T11:05:31+00:00",
+    "sha256": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "scenario_id": "sf_nyg_mac_conditional",
+  "schema": "simv7-qb-scenario-run/1",
+  "source_cutoff": "2026-12-06",
+  "team_evidence": {
+    "NYG": [
+      {
+        "depth_rank": 1,
+        "detail": "Giants official depth chart lists J.J. McCarthy first at QB; live page observed at cutoff, source update timestamp not displayed.",
+        "effective_at": "2026-12-02T16:08:29Z",
+        "player_id": "00-0039923",
+        "position": "QB",
+        "published_at": null,
+        "retrieved_at": "2026-12-02T16:08:29Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.giants.com/team/depth-chart",
+        "status": "depth_one",
+        "team_id": "NYG"
+      }
+    ],
+    "SF": [
+      {
+        "condition": "Purdy unavailable for Week 13; this branch models Mac Jones as the next-QB fallback.",
+        "detail": "Official Giants Week 13 tracker quotes Shanahan: Purdy may return to practice but it is not guaranteed.",
+        "effective_at": "2026-12-02T14:03:00Z",
+        "player_id": "00-0037834",
+        "position": "QB",
+        "published_at": "2026-12-02T14:03:00Z",
+        "retrieved_at": "2026-12-02T16:08:29Z",
+        "source_kind": "official_coach_statement",
+        "source_url": "https://www.giants.com/news/week-13-tracker-latest-news-notes-roster-moves-san-francisco-49ers-brock-purdy-mac-jones",
+        "status": "scenario",
+        "team_id": "SF"
+      },
+      {
+        "depth_rank": 1,
+        "detail": "Official 49ers depth chart updated as of Dec. 1 lists Brock Purdy first at QB.",
+        "effective_at": "2026-12-01T23:59:59Z",
+        "player_id": "00-0037834",
+        "position": "QB",
+        "published_at": "2026-12-01T23:59:59Z",
+        "retrieved_at": "2026-12-02T16:08:29Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.49ers.com/team/depth-chart",
+        "status": "depth_one",
+        "team_id": "SF"
+      },
+      {
+        "condition": "Only if Brock Purdy is not cleared for Week 13; conditional fallback, not a coach-confirmed start.",
+        "depth_rank": 2,
+        "detail": "Official 49ers depth chart updated as of Dec. 1 lists Mac Jones second at QB; his Week 12 start is reported by official Giants Week 13 tracker.",
+        "effective_at": "2026-12-01T23:59:59Z",
+        "player_id": "00-0036972",
+        "position": "QB",
+        "published_at": "2026-12-01T23:59:59Z",
+        "retrieved_at": "2026-12-02T16:08:29Z",
+        "source_kind": "official_depth_chart",
+        "source_url": "https://www.49ers.com/team/depth-chart",
+        "status": "scenario",
+        "team_id": "SF"
+      }
+    ]
+  },
+  "team_qbs": {
+    "NYG": {
+      "condition": "Depth-one or coach-confirmed starter at cutoff; subject to game-day inactive status.",
+      "mode": "expected",
+      "player_id": "00-0039923"
+    },
+    "SF": {
+      "condition": "Only if Brock Purdy is not cleared for Week 13; conditional fallback, not a coach-confirmed start.",
+      "mode": "conditional",
+      "player_id": "00-0036972"
+    }
+  }
+}

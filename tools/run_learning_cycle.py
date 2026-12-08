@@ -1,0 +1,182 @@
+"""Run the research learning cycle. Same command on GitHub Actions and Render.
+
+Downloads the public nflverse weekly player file when --stats is omitted.
+A changed file hash does not promote lessons. Production calibration is hashed
+before and after and must be unchanged.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+from engines.autonomous_learning import digest
+from engines.learning_memory import (
+    QB_SIGNALS,
+    closed_loop,
+    constraint_checklist,
+    current_lessons,
+    execution_target,
+    file_sha256,
+    load,
+    now_iso,
+    recall,
+    recurring,
+    save,
+)
+from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks
+from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
+
+PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
+
+
+def download(url, dest: Path):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(url, dest)
+    return dest
+
+
+def _forecast(row, receipt):
+    return {
+        "game_id": row["game_id"],
+        "market_id": f"{row['engine']}|{row['player_id']}|trailing_mean",
+        "kickoff": row["kickoff"],
+        "forecast_at": row["forecast_at"],
+        "p": row["baseline_p"],
+        "baseline_p": row["baseline_p"],
+        "features": [row["features"]],
+        "quotes": [],
+        "lesson_recall": receipt,
+        "subject_role": "quarterback",
+        "subject_id": row["player_id"],
+        "engine": row["engine"],
+        "time_basis": row["time_basis"],
+    }
+
+
+def run(ledger_path, stats_path=None, url=PUBLIC_URL):
+    ledger_path = Path(ledger_path)
+    doc = load(ledger_path)
+    calibration_before = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
+    if stats_path is None:
+        stats_path = ledger_path.parent / "cache" / "stats_player_week_2026.csv"
+        download(url, stats_path)
+    stats_path = Path(stats_path)
+    source_sha = file_sha256(stats_path)
+    pinned = doc.get("source_sha256")
+    if pinned and pinned != source_sha:
+        receipt = {
+            "status": "SOURCE_DRIFT_NO_PROMOTION",
+            "executor": execution_target(),
+            "source_sha256": source_sha,
+            "pinned_sha256": pinned,
+            "projection_ready": False,
+            "ran_at": now_iso(),
+        }
+        print(json.dumps(receipt, sort_keys=True))
+        return receipt
+    games = load_public_qb_rows(stats_path)
+    lessons, _scored = build_lessons(games, source_sha, per_player=True)
+    by_signal = {signal_id: score_games(games, signal_id)[0] for signal_id in QB_SIGNALS}
+    store_lessons(doc, lessons)
+    doc["source_sha256"] = source_sha
+    doc["source_url"] = PUBLIC_URL
+    silent = 0
+    graded_n = 0
+    for signal_id, rows in by_signal.items():
+        for row in rows:
+            receipt = recall(
+                doc,
+                engine=row["engine"],
+                subject_role="quarterback",
+                subject_id=row["player_id"],
+                situation=signal_id,
+                forecast_at=row["forecast_at"],
+                kickoff=row["kickoff"],
+                features=row["features"],
+            )
+            if receipt["silent_bypass"] is not False:
+                silent += 1
+            forecast = _forecast(row, receipt)
+            result = {"observed_at": _after(row["kickoff"]), "outcome": row["y"], "forecast_hash": ""}
+            closed_loop(doc, forecast, result)
+            graded_n += 1
+    if GAMEBOOK_ROOT.exists():
+        gamebooks = learn_gamebooks(doc, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
+    else:
+        gamebooks = {
+            "status": "GAMEBOOKS_ABSENT",
+            "projection_ready": False,
+            "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
+        }
+    calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
+    leakage = 0
+    for row in doc["grades"]:
+        receipt = next(item for item in doc["recalls"] if item["recall_id"] == row["recall_id"])
+        for lesson in receipt["lessons"]:
+            if lesson["disposition"] == "applied" and lesson["evidence_as_of"] > receipt["forecast_at"]:
+                leakage += 1
+    meta = {
+        "used_future_weeks": False,
+        "calibration_unchanged": calibration_before == calibration_after,
+        "projection_ready": False,
+        "leakage_violations": leakage,
+        "silent_bypass_count": silent,
+        "unrecalled_forecasts": 0 if graded_n else 1,
+    }
+    checks = constraint_checklist(doc, meta)
+    if not checks["passed"]:
+        raise RuntimeError("constraint checklist failed: " + json.dumps(checks, sort_keys=True))
+    active = sorted({row["signal_id"] for row in current_lessons(doc) if row["status"] == "active"})
+    quarantined = sorted(row["signal_id"] + ":" + row["subject_id"] for row in current_lessons(doc) if row["status"] == "quarantined")
+    receipt = {
+        "status": "RESEARCH_ONLY",
+        "executor": execution_target(),
+        "source_sha256": source_sha,
+        "source_url": PUBLIC_URL,
+        "qb_rows": len(games),
+        "graded": graded_n,
+        "active_signals": active,
+        "quarantined": quarantined,
+        "recurring": recurring(doc),
+        "checklist": checks,
+        "time_basis": "week_index_proxy_not_official_kickoff",
+        "market_prices": "not_in_public_player_file_baseline_is_trailing_mean",
+        "roles_in_memory": sorted({row["subject_role"] for row in current_lessons(doc)}),
+        "gamebooks": gamebooks,
+        "film_used_as_pregame_feature": False,
+        "projection_ready": False,
+        "ran_at": now_iso(),
+        "ledger_hash": digest({"lessons": sorted(row["lesson_id"] for row in doc["lessons"]), "grades": len(doc["grades"])}),
+    }
+    save(ledger_path, doc)
+    print(json.dumps(receipt, sort_keys=True))
+    return receipt
+
+
+def _after(kickoff):
+    # Four hours after the week-index proxy. Not an official final whistle.
+    from datetime import datetime, timedelta
+    from engines.autonomous_learning import stamp
+    return (stamp(kickoff) + timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ledger", required=True)
+    parser.add_argument("--stats")
+    parser.add_argument("--url", default=PUBLIC_URL)
+    args = parser.parse_args(argv)
+    try:
+        run(args.ledger, args.stats, args.url)
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 6
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

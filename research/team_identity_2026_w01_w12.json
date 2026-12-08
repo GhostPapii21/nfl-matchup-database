@@ -1,0 +1,3879 @@
+{
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight_changed": false,
+  "what_was_learned": "Each defense remembers the yards it allowed to every player type. That level is the weakness or the strength. A lesson may nudge a research probability by at most three points only when the later weeks still agreed and the hits beat the misses. It does not change a production projection. A leaky defense is not assumed to get leakier than its own average.",
+  "coverage_not_a_weight": "Sharp Football's December 1 man, zone, one-high, and two-high rates are remembered. Weekly Cover 2 and Cover 3 were not published, so coverage does not move a forecast.",
+  "injuries_not_a_weight": "The latest out or doubtful defenders are remembered. An earlier test already found that two or more defensive absences did not raise the big-receiving rate, so the injury list does not move a forecast.",
+  "active_signals": [
+    "inside_receiving_back_strength_persists"
+  ],
+  "lessons": [
+    {
+      "signal_id": "receiver_yards_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 32,
+      "holdout_brier_candidate": 0.2584,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more receiver yards per game than the league allows more receiver yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "receiver_yards_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 26,
+      "holdout_brier_candidate": 0.257823,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer receiver yards per game than the league allows fewer receiver yards than its own trailing mean. The stored rate is the yards kept off the board, not the raw yards.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "tight_end_yards_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 27,
+      "holdout_brier_candidate": 0.2609,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more tight-end yards per game than the league allows more tight-end yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "tight_end_yards_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 31,
+      "holdout_brier_candidate": 0.249932,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer tight-end yards per game than the league allows fewer tight-end yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_receiver_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 32,
+      "holdout_brier_candidate": 0.2509,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more yards to outside receivers than the league allows more of those yards than its own trailing mean. Outside means the receiver's earlier catches were at least 65 percent to the left or right.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_receiver_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 26,
+      "holdout_brier_candidate": 0.262438,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer yards to outside receivers than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "number_one_receiver_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 24,
+      "holdout_brier_candidate": 0.2634,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more yards to the other team's number-one receiver than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "number_one_receiver_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 34,
+      "holdout_brier_candidate": 0.261488,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer yards to the other team's number-one receiver than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "receiving_back_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 29,
+      "holdout_brier_candidate": 0.270555,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more yards to backs who catch than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "receiving_back_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 29,
+      "holdout_brier_candidate": 0.249866,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer yards to backs who catch than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "rush_yards_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 28,
+      "holdout_brier_candidate": 0.255186,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more running-back rush yards per game than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "rush_yards_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 30,
+      "holdout_brier_candidate": 0.258908,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer running-back rush yards per game than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_runner_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 27,
+      "holdout_brier_candidate": 0.249789,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more yards to outside runners than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_runner_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 31,
+      "holdout_brier_candidate": 0.247997,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer yards to outside runners than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_receiving_back_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 27,
+      "holdout_brier_candidate": 0.269789,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more rush yards to outside backs who also catch than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "outside_receiving_back_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 31,
+      "holdout_brier_candidate": 0.246061,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer rush yards to outside backs who also catch than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "inside_runner_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 23,
+      "holdout_brier_candidate": 0.268919,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more yards to inside runners than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "inside_runner_strength_persists",
+      "status": "quarantined",
+      "holdout_n": 32,
+      "holdout_brier_candidate": 0.237775,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer yards to inside runners than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "inside_receiving_back_leak_persists",
+      "status": "quarantined",
+      "holdout_n": 28,
+      "holdout_brier_candidate": 0.264976,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed more rush yards to inside backs who also catch than the league allows more of those yards than its own trailing mean.",
+      "projection_ready": false
+    },
+    {
+      "signal_id": "inside_receiving_back_strength_persists",
+      "status": "active",
+      "holdout_n": 26,
+      "holdout_brier_candidate": 0.225515,
+      "holdout_brier_baseline": 0.25,
+      "claim": "A defense that has already allowed fewer rush yards to inside backs who also catch than the league allows fewer of those yards than its own trailing mean.",
+      "projection_ready": false
+    }
+  ],
+  "teams": [
+    {
+      "team": "ARI",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 99.8,
+          "league_yards_per_game": 79.4,
+          "gap": 20.4,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 106.8,
+          "league_yards_per_game": 89.3,
+          "gap": 17.6,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 16.9,
+          "league_yards_per_game": 7.5,
+          "gap": 9.4,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 16.8,
+          "league_yards_per_game": 7.8,
+          "gap": 9.0,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 57.4,
+          "league_yards_per_game": 50.9,
+          "gap": 6.5,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 24.8,
+          "league_yards_per_game": 19.3,
+          "gap": 5.5,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 18.8,
+          "league_yards_per_game": 13.9,
+          "gap": 5.0,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 35.6,
+          "league_yards_per_game": 34.3,
+          "gap": 1.3,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 136.4,
+          "league_yards_per_game": 138.2,
+          "gap": -1.7,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 52.2,
+          "league_yards_per_game": 52.4,
+          "gap": -0.2,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 9.9,
+        "zone_pct": 81.8,
+        "one_high_pct": 36.6,
+        "two_high_pct": 57.5,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Cody Simon",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Shoulder",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "ATL",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 56.8,
+          "league_yards_per_game": 34.3,
+          "gap": 22.5,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 158.9,
+          "league_yards_per_game": 138.2,
+          "gap": 20.8,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 106.8,
+          "league_yards_per_game": 89.3,
+          "gap": 17.5,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 18.8,
+          "league_yards_per_game": 13.9,
+          "gap": 4.9,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 10.3,
+          "league_yards_per_game": 7.8,
+          "gap": 2.5,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 54.0,
+          "league_yards_per_game": 52.4,
+          "gap": 1.6,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 20.5,
+          "league_yards_per_game": 19.3,
+          "gap": 1.2,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 4.5,
+          "league_yards_per_game": 7.5,
+          "gap": -3.1,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 48.3,
+          "league_yards_per_game": 50.9,
+          "gap": -2.6,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 77.9,
+          "league_yards_per_game": 79.4,
+          "gap": -1.5,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 21.7,
+        "zone_pct": 70.3,
+        "one_high_pct": 60.7,
+        "two_high_pct": 33.3,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Divine Deablo",
+          "position": "LB",
+          "status": "Doubtful",
+          "injury": "Hamstring",
+          "week": 13
+        },
+        {
+          "player": "Billy Bowman Jr.",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Hamstring",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "BAL",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 81.0,
+          "league_yards_per_game": 50.9,
+          "gap": 30.1,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 159.4,
+          "league_yards_per_game": 138.2,
+          "gap": 21.3,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 100.7,
+          "league_yards_per_game": 79.4,
+          "gap": 21.2,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 22.4,
+          "league_yards_per_game": 19.3,
+          "gap": 3.1,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 73.2,
+          "league_yards_per_game": 89.3,
+          "gap": -16.1,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 20.2,
+          "league_yards_per_game": 34.3,
+          "gap": -14.1,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 4.1,
+          "league_yards_per_game": 13.9,
+          "gap": -9.8,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 1.8,
+          "league_yards_per_game": 7.8,
+          "gap": -5.9,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.4,
+          "league_yards_per_game": 7.5,
+          "gap": -4.1,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 50.6,
+          "league_yards_per_game": 52.4,
+          "gap": -1.8,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 15.8,
+        "zone_pct": 77.0,
+        "one_high_pct": 40.0,
+        "two_high_pct": 57.3,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "BUF",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 17.6,
+          "league_yards_per_game": 7.8,
+          "gap": 9.9,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 22.0,
+          "league_yards_per_game": 13.9,
+          "gap": 8.1,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 87.1,
+          "league_yards_per_game": 79.4,
+          "gap": 7.7,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 57.7,
+          "league_yards_per_game": 52.4,
+          "gap": 5.3,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 11.4,
+          "league_yards_per_game": 7.5,
+          "gap": 3.8,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 122.6,
+          "league_yards_per_game": 138.2,
+          "gap": -15.5,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 8.5,
+          "league_yards_per_game": 19.3,
+          "gap": -10.9,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 78.5,
+          "league_yards_per_game": 89.3,
+          "gap": -10.8,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 42.8,
+          "league_yards_per_game": 50.9,
+          "gap": -8.1,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 27.4,
+          "league_yards_per_game": 34.3,
+          "gap": -7.0,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 19.4,
+        "zone_pct": 73.6,
+        "one_high_pct": 46.6,
+        "two_high_pct": 48.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "CAR",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 46.2,
+          "league_yards_per_game": 34.3,
+          "gap": 11.8,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 95.4,
+          "league_yards_per_game": 89.3,
+          "gap": 6.1,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 84.4,
+          "league_yards_per_game": 79.4,
+          "gap": 4.9,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 138.9,
+          "league_yards_per_game": 138.2,
+          "gap": 0.8,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 43.9,
+          "league_yards_per_game": 50.9,
+          "gap": -7.0,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 0.5,
+          "league_yards_per_game": 7.5,
+          "gap": -7.0,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 14.3,
+          "league_yards_per_game": 19.3,
+          "gap": -5.1,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 4.0,
+          "league_yards_per_game": 7.8,
+          "gap": -3.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 48.7,
+          "league_yards_per_game": 52.4,
+          "gap": -3.7,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 11.8,
+          "league_yards_per_game": 13.9,
+          "gap": -2.1,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 9.0,
+        "zone_pct": 86.0,
+        "one_high_pct": 52.7,
+        "two_high_pct": 42.8,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "CHI",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 115.2,
+          "league_yards_per_game": 79.4,
+          "gap": 35.8,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 61.5,
+          "league_yards_per_game": 50.9,
+          "gap": 10.6,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 40.5,
+          "league_yards_per_game": 34.3,
+          "gap": 6.2,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 143.1,
+          "league_yards_per_game": 138.2,
+          "gap": 4.9,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 20.9,
+          "league_yards_per_game": 19.3,
+          "gap": 1.6,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 80.5,
+          "league_yards_per_game": 89.3,
+          "gap": -8.8,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 1.5,
+          "league_yards_per_game": 7.5,
+          "gap": -6.0,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 47.5,
+          "league_yards_per_game": 52.4,
+          "gap": -5.0,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 10.6,
+          "league_yards_per_game": 13.9,
+          "gap": -3.2,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 6.7,
+          "league_yards_per_game": 7.8,
+          "gap": -1.0,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        }
+      ],
+      "coverage": {
+        "man_pct": 24.8,
+        "zone_pct": 69.8,
+        "one_high_pct": 46.5,
+        "two_high_pct": 48.6,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "CIN",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 69.1,
+          "league_yards_per_game": 52.4,
+          "gap": 16.7,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 42.9,
+          "league_yards_per_game": 34.3,
+          "gap": 8.6,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 95.5,
+          "league_yards_per_game": 89.3,
+          "gap": 6.2,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 20.6,
+          "league_yards_per_game": 19.3,
+          "gap": 1.3,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 51.8,
+          "league_yards_per_game": 50.9,
+          "gap": 0.9,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 7.4,
+          "league_yards_per_game": 13.9,
+          "gap": -6.5,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 4.3,
+          "league_yards_per_game": 7.8,
+          "gap": -3.5,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 4.4,
+          "league_yards_per_game": 7.5,
+          "gap": -3.2,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 137.1,
+          "league_yards_per_game": 138.2,
+          "gap": -1.1,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 79.1,
+          "league_yards_per_game": 79.4,
+          "gap": -0.3,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 27.1,
+        "zone_pct": 66.0,
+        "one_high_pct": 52.3,
+        "two_high_pct": 43.3,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Demetrius Knight Jr.",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "CLE",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 23.9,
+          "league_yards_per_game": 7.8,
+          "gap": 16.1,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 105.2,
+          "league_yards_per_game": 89.3,
+          "gap": 15.9,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 53.6,
+          "league_yards_per_game": 52.4,
+          "gap": 1.2,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 34.5,
+          "league_yards_per_game": 34.3,
+          "gap": 0.1,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 50.1,
+          "league_yards_per_game": 79.4,
+          "gap": -29.3,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 0.0,
+          "league_yards_per_game": 7.5,
+          "gap": -7.5,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 132.7,
+          "league_yards_per_game": 138.2,
+          "gap": -5.4,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 15.1,
+          "league_yards_per_game": 19.3,
+          "gap": -4.2,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 48.7,
+          "league_yards_per_game": 50.9,
+          "gap": -2.2,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 13.2,
+          "league_yards_per_game": 13.9,
+          "gap": -0.7,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 42.7,
+        "zone_pct": 53.0,
+        "one_high_pct": 73.0,
+        "two_high_pct": 24.0,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Derek Barnett",
+          "position": "DE",
+          "status": "Out",
+          "injury": "Hamstring",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "DAL",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 58.6,
+          "league_yards_per_game": 34.3,
+          "gap": 24.3,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 161.6,
+          "league_yards_per_game": 138.2,
+          "gap": 23.4,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 101.8,
+          "league_yards_per_game": 89.3,
+          "gap": 12.5,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 19.1,
+          "league_yards_per_game": 13.9,
+          "gap": 5.2,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 8.0,
+          "league_yards_per_game": 7.5,
+          "gap": 0.5,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 33.3,
+          "league_yards_per_game": 50.9,
+          "gap": -17.6,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 5.3,
+          "league_yards_per_game": 19.3,
+          "gap": -14.0,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 46.2,
+          "league_yards_per_game": 52.4,
+          "gap": -6.2,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 3.9,
+          "league_yards_per_game": 7.8,
+          "gap": -3.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 76.0,
+          "league_yards_per_game": 79.4,
+          "gap": -3.4,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 22.6,
+        "zone_pct": 69.5,
+        "one_high_pct": 55.5,
+        "two_high_pct": 40.0,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "LT Overton",
+          "position": "DT",
+          "status": "Out",
+          "injury": "Shoulder",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "DEN",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 19.6,
+          "league_yards_per_game": 7.8,
+          "gap": 11.9,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 62.0,
+          "league_yards_per_game": 52.4,
+          "gap": 9.6,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 98.3,
+          "league_yards_per_game": 89.3,
+          "gap": 9.0,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 21.3,
+          "league_yards_per_game": 13.9,
+          "gap": 7.4,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 56.3,
+          "league_yards_per_game": 50.9,
+          "gap": 5.4,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 83.8,
+          "league_yards_per_game": 79.4,
+          "gap": 4.4,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 34.9,
+          "league_yards_per_game": 34.3,
+          "gap": 0.6,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 122.0,
+          "league_yards_per_game": 138.2,
+          "gap": -16.2,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 12.9,
+          "league_yards_per_game": 19.3,
+          "gap": -6.4,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 4.5,
+          "league_yards_per_game": 7.5,
+          "gap": -3.1,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 23.7,
+        "zone_pct": 72.2,
+        "one_high_pct": 50.0,
+        "two_high_pct": 46.4,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "DET",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 71.4,
+          "league_yards_per_game": 52.4,
+          "gap": 18.9,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 147.7,
+          "league_yards_per_game": 138.2,
+          "gap": 9.6,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 19.9,
+          "league_yards_per_game": 19.3,
+          "gap": 0.6,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 71.2,
+          "league_yards_per_game": 89.3,
+          "gap": -18.1,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 0.4,
+          "league_yards_per_game": 7.8,
+          "gap": -7.4,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 2.8,
+          "league_yards_per_game": 7.5,
+          "gap": -4.7,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 10.4,
+          "league_yards_per_game": 13.9,
+          "gap": -3.5,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 48.5,
+          "league_yards_per_game": 50.9,
+          "gap": -2.3,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 32.2,
+          "league_yards_per_game": 34.3,
+          "gap": -2.2,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 79.4,
+          "league_yards_per_game": 79.4,
+          "gap": -0.1,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 22.1,
+        "zone_pct": 73.0,
+        "one_high_pct": 48.6,
+        "two_high_pct": 48.6,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Malcolm Rodriguez",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Ankle",
+          "week": 13
+        },
+        {
+          "player": "Ennis Rakestraw Jr.",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Shoulder",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "GB",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 20.1,
+          "league_yards_per_game": 7.5,
+          "gap": 12.6,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 30.6,
+          "league_yards_per_game": 19.3,
+          "gap": 11.3,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 62.0,
+          "league_yards_per_game": 50.9,
+          "gap": 11.1,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 85.4,
+          "league_yards_per_game": 79.4,
+          "gap": 5.9,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 19.2,
+          "league_yards_per_game": 13.9,
+          "gap": 5.3,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 14.5,
+          "league_yards_per_game": 34.3,
+          "gap": -19.9,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 39.9,
+          "league_yards_per_game": 52.4,
+          "gap": -12.5,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 132.5,
+          "league_yards_per_game": 138.2,
+          "gap": -5.7,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 84.8,
+          "league_yards_per_game": 89.3,
+          "gap": -4.5,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 13.5,
+        "zone_pct": 78.4,
+        "one_high_pct": 35.8,
+        "two_high_pct": 60.2,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "HOU",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 153.3,
+          "league_yards_per_game": 138.2,
+          "gap": 15.1,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 40.8,
+          "league_yards_per_game": 34.3,
+          "gap": 6.5,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 13.3,
+          "league_yards_per_game": 7.5,
+          "gap": 5.7,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 71.4,
+          "league_yards_per_game": 79.4,
+          "gap": -8.1,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 8.6,
+          "league_yards_per_game": 13.9,
+          "gap": -5.2,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 49.1,
+          "league_yards_per_game": 52.4,
+          "gap": -3.3,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 16.5,
+          "league_yards_per_game": 19.3,
+          "gap": -2.9,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 88.7,
+          "league_yards_per_game": 89.3,
+          "gap": -0.6,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 7.3,
+          "league_yards_per_game": 7.8,
+          "gap": -0.5,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 50.6,
+          "league_yards_per_game": 50.9,
+          "gap": -0.3,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 13.9,
+        "zone_pct": 81.7,
+        "one_high_pct": 55.9,
+        "two_high_pct": 42.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Danielle Hunter",
+          "position": "DE",
+          "status": "Out",
+          "injury": "Hamstring",
+          "week": 13
+        },
+        {
+          "player": "Jake Hansen",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Back",
+          "week": 13
+        },
+        {
+          "player": "Jacob Hummel",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Abdomen",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "IND",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 109.8,
+          "league_yards_per_game": 89.3,
+          "gap": 20.6,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 53.8,
+          "league_yards_per_game": 34.3,
+          "gap": 19.4,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 150.1,
+          "league_yards_per_game": 138.2,
+          "gap": 11.9,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 12.5,
+          "league_yards_per_game": 7.5,
+          "gap": 5.0,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 17.8,
+          "league_yards_per_game": 13.9,
+          "gap": 4.0,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 81.3,
+          "league_yards_per_game": 79.4,
+          "gap": 1.9,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 44.8,
+          "league_yards_per_game": 52.4,
+          "gap": -7.6,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 1.2,
+          "league_yards_per_game": 7.8,
+          "gap": -6.5,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 47.5,
+          "league_yards_per_game": 50.9,
+          "gap": -3.4,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 17.4,
+          "league_yards_per_game": 19.3,
+          "gap": -1.9,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 23.0,
+        "zone_pct": 70.3,
+        "one_high_pct": 47.2,
+        "two_high_pct": 48.0,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "JAX",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 157.5,
+          "league_yards_per_game": 138.2,
+          "gap": 19.4,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 37.5,
+          "league_yards_per_game": 34.3,
+          "gap": 3.1,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 65.6,
+          "league_yards_per_game": 89.3,
+          "gap": -23.6,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 60.1,
+          "league_yards_per_game": 79.4,
+          "gap": -19.3,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 33.4,
+          "league_yards_per_game": 52.4,
+          "gap": -19.1,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 2.1,
+          "league_yards_per_game": 19.3,
+          "gap": -17.2,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 7.5,
+          "league_yards_per_game": 13.9,
+          "gap": -6.4,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 44.8,
+          "league_yards_per_game": 50.9,
+          "gap": -6.1,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 2.0,
+          "league_yards_per_game": 7.8,
+          "gap": -5.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.3,
+          "league_yards_per_game": 7.5,
+          "gap": -4.3,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 18.0,
+        "zone_pct": 76.6,
+        "one_high_pct": 43.7,
+        "two_high_pct": 53.4,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Jarrian Jones",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "KC",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 59.9,
+          "league_yards_per_game": 52.4,
+          "gap": 7.5,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 18.7,
+          "league_yards_per_game": 13.9,
+          "gap": 4.8,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 21.1,
+          "league_yards_per_game": 19.3,
+          "gap": 1.8,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 9.1,
+          "league_yards_per_game": 7.8,
+          "gap": 1.3,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 101.1,
+          "league_yards_per_game": 138.2,
+          "gap": -37.1,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 57.5,
+          "league_yards_per_game": 79.4,
+          "gap": -21.9,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 73.7,
+          "league_yards_per_game": 89.3,
+          "gap": -15.6,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 39.1,
+          "league_yards_per_game": 50.9,
+          "gap": -11.8,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 27.7,
+          "league_yards_per_game": 34.3,
+          "gap": -6.6,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 5.3,
+          "league_yards_per_game": 7.5,
+          "gap": -2.3,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 20.4,
+        "zone_pct": 75.3,
+        "one_high_pct": 40.0,
+        "two_high_pct": 56.7,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Omarr Norman-Lott",
+          "position": "DT",
+          "status": "Out",
+          "injury": "Not injury related - personal matter",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "LAC",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 105.3,
+          "league_yards_per_game": 89.3,
+          "gap": 16.0,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 19.5,
+          "league_yards_per_game": 7.8,
+          "gap": 11.8,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 45.5,
+          "league_yards_per_game": 34.3,
+          "gap": 11.2,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 60.8,
+          "league_yards_per_game": 52.4,
+          "gap": 8.4,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 13.1,
+          "league_yards_per_game": 7.5,
+          "gap": 5.6,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 58.1,
+          "league_yards_per_game": 79.4,
+          "gap": -21.3,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 40.6,
+          "league_yards_per_game": 50.9,
+          "gap": -10.3,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 10.4,
+          "league_yards_per_game": 19.3,
+          "gap": -9.0,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 5.5,
+          "league_yards_per_game": 13.9,
+          "gap": -8.4,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 133.9,
+          "league_yards_per_game": 138.2,
+          "gap": -4.2,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 13.2,
+        "zone_pct": 74.9,
+        "one_high_pct": 45.3,
+        "two_high_pct": 49.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "LAR",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 15.8,
+          "league_yards_per_game": 13.9,
+          "gap": 1.9,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 103.5,
+          "league_yards_per_game": 138.2,
+          "gap": -34.6,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 58.3,
+          "league_yards_per_game": 89.3,
+          "gap": -31.0,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 48.6,
+          "league_yards_per_game": 79.4,
+          "gap": -30.8,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 29.5,
+          "league_yards_per_game": 50.9,
+          "gap": -21.3,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 1.9,
+          "league_yards_per_game": 19.3,
+          "gap": -17.4,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 45.5,
+          "league_yards_per_game": 52.4,
+          "gap": -7.0,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 1.4,
+          "league_yards_per_game": 7.8,
+          "gap": -6.4,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 29.6,
+          "league_yards_per_game": 34.3,
+          "gap": -4.7,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 7.0,
+          "league_yards_per_game": 7.5,
+          "gap": -0.5,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 22.5,
+        "zone_pct": 70.8,
+        "one_high_pct": 36.1,
+        "two_high_pct": 59.7,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "LV",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 122.8,
+          "league_yards_per_game": 89.3,
+          "gap": 33.5,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 33.9,
+          "league_yards_per_game": 7.5,
+          "gap": 26.4,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 105.1,
+          "league_yards_per_game": 79.4,
+          "gap": 25.7,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 162.7,
+          "league_yards_per_game": 138.2,
+          "gap": 24.5,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 17.4,
+          "league_yards_per_game": 7.8,
+          "gap": 9.7,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 26.5,
+          "league_yards_per_game": 19.3,
+          "gap": 7.2,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 54.5,
+          "league_yards_per_game": 52.4,
+          "gap": 2.1,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 27.4,
+          "league_yards_per_game": 34.3,
+          "gap": -6.9,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 12.8,
+          "league_yards_per_game": 13.9,
+          "gap": -1.1,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 50.2,
+          "league_yards_per_game": 50.9,
+          "gap": -0.6,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 23.5,
+        "zone_pct": 68.3,
+        "one_high_pct": 49.2,
+        "two_high_pct": 46.0,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "MIA",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 105.9,
+          "league_yards_per_game": 89.3,
+          "gap": 16.6,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 42.8,
+          "league_yards_per_game": 34.3,
+          "gap": 8.5,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 26.3,
+          "league_yards_per_game": 19.3,
+          "gap": 6.9,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 57.2,
+          "league_yards_per_game": 52.4,
+          "gap": 4.8,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 9.0,
+          "league_yards_per_game": 7.8,
+          "gap": 1.2,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 14.9,
+          "league_yards_per_game": 13.9,
+          "gap": 1.0,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 117.5,
+          "league_yards_per_game": 138.2,
+          "gap": -20.6,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 61.5,
+          "league_yards_per_game": 79.4,
+          "gap": -17.9,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 43.5,
+          "league_yards_per_game": 50.9,
+          "gap": -7.3,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.0,
+          "league_yards_per_game": 7.5,
+          "gap": -4.5,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 13.7,
+        "zone_pct": 76.8,
+        "one_high_pct": 42.7,
+        "two_high_pct": 51.5,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "MIN",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 42.8,
+          "league_yards_per_game": 19.3,
+          "gap": 23.5,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 58.2,
+          "league_yards_per_game": 50.9,
+          "gap": 7.3,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 95.3,
+          "league_yards_per_game": 89.3,
+          "gap": 6.0,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 16.2,
+          "league_yards_per_game": 13.9,
+          "gap": 2.3,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 8.5,
+          "league_yards_per_game": 7.5,
+          "gap": 0.9,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 51.5,
+          "league_yards_per_game": 79.4,
+          "gap": -27.9,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 15.4,
+          "league_yards_per_game": 34.3,
+          "gap": -19.0,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 119.5,
+          "league_yards_per_game": 138.2,
+          "gap": -18.6,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 43.6,
+          "league_yards_per_game": 52.4,
+          "gap": -8.8,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 4.3,
+          "league_yards_per_game": 7.8,
+          "gap": -3.5,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        }
+      ],
+      "coverage": {
+        "man_pct": 4.9,
+        "zone_pct": 86.1,
+        "one_high_pct": 27.3,
+        "two_high_pct": 66.6,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Blake Cashman",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Back",
+          "week": 13
+        },
+        {
+          "player": "Isaiah Rodgers",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Thigh",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "NE",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 150.7,
+          "league_yards_per_game": 138.2,
+          "gap": 12.6,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 61.5,
+          "league_yards_per_game": 50.9,
+          "gap": 10.6,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 27.7,
+          "league_yards_per_game": 19.3,
+          "gap": 8.4,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 40.7,
+          "league_yards_per_game": 34.3,
+          "gap": 6.4,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 19.3,
+          "league_yards_per_game": 13.9,
+          "gap": 5.4,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 92.0,
+          "league_yards_per_game": 89.3,
+          "gap": 2.7,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 40.6,
+          "league_yards_per_game": 52.4,
+          "gap": -11.8,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 2.5,
+          "league_yards_per_game": 7.8,
+          "gap": -5.3,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.5,
+          "league_yards_per_game": 7.5,
+          "gap": -4.1,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 78.7,
+          "league_yards_per_game": 79.4,
+          "gap": -0.7,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 26.0,
+        "zone_pct": 67.8,
+        "one_high_pct": 47.6,
+        "two_high_pct": 48.1,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Carlton Davis III",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        },
+        {
+          "player": "Christian Barmore",
+          "position": "DT",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "NO",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 25.6,
+          "league_yards_per_game": 19.3,
+          "gap": 6.3,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 58.3,
+          "league_yards_per_game": 52.4,
+          "gap": 5.9,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 18.7,
+          "league_yards_per_game": 13.9,
+          "gap": 4.8,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 8.2,
+          "league_yards_per_game": 7.8,
+          "gap": 0.4,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 126.5,
+          "league_yards_per_game": 138.2,
+          "gap": -11.7,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 24.9,
+          "league_yards_per_game": 34.3,
+          "gap": -9.4,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 73.3,
+          "league_yards_per_game": 79.4,
+          "gap": -6.2,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 2.2,
+          "league_yards_per_game": 7.5,
+          "gap": -5.3,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 88.2,
+          "league_yards_per_game": 89.3,
+          "gap": -1.1,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 50.8,
+          "league_yards_per_game": 50.9,
+          "gap": -0.1,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 17.0,
+        "zone_pct": 74.0,
+        "one_high_pct": 63.7,
+        "two_high_pct": 32.1,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "NYG",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 45.8,
+          "league_yards_per_game": 34.3,
+          "gap": 11.5,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 84.4,
+          "league_yards_per_game": 79.4,
+          "gap": 4.9,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 8.5,
+          "league_yards_per_game": 7.5,
+          "gap": 1.0,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 8.2,
+          "league_yards_per_game": 7.8,
+          "gap": 0.4,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 125.8,
+          "league_yards_per_game": 138.2,
+          "gap": -12.3,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 7.1,
+          "league_yards_per_game": 13.9,
+          "gap": -6.8,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 46.2,
+          "league_yards_per_game": 52.4,
+          "gap": -6.2,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 15.1,
+          "league_yards_per_game": 19.3,
+          "gap": -4.2,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 87.5,
+          "league_yards_per_game": 89.3,
+          "gap": -1.8,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 50.4,
+          "league_yards_per_game": 50.9,
+          "gap": -0.5,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 24.0,
+        "zone_pct": 71.0,
+        "one_high_pct": 47.2,
+        "two_high_pct": 49.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Tavierre Thomas",
+          "position": "S",
+          "status": "Out",
+          "injury": "Hamstring",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "NYJ",
+      "games": 12,
+      "weaknesses": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 114.6,
+          "league_yards_per_game": 89.3,
+          "gap": 25.3,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 48.4,
+          "league_yards_per_game": 34.3,
+          "gap": 14.1,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 60.3,
+          "league_yards_per_game": 52.4,
+          "gap": 7.9,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 25.0,
+          "league_yards_per_game": 19.3,
+          "gap": 5.7,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 112.2,
+          "league_yards_per_game": 138.2,
+          "gap": -26.0,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 59.4,
+          "league_yards_per_game": 79.4,
+          "gap": -20.0,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 34.0,
+          "league_yards_per_game": 50.9,
+          "gap": -16.9,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 0.0,
+          "league_yards_per_game": 7.5,
+          "gap": -7.5,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 6.9,
+          "league_yards_per_game": 7.8,
+          "gap": -0.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 13.2,
+          "league_yards_per_game": 13.9,
+          "gap": -0.7,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 24.8,
+        "zone_pct": 66.3,
+        "one_high_pct": 44.4,
+        "two_high_pct": 50.2,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "PHI",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 130.2,
+          "league_yards_per_game": 79.4,
+          "gap": 50.8,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 181.5,
+          "league_yards_per_game": 138.2,
+          "gap": 43.4,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 103.3,
+          "league_yards_per_game": 89.3,
+          "gap": 14.0,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 47.5,
+          "league_yards_per_game": 34.3,
+          "gap": 13.1,
+          "signal_id": "outside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 57.1,
+          "league_yards_per_game": 50.9,
+          "gap": 6.2,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 12.4,
+          "league_yards_per_game": 7.8,
+          "gap": 4.6,
+          "signal_id": "inside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 42.1,
+          "league_yards_per_game": 52.4,
+          "gap": -10.3,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 6.6,
+          "league_yards_per_game": 13.9,
+          "gap": -7.2,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 18.5,
+          "league_yards_per_game": 19.3,
+          "gap": -0.9,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 18.0,
+        "zone_pct": 73.8,
+        "one_high_pct": 51.7,
+        "two_high_pct": 42.1,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Jonathan Jones",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Ankle",
+          "week": 13
+        },
+        {
+          "player": "Marcus Epps",
+          "position": "S",
+          "status": "Out",
+          "injury": "Foot",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "PIT",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 22.6,
+          "league_yards_per_game": 13.9,
+          "gap": 8.8,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 83.9,
+          "league_yards_per_game": 79.4,
+          "gap": 4.5,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 52.7,
+          "league_yards_per_game": 50.9,
+          "gap": 1.8,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 138.4,
+          "league_yards_per_game": 138.2,
+          "gap": 0.2,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 57.7,
+          "league_yards_per_game": 89.3,
+          "gap": -31.6,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 17.6,
+          "league_yards_per_game": 34.3,
+          "gap": -16.7,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 14.0,
+          "league_yards_per_game": 19.3,
+          "gap": -5.3,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 4.1,
+          "league_yards_per_game": 7.8,
+          "gap": -3.7,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.9,
+          "league_yards_per_game": 7.5,
+          "gap": -3.6,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 49.5,
+          "league_yards_per_game": 52.4,
+          "gap": -2.9,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 14.2,
+        "zone_pct": 79.7,
+        "one_high_pct": 44.9,
+        "two_high_pct": 50.7,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Brandin Echols",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Quadricep",
+          "week": 13
+        },
+        {
+          "player": "Jack Sawyer",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "SEA",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 14.4,
+          "league_yards_per_game": 13.9,
+          "gap": 0.5,
+          "signal_id": "receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 85.8,
+          "league_yards_per_game": 138.2,
+          "gap": -52.3,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 43.2,
+          "league_yards_per_game": 79.4,
+          "gap": -36.2,
+          "signal_id": "outside_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 64.2,
+          "league_yards_per_game": 89.3,
+          "gap": -25.1,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 27.9,
+          "league_yards_per_game": 50.9,
+          "gap": -23.0,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 16.4,
+          "league_yards_per_game": 34.3,
+          "gap": -18.0,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 44.2,
+          "league_yards_per_game": 52.4,
+          "gap": -8.2,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 16.4,
+          "league_yards_per_game": 19.3,
+          "gap": -3.0,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 4.8,
+          "league_yards_per_game": 7.8,
+          "gap": -2.9,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 7.2,
+          "league_yards_per_game": 7.5,
+          "gap": -0.3,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 9.0,
+        "zone_pct": 85.8,
+        "one_high_pct": 39.6,
+        "two_high_pct": 57.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Jarran Reed",
+          "position": "DT",
+          "status": "Out",
+          "injury": "Toe",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "SF",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 100.6,
+          "league_yards_per_game": 79.4,
+          "gap": 21.2,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 60.3,
+          "league_yards_per_game": 50.9,
+          "gap": 9.4,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 8.1,
+          "league_yards_per_game": 7.5,
+          "gap": 0.6,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 70.4,
+          "league_yards_per_game": 89.3,
+          "gap": -18.9,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 1.7,
+          "league_yards_per_game": 19.3,
+          "gap": -17.6,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 129.6,
+          "league_yards_per_game": 138.2,
+          "gap": -8.5,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 27.9,
+          "league_yards_per_game": 34.3,
+          "gap": -6.4,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 10.4,
+          "league_yards_per_game": 13.9,
+          "gap": -3.5,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 6.7,
+          "league_yards_per_game": 7.8,
+          "gap": -1.0,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 51.7,
+          "league_yards_per_game": 52.4,
+          "gap": -0.7,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 10.8,
+        "zone_pct": 83.5,
+        "one_high_pct": 53.2,
+        "two_high_pct": 42.9,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "TB",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 40.5,
+          "league_yards_per_game": 19.3,
+          "gap": 21.2,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 62.2,
+          "league_yards_per_game": 52.4,
+          "gap": 9.8,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 85.0,
+          "league_yards_per_game": 79.4,
+          "gap": 5.6,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 143.6,
+          "league_yards_per_game": 138.2,
+          "gap": 5.5,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 11.5,
+          "league_yards_per_game": 34.3,
+          "gap": -22.8,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 70.1,
+          "league_yards_per_game": 89.3,
+          "gap": -19.2,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 0.0,
+          "league_yards_per_game": 7.8,
+          "gap": -7.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 44.4,
+          "league_yards_per_game": 50.9,
+          "gap": -6.5,
+          "signal_id": "number_one_receiver_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 3.6,
+          "league_yards_per_game": 7.5,
+          "gap": -3.9,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 11.0,
+          "league_yards_per_game": 13.9,
+          "gap": -2.9,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 14.5,
+        "zone_pct": 79.7,
+        "one_high_pct": 62.3,
+        "two_high_pct": 35.4,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "injury": "Ankle",
+          "week": 13
+        },
+        {
+          "player": "Josh Hayes",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Knee",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    },
+    {
+      "team": "TEN",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 192.3,
+          "league_yards_per_game": 138.2,
+          "gap": 54.1,
+          "signal_id": "receiver_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 79.5,
+          "league_yards_per_game": 50.9,
+          "gap": 28.6,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 100.9,
+          "league_yards_per_game": 79.4,
+          "gap": 21.5,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 34.6,
+          "league_yards_per_game": 19.3,
+          "gap": 15.3,
+          "signal_id": "outside_receiving_back_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 100.0,
+          "league_yards_per_game": 89.3,
+          "gap": 10.7,
+          "signal_id": "rush_yards_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 41.9,
+          "league_yards_per_game": 52.4,
+          "gap": -10.5,
+          "signal_id": "tight_end_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 0.0,
+          "league_yards_per_game": 7.8,
+          "gap": -7.8,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 30.9,
+          "league_yards_per_game": 34.3,
+          "gap": -3.4,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 5.3,
+          "league_yards_per_game": 7.5,
+          "gap": -2.3,
+          "signal_id": "inside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 13.3,
+          "league_yards_per_game": 13.9,
+          "gap": -0.6,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 16.9,
+        "zone_pct": 74.7,
+        "one_high_pct": 47.7,
+        "two_high_pct": 47.2,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [],
+      "projection_ready": false
+    },
+    {
+      "team": "WSH",
+      "games": 11,
+      "weaknesses": [
+        {
+          "field": "te",
+          "label": "Tight ends",
+          "yards_per_game": 79.1,
+          "league_yards_per_game": 52.4,
+          "gap": 26.7,
+          "signal_id": "tight_end_yards_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr1",
+          "label": "Number-one receivers",
+          "yards_per_game": 70.5,
+          "league_yards_per_game": 50.9,
+          "gap": 19.7,
+          "signal_id": "number_one_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "outside_wr",
+          "label": "Outside receivers",
+          "yards_per_game": 83.9,
+          "league_yards_per_game": 79.4,
+          "gap": 4.5,
+          "signal_id": "outside_receiver_leak_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_runner",
+          "label": "Inside runners",
+          "yards_per_game": 10.7,
+          "league_yards_per_game": 7.5,
+          "gap": 3.2,
+          "signal_id": "inside_runner_leak_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "strengths": [
+        {
+          "field": "outside_runner",
+          "label": "Outside runners",
+          "yards_per_game": 18.7,
+          "league_yards_per_game": 34.3,
+          "gap": -15.6,
+          "signal_id": "outside_runner_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "rb_rush",
+          "label": "Running backs rushing",
+          "yards_per_game": 77.5,
+          "league_yards_per_game": 89.3,
+          "gap": -11.8,
+          "signal_id": "rush_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "inside_receiving",
+          "label": "Inside backs who catch",
+          "yards_per_game": 6.3,
+          "league_yards_per_game": 7.8,
+          "gap": -1.5,
+          "signal_id": "inside_receiving_back_strength_persists",
+          "lesson_status": "active"
+        },
+        {
+          "field": "outside_receiving",
+          "label": "Outside backs who catch",
+          "yards_per_game": 18.2,
+          "league_yards_per_game": 19.3,
+          "gap": -1.2,
+          "signal_id": "outside_receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "wr",
+          "label": "Receivers",
+          "yards_per_game": 137.4,
+          "league_yards_per_game": 138.2,
+          "gap": -0.8,
+          "signal_id": "receiver_yards_strength_persists",
+          "lesson_status": "quarantined"
+        },
+        {
+          "field": "receiving_rb",
+          "label": "Receiving backs",
+          "yards_per_game": 13.1,
+          "league_yards_per_game": 13.9,
+          "gap": -0.8,
+          "signal_id": "receiving_back_strength_persists",
+          "lesson_status": "quarantined"
+        }
+      ],
+      "coverage": {
+        "man_pct": 14.3,
+        "zone_pct": 78.2,
+        "one_high_pct": 34.5,
+        "two_high_pct": 60.3,
+        "source": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "updated": "2026-12-01",
+        "cover_2_cover_3_published": false
+      },
+      "defender_injuries": [
+        {
+          "player": "Amik Robertson",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Ankle",
+          "week": 13
+        },
+        {
+          "player": "Ale Kaho",
+          "position": "LB",
+          "status": "Out",
+          "injury": "Hamstring",
+          "week": 13
+        }
+      ],
+      "projection_ready": false
+    }
+  ]
+}

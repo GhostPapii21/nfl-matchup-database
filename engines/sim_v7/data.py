@@ -196,15 +196,23 @@ def league_params(cutoff: str) -> dict:
             lg["opp_cr"][(d, pg)] = float(x.complete_pass.mean() / base.complete_pass.mean())
             lg["opp_ypt"][(d, pg)] = float(x.receiving_yards.fillna(0).mean() / base.receiving_yards.fillna(0).mean())
     lg["opp_ypc"] = {d: float(x.rushing_yards.mean() / ru.rushing_yards.mean()) for d, x in ru.groupby("defteam") if len(x) >= 60}
+    # RB carry-yard buckets for engine.RB_V3 (inert unless that flag is on)
+    rby = ru[ru.rusher_player_id.map(pos).isin(["RB", "FB"])].rushing_yards.dropna().values
+    edges = np.array([-99, 0, 1, 4, 7, 10, 15, 20, 40])
+    b = np.searchsorted(edges, rby, side="right") - 1
+    lg["rb_bucket_probs"] = (np.bincount(b, minlength=9)[:9] / max(len(b), 1)).tolist()
+    lg["rb_bucket_pools"] = [rby[b == k] if (b == k).any() else np.array([float(edges[k])]) for k in range(9)]
     _CACHE[key] = lg
     return lg
 
 
 def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None = None,
                  max_rec: int = 8, max_rush: int = 4,
-                 starter_qb: str | None = None, returning: set | None = None) -> TeamContext:
+                 starter_qb: str | None = None, returning: set | None = None,
+                 starter_qb_id: str | None = None) -> TeamContext:
     team = NV.get(team, team)
-    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb, tuple(sorted(returning or ())))
+    key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb,
+           starter_qb_id, tuple(sorted(returning or ())))
     if key in _CACHE:
         return _CACHE[key]
     P = load_pbp()
@@ -223,15 +231,34 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     u3 = u3[~u3.index.isin(exclude or set())]
     # A recent backup's starts do not supersede the explicitly listed pregame
     # starter. Last-3 usage is a fallback ONLY when a starter is not supplied.
-    if starter_qb:
+    if starter_qb_id:
+        if starter_qb_id not in pos.index:
+            raise ValueError(f"{team}: QB_IDENTITY_UNRESOLVED for player id {starter_qb_id!r}")
+        person = pos.loc[starter_qb_id]
+        if isinstance(person, pd.DataFrame):
+            raise ValueError(f"{team}: QB_IDENTITY_AMBIGUOUS for player id {starter_qb_id!r}")
+        position = person.position_group if pd.notna(person.position_group) else ""
+        if str(position).upper() != "QB":
+            raise ValueError(f"{team}: QB_IDENTITY_POSITION_MISMATCH for player id {starter_qb_id!r}")
+        # Team membership was resolved from the point-in-time weekly roster in
+        # cli.game_config. The long-lived player dimension can lag a late
+        # transaction/return, so it must not overrule that newer stable-ID
+        # evidence here.
+        if starter_qb_id in (exclude or set()):
+            raise ValueError(f"{team}: QB_INELIGIBLE for player id {starter_qb_id!r}")
+        qb = starter_qb_id
+    elif starter_qb:
         # Same display name may belong to an RB, WR and QB (Josh Johnson).
         # Resolve by position as well as exact player name; never borrow an
         # identically named non-quarterback's historical usage.
         matches=pos.index[(pos.display_name.fillna("").str.casefold()==starter_qb.casefold())
                           & (pos.position_group.fillna("").str.upper()=="QB")]
         matches=[pid for pid in matches if pid not in (exclude or set())]
-        if len(matches)!=1:
-            raise ValueError(f"{team}: listed starting QB {starter_qb!r} has no unique player identity")
+        if len(matches) != 1:
+            if matches and all(pid in (exclude or set()) for pid in matches):
+                raise ValueError(f"{team}: QB_INELIGIBLE; listed starting QB {starter_qb!r} is excluded")
+            code = "QB_IDENTITY_AMBIGUOUS" if len(matches) > 1 else "QB_IDENTITY_UNRESOLVED"
+            raise ValueError(f"{team}: {code} for listed starting QB {starter_qb!r}")
         # The starter may have missed every recent game. Do NOT silently swap
         # to the last-three backup; MC/Bias then use their league priors, GR
         # replays team-level QB production, and evidence status marks zero

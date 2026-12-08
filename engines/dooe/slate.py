@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import resource
+import sys
 import time
 
 import numpy as np
@@ -40,7 +41,10 @@ THRESH = {"rec_yds": (29.5, 49.5, 69.5, 79.5, 89.5, 99.5), "rush_yds": (39.5, 59
 
 
 def rss_mb():
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+    raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    # macOS returns bytes; Linux and the other supported Unix runners return KB.
+    divisor = 1024.0 * 1024.0 if sys.platform == "darwin" else 1024.0
+    return raw / divisor
 
 
 def summarize(x, thresholds=()):
