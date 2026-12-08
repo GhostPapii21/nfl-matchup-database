@@ -278,6 +278,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         noise = rng.lognormal(0, 0.10, n)
         PA0 = rng.poisson(np.clip(P["pa"] * pace * noise * np.exp(lg["bP"] * (margin - exp_m)), 5, 80))
         adj = P.get("defensive", {})
+        shared = P.get("shared_intelligence") or {}
+        from .shared_intelligence import require_enabled_recall, yard_multiplier
+        require_enabled_recall(shared)
+        applied = set()
         PA0 = rng.binomial(PA0, min(1., adj.get("attempts", 1.))) + rng.poisson(PA0 * max(0., adj.get("attempts", 1.) - 1.))
         RA = rng.poisson(np.clip(P["ra"] * pace / noise ** 0.5 * np.exp(lg["bR"] * (margin - exp_m)), 5, 60))
         pl = ctx.players
@@ -383,6 +387,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                 y_v = ((ys.var() if k > 1 else lv) * k + lv * 30) / (k + 30)
             a_cr = 1 + 0.5 * (lg["opp_cr"].get((opp, pos), 1.0) - 1)
             a_y = 1 + 0.5 * (lg["opp_ypt"].get((opp, pos), 1.0) / lg["opp_cr"].get((opp, pos), 1.0) - 1)
+            a_y, applied = yard_multiplier(a_y, shared, g, "rec_yards", applied)
             cr = np.clip(_beta(rng, min(cr_m * a_cr * adj.get("completion", 1.), 0.92), (0.06) ** 2, n), 0, 1)
             R = rng.binomial(T[:, i], cr)
             Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
@@ -400,10 +405,11 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             y_v = ((ys.var() if k > 1 else lg["ypc_var"]) * k + lg["ypc_var"] * 60) / (k + 60)
             out[f"{g}|car"] = C[:, i]
             rb_f = float(P.get("lesson_rb_rush_factor", 1.0)) if posmap.get(g, "") in ("RB", "FB") else 1.0
+            rush_factor, applied = yard_multiplier(a_ypc, shared, g, "rush_yards", applied)
             if RB_V3 and rb_mask[i]:
-                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, a_ypc * e) * rb_f
+                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, rush_factor * e) * rb_f
             else:
-                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e * rb_f
+                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * rush_factor, y_v, shift=6.0) * e * rb_f
             out[f"{g}|rushtd"] = UT[:, i]
         # QB: designed runs + scrambles (no double-count with skill RA)
         qb_des_yds = _gamma_sum(rng, qb_des, designed_ypc * a_ypc, max(lg["ypc_var"], 9.0), shift=3.0) * e
