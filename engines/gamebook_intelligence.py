@@ -766,6 +766,8 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     if str(root).rstrip("/").endswith("data/gamebooks/2026"):
         from engines.defense_rankings import engrain as engrain_rankings
         engrain_rankings(doc, root)
+        from engines.forecast_accuracy import engrain as engrain_accuracy
+        engrain_accuracy(doc, root)
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1

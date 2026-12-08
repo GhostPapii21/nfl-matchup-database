@@ -63943,6 +63943,534 @@
     "unmatched_film_rows": 0,
     "used_as_pregame_feature": false
   },
+  "forecast_accuracy": {
+    "accuracy": "Forecast of the level: a defense's next game missed its own prior average by 45.7 yards across 979 defense-position games. Player projection: repeating his own average missed by 35.4 yards on 966 player-games. Tilting that number by yards allowed versus the league was 0.3 yards worse. The over/under prediction hit 50.8% of 828 calls.",
+    "by_position": {
+      "QB": {
+        "bias_yards": -1.2,
+        "calls": 156,
+        "cleared_own_average_rate": 0.498,
+        "mae_baseline": 61.3,
+        "mae_projection": 62.1,
+        "n": 211,
+        "over_calls": 75,
+        "prediction_hit_rate": 0.5,
+        "prediction_hits": 78,
+        "projection_better_by": -0.7,
+        "under_calls": 81
+      },
+      "RB": {
+        "bias_yards": 1.3,
+        "calls": 184,
+        "cleared_own_average_rate": 0.434,
+        "mae_baseline": 28.7,
+        "mae_projection": 29.0,
+        "n": 205,
+        "over_calls": 90,
+        "prediction_hit_rate": 0.495,
+        "prediction_hits": 91,
+        "projection_better_by": -0.3,
+        "under_calls": 94
+      },
+      "TE": {
+        "bias_yards": 0.1,
+        "calls": 175,
+        "cleared_own_average_rate": 0.417,
+        "mae_baseline": 21.2,
+        "mae_projection": 21.3,
+        "n": 199,
+        "over_calls": 70,
+        "prediction_hit_rate": 0.531,
+        "prediction_hits": 93,
+        "projection_better_by": -0.1,
+        "under_calls": 105
+      },
+      "WR": {
+        "bias_yards": 1.3,
+        "calls": 313,
+        "cleared_own_average_rate": 0.442,
+        "mae_baseline": 31.8,
+        "mae_projection": 32.0,
+        "n": 351,
+        "over_calls": 165,
+        "prediction_hit_rate": 0.508,
+        "prediction_hits": 159,
+        "projection_better_by": -0.3,
+        "under_calls": 148
+      }
+    },
+    "claims": [
+      {
+        "oppose_n": 59,
+        "repeats": false,
+        "signal_id": "prior_sack_rate_above_league",
+        "support_n": 53,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 74,
+        "repeats": false,
+        "signal_id": "prior_td_rate_above_league",
+        "support_n": 42,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 149,
+        "repeats": false,
+        "signal_id": "prior_rush_ypc_above_league",
+        "support_n": 107,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 214,
+        "repeats": false,
+        "signal_id": "prior_rec_ypt_above_league",
+        "support_n": 161,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 192,
+        "repeats": false,
+        "signal_id": "prior_receptions_per_target_above_league",
+        "support_n": 198,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 168,
+        "repeats": false,
+        "signal_id": "prior_te_ypt_above_league",
+        "support_n": 104,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 131,
+        "repeats": false,
+        "signal_id": "prior_te_receptions_per_target_above_league",
+        "support_n": 105,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 84,
+        "repeats": false,
+        "signal_id": "prior_team_sacks_above_league",
+        "support_n": 47,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 15,
+        "repeats": false,
+        "signal_id": "official_book_adverse_weather",
+        "support_n": 17,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 593,
+        "repeats": false,
+        "signal_id": "named_tackler_on_pass_20_40",
+        "support_n": 189,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 268,
+        "repeats": true,
+        "signal_id": "short_gain_tackler_limits_explosives",
+        "support_n": 491,
+        "understood": true,
+        "use": "nudge_at_most_3_points"
+      },
+      {
+        "oppose_n": 0,
+        "repeats": false,
+        "signal_id": "prior_highlight_blown_or_missed_tackle",
+        "support_n": 0,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 79,
+        "repeats": false,
+        "signal_id": "prior_rush_ypc_above_league",
+        "support_n": 54,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 141,
+        "repeats": false,
+        "signal_id": "prior_rec_ypt_above_league",
+        "support_n": 83,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 134,
+        "repeats": false,
+        "signal_id": "prior_receptions_per_target_above_league",
+        "support_n": 104,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 103,
+        "repeats": false,
+        "signal_id": "prior_te_ypt_above_league",
+        "support_n": 51,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 95,
+        "repeats": false,
+        "signal_id": "prior_te_receptions_per_target_above_league",
+        "support_n": 53,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 83,
+        "repeats": false,
+        "signal_id": "receiver_yards_leak_persists",
+        "support_n": 44,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 86,
+        "repeats": false,
+        "signal_id": "receiver_yards_strength_persists",
+        "support_n": 55,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 82,
+        "repeats": false,
+        "signal_id": "tight_end_yards_leak_persists",
+        "support_n": 36,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 91,
+        "repeats": false,
+        "signal_id": "tight_end_yards_strength_persists",
+        "support_n": 57,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 47,
+        "repeats": false,
+        "signal_id": "outside_receiver_leak_persists",
+        "support_n": 52,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 100,
+        "repeats": false,
+        "signal_id": "outside_receiver_strength_persists",
+        "support_n": 36,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 56,
+        "repeats": false,
+        "signal_id": "number_one_receiver_leak_persists",
+        "support_n": 40,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 100,
+        "repeats": false,
+        "signal_id": "number_one_receiver_strength_persists",
+        "support_n": 40,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 72,
+        "repeats": false,
+        "signal_id": "receiving_back_leak_persists",
+        "support_n": 29,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 65,
+        "repeats": false,
+        "signal_id": "receiving_back_strength_persists",
+        "support_n": 65,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 97,
+        "repeats": false,
+        "signal_id": "rush_yards_leak_persists",
+        "support_n": 40,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 75,
+        "repeats": false,
+        "signal_id": "rush_yards_strength_persists",
+        "support_n": 56,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 78,
+        "repeats": false,
+        "signal_id": "outside_runner_strength_persists",
+        "support_n": 38,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 85,
+        "repeats": false,
+        "signal_id": "outside_receiving_back_leak_persists",
+        "support_n": 25,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 47,
+        "repeats": false,
+        "signal_id": "outside_receiving_back_strength_persists",
+        "support_n": 54,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 61,
+        "repeats": false,
+        "signal_id": "inside_runner_leak_persists",
+        "support_n": 18,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 49,
+        "repeats": false,
+        "signal_id": "inside_runner_strength_persists",
+        "support_n": 54,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 80,
+        "repeats": false,
+        "signal_id": "inside_receiving_back_leak_persists",
+        "support_n": 13,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 30,
+        "repeats": true,
+        "signal_id": "inside_receiving_back_strength_persists",
+        "support_n": 64,
+        "understood": true,
+        "use": "nudge_at_most_3_points"
+      },
+      {
+        "oppose_n": 71,
+        "repeats": false,
+        "signal_id": "outside_runner_leak_persists",
+        "support_n": 40,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 80,
+        "repeats": false,
+        "signal_id": "pass_left_leak_persists",
+        "support_n": 42,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 84,
+        "repeats": false,
+        "signal_id": "pass_left_strength_persists",
+        "support_n": 61,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 86,
+        "repeats": false,
+        "signal_id": "pass_middle_leak_persists",
+        "support_n": 39,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 90,
+        "repeats": false,
+        "signal_id": "pass_middle_strength_persists",
+        "support_n": 52,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 83,
+        "repeats": false,
+        "signal_id": "pass_right_leak_persists",
+        "support_n": 33,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 94,
+        "repeats": false,
+        "signal_id": "pass_right_strength_persists",
+        "support_n": 56,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 81,
+        "repeats": false,
+        "signal_id": "rush_left_leak_persists",
+        "support_n": 38,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 77,
+        "repeats": false,
+        "signal_id": "rush_left_strength_persists",
+        "support_n": 71,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 89,
+        "repeats": false,
+        "signal_id": "rush_middle_leak_persists",
+        "support_n": 42,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 79,
+        "repeats": false,
+        "signal_id": "rush_middle_strength_persists",
+        "support_n": 55,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 82,
+        "repeats": false,
+        "signal_id": "rush_right_leak_persists",
+        "support_n": 30,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 84,
+        "repeats": false,
+        "signal_id": "rush_right_strength_persists",
+        "support_n": 72,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 68,
+        "repeats": false,
+        "signal_id": "soft_defense_receiver_clears_average",
+        "support_n": 55,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 35,
+        "repeats": false,
+        "signal_id": "soft_defense_tight_end_clears_average",
+        "support_n": 27,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      },
+      {
+        "oppose_n": 32,
+        "repeats": false,
+        "signal_id": "soft_defense_back_clears_average",
+        "support_n": 30,
+        "understood": true,
+        "use": "remember_the_level_do_not_add_an_edge"
+      }
+    ],
+    "forecast": {
+      "bias_yards": 0.5,
+      "calls": 828,
+      "cleared_own_average_rate": 0.447,
+      "mae_baseline": 35.4,
+      "mae_projection": 35.7,
+      "n": 966,
+      "over_calls": 400,
+      "prediction_hit_rate": 0.508,
+      "prediction_hits": 421,
+      "projection_better_by": -0.3,
+      "under_calls": 428
+    },
+    "level": {
+      "bias_yards": 0.5,
+      "mae": 45.7,
+      "n": 979
+    },
+    "level_by_position": {
+      "QB": {
+        "bias_yards": -0.7,
+        "mae": 63.5,
+        "n": 261
+      },
+      "RB": {
+        "bias_yards": -0.7,
+        "mae": 32.3,
+        "n": 251
+      },
+      "TE": {
+        "bias_yards": 0.8,
+        "mae": 29.8,
+        "n": 209
+      },
+      "WR": {
+        "bias_yards": 2.7,
+        "mae": 53.5,
+        "n": 258
+      }
+    },
+    "production_weight_changed": false,
+    "projection_ready": false,
+    "repeatable": 2,
+    "research_only": true,
+    "studied": 52,
+    "understanding": "52 of 52 studied claims are understood. The model has the hit count, the miss count, and the yards-versus-league level for each one. 2 repeat often enough to nudge a research probability. The rest are understood as the measured level. They do not add an edge, because the later weeks did not make that level more extreme than the defense's own average.",
+    "understood": 52,
+    "versus_league": {
+      "projection_ready": false,
+      "rule": "The model knows each defense's yards per game, the league average in that column, and the gap. A top-10 gap is a leak it remembers. The gap is the level. It is not a second forecast on top of that level unless the matching claim repeats.",
+      "teams": 32,
+      "understood": true
+    }
+  },
   "grades": [
     {
       "baseline_p": 0.5,
