@@ -178603,6 +178603,2055 @@
     ],
     "research_only": true
   },
+  "positional_memory": {
+    "ablation": [
+      {
+        "accepted": true,
+        "all_mae_baseline": 31.12,
+        "chosen": false,
+        "forecast_use": "same_signal_not_stacked",
+        "holdout_mae_baseline": 27.03,
+        "holdout_mae_environment": 25.98,
+        "holdout_n": 97,
+        "position": "WR",
+        "stat": "rec_yards",
+        "window": 3
+      },
+      {
+        "accepted": true,
+        "all_mae_baseline": 31.12,
+        "chosen": true,
+        "forecast_use": "adjust_the_prior_average",
+        "holdout_mae_baseline": 27.03,
+        "holdout_mae_environment": 25.36,
+        "holdout_n": 97,
+        "position": "WR",
+        "stat": "rec_yards",
+        "window": 5
+      },
+      {
+        "accepted": true,
+        "all_mae_baseline": 31.12,
+        "chosen": false,
+        "forecast_use": "same_signal_not_stacked",
+        "holdout_mae_baseline": 27.03,
+        "holdout_mae_environment": 25.42,
+        "holdout_n": 97,
+        "position": "WR",
+        "stat": "rec_yards",
+        "window": 7
+      },
+      {
+        "accepted": true,
+        "all_mae_baseline": 31.12,
+        "chosen": false,
+        "forecast_use": "same_signal_not_stacked",
+        "holdout_mae_baseline": 27.03,
+        "holdout_mae_environment": 25.47,
+        "holdout_n": 97,
+        "position": "WR",
+        "stat": "rec_yards",
+        "window": 10
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 19.71,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 15.91,
+        "holdout_mae_environment": 16.76,
+        "holdout_n": 56,
+        "position": "TE",
+        "stat": "rec_yards",
+        "window": 3
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 19.71,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 15.91,
+        "holdout_mae_environment": 16.99,
+        "holdout_n": 56,
+        "position": "TE",
+        "stat": "rec_yards",
+        "window": 5
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 19.71,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 15.91,
+        "holdout_mae_environment": 16.99,
+        "holdout_n": 56,
+        "position": "TE",
+        "stat": "rec_yards",
+        "window": 7
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 19.71,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 15.91,
+        "holdout_mae_environment": 16.93,
+        "holdout_n": 56,
+        "position": "TE",
+        "stat": "rec_yards",
+        "window": 10
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 28.3,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 30.74,
+        "holdout_mae_environment": 33.56,
+        "holdout_n": 50,
+        "position": "RB",
+        "stat": "rush_yards",
+        "window": 3
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 28.3,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 30.74,
+        "holdout_mae_environment": 32.88,
+        "holdout_n": 50,
+        "position": "RB",
+        "stat": "rush_yards",
+        "window": 5
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 28.3,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 30.74,
+        "holdout_mae_environment": 33.13,
+        "holdout_n": 50,
+        "position": "RB",
+        "stat": "rush_yards",
+        "window": 7
+      },
+      {
+        "accepted": false,
+        "all_mae_baseline": 28.3,
+        "chosen": false,
+        "forecast_use": "recall_only",
+        "holdout_mae_baseline": 30.74,
+        "holdout_mae_environment": 32.43,
+        "holdout_n": 50,
+        "position": "RB",
+        "stat": "rush_yards",
+        "window": 10
+      }
+    ],
+    "as_of_week": 14,
+    "chosen_features": [
+      {
+        "accepted": true,
+        "all_mae_baseline": 31.12,
+        "chosen": true,
+        "forecast_use": "adjust_the_prior_average",
+        "holdout_mae_baseline": 27.03,
+        "holdout_mae_environment": 25.36,
+        "holdout_n": 97,
+        "position": "WR",
+        "stat": "rec_yards",
+        "window": 5
+      }
+    ],
+    "defenses": {
+      "ARI": {
+        "10": {
+          "explosive_rec_10": 3.2,
+          "explosive_rush_10": 1.4,
+          "games": 10,
+          "outside_rush_share_faced": 0.174,
+          "rb_rec_yards": 25.5,
+          "rb_rush_yards": 71.5,
+          "sacks": 1.9,
+          "te_yards": 47.2,
+          "wr_yards": 87.6
+        },
+        "3": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.185,
+          "rb_rec_yards": 23.0,
+          "rb_rush_yards": 80.7,
+          "sacks": 1.33,
+          "te_yards": 41.0,
+          "wr_yards": 84.0
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 0.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.172,
+          "rb_rec_yards": 15.8,
+          "rb_rush_yards": 75.0,
+          "sacks": 1.6,
+          "te_yards": 32.2,
+          "wr_yards": 88.2
+        },
+        "7": {
+          "explosive_rec_10": 3.86,
+          "explosive_rush_10": 0.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.162,
+          "rb_rec_yards": 21.4,
+          "rb_rush_yards": 61.6,
+          "sacks": 1.71,
+          "te_yards": 30.6,
+          "wr_yards": 87.7
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.5,
+          "explosive_rush_10": 1.42,
+          "games": 12,
+          "outside_rush_share_faced": 0.214,
+          "rb_rec_yards": 21.9,
+          "rb_rush_yards": 67.5,
+          "sacks": 1.92,
+          "te_yards": 40.0,
+          "wr_yards": 97.1
+        }
+      },
+      "ATL": {
+        "10": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 2.0,
+          "games": 10,
+          "outside_rush_share_faced": 0.222,
+          "rb_rec_yards": 26.7,
+          "rb_rush_yards": 64.0,
+          "sacks": 2.0,
+          "te_yards": 33.0,
+          "wr_yards": 108.2
+        },
+        "3": {
+          "explosive_rec_10": 5.33,
+          "explosive_rush_10": 3.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.281,
+          "rb_rec_yards": 32.7,
+          "rb_rush_yards": 66.0,
+          "sacks": 1.33,
+          "te_yards": 17.3,
+          "wr_yards": 117.7
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 3.0,
+          "games": 5,
+          "outside_rush_share_faced": 0.328,
+          "rb_rec_yards": 34.0,
+          "rb_rush_yards": 81.4,
+          "sacks": 1.4,
+          "te_yards": 28.0,
+          "wr_yards": 84.4
+        },
+        "7": {
+          "explosive_rec_10": 4.43,
+          "explosive_rush_10": 2.43,
+          "games": 7,
+          "outside_rush_share_faced": 0.272,
+          "rb_rec_yards": 30.6,
+          "rb_rush_yards": 79.0,
+          "sacks": 2.14,
+          "te_yards": 29.7,
+          "wr_yards": 86.1
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 1.91,
+          "games": 11,
+          "outside_rush_share_faced": 0.22,
+          "rb_rec_yards": 26.7,
+          "rb_rush_yards": 62.4,
+          "sacks": 2.0,
+          "te_yards": 35.8,
+          "wr_yards": 107.3
+        }
+      },
+      "BAL": {
+        "10": {
+          "explosive_rec_10": 5.9,
+          "explosive_rush_10": 1.1,
+          "games": 10,
+          "outside_rush_share_faced": 0.168,
+          "rb_rec_yards": 10.7,
+          "rb_rush_yards": 68.1,
+          "sacks": 2.5,
+          "te_yards": 28.7,
+          "wr_yards": 134.6
+        },
+        "3": {
+          "explosive_rec_10": 5.33,
+          "explosive_rush_10": 2.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.224,
+          "rb_rec_yards": 4.7,
+          "rb_rush_yards": 86.7,
+          "sacks": 4.33,
+          "te_yards": 20.0,
+          "wr_yards": 131.3
+        },
+        "5": {
+          "explosive_rec_10": 4.6,
+          "explosive_rush_10": 1.4,
+          "games": 5,
+          "outside_rush_share_faced": 0.216,
+          "rb_rec_yards": 7.0,
+          "rb_rush_yards": 73.8,
+          "sacks": 2.8,
+          "te_yards": 32.8,
+          "wr_yards": 121.0
+        },
+        "7": {
+          "explosive_rec_10": 5.29,
+          "explosive_rush_10": 1.14,
+          "games": 7,
+          "outside_rush_share_faced": 0.193,
+          "rb_rec_yards": 9.7,
+          "rb_rush_yards": 64.1,
+          "sacks": 2.86,
+          "te_yards": 28.1,
+          "wr_yards": 134.7
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.58,
+          "explosive_rush_10": 1.33,
+          "games": 12,
+          "outside_rush_share_faced": 0.159,
+          "rb_rec_yards": 11.9,
+          "rb_rush_yards": 68.2,
+          "sacks": 2.5,
+          "te_yards": 25.0,
+          "wr_yards": 124.7
+        }
+      },
+      "BUF": {
+        "10": {
+          "explosive_rec_10": 3.9,
+          "explosive_rush_10": 1.3,
+          "games": 10,
+          "outside_rush_share_faced": 0.087,
+          "rb_rec_yards": 29.4,
+          "rb_rush_yards": 47.7,
+          "sacks": 2.1,
+          "te_yards": 44.6,
+          "wr_yards": 94.2
+        },
+        "3": {
+          "explosive_rec_10": 3.33,
+          "explosive_rush_10": 1.67,
+          "games": 3,
+          "outside_rush_share_faced": 0.029,
+          "rb_rec_yards": 32.0,
+          "rb_rush_yards": 60.7,
+          "sacks": 2.33,
+          "te_yards": 39.0,
+          "wr_yards": 61.7
+        },
+        "5": {
+          "explosive_rec_10": 3.0,
+          "explosive_rush_10": 1.4,
+          "games": 5,
+          "outside_rush_share_faced": 0.083,
+          "rb_rec_yards": 21.6,
+          "rb_rush_yards": 50.2,
+          "sacks": 2.6,
+          "te_yards": 32.8,
+          "wr_yards": 55.4
+        },
+        "7": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.14,
+          "games": 7,
+          "outside_rush_share_faced": 0.1,
+          "rb_rec_yards": 24.4,
+          "rb_rush_yards": 46.0,
+          "sacks": 2.0,
+          "te_yards": 47.4,
+          "wr_yards": 81.0
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.82,
+          "explosive_rush_10": 1.27,
+          "games": 11,
+          "outside_rush_share_faced": 0.088,
+          "rb_rec_yards": 28.5,
+          "rb_rush_yards": 48.8,
+          "sacks": 2.18,
+          "te_yards": 44.9,
+          "wr_yards": 92.5
+        }
+      },
+      "CAR": {
+        "10": {
+          "explosive_rec_10": 4.7,
+          "explosive_rush_10": 1.3,
+          "games": 10,
+          "outside_rush_share_faced": 0.211,
+          "rb_rec_yards": 16.2,
+          "rb_rush_yards": 67.7,
+          "sacks": 2.1,
+          "te_yards": 33.6,
+          "wr_yards": 122.9
+        },
+        "3": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 2.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.241,
+          "rb_rec_yards": 16.7,
+          "rb_rush_yards": 84.0,
+          "sacks": 3.67,
+          "te_yards": 36.0,
+          "wr_yards": 114.7
+        },
+        "5": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.186,
+          "rb_rec_yards": 18.8,
+          "rb_rush_yards": 69.6,
+          "sacks": 2.4,
+          "te_yards": 35.2,
+          "wr_yards": 132.8
+        },
+        "7": {
+          "explosive_rec_10": 4.57,
+          "explosive_rush_10": 1.29,
+          "games": 7,
+          "outside_rush_share_faced": 0.207,
+          "rb_rec_yards": 16.1,
+          "rb_rush_yards": 69.9,
+          "sacks": 2.14,
+          "te_yards": 33.9,
+          "wr_yards": 120.3
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.91,
+          "explosive_rush_10": 1.45,
+          "games": 11,
+          "outside_rush_share_faced": 0.225,
+          "rb_rec_yards": 15.6,
+          "rb_rush_yards": 72.8,
+          "sacks": 2.09,
+          "te_yards": 30.5,
+          "wr_yards": 129.8
+        }
+      },
+      "CHI": {
+        "10": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 1.7,
+          "games": 10,
+          "outside_rush_share_faced": 0.197,
+          "rb_rec_yards": 23.8,
+          "rb_rush_yards": 77.7,
+          "sacks": 3.1,
+          "te_yards": 34.4,
+          "wr_yards": 135.8
+        },
+        "3": {
+          "explosive_rec_10": 4.33,
+          "explosive_rush_10": 2.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.161,
+          "rb_rec_yards": 45.0,
+          "rb_rush_yards": 131.3,
+          "sacks": 3.67,
+          "te_yards": 23.0,
+          "wr_yards": 150.7
+        },
+        "5": {
+          "explosive_rec_10": 4.8,
+          "explosive_rush_10": 1.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.185,
+          "rb_rec_yards": 46.8,
+          "rb_rush_yards": 87.8,
+          "sacks": 3.2,
+          "te_yards": 32.6,
+          "wr_yards": 128.2
+        },
+        "7": {
+          "explosive_rec_10": 5.29,
+          "explosive_rush_10": 1.43,
+          "games": 7,
+          "outside_rush_share_faced": 0.203,
+          "rb_rec_yards": 33.1,
+          "rb_rush_yards": 75.9,
+          "sacks": 3.29,
+          "te_yards": 41.0,
+          "wr_yards": 150.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.36,
+          "explosive_rush_10": 1.64,
+          "games": 11,
+          "outside_rush_share_faced": 0.212,
+          "rb_rec_yards": 25.1,
+          "rb_rush_yards": 75.1,
+          "sacks": 3.0,
+          "te_yards": 36.1,
+          "wr_yards": 142.8
+        }
+      },
+      "CIN": {
+        "10": {
+          "explosive_rec_10": 4.6,
+          "explosive_rush_10": 1.9,
+          "games": 10,
+          "outside_rush_share_faced": 0.244,
+          "rb_rec_yards": 20.3,
+          "rb_rush_yards": 66.3,
+          "sacks": 2.7,
+          "te_yards": 51.8,
+          "wr_yards": 105.8
+        },
+        "3": {
+          "explosive_rec_10": 6.33,
+          "explosive_rush_10": 0.67,
+          "games": 3,
+          "outside_rush_share_faced": 0.217,
+          "rb_rec_yards": 17.0,
+          "rb_rush_yards": 34.3,
+          "sacks": 2.67,
+          "te_yards": 38.3,
+          "wr_yards": 148.3
+        },
+        "5": {
+          "explosive_rec_10": 6.0,
+          "explosive_rush_10": 1.4,
+          "games": 5,
+          "outside_rush_share_faced": 0.29,
+          "rb_rec_yards": 23.6,
+          "rb_rush_yards": 64.0,
+          "sacks": 2.0,
+          "te_yards": 43.0,
+          "wr_yards": 133.4
+        },
+        "7": {
+          "explosive_rec_10": 5.43,
+          "explosive_rush_10": 1.57,
+          "games": 7,
+          "outside_rush_share_faced": 0.247,
+          "rb_rec_yards": 17.4,
+          "rb_rush_yards": 64.7,
+          "sacks": 2.43,
+          "te_yards": 41.7,
+          "wr_yards": 125.7
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.91,
+          "explosive_rush_10": 1.82,
+          "games": 11,
+          "outside_rush_share_faced": 0.243,
+          "rb_rec_yards": 22.8,
+          "rb_rush_yards": 64.4,
+          "sacks": 2.82,
+          "te_yards": 49.5,
+          "wr_yards": 108.8
+        }
+      },
+      "CLE": {
+        "10": {
+          "explosive_rec_10": 4.1,
+          "explosive_rush_10": 2.3,
+          "games": 10,
+          "outside_rush_share_faced": 0.205,
+          "rb_rec_yards": 18.4,
+          "rb_rush_yards": 87.6,
+          "sacks": 3.2,
+          "te_yards": 37.6,
+          "wr_yards": 93.1
+        },
+        "3": {
+          "explosive_rec_10": 4.33,
+          "explosive_rush_10": 0.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.206,
+          "rb_rec_yards": 31.3,
+          "rb_rush_yards": 55.3,
+          "sacks": 4.0,
+          "te_yards": 32.0,
+          "wr_yards": 98.0
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.183,
+          "rb_rec_yards": 24.0,
+          "rb_rush_yards": 87.6,
+          "sacks": 2.8,
+          "te_yards": 49.8,
+          "wr_yards": 89.6
+        },
+        "7": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 2.29,
+          "games": 7,
+          "outside_rush_share_faced": 0.208,
+          "rb_rec_yards": 17.4,
+          "rb_rush_yards": 87.4,
+          "sacks": 3.0,
+          "te_yards": 36.1,
+          "wr_yards": 84.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.18,
+          "explosive_rush_10": 2.36,
+          "games": 11,
+          "outside_rush_share_faced": 0.21,
+          "rb_rec_yards": 18.7,
+          "rb_rush_yards": 85.6,
+          "sacks": 3.0,
+          "te_yards": 36.3,
+          "wr_yards": 99.5
+        }
+      },
+      "DAL": {
+        "10": {
+          "explosive_rec_10": 2.9,
+          "explosive_rush_10": 1.2,
+          "games": 10,
+          "outside_rush_share_faced": 0.178,
+          "rb_rec_yards": 19.8,
+          "rb_rush_yards": 59.8,
+          "sacks": 3.0,
+          "te_yards": 31.7,
+          "wr_yards": 94.5
+        },
+        "3": {
+          "explosive_rec_10": 2.67,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.167,
+          "rb_rec_yards": 53.7,
+          "rb_rush_yards": 59.7,
+          "sacks": 5.0,
+          "te_yards": 34.0,
+          "wr_yards": 73.7
+        },
+        "5": {
+          "explosive_rec_10": 1.8,
+          "explosive_rush_10": 0.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.14,
+          "rb_rec_yards": 35.8,
+          "rb_rush_yards": 49.6,
+          "sacks": 4.4,
+          "te_yards": 34.8,
+          "wr_yards": 77.0
+        },
+        "7": {
+          "explosive_rec_10": 2.43,
+          "explosive_rush_10": 0.86,
+          "games": 7,
+          "outside_rush_share_faced": 0.169,
+          "rb_rec_yards": 26.9,
+          "rb_rush_yards": 45.7,
+          "sacks": 3.86,
+          "te_yards": 37.0,
+          "wr_yards": 85.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.08,
+          "explosive_rush_10": 1.08,
+          "games": 12,
+          "outside_rush_share_faced": 0.181,
+          "rb_rec_yards": 16.9,
+          "rb_rush_yards": 60.2,
+          "sacks": 2.67,
+          "te_yards": 33.4,
+          "wr_yards": 92.5
+        }
+      },
+      "DEN": {
+        "10": {
+          "explosive_rec_10": 3.7,
+          "explosive_rush_10": 1.5,
+          "games": 10,
+          "outside_rush_share_faced": 0.273,
+          "rb_rec_yards": 27.1,
+          "rb_rush_yards": 58.2,
+          "sacks": 3.0,
+          "te_yards": 42.7,
+          "wr_yards": 91.7
+        },
+        "3": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.244,
+          "rb_rec_yards": 35.7,
+          "rb_rush_yards": 68.0,
+          "sacks": 3.0,
+          "te_yards": 16.3,
+          "wr_yards": 82.0
+        },
+        "5": {
+          "explosive_rec_10": 2.8,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.25,
+          "rb_rec_yards": 30.4,
+          "rb_rush_yards": 58.4,
+          "sacks": 2.8,
+          "te_yards": 51.8,
+          "wr_yards": 73.4
+        },
+        "7": {
+          "explosive_rec_10": 3.14,
+          "explosive_rush_10": 1.29,
+          "games": 7,
+          "outside_rush_share_faced": 0.247,
+          "rb_rec_yards": 22.6,
+          "rb_rush_yards": 53.9,
+          "sacks": 3.43,
+          "te_yards": 44.6,
+          "wr_yards": 78.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.45,
+          "explosive_rush_10": 1.64,
+          "games": 11,
+          "outside_rush_share_faced": 0.28,
+          "rb_rec_yards": 26.3,
+          "rb_rush_yards": 68.6,
+          "sacks": 2.91,
+          "te_yards": 45.3,
+          "wr_yards": 86.7
+        }
+      },
+      "DET": {
+        "10": {
+          "explosive_rec_10": 4.2,
+          "explosive_rush_10": 1.5,
+          "games": 10,
+          "outside_rush_share_faced": 0.198,
+          "rb_rec_yards": 24.6,
+          "rb_rush_yards": 56.1,
+          "sacks": 3.5,
+          "te_yards": 61.6,
+          "wr_yards": 103.1
+        },
+        "3": {
+          "explosive_rec_10": 3.0,
+          "explosive_rush_10": 1.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.185,
+          "rb_rec_yards": 43.3,
+          "rb_rush_yards": 45.7,
+          "sacks": 4.33,
+          "te_yards": 24.0,
+          "wr_yards": 80.3
+        },
+        "5": {
+          "explosive_rec_10": 3.2,
+          "explosive_rush_10": 0.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.213,
+          "rb_rec_yards": 31.4,
+          "rb_rush_yards": 42.8,
+          "sacks": 3.8,
+          "te_yards": 34.8,
+          "wr_yards": 86.2
+        },
+        "7": {
+          "explosive_rec_10": 2.86,
+          "explosive_rush_10": 0.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.222,
+          "rb_rec_yards": 30.3,
+          "rb_rush_yards": 38.9,
+          "sacks": 3.57,
+          "te_yards": 51.4,
+          "wr_yards": 86.3
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.55,
+          "explosive_rush_10": 1.55,
+          "games": 11,
+          "outside_rush_share_faced": 0.186,
+          "rb_rec_yards": 25.3,
+          "rb_rush_yards": 55.2,
+          "sacks": 3.64,
+          "te_yards": 60.9,
+          "wr_yards": 116.5
+        }
+      },
+      "GB": {
+        "10": {
+          "explosive_rec_10": 4.7,
+          "explosive_rush_10": 1.3,
+          "games": 10,
+          "outside_rush_share_faced": 0.121,
+          "rb_rec_yards": 28.3,
+          "rb_rush_yards": 83.3,
+          "sacks": 2.7,
+          "te_yards": 16.7,
+          "wr_yards": 124.4
+        },
+        "3": {
+          "explosive_rec_10": 3.67,
+          "explosive_rush_10": 2.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.105,
+          "rb_rec_yards": 25.0,
+          "rb_rush_yards": 87.7,
+          "sacks": 2.67,
+          "te_yards": 11.3,
+          "wr_yards": 70.7
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 2.0,
+          "games": 5,
+          "outside_rush_share_faced": 0.115,
+          "rb_rec_yards": 28.0,
+          "rb_rush_yards": 92.0,
+          "sacks": 3.0,
+          "te_yards": 14.2,
+          "wr_yards": 112.8
+        },
+        "7": {
+          "explosive_rec_10": 4.71,
+          "explosive_rush_10": 1.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.096,
+          "rb_rec_yards": 25.6,
+          "rb_rush_yards": 77.7,
+          "sacks": 2.86,
+          "te_yards": 17.9,
+          "wr_yards": 120.0
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.45,
+          "explosive_rush_10": 1.18,
+          "games": 11,
+          "outside_rush_share_faced": 0.133,
+          "rb_rec_yards": 25.7,
+          "rb_rush_yards": 79.4,
+          "sacks": 2.73,
+          "te_yards": 17.2,
+          "wr_yards": 121.5
+        }
+      },
+      "HOU": {
+        "10": {
+          "explosive_rec_10": 4.9,
+          "explosive_rush_10": 1.2,
+          "games": 10,
+          "outside_rush_share_faced": 0.16,
+          "rb_rec_yards": 11.4,
+          "rb_rush_yards": 62.7,
+          "sacks": 3.3,
+          "te_yards": 33.6,
+          "wr_yards": 127.7
+        },
+        "3": {
+          "explosive_rec_10": 2.0,
+          "explosive_rush_10": 0.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.29,
+          "rb_rec_yards": 14.0,
+          "rb_rush_yards": 47.3,
+          "sacks": 2.0,
+          "te_yards": 56.7,
+          "wr_yards": 65.0
+        },
+        "5": {
+          "explosive_rec_10": 2.8,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.237,
+          "rb_rec_yards": 7.8,
+          "rb_rush_yards": 65.2,
+          "sacks": 3.4,
+          "te_yards": 42.6,
+          "wr_yards": 90.6
+        },
+        "7": {
+          "explosive_rec_10": 3.29,
+          "explosive_rush_10": 1.0,
+          "games": 7,
+          "outside_rush_share_faced": 0.188,
+          "rb_rec_yards": 12.4,
+          "rb_rush_yards": 59.6,
+          "sacks": 3.0,
+          "te_yards": 38.6,
+          "wr_yards": 91.3
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.82,
+          "explosive_rush_10": 1.27,
+          "games": 11,
+          "outside_rush_share_faced": 0.156,
+          "rb_rec_yards": 11.5,
+          "rb_rush_yards": 62.2,
+          "sacks": 3.18,
+          "te_yards": 43.0,
+          "wr_yards": 125.2
+        }
+      },
+      "IND": {
+        "10": {
+          "explosive_rec_10": 4.3,
+          "explosive_rush_10": 1.6,
+          "games": 10,
+          "outside_rush_share_faced": 0.106,
+          "rb_rec_yards": 29.1,
+          "rb_rush_yards": 69.2,
+          "sacks": 2.3,
+          "te_yards": 23.8,
+          "wr_yards": 108.8
+        },
+        "3": {
+          "explosive_rec_10": 5.33,
+          "explosive_rush_10": 2.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.089,
+          "rb_rec_yards": 25.3,
+          "rb_rush_yards": 78.7,
+          "sacks": 2.67,
+          "te_yards": 13.7,
+          "wr_yards": 149.0
+        },
+        "5": {
+          "explosive_rec_10": 5.8,
+          "explosive_rush_10": 2.4,
+          "games": 5,
+          "outside_rush_share_faced": 0.103,
+          "rb_rec_yards": 30.8,
+          "rb_rush_yards": 88.2,
+          "sacks": 2.8,
+          "te_yards": 27.0,
+          "wr_yards": 146.8
+        },
+        "7": {
+          "explosive_rec_10": 5.29,
+          "explosive_rush_10": 2.0,
+          "games": 7,
+          "outside_rush_share_faced": 0.1,
+          "rb_rec_yards": 22.0,
+          "rb_rush_yards": 77.6,
+          "sacks": 2.43,
+          "te_yards": 24.3,
+          "wr_yards": 127.1
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.42,
+          "explosive_rush_10": 1.83,
+          "games": 12,
+          "outside_rush_share_faced": 0.135,
+          "rb_rec_yards": 30.9,
+          "rb_rush_yards": 79.4,
+          "sacks": 2.25,
+          "te_yards": 32.7,
+          "wr_yards": 112.2
+        }
+      },
+      "JAX": {
+        "10": {
+          "explosive_rec_10": 4.3,
+          "explosive_rush_10": 0.7,
+          "games": 10,
+          "outside_rush_share_faced": 0.366,
+          "rb_rec_yards": 24.0,
+          "rb_rush_yards": 35.2,
+          "sacks": 1.6,
+          "te_yards": 10.5,
+          "wr_yards": 98.6
+        },
+        "3": {
+          "explosive_rec_10": 2.0,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.395,
+          "rb_rec_yards": 32.3,
+          "rb_rush_yards": 47.3,
+          "sacks": 1.67,
+          "te_yards": 17.7,
+          "wr_yards": 67.3
+        },
+        "5": {
+          "explosive_rec_10": 2.2,
+          "explosive_rush_10": 1.0,
+          "games": 5,
+          "outside_rush_share_faced": 0.462,
+          "rb_rec_yards": 24.2,
+          "rb_rush_yards": 44.4,
+          "sacks": 2.0,
+          "te_yards": 15.2,
+          "wr_yards": 64.4
+        },
+        "7": {
+          "explosive_rec_10": 2.57,
+          "explosive_rush_10": 0.86,
+          "games": 7,
+          "outside_rush_share_faced": 0.403,
+          "rb_rec_yards": 21.9,
+          "rb_rush_yards": 40.6,
+          "sacks": 1.57,
+          "te_yards": 11.9,
+          "wr_yards": 67.0
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.18,
+          "explosive_rush_10": 0.64,
+          "games": 11,
+          "outside_rush_share_faced": 0.366,
+          "rb_rec_yards": 23.4,
+          "rb_rush_yards": 35.0,
+          "sacks": 1.91,
+          "te_yards": 10.8,
+          "wr_yards": 97.4
+        }
+      },
+      "KC": {
+        "10": {
+          "explosive_rec_10": 3.2,
+          "explosive_rush_10": 0.9,
+          "games": 10,
+          "outside_rush_share_faced": 0.197,
+          "rb_rec_yards": 14.7,
+          "rb_rush_yards": 58.9,
+          "sacks": 2.1,
+          "te_yards": 63.8,
+          "wr_yards": 69.5
+        },
+        "3": {
+          "explosive_rec_10": 1.67,
+          "explosive_rush_10": 1.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.185,
+          "rb_rec_yards": 3.7,
+          "rb_rush_yards": 82.3,
+          "sacks": 2.67,
+          "te_yards": 53.3,
+          "wr_yards": 27.7
+        },
+        "5": {
+          "explosive_rec_10": 3.0,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.2,
+          "rb_rec_yards": 8.6,
+          "rb_rush_yards": 75.8,
+          "sacks": 3.2,
+          "te_yards": 54.0,
+          "wr_yards": 62.6
+        },
+        "7": {
+          "explosive_rec_10": 3.14,
+          "explosive_rush_10": 1.0,
+          "games": 7,
+          "outside_rush_share_faced": 0.191,
+          "rb_rec_yards": 8.3,
+          "rb_rush_yards": 70.3,
+          "sacks": 2.43,
+          "te_yards": 49.4,
+          "wr_yards": 70.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 2.75,
+          "explosive_rush_10": 1.08,
+          "games": 12,
+          "outside_rush_share_faced": 0.255,
+          "rb_rec_yards": 15.6,
+          "rb_rush_yards": 59.8,
+          "sacks": 2.08,
+          "te_yards": 54.9,
+          "wr_yards": 60.3
+        }
+      },
+      "LAC": {
+        "10": {
+          "explosive_rec_10": 4.6,
+          "explosive_rush_10": 1.9,
+          "games": 10,
+          "outside_rush_share_faced": 0.192,
+          "rb_rec_yards": 13.3,
+          "rb_rush_yards": 81.0,
+          "sacks": 1.7,
+          "te_yards": 41.9,
+          "wr_yards": 102.2
+        },
+        "3": {
+          "explosive_rec_10": 4.67,
+          "explosive_rush_10": 1.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.189,
+          "rb_rec_yards": 18.3,
+          "rb_rush_yards": 68.3,
+          "sacks": 1.67,
+          "te_yards": 43.3,
+          "wr_yards": 90.3
+        },
+        "5": {
+          "explosive_rec_10": 5.2,
+          "explosive_rush_10": 1.0,
+          "games": 5,
+          "outside_rush_share_faced": 0.215,
+          "rb_rec_yards": 12.4,
+          "rb_rush_yards": 66.2,
+          "sacks": 1.4,
+          "te_yards": 36.0,
+          "wr_yards": 118.4
+        },
+        "7": {
+          "explosive_rec_10": 4.71,
+          "explosive_rush_10": 1.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.242,
+          "rb_rec_yards": 11.3,
+          "rb_rush_yards": 75.3,
+          "sacks": 1.14,
+          "te_yards": 48.7,
+          "wr_yards": 102.1
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.73,
+          "explosive_rush_10": 1.82,
+          "games": 11,
+          "outside_rush_share_faced": 0.2,
+          "rb_rec_yards": 12.9,
+          "rb_rush_yards": 79.2,
+          "sacks": 1.64,
+          "te_yards": 46.7,
+          "wr_yards": 107.8
+        }
+      },
+      "LAR": {
+        "10": {
+          "explosive_rec_10": 2.7,
+          "explosive_rush_10": 0.7,
+          "games": 10,
+          "outside_rush_share_faced": 0.135,
+          "rb_rec_yards": 19.1,
+          "rb_rush_yards": 35.6,
+          "sacks": 2.0,
+          "te_yards": 37.2,
+          "wr_yards": 77.9
+        },
+        "3": {
+          "explosive_rec_10": 2.0,
+          "explosive_rush_10": 0.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.103,
+          "rb_rec_yards": 19.7,
+          "rb_rush_yards": 29.0,
+          "sacks": 2.0,
+          "te_yards": 34.3,
+          "wr_yards": 60.0
+        },
+        "5": {
+          "explosive_rec_10": 2.8,
+          "explosive_rush_10": 0.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.133,
+          "rb_rec_yards": 21.4,
+          "rb_rush_yards": 27.0,
+          "sacks": 2.4,
+          "te_yards": 36.0,
+          "wr_yards": 78.4
+        },
+        "7": {
+          "explosive_rec_10": 2.71,
+          "explosive_rush_10": 0.43,
+          "games": 7,
+          "outside_rush_share_faced": 0.138,
+          "rb_rec_yards": 25.4,
+          "rb_rush_yards": 26.9,
+          "sacks": 2.0,
+          "te_yards": 52.3,
+          "wr_yards": 77.3
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 2.42,
+          "explosive_rush_10": 0.75,
+          "games": 12,
+          "outside_rush_share_faced": 0.145,
+          "rb_rec_yards": 19.2,
+          "rb_rush_yards": 38.3,
+          "sacks": 1.83,
+          "te_yards": 34.8,
+          "wr_yards": 69.1
+        }
+      },
+      "LV": {
+        "10": {
+          "explosive_rec_10": 5.5,
+          "explosive_rush_10": 2.3,
+          "games": 10,
+          "outside_rush_share_faced": 0.199,
+          "rb_rec_yards": 18.3,
+          "rb_rush_yards": 95.8,
+          "sacks": 1.8,
+          "te_yards": 36.8,
+          "wr_yards": 121.0
+        },
+        "3": {
+          "explosive_rec_10": 6.0,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.261,
+          "rb_rec_yards": 14.0,
+          "rb_rush_yards": 82.3,
+          "sacks": 2.33,
+          "te_yards": 25.0,
+          "wr_yards": 146.7
+        },
+        "5": {
+          "explosive_rec_10": 5.6,
+          "explosive_rush_10": 2.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.241,
+          "rb_rec_yards": 13.4,
+          "rb_rush_yards": 93.2,
+          "sacks": 2.0,
+          "te_yards": 26.6,
+          "wr_yards": 126.8
+        },
+        "7": {
+          "explosive_rec_10": 5.29,
+          "explosive_rush_10": 2.29,
+          "games": 7,
+          "outside_rush_share_faced": 0.198,
+          "rb_rec_yards": 21.0,
+          "rb_rush_yards": 94.3,
+          "sacks": 1.86,
+          "te_yards": 31.3,
+          "wr_yards": 115.7
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.17,
+          "explosive_rush_10": 2.17,
+          "games": 12,
+          "outside_rush_share_faced": 0.2,
+          "rb_rec_yards": 19.5,
+          "rb_rush_yards": 90.7,
+          "sacks": 2.17,
+          "te_yards": 35.4,
+          "wr_yards": 117.5
+        }
+      },
+      "MIA": {
+        "10": {
+          "explosive_rec_10": 3.2,
+          "explosive_rush_10": 1.7,
+          "games": 10,
+          "outside_rush_share_faced": 0.169,
+          "rb_rec_yards": 18.9,
+          "rb_rush_yards": 68.1,
+          "sacks": 1.8,
+          "te_yards": 39.2,
+          "wr_yards": 105.2
+        },
+        "3": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 2.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.2,
+          "rb_rec_yards": 7.7,
+          "rb_rush_yards": 65.0,
+          "sacks": 2.0,
+          "te_yards": 13.7,
+          "wr_yards": 141.7
+        },
+        "5": {
+          "explosive_rec_10": 3.4,
+          "explosive_rush_10": 1.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.247,
+          "rb_rec_yards": 6.2,
+          "rb_rush_yards": 70.2,
+          "sacks": 2.4,
+          "te_yards": 15.6,
+          "wr_yards": 126.2
+        },
+        "7": {
+          "explosive_rec_10": 3.29,
+          "explosive_rush_10": 1.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.204,
+          "rb_rec_yards": 11.7,
+          "rb_rush_yards": 70.6,
+          "sacks": 2.0,
+          "te_yards": 13.6,
+          "wr_yards": 124.4
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.09,
+          "explosive_rush_10": 1.82,
+          "games": 11,
+          "outside_rush_share_faced": 0.169,
+          "rb_rec_yards": 21.3,
+          "rb_rush_yards": 71.3,
+          "sacks": 1.64,
+          "te_yards": 38.5,
+          "wr_yards": 100.5
+        }
+      },
+      "MIN": {
+        "10": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.6,
+          "games": 10,
+          "outside_rush_share_faced": 0.213,
+          "rb_rec_yards": 15.0,
+          "rb_rush_yards": 66.6,
+          "sacks": 3.7,
+          "te_yards": 25.8,
+          "wr_yards": 79.6
+        },
+        "3": {
+          "explosive_rec_10": 6.0,
+          "explosive_rush_10": 2.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.389,
+          "rb_rec_yards": 20.0,
+          "rb_rush_yards": 67.0,
+          "sacks": 4.0,
+          "te_yards": 29.0,
+          "wr_yards": 114.7
+        },
+        "5": {
+          "explosive_rec_10": 4.6,
+          "explosive_rush_10": 2.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.247,
+          "rb_rec_yards": 15.0,
+          "rb_rush_yards": 92.2,
+          "sacks": 4.0,
+          "te_yards": 33.0,
+          "wr_yards": 100.4
+        },
+        "7": {
+          "explosive_rec_10": 4.14,
+          "explosive_rush_10": 2.14,
+          "games": 7,
+          "outside_rush_share_faced": 0.231,
+          "rb_rec_yards": 12.0,
+          "rb_rush_yards": 81.1,
+          "sacks": 3.57,
+          "te_yards": 26.3,
+          "wr_yards": 84.6
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.27,
+          "explosive_rush_10": 1.55,
+          "games": 11,
+          "outside_rush_share_faced": 0.217,
+          "rb_rec_yards": 13.6,
+          "rb_rush_yards": 63.2,
+          "sacks": 3.73,
+          "te_yards": 29.4,
+          "wr_yards": 96.2
+        }
+      },
+      "NE": {
+        "10": {
+          "explosive_rec_10": 4.9,
+          "explosive_rush_10": 2.2,
+          "games": 10,
+          "outside_rush_share_faced": 0.213,
+          "rb_rec_yards": 25.3,
+          "rb_rush_yards": 68.0,
+          "sacks": 2.7,
+          "te_yards": 31.5,
+          "wr_yards": 123.5
+        },
+        "3": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 3.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.188,
+          "rb_rec_yards": 39.3,
+          "rb_rush_yards": 86.0,
+          "sacks": 2.33,
+          "te_yards": 5.7,
+          "wr_yards": 140.0
+        },
+        "5": {
+          "explosive_rec_10": 4.4,
+          "explosive_rush_10": 2.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.222,
+          "rb_rec_yards": 26.0,
+          "rb_rush_yards": 81.0,
+          "sacks": 3.0,
+          "te_yards": 17.2,
+          "wr_yards": 140.4
+        },
+        "7": {
+          "explosive_rec_10": 4.86,
+          "explosive_rush_10": 2.57,
+          "games": 7,
+          "outside_rush_share_faced": 0.19,
+          "rb_rec_yards": 29.4,
+          "rb_rush_yards": 72.9,
+          "sacks": 3.0,
+          "te_yards": 33.0,
+          "wr_yards": 135.6
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.09,
+          "explosive_rush_10": 2.18,
+          "games": 11,
+          "outside_rush_share_faced": 0.247,
+          "rb_rec_yards": 25.4,
+          "rb_rush_yards": 66.5,
+          "sacks": 2.64,
+          "te_yards": 29.8,
+          "wr_yards": 126.5
+        }
+      },
+      "NO": {
+        "10": {
+          "explosive_rec_10": 3.8,
+          "explosive_rush_10": 1.1,
+          "games": 10,
+          "outside_rush_share_faced": 0.198,
+          "rb_rec_yards": 19.1,
+          "rb_rush_yards": 69.8,
+          "sacks": 2.9,
+          "te_yards": 45.8,
+          "wr_yards": 104.1
+        },
+        "3": {
+          "explosive_rec_10": 2.33,
+          "explosive_rush_10": 1.67,
+          "games": 3,
+          "outside_rush_share_faced": 0.171,
+          "rb_rec_yards": 30.3,
+          "rb_rush_yards": 56.7,
+          "sacks": 2.33,
+          "te_yards": 40.7,
+          "wr_yards": 53.7
+        },
+        "5": {
+          "explosive_rec_10": 2.8,
+          "explosive_rush_10": 1.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.159,
+          "rb_rec_yards": 25.8,
+          "rb_rush_yards": 62.8,
+          "sacks": 3.0,
+          "te_yards": 29.2,
+          "wr_yards": 92.8
+        },
+        "7": {
+          "explosive_rec_10": 3.86,
+          "explosive_rush_10": 1.43,
+          "games": 7,
+          "outside_rush_share_faced": 0.138,
+          "rb_rec_yards": 19.0,
+          "rb_rush_yards": 61.3,
+          "sacks": 3.14,
+          "te_yards": 36.0,
+          "wr_yards": 107.7
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 3.64,
+          "explosive_rush_10": 1.64,
+          "games": 11,
+          "outside_rush_share_faced": 0.2,
+          "rb_rec_yards": 20.1,
+          "rb_rush_yards": 77.6,
+          "sacks": 2.73,
+          "te_yards": 46.5,
+          "wr_yards": 104.8
+        }
+      },
+      "NYG": {
+        "10": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.4,
+          "games": 10,
+          "outside_rush_share_faced": 0.175,
+          "rb_rec_yards": 11.2,
+          "rb_rush_yards": 67.5,
+          "sacks": 2.0,
+          "te_yards": 41.4,
+          "wr_yards": 95.6
+        },
+        "3": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 1.67,
+          "games": 3,
+          "outside_rush_share_faced": 0.167,
+          "rb_rec_yards": 23.7,
+          "rb_rush_yards": 71.0,
+          "sacks": 1.33,
+          "te_yards": 40.3,
+          "wr_yards": 117.7
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.143,
+          "rb_rec_yards": 17.2,
+          "rb_rush_yards": 60.2,
+          "sacks": 2.4,
+          "te_yards": 43.2,
+          "wr_yards": 92.2
+        },
+        "7": {
+          "explosive_rec_10": 4.43,
+          "explosive_rush_10": 1.29,
+          "games": 7,
+          "outside_rush_share_faced": 0.145,
+          "rb_rec_yards": 12.3,
+          "rb_rush_yards": 64.7,
+          "sacks": 2.43,
+          "te_yards": 39.6,
+          "wr_yards": 91.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.27,
+          "games": 11,
+          "outside_rush_share_faced": 0.163,
+          "rb_rec_yards": 13.0,
+          "rb_rush_yards": 65.1,
+          "sacks": 1.82,
+          "te_yards": 38.2,
+          "wr_yards": 95.5
+        }
+      },
+      "NYJ": {
+        "10": {
+          "explosive_rec_10": 2.3,
+          "explosive_rush_10": 1.8,
+          "games": 10,
+          "outside_rush_share_faced": 0.173,
+          "rb_rec_yards": 26.2,
+          "rb_rush_yards": 76.2,
+          "sacks": 2.8,
+          "te_yards": 53.9,
+          "wr_yards": 62.5
+        },
+        "3": {
+          "explosive_rec_10": 2.67,
+          "explosive_rush_10": 2.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.135,
+          "rb_rec_yards": 23.3,
+          "rb_rush_yards": 103.7,
+          "sacks": 4.0,
+          "te_yards": 47.3,
+          "wr_yards": 63.7
+        },
+        "5": {
+          "explosive_rec_10": 2.6,
+          "explosive_rush_10": 2.0,
+          "games": 5,
+          "outside_rush_share_faced": 0.185,
+          "rb_rec_yards": 35.0,
+          "rb_rush_yards": 84.4,
+          "sacks": 3.0,
+          "te_yards": 71.8,
+          "wr_yards": 57.6
+        },
+        "7": {
+          "explosive_rec_10": 2.43,
+          "explosive_rush_10": 1.86,
+          "games": 7,
+          "outside_rush_share_faced": 0.141,
+          "rb_rec_yards": 25.0,
+          "rb_rush_yards": 80.1,
+          "sacks": 2.43,
+          "te_yards": 59.7,
+          "wr_yards": 58.9
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 2.5,
+          "explosive_rush_10": 1.58,
+          "games": 12,
+          "outside_rush_share_faced": 0.171,
+          "rb_rec_yards": 22.2,
+          "rb_rush_yards": 68.1,
+          "sacks": 2.83,
+          "te_yards": 49.1,
+          "wr_yards": 63.8
+        }
+      },
+      "PHI": {
+        "10": {
+          "explosive_rec_10": 5.3,
+          "explosive_rush_10": 1.6,
+          "games": 10,
+          "outside_rush_share_faced": 0.199,
+          "rb_rec_yards": 13.3,
+          "rb_rush_yards": 79.0,
+          "sacks": 2.3,
+          "te_yards": 33.0,
+          "wr_yards": 128.6
+        },
+        "3": {
+          "explosive_rec_10": 4.33,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.163,
+          "rb_rec_yards": 10.3,
+          "rb_rush_yards": 53.3,
+          "sacks": 4.67,
+          "te_yards": 43.0,
+          "wr_yards": 95.3
+        },
+        "5": {
+          "explosive_rec_10": 4.4,
+          "explosive_rush_10": 1.4,
+          "games": 5,
+          "outside_rush_share_faced": 0.179,
+          "rb_rec_yards": 7.2,
+          "rb_rush_yards": 74.0,
+          "sacks": 3.2,
+          "te_yards": 34.4,
+          "wr_yards": 110.4
+        },
+        "7": {
+          "explosive_rec_10": 4.71,
+          "explosive_rush_10": 1.86,
+          "games": 7,
+          "outside_rush_share_faced": 0.193,
+          "rb_rec_yards": 8.7,
+          "rb_rush_yards": 80.3,
+          "sacks": 2.86,
+          "te_yards": 40.9,
+          "wr_yards": 114.1
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 5.18,
+          "explosive_rush_10": 1.64,
+          "games": 11,
+          "outside_rush_share_faced": 0.184,
+          "rb_rec_yards": 11.5,
+          "rb_rush_yards": 77.5,
+          "sacks": 2.18,
+          "te_yards": 32.6,
+          "wr_yards": 123.2
+        }
+      },
+      "PIT": {
+        "10": {
+          "explosive_rec_10": 5.1,
+          "explosive_rush_10": 0.9,
+          "games": 10,
+          "outside_rush_share_faced": 0.155,
+          "rb_rec_yards": 26.0,
+          "rb_rush_yards": 42.3,
+          "sacks": 2.9,
+          "te_yards": 45.3,
+          "wr_yards": 127.8
+        },
+        "3": {
+          "explosive_rec_10": 7.0,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.312,
+          "rb_rec_yards": 28.3,
+          "rb_rush_yards": 48.3,
+          "sacks": 2.33,
+          "te_yards": 23.3,
+          "wr_yards": 153.3
+        },
+        "5": {
+          "explosive_rec_10": 6.0,
+          "explosive_rush_10": 0.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.234,
+          "rb_rec_yards": 33.2,
+          "rb_rush_yards": 35.0,
+          "sacks": 3.4,
+          "te_yards": 48.8,
+          "wr_yards": 140.2
+        },
+        "7": {
+          "explosive_rec_10": 5.0,
+          "explosive_rush_10": 0.86,
+          "games": 7,
+          "outside_rush_share_faced": 0.203,
+          "rb_rec_yards": 29.4,
+          "rb_rush_yards": 38.0,
+          "sacks": 3.29,
+          "te_yards": 50.9,
+          "wr_yards": 118.6
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.82,
+          "explosive_rush_10": 0.82,
+          "games": 11,
+          "outside_rush_share_faced": 0.155,
+          "rb_rec_yards": 31.8,
+          "rb_rush_yards": 46.0,
+          "sacks": 3.0,
+          "te_yards": 41.2,
+          "wr_yards": 120.5
+        }
+      },
+      "SEA": {
+        "10": {
+          "explosive_rec_10": 2.3,
+          "explosive_rush_10": 0.8,
+          "games": 10,
+          "outside_rush_share_faced": 0.176,
+          "rb_rec_yards": 17.2,
+          "rb_rush_yards": 43.3,
+          "sacks": 2.5,
+          "te_yards": 43.8,
+          "wr_yards": 67.2
+        },
+        "3": {
+          "explosive_rec_10": 1.0,
+          "explosive_rush_10": 1.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.161,
+          "rb_rec_yards": 26.0,
+          "rb_rush_yards": 39.7,
+          "sacks": 3.33,
+          "te_yards": 54.0,
+          "wr_yards": 65.0
+        },
+        "5": {
+          "explosive_rec_10": 1.4,
+          "explosive_rush_10": 0.8,
+          "games": 5,
+          "outside_rush_share_faced": 0.224,
+          "rb_rec_yards": 21.8,
+          "rb_rush_yards": 44.8,
+          "sacks": 2.4,
+          "te_yards": 63.0,
+          "wr_yards": 61.4
+        },
+        "7": {
+          "explosive_rec_10": 2.0,
+          "explosive_rush_10": 1.0,
+          "games": 7,
+          "outside_rush_share_faced": 0.202,
+          "rb_rec_yards": 18.4,
+          "rb_rush_yards": 47.6,
+          "sacks": 2.43,
+          "te_yards": 50.3,
+          "wr_yards": 69.1
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 2.45,
+          "explosive_rush_10": 0.82,
+          "games": 11,
+          "outside_rush_share_faced": 0.181,
+          "rb_rec_yards": 19.6,
+          "rb_rush_yards": 44.0,
+          "sacks": 2.55,
+          "te_yards": 42.2,
+          "wr_yards": 68.1
+        }
+      },
+      "SF": {
+        "10": {
+          "explosive_rec_10": 4.2,
+          "explosive_rush_10": 0.1,
+          "games": 10,
+          "outside_rush_share_faced": 0.164,
+          "rb_rec_yards": 19.2,
+          "rb_rush_yards": 53.1,
+          "sacks": 2.6,
+          "te_yards": 44.5,
+          "wr_yards": 114.6
+        },
+        "3": {
+          "explosive_rec_10": 7.0,
+          "explosive_rush_10": 0.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.121,
+          "rb_rec_yards": 9.7,
+          "rb_rush_yards": 50.3,
+          "sacks": 3.67,
+          "te_yards": 15.7,
+          "wr_yards": 190.0
+        },
+        "5": {
+          "explosive_rec_10": 5.4,
+          "explosive_rush_10": 0.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.105,
+          "rb_rec_yards": 16.6,
+          "rb_rush_yards": 47.8,
+          "sacks": 2.2,
+          "te_yards": 49.4,
+          "wr_yards": 140.0
+        },
+        "7": {
+          "explosive_rec_10": 4.86,
+          "explosive_rush_10": 0.14,
+          "games": 7,
+          "outside_rush_share_faced": 0.152,
+          "rb_rec_yards": 17.7,
+          "rb_rush_yards": 46.7,
+          "sacks": 2.86,
+          "te_yards": 48.6,
+          "wr_yards": 130.0
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.18,
+          "explosive_rush_10": 0.09,
+          "games": 11,
+          "outside_rush_share_faced": 0.151,
+          "rb_rec_yards": 19.6,
+          "rb_rush_yards": 52.0,
+          "sacks": 2.36,
+          "te_yards": 41.0,
+          "wr_yards": 113.3
+        }
+      },
+      "TB": {
+        "10": {
+          "explosive_rec_10": 4.4,
+          "explosive_rush_10": 1.2,
+          "games": 10,
+          "outside_rush_share_faced": 0.239,
+          "rb_rec_yards": 18.0,
+          "rb_rush_yards": 64.0,
+          "sacks": 1.9,
+          "te_yards": 42.9,
+          "wr_yards": 128.1
+        },
+        "3": {
+          "explosive_rec_10": 6.0,
+          "explosive_rush_10": 2.33,
+          "games": 3,
+          "outside_rush_share_faced": 0.26,
+          "rb_rec_yards": 14.0,
+          "rb_rush_yards": 109.0,
+          "sacks": 1.33,
+          "te_yards": 45.0,
+          "wr_yards": 186.0
+        },
+        "5": {
+          "explosive_rec_10": 4.0,
+          "explosive_rush_10": 1.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.298,
+          "rb_rec_yards": 13.8,
+          "rb_rush_yards": 87.2,
+          "sacks": 1.8,
+          "te_yards": 47.6,
+          "wr_yards": 134.0
+        },
+        "7": {
+          "explosive_rec_10": 4.71,
+          "explosive_rush_10": 1.43,
+          "games": 7,
+          "outside_rush_share_faced": 0.253,
+          "rb_rec_yards": 16.3,
+          "rb_rush_yards": 75.9,
+          "sacks": 2.0,
+          "te_yards": 41.9,
+          "wr_yards": 141.3
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.55,
+          "explosive_rush_10": 1.27,
+          "games": 11,
+          "outside_rush_share_faced": 0.244,
+          "rb_rec_yards": 18.4,
+          "rb_rush_yards": 63.3,
+          "sacks": 1.82,
+          "te_yards": 40.7,
+          "wr_yards": 124.0
+        }
+      },
+      "TEN": {
+        "10": {
+          "explosive_rec_10": 7.2,
+          "explosive_rush_10": 1.4,
+          "games": 10,
+          "outside_rush_share_faced": 0.218,
+          "rb_rec_yards": 21.7,
+          "rb_rush_yards": 59.1,
+          "sacks": 2.2,
+          "te_yards": 35.9,
+          "wr_yards": 158.6
+        },
+        "3": {
+          "explosive_rec_10": 7.0,
+          "explosive_rush_10": 0.67,
+          "games": 3,
+          "outside_rush_share_faced": 0.114,
+          "rb_rec_yards": 16.3,
+          "rb_rush_yards": 64.3,
+          "sacks": 0.67,
+          "te_yards": 25.0,
+          "wr_yards": 172.0
+        },
+        "5": {
+          "explosive_rec_10": 8.6,
+          "explosive_rush_10": 1.2,
+          "games": 5,
+          "outside_rush_share_faced": 0.141,
+          "rb_rec_yards": 20.6,
+          "rb_rush_yards": 68.8,
+          "sacks": 1.2,
+          "te_yards": 48.4,
+          "wr_yards": 193.6
+        },
+        "7": {
+          "explosive_rec_10": 8.14,
+          "explosive_rush_10": 1.14,
+          "games": 7,
+          "outside_rush_share_faced": 0.165,
+          "rb_rec_yards": 22.9,
+          "rb_rush_yards": 64.1,
+          "sacks": 2.0,
+          "te_yards": 39.0,
+          "wr_yards": 176.0
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 7.0,
+          "explosive_rush_10": 1.55,
+          "games": 11,
+          "outside_rush_share_faced": 0.221,
+          "rb_rec_yards": 21.2,
+          "rb_rush_yards": 63.0,
+          "sacks": 2.0,
+          "te_yards": 32.5,
+          "wr_yards": 159.5
+        }
+      },
+      "WSH": {
+        "10": {
+          "explosive_rec_10": 4.3,
+          "explosive_rush_10": 1.0,
+          "games": 10,
+          "outside_rush_share_faced": 0.167,
+          "rb_rec_yards": 25.1,
+          "rb_rush_yards": 50.5,
+          "sacks": 1.9,
+          "te_yards": 58.3,
+          "wr_yards": 105.0
+        },
+        "3": {
+          "explosive_rec_10": 1.67,
+          "explosive_rush_10": 1.0,
+          "games": 3,
+          "outside_rush_share_faced": 0.175,
+          "rb_rec_yards": 29.0,
+          "rb_rush_yards": 55.7,
+          "sacks": 1.67,
+          "te_yards": 70.3,
+          "wr_yards": 52.3
+        },
+        "5": {
+          "explosive_rec_10": 2.8,
+          "explosive_rush_10": 0.6,
+          "games": 5,
+          "outside_rush_share_faced": 0.141,
+          "rb_rec_yards": 25.4,
+          "rb_rush_yards": 48.4,
+          "sacks": 2.2,
+          "te_yards": 53.4,
+          "wr_yards": 76.6
+        },
+        "7": {
+          "explosive_rec_10": 3.43,
+          "explosive_rush_10": 0.71,
+          "games": 7,
+          "outside_rush_share_faced": 0.136,
+          "rb_rec_yards": 28.9,
+          "rb_rush_yards": 52.1,
+          "sacks": 2.14,
+          "te_yards": 61.4,
+          "wr_yards": 90.6
+        },
+        "as_of_week": 14,
+        "season": {
+          "explosive_rec_10": 4.27,
+          "explosive_rush_10": 1.0,
+          "games": 11,
+          "outside_rush_share_faced": 0.178,
+          "rb_rec_yards": 22.5,
+          "rb_rush_yards": 53.5,
+          "sacks": 2.0,
+          "te_yards": 60.0,
+          "wr_yards": 106.9
+        }
+      }
+    },
+    "forecast_use": "adjust_receiver_prior_with_last_5",
+    "interface": "defensive_environment(snapshot, defense, window) and recall_player(snapshot, team, player, defense) return the same defense. Receivers, tight ends, and backs do not keep separate defense copies.",
+    "league": {
+      "rb_rec_yards": 20.6,
+      "rb_rush_yards": 64.5,
+      "te_yards": 38.6,
+      "wr_yards": 106.3
+    },
+    "missing_not_zero": [
+      "yards before contact",
+      "yards after contact",
+      "broken tackles",
+      "missed tackles forced",
+      "route participation",
+      "true average depth of target",
+      "slot versus perimeter alignment",
+      "contested catches",
+      "coverage assignment",
+      "blitz and pressure on the play",
+      "box count and defensive front",
+      "coach identity beyond the repeated play mix",
+      "prior-season games in this game-book file"
+    ],
+    "players_remembered": 219,
+    "production_weight_changed": false,
+    "projection_ready": false,
+    "research_only": true,
+    "what_is_remembered": "Each recalled game keeps the opponent, the roof, the printed weather of that game, and what that defense had already allowed over its previous five games. Printed weather describes the game that already happened. It is not a forecast input."
+  },
   "pregame_board": {
     "edge_players": 92,
     "learned_holdout": {

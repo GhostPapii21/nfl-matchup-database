@@ -768,6 +768,8 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         engrain_rankings(doc, root)
         from engines.forecast_accuracy import engrain as engrain_accuracy
         engrain_accuracy(doc, root)
+        from engines.positional_memory import engrain as engrain_positions
+        engrain_positions(doc, root)
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
