@@ -279,11 +279,35 @@ def build_board(root="data/gamebooks/2026", roster=ROSTER_PATH, before_week=None
     stars = sorted(star_sides(rated))
     week_pos, season_pos = _roster_positions(roster)
     players = _types(_skill_lines(root, week_pos, season_pos, before_week))
+    from engines.player_allowed import allowed_by_type, latest_defender_injuries, load_coverage
+    allowed = {row["team"]: row for row in allowed_by_type(root, roster, before_week)}
+    coverage = load_coverage()
+    injuries = latest_defender_injuries()
+    for row in rated:
+        extra = allowed.get(row["team"], {})
+        row["allowed"] = {
+            "receiver": extra.get("wr"),
+            "tight_end": extra.get("te"),
+            "running_back_receiving": extra.get("rb_rec"),
+            "running_back_rushing": extra.get("rb_rush"),
+            "wr1": extra.get("wr1"),
+            "outside_receiver": extra.get("outside_wr"),
+            "receiving_back": extra.get("receiving_rb"),
+            "outside_runner": extra.get("outside_runner"),
+            "outside_receiving": extra.get("outside_receiving"),
+            "inside_runner": extra.get("inside_runner"),
+            "inside_receiving": extra.get("inside_receiving"),
+        }
+        row["type_stars"] = extra.get("type_stars", [])
+        row["coverage"] = coverage.get(row["team"])
+        row["defender_injuries"] = injuries.get(row["team"], [])
     return {
         "research_only": True,
         "projection_ready": False,
         "film_used_as_pregame_feature": False,
         "coverage_shell_available": False,
+        "coverage_note": "Sharp Football public table, updated December 1, 2026: man, zone, middle closed (one-high), and middle open (two-high). Cover 2 and Cover 3 are not published there. PFF's December 2 article names only Cleveland at 43.6% man and Cincinnati at 27.8% man.",
+        "style_note": "Back styles use the player's earlier games. Outside means at least 65% of rush yards went to the ends. Receiving means at least 20 receiving yards a game. Henry's 2026 book yards are 91% to the ends, so he is an outside runner here, not an up-the-middle back.",
         "through": "weeks before %s" % before_week if before_week else "weeks 1-12",
         "learned_holdout": {
             "receiver_tier_a_big_games": "19 of 43 versus 1 of 18 for tier C in weeks 11-12",
