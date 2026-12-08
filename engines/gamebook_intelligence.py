@@ -719,6 +719,11 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     from engines.big_game_study import study_big_games, summary_for_ledger
     big_games = summary_for_ledger(study_big_games(root))
     doc["big_game_study"] = big_games
+    from engines.player_tier_study import study_rows, summary_for_ledger as tier_summary
+    from engines.big_game_study import load_performances
+    _tier_games, tier_rows = load_performances(root)
+    player_tiers = tier_summary(study_rows(tier_rows))
+    doc["player_tier_study"] = player_tiers
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
@@ -749,6 +754,7 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         "coverage_checks": len(checks),
         "grading": grading,
         "big_games": big_games,
+        "player_tiers": player_tiers,
         "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
         "production_weight_changed": False,
         "projection_ready": False,

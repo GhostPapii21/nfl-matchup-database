@@ -15,7 +15,7 @@ from pathlib import Path
 from engines.gamebook_intelligence import CANON, adverse_weather, canon
 
 GAMEBOOK_ROOT = Path("data/gamebooks/2026")
-INJURY_PATH = Path("research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/raw/injuries_2026.csv")
+INJURY_PATH = Path("research/public_data/injuries_2026.csv")
 OUT_PATH = Path("research/big_games_2026_w01_w12.json")
 DEFENSIVE = {"CB", "S", "FS", "SS", "LB", "ILB", "OLB", "MLB", "DE", "DT", "NT", "DL", "DB", "EDGE"}
 SKILL = {"WR", "TE", "RB", "HB", "FB"}
@@ -163,6 +163,7 @@ def load_performances(root):
                     "receptions": rec["receptions"],
                     "receiving_yards": rec["yards"],
                     "rush_yards": rush,
+                    "rush_attempts": attempts,
                     "touchdowns": rec["touchdowns"],
                     "tags": tags,
                     "big": bool(tags),
@@ -190,6 +191,7 @@ def load_performances(root):
                     "receptions": 0,
                     "receiving_yards": 0,
                     "rush_yards": yards,
+                    "rush_attempts": rush_line["attempts"],
                     "touchdowns": 0,
                     "tags": tags,
                     "big": bool(tags),
