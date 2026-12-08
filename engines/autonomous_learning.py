@@ -35,7 +35,7 @@ def freeze(row):
     if not row["features"]:
         raise ValueError("missing feature provenance")
     for feature in row["features"]:
-        if stamp(feature["observed_at"]) >= kickoff or not feature["source_hash"]:
+        if stamp(feature["observed_at"]) > stamp(row["forecast_at"]) or stamp(feature["observed_at"]) >= kickoff or not feature["source_hash"]:
             raise ValueError("unverified pregame feature")
     if stamp(row["forecast_at"]) >= kickoff:
         raise ValueError("late forecast")
