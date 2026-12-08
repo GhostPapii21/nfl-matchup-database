@@ -1,6 +1,6 @@
 # Odds history coverage
 
-Built 2026-12-07 01:07Z by `python -m data_ingest.odds_history.build`. Pre-kickoff quotes only. Cells = games with at least one main-line quote.
+Built 2026-12-08 01:00Z by `python -m data_ingest.odds_history.build`. Pre-kickoff quotes only. Cells = games with at least one main-line quote.
 
 ## Game lines (moneyline / spread / total), games covered
 
@@ -14,7 +14,7 @@ Built 2026-12-07 01:07Z by `python -m data_ingest.odds_history.build`. Pre-kicko
 | 2026 wk 11 | 13 | 13 | 12 | 12 | 12 |  | 12 | 12 |  |
 | 2026 wk 12 | 16 | 16 | 16 | 16 | 16 |  | 16 | 16 |  |
 | 2026 wk 13 | 14 | 14 | 14 | 14 | 14 |  | 14 | 14 |  |
-| 2026 wk 14 |  | 15 |  |  |  |  |  |  |  |
+| 2026 wk 14 | 14 | 15 | 15 | 15 | 15 |  | 15 | 15 |  |
 
 ## Pinnacle spread: snapshots per game and how close to kickoff the last one is
 
@@ -26,7 +26,7 @@ Built 2026-12-07 01:07Z by `python -m data_ingest.odds_history.build`. Pre-kicko
 | 2026 wk 10 | 14 | 10 | 1367 |
 | 2026 wk 11 | 13 | 26 | 163 |
 | 2026 wk 12 | 16 | 21 | 56 |
-| 2026 wk 13 | 12 | 25 | 17 |
+| 2026 wk 13 | 13 | 25 | 17 |
 
 ## Player props (receiving yards, receptions, rushing yards), games covered
 
@@ -78,6 +78,7 @@ Built 2026-12-07 01:07Z by `python -m data_ingest.odds_history.build`. Pre-kicko
 | 2026 wk 10 |  | 1 |  | 212 |
 | 2026 wk 11 | 13 | 13 | 13 | 46622 |
 | 2026 wk 12 | 16 | 16 | 16 | 42093 |
-| 2026 wk 13 | 14 | 14 | 14 | 39695 |
+| 2026 wk 13 | 14 | 14 | 14 | 41416 |
+| 2026 wk 14 |  | 2 |  | 1635 |
 
 Weeks with no row have no saved named-book quotes (2026 weeks 1-2: none; 2026 game lines weeks 1-5: none). The Odds API historical backfill (`data_ingest/odds_backfill`) fills weeks 1-11 once the API key is active.
