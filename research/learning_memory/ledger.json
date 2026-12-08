@@ -417955,5 +417955,58 @@
   ],
   "schema": "learning-memory/1",
   "source_sha256": "07493f170060d2b0809eefc4d3e33100c6d701f30abf638d4147057503fbf7c4",
-  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+  "target_share_study": {
+    "film_used_as_pregame_feature": false,
+    "mean_share_delta_with_other_qb": 0.0093,
+    "mean_yards_delta_with_other_qb": -11.8783,
+    "patterns": {
+      "RB_prior_share_high_versus_low": {
+        "holdout_gap": -0.3333,
+        "holdout_high_hits": 5,
+        "holdout_high_n": 15,
+        "holdout_low_hits": 8,
+        "holdout_low_n": 12,
+        "projection_ready": false,
+        "status": "pattern_failed_or_too_small",
+        "train_gap": 0.0947,
+        "train_high_hits": 21,
+        "train_high_n": 51,
+        "train_low_hits": 13,
+        "train_low_n": 41
+      },
+      "TE_prior_share_high_versus_low": {
+        "holdout_gap": null,
+        "holdout_high_hits": 1,
+        "holdout_high_n": 19,
+        "holdout_low_hits": 0,
+        "holdout_low_n": 7,
+        "projection_ready": false,
+        "status": "pattern_failed_or_too_small",
+        "train_gap": 0.1862,
+        "train_high_hits": 15,
+        "train_high_n": 57,
+        "train_low_hits": 3,
+        "train_low_n": 39
+      },
+      "WR_prior_share_high_versus_low": {
+        "holdout_gap": 0.2937,
+        "holdout_high_hits": 17,
+        "holdout_high_n": 42,
+        "holdout_low_hits": 2,
+        "holdout_low_n": 18,
+        "projection_ready": false,
+        "status": "pattern_holds_on_holdout",
+        "train_gap": 0.2258,
+        "train_high_hits": 54,
+        "train_high_n": 141,
+        "train_low_hits": 11,
+        "train_low_n": 70
+      }
+    },
+    "players_with_a_different_quarterback": 23,
+    "projection_ready": false,
+    "research_only": true,
+    "same_game_share_is_not_a_forecast": true
+  }
 }
