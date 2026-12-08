@@ -67,7 +67,10 @@ def _f(value):
 
 def _rows(path):
     with Path(path).open(newline="") as handle:
-        return list(csv.DictReader(handle))
+        rows = list(csv.DictReader(handle))
+    if rows and "scope" in rows[0]:
+        rows = [row for row in rows if row.get("scope") in ("", "final")]
+    return rows
 
 
 def _stamp(week, date_iso):
@@ -713,6 +716,9 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     doc["film_summary"] = film
     doc["coverage_checks"] = checks
     grading = grade_learned_rows(doc, scored)
+    from engines.big_game_study import study_big_games, summary_for_ledger
+    big_games = summary_for_ledger(study_big_games(root))
+    doc["big_game_study"] = big_games
     weeks = {}
     for game in games:
         weeks[str(game["week"])] = weeks.get(str(game["week"]), 0) + 1
@@ -742,6 +748,7 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
         "film": film,
         "coverage_checks": len(checks),
         "grading": grading,
+        "big_games": big_games,
         "time_basis": "official_gamebook_date_17z_proxy_not_parsed_local_kickoff",
         "production_weight_changed": False,
         "projection_ready": False,
