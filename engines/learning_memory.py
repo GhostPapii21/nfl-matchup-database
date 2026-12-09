@@ -374,7 +374,6 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
         raise ValueError("unknown engine")
     if stamp(forecast_at) >= stamp(kickoff):
         raise ValueError("late forecast")
-    feature_signal = features.get("signal_id") if features else None
     chosen = []
     for lesson in current_lessons(doc):
         if lesson["engine"] != engine or lesson["subject_role"] != subject_role:
@@ -384,15 +383,22 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
         if situation is not None and lesson["signal_id"] != situation:
             continue
         evidence_at = lesson["evidence_as_of"]
+        feature_row = None
+        if isinstance(features, dict) and features.get("signal_id"):
+            if features.get("signal_id") == lesson["signal_id"]:
+                feature_row = features
+        elif isinstance(features, dict):
+            row = features.get(lesson["signal_id"])
+            feature_row = row if isinstance(row, dict) else None
         if stamp(evidence_at) > stamp(forecast_at):
             disposition, reason = "rejected", "evidence_after_lock"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
         elif lesson.get("pregame_safe") is False:
             disposition, reason = "rejected", "not_pregame_feature"
-        elif not features or feature_signal != lesson["signal_id"]:
+        elif feature_row is None:
             disposition, reason = "held", "not_applicable"
-        elif float(features["prior_rate"]) <= float(features["league_rate"]):
+        elif float(feature_row["prior_rate"]) <= float(feature_row["league_rate"]):
             disposition, reason = "held", "not_applicable"
         else:
             disposition, reason = "applied", "active_and_applicable"
