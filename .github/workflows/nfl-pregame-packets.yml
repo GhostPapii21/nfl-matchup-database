@@ -88,14 +88,31 @@ jobs:
           else
             git commit -m "pregame: refresh packets $(date -u +%Y-%m-%dT%H:%MZ)"
             # Another job can move main while packets are building. Rebase and retry.
-            # Never force-push. A real conflict fails the job.
+            # Generated line files from this run win. Any other conflict fails the job.
+            # Never force-push.
             pushed=0
             for i in 1 2 3 4 5; do
               git fetch --depth=50 origin "${GITHUB_REF_NAME}"
               if ! git rebase "origin/${GITHUB_REF_NAME}"; then
-                git rebase --abort || true
-                echo "rebase onto ${GITHUB_REF_NAME} conflicted"
-                exit 1
+                mapfile -t conflicts < <(git diff --name-only --diff-filter=U)
+                if [ "${#conflicts[@]}" -eq 0 ]; then
+                  echo "rebase failed with no resolvable conflicts"
+                  git rebase --abort || true
+                  exit 1
+                fi
+                for f in "${conflicts[@]}"; do
+                  case "$f" in
+                    pregame/packets/*|pregame/line_history/*|pregame/direct_lines/*|pregame/price_freezes/*|dashboard/data/*|data/coverage/*) ;;
+                    *)
+                      echo "conflict outside generated packet paths: $f"
+                      git rebase --abort || true
+                      exit 1
+                      ;;
+                  esac
+                  git checkout --theirs -- "$f"
+                  git add -- "$f"
+                done
+                GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; exit 1; }
               fi
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 pushed=1
