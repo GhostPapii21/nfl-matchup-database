@@ -167,14 +167,27 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261129)
     ap.add_argument("--out", required=True)
     ap.add_argument("--games", nargs="*")
+    ap.add_argument("--forecast-at", required=True, help="timestamp strictly before kickoff")
     a = ap.parse_args(argv)
+    from engines.sim_v7.data import REPO
+    from engines.sim_v7.lesson_gate import receipt_for_board
     ctx = Context(a.cutoff)
     games = frozen_games(a.frozen, a.late)
     man = []
     for gid, path in games.items():
         if a.games and gid not in a.games:
             continue
+        board_path = os.path.join(REPO, "dashboard", "data", f"{gid}.json")
+        if not os.path.isfile(board_path):
+            raise SystemExit(f"{gid}: mandatory pregame lesson recall missing")
+        with open(board_path) as board_file:
+            board = json.load(board_file)
+        receipt, _when, kick = receipt_for_board(gid, board, a.forecast_at)
+        if "T" not in str(kick):
+            raise SystemExit(f"{gid}: approximate kickoff; leakage-free forecast refused")
         r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx)
+        r["lesson_recall"] = receipt
+        r["projection_ready"] = False
         man.append({k: r[k] for k in ("game_id", "trials", "runtime_seconds", "frozen_input_sha256", "invariants")})
         print(gid, r["runtime_seconds"], "s", flush=True)
     json.dump(man, open(os.path.join(a.out, "sp_manifest.json"), "w"), indent=1)
