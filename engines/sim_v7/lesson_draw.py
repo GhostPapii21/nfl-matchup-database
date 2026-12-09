@@ -81,7 +81,13 @@ def draw_for(receipts, features):
             shift += authorized_shift(row, features[team][row["signal_id"]])
             applied.append(row["signal_id"])
         shift = max(-MAX_SHIFT, min(MAX_SHIFT, shift))
-        out[team] = {"inside_rb_shift": shift, "applied": applied, "projection_ready": False}
+        out[team] = {
+            "inside_rb_shift": shift,
+            "applied": applied,
+            "production_weight": shift,
+            "production_weight_changed": shift != 0.0,
+            "projection_ready": False,
+        }
     return out
 
 

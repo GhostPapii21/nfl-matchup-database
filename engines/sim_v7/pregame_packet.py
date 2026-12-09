@@ -76,6 +76,8 @@ def build_packet(game_id, forecast_at, ledger_path=LEDGER):
             "coverage_published_for_2026": bool((card.get("coverage") or {}).get("cover_2_cover_3_published")),
             "lesson_counts": _counts(defense_receipts.get(team)),
             "draw": draw.get(team),
+            "production_weight": (draw.get(team) or {}).get("production_weight", 0.0),
+            "production_weight_changed": bool((draw.get(team) or {}).get("production_weight_changed")),
         }
     packet = {
         "schema": "pregame-intelligence/1",
