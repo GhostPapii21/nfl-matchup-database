@@ -4,44 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): CLE -4.5, total 36.5.
 
-Generated 2026-12-08T04:14:10+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-09T01:33:59+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-08T04:14:08+00:00 UTC. At kickoff: 49 F, wind 13 mph SW, 61% chance of precipitation, Light Rain Likely. During the game: low 49 F, wind up to 13 mph, precipitation chance up to 61%. Roof: outdoors. Flags: PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-09T01:33:57+00:00 UTC. At kickoff: 50 F, wind 13 mph S, 76% chance of precipitation, Light Rain. During the game: low 50 F, wind up to 13 mph, precipitation chance up to 76%. Roof: outdoors. Flags: PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-08T04:08:20Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-09T01:27:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | CLE -5.5 | -111 | -115 | 49.6% | 50.4% | 6.1% | 2026-12-08T04:08:20+00:00 |
-| spread | pinnacle | CLE -4.5 | -106 | -107 | 49.9% | 50.1% | 3.1% | 2026-12-08T04:08:20+00:00 |
-| spread | consensus | CLE -4.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| spread | draftkings | CLE -4.5 | -108 | -111 | 49.7% | 50.3% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| spread | betrivers | CLE -4.5 | -109 | -113 | 49.6% | 50.4% | 5.2% | 2026-12-08T04:08:20+00:00 |
-| spread | betmgm | CLE -4.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| spread | bet365 | CLE -4.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| spread | williamhill_us | CLE -4.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| spread | open | CLE -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| total | fanduel | Over 36.5 | -111 | -115 | 49.6% | 50.4% | 6.1% | 2026-12-08T04:08:20+00:00 |
-| total | pinnacle | Over 36.5 | -110 | -106 | 50.4% | 49.5% | 3.8% | 2026-12-08T04:08:20+00:00 |
-| total | consensus | Over 36.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| total | draftkings | Over 36.5 | -116 | -103 | 51.4% | 48.6% | 4.4% | 2026-12-08T04:08:20+00:00 |
-| total | betrivers | Over 36.5 | -110 | -112 | 49.8% | 50.2% | 5.2% | 2026-12-08T04:08:20+00:00 |
-| total | betmgm | Over 36.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| total | bet365 | Over 36.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| total | williamhill_us | Over 36.5 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| total | open | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| moneyline | fanduel | CLE | -230 | +190 | 66.9% | 33.1% | 4.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | pinnacle | CLE | -219 | +189 | 66.5% | 33.5% | 3.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | consensus | CLE | -225 | +185 | 66.4% | 33.6% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| moneyline | draftkings | CLE | -212 | +177 | 65.3% | 34.7% | 4.0% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betrivers | CLE | -205 | +163 | 63.9% | 36.1% | 5.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betmgm | CLE | -225 | +185 | 66.4% | 33.6% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| moneyline | bet365 | CLE | -230 | +185 | 66.5% | 33.5% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| moneyline | williamhill_us | CLE | -225 | +184 | 66.3% | 33.7% | 4.4% | 2026-12-08T04:08:20+00:00 |
+| spread | fanduel | CLE -3.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-09T01:27:21+00:00 |
+| spread | pinnacle | CLE -4 | -103 | -110 | 49.2% | 50.8% | 3.1% | 2026-12-09T01:27:21+00:00 |
+| spread | betrivers | CLE -4.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| spread | bet365 | CLE -4.5 | +101 | -121 | 47.6% | 52.4% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| spread | draftkings | CLE -3.5 | -125 | +104 | 53.1% | 46.9% | 4.6% | 2026-12-09T01:27:21+00:00 |
+| spread | open | CLE -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| spread | consensus | CLE -4 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | betmgm | CLE -4 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | williamhill_us | CLE -4 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| total | fanduel | Over 36.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-09T01:27:21+00:00 |
+| total | pinnacle | Over 36 | -112 | -106 | 50.7% | 49.3% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | bet365 | Over 35.5 | -119 | -101 | 51.9% | 48.0% | 4.6% | 2026-12-09T01:27:21+00:00 |
+| total | draftkings | Over 36.5 | -102 | -117 | 48.4% | 51.6% | 4.4% | 2026-12-09T01:27:21+00:00 |
+| total | betrivers | Over 36.5 | -110 | -113 | 49.7% | 50.3% | 5.4% | 2026-12-09T01:27:21+00:00 |
+| total | williamhill_us | Over 36.5 | -104 | -117 | 48.6% | 51.4% | 4.9% | 2026-12-09T01:27:21+00:00 |
+| total | open | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | consensus | Over 36 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | betmgm | Over 36 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| moneyline | fanduel | CLE | -205 | +172 | 64.6% | 35.4% | 4.0% | 2026-12-09T01:27:21+00:00 |
+| moneyline | pinnacle | CLE | -202 | +175 | 64.8% | 35.2% | 3.2% | 2026-12-09T01:27:21+00:00 |
+| moneyline | consensus | CLE | -210 | +174 | 65.0% | 35.0% | 4.2% | 2026-12-09T01:27:21+00:00 |
+| moneyline | open | CLE | -125 | +105 | 53.2% | 46.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| moneyline | draftkings | CLE | -209 | +174 | 65.0% | 35.0% | 4.1% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betrivers | CLE | -215 | +170 | 64.8% | 35.2% | 5.3% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betmgm | CLE | -210 | +175 | 65.1% | 34.9% | 4.1% | 2026-12-09T01:27:21+00:00 |
+| moneyline | bet365 | CLE | -220 | +180 | 65.8% | 34.2% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| moneyline | williamhill_us | CLE | -213 | +178 | 65.4% | 34.6% | 4.0% | 2026-12-09T01:27:21+00:00 |
 
 Player props: OK.
 
@@ -53,22 +54,22 @@ Player props: OK.
 |---|---|---|---|---|---|
 | ATL OFFENCE ADVANTAGE | explosive runs (15+) | 1.6 | 1.5 | 1.2 | ATL offence ranks 6 of 32, CLE defence ranks 23 of 32 (1 = best at its own job) |
 | CLE DEFENCE ADVANTAGE | points | 16.4 | 18.9 | 22.9 | ATL offence ranks 31 of 32, CLE defence ranks 9 of 32 (1 = best at its own job) |
-| CLE DEFENCE ADVANTAGE | third-down conversions | 31.1% | 36.0% | 39.4% | ATL offence ranks 31 of 32, CLE defence ranks 9 of 32 (1 = best at its own job) |
-| CLE DEFENCE ADVANTAGE | red-zone touchdowns | 48.0% | 52.2% | 57.4% | ATL offence ranks 24 of 32, CLE defence ranks 8 of 32 (1 = best at its own job) |
+| CLE DEFENCE ADVANTAGE | third-down conversions | 31.1% | 36.0% | 39.4% | ATL offence ranks 31 of 32, CLE defence ranks 8 of 32 (1 = best at its own job) |
+| CLE DEFENCE ADVANTAGE | red-zone touchdowns | 48.0% | 52.2% | 57.1% | ATL offence ranks 24 of 32, CLE defence ranks 8 of 32 (1 = best at its own job) |
 | CLE DEFENCE STRENGTH | sacks (pass protection vs pass rush) | 5.2% | 8.8% | 6.9% | ATL offence ranks 8 of 32, CLE defence ranks 5 of 32 (1 = best at its own job) |
-| ATL OFFENCE STRENGTH | pressure (sacks + hits) | 8.3% | 19.0% | 15.5% | ATL offence ranks 1 of 32, CLE defence ranks 6 of 32 (1 = best at its own job) |
+| CLE DEFENCE STRENGTH | pressure (sacks + hits) | 8.3% | 19.0% | 15.5% | ATL offence ranks 1 of 32, CLE defence ranks 5 of 32 (1 = best at its own job) |
 
 ### CLE offense vs ATL defense
 
 | Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
 |---|---|---|---|---|---|
-| CLE OFFENCE ADVANTAGE | running back receiving yards | 39.6 | 43.8 | 33.3 | CLE offence ranks 8 of 32, ATL defence ranks 29 of 32 (1 = best at its own job) |
-| ATL DEFENCE WEAK SPOT | running back rushing yards | 68.4 | 134.6 | 93.9 | CLE offence ranks 29 of 32, ATL defence ranks 32 of 32 (1 = best at its own job) |
-| ATL DEFENCE WEAK SPOT | explosive runs (15+) | 1.2 | 1.8 | 1.2 | CLE offence ranks 17 of 32, ATL defence ranks 27 of 32 (1 = best at its own job) |
+| CLE OFFENCE ADVANTAGE | running back receiving yards | 39.6 | 43.8 | 33.3 | CLE offence ranks 8 of 32, ATL defence ranks 28 of 32 (1 = best at its own job) |
+| ATL DEFENCE WEAK SPOT | running back rushing yards | 68.4 | 134.6 | 93.7 | CLE offence ranks 29 of 32, ATL defence ranks 32 of 32 (1 = best at its own job) |
+| ATL DEFENCE WEAK SPOT | explosive runs (15+) | 1.2 | 1.8 | 1.2 | CLE offence ranks 16 of 32, ATL defence ranks 27 of 32 (1 = best at its own job) |
 | ATL DEFENCE WEAK SPOT | points | 18.4 | 26.8 | 22.9 | CLE offence ranks 26 of 32, ATL defence ranks 24 of 32 (1 = best at its own job) |
-| ATL DEFENCE WEAK SPOT | red-zone touchdowns | 45.5% | 74.1% | 57.4% | CLE offence ranks 26 of 32, ATL defence ranks 30 of 32 (1 = best at its own job) |
+| ATL DEFENCE WEAK SPOT | red-zone touchdowns | 45.5% | 74.1% | 57.1% | CLE offence ranks 26 of 32, ATL defence ranks 30 of 32 (1 = best at its own job) |
 | CLE OFFENCE WEAK SPOT | sacks (pass protection vs pass rush) | 10.9% | 6.6% | 6.9% | CLE offence ranks 31 of 32, ATL defence ranks 19 of 32 (1 = best at its own job) |
-| ATL DEFENCE ADVANTAGE | pressure (sacks + hits) | 20.1% | 17.5% | 15.5% | CLE offence ranks 29 of 32, ATL defence ranks 8 of 32 (1 = best at its own job) |
+| ATL DEFENCE ADVANTAGE | pressure (sacks + hits) | 20.1% | 17.5% | 15.5% | CLE offence ranks 30 of 32, ATL defence ranks 8 of 32 (1 = best at its own job) |
 
 ## Team score projection (research only)
 
@@ -85,31 +86,31 @@ Bootstrap of each team's real quarter scores. 'matchup_pair' includes the oppone
 
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| D.London | WR | receiving yards | 8 | 75.7 | 0.951 | 25.6 | 43.5 | 59.1 | 60.5 | 61.8 | 74.2 |
-| D.London | WR | receptions | 8 | 5.6 | 0.995 | 2.0 | 3.1 | 4.0 | 4.4 | 4.7 | 6.0 |
+| D.London | WR | receiving yards | 8 | 75.7 | 0.951 | 25.6 | 43.6 | 59.2 | 60.5 | 61.8 | 74.2 |
+| D.London | WR | receptions | 8 | 5.6 | 0.994 | 2.0 | 3.1 | 4.0 | 4.4 | 4.7 | 6.0 |
 | K.Pitts | TE | receiving yards | 8 | 31.9 | 0.976 | 10.3 | 14.7 | 18.7 | 19.7 | 20.7 | 31.7 |
-| K.Pitts | TE | receptions | 8 | 3.2 | 0.894 | 2.1 | 2.4 | 2.7 | 2.7 | 2.7 | 3.1 |
-| B.Robinson | RB | receiving yards | 8 | 29.2 | 0.899 | -4.7 | -2.2 | 0.3 | 2.2 | 4.0 | 28.8 |
-| B.Robinson | RB | receptions | 8 | 3.3 | 0.873 | 0.6 | 1.2 | 1.7 | 1.7 | 1.7 | 3.5 |
-| J.Dotson | WR | receiving yards | 6 | 50.0 | 0.951 | 8.1 | 10.5 | 12.8 | 15.2 | 24.2 | 55.6 |
-| J.Dotson | WR | receptions | 6 | 2.2 | 0.995 | 1.2 | 1.5 | 1.7 | 2.0 | 2.0 | 2.0 |
-| B.Robinson | RB | rushing yards | 8 | 81.8 | 1.044 | 34.5 | 50.2 | 63.8 | 64.5 | 65.2 | 76.7 |
-| M.Penix | QB | passing yards | 8 | 159.7 | 0.949 | 41.5 | 83.1 | 120.4 | 132.7 | 145.0 | 184.1 |
+| K.Pitts | TE | receptions | 8 | 3.2 | 0.895 | 2.1 | 2.4 | 2.7 | 2.7 | 2.7 | 3.1 |
+| B.Robinson | RB | receiving yards | 8 | 29.3 | 0.9 | -4.7 | -2.2 | 0.3 | 2.2 | 4.0 | 28.8 |
+| B.Robinson | RB | receptions | 8 | 3.3 | 0.875 | 0.6 | 1.2 | 1.8 | 1.8 | 1.8 | 3.5 |
+| J.Dotson | WR | receiving yards | 6 | 50.1 | 0.951 | 8.1 | 10.5 | 12.8 | 15.2 | 24.3 | 55.6 |
+| J.Dotson | WR | receptions | 6 | 2.2 | 0.994 | 1.2 | 1.5 | 1.7 | 2.0 | 2.0 | 2.0 |
+| B.Robinson | RB | rushing yards | 8 | 81.9 | 1.045 | 34.5 | 50.3 | 63.8 | 64.6 | 65.3 | 76.8 |
+| M.Penix | QB | passing yards | 8 | 159.8 | 0.949 | 41.5 | 83.1 | 120.4 | 132.7 | 145.0 | 184.2 |
 
 ### CLE offense vs ATL defense
 
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| H.Fannin | TE | receiving yards | 8 | 65.7 | 0.995 | 5.7 | 7.5 | 10.6 | 22.1 | 33.6 | 56.2 |
-| H.Fannin | TE | receptions | 8 | 5.1 | 1.005 | 1.0 | 1.0 | 1.1 | 1.4 | 1.8 | 5.5 |
-| K.Concepcion | WR | receiving yards | 8 | 57.6 | 0.961 | 10.2 | 15.6 | 21.0 | 26.3 | 31.7 | 47.6 |
+| H.Fannin | TE | receiving yards | 8 | 65.6 | 0.995 | 5.7 | 7.5 | 10.6 | 22.1 | 33.6 | 56.2 |
+| H.Fannin | TE | receptions | 8 | 5.1 | 1.007 | 1.0 | 1.0 | 1.1 | 1.4 | 1.8 | 5.5 |
+| K.Concepcion | WR | receiving yards | 8 | 57.6 | 0.962 | 10.2 | 15.6 | 21.0 | 26.4 | 31.7 | 47.6 |
 | K.Concepcion | WR | receptions | 8 | 3.8 | 0.978 | 1.7 | 2.3 | 2.9 | 2.9 | 2.9 | 3.4 |
-| D.Boston | WR | receiving yards | 7 | 35.3 | 0.961 | 14.7 | 15.0 | 15.3 | 16.0 | 16.8 | 26.0 |
+| D.Boston | WR | receiving yards | 7 | 35.3 | 0.962 | 14.7 | 15.0 | 15.3 | 16.0 | 16.8 | 26.0 |
 | D.Boston | WR | receptions | 7 | 2.9 | 0.978 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 2.9 |
-| J.Jeudy | WR | receiving yards | 8 | 37.2 | 0.961 | 4.0 | 8.1 | 11.9 | 14.2 | 16.6 | 27.9 |
+| J.Jeudy | WR | receiving yards | 8 | 37.2 | 0.962 | 4.0 | 8.1 | 11.9 | 14.2 | 16.6 | 27.9 |
 | J.Jeudy | WR | receptions | 8 | 2.7 | 0.978 | 0.7 | 1.4 | 2.0 | 2.0 | 2.0 | 2.4 |
 | D.Sampson | RB | receiving yards | 6 | 30.9 | 1.15 | 10.9 | 14.9 | 19.0 | 23.0 | 25.0 | 33.3 |
-| D.Sampson | RB | receptions | 6 | 3.3 | 1.06 | 1.6 | 2.1 | 2.6 | 3.2 | 3.2 | 3.2 |
+| D.Sampson | RB | receptions | 6 | 3.3 | 1.063 | 1.6 | 2.1 | 2.7 | 3.2 | 3.2 | 3.2 |
 | Q.Judkins | RB | rushing yards | 7 | 55.7 | 1.15 | 33.2 | 37.7 | 42.2 | 44.6 | 46.0 | 49.4 |
 | S.Sanders | QB | passing yards | 4 | 135.6 | 0.997 | 0.3 | 0.6 | 0.9 | 1.2 | 1.5 | 105.2 |
 
@@ -117,50 +118,50 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 61% chance of rain at kickoff, wind up to 13 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 76% chance of rain at kickoff, wind up to 13 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### ATL passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 32.2 | 30.8 | 31.4 |
-| Team completion rate | 58.0% | 54.5% | 55.9% |
-| Team completions | 18.7 | 16.8 | 17.5 |
-| Team pass yards | 206.5 | 175.4 | 187.5 |
+| Team pass attempts | 32.2 | 30.8 | 31.1 |
+| Team completion rate | 58.0% | 54.5% | 55.3% |
+| Team completions | 18.7 | 16.8 | 17.2 |
+| Team pass yards | 206.5 | 175.4 | 182.8 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| D.London | WR | 8 | 30% | 9.3 / 5.4 / 74.7 | 8.9 / 4.8 / 63.1 | 9.0 / 5.0 / 67.5 |
-| K.Pitts | TE | 8 | 17% | 5.3 / 3.5 / 30.9 | 5.1 / 3.1 / 26.0 | 5.2 / 3.3 / 27.9 |
-| B.Robinson | RB | 8 | 16% | 5.0 / 3.6 / 30.3 | 4.8 / 3.3 / 25.2 | 4.9 / 3.5 / 27.2 |
-| J.Dotson | WR | 6 | 10% | 4.1 / 2.1 / 51.0 | 3.9 / 1.9 / 43.0 | 4.0 / 2.0 / 46.1 |
-| O.Zaccheaus | WR | 5 | 6% | 2.8 / 0.8 / 5.0 | 2.6 / 0.7 / 4.2 | 2.7 / 0.7 / 4.5 |
-| Z.Branch | WR | 4 | 4% | 2.7 / 1.7 / 11.2 | 2.6 / 1.5 / 9.5 | 2.6 / 1.6 / 10.1 |
-| C.Blair | WR | 4 | 4% | 2.5 / 0.7 / 10.7 | 2.4 / 0.7 / 9.1 | 2.4 / 0.7 / 9.7 |
-| C.Woerner | TE | 5 | 3% | 1.5 / 0.9 / 6.1 | 1.5 / 0.8 / 5.2 | 1.5 / 0.9 / 5.5 |
-| K.Herbert | RB | 4 | 3% | 2.0 / 1.5 / 7.8 | 1.9 / 1.4 / 6.5 | 2.0 / 1.4 / 7.0 |
+| D.London | WR | 8 | 30% | 9.3 / 5.4 / 74.7 | 8.9 / 4.8 / 63.1 | 8.9 / 4.9 / 65.8 |
+| K.Pitts | TE | 8 | 17% | 5.3 / 3.5 / 30.9 | 5.1 / 3.1 / 26.0 | 5.1 / 3.2 / 27.1 |
+| B.Robinson | RB | 8 | 16% | 5.0 / 3.6 / 30.3 | 4.8 / 3.3 / 25.2 | 4.8 / 3.4 / 26.4 |
+| J.Dotson | WR | 6 | 10% | 4.1 / 2.1 / 51.0 | 3.9 / 1.9 / 43.0 | 4.0 / 1.9 / 44.9 |
+| O.Zaccheaus | WR | 5 | 6% | 2.8 / 0.8 / 5.0 | 2.6 / 0.7 / 4.2 | 2.7 / 0.7 / 4.4 |
+| Z.Branch | WR | 4 | 4% | 2.7 / 1.7 / 11.2 | 2.6 / 1.5 / 9.5 | 2.6 / 1.6 / 9.9 |
+| C.Blair | WR | 4 | 4% | 2.5 / 0.7 / 10.7 | 2.4 / 0.7 / 9.1 | 2.4 / 0.7 / 9.4 |
+| C.Woerner | TE | 5 | 3% | 1.5 / 0.9 / 6.1 | 1.5 / 0.8 / 5.2 | 1.5 / 0.9 / 5.4 |
+| K.Herbert | RB | 4 | 3% | 2.0 / 1.5 / 7.8 | 1.9 / 1.4 / 6.5 | 1.9 / 1.4 / 6.8 |
 
 ### CLE passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 32.6 | 31.2 | 31.7 |
-| Team completion rate | 62.6% | 58.8% | 60.3% |
-| Team completions | 20.4 | 18.3 | 19.1 |
-| Team pass yards | 246.1 | 208.9 | 223.4 |
-| S.Sanders completion rate (54 attempts, small sample) | 64.1% | 60.2% | 61.8% |
-| S.Sanders yards per attempt | 9.17 | 8.04 | 8.48 |
+| Team pass attempts | 32.6 | 31.2 | 31.5 |
+| Team completion rate | 62.6% | 58.8% | 59.7% |
+| Team completions | 20.4 | 18.3 | 18.8 |
+| Team pass yards | 246.1 | 208.9 | 217.8 |
+| S.Sanders completion rate (54 attempts, small sample) | 64.1% | 60.2% | 61.2% |
+| S.Sanders yards per attempt | 9.17 | 8.04 | 8.31 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| H.Fannin | TE | 8 | 21% | 6.6 / 4.5 / 58.5 | 6.3 / 4.0 / 49.3 | 6.5 / 4.2 / 52.8 |
-| K.Concepcion | WR | 8 | 18% | 5.7 / 3.8 / 54.8 | 5.4 / 3.4 / 46.3 | 5.5 / 3.5 / 49.5 |
-| D.Boston | WR | 7 | 16% | 5.8 / 2.9 / 35.1 | 5.5 / 2.6 / 29.7 | 5.6 / 2.7 / 31.8 |
-| J.Jeudy | WR | 8 | 13% | 4.2 / 2.7 / 36.0 | 4.0 / 2.4 / 30.4 | 4.1 / 2.5 / 32.5 |
-| D.Sampson | RB | 6 | 12% | 5.0 / 3.3 / 29.7 | 4.8 / 3.1 / 24.8 | 4.9 / 3.2 / 26.7 |
-| Q.Judkins | RB | 7 | 7% | 2.6 / 2.0 / 17.8 | 2.5 / 1.8 / 14.8 | 2.5 / 1.9 / 15.9 |
-| T.Wallace | WR | 5 | 4% | 2.2 / 1.6 / 13.7 | 2.1 / 1.4 / 11.6 | 2.1 / 1.5 / 12.4 |
-| B.Whiteheart | TE | 5 | 2% | 1.0 / 0.4 / 3.2 | 0.9 / 0.3 / 2.7 | 0.9 / 0.4 / 2.9 |
+| H.Fannin | TE | 8 | 21% | 6.6 / 4.5 / 58.5 | 6.3 / 4.0 / 49.3 | 6.4 / 4.1 / 51.4 |
+| K.Concepcion | WR | 8 | 18% | 5.7 / 3.8 / 54.8 | 5.4 / 3.4 / 46.3 | 5.5 / 3.5 / 48.3 |
+| D.Boston | WR | 7 | 16% | 5.8 / 2.9 / 35.1 | 5.5 / 2.6 / 29.7 | 5.6 / 2.7 / 30.9 |
+| J.Jeudy | WR | 8 | 13% | 4.2 / 2.7 / 36.0 | 4.0 / 2.4 / 30.4 | 4.1 / 2.5 / 31.7 |
+| D.Sampson | RB | 6 | 12% | 5.0 / 3.3 / 29.7 | 4.8 / 3.1 / 24.8 | 4.8 / 3.1 / 25.9 |
+| Q.Judkins | RB | 7 | 7% | 2.6 / 2.0 / 17.8 | 2.5 / 1.8 / 14.8 | 2.5 / 1.9 / 15.5 |
+| T.Wallace | WR | 5 | 4% | 2.2 / 1.6 / 13.7 | 2.1 / 1.4 / 11.6 | 2.1 / 1.4 / 12.1 |
+| B.Whiteheart | TE | 5 | 2% | 1.0 / 0.4 / 3.2 | 0.9 / 0.3 / 2.7 | 0.9 / 0.3 / 2.8 |
 
 ## ATL (last 8 games: weeks 5, 6, 7, 8, 9, 10, 12, 13)
 
@@ -169,26 +170,26 @@ Forecast: 61% chance of rain at kickoff, wind up to 13 mph. Basis: 211 team-game
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points allowed / game | 26.8 | 24/32 | 22.9 |
-| Pass yards allowed / game | 232.1 | 15/32 | 233.6 |
-| Yards per pass attempt allowed | 8.04 | 25/32 | 7.27 |
-| Rush yards allowed / game | 145.6 | 32/32 | 100.9 |
-| Yards per carry allowed | 4.87 | 31/32 | 4.07 |
-| RB rush yards allowed / game | 134.6 | 32/32 | 93.9 |
-| WR yards allowed / game | 136.4 | 10/32 | 147.8 |
+| Pass yards allowed / game | 232.1 | 15/32 | 233.5 |
+| Yards per pass attempt allowed | 8.04 | 24/32 | 7.28 |
+| Rush yards allowed / game | 145.6 | 32/32 | 100.7 |
+| Yards per carry allowed | 4.87 | 31/32 | 4.06 |
+| RB rush yards allowed / game | 134.6 | 32/32 | 93.7 |
+| WR yards allowed / game | 136.4 | 10/32 | 147.7 |
 | WR receptions allowed / game | 10.6 | 13/32 | 11.1 |
-| TE yards allowed / game | 52.0 | 19/32 | 52.5 |
+| TE yards allowed / game | 52.0 | 19/32 | 52.6 |
 | TE receptions allowed / game | 5.1 | 20/32 | 5.1 |
-| RB receiving yards allowed / game | 43.8 | 29/32 | 33.3 |
-| RB receptions allowed / game | 4.9 | 22/32 | 4.4 |
+| RB receiving yards allowed / game | 43.8 | 28/32 | 33.3 |
+| RB receptions allowed / game | 4.9 | 23/32 | 4.3 |
 | Explosive passes (20+) allowed / game | 3.00 | 18/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 1.75 | 27/32 | 1.23 |
+| Explosive runs (15+) allowed / game | 1.75 | 27/32 | 1.21 |
 | Sack rate | 6.6% | 19/32 | 6.9% |
 | Pressure rate (sacks + hits) | 17.5% | 8/32 | 15.5% |
 | Third-down conversions allowed | 40.0% | 18/32 | 39.4% |
-| Red-zone TD rate allowed | 74.1% | 30/32 | 57.4% |
+| Red-zone TD rate allowed | 74.1% | 30/32 | 57.1% |
 | Takeaways / game | 1.00 | 19/32 | 1.23 |
 
-Blitz rate 28.9% and play-action faced 22.2% on 225 charted dropbacks (FTN). Deep passes (20+ air yards) faced 2.9 per game, 43.5% completed.
+Blitz rate 30.0% and play-action faced 24.5% on 257 charted dropbacks (FTN). Deep passes (20+ air yards) faced 2.9 per game, 43.5% completed.
 
 ### ATL defense, game by game
 
@@ -261,20 +262,20 @@ Blitz rate 28.9% and play-action faced 22.2% on 225 charted dropbacks (FTN). Dee
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points / game | 16.4 | 31/32 | 23.0 |
-| Pass yards / game | 214.1 | 20/32 | 233.4 |
+| Pass yards / game | 214.1 | 20/32 | 232.9 |
 | Yards per pass attempt | 6.56 | 25/32 | 7.25 |
-| Rush yards / game | 92.2 | 22/32 | 101.5 |
+| Rush yards / game | 92.2 | 22/32 | 101.8 |
 | Yards per carry | 4.08 | 16/32 | 4.07 |
-| RB rush yards / game | 86.1 | 21/32 | 94.4 |
-| WR yards / game | 135.8 | 19/32 | 147.7 |
-| TE yards / game | 43.9 | 20/32 | 52.3 |
+| RB rush yards / game | 86.1 | 21/32 | 94.8 |
+| WR yards / game | 135.8 | 19/32 | 147.0 |
+| TE yards / game | 43.9 | 20/32 | 52.4 |
 | RB receiving yards / game | 34.5 | 12/32 | 33.5 |
-| Explosive passes (20+) / game | 2.88 | 18/32 | 2.99 |
-| Explosive runs (15+) / game | 1.62 | 6/32 | 1.24 |
+| Explosive passes (20+) / game | 2.88 | 18/32 | 2.98 |
+| Explosive runs (15+) / game | 1.62 | 6/32 | 1.23 |
 | Sack rate allowed | 5.2% | 8/32 | 6.9% |
 | Pressure rate allowed (sacks + hits) | 8.3% | 1/32 | 15.5% |
-| Third-down conversion rate | 31.1% | 31/32 | 39.3% |
-| Red-zone TD rate | 48.0% | 24/32 | 56.9% |
+| Third-down conversion rate | 31.1% | 31/32 | 39.4% |
+| Red-zone TD rate | 48.0% | 24/32 | 56.8% |
 
 Neutral-situation pass rate 46.3%; 58.8 plays per game; target share WR 55% / TE 24% / RB 21%.
 
@@ -357,7 +358,7 @@ Neutral-situation pass rate 46.3%; 58.8 plays per game; target share WR 55% / TE
 | defense allows | Deep middle | 9 | 4% | 78% | 23.11 | 6 |
 | defense allows | Deep right | 15 | 6% | 47% | 13.4 | 5 |
 
-### ATL lines (depth chart as of 2026-12-07T07:01:05Z)
+### ATL lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Jake Matthews, LG Matthew Bergeron, C Corey Levin, RG Chris Lindstrom, RT Jawaan Taylor.  
 Defensive front: LDE Maason Smith, NT Gervon Dexter Sr., RDE Brandon Dorlus, WLB Cameron Thomas, SLB James Pearce Jr..
@@ -366,7 +367,7 @@ Defensive front: LDE Maason Smith, NT Gervon Dexter Sr., RDE Brandon Dorlus, WLB
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Divine Deablo (LB) Injured Reserve; Sydney Brown (S) Questionable; Austin Hooper (TE) Questionable; Beaux Collins (WR) Questionable; Jahan Dotson (WR) Out; Billy Bowman Jr. (CB) Out; Michael Penix Jr. (QB) Out.
+ESPN live list (designations only): Divine Deablo (LB) Injured Reserve; Sydney Brown (S) Questionable; Austin Hooper (TE) Questionable; Beaux Collins (WR) Questionable; Michael Penix Jr. (QB) Out; Jahan Dotson (WR) Questionable; Billy Bowman Jr. (CB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -383,26 +384,26 @@ Left for another team: Jessie Bates (DB) to JAX.
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points allowed / game | 18.9 | 9/32 | 22.9 |
-| Pass yards allowed / game | 209.9 | 6/32 | 233.6 |
-| Yards per pass attempt allowed | 6.69 | 9/32 | 7.27 |
-| Rush yards allowed / game | 103.8 | 19/32 | 100.9 |
-| Yards per carry allowed | 4.17 | 20/32 | 4.07 |
-| RB rush yards allowed / game | 102.1 | 20/32 | 93.9 |
-| WR yards allowed / game | 133.2 | 9/32 | 147.8 |
+| Pass yards allowed / game | 209.9 | 6/32 | 233.5 |
+| Yards per pass attempt allowed | 6.69 | 9/32 | 7.28 |
+| Rush yards allowed / game | 103.8 | 19/32 | 100.7 |
+| Yards per carry allowed | 4.17 | 20/32 | 4.06 |
+| RB rush yards allowed / game | 102.1 | 20/32 | 93.7 |
+| WR yards allowed / game | 133.2 | 9/32 | 147.7 |
 | WR receptions allowed / game | 11.0 | 18/32 | 11.1 |
-| TE yards allowed / game | 50.0 | 11/32 | 52.5 |
+| TE yards allowed / game | 50.0 | 11/32 | 52.6 |
 | TE receptions allowed / game | 4.0 | 2/32 | 5.1 |
-| RB receiving yards allowed / game | 26.6 | 8/32 | 33.3 |
-| RB receptions allowed / game | 3.2 | 3/32 | 4.4 |
+| RB receiving yards allowed / game | 26.6 | 9/32 | 33.3 |
+| RB receptions allowed / game | 3.2 | 3/32 | 4.3 |
 | Explosive passes (20+) allowed / game | 2.88 | 14/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 1.50 | 23/32 | 1.23 |
+| Explosive runs (15+) allowed / game | 1.50 | 23/32 | 1.21 |
 | Sack rate | 8.8% | 5/32 | 6.9% |
-| Pressure rate (sacks + hits) | 19.0% | 6/32 | 15.5% |
-| Third-down conversions allowed | 36.0% | 9/32 | 39.4% |
-| Red-zone TD rate allowed | 52.2% | 8/32 | 57.4% |
+| Pressure rate (sacks + hits) | 19.0% | 5/32 | 15.5% |
+| Third-down conversions allowed | 36.0% | 8/32 | 39.4% |
+| Red-zone TD rate allowed | 52.2% | 8/32 | 57.1% |
 | Takeaways / game | 1.25 | 11/32 | 1.23 |
 
-Blitz rate 30.5% and play-action faced 22.6% on 243 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.9 per game, 25.8% completed.
+Blitz rate 30.5% and play-action faced 21.7% on 295 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.9 per game, 25.8% completed.
 
 ### CLE defense, game by game
 
@@ -475,20 +476,20 @@ Blitz rate 30.5% and play-action faced 22.6% on 243 charted dropbacks (FTN). Dee
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points / game | 18.4 | 26/32 | 23.0 |
-| Pass yards / game | 255.1 | 11/32 | 233.4 |
+| Pass yards / game | 255.1 | 11/32 | 232.9 |
 | Yards per pass attempt | 7.73 | 8/32 | 7.25 |
-| Rush yards / game | 80.6 | 27/32 | 101.5 |
+| Rush yards / game | 80.6 | 27/32 | 101.8 |
 | Yards per carry | 3.73 | 23/32 | 4.07 |
-| RB rush yards / game | 68.4 | 29/32 | 94.4 |
-| WR yards / game | 150.4 | 12/32 | 147.7 |
-| TE yards / game | 65.1 | 7/32 | 52.3 |
+| RB rush yards / game | 68.4 | 29/32 | 94.8 |
+| WR yards / game | 150.4 | 12/32 | 147.0 |
+| TE yards / game | 65.1 | 7/32 | 52.4 |
 | RB receiving yards / game | 39.6 | 8/32 | 33.5 |
-| Explosive passes (20+) / game | 3.75 | 6/32 | 2.99 |
-| Explosive runs (15+) / game | 1.25 | 17/32 | 1.24 |
+| Explosive passes (20+) / game | 3.75 | 6/32 | 2.98 |
+| Explosive runs (15+) / game | 1.25 | 16/32 | 1.23 |
 | Sack rate allowed | 10.9% | 31/32 | 6.9% |
-| Pressure rate allowed (sacks + hits) | 20.1% | 29/32 | 15.5% |
-| Third-down conversion rate | 37.2% | 22/32 | 39.3% |
-| Red-zone TD rate | 45.5% | 26/32 | 56.9% |
+| Pressure rate allowed (sacks + hits) | 20.1% | 30/32 | 15.5% |
+| Third-down conversion rate | 37.2% | 22/32 | 39.4% |
+| Red-zone TD rate | 45.5% | 26/32 | 56.8% |
 
 Neutral-situation pass rate 55.8%; 62.8 plays per game; target share WR 55% / TE 23% / RB 21%.
 
@@ -571,16 +572,16 @@ Neutral-situation pass rate 55.8%; 62.8 plays per game; target share WR 55% / TE
 | defense allows | Deep middle | 11 | 4% | 36% | 11.82 | 4 |
 | defense allows | Deep right | 18 | 7% | 28% | 7.11 | 4 |
 
-### CLE lines (depth chart as of 2026-12-07T07:01:05Z)
+### CLE lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Spencer Fano, LG Zion Johnson, C Elgton Jenkins, RG Austin Barber, RT Tytus Howard.  
-Defensive front: LDE Isaiah McGuire, LDT Mason Graham, RDT Maliek Collins, RDE Jared Verse, WLB Easton Mascarenas-Arnold, SLB Justin Jefferson.
+Defensive front: LDE Isaiah McGuire, LDT Mason Graham, RDT Maliek Collins, RDE Jared Verse, WLB Quincy Williams, SLB Justin Jefferson.
 
 ### CLE injuries
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Deshaun Watson (QB) Injured Reserve; Toriano Pride Jr. (CB) Questionable; Carson Schwesinger (LB) Out; Malachi Corley (WR) Out; Derek Barnett (DE) Out.
+ESPN live list (designations only): Deshaun Watson (QB) Injured Reserve; Toriano Pride Jr. (CB) Questionable; Malachi Corley (WR) Questionable; Derek Barnett (DE) Questionable; Carson Schwesinger (LB) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -624,20 +625,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-08T04:13:58+00:00 | f305401874b4 |
-| pbp | OK | 2026-12-08T04:13:59+00:00 | ad04c6f86ef9 |
-| rosters | OK | 2026-12-08T04:13:59+00:00 | 6e095ce74933 |
-| injuries | OK | 2026-12-08T04:13:59+00:00 | feed2356ace4 |
-| depth_charts | OK | 2026-12-08T04:14:00+00:00 | 1ec45329b440 |
-| snap_counts | OK | 2026-12-08T04:14:00+00:00 | cf84e7e34cbc |
-| ftn | OK | 2026-12-08T04:14:00+00:00 | 3c1438ae1b3a |
-| pfr_def | OK | 2026-12-08T04:14:01+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-08T04:14:01+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-08T04:14:01+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-08T04:14:02+00:00 | 2d12962cdd8e |
-| ngs_rushing | OK | 2026-12-08T04:14:02+00:00 | b3535f002c8c |
-| ngs_passing | OK | 2026-12-08T04:14:02+00:00 | f20ab743759b |
-| espn_injuries | OK | 2026-12-08T04:14:04+00:00 |  |
+| games | OK | 2026-12-09T01:33:50+00:00 | f5a725ba634f |
+| pbp | OK | 2026-12-09T01:33:50+00:00 | 23b879079d91 |
+| rosters | OK | 2026-12-09T01:33:50+00:00 | 75f1a3d7143c |
+| injuries | OK | 2026-12-09T01:33:50+00:00 | 0309ac9571d2 |
+| depth_charts | OK | 2026-12-09T01:33:51+00:00 | 5bf521fb1efb |
+| snap_counts | OK | 2026-12-09T01:33:51+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-09T01:33:51+00:00 | e7ec01d1f998 |
+| pfr_def | OK | 2026-12-09T01:33:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-09T01:33:51+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-09T01:33:51+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-09T01:33:52+00:00 | 7985253e9da6 |
+| ngs_rushing | OK | 2026-12-09T01:33:52+00:00 | 209cf059c4f7 |
+| ngs_passing | OK | 2026-12-09T01:33:52+00:00 | ef04f122c02c |
+| espn_injuries | OK | 2026-12-09T01:33:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

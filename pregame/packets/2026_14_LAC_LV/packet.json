@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-08T04:14:42+00:00",
+ "generated_utc": "2026-12-09T01:34:22+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -31,11 +31,11 @@
  },
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
-  "home_spread": -3.5,
+  "home_spread": -3.0,
   "total": 43.5,
   "moneyline": {
-   "LAC": 151.0,
-   "LV": -180.0
+   "LAC": 134.0,
+   "LV": -159.0
   }
  },
  "data_freshness": {
@@ -55,17 +55,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-08T04:08:20Z",
+  "retrieved_utc": "2026-12-09T01:27:21Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-08T04:08:20Z",
-   "betmgm": "2026-12-08T04:08:20Z",
-   "betrivers": "2026-12-08T04:08:20Z",
-   "consensus": "2026-12-08T04:08:20Z",
-   "draftkings": "2026-12-08T04:08:20Z",
-   "fanduel": "2026-12-08T04:08:20Z",
-   "open": "2026-12-08T04:08:20Z",
-   "pinnacle": "2026-12-08T04:08:20Z",
-   "williamhill_us": "2026-12-08T04:08:20Z"
+   "bet365": "2026-12-09T01:27:21Z",
+   "betmgm": "2026-12-09T01:27:21Z",
+   "betrivers": "2026-12-09T01:27:21Z",
+   "consensus": "2026-12-09T01:27:21Z",
+   "draftkings": "2026-12-09T01:27:21Z",
+   "fanduel": "2026-12-09T01:27:21Z",
+   "open": "2026-12-09T01:27:21Z",
+   "pinnacle": "2026-12-09T01:27:21Z",
+   "williamhill_us": "2026-12-09T01:27:21Z"
   },
   "markets": {
    "spread": {
@@ -75,91 +75,63 @@
     ],
     "books": {
      "fanduel": {
-      "line": -3.5,
+      "line": -3.0,
       "prices": {
-       "LV": -102.0,
-       "LAC": -128.0
-      },
-      "no_vig": {
-       "LV": 0.4735,
-       "LAC": 0.5265
-      },
-      "hold": 0.0664,
-      "last_update": "2026-12-08T04:08:20+00:00",
-      "source": "direct"
-     },
-     "pinnacle": {
-      "line": -3.5,
-      "prices": {
-       "LV": 102.0,
+       "LV": -105.0,
        "LAC": -115.0
       },
       "no_vig": {
-       "LV": 0.4807,
-       "LAC": 0.5193
+       "LV": 0.4892,
+       "LAC": 0.5108
       },
-      "hold": 0.0299,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0471,
+      "last_update": "2026-12-09T01:27:21+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": -3.0,
+      "prices": {
+       "LV": -102.0,
+       "LAC": -110.0
+      },
+      "no_vig": {
+       "LV": 0.4908,
+       "LAC": 0.5092
+      },
+      "hold": 0.0288,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "consensus": {
-      "line": -3.5,
+      "line": -3.0,
       "prices": {
-       "LV": -100.0,
-       "LAC": -118.0
+       "LV": -102.0,
+       "LAC": -115.0
       },
       "no_vig": {
-       "LV": 0.4802,
-       "LAC": 0.5198
+       "LV": 0.4856,
+       "LAC": 0.5144
       },
-      "hold": 0.0413,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0398,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "draftkings": {
-      "line": -3.5,
+      "line": -3.0,
       "prices": {
-       "LV": -101.0,
-       "LAC": -118.0
+       "LV": -102.0,
+       "LAC": -117.0
       },
       "no_vig": {
-       "LV": 0.4814,
-       "LAC": 0.5186
+       "LV": 0.4836,
+       "LAC": 0.5164
       },
-      "hold": 0.0438,
-      "last_update": "2026-12-08T04:08:20+00:00",
-      "source": "direct"
-     },
-     "betrivers": {
-      "line": -3.5,
-      "prices": {
-       "LV": -104.0,
-       "LAC": -120.0
-      },
-      "no_vig": {
-       "LV": 0.4831,
-       "LAC": 0.5169
-      },
-      "hold": 0.0553,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0441,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "betmgm": {
-      "line": -3.5,
-      "prices": {
-       "LV": 100.0,
-       "LAC": -118.0
-      },
-      "no_vig": {
-       "LV": 0.4802,
-       "LAC": 0.5198
-      },
-      "hold": 0.0413,
-      "last_update": "2026-12-08T04:08:20+00:00",
-      "source": "direct"
-     },
-     "bet365": {
-      "line": -3.5,
+      "line": -3.0,
       "prices": {
        "LV": -102.0,
        "LAC": -118.0
@@ -169,21 +141,49 @@
        "LAC": 0.5174
       },
       "hold": 0.0462,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "williamhill_us": {
-      "line": -3.5,
+      "line": -3.0,
       "prices": {
-       "LV": -105.0,
-       "LAC": -114.0
+       "LV": -107.0,
+       "LAC": -113.0
       },
       "no_vig": {
-       "LV": 0.4902,
-       "LAC": 0.5098
+       "LV": 0.4935,
+       "LAC": 0.5065
       },
-      "hold": 0.0449,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0474,
+      "last_update": "2026-12-09T01:27:21+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": -3.5,
+      "prices": {
+       "LV": 106.0,
+       "LAC": -130.0
+      },
+      "no_vig": {
+       "LV": 0.462,
+       "LAC": 0.538
+      },
+      "hold": 0.0507,
+      "last_update": "2026-12-09T01:27:21+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": -2.5,
+      "prices": {
+       "LV": -125.0,
+       "LAC": 105.0
+      },
+      "no_vig": {
+       "LV": 0.5325,
+       "LAC": 0.4675
+      },
+      "hold": 0.0434,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "open": {
@@ -197,39 +197,39 @@
        "LAC": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      }
     },
     "reference": {
      "book": "pinnacle",
-     "line": -3.5,
+     "line": -3.0,
      "no_vig": {
-      "LV": 0.4807,
-      "LAC": 0.5193
+      "LV": 0.4908,
+      "LAC": 0.5092
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
-     "line": -3.5,
-     "n_books_at_line": 6,
+     "line": -3.0,
+     "n_books_at_line": 4,
      "no_vig": {
-      "LV": 0.4818,
-      "LAC": 0.5182
+      "LV": 0.4872,
+      "LAC": 0.5128
      }
     },
     "best_retail_price": {
      "LV": {
-      "book": "betmgm",
-      "price": 100.0,
+      "book": "betrivers",
+      "price": 106.0,
       "line": -3.5,
-      "break_even": 0.5
+      "break_even": 0.4854
      },
      "LAC": {
-      "book": "williamhill_us",
-      "price": -114.0,
-      "line": -3.5,
-      "break_even": 0.5327
+      "book": "bet365",
+      "price": 105.0,
+      "line": -2.5,
+      "break_even": 0.4878
      }
     }
    },
@@ -250,7 +250,7 @@
        "Under": 0.5146
       },
       "hold": 0.06,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -264,7 +264,7 @@
        "Under": 0.5022
       },
       "hold": 0.0384,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -278,7 +278,21 @@
        "Under": 0.5108
       },
       "hold": 0.0471,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 43.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.5042,
+       "Under": 0.4958
+      },
+      "hold": 0.061,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "open": {
@@ -292,63 +306,49 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": 43.5,
       "prices": {
-       "Over": -112.0,
-       "Under": -107.0
+       "Over": -110.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.5055,
-       "Under": 0.4945
+       "Over": 0.5,
+       "Under": 0.5
       },
-      "hold": 0.0452,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0476,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": 43.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -108.0
+       "Over": -115.0,
+       "Under": -106.0
       },
       "no_vig": {
-       "Over": 0.5064,
-       "Under": 0.4936
+       "Over": 0.5097,
+       "Under": 0.4903
       },
-      "hold": 0.0519,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0494,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": 43.5,
       "prices": {
-       "Over": -117.0,
-       "Under": -103.0
+       "Over": -110.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.5152,
-       "Under": 0.4848
+       "Over": 0.5,
+       "Under": 0.5
       },
-      "hold": 0.0466,
-      "last_update": "2026-12-08T04:08:20+00:00",
-      "source": "direct"
-     },
-     "consensus": {
-      "line": 44.0,
-      "prices": {
-       "Over": -113.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5054,
-       "Under": 0.4946
-      },
-      "hold": 0.0497,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0476,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -362,7 +362,7 @@
        "Under": 0.4978
       },
       "hold": 0.043,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      }
     },
@@ -379,8 +379,8 @@
      "line": 43.5,
      "n_books_at_line": 3,
      "no_vig": {
-      "Over": 0.509,
-      "Under": 0.491
+      "Over": 0.5032,
+      "Under": 0.4968
      }
     },
     "best_retail_price": {
@@ -391,10 +391,10 @@
       "break_even": 0.5122
      },
      "Under": {
-      "book": "bet365",
-      "price": -103.0,
+      "book": "betrivers",
+      "price": -106.0,
       "line": 43.5,
-      "break_even": 0.5074
+      "break_even": 0.5146
      }
     }
    },
@@ -407,113 +407,113 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "LV": -176.0,
-       "LAC": 148.0
+       "LV": -156.0,
+       "LAC": 132.0
       },
       "no_vig": {
-       "LV": 0.6126,
-       "LAC": 0.3874
+       "LV": 0.5857,
+       "LAC": 0.4143
       },
-      "hold": 0.0409,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0404,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": null,
       "prices": {
-       "LV": -181.0,
-       "LAC": 158.0
+       "LV": -160.0,
+       "LAC": 141.0
       },
       "no_vig": {
-       "LV": 0.6243,
-       "LAC": 0.3757
+       "LV": 0.5973,
+       "LAC": 0.4027
       },
-      "hold": 0.0317,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0303,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
-       "LV": -183.0,
-       "LAC": 150.0
+       "LV": -161.0,
+       "LAC": 132.0
       },
       "no_vig": {
-       "LV": 0.6178,
-       "LAC": 0.3822
+       "LV": 0.5887,
+       "LAC": 0.4113
       },
-      "hold": 0.0466,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0479,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "LV": -180.0,
-       "LAC": 151.0
+       "LV": -161.0,
+       "LAC": 136.0
       },
       "no_vig": {
-       "LV": 0.6174,
-       "LAC": 0.3826
+       "LV": 0.5928,
+       "LAC": 0.4072
       },
-      "hold": 0.0413,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0406,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": null,
       "prices": {
-       "LV": -186.0,
-       "LAC": 150.0
+       "LV": -175.0,
+       "LAC": 138.0
       },
       "no_vig": {
-       "LV": 0.6192,
-       "LAC": 0.3808
+       "LV": 0.6023,
+       "LAC": 0.3977
       },
-      "hold": 0.0503,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0565,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": null,
       "prices": {
-       "LV": -185.0,
-       "LAC": 150.0
+       "LV": -155.0,
+       "LAC": 130.0
       },
       "no_vig": {
-       "LV": 0.6187,
-       "LAC": 0.3813
+       "LV": 0.583,
+       "LAC": 0.417
       },
-      "hold": 0.0491,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0426,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": null,
       "prices": {
-       "LV": -182.0,
-       "LAC": 152.0
+       "LV": -163.0,
+       "LAC": 138.0
       },
       "no_vig": {
-       "LV": 0.6192,
-       "LAC": 0.3808
+       "LV": 0.596,
+       "LAC": 0.404
       },
-      "hold": 0.0422,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0399,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      },
      "williamhill_us": {
       "line": null,
       "prices": {
-       "LV": -182.0,
-       "LAC": 152.0
+       "LV": -157.0,
+       "LAC": 132.0
       },
       "no_vig": {
-       "LV": 0.6192,
-       "LAC": 0.3808
+       "LV": 0.5863,
+       "LAC": 0.4137
       },
-      "hold": 0.0422,
-      "last_update": "2026-12-08T04:08:20+00:00",
+      "hold": 0.0419,
+      "last_update": "2026-12-09T01:27:21+00:00",
       "source": "direct"
      }
     },
@@ -521,8 +521,8 @@
      "book": "pinnacle",
      "line": null,
      "no_vig": {
-      "LV": 0.6243,
-      "LAC": 0.3757
+      "LV": 0.5973,
+      "LAC": 0.4027
      }
     },
     "books_agree_on_line": true,
@@ -530,22 +530,22 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "LV": 0.6177,
-      "LAC": 0.3823
+      "LV": 0.591,
+      "LAC": 0.409
      }
     },
     "best_retail_price": {
      "LV": {
-      "book": "fanduel",
-      "price": -176.0,
+      "book": "betmgm",
+      "price": -155.0,
       "line": null,
-      "break_even": 0.6377
+      "break_even": 0.6078
      },
      "LAC": {
-      "book": "bet365",
-      "price": 152.0,
+      "book": "betrivers",
+      "price": 138.0,
       "line": null,
-      "break_even": 0.3968
+      "break_even": 0.4202
      }
     }
    }
@@ -555,15 +555,15 @@
     "label": "moneyline",
     "line": null,
     "book": "open",
-    "reason": "no-vig 0.336 vs median 0.619 of other books"
+    "reason": "no-vig 0.336 vs median 0.590 of other books"
    }
   ],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-08T04:08:20Z",
+   "pulled_utc": "2026-12-09T01:27:21Z",
    "files": [
-    "pregame/price_freezes/2026-12-13_LAC@LV/freeze_20261208T041442Z.json"
+    "pregame/price_freezes/2026-12-13_LAC@LV/freeze_20261209T013423Z.json"
    ]
   }
  },
@@ -636,12 +636,12 @@
      "red_zone_drives": 32,
      "red_zone_td_rate": 0.625,
      "pass_epa_per_dropback": 0.12087154481930103,
-     "rush_epa_per_carry": 0.02521125429128587,
+     "rush_epa_per_carry": 0.025211254291285876,
      "neutral_pass_rate": 0.5070422535211268,
-     "blitz_rate": 0.23555555555555555,
-     "play_action_rate": 0.22666666666666666,
-     "sack_rate_when_blitzing": 0.07547169811320754,
-     "dropbacks_charted": 225,
+     "blitz_rate": 0.23529411764705882,
+     "play_action_rate": 0.22745098039215686,
+     "sack_rate_when_blitzing": 0.06666666666666667,
+     "dropbacks_charted": 255,
      "wr_targets_pg": 16.625,
      "wr_receptions_pg": 10.875,
      "wr_rec_yards_pg": 140.375,
@@ -668,27 +668,27 @@
      "points_pg": {
       "rank": 25,
       "of": 32,
-      "league_avg": 22.890625
+      "league_avg": 22.88671875
      },
      "pass_yards_pg": {
       "rank": 17,
       "of": 32,
-      "league_avg": 233.6171875
+      "league_avg": 233.5078125
      },
      "rush_yards_pg": {
       "rank": 21,
       "of": 32,
-      "league_avg": 100.94140625
+      "league_avg": 100.65625
      },
      "yards_per_carry": {
       "rank": 15,
       "of": 32,
-      "league_avg": 4.073549737388939
+      "league_avg": 4.056871193544151
      },
      "rb_rush_yards_pg": {
       "rank": 21,
       "of": 32,
-      "league_avg": 93.93359375
+      "league_avg": 93.70703125
      },
      "explosive_pass_pg": {
       "rank": 7,
@@ -698,72 +698,72 @@
      "explosive_rush_pg": {
       "rank": 14,
       "of": 32,
-      "league_avg": 1.2265625
+      "league_avg": 1.21484375
      },
      "explosive_total_pg": {
       "rank": 11,
       "of": 32,
-      "league_avg": 4.2109375
+      "league_avg": 4.19921875
      },
      "wr_rec_yards_pg": {
       "rank": 13,
       "of": 32,
-      "league_avg": 147.7734375
+      "league_avg": 147.6640625
      },
      "te_rec_yards_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 52.51953125
+      "league_avg": 52.56640625
      },
      "rb_rec_yards_pg": {
       "rank": 3,
       "of": 32,
-      "league_avg": 33.34375
+      "league_avg": 33.296875
      },
      "wr_receptions_pg": {
       "rank": 17,
       "of": 32,
-      "league_avg": 11.1171875
+      "league_avg": 11.125
      },
      "te_receptions_pg": {
       "rank": 25,
       "of": 32,
-      "league_avg": 5.078125
+      "league_avg": 5.05859375
      },
      "rb_receptions_pg": {
       "rank": 10,
       "of": 32,
-      "league_avg": 4.35546875
+      "league_avg": 4.328125
      },
      "sack_rate": {
       "rank": 32,
       "of": 32,
-      "league_avg": 0.06914266604054514
+      "league_avg": 0.06912835225370569
      },
      "pressure_rate": {
       "rank": 30,
       "of": 32,
-      "league_avg": 0.1553579268218373
+      "league_avg": 0.15530634221885775
      },
      "third_down_rate": {
       "rank": 27,
       "of": 32,
-      "league_avg": 0.39422255446878796
+      "league_avg": 0.39432609926269974
      },
      "red_zone_td_rate": {
-      "rank": 23,
+      "rank": 24,
       "of": 32,
-      "league_avg": 0.5736431684716373
+      "league_avg": 0.570931528259997
      },
      "pass_epa_per_dropback": {
       "rank": 26,
       "of": 32,
-      "league_avg": 0.03323286050768073
+      "league_avg": 0.033813814028602604
      },
      "rush_epa_per_carry": {
       "rank": 29,
       "of": 32,
-      "league_avg": -0.0409412858530335
+      "league_avg": -0.041906385507807314
      },
      "takeaways_pg": {
       "rank": 13,
@@ -773,7 +773,7 @@
      "yards_per_pass_attempt": {
       "rank": 22,
       "of": 32,
-      "league_avg": 7.2705764791752685
+      "league_avg": 7.28175740990255
      }
     },
     "by_game": [
@@ -1417,10 +1417,10 @@
      "pass_epa_per_dropback": -0.16950616560432014,
      "rush_epa_per_carry": -0.1284095249115013,
      "neutral_pass_rate": 0.3968253968253968,
-     "blitz_rate": 0.242914979757085,
-     "play_action_rate": 0.22672064777327935,
+     "blitz_rate": 0.22857142857142856,
+     "play_action_rate": 0.20714285714285716,
      "sack_rate_when_blitzing": 0.0,
-     "dropbacks_charted": 247,
+     "dropbacks_charted": 280,
      "wr_targets_pg": 13.625,
      "wr_receptions_pg": 8.125,
      "wr_rec_yards_pg": 113.875,
@@ -1452,107 +1452,107 @@
      "pass_yards_pg": {
       "rank": 30,
       "of": 32,
-      "league_avg": 233.42578125
+      "league_avg": 232.90234375
      },
      "rush_yards_pg": {
       "rank": 18,
       "of": 32,
-      "league_avg": 101.515625
+      "league_avg": 101.80078125
      },
      "yards_per_carry": {
       "rank": 20,
       "of": 32,
-      "league_avg": 4.073297224516381
+      "league_avg": 4.071939367537581
      },
      "rb_rush_yards_pg": {
       "rank": 17,
       "of": 32,
-      "league_avg": 94.3828125
+      "league_avg": 94.78515625
      },
      "explosive_pass_pg": {
       "rank": 30,
       "of": 32,
-      "league_avg": 2.9921875
+      "league_avg": 2.9765625
      },
      "explosive_rush_pg": {
       "rank": 20,
       "of": 32,
-      "league_avg": 1.23828125
+      "league_avg": 1.23046875
      },
      "explosive_total_pg": {
       "rank": 32,
       "of": 32,
-      "league_avg": 4.23046875
+      "league_avg": 4.20703125
      },
      "wr_rec_yards_pg": {
       "rank": 29,
       "of": 32,
-      "league_avg": 147.6796875
+      "league_avg": 147.03515625
      },
      "te_rec_yards_pg": {
       "rank": 22,
       "of": 32,
-      "league_avg": 52.2734375
+      "league_avg": 52.421875
      },
      "rb_rec_yards_pg": {
       "rank": 22,
       "of": 32,
-      "league_avg": 33.51953125
+      "league_avg": 33.4921875
      },
      "wr_receptions_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 11.109375
+      "league_avg": 11.07421875
      },
      "te_receptions_pg": {
       "rank": 24,
       "of": 32,
-      "league_avg": 5.03125
+      "league_avg": 5.02734375
      },
      "rb_receptions_pg": {
       "rank": 13,
       "of": 32,
-      "league_avg": 4.34765625
+      "league_avg": 4.3515625
      },
      "sack_rate": {
       "rank": 32,
       "of": 32,
-      "league_avg": 0.06913930804263063
+      "league_avg": 0.06925500907814297
      },
      "pressure_rate": {
       "rank": 23,
       "of": 32,
-      "league_avg": 0.15485570936087845
+      "league_avg": 0.15462747614522385
      },
      "third_down_rate": {
       "rank": 25,
       "of": 32,
-      "league_avg": 0.3933824130143645
+      "league_avg": 0.3942687904641835
      },
      "red_zone_td_rate": {
       "rank": 30,
       "of": 32,
-      "league_avg": 0.5687114354808673
+      "league_avg": 0.5682379506323826
      },
      "pass_epa_per_dropback": {
       "rank": 30,
       "of": 32,
-      "league_avg": 0.03109490036899165
+      "league_avg": 0.032081433204418634
      },
      "rush_epa_per_carry": {
       "rank": 29,
       "of": 32,
-      "league_avg": -0.040939922941387236
+      "league_avg": -0.04107886726682472
      },
      "takeaways_pg": {
-      "rank": 29,
+      "rank": 30,
       "of": 32,
       "league_avg": 1.21484375
      },
      "yards_per_pass_attempt": {
       "rank": 26,
       "of": 32,
-      "league_avg": 7.246365165846743
+      "league_avg": 7.25144320503311
      }
     },
     "by_game": [
@@ -2908,7 +2908,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-07T07:01:05Z",
+    "as_of": "2026-12-08T07:00:58Z",
     "starters": [
      {
       "slot": "WR",
@@ -2947,7 +2947,7 @@
      },
      {
       "slot": "TE",
-      "player": "Charlie Kolar",
+      "player": "David Njoku",
       "group": "3WR 1TE"
      },
      {
@@ -3054,7 +3054,7 @@
     "second_string": [
      {
       "slot": "WR",
-      "player": "Tre' Harris"
+      "player": "Quentin Johnston"
      },
      {
       "slot": "LT",
@@ -3082,7 +3082,7 @@
      },
      {
       "slot": "TE",
-      "player": "David Njoku"
+      "player": "Charlie Kolar"
      },
      {
       "slot": "RB",
@@ -3133,10 +3133,6 @@
       "player": "Isas Waxter"
      },
      {
-      "slot": "NB",
-      "player": "Kyu Blu Kelly"
-     },
-     {
       "slot": "PR",
       "player": "KeAndre Lambert-Smith"
      },
@@ -3161,41 +3157,41 @@
      {
       "player": "Logan Taylor",
       "position": "G",
-      "status": "Out",
-      "date": "2026-12-07T16:28Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LAC"
      },
      {
       "player": "Kimani Vidal",
       "position": "RB",
-      "status": "Out",
-      "date": "2026-12-07T16:28Z",
-      "comment": "out",
+      "status": "Doubtful",
+      "date": "2026-12-08T12:17Z",
+      "comment": "doubtful",
       "team": "LAC"
      },
      {
       "player": "Derius Davis",
       "position": "WR",
-      "status": "Out",
-      "date": "2026-12-07T16:28Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LAC"
      },
      {
       "player": "Bud Dupree",
       "position": "LB",
-      "status": "Out",
-      "date": "2026-12-07T16:28Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LAC"
      },
      {
       "player": "Daiyan Henley",
       "position": "LB",
-      "status": "Out",
-      "date": "2026-12-07T16:28Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LAC"
      },
      {
@@ -3476,27 +3472,27 @@
      "points_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 22.890625
+      "league_avg": 22.88671875
      },
      "pass_yards_pg": {
-      "rank": 29,
+      "rank": 30,
       "of": 32,
-      "league_avg": 233.6171875
+      "league_avg": 233.5078125
      },
      "rush_yards_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 100.94140625
+      "league_avg": 100.65625
      },
      "yards_per_carry": {
       "rank": 30,
       "of": 32,
-      "league_avg": 4.073549737388939
+      "league_avg": 4.056871193544151
      },
      "rb_rush_yards_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 93.93359375
+      "league_avg": 93.70703125
      },
      "explosive_pass_pg": {
       "rank": 25,
@@ -3506,72 +3502,72 @@
      "explosive_rush_pg": {
       "rank": 28,
       "of": 32,
-      "league_avg": 1.2265625
+      "league_avg": 1.21484375
      },
      "explosive_total_pg": {
       "rank": 30,
       "of": 32,
-      "league_avg": 4.2109375
+      "league_avg": 4.19921875
      },
      "wr_rec_yards_pg": {
       "rank": 28,
       "of": 32,
-      "league_avg": 147.7734375
+      "league_avg": 147.6640625
      },
      "te_rec_yards_pg": {
       "rank": 27,
       "of": 32,
-      "league_avg": 52.51953125
+      "league_avg": 52.56640625
      },
      "rb_rec_yards_pg": {
       "rank": 13,
       "of": 32,
-      "league_avg": 33.34375
+      "league_avg": 33.296875
      },
      "wr_receptions_pg": {
       "rank": 15,
       "of": 32,
-      "league_avg": 11.1171875
+      "league_avg": 11.125
      },
      "te_receptions_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 5.078125
+      "league_avg": 5.05859375
      },
      "rb_receptions_pg": {
       "rank": 4,
       "of": 32,
-      "league_avg": 4.35546875
+      "league_avg": 4.328125
      },
      "sack_rate": {
       "rank": 28,
       "of": 32,
-      "league_avg": 0.06914266604054514
+      "league_avg": 0.06912835225370569
      },
      "pressure_rate": {
       "rank": 31,
       "of": 32,
-      "league_avg": 0.1553579268218373
+      "league_avg": 0.15530634221885775
      },
      "third_down_rate": {
       "rank": 31,
       "of": 32,
-      "league_avg": 0.39422255446878796
+      "league_avg": 0.39432609926269974
      },
      "red_zone_td_rate": {
-      "rank": 27,
+      "rank": 28,
       "of": 32,
-      "league_avg": 0.5736431684716373
+      "league_avg": 0.570931528259997
      },
      "pass_epa_per_dropback": {
       "rank": 32,
       "of": 32,
-      "league_avg": 0.03323286050768073
+      "league_avg": 0.033813814028602604
      },
      "rush_epa_per_carry": {
       "rank": 31,
       "of": 32,
-      "league_avg": -0.0409412858530335
+      "league_avg": -0.041906385507807314
      },
      "takeaways_pg": {
       "rank": 19,
@@ -3581,7 +3577,7 @@
      "yards_per_pass_attempt": {
       "rank": 31,
       "of": 32,
-      "league_avg": 7.2705764791752685
+      "league_avg": 7.28175740990255
      }
     },
     "by_game": [
@@ -4223,7 +4219,7 @@
      "third_down_rate": 0.4392523364485981,
      "red_zone_drives": 26,
      "red_zone_td_rate": 0.5,
-     "pass_epa_per_dropback": 0.025518184038712387,
+     "pass_epa_per_dropback": 0.025518184038712394,
      "rush_epa_per_carry": -0.1364163913087786,
      "neutral_pass_rate": 0.4863013698630137,
      "blitz_rate": 0.3164983164983165,
@@ -4261,97 +4257,97 @@
      "pass_yards_pg": {
       "rank": 14,
       "of": 32,
-      "league_avg": 233.42578125
+      "league_avg": 232.90234375
      },
      "rush_yards_pg": {
       "rank": 32,
       "of": 32,
-      "league_avg": 101.515625
+      "league_avg": 101.80078125
      },
      "yards_per_carry": {
       "rank": 32,
       "of": 32,
-      "league_avg": 4.073297224516381
+      "league_avg": 4.071939367537581
      },
      "rb_rush_yards_pg": {
       "rank": 31,
       "of": 32,
-      "league_avg": 94.3828125
+      "league_avg": 94.78515625
      },
      "explosive_pass_pg": {
       "rank": 10,
       "of": 32,
-      "league_avg": 2.9921875
+      "league_avg": 2.9765625
      },
      "explosive_rush_pg": {
       "rank": 29,
       "of": 32,
-      "league_avg": 1.23828125
+      "league_avg": 1.23046875
      },
      "explosive_total_pg": {
-      "rank": 20,
+      "rank": 19,
       "of": 32,
-      "league_avg": 4.23046875
+      "league_avg": 4.20703125
      },
      "wr_rec_yards_pg": {
       "rank": 32,
       "of": 32,
-      "league_avg": 147.6796875
+      "league_avg": 147.03515625
      },
      "te_rec_yards_pg": {
       "rank": 1,
       "of": 32,
-      "league_avg": 52.2734375
+      "league_avg": 52.421875
      },
      "rb_rec_yards_pg": {
       "rank": 1,
       "of": 32,
-      "league_avg": 33.51953125
+      "league_avg": 33.4921875
      },
      "wr_receptions_pg": {
       "rank": 32,
       "of": 32,
-      "league_avg": 11.109375
+      "league_avg": 11.07421875
      },
      "te_receptions_pg": {
       "rank": 2,
       "of": 32,
-      "league_avg": 5.03125
+      "league_avg": 5.02734375
      },
      "rb_receptions_pg": {
       "rank": 3,
       "of": 32,
-      "league_avg": 4.34765625
+      "league_avg": 4.3515625
      },
      "sack_rate": {
       "rank": 22,
       "of": 32,
-      "league_avg": 0.06913930804263063
+      "league_avg": 0.06925500907814297
      },
      "pressure_rate": {
-      "rank": 28,
+      "rank": 29,
       "of": 32,
-      "league_avg": 0.15485570936087845
+      "league_avg": 0.15462747614522385
      },
      "third_down_rate": {
-      "rank": 6,
+      "rank": 7,
       "of": 32,
-      "league_avg": 0.3933824130143645
+      "league_avg": 0.3942687904641835
      },
      "red_zone_td_rate": {
-      "rank": 22,
+      "rank": 23,
       "of": 32,
-      "league_avg": 0.5687114354808673
+      "league_avg": 0.5682379506323826
      },
      "pass_epa_per_dropback": {
-      "rank": 14,
+      "rank": 15,
       "of": 32,
-      "league_avg": 0.03109490036899165
+      "league_avg": 0.032081433204418634
      },
      "rush_epa_per_carry": {
       "rank": 30,
       "of": 32,
-      "league_avg": -0.040939922941387236
+      "league_avg": -0.04107886726682472
      },
      "takeaways_pg": {
       "rank": 9,
@@ -4361,7 +4357,7 @@
      "yards_per_pass_attempt": {
       "rank": 15,
       "of": 32,
-      "league_avg": 7.246365165846743
+      "league_avg": 7.25144320503311
      }
     },
     "by_game": [
@@ -5428,7 +5424,7 @@
        "sacks": 17,
        "yards_per_attempt": 7.101123595505618,
        "avg_depth_of_target": 7.337078651685394,
-       "epa_per_dropback": -0.056968017392529595,
+       "epa_per_dropback": -0.05696801739252958,
        "pressure_rate_faced": 0.2830188679245283,
        "log": [
         {
@@ -5652,7 +5648,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-07T07:01:05Z",
+    "as_of": "2026-12-08T07:00:58Z",
     "starters": [
      {
       "slot": "WR",
@@ -5919,43 +5915,43 @@
       "team": "LV"
      },
      {
-      "player": "Brock Bowers",
-      "position": "TE",
-      "status": "Out",
-      "date": "2026-12-01T12:34Z",
-      "comment": "out",
-      "team": "LV"
-     },
-     {
       "player": "Darrell Luter Jr.",
       "position": "CB",
-      "status": "Out",
-      "date": "2026-12-01T12:35Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LV"
      },
      {
       "player": "JJ Pegues",
       "position": "DT",
-      "status": "Out",
-      "date": "2026-12-01T12:35Z",
-      "comment": "out",
-      "team": "LV"
-     },
-     {
-      "player": "Tonka Hemingway",
-      "position": "DT",
-      "status": "Out",
-      "date": "2026-12-01T12:35Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LV"
      },
      {
       "player": "Adam Butler",
       "position": "DT",
-      "status": "Out",
-      "date": "2026-12-01T12:35Z",
-      "comment": "out",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
+      "team": "LV"
+     },
+     {
+      "player": "Tonka Hemingway",
+      "position": "DT",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
+      "team": "LV"
+     },
+     {
+      "player": "Brock Bowers",
+      "position": "TE",
+      "status": "Questionable",
+      "date": "2026-12-08T12:17Z",
+      "comment": "questionable",
       "team": "LV"
      },
      {
@@ -6130,7 +6126,7 @@
      "offense_rank": 29,
      "defense_value": 171.0,
      "defense_rank": 28,
-     "league_avg": 147.7734375,
+     "league_avg": 147.6640625,
      "why": "LAC offence ranks 29 of 32, LV defence ranks 28 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6141,7 +6137,7 @@
      "offense_rank": 22,
      "defense_value": 58.625,
      "defense_rank": 27,
-     "league_avg": 52.51953125,
+     "league_avg": 52.56640625,
      "why": "LAC offence ranks 22 of 32, LV defence ranks 27 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6152,7 +6148,7 @@
      "offense_rank": 17,
      "defense_value": 130.875,
      "defense_rank": 31,
-     "league_avg": 93.93359375,
+     "league_avg": 93.70703125,
      "why": "LAC offence ranks 17 of 32, LV defence ranks 31 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6174,7 +6170,7 @@
      "offense_rank": 20,
      "defense_value": 1.875,
      "defense_rank": 28,
-     "league_avg": 1.2265625,
+     "league_avg": 1.21484375,
      "why": "LAC offence ranks 20 of 32, LV defence ranks 28 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6184,9 +6180,9 @@
      "offense_value": 178.5,
      "offense_rank": 30,
      "defense_value": 260.125,
-     "defense_rank": 29,
-     "league_avg": 233.6171875,
-     "why": "LAC offence ranks 30 of 32, LV defence ranks 29 of 32 (1 = best at its own job)",
+     "defense_rank": 30,
+     "league_avg": 233.5078125,
+     "why": "LAC offence ranks 30 of 32, LV defence ranks 30 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
     {
@@ -6196,7 +6192,7 @@
      "offense_rank": 32,
      "defense_value": 32.0,
      "defense_rank": 31,
-     "league_avg": 22.890625,
+     "league_avg": 22.88671875,
      "why": "LAC offence ranks 32 of 32, LV defence ranks 31 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6207,7 +6203,7 @@
      "offense_rank": 25,
      "defense_value": 0.4888888888888889,
      "defense_rank": 31,
-     "league_avg": 0.39422255446878796,
+     "league_avg": 0.39432609926269974,
      "why": "LAC offence ranks 25 of 32, LV defence ranks 31 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6217,9 +6213,9 @@
      "offense_value": 0.4117647058823529,
      "offense_rank": 30,
      "defense_value": 0.6764705882352942,
-     "defense_rank": 27,
-     "league_avg": 0.5736431684716373,
-     "why": "LAC offence ranks 30 of 32, LV defence ranks 27 of 32 (1 = best at its own job)",
+     "defense_rank": 28,
+     "league_avg": 0.570931528259997,
+     "why": "LAC offence ranks 30 of 32, LV defence ranks 28 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
     {
@@ -6229,7 +6225,7 @@
      "offense_rank": 32,
      "defense_value": 0.05166051660516605,
      "defense_rank": 28,
-     "league_avg": 0.06914266604054514,
+     "league_avg": 0.06912835225370569,
      "why": "LAC offence ranks 32 of 32, LV defence ranks 28 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     },
@@ -6240,7 +6236,7 @@
      "offense_rank": 23,
      "defense_value": 0.11070110701107011,
      "defense_rank": 31,
-     "league_avg": 0.1553579268218373,
+     "league_avg": 0.15530634221885775,
      "why": "LAC offence ranks 23 of 32, LV defence ranks 31 of 32 (1 = best at its own job)",
      "edge": "LV DEFENCE WEAK SPOT"
     }
@@ -6274,7 +6270,7 @@
        "p15": 2.0,
        "p20": 2.0,
        "p25": 2.0,
-       "p50": 3.0,
+       "p50": 2.9,
        "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
       },
       "targets": {
@@ -6350,7 +6346,7 @@
       "receptions": {
        "games": 8,
        "weighted_mean": 1.8,
-       "opponent_factor": 1.14,
+       "opponent_factor": 1.142,
        "p5": 0.4,
        "p10": 0.8,
        "p15": 1.1,
@@ -6378,7 +6374,7 @@
       "target_share": 0.0995260663507109,
       "receiving_yards": {
        "games": 7,
-       "weighted_mean": 28.7,
+       "weighted_mean": 28.8,
        "opponent_factor": 1.079,
        "p5": 7.4,
        "p10": 8.4,
@@ -6420,7 +6416,7 @@
       "receiving_yards": {
        "games": 7,
        "weighted_mean": 12.4,
-       "opponent_factor": 0.957,
+       "opponent_factor": 0.958,
        "p5": 1.1,
        "p10": 3.1,
        "p15": 5.1,
@@ -6432,7 +6428,7 @@
       "receptions": {
        "games": 7,
        "weighted_mean": 1.9,
-       "opponent_factor": 0.902,
+       "opponent_factor": 0.904,
        "p5": 0.9,
        "p10": 0.9,
        "p15": 0.9,
@@ -6461,7 +6457,7 @@
       "receiving_yards": {
        "games": 7,
        "weighted_mean": 10.3,
-       "opponent_factor": 0.957,
+       "opponent_factor": 0.958,
        "p5": 0.0,
        "p10": 0.0,
        "p15": 0.0,
@@ -6473,7 +6469,7 @@
       "receptions": {
        "games": 7,
        "weighted_mean": 1.3,
-       "opponent_factor": 0.902,
+       "opponent_factor": 0.904,
        "p5": 0.0,
        "p10": 0.0,
        "p15": 0.0,
@@ -6514,7 +6510,7 @@
       "receptions": {
        "games": 7,
        "weighted_mean": 1.6,
-       "opponent_factor": 1.14,
+       "opponent_factor": 1.142,
        "p5": 0.0,
        "p10": 0.0,
        "p15": 0.0,
@@ -6602,11 +6598,11 @@
        "weighted_mean": 183.6,
        "opponent_factor": 1.057,
        "p5": 130.4,
-       "p10": 132.9,
+       "p10": 133.0,
        "p15": 135.5,
-       "p20": 136.7,
+       "p20": 136.8,
        "p25": 137.4,
-       "p50": 199.7,
+       "p50": 199.8,
        "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
       },
       "pass_attempts": {
@@ -6637,7 +6633,7 @@
      "offense_rank": 32,
      "defense_value": 140.375,
      "defense_rank": 13,
-     "league_avg": 147.7734375,
+     "league_avg": 147.6640625,
      "why": "LV offence ranks 32 of 32, LAC defence ranks 13 of 32 (1 = best at its own job)",
      "edge": "LV OFFENCE WEAK SPOT"
     },
@@ -6648,7 +6644,7 @@
      "offense_rank": 1,
      "defense_value": 72.375,
      "defense_rank": 31,
-     "league_avg": 52.51953125,
+     "league_avg": 52.56640625,
      "why": "LV offence ranks 1 of 32, LAC defence ranks 31 of 32 (1 = best at its own job)",
      "edge": "LV OFFENCE ADVANTAGE"
     },
@@ -6659,7 +6655,7 @@
      "offense_rank": 1,
      "defense_value": 22.375,
      "defense_rank": 3,
-     "league_avg": 33.34375,
+     "league_avg": 33.296875,
      "why": "LV offence ranks 1 of 32, LAC defence ranks 3 of 32 (1 = best at its own job)",
      "edge": "LAC DEFENCE STRENGTH"
     },
@@ -6670,7 +6666,7 @@
      "offense_rank": 31,
      "defense_value": 104.25,
      "defense_rank": 21,
-     "league_avg": 93.93359375,
+     "league_avg": 93.70703125,
      "why": "LV offence ranks 31 of 32, LAC defence ranks 21 of 32 (1 = best at its own job)",
      "edge": "LV OFFENCE WEAK SPOT"
     },
@@ -6681,7 +6677,7 @@
      "offense_rank": 29,
      "defense_value": 1.125,
      "defense_rank": 14,
-     "league_avg": 1.2265625,
+     "league_avg": 1.21484375,
      "why": "LV offence ranks 29 of 32, LAC defence ranks 14 of 32 (1 = best at its own job)",
      "edge": "LV OFFENCE WEAK SPOT"
     },
@@ -6692,7 +6688,7 @@
      "offense_rank": 20,
      "defense_value": 26.875,
      "defense_rank": 25,
-     "league_avg": 22.890625,
+     "league_avg": 22.88671875,
      "why": "LV offence ranks 20 of 32, LAC defence ranks 25 of 32 (1 = best at its own job)",
      "edge": "LAC DEFENCE WEAK SPOT"
     },
@@ -6700,22 +6696,22 @@
      "area": "third-down conversions",
      "is_rate": true,
      "offense_value": 0.4392523364485981,
-     "offense_rank": 6,
+     "offense_rank": 7,
      "defense_value": 0.44680851063829785,
      "defense_rank": 27,
-     "league_avg": 0.39422255446878796,
-     "why": "LV offence ranks 6 of 32, LAC defence ranks 27 of 32 (1 = best at its own job)",
+     "league_avg": 0.39432609926269974,
+     "why": "LV offence ranks 7 of 32, LAC defence ranks 27 of 32 (1 = best at its own job)",
      "edge": "LV OFFENCE ADVANTAGE"
     },
     {
      "area": "red-zone touchdowns",
      "is_rate": true,
      "offense_value": 0.5,
-     "offense_rank": 22,
+     "offense_rank": 23,
      "defense_value": 0.625,
-     "defense_rank": 23,
-     "league_avg": 0.5736431684716373,
-     "why": "LV offence ranks 22 of 32, LAC defence ranks 23 of 32 (1 = best at its own job)",
+     "defense_rank": 24,
+     "league_avg": 0.570931528259997,
+     "why": "LV offence ranks 23 of 32, LAC defence ranks 24 of 32 (1 = best at its own job)",
      "edge": "LAC DEFENCE WEAK SPOT"
     },
     {
@@ -6725,7 +6721,7 @@
      "offense_rank": 22,
      "defense_value": 0.03137254901960784,
      "defense_rank": 32,
-     "league_avg": 0.06914266604054514,
+     "league_avg": 0.06912835225370569,
      "why": "LV offence ranks 22 of 32, LAC defence ranks 32 of 32 (1 = best at its own job)",
      "edge": "LAC DEFENCE WEAK SPOT"
     },
@@ -6733,11 +6729,11 @@
      "area": "pressure (sacks + hits)",
      "is_rate": true,
      "offense_value": 0.19528619528619529,
-     "offense_rank": 28,
+     "offense_rank": 29,
      "defense_value": 0.11764705882352941,
      "defense_rank": 30,
-     "league_avg": 0.1553579268218373,
-     "why": "LV offence ranks 28 of 32, LAC defence ranks 30 of 32 (1 = best at its own job)",
+     "league_avg": 0.15530634221885775,
+     "why": "LV offence ranks 29 of 32, LAC defence ranks 30 of 32 (1 = best at its own job)",
      "edge": "LAC DEFENCE WEAK SPOT"
     }
    ],
@@ -6757,7 +6753,7 @@
        "p10": 6.1,
        "p15": 9.5,
        "p20": 14.6,
-       "p25": 19.7,
+       "p25": 19.8,
        "p50": 44.4,
        "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
       },
@@ -6805,12 +6801,12 @@
       "receptions": {
        "games": 6,
        "weighted_mean": 5.7,
-       "opponent_factor": 1.054,
+       "opponent_factor": 1.056,
        "p5": 2.6,
        "p10": 3.2,
        "p15": 3.7,
        "p20": 4.2,
-       "p25": 4.7,
+       "p25": 4.8,
        "p50": 6.9,
        "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
       },
@@ -6846,7 +6842,7 @@
       "receptions": {
        "games": 8,
        "weighted_mean": 4.2,
-       "opponent_factor": 0.959,
+       "opponent_factor": 0.962,
        "p5": 2.9,
        "p10": 2.9,
        "p15": 2.9,
@@ -6887,7 +6883,7 @@
       "receptions": {
        "games": 8,
        "weighted_mean": 3.5,
-       "opponent_factor": 1.054,
+       "opponent_factor": 1.056,
        "p5": 1.1,
        "p10": 1.1,
        "p15": 1.1,
@@ -6957,7 +6953,7 @@
       "rushing_yards": {
        "games": 8,
        "weighted_mean": 31.5,
-       "opponent_factor": 1.055,
+       "opponent_factor": 1.056,
        "p5": -0.2,
        "p10": 2.7,
        "p15": 6.0,
@@ -6986,7 +6982,7 @@
       "rushing_yards": {
        "games": 8,
        "weighted_mean": 33.9,
-       "opponent_factor": 1.055,
+       "opponent_factor": 1.056,
        "p5": 11.7,
        "p10": 13.9,
        "p15": 16.0,
@@ -7016,10 +7012,10 @@
        "weighted_mean": 172.5,
        "opponent_factor": 1.003,
        "p5": 62.5,
-       "p10": 76.7,
-       "p15": 91.0,
-       "p20": 105.3,
-       "p25": 119.6,
+       "p10": 76.8,
+       "p15": 91.1,
+       "p20": 105.4,
+       "p25": 119.7,
        "p50": 159.0,
        "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
       },
@@ -7047,7 +7043,7 @@
   "status": "RESEARCH_ONLY_NOT_VALIDATED",
   "engine": "core/period_engine_v0",
   "trials": 20000,
-  "history_games": 464,
+  "history_games": 465,
   "includes_prior_season": true,
   "samplers": {
    "matchup_pair": {
@@ -7084,7 +7080,7 @@
       "away": 5.2
      }
     },
-    "home_covers_market_spread": 0.366,
+    "home_covers_market_spread": 0.39,
     "over_market_total": 0.48
    },
    "independent": {
@@ -7121,7 +7117,7 @@
       "away": 4.9
      }
     },
-    "home_covers_market_spread": 0.375,
+    "home_covers_market_spread": 0.391,
     "over_market_total": 0.319
    }
   },
@@ -7131,98 +7127,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:13:58+00:00",
-   "sha256": "f305401874b48c7829c65dd871bcf6bb445261d75bb7843392002529a48e6be4",
-   "bytes": 524922
+   "retrieved_utc": "2026-12-09T01:33:50+00:00",
+   "sha256": "f5a725ba634f29025dba35777a9cc586198f64787528b266ace13d58772efcc0",
+   "bytes": 525030
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:13:59+00:00",
-   "sha256": "ad04c6f86ef9f71c109175b72bbd6c7fe93e4143a86edf2d423ba3c7ed317204",
-   "bytes": 15291593
+   "retrieved_utc": "2026-12-09T01:33:50+00:00",
+   "sha256": "23b879079d9113e02759e5fbaf62efc4de023c2a2d8634b9930fbfbe9c1971bd",
+   "bytes": 15358138
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:13:59+00:00",
-   "sha256": "6e095ce749334d961b2b5bc5efe167b455db367e043bf7555e9006470ffe029c",
-   "bytes": 830403
+   "retrieved_utc": "2026-12-09T01:33:50+00:00",
+   "sha256": "75f1a3d7143cdb7e2cac3be0efb1d7197f2095f802c08cc0d675d69323b0c85e",
+   "bytes": 831146
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:13:59+00:00",
-   "sha256": "feed2356ace4638e266f17924d9e5c72adc0a27e8e23ad8fdc462ba83c899cdd",
+   "retrieved_utc": "2026-12-09T01:33:50+00:00",
+   "sha256": "0309ac9571d2c88ab60cfed366b7b8e8840c8da2992d9b30113233e7c7306fdd",
    "bytes": 77839
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:00+00:00",
-   "sha256": "1ec45329b44020d4962abba89f6e1bd2aff7b7b06fb554697a09be2213f5247a",
-   "bytes": 3779019
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
+   "sha256": "5bf521fb1efbe6ea108540c92059aff50d34e023e1f9652f6afd80ad7314cff0",
+   "bytes": 3774685
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:00+00:00",
-   "sha256": "cf84e7e34cbc2a1b104b1bc4569b7fc753d46ae900cf8c947b094b389bd0a028",
-   "bytes": 176253
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
+   "sha256": "0b09f1df4e23736e2b275fdc2ce9d796e88d04bc998d640d46003738bfe833c9",
+   "bytes": 176955
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:00+00:00",
-   "sha256": "3c1438ae1b3a9a959acaf86896d25ada64d739e31da94a0fa7ca2faf2a3b81fa",
-   "bytes": 368359
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
+   "sha256": "e7ec01d1f9989214ce9a3d1d6b8c229d42adb5eeb256f8f242e833e9aba4722a",
+   "bytes": 391325
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:01+00:00",
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
    "sha256": "16f4d3ba113bcc76797fa4d1652afedeee2bcf50001162d2816249ba6d3568e5",
    "bytes": 111964
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:01+00:00",
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
    "sha256": "7bdd793c3ec18e6552c687f1763c5698487d52155bc8e953af8fb72af71952b1",
    "bytes": 39373
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:01+00:00",
+   "retrieved_utc": "2026-12-09T01:33:51+00:00",
    "sha256": "e2bb2a3b16b792e80986f42f45f656f631a81994ba35f4b60643181027fbe594",
    "bytes": 31662
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:02+00:00",
-   "sha256": "2d12962cdd8e341d5e9bcbb2d4a7b62444d4db3bb479b7274263cad5d4cbc122",
-   "bytes": 1190778
+   "retrieved_utc": "2026-12-09T01:33:52+00:00",
+   "sha256": "7985253e9da634ecb116bd57563d360115dbd71d8a3af06a5fe0689e1873e6f3",
+   "bytes": 1190913
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:02+00:00",
-   "sha256": "b3535f002c8c58a8065323a78054103f3bbc442dfa234fb92beee634f54afada",
-   "bytes": 409951
+   "retrieved_utc": "2026-12-09T01:33:52+00:00",
+   "sha256": "209cf059c4f79ffbf0c5b160eaf73aa4ac70c83eeff5636c1fdbc772f8347383",
+   "bytes": 410112
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-08T04:14:02+00:00",
-   "sha256": "f20ab743759bcc25239a278cdacc6a6a9ef1598bd481d9ddf44d6f6b6b77a2cb",
-   "bytes": 774111
+   "retrieved_utc": "2026-12-09T01:33:52+00:00",
+   "sha256": "ef04f122c02cb36844948aa34742854bbb0673894d2960260957ccbf0398dadd",
+   "bytes": 774211
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-08T04:14:04+00:00"
+   "retrieved_utc": "2026-12-09T01:33:53+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7327,7 +7323,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-08T04:14:04+00:00",
+  "checked_utc": "2026-12-09T01:33:53+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",

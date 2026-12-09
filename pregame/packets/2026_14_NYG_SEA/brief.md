@@ -2,45 +2,80 @@
 
 **Sunday 2026-12-13, 16:25 ET.** Site: Home; roof: outdoors; surface: fieldturf. Rest: NYG 7 days, SEA 6 days. Listed QBs: J.J. McCarthy (NYG), Sam Darnold (SEA).
 
-Market (schedule consensus, not a timestamped quote): SEA n/a, total n/a.
+Market (schedule consensus, not a timestamped quote): SEA -7, total 40.5.
 
-Generated 2026-12-08T04:14:48+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
-
-**Data warning.** SEA: STALE: play-by-play not posted yet for week 13 (2026_13_DAL_SEA). The trend tables for that team do not include its latest game yet; the packet will catch up on the next run.
+Generated 2026-12-09T01:34:28+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-08T04:14:46+00:00 UTC. At kickoff: 48 F, wind 9 mph S, 65% chance of precipitation, Light Rain Likely. During the game: low 47 F, wind up to 9 mph, precipitation chance up to 68%. Roof: outdoors. Flags: PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-09T01:34:26+00:00 UTC. At kickoff: 48 F, wind 6 mph S, 42% chance of precipitation, Chance Light Rain. During the game: low 47 F, wind up to 6 mph, precipitation chance up to 42%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-08T04:08:20Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, open, williamhill_us.
+Retrieved 2026-12-09T01:27:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | consensus | SEA -6.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| spread | draftkings | SEA -6.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| spread | betrivers | SEA -6.5 | -120 | -103 | 51.8% | 48.2% | 5.3% | 2026-12-08T04:08:20+00:00 |
-| spread | betmgm | SEA -6.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| spread | bet365 | SEA -6.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| spread | williamhill_us | SEA -6.5 | -117 | -104 | 51.4% | 48.6% | 4.9% | 2026-12-08T04:08:20+00:00 |
-| spread | open | SEA -7.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| total | consensus | Over 40.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| total | draftkings | Over 40.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| total | betrivers | Over 40.5 | -112 | -110 | 50.2% | 49.8% | 5.2% | 2026-12-08T04:08:20+00:00 |
-| total | betmgm | Over 40.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| total | bet365 | Over 40.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| total | williamhill_us | Over 40.5 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-08T04:08:20+00:00 |
-| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| moneyline | consensus | SEA | -305 | +250 | 72.5% | 27.5% | 3.9% | 2026-12-08T04:08:20+00:00 |
-| moneyline | open | SEA | -375 | +295 | 75.7% | 24.3% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| moneyline | draftkings | SEA | -291 | +238 | 71.5% | 28.4% | 4.0% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betrivers | SEA | -315 | +240 | 72.1% | 27.9% | 5.3% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betmgm | SEA | -300 | +250 | 72.4% | 27.6% | 3.6% | 2026-12-08T04:08:20+00:00 |
-| moneyline | bet365 | SEA | -310 | +250 | 72.6% | 27.4% | 4.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | williamhill_us | SEA | -310 | +245 | 72.3% | 27.7% | 4.6% | 2026-12-08T04:08:20+00:00 |
+| spread | fanduel | SEA -7 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| spread | pinnacle | SEA -7 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-09T01:27:21+00:00 |
+| spread | consensus | SEA -7 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | draftkings | SEA -7 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| spread | betmgm | SEA -7 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | williamhill_us | SEA -7 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| spread | open | SEA -7.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| spread | betrivers | SEA -7.5 | -103 | -121 | 48.1% | 51.9% | 5.5% | 2026-12-09T01:27:21+00:00 |
+| spread | bet365 | SEA -6.5 | -121 | +101 | 52.4% | 47.6% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| total | fanduel | Over 40.5 | -120 | -108 | 51.2% | 48.8% | 6.5% | 2026-12-09T01:27:21+00:00 |
+| total | pinnacle | Over 40 | -113 | -105 | 50.9% | 49.1% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | consensus | Over 40.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | draftkings | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | betrivers | Over 40.5 | -114 | -108 | 50.6% | 49.4% | 5.2% | 2026-12-09T01:27:21+00:00 |
+| total | betmgm | Over 40.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | bet365 | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | williamhill_us | Over 40.5 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-09T01:27:21+00:00 |
+| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| moneyline | fanduel | SEA | -370 | +295 | 75.7% | 24.3% | 4.0% | 2026-12-09T01:27:21+00:00 |
+| moneyline | pinnacle | SEA | -342 | +281 | 74.7% | 25.3% | 3.6% | 2026-12-09T01:27:21+00:00 |
+| moneyline | consensus | SEA | -350 | +275 | 74.5% | 25.5% | 4.4% | 2026-12-09T01:27:21+00:00 |
+| moneyline | open | SEA | -375 | +295 | 75.7% | 24.3% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| moneyline | draftkings | SEA | -331 | +267 | 73.8% | 26.2% | 4.0% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betrivers | SEA | -335 | +255 | 73.2% | 26.8% | 5.2% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betmgm | SEA | -350 | +275 | 74.5% | 25.5% | 4.4% | 2026-12-09T01:27:21+00:00 |
+| moneyline | bet365 | SEA | -360 | +280 | 74.8% | 25.2% | 4.6% | 2026-12-09T01:27:21+00:00 |
+| moneyline | williamhill_us | SEA | -335 | +265 | 73.8% | 26.2% | 4.4% | 2026-12-09T01:27:21+00:00 |
 
-Player props: OK.
+### Player props beside the research baseline
+
+| Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cam Skattebo | rushing yards | fanduel | 35.5 | -114 / -114 | 50.0% | n/a | 56.3 | 50.1 | 5 | 20.8 |
+| Malachi Fields | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | n/a | 46.5 | 27.7 | 8 | 13.0 |
+| Isaiah Likely | receiving yards | fanduel | 50.5 | -114 / -114 | 50.0% | n/a | 60.2 | 54.6 | 8 | 9.7 |
+| Malik Nabers | receiving yards | fanduel | 56.5 | -114 / -114 | 50.0% | n/a | 62.2 | 56.3 | 8 | 5.7 |
+| Jaxon Smith-Njigba | receiving yards | fanduel | 99.5 | -114 / -114 | 50.0% | n/a | 105.0 | 121.2 | 8 | 5.5 |
+| Cooper Kupp | receiving yards | fanduel | 19.5 | -114 / -114 | 50.0% | n/a | 24.9 | 25.0 | 8 | 5.4 |
+| Zach Charbonnet | rushing yards | fanduel | 72.5 | -114 / -114 | 50.0% | n/a | 76.8 | 75.9 | 5 | 4.3 |
+| AJ Barner | receiving yards | fanduel | 23.5 | -114 / -114 | 50.0% | n/a | 21.3 | 18.7 | 8 | -2.2 |
+| Rashid Shaheed | receiving yards | fanduel | 18.5 | -114 / -114 | 50.0% | n/a | 17.1 | 14.4 | 6 | -1.4 |
+| Isaiah Likely | receptions | fanduel | 4.5 | -130 / -102 | 52.8% | n/a | 5.0 | 5.6 | 8 | 0.5 |
+| Cooper Kupp | receptions | fanduel | 2.5 | +154 / -210 | 36.8% | n/a | 2.2 | 1.9 | 8 | -0.3 |
+| Rashid Shaheed | receptions | fanduel | 1.5 | -138 / +104 | 54.2% | n/a | 1.8 | 1.9 | 6 | 0.3 |
+| AJ Barner | receptions | fanduel | 2.5 | -154 / +116 | 56.7% | n/a | 2.7 | 3.0 | 8 | 0.2 |
+| Malachi Fields | receptions | fanduel | 2.5 | -122 / -108 | 51.4% | n/a | 2.6 | 2.3 | 8 | 0.1 |
+| Malik Nabers | receptions | fanduel | 5.5 | +122 / -160 | 42.3% | n/a | 5.6 | 5.6 | 8 | 0.1 |
+| Zach Charbonnet | receptions | fanduel | 2.5 | +140 / -192 | 38.8% | n/a | n/a | n/a | n/a | n/a |
+| Jaxon Smith | receptions | fanduel | 6.5 | -136 / +102 | 53.8% | n/a | n/a | n/a | n/a | n/a |
+| Jaxon Smith-Njigba | receptions | fanduel | 6.5 | -136 / +102 | 53.8% | n/a | 6.5 | 6.8 | 8 | 0.0 |
+| Cam Skattebo | rush rec yards | fanduel | 49.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Cam Skattebo | receiving yards | fanduel | 9.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Zach Charbonnet | rush rec yards | fanduel | 88.5 | -115 / -113 | 50.2% | n/a | n/a | n/a | n/a | n/a |
+| Jaxon Smith | receiving yards | fanduel | 99.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Cam Skattebo | receptions | fanduel | 1.5 | -112 / -118 | 49.4% | n/a | n/a | n/a | n/a | n/a |
+| Zach Charbonnet | receiving yards | fanduel | 11.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Sam Darnold | rushing yards | fanduel | 8.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| J.J McCarthy | rushing yards | fanduel | 14.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+
+baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
 ## Matchup edges
 
@@ -48,28 +83,31 @@ Player props: OK.
 
 | Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
 |---|---|---|---|---|---|
-| SEA DEFENCE STRENGTH | wide receiver yards | 165.1 | 98.8 | 147.8 | NYG offence ranks 9 of 32, SEA defence ranks 1 of 32 (1 = best at its own job) |
-| SEA DEFENCE ADVANTAGE | running back rushing yards | 73.4 | 66.9 | 93.9 | NYG offence ranks 26 of 32, SEA defence ranks 5 of 32 (1 = best at its own job) |
-| SEA DEFENCE STRENGTH | explosive passes (20+) | 4.0 | 2.2 | 3.0 | NYG offence ranks 3 of 32, SEA defence ranks 4 of 32 (1 = best at its own job) |
-| SEA DEFENCE STRENGTH | passing yards | 267.9 | 178.9 | 233.6 | NYG offence ranks 7 of 32, SEA defence ranks 1 of 32 (1 = best at its own job) |
-| NYG OFFENCE ADVANTAGE | red-zone touchdowns | 65.4% | 70.0% | 57.4% | NYG offence ranks 9 of 32, SEA defence ranks 29 of 32 (1 = best at its own job) |
-| SEA DEFENCE STRENGTH | pressure (sacks + hits) | 17.4% | 19.2% | 15.5% | NYG offence ranks 22 of 32, SEA defence ranks 4 of 32 (1 = best at its own job) |
+| SEA DEFENCE STRENGTH | wide receiver yards | 165.1 | 104.4 | 147.7 | NYG offence ranks 8 of 32, SEA defence ranks 1 of 32 (1 = best at its own job) |
+| SEA DEFENCE ADVANTAGE | running back receiving yards | 25.8 | 25.8 | 33.3 | NYG offence ranks 25 of 32, SEA defence ranks 7 of 32 (1 = best at its own job) |
+| SEA DEFENCE ADVANTAGE | running back rushing yards | 73.4 | 60.0 | 93.7 | NYG offence ranks 26 of 32, SEA defence ranks 3 of 32 (1 = best at its own job) |
+| SEA DEFENCE STRENGTH | explosive passes (20+) | 4.0 | 2.1 | 3.0 | NYG offence ranks 2 of 32, SEA defence ranks 4 of 32 (1 = best at its own job) |
+| SEA DEFENCE STRENGTH | explosive runs (15+) | 1.2 | 0.5 | 1.2 | NYG offence ranks 16 of 32, SEA defence ranks 3 of 32 (1 = best at its own job) |
+| SEA DEFENCE STRENGTH | passing yards | 267.9 | 181.9 | 233.5 | NYG offence ranks 7 of 32, SEA defence ranks 1 of 32 (1 = best at its own job) |
+| SEA DEFENCE STRENGTH | points | 25.1 | 16.5 | 22.9 | NYG offence ranks 11 of 32, SEA defence ranks 3 of 32 (1 = best at its own job) |
 
 ### SEA offense vs NYG defense
 
 | Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
 |---|---|---|---|---|---|
-| NYG DEFENCE ADVANTAGE | tight end yards | 21.5 | 48.2 | 52.5 | SEA offence ranks 32 of 32, NYG defence ranks 9 of 32 (1 = best at its own job) |
-| NYG DEFENCE WEAK SPOT | explosive runs (15+) | 1.4 | 2.2 | 1.2 | SEA offence ranks 11 of 32, NYG defence ranks 31 of 32 (1 = best at its own job) |
-| SEA OFFENCE WEAK SPOT | sacks (pass protection vs pass rush) | 10.2% | 6.7% | 6.9% | SEA offence ranks 30 of 32, NYG defence ranks 18 of 32 (1 = best at its own job) |
-| SEA OFFENCE WEAK SPOT | pressure (sacks + hits) | 20.4% | 14.7% | 15.5% | SEA offence ranks 31 of 32, NYG defence ranks 20 of 32 (1 = best at its own job) |
+| NYG DEFENCE ADVANTAGE | tight end yards | 24.2 | 48.2 | 52.6 | SEA offence ranks 31 of 32, NYG defence ranks 9 of 32 (1 = best at its own job) |
+| NYG DEFENCE WEAK SPOT | explosive runs (15+) | 1.2 | 2.2 | 1.2 | SEA offence ranks 16 of 32, NYG defence ranks 31 of 32 (1 = best at its own job) |
+| NYG DEFENCE ADVANTAGE | passing yards | 210.1 | 215.1 | 233.5 | SEA offence ranks 23 of 32, NYG defence ranks 8 of 32 (1 = best at its own job) |
+| SEA OFFENCE STRENGTH | third-down conversions | 44.7% | 35.8% | 39.4% | SEA offence ranks 4 of 32, NYG defence ranks 7 of 32 (1 = best at its own job) |
+| SEA OFFENCE WEAK SPOT | sacks (pass protection vs pass rush) | 9.8% | 6.7% | 6.9% | SEA offence ranks 30 of 32, NYG defence ranks 18 of 32 (1 = best at its own job) |
+| SEA OFFENCE WEAK SPOT | pressure (sacks + hits) | 19.2% | 14.7% | 15.5% | SEA offence ranks 28 of 32, NYG defence ranks 20 of 32 (1 = best at its own job) |
 
 ## Team score projection (research only)
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | NYG 20.2 - SEA 25.3 | 45.5 | +5.1 | 65.5% | n/a | n/a | NYG 9.9 - SEA 12.7 |
-| independent | NYG 22.8 - SEA 25.6 | 48.4 | +2.8 | 56.2% | n/a | n/a | NYG 11.7 - SEA 12.7 |
+| matchup_pair | NYG 20.0 - SEA 25.5 | 45.5 | +5.5 | 66.1% | 44.0% | 62.2% | NYG 10.0 - SEA 13.0 |
+| independent | NYG 22.8 - SEA 26.0 | 48.8 | +3.2 | 57.4% | 39.0% | 72.6% | NYG 11.7 - SEA 13.3 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -79,86 +117,86 @@ Bootstrap of each team's real quarter scores. 'matchup_pair' includes the oppone
 
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| M.Nabers | WR | receiving yards | 8 | 61.9 | 0.85 | 27.7 | 32.5 | 36.6 | 36.9 | 37.2 | 56.1 |
-| M.Nabers | WR | receptions | 8 | 5.3 | 0.888 | 2.4 | 3.0 | 3.6 | 3.9 | 4.2 | 5.3 |
-| I.Likely | TE | receiving yards | 8 | 59.6 | 0.983 | 18.0 | 24.2 | 29.7 | 31.5 | 33.2 | 54.1 |
-| I.Likely | TE | receptions | 8 | 5.1 | 1.042 | 1.0 | 1.0 | 1.1 | 1.5 | 1.8 | 5.7 |
-| M.Fields | WR | receiving yards | 8 | 46.3 | 0.85 | 16.4 | 16.7 | 17.2 | 18.4 | 19.5 | 27.6 |
-| M.Fields | WR | receptions | 8 | 2.5 | 0.888 | 1.8 | 1.8 | 1.8 | 1.8 | 1.8 | 2.2 |
-| D.Mooney | WR | receiving yards | 8 | 22.5 | 0.85 | -1.1 | -0.5 | 0.0 | 0.0 | 0.0 | 5.1 |
-| D.Mooney | WR | receptions | 8 | 1.4 | 0.888 | 0.0 | 0.0 | 0.0 | 0.4 | 0.7 | 1.3 |
-| C.Skattebo | RB | rushing yards | 5 | 56.7 | 0.856 | 32.4 | 35.6 | 38.9 | 42.1 | 45.4 | 50.5 |
-| D.Singletary | RB | rushing yards | 7 | 17.2 | 0.856 | 3.1 | 3.6 | 4.1 | 5.8 | 8.1 | 18.0 |
-| T.Tracy | RB | rushing yards | 3 | 12.0 | 0.856 | 5.9 | 6.7 | 7.4 | 8.2 | 9.0 | 12.8 |
-| J.McCarthy | QB | passing yards | 7 | 201.9 | 0.883 | 124.3 | 136.5 | 148.7 | 164.2 | 181.4 | 214.5 |
+| M.Nabers | WR | receiving yards | 8 | 62.2 | 0.853 | 27.8 | 32.6 | 36.7 | 37.0 | 37.3 | 56.3 |
+| M.Nabers | WR | receptions | 8 | 5.6 | 0.927 | 2.5 | 3.2 | 3.8 | 4.1 | 4.4 | 5.6 |
+| I.Likely | TE | receiving yards | 8 | 60.2 | 0.992 | 18.2 | 24.4 | 30.0 | 31.8 | 33.5 | 54.6 |
+| I.Likely | TE | receptions | 8 | 5.0 | 1.019 | 1.0 | 1.0 | 1.1 | 1.4 | 1.8 | 5.6 |
+| M.Fields | WR | receiving yards | 8 | 46.5 | 0.853 | 16.5 | 16.8 | 17.2 | 18.4 | 19.6 | 27.7 |
+| M.Fields | WR | receptions | 8 | 2.6 | 0.927 | 1.9 | 1.9 | 1.9 | 1.9 | 1.9 | 2.3 |
+| D.Mooney | WR | receiving yards | 8 | 22.6 | 0.853 | -1.1 | -0.5 | 0.0 | 0.0 | 0.0 | 5.1 |
+| D.Mooney | WR | receptions | 8 | 1.4 | 0.927 | 0.0 | 0.0 | 0.0 | 0.4 | 0.7 | 1.4 |
+| C.Skattebo | RB | rushing yards | 5 | 56.3 | 0.85 | 32.1 | 35.4 | 38.6 | 41.8 | 45.0 | 50.1 |
+| D.Singletary | RB | rushing yards | 7 | 17.1 | 0.85 | 3.1 | 3.6 | 4.1 | 5.8 | 8.1 | 17.8 |
+| T.Tracy | RB | rushing yards | 3 | 11.9 | 0.85 | 5.9 | 6.6 | 7.4 | 8.2 | 8.9 | 12.8 |
+| J.McCarthy | QB | passing yards | 7 | 203.4 | 0.889 | 125.2 | 137.5 | 149.8 | 165.4 | 182.8 | 216.1 |
 
 ### SEA offense vs NYG defense
 
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| J.Smith-Njigba | WR | receiving yards | 8 | 115.8 | 0.961 | 57.4 | 65.9 | 74.3 | 83.1 | 91.8 | 121.1 |
-| J.Smith-Njigba | WR | receptions | 8 | 7.2 | 0.972 | 4.9 | 4.9 | 4.9 | 5.3 | 5.6 | 6.8 |
-| A.Barner | TE | receiving yards | 8 | 18.5 | 0.959 | 8.4 | 10.1 | 11.7 | 13.0 | 14.4 | 16.8 |
-| A.Barner | TE | receptions | 8 | 2.8 | 0.992 | 1.3 | 1.7 | 2.0 | 2.0 | 2.0 | 3.0 |
-| C.Kupp | WR | receiving yards | 8 | 26.3 | 0.961 | 8.7 | 10.8 | 12.6 | 13.3 | 13.9 | 25.0 |
-| C.Kupp | WR | receptions | 8 | 2.4 | 0.972 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.9 |
-| R.Shaheed | WR | receiving yards | 6 | 16.7 | 0.961 | 0.2 | 0.5 | 0.7 | 1.0 | 2.6 | 13.5 |
-| R.Shaheed | WR | receptions | 6 | 1.7 | 0.972 | 0.2 | 0.5 | 0.7 | 1.0 | 1.0 | 1.5 |
-| E.Wilson | RB | rushing yards | 4 | 73.7 | 0.985 | 52.6 | 53.9 | 55.2 | 56.5 | 57.9 | 69.9 |
-| Z.Charbonnet | RB | rushing yards | 4 | 65.4 | 0.985 | 27.8 | 33.0 | 38.2 | 43.3 | 48.5 | 66.5 |
-| J.Price | RB | rushing yards | 4 | 28.7 | 0.985 | 24.1 | 24.5 | 25.0 | 25.4 | 25.9 | 27.6 |
-| S.Darnold | QB | passing yards | 6 | 209.5 | 0.96 | 166.2 | 171.0 | 175.8 | 180.6 | 182.2 | 195.0 |
+| J.Smith-Njigba | WR | receiving yards | 8 | 105.0 | 0.962 | 37.2 | 43.6 | 51.5 | 68.7 | 85.8 | 121.2 |
+| J.Smith-Njigba | WR | receptions | 8 | 6.5 | 0.972 | 3.0 | 4.0 | 4.9 | 5.2 | 5.6 | 6.8 |
+| A.Barner | TE | receiving yards | 8 | 21.3 | 0.959 | 9.7 | 12.8 | 15.3 | 15.3 | 15.3 | 18.7 |
+| A.Barner | TE | receptions | 8 | 2.7 | 0.994 | 1.3 | 1.7 | 2.0 | 2.0 | 2.0 | 3.0 |
+| C.Kupp | WR | receiving yards | 8 | 24.9 | 0.962 | 8.4 | 10.1 | 11.7 | 12.7 | 13.7 | 25.0 |
+| C.Kupp | WR | receptions | 8 | 2.2 | 0.972 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.9 |
+| R.Shaheed | WR | receiving yards | 6 | 17.1 | 0.962 | 0.2 | 0.5 | 0.7 | 1.0 | 2.6 | 14.4 |
+| R.Shaheed | WR | receptions | 6 | 1.8 | 0.972 | 0.2 | 0.5 | 0.7 | 1.0 | 1.2 | 1.9 |
+| Z.Charbonnet | RB | rushing yards | 5 | 76.8 | 0.986 | 29.6 | 36.5 | 43.4 | 50.3 | 57.2 | 75.9 |
+| E.Wilson | RB | rushing yards | 4 | 77.4 | 0.986 | 52.6 | 53.9 | 55.3 | 56.6 | 57.9 | 73.0 |
+| J.Price | RB | rushing yards | 4 | 28.8 | 0.986 | 24.1 | 24.6 | 25.0 | 25.4 | 25.9 | 27.6 |
+| S.Darnold | QB | passing yards | 6 | 196.7 | 0.961 | 143.9 | 156.1 | 168.4 | 180.6 | 182.3 | 195.0 |
 
 The player's own games in the window (recency-weighted mean; percentiles of his game log), scaled by half of the opponent's allowed-per-game deviation from league average for that position, capped at +/-15%. This is NOT the three-model consensus and has not been validated against prices. Injury replacements, role changes and game script are not applied: the analyst must adjust for them.
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 65% chance of rain at kickoff, wind up to 9 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 42% chance of rain at kickoff, wind up to 6 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### NYG passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 35.2 | 33.7 | 34.3 |
-| Team completion rate | 59.9% | 56.3% | 57.6% |
-| Team completions | 21.1 | 19.0 | 19.7 |
-| Team pass yards | 267.9 | 228.9 | 242.5 |
-| J.McCarthy completion rate (193 attempts) | 60.1% | 56.5% | 57.7% |
-| J.McCarthy yards per attempt | 8.26 | 7.27 | 7.61 |
+| Team pass attempts | 35.2 | 33.7 | 34.6 |
+| Team completion rate | 59.9% | 56.3% | 58.4% |
+| Team completions | 21.1 | 19.0 | 20.2 |
+| Team pass yards | 267.9 | 228.9 | 251.5 |
+| J.McCarthy completion rate (193 attempts) | 60.1% | 56.5% | 58.6% |
+| J.McCarthy yards per attempt | 8.26 | 7.27 | 7.84 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| M.Nabers | WR | 8 | 30% | 10.4 / 6.6 / 80.4 | 9.9 / 5.9 / 68.2 | 10.1 / 6.2 / 72.4 |
-| I.Likely | TE | 8 | 22% | 7.6 / 5.2 / 63.4 | 7.3 / 4.7 / 53.6 | 7.4 / 4.9 / 57.0 |
-| M.Fields | WR | 8 | 16% | 5.5 / 2.8 / 51.6 | 5.3 / 2.5 / 43.8 | 5.3 / 2.6 / 46.5 |
-| D.Mooney | WR | 8 | 12% | 4.0 / 1.5 / 23.0 | 3.8 / 1.3 / 19.5 | 3.9 / 1.4 / 20.7 |
-| C.Skattebo | RB | 5 | 6% | 3.2 / 2.0 / 15.4 | 3.1 / 1.8 / 12.8 | 3.1 / 1.9 / 13.7 |
-| D.Singletary | RB | 6 | 4% | 1.8 / 1.5 / 9.5 | 1.8 / 1.4 / 7.9 | 1.8 / 1.4 / 8.5 |
-| T.Tracy | RB | 3 | 3% | 2.3 / 1.7 / 18.0 | 2.2 / 1.5 / 15.0 | 2.3 / 1.6 / 16.0 |
-| T.Johnson | TE | 3 | 3% | 2.3 / 1.3 / 19.3 | 2.2 / 1.2 / 16.4 | 2.3 / 1.2 / 17.4 |
+| M.Nabers | WR | 8 | 30% | 10.4 / 6.6 / 80.4 | 9.9 / 5.9 / 68.2 | 10.2 / 6.3 / 75.2 |
+| I.Likely | TE | 8 | 22% | 7.6 / 5.2 / 63.4 | 7.3 / 4.7 / 53.6 | 7.5 / 5.0 / 59.2 |
+| M.Fields | WR | 8 | 16% | 5.5 / 2.8 / 51.6 | 5.3 / 2.5 / 43.8 | 5.4 / 2.6 / 48.3 |
+| D.Mooney | WR | 8 | 12% | 4.0 / 1.5 / 23.0 | 3.8 / 1.3 / 19.5 | 3.9 / 1.4 / 21.5 |
+| C.Skattebo | RB | 5 | 6% | 3.2 / 2.0 / 15.4 | 3.1 / 1.8 / 12.8 | 3.1 / 1.9 / 14.3 |
+| D.Singletary | RB | 6 | 4% | 1.8 / 1.5 / 9.5 | 1.8 / 1.4 / 7.9 | 1.8 / 1.4 / 8.8 |
+| T.Tracy | RB | 3 | 3% | 2.3 / 1.7 / 18.0 | 2.2 / 1.5 / 15.0 | 2.3 / 1.6 / 16.7 |
+| T.Johnson | TE | 3 | 3% | 2.3 / 1.3 / 19.3 | 2.2 / 1.2 / 16.4 | 2.3 / 1.3 / 18.1 |
 
 ### SEA passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 29.2 | 28.0 | 28.4 |
-| Team completion rate | 62.8% | 59.0% | 60.4% |
-| Team completions | 18.4 | 16.5 | 17.2 |
-| Team pass yards | 214.0 | 182.8 | 193.7 |
-| S.Darnold completion rate (188 attempts) | 60.6% | 57.0% | 58.3% |
-| S.Darnold yards per attempt | 6.9 | 6.07 | 6.36 |
+| Team pass attempts | 28.2 | 27.0 | 27.7 |
+| Team completion rate | 63.7% | 59.9% | 62.1% |
+| Team completions | 18.0 | 16.2 | 17.2 |
+| Team pass yards | 210.1 | 179.5 | 197.3 |
+| S.Darnold completion rate (180 attempts) | 61.7% | 57.9% | 60.1% |
+| S.Darnold yards per attempt | 7.03 | 6.19 | 6.68 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| J.Smith-Njigba | WR | 8 | 36% | 10.1 / 7.4 / 117.5 | 9.7 / 6.6 / 99.7 | 9.8 / 6.9 / 105.8 |
-| A.Barner | TE | 8 | 16% | 4.4 / 2.8 / 19.4 | 4.2 / 2.5 / 16.4 | 4.3 / 2.6 / 17.4 |
-| C.Kupp | WR | 8 | 13% | 3.8 / 2.4 / 26.1 | 3.6 / 2.1 / 22.2 | 3.6 / 2.2 / 23.5 |
-| R.Shaheed | WR | 6 | 9% | 3.5 / 1.8 / 19.7 | 3.3 / 1.6 / 16.7 | 3.4 / 1.7 / 17.7 |
-| T.Horton | WR | 5 | 7% | 3.2 / 1.4 / 13.4 | 3.1 / 1.3 / 11.4 | 3.1 / 1.3 / 12.1 |
-| J.Price | RB | 4 | 4% | 2.5 / 2.0 / 19.2 | 2.4 / 1.8 / 16.0 | 2.4 / 1.9 / 17.1 |
-| Z.Charbonnet | RB | 3 | 4% | 3.0 / 2.3 / 9.0 | 2.9 / 2.1 / 7.5 | 2.9 / 2.2 / 8.0 |
-| E.Wilson | RB | 4 | 4% | 2.0 / 1.5 / 16.2 | 1.9 / 1.4 / 13.5 | 1.9 / 1.4 / 14.5 |
-| G.Holani | RB | 4 | 4% | 2.0 / 1.5 / 9.5 | 1.9 / 1.4 / 7.9 | 1.9 / 1.4 / 8.5 |
+| J.Smith-Njigba | WR | 8 | 36% | 9.8 / 7.0 / 112.0 | 9.3 / 6.3 / 95.0 | 9.6 / 6.7 / 104.7 |
+| A.Barner | TE | 8 | 16% | 4.2 / 2.8 / 22.1 | 4.1 / 2.5 / 18.7 | 4.2 / 2.6 / 20.7 |
+| C.Kupp | WR | 8 | 13% | 3.6 / 2.4 / 26.0 | 3.5 / 2.1 / 22.1 | 3.6 / 2.3 / 24.3 |
+| R.Shaheed | WR | 6 | 10% | 3.5 / 2.0 / 20.0 | 3.3 / 1.8 / 17.0 | 3.4 / 1.9 / 18.7 |
+| T.Horton | WR | 4 | 7% | 3.8 / 1.5 / 15.2 | 3.6 / 1.3 / 12.9 | 3.7 / 1.4 / 14.3 |
+| Z.Charbonnet | RB | 4 | 5% | 2.8 / 2.2 / 10.2 | 2.6 / 2.1 / 8.5 | 2.7 / 2.2 / 9.5 |
+| J.Price | RB | 4 | 5% | 2.5 / 2.0 / 19.2 | 2.4 / 1.8 / 16.0 | 2.5 / 1.9 / 17.9 |
+| G.Holani | RB | 3 | 3% | 2.3 / 1.7 / 12.0 | 2.2 / 1.5 / 10.0 | 2.3 / 1.6 / 11.1 |
+| E.Wilson | RB | 4 | 2% | 1.2 / 1.0 / 10.2 | 1.2 / 0.9 / 8.5 | 1.2 / 1.0 / 9.5 |
 
 ## NYG (last 8 games: weeks 5, 6, 7, 9, 10, 11, 12, 13)
 
@@ -167,26 +205,26 @@ Forecast: 65% chance of rain at kickoff, wind up to 9 mph. Basis: 211 team-games
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points allowed / game | 24.8 | 19/32 | 22.9 |
-| Pass yards allowed / game | 215.1 | 8/32 | 233.6 |
-| Yards per pass attempt allowed | 6.75 | 11/32 | 7.27 |
-| Rush yards allowed / game | 102.6 | 17/32 | 100.9 |
-| Yards per carry allowed | 4.13 | 19/32 | 4.07 |
-| RB rush yards allowed / game | 91.1 | 17/32 | 93.9 |
-| WR yards allowed / game | 136.4 | 10/32 | 147.8 |
+| Pass yards allowed / game | 215.1 | 8/32 | 233.5 |
+| Yards per pass attempt allowed | 6.75 | 11/32 | 7.28 |
+| Rush yards allowed / game | 102.6 | 17/32 | 100.7 |
+| Yards per carry allowed | 4.13 | 19/32 | 4.06 |
+| RB rush yards allowed / game | 91.1 | 17/32 | 93.7 |
+| WR yards allowed / game | 136.4 | 10/32 | 147.7 |
 | WR receptions allowed / game | 10.5 | 10/32 | 11.1 |
-| TE yards allowed / game | 48.2 | 9/32 | 52.5 |
+| TE yards allowed / game | 48.2 | 9/32 | 52.6 |
 | TE receptions allowed / game | 5.0 | 17/32 | 5.1 |
 | RB receiving yards allowed / game | 31.5 | 15/32 | 33.3 |
-| RB receptions allowed / game | 3.8 | 8/32 | 4.4 |
+| RB receptions allowed / game | 3.8 | 8/32 | 4.3 |
 | Explosive passes (20+) allowed / game | 2.75 | 11/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 2.25 | 31/32 | 1.23 |
+| Explosive runs (15+) allowed / game | 2.25 | 31/32 | 1.21 |
 | Sack rate | 6.7% | 18/32 | 6.9% |
 | Pressure rate (sacks + hits) | 14.7% | 20/32 | 15.5% |
-| Third-down conversions allowed | 35.8% | 8/32 | 39.4% |
-| Red-zone TD rate allowed | 59.1% | 17/32 | 57.4% |
+| Third-down conversions allowed | 35.8% | 7/32 | 39.4% |
+| Red-zone TD rate allowed | 59.1% | 17/32 | 57.1% |
 | Takeaways / game | 0.88 | 28/32 | 1.23 |
 
-Blitz rate 40.2% and play-action faced 19.9% on 261 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.6 per game, 24.1% completed.
+Blitz rate 38.1% and play-action faced 20.7% on 299 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.6 per game, 24.1% completed.
 
 ### NYG defense, game by game
 
@@ -259,20 +297,20 @@ Blitz rate 40.2% and play-action faced 19.9% on 261 charted dropbacks (FTN). Dee
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points / game | 25.1 | 11/32 | 23.0 |
-| Pass yards / game | 267.9 | 7/32 | 233.4 |
+| Pass yards / game | 267.9 | 7/32 | 232.9 |
 | Yards per pass attempt | 7.60 | 13/32 | 7.25 |
-| Rush yards / game | 86.8 | 24/32 | 101.5 |
+| Rush yards / game | 86.8 | 24/32 | 101.8 |
 | Yards per carry | 3.69 | 26/32 | 4.07 |
-| RB rush yards / game | 73.4 | 26/32 | 94.4 |
-| WR yards / game | 165.1 | 9/32 | 147.7 |
-| TE yards / game | 77.0 | 6/32 | 52.3 |
+| RB rush yards / game | 73.4 | 26/32 | 94.8 |
+| WR yards / game | 165.1 | 8/32 | 147.0 |
+| TE yards / game | 77.0 | 6/32 | 52.4 |
 | RB receiving yards / game | 25.8 | 25/32 | 33.5 |
-| Explosive passes (20+) / game | 4.00 | 3/32 | 2.99 |
-| Explosive runs (15+) / game | 1.25 | 17/32 | 1.24 |
+| Explosive passes (20+) / game | 4.00 | 2/32 | 2.98 |
+| Explosive runs (15+) / game | 1.25 | 16/32 | 1.23 |
 | Sack rate allowed | 7.2% | 19/32 | 6.9% |
 | Pressure rate allowed (sacks + hits) | 17.4% | 22/32 | 15.5% |
-| Third-down conversion rate | 37.5% | 20/32 | 39.3% |
-| Red-zone TD rate | 65.4% | 9/32 | 56.9% |
+| Third-down conversion rate | 37.5% | 20/32 | 39.4% |
+| Red-zone TD rate | 65.4% | 9/32 | 56.8% |
 
 Neutral-situation pass rate 53.9%; 63.6 plays per game; target share WR 60% / TE 26% / RB 14%.
 
@@ -355,7 +393,7 @@ Neutral-situation pass rate 53.9%; 63.6 plays per game; target share WR 60% / TE
 | defense allows | Deep middle | 16 | 6% | 56% | 15.81 | 6 |
 | defense allows | Deep right | 9 | 4% | 56% | 12.56 | 4 |
 
-### NYG lines (depth chart as of 2026-12-07T07:01:05Z)
+### NYG lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Andrew Thomas, LG Jon Runyan, C Bryan Hudson, RG Francis Mauigoa, RT Jermaine Eluemunor.  
 Defensive front: LDE Shelby Harris, NT DJ Reader, RDE Bobby Jamison-Travis, WLB Kayvon Thibodeaux, SLB Abdul Carter.
@@ -364,7 +402,7 @@ Defensive front: LDE Shelby Harris, NT DJ Reader, RDE Bobby Jamison-Travis, WLB 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Jaxson Dart (QB) Injured Reserve; Korie Black (CB) Injured Reserve; Colton Hood (CB) Questionable; Tavierre Thomas (S) Out; Francis Mauigoa (OT) Out; Abdul Carter (LB) Out; Cam Skattebo (RB) Out; Tyrone Tracy Jr. (RB) Injured Reserve.
+ESPN live list (designations only): Jaxson Dart (QB) Injured Reserve; Korie Black (CB) Injured Reserve; Colton Hood (CB) Questionable; Cam Skattebo (RB) Questionable; Tyrone Tracy Jr. (RB) Injured Reserve; Tavierre Thomas (S) Questionable; Francis Mauigoa (OT) Questionable; Abdul Carter (LB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -374,39 +412,38 @@ A player missing from the report is UNKNOWN, not healthy. Final inactives post a
 Arrived: Von Miller (LB) from DAL; LaJohntay Wester (WR) from BAL.  
 Left for another team: Jason Pinnock (DB) to GB.
 
-## SEA (last 8 games: weeks 4, 5, 6, 7, 8, 9, 10, 12)
+## SEA (last 8 games: weeks 5, 6, 7, 8, 9, 10, 12, 13)
 
 ### SEA defense: what it allows (rank 1 = best defense)
 
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
-| Points allowed / game | 18.1 | 7/32 | 22.9 |
-| Pass yards allowed / game | 178.9 | 1/32 | 233.6 |
-| Yards per pass attempt allowed | 5.75 | 1/32 | 7.27 |
-| Rush yards allowed / game | 78.2 | 6/32 | 100.9 |
-| Yards per carry allowed | 3.42 | 5/32 | 4.07 |
-| RB rush yards allowed / game | 66.9 | 5/32 | 93.9 |
-| WR yards allowed / game | 98.8 | 1/32 | 147.8 |
-| WR receptions allowed / game | 8.6 | 2/32 | 11.1 |
-| TE yards allowed / game | 50.8 | 14/32 | 52.5 |
-| TE receptions allowed / game | 5.5 | 24/32 | 5.1 |
-| RB receiving yards allowed / game | 29.4 | 12/32 | 33.3 |
-| RB receptions allowed / game | 5.1 | 25/32 | 4.4 |
-| Explosive passes (20+) allowed / game | 2.25 | 4/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 0.88 | 7/32 | 1.23 |
-| Sack rate | 7.3% | 14/32 | 6.9% |
-| Pressure rate (sacks + hits) | 19.2% | 4/32 | 15.5% |
-| Third-down conversions allowed | 35.1% | 7/32 | 39.4% |
-| Red-zone TD rate allowed | 70.0% | 29/32 | 57.4% |
+| Points allowed / game | 16.5 | 3/32 | 22.9 |
+| Pass yards allowed / game | 181.9 | 1/32 | 233.5 |
+| Yards per pass attempt allowed | 5.96 | 1/32 | 7.28 |
+| Rush yards allowed / game | 71.4 | 5/32 | 100.7 |
+| Yards per carry allowed | 3.19 | 2/32 | 4.06 |
+| RB rush yards allowed / game | 60.0 | 3/32 | 93.7 |
+| WR yards allowed / game | 104.4 | 1/32 | 147.7 |
+| WR receptions allowed / game | 9.5 | 5/32 | 11.1 |
+| TE yards allowed / game | 51.8 | 18/32 | 52.6 |
+| TE receptions allowed / game | 5.2 | 21/32 | 5.1 |
+| RB receiving yards allowed / game | 25.8 | 7/32 | 33.3 |
+| RB receptions allowed / game | 4.4 | 17/32 | 4.3 |
+| Explosive passes (20+) allowed / game | 2.12 | 4/32 | 2.98 |
+| Explosive runs (15+) allowed / game | 0.50 | 3/32 | 1.21 |
+| Sack rate | 6.8% | 17/32 | 6.9% |
+| Pressure rate (sacks + hits) | 17.6% | 7/32 | 15.5% |
+| Third-down conversions allowed | 36.7% | 10/32 | 39.4% |
+| Red-zone TD rate allowed | 60.0% | 18/32 | 57.1% |
 | Takeaways / game | 1.00 | 19/32 | 1.23 |
 
-Blitz rate 24.5% and play-action faced 25.5% on 286 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.6 per game, 34.5% completed.
+Blitz rate 21.6% and play-action faced 21.9% on 278 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.2 per game, 34.6% completed.
 
 ### SEA defense, game by game
 
 | Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 4 | vs LAC | 23 | 189 | 110 | 109 | 5-110 | 5-36 | 9-43 | 3 | 3 | 4 |
 | 5 | vs SF | 32 | 189 | 90 | 84 | 11-150 | 5-24 | 3-15 | 3 | 0 | 3 |
 | 6 | @ DEN | 17 | 107 | 72 | 72 | 9-58 | 2-13 | 6-36 | 0 | 1 | 2 |
 | 7 | vs KC | 3 | 165 | 36 | 36 | 6-39 | 7-88 | 6-38 | 0 | 0 | 1 |
@@ -414,12 +451,12 @@ Blitz rate 24.5% and play-action faced 25.5% on 286 charted dropbacks (FTN). Dee
 | 9 | vs ARI | 3 | 166 | 50 | 46 | 9-93 | 10-73 | 2-0 | 2 | 1 | 3 |
 | 10 | @ LV | 13 | 143 | 54 | 41 | 5-40 | 5-47 | 7-56 | 2 | 0 | 6 |
 | 12 | @ SF | 20 | 225 | 89 | 61 | 10-139 | 3-60 | 5-26 | 4 | 1 | 1 |
+| 13 | vs DAL | 10 | 213 | 55 | 54 | 12-155 | 3-44 | 3-14 | 2 | 0 | 2 |
 
 ### Best individual lines allowed by SEA
 
 | Wk | Opp | Top receiver | Top rusher |
 |---|---|---|---|
-| 4 | LAC | T.Harris (WR) 3/5 for 60, 0 TD | O.Hampton (RB) 9 for 45, 1 TD |
 | 5 | SF | M.Evans (WR) 7/10 for 113, 1 TD | C.McCaffrey (RB) 11 for 68, 1 TD |
 | 6 | DEN | R.Harvey (RB) 3/4 for 31, 0 TD | J.Dobbins (RB) 17 for 41, 1 TD |
 | 7 | KC | T.Kelce (TE) 4/8 for 44, 0 TD | K.Walker (RB) 14 for 36, 0 TD |
@@ -427,74 +464,74 @@ Blitz rate 24.5% and play-action faced 25.5% on 286 charted dropbacks (FTN). Dee
 | 9 | ARI | Mi.Wilson (WR) 6/7 for 60, 0 TD | T.Allgeier (RB) 17 for 46, 0 TD |
 | 10 | LV | A.Jeanty (RB) 4/4 for 46, 0 TD | M.Washington (RB) 8 for 23, 0 TD |
 | 12 | SF | D.Samuel (WR) 6/8 for 87, 0 TD | C.McCaffrey (RB) 13 for 55, 0 TD |
+| 13 | DAL | C.Lamb (WR) 5/9 for 99, 1 TD | J.Williams (RB) 14 for 32, 0 TD |
 
 ### SEA run defense by direction
 
 | Direction | Carries | Yards | YPC | 15+ |
 |---|---|---|---|---|
-| middle | 51 | 121 | 2.37 | 0 |
-| left guard | 27 | 91 | 3.37 | 1 |
-| right tackle | 24 | 77 | 3.21 | 0 |
-| left end | 22 | 68 | 3.09 | 1 |
-| right end | 21 | 107 | 5.1 | 2 |
-| right guard | 21 | 85 | 4.05 | 1 |
-| left tackle | 16 | 76 | 4.75 | 1 |
+| middle | 56 | 134 | 2.39 | 0 |
+| left guard | 26 | 85 | 3.27 | 1 |
+| right guard | 23 | 75 | 3.26 | 0 |
+| right tackle | 23 | 68 | 2.96 | 0 |
+| left end | 18 | 67 | 3.72 | 1 |
+| right end | 17 | 74 | 4.35 | 1 |
+| left tackle | 15 | 67 | 4.47 | 1 |
 
 ### SEA defenders in coverage (Pro Football Reference)
 
 | Defender | G | Targets | Comp | Yards | Yds/tgt | TD | INT | Missed tkl |
 |---|---|---|---|---|---|---|---|---|
-| Ernest Jones | 8 | 44 | 31 | 273 | 6.2 | 0 | 1 | 7 |
-| Devon Witherspoon | 8 | 43 | 26 | 205 | 4.8 | 1 | 0 | 3 |
-| Josh Jobe | 8 | 42 | 26 | 271 | 6.5 | 1 | 1 | 3 |
-| Nick Emmanwori | 8 | 33 | 21 | 171 | 5.2 | 1 | 0 | 10 |
-| Julian Love | 8 | 23 | 14 | 188 | 8.2 | 1 | 0 | 4 |
+| Josh Jobe | 7 | 40 | 26 | 271 | 6.8 | 1 | 1 | 3 |
+| Ernest Jones | 7 | 39 | 28 | 259 | 6.6 | 0 | 0 | 6 |
+| Devon Witherspoon | 7 | 35 | 21 | 175 | 5.0 | 1 | 0 | 3 |
+| Nick Emmanwori | 7 | 29 | 18 | 148 | 5.1 | 1 | 0 | 10 |
+| Julian Love | 7 | 22 | 13 | 162 | 7.4 | 1 | 0 | 4 |
 | Ty Okada | 7 | 15 | 7 | 68 | 4.5 | 1 | 1 | 2 |
-| Drake Thomas | 6 | 13 | 9 | 46 | 3.5 | 0 | 1 | 5 |
-| Nehemiah Pritchett | 6 | 12 | 4 | 81 | 6.8 | 0 | 1 | 0 |
+| Drake Thomas | 5 | 10 | 7 | 44 | 4.4 | 0 | 0 | 4 |
+| Nehemiah Pritchett | 5 | 9 | 2 | 31 | 3.4 | 0 | 1 | 0 |
 | Tyrice Knight | 2 | 7 | 5 | 31 | 4.4 | 0 | 0 | 2 |
-| Byron Murphy | 7 | 4 | 4 | 23 | 5.8 | 0 | 0 | 0 |
+| Byron Murphy | 6 | 4 | 4 | 23 | 5.8 | 0 | 0 | 0 |
 
 ### SEA pass rushers
 
 | Defender | G | Pressures | Sacks | Hurries | Blitzes |
 |---|---|---|---|---|---|
-| DeMarcus Lawrence | 8 | 14 | 2.0 | 8 | 10 |
-| Byron Murphy | 7 | 11 | 5.0 | 4 | 0 |
-| Nick Emmanwori | 8 | 11 | 2.0 | 2 | 43 |
-| Derick Hall | 8 | 10 | 3.0 | 3 | 10 |
-| Leonard Williams | 6 | 10 | 0.0 | 4 | 0 |
-| Dante Fowler | 5 | 5 | 2.0 | 2 | 3 |
-| Uchenna Nwosu | 5 | 5 | 1.0 | 2 | 7 |
-| Ernest Jones | 8 | 4 | 3.0 | 1 | 23 |
+| DeMarcus Lawrence | 7 | 13 | 2.0 | 7 | 10 |
+| Byron Murphy | 6 | 10 | 4.0 | 4 | 0 |
+| Derick Hall | 7 | 10 | 3.0 | 3 | 10 |
+| Nick Emmanwori | 7 | 9 | 1.0 | 2 | 38 |
+| Leonard Williams | 5 | 8 | 0.0 | 3 | 0 |
+| Dante Fowler | 4 | 4 | 2.0 | 1 | 3 |
+| Devon Witherspoon | 7 | 3 | 2.0 | 0 | 7 |
+| Ernest Jones | 7 | 3 | 2.0 | 1 | 20 |
 
 ### SEA offense: what it produces (rank 1 = best offense)
 
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
-| Points / game | 20.6 | 23/32 | 23.0 |
-| Pass yards / game | 214.0 | 21/32 | 233.4 |
-| Yards per pass attempt | 7.32 | 17/32 | 7.25 |
-| Rush yards / game | 105.6 | 12/32 | 101.5 |
-| Yards per carry | 3.89 | 19/32 | 4.07 |
-| RB rush yards / game | 94.4 | 15/32 | 94.4 |
-| WR yards / game | 166.8 | 8/32 | 147.7 |
-| TE yards / game | 21.5 | 32/32 | 52.3 |
-| RB receiving yards / game | 25.8 | 25/32 | 33.5 |
-| Explosive passes (20+) / game | 2.75 | 21/32 | 2.99 |
-| Explosive runs (15+) / game | 1.38 | 11/32 | 1.24 |
-| Sack rate allowed | 10.2% | 30/32 | 6.9% |
-| Pressure rate allowed (sacks + hits) | 20.4% | 31/32 | 15.5% |
-| Third-down conversion rate | 42.5% | 11/32 | 39.3% |
-| Red-zone TD rate | 50.0% | 22/32 | 56.9% |
+| Points / game | 21.4 | 21/32 | 23.0 |
+| Pass yards / game | 210.1 | 23/32 | 232.9 |
+| Yards per pass attempt | 7.44 | 17/32 | 7.25 |
+| Rush yards / game | 114.1 | 8/32 | 101.8 |
+| Yards per carry | 4.02 | 18/32 | 4.07 |
+| RB rush yards / game | 106.8 | 6/32 | 94.8 |
+| WR yards / game | 160.6 | 9/32 | 147.0 |
+| TE yards / game | 24.2 | 31/32 | 52.4 |
+| RB receiving yards / game | 25.2 | 27/32 | 33.5 |
+| Explosive passes (20+) / game | 2.62 | 22/32 | 2.98 |
+| Explosive runs (15+) / game | 1.25 | 16/32 | 1.23 |
+| Sack rate allowed | 9.8% | 30/32 | 6.9% |
+| Pressure rate allowed (sacks + hits) | 19.2% | 28/32 | 15.5% |
+| Third-down conversion rate | 44.7% | 4/32 | 39.4% |
+| Red-zone TD rate | 54.5% | 18/32 | 56.8% |
 
-Neutral-situation pass rate 45.1%; 61.5 plays per game; target share WR 66% / TE 17% / RB 16%.
+Neutral-situation pass rate 43.4%; 61.5 plays per game; target share WR 66% / TE 18% / RB 16%.
 
 ### SEA offense, game by game
 
 | Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks taken |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 4 | vs LAC | 30 | 168 | 132 | 99 | 8-115 | 1-12 | 4-41 | 4 | 3 | 3 |
 | 5 | vs SF | 29 | 195 | 84 | 68 | 9-140 | 3-20 | 6-35 | 3 | 1 | 5 |
 | 6 | @ DEN | 14 | 278 | 94 | 92 | 23-263 | 3-16 | 1--1 | 2 | 1 | 5 |
 | 7 | vs KC | 20 | 257 | 136 | 119 | 13-171 | 5-59 | 2-27 | 4 | 1 | 0 |
@@ -502,8 +539,9 @@ Neutral-situation pass rate 45.1%; 61.5 plays per game; target share WR 66% / TE
 | 9 | vs ARI | 17 | 175 | 108 | 101 | 12-105 | 2-7 | 5-63 | 0 | 1 | 0 |
 | 10 | @ LV | 21 | 240 | 145 | 130 | 10-213 | 3-19 | 1-8 | 4 | 3 | 3 |
 | 12 | @ SF | 17 | 211 | 85 | 85 | 11-176 | 4-16 | 4-19 | 3 | 1 | 9 |
+| 13 | vs DAL | 36 | 137 | 200 | 198 | 5-66 | 1-34 | 4-37 | 3 | 2 | 1 |
 
-**QB S.Darnold** (6 games): 114/188, 1297 yds, 8 TD, 9 INT, 25 sacks, 6.90 yds/att, depth of target 6.8, pressured on 23.0% of dropbacks. Yards by game: W4 168, W5 195, W6 278, W7 257, W8 188, W12 211.
+**QB S.Darnold** (6 games): 111/180, 1266 yds, 6 TD, 8 INT, 23 sacks, 7.03 yds/att, depth of target 6.8, pressured on 21.7% of dropbacks. Yards by game: W5 195, W6 278, W7 257, W8 188, W12 211, W13 137.
 
 **QB D.Lock** (2 games): 33/45, 415 yds, 3 TD, 0 INT, 3 sacks, 9.22 yds/att, depth of target 7.5, pressured on 14.6% of dropbacks. Yards by game: W9 175, W10 240.
 
@@ -511,65 +549,65 @@ Neutral-situation pass rate 45.1%; 61.5 plays per game; target share WR 66% / TE
 
 | Player | Pos | G | Tgt | Rec | Yds | TD | Tgt share | Air share | aDOT | RZ tgt | 20+ | Yards by game |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| J.Smith-Njigba | WR | 8 | 81 | 59 | 940 | 5 | 36% | 54% | 10.9 | 4 | 17 | 76 102 134 150 118 51 171 138 |
-| A.Barner | TE | 8 | 35 | 22 | 155 | 1 | 16% | 6% | 3.0 | 7 | 0 | 12 20 16 42 23 7 19 16 |
-| C.Kupp | WR | 8 | 30 | 19 | 209 | 3 | 13% | 14% | 7.8 | 5 | 1 | 13 15 50 20 7 32 34 38 |
-| R.Shaheed | WR | 6 | 21 | 11 | 118 | 0 | 9% | 16% | 12.1 | 2 | 3 | 20 23 66 1 8 0 |
-| T.Horton | WR | 5 | 16 | 7 | 67 | 1 | 7% | 7% | 7.5 | 2 | 0 | 6 13 0 26 22 |
-| J.Price | RB | 4 | 10 | 8 | 77 | 0 | 4% | 1% | 2.2 | 0 | 0 | 8 54 8 7 |
-| Z.Charbonnet | RB | 3 | 9 | 7 | 27 | 0 | 4% | -0% | -0.2 | 2 | 0 | 6 9 12 |
-| E.Wilson | RB | 4 | 8 | 6 | 65 | 1 | 4% | -1% | -2.1 | 0 | 1 | 39 11 0 15 |
-| G.Holani | RB | 4 | 8 | 6 | 38 | 0 | 4% | 1% | 1.2 | 1 | 0 | 2 24 12 0 |
+| J.Smith-Njigba | WR | 8 | 78 | 56 | 896 | 5 | 36% | 56% | 11.2 | 3 | 16 | 102 134 150 118 51 171 138 32 |
+| A.Barner | TE | 8 | 34 | 22 | 177 | 1 | 16% | 7% | 3.3 | 6 | 1 | 20 16 42 23 7 19 16 34 |
+| C.Kupp | WR | 8 | 29 | 19 | 208 | 3 | 13% | 14% | 7.6 | 5 | 1 | 15 50 20 7 32 34 38 12 |
+| R.Shaheed | WR | 6 | 21 | 12 | 120 | 0 | 10% | 13% | 9.9 | 3 | 2 | 23 66 1 8 0 22 |
+| T.Horton | WR | 4 | 15 | 6 | 61 | 0 | 7% | 7% | 7.7 | 1 | 0 | 13 0 26 22 |
+| Z.Charbonnet | RB | 4 | 11 | 9 | 41 | 0 | 5% | -1% | -0.9 | 2 | 1 | 6 9 12 14 |
+| J.Price | RB | 4 | 10 | 8 | 77 | 0 | 5% | 1% | 2.2 | 0 | 0 | 8 54 8 7 |
+| G.Holani | RB | 3 | 7 | 5 | 36 | 0 | 3% | 1% | 1.1 | 1 | 0 | 24 12 0 |
+| E.Wilson | RB | 4 | 5 | 4 | 41 | 0 | 2% | 0% | 0.0 | 0 | 0 | 11 0 15 15 |
 
 ### SEA rushers
 
 | Player | Pos | G | Car | Yds | YPC | TD | Carry share | RZ car | 15+ | Yards by game |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E.Wilson | RB | 4 | 79 | 294 | 3.72 | 3 | 36% | 8 | 3 | 81 61 52 100 |
-| Z.Charbonnet | RB | 4 | 57 | 252 | 4.42 | 0 | 26% | 3 | 3 | 23 77 94 58 |
-| J.Price | RB | 4 | 36 | 116 | 3.22 | 1 | 17% | 6 | 0 | 29 24 36 27 |
-| G.Holani | RB | 5 | 22 | 65 | 2.95 | 1 | 10% | 3 | 0 | 18 7 20 11 9 |
+| Z.Charbonnet | RB | 5 | 80 | 363 | 4.54 | 2 | 35% | 15 | 4 | 23 77 94 58 111 |
+| E.Wilson | RB | 4 | 72 | 300 | 4.17 | 2 | 32% | 7 | 2 | 61 52 100 87 |
+| J.Price | RB | 4 | 36 | 116 | 3.22 | 1 | 16% | 6 | 0 | 29 24 36 27 |
+| G.Holani | RB | 4 | 15 | 47 | 3.13 | 1 | 7% | 3 | 0 | 7 20 11 9 |
 | V.Jones | RB | 2 | 9 | 28 | 3.11 | 0 | 4% | 2 | 0 | 20 8 |
 
 ### SEA run game by direction
 
 | Direction | Carries | Yards | YPC | 15+ |
 |---|---|---|---|---|
-| middle | 70 | 277 | 3.96 | 2 |
-| right end | 38 | 138 | 3.63 | 1 |
-| right guard | 34 | 98 | 2.88 | 0 |
-| left end | 27 | 158 | 5.85 | 4 |
-| left guard | 17 | 76 | 4.47 | 0 |
-| left tackle | 16 | 56 | 3.5 | 2 |
-| right tackle | 15 | 42 | 2.8 | 0 |
+| middle | 74 | 295 | 3.99 | 2 |
+| right end | 38 | 213 | 5.61 | 3 |
+| left end | 31 | 123 | 3.97 | 2 |
+| right guard | 31 | 85 | 2.74 | 0 |
+| left guard | 20 | 81 | 4.05 | 0 |
+| left tackle | 18 | 62 | 3.44 | 1 |
+| right tackle | 15 | 54 | 3.6 | 0 |
 
 ### SEA by formation and pass zone
 
 | Side | Formation | Plays | Share | Pass rate | Yards / play | EPA / play |
 |---|---|---|---|---|---|---|
-| offense | Shotgun | 246 | 50% | 78% | 5.77 | 0.003 |
-| offense | Under center | 222 | 45% | 30% | 4.57 | -0.09 |
-| offense | No huddle | 24 | 5% | 75% | 2.38 | -0.215 |
-| defense vs | Shotgun | 281 | 60% | 74% | 4.9 | -0.01 |
-| defense vs | Under center | 168 | 36% | 37% | 3.49 | -0.094 |
-| defense vs | No huddle | 20 | 4% | 75% | 1.65 | -0.565 |
+| offense | Under center | 235 | 48% | 26% | 4.66 | -0.07 |
+| offense | Shotgun | 234 | 48% | 80% | 5.95 | 0.044 |
+| offense | No huddle | 23 | 5% | 78% | 2.35 | -0.216 |
+| defense vs | Shotgun | 276 | 60% | 76% | 5.11 | -0.024 |
+| defense vs | Under center | 163 | 36% | 34% | 3.3 | -0.122 |
+| defense vs | No huddle | 18 | 4% | 67% | 1.39 | -0.391 |
 
 | Side | Pass zone | Attempts | Share | Completion | Yards / attempt | 20+ |
 |---|---|---|---|---|---|---|
-| offense | Short left | 70 | 30% | 66% | 5.91 | 0 |
-| offense | Short middle | 45 | 19% | 58% | 6.51 | 2 |
-| offense | Short right | 86 | 37% | 69% | 5.2 | 4 |
-| offense | Deep left | 13 | 6% | 46% | 15.08 | 6 |
-| offense | Deep middle | 9 | 4% | 56% | 20.11 | 5 |
-| offense | Deep right | 11 | 5% | 46% | 16.45 | 5 |
-| defense allows | Short left | 60 | 24% | 65% | 4.92 | 2 |
-| defense allows | Short middle | 56 | 22% | 64% | 5.95 | 3 |
-| defense allows | Short right | 87 | 35% | 70% | 4.17 | 0 |
-| defense allows | Deep left | 14 | 6% | 36% | 8.71 | 5 |
+| offense | Short left | 67 | 30% | 69% | 6.31 | 1 |
+| offense | Short middle | 42 | 19% | 57% | 6.45 | 2 |
+| offense | Short right | 84 | 37% | 68% | 4.76 | 2 |
+| offense | Deep left | 14 | 6% | 50% | 15.36 | 6 |
+| offense | Deep middle | 10 | 4% | 60% | 20.5 | 6 |
+| offense | Deep right | 9 | 4% | 44% | 18.56 | 4 |
+| defense allows | Short left | 65 | 27% | 63% | 4.66 | 2 |
+| defense allows | Short middle | 52 | 21% | 65% | 6.19 | 3 |
+| defense allows | Short right | 82 | 34% | 73% | 4.56 | 0 |
+| defense allows | Deep left | 15 | 6% | 40% | 12.6 | 6 |
 | defense allows | Deep middle | 12 | 5% | 67% | 15.33 | 5 |
-| defense allows | Deep right | 20 | 8% | 25% | 6.7 | 3 |
+| defense allows | Deep right | 18 | 7% | 22% | 4.61 | 1 |
 
-### SEA lines (depth chart as of 2026-12-07T07:01:05Z)
+### SEA lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Charles Cross, LG Quenton Nelson, C Jalen Sundell, RG Grey Zabel, RT Abraham Lucas.  
 Defensive front: LDE Leonard Williams, NT Byron Murphy II, RDE Jarran Reed, WLB DeMarcus Lawrence, SLB Uchenna Nwosu.
@@ -578,7 +616,7 @@ Defensive front: LDE Leonard Williams, NT Byron Murphy II, RDE Jarran Reed, WLB 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Chris Stoll (LS) Injured Reserve; Drew Lock (QB) Injured Reserve; Abraham Lucas (OT) Out; Chase Lundt (OT) Out; Jadarian Price (RB) Out; Jarran Reed (DT) Out; Anthony Bradford (G) Out; Nick Mullens (QB) Out.
+ESPN live list (designations only): Chris Stoll (LS) Injured Reserve; Drew Lock (QB) Injured Reserve; Jadarian Price (RB) Out; Anthony Bradford (G) Out; Abraham Lucas (OT) Questionable; Jarran Reed (DT) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -614,7 +652,7 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 | 10 | Offensive line, pass rush, coaching | PARTIAL | Depth-chart line, pressure allowed, run yards by direction, pass-rush leaders. No line grades. |
 | 11 | Injury and depth chart | PARTIAL | Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures. |
 | 12 | Weather, roof, travel | AUTO | Roof, surface, rest days, site; National Weather Service kickoff forecast: OK. |
-| 13 | Timestamped book prices | PARTIAL | Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, no player props in this run. No FTN model, no true opening line. |
+| 13 | Timestamped book prices | PARTIAL | Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, player props. No FTN model, no true opening line. |
 | 14 | Projection and simulation | PARTIAL_RESEARCH_ONLY | Period-engine team scores; player baselines. Not the three-model consensus; not validated. |
 | 15 | Final inactive pregame freeze | PENDING | Inactives post about 90 minutes before kickoff. Re-run or check them by hand before any final call. |
 
@@ -622,20 +660,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-08T04:13:58+00:00 | f305401874b4 |
-| pbp | OK | 2026-12-08T04:13:59+00:00 | ad04c6f86ef9 |
-| rosters | OK | 2026-12-08T04:13:59+00:00 | 6e095ce74933 |
-| injuries | OK | 2026-12-08T04:13:59+00:00 | feed2356ace4 |
-| depth_charts | OK | 2026-12-08T04:14:00+00:00 | 1ec45329b440 |
-| snap_counts | OK | 2026-12-08T04:14:00+00:00 | cf84e7e34cbc |
-| ftn | OK | 2026-12-08T04:14:00+00:00 | 3c1438ae1b3a |
-| pfr_def | OK | 2026-12-08T04:14:01+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-08T04:14:01+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-08T04:14:01+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-08T04:14:02+00:00 | 2d12962cdd8e |
-| ngs_rushing | OK | 2026-12-08T04:14:02+00:00 | b3535f002c8c |
-| ngs_passing | OK | 2026-12-08T04:14:02+00:00 | f20ab743759b |
-| espn_injuries | OK | 2026-12-08T04:14:04+00:00 |  |
+| games | OK | 2026-12-09T01:33:50+00:00 | f5a725ba634f |
+| pbp | OK | 2026-12-09T01:33:50+00:00 | 23b879079d91 |
+| rosters | OK | 2026-12-09T01:33:50+00:00 | 75f1a3d7143c |
+| injuries | OK | 2026-12-09T01:33:50+00:00 | 0309ac9571d2 |
+| depth_charts | OK | 2026-12-09T01:33:51+00:00 | 5bf521fb1efb |
+| snap_counts | OK | 2026-12-09T01:33:51+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-09T01:33:51+00:00 | e7ec01d1f998 |
+| pfr_def | OK | 2026-12-09T01:33:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-09T01:33:51+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-09T01:33:51+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-09T01:33:52+00:00 | 7985253e9da6 |
+| ngs_rushing | OK | 2026-12-09T01:33:52+00:00 | 209cf059c4f7 |
+| ngs_passing | OK | 2026-12-09T01:33:52+00:00 | ef04f122c02c |
+| espn_injuries | OK | 2026-12-09T01:33:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

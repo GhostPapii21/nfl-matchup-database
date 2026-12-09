@@ -2,47 +2,47 @@
 
 **Sunday 2026-12-13, 13:00 ET.** Site: Home; roof: outdoors; surface: grass. Rest: IND 14 days, PHI 7 days. Listed QBs: Anthony Richardson (IND), Joe Milton III (PHI).
 
-Market (schedule consensus, not a timestamped quote): PHI -3, total 41.5.
+Market (schedule consensus, not a timestamped quote): PHI -2.5, total 41.5.
 
-Generated 2026-12-08T04:14:25+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-09T01:34:10+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-08T04:14:22+00:00 UTC. At kickoff: 57 F, wind 5 mph S, 4% chance of precipitation, Sunny. During the game: low 57 F, wind up to 5 mph, precipitation chance up to 4%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-09T01:34:08+00:00 UTC. At kickoff: 55 F, wind 5 mph S, 1% chance of precipitation, Sunny. During the game: low 55 F, wind up to 5 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-08T04:08:20Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-09T01:27:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | PHI -3 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| spread | pinnacle | PHI -3 | -101 | -111 | 48.9% | 51.1% | 2.9% | 2026-12-08T04:08:20+00:00 |
-| spread | consensus | PHI -3 | -107 | -111 | 49.6% | 50.4% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| spread | draftkings | PHI -3 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| spread | betmgm | PHI -3 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-08T04:08:20+00:00 |
-| spread | williamhill_us | PHI -3 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| spread | open | PHI -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| spread | betrivers | PHI -3.5 | +106 | -130 | 46.2% | 53.8% | 5.1% | 2026-12-08T04:08:20+00:00 |
-| spread | bet365 | PHI -3.5 | +108 | -128 | 46.1% | 53.9% | 4.2% | 2026-12-08T04:08:20+00:00 |
-| total | fanduel | Over 40.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-08T04:08:20+00:00 |
-| total | pinnacle | Over 41 | -110 | -106 | 50.4% | 49.5% | 3.8% | 2026-12-08T04:08:20+00:00 |
-| total | consensus | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| total | draftkings | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-08T04:08:20+00:00 |
-| total | betrivers | Over 41.5 | -105 | -118 | 48.6% | 51.4% | 5.3% | 2026-12-08T04:08:20+00:00 |
-| total | bet365 | Over 41.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-08T04:08:20+00:00 |
-| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| total | betmgm | Over 41 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-08T04:08:20+00:00 |
-| total | williamhill_us | Over 41 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-08T04:08:20+00:00 |
-| moneyline | fanduel | PHI | -168 | +142 | 60.3% | 39.7% | 4.0% | 2026-12-08T04:08:20+00:00 |
-| moneyline | pinnacle | PHI | -155 | +137 | 59.0% | 41.0% | 3.0% | 2026-12-08T04:08:20+00:00 |
-| moneyline | consensus | PHI | -162 | +135 | 59.2% | 40.8% | 4.4% | 2026-12-08T04:08:20+00:00 |
-| moneyline | open | PHI | -250 | +205 | 68.5% | 31.5% | 4.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | draftkings | PHI | -158 | +133 | 58.8% | 41.2% | 4.2% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betrivers | PHI | -167 | +135 | 59.5% | 40.5% | 5.1% | 2026-12-08T04:08:20+00:00 |
-| moneyline | betmgm | PHI | -160 | +135 | 59.1% | 40.9% | 4.1% | 2026-12-08T04:08:20+00:00 |
-| moneyline | bet365 | PHI | -165 | +140 | 59.9% | 40.1% | 3.9% | 2026-12-08T04:08:20+00:00 |
-| moneyline | williamhill_us | PHI | -164 | +138 | 59.7% | 40.4% | 4.1% | 2026-12-08T04:08:20+00:00 |
+| spread | fanduel | PHI -2.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-09T01:27:21+00:00 |
+| spread | pinnacle | PHI -2.5 | -117 | +103 | 52.3% | 47.7% | 3.2% | 2026-12-09T01:27:21+00:00 |
+| spread | consensus | PHI -2.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-09T01:27:21+00:00 |
+| spread | draftkings | PHI -2.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| spread | betrivers | PHI -2.5 | -118 | -105 | 51.4% | 48.6% | 5.3% | 2026-12-09T01:27:21+00:00 |
+| spread | betmgm | PHI -2.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | bet365 | PHI -2.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-09T01:27:21+00:00 |
+| spread | williamhill_us | PHI -2.5 | -117 | -104 | 51.4% | 48.6% | 4.9% | 2026-12-09T01:27:21+00:00 |
+| spread | open | PHI -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | fanduel | Over 41.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-09T01:27:21+00:00 |
+| total | pinnacle | Over 41.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | consensus | Over 41.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| total | draftkings | Over 41.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-09T01:27:21+00:00 |
+| total | betrivers | Over 41.5 | -106 | -117 | 48.8% | 51.2% | 5.4% | 2026-12-09T01:27:21+00:00 |
+| total | betmgm | Over 41.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| total | bet365 | Over 41.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-09T01:27:21+00:00 |
+| total | williamhill_us | Over 41.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-09T01:27:21+00:00 |
+| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
+| moneyline | fanduel | PHI | -146 | +124 | 57.1% | 42.9% | 4.0% | 2026-12-09T01:27:21+00:00 |
+| moneyline | pinnacle | PHI | -148 | +131 | 58.0% | 42.0% | 3.0% | 2026-12-09T01:27:21+00:00 |
+| moneyline | consensus | PHI | -146 | +122 | 56.9% | 43.1% | 4.4% | 2026-12-09T01:27:21+00:00 |
+| moneyline | open | PHI | -250 | +205 | 68.5% | 31.5% | 4.2% | 2026-12-09T01:27:21+00:00 |
+| moneyline | draftkings | PHI | -143 | +121 | 56.5% | 43.5% | 4.1% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betrivers | PHI | -150 | +120 | 56.9% | 43.1% | 5.5% | 2026-12-09T01:27:21+00:00 |
+| moneyline | betmgm | PHI | -145 | +120 | 56.6% | 43.4% | 4.6% | 2026-12-09T01:27:21+00:00 |
+| moneyline | bet365 | PHI | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-09T01:27:21+00:00 |
+| moneyline | williamhill_us | PHI | -145 | +124 | 57.0% | 43.0% | 3.8% | 2026-12-09T01:27:21+00:00 |
 
 Player props: OK.
 
@@ -52,36 +52,36 @@ Player props: OK.
 
 | Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
 |---|---|---|---|---|---|
-| PHI DEFENCE WEAK SPOT | wide receiver yards | 112.0 | 198.6 | 147.8 | IND offence ranks 30 of 32, PHI defence ranks 31 of 32 (1 = best at its own job) |
-| PHI DEFENCE ADVANTAGE | tight end yards | 36.8 | 47.5 | 52.5 | IND offence ranks 23 of 32, PHI defence ranks 8 of 32 (1 = best at its own job) |
+| PHI DEFENCE WEAK SPOT | wide receiver yards | 112.0 | 198.6 | 147.7 | IND offence ranks 30 of 32, PHI defence ranks 31 of 32 (1 = best at its own job) |
+| PHI DEFENCE ADVANTAGE | tight end yards | 36.8 | 47.5 | 52.6 | IND offence ranks 23 of 32, PHI defence ranks 8 of 32 (1 = best at its own job) |
 | PHI DEFENCE STRENGTH | running back receiving yards | 30.5 | 12.9 | 33.3 | IND offence ranks 18 of 32, PHI defence ranks 1 of 32 (1 = best at its own job) |
-| IND OFFENCE ADVANTAGE | running back rushing yards | 104.6 | 110.5 | 93.9 | IND offence ranks 8 of 32, PHI defence ranks 25 of 32 (1 = best at its own job) |
+| IND OFFENCE ADVANTAGE | running back rushing yards | 104.6 | 110.5 | 93.7 | IND offence ranks 10 of 32, PHI defence ranks 25 of 32 (1 = best at its own job) |
 | PHI DEFENCE WEAK SPOT | explosive passes (20+) | 2.1 | 4.0 | 3.0 | IND offence ranks 26 of 32, PHI defence ranks 31 of 32 (1 = best at its own job) |
-| PHI DEFENCE STRENGTH | explosive runs (15+) | 1.8 | 0.8 | 1.2 | IND offence ranks 5 of 32, PHI defence ranks 4 of 32 (1 = best at its own job) |
-| PHI DEFENCE WEAK SPOT | passing yards | 178.2 | 259.0 | 233.6 | IND offence ranks 31 of 32, PHI defence ranks 27 of 32 (1 = best at its own job) |
+| PHI DEFENCE STRENGTH | explosive runs (15+) | 1.8 | 0.8 | 1.2 | IND offence ranks 5 of 32, PHI defence ranks 5 of 32 (1 = best at its own job) |
+| PHI DEFENCE WEAK SPOT | passing yards | 178.2 | 259.0 | 233.5 | IND offence ranks 31 of 32, PHI defence ranks 27 of 32 (1 = best at its own job) |
 | PHI DEFENCE WEAK SPOT | points | 17.4 | 27.6 | 22.9 | IND offence ranks 27 of 32, PHI defence ranks 26 of 32 (1 = best at its own job) |
 | IND OFFENCE WEAK SPOT | third-down conversions | 31.7% | 39.5% | 39.4% | IND offence ranks 30 of 32, PHI defence ranks 17 of 32 (1 = best at its own job) |
-| PHI DEFENCE ADVANTAGE | red-zone touchdowns | 44.4% | 53.6% | 57.4% | IND offence ranks 28 of 32, PHI defence ranks 10 of 32 (1 = best at its own job) |
+| PHI DEFENCE ADVANTAGE | red-zone touchdowns | 44.4% | 53.6% | 57.1% | IND offence ranks 28 of 32, PHI defence ranks 10 of 32 (1 = best at its own job) |
 
 ### PHI offense vs IND defense
 
 | Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
 |---|---|---|---|---|---|
-| IND DEFENCE STRENGTH | tight end yards | 43.5 | 41.1 | 52.5 | PHI offence ranks 21 of 32, IND defence ranks 4 of 32 (1 = best at its own job) |
+| IND DEFENCE STRENGTH | tight end yards | 43.5 | 41.1 | 52.6 | PHI offence ranks 21 of 32, IND defence ranks 4 of 32 (1 = best at its own job) |
 | PHI OFFENCE WEAK SPOT | running back receiving yards | 17.1 | 34.9 | 33.3 | PHI offence ranks 32 of 32, IND defence ranks 18 of 32 (1 = best at its own job) |
-| IND DEFENCE WEAK SPOT | running back rushing yards | 66.9 | 113.8 | 93.9 | PHI offence ranks 30 of 32, IND defence ranks 28 of 32 (1 = best at its own job) |
+| IND DEFENCE WEAK SPOT | running back rushing yards | 66.9 | 113.8 | 93.7 | PHI offence ranks 30 of 32, IND defence ranks 28 of 32 (1 = best at its own job) |
 | IND DEFENCE WEAK SPOT | explosive passes (20+) | 2.2 | 3.6 | 3.0 | PHI offence ranks 24 of 32, IND defence ranks 25 of 32 (1 = best at its own job) |
-| IND DEFENCE ADVANTAGE | passing yards | 206.8 | 218.1 | 233.6 | PHI offence ranks 26 of 32, IND defence ranks 9 of 32 (1 = best at its own job) |
-| IND DEFENCE WEAK SPOT | points | 21.1 | 28.4 | 22.9 | PHI offence ranks 21 of 32, IND defence ranks 29 of 32 (1 = best at its own job) |
+| IND DEFENCE ADVANTAGE | passing yards | 206.8 | 218.1 | 233.5 | PHI offence ranks 26 of 32, IND defence ranks 9 of 32 (1 = best at its own job) |
+| IND DEFENCE WEAK SPOT | points | 21.1 | 28.4 | 22.9 | PHI offence ranks 22 of 32, IND defence ranks 29 of 32 (1 = best at its own job) |
 | IND DEFENCE ADVANTAGE | third-down conversions | 36.4% | 35.1% | 39.4% | PHI offence ranks 24 of 32, IND defence ranks 6 of 32 (1 = best at its own job) |
-| PHI OFFENCE STRENGTH | red-zone touchdowns | 78.6% | 58.8% | 57.4% | PHI offence ranks 1 of 32, IND defence ranks 16 of 32 (1 = best at its own job) |
+| PHI OFFENCE STRENGTH | red-zone touchdowns | 78.6% | 58.8% | 57.1% | PHI offence ranks 1 of 32, IND defence ranks 16 of 32 (1 = best at its own job) |
 
 ## Team score projection (research only)
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | IND 23.2 - PHI 23.6 | 46.8 | +0.4 | 57.5% | 46.1% | 62.7% | IND 11.8 - PHI 12.8 |
-| independent | IND 24.1 - PHI 21.7 | 45.8 | -2.4 | 41.0% | 32.8% | 60.9% | IND 13.4 - PHI 12.8 |
+| matchup_pair | IND 23.2 - PHI 23.6 | 46.8 | +0.4 | 57.5% | 50.0% | 62.7% | IND 11.8 - PHI 12.8 |
+| independent | IND 24.1 - PHI 21.7 | 45.8 | -2.4 | 41.0% | 34.6% | 60.9% | IND 13.4 - PHI 12.8 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -92,84 +92,84 @@ Bootstrap of each team's real quarter scores. 'matchup_pair' includes the oppone
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | T.Warren | TE | receiving yards | 6 | 35.3 | 0.952 | 5.0 | 9.0 | 13.1 | 17.1 | 18.1 | 31.4 |
-| T.Warren | TE | receptions | 6 | 3.6 | 0.931 | 1.2 | 1.4 | 1.6 | 1.9 | 2.3 | 3.7 |
+| T.Warren | TE | receptions | 6 | 3.6 | 0.932 | 1.2 | 1.4 | 1.6 | 1.9 | 2.3 | 3.7 |
 | K.Allen | WR | receiving yards | 5 | 55.7 | 1.15 | 31.0 | 32.2 | 33.4 | 34.5 | 35.6 | 51.7 |
-| K.Allen | WR | receptions | 5 | 5.8 | 1.09 | 3.5 | 3.7 | 3.9 | 4.1 | 4.4 | 5.5 |
+| K.Allen | WR | receptions | 5 | 5.8 | 1.09 | 3.5 | 3.7 | 3.9 | 4.1 | 4.4 | 5.4 |
 | J.Taylor | RB | receiving yards | 8 | 22.8 | 0.85 | 7.8 | 10.5 | 12.9 | 13.8 | 14.7 | 18.7 |
 | J.Taylor | RB | receptions | 8 | 2.7 | 0.85 | 1.7 | 1.7 | 1.7 | 1.7 | 1.7 | 2.5 |
 | J.Downs | WR | receiving yards | 5 | 32.5 | 1.15 | 21.8 | 23.0 | 24.1 | 25.3 | 26.4 | 27.6 |
 | J.Downs | WR | receptions | 5 | 3.5 | 1.09 | 2.4 | 2.6 | 2.8 | 3.1 | 3.3 | 3.3 |
 | L.Treadwell | WR | receiving yards | 8 | 16.6 | 1.15 | 0.0 | 0.0 | 0.7 | 5.5 | 10.3 | 21.3 |
 | L.Treadwell | WR | receptions | 8 | 1.4 | 1.09 | 0.0 | 0.0 | 0.1 | 0.4 | 0.8 | 1.6 |
-| J.Taylor | RB | rushing yards | 8 | 75.0 | 1.088 | 23.6 | 24.4 | 26.2 | 34.6 | 43.0 | 70.2 |
-| S.McGowan | RB | rushing yards | 7 | 39.6 | 1.088 | 10.6 | 13.5 | 16.4 | 19.8 | 23.4 | 31.6 |
-| A.Richardson | QB | passing yards | 3 | 94.7 | 1.054 | 0.8 | 1.7 | 2.5 | 3.4 | 4.2 | 8.4 |
+| J.Taylor | RB | rushing yards | 8 | 75.1 | 1.09 | 23.6 | 24.4 | 26.3 | 34.6 | 43.0 | 70.3 |
+| S.McGowan | RB | rushing yards | 7 | 39.7 | 1.09 | 10.6 | 13.5 | 16.5 | 19.8 | 23.4 | 31.6 |
+| A.Richardson | QB | passing yards | 3 | 94.7 | 1.055 | 0.8 | 1.7 | 2.5 | 3.4 | 4.2 | 8.4 |
 
 ### PHI offense vs IND defense
 
 | Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | M.Lemon | WR | receiving yards | 8 | 38.4 | 0.981 | 8.4 | 13.9 | 18.7 | 19.4 | 20.1 | 46.1 |
-| M.Lemon | WR | receptions | 8 | 4.0 | 0.905 | 1.5 | 2.2 | 2.7 | 2.7 | 2.7 | 4.5 |
+| M.Lemon | WR | receptions | 8 | 4.0 | 0.904 | 1.5 | 2.2 | 2.7 | 2.7 | 2.7 | 4.5 |
 | D.Smith | WR | receiving yards | 4 | 95.3 | 0.981 | 43.0 | 45.8 | 48.6 | 51.4 | 54.2 | 66.2 |
-| D.Smith | WR | receptions | 4 | 6.0 | 0.905 | 3.8 | 3.9 | 4.0 | 4.2 | 4.3 | 5.4 |
-| D.Goedert | TE | receiving yards | 7 | 33.0 | 0.892 | 13.6 | 19.3 | 24.9 | 28.2 | 30.3 | 33.9 |
-| D.Goedert | TE | receptions | 7 | 3.1 | 0.857 | 0.9 | 0.9 | 0.9 | 1.4 | 2.1 | 4.3 |
+| D.Smith | WR | receptions | 4 | 6.0 | 0.904 | 3.8 | 3.9 | 4.0 | 4.2 | 4.3 | 5.4 |
+| D.Goedert | TE | receiving yards | 7 | 33.0 | 0.891 | 13.6 | 19.2 | 24.9 | 28.2 | 30.3 | 33.9 |
+| D.Goedert | TE | receptions | 7 | 3.1 | 0.858 | 0.9 | 0.9 | 0.9 | 1.4 | 2.1 | 4.3 |
 | D.Cooper | WR | receiving yards | 8 | 29.2 | 0.981 | 10.5 | 12.3 | 13.9 | 14.9 | 15.9 | 21.6 |
-| D.Cooper | WR | receptions | 8 | 1.7 | 0.905 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 1.8 |
-| S.Barkley | RB | rushing yards | 6 | 56.7 | 1.105 | 11.9 | 16.0 | 20.2 | 24.3 | 26.5 | 50.9 |
-| D.Pierce | RB | rushing yards | 3 | 39.4 | 1.105 | 17.8 | 20.1 | 22.4 | 24.8 | 27.1 | 38.7 |
-| W.Shipley | RB | rushing yards | 4 | 28.9 | 1.105 | 7.1 | 7.6 | 8.1 | 8.6 | 9.1 | 22.1 |
-| E.Mitchell | RB | rushing yards | 3 | 18.2 | 1.105 | 7.2 | 7.7 | 8.3 | 8.8 | 9.4 | 12.2 |
+| D.Cooper | WR | receptions | 8 | 1.7 | 0.904 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 1.8 |
+| S.Barkley | RB | rushing yards | 6 | 56.7 | 1.107 | 11.9 | 16.1 | 20.2 | 24.4 | 26.6 | 50.9 |
+| D.Pierce | RB | rushing yards | 3 | 39.5 | 1.107 | 17.8 | 20.1 | 22.5 | 24.8 | 27.1 | 38.7 |
+| W.Shipley | RB | rushing yards | 4 | 28.9 | 1.107 | 7.1 | 7.6 | 8.1 | 8.6 | 9.1 | 22.1 |
+| E.Mitchell | RB | rushing yards | 3 | 18.2 | 1.107 | 7.2 | 7.7 | 8.3 | 8.9 | 9.4 | 12.2 |
 | T.McKee | QB | passing yards | 3 | 205.3 | 0.967 | 204.1 | 204.2 | 204.3 | 204.4 | 204.5 | 205.0 |
 
 The player's own games in the window (recency-weighted mean; percentiles of his game log), scaled by half of the opponent's allowed-per-game deviation from league average for that position, capped at +/-15%. This is NOT the three-model consensus and has not been validated against prices. Injury replacements, role changes and game script are not applied: the analyst must adjust for them.
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 4% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 1% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### IND passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 30.9 | 29.5 | 30.8 |
-| Team completion rate | 55.5% | 52.1% | 55.3% |
+| Team pass attempts | 30.9 | 29.5 | 30.9 |
+| Team completion rate | 55.5% | 52.1% | 55.4% |
 | Team completions | 17.1 | 15.4 | 17.1 |
-| Team pass yards | 178.2 | 152.3 | 177.2 |
-| A.Richardson completion rate (29 attempts, small sample) | 55.2% | 51.8% | 55.0% |
-| A.Richardson yards per attempt | 7.1 | 6.25 | 7.07 |
+| Team pass yards | 178.2 | 152.3 | 178.0 |
+| A.Richardson completion rate (29 attempts, small sample) | 55.2% | 51.8% | 55.1% |
+| A.Richardson yards per attempt | 7.1 | 6.25 | 7.09 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| T.Warren | TE | 6 | 18% | 7.2 / 4.0 / 38.5 | 6.9 / 3.6 / 32.6 | 7.2 / 4.0 / 38.3 |
-| K.Allen | WR | 5 | 16% | 7.6 / 5.4 / 50.2 | 7.3 / 4.8 / 42.6 | 7.6 / 5.4 / 49.9 |
-| J.Taylor | RB | 8 | 14% | 4.2 / 3.1 / 27.9 | 4.1 / 2.9 / 23.2 | 4.2 / 3.1 / 27.7 |
-| J.Downs | WR | 5 | 12% | 5.8 / 3.2 / 30.4 | 5.5 / 2.9 / 25.8 | 5.8 / 3.2 / 30.2 |
-| L.Treadwell | WR | 8 | 11% | 3.1 / 1.4 / 16.0 | 3.0 / 1.2 / 13.6 | 3.1 / 1.4 / 15.9 |
-| D.Burks | WR | 8 | 6% | 1.6 / 0.8 / 8.9 | 1.6 / 0.7 / 7.5 | 1.6 / 0.7 / 8.8 |
-| A.Gould | WR | 4 | 4% | 2.5 / 1.5 / 38.2 | 2.4 / 1.3 / 32.5 | 2.5 / 1.5 / 38.0 |
-| A.Dulin | WR | 4 | 4% | 2.2 / 1.0 / 28.8 | 2.2 / 0.9 / 24.4 | 2.2 / 1.0 / 28.6 |
+| T.Warren | TE | 6 | 18% | 7.2 / 4.0 / 38.5 | 6.9 / 3.6 / 32.6 | 7.2 / 4.0 / 38.4 |
+| K.Allen | WR | 5 | 16% | 7.6 / 5.4 / 50.2 | 7.3 / 4.8 / 42.6 | 7.6 / 5.4 / 50.1 |
+| J.Taylor | RB | 8 | 14% | 4.2 / 3.1 / 27.9 | 4.1 / 2.9 / 23.2 | 4.2 / 3.1 / 27.8 |
+| J.Downs | WR | 5 | 12% | 5.8 / 3.2 / 30.4 | 5.5 / 2.9 / 25.8 | 5.8 / 3.2 / 30.4 |
+| L.Treadwell | WR | 8 | 11% | 3.1 / 1.4 / 16.0 | 3.0 / 1.2 / 13.6 | 3.1 / 1.4 / 16.0 |
+| D.Burks | WR | 8 | 6% | 1.6 / 0.8 / 8.9 | 1.6 / 0.7 / 7.5 | 1.6 / 0.7 / 8.9 |
+| A.Gould | WR | 4 | 4% | 2.5 / 1.5 / 38.2 | 2.4 / 1.3 / 32.5 | 2.5 / 1.5 / 38.2 |
+| A.Dulin | WR | 4 | 4% | 2.2 / 1.0 / 28.8 | 2.2 / 0.9 / 24.4 | 2.2 / 1.0 / 28.7 |
 
 ### PHI passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 33.4 | 31.9 | 33.3 |
-| Team completion rate | 59.2% | 55.6% | 59.0% |
+| Team pass attempts | 33.4 | 31.9 | 33.4 |
+| Team completion rate | 59.2% | 55.6% | 59.1% |
 | Team completions | 19.8 | 17.8 | 19.7 |
-| Team pass yards | 206.8 | 176.6 | 205.5 |
+| Team pass yards | 206.8 | 176.6 | 206.4 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| M.Lemon | WR | 8 | 20% | 6.5 / 4.5 / 40.2 | 6.2 / 4.0 / 34.1 | 6.5 / 4.5 / 40.0 |
-| D.Smith | WR | 4 | 19% | 12.0 / 6.8 / 94.0 | 11.5 / 6.0 / 79.8 | 12.0 / 6.7 / 93.4 |
-| D.Goedert | TE | 7 | 14% | 5.3 / 4.0 / 39.1 | 5.1 / 3.6 / 33.1 | 5.3 / 4.0 / 38.9 |
-| D.Cooper | WR | 8 | 13% | 4.2 / 1.9 / 30.5 | 4.1 / 1.7 / 25.9 | 4.2 / 1.9 / 30.3 |
-| E.Mitchell | RB | 3 | 5% | 4.7 / 3.3 / 15.3 | 4.5 / 3.1 / 12.8 | 4.7 / 3.3 / 15.2 |
-| E.Moore | WR | 4 | 4% | 2.8 / 1.8 / 18.5 | 2.6 / 1.6 / 15.7 | 2.7 / 1.7 / 18.4 |
-| D.Pierce | RB | 3 | 4% | 3.7 / 2.3 / 4.7 | 3.5 / 2.1 / 3.9 | 3.7 / 2.3 / 4.6 |
-| E.Stowers | TE | 4 | 4% | 2.2 / 1.5 / 17.5 | 2.2 / 1.3 / 14.8 | 2.2 / 1.5 / 17.4 |
+| M.Lemon | WR | 8 | 20% | 6.5 / 4.5 / 40.2 | 6.2 / 4.0 / 34.1 | 6.5 / 4.5 / 40.2 |
+| D.Smith | WR | 4 | 19% | 12.0 / 6.8 / 94.0 | 11.5 / 6.0 / 79.8 | 12.0 / 6.7 / 93.9 |
+| D.Goedert | TE | 7 | 14% | 5.3 / 4.0 / 39.1 | 5.1 / 3.6 / 33.1 | 5.3 / 4.0 / 39.1 |
+| D.Cooper | WR | 8 | 13% | 4.2 / 1.9 / 30.5 | 4.1 / 1.7 / 25.9 | 4.2 / 1.9 / 30.5 |
+| E.Mitchell | RB | 3 | 5% | 4.7 / 3.3 / 15.3 | 4.5 / 3.1 / 12.8 | 4.7 / 3.3 / 15.3 |
+| E.Moore | WR | 4 | 4% | 2.8 / 1.8 / 18.5 | 2.6 / 1.6 / 15.7 | 2.7 / 1.7 / 18.5 |
+| D.Pierce | RB | 3 | 4% | 3.7 / 2.3 / 4.7 | 3.5 / 2.1 / 3.9 | 3.7 / 2.3 / 4.7 |
+| E.Stowers | TE | 4 | 4% | 2.2 / 1.5 / 17.5 | 2.2 / 1.3 / 14.8 | 2.2 / 1.5 / 17.5 |
 
 ## IND (last 8 games: weeks 5, 6, 7, 8, 9, 10, 11, 12)
 
@@ -178,23 +178,23 @@ Forecast: 4% chance of rain at kickoff, wind up to 5 mph. Basis: 211 team-games 
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points allowed / game | 28.4 | 29/32 | 22.9 |
-| Pass yards allowed / game | 218.1 | 9/32 | 233.6 |
-| Yards per pass attempt allowed | 8.31 | 28/32 | 7.27 |
-| Rush yards allowed / game | 125.6 | 29/32 | 100.9 |
-| Yards per carry allowed | 4.76 | 29/32 | 4.07 |
-| RB rush yards allowed / game | 113.8 | 28/32 | 93.9 |
-| WR yards allowed / game | 142.1 | 15/32 | 147.8 |
-| WR receptions allowed / game | 9.0 | 4/32 | 11.1 |
-| TE yards allowed / game | 41.1 | 4/32 | 52.5 |
+| Pass yards allowed / game | 218.1 | 9/32 | 233.5 |
+| Yards per pass attempt allowed | 8.31 | 28/32 | 7.28 |
+| Rush yards allowed / game | 125.6 | 29/32 | 100.7 |
+| Yards per carry allowed | 4.76 | 29/32 | 4.06 |
+| RB rush yards allowed / game | 113.8 | 28/32 | 93.7 |
+| WR yards allowed / game | 142.1 | 15/32 | 147.7 |
+| WR receptions allowed / game | 9.0 | 3/32 | 11.1 |
+| TE yards allowed / game | 41.1 | 4/32 | 52.6 |
 | TE receptions allowed / game | 3.6 | 1/32 | 5.1 |
 | RB receiving yards allowed / game | 34.9 | 18/32 | 33.3 |
-| RB receptions allowed / game | 3.8 | 8/32 | 4.4 |
+| RB receptions allowed / game | 3.8 | 8/32 | 4.3 |
 | Explosive passes (20+) allowed / game | 3.62 | 25/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 1.38 | 21/32 | 1.23 |
+| Explosive runs (15+) allowed / game | 1.38 | 21/32 | 1.21 |
 | Sack rate | 7.5% | 12/32 | 6.9% |
 | Pressure rate (sacks + hits) | 14.6% | 22/32 | 15.5% |
 | Third-down conversions allowed | 35.1% | 6/32 | 39.4% |
-| Red-zone TD rate allowed | 58.8% | 16/32 | 57.4% |
+| Red-zone TD rate allowed | 58.8% | 16/32 | 57.1% |
 | Takeaways / game | 0.88 | 28/32 | 1.23 |
 
 Blitz rate 21.7% and play-action faced 26.2% on 240 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.9 per game, 38.7% completed.
@@ -270,20 +270,20 @@ Blitz rate 21.7% and play-action faced 26.2% on 240 charted dropbacks (FTN). Dee
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points / game | 17.4 | 27/32 | 23.0 |
-| Pass yards / game | 178.2 | 31/32 | 233.4 |
+| Pass yards / game | 178.2 | 31/32 | 232.9 |
 | Yards per pass attempt | 5.77 | 31/32 | 7.25 |
-| Rush yards / game | 111.8 | 8/32 | 101.5 |
+| Rush yards / game | 111.8 | 9/32 | 101.8 |
 | Yards per carry | 4.38 | 10/32 | 4.07 |
-| RB rush yards / game | 104.6 | 8/32 | 94.4 |
-| WR yards / game | 112.0 | 30/32 | 147.7 |
-| TE yards / game | 36.8 | 23/32 | 52.3 |
+| RB rush yards / game | 104.6 | 10/32 | 94.8 |
+| WR yards / game | 112.0 | 30/32 | 147.0 |
+| TE yards / game | 36.8 | 23/32 | 52.4 |
 | RB receiving yards / game | 30.5 | 18/32 | 33.5 |
-| Explosive passes (20+) / game | 2.12 | 26/32 | 2.99 |
-| Explosive runs (15+) / game | 1.75 | 5/32 | 1.24 |
+| Explosive passes (20+) / game | 2.12 | 26/32 | 2.98 |
+| Explosive runs (15+) / game | 1.75 | 5/32 | 1.23 |
 | Sack rate allowed | 7.1% | 18/32 | 6.9% |
 | Pressure rate allowed (sacks + hits) | 17.4% | 21/32 | 15.5% |
-| Third-down conversion rate | 31.7% | 30/32 | 39.3% |
-| Red-zone TD rate | 44.4% | 28/32 | 56.9% |
+| Third-down conversion rate | 31.7% | 30/32 | 39.4% |
+| Red-zone TD rate | 44.4% | 28/32 | 56.8% |
 
 Neutral-situation pass rate 46.2%; 60.6 plays per game; target share WR 56% / TE 27% / RB 17%.
 
@@ -366,7 +366,7 @@ Neutral-situation pass rate 46.2%; 60.6 plays per game; target share WR 56% / TE
 | defense allows | Deep middle | 6 | 3% | 83% | 18.67 | 4 |
 | defense allows | Deep right | 27 | 13% | 44% | 14.7 | 11 |
 
-### IND lines (depth chart as of 2026-12-07T07:01:05Z)
+### IND lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Bernhard Raimann, LG Jalen Farmer, C Tanor Bortolini, RG Matt Goncalves, RT Jalen Travis.  
 Defensive front: LDE Arden Key, LDT Grover Stewart, RDT Adetomiwa Adebawore, RDE Laiatu Latu, WLB Austin Ajiake, SLB Bryce Boettcher.
@@ -375,7 +375,7 @@ Defensive front: LDE Arden Key, LDT Grover Stewart, RDT Adetomiwa Adebawore, RDE
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Caden Curry (LB) Injured Reserve; Arden Key (DE) Questionable; Will Mallory (TE) Out; Seth McGowan (RB) Out; Jerry Tillery (DT) Out; Jalen Travis (OT) Out; Charvarius Ward (CB) Out; Alec Pierce (WR) Injured Reserve.
+ESPN live list (designations only): Caden Curry (LB) Injured Reserve; Arden Key (DE) Questionable; Alec Pierce (WR) Injured Reserve; Jerry Tillery (DT) Questionable; Jalen Travis (OT) Questionable; Charvarius Ward (CB) Questionable; Will Mallory (TE) Questionable; Seth McGowan (RB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -392,26 +392,26 @@ Left for another team: Keenan Allen (WR) to SF; Daniel Jones (QB) to ATL; Jacob 
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
 | Points allowed / game | 27.6 | 26/32 | 22.9 |
-| Pass yards allowed / game | 259.0 | 27/32 | 233.6 |
-| Yards per pass attempt allowed | 8.06 | 26/32 | 7.27 |
-| Rush yards allowed / game | 114.1 | 24/32 | 100.9 |
-| Yards per carry allowed | 3.95 | 13/32 | 4.07 |
-| RB rush yards allowed / game | 110.5 | 25/32 | 93.9 |
-| WR yards allowed / game | 198.6 | 31/32 | 147.8 |
+| Pass yards allowed / game | 259.0 | 27/32 | 233.5 |
+| Yards per pass attempt allowed | 8.06 | 25/32 | 7.28 |
+| Rush yards allowed / game | 114.1 | 24/32 | 100.7 |
+| Yards per carry allowed | 3.95 | 13/32 | 4.06 |
+| RB rush yards allowed / game | 110.5 | 25/32 | 93.7 |
+| WR yards allowed / game | 198.6 | 31/32 | 147.7 |
 | WR receptions allowed / game | 13.1 | 29/32 | 11.1 |
-| TE yards allowed / game | 47.5 | 8/32 | 52.5 |
-| TE receptions allowed / game | 4.4 | 5/32 | 5.1 |
+| TE yards allowed / game | 47.5 | 8/32 | 52.6 |
+| TE receptions allowed / game | 4.4 | 6/32 | 5.1 |
 | RB receiving yards allowed / game | 12.9 | 1/32 | 33.3 |
-| RB receptions allowed / game | 2.5 | 1/32 | 4.4 |
+| RB receptions allowed / game | 2.5 | 1/32 | 4.3 |
 | Explosive passes (20+) allowed / game | 4.00 | 31/32 | 2.98 |
-| Explosive runs (15+) allowed / game | 0.75 | 4/32 | 1.23 |
+| Explosive runs (15+) allowed / game | 0.75 | 5/32 | 1.21 |
 | Sack rate | 8.1% | 8/32 | 6.9% |
-| Pressure rate (sacks + hits) | 16.2% | 11/32 | 15.5% |
+| Pressure rate (sacks + hits) | 16.2% | 12/32 | 15.5% |
 | Third-down conversions allowed | 39.5% | 17/32 | 39.4% |
-| Red-zone TD rate allowed | 53.6% | 10/32 | 57.4% |
+| Red-zone TD rate allowed | 53.6% | 10/32 | 57.1% |
 | Takeaways / game | 0.75 | 30/32 | 1.23 |
 
-Blitz rate 26.1% and play-action faced 20.1% on 268 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.2 per game, 38.1% completed.
+Blitz rate 26.6% and play-action faced 20.5% on 297 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.2 per game, 38.1% completed.
 
 ### PHI defense, game by game
 
@@ -483,21 +483,21 @@ Blitz rate 26.1% and play-action faced 20.1% on 268 charted dropbacks (FTN). Dee
 
 | Metric | Value | Rank | League avg |
 |---|---|---|---|
-| Points / game | 21.1 | 21/32 | 23.0 |
-| Pass yards / game | 206.8 | 26/32 | 233.4 |
+| Points / game | 21.1 | 22/32 | 23.0 |
+| Pass yards / game | 206.8 | 26/32 | 232.9 |
 | Yards per pass attempt | 6.19 | 28/32 | 7.25 |
-| Rush yards / game | 69.8 | 31/32 | 101.5 |
+| Rush yards / game | 69.8 | 31/32 | 101.8 |
 | Yards per carry | 3.49 | 30/32 | 4.07 |
-| RB rush yards / game | 66.9 | 30/32 | 94.4 |
-| WR yards / game | 146.1 | 15/32 | 147.7 |
-| TE yards / game | 43.5 | 21/32 | 52.3 |
+| RB rush yards / game | 66.9 | 30/32 | 94.8 |
+| WR yards / game | 146.1 | 15/32 | 147.0 |
+| TE yards / game | 43.5 | 21/32 | 52.4 |
 | RB receiving yards / game | 17.1 | 32/32 | 33.5 |
-| Explosive passes (20+) / game | 2.25 | 24/32 | 2.99 |
-| Explosive runs (15+) / game | 1.00 | 23/32 | 1.24 |
+| Explosive passes (20+) / game | 2.25 | 24/32 | 2.98 |
+| Explosive runs (15+) / game | 1.00 | 23/32 | 1.23 |
 | Sack rate allowed | 8.8% | 27/32 | 6.9% |
 | Pressure rate allowed (sacks + hits) | 16.2% | 19/32 | 15.5% |
-| Third-down conversion rate | 36.4% | 24/32 | 39.3% |
-| Red-zone TD rate | 78.6% | 1/32 | 56.9% |
+| Third-down conversion rate | 36.4% | 24/32 | 39.4% |
+| Red-zone TD rate | 78.6% | 1/32 | 56.8% |
 
 Neutral-situation pass rate 54.6%; 58.5 plays per game; target share WR 65% / TE 20% / RB 15%.
 
@@ -580,7 +580,7 @@ Neutral-situation pass rate 54.6%; 58.5 plays per game; target share WR 65% / TE
 | defense allows | Deep middle | 7 | 3% | 43% | 9.71 | 2 |
 | defense allows | Deep right | 29 | 11% | 48% | 13.38 | 12 |
 
-### PHI lines (depth chart as of 2026-12-07T07:01:05Z)
+### PHI lines (depth chart as of 2026-12-08T07:00:58Z)
 
 Offensive line: LT Jordan Mailata, LG Landon Dickerson, C Drew Kendall, RG Tyler Steen, RT Markel Bell.  
 Defensive front: LDE Jalen Carter, NT Byron Young, RDE Moro Ojomo, WLB Nolan Smith Jr., SLB Jonathan Greenard.
@@ -589,7 +589,7 @@ Defensive front: LDE Jalen Carter, NT Byron Young, RDE Moro Ojomo, WLB Nolan Smi
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Tank Bigsby (RB) Injured Reserve; Jeremiah Trotter Jr. (LB) Questionable; Marcus Epps (S) Out; Dallas Goedert (TE) Out; Jonathan Jones (CB) Out; Jalen Hurts (QB) Injured Reserve; Riq Woolen (CB) Questionable.
+ESPN live list (designations only): Tank Bigsby (RB) Injured Reserve; Jeremiah Trotter Jr. (LB) Questionable; Jalen Hurts (QB) Injured Reserve; Riq Woolen (CB) Questionable; Jonathan Jones (CB) Questionable; Marcus Epps (S) Questionable; Dallas Goedert (TE) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -633,20 +633,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-08T04:13:58+00:00 | f305401874b4 |
-| pbp | OK | 2026-12-08T04:13:59+00:00 | ad04c6f86ef9 |
-| rosters | OK | 2026-12-08T04:13:59+00:00 | 6e095ce74933 |
-| injuries | OK | 2026-12-08T04:13:59+00:00 | feed2356ace4 |
-| depth_charts | OK | 2026-12-08T04:14:00+00:00 | 1ec45329b440 |
-| snap_counts | OK | 2026-12-08T04:14:00+00:00 | cf84e7e34cbc |
-| ftn | OK | 2026-12-08T04:14:00+00:00 | 3c1438ae1b3a |
-| pfr_def | OK | 2026-12-08T04:14:01+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-08T04:14:01+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-08T04:14:01+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-08T04:14:02+00:00 | 2d12962cdd8e |
-| ngs_rushing | OK | 2026-12-08T04:14:02+00:00 | b3535f002c8c |
-| ngs_passing | OK | 2026-12-08T04:14:02+00:00 | f20ab743759b |
-| espn_injuries | OK | 2026-12-08T04:14:04+00:00 |  |
+| games | OK | 2026-12-09T01:33:50+00:00 | f5a725ba634f |
+| pbp | OK | 2026-12-09T01:33:50+00:00 | 23b879079d91 |
+| rosters | OK | 2026-12-09T01:33:50+00:00 | 75f1a3d7143c |
+| injuries | OK | 2026-12-09T01:33:50+00:00 | 0309ac9571d2 |
+| depth_charts | OK | 2026-12-09T01:33:51+00:00 | 5bf521fb1efb |
+| snap_counts | OK | 2026-12-09T01:33:51+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-09T01:33:51+00:00 | e7ec01d1f998 |
+| pfr_def | OK | 2026-12-09T01:33:51+00:00 | 16f4d3ba113b |
+| pfr_rec | OK | 2026-12-09T01:33:51+00:00 | 7bdd793c3ec1 |
+| pfr_rush | OK | 2026-12-09T01:33:51+00:00 | e2bb2a3b16b7 |
+| ngs_receiving | OK | 2026-12-09T01:33:52+00:00 | 7985253e9da6 |
+| ngs_rushing | OK | 2026-12-09T01:33:52+00:00 | 209cf059c4f7 |
+| ngs_passing | OK | 2026-12-09T01:33:52+00:00 | ef04f122c02c |
+| espn_injuries | OK | 2026-12-09T01:33:53+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
