@@ -151,13 +151,16 @@ def _quarter_points(g: pd.DataFrame, team: str) -> dict:
     return out
 
 
-def league_params(cutoff: str) -> dict:
+def league_params(cutoff: str, before_game_ids=None) -> dict:
     """League-wide priors and slopes, fitted only on plays before cutoff (last ~2 seasons)."""
-    key = ("league", cutoff)
+    key = ("league", cutoff, before_game_ids)
     if key in _CACHE:
         return _CACHE[key]
     p = load_pbp()
-    p = p[(p.game_date < cutoff) & (p.two_point_attempt != 1)]
+    if before_game_ids is not None:
+        p = p[p.game_id.isin(before_game_ids) & (p.two_point_attempt != 1)]
+    else:
+        p = p[(p.game_date < cutoff) & (p.two_point_attempt != 1)]
     yrs = sorted(p.season.unique())[-2:]
     p = p[p.season.isin(yrs)]
     pas = p[(p.pass_attempt == 1) & (p.sack != 1)]
@@ -209,14 +212,17 @@ def league_params(cutoff: str) -> dict:
 def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None = None,
                  max_rec: int = 8, max_rush: int = 4,
                  starter_qb: str | None = None, returning: set | None = None,
-                 starter_qb_id: str | None = None) -> TeamContext:
+                 starter_qb_id: str | None = None, before_game_ids=None) -> TeamContext:
     team = NV.get(team, team)
     key = ("team", team, cutoff, n_games, tuple(sorted(exclude or ())), starter_qb,
-           starter_qb_id, tuple(sorted(returning or ())))
+           starter_qb_id, tuple(sorted(returning or ())), before_game_ids)
     if key in _CACHE:
         return _CACHE[key]
     P = load_pbp()
-    p = P[(P.game_date < cutoff) & (P.posteam == team)]
+    if before_game_ids is not None:
+        p = P[(P.game_id.isin(before_game_ids)) & (P.posteam == team)]
+    else:
+        p = P[(P.game_date < cutoff) & (P.posteam == team)]
     gids = (p.groupby("game_id").game_date.first().sort_values().index.tolist())[-n_games:]
     if len(gids) < 3:
         raise ValueError(f"{team}: fewer than 3 games before {cutoff}")
@@ -341,7 +347,7 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     rz = {gs: (float((rzp.receiver_player_id == gs).sum()), float((rzr.rusher_player_id == gs).sum())) for gs in ids}
     rz["_team"] = (float(len(rzp)), float(len(rzr)))
     ctx = TeamContext(team, cutoff, gids, games, players, pg[pg.gsis.isin(ids)], d, cols, rec_y, rush_y, rz,
-                      league_params(cutoff))
+                      league_params(cutoff, before_game_ids))
     _CACHE[key] = ctx
     return ctx
 

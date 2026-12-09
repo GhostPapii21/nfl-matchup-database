@@ -212,12 +212,28 @@ def main(argv=None):
     ap.add_argument("--frozen", default=None, help="frozen sim_v7 dir (default: the Week 12 Sunday slate)")
     ap.add_argument("--late", default=None)
     ap.add_argument("--cutoff", default=None, help="first date NOT used by any fitted input")
+    ap.add_argument("--forecast-at", required=True, help="timestamp strictly before kickoff")
     a = ap.parse_args(argv)
     global FROZEN, LATE, CUTOFF
     if a.frozen:
         FROZEN, LATE = a.frozen, a.late
     if a.cutoff:
         CUTOFF = a.cutoff
+    from engines.sim_v7.data import REPO
+    from engines.sim_v7.lesson_gate import receipt_for_board
+    selected = [(gid, path) for gid, path in frozen_games(FROZEN, LATE).items()
+                if not a.games or gid in a.games]
+    receipts = {}
+    for gid, _path in selected:
+        board_path = os.path.join(REPO, "dashboard", "data", f"{gid}.json")
+        if not os.path.isfile(board_path):
+            raise SystemExit(f"{gid}: mandatory pregame lesson recall missing")
+        with open(board_path) as board_file:
+            board = json.load(board_file)
+        receipt, _when, kick = receipt_for_board(gid, board, a.forecast_at)
+        if "T" not in str(kick):
+            raise SystemExit(f"{gid}: approximate kickoff; leakage-free forecast refused")
+        receipts[gid] = receipt
     t0 = time.time()
     ctx = Context(CUTOFF)
     fits = {"coach": M.fit(CUTOFF, coach_mode="coach"), "nopers": M.fit(CUTOFF, coach_mode="coach", use_personnel=False)}
@@ -231,6 +247,7 @@ def main(argv=None):
             continue
         r = run_game(gid, path, a.n, a.seed, a.out, ctx, fits, lats, a.keep)
         man["games"].append(dict(game_id=gid, runtime_seconds=r["runtime_seconds"],
+                                 recall_id=receipts[gid]["recall_id"], projection_ready=False,
                                  per_variant={k: {kk: v[kk] for kk in ("seconds", "steps_max", "peak_rss_mb_after")}
                                               for k, v in r["per_variant"].items()},
                                  output_sha256=r["output_sha256"]))
