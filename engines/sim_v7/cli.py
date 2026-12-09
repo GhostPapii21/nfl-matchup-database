@@ -419,7 +419,12 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
-                  as_of: str | None = None, qb_scenario_file: str | None = None) -> dict:
+                  as_of: str | None = None, qb_scenario_file: str | None = None,
+                  lesson_recall: dict | None = None, require_lesson_recall: bool = False,
+                  forecast_at: str | None = None, kickoff: str | None = None) -> dict:
+    if require_lesson_recall:
+        from .lesson_gate import bound_recall
+        bound_recall(lesson_recall, forecast_at, kickoff)
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     calib = load_calib()
@@ -578,6 +583,9 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import ftn_blitz_target_profiles as FTN
     meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
+    if require_lesson_recall:
+        meta["lesson_recall"] = lesson_recall
+    meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
@@ -743,8 +751,17 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
+            from .lesson_gate import receipt_for_board
+            board_path = os.path.join(D.REPO, "dashboard", "data", f"{gid}.json")
+            if not os.path.isfile(board_path):
+                raise ValueError("mandatory pregame lesson recall missing")
+            with open(board_path) as board_file:
+                board = json.load(board_file)
+            receipt, forecast_at, kickoff = receipt_for_board(gid, board, a.as_of)
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
+                                lesson_recall=receipt, require_lesson_recall=True,
+                                forecast_at=forecast_at, kickoff=kickoff)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

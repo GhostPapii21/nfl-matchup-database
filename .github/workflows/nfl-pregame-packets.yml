@@ -41,6 +41,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -85,7 +87,24 @@ jobs:
             echo "No packet changes."
           else
             git commit -m "pregame: refresh packets $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            # Another job can move main while packets are building. Rebase and retry.
+            # Never force-push. A real conflict fails the job.
+            pushed=0
+            for i in 1 2 3 4 5; do
+              git fetch --depth=50 origin "${GITHUB_REF_NAME}"
+              if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+                git rebase --abort || true
+                echo "rebase onto ${GITHUB_REF_NAME} conflicted"
+                exit 1
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                pushed=1
+                break
+              fi
+              echo "push rejected, retry ${i}"
+              sleep $((i * 5))
+            done
+            test "$pushed" = 1
           fi
       - name: Package the board for GitHub Pages
         if: github.ref == 'refs/heads/main' && steps.board.outcome == 'success'
