@@ -427,6 +427,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         bound_recall(lesson_recall, forecast_at, kickoff)
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
+    draw_receipts = None
+    if require_lesson_recall:
+        from .lesson_draw import draw_for, recall_defenses
+        from .lesson_gate import LEDGER
+        _doc, draw_receipts, feats = recall_defenses(game_id, forecast_at, kickoff, LEDGER)
+        cfg["lesson_draw"] = draw_for(draw_receipts, feats)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
@@ -585,6 +591,9 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
     if require_lesson_recall:
         meta["lesson_recall"] = lesson_recall
+        meta["lesson_draw"] = cfg.get("lesson_draw")
+        meta["lesson_draw_recall"] = draw_receipts
+        meta["projection_ready"] = False
     meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)

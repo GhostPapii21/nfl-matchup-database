@@ -234,7 +234,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         # Mild opponent-defense points tilt when available
         opp = [x for x in teams if x != t][0]
         def_pts = float((plans[t].get("defensive") or {}).get("opp_points_factor", 1.0))
-        td = rng.poisson(P["lam_td"] * e * pace * def_pts)
+        lesson_pts = float(plans[t].get("lesson_points_factor", 1.0))
+        td = rng.poisson(P["lam_td"] * e * pace * def_pts * lesson_pts)
         fg = rng.poisson(P["lam_fg"] * pace * def_pts)
         tdq = rng.multinomial(td, P["qsh"])
         fgq = rng.multinomial(fg, P["qsh"])
@@ -370,10 +371,11 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             y_m = (ys.sum() + 60 * lg["ypc"]) / (k + 60)
             y_v = ((ys.var() if k > 1 else lg["ypc_var"]) * k + lg["ypc_var"] * 60) / (k + 60)
             out[f"{g}|car"] = C[:, i]
+            rb_f = float(P.get("lesson_rb_rush_factor", 1.0)) if posmap.get(g, "") in ("RB", "FB") else 1.0
             if RB_V3 and rb_mask[i]:
-                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, a_ypc * e)
+                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, a_ypc * e) * rb_f
             else:
-                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e
+                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e * rb_f
             out[f"{g}|rushtd"] = UT[:, i]
         # QB: designed runs + scrambles (no double-count with skill RA)
         qb_des_yds = _gamma_sum(rng, qb_des, designed_ypc * a_ypc, max(lg["ypc_var"], 9.0), shift=3.0) * e
@@ -471,7 +473,8 @@ def _weighted_choice(rng, pool_idx, weights, k):
     return rng.choice(pool_idx, size=k, replace=True, p=w)
 
 
-def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None) -> dict:
+def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
+             lesson_points: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
@@ -505,7 +508,7 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             cross = (st < 1800) & (end >= 1800)
             end = np.where(cross, 1800.0, np.minimum(end, 3600.0))
             q = np.minimum(((end - 1e-6) // 900).astype(int), 3)
-            off = P.off[idx] * P.def_factor_pts
+            off = P.off[idx] * P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0))
             dfp = P.dfp[idx]
             score[m, t] += off
             score[m, 1 - t] += dfp
@@ -619,6 +622,13 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                     "completion", "yards_per_completion", "attempts") if k in adj
             })
             defenses[t] = adj
+    from .lesson_draw import points_factor
+    draw = game.get("lesson_draw") or {}
+    for t, plan in plans.items():
+        opp = [x for x in plans if x != t][0]
+        shift = float((draw.get(opp) or {}).get("inside_rb_shift") or 0.0)
+        plan["lesson_rb_rush_factor"] = 1.0 - max(0.0, shift)
+        plan["lesson_points_factor"] = points_factor(plan, shift)
     collect = list(scenarios)
     if include_residual and RESIDUAL_SCENARIO not in collect:
         collect = list(collect) + [RESIDUAL_SCENARIO]
@@ -640,7 +650,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             if base == "mc":
                 b = mc_batch(ctxs, plans, batch, rng)
             else:
-                b = gr_batch(ctxs, batch, rng, defenses=defenses)
+                b = gr_batch(ctxs, batch, rng, defenses=defenses,
+                             lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans})
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
