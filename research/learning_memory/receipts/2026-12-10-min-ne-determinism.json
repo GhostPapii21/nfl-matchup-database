@@ -1,0 +1,24 @@
+{
+  "superseded_initial_diagnostic": {
+    "path": "replay-n100000.json",
+    "sha256": "28ead2b4979ad034bfb16ecee0f8884ed6936abd43f0d95759756afef7b8c63d",
+    "reason": "new audit uses exact observed acquisition times and per-cell draw digests"
+  },
+  "replays": [
+    {
+      "name": "replay-v2-n100000-A.json",
+      "sha256": "71e784f8cf13e98a321a4301f2f50bf571091409fcb5eb724ae953670de82608"
+    },
+    {
+      "name": "replay-v2-n100000-B.json",
+      "sha256": "73472ce0516e36fe955b5a423859965f50918e72c128c916aa0e0c7209b8fd7c"
+    }
+  ],
+  "fixed_as_of": "2026-12-10T11:31:14+00:00",
+  "verified_matching_draw_digests": 16,
+  "matching_primary_draw_digests": 12,
+  "matching_residual_draw_digests": 4,
+  "all_fields_match_except_replay_label": true,
+  "projection_ready": false,
+  "release_lock": false
+}
