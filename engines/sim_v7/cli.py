@@ -469,7 +469,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
-    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
+    if require_lesson_recall:
+        calib_gate = CG.operational_bias_eligibility(calib, calib_gate, forecast_at=forecast_at)
+    bias_refused = require_lesson_recall and not calib_gate["eligible"]
+    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch,
+                      calib=None if bias_refused else calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual)
     ctxs = run["ctxs"]
@@ -486,7 +490,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
                 records.append(dict(game_id=game_id, player_id=None, market="*", method=method, scenario=s, trial_count=0,
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
-                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=R["execution_status"]))
+                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
+                                    execution_status=("REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+                                                      if method == "bias" and bias_refused and calib
+                                                      else R["execution_status"])))
             continue
         exact_scores = "OK"
         for s, cell in R["cells"].items():
@@ -575,6 +582,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 probability_calibration_gate=calib_gate,
                 sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
+                                       else "REFUSED_UNVALIDATED_ARTIFACT" if bias_refused
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
                                           K=(calib or {}).get("K_selected"),
