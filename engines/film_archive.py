@@ -39,7 +39,14 @@ def scheduled_games(path=None, season=2026, start=1, end=12):
             week = _week(row.get("week"))
             if week is None or week < start or week > end or not row.get("game_id"):
                 continue
-            rows.append({"game_id": row["game_id"], "week": week, "away": row["away_team"], "home": row["home_team"]})
+            rows.append({
+                "game_id": row["game_id"],
+                "week": week,
+                "away": row["away_team"],
+                "home": row["home_team"],
+                "away_score": row.get("away_score") or None,
+                "home_score": row.get("home_score") or None,
+            })
     return rows
 
 
