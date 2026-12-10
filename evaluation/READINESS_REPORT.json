@@ -1,6 +1,6 @@
 {
  "schema": "readiness-report/1",
- "evaluated_utc": "2026-12-08T23:28:08+00:00",
+ "evaluated_utc": "2026-12-10T02:32:15+00:00",
  "report_only": true,
  "projection_ready_flag": false,
  "projection_ready_may_flip": false,
@@ -97,7 +97,7 @@
  },
  "holdout_first_week": 10,
  "spots_excluded": {
-  "push_or_unknown": 1338,
+  "push_or_unknown": 1585,
   "no_real_price": 20,
   "price_after_kickoff": 0,
   "seen_week": 0
@@ -105,25 +105,26 @@
  "markets": [
   {
    "market": "ALL",
-   "spots": 1459,
-   "wins": 698,
-   "hit_rate": 0.4784,
-   "mean_break_even": 0.5423,
-   "edge_points": -6.39,
+   "spots": 1680,
+   "wins": 803,
+   "hit_rate": 0.478,
+   "mean_break_even": 0.5438,
+   "edge_points": -6.59,
    "ci95_points": [
     -8.93,
-    -3.82
+    -4.2
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
@@ -173,145 +174,151 @@
   },
   {
    "market": "prop:receiving_yards",
-   "spots": 605,
-   "wins": 293,
-   "hit_rate": 0.4843,
-   "mean_break_even": 0.5386,
-   "edge_points": -5.43,
+   "spots": 696,
+   "wins": 330,
+   "hit_rate": 0.4741,
+   "mean_break_even": 0.5381,
+   "edge_points": -6.4,
    "ci95_points": [
-    -9.36,
-    -1.39
+    -10.03,
+    -2.75
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "prop:receptions",
-   "spots": 452,
-   "wins": 222,
-   "hit_rate": 0.4912,
-   "mean_break_even": 0.543,
-   "edge_points": -5.19,
+   "spots": 522,
+   "wins": 272,
+   "hit_rate": 0.5211,
+   "mean_break_even": 0.5496,
+   "edge_points": -2.85,
    "ci95_points": [
-    -9.67,
-    -0.67
+    -7.01,
+    1.31
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "prop:rushing_yards",
-   "spots": 307,
-   "wins": 133,
-   "hit_rate": 0.4332,
-   "mean_break_even": 0.5398,
-   "edge_points": -10.66,
+   "spots": 355,
+   "wins": 148,
+   "hit_rate": 0.4169,
+   "mean_break_even": 0.5405,
+   "edge_points": -12.36,
    "ci95_points": [
-    -16.16,
-    -5.14
+    -17.51,
+    -7.17
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:moneyline",
-   "spots": 30,
-   "wins": 18,
-   "hit_rate": 0.6,
-   "mean_break_even": 0.6694,
-   "edge_points": -6.94,
+   "spots": 34,
+   "wins": 19,
+   "hit_rate": 0.5588,
+   "mean_break_even": 0.6498,
+   "edge_points": -9.1,
    "ci95_points": [
-    -23.95,
-    9.88
+    -24.54,
+    6.66
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:spread",
-   "spots": 28,
+   "spots": 32,
    "wins": 18,
-   "hit_rate": 0.6429,
-   "mean_break_even": 0.5222,
-   "edge_points": 12.07,
+   "hit_rate": 0.5625,
+   "mean_break_even": 0.5224,
+   "edge_points": 4.01,
    "ci95_points": [
-    -6.01,
-    29.92
+    -14.51,
+    20.03
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": true,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:total",
-   "spots": 30,
-   "wins": 12,
-   "hit_rate": 0.4,
-   "mean_break_even": 0.5246,
-   "edge_points": -12.46,
+   "spots": 34,
+   "wins": 14,
+   "hit_rate": 0.4118,
+   "mean_break_even": 0.5237,
+   "edge_points": -11.2,
    "ci95_points": [
-    -29.14,
-    4.3
+    -26.06,
+    6.28
    ],
    "weeks": [
     10,
     11,
-    12
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   }
