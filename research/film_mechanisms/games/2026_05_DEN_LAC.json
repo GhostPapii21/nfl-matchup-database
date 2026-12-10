@@ -1,0 +1,199 @@
+{
+ "game_id": "2026_05_DEN_LAC",
+ "week": 5,
+ "away": "DEN",
+ "home": "LAC",
+ "score": "DEN 23.0 - LAC 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261011_Denver_Broncos_vs._Los_Angeles_Chargers_Game_Highlights_NFL_2026_Season_Week_5.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 737.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   86.5,
+   122.5,
+   166.5,
+   210.5,
+   246.5,
+   278.5,
+   312.5,
+   366.5,
+   400.5,
+   444.5,
+   482.5,
+   528.5,
+   610.5,
+   680.5,
+   722.5
+  ],
+  "wide_shot_share": 0.588,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261011_Denver_Broncos_vs._Los_Angeles_Chargers_Game_Highlights_NFL_2026_Season_Week_5.mp4",
+  "observations": [
+   {
+    "t": 400,
+    "obs": "LAC defender on top of the DEN QB (#10) after a sack/hit.",
+    "topics": [
+     "e_qb_mechanisms",
+     "d_defense_scheme"
+    ],
+    "team": "LAC"
+   },
+   {
+    "t": 86,
+    "obs": "DEN ball carrier/QB taken down at the line on 3rd & 6 by multiple LAC defenders.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "LAC"
+   },
+   {
+    "t": 610,
+    "obs": "DEN 3rd & goal late in Q4 vs LAC goal-line defense; DEN scored to go ahead.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "DEN"
+   }
+  ],
+  "summary": "DEN 7-0, LAC 17-10 in Q4, final DEN 23, LAC 17 (t=722). LAC got pressure on the DEN QB but DEN closed with 13 straight points.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "EjqZq2newqk",
+  "published_at_utc": "2026-10-11T23:48:39Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** 11 personnel shotgun; dropback passing concept."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action deep shot from pistol/under-center look."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Rush:** Heavy goal-line front with an offset tight end/H-back lead."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Zone/Power lead off left tackle; edge sealed outside allowing J.K. Dobbins an untouched lane across the goal line for a TD."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Rush / Pressure:** Denver rushes 4/5; EDGE Nik Bonitto beats the left tackle off the edge via outside speed rush to record the sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Tre' Harris works a deep out/comeback along the right sideline; toe-tap catch against outside zone/man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Play-action rollout; Jonah Elliss quickly defeats the edge block and generates rapid pressure, forcing an immediate throwaway."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Quick out route to Troy Franklin along the left sideline; timing throw out of shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Screen/underneath dump-off to TE Evan Engram against soft two-deep prevent coverage; tackled well short of first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Stick/cross concept over the middle to Theo Wease against spot-drop zone coverage; physical catch to move the chains."
+   },
+   {
+    "label": "unknown",
+    "text": "Quarterback Scramble:** Play-action rollout collapses; Justin Herbert evades the interior rush and scrambles forward, absorbing contact to pick up yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Motion / Route:** Pre-snap jet motion; quick slant/in-breaking route over the middle completed to Coley for a conversion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 62,
+    "epa_play": -0.113,
+    "success": 0.387,
+    "third_down": "1/13",
+    "pressure_rate_allowed": 0.088,
+    "blitz_rate_faced": 0.353,
+    "rush_ypc": 3.75,
+    "avg_box_vs_run": 6.32,
+    "play_action_rate": 0.235,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "07:54",
+      "down": 2,
+      "yds": 34,
+      "desc": "(7:54) (Shotgun) 10-B.Nix pass deep left to 1-E.Engram pushed ob at LAC 5 for 34 yards (20-C.Hart)."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:55",
+      "down": 1,
+      "yds": 14,
+      "desc": "(7:55) (Shotgun) 27-J.Dobbins right end to LAC 9 for 14 yards (4-T.Still)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:19",
+      "down": 1,
+      "yds": 13,
+      "desc": "(3:19) 27-J.Dobbins left guard to LAC 21 for 13 yards (2-E.Molden; 27-R.Mickens)."
+     }
+    ]
+   },
+   "LAC": {
+    "plays": 66,
+    "epa_play": -0.256,
+    "success": 0.333,
+    "third_down": "5/16",
+    "pressure_rate_allowed": 0.182,
+    "blitz_rate_faced": 0.273,
+    "rush_ypc": 3.79,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.212,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:07",
+      "down": 1,
+      "yds": 42,
+      "desc": "(1:07) 28-K.Vidal left tackle for 42 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:52",
+      "down": 3,
+      "yds": 23,
+      "desc": "(6:52) (Shotgun) 10-J.Herbert right end to DEN 7 for 23 yards (23-J.Barron)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:23",
+      "down": 1,
+      "yds": 11,
+      "desc": "(11:23) (Shotgun) 8-O.Hampton right end to DEN 36 for 11 yards (51-Q.Robinson; 22-B.Jones)."
+     }
+    ]
+   }
+  }
+ }
+}

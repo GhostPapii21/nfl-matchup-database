@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_ARI_NYG",
+ "week": 4,
+ "away": "ARI",
+ "home": "NYG",
+ "score": "ARI 24.0 - NYG 36.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "OdvCc-cxRz4",
+  "published_at_utc": "2026-10-04T20:45:54Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:* Inside zone/duo handoff to Jeremiah Love, attacking between center and guard with tight end sealing the edge."
+   },
+   {
+    "label": "observed",
+    "text": "02:07 \u2013 02:12 | Play-Action Intermediate Pass (Arizona):"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* Under-center play-action boot/dropback targeting an intermediate crossing/in-route."
+   },
+   {
+    "label": "observed",
+    "text": "02:43 \u2013 02:47 & 02:56 \u2013 03:03 | Toss / Outside Zone & Red Zone Run (Arizona TD):"
+   },
+   {
+    "label": "observed",
+    "text": "05:08 \u2013 05:15 | Defensive Pressure (Arizona):"
+   },
+   {
+    "label": "observed",
+    "text": "06:44 \u2013 06:50 | Heavy Blitz / Front Pressure (New York Defense):"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 5+ man blitz through interior A/B gaps leaves a free rusher (CJ Okoye) for a quick sack."
+   },
+   {
+    "label": "observed",
+    "text": "08:55 \u2013 09:02 | Red Zone Play-Action Touchdown (Arizona TD):"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* Play-fake off singleback motion, Brissett works left and finds Elijah Higgins wide open on a shallow flat route for a score."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* Winston throws to the back-right corner pylon; tight end Theo Johnson elevates for the touchdown reception."
+   },
+   {
+    "label": "observed",
+    "text": "11:06 \u2013 11:11 | Interior Defensive Tackle Pressure (New York):"
+   },
+   {
+    "label": "observed",
+    "text": "15:51 \u2013 16:05 | 4th & Goal Blitz & Pick-Six (Game-Ending Play):"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 66,
+    "epa_play": -0.156,
+    "success": 0.439,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.512,
+    "rush_ypc": 4.6,
+    "avg_box_vs_run": 6.72,
+    "play_action_rate": 0.171,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:09",
+      "down": 3,
+      "yds": 24,
+      "desc": "(:09) (Shotgun) 7-J.Brissett pass deep right to 14-Mi.Wilson pushed ob at NYG 42 for 24 yards (20-G.Newsome)."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:12",
+      "down": 1,
+      "yds": 22,
+      "desc": "(3:12) 22-T.Allgeier left tackle for 22 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:29",
+      "down": 1,
+      "yds": 20,
+      "desc": "(6:29) 7-J.Brissett pass deep left to 14-Mi.Wilson to ARI 46 for 20 yards (8-J.Holland)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:15",
+      "down": 2,
+      "yds": 16,
+      "desc": "(13:15) 66-J.Williams reported in as eligible. 4-J.Love left end to NYG 23 for 16 yards (27-T.Nubin)."
+     }
+    ]
+   },
+   "NYG": {
+    "plays": 65,
+    "epa_play": -0.062,
+    "success": 0.369,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.194,
+    "blitz_rate_faced": 0.306,
+    "rush_ypc": 3.0,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.194,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "05:47",
+      "down": 3,
+      "yds": 40,
+      "desc": "(5:47) (Shotgun) 19-J.Winston pass deep left to 88-M.Fields pushed ob at ARI 18 for 40 yards (31-W.Williams)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:26",
+      "down": 3,
+      "yds": 39,
+      "desc": "(10:26) (Shotgun) 19-J.Winston pass deep right to 1-M.Nabers to ARI 40 for 39 yards (28-A.Wingard). NYG-1-M.Nabers was injured during the play."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:42",
+      "down": 3,
+      "yds": 34,
+      "desc": "(12:42) (Shotgun) 19-J.Winston pass deep right to 9-I.Likely to ARI 44 for 34 yards (3-B.Baker; 31-W.Williams)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:14",
+      "down": 1,
+      "yds": 28,
+      "desc": "(7:14) 19-J.Winston pass deep left to 1-M.Nabers pushed ob at ARI 48 for 28 yards (16-M.Melton)."
+     }
+    ]
+   }
+  }
+ }
+}

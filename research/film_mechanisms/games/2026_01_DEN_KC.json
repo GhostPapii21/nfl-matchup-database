@@ -1,0 +1,142 @@
+{
+ "game_id": "2026_01_DEN_KC",
+ "week": 1,
+ "away": "DEN",
+ "home": "KC",
+ "score": "DEN 10.0 - KC 31.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "RYh8_uw45Fw",
+  "published_at_utc": "2026-09-15T03:38:43Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure (A/B gaps) collapsing the pocket quickly, leading to a sack by #20 Justin Reid / secondary support."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Play-action/dropback designed for a quick developing concept, disrupted by interior penetration."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zone coverage underneath; Mansoor Delane (#21) plays hook/curl/underneath middle zone, reading the quarterback's eyes to intercept the pass."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Deep safety alignment (single-high vs. two-high not completely framed pre-snap)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Power/dive run behind heavy lead personnel."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin / Rushing Lane:** Denver edges rush upfield, flushing Patrick Mahomes forward into the interior pocket. Mahomes scrambles through the B-gap/open field to the left pylon for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Blocking:** Tight end Travis Kelce (#87) blocks downfield at the goal line."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 6-man protection (play-action fake with running back releasing)."
+   },
+   {
+    "label": "observed",
+    "text": "Routes Visible:** Flat route by Jaylen Waddle to the right side; corner/out-and-up route toward the back right pylon by tight end Evan Engram (#1)."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Cover 3 or Cover 4 zone; the flat route pulls the underneath boundary corner (#20), creating an opening behind him for the touchdown pass to Engram."
+   },
+   {
+    "label": "observed",
+    "text": "Rush/Defensive Front:** Denver sells out to plug interior gaps with 8\u20139 defenders in the box."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Zone or power read blocking creating a seal on the edge; once the second level was cleared, there was zero deep safety containment."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 50,
+    "epa_play": -0.311,
+    "success": 0.3,
+    "third_down": "2/12",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.314,
+    "rush_ypc": 3.93,
+    "avg_box_vs_run": 6.47,
+    "play_action_rate": 0.229,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:33",
+      "down": 1,
+      "yds": 17,
+      "desc": "(12:33) (Shotgun) 27-J.Dobbins left end ran ob at KC 47 for 17 yards (17-A.Gilman)."
+     }
+    ]
+   },
+   "KC": {
+    "plays": 66,
+    "epa_play": 0.106,
+    "success": 0.424,
+    "third_down": "9/16",
+    "pressure_rate_allowed": 0.147,
+    "blitz_rate_faced": 0.441,
+    "rush_ypc": 6.16,
+    "avg_box_vs_run": 7.09,
+    "play_action_rate": 0.294,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:53",
+      "down": 4,
+      "yds": 60,
+      "desc": "(12:53) 73-J.Ezeudu, 77-J.Moore and 92-K.Tonga reported in as eligible. 9-K.Walker left end for 60 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:09",
+      "down": 3,
+      "yds": 59,
+      "desc": "(6:09) (Shotgun) 15-P.Mahomes pass short left to 87-T.Kelce to DEN 4 for 59 yards (23-J.Barron)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:06",
+      "down": 1,
+      "yds": 28,
+      "desc": "(4:06) (Shotgun) 9-K.Walker left end pushed ob at DEN 41 for 28 yards (22-B.Jones)."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 3,
+      "yds": 25,
+      "desc": "(15:00) (Shotgun) 15-P.Mahomes pass short left to 10-E.Johnson to DEN 4 for 25 yards (23-J.Barron) [99-Z.Allen]. PENALTY on DEN-49-A.Singleton, Unnecessary Roug"
+     }
+    ]
+   }
+  }
+ }
+}

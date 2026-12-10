@@ -1,0 +1,219 @@
+{
+ "game_id": "2026_05_BUF_LA",
+ "week": 5,
+ "away": "BUF",
+ "home": "LA",
+ "score": "BUF 37.0 - LA 34.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Puka_Nacua_2026-10-12_Buffalo_Bills_at_Los_Angeles_Rams.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 299.5
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261013_Buffalo_Bills_vs_Los_Angeles_Rams_Game_Highlights_2026_NFL_Season_Week_5.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1344.2
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   24.5,
+   116.5,
+   198.5,
+   276.5,
+   372.5,
+   448.5,
+   528.5,
+   604.5,
+   698.5,
+   788.5,
+   896.5,
+   984.5,
+   1064.5,
+   1146.5,
+   1230.5,
+   1342.5
+  ],
+  "wide_shot_share": 0.594,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261013_Buffalo_Bills_vs_Los_Angeles_Rams_Game_Highlights_2026_NFL_Season_Week_5.mp4",
+  "observations": [
+   {
+    "t": 604,
+    "obs": "BUF ball carrier driving through an LA tackle attempt near the line: BUF's run game gets yards after contact vs LA.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "BUF"
+   },
+   {
+    "t": 372,
+    "obs": "BUF 1st & 10, spread formation; LA shows two deep safeties.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "LA"
+   },
+   {
+    "t": 1146,
+    "obs": "LA defense in a deep, soft alignment at 34-34 late; LA's usual 3rd-down strength did not hold vs BUF (LA allowed 34+).",
+    "topics": [
+     "j_team_quality",
+     "d_defense_scheme"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "Shootout on the scorebug: 19-20, 27-20, 27-27, 34-34 late. Both offenses scored on most late possessions.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "GP9zR_SKRr0",
+  "published_at_utc": "2026-10-13T04:10:35Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "02:22 \u2013 02:30**: **QB Scramble / Boot Action** \u2013 Josh Allen escapes pressure to the frontside boundary on the left, rushing for an 8-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "06:16 \u2013 06:23**: **Red Zone Power/Gap Rush (Touchdown)** \u2013 Bills run James Cook into a wide interior lane between the left guard and tackle, breaking contact for a 17-yard TD run."
+   },
+   {
+    "label": "unknown",
+    "text": "10:08 \u2013 10:14**: **Inside Zone** \u2013 Bills handoff to Cook; defense clogs the A/B gaps for a 1-yard loss."
+   },
+   {
+    "label": "unknown",
+    "text": "11:42 \u2013 11:49**: **QB Power/Scramble** \u2013 Allen pulls down on 3rd & Goal and scrambles through interior rush lanes inside the 5-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "15:30 \u2013 15:35**: **Goal-Line QB Sneak/Tush Push (Touchdown)** \u2013 Allen powers under center behind the interior offensive line for a 1-yard rushing score."
+   },
+   {
+    "label": "unknown",
+    "text": "17:41 \u2013 17:48**: **QB Draw/Power** \u2013 Allen rushes straight up the middle through interior blocks down to the 5-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "17:55 \u2013 18:00**: **Goal-Line Inside Zone (Touchdown)** \u2013 Cook follows double-teams between the center and guard for a 1-yard TD run."
+   },
+   {
+    "label": "unknown",
+    "text": "2. Passing Concepts, Routes & Screen Game"
+   },
+   {
+    "label": "unknown",
+    "text": "04:47 \u2013 04:54**: **Goal-Line Fade / Quick Flat** \u2013 Stafford fires low and outside to tight end Davis Allen along the right front pylon."
+   },
+   {
+    "label": "unknown",
+    "text": "05:10 \u2013 05:16**: **Goal-Line Quick Out / Pivot (Touchdown)** \u2013 Davante Adams isolates man coverage, stem-releasing inside before breaking sharply out to the front-left pylon for the score."
+   },
+   {
+    "label": "unknown",
+    "text": "05:52 \u2013 06:03**: **RB Screen (Explosive Play)** \u2013 Bills execute a slip screen to Ty Johnson to the left flat with offensive linemen (led by Connor McGovern) pulling to clear a 40-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "08:44 \u2013 08:52**: **Wide Receiver Screen** \u2013 Rams throw a quick perimeter screen to Nacua with front blockers pushing out the boundary."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BUF": {
+    "plays": 62,
+    "epa_play": 0.25,
+    "success": 0.565,
+    "third_down": "2/7",
+    "pressure_rate_allowed": 0.031,
+    "blitz_rate_faced": 0.375,
+    "rush_ypc": 4.23,
+    "avg_box_vs_run": 6.87,
+    "play_action_rate": 0.281,
+    "explosives": [
+     {
+      "qtr": 5,
+      "clock": "08:48",
+      "down": 2,
+      "yds": 57,
+      "desc": "(8:48) (Shotgun) 17-J.Allen pass short middle to 10-K.Shakir to LA 22 for 57 yards (5-K.Kinchens)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:56",
+      "down": 2,
+      "yds": 40,
+      "desc": "(5:56) (Shotgun) 17-J.Allen pass short right to 26-T.Johnson pushed ob at LA 17 for 40 yards (0-B.Young)."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:14",
+      "down": 1,
+      "yds": 31,
+      "desc": "(12:14) (No Huddle, Shotgun) 17-J.Allen pass short left to 7-R.Davis to LA 2 for 31 yards (37-Q.Lake)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:11",
+      "down": 3,
+      "yds": 26,
+      "desc": "(5:11) (Shotgun) 17-J.Allen pass short left to 26-T.Johnson ran ob at LA 19 for 26 yards (3-K.Curl)."
+     }
+    ]
+   },
+   "LA": {
+    "plays": 81,
+    "epa_play": 0.258,
+    "success": 0.519,
+    "third_down": "7/14",
+    "pressure_rate_allowed": 0.069,
+    "blitz_rate_faced": 0.379,
+    "rush_ypc": 3.35,
+    "avg_box_vs_run": 6.96,
+    "play_action_rate": 0.328,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:14",
+      "down": 1,
+      "yds": 34,
+      "desc": "(1:14) 9-M.Stafford pass short left to 24-B.Corum to BUF 15 for 34 yards (22-C.Gardner-Johnson). BUF-22-C.Gardner-Johnson was injured during the play."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:38",
+      "down": 1,
+      "yds": 30,
+      "desc": "(9:38) 9-M.Stafford pass deep left to 89-T.Higbee to BUF 18 for 30 yards (24-C.Bishop)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:57",
+      "down": 2,
+      "yds": 28,
+      "desc": "(1:57) 9-M.Stafford pass deep left to 89-T.Higbee to BUF 49 for 28 yards (24-C.Bishop)."
+     },
+     {
+      "qtr": 5,
+      "clock": "06:30",
+      "down": 2,
+      "yds": 21,
+      "desc": "(6:30) (Shotgun) 9-M.Stafford pass deep right to 12-P.Nacua to BUF 35 for 21 yards (24-C.Bishop; 8-T.Bernard)."
+     }
+    ]
+   }
+  }
+ }
+}

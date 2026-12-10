@@ -1,0 +1,190 @@
+{
+ "game_id": "2026_09_DAL_IND",
+ "week": 9,
+ "away": "DAL",
+ "home": "IND",
+ "score": "DAL 27.0 - IND 23.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Dallas_Cowboys_vs._Indianapolis_Colts_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1030.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   8.5,
+   70.5,
+   128.5,
+   216.5,
+   276.5,
+   354.5,
+   426.5,
+   478.5,
+   566.5,
+   622.5,
+   670.5,
+   718.5,
+   780.5,
+   864.5,
+   960.5,
+   1026.5
+  ],
+  "wide_shot_share": 0.54,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Dallas_Cowboys_vs._Indianapolis_Colts_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 718,
+    "obs": "DAL TE (#88) on the ground after a contested catch near the sideline.",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "DAL"
+   },
+   {
+    "t": 566,
+    "obs": "DAL 3rd & 4 from shotgun; IND plays a 6-man box with deep safeties.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "IND"
+   }
+  ],
+  "summary": "DAL 17-10, 20-17 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Wb-pcRK-LH8",
+  "published_at_utc": "2026-11-08T21:48:44Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, schemes, rush lanes, pass protection, pressure, and explosive plays from the clip:"
+   },
+   {
+    "label": "unknown",
+    "text": "Formation/Protection:** Empty/Shotgun look. 5-man pass protection against a 4-man standard Colts rush. Clean pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes & Concept:** Jonathan Mingo (#18) runs a vertical fade/go route down the right sideline from the slot."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** Colts show single-high safety with man-to-man coverage underneath. Traveon Ward (#7) locks onto CeeDee Lamb in the slot."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Rush / Pressure:** 4-man rush. Laiatu Latu (#97) beats the left tackle off the edge with speed/bend, generating direct backside pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Heavy/jumbo formation, under center. Direct handoff inside zone/duo."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Jonathan Taylor presses the A-gap between center and guard behind double-team blocks to convert."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme/Route Concept:** Switch-release route combination on the right perimeter near the goal line. The inside receiver breaks outward while tight end Jake Ferguson (#87) stems outside and cuts toward the back corner (fade/flag route)."
+   },
+   {
+    "label": "unknown",
+    "text": "Leverage & Coverage:** Cam Bynum is isolated in man coverage. The switch release gives Ferguson leverage to the corner."
+   },
+   {
+    "label": "unknown",
+    "text": "03:24 \u2013 03:46 | Colts 3rd & 8 (Pressure / Sack)"
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Front & Pressure:** Cowboys align with a mugged front (linebackers threatening A-gaps) before dropping and blitzing a defensive back/slot defender off the edge."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection Breakdown:** Left tackle Bernhard Raimann (#79) and left guard Luke Farmer fail to fan out properly, leaving a free-running blitzer off the edge."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DAL": {
+    "plays": 78,
+    "epa_play": 0.068,
+    "success": 0.436,
+    "third_down": "5/19",
+    "pressure_rate_allowed": 0.159,
+    "blitz_rate_faced": 0.159,
+    "rush_ypc": 5.24,
+    "avg_box_vs_run": 6.41,
+    "play_action_rate": 0.227,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:05",
+      "down": 3,
+      "yds": 48,
+      "desc": "(12:05) (Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb to IND 13 for 48 yards (58-A.Ajiake). Indianapolis challenged the runner was down by contact ruling,"
+     },
+     {
+      "qtr": 4,
+      "clock": "01:37",
+      "down": 1,
+      "yds": 46,
+      "desc": "(1:37) (Shotgun) 4-D.Prescott pass deep right to 19-R.Flournoy to IND 19 for 46 yards (1-A.Gardner)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:28",
+      "down": 1,
+      "yds": 44,
+      "desc": "(:28) (Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb for 44 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:09",
+      "down": 2,
+      "yds": 31,
+      "desc": "(5:09) (Shotgun) 4-D.Prescott pass short middle to 88-C.Lamb to IND 39 for 31 yards (30-H.Wohler; 0-C.Bynum)."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 64,
+    "epa_play": -0.132,
+    "success": 0.422,
+    "third_down": "3/15",
+    "pressure_rate_allowed": 0.093,
+    "blitz_rate_faced": 0.093,
+    "rush_ypc": 4.57,
+    "avg_box_vs_run": 6.0,
+    "play_action_rate": 0.349,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:27",
+      "down": 2,
+      "yds": 55,
+      "desc": "(1:27) (Shotgun) 17-D.Jones pass short left to 16-A.Dulin for 55 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:43",
+      "down": 1,
+      "yds": 36,
+      "desc": "(7:43) (Shotgun) 20-S.McGowan left tackle pushed ob at DAL 47 for 36 yards (24-M.Hooker)."
+     }
+    ]
+   }
+  }
+ }
+}

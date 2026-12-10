@@ -1,0 +1,204 @@
+{
+ "game_id": "2026_06_TEN_IND",
+ "week": 6,
+ "away": "TEN",
+ "home": "IND",
+ "score": "TEN 26.0 - IND 20.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Josh_Downs_2026-10-18_Tennessee_Titans_at_Indianapolis_Colts.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 917.1
+   },
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Laquon_Treadwell_2026-10-18_Tennessee_Titans_at_Indianapolis_Colts.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 917.1
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Tennessee_Titans_vs_Indianapolis_Colts_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 917.1
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   56.5,
+   130.5,
+   190.5,
+   230.5,
+   290.5,
+   360.5,
+   412.5,
+   466.5,
+   528.5,
+   588.5,
+   662.5,
+   706.5,
+   778.5,
+   858.5,
+   916.5
+  ],
+  "wide_shot_share": 0.54,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Tennessee_Titans_vs_Indianapolis_Colts_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 706,
+    "obs": "TEN receiver (#81 area) catching along the sideline with space (TEN 20, IND 13).",
+    "topics": [
+     "f_receiving_te",
+     "i_wr_100_yards"
+    ],
+    "team": "TEN"
+   },
+   {
+    "t": 290,
+    "obs": "TEN 2nd & 6 run between the tackles into IND's 7-man front.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "TEN"
+   },
+   {
+    "t": 858,
+    "obs": "IND 2nd & 10 trailing 20-26 late: TEN drops into zone with 4 rushers.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "TEN"
+   }
+  ],
+  "summary": "IND 7-0, 10-0, 13-0, then TEN 20-13, 23-13, final TEN 26, IND 20 (t=916).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "MJZhpnKoY7E",
+  "published_at_utc": "2026-10-18T20:37:34Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of the tactical elements, rushing lanes, routes, pressures, protections, red-zone moments, and explosive plays observed in the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man standard rush by Tennessee; Colts execute clean 6-man slide protection giving Daniel Jones an open pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Rush:** Jones escapes pocket pressure rolling right to extend."
+   },
+   {
+    "label": "unknown",
+    "text": "01:54 \u2013 02:06 | Colts Offense (Screen Scheme / Explosive Play)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Blocking:** Running back screen to Jonathan Taylor. Offensive line releases left to set up a perimeter convoy against Tennessee's front."
+   },
+   {
+    "label": "unknown",
+    "text": "02:11 \u2013 02:19 | Titans Defense (Interior Pressure / Sack)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Pressure:** DT Jeffery Simmons (#98) attacks the interior gap, defeating the guard's block to record a quick interior sack on play-action."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Concept:** Play-action rollout / delayed tight end leak."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Execution:** TE Mo Alie-Cox (#81) initially acts as an inline blocker, chips, and leaks into the back of the end zone wide open."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Jonathan Taylor inside zone/counter cut back through the B-gap/C-gap, following seal blocks by the right side of the offensive line down to the red zone (around the 15-yard line)."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Pressure:** Tennessee brings a 4-man rush; Jones reads man/cover coverage dropping downfield, opens a lane up the middle, and scrambles for over 25 yards inside the 10-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Coverage:** Colts drop into two-high zone shell; Cam Bynum undercuts an intermediate route over the middle thrown by Cam Ward to record the interception."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TEN": {
+    "plays": 45,
+    "epa_play": -0.072,
+    "success": 0.422,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.042,
+    "blitz_rate_faced": 0.292,
+    "rush_ypc": 3.81,
+    "avg_box_vs_run": 6.81,
+    "play_action_rate": 0.375,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:46",
+      "down": 2,
+      "yds": 16,
+      "desc": "(4:46) (Shotgun) 20-T.Pollard right guard to IND 41 for 16 yards (25-A.Haulcy; 0-C.Bynum)."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 82,
+    "epa_play": -0.068,
+    "success": 0.415,
+    "third_down": "7/17",
+    "pressure_rate_allowed": 0.212,
+    "blitz_rate_faced": 0.269,
+    "rush_ypc": 4.5,
+    "avg_box_vs_run": 6.7,
+    "play_action_rate": 0.269,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "14:34",
+      "down": 2,
+      "yds": 38,
+      "desc": "(14:34) 17-D.Jones pass short right to 28-J.Taylor pushed ob at TEN 28 for 38 yards (37-A.Hooker). TEN-29-T.Adams was injured during the play."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:21",
+      "down": 3,
+      "yds": 36,
+      "desc": "(4:21) (Shotgun) 17-D.Jones pass deep left to 80-D.Burks pushed ob at TEN 16 for 36 yards (38-T.Burgess). ** Injury Update: TEN-26-M.Harris has returned to the "
+     },
+     {
+      "qtr": 4,
+      "clock": "10:11",
+      "down": 1,
+      "yds": 23,
+      "desc": "(10:11) 17-D.Jones pass deep right to 2-J.Downs to TEN 49 for 23 yards (53-A.Hill)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:26",
+      "down": 3,
+      "yds": 20,
+      "desc": "(4:26) (Shotgun) 28-J.Taylor right end to TEN 13 for 20 yards (33-C.Gray)."
+     }
+    ]
+   }
+  }
+ }
+}

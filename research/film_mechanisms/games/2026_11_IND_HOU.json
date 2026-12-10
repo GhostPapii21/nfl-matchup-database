@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_IND_HOU",
+ "week": 11,
+ "away": "IND",
+ "home": "HOU",
+ "score": "IND 3.0 - HOU 26.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "E4M4HIAfJl4",
+  "published_at_utc": "2026-11-20T04:22:26Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analysis of the timestamped tactical observations, rushing lanes, pass protections, pressures, and explosive/red-zone plays based strictly on the provided footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Colts line up with trips receiver bunch/cluster to the right side."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Standard 4-man rush from Houston; clean pocket for Daniel Jones."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Concept:** Jonathan Taylor runs inside zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Texans show single-back formation; play-action boot/roll."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Pass Concept:** Play-action rollout; C.J. Stroud targets tight end Dalton Schultz crossing the intermediate middle towards the left sideline for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Colts rush 4. Stroud steps up cleanly in the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Solid 5-man slide protection against a 4-man Texans rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Will Anderson Jr. (#51) and edge rush collapse the pocket from the defensive right edge, flushing Jones scrambling left into a throwaway."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Colts dial up an off-slot defensive back blitz (Gushiken, #34)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Concept:** Quick perimeter bubble/screen out to Anthony Gould to the left boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Empty backfield 5-wide set."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "IND": {
+    "plays": 50,
+    "epa_play": -0.285,
+    "success": 0.24,
+    "third_down": "1/12",
+    "pressure_rate_allowed": 0.176,
+    "blitz_rate_faced": 0.118,
+    "rush_ypc": 2.19,
+    "avg_box_vs_run": 6.06,
+    "play_action_rate": 0.147,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "01:28",
+      "down": 2,
+      "yds": 31,
+      "desc": "(1:28) (Shotgun) 17-D.Jones pass short left to 6-A.Gould pushed ob at HOU 48 for 31 yards (6-R.Blankenship)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:14",
+      "down": 2,
+      "yds": 26,
+      "desc": "(6:14) 17-D.Jones pass deep right to 9-Q.Watkins to HOU 46 for 26 yards (5-J.Pitre)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:18",
+      "down": 3,
+      "yds": 25,
+      "desc": "(14:18) (Shotgun) 17-D.Jones pass short middle to 16-A.Dulin pushed ob at HOU 29 for 25 yards (24-D.Stingley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:03",
+      "down": 2,
+      "yds": 22,
+      "desc": "(5:03) 17-D.Jones pass deep right to 84-T.Warren to HOU 47 for 22 yards (39-H.To'oTo'o). IND-84-T.Warren was injured during the play."
+     }
+    ]
+   },
+   "HOU": {
+    "plays": 65,
+    "epa_play": 0.077,
+    "success": 0.462,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.031,
+    "blitz_rate_faced": 0.188,
+    "rush_ypc": 4.15,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.125,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "02:21",
+      "down": 1,
+      "yds": 42,
+      "desc": "(2:21) 57-B.Fisher reported in as eligible. 7-C.Stroud pass deep right to 12-N.Collins for 42 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:26",
+      "down": 3,
+      "yds": 26,
+      "desc": "(5:26) (Shotgun) 7-C.Stroud scrambles right tackle to HOU 41 for 26 yards (0-C.Bynum)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:43",
+      "down": 3,
+      "yds": 24,
+      "desc": "(7:43) (Shotgun) 7-C.Stroud pass deep middle to 14-K.Boutte for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 15,
+      "desc": "(2:00) (Shotgun) 32-D.Montgomery right guard to IND 33 for 15 yards (25-A.Haulcy)."
+     }
+    ]
+   }
+  }
+ }
+}

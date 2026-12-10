@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_05_HOU_TEN",
+ "week": 5,
+ "away": "HOU",
+ "home": "TEN",
+ "score": "HOU 26.0 - TEN 3.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "K4ZVwiL_Tf4",
+  "published_at_utc": "2026-10-11T20:49:19Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** Tennessee lines up in shotgun, 11 personnel look (1 RB, 1 TE, 3 WRs)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man standard rush from Houston; Titans offensive line establishes a completely clean pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action fake handoff out of shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Interior pressure forces the QB to scramble left and make an off-platform throw under duress."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Shotgun inside handoff to Woody Marks."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Titans show single-high look, bringing a 4-man rush in suspected man-to-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Throw:** Quick out/hitch to tight end Dalton Schultz against off coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Tennessee brings an off-edge 5th rusher (blitz)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Running back steps into the blitz path, maintaining a firm pocket for C.J. Stroud."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Under-center handoff to Tyjae Spears into congested interior traffic (Houston stacking the box with 7+ defenders)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Standard 4-man rush by Tennessee."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Pre-snap motion; inside zone handoff to Woody Marks."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "HOU": {
+    "plays": 64,
+    "epa_play": 0.101,
+    "success": 0.453,
+    "third_down": "6/12",
+    "pressure_rate_allowed": 0.051,
+    "blitz_rate_faced": 0.231,
+    "rush_ypc": 3.24,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.282,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "11:53",
+      "down": 3,
+      "yds": 23,
+      "desc": "(11:53) (Shotgun) 7-C.Stroud pass deep right to 14-K.Boutte pushed ob at TEN 41 for 23 yards."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:09",
+      "down": 2,
+      "yds": 20,
+      "desc": "(5:09) (Shotgun) 7-C.Stroud pass deep right to 12-N.Collins to TEN 48 for 20 yards (38-T.Burgess). ** Injury Update: TEN-18-C.Flott has returned to the game."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:35",
+      "down": 1,
+      "yds": 12,
+      "desc": "(7:35) 4-W.Marks right tackle to HOU 36 for 12 yards (38-T.Burgess)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:23",
+      "down": 2,
+      "yds": 12,
+      "desc": "(1:23) (Shotgun) 4-W.Marks up the middle to TEN 29 for 12 yards (28-I.Oliver)."
+     }
+    ]
+   },
+   "TEN": {
+    "plays": 63,
+    "epa_play": -0.297,
+    "success": 0.365,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.152,
+    "blitz_rate_faced": 0.152,
+    "rush_ypc": 3.24,
+    "avg_box_vs_run": 6.35,
+    "play_action_rate": 0.152,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "14:53",
+      "down": 1,
+      "yds": 23,
+      "desc": "(14:53) (Shotgun) 1-C.Ward pass short middle to 0-C.Ridley to HOU 47 for 23 yards (35-J.Hansen)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:39",
+      "down": 2,
+      "yds": 14,
+      "desc": "(13:39) 20-T.Pollard right guard to HOU 29 for 14 yards (55-D.Hunter)."
+     }
+    ]
+   }
+  }
+ }
+}

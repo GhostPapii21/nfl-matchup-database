@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_06_NO_NYG",
+ "week": 6,
+ "away": "NO",
+ "home": "NYG",
+ "score": "NO 34.0 - NYG 27.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_New_Orleans_Saints_vs._New_York_Giants_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 993.6
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   76.5,
+   102.5,
+   128.5,
+   164.5,
+   220.5,
+   252.5,
+   294.5,
+   320.5,
+   360.5,
+   388.5,
+   422.5,
+   470.5,
+   524.5,
+   938.5,
+   980.5
+  ],
+  "wide_shot_share": 0.326,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_New_Orleans_Saints_vs._New_York_Giants_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 252,
+    "obs": "Goal-line pile with the ball carrier going over the top (NO 3, NYG 10).",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "NO"
+   },
+   {
+    "t": 938,
+    "obs": "NO receiver open in space at the 20 late (NO 34, NYG 27).",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "NO"
+   },
+   {
+    "t": 220,
+    "obs": "NYG 2nd & 10 run up the middle with NO defenders flowing; short gain.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "NYG"
+   }
+  ],
+  "summary": "NYG 7-0 and 10-0 early, then NO 24-10 and NO 34-27 late on the scorebug.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "a1M5YngTbus",
+  "published_at_utc": "2026-10-18T21:01:48Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of observed football tactics, rushing lanes, routes, pressure, protection, red zone execution, and explosive plays from the clip, separated by direct observation and tactical inference. Full-game rates are excluded."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Perimeter sweep outside the right offensive tackle/tight end surface."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Tight end Isaiah Likely runs an intermediate crossing route/dig into the middle of the field for a 20+ yard explosive reception inside the Saints' 25-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Saints send front-four pressure collapsing the interior pocket. Winston is forced to retreat and roll slightly right."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Actions:** 3rd & 25. Tyler Shough in shotgun."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Rush:** Standard 4-man defensive line rush."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Saints generate edge pressure (Carl Granderson), closing the escape lane as Winston scrambles back toward the goal line before taking a sack."
+   },
+   {
+    "label": "observed",
+    "text": "01:49 \u2013 02:02 | Edge Pressure & QB Scramble"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Actions:** 3rd & 8. Giants DB/edge blitzer Deonte Banks rushes off the boundary edge."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Unblocked or free-rushing rusher off the perimeter."
+   },
+   {
+    "label": "observed",
+    "text": "02:03 \u2013 02:12 | Saints Play-Action Intermediate Pass"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Actions:** 1st & 10. Under-center play-action fake to the running back."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NO": {
+    "plays": 71,
+    "epa_play": -0.017,
+    "success": 0.352,
+    "third_down": "4/15",
+    "pressure_rate_allowed": 0.029,
+    "blitz_rate_faced": 0.486,
+    "rush_ypc": 3.94,
+    "avg_box_vs_run": 6.75,
+    "play_action_rate": 0.257,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:31",
+      "down": 2,
+      "yds": 31,
+      "desc": "(12:31) (Shotgun) 6-T.Shough pass short right to 41-A.Kamara for 31 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:11",
+      "down": 1,
+      "yds": 25,
+      "desc": "(1:11) 6-T.Shough scrambles right end to NYG 3 for 25 yards (49-T.Edmunds; 20-G.Newsome)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:02",
+      "down": 2,
+      "yds": 17,
+      "desc": "(14:02) 43-C.Donaldson right end ran ob at NO 41 for 17 yards (8-J.Holland)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:35",
+      "down": 2,
+      "yds": 15,
+      "desc": "(3:35) 41-A.Kamara up the middle to NYG 43 for 15 yards (31-N.Jones). PENALTY on NYG-31-N.Jones, Illegal Use of Hands, 5 yards, enforced at NYG 43."
+     }
+    ]
+   },
+   "NYG": {
+    "plays": 70,
+    "epa_play": -0.017,
+    "success": 0.471,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.135,
+    "blitz_rate_faced": 0.327,
+    "rush_ypc": 3.17,
+    "avg_box_vs_run": 6.78,
+    "play_action_rate": 0.096,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:54",
+      "down": 1,
+      "yds": 49,
+      "desc": "(5:54) (Shotgun) 18-J.McCarthy pass deep left to 89-C.Jones to NO 24 for 49 yards (29-Q.Riley). ** Injury Update: NO-22-M.Emerson has returned to the game."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:29",
+      "down": 1,
+      "yds": 46,
+      "desc": "(3:29) (Shotgun) 18-J.McCarthy pass deep middle to 1-M.Nabers to NO 27 for 46 yards (23-J.Blackmon)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:57",
+      "down": 1,
+      "yds": 28,
+      "desc": "(:57) (Shotgun) 18-J.McCarthy scrambles up the middle to NO 43 for 28 yards (20-P.Werner)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:24",
+      "down": 1,
+      "yds": 27,
+      "desc": "(8:24) (Shotgun) 18-J.McCarthy pass deep middle to 1-M.Nabers to NO 13 for 27 yards (28-D.Stutsman; 23-J.Blackmon)."
+     }
+    ]
+   }
+  }
+ }
+}

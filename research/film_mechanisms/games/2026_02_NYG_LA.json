@@ -1,0 +1,201 @@
+{
+ "game_id": "2026_02_NYG_LA",
+ "week": 2,
+ "away": "NYG",
+ "home": "LA",
+ "score": "NYG 6.0 - LA 28.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_mnf12_film_user_w2_NYG.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 764.5
+   },
+   {
+    "asset": "nfl-sim_mnf12_film_wk2_NYG_LA.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 764.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   60.5,
+   154.5,
+   234.5,
+   300.5,
+   342.5,
+   430.5,
+   500.5,
+   614.5,
+   716.5
+  ],
+  "wide_shot_share": 0.055,
+  "reviewed_asset": "nfl-sim_mnf12_film_user_w2_NYG.mp4",
+  "observations": [
+   {
+    "t": 234,
+    "obs": "NYG 3rd & 10: LA rusher on top of the NYG QB / ball carrier on the ground: pressure ends the drive on 3rd-and-long.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "LA"
+   },
+   {
+    "t": 154,
+    "obs": "NYG 2nd & 14 after a loss: LA defenders keep everything in front (deep zone depth).",
+    "topics": [
+     "g_coverage_vs_team_type",
+     "d_defense_scheme"
+    ],
+    "team": "LA"
+   },
+   {
+    "t": 500,
+    "obs": "NYG 1st & 10 in a compressed under-center formation vs an LA front of ~7-8 at the line.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "NYG"
+   },
+   {
+    "t": 716,
+    "obs": "NYG 4th & 10 down 6-28: LA's early-down stops forced long yardage all game.",
+    "topics": [
+     "d_defense_scheme",
+     "j_team_quality"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "LA led 14-0, 21-6 and 28-6 on the scorebug; LA rush got home on NYG third-and-long; NYG resorted to heavy under-center looks.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "qg9GZqmTRto",
+  "published_at_utc": "2026-09-22T03:20:15Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure:** Rams bring 4 pass rushers. Interior push forces QB Jaxson Dart to step up and deliver into the middle."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Crossing/in-breaking route over the middle by TE Isaiah Likely."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Concept:** Play-action fake under center. Standard 5-man offensive line protection with the back releasing/checking."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Edge collapse from the quarterback\u2019s right; QB moves slightly in pocket."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man rush. Primary pressure generated off the defensive right edge / B-gap penetration (Byron Young #0 and Josiah Stewart #9). Stewart contacts Dart\u2019s lower leg/knee as he releases the ball."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Deep sideline vertical/corner route down the right boundary to TE Theo Johnson."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Man-match or Cover 1 based on tight sideline tracking with no safety over the top."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** TE Parkinson runs an intermediate route over the middle, catches, and hurdles a defender."
+   },
+   {
+    "label": "observed",
+    "text": "Play Action:** Play-fake to RB Blake Corum."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** 5-man line plus play-fake freezes front; no pressure on Stafford."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Linebackers drop into underneath zones; Adams finds the void behind the second level (likely Cover 3 or Quarters intermediate hole)."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone / off-tackle to the right side; Corum cuts into the B/C-gap lane."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYG": {
+    "plays": 58,
+    "epa_play": -0.266,
+    "success": 0.31,
+    "third_down": "3/15",
+    "pressure_rate_allowed": 0.229,
+    "blitz_rate_faced": 0.486,
+    "rush_ypc": 2.26,
+    "avg_box_vs_run": 6.83,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "10:20",
+      "down": 2,
+      "yds": 33,
+      "desc": "(10:20) 19-J.Winston pass deep left to 17-D.Mooney pushed ob at LA 31 for 33 yards (3-K.Curl) [94-D.Johnson]."
+     }
+    ]
+   },
+   "LA": {
+    "plays": 58,
+    "epa_play": 0.226,
+    "success": 0.552,
+    "third_down": "5/8",
+    "pressure_rate_allowed": 0.061,
+    "blitz_rate_faced": 0.364,
+    "rush_ypc": 6.56,
+    "avg_box_vs_run": 7.44,
+    "play_action_rate": 0.364,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "12:50",
+      "down": 3,
+      "yds": 64,
+      "desc": "(12:50) (Shotgun) 9-M.Stafford pass deep right to 17-D.Adams to NYG 14 for 64 yards (8-J.Holland)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:19",
+      "down": 2,
+      "yds": 31,
+      "desc": "(:19) (Shotgun) 9-M.Stafford pass short middle to 17-D.Adams for 31 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:19",
+      "down": 1,
+      "yds": 27,
+      "desc": "(:19) (Shotgun) 9-M.Stafford pass deep right to 17-D.Adams to NYG 25 for 27 yards (20-G.Newsome)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:43",
+      "down": 1,
+      "yds": 23,
+      "desc": "(7:43) (No Huddle, Shotgun) 9-M.Stafford pass deep left to 17-D.Adams pushed ob at NYG 31 for 23 yards (27-T.Nubin)."
+     }
+    ]
+   }
+  }
+ }
+}

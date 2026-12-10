@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_CHI_CAR",
+ "week": 1,
+ "away": "CHI",
+ "home": "CAR",
+ "score": "CHI 59.0 - CAR 37.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "gXmzn5ZBsHU",
+  "published_at_utc": "2026-09-13T20:58:35Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard defensive line rush by Chicago. No blitzing linebacker. Clean pocket initially."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Pre-snap looks like Cover 3 or Cover 4 where the deep third/quarter defender failed to stay over the top of Coker."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure:** Chicago rushes 4. Edge rushers push deep; interior push forces Young to step up and scramble laterally left."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Zone stretch designed between tackle/tight end, bounced all the way outside to the left sideline through multiple broken tackles."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Outside zone blocking scheme with cutback/bounce freedom."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man coverage across the board (defenders turned their backs running with receivers), enabling Williams to scramble untouched with Rome Odunze sealing the nearest defender near the goal line."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Edge/interior push by Montez Sweat (#98) collapsing the pocket from the defensive right/offensive left."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Left tackle was beaten on an inside rip/counter maneuver."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Single-high look; corner played trail/outside phase, giving up inside/overhead position on a contested catch."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 1 or Cover 3 single-high structure."
+   },
+   {
+    "label": "observed",
+    "text": "Blocking:** Heavy condensed formation with tight end help."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Power/Duo interior run design."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CHI": {
+    "plays": 75,
+    "epa_play": 0.328,
+    "success": 0.52,
+    "third_down": "10/15",
+    "pressure_rate_allowed": 0.075,
+    "blitz_rate_faced": 0.375,
+    "rush_ypc": 6.63,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.325,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:50",
+      "down": 1,
+      "yds": 61,
+      "desc": "(:50) 25-K.Monangai up the middle for 61 yards, TOUCHDOWN. ** Injury Update: CAR-97-B.Brown has returned to the game."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:01",
+      "down": 2,
+      "yds": 47,
+      "desc": "(3:01) (Shotgun) 18-C.Williams pass deep right to 15-R.Odunze pushed ob at CAR 6 for 47 yards (24-W.Lee). CAR-97-B.Brown was injured during the play."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:19",
+      "down": 1,
+      "yds": 32,
+      "desc": "(8:19) 4-D.Swift right tackle to CAR 13 for 32 yards (24-W.Lee)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:32",
+      "down": 1,
+      "yds": 29,
+      "desc": "(:32) (Shotgun) 18-C.Williams scrambles left end for 29 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "CAR": {
+    "plays": 68,
+    "epa_play": 0.106,
+    "success": 0.485,
+    "third_down": "4/9",
+    "pressure_rate_allowed": 0.109,
+    "blitz_rate_faced": 0.348,
+    "rush_ypc": 4.14,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.196,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "12:49",
+      "down": 2,
+      "yds": 51,
+      "desc": "(12:49) 9-B.Young pass deep left to 18-J.Coker for 51 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:41",
+      "down": 2,
+      "yds": 48,
+      "desc": "(3:41) (Shotgun) 9-B.Young pass deep right to 25-J.Brooks to CHI 26 for 48 yards (1-J.Johnson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:30",
+      "down": 3,
+      "yds": 29,
+      "desc": "(5:30) (Shotgun) 9-B.Young pass short middle to 30-C.Hubbard to CHI 34 for 29 yards (29-T.Stevenson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:54",
+      "down": 2,
+      "yds": 26,
+      "desc": "(12:54) (Shotgun) 9-B.Young pass deep right to 18-J.Coker ran ob at CHI 2 for 26 yards. PENALTY on CHI-55-D.Odeyingbo, Roughing the Passer, 1 yard, enforced at "
+     }
+    ]
+   }
+  }
+ }
+}

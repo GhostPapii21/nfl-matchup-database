@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_MIN_CHI",
+ "week": 2,
+ "away": "MIN",
+ "home": "CHI",
+ "score": "MIN 9.0 - CHI 3.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "hwqFHBP3_VM",
+  "published_at_utc": "2026-09-20T20:31:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:13 \u2013 00:22 | Play-Action Pass to Justin Jefferson"
+   },
+   {
+    "label": "observed",
+    "text": "Pass Protection:** 6-man protection with play-action fake to the running back."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man standard rush by Chicago; minimal immediate pressure generated."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Single-high look pre-snap; perimeter corner playing off-man/outside leverage."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 3 or Cover 1 based on single deep safety alignment."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure forcing Carson Wentz to climb the pocket."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 5-man rush by Minnesota (blitz from the defensive left/offense right edge and interior push)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Edge collapse flush Williams to his right."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count:** 5-man rush (Minnesota simulated blitz/creeper look bringing extra rusher off edge)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pocket push forcing Williams to step up and drift right."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zone coverage; underneath defender (Byron Murphy) reads quarterback eyes while dropping in hook/curl zone."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Fire zone / Cover 3 zone blitz based on underneath distributor mechanics and 5-man pressure."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIN": {
+    "plays": 52,
+    "epa_play": -0.073,
+    "success": 0.423,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.16,
+    "blitz_rate_faced": 0.48,
+    "rush_ypc": 4.26,
+    "avg_box_vs_run": 7.33,
+    "play_action_rate": 0.36,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "14:04",
+      "down": 2,
+      "yds": 30,
+      "desc": "(14:04) (Shotgun) 11-C.Wentz pass deep left to 18-J.Jefferson pushed ob at CHI 34 for 30 yards (29-T.Stevenson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:01",
+      "down": 1,
+      "yds": 24,
+      "desc": "(4:01) (Shotgun) 11-C.Wentz pass short right to 84-J.Oliver to MIN 38 for 24 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:03",
+      "down": 2,
+      "yds": 20,
+      "desc": "(9:03) 33-A.Jones right tackle to MIN 24 for 20 yards (29-T.Stevenson; 32-X.Woods)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:04",
+      "down": 2,
+      "yds": 15,
+      "desc": "(3:04) 33-A.Jones left end to CHI 24 for 15 yards (21-C.Lewis)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 73,
+    "epa_play": -0.114,
+    "success": 0.342,
+    "third_down": "5/16",
+    "pressure_rate_allowed": 0.227,
+    "blitz_rate_faced": 0.727,
+    "rush_ypc": 3.69,
+    "avg_box_vs_run": 7.0,
+    "play_action_rate": 0.227,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "11:42",
+      "down": 3,
+      "yds": 32,
+      "desc": "(11:42) (Shotgun) 18-C.Williams pass short left to 4-D.Swift to MIN 32 for 32 yards (55-E.Wilson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:38",
+      "down": 2,
+      "yds": 21,
+      "desc": "(:38) (Shotgun) 17-T.Bagent pass deep right to 15-R.Odunze pushed ob at MIN 20 for 21 yards (2-I.Rodgers)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:24",
+      "down": 2,
+      "yds": 17,
+      "desc": "(10:24) 18-C.Williams FUMBLES (Aborted) at CHI 37, and recovers at CHI 36. 18-C.Williams to MIN 45 for 19 yards (44-J.Metellus)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:27",
+      "down": 1,
+      "yds": 15,
+      "desc": "(13:27) 25-K.Monangai right end to MIN 27 for 15 yards (2-I.Rodgers)."
+     }
+    ]
+   }
+  }
+ }
+}

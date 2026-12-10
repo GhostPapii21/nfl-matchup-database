@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_02_PIT_NE",
+ "week": 2,
+ "away": "PIT",
+ "home": "NE",
+ "score": "PIT 3.0 - NE 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "HMeTHt77nYE",
+  "published_at_utc": "2026-09-21T00:05:10Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Coverage**: Man-to-man coverage (underneath defender trailing directly)."
+   },
+   {
+    "label": "observed",
+    "text": "Rush & Pressure Origin**: Edge rush off the offensive right tackle by T.J. Watt (#90) drawing an offside penalty against the defense."
+   },
+   {
+    "label": "observed",
+    "text": "Formation**: Pittsburgh lines up in an empty backfield (5 wide/spread)."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin**: 5-man pressure; blitz origin from the second-level inside linebacker (Robert Spillane) through the A-gap, forcing an errant throw."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin**: 4-man defensive line rush; sack pressure originates off the right edge from T.J. Watt."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure & Result**: Heavy interior collapse on a 4-man rush forces quarterback scramble/throw away for a loss."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane**: Jaylen Warren runs off left guard/tackle (left A/B gap) into heavy goal-line/short-yardage stacked box."
+   },
+   {
+    "label": "observed",
+    "text": "Rush & Pressure Origin**: 4-man rush; defensive tackle gets interior push (collapsed pocket), resulting in a fumble recovered by Pittsburgh."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane**: Inside zone run up the middle (A-gap) by Travis Homer for 14 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Rush & Pressure Origin**: Edge pressure off the right offensive tackle by T.J. Watt for a solo sack."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin**: Edge containment collapses, Maye steps up and throws off-platform down the right seam."
+   },
+   {
+    "label": "observed",
+    "text": "Turnover**: Maye throws an over-the-middle pass intercepted by linebacker Patrick Queen in underneath zone coverage."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PIT": {
+    "plays": 70,
+    "epa_play": -0.256,
+    "success": 0.4,
+    "third_down": "2/14",
+    "pressure_rate_allowed": 0.143,
+    "blitz_rate_faced": 0.327,
+    "rush_ypc": 3.95,
+    "avg_box_vs_run": 6.95,
+    "play_action_rate": 0.224,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "06:24",
+      "down": 1,
+      "yds": 26,
+      "desc": "(6:24) (Shotgun) 8-A.Rodgers pass short middle to 30-J.Warren to NE 4 for 26 yards (22-C.Woods)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:59",
+      "down": 2,
+      "yds": 14,
+      "desc": "(4:59) (Shotgun) 21-T.Homer right tackle to PIT 42 for 14 yards (4-C.Woodson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:31",
+      "down": 2,
+      "yds": 10,
+      "desc": "(9:31) (No Huddle, Shotgun) 30-J.Warren right end to PIT 27 for 10 yards (14-R.Spillane; 31-K.Byard)."
+     }
+    ]
+   },
+   "NE": {
+    "plays": 53,
+    "epa_play": -0.051,
+    "success": 0.472,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.207,
+    "blitz_rate_faced": 0.414,
+    "rush_ypc": 4.96,
+    "avg_box_vs_run": 7.29,
+    "play_action_rate": 0.207,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "02:12",
+      "down": 1,
+      "yds": 63,
+      "desc": "(2:12) (Shotgun) 10-D.Maye pass deep right to 87-R.Doubs pushed ob at PIT 29 for 63 yards (20-R.Jenkins)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:29",
+      "down": 1,
+      "yds": 39,
+      "desc": "(8:29) (Shotgun) 32-T.Henderson left guard for 39 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:51",
+      "down": 2,
+      "yds": 30,
+      "desc": "(1:51) (Shotgun) 10-D.Maye pass deep left to 82-E.Raridon to PIT 6 for 30 yards (41-P.Wilson) [97-C.Heyward]. ** Injury Update: PIT-3-J.Brisker has returned to "
+     },
+     {
+      "qtr": 1,
+      "clock": "12:02",
+      "down": 1,
+      "yds": 29,
+      "desc": "(12:02) (Shotgun) 10-D.Maye pass deep left to 85-H.Henry pushed ob at PIT 34 for 29 yards (5-J.Ramsey; 3-J.Brisker)."
+     }
+    ]
+   }
+  }
+ }
+}

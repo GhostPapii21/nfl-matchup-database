@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_04_DEN_SF",
+ "week": 4,
+ "away": "DEN",
+ "home": "SF",
+ "score": "DEN 14.0 - SF 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "3T1_zYMHPaQ",
+  "published_at_utc": "2026-10-05T00:18:21Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:18 \u2013 00:24 (SF 2nd & 7):** SF runs an outside zone/lead stretch to the left. Fullback Kyle Juszczyk executes a lead block opening an off-tackle lane for Christian McCaffrey to pick up 9 yards and a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "02:08 \u2013 02:16 (SF 1st & 10):** Pitch/toss to Deebo Samuel to the right perimeter, sealing the edge via tight end/slot blocking for an explosive run into Denver territory."
+   },
+   {
+    "label": "unknown",
+    "text": "04:44 \u2013 04:50 (SF 3rd & 1):** McCaffrey direct run inside zone/dive through the A/B gap for conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "12:13 \u2013 12:18 (DEN 2-Point Conversion):** Denver inside handoff/power plunge up the middle to punch in the 2-point try."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection, Pressure & Blitz Packages"
+   },
+   {
+    "label": "unknown",
+    "text": "01:14 \u2013 01:21 (DEN 3rd & 3):** SF brings an aggressive blitz/heavy rush; Bo Nix escapes pressure and throws off-platform down the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "03:02 \u2013 03:08 (DEN 3rd & 8):** SF executes a 5-man blitz/overload rush; Nix is forced into an immediate quick throw out of bounds."
+   },
+   {
+    "label": "unknown",
+    "text": "09:36 \u2013 09:44 (SF 1st & 10):** Denver 4-man rush gets interior push (Zach Allen); Purdy retreats deep to evade pressure before dumping it off to Juszczyk."
+   },
+   {
+    "label": "unknown",
+    "text": "11:21 \u2013 11:28 (DEN 2nd & 8):** SF defensive front brings interior pressure, forcing Nix into a quick completion to the flat."
+   },
+   {
+    "label": "unknown",
+    "text": "12:35 \u2013 12:42 (SF 2nd & 8):** Denver brings a blitz; Purdy diagnoses the pressure and immediately hits Kittle on a hot read slant/crosser."
+   },
+   {
+    "label": "unknown",
+    "text": "03:13 \u2013 03:17:** SF intermediate crossing route/drag to George Kittle underneath zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "07:47 \u2013 07:54 (SF 3rd & Goal):** SF motion play-action; Deebo Samuel leaks into the right flat on an arrow/flat route for an uncontested touchdown reception."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 66,
+    "epa_play": 0.03,
+    "success": 0.348,
+    "third_down": "8/17",
+    "pressure_rate_allowed": 0.045,
+    "blitz_rate_faced": 0.432,
+    "rush_ypc": 3.27,
+    "avg_box_vs_run": 6.45,
+    "play_action_rate": 0.182,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "02:48",
+      "down": 3,
+      "yds": 30,
+      "desc": "(2:48) (Shotgun) 10-B.Nix pass deep right to 13-P.Bryant to DEN 49 for 30 yards (27-J.Brown; 2-D.Lenoir). DEN-13-P.Bryant was injured during the play."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:46",
+      "down": 3,
+      "yds": 25,
+      "desc": "(7:46) (Shotgun) 10-B.Nix pass short left to 28-T.Badie ran ob at DEN 43 for 25 yards (36-M.Sigle)."
+     }
+    ]
+   },
+   "SF": {
+    "plays": 63,
+    "epa_play": 0.111,
+    "success": 0.476,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.121,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 3.93,
+    "avg_box_vs_run": 6.53,
+    "play_action_rate": 0.121,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:25",
+      "down": 2,
+      "yds": 56,
+      "desc": "(2:25) (Shotgun) 13-B.Purdy pass short left to 85-G.Kittle for 56 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:38",
+      "down": 2,
+      "yds": 24,
+      "desc": "(:38) (Shotgun) 13-B.Purdy pass deep middle to 5-M.Evans to SF 42 for 24 yards (22-B.Jones). DEN-2-P.Surtain was injured during the play."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:43",
+      "down": 1,
+      "yds": 22,
+      "desc": "(1:43) 19-D.Samuel up the middle pushed ob at DEN 43 for 22 yards (2-P.Surtain)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:15",
+      "down": 2,
+      "yds": 20,
+      "desc": "(2:15) 19-D.Samuel left end to DEN 23 for 20 yards (22-B.Jones)."
+     }
+    ]
+   }
+  }
+ }
+}

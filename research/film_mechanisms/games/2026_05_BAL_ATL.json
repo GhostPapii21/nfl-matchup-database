@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_05_BAL_ATL",
+ "week": 5,
+ "away": "BAL",
+ "home": "ATL",
+ "score": "BAL 30.0 - ATL 23.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "fVlmow2jCDA",
+  "published_at_utc": "2026-10-12T04:12:47Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "00:50 \u2013 00:58**: Baltimore Run Concept (Inside Zone / Split Flow)"
+   },
+   {
+    "label": "observed",
+    "text": "01:04 \u2013 01:14**: Baltimore Pass Game (Quick Out/Flat against Pressure)"
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: Atlanta rushes 5, generating push off the edge."
+   },
+   {
+    "label": "observed",
+    "text": "01:45 \u2013 01:52**: Baltimore Pressure Package"
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: 3rd & 6; Baltimore sends an interior blitz directly up the A/B-gap."
+   },
+   {
+    "label": "observed",
+    "text": "02:08 \u2013 02:15**: Atlanta Defensive Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: Atlanta brings pressure; Huntley checks down short over the middle to Mark Andrews."
+   },
+   {
+    "label": "observed",
+    "text": "03:25 \u2013 03:34**: Atlanta Run Game (Duo / Power Concept)"
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: 3rd & 7; Baltimore edge rush flushes Michael Penix Jr. to the right sideline. Kyle Hamilton cleans up on the sideline scramble."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: Atlanta defensive line shoots interior gaps on 1st & 5, dropping Huntley for a sack/tackle for loss."
+   },
+   {
+    "label": "observed",
+    "text": "04:26 \u2013 04:32**: Atlanta Edge Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure**: 3rd & 3; Atlanta blitzes 5, pressuring Huntley into a quick off-target throw to Flowers broken up by Mike Hughes."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 73,
+    "epa_play": 0.054,
+    "success": 0.534,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.415,
+    "rush_ypc": 6.44,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.171,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "08:27",
+      "down": 3,
+      "yds": 47,
+      "desc": "(8:27) 43-J.Hill up the middle pushed ob at ATL 18 for 47 yards (12-Av.Terrell)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:44",
+      "down": 3,
+      "yds": 21,
+      "desc": "(13:44) (Shotgun) 43-J.Hill left tackle to ATL 24 for 21 yards (21-M.Hughes)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:52",
+      "down": 2,
+      "yds": 20,
+      "desc": "(:52) (No Huddle, Shotgun) 5-T.Huntley pass short left to 7-R.Bateman to ATL 7 for 20 yards (31-X.Watts; 56-H.Perkins). ATL-21-M.Hughes was injured during the p"
+     },
+     {
+      "qtr": 2,
+      "clock": "01:15",
+      "down": 3,
+      "yds": 15,
+      "desc": "(1:15) 5-T.Huntley up the middle to ATL 44 for 15 yards (3-J.Bates)."
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 64,
+    "epa_play": -0.041,
+    "success": 0.375,
+    "third_down": "9/17",
+    "pressure_rate_allowed": 0.15,
+    "blitz_rate_faced": 0.35,
+    "rush_ypc": 4.25,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.3,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "11:33",
+      "down": 1,
+      "yds": 38,
+      "desc": "(11:33) 7-Bi.Robinson left tackle to BAL 3 for 38 yards (24-M.Starks)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:34",
+      "down": 3,
+      "yds": 36,
+      "desc": "(4:34) (Shotgun) 9-M.Penix pass deep right to 4-J.Dotson to BAL 6 for 36 yards (29-C.Rivers)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:30",
+      "down": 3,
+      "yds": 25,
+      "desc": "(6:30) (Shotgun) 9-M.Penix pass deep right to 5-D.London ran ob at BAL 46 for 25 yards (24-M.Starks)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:15",
+      "down": 3,
+      "yds": 23,
+      "desc": "(6:15) (Shotgun) 9-M.Penix pass short right to 17-Z.Branch pushed ob at ATL 41 for 23 yards (44-M.Humphrey; 0-R.Smith)."
+     }
+    ]
+   }
+  }
+ }
+}

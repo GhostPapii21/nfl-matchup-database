@@ -1,0 +1,184 @@
+{
+ "game_id": "2026_06_CAR_PHI",
+ "week": 6,
+ "away": "CAR",
+ "home": "PHI",
+ "score": "CAR 25.0 - PHI 14.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Carolina_Panthers_vs._Philadelphia_Eagles_Game_Highlights_NFL_2026_Season_Week.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 614.1
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   12.5,
+   38.5,
+   72.5,
+   106.5,
+   142.5,
+   184.5,
+   238.5,
+   320.5,
+   348.5,
+   376.5,
+   424.5,
+   450.5,
+   480.5,
+   526.5,
+   552.5,
+   584.5
+  ],
+  "wide_shot_share": 0.544,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Carolina_Panthers_vs._Philadelphia_Eagles_Game_Highlights_NFL_2026_Season_Week.mp4",
+  "observations": [
+   {
+    "t": 184,
+    "obs": "CAR 1st & 10 run inside vs PHI front: CAR gains on early downs.",
+    "topics": [
+     "b_rb_production",
+     "c_strengths_weaknesses"
+    ],
+    "team": "CAR"
+   },
+   {
+    "t": 320,
+    "obs": "PHI 3rd & 9 trailing 7-13: CAR defenders in coverage drop with a 4-man rush.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "CAR"
+   },
+   {
+    "t": 584,
+    "obs": "CAR 2nd & goal up 25-14 in Q4, heavy set.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "CAR"
+   }
+  ],
+  "summary": "CAR led 10-0, 19-14 and 25-14 in Q4 on the scorebug: a CAR win over PHI.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "7x-qq154bgs",
+  "published_at_utc": "2026-10-18T21:01:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of tactical observations, scheme details, and play-by-play actions from the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Formation/Motion*: Tight end Tommy Tremble motions across from right to left into a wing alignment."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept*: Direct power dive by Dameon Pierce behind right guard Tyler Steen and center."
+   },
+   {
+    "label": "unknown",
+    "text": "03:01 \u2013 03:09**: **Panthers Inside Zone"
+   },
+   {
+    "label": "unknown",
+    "text": "Hubbard carries inside the tackle box, executes a spin move through contact to gain extra yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Hubbard off right tackle/sweep motion, dives inside the pylon for a rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "07:42 \u2013 07:49**: **Panthers Power Short-Yardage"
+   },
+   {
+    "label": "unknown",
+    "text": "Hubbard cuts backside across a loaded box on 3rd & 1 to pick up the conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept*: Young pump-fakes against standard 4-man pressure, throws a seam/in-breaking route over the middle to McMillan for ~16 yards (holding penalty brought back)."
+   },
+   {
+    "label": "unknown",
+    "text": "01:14 \u2013 01:23 (Replay 01:33 \u2013 01:49)**: **Panthers Red Zone Play-Action TD"
+   },
+   {
+    "label": "unknown",
+    "text": "Bryce Young is flushed right against pressure, climbs and scrambles laterally, firing along the sideline to Jalen Coker for an explosive gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept*: Naked bootleg / throwback. Young executes play-action to Hubbard flowing right, rolls right, and throws back left across the grain to Tremble leaking wide open into the end zone."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CAR": {
+    "plays": 76,
+    "epa_play": 0.126,
+    "success": 0.447,
+    "third_down": "7/18",
+    "pressure_rate_allowed": 0.089,
+    "blitz_rate_faced": 0.333,
+    "rush_ypc": 3.87,
+    "avg_box_vs_run": 6.45,
+    "play_action_rate": 0.222,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:27",
+      "down": 3,
+      "yds": 32,
+      "desc": "(4:27) (Shotgun) 9-B.Young pass short middle to 18-J.Coker to CAR 42 for 32 yards (24-A.Mukuba)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:07",
+      "down": 1,
+      "yds": 27,
+      "desc": "(4:07) (Shotgun) 9-B.Young pass short left to 83-D.Moore to PHI 13 for 27 yards (94-B.Young)."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:02",
+      "down": 2,
+      "yds": 21,
+      "desc": "(9:02) (Shotgun) 9-B.Young pass deep right to 4-T.McMillan pushed ob at CAR 41 for 21 yards. Penalty on PHI-24-A.Mukuba, Illegal Contact, declined."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:56",
+      "down": 3,
+      "yds": 21,
+      "desc": "(1:56) (Shotgun) 9-B.Young pass deep left to 4-T.McMillan to CAR 36 for 21 yards (27-Q.Mitchell)."
+     }
+    ]
+   },
+   "PHI": {
+    "plays": 64,
+    "epa_play": -0.076,
+    "success": 0.391,
+    "third_down": "6/15",
+    "pressure_rate_allowed": 0.196,
+    "blitz_rate_faced": 0.373,
+    "rush_ypc": 2.69,
+    "avg_box_vs_run": 6.38,
+    "play_action_rate": 0.137,
+    "explosives": []
+   }
+  }
+ }
+}
