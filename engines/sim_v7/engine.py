@@ -441,6 +441,15 @@ class DrivePool:
             if len(d) < min_n:
                 raise ValueError(f"{ctx.team}: insufficient reconciled regulation drives")
             d[["off_pts", "def_pts"]] = np.asarray(scores, np.int64)
+            throws = pbp[(pbp.posteam == ctx.team) & (pbp.qtr <= 4)
+                         & (pbp.pass_attempt == 1) & (pbp.sack != 1)
+                         & (pbp.two_point_attempt != 1)]
+            source_td = throws.groupby(["game_id", "fixed_drive"]).pass_touchdown.sum()
+            ids = list(zip(d.game_id, d.fixed_drive))
+            pass_td = source_td.reindex(ids, fill_value=0).to_numpy()
+            if not np.isin(pass_td, [0, 1]).all():
+                raise ValueError(f"{ctx.team}: unsupported drive pass touchdown count")
+            self.pass_td = pass_td.astype(np.int64)
             # Fail closed if any assigned scoring drive was lost in the context join.
             for gid, ledger in ledgers.items():
                 expected = np.asarray([p[1:] for p in ledger.values() if p[0] == ctx.team],
@@ -504,6 +513,10 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t), exact_scores=exact_scores) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    if exact_scores:
+        raw_pass_td = np.zeros((n, 2), np.int64)
+        yard_factors = [np.asarray([p.def_factor_yards if stat.endswith("yds") else 1.0
+                                   for _, stat in p.keys], dtype=np.float32) for p in pools]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
@@ -539,7 +552,11 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             score[m, 1 - t] += dfp
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
-            acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
+            if exact_scores:
+                raw_pass_td[m, t] += P.pass_td[idx]
+                acc[t][m] += P.S[idx] * yard_factors[t]
+            else:
+                acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
@@ -549,6 +566,25 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     for ti, t in enumerate(teams):
         for j, (g, s) in enumerate(pools[ti].keys):
             out[f"{g}|{s}"] = acc[ti][:, j]
+        if exact_scores:
+            vectors = [(g, s, out[f"{g}|{s}"]) for g, s in pools[ti].keys]
+            if any(np.any(v != np.floor(v)) or np.any(v < 0)
+                   for _, stat, v in vectors if not stat.endswith("yds")):
+                raise ValueError(f"{t}: noninteger or negative historical player count")
+            for g, stat, v in vectors:
+                if stat == "rec" and np.any(v > out[f"{g}|tgt"]):
+                    raise ValueError(f"{t}/{g}: historical receptions exceed targets")
+            total = raw_pass_td[:, ti]
+            out[f"{t}|gr_source_pass_td"] = total
+            # Receivers/passers omitted from the modeled roster are accounted
+            # separately. A negative residual indicates inconsistent evidence.
+            for stat in ("passtd", "rectd"):
+                named = sum((v.astype(np.int64) for _, s, v in vectors if s == stat),
+                            start=np.zeros(n, np.int64))
+                residual = total - named
+                if np.any(residual < 0):
+                    raise ValueError(f"{t}: named {stat} exceed source pass touchdowns")
+                out[f"{t}|gr_unrepresented_{stat}"] = residual
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -736,7 +772,13 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                residual_scenario=RESIDUAL_SCENARIO if include_residual else None)
         if method == "gr" and exact_gr:
             results[method]["scoring_replay"] = dict(mode=EXACT_GR_MODE, research_only=True,
-                calibrated=False, scores_conserved=True, legacy_score_multipliers_applied=False)
+                calibrated=False, scores_conserved=True, legacy_score_multipliers_applied=False,
+                exact_player_counts=True,
+                pass_td_source_residuals={s: {t: {k: int(cell["X"][f"{t}|gr_{k}"].sum())
+                                                     for k in ("source_pass_td", "unrepresented_passtd",
+                                                               "unrepresented_rectd")}
+                                               for t in ctxs}
+                                          for s, cell in cells.items() if cell["X"]})
         log(f"  {game['game_id']} {method}: raw={raw} accepted={have} freq={scenario_frequency} in {results[method]['seconds']}s")
     return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog)
 
