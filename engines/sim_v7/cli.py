@@ -88,9 +88,11 @@ def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict |
 
 
 def game_config(game_id: str, as_of: str | None = None,
-                qb_scenario_file: str | None = None) -> tuple[dict, dict]:
+                qb_scenario_file: str | None = None, *, _validate_board=None) -> tuple[dict, dict]:
     path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
     b = json.load(open(path))
+    if _validate_board is not None:
+        _validate_board(b)
     g = b["game"]
     home, away = D.NV.get(g["home"], g["home"]), D.NV.get(g["away"], g["away"])
     hs, tot = b["market"].get("home_spread"), b["market"].get("total")
@@ -446,11 +448,18 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   as_of: str | None = None, qb_scenario_file: str | None = None,
                   lesson_recall: dict | None = None, require_lesson_recall: bool = False,
                   forecast_at: str | None = None, kickoff: str | None = None) -> dict:
+    config_options = {}
     if require_lesson_recall:
-        from .lesson_gate import bound_recall
-        bound_recall(lesson_recall, forecast_at, kickoff)
+        from engines.autonomous_learning import stamp
+        from .lesson_gate import require_game_recall, validate_operational_board
+        require_game_recall(lesson_recall, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff)
+        if as_of is not None and stamp(as_of) != stamp(forecast_at):
+            raise ValueError("simulation as-of differs from the lesson recall forecast time")
+        as_of = forecast_at
+        config_options["_validate_board"] = lambda b: validate_operational_board(
+            b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff)
     t0 = time.time()
-    cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
+    cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file, **config_options)
     draw_receipts = None
     if require_lesson_recall:
         from .lesson_draw import draw_for, recall_defenses
