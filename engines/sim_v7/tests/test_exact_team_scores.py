@@ -38,3 +38,18 @@ def test_matching_integer_margin_is_not_enough_to_validate_inputs():
     x = draws(8)
     x["A|q1"] = np.asarray([7.0])
     assert cli._exact_team_score_status(x, CFG) == "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+
+
+@pytest.mark.parametrize("case", ["quarter_length", "between_teams", "missing", "nonvector"])
+def test_shape_errors_refuse_before_team_arithmetic(case):
+    x = draws(8)
+    if case == "quarter_length":
+        x["A|q1"] = np.asarray([8.0, 8.0])
+    elif case == "between_teams":
+        x.update({k: np.repeat(v, 2) for k, v in x.items() if k.startswith("B|")})
+    elif case == "missing":
+        del x["B|q4"]
+    else:
+        x["A|q1"] = np.asarray([[8.0]])
+    rows = cli._game_records(x, CFG, "A", "B", LINES)
+    assert all(row["execution_status"] == "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS" for row in rows)
