@@ -423,8 +423,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   lesson_recall: dict | None = None, require_lesson_recall: bool = False,
                   forecast_at: str | None = None, kickoff: str | None = None) -> dict:
     if require_lesson_recall:
-        from .lesson_gate import bound_recall
-        bound_recall(lesson_recall, forecast_at, kickoff)
+        from engines.autonomous_learning import stamp
+        from .lesson_gate import require_game_recall
+        require_game_recall(lesson_recall, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff)
+        if as_of is not None and stamp(as_of) != stamp(forecast_at):
+            raise ValueError("simulation as-of differs from the lesson recall forecast time")
+        as_of = forecast_at
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
     draw_receipts = None
