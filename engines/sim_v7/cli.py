@@ -344,14 +344,18 @@ def _player_series(X: dict, ctx) -> dict:
 
 def _exact_team_score_status(X, cfg):
     """A realized score must stay on football's integer lattice before settlement."""
-    for team in (cfg["home"], cfg["away"]):
-        periods = [np.asarray(X[f"{team}|q{i}"], dtype=np.float64) for i in (1, 2, 3, 4)]
-        total = np.asarray(X[f"{team}|pts"], dtype=np.float64)
-        if any(not x.size or not np.all(np.isfinite(x) & (x >= 0) & (x == np.floor(x)))
-               for x in [total, *periods]):
-            return "REFUSED_INVALID_TEAM_SCORE_DRAWS"
-        if any(x.shape != total.shape for x in periods) or not np.array_equal(total, sum(periods)):
-            return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    keys = [f"{t}|{p}" for t in (cfg["home"], cfg["away"])
+            for p in ("pts", "q1", "q2", "q3", "q4")]
+    if any(k not in X for k in keys):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    arrays = [np.asarray(X[k], dtype=np.float64) for k in keys]
+    if any(x.ndim != 1 or x.shape != arrays[0].shape for x in arrays):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    if any(not x.size or not np.all(np.isfinite(x) & (x >= 0) & (x == np.floor(x)))
+           for x in arrays):
+        return "REFUSED_INVALID_TEAM_SCORE_DRAWS"
+    if any(not np.array_equal(arrays[i], sum(arrays[i+1:i+5])) for i in (0, 5)):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
     return "OK"
 
 
@@ -359,17 +363,20 @@ def _game_records(X, cfg, fav, dog, lines):
     h, a = cfg["home"], cfg["away"]
     recs = []
     status = _exact_team_score_status(X, cfg)
+    if status != "OK":
+        points = [f"{t}{p}_points" for t in (h, a)
+                  for p in ("", "_1h", "_q1", "_q2", "_q3", "_q4")]
+        return [dict(player_id=None, market=k, distribution=None, line_probabilities=[],
+                     execution_status=status)
+                for k in [*points, "total_points", "home_margin",
+                          *(f"q{i}_winner" for i in (1, 2, 3, 4)),
+                          "1h_winner", "game_winner_regulation"]]
     hq = np.stack([X[f"{h}|q{i}"] for i in (1, 2, 3, 4)], 1)
     aq = np.stack([X[f"{a}|q{i}"] for i in (1, 2, 3, 4)], 1)
     series = {f"{h}_points": X[f"{h}|pts"], f"{a}_points": X[f"{a}|pts"], "total_points": X[f"{h}|pts"] + X[f"{a}|pts"],
               "home_margin": X[f"{h}|pts"] - X[f"{a}|pts"], f"{h}_1h_points": hq[:, :2].sum(1), f"{a}_1h_points": aq[:, :2].sum(1)}
     for i in range(4):
         series[f"{h}_q{i+1}_points"], series[f"{a}_q{i+1}_points"] = hq[:, i], aq[:, i]
-    if status != "OK":
-        return [dict(player_id=None, market=k, distribution=None, line_probabilities=[],
-                     execution_status=status)
-                for k in [*series, *(f"q{i}_winner" for i in (1, 2, 3, 4)),
-                          "1h_winner", "game_winner_regulation"]]
     for k, v in series.items():
         lp = []
         if k == "total_points" and "total" in lines:
@@ -500,14 +507,22 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         def series_fn(X):
             out = {}
             h, a = cfg["home"], cfg["away"]
-            out[f"{h}_points"] = X[f"{h}|pts"]
-            out[f"{a}_points"] = X[f"{a}|pts"]
-            out["total_points"] = X[f"{h}|pts"] + X[f"{a}|pts"]
-            out["home_margin"] = X[f"{h}|pts"] - X[f"{a}|pts"]
+            if exact_scores == "OK":
+                out[f"{h}_points"] = X[f"{h}|pts"]
+                out[f"{a}_points"] = X[f"{a}|pts"]
+                out["total_points"] = X[f"{h}|pts"] + X[f"{a}|pts"]
+                out["home_margin"] = X[f"{h}|pts"] - X[f"{a}|pts"]
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     out[(gs, mk)] = v
             return out
+        if exact_scores != "OK":
+            for mk in (f"{cfg['home']}_points", f"{cfg['away']}_points", "total_points", "home_margin"):
+                unconditional_records.append(dict(game_id=game_id, player_id=None, market=mk,
+                    method=method, scenario="unconditional", seed=R["seed"], input_hash=input_hash,
+                    source_cutoff=SOURCE_CUTOFF, trial_count=sum(c["trial_count"] for c in R["cells"].values()),
+                    execution_status=exact_scores, distribution=None, line_probabilities=[],
+                    calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"))
         for u in _unconditional_from_cells(R, series_fn):
             pid = u.get("player_id")
             mk = u["market"]
@@ -535,8 +550,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 row.update(player_id=pid, player_name=nm, team=team, position=pos, market=mk)
             else:
                 row.update(player_id=None, market=mk)
-                if exact_scores != "OK":
-                    row.update(execution_status=exact_scores, distribution=None)
+
             unconditional_records.append(row)
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
