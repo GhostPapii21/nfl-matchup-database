@@ -35,5 +35,16 @@
   "closeups_correctly_excluded": 1,
   "of": 9,
   "note": "plays 1925 (player close-up) and 4551 (sideline/huddle shot) were wrongly classed wide_view (turf fraction 0.39/0.52); scorebug here is a different Fox style and its down&distance box was OCR-read in only 253 of 3961 sampled frames, so alignment is 42 of 126 scrimmage plays; shell not determinable"
+ },
+ "2026_04_NE_BUF": {
+  "checked_et": "2026-12-10T12:42-0500",
+  "sheet": "3rd/4th-down pre-snap sheet_00 (12 plays)",
+  "classifier_wide_view": 11,
+  "classifier_wide_correct": 9,
+  "classifier_false_wide": 2,
+  "classifier_false_not_wide": 1,
+  "pre_snap_los_view_true": 10,
+  "of": 12,
+  "note": "play 414 is a player close-up and 2425 is a network graphic transition, both wrongly classed wide_view; play 1971 (goal-line, LOS visible) was classed not-field-view; shell not determinable (safeties out of frame). A first run crashed at the still-extraction step (still requested past the 7955 s end of the video); fixed by a bounds guard and resumed from the saved OCR, no data changed"
  }
 }
