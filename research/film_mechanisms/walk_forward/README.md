@@ -13,3 +13,6 @@ Pass rule: a topic's hit rate must be >= 0.60 with one-sided binomial p <= 0.10.
 Suggested routine (not created): Tuesdays ~10 AM ET, Dec 15 through Jan 12 (after MNF and the nflverse refresh). Run wf_grade.py and post the .md summary to NFL-98.
 
 Smoke test: --dry-run-week 10,11,12,13 ran end to end on Dec 10. It overlaps the baseline in-sample, so it is NOT evidence; DRYRUN result files are not committed.
+
+## Charting addendum
+PREREG_ADDENDUM_CHARTING_WK14.json, body sha256 ee0caea5796f67177fe566514608f5e214143af5d2786823c484c11eea4cc212, frozen 2026-12-10 12:37:27 EST (before MIN@NE 8:15 PM ET). 31 predictions from 42 charting lessons over 5 charted games. Grade with wf_grade_charting.py after the same weeks. Shadow only; passing only makes lessons eligible for Rico's approval.
