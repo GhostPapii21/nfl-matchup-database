@@ -57,9 +57,9 @@ def player_markets(o, i, j_rush):
     return m
 
 
-def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
+def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, verified=None):
     t0 = time.time()
-    fz = json.load(open(path))
+    fz = json.load(open(path)) if verified is None else verified[0]
     meta = fz["meta"]
     g = meta["game"]
     home, away = g["home"], g["away"]
@@ -146,9 +146,11 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx):
         checks[tm]["team_rec_td_eq_sum_players"] = bool(tt == int(o["matchup"]["rec_td"].sum(1).sum()))
     os.makedirs(out_dir, exist_ok=True)
     receipt = dict(game_id=gid, method="sp (spatial play-level Monte Carlo)", trials=n, seed=seed, modes=list(MODES),
-                   frozen_input=path, frozen_input_sha256=_sha(path), cutoff=cutoff, margin_mu_home=mu,
+                   frozen_input=path, frozen_input_sha256=_sha(path) if verified is None else verified[1], cutoff=cutoff, margin_mu_home=mu,
                    invariants=checks, runtime_seconds=round(time.time() - t0, 1), projection_ready=False,
                    data_provenance=D.provenance())
+    if verified is not None:
+        receipt["lesson_recall"] = verified[2]
     json.dump(dict(meta=receipt, records=records), open(os.path.join(out_dir, f"{gid}.sp.json"), "w"))
     json.dump(impact, open(os.path.join(out_dir, f"{gid}.sp_impact.json"), "w"), indent=1)
     json.dump(heat, open(os.path.join(out_dir, f"{gid}.sp_heatmap.json"), "w"))
@@ -170,25 +172,23 @@ def main(argv=None):
     ap.add_argument("--forecast-at", required=True, help="timestamp strictly before kickoff")
     a = ap.parse_args(argv)
     from engines.sim_v7.data import REPO
-    from engines.sim_v7.lesson_gate import receipt_for_board
-    ctx = Context(a.cutoff)
-    games = frozen_games(a.frozen, a.late)
+    from engines.sim_v7.frozen_recall import verify_frozen_recall
+    ctx = None
+    games = {gid: path for gid, path in frozen_games(a.frozen, a.late).items()
+             if not a.games or gid in a.games}
+    if not games or (a.games and set(a.games) != set(games)):
+        raise SystemExit("missing selected games in frozen SIM V7 inputs")
     man = []
     for gid, path in games.items():
-        if a.games and gid not in a.games:
-            continue
-        board_path = os.path.join(REPO, "dashboard", "data", f"{gid}.json")
-        if not os.path.isfile(board_path):
-            raise SystemExit(f"{gid}: mandatory pregame lesson recall missing")
-        with open(board_path) as board_file:
-            board = json.load(board_file)
-        receipt, _when, kick = receipt_for_board(gid, board, a.forecast_at)
-        if "T" not in str(kick):
-            raise SystemExit(f"{gid}: approximate kickoff; leakage-free forecast refused")
-        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx)
-        r["lesson_recall"] = receipt
-        r["projection_ready"] = False
-        man.append({k: r[k] for k in ("game_id", "trials", "runtime_seconds", "frozen_input_sha256", "invariants")})
+        try:
+            evidence = verify_frozen_recall(gid, path, repo=REPO, forecast_at=a.forecast_at, source_cutoff=a.cutoff)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise SystemExit(f"{gid}: refused downstream frozen evidence: {exc}") from exc
+        if ctx is None:
+            ctx = Context(a.cutoff)
+        r = run_game(gid, path, a.cutoff, a.n, a.seed, a.out, ctx, verified=evidence)
+        man.append({k: r[k] for k in ("game_id", "trials", "runtime_seconds", "frozen_input_sha256", "invariants")}
+                   | {"recall_id": evidence[2]["recall_id"], "projection_ready": False})
         print(gid, r["runtime_seconds"], "s", flush=True)
     json.dump(man, open(os.path.join(a.out, "sp_manifest.json"), "w"), indent=1)
 

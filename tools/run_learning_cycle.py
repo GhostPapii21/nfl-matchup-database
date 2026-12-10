@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -28,6 +29,8 @@ from engines.learning_memory import (
 )
 from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks
 from engines.film_archive import learning_access
+from engines.film_analyze import analysis_summary
+from engines.film_watch import watch_pending, watch_status
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
@@ -167,6 +170,8 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "roles_in_memory": sorted({row["subject_role"] for row in current_lessons(doc)}),
         "gamebooks": gamebooks,
         "film_archive": learning_access(),
+        "film_watch": _film_watch(),
+        "film_analysis": analysis_summary(),
         "film_learning_governance": film_gov,
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
@@ -176,6 +181,15 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
     save(ledger_path, doc)
     print(json.dumps(receipt, sort_keys=True))
     return receipt
+
+
+def _film_watch():
+    # FILM_WATCH=1 makes this cycle watch the next unwatched highlights.
+    # The default limit is 1 so a scheduled run cannot download the whole archive.
+    if os.environ.get("FILM_WATCH") != "1":
+        return watch_status()
+    limit = int(os.environ.get("FILM_WATCH_LIMIT", "1"))
+    return watch_pending(limit)
 
 
 def _after(kickoff):

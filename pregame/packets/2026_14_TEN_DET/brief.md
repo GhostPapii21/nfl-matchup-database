@@ -2,9 +2,9 @@
 
 **Sunday 2026-12-13, 13:00 ET.** Site: Home; roof: dome; surface: fieldturf. Rest: TEN 7 days, DET 7 days. Listed QBs: Cam Ward (TEN), Jared Goff (DET).
 
-Market (schedule consensus, not a timestamped quote): DET -7.5, total 54.5.
+Market (schedule consensus, not a timestamped quote): DET -9.5, total 54.5.
 
-Generated 2026-12-09T01:34:20+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-10T14:08:31+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,82 +12,82 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-09T01:27:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-10T14:01:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | DET -7.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-09T01:27:21+00:00 |
-| spread | pinnacle | DET -8 | -106 | -107 | 49.9% | 50.1% | 3.1% | 2026-12-09T01:27:21+00:00 |
-| spread | open | DET -7.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
-| spread | draftkings | DET -7.5 | -115 | -104 | 51.2% | 48.8% | 4.5% | 2026-12-09T01:27:21+00:00 |
-| spread | betrivers | DET -7.5 | -118 | -104 | 51.5% | 48.5% | 5.1% | 2026-12-09T01:27:21+00:00 |
-| spread | bet365 | DET -7.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-09T01:27:21+00:00 |
-| spread | williamhill_us | DET -7.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-09T01:27:21+00:00 |
-| spread | consensus | DET -8 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-09T01:27:21+00:00 |
-| spread | betmgm | DET -8 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-09T01:27:21+00:00 |
-| total | fanduel | Over 54.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-09T01:27:21+00:00 |
-| total | pinnacle | Over 54 | -109 | -109 | 50.0% | 50.0% | 4.3% | 2026-12-09T01:27:21+00:00 |
-| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-09T01:27:21+00:00 |
-| total | consensus | Over 54.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-09T01:27:21+00:00 |
-| total | draftkings | Over 54.5 | -115 | -104 | 51.2% | 48.8% | 4.5% | 2026-12-09T01:27:21+00:00 |
-| total | betrivers | Over 54.5 | -114 | -108 | 50.6% | 49.4% | 5.2% | 2026-12-09T01:27:21+00:00 |
-| total | betmgm | Over 54.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-09T01:27:21+00:00 |
-| total | bet365 | Over 54.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-09T01:27:21+00:00 |
-| total | williamhill_us | Over 54.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-09T01:27:21+00:00 |
-| moneyline | fanduel | DET | -450 | +350 | 78.6% | 21.4% | 4.0% | 2026-12-09T01:27:21+00:00 |
-| moneyline | pinnacle | DET | -403 | +325 | 77.3% | 22.7% | 3.6% | 2026-12-09T01:27:21+00:00 |
-| moneyline | consensus | DET | -435 | +333 | 77.9% | 22.1% | 4.4% | 2026-12-09T01:27:21+00:00 |
-| moneyline | open | DET | -360 | +285 | 75.1% | 24.9% | 4.2% | 2026-12-09T01:27:21+00:00 |
-| moneyline | draftkings | DET | -421 | +331 | 77.7% | 22.3% | 4.0% | 2026-12-09T01:27:21+00:00 |
-| moneyline | betrivers | DET | -480 | +340 | 78.5% | 21.6% | 5.5% | 2026-12-09T01:27:21+00:00 |
-| moneyline | betmgm | DET | -425 | +333 | 77.8% | 22.2% | 4.0% | 2026-12-09T01:27:21+00:00 |
-| moneyline | bet365 | DET | -440 | +340 | 78.2% | 21.8% | 4.2% | 2026-12-09T01:27:21+00:00 |
-| moneyline | williamhill_us | DET | -420 | +325 | 77.4% | 22.6% | 4.3% | 2026-12-09T01:27:21+00:00 |
+| spread | fanduel | DET -9.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-10T14:01:21+00:00 |
+| spread | pinnacle | DET -9.5 | -111 | -103 | 50.9% | 49.1% | 3.4% | 2026-12-10T14:01:21+00:00 |
+| spread | consensus | DET -9.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-10T14:01:21+00:00 |
+| spread | draftkings | DET -9.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-10T14:01:21+00:00 |
+| spread | betmgm | DET -9.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-10T14:01:21+00:00 |
+| spread | bet365 | DET -9.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-10T14:01:21+00:00 |
+| spread | williamhill_us | DET -9.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-10T14:01:21+00:00 |
+| spread | betrivers | DET -8.5 | -117 | -106 | 51.2% | 48.8% | 5.4% | 2026-12-10T14:01:21+00:00 |
+| spread | open | DET -7.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T14:01:21+00:00 |
+| total | fanduel | Over 54.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-10T14:01:21+00:00 |
+| total | pinnacle | Over 54 | -111 | -107 | 50.4% | 49.6% | 4.3% | 2026-12-10T14:01:21+00:00 |
+| total | consensus | Over 54.5 | -108 | -111 | 49.7% | 50.3% | 4.5% | 2026-12-10T14:01:21+00:00 |
+| total | draftkings | Over 54.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-10T14:01:21+00:00 |
+| total | betrivers | Over 54.5 | -110 | -113 | 49.7% | 50.3% | 5.4% | 2026-12-10T14:01:21+00:00 |
+| total | betmgm | Over 54.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-10T14:01:21+00:00 |
+| total | bet365 | Over 54.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-10T14:01:21+00:00 |
+| total | williamhill_us | Over 54.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-10T14:01:21+00:00 |
+| total | open | Over 47.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T14:01:21+00:00 |
+| moneyline | fanduel | DET | -560 | +420 | 81.5% | 18.5% | 4.1% | 2026-12-10T14:01:21+00:00 |
+| moneyline | pinnacle | DET | -461 | +363 | 79.2% | 20.8% | 3.8% | 2026-12-10T14:01:21+00:00 |
+| moneyline | consensus | DET | -530 | +400 | 80.8% | 19.2% | 4.1% | 2026-12-10T14:01:21+00:00 |
+| moneyline | open | DET | -360 | +285 | 75.1% | 24.9% | 4.2% | 2026-12-10T14:01:21+00:00 |
+| moneyline | draftkings | DET | -542 | +410 | 81.2% | 18.9% | 4.0% | 2026-12-10T14:01:21+00:00 |
+| moneyline | betrivers | DET | -530 | +370 | 79.8% | 20.2% | 5.4% | 2026-12-10T14:01:21+00:00 |
+| moneyline | betmgm | DET | -500 | +400 | 80.7% | 19.4% | 3.3% | 2026-12-10T14:01:21+00:00 |
+| moneyline | bet365 | DET | -500 | +375 | 79.8% | 20.2% | 4.4% | 2026-12-10T14:01:21+00:00 |
+| moneyline | williamhill_us | DET | -500 | +380 | 80.0% | 20.0% | 4.2% | 2026-12-10T14:01:21+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Jahmyr Gibbs | rushing yards | draftkings | 94.5 | -114 / -111 | 50.3% | n/a | 118.2 | 131.2 | 8 | 23.7 |
-| Jahmyr Gibbs | rushing yards | williamhill_us | 94.5 | -114 / -114 | 50.0% | n/a | 118.2 | 131.2 | 8 | 23.7 |
-| Jahmyr Gibbs | rushing yards | fanduel | 95.5 | -114 / -114 | 50.0% | n/a | 118.2 | 131.2 | 8 | 22.7 |
-| Jahmyr Gibbs | rushing yards | betrivers | 96.5 | -121 / -120 | 50.1% | n/a | 118.2 | 131.2 | 8 | 21.7 |
-| Carnell Tate | receiving yards | fanduel | 75.5 | -114 / -114 | 50.0% | n/a | 91.1 | 62.8 | 6 | 15.6 |
-| Carnell Tate | receiving yards | williamhill_us | 76.5 | -115 / -113 | 50.2% | n/a | 91.1 | 62.8 | 6 | 14.6 |
-| Carnell Tate | receiving yards | betrivers | 76.5 | -121 / -120 | 50.1% | n/a | 91.1 | 62.8 | 6 | 14.6 |
-| Carnell Tate | receiving yards | draftkings | 78.5 | -113 / -111 | 50.2% | n/a | 91.1 | 62.8 | 6 | 12.6 |
+| Jahmyr Gibbs | rushing yards | fanatics | 90.5 | -125 / -105 | 52.0% | n/a | 118.2 | 131.2 | 8 | 27.7 |
+| Jahmyr Gibbs | rushing yards | draftkings | 92.5 | -114 / -110 | 50.4% | n/a | 118.2 | 131.2 | 8 | 25.7 |
+| Jahmyr Gibbs | rushing yards | williamhill_us | 92.5 | -114 / -114 | 50.0% | n/a | 118.2 | 131.2 | 8 | 25.7 |
+| Jahmyr Gibbs | rushing yards | betonlineag | 92.5 | -115 / -112 | 50.3% | n/a | 118.2 | 131.2 | 8 | 25.7 |
+| Jahmyr Gibbs | rushing yards | bovada | 92.5 | -115 / -115 | 50.0% | n/a | 118.2 | 131.2 | 8 | 25.7 |
+| Jahmyr Gibbs | rushing yards | fanduel | 93.5 | -114 / -114 | 50.0% | n/a | 118.2 | 131.2 | 8 | 24.7 |
+| Jahmyr Gibbs | rushing yards | betrivers | 96.5 | -114 / -115 | 49.9% | n/a | 118.2 | 131.2 | 8 | 21.7 |
+| Carnell Tate | receiving yards | betrivers | 76.5 | -112 / -118 | 49.4% | n/a | 91.1 | 62.8 | 6 | 14.6 |
+| Carnell Tate | receiving yards | fanduel | 77.5 | -114 / -114 | 50.0% | n/a | 91.1 | 62.8 | 6 | 13.6 |
+| Carnell Tate | receiving yards | williamhill_us | 77.5 | -127 / -105 | 52.2% | n/a | 91.1 | 62.8 | 6 | 13.6 |
+| Carnell Tate | receiving yards | betonlineag | 77.5 | -114 / -114 | 50.0% | n/a | 91.1 | 62.8 | 6 | 13.6 |
+| Carnell Tate | receiving yards | betmgm | 77.5 | -115 / -115 | 50.0% | n/a | 91.1 | 62.8 | 6 | 13.6 |
+| Carnell Tate | receiving yards | draftkings | 78.5 | -114 / -110 | 50.4% | n/a | 91.1 | 62.8 | 6 | 12.6 |
+| Carnell Tate | receiving yards | bovada | 78.5 | -115 / -115 | 50.0% | n/a | 91.1 | 62.8 | 6 | 12.6 |
 | Tony Pollard | rushing yards | fanduel | 67.5 | -114 / -114 | 50.0% | n/a | 75.2 | 76.9 | 8 | 7.7 |
-| Tony Pollard | rushing yards | williamhill_us | 68.5 | -113 / -117 | 49.6% | n/a | 75.2 | 76.9 | 8 | 6.7 |
-| Tony Pollard | rushing yards | draftkings | 69.5 | -110 / -114 | 49.6% | n/a | 75.2 | 76.9 | 8 | 5.7 |
-| Tony Pollard | rushing yards | betrivers | 69.5 | -118 / -122 | 49.6% | n/a | 75.2 | 76.9 | 8 | 5.7 |
-| Jameson Williams | receiving yards | fanduel | 60.5 | -114 / -114 | 50.0% | n/a | 66.0 | 62.7 | 8 | 5.5 |
-| Jameson Williams | receiving yards | draftkings | 60.5 | -113 / -111 | 50.2% | n/a | 66.0 | 62.7 | 8 | 5.5 |
-| Jameson Williams | receiving yards | williamhill_us | 60.5 | -115 / -113 | 50.2% | n/a | 66.0 | 62.7 | 8 | 5.5 |
-| Jameson Williams | receiving yards | betrivers | 61.5 | -121 / -120 | 50.1% | n/a | 66.0 | 62.7 | 8 | 4.5 |
+| Tony Pollard | rushing yards | williamhill_us | 67.5 | -113 / -117 | 49.6% | n/a | 75.2 | 76.9 | 8 | 7.7 |
+| Tony Pollard | rushing yards | betrivers | 67.5 | -117 / -113 | 50.4% | n/a | 75.2 | 76.9 | 8 | 7.7 |
+| Tony Pollard | rushing yards | betmgm | 67.5 | -115 / -115 | 50.0% | n/a | 75.2 | 76.9 | 8 | 7.7 |
+| Jameson Williams | receiving yards | betrivers | 58.5 | -117 / -113 | 50.4% | n/a | 66.0 | 62.7 | 8 | 7.5 |
+| Sam LaPorta | receiving yards | betmgm | 44.5 | +100 / -135 | 46.5% | n/a | 37.8 | 32.3 | 8 | -6.7 |
+| Tony Pollard | rushing yards | draftkings | 68.5 | -110 / -114 | 49.6% | n/a | 75.2 | 76.9 | 8 | 6.7 |
+| Tony Pollard | rushing yards | betonlineag | 68.5 | -114 / -114 | 50.0% | n/a | 75.2 | 76.9 | 8 | 6.7 |
+| Tony Pollard | rushing yards | bovada | 68.5 | -115 / -115 | 50.0% | n/a | 75.2 | 76.9 | 8 | 6.7 |
+| Jameson Williams | receiving yards | betmgm | 60.5 | -115 / -115 | 50.0% | n/a | 66.0 | 62.7 | 8 | 5.5 |
+| Jameson Williams | receiving yards | fanduel | 61.5 | -114 / -114 | 50.0% | n/a | 66.0 | 62.7 | 8 | 4.5 |
+| Jameson Williams | receiving yards | draftkings | 61.5 | -110 / -114 | 49.6% | n/a | 66.0 | 62.7 | 8 | 4.5 |
+| Jameson Williams | receiving yards | williamhill_us | 61.5 | -115 / -113 | 50.2% | n/a | 66.0 | 62.7 | 8 | 4.5 |
+| Jameson Williams | receiving yards | betonlineag | 61.5 | -114 / -114 | 50.0% | n/a | 66.0 | 62.7 | 8 | 4.5 |
+| Jameson Williams | receiving yards | bovada | 61.5 | -115 / -115 | 50.0% | n/a | 66.0 | 62.7 | 8 | 4.5 |
 | Sam LaPorta | receiving yards | fanduel | 41.5 | -114 / -114 | 50.0% | n/a | 37.8 | 32.3 | 8 | -3.7 |
 | Sam LaPorta | receiving yards | draftkings | 41.5 | -112 / -112 | 50.0% | n/a | 37.8 | 32.3 | 8 | -3.7 |
 | Sam LaPorta | receiving yards | williamhill_us | 41.5 | -114 / -114 | 50.0% | n/a | 37.8 | 32.3 | 8 | -3.7 |
-| Sam LaPorta | receiving yards | betrivers | 40.5 | -122 / -118 | 50.4% | n/a | 37.8 | 32.3 | 8 | -2.7 |
-| Sam LaPorta | receptions | fanduel | 3.5 | -138 / +104 | 54.2% | n/a | 2.9 | 2.9 | 8 | -0.6 |
-| Sam LaPorta | receptions | draftkings | 3.5 | -140 / +110 | 55.1% | n/a | 2.9 | 2.9 | 8 | -0.6 |
-| Sam LaPorta | receptions | williamhill_us | 3.5 | -129 / -102 | 52.7% | n/a | 2.9 | 2.9 | 8 | -0.6 |
-| Carnell Tate | receptions | fanduel | 5.5 | -138 / +104 | 54.2% | n/a | 5.0 | 5.5 | 6 | -0.5 |
-| Carnell Tate | receptions | draftkings | 5.5 | -137 / +108 | 54.6% | n/a | 5.0 | 5.5 | 6 | -0.5 |
-| Carnell Tate | receptions | williamhill_us | 5.5 | -130 / +101 | 53.2% | n/a | 5.0 | 5.5 | 6 | -0.5 |
-| Jameson Williams | receptions | fanduel | 3.5 | -154 / +116 | 56.7% | n/a | 3.9 | 4.6 | 8 | 0.4 |
-| Jameson Williams | receptions | draftkings | 3.5 | -157 / +123 | 57.7% | n/a | 3.9 | 4.6 | 8 | 0.4 |
-| Jameson Williams | receptions | williamhill_us | 3.5 | -150 / +114 | 56.2% | n/a | 3.9 | 4.6 | 8 | 0.4 |
-| Jahmyr Gibbs | receptions | fanduel | 3.5 | -132 / -102 | 53.0% | n/a | n/a | n/a | n/a | n/a |
-| Jahmyr Gibbs | receptions | draftkings | 3.5 | -132 / +103 | 53.6% | n/a | n/a | n/a | n/a | n/a |
-| Jahmyr Gibbs | receptions | williamhill_us | 3.5 | -127 / -103 | 52.4% | n/a | n/a | n/a | n/a | n/a |
-| Amon | receiving yards | fanduel | 83.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Amon-Ra St. Brown | receptions | fanduel | 6.5 | -136 / +100 | 53.5% | n/a | n/a | n/a | n/a | n/a |
-| Amon-Ra St. Brown | receptions | draftkings | 6.5 | -127 / -101 | 52.7% | n/a | n/a | n/a | n/a | n/a |
-| Amon-Ra St. Brown | receptions | williamhill_us | 6.5 | -121 / -109 | 51.2% | n/a | n/a | n/a | n/a | n/a |
-| Tony Pollard | receiving yards | fanduel | 16.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
-| Tony Pollard | receiving yards | williamhill_us | 16.5 | -120 / -109 | 51.1% | n/a | n/a | n/a | n/a | n/a |
-| Tony Pollard | receiving yards | draftkings | 17.5 | -115 / -110 | 50.5% | n/a | n/a | n/a | n/a | n/a |
-| Tony Pollard | receiving yards | betrivers | 19.5 | -124 / -117 | 50.7% | n/a | n/a | n/a | n/a | n/a |
+| Sam LaPorta | receiving yards | betonlineag | 41.5 | -114 / -114 | 50.0% | n/a | 37.8 | 32.3 | 8 | -3.7 |
+| Sam LaPorta | receiving yards | bovada | 41.5 | -115 / -115 | 50.0% | n/a | 37.8 | 32.3 | 8 | -3.7 |
+| Gunnar Helm | receiving yards | draftkings | 19.5 | -117 / -108 | 50.9% | n/a | 22.9 | 23.8 | 7 | 3.4 |
+| Gunnar Helm | receiving yards | bovada | 19.5 | -120 / -110 | 51.0% | n/a | 22.9 | 23.8 | 7 | 3.4 |
+| Sam LaPorta | receiving yards | betrivers | 40.5 | -124 / -118 | 50.6% | n/a | 37.8 | 32.3 | 8 | -2.7 |
+| Sam LaPorta | receiving yards | fanatics | 40.5 | -120 / -110 | 51.0% | n/a | 37.8 | 32.3 | 8 | -2.7 |
+| Elic Ayomanor | receiving yards | fanduel | 32.5 | -114 / -114 | 50.0% | n/a | 29.8 | 24.8 | 8 | -2.7 |
+| Elic Ayomanor | receiving yards | draftkings | 32.5 | -110 / -114 | 49.6% | n/a | 29.8 | 24.8 | 8 | -2.7 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -122,8 +122,8 @@ baseline_minus_line is the research baseline against the book line. It is NOT an
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | TEN 20.9 - DET 28.2 | 49.1 | +7.3 | 69.7% | 48.0% | 36.4% | TEN 8.9 - DET 14.4 |
-| independent | TEN 18.4 - DET 28.0 | 46.4 | +9.6 | 73.2% | 54.1% | 29.2% | TEN 8.0 - DET 13.7 |
+| matchup_pair | TEN 20.9 - DET 28.2 | 49.1 | +7.3 | 69.7% | 41.3% | 36.4% | TEN 8.9 - DET 14.4 |
+| independent | TEN 18.4 - DET 28.0 | 46.4 | +9.6 | 73.2% | 49.9% | 29.2% | TEN 8.0 - DET 13.7 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -236,29 +236,29 @@ Blitz rate 25.9% and play-action faced 27.5% on 320 charted dropbacks (FTN). Dee
 
 | Defender | G | Targets | Comp | Yards | Yds/tgt | TD | INT | Missed tkl |
 |---|---|---|---|---|---|---|---|---|
-| Joshua Williams | 6 | 45 | 33 | 388 | 8.6 | 2 | 0 | 5 |
-| Cordale Flott | 6 | 34 | 22 | 281 | 8.3 | 3 | 2 | 2 |
-| Anthony Hill | 6 | 24 | 21 | 192 | 8.0 | 0 | 0 | 1 |
-| Marcus Harris | 6 | 22 | 18 | 253 | 11.5 | 0 | 0 | 2 |
+| Joshua Williams | 7 | 48 | 35 | 464 | 9.7 | 2 | 0 | 6 |
+| Cordale Flott | 7 | 41 | 22 | 281 | 6.9 | 3 | 2 | 3 |
+| Cedric Gray | 8 | 26 | 21 | 183 | 7.0 | 2 | 1 | 4 |
+| Anthony Hill | 7 | 26 | 22 | 196 | 7.5 | 0 | 0 | 1 |
+| Marcus Harris | 7 | 26 | 19 | 258 | 9.9 | 0 | 0 | 3 |
 | Alontae Taylor | 5 | 20 | 17 | 275 | 13.8 | 1 | 0 | 3 |
-| Cedric Gray | 7 | 18 | 15 | 122 | 6.8 | 2 | 1 | 2 |
-| Amani Hooker | 3 | 16 | 9 | 94 | 5.9 | 0 | 4 | 0 |
+| Tony Adams | 7 | 19 | 8 | 120 | 6.3 | 0 | 0 | 2 |
+| Kevin Winston | 6 | 18 | 12 | 141 | 7.8 | 2 | 0 | 0 |
 | Cody Barton | 6 | 16 | 11 | 166 | 10.4 | 1 | 0 | 0 |
-| Tony Adams | 6 | 15 | 6 | 72 | 4.8 | 0 | 0 | 1 |
-| Kevin Winston | 5 | 14 | 11 | 106 | 7.6 | 2 | 0 | 0 |
+| Amani Hooker | 3 | 16 | 9 | 94 | 5.9 | 0 | 4 | 0 |
 
 ### TEN pass rushers
 
 | Defender | G | Pressures | Sacks | Hurries | Blitzes |
 |---|---|---|---|---|---|
-| Jacob Martin | 6 | 18 | 7.0 | 6 | 1 |
-| Jermaine Johnson II | 5 | 9 | 2.0 | 4 | 0 |
+| Jacob Martin | 7 | 20 | 8.0 | 6 | 1 |
+| Jermaine Johnson II | 6 | 12 | 3.0 | 5 | 0 |
 | Jeffery Simmons | 3 | 7 | 2.0 | 4 | 0 |
 | Alontae Taylor | 5 | 6 | 0.0 | 4 | 18 |
 | John Franklin-Myers | 4 | 6 | 0.5 | 3 | 0 |
 | Solomon Thomas | 2 | 5 | 0.0 | 4 | 0 |
-| Anthony Hill | 6 | 4 | 0.0 | 4 | 18 |
-| Cedric Gray | 7 | 3 | 0.5 | 2 | 10 |
+| Anthony Hill | 7 | 4 | 0.0 | 4 | 21 |
+| Marcus Harris | 7 | 4 | 0.0 | 3 | 12 |
 
 ### TEN offense: what it produces (rank 1 = best offense)
 
@@ -361,23 +361,32 @@ Neutral-situation pass rate 46.2%; 61.0 plays per game; target share WR 65% / TE
 | defense allows | Deep middle | 9 | 3% | 56% | 15.78 | 5 |
 | defense allows | Deep right | 32 | 11% | 44% | 10.44 | 10 |
 
-### TEN lines (depth chart as of 2026-12-08T07:00:58Z)
+### TEN lines (depth chart as of 2026-12-10T07:01:10Z)
 
 Offensive line: LT Dan Moore Jr., LG Chandler Zavala, C Austin Schlottmann, RG Fernando Carmona, RT JC Latham.  
 Defensive front: LDE Jacob Martin, LDT John Franklin-Myers, RDT Solomon Thomas, RDE Jermaine Johnson II, WLB Cedric Gray, SLB Cody Barton.
 
 ### TEN injuries
 
-Official report not posted yet for this week.
+| Player | Pos | Starter | Game status | Practice | Injury |
+|---|---|---|---|---|---|
+| Alontae Taylor | CB | yes | none listed | Full Participation in Practice |  |
+| John Franklin-Myers | DE | yes | none listed | Did Not Participate In Practice |  |
+| Chandler Zavala | G | yes | none listed | Limited Participation in Practice |  |
+| Dan Moore Jr. | T | yes | none listed | Did Not Participate In Practice |  |
+| Carnell Tate | WR | yes | none listed | Full Participation in Practice |  |
+| Truman Jones | DE |  | none listed | Did Not Participate In Practice |  |
+| Jackson Slater | G |  | none listed | Limited Participation in Practice |  |
+| Terrell Burgess | S |  | none listed | Limited Participation in Practice |  |
 
-ESPN live list (designations only): Jackson Slater (G) Injured Reserve; Chimere Dike (WR) Injured Reserve; Truman Jones (DE) Questionable; Chandler Zavala (G) Questionable; Alontae Taylor (CB) Questionable; Dan Moore Jr. (OT) Questionable; Terrell Burgess (S) Questionable; John Franklin-Myers (DE) Questionable.
+ESPN live list (designations only): Jackson Slater (G) Injured Reserve; Chimere Dike (WR) Injured Reserve; Truman Jones (DE) Questionable; Chandler Zavala (G) Questionable; Dan Moore Jr. (OT) Questionable; Terrell Burgess (S) Questionable; John Franklin-Myers (DE) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
 
 ### TEN roster moves (last 4 weeks)
 
-Arrived: James Proche (WR) from ARI; Tatum Bethune (LB) from SF.  
+Arrived: none.  
 Left for another team: Mohamoud Diabate (LB) to GB; Bishop Fitzgerald (DB) to PIT.
 
 ## DET (last 8 games: weeks 5, 7, 8, 9, 10, 11, 12, 13)
@@ -450,14 +459,14 @@ Blitz rate 25.5% and play-action faced 24.0% on 333 charted dropbacks (FTN). Dee
 
 | Defender | G | Targets | Comp | Yards | Yds/tgt | TD | INT | Missed tkl |
 |---|---|---|---|---|---|---|---|---|
-| Roger McCreary | 6 | 48 | 26 | 305 | 6.4 | 3 | 1 | 2 |
+| Roger McCreary | 7 | 54 | 30 | 353 | 6.5 | 3 | 1 | 2 |
+| Rock Ya-Sin | 6 | 27 | 13 | 129 | 4.8 | 1 | 0 | 0 |
 | Chuck Clark | 6 | 23 | 8 | 71 | 3.1 | 0 | 1 | 2 |
-| Rock Ya-Sin | 5 | 23 | 12 | 112 | 4.9 | 1 | 0 | 0 |
-| Derrick Barnes | 5 | 21 | 14 | 144 | 6.9 | 1 | 0 | 3 |
-| D.J. Reed | 3 | 15 | 7 | 79 | 5.3 | 0 | 1 | 2 |
+| Derrick Barnes | 6 | 23 | 15 | 170 | 7.4 | 1 | 0 | 3 |
+| Brian Branch | 6 | 20 | 8 | 67 | 3.4 | 0 | 1 | 2 |
+| D.J. Reed | 4 | 18 | 8 | 89 | 4.9 | 0 | 1 | 2 |
 | Ennis Rakestraw | 4 | 14 | 8 | 90 | 6.4 | 0 | 0 | 3 |
 | Jack Campbell | 3 | 13 | 12 | 107 | 8.2 | 2 | 0 | 0 |
-| Brian Branch | 5 | 12 | 4 | 38 | 3.2 | 0 | 1 | 1 |
 | Khalil Dorsey | 5 | 11 | 5 | 88 | 8.0 | 0 | 0 | 2 |
 | Malcolm Rodriguez | 6 | 10 | 8 | 47 | 4.7 | 2 | 0 | 1 |
 
@@ -466,11 +475,11 @@ Blitz rate 25.5% and play-action faced 24.0% on 333 charted dropbacks (FTN). Dee
 | Defender | G | Pressures | Sacks | Hurries | Blitzes |
 |---|---|---|---|---|---|
 | Aidan Hutchinson | 5 | 14 | 2.5 | 4 | 0 |
+| Alim McNeill | 8 | 12 | 4.5 | 3 | 0 |
 | Derrick Moore | 7 | 10 | 6.5 | 2 | 1 |
-| Alim McNeill | 7 | 9 | 4.5 | 2 | 0 |
-| D.J. Wonnum | 5 | 7 | 4.0 | 1 | 0 |
+| D.J. Wonnum | 6 | 9 | 4.0 | 3 | 0 |
+| Tyler Lacy | 4 | 4 | 0.0 | 1 | 0 |
 | Skyler Gill-Howard | 4 | 4 | 1.5 | 1 | 0 |
-| Derrick Barnes | 5 | 3 | 1.0 | 1 | 14 |
 | Malcolm Rodriguez | 6 | 3 | 2.0 | 0 | 10 |
 | Tyleik Williams | 2 | 3 | 0.0 | 2 | 0 |
 
@@ -575,24 +584,26 @@ Neutral-situation pass rate 52.3%; 62.6 plays per game; target share WR 56% / TE
 | defense allows | Deep middle | 10 | 3% | 40% | 13.6 | 4 |
 | defense allows | Deep right | 35 | 12% | 23% | 6.11 | 7 |
 
-### DET lines (depth chart as of 2026-12-08T07:00:58Z)
+### DET lines (depth chart as of 2026-12-10T07:01:10Z)
 
 Offensive line: LT Larry Borom, LG Christian Mahogany, C Juice Scruggs, RG Tate Ratledge, RT Blake Miller.  
 Defensive front: LDE Derrick Moore, LDT Alim McNeill, RDT Tyleik Williams, RDE DJ Wonnum, WLB Derrick Barnes, SLB Trevor Nowaske.
 
 ### DET injuries
 
-Official report not posted yet for this week.
+| Player | Pos | Starter | Game status | Practice | Injury |
+|---|---|---|---|---|---|
+| Derrick Moore | DE | yes | none listed | Limited Participation in Practice |  |
+| Jahmyr Gibbs | RB | yes | none listed | Did Not Participate In Practice |  |
+| Ennis Rakestraw Jr. | CB |  | none listed | Limited Participation in Practice |  |
+| Tyler Lacy | DE |  | none listed | Did Not Participate In Practice |  |
+| Isiah Pacheco | RB |  | none listed | Full Participation in Practice |  |
+| Penei Sewell | T |  | none listed | Did Not Participate In Practice |  |
 
-ESPN live list (designations only): Jack Campbell (LB) Injured Reserve; Malcolm Rodriguez (LB) Injured Reserve; Jahmyr Gibbs (RB) Questionable; Penei Sewell (OT) Out; Derrick Moore (DE) Questionable; Ennis Rakestraw Jr. (CB) Questionable; Isiah Pacheco (RB) Injured Reserve.
+ESPN live list (designations only): Jack Campbell (LB) Injured Reserve; Malcolm Rodriguez (LB) Injured Reserve; Penei Sewell (OT) Out; Derrick Moore (DE) Questionable; Ennis Rakestraw Jr. (CB) Questionable; Jahmyr Gibbs (RB) Questionable; Isiah Pacheco (RB) Injured Reserve; Tyler Lacy (DT) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
-
-### DET roster moves (last 4 weeks)
-
-Arrived: Jimmy Morrissey (OL) from NYJ.  
-Left for another team: Elijah Klein (OL) to DAL; Bishop Fitzgerald (DB) to PIT.
 
 ## Keyed connectors in this run
 
@@ -618,7 +629,7 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 | 8 | Defender assignment and explosive allowance | PARTIAL | Per-defender targets/yards allowed (PFR) and explosive plays allowed. Who covers whom is NOT known. |
 | 9 | QB pressure, blitz, scramble | PARTIAL | Sack rate, sacks + QB hits rate (a floor on pressure), blitz rate, scrambles. |
 | 10 | Offensive line, pass rush, coaching | PARTIAL | Depth-chart line, pressure allowed, run yards by direction, pass-rush leaders. No line grades. |
-| 11 | Injury and depth chart | PARTIAL | Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures. |
+| 11 | Injury and depth chart | AUTO | Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures. |
 | 12 | Weather, roof, travel | AUTO | Roof, surface, rest days, site; National Weather Service kickoff forecast: INDOOR. |
 | 13 | Timestamped book prices | PARTIAL | Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, player props. No FTN model, no true opening line. |
 | 14 | Projection and simulation | PARTIAL_RESEARCH_ONLY | Period-engine team scores; player baselines. Not the three-model consensus; not validated. |
@@ -628,20 +639,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-09T01:33:50+00:00 | f5a725ba634f |
-| pbp | OK | 2026-12-09T01:33:50+00:00 | 23b879079d91 |
-| rosters | OK | 2026-12-09T01:33:50+00:00 | 75f1a3d7143c |
-| injuries | OK | 2026-12-09T01:33:50+00:00 | 0309ac9571d2 |
-| depth_charts | OK | 2026-12-09T01:33:51+00:00 | 5bf521fb1efb |
-| snap_counts | OK | 2026-12-09T01:33:51+00:00 | 0b09f1df4e23 |
-| ftn | OK | 2026-12-09T01:33:51+00:00 | e7ec01d1f998 |
-| pfr_def | OK | 2026-12-09T01:33:51+00:00 | 16f4d3ba113b |
-| pfr_rec | OK | 2026-12-09T01:33:51+00:00 | 7bdd793c3ec1 |
-| pfr_rush | OK | 2026-12-09T01:33:51+00:00 | e2bb2a3b16b7 |
-| ngs_receiving | OK | 2026-12-09T01:33:52+00:00 | 7985253e9da6 |
-| ngs_rushing | OK | 2026-12-09T01:33:52+00:00 | 209cf059c4f7 |
-| ngs_passing | OK | 2026-12-09T01:33:52+00:00 | ef04f122c02c |
-| espn_injuries | OK | 2026-12-09T01:33:53+00:00 |  |
+| games | OK | 2026-12-10T14:07:42+00:00 | 65ab6d2c2b9e |
+| pbp | OK | 2026-12-10T14:07:43+00:00 | bf79efb19ea7 |
+| rosters | OK | 2026-12-10T14:07:43+00:00 | 94227304b9d0 |
+| injuries | OK | 2026-12-10T14:07:43+00:00 | 356c2afa381a |
+| depth_charts | OK | 2026-12-10T14:07:44+00:00 | f706aae8a012 |
+| snap_counts | OK | 2026-12-10T14:07:44+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-10T14:07:44+00:00 | b87264f5629e |
+| pfr_def | OK | 2026-12-10T14:07:45+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-10T14:07:45+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-10T14:07:46+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-10T14:07:46+00:00 | 16a0fc1ec89a |
+| ngs_rushing | OK | 2026-12-10T14:07:46+00:00 | aa22993d327c |
+| ngs_passing | OK | 2026-12-10T14:07:47+00:00 | f3b83c5d71a0 |
+| espn_injuries | OK | 2026-12-10T14:07:48+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

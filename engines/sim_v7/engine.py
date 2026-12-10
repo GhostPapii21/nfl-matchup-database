@@ -467,6 +467,23 @@ class DrivePool:
                 self.weights = np.clip(self.weights, 0.25, 2.5)
 
 
+def _drive_weights(weights, off_points, factor):
+    """Move a points factor into which historical drive is drawn.
+
+    The drive's own points stay as recorded. A factor under 1 makes a
+    higher-scoring drive less likely. A factor of 1 leaves the weights alone.
+    """
+    factor = float(factor)
+    if not np.isfinite(factor) or factor <= 0:
+        raise ValueError("drive factor must be finite and positive")
+    centered = np.asarray(off_points, dtype=np.float64) - np.mean(off_points)
+    tilt = np.exp(np.log(factor) * centered)
+    w = np.asarray(weights, dtype=np.float64) * tilt
+    if not np.isfinite(w).all() or w.sum() <= 0:
+        raise ValueError("drive weights collapsed")
+    return w
+
+
 def _weighted_choice(rng, pool_idx, weights, k):
     w = weights[pool_idx]
     w = w / w.sum()
@@ -502,13 +519,17 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
                 sel = (b == bb) & (half == hh)
                 k = int(sel.sum())
                 if k:
-                    idx[sel] = _weighted_choice(rng, pool, P.weights, k)
+                    factor = P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0))
+                    tilted = _drive_weights(P.weights, P.off, factor)
+                    idx[sel] = _weighted_choice(rng, pool, tilted, k)
             st = elapsed[m]
             end = st + P.dur[idx]
             cross = (st < 1800) & (end >= 1800)
             end = np.where(cross, 1800.0, np.minimum(end, 3600.0))
             q = np.minimum(((end - 1e-6) // 900).astype(int), 3)
-            off = P.off[idx] * P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0))
+            # Historical drive points are already a touchdown, field goal, safety, or nothing.
+            # The pressure and lesson factors chose the drive. They do not scale the points.
+            off = P.off[idx]
             dfp = P.dfp[idx]
             score[m, t] += off
             score[m, 1 - t] += dfp
