@@ -485,7 +485,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         for s, cell in R["cells"].items():
             X = cell["X"]
             score_status = _exact_team_score_status(X, cfg)
-            if exact_scores == "OK" and score_status != "OK":
+            if X and exact_scores == "OK" and score_status != "OK" and (R.get("scenario_frequency") or {}).get(s, 0) > 0:
                 exact_scores = score_status
             is_res = bool(cell.get("is_residual"))
             common = dict(game_id=game_id, method=method, scenario=s, trial_count=cell["trial_count"], seed=R["seed"],
@@ -497,6 +497,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             for r in _game_records(X, cfg, run["fav"], run["dog"], lines):
                 cs = _calib_status(method, r["market"], calib, is_res)
                 bucket.append({**common, **r, "calibration_status": cs})
+            if not X:
+                continue
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     cs = _calib_status(method, mk, calib, is_res)
