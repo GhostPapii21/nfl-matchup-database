@@ -109,8 +109,8 @@ def invariants(r, tins, home, away):
     return inv
 
 
-def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
-    fz = json.load(open(path))
+def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None, *, verified=None):
+    fz = json.load(open(path)) if verified is None else verified[0]
     meta = fz["meta"]
     tins, home, away = teams_slate(ctx, gid, meta, CUTOFF)
     excl = set(meta["game"].get("exclude", []))
@@ -187,7 +187,7 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
     doc_path = os.path.join(out_dir, f"{gid}.dooe.json")
     receipt = dict(game_id=gid, home=home, away=away, method="dooe (dynamic mechanistic possession/play engine)",
                    variants=list(VARIANTS), trials_per_variant=n, seed=seed, cutoff=CUTOFF,
-                   frozen_input=path, frozen_input_sha256=hashlib.sha256(open(path, "rb").read()).hexdigest(),
+                   frozen_input=path, frozen_input_sha256=(hashlib.sha256(open(path, "rb").read()).hexdigest() if verified is None else verified[1]),
                    inputs={tm: dict(coach=tins[tm].coach, qb=tins[tm].qb, vac_rush=tins[tm].vac_rush,
                                     vac_tgt=tins[tm].vac_tgt, receivers=tins[tm].spec.players[:-1],
                                     rushers=tins[tm].spec.rushers[:-1]) for tm in (home, away)},
@@ -196,6 +196,8 @@ def run_game(gid, path, n, seed, out_dir, ctx, fits, lats, keep_dir=None):
                    note="DOOE shares the spatial allocation structures (zones, P(i|zone), pools) but generates its own "
                         "team volume, clock and drives; it is a distinct method from sp's NegBin volume model.",
                    data_provenance=D.provenance())
+    if verified is not None:
+        receipt["lesson_recall"] = verified[2]
     json.dump(dict(meta=receipt, records=recs), open(doc_path, "w"))
     receipt["output_sha256"] = hashlib.sha256(open(doc_path, "rb").read()).hexdigest()
     json.dump(receipt, open(os.path.join(out_dir, f"{gid}.dooe_receipt.json"), "w"), indent=1, default=str)
@@ -220,20 +222,22 @@ def main(argv=None):
     if a.cutoff:
         CUTOFF = a.cutoff
     from engines.sim_v7.data import REPO
-    from engines.sim_v7.lesson_gate import receipt_for_board
+    from engines.sim_v7.frozen_recall import verify_frozen_recall
     selected = [(gid, path) for gid, path in frozen_games(FROZEN, LATE).items()
                 if not a.games or gid in a.games]
-    receipts = {}
-    for gid, _path in selected:
-        board_path = os.path.join(REPO, "dashboard", "data", f"{gid}.json")
-        if not os.path.isfile(board_path):
-            raise SystemExit(f"{gid}: mandatory pregame lesson recall missing")
-        with open(board_path) as board_file:
-            board = json.load(board_file)
-        receipt, _when, kick = receipt_for_board(gid, board, a.forecast_at)
-        if "T" not in str(kick):
-            raise SystemExit(f"{gid}: approximate kickoff; leakage-free forecast refused")
-        receipts[gid] = receipt
+    if not selected or (a.games and set(a.games) != {gid for gid, _ in selected}):
+        raise SystemExit("missing selected games in frozen SIM V7 inputs")
+    pinned = {}
+
+    def validate(gid, path):
+        try:
+            return verify_frozen_recall(gid, path, repo=REPO, forecast_at=a.forecast_at, source_cutoff=CUTOFF)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise SystemExit(f"{gid}: refused downstream frozen evidence: {exc}") from exc
+
+    for gid, path in selected:
+        _, digest, recall = validate(gid, path)
+        pinned[gid] = (digest, recall)
     t0 = time.time()
     ctx = Context(CUTOFF)
     fits = {"coach": M.fit(CUTOFF, coach_mode="coach"), "nopers": M.fit(CUTOFF, coach_mode="coach", use_personnel=False)}
@@ -242,12 +246,13 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     json.dump({k: v for k, v in lats.items()}, open(os.path.join(a.out, "latent_cov.json"), "w"), indent=1)
     man = dict(fit_seconds=round(fit_s, 1), rss_after_fit_mb=round(rss_mb(), 1), games=[])
-    for gid, path in frozen_games(FROZEN, LATE).items():
-        if a.games and gid not in a.games:
-            continue
-        r = run_game(gid, path, a.n, a.seed, a.out, ctx, fits, lats, a.keep)
+    for gid, path in selected:
+        evidence = validate(gid, path)
+        if evidence[1:] != pinned[gid]:
+            raise SystemExit(f"{gid}: frozen evidence changed after verification")
+        r = run_game(gid, path, a.n, a.seed, a.out, ctx, fits, lats, a.keep, verified=evidence)
         man["games"].append(dict(game_id=gid, runtime_seconds=r["runtime_seconds"],
-                                 recall_id=receipts[gid]["recall_id"], projection_ready=False,
+                                 recall_id=evidence[2]["recall_id"], projection_ready=False,
                                  per_variant={k: {kk: v[kk] for kk in ("seconds", "steps_max", "peak_rss_mb_after")}
                                               for k, v in r["per_variant"].items()},
                                  output_sha256=r["output_sha256"]))

@@ -469,7 +469,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
-    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
+    if require_lesson_recall:
+        calib_gate = CG.operational_bias_eligibility(calib, calib_gate, forecast_at=forecast_at)
+    bias_refused = require_lesson_recall and not calib_gate["eligible"]
+    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch,
+                      calib=None if bias_refused else calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual)
     ctxs = run["ctxs"]
@@ -486,7 +490,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
                 records.append(dict(game_id=game_id, player_id=None, market="*", method=method, scenario=s, trial_count=0,
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
-                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=R["execution_status"]))
+                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
+                                    execution_status=("REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+                                                      if method == "bias" and bias_refused and calib
+                                                      else R["execution_status"])))
             continue
         exact_scores = "OK"
         for s, cell in R["cells"].items():
@@ -575,6 +582,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 probability_calibration_gate=calib_gate,
                 sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
+                                       else "REFUSED_UNVALIDATED_ARTIFACT" if bias_refused
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
                                           K=(calib or {}).get("K_selected"),
@@ -717,27 +725,60 @@ def _receiver_breakdown(doc: dict, out_dir: str, matchup_md: str | None) -> dict
 
 def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
     """Sunday-stack receipt: 3 methods x 3 primary scenarios x n_required, residual separate."""
+    if type(n_required) is not int or n_required <= 0:
+        raise ValueError("required accepted trials must be a positive integer")
+    meta = doc.get("meta") or {}
+    game_id = (meta.get("game") or {}).get("game_id")
+    gate = meta.get("probability_calibration_gate") or {}
+    bias_eligible = (gate.get("eligible") is True
+                     and meta.get("bias_reweighting_mode") == "MATCHING_ENGINE_JOINT_PIT"
+                     and gate.get("engine") == gate.get("artifact_engine") == meta.get("engine")
+                     and bool(meta.get("engine")))
     primary = {}
+    refusals = {}
     residual = {}
     for r in doc.get("records") or []:
-        if r.get("market") != "total_points":
-            continue
-        primary[(r["method"], r["scenario"])] = r
+        key = (r.get("method"), r.get("scenario"))
+        if r.get("market") == "total_points":
+            primary.setdefault(key, []).append(r)
+        elif r.get("market") == "*" and str(r.get("execution_status", "")).startswith("REFUSED"):
+            refusals[key] = r["execution_status"]
     for r in doc.get("residual_records") or []:
         if r.get("market") != "total_points":
             continue
         residual[(r["method"], r["scenario"])] = r
+    expected_keys = [(m, s) for m in E.METHODS for s in E.PRIMARY_SCENARIOS]
+    hashes = {r.get("input_hash") for key in expected_keys for r in primary.get(key, [])}
+    cutoffs = {r.get("source_cutoff") for key in expected_keys for r in primary.get(key, [])}
     cells = []
-    ok = True
-    for m in E.METHODS:
-        for s in E.PRIMARY_SCENARIOS:
-            row = primary.get((m, s))
-            trials = (row or {}).get("trial_count", 0) or 0
-            status = (row or {}).get("execution_status", "MISSING")
-            if trials < n_required or status != "OK":
-                ok = False
-            cells.append(dict(method=m, scenario=s, trial_count=trials, status=status,
-                              acceptance_rate=(row or {}).get("scenario_acceptance_rate")))
+    for m, s in expected_keys:
+        rows = primary.get((m, s), [])
+        row = rows[0] if len(rows) == 1 else {}
+        trials = row.get("trial_count", 0)
+        status = row.get("execution_status", refusals.get((m, s), "MISSING"))
+        if len(rows) > 1:
+            status = "REFUSED_DUPLICATE_PRIMARY_CELL"
+        elif row and (m, s) in refusals:
+            status = "REFUSED_CONTRADICTORY_PRIMARY_CELL"
+        elif status == "OK":
+            if type(trials) is not int or trials != n_required:
+                status = "REFUSED_WRONG_ACCEPTED_TRIAL_COUNT"
+            elif (not game_id or row.get("game_id") != game_id or row.get("player_id") is not None
+                  or row.get("is_residual") is not False):
+                status = "REFUSED_WRONG_PRIMARY_CELL_SCOPE"
+            elif (len(hashes) != 1 or not row.get("input_hash")
+                  or len(cutoffs) != 1 or not row.get("source_cutoff")):
+                status = "REFUSED_INCONSISTENT_PRIMARY_CELL_INPUTS"
+            elif (type(row.get("seed")) is not int
+                  or type(row.get("raw_trials_generated")) is not int
+                  or row["raw_trials_generated"] < trials
+                  or not row.get("distribution")):
+                status = "REFUSED_MISSING_PRIMARY_CELL_EVIDENCE"
+            elif m == "bias" and not bias_eligible:
+                status = "REFUSED_BIAS_NOT_CALIBRATED"
+        cells.append(dict(method=m, scenario=s, trial_count=trials, status=status,
+                          acceptance_rate=row.get("scenario_acceptance_rate")))
+    ok = all(c["status"] == "OK" for c in cells)
     res_cells = []
     for m in E.METHODS:
         row = residual.get((m, E.RESIDUAL_SCENARIO))
@@ -761,9 +802,9 @@ def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
         "scenario_frequency_by_method": doc.get("meta", {}).get("scenario_frequency_by_method"),
         "defensive_integration": doc.get("meta", {}).get("defensive_integration"),
         "calibration": doc.get("meta", {}).get("calibration_artifact"),
-        "input_hash": (doc.get("records") or [{}])[0].get("input_hash"),
-        "source_cutoff": SOURCE_CUTOFF,
-        "game_id": doc.get("meta", {}).get("game", {}).get("game_id"),
+        "input_hash": next(iter(hashes)) if len(hashes) == 1 else None,
+        "source_cutoff": next(iter(cutoffs)) if len(cutoffs) == 1 else None,
+        "game_id": game_id,
         "runtime_seconds": doc.get("meta", {}).get("runtime_seconds"),
     }
 

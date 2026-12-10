@@ -1,0 +1,69 @@
+"""No experimental Bias samples may masquerade as a protected forecast."""
+import pytest
+
+from engines.sim_v7 import calibration_gate as gate, cli
+
+
+def test_legacy_artifact_never_reaches_simulation_from_protected_cli(tmp_path, monkeypatch):
+    import json
+    from engines.learning_memory import empty_ledger
+    from engines.sim_v7 import lesson_gate
+
+    game_id = "2026_14_MIN_NE"
+    when = "2026-12-10T12:39:46+00:00"
+    kick = "2026-12-11T01:15:00+00:00"
+    led = tmp_path / "ledger.json"
+    led.write_text(json.dumps(empty_ledger()))
+    monkeypatch.setattr(lesson_gate, "LEDGER", led)
+    monkeypatch.setattr(cli.D, "REPO", str(tmp_path))
+    board = {"game": {"game_id": game_id}, "generated_utc": when,
+             "weather": {"kickoff_utc": kick}}
+    path = tmp_path / "dashboard" / "data" / f"{game_id}.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(board))
+    monkeypatch.setattr(cli, "game_config", lambda *_a, **_k: ({}, board))
+    used = []
+
+    def capture(_cfg, _methods, _scenarios, *, calib, calibration_eligible, **kw):
+        used.append((calib, calibration_eligible))
+        raise RuntimeError("simulation intercepted after protected gating")
+
+    monkeypatch.setattr(cli.E, "run_cells", capture)
+    assert cli.main(["run", "--game", game_id, "--n", "20", "--as-of", when,
+                     "--out", str(tmp_path)]) == 1
+    assert used == [(None, False)]
+
+
+def artifact():
+    return {"as_of": "2026-12-10T12:00:00Z",
+            "markets": {"pass_yds": {"ginv": [i / 100 for i in range(101)]}}}
+
+
+def eligible_base(key="pass_yds"):
+    return {"eligible": True, "market_eligibility": {key: {"eligible": True}}, "reasons": []}
+
+
+@pytest.mark.parametrize(("change", "reason"), [
+    ("future", "CALIBRATION_NOT_AVAILABLE_AS_OF_FORECAST"),
+    ("missing_time", "CALIBRATION_FORECAST_TIME_UNPROVEN"),
+    ("other_market", "PASSING_YARDS_ANCHOR_HOLDOUT_NOT_ELIGIBLE"),
+    ("bad_curve", "PASSING_YARDS_ANCHOR_MAP_INVALID"),
+])
+def test_eligibility_requires_pre_forecast_anchor_evidence(change, reason):
+    a, b = artifact(), eligible_base()
+    if change == "future":
+        a["as_of"] = "2026-12-10T12:31:00Z"
+    if change == "missing_time":
+        a.pop("as_of")
+    if change == "other_market":
+        b = eligible_base("rec_yds")
+    if change == "bad_curve":
+        a["markets"]["pass_yds"]["ginv"][51] = .1
+    result = gate.operational_bias_eligibility(a, b, forecast_at="2026-12-10T12:30:00Z")
+    assert result["eligible"] is False
+    assert reason in result["reasons"]
+
+
+def test_valid_current_anchor_is_admitted_by_additional_gate():
+    assert gate.operational_bias_eligibility(artifact(), eligible_base(),
+                  forecast_at="2026-12-10T12:30:00Z")["eligible"] is True
