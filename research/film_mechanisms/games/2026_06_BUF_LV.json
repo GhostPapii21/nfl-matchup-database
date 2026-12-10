@@ -1,0 +1,218 @@
+{
+ "game_id": "2026_06_BUF_LV",
+ "week": 6,
+ "away": "BUF",
+ "home": "LV",
+ "score": "BUF 33.0 - LV 30.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Brock_Bowers_2026-10-18_Buffalo_Bills_at_Las_Vegas_Raiders.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 908.8
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Buffalo_Bills_vs._Las_Vegas_Raiders_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 908.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   72.5,
+   160.5,
+   222.5,
+   260.5,
+   332.5,
+   390.5,
+   426.5,
+   480.5,
+   526.5,
+   584.5,
+   630.5,
+   676.5,
+   734.5,
+   798.5,
+   874.5
+  ],
+  "wide_shot_share": 0.52,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Buffalo_Bills_vs._Las_Vegas_Raiders_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 332,
+    "obs": "BUF receiver brought down after the catch by multiple LV defenders on 1st & 10.",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "BUF"
+   },
+   {
+    "t": 426,
+    "obs": "BUF 4th-down snap (BUF 13, LV 13): BUF going for it.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "BUF"
+   },
+   {
+    "t": 734,
+    "obs": "BUF 3rd & 2 at 23-23 with a 3rd-down conversion graphic; LV defense in a 6-man box.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "LV"
+   }
+  ],
+  "summary": "Shootout: BUF 13-7, 23-16, 23-23, 30-23, BUF 33-30 late.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "JCwv4Mrkdd8",
+  "published_at_utc": "2026-10-18T23:57:16Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed plays, formations, rush paths, protection/pressure dynamics, and key situations from the clip:"
+   },
+   {
+    "label": "unknown",
+    "text": "Formation/Personnel:** Under center, 12/21 personnel look with motion."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design & Rushing Lane:** Inside zone/duo run to James Cook. Frontside blocked between center and right guard; Maxx Crosby sheds and makes contact near the line, but Cook slips off the tackle to bounce through the B/C-gap for a ~9-yard "
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Raiders send a 4-man standard rush. Bills utilize 5-man slide protection. Crosby creates edge pressure, flushing Josh Allen up and scrambling right."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Raiders show 5 on the line and bring a simulated/delayed interior linebacker blitz (Quay Walker). Interior pocket collapses immediately through the A-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Design & Lane:** Shotgun handoff, stretch/outside zone right to Jeanty. Bills linebacker Terrel Bernard scrapes cleanly over the top to tackle near the LV 21."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Heavy short-yardage package. Play-action boot/rollout right. Kirk Cousins throws to tight end Michael Mayer releasing into the flat against zone leverage for the 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Call/Route:** Play-action fake, Cousins targets Brock Bowers running a post/corner into the back-right end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Coverage:** Bills CB Davison Igbinosun trailing in man coverage; draws defensive pass interference flag in the end zone. Ball spotted at the 1-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation:** Jumbo goal-line package under center."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man rush by LV. Edge rusher Crosby loops wide to collapse depth."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage/Breakdown:** Raiders appear in Cover 3/Quarters zone. Joshua Palmer runs a deep crossing/sail route into a vacated honey hole along the right sideline behind dropping underneath defenders for a 37-yard explosive gain."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BUF": {
+    "plays": 65,
+    "epa_play": 0.166,
+    "success": 0.492,
+    "third_down": "4/11",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.333,
+    "rush_ypc": 4.0,
+    "avg_box_vs_run": 6.12,
+    "play_action_rate": 0.256,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:20",
+      "down": 1,
+      "yds": 37,
+      "desc": "(4:20) 17-J.Allen pass deep right to 5-J.Palmer ran ob at LV 31 for 37 yards (11-J.Chinn)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:56",
+      "down": 3,
+      "yds": 26,
+      "desc": "(4:56) 17-J.Allen pass short left to 4-J.Cook pushed ob at LV 3 for 26 yards (11-J.Chinn)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:31",
+      "down": 1,
+      "yds": 23,
+      "desc": "(8:31) (Shotgun) 17-J.Allen pass short right to 4-J.Cook pushed ob at LV 13 for 23 yards (5-E.Stokes)."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:44",
+      "down": 2,
+      "yds": 21,
+      "desc": "(9:44) (Shotgun) 17-J.Allen pass short middle to 0-K.Coleman to LV 31 for 21 yards (11-J.Chinn)."
+     }
+    ]
+   },
+   "LV": {
+    "plays": 66,
+    "epa_play": 0.14,
+    "success": 0.5,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.13,
+    "blitz_rate_faced": 0.413,
+    "rush_ypc": 3.25,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.239,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "01:39",
+      "down": 1,
+      "yds": 44,
+      "desc": "(1:39) (Shotgun) 8-K.Cousins pass deep middle to 1-T.Tucker for 44 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:33",
+      "down": 1,
+      "yds": 29,
+      "desc": "(9:33) 8-K.Cousins pass deep left to 89-B.Bowers pushed ob at BUF 13 for 29 yards (3-D.Hamlin)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:56",
+      "down": 3,
+      "yds": 28,
+      "desc": "(2:56) (Shotgun) 8-K.Cousins pass deep middle to 87-M.Mayer to BUF 30 for 28 yards (52-K.Elarms-Orr)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:50",
+      "down": 3,
+      "yds": 26,
+      "desc": "(8:50) (Shotgun) 8-K.Cousins pass deep middle to 1-T.Tucker to BUF 41 for 26 yards (22-C.Gardner-Johnson)."
+     }
+    ]
+   }
+  }
+ }
+}

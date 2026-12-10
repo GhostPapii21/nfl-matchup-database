@@ -1,0 +1,198 @@
+{
+ "game_id": "2026_09_NYG_PHI",
+ "week": 9,
+ "away": "NYG",
+ "home": "PHI",
+ "score": "NYG 19.0 - PHI 11.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_New_York_Giants_vs._Philadelphia_Eagles_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 948.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   48.5,
+   92.5,
+   136.5,
+   180.5,
+   228.5,
+   278.5,
+   320.5,
+   366.5,
+   408.5,
+   460.5,
+   568.5,
+   664.5,
+   724.5,
+   842.5,
+   936.5
+  ],
+  "wide_shot_share": 0.494,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_New_York_Giants_vs._Philadelphia_Eagles_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 460,
+    "obs": "NYG 1st & 10 run into PHI's 7-8 man front.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "PHI"
+   },
+   {
+    "t": 408,
+    "obs": "NYG 2nd & 7 pass with PHI in two-deep zone.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "PHI"
+   }
+  ],
+  "summary": "Low-scoring: NYG 6, PHI 8 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "znF3q5lZYC4",
+  "published_at_utc": "2026-11-08T21:34:41Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Formation/Protection:* Giants in shotgun, 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage/Route:* Eagles show single-high safety. Isaiah Likely runs an intermediate out/cross toward the right boundary finding the soft void in off-man/zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:* Eagles dial up a blitz; linebacker Zack Baun shoots cleanly through the interior B-gap unblocked/delayed, taking down McCarthy for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:* Dallas Goedert releases on an underneath crossing/shallow route against zone coverage for a 5-yard reception."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:* Giants bring simulated/all-out front pressure; Milton quickly throws to the flat behind the receiver, resulting in an incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:* 4-man rush with Jonathan Greenard generating quick edge penetration off the edge, closing the pocket and sacking McCarthy."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:* Giants defensive tackle DJ Reader bull-rushes interior protection, shedding the guard cleanly for an interior sack on Milton."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Concept:* Eagles run a quick boundary screen/flat out to Goedert; defensive pursuit rallied to make the tackle short of the marker."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Giants blitz off the perimeter. Milton recognizes the vacate, scrambles through an open lane along the left sideline for a 17-yard scramble conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Route:* Giants send a zero/cover-0 look bringing heavy pressure. Milton lofts a 1-on-1 jump ball down the right sideline to Cooper; defensive pass interference called on CB Banks inside the 5-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone/Rushing Lane:* Goal-line set, heavy personnel. Saquon Barkley takes a direct handoff off left tackle/tight end seal, cuts outside, and walks into the pylon for a rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme:* Inside zone/duo run to Devin Singletary. Philadelphia defensive front knifes into the A-gap (led by Greenard) to halt the runner short of the line to gain."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYG": {
+    "plays": 66,
+    "epa_play": -0.062,
+    "success": 0.333,
+    "third_down": "6/18",
+    "pressure_rate_allowed": 0.263,
+    "blitz_rate_faced": 0.237,
+    "rush_ypc": 1.82,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.263,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:32",
+      "down": 3,
+      "yds": 27,
+      "desc": "(13:32) (Shotgun) 18-J.McCarthy pass short right to 9-I.Likely pushed ob at PHI 48 for 27 yards (24-A.Mukuba) [97-M.Ojomo]."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:57",
+      "down": 2,
+      "yds": 27,
+      "desc": "(4:57) (Shotgun) 19-J.Winston pass deep right to 17-D.Mooney to PHI 19 for 27 yards (33-C.DeJean) [52-J.Greenard]."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:41",
+      "down": 3,
+      "yds": 22,
+      "desc": "(7:41) (Shotgun) 18-J.McCarthy pass deep left to 1-M.Nabers to PHI 27 for 22 yards (24-A.Mukuba). Penalty on PHI-27-Q.Mitchell, Defensive Holding, declined."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:59",
+      "down": 1,
+      "yds": 12,
+      "desc": "(12:59) 26-D.Singletary up the middle to NYG 27 for 12 yards (24-A.Mukuba)."
+     }
+    ]
+   },
+   "PHI": {
+    "plays": 68,
+    "epa_play": -0.196,
+    "success": 0.25,
+    "third_down": "5/18",
+    "pressure_rate_allowed": 0.229,
+    "blitz_rate_faced": 0.333,
+    "rush_ypc": 2.1,
+    "avg_box_vs_run": 6.55,
+    "play_action_rate": 0.125,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:09",
+      "down": 3,
+      "yds": 24,
+      "desc": "(4:09) (Shotgun) 14-J.Milton scrambles up the middle to NYG 49 for 24 yards (2-D.Banks)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:38",
+      "down": 1,
+      "yds": 20,
+      "desc": "(3:38) (Shotgun) 14-J.Milton pass deep left to 80-D.Cooper to NYG 49 for 20 yards (24-A.Washington; 52-A.Reese)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:20",
+      "down": 3,
+      "yds": 12,
+      "desc": "(13:20) (Shotgun) 14-J.Milton left guard to PHI 25 for 12 yards (24-A.Washington). Penalty on PHI-69-L.Dickerson, Offensive Holding, declined."
+     }
+    ]
+   }
+  }
+ }
+}

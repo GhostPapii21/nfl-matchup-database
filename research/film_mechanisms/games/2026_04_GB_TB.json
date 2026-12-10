@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_04_GB_TB",
+ "week": 4,
+ "away": "GB",
+ "home": "TB",
+ "score": "GB 17.0 - TB 14.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "13AbO1AEq1E",
+  "published_at_utc": "2026-10-04T20:47:59Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of observed tactics, schemes, rush lanes, coverage/pressure, and explosive sequences based directly on the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Pre-Snap:** Tampa Bay in shotgun, 11/12 personnel look; tight end sent in motion right-to-left across the formation."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Green Bay runs an immediate quick dump/screen to TE Tucker Kraft (#85) moving to the right flat."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action dropback by Jordan Love (#10); throws a deep dig/in-breaking route over the middle to WR Bo Melton."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Concept:** Daniels bootlegs/rolls right on designed movement; delivers to TE Cade Otton (#88) working towards the sideline inside the 5-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Heavy formation; sprint-out pitch/toss to TE Tucker Kraft (#85) sweeping wide right around edge leverage to convert easily."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Direct snap sneak to TE Tucker Kraft (#85) behind center/guard surge to convert on the interior plunge."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Tampa Bay heavy personnel; interior power run to RB Sean Tucker (#44)."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme Breakdown:** Replay highlights TE Cade Otton and TE Payne Durham (#87) sealing edge linebacker Zaire Franklin, opening the off-tackle running lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Green Bay quick boundary screen to WR Christian Watson (#9); receiver uses sideline leverage to generate positive yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Scheme:** Green Bay brings pressure off the edge; Daniels delivers under duress toward the sideline to WR Tez Johnson (#15) making an overhead boundary grab."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action rollout pass to TE Payne Durham (#87) on a flat/slide route to beat man coverage to the sideline."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "GB": {
+    "plays": 57,
+    "epa_play": 0.018,
+    "success": 0.439,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.059,
+    "blitz_rate_faced": 0.265,
+    "rush_ypc": 4.26,
+    "avg_box_vs_run": 7.13,
+    "play_action_rate": 0.265,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:04",
+      "down": 2,
+      "yds": 31,
+      "desc": "(12:04) 26-K.Johnson up the middle to TB 5 for 31 yards (31-A.Winfield)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:32",
+      "down": 2,
+      "yds": 27,
+      "desc": "(6:32) (Shotgun) 30-C.Brooks left tackle to TB 37 for 27 yards (31-A.Winfield)."
+     },
+     {
+      "qtr": 3,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 25,
+      "desc": "(15:00) 10-J.Love pass deep right to 86-M.Redman to GB 45 for 25 yards (27-Z.McCollum)."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 62,
+    "epa_play": -0.039,
+    "success": 0.468,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.189,
+    "blitz_rate_faced": 0.541,
+    "rush_ypc": 3.8,
+    "avg_box_vs_run": 6.56,
+    "play_action_rate": 0.297,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "09:04",
+      "down": 3,
+      "yds": 21,
+      "desc": "(9:04) (Shotgun) 10-J.Daniels pass deep right to 17-T.Hurst pushed ob at GB 28 for 21 yards (29-X.McKinney)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:47",
+      "down": 3,
+      "yds": 21,
+      "desc": "(3:47) (Shotgun) 10-J.Daniels scrambles up the middle to GB 37 for 21 yards (2-B.Cisse)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:23",
+      "down": 2,
+      "yds": 10,
+      "desc": "(2:23) (Shotgun) 15-T.Johnson right end to GB 24 for 10 yards (29-X.McKinney; 25-K.Nixon)."
+     }
+    ]
+   }
+  }
+ }
+}

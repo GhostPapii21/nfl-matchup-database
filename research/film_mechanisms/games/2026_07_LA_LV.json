@@ -1,0 +1,211 @@
+{
+ "game_id": "2026_07_LA_LV",
+ "week": 7,
+ "away": "LA",
+ "home": "LV",
+ "score": "LA 35.0 - LV 21.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Brock_Bowers_2026-10-25_Los_Angeles_Rams_at_Las_Vegas_Raiders.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 917.7
+   },
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Puka_Nacua_2026-10-25_Los_Angeles_Rams_at_Las_Vegas_Raiders.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 917.7
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   90.5,
+   162.5,
+   218.5,
+   276.5,
+   326.5,
+   390.5,
+   454.5,
+   508.5,
+   562.5,
+   608.5,
+   666.5,
+   744.5,
+   790.5,
+   848.5,
+   902.5
+  ],
+  "wide_shot_share": 0.643,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Brock_Bowers_2026-10-25_Los_Angeles_Rams_at_Las_Vegas_Raiders.webm",
+  "observations": [
+   {
+    "t": 508,
+    "obs": "LA pass rusher working through the LV protection toward the QB.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "LA"
+   },
+   {
+    "t": 608,
+    "obs": "LA 2nd & 10 from shotgun with a clean pocket (LA 28, LV 6).",
+    "topics": [
+     "e_qb_mechanisms"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "Player clip; LA 28-6, 28-12 on the scorebug.",
+  "limits": "Player clip only."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "7RnrZzPJUJ0",
+  "published_at_utc": "2026-10-25T23:58:34Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed Facts:** Matthew Stafford lines up in shotgun; Raiders bring a four-man defensive line rush. Edge rusher Tyree Wilson (#9) and defensive end Charles Snowden / defensive tackle drive inward, while Takkarist McKinley (#97) generates "
+   },
+   {
+    "label": "observed",
+    "text": "Observed Facts:** Kirk Cousins runs play-action with running back Mike Washington, drops back from under center, and targets Tre Tucker on a vertical/go route deep down the left sideline. Coverage defender makes contact prior to arrival; pa"
+   },
+   {
+    "label": "observed",
+    "text": "3. Rams Red Zone TD #1 \u2013 Heavy Personnel Play-Action (1:46 \u2013 2:18)"
+   },
+   {
+    "label": "observed",
+    "text": "Formation & Personnel:** Rams show 13 personnel (three tight ends) in condensed tight splits."
+   },
+   {
+    "label": "observed",
+    "text": "Action:** Play-action handoff fake to running back Blake Corum flowing left. Tight end Davis Allen (#87) chips defensive end Jeremy Chinn to sell run, releases out across the right side of the end zone, and catches a lofted pass from Staffo"
+   },
+   {
+    "label": "observed",
+    "text": "Action:** Stafford under center with multi-TE grouping. Fake handoff right. Davis Allen (#87) releases out to the front-right pylon on an out/flat path, creating separation against man-to-man defender Tristin McCollum/safety. Stafford lofts"
+   },
+   {
+    "label": "observed",
+    "text": "Action:** Stafford takes the snap from shotgun and executes a pitch/toss to Kyren Williams heading left."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Pulling tight end and tackle seal the edge perimeter; Williams uses an outside lane, cuts inside the goal line, and spins across the plane for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Tre Tucker runs a 7-route (corner route), stemming 12\u201315 yards vertically before breaking sharply outward toward the front-right pylon against off-man coverage from Jaylen McCollough."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Facts:** Stafford drops back in shotgun under pressure; attempts a quick touch throw to tight end Colby Parkinson over the middle. The pass goes off Parkinson's hands and is secured by Raiders linebacker Nakobe Dean for an intercep"
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Inside zone/shallow crossing concept disrupted by tight coverage and off-target ball placement under interior pressure."
+   },
+   {
+    "label": "observed",
+    "text": "9. Raiders Red Zone TD #2 \u2013 Play-Action Seam (11:46 \u2013 12:11)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LA": {
+    "plays": 69,
+    "epa_play": 0.186,
+    "success": 0.623,
+    "third_down": "5/9",
+    "pressure_rate_allowed": 0.094,
+    "blitz_rate_faced": 0.375,
+    "rush_ypc": 5.46,
+    "avg_box_vs_run": 6.76,
+    "play_action_rate": 0.375,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:18",
+      "down": 1,
+      "yds": 17,
+      "desc": "(6:18) 24-B.Corum right guard pushed ob at LV 23 for 17 yards (11-J.Chinn)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:25",
+      "down": 2,
+      "yds": 17,
+      "desc": "(1:25) 23-K.Williams left end for 17 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:02",
+      "down": 2,
+      "yds": 15,
+      "desc": "(5:02) 24-B.Corum up the middle to LV 43 for 15 yards (98-M.Crosby; 31-T.Stukes)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:38",
+      "down": 3,
+      "yds": 12,
+      "desc": "(3:38) (Shotgun) 23-K.Williams up the middle to LV 40 for 12 yards (35-H.Masses)."
+     }
+    ]
+   },
+   "LV": {
+    "plays": 67,
+    "epa_play": -0.047,
+    "success": 0.373,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.058,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 2.93,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:22",
+      "down": 3,
+      "yds": 41,
+      "desc": "(1:22) (Shotgun) 8-K.Cousins pass short right to 1-T.Tucker to LA 44 for 41 yards (30-J.Wallace)."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 3,
+      "yds": 37,
+      "desc": "(15:00) (Shotgun) 8-K.Cousins pass deep left to 1-T.Tucker for 37 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:36",
+      "down": 2,
+      "yds": 22,
+      "desc": "(:36) (Shotgun) 8-K.Cousins pass deep right to 2-A.Jeanty ran ob at LA 19 for 22 yards."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:41",
+      "down": 2,
+      "yds": 21,
+      "desc": "(3:41) 4-M.Washington left end pushed ob at LA 14 for 21 yards (99-A.Donald)."
+     }
+    ]
+   }
+  }
+ }
+}

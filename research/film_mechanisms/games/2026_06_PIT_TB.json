@@ -1,0 +1,211 @@
+{
+ "game_id": "2026_06_PIT_TB",
+ "week": 6,
+ "away": "PIT",
+ "home": "TB",
+ "score": "PIT 26.0 - TB 19.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_DK_Metcalf_2026-10-18_Pittsburgh_Steelers_at_Tampa_Bay_Buccaneers.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 767.5
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Pittsburgh_Steelers_vs._Tampa_Bay_Buccaneers_Game_Highlights_2026_NFL_Season_W.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1274.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   34.5,
+   58.5,
+   72.5,
+   112.5,
+   262.5,
+   274.5,
+   286.5,
+   388.5,
+   406.5,
+   418.5,
+   508.5,
+   586.5,
+   606.5,
+   664.5,
+   678.5,
+   974.5
+  ],
+  "wide_shot_share": 0.141,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Pittsburgh_Steelers_vs._Tampa_Bay_Buccaneers_Game_Highlights_2026_NFL_Season_W.mp4",
+  "observations": [
+   {
+    "t": 262,
+    "obs": "PIT 1st & 10 trailing 0-10: TB defender drags down the PIT receiver after a short gain.",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "TB"
+   },
+   {
+    "t": 606,
+    "obs": "PIT field goal on 4th & 2 at 3-13: PIT red-zone trip ends in 3.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "PIT"
+   },
+   {
+    "t": 974,
+    "obs": "PIT 2nd & goal at 16-16 late: PIT's late comeback reaches the goal line.",
+    "topics": [
+     "e_qb_mechanisms"
+    ],
+    "team": "PIT"
+   }
+  ],
+  "summary": "TB 10-0, 13-3, 16-3, then PIT tied 16-16 late with a 2nd & goal snap (t=974).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "vf4ksuXiQ1M",
+  "published_at_utc": "2026-10-18T21:00:06Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:13 \u2013 00:22 | DB Corner Blitz & Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Pittsburgh dials up a perimeter pressure package; DB Jalen Ramsey blitzes off the offensive right side untracked into the pocket, tackling Jayden Daniels for a sack."
+   },
+   {
+    "label": "observed",
+    "text": "00:43 \u2013 00:54 | Interior Pressure & Deflection Interception"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Tampa Bay sends heavy interior pressure. The ball is batted at the line by DL A. Robinson and intercepted by the defense."
+   },
+   {
+    "label": "observed",
+    "text": "00:57 \u2013 01:07 | Rushing Lane (A-Gap Power/Inside Zone)"
+   },
+   {
+    "label": "observed",
+    "text": "01:22 \u2013 01:34 | Pittsburgh Edge Pressure & Checkdown Release"
+   },
+   {
+    "label": "observed",
+    "text": "01:52 \u2013 02:00 | Swing Screen Execution"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Tampa Bay lines up in no-huddle; Daniels delivers a quick out-route to Ted Hurst on the numbers to beat the blitz look."
+   },
+   {
+    "label": "observed",
+    "text": "03:51 \u2013 04:00 | Motion Screen / Perimeter Perimeter Blocking"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Pre-snap motion by DK Metcalf across the formation. Rodgers delivers immediate wide receiver screen; blockers seal edge defenders to let Metcalf turn upfield for roughly 9 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Bucky Irving presses the interior, locates the cutback crease off the left tackle's hip, breaking a tackle to surge down to the 20-yard line (20-yard run)."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Gainwell stretches outside zone to the right, bends back through a crease for a 14-yard first down gain."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PIT": {
+    "plays": 76,
+    "epa_play": -0.102,
+    "success": 0.395,
+    "third_down": "5/17",
+    "pressure_rate_allowed": 0.182,
+    "blitz_rate_faced": 0.473,
+    "rush_ypc": 4.29,
+    "avg_box_vs_run": 6.43,
+    "play_action_rate": 0.109,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "07:06",
+      "down": 2,
+      "yds": 16,
+      "desc": "(7:06) (Shotgun) 30-J.Warren right end to PIT 38 for 16 yards (45-J.Trotter)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:10",
+      "down": 1,
+      "yds": 15,
+      "desc": "(10:10) 13-R.Dowdle right guard to TB 37 for 15 yards (23-T.Smith; 5-I.Melifonwu)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:24",
+      "down": 1,
+      "yds": 13,
+      "desc": "(6:24) 13-R.Dowdle up the middle to TB 49 for 13 yards (5-I.Melifonwu; 34-A.Anzalone)."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 74,
+    "epa_play": -0.226,
+    "success": 0.311,
+    "third_down": "6/19",
+    "pressure_rate_allowed": 0.17,
+    "blitz_rate_faced": 0.264,
+    "rush_ypc": 3.0,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.038,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "01:21",
+      "down": 1,
+      "yds": 22,
+      "desc": "(1:21) (Shotgun) 10-J.Daniels pass deep left to 17-T.Hurst to PIT 43 for 22 yards (35-J.Dean; 41-P.Wilson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:16",
+      "down": 1,
+      "yds": 21,
+      "desc": "(12:16) 10-J.Daniels pass deep left to 84-B.Sharp to TB 47 for 21 yards (5-J.Ramsey)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:48",
+      "down": 1,
+      "yds": 14,
+      "desc": "(5:48) 1-K.Gainwell right guard to PIT 28 for 14 yards (5-J.Ramsey)."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:02",
+      "down": 1,
+      "yds": 13,
+      "desc": "(13:02) (Shotgun) 7-B.Irving left guard to TB 20 for 13 yards (22-A.Samuel; 3-J.Brisker)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "game_id": "2026_08_ARI_DAL",
+ "week": 8,
+ "away": "ARI",
+ "home": "DAL",
+ "score": "ARI 33.0 - DAL 30.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Arizona_Cardinals_vs._Dallas_Cowboys_Highlights_NFL_2026_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1251.3
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   74.5,
+   156.5,
+   216.5,
+   292.5,
+   356.5,
+   434.5,
+   536.5,
+   612.5,
+   686.5,
+   798.5,
+   856.5,
+   934.5,
+   1030.5,
+   1144.5,
+   1222.5
+  ],
+  "wide_shot_share": 0.607,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Arizona_Cardinals_vs._Dallas_Cowboys_Highlights_NFL_2026_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 686,
+    "obs": "ARI 1st & 10 trailing 10-17: DAL plays deep zone with safeties at 12+ yards.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "DAL"
+   },
+   {
+    "t": 856,
+    "obs": "ARI 3rd & 11 at 17-24: DAL rushes 4, ARI keeps the drive alive (ARI 17 later).",
+    "topics": [
+     "d_defense_scheme",
+     "c_strengths_weaknesses"
+    ],
+    "team": "DAL"
+   }
+  ],
+  "summary": "DAL 17-3, 24-10, 24-17 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "5qorFNyHsiM",
+  "published_at_utc": "2026-11-01T21:56:57Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, play designs, pressure/protection, and key plays based strictly on the provided footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:46 \u2013 00:54 (DAL Rushing):** Dallas executes an inside zone run to the left with Javonte Williams (#33). Left tackle Tyler Guyton (#60) and left guard Tyler Smith (#73) generate a seal on the interior defensive line, opening an A/B gap la"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Arizona motions tight end Trey McBride (#85) across the formation from right to left across the backfield."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Play:* Safety Caleb Downs (#2) does not trail the motion and fills down into the alley, meeting interior defensive lineman Kenny Clark (#97) to stuff Love short of the goal line."
+   },
+   {
+    "label": "unknown",
+    "text": "05:20 \u2013 05:30 (DAL Screen):** Dallas runs a designed running back screen to Tyler Goodson (#34) to the left side, using offensive linemen out in front as lead blockers to pick up first-down yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "2. Passing Routes, Protection & Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "02:34 \u2013 02:42 (Pressure):** Cardinals defensive lineman L.J. Collier (#91) defeats his block on the interior and hits Dak Prescott (#4) as he releases the ball out of his own end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "02:56 \u2013 03:04 (Cowboys Sack):** Dallas brings standard/delayed interior blitz pressure, closing the pocket on Jacoby Brissett (#7) for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "03:07 \u2013 03:22 (Cowboys Turnover):** Dallas brings a 5-man rush. Brissett faces collapsing pocket pressure, throws late over the middle into the hook/curl zone, where linebacker Shemar James (#50) intercepts the pass and returns it inside th"
+   },
+   {
+    "label": "unknown",
+    "text": "05:07 \u2013 05:14 (DAL Pass Protection):** Dallas offensive line provides maximum pocket protection with zero pressure, allowing Prescott to locate CeeDee Lamb (#88) on an explosive intermediate crossing route (27 yards)."
+   },
+   {
+    "label": "unknown",
+    "text": "05:33 \u2013 05:43 (Quick Blitz Counter):** Arizona brings an unblocked perimeter blitzer. Prescott makes a hot read, delivering a quick pass to Lamb, who breaks multiple tackles on the sideline for the first down."
+   },
+   {
+    "label": "unknown",
+    "text": "06:15 \u2013 06:23 (DAL Play-Action Pass):** Dallas aligns in a heavy run formation (extra offensive lineman), executes play-action, allowing Prescott to target Ryan Flournoy (#19) running a corner/fade route into the end zone for a touchdown."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 78,
+    "epa_play": 0.128,
+    "success": 0.436,
+    "third_down": "8/19",
+    "pressure_rate_allowed": 0.208,
+    "blitz_rate_faced": 0.17,
+    "rush_ypc": 7.88,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.113,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:10",
+      "down": 2,
+      "yds": 63,
+      "desc": "(1:10) 22-T.Allgeier up the middle for 63 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:20",
+      "down": 1,
+      "yds": 52,
+      "desc": "(14:20) 22-T.Allgeier left end to DAL 28 for 52 yards (26-D.Bland)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:11",
+      "down": 1,
+      "yds": 29,
+      "desc": "(5:11) (Shotgun) 7-J.Brissett pass short middle to 17-K.Bourne to DAL 46 for 29 yards (1-P.Locke)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:27",
+      "down": 3,
+      "yds": 27,
+      "desc": "(:27) (Shotgun) 15-G.Minshew pass deep right to 14-Mi.Wilson to DAL 13 for 27 yards (26-D.Bland)."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 73,
+    "epa_play": -0.014,
+    "success": 0.425,
+    "third_down": "6/17",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.41,
+    "rush_ypc": 2.26,
+    "avg_box_vs_run": 6.68,
+    "play_action_rate": 0.333,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:51",
+      "down": 1,
+      "yds": 37,
+      "desc": "(:51) 4-D.Prescott pass short left to 3-G.Pickens ran ob at ARI 25 for 37 yards (29-D.Burke)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:03",
+      "down": 2,
+      "yds": 27,
+      "desc": "(10:03) (Shotgun) 77-B.Jones reported in as eligible. 4-D.Prescott pass deep left to 88-C.Lamb pushed ob at ARI 39 for 27 yards (16-M.Melton)."
+     }
+    ]
+   }
+  }
+ }
+}

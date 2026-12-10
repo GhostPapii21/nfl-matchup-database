@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_03_HOU_IND",
+ "week": 3,
+ "away": "HOU",
+ "home": "IND",
+ "score": "HOU 17.0 - IND 19.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "LwBJf78vzjY",
+  "published_at_utc": "2026-09-27T20:55:59Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analysis of observed tactics, rushing lanes, routes, pressures, protections, red-zone actions, and explosive gains broken down strictly by broadcast timestamps:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Play Concept:** Play-action rollout/bootleg design by Indianapolis."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes:** Tight end shallow drag/crosser across the formation."
+   },
+   {
+    "label": "unknown",
+    "text": "Result:** Completion to the tight end who fights through contact to near the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Texans send a 4-man rush; DE Will Anderson Jr. aligns wide off the left offensive tackle (Bernard Raimann), wins cleanly with outside speed and bend around the edge."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route Concept:** 3rd & 7. Motion by the tight end. Texans run an out/comeback concept towards the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:** Colt 4-man pressure creates interior pocket congestion; CJ Stroud resets feet and throws off-platform to the sideline to convert."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** 4th & 1. Texans in heavy 21/22 personnel run an inside zone/power dive to RB David Montgomery."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Tactical Concept:** Colts flood concept to the field side; TE/slot breaks on an intermediate out toward the sideline against soft outside zone coverage. Clean pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Jones steps up into the pocket against edge rushers flushing wide; finds Downs who cuts upfield for a 20+ yard gain inside the 30."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** 3rd & 15. Houston uses tight end chip on the right edge. Colts send pressure up the middle; interior rush collapses pocket, wrapping up Stroud for a sack before he can step into his throw."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept (Explosive Play):** Play-action post-dig/crosser over the middle to Josh Downs. Colt receivers exploit intermediate void between safety levels for a gain into the red zone."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "HOU": {
+    "plays": 54,
+    "epa_play": -0.038,
+    "success": 0.407,
+    "third_down": "4/11",
+    "pressure_rate_allowed": 0.182,
+    "blitz_rate_faced": 0.152,
+    "rush_ypc": 2.95,
+    "avg_box_vs_run": 7.43,
+    "play_action_rate": 0.212,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "11:16",
+      "down": 1,
+      "yds": 28,
+      "desc": "(11:16) 7-C.Stroud pass deep right to 19-X.Hutchinson ran ob at IND 37 for 28 yards (1-A.Gardner)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:48",
+      "down": 3,
+      "yds": 20,
+      "desc": "(9:48) (Shotgun) 7-C.Stroud pass deep middle to 17-J.Wayne to IND 12 for 20 yards (1-A.Gardner). IND-1-A.Gardner was injured during the play."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 71,
+    "epa_play": -0.084,
+    "success": 0.423,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.317,
+    "rush_ypc": 2.93,
+    "avg_box_vs_run": 6.8,
+    "play_action_rate": 0.341,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:03",
+      "down": 3,
+      "yds": 26,
+      "desc": "(14:03) (Shotgun) 17-D.Jones pass deep right to 10-K.Allen to HOU 34 for 26 yards (0-A.Al-Shaair; 2-C.Bullock)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:37",
+      "down": 3,
+      "yds": 24,
+      "desc": "(7:37) (Shotgun) 17-D.Jones pass short right to 2-J.Downs to HOU 28 for 24 yards (0-A.Al-Shaair) [98-S.Rankins]."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:37",
+      "down": 2,
+      "yds": 20,
+      "desc": "(2:37) (Shotgun) 17-D.Jones pass short middle to 10-K.Allen to HOU 34 for 20 yards (6-R.Blankenship)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:43",
+      "down": 2,
+      "yds": 20,
+      "desc": "(1:43) (Shotgun) 17-D.Jones pass deep middle to 13-L.Treadwell to HOU 45 for 20 yards (2-C.Bullock)."
+     }
+    ]
+   }
+  }
+ }
+}

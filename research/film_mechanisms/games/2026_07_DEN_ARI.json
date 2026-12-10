@@ -1,0 +1,204 @@
+{
+ "game_id": "2026_07_DEN_ARI",
+ "week": 7,
+ "away": "DEN",
+ "home": "ARI",
+ "score": "DEN 30.0 - ARI 16.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Trey_McBride_2026-10-25_Denver_Broncos_at_Arizona_Cardinals.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 240.2
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   0.5,
+   14.5,
+   30.5,
+   54.5,
+   72.5,
+   88.5,
+   108.5,
+   128.5,
+   138.5,
+   152.5,
+   172.5,
+   186.5,
+   196.5,
+   208.5,
+   222.5,
+   234.5
+  ],
+  "wide_shot_share": 0.725,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Trey_McBride_2026-10-25_Denver_Broncos_at_Arizona_Cardinals.webm",
+  "observations": [
+   {
+    "t": 172,
+    "obs": "DEN 1st & goal with ARI defenders packed at the goal line.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "DEN"
+   },
+   {
+    "t": 152,
+    "obs": "ARI ball carrier dragged down near the sideline by DEN defenders.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "DEN"
+   }
+  ],
+  "summary": "Player clip; DEN 20-13 then 27-13 on the scorebug.",
+  "limits": "Player clip only."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "ELahNguVTLM",
+  "published_at_utc": "2026-10-25T23:38:39Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analysis of observed football tactics, rushing lanes, pass protection, pressure, routes, red-zone actions, and explosive plays directly from the footage:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 1st & 10 at DEN 40. Denver sets up in shotgun with 11 personnel. Standard pocket protection holds firmly. Bo Nix fires an intermediate in-breaking dig route across the intermediate middle to Courtland Sutton for an explosiv"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 1st & 10 at AZ 39. Denver lines up in pistol with J.K. Dobbins behind Nix. Denver executes play-action rollout/boot to the right."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Coverage:** Arizona defensive line pushes contain, causing Nix's pass along the right sideline to get batted down incomplete at the line."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 3rd & 12 at AZ 41. 4-man pass rush by Arizona. Nix launches a deep vertical boundary shot along the right sideline aimed at Courtland Sutton. Cornerback Kei'Trel Clark sinks into deep outside third/man coverage, playing thr"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 3rd & 13 for Arizona at AZ 40. Empty spread alignment for Arizona."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Denver brings a 5-man rush. Outside pressure flushes Jacoby Brissett forward and to his left, forcing an off-balance throwaway deep down the sideline intended for Kendrick Bourne that falls incomplete."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 2nd & 8 at DEN 40. Shotgun set with Jonah Coleman aligned to Nix's right."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Protection:** Arizona rushes 4. Defensive lineman Dante Stills defeats the interior block of the guard/center with inside leverage, collapsing the pocket rapidly for a sack on Nix for a loss of 8 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 2nd & 8 at DEN 19 (Cardinals Red Zone). Pre-snap jet/orbit motion by Tyler Allgeier."
+   },
+   {
+    "label": "observed",
+    "text": "Tactic/Route:** Quick out/stick flat route to tight end Trey McBride on the left hash/numbers. Linebacker Alex Singleton closes down quickly after a 7-yard gain, stopping him short of the sticks at the 12."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play:** 3rd & 3 at DEN 12 (Cardinals Red Zone). Arizona aligns in shotgun, running back to Brissett's right."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 59,
+    "epa_play": 0.14,
+    "success": 0.424,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.029,
+    "blitz_rate_faced": 0.429,
+    "rush_ypc": 3.79,
+    "avg_box_vs_run": 6.96,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "03:57",
+      "down": 2,
+      "yds": 62,
+      "desc": "(3:57) (Shotgun) 10-B.Nix scrambles up the middle for 62 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:36",
+      "down": 1,
+      "yds": 52,
+      "desc": "(10:36) (Shotgun) 10-B.Nix pass short left to 12-R.Harvey for 52 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:47",
+      "down": 1,
+      "yds": 47,
+      "desc": "(:47) (Shotgun) 10-B.Nix pass deep right to 19-M.Mims pushed ob at ARI 6 for 47 yards (35-K.King)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:00",
+      "down": 2,
+      "yds": 27,
+      "desc": "(11:00) (Shotgun) 10-B.Nix pass deep right to 17-J.Waddle to ARI 33 for 27 yards (21-G.Williams)."
+     }
+    ]
+   },
+   "ARI": {
+    "plays": 81,
+    "epa_play": -0.048,
+    "success": 0.37,
+    "third_down": "5/17",
+    "pressure_rate_allowed": 0.22,
+    "blitz_rate_faced": 0.322,
+    "rush_ypc": 3.73,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.237,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:09",
+      "down": 2,
+      "yds": 35,
+      "desc": "(2:09) (Shotgun) 7-J.Brissett pass short middle to 86-J.Brooks to DEN 1 for 35 yards (30-T.Rapp) [96-E.Uwazurike]."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:54",
+      "down": 1,
+      "yds": 29,
+      "desc": "(:54) (Shotgun) 20-Z.Knight left tackle pushed ob at DEN 16 for 29 yards (23-J.Barron). PENALTY on DEN-22-B.Jones, Lowering the Head to Make Forcible Contact, 8"
+     },
+     {
+      "qtr": 4,
+      "clock": "14:19",
+      "down": 2,
+      "yds": 27,
+      "desc": "(14:19) (Shotgun) 7-J.Brissett pass short right to 85-T.McBride ran ob at DEN 37 for 27 yards (29-J.McMillian)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:31",
+      "down": 3,
+      "yds": 26,
+      "desc": "(8:31) (Shotgun) 7-J.Brissett pass deep left to 85-T.McBride to DEN 39 for 26 yards (30-T.Rapp; 22-B.Jones)."
+     }
+    ]
+   }
+  }
+ }
+}

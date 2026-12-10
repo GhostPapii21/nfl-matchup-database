@@ -1,0 +1,30 @@
+# NYG — mechanisms, wk1-12 2026 (shadow, quarantined)
+
+- **a_breakout** NYG: breakout games by its players: M.Nabers (WR) wk4 112 yds, 7 tgts vs prior avg 6.3, M.Fields (WR) wk12 140 yds, 8 tgts vs prior avg 4.4; breakouts allowed by its defense: 0.  
+  _n={"breakouts_for": 2, "breakouts_allowed": 0}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **b_rb_production** C.Skattebo (NYG): 143 carries, 4.08 ypc, success 39.9%, stuffed 15.4%; ypc 4.48 vs light box / 3.50 vs 8+ box (faced 8+ on 8.4%); 25 targets. Limited by: in his below-median games (opp LA, TEN, ARI, JAX) avg box 6.74 vs 6.58 in better games.  
+  _n={"carries": 143, "games_8plus": 9}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **b_rb_production** D.Singletary (NYG): 49 carries, 3.02 ypc, success 30.6%, stuffed 20.4%; ypc 2.00 vs light box / 12.33 vs 8+ box (faced 8+ on 6.1%); 14 targets. Limited by: unknown (fewer than 4 games with 8+ carries).  
+  _n={"carries": 49, "games_8plus": 2}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **b_rb_production** NYG 1st & 10 in a compressed under-center formation vs an LA front of ~7-8 at the line.  
+  _n={"frames": 1}; film 2026_02_NYG_LA (GhostPapii21/nfl-film-archive) (2026-12-09 23:50 EST)_
+- **b_rb_production** NYG 2nd & 10 run up the middle with NO defenders flowing; short gain.  
+  _n={"frames": 1}; film 2026_06_NO_NYG (GhostPapii21/nfl-film-archive) (2026-12-10 00:01 EST)_
+- **c_strengths_weaknesses** NYG strengths: def_success=0.428 (z +0.6), def_rush_epa=-0.07 (z +0.6), def_early_down_success=0.433 (z +0.4). Weaknesses: def_pressure_rate=0.122 (z -1.0), off_pressure_rate=0.166 (z -0.8), def_third_pressure_rate=0.162 (z -0.8).  
+  _n={"off_plays": 726, "def_plays": 701}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **d_defense_scheme** NYG defense: 3rd-down conv allowed 36.1% (n=148), avg 3rd-down distance forced 7.2, blitz rate 37.1%, pressure rate 12.2%, 3rd-down pressure 16.2%, avg box vs run 6.69.  
+  _n={"third_downs": 148}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **d_defense_scheme** NYG 2nd & 10 run up the middle with NO defenders flowing; short gain.  
+  _n={"frames": 1}; film 2026_06_NO_NYG (GhostPapii21/nfl-film-archive) (2026-12-10 00:01 EST)_
+- **e_qb_mechanisms** J.Winston (NYG): EPA/db -0.07, CPOE -6.4, aDOT 9.1; clean +0.03 vs pressured -0.47 (pressure 19.6%); vs blitz -0.10 vs no blitz -0.05; PA EPA -0.12; scramble 0.0%. QB change/rotation: J.Winston wk2-12 (184 db, EPA/db -0.07); J.McCarthy wk6-12 (173 db, EPA/db +0.06); J.Dart wk1-2 (36 db, EPA/db +0.49).  
+  _n={"dropbacks": 184, "qbs_20plus_db": 3}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **f_receiving_te** NYG receiving tree: M.Nabers WR 24% tgt share, aDOT 11.3, YAC/rec 3.9, 19% middle, EPA/tgt +0.10; I.Likely TE 20% tgt share, aDOT 7.3, YAC/rec 4.7, 38% middle, EPA/tgt +0.28; M.Fields WR 12% tgt share, aDOT 15.2, YAC/rec 6.2, 31% middle, EPA/tgt +0.29.  
+  _n={"targets": 240}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **g_coverage_vs_team_type** NYG defense: EPA/db allowed -0.04 when blitzing (153) vs +0.04 sending 4 or fewer without blitz (251); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).  
+  _n={"dropbacks": 404}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **h_te_susceptibility** NYG allows 46.2 TE rec yds/game (-0.5 vs those TEs' own avg; LB yds/tgt allowed 5.9, S yds/tgt 7.5; 90 TE targets, EPA/target +0.04, 19% to the middle); short-middle EPA allowed +0.34; blitz 37.1%; missed tackles/game 6.2.  
+  _n={"te_targets": 90}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/pfr_advstats/advstats_week_def_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **i_wr_100_yards** NYG WRs: 5 100+ yd games (M.Nabers wk4 112 yds on 7 tgts, 3 catches 20+, M.Nabers wk5 121 yds on 20 tgts, 2 catches 20+, M.Nabers wk6 165 yds on 15 tgts, 2 catches 20+, M.Nabers wk7 111 yds on 9 tgts, 2 catches 20+, M.Fields wk12 140 yds on 8 tgts, 4 catches 20+). NYG defense allowed 2 WR 100+ games, avg 3.0 catches of 20+ in those.  
+  _n={"wr_100_games": 5, "allowed": 2}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **j_team_quality** NYG: point diff/game +1.5 (rank 14/32); on the six quality drivers, z-scores: off_epa_play +0.0, off_pass_epa +0.3, off_third_down_conv -0.3, def_pass_epa +0.2, def_epa_play +0.3, off_success -0.4.  
+  _n={"games": 11}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/games_2026_pulled_20261210T0428Z.csv (2026-12-09 11:28 PM ET)_

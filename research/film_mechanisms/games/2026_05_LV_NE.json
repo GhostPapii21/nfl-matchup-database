@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_05_LV_NE",
+ "week": 5,
+ "away": "LV",
+ "home": "NE",
+ "score": "LV 17.0 - NE 45.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Brock_Bowers_2026-10-11_Las_Vegas_Raiders_at_New_England_Patriots.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 299.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   2.5,
+   30.5,
+   64.5,
+   92.5,
+   104.5,
+   122.5,
+   144.5,
+   160.5,
+   176.5,
+   196.5,
+   210.5,
+   230.5,
+   246.5,
+   264.5,
+   284.5,
+   298.5
+  ],
+  "wide_shot_share": 0.607,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Brock_Bowers_2026-10-11_Las_Vegas_Raiders_at_New_England_Patriots.webm",
+  "observations": [
+   {
+    "t": 104,
+    "obs": "NE receiver running after the catch through LV tacklers on the ground: missed tackles extend the play.",
+    "topics": [
+     "f_receiving_te",
+     "c_strengths_weaknesses"
+    ],
+    "team": "LV"
+   },
+   {
+    "t": 160,
+    "obs": "NE goal-to-go with a heavy formation and LV's 8-man goal-line front.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "NE"
+   },
+   {
+    "t": 264,
+    "obs": "LV 3rd & 2 trailing 17-38: NE defense lines up 7 near the line, forcing a short-yardage pass.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "NE"
+   }
+  ],
+  "summary": "Condensed/player-clip asset. NE 14-7, 28-10, 38-17, 45-17 on the scorebug: NE controlled from early.",
+  "limits": "Condensed/player-clip cut."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "fLKLrtqun84",
+  "published_at_utc": "2026-10-11T20:33:52Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Patriots in shotgun, standard 5-man pass protection with RB TreVeyon Henderson staying in for blitz check before releasing. RT Morgan Moses provides strong edge protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Raiders run play-action rollout/boot."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** TE Brock Bowers runs an intermediate crossing route downfield into the soft spot between linebackers and safeties."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Play-action fake to RB Ashton Jeanty; full slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** TE Brock Bowers runs a corner/flag route into the right front corner of the end zone against man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** Under-center power run to the right side. RG Alijah Vera-Tucker and TE pull/block downhill, sealing the C-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Inside zone read handoff to Stevenson. Right tackle Morgan Moses climbs to seal the second-level linebacker, creating an interior cutback lane between guard and tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Screen lateral to WR Elic Ayomanor/Chism behind the line of scrimmage, followed by a secondary forward pass down the sideline to RB TreVeyon Henderson."
+   },
+   {
+    "label": "unknown",
+    "text": "05:27 \u2013 05:34 | Pressure & Turnover Sequence (Patriots)"
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Tactics:** Raiders show a double-A-gap blitz package and rush 5."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge collapse forces Maye to step into traffic; DT gets immediate interior push."
+   },
+   {
+    "label": "unknown",
+    "text": "08:00 \u2013 08:09 | Screen Design & Explosive (Patriots)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LV": {
+    "plays": 60,
+    "epa_play": -0.024,
+    "success": 0.433,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.19,
+    "blitz_rate_faced": 0.262,
+    "rush_ypc": 1.94,
+    "avg_box_vs_run": 6.28,
+    "play_action_rate": 0.19,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:21",
+      "down": 2,
+      "yds": 31,
+      "desc": "(12:21) (No Huddle, Shotgun) 8-K.Cousins pass short middle to 2-A.Jeanty pushed ob at NE 9 for 31 yards (31-K.Byard; 33-M.Brown)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:12",
+      "down": 2,
+      "yds": 28,
+      "desc": "(13:12) (No Huddle, Shotgun) 8-K.Cousins pass deep left to 82-C.White to NE 43 for 28 yards (25-M.Jones; 31-K.Byard). NE-5-Dr.Jones was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:48",
+      "down": 1,
+      "yds": 27,
+      "desc": "(9:48) 8-K.Cousins pass short middle to 89-B.Bowers to NE 24 for 27 yards (25-M.Jones; 22-C.Woods)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:11",
+      "down": 3,
+      "yds": 24,
+      "desc": "(10:11) (Shotgun) 8-K.Cousins pass deep left to 89-B.Bowers to NE 48 for 24 yards (25-M.Jones)."
+     }
+    ]
+   },
+   "NE": {
+    "plays": 72,
+    "epa_play": 0.311,
+    "success": 0.514,
+    "third_down": "6/14",
+    "pressure_rate_allowed": 0.111,
+    "blitz_rate_faced": 0.2,
+    "rush_ypc": 5.3,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.244,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:36",
+      "down": 3,
+      "yds": 49,
+      "desc": "(:36) (Shotgun) 10-D.Maye pass deep right to 18-K.Williams to LV 9 for 49 yards (26-D.Porter)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:30",
+      "down": 2,
+      "yds": 35,
+      "desc": "(11:30) (Shotgun) 10-D.Maye pass deep right to 3-D.Douglas for 35 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:04",
+      "down": 2,
+      "yds": 34,
+      "desc": "(13:04) (Shotgun) 10-D.Maye pass deep left to 18-K.Williams for 34 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:34",
+      "down": 1,
+      "yds": 32,
+      "desc": "(2:34) 9-C.Kiner right tackle to NE 43 for 32 yards (11-J.Chinn)."
+     }
+    ]
+   }
+  }
+ }
+}

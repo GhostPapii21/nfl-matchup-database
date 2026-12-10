@@ -1,0 +1,192 @@
+{
+ "game_id": "2026_06_BAL_CLE",
+ "week": 6,
+ "away": "BAL",
+ "home": "CLE",
+ "score": "BAL 10.0 - CLE 13.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Baltimore_Ravens_vs._Cleveland_Browns_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 944.2
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   26.5,
+   66.5,
+   114.5,
+   166.5,
+   220.5,
+   276.5,
+   318.5,
+   378.5,
+   434.5,
+   518.5,
+   566.5,
+   624.5,
+   676.5,
+   718.5,
+   768.5,
+   880.5
+  ],
+  "wide_shot_share": 0.508,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Baltimore_Ravens_vs._Cleveland_Browns_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 276,
+    "obs": "CLE 3rd & 6: BAL drops 7 with a 4-man rush; CLE throw falls short of the marker.",
+    "topics": [
+     "d_defense_scheme",
+     "g_coverage_vs_team_type"
+    ],
+    "team": "BAL"
+   },
+   {
+    "t": 676,
+    "obs": "CLE defenders swarming a BAL ball carrier in a pile: CLE stops BAL's run at the line.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "BAL"
+   },
+   {
+    "t": 880,
+    "obs": "BAL 3rd & 5 vs CLE front with 6 at the line.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "CLE"
+   }
+  ],
+  "summary": "Low-scoring BAL 10-0 / 10-3 game on the scorebug; repeated 3rd-down graphics.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "agBZnbbPCq0",
+  "published_at_utc": "2026-10-18T20:09:05Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:** Tyler Huntley hands off to Derrick Henry inside zone/off-tackle left behind pulling/sealing blocking, bursting through the line for an 11-yard gain into Cleveland territory."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Henry receives the handoff running outside zone right, bouncing to the perimeter, turning the corner, and gaining ~19 yards before being tackled near the 30-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Jet-motion by Zay Flowers. Huntley drops back, escapes immediate edge pressure, and scrambles down inside the 2-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 4th & Goal play-action roll right. Huntley escapes pursuit and finds rookie TE Josh Cuevas wide open sliding to the front right pylon for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "02:11 \u2013 02:22 | Pass Protection & Pressure / Baltimore Defense:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Huntley steps into a clean pocket and hits TE Josh Cuevas running a deep seam/crosser over the middle; Cuevas picks up YAC down the right sideline for a ~30-yard explosive gain."
+   },
+   {
+    "label": "observed",
+    "text": "02:40 \u2013 02:47 | Red Zone Coverage / Cleveland Defense:"
+   },
+   {
+    "label": "observed",
+    "text": "03:13 \u2013 03:25 | Defensive Pressure / Baltimore:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** On 3rd & 10, Baltimore sends pressure up the middle. Roquan Smith wraps around Watson's lower body; Watson throws the ball into the dirt near an eligible receiver to avoid the sack."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Watson executes a play-action drop, finding Jeudy on a sliding comeback/dig route over the middle for a 14-yard first down."
+   },
+   {
+    "label": "observed",
+    "text": "06:31 \u2013 06:43 | Interior Pressure & Sack / Cleveland:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** On 3rd & 18, backside pressure flushes Huntley out of the pocket; he scrambles along the sideline to gain yardage but is brought down short of the marker."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 57,
+    "epa_play": -0.095,
+    "success": 0.298,
+    "third_down": "6/16",
+    "pressure_rate_allowed": 0.237,
+    "blitz_rate_faced": 0.184,
+    "rush_ypc": 3.11,
+    "avg_box_vs_run": 6.26,
+    "play_action_rate": 0.316,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:45",
+      "down": 3,
+      "yds": 31,
+      "desc": "(1:45) (Shotgun) 5-T.Huntley pass deep left to 4-Z.Flowers to CLE 30 for 31 yards (26-M.Harden)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:33",
+      "down": 1,
+      "yds": 29,
+      "desc": "(6:33) 5-T.Huntley pass short right to 85-J.Cuevas to CLE 32 for 29 yards (33-R.Hickman). PENALTY on CLE-96-M.Collins, Roughing the Passer, 15 yards, enforced a"
+     },
+     {
+      "qtr": 1,
+      "clock": "13:46",
+      "down": 2,
+      "yds": 17,
+      "desc": "(13:46) 22-D.Henry left end to CLE 32 for 17 yards (9-G.Delpit)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:56",
+      "down": 1,
+      "yds": 11,
+      "desc": "(14:56) 76-C.Vinson reported in as eligible. 22-D.Henry right end to BAL 45 for 11 yards (28-E.McNeil-Warren; 33-R.Hickman)."
+     }
+    ]
+   },
+   "CLE": {
+    "plays": 63,
+    "epa_play": -0.087,
+    "success": 0.365,
+    "third_down": "5/18",
+    "pressure_rate_allowed": 0.237,
+    "blitz_rate_faced": 0.289,
+    "rush_ypc": 2.68,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.184,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "00:42",
+      "down": 3,
+      "yds": 33,
+      "desc": "(:42) (Shotgun) 4-D.Watson pass deep middle to 3-J.Jeudy to BAL 29 for 33 yards (24-M.Starks)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_12_DEN_PIT",
+ "week": 12,
+ "away": "DEN",
+ "home": "PIT",
+ "score": "DEN 5.0 - PIT 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "MafaSaRZiBg",
+  "published_at_utc": "2026-11-27T23:05:27Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, routes, rushing lanes, pressures, and explosive plays from the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Denver lines up with J. Coleman in single back; inside zone/duo concept blocked between the tackles."
+   },
+   {
+    "label": "unknown",
+    "text": "00:37 \u2013 00:55 (3rd & 15 at PIT 25): Protection, Pressure & Defensive Touchdown"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Blitz:** Pittsburgh rushes 4. Keeanu Benton (#95) collapses the interior pocket through the A-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Nick Herbig (#51) and T.J. Watt (#90) collapse the edges. Herbig wraps Bo Nix as he attempts to release the ball."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Play-action fake creates intermediate space; rookie WR Roman Wilson (#14 / or Bernard as called) crosses on an over/dig route over the middle, catching it in stride at the 35-yard line and breaking outside for a ~48-yard ex"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Route:** Empty/spread look. DK Metcalf (#4) isolated on the boundary against CB Pat Surtain II (#2) on a back-shoulder fade to the front right pylon."
+   },
+   {
+    "label": "unknown",
+    "text": "02:56 \u2013 03:07 (3rd & 5 at PIT 34): Pressure & Sack"
+   },
+   {
+    "label": "unknown",
+    "text": "03:54 \u2013 04:02 (3rd & 5 at DEN 34): Pressure & Scramble Drill"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Heavy interior push forces Nix to step up and drift right."
+   },
+   {
+    "label": "unknown",
+    "text": "04:23 \u2013 04:34 (1st & 10 at PIT 28): Pressure & Incompletion"
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Quick slant/dig to Michael Pittman Jr. (#11) sitting in soft zone coverage at the DEN 48."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 71,
+    "epa_play": -0.328,
+    "success": 0.31,
+    "third_down": "4/15",
+    "pressure_rate_allowed": 0.13,
+    "blitz_rate_faced": 0.348,
+    "rush_ypc": 2.64,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.13,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "09:23",
+      "down": 1,
+      "yds": 22,
+      "desc": "(9:23) (Shotgun) 10-B.Nix pass deep left to 17-J.Waddle pushed ob at DEN 40 for 22 yards (3-J.Brisker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:18",
+      "down": 3,
+      "yds": 11,
+      "desc": "(14:18) 28-T.Badie right end pushed ob at PIT 29 for 11 yards (28-R.Spears-Jennings)."
+     }
+    ]
+   },
+   "PIT": {
+    "plays": 48,
+    "epa_play": -0.147,
+    "success": 0.292,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.118,
+    "blitz_rate_faced": 0.647,
+    "rush_ypc": 3.77,
+    "avg_box_vs_run": 7.1,
+    "play_action_rate": 0.353,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "03:46",
+      "down": 1,
+      "yds": 58,
+      "desc": "(3:46) (Shotgun) 2-M.Rudolph pass short right to 17-G.Bernard pushed ob at DEN 27 for 58 yards (22-B.Jones)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:30",
+      "down": 3,
+      "yds": 37,
+      "desc": "(13:30) (Shotgun) 2-M.Rudolph pass deep left to 14-R.Wilson to DEN 19 for 37 yards (29-J.McMillian). DEN-29-J.McMillian was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:13",
+      "down": 1,
+      "yds": 27,
+      "desc": "(4:13) 13-R.Dowdle left guard to DEN 47 for 27 yards (21-R.Moss)."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:46",
+      "down": 3,
+      "yds": 22,
+      "desc": "(1:46) (Shotgun) 2-M.Rudolph pass deep left to 4-D.Metcalf for 22 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

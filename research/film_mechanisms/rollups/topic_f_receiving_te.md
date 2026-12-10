@@ -1,0 +1,59 @@
+# f_receiving_te — wk1-12 2026 (shadow, quarantined)
+
+- [league] TE targets: EPA/target +0.173 off play-action vs +0.147 without; WR: +0.282 vs +0.168. TE share of targets to the middle 24% vs WR 22%; TE aDOT 6.2 vs WR 11.3.
+- [ARI] ARI receiving tree: T.McBride TE 24% tgt share, aDOT 6.0, YAC/rec 3.0, 20% middle, EPA/tgt +0.17; Mi.Wilson WR 18% tgt share, aDOT 10.8, YAC/rec 2.8, 11% middle, EPA/tgt +0.01; K.Bourne WR 8% tgt share, aDOT 5.7, YAC/rec 5.3, 32% middle, EPA/tgt +0.15.
+- [ATL] ATL receiving tree: D.London WR 23% tgt share, aDOT 10.7, YAC/rec 7.1, 21% middle, EPA/tgt +0.28; K.Pitts TE 12% tgt share, aDOT 5.2, YAC/rec 5.3, 21% middle, EPA/tgt -0.13; J.Dotson WR 10% tgt share, aDOT 15.6, YAC/rec 6.7, 18% middle, EPA/tgt -0.04.
+- [ATL] CIN TE (#81) catching in space after an ATL defender falls: missed tackle extends the TE gain.
+- [BAL] BAL receiving tree: Z.Flowers WR 21% tgt share, aDOT 7.1, YAC/rec 8.0, 34% middle, EPA/tgt +0.24; M.Andrews TE 13% tgt share, aDOT 6.5, YAC/rec 2.2, 42% middle, EPA/tgt +0.04; R.Bateman WR 10% tgt share, aDOT 14.1, YAC/rec 3.2, 23% middle, EPA/tgt +0.37.
+- [BUF] BUF receiving tree: K.Shakir WR 15% tgt share, aDOT 6.2, YAC/rec 8.8, 35% middle, EPA/tgt +0.22; D.Moore WR 14% tgt share, aDOT 14.4, YAC/rec 3.8, 24% middle, EPA/tgt +0.22; D.Kincaid TE 11% tgt share, aDOT 9.0, YAC/rec 6.4, 30% middle, EPA/tgt +0.43.
+- [BUF] BUF receiver brought down after the catch by multiple LV defenders on 1st & 10.
+- [BUF] BUF receiver catching downfield with a MIN defender trailing.
+- [CAR] CAR receiving tree: T.McMillan WR 20% tgt share, aDOT 10.9, YAC/rec 3.3, 26% middle, EPA/tgt +0.29; J.Coker WR 14% tgt share, aDOT 10.8, YAC/rec 5.4, 25% middle, EPA/tgt +0.13; D.Waller TE 10% tgt share, aDOT 10.4, YAC/rec 4.5, 29% middle, EPA/tgt +0.32.
+- [CHI] CHI receiving tree: L.Burden WR 17% tgt share, aDOT 8.1, YAC/rec 6.8, 33% middle, EPA/tgt +0.06; R.Odunze WR 14% tgt share, aDOT 15.0, YAC/rec 2.9, 31% middle, EPA/tgt +0.49; C.Loveland TE 13% tgt share, aDOT 6.6, YAC/rec 4.9, 36% middle, EPA/tgt -0.01.
+- [CIN] CIN receiving tree: J.Chase WR 22% tgt share, aDOT 10.6, YAC/rec 4.9, 18% middle, EPA/tgt +0.44; T.Higgins WR 17% tgt share, aDOT 12.8, YAC/rec 3.5, 22% middle, EPA/tgt +0.72; M.Gesicki TE 8% tgt share, aDOT 10.5, YAC/rec 3.1, 28% middle, EPA/tgt +0.58.
+- [CIN] JAX 3rd & 10 completed into the middle of the field between CIN zone defenders (JAX 16, CIN 10).
+- [CIN] CIN 2nd & goal, spread look; CIN scored to go up 31-18.
+- [CLE] CLE receiving tree: K.Concepcion WR 15% tgt share, aDOT 8.9, YAC/rec 6.0, 23% middle, EPA/tgt +0.12; H.Fannin TE 15% tgt share, aDOT 5.6, YAC/rec 7.1, 22% middle, EPA/tgt +0.35; D.Boston WR 13% tgt share, aDOT 14.3, YAC/rec 4.8, 24% middle, EPA/tgt +0.12.
+- [DAL] DAL receiving tree: C.Lamb WR 27% tgt share, aDOT 10.6, YAC/rec 3.9, 17% middle, EPA/tgt +0.29; G.Pickens WR 19% tgt share, aDOT 13.5, YAC/rec 3.0, 12% middle, EPA/tgt +0.34; R.Flournoy WR 10% tgt share, aDOT 7.6, YAC/rec 4.8, 27% middle, EPA/tgt +0.36.
+- [DAL] DAL TE (#88) on the ground after a contested catch near the sideline.
+- [DEN] DEN receiving tree: J.Waddle WR 16% tgt share, aDOT 10.8, YAC/rec 3.2, 9% middle, EPA/tgt -0.03; C.Sutton WR 13% tgt share, aDOT 11.5, YAC/rec 2.3, 11% middle, EPA/tgt -0.23; E.Engram TE 9% tgt share, aDOT 5.8, YAC/rec 5.6, 12% middle, EPA/tgt +0.08.
+- [DEN] DEN receiver laying out for a catch at the goal line in the 4th quarter: DEN won the game on a contested end-zone ball.
+- [DET] DET receiving tree: A.St. Brown WR 26% tgt share, aDOT 9.0, YAC/rec 4.5, 28% middle, EPA/tgt +0.33; J.Williams WR 16% tgt share, aDOT 14.3, YAC/rec 3.4, 21% middle, EPA/tgt +0.35; S.LaPorta TE 15% tgt share, aDOT 7.1, YAC/rec 5.7, 31% middle, EPA/tgt +0.46.
+- [DET] DET receiver catches with a BUF defender in tight trail position (DET 7, BUF 27).
+- [GB] GB receiving tree: M.Golden WR 23% tgt share, aDOT 14.1, YAC/rec 4.7, 20% middle, EPA/tgt +0.16; C.Watson WR 18% tgt share, aDOT 14.0, YAC/rec 4.3, 27% middle, EPA/tgt +0.54; T.Kraft TE 13% tgt share, aDOT 6.1, YAC/rec 5.6, 33% middle, EPA/tgt +0.10.
+- [GB] GB receiver with open space after the catch vs CHI defenders trailing: YAC-driven gain.
+- [HOU] HOU receiving tree: N.Collins WR 15% tgt share, aDOT 13.0, YAC/rec 3.3, 25% middle, EPA/tgt +0.49; X.Hutchinson WR 13% tgt share, aDOT 10.9, YAC/rec 5.4, 32% middle, EPA/tgt +0.00; D.Schultz TE 12% tgt share, aDOT 6.6, YAC/rec 4.2, 20% middle, EPA/tgt +0.24.
+- [HOU] HOU 3rd & goal: receiver goes to the ground at the sideline in the end zone (contested).
+- [IND] IND receiving tree: T.Warren TE 16% tgt share, aDOT 5.2, YAC/rec 4.0, 27% middle, EPA/tgt -0.11; K.Allen WR 13% tgt share, aDOT 8.0, YAC/rec 2.6, 26% middle, EPA/tgt +0.07; J.Downs WR 13% tgt share, aDOT 9.6, YAC/rec 3.7, 21% middle, EPA/tgt +0.20.
+- [JAX] JAX receiving tree: P.Washington WR 21% tgt share, aDOT 13.3, YAC/rec 5.7, 20% middle, EPA/tgt +0.35; J.Meyers WR 16% tgt share, aDOT 10.9, YAC/rec 2.9, 33% middle, EPA/tgt +0.18; B.Strange TE 12% tgt share, aDOT 7.9, YAC/rec 4.0, 27% middle, EPA/tgt +0.42.
+- [KC] KC receiving tree: T.Kelce TE 15% tgt share, aDOT 7.7, YAC/rec 8.8, 33% middle, EPA/tgt +0.50; X.Worthy WR 14% tgt share, aDOT 9.4, YAC/rec 5.3, 12% middle, EPA/tgt -0.01; R.Rice WR 12% tgt share, aDOT 5.6, YAC/rec 6.8, 33% middle, EPA/tgt +0.26.
+- [LA] LA receiving tree: P.Nacua WR 21% tgt share, aDOT 8.0, YAC/rec 5.4, 24% middle, EPA/tgt +0.21; D.Adams WR 11% tgt share, aDOT 15.5, YAC/rec 4.1, 20% middle, EPA/tgt +0.35; T.Higbee TE 10% tgt share, aDOT 8.3, YAC/rec 3.1, 13% middle, EPA/tgt +0.04.
+- [LA] LA 2nd & 10 from under center with receivers stacked tight to the formation (condensed splits typical of LA's motion/stack offense).
+- [LA] SF TE (#85) releasing into the route with LA defenders trailing in the flat.
+- [LAC] LAC receiving tree: T.Harris WR 12% tgt share, aDOT 10.3, YAC/rec 4.6, 16% middle, EPA/tgt +0.18; L.McConkey WR 9% tgt share, aDOT 11.9, YAC/rec 2.7, 26% middle, EPA/tgt +0.31; Q.Johnston WR 9% tgt share, aDOT 13.2, YAC/rec 7.3, 19% middle, EPA/tgt +0.20.
+- [LAC] LA TE (#89) after a catch tackled by LAC defenders on 2nd & 10.
+- [LAC] BUF home crowd wide shot; LAC offense pre-snap spread out wide.
+- [LV] LV receiving tree: B.Bowers TE 15% tgt share, aDOT 9.7, YAC/rec 4.6, 34% middle, EPA/tgt +0.49; T.Tucker WR 15% tgt share, aDOT 14.1, YAC/rec 4.1, 24% middle, EPA/tgt +0.05; M.Mayer TE 12% tgt share, aDOT 5.4, YAC/rec 5.3, 29% middle, EPA/tgt +0.21.
+- [LV] NE receiver running after the catch through LV tacklers on the ground: missed tackles extend the play.
+- [LV] SF receivers running free downfield vs LV defenders out of position.
+- [MIA] MIA receiving tree: M.Washington WR 14% tgt share, aDOT 10.3, YAC/rec 4.1, 17% middle, EPA/tgt +0.13; C.Douglas WR 13% tgt share, aDOT 13.1, YAC/rec 5.6, 19% middle, EPA/tgt +0.12; G.Dulcich TE 12% tgt share, aDOT 6.2, YAC/rec 5.0, 20% middle, EPA/tgt +0.04.
+- [MIA] NE receiver open in the flat behind MIA's underneath zone.
+- [MIN] MIN receiving tree: J.Jefferson WR 21% tgt share, aDOT 9.7, YAC/rec 3.5, 14% middle, EPA/tgt +0.08; T.Hockenson TE 14% tgt share, aDOT 7.1, YAC/rec 3.7, 28% middle, EPA/tgt +0.42; J.Addison WR 9% tgt share, aDOT 14.9, YAC/rec 4.6, 19% middle, EPA/tgt -0.18.
+- [NE] NE receiving tree: D.Douglas WR 13% tgt share, aDOT 10.5, YAC/rec 5.3, 13% middle, EPA/tgt +0.34; H.Henry TE 11% tgt share, aDOT 6.2, YAC/rec 5.6, 24% middle, EPA/tgt +0.49; M.Hollins WR 9% tgt share, aDOT 13.2, YAC/rec 2.3, 11% middle, EPA/tgt +0.26.
+- [NE] GB receiver catching over the middle with an NE defender diving: middle of the field open vs NE.
+- [NO] NO receiving tree: C.Olave WR 22% tgt share, aDOT 13.9, YAC/rec 2.8, 13% middle, EPA/tgt +0.36; D.Vele WR 14% tgt share, aDOT 9.7, YAC/rec 2.5, 19% middle, EPA/tgt +0.28; J.Johnson TE 9% tgt share, aDOT 5.7, YAC/rec 5.1, 16% middle, EPA/tgt +0.24.
+- [NO] NO receiver open in space at the 20 late (NO 34, NYG 27).
+- [NYG] NYG receiving tree: M.Nabers WR 24% tgt share, aDOT 11.3, YAC/rec 3.9, 19% middle, EPA/tgt +0.10; I.Likely TE 20% tgt share, aDOT 7.3, YAC/rec 4.7, 38% middle, EPA/tgt +0.28; M.Fields WR 12% tgt share, aDOT 15.2, YAC/rec 6.2, 31% middle, EPA/tgt +0.29.
+- [NYJ] NYJ receiving tree: G.Wilson WR 20% tgt share, aDOT 11.3, YAC/rec 3.0, 15% middle, EPA/tgt +0.15; A.Mitchell WR 12% tgt share, aDOT 17.4, YAC/rec 2.8, 12% middle, EPA/tgt +0.29; K.Sadiq TE 9% tgt share, aDOT 4.6, YAC/rec 6.8, 5% middle, EPA/tgt -0.09.
+- [PHI] PHI receiving tree: D.Smith WR 15% tgt share, aDOT 13.3, YAC/rec 1.5, 9% middle, EPA/tgt +0.12; M.Lemon WR 14% tgt share, aDOT 6.7, YAC/rec 2.7, 21% middle, EPA/tgt +0.05; D.Goedert TE 10% tgt share, aDOT 6.5, YAC/rec 4.3, 25% middle, EPA/tgt +0.26.
+- [PIT] PIT receiving tree: D.Metcalf WR 18% tgt share, aDOT 13.6, YAC/rec 3.1, 18% middle, EPA/tgt +0.04; G.Bernard WR 13% tgt share, aDOT 6.7, YAC/rec 6.8, 23% middle, EPA/tgt -0.03; P.Freiermuth TE 10% tgt share, aDOT 7.9, YAC/rec 4.5, 27% middle, EPA/tgt +0.26.
+- [SEA] SEA receiving tree: J.Smith-Njigba WR 29% tgt share, aDOT 10.5, YAC/rec 5.4, 28% middle, EPA/tgt +0.58; A.Barner TE 12% tgt share, aDOT 2.6, YAC/rec 6.3, 19% middle, EPA/tgt -0.23; C.Kupp WR 10% tgt share, aDOT 8.3, YAC/rec 4.3, 30% middle, EPA/tgt +0.48.
+- [SEA] SEA 3rd & 10: SEA receiver catches along the sideline with a DEN defender closing.
+- [SEA] CHI TE (#84) in traffic among SEA defenders after a catch/block in the box.
+- [SF] SF receiving tree: G.Kittle TE 19% tgt share, aDOT 8.2, YAC/rec 6.4, 33% middle, EPA/tgt +0.21; M.Evans WR 14% tgt share, aDOT 14.4, YAC/rec 3.5, 35% middle, EPA/tgt +0.74; D.Samuel WR 9% tgt share, aDOT 1.6, YAC/rec 8.5, 23% middle, EPA/tgt +0.35.
+- [TB] TB receiving tree: E.Egbuka WR 16% tgt share, aDOT 10.2, YAC/rec 3.8, 22% middle, EPA/tgt -0.07; C.Godwin WR 12% tgt share, aDOT 4.4, YAC/rec 5.8, 16% middle, EPA/tgt +0.01; C.Otton TE 12% tgt share, aDOT 7.3, YAC/rec 6.0, 27% middle, EPA/tgt -0.04.
+- [TB] PIT 1st & 10 trailing 0-10: TB defender drags down the PIT receiver after a short gain.
+- [TEN] TEN receiving tree: C.Tate WR 15% tgt share, aDOT 12.0, YAC/rec 5.0, 14% middle, EPA/tgt +0.25; W.Robinson WR 13% tgt share, aDOT 6.3, YAC/rec 3.5, 11% middle, EPA/tgt -0.07; E.Ayomanor WR 10% tgt share, aDOT 10.2, YAC/rec 5.0, 21% middle, EPA/tgt +0.17.
+- [TEN] TEN receiver (#81 area) catching along the sideline with space (TEN 20, IND 13).
+- [TEN] TEN receiver catching at the goal line between CIN defenders.
+- [WAS] WAS receiving tree: S.Diggs WR 16% tgt share, aDOT 8.0, YAC/rec 4.1, 25% middle, EPA/tgt +0.19; A.Williams WR 12% tgt share, aDOT 9.6, YAC/rec 4.3, 27% middle, EPA/tgt +0.30; C.Okonkwo TE 11% tgt share, aDOT 6.9, YAC/rec 4.9, 18% middle, EPA/tgt -0.10.

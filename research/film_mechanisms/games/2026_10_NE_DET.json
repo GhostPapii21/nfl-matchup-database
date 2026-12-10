@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_10_NE_DET",
+ "week": 10,
+ "away": "NE",
+ "home": "DET",
+ "score": "NE 10.0 - DET 35.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "u9ggzabBnEo",
+  "published_at_utc": "2026-11-15T17:51:27Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Detroit rushes four; Maye evades edge rush and slides down for an 11-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes/Tactics:** TE Hunter Henry runs a flat/out-route to the boundary. Maye releases quickly on a timing throw."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Protection holds up against initial interior rush bite on the run fake."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Routes:** High shotgun snap; Jared Goff corrals the ball and targets Jameson Williams on a boundary out route. Coverage contest leads to an incomplete pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Scheme & Lane:** Inside zone/power run to Jahmyr Gibbs through the right A/B-gap behind pulling/double-team blocks for an 8-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action bootleg/rollout."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Patriots bring a 5-man pressure. Lions pass protection picks up blitzers cleanly."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Pressure:** Lions show \"amoeba\" front with multiple stand-up rushers along the line of scrimmage. Detroit brings a blitz package, collapsing both edges and forcing DeVito to retreat."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Scheme & Lane:** Split-zone/counter to Gibbs cutting outside the right tackle into open space, generating a 16-yard explosive rush across the 40-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Routes:** Play-action fake; Goff delivers into the flat to Sione Vaki, who stiff-arms the perimeter cornerback down the sideline for a 17-yard gain into the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Isaac TeSlaa runs a fade/corner route against man-to-man coverage; Goff drops the pass into the front corner pylon with TeSlaa tapping both feet down."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Rush/Scramble:** 4-man pressure collapses the pocket; DeVito steps up and scrambles forward through the middle for roughly 6 yards, coming up short of the marker."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NE": {
+    "plays": 58,
+    "epa_play": -0.156,
+    "success": 0.379,
+    "third_down": "4/17",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.359,
+    "rush_ypc": 2.33,
+    "avg_box_vs_run": 6.74,
+    "play_action_rate": 0.128,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "11:28",
+      "down": 1,
+      "yds": 26,
+      "desc": "(11:28) 10-D.Maye pass short left to 13-M.Hollins pushed ob at DET 7 for 26 yards (36-C.Clark)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:54",
+      "down": 3,
+      "yds": 21,
+      "desc": "(1:54) (Shotgun) 16-T.DeVito pass short right to 1-A.Brown to DET 47 for 21 yards (36-C.Clark). DET-30-K.Dorsey was injured during the play. NE-1-A.Brown was in"
+     },
+     {
+      "qtr": 1,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 11,
+      "desc": "(14:55) 10-D.Maye right end to NE 36 for 11 yards (21-R.McCreary)."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 68,
+    "epa_play": 0.2,
+    "success": 0.485,
+    "third_down": "8/16",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.257,
+    "rush_ypc": 5.85,
+    "avg_box_vs_run": 7.03,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "06:26",
+      "down": 3,
+      "yds": 56,
+      "desc": "(6:26) (Shotgun) 16-J.Goff pass short right to 14-A.St. Brown for 56 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:48",
+      "down": 3,
+      "yds": 50,
+      "desc": "(2:48) (Shotgun) 16-J.Goff pass short left to 0-J.Gibbs to NE 5 for 50 yards (5-Dr.Jones)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:28",
+      "down": 3,
+      "yds": 28,
+      "desc": "(8:28) (Shotgun) 16-J.Goff pass short middle to 14-A.St. Brown for 28 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:05",
+      "down": 1,
+      "yds": 28,
+      "desc": "(9:05) 0-J.Gibbs right end for 28 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

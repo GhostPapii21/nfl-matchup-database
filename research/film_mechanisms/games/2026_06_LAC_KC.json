@@ -1,0 +1,192 @@
+{
+ "game_id": "2026_06_LAC_KC",
+ "week": 6,
+ "away": "LAC",
+ "home": "KC",
+ "score": "LAC 6.0 - KC 22.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Los_Angeles_Chargers_vs_Kansas_City_Chiefs_Game_Highlights_2026_NFL_Season_Wee.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 989.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   28.5,
+   100.5,
+   186.5,
+   236.5,
+   284.5,
+   348.5,
+   406.5,
+   462.5,
+   528.5,
+   586.5,
+   634.5,
+   716.5,
+   770.5,
+   834.5,
+   900.5,
+   968.5
+  ],
+  "wide_shot_share": 0.68,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Los_Angeles_Chargers_vs_Kansas_City_Chiefs_Game_Highlights_2026_NFL_Season_Wee.mp4",
+  "observations": [
+   {
+    "t": 770,
+    "obs": "LAC 4th & 6 trailing 6-19: KC rush collapses the pocket; drive ends.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "KC"
+   },
+   {
+    "t": 900,
+    "obs": "KC 1st & 10 inside run; LAC defenders get off blocks and tackle near the line.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "KC"
+   },
+   {
+    "t": 462,
+    "obs": "LAC 3rd & 4 trailing 3-16: KC defenders spread across the field in zone depth.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "KC"
+   }
+  ],
+  "summary": "KC 9-3, 16-3, 19-6, 22-6 on the scorebug: KC's defense held LAC to two field goals through Q4.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "B5OVcasfeTU",
+  "published_at_utc": "2026-10-18T23:48:28Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Formation/Tactic:** Chiefs align under center in 12 personnel with a balanced front; run play-action bootleg/roll to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Blocking:** Slide protection with the offensive line moving left/flow fake while the tight end/tackle seal the edge."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chargers rush four with disciplined containment; minimal initial collapse."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Blitz:** Chiefs send a 5-man blitz/overload; interior pressure quickly climbs through the A/B gaps."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** 5-man empty/half-slide protection breaks down as the rusher gets inside hands."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation/Tactic:** Heavy 22/13 personnel look; motion/lead concept."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Off-tackle/C-gap seal on the right side. Lead block cleared into the second level (highlighted by tight end block on the edge), creating a vertical crease."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Play-action 6-man protection; running back chips the blitzing edge defender."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** 4-man rush with interior bull-rush collapsing the middle of the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chiefs rush 4; edge bend flushes Herbert out of the pocket to his right."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chiefs generate quick edge pressure (Joe Giles-Harris/defensive front) collapsing the pocket and grabbing Herbert's lower torso."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Counter/inside zone cutback to the right B-gap behind pulling/down blocks; Walker bursts inside the 5-yard line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LAC": {
+    "plays": 68,
+    "epa_play": -0.243,
+    "success": 0.294,
+    "third_down": "5/17",
+    "pressure_rate_allowed": 0.167,
+    "blitz_rate_faced": 0.208,
+    "rush_ypc": 2.7,
+    "avg_box_vs_run": 6.95,
+    "play_action_rate": 0.271,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:26",
+      "down": 3,
+      "yds": 57,
+      "desc": "(12:26) (Shotgun) 10-J.Herbert pass deep left to 1-Q.Johnston to KC 1 for 57 yards (5-M.Delane)."
+     }
+    ]
+   },
+   "KC": {
+    "plays": 59,
+    "epa_play": 0.063,
+    "success": 0.559,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.083,
+    "blitz_rate_faced": 0.222,
+    "rush_ypc": 6.26,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.278,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "07:29",
+      "down": 3,
+      "yds": 33,
+      "desc": "(7:29) (Shotgun) 9-K.Walker up the middle for 33 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:09",
+      "down": 1,
+      "yds": 31,
+      "desc": "(10:09) 15-P.Mahomes pass short right to 83-N.Gray to LAC 21 for 31 yards (2-E.Molden)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:02",
+      "down": 2,
+      "yds": 24,
+      "desc": "(3:02) (Shotgun) 15-P.Mahomes pass short middle to 87-T.Kelce to LAC 21 for 24 yards (52-K.Mack)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:33",
+      "down": 1,
+      "yds": 23,
+      "desc": "(9:33) (Shotgun) 15-P.Mahomes pass deep middle to 13-C.Allen to LAC 49 for 23 yards (22-G.Smith)."
+     }
+    ]
+   }
+  }
+ }
+}

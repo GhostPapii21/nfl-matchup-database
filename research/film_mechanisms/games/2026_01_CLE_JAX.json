@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_CLE_JAX",
+ "week": 1,
+ "away": "CLE",
+ "home": "JAX",
+ "score": "CLE 10.0 - JAX 34.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "T5D7UViL1L0",
+  "published_at_utc": "2026-09-13T20:34:58Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left edge / interior penetration collapsing the pocket."
+   },
+   {
+    "label": "observed",
+    "text": "Offensive Protection:** 5-man slide/man protection; Watson is quickly pressured, flushed, and scrambles left."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Full backend coverage shell (e.g., Cover 2 vs Cover 3/Quarters) due to camera framing focusing on the pocket and sideline."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Edge rusher coming around the offensive left tackle."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Single-high look observable at snap; corner in trail man coverage."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 1 or Cover 3 based on single-high alignment and man-trail technique on the outside."
+   },
+   {
+    "label": "observed",
+    "text": "Motion:** Jet/across-formation motion prior to play-action fake."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 6-man play-action pass protection."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Red zone goal-line man coverage with inside leverage, beaten to the boundary."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Defensive right edge / tackle matchup (Hines-Allen winning one-on-one against the left tackle) and interior pocket collapse."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Downfield routes and secondary coverage shell (all receivers are off-screen)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "5) 06:30 \u2013 07:12 | Screen Pass & Turnover"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 51,
+    "epa_play": -0.158,
+    "success": 0.451,
+    "third_down": "1/8",
+    "pressure_rate_allowed": 0.281,
+    "blitz_rate_faced": 0.344,
+    "rush_ypc": 3.53,
+    "avg_box_vs_run": 6.32,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 46,
+      "desc": "(2:00) (Shotgun) 4-D.Watson pass deep middle to 12-D.Boston for 46 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 25,
+      "desc": "(15:00) (Shotgun) 4-D.Watson pass deep right to 1-K.Concepcion to JAX 43 for 25 yards (2-J.Lewis)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:32",
+      "down": 1,
+      "yds": 20,
+      "desc": "(1:32) (Shotgun) 4-D.Watson pass short left to 3-J.Jeudy to 50 for 20 yards (27-C.Ransaw; 23-F.Oluokun)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:39",
+      "down": 1,
+      "yds": 10,
+      "desc": "(4:39) 1-K.Concepcion right end to CLE 21 for 10 yards (27-C.Ransaw)."
+     }
+    ]
+   },
+   "JAX": {
+    "plays": 54,
+    "epa_play": 0.243,
+    "success": 0.611,
+    "third_down": "5/9",
+    "pressure_rate_allowed": 0.12,
+    "blitz_rate_faced": 0.12,
+    "rush_ypc": 4.38,
+    "avg_box_vs_run": 6.59,
+    "play_action_rate": 0.4,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:18",
+      "down": 2,
+      "yds": 32,
+      "desc": "(12:18) (Shotgun) 16-T.Lawrence pass deep left to 3-J.Meyers for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:18",
+      "down": 3,
+      "yds": 30,
+      "desc": "(8:18) (Shotgun) 16-T.Lawrence pass deep right to 11-P.Washington for 30 yards, TOUCHDOWN [96-M.Collins]."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:55",
+      "down": 2,
+      "yds": 22,
+      "desc": "(3:55) (Shotgun) 16-T.Lawrence pass deep left to 11-P.Washington to CLE 27 for 22 yards (33-R.Hickman)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:05",
+      "down": 1,
+      "yds": 22,
+      "desc": "(14:05) (Shotgun) 16-T.Lawrence pass short left to 33-B.Tuten to CLE 23 for 22 yards (9-G.Delpit)."
+     }
+    ]
+   }
+  }
+ }
+}

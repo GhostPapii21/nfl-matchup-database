@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_05_IND_PIT",
+ "week": 5,
+ "away": "IND",
+ "home": "PIT",
+ "score": "IND 22.0 - PIT 34.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "padeBx3DEdM",
+  "published_at_utc": "2026-10-11T20:34:19Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, routes, pressures, protections, red-zone actions, and explosive plays:"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Indianapolis rushes 4; interior pocket remains relatively clean initially before collapsing late."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme & Route:** Pre-snap motion by Keenan Allen. Indianapolis runs quick pass concept; tight end Tyler Warren works a short hitch/pivot against zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Standard 4-man rush by Pittsburgh; pass out quickly. First down converted."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge rush pushes Jones slightly to deliver on schedule; pass thrown out of bounds/incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Indianapolis brings a 5-man pressure. Rodgers faces immediate interior and edge heat and gets hit as he releases the football."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Lane:** Jaylen Warren leaks into the left flat on a screen/swing path, eludes the first pursuit defender at the line of scrimmage, cuts down the sideline behind perimeter blocking, and scores an 80-yard receiving touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Scramble:** Pittsburgh generates pressure forcing Daniel Jones to vacate the pocket to the right sideline; scrambles near the first-down marker."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone handoff to Lew Nichols into the A/B gap for short yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Concept:** Rodgers hits tight end Darnell Washington on a short dump-off/drag; forward progress requires multiple tacklers to stop."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** DK Metcalf runs a comeback/out near the right sideline against press-man technique; executes a stiff-arm after the reception."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept & Blocking:** End-around/sweep to Bernard following tight end Pat Freiermuth sealing the edge on the perimeter."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "IND": {
+    "plays": 71,
+    "epa_play": -0.027,
+    "success": 0.394,
+    "third_down": "4/16",
+    "pressure_rate_allowed": 0.064,
+    "blitz_rate_faced": 0.234,
+    "rush_ypc": 2.75,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.277,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "13:12",
+      "down": 1,
+      "yds": 42,
+      "desc": "(13:12) (Shotgun) 17-D.Jones pass deep right to 2-J.Downs to PIT 34 for 42 yards (3-J.Brisker)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:08",
+      "down": 2,
+      "yds": 29,
+      "desc": "(12:08) (Shotgun) 17-D.Jones pass deep left to 84-T.Warren pushed ob at PIT 3 for 29 yards (23-D.Everette)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:21",
+      "down": 2,
+      "yds": 24,
+      "desc": "(5:21) (Shotgun) 17-D.Jones pass short left to 28-J.Taylor pushed ob at IND 38 for 24 yards (3-J.Brisker; 95-K.Benton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:21",
+      "down": 2,
+      "yds": 22,
+      "desc": "(10:21) (Shotgun) 17-D.Jones pass short right to 13-L.Treadwell to PIT 2 for 22 yards (22-A.Samuel; 5-J.Ramsey)."
+     }
+    ]
+   },
+   "PIT": {
+    "plays": 58,
+    "epa_play": 0.192,
+    "success": 0.448,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.054,
+    "blitz_rate_faced": 0.162,
+    "rush_ypc": 5.86,
+    "avg_box_vs_run": 6.95,
+    "play_action_rate": 0.108,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:57",
+      "down": 1,
+      "yds": 80,
+      "desc": "(8:57) (Shotgun) 8-A.Rodgers pass short right to 30-J.Warren for 80 yards, TOUCHDOWN [90-G.Stewart]."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:16",
+      "down": 1,
+      "yds": 50,
+      "desc": "(7:16) 30-J.Warren left guard for 50 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:11",
+      "down": 3,
+      "yds": 25,
+      "desc": "(10:11) (Shotgun) 8-A.Rodgers pass short left to 17-G.Bernard ran ob at IND 31 for 25 yards (25-A.Haulcy)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:33",
+      "down": 2,
+      "yds": 21,
+      "desc": "(1:33) (Shotgun) 8-A.Rodgers pass deep right to 17-G.Bernard to PIT 47 for 21 yards (7-C.Ward)."
+     }
+    ]
+   }
+  }
+ }
+}

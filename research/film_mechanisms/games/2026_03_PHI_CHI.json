@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_PHI_CHI",
+ "week": 3,
+ "away": "PHI",
+ "home": "CHI",
+ "score": "PHI 7.0 - CHI 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "KScULet1ves",
+  "published_at_utc": "2026-09-29T03:29:50Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Concept:** Chicago lines up in 12/22 heavy personnel near the goal line (3rd & 2 from the ~5). Direct handoff to Luther Burden III on an interior power/duo downhill concept behind pulling/double-team blocking."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** Jalen Hurts operates from shotgun with Saquon Barkley next to him. 5-man half-slide pass protection."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** Front four rush by Chicago; pocket kept clean. Accurate throw on timing to the sideline."
+   },
+   {
+    "label": "observed",
+    "text": "02:24 \u2013 02:33 | Bears Blitz & Pressure vs. Eagles 3rd Down"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Pressure:** Bears dial up a blitz on 3rd & 16. Pass protection is collapsed rapidly as multiple rushers push the pocket from the interior and edge."
+   },
+   {
+    "label": "observed",
+    "text": "Routes & Result:** Check-down/dump-off in the flat to tight end Johnny Mundt, stopped well short of the sticks by converging tacklers."
+   },
+   {
+    "label": "observed",
+    "text": "04:14 \u2013 04:22 | Bears Red Zone Play-Action"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** 1st & Goal from the 7. Play-action fake to D'Andre Swift; Case Keenum boots/rolls right."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** Empty/spread look in the low red zone."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** 4-man rush with linebackers plugging underneath throwing windows."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** Hurts executes a quick drop out of shotgun."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** Eagles 3rd & Goal from inside the 5. Empty/spread quick concept."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PHI": {
+    "plays": 50,
+    "epa_play": -0.187,
+    "success": 0.44,
+    "third_down": "2/9",
+    "pressure_rate_allowed": 0.121,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 4.88,
+    "avg_box_vs_run": 6.88,
+    "play_action_rate": 0.152,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:12",
+      "down": 2,
+      "yds": 30,
+      "desc": "(1:12) (No Huddle, Shotgun) 1-J.Hurts pass deep right to 6-D.Smith to CHI 19 for 30 yards (1-J.Johnson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:40",
+      "down": 1,
+      "yds": 20,
+      "desc": "(6:40) (No Huddle, Shotgun) 1-J.Hurts scrambles left tackle to CHI 27 for 20 yards (32-X.Woods). CHI-21-C.Lewis was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:49",
+      "down": 2,
+      "yds": 17,
+      "desc": "(9:49) 26-S.Barkley right end pushed ob at CHI 21 for 17 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:15",
+      "down": 2,
+      "yds": 14,
+      "desc": "(8:15) (Shotgun) 26-S.Barkley left end pushed ob at CHI 1 for 14 yards (31-D.Thieneman)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 70,
+    "epa_play": 0.122,
+    "success": 0.514,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.079,
+    "blitz_rate_faced": 0.342,
+    "rush_ypc": 3.84,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.289,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "05:55",
+      "down": 1,
+      "yds": 41,
+      "desc": "(5:55) 11-C.Keenum pass short middle to 14-K.Raymond for 41 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:14",
+      "down": 1,
+      "yds": 25,
+      "desc": "(6:14) 11-C.Keenum pass short left to 10-L.Burden pushed ob at CHI 45 for 25 yards (24-A.Mukuba) [52-J.Greenard]."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:40",
+      "down": 1,
+      "yds": 22,
+      "desc": "(5:40) 11-C.Keenum pass deep right to 15-R.Odunze pushed ob at PHI 33 for 22 yards (29-M.Epps)."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:00",
+      "down": 4,
+      "yds": 15,
+      "desc": "(2:00) 65-L.Newman reported in as eligible. 4-D.Swift left tackle to PHI 19 for 15 yards (2-T.Woolen)."
+     }
+    ]
+   }
+  }
+ }
+}

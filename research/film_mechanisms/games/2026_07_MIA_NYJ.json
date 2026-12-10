@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_07_MIA_NYJ",
+ "week": 7,
+ "away": "MIA",
+ "home": "NYJ",
+ "score": "MIA 28.0 - NYJ 25.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "iXW84N92-vE",
+  "published_at_utc": "2026-10-25T20:18:15Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** Miami in a 2x2 shotgun set; NYJ shows a 4-man front with two-high safeties."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection / Pressure:** 4-man standard rush by NYJ; clean pocket provided by Dolphins offensive line."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Concept & Lane:** Counter/toss-fake weakside pitch to RB Ollie Gordon (#0). Gordon follows lead perimeter blocking, bounces outside off the left tackle edge, cuts upfield, and stiff-arms defensive backs."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** Singleback shotgun formation, 3x1 set."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** NYJ sends a 5-man blitz (bringing an extra interior rusher)."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** TE Greg Dulcich (#85) runs an inside vertical/seam down the hash."
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:** Willis delivers high under oncoming pressure; Dulcich secures the catch in traffic inside the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** Empty shotgun spread formation. Gordon motioned/split wide to the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** NYJ rushes 4; Willis moves laterally to his right to find an angle."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Throw:** WR Caleb Douglas (#7) works the back corner of the end zone. Sidearm release delivered by Willis against boundary zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** NYJ singleback play-action from under center."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** 3x1 shotgun set; Miami rushes standard 4 with soft coverage over the goal line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIA": {
+    "plays": 63,
+    "epa_play": 0.257,
+    "success": 0.508,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.069,
+    "blitz_rate_faced": 0.483,
+    "rush_ypc": 3.56,
+    "avg_box_vs_run": 6.91,
+    "play_action_rate": 0.241,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:55",
+      "down": 2,
+      "yds": 63,
+      "desc": "(4:55) 2-M.Willis pass short left to 7-C.Douglas for 63 yards, TOUCHDOWN. PENALTY on NYJ-21-B.Stephens, Roughing the Passer, 8 yards, enforced between downs."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:03",
+      "down": 2,
+      "yds": 32,
+      "desc": "(13:03) (Shotgun) 2-M.Willis pass deep left to 85-G.Dulcich to NYJ 4 for 32 yards (21-B.Stephens)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:17",
+      "down": 1,
+      "yds": 25,
+      "desc": "(14:17) 0-O.Gordon left end pushed ob at NYJ 39 for 25 yards (56-D.Davis)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:17",
+      "down": 1,
+      "yds": 14,
+      "desc": "(3:17) 0-O.Gordon right guard to MIA 42 for 14 yards (29-M.Fitzpatrick)."
+     }
+    ]
+   },
+   "NYJ": {
+    "plays": 57,
+    "epa_play": 0.178,
+    "success": 0.509,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.162,
+    "blitz_rate_faced": 0.189,
+    "rush_ypc": 5.4,
+    "avg_box_vs_run": 6.7,
+    "play_action_rate": 0.216,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "07:34",
+      "down": 3,
+      "yds": 60,
+      "desc": "(7:34) (Shotgun) 7-G.Smith pass deep middle to 11-O.Cooper to MIA 10 for 60 yards (3-C.Johnson). Penalty on MIA-8-J.Brents, Defensive Holding, declined."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:53",
+      "down": 1,
+      "yds": 52,
+      "desc": "(10:53) (Shotgun) 7-G.Smith pass deep right to 11-O.Cooper to MIA 13 for 52 yards (4-J.Marshall)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:10",
+      "down": 4,
+      "yds": 41,
+      "desc": "(4:10) (Shotgun) 7-G.Smith pass short right to 32-I.Davis pushed ob at MIA 18 for 41 yards (11-D.Trader)."
+     },
+     {
+      "qtr": 3,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 27,
+      "desc": "(15:00) 0-B.Allen right tackle to MIA 38 for 27 yards (3-C.Johnson; 11-D.Trader)."
+     }
+    ]
+   }
+  }
+ }
+}

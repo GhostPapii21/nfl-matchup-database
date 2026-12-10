@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_07_GB_DET",
+ "week": 7,
+ "away": "GB",
+ "home": "DET",
+ "score": "GB 17.0 - DET 20.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Jahmyr_Gibbs_2026-10-25_Green_Bay_Packers_at_Detroit_Lions.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   10.5,
+   72.5,
+   146.5,
+   194.5,
+   246.5,
+   326.5,
+   380.5,
+   422.5,
+   466.5,
+   538.5,
+   608.5,
+   660.5,
+   724.5,
+   776.5,
+   830.5,
+   896.5
+  ],
+  "wide_shot_share": 0.645,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Jahmyr_Gibbs_2026-10-25_Green_Bay_Packers_at_Detroit_Lions.webm",
+  "observations": [
+   {
+    "t": 608,
+    "obs": "GB 1st & 10 run met in the backfield by DET defenders.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "DET"
+   },
+   {
+    "t": 538,
+    "obs": "DET offense in shotgun with receivers wide; GB shows a light box.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "GB"
+   }
+  ],
+  "summary": "Player-clip asset; DET 10-7 and 17-14 on the scorebug.",
+  "limits": "Player clip only."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "r3NBIs-ABLA",
+  "published_at_utc": "2026-10-25T23:52:56Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man standard rush by Detroit; clean pocket for Jordan Love."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Empty/spread formation; Savannah Williams runs an intermediate crosser/dig across the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Detroit stacks the box against Green Bay heavy personnel (3 tight ends)."
+   },
+   {
+    "label": "unknown",
+    "text": "3rd & Goal: Lions generate edge pressure; Love is flushed outside the pocket to his right and throws incomplete to Golden."
+   },
+   {
+    "label": "unknown",
+    "text": "02:24 \u2013 02:37 | Explosive Play Action (DET)"
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Target:** Play-action fake to Gibbs draws intermediate linebackers; Jared Goff hits Amon-Ra St. Brown on an in-breaking route across the middle for a 28-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "02:40 \u2013 02:54 | Explosive Play / Screen Concept (DET)"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Play-action rollout; Gibbs picks up blitzing interior defender."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design:** Motion sweep action; Goff executes a quick play-fake and flips an end-around/flat toss to Jameson Williams racing across the formation to the left pylon, diving into the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Tight end Tucker Kraft runs an out route/flat into space behind the line of scrimmage, finding an open lane for a 12-yard first-down reception."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Love breaks containment to his right under interior pressure and delivers a touchdown pass to Tucker Kraft crossing near the back of the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "04:44 \u2013 04:56 | Explosive Play-Action Pass (DET)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "GB": {
+    "plays": 67,
+    "epa_play": 0.033,
+    "success": 0.403,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.125,
+    "blitz_rate_faced": 0.188,
+    "rush_ypc": 3.16,
+    "avg_box_vs_run": 6.68,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:56",
+      "down": 4,
+      "yds": 28,
+      "desc": "(5:56) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson to DET 13 for 28 yards (6-K.Abney). ** Injury Update: GB-0-M.Golden has returned to the game."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:35",
+      "down": 4,
+      "yds": 27,
+      "desc": "(12:35) (Shotgun) 10-J.Love pass deep right to 83-S.Williams pushed ob at DET 6 for 27 yards (2-E.Rakestraw) [97-A.Hutchinson]."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:22",
+      "down": 3,
+      "yds": 25,
+      "desc": "(12:22) (Shotgun) 10-J.Love pass short left to 8-J.Jacobs for 25 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:39",
+      "down": 4,
+      "yds": 22,
+      "desc": "(3:39) (Shotgun) 10-J.Love pass short middle to 85-T.Kraft to DET 27 for 22 yards (46-J.Campbell)."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 67,
+    "epa_play": 0.019,
+    "success": 0.507,
+    "third_down": "5/11",
+    "pressure_rate_allowed": 0.057,
+    "blitz_rate_faced": 0.286,
+    "rush_ypc": 3.75,
+    "avg_box_vs_run": 6.84,
+    "play_action_rate": 0.229,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:53",
+      "down": 1,
+      "yds": 40,
+      "desc": "(:53) 16-J.Goff pass deep left to 14-A.St. Brown ran ob at GB 37 for 40 yards (2-B.Cisse)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:15",
+      "down": 1,
+      "yds": 30,
+      "desc": "(10:15) (Shotgun) 16-J.Goff pass deep middle to 1-J.Williams to GB 36 for 30 yards (33-E.Williams)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:31",
+      "down": 1,
+      "yds": 28,
+      "desc": "(8:31) (Shotgun) 16-J.Goff pass deep right to 14-A.St. Brown to GB 40 for 28 yards (25-K.Nixon)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:51",
+      "down": 1,
+      "yds": 24,
+      "desc": "(7:51) 16-J.Goff pass deep right to 1-J.Williams to GB 16 for 24 yards (33-E.Williams)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_05_SF_SEA",
+ "week": 5,
+ "away": "SF",
+ "home": "SEA",
+ "score": "SF 32.0 - SEA 29.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261012_San_Francisco_49ers_vs_Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_5.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1121.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   10.5,
+   68.5,
+   160.5,
+   224.5,
+   278.5,
+   330.5,
+   432.5,
+   526.5,
+   638.5,
+   694.5,
+   770.5,
+   834.5,
+   896.5,
+   954.5,
+   1014.5,
+   1088.5
+  ],
+  "wide_shot_share": 0.592,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261012_San_Francisco_49ers_vs_Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_5.mp4",
+  "observations": [
+   {
+    "t": 330,
+    "obs": "SF 3rd & 5: SEA defenders converge on the SF QB short of the sticks: 3rd-down stop via pressure/rally.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "SEA"
+   },
+   {
+    "t": 896,
+    "obs": "SF 2-point attempt graphic at 27-26: compressed goal-line set, both lines in tight.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "SF"
+   },
+   {
+    "t": 1014,
+    "obs": "SEA 4th-down snap late with SF up 29-26; pile at the line.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "SF"
+   }
+  ],
+  "summary": "Back-and-forth: SF 14-13, 27-26, 29-26 late; SEA faced 4th & 10 late and a 4th-down snap at t=1014.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "B1hjRUzIduc",
+  "published_at_utc": "2026-10-12T00:06:18Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Below is an analysis of the timestamped tactical observations, pressure/protection packages, rushing lanes, route concepts, and high-impact situations from the provided broadcast footage."
+   },
+   {
+    "label": "observed",
+    "text": "Offensive Concept:** Zone-read/inside zone concept."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Christian McCaffrey presses the interior A-gap behind the center/guard combo, cuts slightly off the left guard, gaining roughly 8 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Defense:** Seattle shows single-high safety shell pre-snap, fitting run support from the second level."
+   },
+   {
+    "label": "observed",
+    "text": "Play Call/Protection:** Play-action rollout boot to the right."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Seattle defensive end/edge rusher (Demarcus Lawrence) crashes unblocked off the edge on backside containment/chase, forcing Brock Purdy to accelerate his rollout."
+   },
+   {
+    "label": "observed",
+    "text": "Offensive Concept:** Quick 3-step drop shotgun passing concept."
+   },
+   {
+    "label": "observed",
+    "text": "Pass Rush & Protection:** San Francisco rushes 4. Linebacker Jaden Dugger shoots internal B/A gap on an interior delay/stunt, beating Seattle\u2019s interior pass protection immediately for a clean sack on Sam Darnold."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** San Francisco sends a 5-man pressure, sending LB Fred Warner through the interior A-gap blitz. Seattle\u2019s backfield/center picks up the blitz cleanly."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage & Result:** Darnold targets a receiver on an out/comeback along the sideline; CB Renardo Green squats in flat zone coverage, breaks on the football, and intercepts it. *(Penalty flag observed on play, though broadcast displays turn"
+   },
+   {
+    "label": "observed",
+    "text": "Red Zone/Scoring Opportunity:** Purdy works out of shotgun; 5-man protection."
+   },
+   {
+    "label": "observed",
+    "text": "Result:** Purdy places the ball outside shoulder against tight man-to-man coverage; Evans makes a contested toe-tap catch inside the 5-yard line for a 1st & Goal conversion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SF": {
+    "plays": 57,
+    "epa_play": -0.115,
+    "success": 0.421,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.25,
+    "blitz_rate_faced": 0.222,
+    "rush_ypc": 4.29,
+    "avg_box_vs_run": 6.19,
+    "play_action_rate": 0.278,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:26",
+      "down": 2,
+      "yds": 28,
+      "desc": "(12:26) (Shotgun) 13-B.Purdy pass deep right to 5-M.Evans pushed ob at SEA 9 for 28 yards (29-J.Jobe)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:45",
+      "down": 1,
+      "yds": 23,
+      "desc": "(1:45) (Shotgun) 13-B.Purdy pass deep middle to 5-M.Evans to SEA 38 for 23 yards (29-J.Jobe). SEA-32-D.Thomas was injured during the play."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:11",
+      "down": 3,
+      "yds": 23,
+      "desc": "(13:11) (Shotgun) 13-B.Purdy pass deep middle to 5-M.Evans to SEA 26 for 23 yards (20-J.Love). ** Injury Update: SF-4-J.Cowing has returned to the game."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:09",
+      "down": 2,
+      "yds": 13,
+      "desc": "(6:09) 23-C.McCaffrey left end to SEA 47 for 13 yards (58-D.Hall; 20-J.Love)."
+     }
+    ]
+   },
+   "SEA": {
+    "plays": 63,
+    "epa_play": -0.347,
+    "success": 0.302,
+    "third_down": "3/12",
+    "pressure_rate_allowed": 0.222,
+    "blitz_rate_faced": 0.306,
+    "rush_ypc": 3.11,
+    "avg_box_vs_run": 6.78,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:39",
+      "down": 1,
+      "yds": 38,
+      "desc": "(:39) 14-S.Darnold pass deep left to 11-J.Smith-Njigba to SEA 46 for 38 yards (6-M.Mustapha)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:51",
+      "down": 1,
+      "yds": 35,
+      "desc": "(1:51) (Shotgun) 14-S.Darnold pass deep right to 11-J.Smith-Njigba to 50 for 35 yards (53-J.Dugger)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:36",
+      "down": 1,
+      "yds": 22,
+      "desc": "(9:36) 14-S.Darnold pass short right to 22-R.Shaheed pushed ob at SF 22 for 22 yards (27-J.Brown)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:27",
+      "down": 2,
+      "yds": 16,
+      "desc": "(14:27) 11-J.Smith-Njigba right end to SF 31 for 16 yards (27-J.Brown)."
+     }
+    ]
+   }
+  }
+ }
+}
