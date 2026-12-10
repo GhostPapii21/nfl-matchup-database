@@ -1,0 +1,11 @@
+# SIM V7 Game Randomness, count-safe MIN–NE diagnostic
+
+This is a research execution receipt, not a pregame lock or a production qualification. The exact tested candidate was PR #258 commit `047597b8448ab00682284acce8c59a5bc60cddf2`. It is opt-in and does not change default GR, Legacy MC, approved model parameters, historical evidence, or `projection_ready=false`.
+
+The native protected `engines.sim_v7.cli.simulate_game` path used the unmodified canonical board and verified its board-bound recall. As stated in the machine receipt, the SIM used pinned Weeks 1–12 history and its pinned roster; those PBP and roster bytes are not the board-declared publisher files. Official gameday inactives and final, timestamped sportsbook prices were not present. Nothing here received prospective or price-lock credit.
+
+All three explicit primary scenarios each accepted exactly 100,000 trials from 1,340,000 shared attempted trials. The scenario predicates were satisfied by every accepted draw. For each scenario, 100 distinct native player count columns were nonnegative integers, catches never exceeded targets, completions never exceeded attempts, final integer team scores equaled the corresponding quarter sums, and counts of unmatched passing-TD attribution were separately retained. The digest over every returned draw series reproduced in an independent process. Per-cell counts, elapsed times, peak RSS, recall, source hashes, input hash, diagnostic push counts, and allocation diagnostics are in the JSON receipts. The archived distributions omit prices and are summaries, not raw trial arrays.
+
+From a checkout pinned to the tested candidate, use `PYTHONPATH=. python path/to/replay_gr_count_safe.py --out /path/to/new/diagnostic-output`. This replays the same historical board at an explicitly frozen research clock. Do not create or replace a forecast or lock from the rerun.
+
+Still required for promotion: validate the scoring/kernel changes on untouched chronological games; decide how to replace discontinued continuous score multipliers with held-out tested discrete adjustments (or validate their absence); bind current native PBP and roster bytes; run on actual inactives; obtain a valid Bias artifact. MC and Bias were not run by this diagnostic.
