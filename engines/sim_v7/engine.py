@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 10061)
+Total output lines: 769
+
 """sim_v7 — three genuinely distinct NFL game/player simulation methods x three game scripts.
 
 THIS IS A NEW ENGINE, NOT THE ORIGINAL sim_v6. The original (blob ab2144f0...) is preserved verbatim in
@@ -82,12 +85,39 @@ def _rb_v3_shares(ctx, ids):
         x = pg[(pg.gsis == gs) & ((pg.car + pg.tgt) > 0)].set_index("game_id")
         x = x.loc[[i for i in ctx.game_ids if i in x.index]]
         if x.empty:
-            out.append(0.02)
+            # No measured role is not evidence for a fabricated two-percent share.
+            # An explicit current board prior may still supply workload downstream.
+            out.append(0.0)
             continue
         s = (x.car / g.ra.reindex(x.index).clip(lower=1)).values
         w = 0.5 ** ((len(s) - 1 - np.arange(len(s))) / RB_V3_HALF_LIFE)
         out.append(float((w * s).sum() / w.sum()))
     return out
+
+
+def _rb_v3_joint_shares(rng, means, n, *, kappa=RB_V3_KAPPA, reserve=0.02):
+    """Draw active-player carry shares jointly; zero means stay exactly zero.
+
+    Any unallocated mass is the explicit residual OTHER bucket. This avoids a
+    per-player minimum concentration that gave zero-history players synthetic
+    carries while keeping the team carry multinomial conservative.
+    """
+    m = np.asarray(means, dtype=float)
+    if m.ndim != 1 or not np.isfinite(m).all() or (m < 0).any():
+        raise ValueError("invalid RB workload means")
+    if not 0 <= reserve < 1 or not np.isfinite(kappa) or kappa <= 0 or n < 0:
+        raise ValueError("invalid RB joint-share configuration")
+    total = float(m.sum())
+    cap = 1.0 - reserve
+    if total > cap:
+        m = m * (cap / total)
+    other = max(1.0 - float(m.sum()), reserve)
+    alpha = np.r_[m * kappa, other * kappa]
+    enabled = alpha > 0
+    draws = np.zeros((int(n), len(alpha)), dtype=float)
+    if n and enabled.any():
+        draws[:, enabled] = rng.dirichlet(alpha[enabled], int(n))
+    return draws[:, :-1]
 
 
 def _rb_v3_rush_yards(rng, carries, player_yards, lg, factor):
@@ -296,18 +326,15 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         if RB_V3 and rush_ids and rb_mask.any():
             v3 = _rb_v3_shares(ctx, rush_ids)
             hist = [(v3[i], 0.0) if rb_mask[i] else (rush_means[i][0], 0.0) for i in range(len(rush_ids))]
-            m3 = np.array([m for m, _ in OP.allocate_means(hist, rush_ids, opportunity.get("rushers") or {}, reserve=.02,
-                                                          fill_reserve=True)])
-            m3 = np.clip(m3, 1e-3, None)
+            m3 = np.array([m for m, _ in OP.allocate_means(
+                hist, rush_ids, opportunity.get("rushers") or {}, reserve=.02, fill_reserve=True)])
             if RB_V3_KEEP_RB_MASS:  # redistribute among RBs only; total RB carry mass stays the base engine's
                 base_mass = sum(rush_means[i][0] for i in range(len(rush_ids)) if rb_mask[i])
-                m3[rb_mask] = m3[rb_mask] * base_mass / max(m3[rb_mask].sum(), 1e-9)
+                if m3[rb_mask].sum() > 0:
+                    m3[rb_mask] = m3[rb_mask] * base_mass / m3[rb_mask].sum()
                 m3[~rb_mask] = [rush_means[i][0] for i in range(len(rush_ids)) if not rb_mask[i]]
-            alpha = RB_V3_KAPPA * np.r_[m3, max(1 - m3.sum(), 0.02)] / max(m3.sum() + max(1 - m3.sum(), 0.02), 1e-9)
-            dd = rng.dirichlet(np.maximum(alpha, 0.05), n)
-            dd = np.where(np.isfinite(dd), dd, 0.0)
-            dd = dd / np.maximum(dd.sum(1, keepdims=True), 1e-12)
-            shr = dd[:, :-1] * (1 - 1e-9)
+            dd_players = _rb_v3_joint_shares(rng, m3, n)
+            shr = dd_players * (1 - 1e-9)
         else:
             shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
             tot = shr.sum(1, keepdims=True)
@@ -354,10 +381,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                 y_m = (ys.sum() + 30 * lm) / (k + 30) if k else lm
                 y_v = ((ys.var() if k > 1 else lv) * k + lv * 30) / (k + 30)
             a_cr = 1 + 0.5 * (lg["opp_cr"].get((opp, pos), 1.0) - 1)
-            a_y = 1 + 0.5 * (lg["opp_ypt"].get((opp, pos), 1.0) / lg["opp_cr"].get((opp, pos), 1.0) - 1)
-            cr = np.clip(_beta(rng, min(cr_m * a_cr * adj.get("completion", 1.), 0.92), (0.06) ** 2, n), 0, 1)
-            R = rng.binomial(T[:, i], cr)
-            Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
+            a_y = 1 + …61 tokens truncated…      Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
             tot_rec += R
             tot_ry += Y
             if g != "_other":
