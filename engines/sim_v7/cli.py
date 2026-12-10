@@ -420,12 +420,10 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
     bags = {}
     for s, cell in cells.items():
         X = cell.get("X") or {}
-        if not X:
+        w = float(freq.get(s, 0.0))
+        if not X or w <= 0:
             continue
         series = key_series_fn(X)
-        w = float(freq.get(s, 0.0))
-        if w <= 0:
-            continue
         for k, v in series.items():
             bags.setdefault(k, []).append((w, np.asarray(v, dtype=np.float64)))
     out = []
@@ -485,7 +483,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         for s, cell in R["cells"].items():
             X = cell["X"]
             score_status = _exact_team_score_status(X, cfg)
-            if X and exact_scores == "OK" and score_status != "OK" and (R.get("scenario_frequency") or {}).get(s, 0) > 0:
+            if exact_scores == "OK" and score_status != "OK" and (R.get("scenario_frequency") or {}).get(s, 0) > 0:
                 exact_scores = score_status
             is_res = bool(cell.get("is_residual"))
             common = dict(game_id=game_id, method=method, scenario=s, trial_count=cell["trial_count"], seed=R["seed"],
