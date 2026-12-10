@@ -1,10 +1,363 @@
 {
- "generated_et": "2026-12-10T11:12:46-0500",
+ "generated_et": "2026-12-10T11:25:12-0500",
  "charted_games": [
+  "2026_01_BUF_HOU",
   "2026_04_LA_PHI"
  ],
- "video_visible_snaps": 108,
+ "video_visible_snaps": 223,
  "lessons": [
+  {
+   "lesson_id": "charting:BUF:off_run_epa_light_minus_heavy",
+   "team": "BUF",
+   "metric": "off_run_epa_light_minus_heavy",
+   "topic": "b_rb_production",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 6,
+    "n_b": 12,
+    "epa_a": -0.7342869014720174,
+    "epa_b": 0.07728627846798723,
+    "diff": -0.8115731799400046
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "BUF off_run_epa_light_minus_heavy: EPA -0.734 (n_defense_box<=6, n=6) vs +0.077 (n_defense_box>=7, n=12) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "BUF",
+     "metric": "off_run_epa_light_minus_heavy",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:BUF:off_dropback_epa_pa_minus_nonpa",
+   "team": "BUF",
+   "metric": "off_dropback_epa_pa_minus_nonpa",
+   "topic": "f_receiving_te",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 6,
+    "n_b": 20,
+    "epa_a": 0.49731262296036194,
+    "epa_b": 0.6102849932777282,
+    "diff": -0.11297237031736629
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "BUF off_dropback_epa_pa_minus_nonpa: EPA +0.497 (is_play_action, n=6) vs +0.610 (not is_play_action, n=20) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "BUF",
+     "metric": "off_dropback_epa_pa_minus_nonpa",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:BUF:off_dropback_epa_clean_minus_pressured",
+   "team": "BUF",
+   "metric": "off_dropback_epa_clean_minus_pressured",
+   "topic": "e_qb_mechanisms",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 25,
+    "n_b": 1,
+    "epa_a": 0.6239736862664839,
+    "epa_b": -0.4097665533453615,
+    "diff": 1.0337402396118454
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "insufficient evidence (bucket < 5 video-visible plays)",
+   "prediction": null
+  },
+  {
+   "lesson_id": "charting:BUF:off_epa_motion_minus_nomotion",
+   "team": "BUF",
+   "metric": "off_epa_motion_minus_nomotion",
+   "topic": "c_strengths_weaknesses",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 22,
+    "n_b": 25,
+    "epa_a": 0.2350894692661413,
+    "epa_b": 0.4070834882229132,
+    "diff": -0.17199401895677188
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "BUF off_epa_motion_minus_nomotion: EPA +0.235 (is_motion, n=22) vs +0.407 (not is_motion, n=25) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "BUF",
+     "metric": "off_epa_motion_minus_nomotion",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:BUF:def_run_epa_allowed_light_minus_heavy",
+   "team": "BUF",
+   "metric": "def_run_epa_allowed_light_minus_heavy",
+   "topic": "b_rb_production",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 3,
+    "n_b": 24,
+    "epa_a": 0.44654946118937694,
+    "epa_b": -0.0040774363872289054,
+    "diff": 0.45062689757660584
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "insufficient evidence (bucket < 5 video-visible plays)",
+   "prediction": null
+  },
+  {
+   "lesson_id": "charting:BUF:def_dropback_epa_allowed_blitz_minus_noblitz",
+   "team": "BUF",
+   "metric": "def_dropback_epa_allowed_blitz_minus_noblitz",
+   "topic": "d_defense_scheme",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 13,
+    "n_b": 25,
+    "epa_a": 0.5067625214656651,
+    "epa_b": -0.1289369021485952,
+    "diff": 0.6356994236142604
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "BUF def_dropback_epa_allowed_blitz_minus_noblitz: EPA +0.507 (n_blitzers>0, n=13) vs -0.129 (n_blitzers==0, n=25) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "BUF",
+     "metric": "def_dropback_epa_allowed_blitz_minus_noblitz",
+     "op": ">",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is > 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:HOU:off_run_epa_light_minus_heavy",
+   "team": "HOU",
+   "metric": "off_run_epa_light_minus_heavy",
+   "topic": "b_rb_production",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 3,
+    "n_b": 24,
+    "epa_a": 0.44654946118937694,
+    "epa_b": -0.0040774363872289054,
+    "diff": 0.45062689757660584
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "insufficient evidence (bucket < 5 video-visible plays)",
+   "prediction": null
+  },
+  {
+   "lesson_id": "charting:HOU:off_dropback_epa_pa_minus_nonpa",
+   "team": "HOU",
+   "metric": "off_dropback_epa_pa_minus_nonpa",
+   "topic": "f_receiving_te",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 9,
+    "n_b": 29,
+    "epa_a": -0.02068092990543126,
+    "epa_b": 0.12243512394784987,
+    "diff": -0.14311605385328113
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "HOU off_dropback_epa_pa_minus_nonpa: EPA -0.021 (is_play_action, n=9) vs +0.122 (not is_play_action, n=29) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "HOU",
+     "metric": "off_dropback_epa_pa_minus_nonpa",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:HOU:off_dropback_epa_clean_minus_pressured",
+   "team": "HOU",
+   "metric": "off_dropback_epa_clean_minus_pressured",
+   "topic": "e_qb_mechanisms",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 30,
+    "n_b": 8,
+    "epa_a": 0.3616607620686049,
+    "epa_b": -0.9356665795899229,
+    "diff": 1.2973273416585278
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "HOU off_dropback_epa_clean_minus_pressured: EPA +0.362 (clean, n=30) vs -0.936 (pressured, n=8) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "HOU",
+     "metric": "off_dropback_epa_clean_minus_pressured",
+     "op": ">",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is > 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:HOU:off_epa_motion_minus_nomotion",
+   "team": "HOU",
+   "metric": "off_epa_motion_minus_nomotion",
+   "topic": "c_strengths_weaknesses",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 30,
+    "n_b": 38,
+    "epa_a": 0.019844341733649424,
+    "epa_b": 0.13343709602462872,
+    "diff": -0.1135927542909793
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "HOU off_epa_motion_minus_nomotion: EPA +0.020 (is_motion, n=30) vs +0.133 (not is_motion, n=38) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "HOU",
+     "metric": "off_epa_motion_minus_nomotion",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:HOU:def_run_epa_allowed_light_minus_heavy",
+   "team": "HOU",
+   "metric": "def_run_epa_allowed_light_minus_heavy",
+   "topic": "b_rb_production",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 6,
+    "n_b": 12,
+    "epa_a": -0.7342869014720174,
+    "epa_b": 0.07728627846798723,
+    "diff": -0.8115731799400046
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "HOU def_run_epa_allowed_light_minus_heavy: EPA -0.734 (n_defense_box<=6, n=6) vs +0.077 (n_defense_box>=7, n=12) on charted snaps",
+   "prediction": {
+    "spec": {
+     "team": "HOU",
+     "metric": "def_run_epa_allowed_light_minus_heavy",
+     "op": "<",
+     "min_each_bucket": 10
+    },
+    "rule": "hit if wk14+ REG diff is < 0 with >=10 plays per bucket"
+   }
+  },
+  {
+   "lesson_id": "charting:HOU:def_dropback_epa_allowed_blitz_minus_noblitz",
+   "team": "HOU",
+   "metric": "def_dropback_epa_allowed_blitz_minus_noblitz",
+   "topic": "d_defense_scheme",
+   "status": "quarantined",
+   "mode": "shadow_only",
+   "source": "video-aligned snaps from charting/<game>_plays.csv (scorebug OCR to nflverse pbp) + nflverse pbp/FTN fields",
+   "source_pull": "pbp + FTN in walk_forward/cache, pulled 2026-12-10 09:36 ET",
+   "charted_games": [
+    "2026_01_BUF_HOU"
+   ],
+   "sample": {
+    "n_a": 3,
+    "n_b": 23,
+    "epa_a": -0.08780771129744773,
+    "epa_b": 0.6718695103134383,
+    "diff": -0.759677221610886
+   },
+   "generated_et": "2026-12-10T11:25:12-0500",
+   "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
+   "lesson": "insufficient evidence (bucket < 5 video-visible plays)",
+   "prediction": null
+  },
   {
    "lesson_id": "charting:LA:off_run_epa_light_minus_heavy",
    "team": "LA",
@@ -24,7 +377,7 @@
     "epa_b": 0.1845513616737473,
     "diff": -0.10169973900493895
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA off_run_epa_light_minus_heavy: EPA +0.083 (n_defense_box<=6, n=16) vs +0.185 (n_defense_box>=7, n=5) on charted snaps",
    "prediction": {
@@ -56,7 +409,7 @@
     "epa_b": 0.1787869735250843,
     "diff": -1.4275638111119047
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA off_dropback_epa_pa_minus_nonpa: EPA -1.249 (is_play_action, n=6) vs +0.179 (not is_play_action, n=37) on charted snaps",
    "prediction": {
@@ -88,7 +441,7 @@
     "epa_b": -0.2983492506878574,
     "diff": 0.3145124940653965
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA off_dropback_epa_clean_minus_pressured: EPA +0.016 (clean, n=38) vs -0.298 (pressured, n=5) on charted snaps",
    "prediction": {
@@ -120,7 +473,7 @@
     "epa_b": 0.2276725852016286,
     "diff": -0.3669554448034248
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA off_epa_motion_minus_nomotion: EPA -0.139 (is_motion, n=39) vs +0.228 (not is_motion, n=27) on charted snaps",
    "prediction": {
@@ -152,7 +505,7 @@
     "epa_b": -0.6196078730752971,
     "diff": 0.345988389851586
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA def_run_epa_allowed_light_minus_heavy: EPA -0.274 (n_defense_box<=6, n=15) vs -0.620 (n_defense_box>=7, n=5) on charted snaps",
    "prediction": {
@@ -184,7 +537,7 @@
     "epa_b": -0.10443769567747416,
     "diff": -0.0973961305901416
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "LA def_dropback_epa_allowed_blitz_minus_noblitz: EPA -0.202 (n_blitzers>0, n=14) vs -0.104 (n_blitzers==0, n=7) on charted snaps",
    "prediction": {
@@ -216,7 +569,7 @@
     "epa_b": -0.6196078730752971,
     "diff": 0.345988389851586
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "PHI off_run_epa_light_minus_heavy: EPA -0.274 (n_defense_box<=6, n=15) vs -0.620 (n_defense_box>=7, n=5) on charted snaps",
    "prediction": {
@@ -248,7 +601,7 @@
     "epa_b": -0.2256648051311576,
     "diff": 0.236444694053074
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "PHI off_dropback_epa_pa_minus_nonpa: EPA +0.011 (is_play_action, n=5) vs -0.226 (not is_play_action, n=16) on charted snaps",
    "prediction": {
@@ -280,7 +633,7 @@
     "epa_b": -0.5027790652010642,
     "diff": 0.437601433233338
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "PHI off_dropback_epa_clean_minus_pressured: EPA -0.065 (clean, n=16) vs -0.503 (pressured, n=5) on charted snaps",
    "prediction": {
@@ -312,7 +665,7 @@
     "epa_b": -0.637800029761957,
     "diff": 0.5603282744707235
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "PHI off_epa_motion_minus_nomotion: EPA -0.077 (is_motion, n=28) vs -0.638 (not is_motion, n=14) on charted snaps",
    "prediction": {
@@ -344,7 +697,7 @@
     "epa_b": 0.1845513616737473,
     "diff": -0.10169973900493895
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "PHI def_run_epa_allowed_light_minus_heavy: EPA +0.083 (n_defense_box<=6, n=16) vs +0.185 (n_defense_box>=7, n=5) on charted snaps",
    "prediction": {
@@ -376,12 +729,12 @@
     "epa_b": 0.07359298139085214,
     "diff": -1.0105103012248609
    },
-   "generated_et": "2026-12-10T11:12:46-0500",
+   "generated_et": "2026-12-10T11:25:12-0500",
    "caveat": "in-sample, 1-3 games; box/PA/motion/blitz come from FTN charting matched to the video snap, not hand-tagged from the broadcast",
    "lesson": "insufficient evidence (bucket < 5 video-visible plays)",
    "prediction": null
   }
  ],
- "n_testable": 11,
- "n_insufficient": 1
+ "n_testable": 19,
+ "n_insufficient": 5
 }
