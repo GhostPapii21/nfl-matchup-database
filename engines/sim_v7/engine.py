@@ -467,6 +467,21 @@ class DrivePool:
                 self.weights = np.clip(self.weights, 0.25, 2.5)
 
 
+YARD_STATS = {"rushyds", "recyds", "passyds"}
+
+
+def publish_drive_stat(stat, values):
+    """A game total for passing, rushing, or receiving yards is never negative.
+
+    A tackle for loss still reduces a positive game. Only a game that finished
+    below zero is published as zero. Counts and scores are left as drawn.
+    """
+    values = np.asarray(values, dtype=np.float32)
+    if stat in YARD_STATS:
+        return np.maximum(values, 0)
+    return values
+
+
 def _drive_weights(weights, off_points, factor):
     """Move a points factor into which historical drive is drawn.
 
@@ -542,7 +557,7 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
     out = {}
     for ti, t in enumerate(teams):
         for j, (g, s) in enumerate(pools[ti].keys):
-            out[f"{g}|{s}"] = acc[ti][:, j]
+            out[f"{g}|{s}"] = publish_drive_stat(s, acc[ti][:, j])
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
