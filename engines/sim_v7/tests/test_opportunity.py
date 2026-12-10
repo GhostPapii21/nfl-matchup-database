@@ -64,8 +64,27 @@ def test_fill_reserve_no_change_when_full_and_caps_single_back():
 
 
 def test_engine_uses_fill_reserve_for_carries_only():
+    import ast
     import inspect
     from engines.sim_v7 import engine as E
-    src=inspect.getsource(E.mc_batch)
-    assert "fill_reserve=RUSH_FILL_RESERVE" in src and src.count("fill_reserve")==1
+
+    tree = ast.parse(inspect.getsource(E.mc_batch))
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute) and n.func.attr == "allocate_means"]
+    by_input = {ast.unparse(n.args[0]): n for n in calls}
+    targets = by_input["_coverage_share_means(ctx, rec_ids, adj)"]
+    carries = by_input["_shares(ctx, 'car', 'ra', rush_ids)"]
+    v3_carries = by_input["hist"]
+    assert len(calls) == len(by_input) == 3
+    assert not any(k.arg == "fill_reserve" for k in targets.keywords)
+    assert ast.unparse(targets.args[1]) == "rec_ids"
+    assert ast.unparse(next(k.value for k in targets.keywords if k.arg == "recent_five")) == "OW.shares(ctx, rec_ids, 'target')"
     assert E.RUSH_FILL_RESERVE is True
+    for call, fill in ((carries, "RUSH_FILL_RESERVE"), (v3_carries, "True")):
+        assert ast.unparse(call.args[1]) == "rush_ids"
+        keywords = {k.arg: ast.unparse(k.value) for k in call.keywords}
+        assert keywords["fill_reserve"] == fill and keywords["reserve"] == "0.02"
+    guards = [n for n in ast.walk(tree) if isinstance(n, ast.If) and
+              ast.unparse(n.test) == "RB_V3 and rush_ids and rb_mask.any()"]
+    assert len(guards) == 1
+    assert any(v3_carries in ast.walk(statement) for statement in guards[0].body)
