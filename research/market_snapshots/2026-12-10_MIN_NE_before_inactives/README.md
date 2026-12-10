@@ -1,0 +1,12 @@
+# Vikings–Patriots before official inactives, 2026-12-10
+
+**Research only; not a production forecast lock.** This independent run finished at 3:08:04 p.m. ET (20:08:04Z), before the expected official-inactives window and 8:15 p.m. kickoff. It is not a reconstruction of a 12:54 p.m. forecast: that time belongs to one quote source.
+
+- Exact native SIM V7 code: `f01f4364e08d8287f02eb517e5b145bf6cb19954` (includes merged GR #265, not candidate #258).
+- The actual PBP and weekly roster bytes match the native board's declared publisher hashes. The history ends in Week 13; the evaluated game is absent. The protected path verified recall; Bias produced zero draws (ineligible calibration).
+- MC and GR each drew 100,000 accepted trials per primary scenario, plus 100,000 separately in each method's residual. Team score settlement passed for these GR draws, but GR still produced fractional receptions. GR is not used for the price comparison. The CSV uses MC only, weighting the four exhaustive scenario groups by native occurrence frequencies.
+- 19 players modeled, covering the five requested markets where supported. The player census shows every unmodeled roster entry rather than imputing zero; preliminary roster labels are not the official inactives. 18 distinct player names were priced across sources. Combined-yards quotes were captured for three players at FanDuel only in the available archive. Model combined yards are formed within each draw.
+- Price observations are not synchronized: earlier direct export, 12:54 p.m. ET Edge Labs book board, and a fresh 3:07 p.m. ET public Pinnacle pull. The latter has receipt time but no per-quote time; direct FanDuel and DraftKings repull returned 403. BetMGM comparison prices were available from existing snapshots, not a fresh direct feed. Do not infer an unobserved book quote.
+- Exact scenario histograms preserve probabilities at every integer and half-integer line. Midpoints in the saved bins represent open intervals, not simulated point values. Use raw `projections.json.gz` for distribution summaries. The baseline research quote table does not assign a play recommendation or place a wager.
+
+For the after-inactives check preserve the original input archive, confirm both official club lists, bind their bytes and identities, retain the same PBP, roster, code and seed, and save results under a distinct run. Compare MC at the original line first; only then compare the new line and book price. If a source or identity cannot be verified, report it explicitly.
