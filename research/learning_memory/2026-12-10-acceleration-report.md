@@ -19,7 +19,7 @@ Projection readiness: **false**
 | Hosted GitHub/Render execution | BLOCKED | No verifiable current hosted run receipts, provider execution IDs, durable-memory hashes or recovery receipts were available in repository artifacts. No hosted jobs were launched. |
 | Nine-cell acceptance | BLOCKED | The runner has a nine-cell receipt gate, but current Bias calibration is ineligible, existing GR cells failed in the prior run, and MN–NE model data cutoff is Nov. 24. No new nine-cell run was certified. |
 | MIN–NE pregame package | PARTIAL / NOT READY | Official final injury report and kickoff were checked; historical packet is stale and no current market/weather lock or accepted nine-cell results exist. Do not publish as certified projections. |
-| Merge/Linear closure | NOT STARTED | Changes are local and uncommitted pending broad regression rerun and review. No PR was merged and no issue was closed. |
+| Merge/Linear closure | BLOCKED ON ACCEPTANCE | Draft PR [#268](https://github.com/GhostPapii21/nfl-matchup-database/pull/268) is open at `0ec694e9ca39b244be0427c1f2a8fee1742b2133`. No merge or issue closure: historical paired data, full recall certification, hosted execution, and game-day acceptance remain open. |
 
 ## Combined-yard data accounting
 
@@ -35,7 +35,7 @@ Environment: `/private/tmp/nfl-intel-venv/bin/python` with `PYTHONPATH=.`.
 - `pytest -q -p no:cacheprovider engines/sim_v7/tests/test_exact_team_scores.py engines/sim_v7/tests/test_calibration_gate_integrity.py engines/sim_v7/tests/test_operational_bias_refusal.py engines/sim_v7/tests/test_acceptance_receipt.py engines/sim_v7/tests/test_gr_integer_drives.py` — **37 passed**.
 - Broad `pytest -q -p no:cacheprovider engines/sim_v7/tests tests/test_learning_memory.py tests/test_gamebook_intelligence.py postgame_review/tests` — **239 passed** on final rerun. The earlier 237/2 run exposed stale application expectations; corrected the assertions and refined rejection reason ordering, then reran successfully.
 - `compileall` for changed Python modules — **passed**.
-- `git diff --check` — **passed** before final test updates; rerun before commit.
+- `git diff --check` — **passed** before branch publication.
 
 ## Game-day source state
 
@@ -45,9 +45,8 @@ The checked-in intelligence packet’s forecast lock is Dec. 9 at 12:00 UTC and 
 
 ## Remaining executable work
 
-1. Rerun the broad suites after the corrected lesson expectations.
-2. Add a writer-side paired-draw export from new SIM V7 runs; do not reconstruct historical dependence from quantiles.
-3. Expand recall certification across all six engines and every production publication route without overlapping PR #246.
-4. Wait for Grok’s GR/Bias/Render changes, then independently execute the full transition, calibration, nine-cell and hosted persistence tests.
-5. Refresh game-day inputs and only lock baseline/learning forecasts if the full gates are met.
+1. Add a writer-side paired-draw export from new SIM V7 runs; do not reconstruct historical dependence from quantiles.
+2. Expand recall certification across all six engines and every production publication route without overlapping PR #246.
+3. Wait for Grok’s GR/Bias/Render changes, then independently execute the full transition, calibration, nine-cell and hosted persistence tests.
+4. Refresh game-day inputs and only lock baseline/learning forecasts if the full gates are met.
 
