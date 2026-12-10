@@ -422,14 +422,47 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
 
 # --------------------------------------------------------------------------------------------- GR
 class DrivePool:
-    def __init__(self, ctx, opp_ctx=None, defensive: dict | None = None, min_n: int = 12):
+    def __init__(self, ctx, opp_ctx=None, defensive: dict | None = None, min_n: int = 12,
+                 exact_scores: bool = False):
         d = ctx.drives
+        if exact_scores:
+            from .gr_scoring import score_ledger
+            pbp = D.load_pbp()
+            ledgers = {gid: score_ledger(pbp[pbp.game_id == gid], gid) for gid in ctx.game_ids}
+            eligible = []
+            scores = []
+            for row in d.itertuples():
+                points = ledgers[row.game_id].get(row.fixed_drive)
+                keep = points is not None and points[0] == ctx.team
+                eligible.append(keep)
+                if keep:
+                    scores.append(points[1:])
+            d = d.loc[eligible].copy()
+            if len(d) < min_n:
+                raise ValueError(f"{ctx.team}: insufficient reconciled regulation drives")
+            d[["off_pts", "def_pts"]] = np.asarray(scores, np.int64)
+            throws = pbp[(pbp.posteam == ctx.team) & (pbp.qtr <= 4)
+                         & (pbp.pass_attempt == 1) & (pbp.sack != 1)
+                         & (pbp.two_point_attempt != 1)]
+            source_td = throws.groupby(["game_id", "fixed_drive"]).pass_touchdown.sum()
+            ids = list(zip(d.game_id, d.fixed_drive))
+            pass_td = source_td.reindex(ids, fill_value=0).to_numpy()
+            if not np.isin(pass_td, [0, 1]).all():
+                raise ValueError(f"{ctx.team}: unsupported drive pass touchdown count")
+            self.pass_td = pass_td.astype(np.int64)
+            # Fail closed if any assigned scoring drive was lost in the context join.
+            for gid, ledger in ledgers.items():
+                expected = np.asarray([p[1:] for p in ledger.values() if p[0] == ctx.team],
+                                      dtype=np.int64).reshape(-1, 2).sum(axis=0)
+                actual = d.loc[d.game_id == gid, ["off_pts", "def_pts"]].sum().to_numpy()
+                if not np.array_equal(actual, expected):
+                    raise ValueError(f"{gid}/{ctx.team}: scoring drives lost in replay join")
         self.keys = stat_keys(ctx)
         cols = [f"{g}|{s}" for g, s in self.keys]
         self.S = d[cols].to_numpy(np.float32)
         self.dur = d.dur.to_numpy(np.float64)
-        self.off = d.off_pts.to_numpy(np.float32)
-        self.dfp = d.def_pts.to_numpy(np.float32)
+        self.off = d.off_pts.to_numpy(np.int64 if exact_scores else np.float32)
+        self.dfp = d.def_pts.to_numpy(np.int64 if exact_scores else np.float32)
         b = np.where(d.state <= -8, 0, np.where(d.state >= 8, 2, 1))
         h = d.half.to_numpy()
         self.pools = {}
@@ -474,17 +507,21 @@ def _weighted_choice(rng, pool_idx, weights, k):
 
 
 def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
-             lesson_points: dict | None = None) -> dict:
+             lesson_points: dict | None = None, exact_scores: bool = False) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
-                       defensive=defenses.get(t)) for t in teams]
+                       defensive=defenses.get(t), exact_scores=exact_scores) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
+    if exact_scores:
+        raw_pass_td = np.zeros((n, 2), np.int64)
+        yard_factors = [np.asarray([p.def_factor_yards if stat.endswith("yds") else 1.0
+                                   for _, stat in p.keys], dtype=np.float32) for p in pools]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
     poss = first.copy()
-    score = np.zeros((n, 2), np.float32)
-    qpts = np.zeros((n, 2, 4), np.float32)
+    score = np.zeros((n, 2), np.int64 if exact_scores else np.float32)
+    qpts = np.zeros((n, 2, 4), dtype=score.dtype)
     for _ in range(max_iter):
         active = elapsed < 3600
         if not active.any():
@@ -508,20 +545,46 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             cross = (st < 1800) & (end >= 1800)
             end = np.where(cross, 1800.0, np.minimum(end, 3600.0))
             q = np.minimum(((end - 1e-6) // 900).astype(int), 3)
-            off = P.off[idx] * P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0))
+            off = (P.off[idx] if exact_scores else
+                   P.off[idx] * P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0)))
             dfp = P.dfp[idx]
             score[m, t] += off
             score[m, 1 - t] += dfp
             qpts[m, t, q] += off
             qpts[m, 1 - t, q] += dfp
-            acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
+            if exact_scores:
+                raw_pass_td[m, t] += P.pass_td[idx]
+                acc[t][m] += P.S[idx] * yard_factors[t]
+            else:
+                acc[t][m] += P.S[idx] * np.float32(P.def_factor_yards)
             elapsed[m] = end
             poss[m] = np.where(cross, 1 - first[m], 1 - t)
             active = elapsed < 3600
+    if exact_scores and not np.array_equal(qpts.sum(axis=2), score):
+        raise AssertionError("exact GR quarter scores do not sum to final team scores")
     out = {}
     for ti, t in enumerate(teams):
         for j, (g, s) in enumerate(pools[ti].keys):
             out[f"{g}|{s}"] = acc[ti][:, j]
+        if exact_scores:
+            vectors = [(g, s, out[f"{g}|{s}"]) for g, s in pools[ti].keys]
+            if any(np.any(v != np.floor(v)) or np.any(v < 0)
+                   for _, stat, v in vectors if not stat.endswith("yds")):
+                raise ValueError(f"{t}: noninteger or negative historical player count")
+            for g, stat, v in vectors:
+                if stat == "rec" and np.any(v > out[f"{g}|tgt"]):
+                    raise ValueError(f"{t}/{g}: historical receptions exceed targets")
+            total = raw_pass_td[:, ti]
+            out[f"{t}|gr_source_pass_td"] = total
+            # Receivers/passers omitted from the modeled roster are accounted
+            # separately. A negative residual indicates inconsistent evidence.
+            for stat in ("passtd", "rectd"):
+                named = sum((v.astype(np.int64) for _, s, v in vectors if s == stat),
+                            start=np.zeros(n, np.int64))
+                residual = total - named
+                if np.any(residual < 0):
+                    raise ValueError(f"{t}: named {stat} exceed source pass touchdowns")
+                out[f"{t}|gr_unrepresented_{stat}"] = residual
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -629,6 +692,10 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
         shift = float((draw.get(opp) or {}).get("inside_rb_shift") or 0.0)
         plan["lesson_rb_rush_factor"] = 1.0 - max(0.0, shift)
         plan["lesson_points_factor"] = points_factor(plan, shift)
+    from .gr_scoring import MODE as EXACT_GR_MODE
+    if game.get("gr_scoring_mode") not in (None, EXACT_GR_MODE):
+        raise ValueError("unsupported GR scoring mode")
+    exact_gr = game.get("gr_scoring_mode") == EXACT_GR_MODE
     collect = list(scenarios)
     if include_residual and RESIDUAL_SCENARIO not in collect:
         collect = list(collect) + [RESIDUAL_SCENARIO]
@@ -651,7 +718,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                 b = mc_batch(ctxs, plans, batch, rng)
             else:
                 b = gr_batch(ctxs, batch, rng, defenses=defenses,
-                             lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans})
+                             lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans},
+                             exact_scores=exact_gr)
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
@@ -702,6 +770,15 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                scenario_frequency=scenario_frequency,
                                primary_scenarios=list(scenarios),
                                residual_scenario=RESIDUAL_SCENARIO if include_residual else None)
+        if method == "gr" and exact_gr:
+            results[method]["scoring_replay"] = dict(mode=EXACT_GR_MODE, research_only=True,
+                calibrated=False, scores_conserved=True, legacy_score_multipliers_applied=False,
+                exact_player_counts=True,
+                pass_td_source_residuals={s: {t: {k: int(cell["X"][f"{t}|gr_{k}"].sum())
+                                                     for k in ("source_pass_td", "unrepresented_passtd",
+                                                               "unrepresented_rectd")}
+                                               for t in ctxs}
+                                          for s, cell in cells.items() if cell["X"]})
         log(f"  {game['game_id']} {method}: raw={raw} accepted={have} freq={scenario_frequency} in {results[method]['seconds']}s")
     return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog)
 
