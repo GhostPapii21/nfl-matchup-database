@@ -10,13 +10,13 @@ def test_quarantine_is_a_learned_failure_and_the_accepted_shift_is_the_weight():
     defense = [row for row in chrono["lessons"] if row["engine"] == "defense"]
     failures = [row for row in defense if row["result"] == "learned_failure"]
     kept = [row for row in defense if row["result"] == "kept"]
+    unverified = [row for row in defense if row["result"] == "active_unverified_timing"]
     assert len(failures) == 35
-    assert len(kept) == 2
+    assert len(kept) == 0
+    assert len(unverified) == 2
+    assert all(row["draw_weight"] == 0.0 for row in unverified)
     assert all(row["draw_weight"] == 0.0 for row in failures)
-    assert {row["signal_id"] for row in kept} == {
-        "short_gain_tackler_limits_explosives",
-        "inside_receiving_back_strength_persists",
-    }
+    assert all(row["activation_timeline_valid"] for row in kept)
     dates = [row["evidence_as_of"] for row in chrono["lessons"]]
     assert dates == sorted(dates)
     index = import_postmortems(default_postmortem_dir())
@@ -25,6 +25,6 @@ def test_quarantine_is_a_learned_failure_and_the_accepted_shift_is_the_weight():
     assert index["postmortems"][-1]["date"] == "2026-11-06"
     assert all(row["sha256"] for row in index["postmortems"])
     packet = build_packet("2026_14_MIN_NE", "2026-12-09T12:10:00+00:00")
-    assert packet["sides"]["MIN"]["production_weight"] == 0.03
-    assert packet["sides"]["MIN"]["production_weight_changed"] is True
+    assert packet["sides"]["MIN"]["production_weight"] == 0.0
+    assert packet["sides"]["MIN"]["production_weight_changed"] is False
     assert packet["projection_ready"] is False

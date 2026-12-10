@@ -11,7 +11,7 @@ import os
 import re
 from pathlib import Path
 
-from engines.learning_memory import current_lessons
+from engines.learning_memory import activation_timeline_valid, current_lessons
 
 WINDOW_START = "2026-10-26"
 WINDOW_END = "2026-11-06"
@@ -20,6 +20,13 @@ DATE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
 
 def learned_from(lesson):
     """The result the evidence already supports. Not a new claim."""
+    if lesson["status"] == "active" and not activation_timeline_valid(lesson):
+        return {
+            "result": "active_unverified_timing",
+            "draw_weight": 0.0,
+            "reason": "active row lacks a valid evidence-to-activation chronology",
+            "reopen_when": "append evidence availability, training, validation, approval, and activation timestamps",
+        }
     if lesson["status"] == "active" and lesson.get("holdout_improved"):
         return {
             "result": "kept",
@@ -47,6 +54,7 @@ def chronology(doc):
             "signal_id": lesson["signal_id"],
             "engine": lesson["engine"],
             "status": lesson["status"],
+            "activation_timeline_valid": activation_timeline_valid(lesson),
             "support_n": lesson["support_n"],
             "oppose_n": lesson["oppose_n"],
             "holdout_n": lesson.get("holdout_n"),
@@ -63,6 +71,7 @@ def chronology(doc):
         "lessons": rows,
         "kept": sum(row["result"] == "kept" for row in rows),
         "learned_failures": sum(row["result"] == "learned_failure" for row in rows),
+        "active_unverified_timing": sum(row["result"] == "active_unverified_timing" for row in rows),
     }
 
 

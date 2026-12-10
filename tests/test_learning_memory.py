@@ -37,6 +37,13 @@ def _lesson(**overrides):
         "week_span": 5,
         "source_game_ids": ["g1"],
         "evidence_as_of": "2026-10-01T21:00:00Z",
+        "evidence_available_at": "2026-10-01T21:00:00Z",
+        "training_cutoff": "2026-10-02T00:00:00Z",
+        "validation_cutoff": "2026-10-03T00:00:00Z",
+        "approved_at": "2026-10-04T00:00:00Z",
+        "activated_at": "2026-10-05T00:00:00Z",
+        "memory_version": "learning-memory/1",
+        "evidence_refs": ["g1"],
         "weight": -0.02,
         "shrink_k": 8.0,
         "status": "active",
@@ -121,6 +128,40 @@ def test_future_lesson_is_rejected_not_applied():
     assert probability == 0.5
 
 
+def test_activation_after_forecast_is_rejected():
+    doc = empty_ledger()
+    append_lesson(doc, _lesson(activated_at="2026-10-09T00:00:00Z"))
+    receipt = recall(
+        doc, engine="passing_yards", subject_role="quarterback", subject_id="qb",
+        situation="prior_sack_rate_above_league", forecast_at="2026-10-08T15:00:00Z",
+        kickoff="2026-10-08T17:00:00Z", features=_features(),
+    )
+    assert receipt["lessons"][0]["disposition"] == "rejected"
+    assert receipt["lessons"][0]["reason"] == "lesson_not_active_at_lock"
+
+
+def test_active_legacy_lesson_without_timeline_is_not_applied():
+    doc = empty_ledger()
+    legacy = _lesson()
+    for key in ("evidence_available_at", "training_cutoff", "validation_cutoff", "approved_at",
+                "activated_at", "memory_version", "evidence_refs"):
+        legacy.pop(key)
+    doc["lessons"].append(legacy)
+    receipt = recall(
+        doc, engine="passing_yards", subject_role="quarterback", subject_id="qb",
+        situation="prior_sack_rate_above_league", forecast_at="2026-10-08T15:00:00Z",
+        kickoff="2026-10-08T17:00:00Z", features=_features(),
+    )
+    assert receipt["lessons"][0]["disposition"] == "rejected"
+    assert receipt["lessons"][0]["reason"] == "activation_timeline_unverified"
+
+
+def test_inverted_activation_chronology_cannot_be_appended():
+    with pytest.raises(ValueError, match="chronology"):
+        append_lesson(empty_ledger(), _lesson(approved_at="2026-10-04T00:00:00Z",
+                                               activated_at="2026-10-03T00:00:00Z"))
+
+
 def test_duplicate_and_immutable_memory(tmp_path):
     doc = empty_ledger()
     first = append_lesson(doc, _lesson())
@@ -132,6 +173,15 @@ def test_duplicate_and_immutable_memory(tmp_path):
     doc["lessons"][0]["claim"] = "changed"
     with pytest.raises(ValueError, match="immutable"):
         save(path, doc)
+
+
+def test_append_only_history_rejects_truncation(tmp_path):
+    path = tmp_path / "ledger.json"
+    doc = empty_ledger()
+    append_lesson(doc, _lesson())
+    save(path, doc)
+    with pytest.raises(ValueError, match="cannot be deleted or truncated"):
+        save(path, empty_ledger())
 
 
 def test_revision_quarantines_without_erasing_history():

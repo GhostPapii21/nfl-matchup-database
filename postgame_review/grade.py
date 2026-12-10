@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from . import boxscore as B
+from . import combined_yards as CY
 from . import data as D
 
 PLAYER_MARKETS = ["rec_yds", "receptions", "rush_yds", "pass_yds"]
@@ -60,10 +61,24 @@ def _box(season):
     return B.player_games(season)
 
 
-def build() -> pd.DataFrame:
+def build(paired_draws: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Build player/team grades. Combined yards require paired trial evidence.
+
+    Historical marginal quantile grids do not encode rushing/receiving
+    dependence. They are therefore not combined. Supply an immutable paired
+    archive (or POSTGAME_PAIRED_DRAWS) to produce combined-yards grades.
+    """
     e = engine_rows()
     rows = []
     box = {s: _box(s).drop_duplicates(["game_id", "player_id"]).set_index(["game_id", "player_id"]) for s in (2025, 2026)}
+    paired = D.paired_player_draws() if paired_draws is None else paired_draws
+    paired_rows = CY.forecast_rows(paired) if paired is not None and len(paired) else pd.DataFrame()
+    paired_by_key = {}
+    for row in paired_rows.itertuples():
+        key = (row.game_id, row.player_id)
+        if key in paired_by_key:
+            raise ValueError(f"ambiguous paired combined forecast for {key}: multiple executions")
+        paired_by_key[key] = row
     keyed = {(r.game_id, r.player_id, r.market): r for r in e.itertuples()}
     players = e[e.market.isin(PLAYER_MARKETS + ["rec_td", "rush_td"])][["season", "week", "game_id", "team", "player_id"]].drop_duplicates(["game_id", "player_id"])
     for p in players.itertuples():
@@ -93,11 +108,16 @@ def build() -> pd.DataFrame:
                          "vol_proj": None if v is None else float(np.median(v.mc_q)),
                          "actual": actual({"rec_yds": "rec_yds", "receptions": "receptions", "rush_yds": "rush_yds",
                                            "pass_yds": "pass_yds"}[mk], mk)})
-        if "rec_yds" in grids and "rush_yds" in grids:
-            q = _sum_grid(grids["rec_yds"], grids["rush_yds"])
+        paired_row = paired_by_key.get((p.game_id, p.player_id))
+        if paired_row is not None:
+            q = np.sort(np.asarray(paired_row.q, dtype=float))
             rows.append({**base, "market": "combined_yds", "q": q, "proj_med": q_at(q, .5), "proj_p10": q_at(q, .1),
-                         "proj_p90": q_at(q, .9), "proj_mean": float(np.mean(q)), "vol_proj": None,
-                         "actual": (actual("rec_yds", "rec_yds") + actual("rush_yds", "rush_yds"))})
+                         "proj_p90": q_at(q, .9), "proj_mean": float(np.mean(paired_row.draws)), "vol_proj": None,
+                         "actual": (actual("rec_yds", "rec_yds") + actual("rush_yds", "rush_yds")),
+                         "paired_trial_count": int(paired_row.trial_count), "paired_execution_id": paired_row.execution_id,
+                         "forecast_at": paired_row.forecast_at, "source_cutoff": paired_row.source_cutoff,
+                         "paired_seed": int(paired_row.seed), "paired_input_hash": paired_row.input_hash,
+                         "paired_code_sha": paired_row.code_sha})
         ptd = []
         for mk in ("rec_td", "rush_td"):
             r = keyed.get((p.game_id, p.player_id, mk))
