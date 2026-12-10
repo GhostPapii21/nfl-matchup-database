@@ -342,15 +342,34 @@ def _player_series(X: dict, ctx) -> dict:
     return res
 
 
+def _exact_team_score_status(X, cfg):
+    """A realized score must stay on football's integer lattice before settlement."""
+    for team in (cfg["home"], cfg["away"]):
+        periods = [np.asarray(X[f"{team}|q{i}"], dtype=np.float64) for i in (1, 2, 3, 4)]
+        total = np.asarray(X[f"{team}|pts"], dtype=np.float64)
+        if any(not x.size or not np.all(np.isfinite(x) & (x >= 0) & (x == np.floor(x)))
+               for x in [total, *periods]):
+            return "REFUSED_INVALID_TEAM_SCORE_DRAWS"
+        if any(x.shape != total.shape for x in periods) or not np.array_equal(total, sum(periods)):
+            return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    return "OK"
+
+
 def _game_records(X, cfg, fav, dog, lines):
     h, a = cfg["home"], cfg["away"]
     recs = []
+    status = _exact_team_score_status(X, cfg)
     hq = np.stack([X[f"{h}|q{i}"] for i in (1, 2, 3, 4)], 1)
     aq = np.stack([X[f"{a}|q{i}"] for i in (1, 2, 3, 4)], 1)
     series = {f"{h}_points": X[f"{h}|pts"], f"{a}_points": X[f"{a}|pts"], "total_points": X[f"{h}|pts"] + X[f"{a}|pts"],
               "home_margin": X[f"{h}|pts"] - X[f"{a}|pts"], f"{h}_1h_points": hq[:, :2].sum(1), f"{a}_1h_points": aq[:, :2].sum(1)}
     for i in range(4):
         series[f"{h}_q{i+1}_points"], series[f"{a}_q{i+1}_points"] = hq[:, i], aq[:, i]
+    if status != "OK":
+        return [dict(player_id=None, market=k, distribution=None, line_probabilities=[],
+                     execution_status=status)
+                for k in [*series, *(f"q{i}_winner" for i in (1, 2, 3, 4)),
+                          "1h_winner", "game_winner_regulation"]]
     for k, v in series.items():
         lp = []
         if k == "total_points" and "total" in lines:
@@ -455,8 +474,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
                                     input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=R["execution_status"]))
             continue
+        exact_scores = "OK"
         for s, cell in R["cells"].items():
             X = cell["X"]
+            score_status = _exact_team_score_status(X, cfg)
+            if exact_scores == "OK" and score_status != "OK":
+                exact_scores = score_status
             is_res = bool(cell.get("is_residual"))
             common = dict(game_id=game_id, method=method, scenario=s, trial_count=cell["trial_count"], seed=R["seed"],
                           input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=cell["execution_status"],
@@ -466,7 +489,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             bucket = residual_records if is_res else records
             for r in _game_records(X, cfg, run["fav"], run["dog"], lines):
                 cs = _calib_status(method, r["market"], calib, is_res)
-                bucket.append(dict(common, **r, calibration_status=cs))
+                bucket.append({**common, **r, "calibration_status": cs})
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     cs = _calib_status(method, mk, calib, is_res)
@@ -492,7 +515,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             lp = []
             if draws is not None and pid is not None:
                 lp = E.line_probs(draws, lines.get((pid, mk), []))
-            elif draws is not None and mk == "total_points" and "total" in lines:
+            elif draws is not None and exact_scores == "OK" and mk == "total_points" and "total" in lines:
                 lp = E.line_probs(draws, lines["total"]["lines"])
             row = dict(game_id=game_id, method=method, scenario="unconditional",
                        trial_count=sum(c["trial_count"] for c in R["cells"].values()),
@@ -512,6 +535,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 row.update(player_id=pid, player_name=nm, team=team, position=pos, market=mk)
             else:
                 row.update(player_id=None, market=mk)
+                if exact_scores != "OK":
+                    row.update(execution_status=exact_scores, distribution=None)
             unconditional_records.append(row)
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
