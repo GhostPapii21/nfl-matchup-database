@@ -53,3 +53,12 @@ def test_shape_errors_refuse_before_team_arithmetic(case):
         x["A|q1"] = np.asarray([[8.0]])
     rows = cli._game_records(x, CFG, "A", "B", LINES)
     assert all(row["execution_status"] == "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS" for row in rows)
+
+
+def test_zero_weight_scenario_never_materializes_team_series():
+    result = {"scenario_frequency": {"live": 1, "excluded": 0},
+              "cells": {"live": {"X": {"points": np.asarray([11])}},
+                        "excluded": {"X": {"unexpected": True}}}}
+    rows = cli._unconditional_from_cells(result, lambda x: {"total_points": x["points"]})
+    assert len(rows) == 1
+    assert rows[0]["draws"].tolist() == [11]
