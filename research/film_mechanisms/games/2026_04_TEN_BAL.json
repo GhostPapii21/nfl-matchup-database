@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_TEN_BAL",
+ "week": 4,
+ "away": "TEN",
+ "home": "BAL",
+ "score": "TEN 18.0 - BAL 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "1MzoImgClWQ",
+  "published_at_utc": "2026-10-04T20:48:08Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offense / Defense**: Titans offense in pistol/shotgun; Ravens base/nickel look."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure**: Titans utilize 5-man slide protection. Ravens rush four; interior pressure forces Tennessee QB Cam Ward to slide right."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactic / Route**: Under pressure, Ward attempts an off-platform shovel/flick pass into the flat."
+   },
+   {
+    "label": "observed",
+    "text": "Category**: Turnover / Pressure-forced interception."
+   },
+   {
+    "label": "observed",
+    "text": "Offense / Defense**: Ravens in heavy goal line formation with TE Mark Andrews and multi-TE/heavy personnel; Titans in goal line defense."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane / Blocking Scheme**: Designed inside power/zone lead to the left side. Tight end seal on the edge, pulling lead block creates a crease inside the C-gap."
+   },
+   {
+    "label": "observed",
+    "text": "Offense / Defense**: Titans in spread shotgun formation; Ravens showing off-coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactic / Route**: Wide receiver screen out wide to Wan'Dale Robinson. Perimeter receivers execute stalk/crack blocks to create an open alley along the boundary."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure**: 5-man standard pass protection. Ravens drop seven into intermediate zone coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Offense / Defense**: Titans heavy goal-line package with two tight ends inline; Ravens stacked 8-man box."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane / Blocking Scheme**: Lead zone dive behind tight end Daniel Bellinger and left guard. Center and left tackle double-team the 1-technique defensive tackle to generate push into the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactic / Route**: Ravens 3-receiver bunch/spacing concept. Lamar Jackson throws a quick timing slant/hitch to WR Devontez Walker between zones."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TEN": {
+    "plays": 62,
+    "epa_play": -0.05,
+    "success": 0.403,
+    "third_down": "2/10",
+    "pressure_rate_allowed": 0.15,
+    "blitz_rate_faced": 0.125,
+    "rush_ypc": 2.64,
+    "avg_box_vs_run": 6.27,
+    "play_action_rate": 0.175,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:46",
+      "down": 2,
+      "yds": 33,
+      "desc": "(:46) (Shotgun) 1-C.Ward pass deep right to 14-C.Tate to BAL 37 for 33 yards (14-K.Hamilton). FUMBLES (14-K.Hamilton), RECOVERED by BAL-24-M.Starks at BAL 35."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:51",
+      "down": 4,
+      "yds": 33,
+      "desc": "(1:51) (Shotgun) 1-C.Ward pass deep left to 14-C.Tate to BAL 3 for 33 yards (24-M.Starks) [15-M.Green]."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:06",
+      "down": 1,
+      "yds": 22,
+      "desc": "(10:06) (Shotgun) 1-C.Ward pass deep left to 14-C.Tate to BAL 24 for 22 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:15",
+      "down": 2,
+      "yds": 22,
+      "desc": "(11:15) (Shotgun) 1-C.Ward pass deep middle to 5-E.Ayomanor to BAL 35 for 22 yards (14-K.Hamilton; 0-R.Smith)."
+     }
+    ]
+   },
+   "BAL": {
+    "plays": 62,
+    "epa_play": 0.121,
+    "success": 0.435,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.121,
+    "blitz_rate_faced": 0.242,
+    "rush_ypc": 3.03,
+    "avg_box_vs_run": 6.41,
+    "play_action_rate": 0.182,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "04:44",
+      "down": 1,
+      "yds": 52,
+      "desc": "(4:44) (Shotgun) 8-L.Jackson pass deep right to 4-Z.Flowers to TEN 5 for 52 yards (50-C.Barton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:34",
+      "down": 2,
+      "yds": 28,
+      "desc": "(5:34) (Shotgun) 8-L.Jackson pass short left to 7-R.Bateman to BAL 43 for 28 yards (24-A.Taylor)."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:37",
+      "down": 1,
+      "yds": 25,
+      "desc": "(13:37) 8-L.Jackson pass deep left to 88-M.Hibner to TEN 30 for 25 yards (24-A.Taylor)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:08",
+      "down": 1,
+      "yds": 23,
+      "desc": "(14:08) (Shotgun) 8-L.Jackson pass short middle to 4-Z.Flowers to TEN 14 for 23 yards (18-C.Flott)."
+     }
+    ]
+   }
+  }
+ }
+}

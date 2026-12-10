@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_11_ARI_KC",
+ "week": 11,
+ "away": "ARI",
+ "home": "KC",
+ "score": "ARI 7.0 - KC 34.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "WwsNx--B79g",
+  "published_at_utc": "2026-11-22T21:29:55Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, schemes, protection/pressure details, and explosive plays:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Scheme:** Chiefs run a zone split/lead concept out of shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Emmett Johnson presses the interior B-gap/off-tackle right side behind pulling/sealing blocks before bouncing through arm tackles."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Standard 4-man Cardinals front with linebackers flowing to the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Scheme:** Chiefs call a designed screen pass to RB Emmett Johnson out of shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** 4-man rush from Arizona; clean pocket allowing Mahomes to step up."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Scheme:** Chiefs red-zone 3rd & 6 shotgun snap."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Arizona rushes 4; Chiefs offensive line provides a firm pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chiefs dial up blitz pressure off the edge/interior; Josh Johnson\u2019s throw is batted at the line of scrimmage, forcing an incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone handoff straight up the A/B-gap crease."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes:** Rashee Rice works across the field on a drag/shallow cross against soft zone coverage for a first-down catch-and-run."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Scheme:** Chiefs goal-line split-back/under-center counter."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 56,
+    "epa_play": -0.139,
+    "success": 0.393,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.167,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 3.55,
+    "avg_box_vs_run": 6.75,
+    "play_action_rate": 0.139,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "13:39",
+      "down": 3,
+      "yds": 25,
+      "desc": "(13:39) (Shotgun) 9-J.Johnson pass deep left to 83-H.Wallace to KC 23 for 25 yards (22-J.Canady)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:37",
+      "down": 1,
+      "yds": 13,
+      "desc": "(9:37) 20-Z.Knight left guard to ARI 26 for 13 yards (21-J.Hicks)."
+     }
+    ]
+   },
+   "KC": {
+    "plays": 69,
+    "epa_play": 0.256,
+    "success": 0.493,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.125,
+    "blitz_rate_faced": 0.35,
+    "rush_ypc": 4.14,
+    "avg_box_vs_run": 6.28,
+    "play_action_rate": 0.225,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "07:14",
+      "down": 2,
+      "yds": 26,
+      "desc": "(7:14) (Shotgun) 15-P.Mahomes pass short left to 12-J.Downs to ARI 19 for 26 yards (13-K.Clark)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:04",
+      "down": 1,
+      "yds": 26,
+      "desc": "(:04) (Shotgun) 15-P.Mahomes pass deep left to 13-C.Allen to ARI 18 for 26 yards [56-D.Robinson]."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 22,
+      "desc": "(2:00) 15-P.Mahomes pass deep middle to 87-T.Kelce for 22 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:18",
+      "down": 2,
+      "yds": 20,
+      "desc": "(1:18) (Shotgun) 15-P.Mahomes pass short middle to 1-X.Worthy to KC 43 for 20 yards (50-J.Gibbens; 31-W.Williams)."
+     }
+    ]
+   }
+  }
+ }
+}

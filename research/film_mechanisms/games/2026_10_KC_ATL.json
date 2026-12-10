@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_KC_ATL",
+ "week": 10,
+ "away": "KC",
+ "home": "ATL",
+ "score": "KC 35.0 - ATL 13.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "IeXG9UkMiI0",
+  "published_at_utc": "2026-11-15T21:45:54Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Route:** ATL 3rd & 10. Empty set, Drake London shifts to the right slot. Kyle Pitts runs an intermediate crossing route short of the sticks."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** KC brings a simulated 5-man pressure. ATL offensive line slides protection left, conceding space in the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** KC 1st & 10. Emmet Johnson runs an inside zone cutback to the right B-gap behind pulling/combo blocks."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Tactics:** ATL plays man coverage; linebacker mugged in the A-gap struggles to match Johnson's speed to the perimeter."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** ATL 2nd & 2. KC rushes 4 with defensive tackle penetration. George Karlaftis loops inside on an interior stunt/bull rush, wrapping up Michael Penix Jr. for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route:** KC 1st & 10 backed up near the goal line. Quick screen/dump-off in the flat to tight end Briningstool, turning upfield along the left sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure vs Protection:** ATL 3rd & 11. KC runs a blitz look with defensive backs creeping; Penix delivers under quick heat on an intermediate dig route over the middle to Jahan Dotson entering the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone & Pressure:** ATL 3rd & Goal. KC rushes 4 while dropping 7 into tight red-zone bracket coverage. Defensive collapse forces Penix to drift backward, sacked by Joe Giles-Harris."
+   },
+   {
+    "label": "unknown",
+    "text": "Screen Tactics & Explosive:** KC 2nd & 8. KC executes a running back slip screen to Johnson to the right. Offensive linemen climb to the perimeter, springing Johnson down the sideline inside the 20-yard line (explosive gain)."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Scheme:** ATL aligns in an aggressive Cover 0 look (zero deep safeties, blitz mugged over the front). KC slides protection to pick up the blitz; quick out/hitch thrown to Rashee Rice."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone, Route & Protection:** KC 1st & 10 (untimed down following offside). Trips left. Josh Downs runs an end-zone corner route."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** 5-man slide protection; Mahomes steps up against interior pressure and delivers a back-shoulder throw to Downs for a touchdown."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "KC": {
+    "plays": 64,
+    "epa_play": 0.185,
+    "success": 0.438,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.231,
+    "rush_ypc": 4.28,
+    "avg_box_vs_run": 6.36,
+    "play_action_rate": 0.179,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:17",
+      "down": 2,
+      "yds": 50,
+      "desc": "(12:17) (Shotgun) 15-P.Mahomes pass deep middle to 4-R.Rice to ATL 25 for 50 yards (26-C.Henderson) [94-L.London]."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:27",
+      "down": 3,
+      "yds": 43,
+      "desc": "(4:27) 15-P.Mahomes pass deep right to 85-A.Armstrong for 43 yards, TOUCHDOWN [99-C.Thomas]."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:09",
+      "down": 1,
+      "yds": 39,
+      "desc": "(5:09) (Shotgun) 15-P.Mahomes pass deep left to 13-C.Allen for 39 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 34,
+      "desc": "(2:00) 15-P.Mahomes pass short right to 10-E.Johnson to ATL 43 for 34 yards (23-D.Hellams)."
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 72,
+    "epa_play": -0.239,
+    "success": 0.375,
+    "third_down": "5/18",
+    "pressure_rate_allowed": 0.075,
+    "blitz_rate_faced": 0.245,
+    "rush_ypc": 3.89,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.094,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:06",
+      "down": 2,
+      "yds": 38,
+      "desc": "(:06) (Shotgun) 9-M.Penix pass deep left to 5-D.London to KC 29 for 38 yards (22-J.Canady)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:12",
+      "down": 2,
+      "yds": 37,
+      "desc": "(9:12) (Shotgun) 9-M.Penix pass deep left to 4-J.Dotson pushed ob at KC 12 for 37 yards (8-K.Fulton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:17",
+      "down": 1,
+      "yds": 28,
+      "desc": "(3:17) (No Huddle, Shotgun) 9-M.Penix pass deep middle to 8-K.Pitts to KC 19 for 28 yards (17-A.Gilman)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:15",
+      "down": 1,
+      "yds": 26,
+      "desc": "(:15) (No Huddle, Shotgun) 9-M.Penix pass short left to 19-C.Blair pushed ob at KC 6 for 26 yards (22-J.Canady)."
+     }
+    ]
+   }
+  }
+ }
+}

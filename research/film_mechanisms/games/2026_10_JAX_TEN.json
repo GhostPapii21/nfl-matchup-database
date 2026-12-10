@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_JAX_TEN",
+ "week": 10,
+ "away": "JAX",
+ "home": "TEN",
+ "score": "JAX 40.0 - TEN 23.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "j_qGDlVME2g",
+  "published_at_utc": "2026-11-15T21:37:00Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Inference:* Play-action/max protection concept designed to give deep outside route time to develop."
+   },
+   {
+    "label": "observed",
+    "text": "00:27 \u2013 00:35 & 00:37 \u2013 00:44 | Perimeter Screening / Quick Game"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Empty/spread look inside the 10. Titans show blitz/man. Lawrence checks his right progression (trips side flooded), resets back left, and lofts a high-point fade to Parker Washington against 1-on-1 boundary coverage."
+   },
+   {
+    "label": "observed",
+    "text": "02:20 \u2013 02:32 | Turnovers / Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "04:15 \u2013 04:26 | RPO / Quick Slant Explosive"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Tight 4th-and-goal near the 2-yard line. Jaguars run a rub/pick concept where WR Jakobi Meyers runs inside to create natural rub interference, freeing TE Brenton Strange leaking flat/corner for an uncontested touchdown catch."
+   },
+   {
+    "label": "observed",
+    "text": "13:46 \u2013 13:53 | Goal Line Power Rush (Touchdown)"
+   },
+   {
+    "label": "observed",
+    "text": "01:22 \u2013 01:44 | Tempo & RPO Quick Game"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Ward rolls left against outside containment, attempts a cross-body throw back inside into zone coverage; intercepted by Travis Hunter."
+   },
+   {
+    "label": "observed",
+    "text": "05:09 \u2013 05:37 | Red Zone Play-Action Pitch Boot (Touchdown)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Fake outside toss/pitch to Tony Pollard to the right side pulls the second-level defense laterally; TE Daniel Bellinger executes a cross-formation slide/drag completely wide open to the left flat for an easy TD catch."
+   },
+   {
+    "label": "observed",
+    "text": "09:25 \u2013 09:32 | Short-Yardage Power"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "JAX": {
+    "plays": 73,
+    "epa_play": 0.229,
+    "success": 0.534,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.077,
+    "blitz_rate_faced": 0.205,
+    "rush_ypc": 2.97,
+    "avg_box_vs_run": 6.18,
+    "play_action_rate": 0.359,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "10:27",
+      "down": 2,
+      "yds": 50,
+      "desc": "(10:27) (Shotgun) 16-T.Lawrence pass short middle to 11-P.Washington pushed ob at TEN 17 for 50 yards (29-T.Adams). Penalty on TEN-7-O.Oladejo, Neutral Zone Inf"
+     },
+     {
+      "qtr": 1,
+      "clock": "06:36",
+      "down": 2,
+      "yds": 33,
+      "desc": "(6:36) (No Huddle, Shotgun) 16-T.Lawrence pass deep left to 11-P.Washington to TEN 32 for 33 yards (24-A.Taylor)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:58",
+      "down": 1,
+      "yds": 32,
+      "desc": "(:58) (Shotgun) 16-T.Lawrence pass deep left to 11-P.Washington to JAX 49 for 32 yards (18-C.Flott)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:14",
+      "down": 3,
+      "yds": 28,
+      "desc": "(14:14) (Shotgun) 16-T.Lawrence pass deep right to 19-J.Cameron to TEN 26 for 28 yards (25-Jo.Williams)."
+     }
+    ]
+   },
+   "TEN": {
+    "plays": 57,
+    "epa_play": -0.033,
+    "success": 0.439,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.093,
+    "blitz_rate_faced": 0.279,
+    "rush_ypc": 4.71,
+    "avg_box_vs_run": 7.21,
+    "play_action_rate": 0.372,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:31",
+      "down": 1,
+      "yds": 50,
+      "desc": "(6:31) (No Huddle) 1-C.Ward pass deep left to 5-E.Ayomanor to JAX 4 for 50 yards (25-R.Lane) [41-J.Hines-Allen]."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:30",
+      "down": 1,
+      "yds": 32,
+      "desc": "(8:30) (No Huddle, Shotgun) 1-C.Ward pass short left to 20-T.Pollard for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:19",
+      "down": 2,
+      "yds": 26,
+      "desc": "(4:19) (No Huddle) 1-C.Ward scrambles right end pushed ob at JAX 43 for 26 yards (51-V.Miller). PENALTY on JAX-51-V.Miller, Unnecessary Roughness, 15 yards, enf"
+     },
+     {
+      "qtr": 2,
+      "clock": "02:30",
+      "down": 1,
+      "yds": 15,
+      "desc": "(2:30) (Shotgun) 20-T.Pollard right tackle to TEN 29 for 15 yards (41-J.Hines-Allen; 12-T.Hunter)."
+     }
+    ]
+   }
+  }
+ }
+}

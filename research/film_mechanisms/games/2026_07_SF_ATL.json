@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_07_SF_ATL",
+ "week": 7,
+ "away": "SF",
+ "home": "ATL",
+ "score": "SF 20.0 - ATL 29.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6PDASNSZQFI",
+  "published_at_utc": "2026-10-25T20:33:30Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:* Base 4-man Atlanta front setting the edge."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 1st & 10. Play-action pass from Brock Purdy. McCaffrey leaks out of the backfield on an angle/Texas route across the middle into vacated space against zone coverage, picking up 16 yards (explosive pass)."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 2nd & 14. Empty/spread look. Purdy delivers a quick intermediate strike over the middle to McCaffrey running a seam/crosser down to the ATL 5-yard line (approx. 20+ yard explosive pass into the red zone)."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 4th & Goal from the 1. SF aligns in jumbo formation with an offset fullback (#44 Kyle Juszczyk). At the snap, left guard Connor Colby pulls across on a power concept. McCaffrey goes over the top of the defensive line surge for a "
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 1st & 10. Atlanta aligns in 13 personnel (3 tight ends). Hand-off to Bijan Robinson attacking off right tackle for an 11-yard explosive gain."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 3rd & 4. Purdy works from shotgun with clean pocket protection against a 4-man rush; hits TE George Kittle on an intermediate crossing route/in-cut for a 17-yard explosive first-down conversion."
+   },
+   {
+    "label": "observed",
+    "text": "02:19 \u2013 02:26 | Defensive Pressure / Sack (ATL)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 1st & 10. Atlanta generates immediate interior pressure as DT #99 beats protection cleanly through the A-gap, bringing down Purdy for a sack."
+   },
+   {
+    "label": "observed",
+    "text": "04:57 \u2013 05:07 | Red Zone / Play-Action Touchdown (ATL)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 1st & Goal from the 1. Heavy under-center look. Penix fakes the handoff (play-action boot/roll), drawing the linebackers downhill. TE Nick Muse leaks wide open into the flat/corner of the end zone for a 1-yard touchdown pass."
+   },
+   {
+    "label": "observed",
+    "text": "07:02 \u2013 07:09 | Red Zone Pressure / Incomplete (ATL)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:* 3rd & 1 at the SF 15. SF generates perimeter pressure, forcing Penix to throw away towards the end zone corner; leads to a 33-yard field goal."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SF": {
+    "plays": 65,
+    "epa_play": 0.031,
+    "success": 0.569,
+    "third_down": "4/10",
+    "pressure_rate_allowed": 0.071,
+    "blitz_rate_faced": 0.167,
+    "rush_ypc": 5.35,
+    "avg_box_vs_run": 6.7,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:12",
+      "down": 2,
+      "yds": 35,
+      "desc": "(14:12) (Shotgun) 13-B.Purdy pass deep middle to 17-J.Watkins to ATL 35 for 35 yards (31-X.Watts)."
+     },
+     {
+      "qtr": 2,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 30,
+      "desc": "(15:00) 26-K.Black up the middle for 30 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:52",
+      "down": 2,
+      "yds": 24,
+      "desc": "(11:52) (Shotgun) 13-B.Purdy pass short left to 23-C.McCaffrey to ATL 5 for 24 yards (56-H.Perkins)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:57",
+      "down": 2,
+      "yds": 21,
+      "desc": "(:57) (Shotgun) 13-B.Purdy pass short left to 85-G.Kittle to ATL 19 for 22 yards (3-J.Bates). FUMBLES (3-J.Bates), RECOVERED by ATL-53-K.Daniels at ATL 20."
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 63,
+    "epa_play": 0.095,
+    "success": 0.556,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.0,
+    "blitz_rate_faced": 0.306,
+    "rush_ypc": 3.07,
+    "avg_box_vs_run": 6.78,
+    "play_action_rate": 0.194,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 21,
+      "desc": "(15:00) (Shotgun) 9-M.Penix pass deep left to 5-D.London for 21 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:14",
+      "down": 1,
+      "yds": 12,
+      "desc": "(9:14) 7-Bi.Robinson right guard to SF 24 for 12 yards (0-R.Green)."
+     }
+    ]
+   }
+  }
+ }
+}

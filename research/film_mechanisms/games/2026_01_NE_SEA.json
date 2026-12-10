@@ -1,0 +1,142 @@
+{
+ "game_id": "2026_01_NE_SEA",
+ "week": 1,
+ "away": "NE",
+ "home": "SEA",
+ "score": "NE 10.0 - SEA 13.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "hyEng1b5j8o",
+  "published_at_utc": "2026-09-10T03:47:43Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rushing Lane**: Left B/C-gap off-tackle run by Darian Price behind tight end and left tackle."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Front**: 7 New England defenders in the box; Seattle runs with a tight end attached on the left side."
+   },
+   {
+    "label": "unknown_label",
+    "text": "2. First Quarter \u2013 14:18 | Seattle Play-Action Passing Play"
+   },
+   {
+    "label": "observed",
+    "text": "Protection**: 6-man protection (play-action fake to running back who checks out into flat/protection)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Play-action boot/roll concept targeting the intermediate middle void."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin**: 5-man rush; blitz brought from the defensive second level (linebacker / interior rush creating inside push via Dre'Mont Jones)."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage**: Press man-to-man coverage visible on outside receivers on replay."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Cover 1 / Man blitz based on tight outside coverage and an extra second-level rusher."
+   },
+   {
+    "label": "observed",
+    "text": "Routes Visible**: Slant/in-breaking route near the bottom of the screen."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin**: Edge collapse pushing Maye outside the pocket."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Shot design exploiting single-high/man-to-man aggressive run fill on short yardage."
+   },
+   {
+    "label": "observed",
+    "text": "Route**: Play-action rollout right; tight end flat/drag route into the front corner of the end zone by Eli Raridon for a touchdown."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NE": {
+    "plays": 71,
+    "epa_play": -0.07,
+    "success": 0.394,
+    "third_down": "5/17",
+    "pressure_rate_allowed": 0.136,
+    "blitz_rate_faced": 0.273,
+    "rush_ypc": 2.41,
+    "avg_box_vs_run": 6.59,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "03:42",
+      "down": 1,
+      "yds": 12,
+      "desc": "(3:42) 38-R.Stevenson right guard to SEA 48 for 12 yards (21-D.Witherspoon; 24-R.Thomas)."
+     }
+    ]
+   },
+   "SEA": {
+    "plays": 49,
+    "epa_play": 0.009,
+    "success": 0.408,
+    "third_down": "2/12",
+    "pressure_rate_allowed": 0.214,
+    "blitz_rate_faced": 0.464,
+    "rush_ypc": 4.0,
+    "avg_box_vs_run": 5.76,
+    "play_action_rate": 0.393,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "11:38",
+      "down": 4,
+      "yds": 45,
+      "desc": "(11:38) 2-D.Lock pass short left to 11-J.Smith-Njigba for 45 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:36",
+      "down": 3,
+      "yds": 24,
+      "desc": "(5:36) (Shotgun) 2-D.Lock pass deep right to 10-C.Kupp to NE 13 for 24 yards (25-M.Jones) [90-C.Barmore]."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:39",
+      "down": 3,
+      "yds": 21,
+      "desc": "(5:39) (Shotgun) 2-D.Lock pass deep middle to 11-J.Smith-Njigba to NE 46 for 21 yards (4-C.Woodson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 13,
+      "desc": "(14:55) 8-J.Price right tackle to SEA 37 for 13 yards (31-K.Byard; 91-E.Ponder)."
+     }
+    ]
+   }
+  }
+ }
+}

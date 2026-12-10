@@ -1,0 +1,138 @@
+{
+ "game_id": "2026_02_SEA_ARI",
+ "week": 2,
+ "away": "SEA",
+ "home": "ARI",
+ "score": "SEA 31.0 - ARI 7.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "_k-w90zF8t4",
+  "published_at_utc": "2026-09-20T23:42:36Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "02:09\u201302:13**: Inside zone/duo style run targeting the **right A/B-gap** by Arizona."
+   },
+   {
+    "label": "unknown",
+    "text": "05:20\u201305:24 & 05:31\u201305:35**: Seattle goal-line power attempts directed straight into the **interior A-gaps** behind a heavy front."
+   },
+   {
+    "label": "unknown",
+    "text": "10:38\u201310:43**: Inside zone carry slicing through the **right B-gap**."
+   },
+   {
+    "label": "unknown",
+    "text": "02:56\u201303:00**: **Red Zone / Touchdown**: McBride lines up split right, executes an **out-breaking flat/corner route** after stemming inside against press coverage (telestrated at 03:09\u201303:15)."
+   },
+   {
+    "label": "unknown",
+    "text": "03:41\u201303:46**: Quick perimeter **flat/bubble screen** to Rashid Shaheed."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection, Pass Rush & Pressure Origin"
+   },
+   {
+    "label": "unknown",
+    "text": "01:48\u201301:52**: Seattle brings a **4-man rush with interior pressure**; interior pocket collapses for a sack of Brissett."
+   },
+   {
+    "label": "unknown",
+    "text": "06:32\u201306:37**: Arizona sends a **5-man rush (blitz with secondary/slot pressure)**; safety Budda Baker comes off the edge/flank to record a blindside sack on 4th down."
+   },
+   {
+    "label": "unknown",
+    "text": "08:40\u201308:44**: Seattle generates **edge pressure from the defensive left**, forcing an off-target throw."
+   },
+   {
+    "label": "observed",
+    "text": "Red zone trips: Arizona TD (02:56), Seattle 4th-down stop (05:35), Seattle TD (07:06), Seattle FG (08:20), Seattle TD (10:00), Seattle TD sneak (11:36)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Overall game run/pass or blitz rates (cannot be determined from broadcast highlight cuts)."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SEA": {
+    "plays": 70,
+    "epa_play": 0.143,
+    "success": 0.486,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.103,
+    "blitz_rate_faced": 0.276,
+    "rush_ypc": 4.05,
+    "avg_box_vs_run": 6.98,
+    "play_action_rate": 0.345,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "12:38",
+      "down": 2,
+      "yds": 82,
+      "desc": "(12:38) (Shotgun) 2-D.Lock pass deep right to 11-J.Smith-Njigba for 82 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:48",
+      "down": 1,
+      "yds": 25,
+      "desc": "(14:48) 8-J.Price right end to ARI 7 for 25 yards (3-B.Baker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:52",
+      "down": 1,
+      "yds": 23,
+      "desc": "(14:52) 2-D.Lock pass short middle to 22-R.Shaheed to SEA 49 for 23 yards (50-J.Gibbens; 2-W.Johnson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:25",
+      "down": 1,
+      "yds": 18,
+      "desc": "(11:25) 23-E.Wilson right tackle to SEA 48 for 18 yards (50-J.Gibbens)."
+     }
+    ]
+   },
+   "ARI": {
+    "plays": 50,
+    "epa_play": -0.192,
+    "success": 0.36,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.206,
+    "blitz_rate_faced": 0.206,
+    "rush_ypc": 3.94,
+    "avg_box_vs_run": 6.56,
+    "play_action_rate": 0.147,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "01:11",
+      "down": 1,
+      "yds": 18,
+      "desc": "(1:11) 20-Z.Knight up the middle to SEA 47 for 18 yards (1-J.Neal)."
+     }
+    ]
+   }
+  }
+ }
+}

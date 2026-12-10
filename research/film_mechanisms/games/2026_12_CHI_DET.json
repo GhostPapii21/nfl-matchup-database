@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_CHI_DET",
+ "week": 12,
+ "away": "CHI",
+ "home": "DET",
+ "score": "CHI 39.0 - DET 35.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6mDrkExeNSY",
+  "published_at_utc": "2026-11-26T21:44:26Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Bears rush 4 with a simulated/mug look pre-snap. Lions run a standard 5-man slide protection. Goff operates with a clean pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes / Coverage:** St. Brown works from the slot on an in-breaking route behind linebackers who drop into zone (*Inference: Cover 3 or Cover 4 match based on underneath hook-curl drops*)."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone split action. Gibbs presses the front-side B-gap, senses the defensive tackle holding the edge, cuts back into the backside A-gap for an 8-yard pickup."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Scheme:** Under-center play-action boot/dropback. Heavy max-protection look (tight end inline helping before releasing)."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Lane:** Amon-Ra St. Brown runs an outside vertical/deep corner route down the right sideline against press-man/trail coverage (CB #20 Phillips)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Bears show 5 at the line, execute a 4-man pass rush with an interior push."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Naked bootleg off outside-zone fake right; Caleb Williams rolls left, hits tight end/flat route for a 9-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Scramble Drill:** Lions rush 4; edge containment holds initially, Williams scrambles to buy time and completes across his body on the run to D'Andre Swift for a 15-yard explosive/chunk play."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes / Defense:** Williams hits tight end Loveland on a shallow crossing route over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Outside zone / stretch handoff right. Gibbs encounters perimeter penetration by CB Phillips who cuts him down for minimal/no gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage / Pressure:** Lions bring 4; Williams checks down under zone coverage to Burden, who is stopped well short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Quick tunnel/bubble screen to Gibbs on the left perimeter. Gibbs breaks one tackle in space to turn a loss into positive yardage near the sideline."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CHI": {
+    "plays": 74,
+    "epa_play": 0.185,
+    "success": 0.554,
+    "third_down": "7/14",
+    "pressure_rate_allowed": 0.115,
+    "blitz_rate_faced": 0.288,
+    "rush_ypc": 6.05,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.346,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "12:46",
+      "down": 2,
+      "yds": 46,
+      "desc": "(12:46) (Shotgun) 36-S.Ahmed right end to DET 19 for 46 yards (31-K.Joseph)."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:27",
+      "down": 1,
+      "yds": 41,
+      "desc": "(7:27) (No Huddle, Shotgun) 18-C.Williams pass deep right to 15-R.Odunze for 41 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:18",
+      "down": 2,
+      "yds": 33,
+      "desc": "(6:18) (Shotgun) 18-C.Williams pass short right to 4-D.Swift to DET 15 for 33 yards (21-R.McCreary)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:17",
+      "down": 2,
+      "yds": 30,
+      "desc": "(3:17) (Shotgun) 4-D.Swift left tackle for 30 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 71,
+    "epa_play": 0.163,
+    "success": 0.507,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.095,
+    "blitz_rate_faced": 0.381,
+    "rush_ypc": 8.21,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "08:30",
+      "down": 1,
+      "yds": 70,
+      "desc": "(8:30) 0-J.Gibbs left tackle for 70 yards, TOUCHDOWN. PENALTY on DET-73-C.Mahogany, Taunting, 15 yards, enforced between downs."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:23",
+      "down": 2,
+      "yds": 39,
+      "desc": "(:23) (Shotgun) 16-J.Goff pass deep right to 1-J.Williams pushed ob at CHI 21 for 39 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:41",
+      "down": 1,
+      "yds": 34,
+      "desc": "(2:41) 0-J.Gibbs left tackle to CHI 39 for 34 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:30",
+      "down": 2,
+      "yds": 32,
+      "desc": "(2:30) 0-J.Gibbs right tackle pushed ob at CHI 26 for 32 yards (21-C.Lewis)."
+     }
+    ]
+   }
+  }
+ }
+}

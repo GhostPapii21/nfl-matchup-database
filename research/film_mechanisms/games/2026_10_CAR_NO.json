@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_10_CAR_NO",
+ "week": 10,
+ "away": "CAR",
+ "home": "NO",
+ "score": "CAR 20.0 - NO 17.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "kpYlWvU7zjY",
+  "published_at_utc": "2026-11-15T21:35:19Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:** TE Tommy Tremble (#82) shifts in motion from right to left before the snap. Bryce Young takes the snap, rolls slightly to his right, and throws a swing/flat pass to Hubbard releasing out of the backfield toward the right sidelin"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Inside zone handoff to Hubbard. He cuts back into the left C/D gap towards the sideline to gain an explosive run into Saints territory (~15 yards)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** New Orleans brings pressure. Young floats a sideline pass against single-man/boundary coverage targeting Tetairoa McMillan; pass falls incomplete with defensive back Riley closely contesting."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Saints QB Tyler Shough boots/scrambles to his right against a 4-man rush, resets off-platform, and connects with TE Juwan Johnson (#83) breaking open over the middle across the formation for a first down."
+   },
+   {
+    "label": "observed",
+    "text": "Observed (Screen / Explosive):** New Orleans rushes aggressively. Carolina calls a designed tight-end screen to Tommy Tremble (#82). Linemen release to the flat to form a convoy; Tremble breaks tackles through the secondary down to the NO 1"
+   },
+   {
+    "label": "observed",
+    "text": "Observed (Goal Line):** Carolina sends Tremble in motion right-to-left. Hubbard receives an off-tackle/power run to the left, cuts inside behind lead blocks, and breaks the plane for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Observed (Short Yardage):** Back-to-back interior power run attempts by Audric Estim\u00e9. On 4th & inches, the defensive interior led by Carolina's Lee Hunter (#92) fills the A-gaps, stopping Estim\u00e9 short of the line to gain for a turnover on "
+   },
+   {
+    "label": "observed",
+    "text": "Pressure & Protection:** Saints generate immediate interior and edge collapse on 3rd down; Young is wrapped up and sacked."
+   },
+   {
+    "label": "observed",
+    "text": "Observed (Red Zone):** Carolina brings blitz pressure. Shough uses a quick drop and hits Chris Olave (#12) on an in-breaking route down to the CAR 3-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Observed (Goal Line):** Saints execute an inside zone/duo handoff to Alvin Kamara (#41), who drives through stacked defenders at the goal line for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Carolina sends front pressure; defensive tackle Derrick Brown (#95) collapses the interior pocket to sack Shough."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Saints deploy a heavy front rush package (3 edge rushers). Linebacker Kaden Elliss (#55) shoots through an open lane unblocked/delayed for a sack on Young."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CAR": {
+    "plays": 70,
+    "epa_play": -0.016,
+    "success": 0.343,
+    "third_down": "4/16",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.462,
+    "rush_ypc": 3.1,
+    "avg_box_vs_run": 6.71,
+    "play_action_rate": 0.256,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "09:48",
+      "down": 2,
+      "yds": 34,
+      "desc": "(9:48) (Shotgun) 9-B.Young pass short left to 82-T.Tremble to NO 19 for 34 yards (31-J.Howden)."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:23",
+      "down": 2,
+      "yds": 34,
+      "desc": "(2:23) (Shotgun) 9-B.Young pass short right to 30-C.Hubbard to NO 1 for 34 yards (1-K.McKinstry; 96-C.Granderson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:43",
+      "down": 1,
+      "yds": 29,
+      "desc": "(3:43) (Shotgun) 9-B.Young pass short right to 30-C.Hubbard to NO 39 for 29 yards (7-J.Sanker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:36",
+      "down": 2,
+      "yds": 20,
+      "desc": "(2:36) (No Huddle) 9-B.Young pass deep middle to 4-T.McMillan to CAR 49 for 20 yards (55-K.Elliss)."
+     }
+    ]
+   },
+   "NO": {
+    "plays": 63,
+    "epa_play": -0.179,
+    "success": 0.397,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.178,
+    "blitz_rate_faced": 0.156,
+    "rush_ypc": 1.0,
+    "avg_box_vs_run": 6.33,
+    "play_action_rate": 0.156,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "12:11",
+      "down": 3,
+      "yds": 20,
+      "desc": "(12:11) (Shotgun) 6-T.Shough pass short right to 83-J.Johnson to CAR 35 for 20 yards (26-C.Smith-Wade; 20-Z.Wheatley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:38",
+      "down": 1,
+      "yds": 20,
+      "desc": "(6:38) (Shotgun) 6-T.Shough pass short left to 0-J.Tyson pushed ob at NO 49 for 20 yards (7-T.Moehrig)."
+     }
+    ]
+   }
+  }
+ }
+}

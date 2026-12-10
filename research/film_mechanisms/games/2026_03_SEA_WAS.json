@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_03_SEA_WAS",
+ "week": 3,
+ "away": "SEA",
+ "home": "WAS",
+ "score": "SEA 31.0 - WAS 33.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "j8mZDG_M7cs",
+  "published_at_utc": "2026-09-27T20:55:38Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, play types, routes, pressure/protection schemes, and explosive moments from the footage, with inferences explicitly separated:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Interior run scheme with pulling tight end/blockers. RB Bill Croskey-Merritt cuts behind the guard into an interior lane up the seam for 8 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & Goal. Heavy play-action look. Mariota drops back, clean pocket with a 4-man rush. RB Rachaad White leaks to the flat/corner on a short delay route and catches the uncontested touchdown in the right side of the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "01:07 \u2013 01:16 | Seattle Passing / Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Seattle dials up an interior blitz. Mariota executes a sweep handoff away from the pressure to Croskey-Merritt, who hits the cutback edge for an apparent long touchdown run."
+   },
+   {
+    "label": "observed",
+    "text": "01:57 \u2013 02:05 | Seattle Pressure / Washington 3rd Down"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 13. Seattle brings a perimeter corner/safety blitz. Mariota forces a quick throw to the flat to Yankoff well short of the line to gain."
+   },
+   {
+    "label": "observed",
+    "text": "02:19 \u2013 02:33 | Seattle Explosive Screen Concept"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & 4. Seattle sets up a designed wide receiver/tight end tunnel screen to TE AJ Barner on the right side. Offensive linemen release out in front to establish lead blocks; Barner breaks tackles and turns up the sideline for a "
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 1st & 10 from the 21. Darnold enjoys maximum protection from a standard 4-man rush. TE Brady Russell runs a seam route straight into the front pylon/flat, making a diving catch down to the 1-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & Goal. Darnold aligns in shotgun, quick drop, fires a back-shoulder/pylon fade to WR Jaxon Smith-Njigba on the right sideline. Smith-Njigba makes a contested boundary catch with toe-tap control for a touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "03:48 \u2013 03:56 | Washington Passing / Pressure"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SEA": {
+    "plays": 67,
+    "epa_play": 0.009,
+    "success": 0.537,
+    "third_down": "3/9",
+    "pressure_rate_allowed": 0.12,
+    "blitz_rate_faced": 0.54,
+    "rush_ypc": 2.29,
+    "avg_box_vs_run": 6.82,
+    "play_action_rate": 0.36,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:54",
+      "down": 2,
+      "yds": 32,
+      "desc": "(:54) (Shotgun) 14-S.Darnold pass short right to 88-A.Barner to WAS 21 for 32 yards (45-K.Chaisson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:30",
+      "down": 1,
+      "yds": 26,
+      "desc": "(4:30) 14-S.Darnold pass deep right to 11-J.Smith-Njigba ran ob at WAS 44 for 26 yards."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:09",
+      "down": 2,
+      "yds": 20,
+      "desc": "(2:09) (Shotgun) 14-S.Darnold pass deep middle to 11-J.Smith-Njigba to SEA 41 for 20 yards (39-J.Reaves)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:05",
+      "down": 1,
+      "yds": 20,
+      "desc": "(:05) 14-S.Darnold pass short left to 38-B.Russell to WAS 1 for 20 yards (20-Q.Martin) [98-O.Oweh]."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 67,
+    "epa_play": 0.006,
+    "success": 0.358,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.237,
+    "blitz_rate_faced": 0.132,
+    "rush_ypc": 2.76,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.263,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:50",
+      "down": 2,
+      "yds": 30,
+      "desc": "(10:50) (Shotgun) 8-M.Mariota pass deep left to 17-T.McLaurin for 30 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:03",
+      "down": 2,
+      "yds": 21,
+      "desc": "(8:03) (Shotgun) 8-M.Mariota pass short right to 83-J.Lane pushed ob at SEA 12 for 21 yards (30-A.Finley)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:55",
+      "down": 3,
+      "yds": 19,
+      "desc": "(1:55) (Shotgun) 1-R.White right end to SEA 47 for 19 yards (29-J.Jobe)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_ATL_GB",
+ "week": 3,
+ "away": "ATL",
+ "home": "GB",
+ "score": "ATL 35.0 - GB 14.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "sbXZBAUOkDw",
+  "published_at_utc": "2026-09-25T03:41:14Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, passing concepts, pressure/protection packages, and key moments from the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Route**: Play-action boot/rollout left by Michael Penix Jr. Hits Bijan Robinson in the flat/wheel lane along the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure**: Green Bay rushes 4 with zone coverage underneath."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics**: Green Bay runs play-action. Jordan Love throws an out/quick boundary route to Tucker Kraft, fighting through contact for extra yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Route**: Green Bay 3rd & 11. 5-man slide protection. Love throws a deep boundary fade/slot fade along the right sideline to Matthew Golden."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Lane**: Counter/end-around look faked to receiver, inside handoff to MarShawn Lloyd bouncing off right tackle/C-gap outside."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone / Touchdown**: Green Bay 1st & Goal. Christian Watson motions across the formation to create miscommunication in Atlanta's zone/man switch. Love executes a boot/rollout right and connects with Watson wide open in the right corner o"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Lane**: Atlanta inside zone/duo run. Brian Robinson Jr. attacks the interior A/B-gap crease behind double teams for 9 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Penalty**: Atlanta 3rd & 11. Green Bay brings a 4-man rush with exterior edge push. Brenton Cox Jr. delivers forcible high contact on Penix after the throw (incomplete), resulting in a 15-yard roughing the passer penalty."
+   },
+   {
+    "label": "unknown",
+    "text": "Explosive Run / Lane**: Bijan Robinson runs stretch/outside zone to the right edge. TE Charlie Woerner and WR Drake London seal the perimeter. Robinson breaks an arm tackle, bursts down the sideline, and cuts back across the grain to the Gr"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure**: Penix attempts a quick throw against interior Green Bay pressure; pass is tipped at the line of scrimmage by the defensive front."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Defense**: Green Bay brings 4-man pressure on 3rd down; Penix checks down quickly to Robinson short of the sticks, forcing a field goal."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ATL": {
+    "plays": 68,
+    "epa_play": 0.279,
+    "success": 0.618,
+    "third_down": "6/11",
+    "pressure_rate_allowed": 0.036,
+    "blitz_rate_faced": 0.393,
+    "rush_ypc": 6.1,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:17",
+      "down": 3,
+      "yds": 68,
+      "desc": "(14:17) (Shotgun) 9-M.Penix pass deep left to 5-D.London pushed ob at GB 16 for 68 yards (2-B.Cisse)."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:06",
+      "down": 1,
+      "yds": 55,
+      "desc": "(3:06) 7-Bi.Robinson left end to GB 5 for 55 yards (44-Z.Franklin; 51-D.Dennis-Sutton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:17",
+      "down": 2,
+      "yds": 40,
+      "desc": "(5:17) (Shotgun) 9-M.Penix pass deep right to 5-D.London to GB 13 for 40 yards (33-E.Williams)."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:21",
+      "down": 2,
+      "yds": 31,
+      "desc": "(9:21) 7-Bi.Robinson right end pushed ob at ATL 45 for 31 yards (7-J.Bullard)."
+     }
+    ]
+   },
+   "GB": {
+    "plays": 66,
+    "epa_play": 0.018,
+    "success": 0.409,
+    "third_down": "6/15",
+    "pressure_rate_allowed": 0.214,
+    "blitz_rate_faced": 0.214,
+    "rush_ypc": 1.7,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.179,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "09:18",
+      "down": 3,
+      "yds": 45,
+      "desc": "(9:18) (Shotgun) 10-J.Love pass deep right to 0-M.Golden to ATL 43 for 45 yards (21-M.Hughes)."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:44",
+      "down": 3,
+      "yds": 34,
+      "desc": "(10:44) (Shotgun) 10-J.Love pass deep left to 9-C.Watson to ATL 42 for 34 yards (26-C.Henderson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:14",
+      "down": 1,
+      "yds": 22,
+      "desc": "(13:14) 10-J.Love pass deep middle to 9-C.Watson to ATL 28 for 22 yards (31-X.Watts; 3-J.Bates)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:28",
+      "down": 3,
+      "yds": 20,
+      "desc": "(1:28) (Shotgun) 10-J.Love pass short left to 0-M.Golden ran ob at ATL 10 for 20 yards (33-B.Bowman)."
+     }
+    ]
+   }
+  }
+ }
+}

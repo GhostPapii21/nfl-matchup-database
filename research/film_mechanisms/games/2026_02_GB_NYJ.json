@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_02_GB_NYJ",
+ "week": 2,
+ "away": "GB",
+ "home": "NYJ",
+ "score": "GB 20.0 - NYJ 17.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Z7OIS7hXV7E",
+  "published_at_utc": "2026-09-20T20:59:45Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard rush by Green Bay. Edge rusher Lukas Van Ness (#90) generates pressure from the quarterback's right (defensive left edge) after Smith scrambles left, ultimately bringing him down."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Coverage is likely split-safety zone/man disguise downfield forcing the quarterback to hold the ball until pressure arrives."
+   },
+   {
+    "label": "observed",
+    "text": "Pre-Snap Motion:** Running back MarShawn Lloyd motions out right from the backfield."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure:** Jets rush 4 defenders; clean pocket for Jordan Love."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man-to-man coverage (linebacker matched against Lloyd in trailing position)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Pre-snap motion was specifically designed to identify/confirm man coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Defensive Front:** Packers show 7 defenders in the box; edge sealed outside allowing untouched path to the pylon."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Outside zone / stretch blocking concept."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure from Packers DT pushing through the A/B gap right as the pass is released."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Tight single-man coverage by the cornerback."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Smith anticipated the collision and delivered via rhythm before safety help could compress."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Quick slant by Christian Watson (#9) breaking inside from the left slot."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "GB": {
+    "plays": 59,
+    "epa_play": -0.099,
+    "success": 0.339,
+    "third_down": "1/10",
+    "pressure_rate_allowed": 0.105,
+    "blitz_rate_faced": 0.237,
+    "rush_ypc": 3.0,
+    "avg_box_vs_run": 6.24,
+    "play_action_rate": 0.026,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "14:20",
+      "down": 2,
+      "yds": 20,
+      "desc": "(14:20) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson to NYJ 30 for 20 yards (6-D.Belton)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:02",
+      "down": 1,
+      "yds": 12,
+      "desc": "(:02) 26-K.Johnson left guard to GB 48 for 12 yards (8-A.Cisco)."
+     },
+     {
+      "qtr": 5,
+      "clock": "07:29",
+      "down": 1,
+      "yds": 11,
+      "desc": "(7:29) 26-K.Johnson left end pushed ob at GB 45 for 11 yards (8-A.Cisco)."
+     }
+    ]
+   },
+   "NYJ": {
+    "plays": 73,
+    "epa_play": -0.052,
+    "success": 0.384,
+    "third_down": "8/19",
+    "pressure_rate_allowed": 0.163,
+    "blitz_rate_faced": 0.265,
+    "rush_ypc": 2.08,
+    "avg_box_vs_run": 6.54,
+    "play_action_rate": 0.204,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:04",
+      "down": 3,
+      "yds": 43,
+      "desc": "(:04) (Shotgun) 7-G.Smith pass short right to 20-B.Hall to GB 40 for 43 yards (25-K.Nixon)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:25",
+      "down": 2,
+      "yds": 14,
+      "desc": "(5:25) 20-B.Hall left end pushed ob at GB 44 for 14 yards (29-X.McKinney)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:51",
+      "down": 1,
+      "yds": 14,
+      "desc": "(4:51) 18-I.Williams right end pushed ob at GB 30 for 14 yards (7-J.Bullard)."
+     }
+    ]
+   }
+  }
+ }
+}

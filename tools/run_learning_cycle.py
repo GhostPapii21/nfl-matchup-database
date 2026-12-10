@@ -34,6 +34,23 @@ PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_
 CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
 
 
+FILM_MECHANISMS = Path(__file__).resolve().parents[1] / "research" / "film_mechanisms"
+
+
+def film_governance(root=FILM_MECHANISMS):
+    """Rico's film-learning governance (Dec 9 2026; refs NFL-98/99/100). The cycle fails if any of the
+    10 required topics, any team, or the DAL vs LA comparison is missing. Shadow only: reads lessons, writes no weight."""
+    import subprocess
+    check = Path(root) / "tools" / "governance_check.py"
+    if not check.exists():
+        raise RuntimeError("FILM_GOVERNANCE_MISSING: research/film_mechanisms/tools/governance_check.py not found")
+    done = subprocess.run([sys.executable, str(check)], capture_output=True, text=True)
+    report = json.loads((Path(root) / "GOVERNANCE_CHECK.json").read_text())
+    if done.returncode != 0:
+        raise RuntimeError("FILM_GOVERNANCE_FAIL: " + json.dumps({"gaps": report.get("topic_gaps"), "errors": report.get("errors", [])[:5]}))
+    return {"pass": True, "lessons": report["lessons"], "per_topic": report["per_topic"], "projection_ready": False}
+
+
 def download(url, dest: Path):
     dest.parent.mkdir(parents=True, exist_ok=True)
     urllib.request.urlretrieve(url, dest)
@@ -113,6 +130,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             "projection_ready": False,
             "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
         }
+    film_gov = film_governance()
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
     for row in doc["grades"]:
@@ -149,6 +167,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "roles_in_memory": sorted({row["subject_role"] for row in current_lessons(doc)}),
         "gamebooks": gamebooks,
         "film_archive": learning_access(),
+        "film_learning_governance": film_gov,
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
         "ran_at": now_iso(),

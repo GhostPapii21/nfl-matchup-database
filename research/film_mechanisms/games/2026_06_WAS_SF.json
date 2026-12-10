@@ -1,0 +1,204 @@
+{
+ "game_id": "2026_06_WAS_SF",
+ "week": 6,
+ "away": "WAS",
+ "home": "SF",
+ "score": "WAS 17.0 - SF 23.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261020_Washington_Commanders_vs_San_Francisco_49ers_Game_Highlights_2026_NFL_Season_W.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1094.6
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   36.5,
+   94.5,
+   204.5,
+   246.5,
+   296.5,
+   364.5,
+   402.5,
+   456.5,
+   532.5,
+   586.5,
+   672.5,
+   740.5,
+   790.5,
+   858.5,
+   922.5,
+   1062.5
+  ],
+  "wide_shot_share": 0.444,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261020_Washington_Commanders_vs_San_Francisco_49ers_Game_Highlights_2026_NFL_Season_W.mp4",
+  "observations": [
+   {
+    "t": 740,
+    "obs": "SF 1st & goal run with the WAS defense compressed at the goal line (SF 23, WAS 10).",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "SF"
+   },
+   {
+    "t": 532,
+    "obs": "WAS 1st & 10 trailing 3-20: SF's 4-man front gets into the backfield.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "SF"
+   }
+  ],
+  "summary": "SF 20-3, 23-3, 23-10 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "EM4Bq_uqLQ0",
+  "published_at_utc": "2026-10-20T03:35:39Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "0:36 \u2013 0:44 | 49ers Pass Concept / Motion"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** 49ers send Christian McCaffrey in motion across the backfield prior to snap. 5-man pass protection holds up against a 4-man rush. Brock Purdy hits McCaffrey on an underneath route out of the backfield for a 6-yard gain."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** 3rd & 4. Commanders present a 4-man rush with soft zone coverage behind it. Mike Evans runs an intermediate crossing/in-breaking route over the middle, securing the conversion against contact."
+   },
+   {
+    "label": "observed",
+    "text": "Route/Lane:** Tight end George Kittle runs a seam/post-corner into the back of the end zone, leaping over the defender for an 11-yard touchdown pass from Brock Purdy."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Lane:** 3rd & Goal from the 1. Heavy goal-line personnel (22/23 package). McCaffrey presses the interior A-gap behind center and guard double teams, punching straight in for a 1-yard rushing touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "3:36 \u2013 3:56 | 49ers Pressure / Loaded Front Sack"
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane/Pressure:** Defensive tackle Osa Odighizuwa loops cleanly through the B-gap/off-tackle lane, collapsing the pocket and sacking Daniels."
+   },
+   {
+    "label": "observed",
+    "text": "4:37 \u2013 4:48 | Commanders Play-Action / Explosive Pass"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Route:** 2nd & 1. Play-action fake off under-center pistol formation draws linebackers forward. Tight end Chigoziem Okonkwo leaks out along the right sideline on a delayed wheel/flat-and-go route, catching an explosive pa"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** 4th & 2 from the SF 5-yard line. Washington attempts a sprint-out right; Daniels is forced to throw it away out of the end zone under pressure. The play is nullified by an illegal shift penalty on Washington."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** 3rd & 2. Purdy faces interior pressure, steps up into the pocket, scrambles right, and throws off-platform on the run to Jordan Watkins working back toward the sideline for a chain-moving conversion."
+   },
+   {
+    "label": "observed",
+    "text": "5:44 \u2013 6:02 | Screen / Strip-Fumble Recovery"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "WAS": {
+    "plays": 64,
+    "epa_play": 0.011,
+    "success": 0.469,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.184,
+    "blitz_rate_faced": 0.408,
+    "rush_ypc": 2.87,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.184,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:03",
+      "down": 2,
+      "yds": 30,
+      "desc": "(5:03) (Shotgun) 5-J.Daniels pass deep left to 13-T.Burks to SF 31 for 30 yards (24-A.Davis)."
+     },
+     {
+      "qtr": 2,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 29,
+      "desc": "(15:00) (Shotgun) 5-J.Daniels pass deep right to 85-C.Okonkwo ran ob at SF 21 for 29 yards (6-M.Mustapha)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:53",
+      "down": 1,
+      "yds": 27,
+      "desc": "(10:53) (Shotgun) 5-J.Daniels pass deep right to 17-T.McLaurin ran ob at SF 38 for 27 yards (27-J.Brown)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:53",
+      "down": 3,
+      "yds": 23,
+      "desc": "(9:53) (Shotgun) 5-J.Daniels pass short left to 14-A.Williams pushed ob at SF 18 for 23 yards (6-M.Mustapha). PENALTY on SF-92-O.Odighizuwa, Roughing the Passer"
+     }
+    ]
+   },
+   "SF": {
+    "plays": 62,
+    "epa_play": 0.13,
+    "success": 0.565,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.086,
+    "blitz_rate_faced": 0.457,
+    "rush_ypc": 3.78,
+    "avg_box_vs_run": 6.78,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:43",
+      "down": 1,
+      "yds": 54,
+      "desc": "(8:43) (Shotgun) 13-B.Purdy pass deep right to 5-M.Evans pushed ob at WAS 18 for 54 yards (25-N.Cross)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:03",
+      "down": 1,
+      "yds": 35,
+      "desc": "(10:03) 13-B.Purdy pass deep right to 85-G.Kittle to WAS 32 for 35 yards (20-Q.Martin; 29-R.Douglas)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:29",
+      "down": 3,
+      "yds": 24,
+      "desc": "(14:29) (Shotgun) 13-B.Purdy pass deep middle to 5-M.Evans to WAS 34 for 24 yards (2-A.Robertson)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:49",
+      "down": 3,
+      "yds": 22,
+      "desc": "(11:49) (Shotgun) 13-B.Purdy pass deep left to 17-J.Watkins to SF 43 for 22 yards (23-T.Amos) [94-D.Payne]."
+     }
+    ]
+   }
+  }
+ }
+}

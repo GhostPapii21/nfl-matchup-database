@@ -1,0 +1,188 @@
+{
+ "game_id": "2026_09_JAX_BAL",
+ "week": 9,
+ "away": "JAX",
+ "home": "BAL",
+ "score": "JAX 33.0 - BAL 10.0",
+ "status": "film_available_not_reviewed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_live_2026-11-05_JAX_BAL_notes_evidence_nov5_espn_jaguars_ravens_highlights_wsc.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 60.7
+   },
+   {
+    "asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_3xMS3qL2KwY.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1018.1
+   },
+   {
+    "asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_LJRRMbR4BrE.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 978.1
+   },
+   {
+    "asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_R7zUguz0Aag.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 841.0
+   },
+   {
+    "asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_WtEBwfTGkyI.mp4",
+    "type": "clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 25.7
+   },
+   {
+    "asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_rxtoNOhAf4o.mp4",
+    "type": "clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 44.5
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261106_Jacksonville_Jaguars_vs_Baltimore_Ravens_Game_Highlights_2026_NFL_Season_Week_.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 763.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   82.5,
+   158.5,
+   218.5,
+   292.5,
+   358.5,
+   422.5,
+   520.5,
+   612.5,
+   664.5,
+   724.5,
+   800.5,
+   854.5,
+   898.5,
+   958.5,
+   1010.5
+  ],
+  "wide_shot_share": 0.605,
+  "reviewed_asset": "nfl-database_runs_2026-11-05_JAX_BAL_r6_film_3xMS3qL2KwY.mp4",
+  "observations": [],
+  "summary": "MISLABELED ASSET: the reviewed asset's scorebug shows BAL vs BUF (Bills end zone, BAL 7 BUF 16), not JAX@BAL. Not counted as film-analyzed for JAX@BAL; its other assets were not reviewed.",
+  "limits": "Label error in manifest; needs re-identification."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "TRUoUtxPZIU",
+  "published_at_utc": "2026-11-06T04:20:12Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an identification of the observed tactical schemes, rushing lanes, passing routes, pressure/protection, red zone reps, and explosive plays directly visible in the provided footage."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Trevor Lawrence takes a shotgun snap on 2nd & 6. Clean 5-man slide protection against Baltimore\u2019s 4-man standard rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Tight end Nate Burkircher works up the left seam/sideline, finding a vacated soft spot behind the boundary cornerback who squatted on the flat."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Standard 4-man rush by Baltimore; pocket remains clean."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Formation:** Heavy goal-line personnel, under center on 3rd & Goal from the 1."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone / dive into the A/B-gap behind a heavy double team."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Designed power run between the interior guards. Henry lowers his pads into contact against a loaded box to churn out positive yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Zay Flowers comes across in pre-snap orbit/jet motion."
+   },
+   {
+    "label": "unknown",
+    "text": "01:43 \u2013 01:56 | Baltimore Screen Concept"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** RB screen to Justice Hill on the left side with interior offensive linemen releasing upfield to block the perimeter."
+   },
+   {
+    "label": "unknown",
+    "text": "02:07 \u2013 02:18 | Jacksonville Play-Action Passing Concept"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action fake to the running back; clean 5-man protection holding up against a 4-man rush."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "JAX": {
+    "plays": 55,
+    "epa_play": 0.026,
+    "success": 0.455,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.038,
+    "blitz_rate_faced": 0.385,
+    "rush_ypc": 2.69,
+    "avg_box_vs_run": 6.31,
+    "play_action_rate": 0.154,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "14:17",
+      "down": 2,
+      "yds": 52,
+      "desc": "(14:17) 16-T.Lawrence pass deep right to 87-N.Boerkircher to BAL 21 for 52 yards (44-M.Humphrey)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:06",
+      "down": 2,
+      "yds": 50,
+      "desc": "(1:06) (No Huddle, Shotgun) 16-T.Lawrence pass deep left to 11-P.Washington for 50 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "BAL": {
+    "plays": 56,
+    "epa_play": -0.239,
+    "success": 0.339,
+    "third_down": "4/15",
+    "pressure_rate_allowed": 0.182,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 4.79,
+    "avg_box_vs_run": 7.32,
+    "play_action_rate": 0.136,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "07:26",
+      "down": 1,
+      "yds": 65,
+      "desc": "(7:26) (Shotgun) 76-C.Vinson reported in as eligible. 43-J.Hill right tackle for 65 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}
