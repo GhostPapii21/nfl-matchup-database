@@ -7,14 +7,15 @@ market-readiness rule. REPORT ONLY: it never writes known_flags, never sets proj
 Market rule (Rico): a market goes live only with 30+ real-price graded spots on games the model never saw,
 at least +3 points over break-even, a 95% CI on the edge above zero, and at least 4 distinct weeks.
   * spot      = a grading/results/<game>.jsonl row of kind flagged_prop or team_market with result win/loss
-                (pushes and 'unknown' excluded) AND a numeric bet_price whose pull time is before kickoff
+                (pushes and 'unknown' excluded) joined to the selected protocol LOCK, exact
+                pregame packet/selection/quote, and reproducible final result
   * never saw = weeks >= HOLDOUT_FIRST_WEEK (the protocol says weeks 1-9 of 2026 were seen during development)
   * edge      = mean(win - break_even), in points; CI = percentile bootstrap, 20,000 resamples, seed 0
 Every number in the report is computed from committed files and cites them; missing data is 'unknown', never 0.
 """
 from __future__ import annotations
 
-import argparse, json, random, re
+import argparse, json, math, random, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -74,14 +75,23 @@ def spots(results_dir: Path = RESULTS):
     return out, excluded
 
 
-def _boot_ci(vals, n=20000, seed=0):
-    if len(vals) < 2:
+def _game_boot_ci(clusters, n=20000, seed=0):
+    """Resample whole games; keep the spot-weighted denominator for each draw."""
+    totals = [(math.fsum(v), len(v)) for _, v in sorted(clusters.items())]
+    k = len(totals)
+    if k < 2:
         return None, None
     rng = random.Random(seed)
-    k = len(vals)
-    means = sorted(sum(vals[rng.randrange(k)] for _ in range(k)) / k for _ in range(n))
+    means = []
+    for _ in range(n):
+        numerator, denominator = 0.0, 0
+        for _ in range(k):
+            subtotal, count = totals[rng.randrange(k)]
+            numerator += subtotal
+            denominator += count
+        means.append(numerator / denominator)
+    means.sort()
     return means[int(0.025 * n)], means[int(0.975 * n) - 1]
-
 
 def market_table(sp):
     by = {}
@@ -93,18 +103,21 @@ def market_table(sp):
         n = len(ss)
         diffs = [(1.0 if s["win"] else 0.0) - s["break_even"] for s in ss]
         edge = 100 * sum(diffs) / n if n else None
-        lo, hi = _boot_ci(diffs)
+        by_game = {}
+        for spot, delta in zip(ss, diffs):
+            by_game.setdefault(spot["game_id"], []).append(delta)
+        lo, hi = _game_boot_ci(by_game)
         weeks = sorted({s["week"] for s in ss})
         checks = {"spots>=30": n >= RULE["min_spots"],
                   "edge>=+3pts": edge is not None and edge >= RULE["min_edge_points"],
                   "ci_lower>0": lo is not None and lo > RULE["ci_lower_above"],
                   "weeks>=4": len(weeks) >= RULE["min_weeks"]}
-        rows.append({"market": m, "spots": n, "wins": sum(s["win"] for s in ss),
+        rows.append({"market": m, "spots": n, "independent_games": len(by_game), "wins": sum(s["win"] for s in ss),
                      "hit_rate": None if not n else round(sum(s["win"] for s in ss) / n, 4),
                      "mean_break_even": None if not n else round(sum(s["break_even"] for s in ss) / n, 4),
                      "edge_points": None if edge is None else round(edge, 2),
                      "ci95_points": None if lo is None else [round(100 * lo, 2), round(100 * hi, 2)],
-                     "weeks": weeks, "checks": checks, "live": all(checks.values())})
+                     "weeks": weeks, "checks": checks, "live": m != "ALL" and all(checks.values())})
     return rows
 
 
@@ -318,6 +331,7 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
     parts.append("All readiness flags stay fail-closed.")
 
     return {
+        "elected_scored_locks": scored,
         "evaluated_from": "live evaluation.protocol validation of snapshots/*/LOCK.json + SCORE.json, plus pregame/packets",
         "derived_live": True,
         "protocol_validation_error": protocol_error,
@@ -348,9 +362,23 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
 
 
 def evaluate(root: Path = ROOT, results_dir: Path | None = None):
-    sp, excl = spots(results_dir or root / "grading" / "results")
-    mt = market_table(sp)
+    from evaluation.market_evidence import collect
+    results = results_dir or root / "grading" / "results"
     eb = evidence_boundary(root)
+    legacy, legacy_excluded = spots(results)
+    market_evidence_error = None
+    try:
+        exact, excl = collect(root, results, eb.get("elected_scored_locks", []), HOLDOUT_FIRST_WEEK, break_even)
+    except (OSError, TypeError, ValueError, KeyError) as exc:
+        exact, excl = [], {}
+        market_evidence_error = f"{type(exc).__name__}: {exc}"
+    mt = market_table(exact)
+    strict_market_names = {r["market"] for r in mt}
+    # Listed legacy markets with no strict observations should show unknown
+    # metrics, not disappear from the readiness report.
+    for m in sorted({s["market"] for s in legacy} - strict_market_names):
+        mt.append({**market_table([])[0], "market": m})
+    mt.sort(key=lambda r: r["market"])
     pl = pillars(root, mt, eb)
     c56 = nfl56_criteria(root)
     gate49 = all(p["pass"] for p in pl)
@@ -361,11 +389,16 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
             "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
+            "market_evidence": {"binding": "ELECTED_LOCK_EXACT_PACKET_SELECTION_PRICE_AND_FINAL",
+                                "bootstrap": "WHOLE_GAME_SPOT_WEIGHTED", "error": market_evidence_error,
+                                "legacy_unjoined_spots_research_only": len(legacy),
+                                "legacy_unjoined_excluded": legacy_excluded},
             "evidence_boundary": eb}
 
 
 def render(r: dict) -> str:
     yn = lambda b: "PASS" if b else "FAIL"
+    market_evidence = r.get("market_evidence") or {}
     L = ["# Readiness report (report only)", "",
          f"Evaluated {r['evaluated_utc']} UTC by `python -m evaluation.readiness`. projection_ready on main: "
          f"**{r['projection_ready_flag']}**. May flip: **{r['projection_ready_may_flip']}**. Nothing here changes a flag.", ""]
@@ -397,10 +430,12 @@ def render(r: dict) -> str:
     for c in r["nfl56_criteria"]:
         L.append(f"| {c['criterion']} | {yn(c['pass'])} | {c['evidence']} | {c['note']} |")
     L += ["", "## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, "
-          "CI > 0, >= 4 weeks)", "", f"Unseen = week >= {r['holdout_first_week']}. Excluded rows: {r['spots_excluded']}.", "",
-          "| Market | Spots | Hit | Mean BE | Edge (pts) | 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+          "CI > 0, >= 4 weeks)", "", f"Unseen = week >= {r['holdout_first_week']}. Exact selected-lock exclusions: {r['spots_excluded']}.",
+          f"Loose price grading rows (research only, no gate credit): {market_evidence.get('legacy_unjoined_spots_research_only', 'unknown')}. "
+          f"Exact evidence error: {market_evidence.get('error')}.", "",
+          "| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for m in r["markets"]:
-        L.append(f"| {m['market']} | {m['spots']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
+        L.append(f"| {m['market']} | {m['spots']} | {m['independent_games']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
                  f"{m['mean_break_even'] if m['mean_break_even'] is not None else 'unknown'} | "
                  f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m['ci95_points'] or 'unknown'} | "
                  f"{','.join(map(str, m['weeks'])) or '-'} | {'YES' if m['live'] else 'no'} |")
