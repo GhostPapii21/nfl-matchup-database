@@ -27,6 +27,7 @@ from engines.learning_memory import (
     save,
 )
 from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks
+from engines.film_archive import learning_access
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
@@ -147,6 +148,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "market_prices": "not_in_public_player_file_baseline_is_trailing_mean",
         "roles_in_memory": sorted({row["subject_role"] for row in current_lessons(doc)}),
         "gamebooks": gamebooks,
+        "film_archive": learning_access(),
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
         "ran_at": now_iso(),

@@ -6,6 +6,20 @@ Index of the archived game-film videos (NFL 2026 highlights/full games/segments/
 - Index: `manifest.csv` / `manifest.json` (one row per asset: asset name, release tag, API + browser URL, size, sha256, sport, season, week, teams, game_id, type, upload time ET, original local path).
 - Join to the closed-loop film index: the manifest column `game_id` matches `film_index.csv` in the rcv-layer (`rcv-layer/closed_loop/film_index/film_index.csv`, local box path). `film_index_matches` is the number of film_index rows for that game and `film_index_ref` is `<path>#game_id=<id>`. Currently 158 of 228 assets join to 79 games. The rest are non-NFL, unidentified, or games not in the index.
 
+## Learning loop
+
+`engines/film_archive.py` is what the research learning cycle reads. `tools/run_learning_cycle.py` attaches `learning_access()` to every cycle receipt.
+
+That call does not download a video, does not watch one, and does not write a lesson or a weight. It tells the loop which week-1-through-12 games have an archived highlight and which do not. `resolve(game_id)` returns the release tag, asset name, and sha256 so a later step can fetch that one file.
+
+Coverage against the 2026 regular-season schedule, weeks 1 through 12 (179 games):
+
+- 58 games have a highlight. Those games are in weeks 1 through 9 only.
+- Weeks 10, 11, and 12 have no archived film. The loop reports that gap. It does not invent highlights for them.
+- Week 13 film exists in the archive and is outside this window, so the week-1-through-12 access does not use it.
+
+The written highlight notes in `research/film_learning_2026/w01_w12_evidence.json` are a separate, older input. This archive does not replace them and does not feed a forecast.
+
 ## How an AI or agent fetches a video
 Needs the GitHub CLI logged in with access to the private repo.
 ```
