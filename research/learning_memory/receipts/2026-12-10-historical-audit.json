@@ -1,0 +1,79 @@
+{
+  "schema": "historical-learning-audit/1",
+  "audited_sha": "90d3d546e3bf2d10492d0600f144055835b6f919",
+  "sources": {
+    "research/learning_memory/ledger.json": "58f5e90619c0a89ada5bea8c3d65368d2110abf2e13a78fcf03d1816e282d58c",
+    "research/learning_memory/chronology.json": "21c2b2e8c9384503797b00caab5c583c690ba8209bd84136747e6fe27a095ec0",
+    "research/learning_memory/postmortems_20261026_20261106.json": "b3d91e87b6b4e2efd651d5214115287a42e858c91700e140d41e94f707757028",
+    "evaluation/READINESS_REPORT.json": "477393350d6f08dbb6c969a4976d5b775a0fe1a645f6799925b0db9e65cc899f"
+  },
+  "projection_ready": false,
+  "scope": "research audit only; no frozen forecasts, production parameters or archive changed",
+  "inventory": {
+    "gamebook_headers": 193,
+    "scheduled_regular_weeks_1_13": 193,
+    "missing_gamebook_headers": [],
+    "checked_postmortems": 13,
+    "checked_postmortems_hashed": 13,
+    "locks": 43,
+    "score_files": 43,
+    "unique_locked_game_ids": 31,
+    "locks_body_precede_official_book_start": 43,
+    "protocol_reported_pristine_games": 31,
+    "protocol_report_is_not_strict_replay": true,
+    "ledger_unique": {
+      "grades": 7107,
+      "diagnoses": 7107,
+      "recalls": 7107,
+      "lessons": 54
+    },
+    "ledger_engines": {
+      "passing_yards": 334,
+      "touchdowns": 292,
+      "rushing_yards": 297,
+      "receiving_yards": 927,
+      "receptions": 886,
+      "defense": 4371
+    },
+    "ledger_lesson_status": {
+      "quarantined": 51,
+      "active": 3
+    },
+    "chronology_lesson_status": {
+      "quarantined": 51,
+      "active": 2
+    }
+  },
+  "replay": {
+    "all_stored_rows": {
+      "rows": 7107,
+      "games": 177,
+      "off": 0.25,
+      "on": 0.2497049945780392
+    },
+    "selection_window_nonzero_rows": {
+      "rows": 206,
+      "games": 29,
+      "off": 0.25,
+      "on": 0.23982231294235282
+    },
+    "nonzero_rows_by_week": {
+      "11": 91,
+      "12": 115
+    },
+    "later_w13_week_proxy_rows": {
+      "rows": 50,
+      "games": 14,
+      "off": 0.25,
+      "on": 0.25
+    },
+    "strict_independent_applied_rows": 0,
+    "holdout_gate_provenance_defect": "uses holdout evidence to set active while stamping evidence_as_of/created_at at end of training",
+    "gamebook_target_day_volume_selection": true,
+    "conclusion": "No independently valid performance gain demonstrated; no promotion. Freeze new prospective on/off pairs before kickoff with actual chronology."
+  },
+  "focused_tests": {
+    "passed": 19,
+    "command": "python -m pytest -q tests/test_learning_memory.py tests/test_forecast_accuracy.py tests/test_clearance_study.py engines/sim_v7/tests/test_lesson_chronology.py engines/sim_v7/tests/test_lesson_draw.py engines/sim_v7/tests/test_lesson_gate.py"
+  }
+}
