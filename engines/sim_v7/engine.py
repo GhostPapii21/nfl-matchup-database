@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 10061)
-Total output lines: 769
-
 """sim_v7 — three genuinely distinct NFL game/player simulation methods x three game scripts.
 
 THIS IS A NEW ENGINE, NOT THE ORIGINAL sim_v6. The original (blob ab2144f0...) is preserved verbatim in
@@ -381,7 +378,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                 y_m = (ys.sum() + 30 * lm) / (k + 30) if k else lm
                 y_v = ((ys.var() if k > 1 else lv) * k + lv * 30) / (k + 30)
             a_cr = 1 + 0.5 * (lg["opp_cr"].get((opp, pos), 1.0) - 1)
-            a_y = 1 + …61 tokens truncated…      Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
+            a_y = 1 + 0.5 * (lg["opp_ypt"].get((opp, pos), 1.0) / lg["opp_cr"].get((opp, pos), 1.0) - 1)
+            cr = np.clip(_beta(rng, min(cr_m * a_cr * adj.get("completion", 1.), 0.92), (0.06) ** 2, n), 0, 1)
+            R = rng.binomial(T[:, i], cr)
+            Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
             tot_rec += R
             tot_ry += Y
             if g != "_other":
