@@ -4,90 +4,90 @@
 
 Market (schedule consensus, not a timestamped quote): NYJ +3, total 42.5.
 
-Generated 2026-12-10T22:37:05+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-11T07:00:39+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-10T22:37:03+00:00 UTC. At kickoff: 53 F, wind 7 mph S, 0% chance of precipitation, Sunny. During the game: low 53 F, wind up to 7 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-11T07:00:38+00:00 UTC. At kickoff: 54 F, wind 8 mph S, 0% chance of precipitation, Sunny. During the game: low 54 F, wind up to 8 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-10T22:31:12Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-11T06:54:42Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | NYJ +2.5 | +102 | -130 | 46.7% | 53.3% | 6.0% | 2026-12-10T22:31:12+00:00 |
-| spread | pinnacle | NYJ +3 | -118 | +104 | 52.5% | 47.5% | 3.1% | 2026-12-10T22:31:12+00:00 |
-| spread | consensus | NYJ +2.5 | -107 | -115 | 49.1% | 50.8% | 5.2% | 2026-12-10T22:31:12+00:00 |
-| spread | betrivers | NYJ +2.5 | -107 | -115 | 49.1% | 50.8% | 5.2% | 2026-12-10T22:31:12+00:00 |
-| spread | bet365 | NYJ +2.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-10T22:31:12+00:00 |
-| spread | williamhill_us | NYJ +2.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-10T22:31:12+00:00 |
-| spread | open | NYJ +5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T22:31:12+00:00 |
-| spread | draftkings | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-10T22:31:12+00:00 |
-| spread | betmgm | NYJ +3 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-10T22:31:12+00:00 |
-| total | fanduel | Over 43.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-10T22:31:12+00:00 |
-| total | pinnacle | Over 43 | -108 | -108 | 50.0% | 50.0% | 3.9% | 2026-12-10T22:31:12+00:00 |
-| total | consensus | Over 42.5 | -118 | -105 | 51.4% | 48.6% | 5.3% | 2026-12-10T22:31:12+00:00 |
-| total | draftkings | Over 42.5 | -116 | -103 | 51.4% | 48.6% | 4.4% | 2026-12-10T22:31:12+00:00 |
-| total | betrivers | Over 42.5 | -115 | -108 | 50.7% | 49.3% | 5.4% | 2026-12-10T22:31:12+00:00 |
-| total | bet365 | Over 42.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-10T22:31:12+00:00 |
-| total | williamhill_us | Over 42.5 | -118 | -103 | 51.6% | 48.4% | 4.9% | 2026-12-10T22:31:12+00:00 |
-| total | open | Over 39.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T22:31:12+00:00 |
-| total | betmgm | Over 43 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-10T22:31:12+00:00 |
-| moneyline | fanduel | NYJ | +134 | -158 | 41.1% | 58.9% | 4.0% | 2026-12-10T22:31:12+00:00 |
-| moneyline | pinnacle | NYJ | +136 | -154 | 41.1% | 58.9% | 3.0% | 2026-12-10T22:31:12+00:00 |
-| moneyline | consensus | NYJ | +132 | -155 | 41.5% | 58.5% | 3.9% | 2026-12-10T22:31:12+00:00 |
-| moneyline | open | NYJ | +190 | -230 | 33.1% | 66.9% | 4.2% | 2026-12-10T22:31:12+00:00 |
-| moneyline | draftkings | NYJ | +131 | -156 | 41.5% | 58.5% | 4.2% | 2026-12-10T22:31:12+00:00 |
-| moneyline | betrivers | NYJ | +116 | -143 | 44.0% | 56.0% | 5.1% | 2026-12-10T22:31:12+00:00 |
-| moneyline | betmgm | NYJ | +130 | -155 | 41.7% | 58.3% | 4.3% | 2026-12-10T22:31:12+00:00 |
-| moneyline | bet365 | NYJ | +134 | -159 | 41.0% | 59.0% | 4.1% | 2026-12-10T22:31:12+00:00 |
-| moneyline | williamhill_us | NYJ | +130 | -154 | 41.8% | 58.2% | 4.1% | 2026-12-10T22:31:12+00:00 |
+| spread | fanduel | NYJ +2.5 | +102 | -130 | 46.7% | 53.3% | 6.0% | 2026-12-11T06:54:42+00:00 |
+| spread | pinnacle | NYJ +3 | -118 | +104 | 52.5% | 47.5% | 3.1% | 2026-12-11T06:54:42+00:00 |
+| spread | bet365 | NYJ +2.5 | +102 | -122 | 47.4% | 52.6% | 4.5% | 2026-12-11T06:54:42+00:00 |
+| spread | williamhill_us | NYJ +2.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-11T06:54:42+00:00 |
+| spread | betrivers | NYJ +3.5 | -136 | +110 | 54.8% | 45.2% | 5.2% | 2026-12-11T06:54:42+00:00 |
+| spread | open | NYJ +5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T06:54:42+00:00 |
+| spread | consensus | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-11T06:54:42+00:00 |
+| spread | draftkings | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-11T06:54:42+00:00 |
+| spread | betmgm | NYJ +3 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-11T06:54:42+00:00 |
+| total | fanduel | Over 43.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-11T06:54:42+00:00 |
+| total | pinnacle | Over 43 | -108 | -108 | 50.0% | 50.0% | 3.9% | 2026-12-11T06:54:42+00:00 |
+| total | consensus | Over 42.5 | -120 | -105 | 51.6% | 48.4% | 5.8% | 2026-12-11T06:54:42+00:00 |
+| total | draftkings | Over 42.5 | -116 | -103 | 51.4% | 48.6% | 4.4% | 2026-12-11T06:54:42+00:00 |
+| total | bet365 | Over 42.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-11T06:54:42+00:00 |
+| total | williamhill_us | Over 42.5 | -118 | -103 | 51.6% | 48.4% | 4.9% | 2026-12-11T06:54:42+00:00 |
+| total | open | Over 39.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T06:54:42+00:00 |
+| total | betrivers | Over 43.5 | -103 | -121 | 48.1% | 51.9% | 5.5% | 2026-12-11T06:54:42+00:00 |
+| total | betmgm | Over 43 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-11T06:54:42+00:00 |
+| moneyline | fanduel | NYJ | +134 | -158 | 41.1% | 58.9% | 4.0% | 2026-12-11T06:54:42+00:00 |
+| moneyline | pinnacle | NYJ | +136 | -154 | 41.1% | 58.9% | 3.0% | 2026-12-11T06:54:42+00:00 |
+| moneyline | consensus | NYJ | +132 | -155 | 41.5% | 58.5% | 3.9% | 2026-12-11T06:54:42+00:00 |
+| moneyline | open | NYJ | +190 | -230 | 33.1% | 66.9% | 4.2% | 2026-12-11T06:54:42+00:00 |
+| moneyline | draftkings | NYJ | +132 | -156 | 41.4% | 58.6% | 4.0% | 2026-12-11T06:54:42+00:00 |
+| moneyline | betrivers | NYJ | +118 | -148 | 43.5% | 56.5% | 5.5% | 2026-12-11T06:54:42+00:00 |
+| moneyline | betmgm | NYJ | +130 | -155 | 41.7% | 58.3% | 4.3% | 2026-12-11T06:54:42+00:00 |
+| moneyline | bet365 | NYJ | +134 | -159 | 41.0% | 59.0% | 4.1% | 2026-12-11T06:54:42+00:00 |
+| moneyline | williamhill_us | NYJ | +130 | -154 | 41.8% | 58.2% | 4.1% | 2026-12-11T06:54:42+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Braelon Allen | rushing yards | fanduel | 41.5 | -114 / -114 | 50.0% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
+| Braelon Allen | rushing yards | betonlineag | 42.5 | -112 / -115 | 49.7% | n/a | 74.9 | 75.0 | 8 | 32.4 |
+| Braelon Allen | rushing yards | betmgm | 42.5 | -115 / -115 | 50.0% | n/a | 74.9 | 75.0 | 8 | 32.4 |
 | Braelon Allen | rushing yards | williamhill_us | 43.5 | -113 / -115 | 49.8% | n/a | 74.9 | 75.0 | 8 | 31.4 |
-| Braelon Allen | rushing yards | betmgm | 43.5 | -115 / -115 | 50.0% | n/a | 74.9 | 75.0 | 8 | 31.4 |
-| Braelon Allen | rushing yards | betonlineag | 44.5 | -116 / -111 | 50.5% | n/a | 74.9 | 75.0 | 8 | 30.4 |
-| Braelon Allen | rushing yards | betrivers | 45.5 | -134 / -109 | 52.3% | n/a | 74.9 | 75.0 | 8 | 29.4 |
-| Braelon Allen | rushing yards | draftkings | 46.5 | -111 / -113 | 49.8% | n/a | 74.9 | 75.0 | 8 | 28.4 |
-| Braelon Allen | rushing yards | bovada | 46.5 | -115 / -115 | 50.0% | n/a | 74.9 | 75.0 | 8 | 28.4 |
-| Pat Bryant | receiving yards | betrivers | 30.5 | -134 / -108 | 52.4% | n/a | 57.8 | 42.6 | 4 | 27.3 |
-| Pat Bryant | receiving yards | betmgm | 31.5 | -115 / -115 | 50.0% | n/a | 57.8 | 42.6 | 4 | 26.3 |
-| Pat Bryant | receiving yards | draftkings | 32.5 | -112 / -112 | 50.0% | n/a | 57.8 | 42.6 | 4 | 25.3 |
-| Pat Bryant | receiving yards | betonlineag | 32.5 | -116 / -111 | 50.5% | n/a | 57.8 | 42.6 | 4 | 25.3 |
-| Pat Bryant | receiving yards | bovada | 32.5 | -115 / -115 | 50.0% | n/a | 57.8 | 42.6 | 4 | 25.3 |
+| Braelon Allen | rushing yards | draftkings | 46.5 | -109 / -115 | 49.4% | n/a | 74.9 | 75.0 | 8 | 28.4 |
+| Braelon Allen | rushing yards | betrivers | 46.5 | -114 / -115 | 49.9% | n/a | 74.9 | 75.0 | 8 | 28.4 |
+| Braelon Allen | rushing yards | bovada | 46.5 | -110 / -120 | 49.0% | n/a | 74.9 | 75.0 | 8 | 28.4 |
+| Pat Bryant | receiving yards | betrivers | 29.5 | -139 / +106 | 54.5% | n/a | 57.8 | 42.6 | 4 | 28.3 |
 | Pat Bryant | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | 50.0% | 57.8 | 42.6 | 4 | 24.3 |
-| Pat Bryant | receiving yards | williamhill_us | 33.5 | -120 / -112 | 50.8% | 50.0% | 57.8 | 42.6 | 4 | 24.3 |
+| Pat Bryant | receiving yards | betonlineag | 33.5 | -114 / -114 | 50.0% | 50.0% | 57.8 | 42.6 | 4 | 24.3 |
+| Pat Bryant | receiving yards | betmgm | 33.5 | -115 / -115 | 50.0% | 50.0% | 57.8 | 42.6 | 4 | 24.3 |
+| Pat Bryant | receiving yards | williamhill_us | 34.5 | -120 / -112 | 50.8% | n/a | 57.8 | 42.6 | 4 | 23.3 |
+| Pat Bryant | receiving yards | draftkings | 35.5 | -109 / -116 | 49.3% | n/a | 57.8 | 42.6 | 4 | 22.3 |
+| Pat Bryant | receiving yards | bovada | 35.5 | -110 / -120 | 49.0% | n/a | 57.8 | 42.6 | 4 | 22.3 |
 | Adonai Mitchell | receiving yards | fanduel | 28.5 | -114 / -114 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
-| Adonai Mitchell | receiving yards | williamhill_us | 28.5 | -118 / -112 | 50.6% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
-| Adonai Mitchell | receiving yards | betonlineag | 28.5 | -115 / -112 | 50.3% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Adonai Mitchell | receiving yards | betrivers | 28.5 | -113 / -117 | 49.6% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
 | Garrett Wilson | receiving yards | draftkings | 49.5 | -112 / -111 | 50.1% | n/a | 67.9 | 78.8 | 7 | 18.4 |
-| Garrett Wilson | receiving yards | betrivers | 49.5 | -112 / -118 | 49.4% | n/a | 67.9 | 78.8 | 7 | 18.4 |
 | Garrett Wilson | receiving yards | bovada | 49.5 | -115 / -115 | 50.0% | n/a | 67.9 | 78.8 | 7 | 18.4 |
 | Adonai Mitchell | receiving yards | draftkings | 29.5 | -113 / -111 | 50.2% | n/a | 47.4 | 42.3 | 6 | 17.9 |
-| Adonai Mitchell | receiving yards | betmgm | 29.5 | -111 / -120 | 49.1% | n/a | 47.4 | 42.3 | 6 | 17.9 |
+| Adonai Mitchell | receiving yards | williamhill_us | 29.5 | -112 / -117 | 49.5% | n/a | 47.4 | 42.3 | 6 | 17.9 |
+| Adonai Mitchell | receiving yards | betonlineag | 29.5 | -115 / -112 | 50.3% | n/a | 47.4 | 42.3 | 6 | 17.9 |
+| Adonai Mitchell | receiving yards | betmgm | 29.5 | -115 / -115 | 50.0% | n/a | 47.4 | 42.3 | 6 | 17.9 |
 | Adonai Mitchell | receiving yards | bovada | 29.5 | -115 / -115 | 50.0% | n/a | 47.4 | 42.3 | 6 | 17.9 |
-| Garrett Wilson | receiving yards | williamhill_us | 51.5 | -125 / -107 | 51.8% | n/a | 67.9 | 78.8 | 7 | 16.4 |
-| Garrett Wilson | receiving yards | betonlineag | 51.5 | -114 / -114 | 50.0% | n/a | 67.9 | 78.8 | 7 | 16.4 |
-| Garrett Wilson | receiving yards | betmgm | 51.5 | -115 / -115 | 50.0% | n/a | 67.9 | 78.8 | 7 | 16.4 |
+| Garrett Wilson | receiving yards | betrivers | 50.5 | -112 / -118 | 49.4% | n/a | 67.9 | 78.8 | 7 | 17.4 |
+| Garrett Wilson | receiving yards | williamhill_us | 52.5 | -125 / -107 | 51.8% | n/a | 67.9 | 78.8 | 7 | 15.4 |
+| Garrett Wilson | receiving yards | betonlineag | 52.5 | -115 / -112 | 50.3% | n/a | 67.9 | 78.8 | 7 | 15.4 |
+| Garrett Wilson | receiving yards | betmgm | 52.5 | -115 / -115 | 50.0% | n/a | 67.9 | 78.8 | 7 | 15.4 |
+| Mason Taylor | receiving yards | betrivers | 16.5 | -113 / -117 | 49.6% | n/a | 31.8 | 25.5 | 8 | 15.3 |
 | Garrett Wilson | receiving yards | fanduel | 53.5 | -114 / -114 | 50.0% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
 | Mason Taylor | receiving yards | fanduel | 17.5 | -114 / -114 | 50.0% | 50.0% | 31.8 | 25.5 | 8 | 14.3 |
-| Mason Taylor | receiving yards | betrivers | 17.5 | -118 / -124 | 49.4% | 50.0% | 31.8 | 25.5 | 8 | 14.3 |
 | Mason Taylor | receiving yards | williamhill_us | 18.5 | -113 / -115 | 49.8% | n/a | 31.8 | 25.5 | 8 | 13.3 |
 | Mason Taylor | receiving yards | draftkings | 19.5 | -110 / -114 | 49.6% | n/a | 31.8 | 25.5 | 8 | 12.3 |
 | Mason Taylor | receiving yards | betonlineag | 19.5 | -115 / -112 | 50.3% | n/a | 31.8 | 25.5 | 8 | 12.3 |
 | Mason Taylor | receiving yards | betmgm | 19.5 | -115 / -115 | 50.0% | n/a | 31.8 | 25.5 | 8 | 12.3 |
 | Mason Taylor | receiving yards | bovada | 19.5 | -115 / -115 | 50.0% | n/a | 31.8 | 25.5 | 8 | 12.3 |
-| Evan Engram | receiving yards | betrivers | 17.5 | -117 / -125 | 49.2% | n/a | 28.6 | 14.8 | 7 | 11.1 |
-| Evan Engram | receiving yards | betmgm | 17.5 | -111 / -120 | 49.1% | n/a | 28.6 | 14.8 | 7 | 11.1 |
+| Evan Engram | receiving yards | betrivers | 16.5 | -120 / -110 | 51.0% | n/a | 28.6 | 14.8 | 7 | 12.1 |
+| Evan Engram | receiving yards | betmgm | 17.5 | -115 / -115 | 50.0% | n/a | 28.6 | 14.8 | 7 | 11.1 |
 | Evan Engram | receiving yards | fanduel | 18.5 | -114 / -114 | 50.0% | n/a | 28.6 | 14.8 | 7 | 10.1 |
-| Evan Engram | receiving yards | draftkings | 18.5 | -112 / -112 | 50.0% | n/a | 28.6 | 14.8 | 7 | 10.1 |
+| Evan Engram | receiving yards | draftkings | 18.5 | -116 / -109 | 50.7% | n/a | 28.6 | 14.8 | 7 | 10.1 |
 | Evan Engram | receiving yards | williamhill_us | 18.5 | -113 / -115 | 49.8% | n/a | 28.6 | 14.8 | 7 | 10.1 |
-| Evan Engram | receiving yards | betonlineag | 18.5 | -116 / -111 | 50.5% | n/a | 28.6 | 14.8 | 7 | 10.1 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -171,7 +171,7 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 0% chance of rain at kickoff, wind up to 7 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 0% chance of rain at kickoff, wind up to 8 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### DEN passing
 
@@ -689,20 +689,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-10T22:36:51+00:00 | 7a7ce7bde55a |
-| pbp | OK | 2026-12-10T22:36:52+00:00 | bf79efb19ea7 |
-| rosters | OK | 2026-12-10T22:36:52+00:00 | 94227304b9d0 |
-| injuries | OK | 2026-12-10T22:36:52+00:00 | 356c2afa381a |
-| depth_charts | OK | 2026-12-10T22:36:52+00:00 | f706aae8a012 |
-| snap_counts | OK | 2026-12-10T22:36:52+00:00 | 0b09f1df4e23 |
-| ftn | OK | 2026-12-10T22:36:52+00:00 | b87264f5629e |
-| pfr_def | OK | 2026-12-10T22:36:52+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-10T22:36:52+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-10T22:36:53+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-10T22:36:53+00:00 | 16a0fc1ec89a |
-| ngs_rushing | OK | 2026-12-10T22:36:53+00:00 | aa22993d327c |
-| ngs_passing | OK | 2026-12-10T22:36:53+00:00 | f3b83c5d71a0 |
-| espn_injuries | OK | 2026-12-10T22:36:54+00:00 |  |
+| games | OK | 2026-12-11T07:00:29+00:00 | 77ab97a74fa0 |
+| pbp | OK | 2026-12-11T07:00:29+00:00 | 7a7cd9e96e26 |
+| rosters | OK | 2026-12-11T07:00:29+00:00 | 94227304b9d0 |
+| injuries | OK | 2026-12-11T07:00:29+00:00 | 356c2afa381a |
+| depth_charts | OK | 2026-12-11T07:00:29+00:00 | f706aae8a012 |
+| snap_counts | OK | 2026-12-11T07:00:30+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-11T07:00:30+00:00 | b87264f5629e |
+| pfr_def | OK | 2026-12-11T07:00:30+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-11T07:00:30+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-11T07:00:30+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-11T07:00:30+00:00 | 16a0fc1ec89a |
+| ngs_rushing | OK | 2026-12-11T07:00:31+00:00 | aa22993d327c |
+| ngs_passing | OK | 2026-12-11T07:00:31+00:00 | f3b83c5d71a0 |
+| espn_injuries | OK | 2026-12-11T07:00:31+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
