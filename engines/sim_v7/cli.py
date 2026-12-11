@@ -478,8 +478,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                       include_residual=include_residual)
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
+    from .weather_context import build_weather_context
+    weather_context = build_weather_context(board)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1", "game_trigger_v1")
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1",
+                                "game_trigger_v1", weather_context["forecast_sha256"])
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
@@ -575,6 +578,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     matchup_report = MI.build(board)
     meta = dict(engine=E.ENGINE_VERSION, matchup_intelligence=matchup_report,
                 matchup_intelligence_gate=matchup_report["gate"],
+                weather_execution=weather_context,
                 not_original_sim_v6=True, game=cfg, fav=run["fav"],
                 methods={m: run["results"][m].get("seconds") for m in methods},
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},

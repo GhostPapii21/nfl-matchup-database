@@ -35,7 +35,7 @@ def test_weather_flags_without_invented_sim_adjustment():
     w=d["weather"]
     assert w["status"] == "MEASURED_FORECAST"
     assert len(w["effects"]) == 2
-    assert w["sim_weather_consumption"] == "NOT_VERIFIED_IN_SIM_V7"
+    assert w["sim_weather_consumption"] == "CONTEXTUAL_ONLY_IN_RUN_RECEIPT; NUMERIC_ADJUSTMENT_NOT_APPLIED"
     assert d["projection_ready"] is False
 
 

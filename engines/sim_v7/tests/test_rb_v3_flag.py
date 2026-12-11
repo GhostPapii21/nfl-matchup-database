@@ -57,3 +57,19 @@ def test_bucket_pools_present():
     lg = D.league_params(CUT)
     assert len(lg["rb_bucket_pools"]) == 9 and abs(sum(lg["rb_bucket_probs"]) - 1) < 1e-9
     assert lg["rb_bucket_pools"][8].min() >= 40 and lg["rb_bucket_pools"][0].max() < 0
+
+
+def test_joint_shares_keep_zero_workload_zero_and_conserve_reserve():
+    shares = E._rb_v3_joint_shares(np.random.default_rng(20261210), [0.7, 0.0, 0.28], 500)
+    assert np.all(shares[:, 1] == 0)
+    assert np.all(shares.sum(axis=1) <= 1.0)
+    assert 0.97 <= shares.sum(axis=1).mean() <= 0.99
+    assert np.all(shares >= 0)
+
+
+def test_joint_shares_repeat_by_seed_and_reject_invalid_means():
+    a = E._rb_v3_joint_shares(np.random.default_rng(7), [0.6, 0.38], 10)
+    b = E._rb_v3_joint_shares(np.random.default_rng(7), [0.6, 0.38], 10)
+    assert np.array_equal(a, b)
+    with pytest.raises(ValueError):
+        E._rb_v3_joint_shares(np.random.default_rng(7), [0.7, -0.1], 10)

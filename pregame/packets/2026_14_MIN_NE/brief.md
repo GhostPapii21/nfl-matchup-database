@@ -4,88 +4,89 @@
 
 Market (schedule consensus, not a timestamped quote): NE +4.5, total 39.5.
 
-Generated 2026-12-10T14:07:51+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-11T00:38:48+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-10T14:07:49+00:00 UTC. At kickoff: 38 F, wind 3 mph NE, 1% chance of precipitation, Partly Cloudy. During the game: low 37 F, wind up to 3 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-11T00:38:46+00:00 UTC. At kickoff: 37 F, wind 2 mph NE, 1% chance of precipitation, Partly Cloudy. During the game: low 35 F, wind up to 3 mph, precipitation chance up to 2%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-10T14:01:21Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-11T00:32:17Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | NE +4.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-12-10T14:01:21+00:00 |
-| spread | pinnacle | NE +4.5 | -107 | -103 | 50.5% | 49.5% | 2.4% | 2026-12-10T14:01:21+00:00 |
-| spread | consensus | NE +4.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-10T14:01:21+00:00 |
-| spread | draftkings | NE +4.5 | -104 | -115 | 48.8% | 51.2% | 4.5% | 2026-12-10T14:01:21+00:00 |
-| spread | betmgm | NE +4.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-10T14:01:21+00:00 |
-| spread | bet365 | NE +4.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-10T14:01:21+00:00 |
-| spread | williamhill_us | NE +4.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-10T14:01:21+00:00 |
-| spread | open | NE -4.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T14:01:21+00:00 |
-| spread | betrivers | NE +5 | -112 | -109 | 50.3% | 49.7% | 5.0% | 2026-12-10T14:01:21+00:00 |
-| total | fanduel | Over 39.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-10T14:01:21+00:00 |
-| total | pinnacle | Over 40 | -105 | -109 | 49.5% | 50.4% | 3.4% | 2026-12-10T14:01:21+00:00 |
-| total | consensus | Over 39.5 | -115 | -108 | 50.7% | 49.3% | 5.4% | 2026-12-10T14:01:21+00:00 |
-| total | draftkings | Over 39.5 | -115 | -104 | 51.2% | 48.8% | 4.5% | 2026-12-10T14:01:21+00:00 |
-| total | bet365 | Over 39.5 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-12-10T14:01:21+00:00 |
-| total | open | Over 43.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-10T14:01:21+00:00 |
-| total | betmgm | Over 40 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-10T14:01:21+00:00 |
-| total | williamhill_us | Over 40 | -108 | -113 | 49.5% | 50.5% | 5.0% | 2026-12-10T14:01:21+00:00 |
-| moneyline | fanduel | NE | +200 | -245 | 31.9% | 68.1% | 4.3% | 2026-12-10T14:01:21+00:00 |
-| moneyline | pinnacle | NE | +195 | -221 | 33.0% | 67.0% | 2.8% | 2026-12-10T14:01:21+00:00 |
-| moneyline | consensus | NE | +195 | -237 | 32.5% | 67.5% | 4.2% | 2026-12-10T14:01:21+00:00 |
-| moneyline | draftkings | NE | +198 | -240 | 32.2% | 67.8% | 4.2% | 2026-12-10T14:01:21+00:00 |
-| moneyline | betrivers | NE | +180 | -225 | 34.0% | 66.0% | 5.0% | 2026-12-10T14:01:21+00:00 |
-| moneyline | betmgm | NE | +195 | -235 | 32.6% | 67.4% | 4.0% | 2026-12-10T14:01:21+00:00 |
-| moneyline | bet365 | NE | +195 | -240 | 32.4% | 67.6% | 4.5% | 2026-12-10T14:01:21+00:00 |
-| moneyline | williamhill_us | NE | +193 | -235 | 32.7% | 67.3% | 4.3% | 2026-12-10T14:01:21+00:00 |
+| spread | fanduel | NE +5.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-11T00:32:17+00:00 |
+| spread | pinnacle | NE +5 | -109 | -102 | 50.8% | 49.2% | 2.6% | 2026-12-11T00:32:17+00:00 |
+| spread | draftkings | NE +4.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-11T00:32:17+00:00 |
+| spread | williamhill_us | NE +4.5 | -104 | -117 | 48.6% | 51.4% | 4.9% | 2026-12-11T00:32:17+00:00 |
+| spread | open | NE -4.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T00:32:17+00:00 |
+| spread | bet365 | NE +5.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-11T00:32:17+00:00 |
+| spread | consensus | NE +5 | -105 | -105 | 50.0% | 50.0% | 2.4% | 2026-12-11T00:32:17+00:00 |
+| spread | betrivers | NE +5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-11T00:32:17+00:00 |
+| spread | betmgm | NE +5 | -105 | -105 | 50.0% | 50.0% | 2.4% | 2026-12-11T00:32:17+00:00 |
+| total | fanduel | Over 39.5 | -111 | -115 | 49.6% | 50.4% | 6.1% | 2026-12-11T00:32:17+00:00 |
+| total | pinnacle | Over 39.5 | -108 | -104 | 50.5% | 49.5% | 2.9% | 2026-12-11T00:32:17+00:00 |
+| total | consensus | Over 39.5 | -114 | -108 | 50.6% | 49.4% | 5.2% | 2026-12-11T00:32:17+00:00 |
+| total | draftkings | Over 39.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-11T00:32:17+00:00 |
+| total | betmgm | Over 39.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-11T00:32:17+00:00 |
+| total | bet365 | Over 39.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T00:32:17+00:00 |
+| total | williamhill_us | Over 39.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-11T00:32:17+00:00 |
+| total | open | Over 43.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T00:32:17+00:00 |
+| total | betrivers | Over 40 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-11T00:32:17+00:00 |
+| moneyline | fanduel | NE | +205 | -250 | 31.5% | 68.5% | 4.2% | 2026-12-11T00:32:17+00:00 |
+| moneyline | pinnacle | NE | +201 | -228 | 32.3% | 67.7% | 2.7% | 2026-12-11T00:32:17+00:00 |
+| moneyline | consensus | NE | +200 | -245 | 31.9% | 68.1% | 4.3% | 2026-12-11T00:32:17+00:00 |
+| moneyline | draftkings | NE | +207 | -249 | 31.3% | 68.7% | 3.9% | 2026-12-11T00:32:17+00:00 |
+| moneyline | betrivers | NE | +190 | -235 | 33.0% | 67.0% | 4.6% | 2026-12-11T00:32:17+00:00 |
+| moneyline | betmgm | NE | +195 | -235 | 32.6% | 67.4% | 4.0% | 2026-12-11T00:32:17+00:00 |
+| moneyline | bet365 | NE | +205 | -250 | 31.5% | 68.5% | 4.2% | 2026-12-11T00:32:17+00:00 |
+| moneyline | williamhill_us | NE | +200 | -245 | 31.9% | 68.1% | 4.3% | 2026-12-11T00:32:17+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Demario Douglas | receiving yards | fanduel | 24.5 | -113 / -113 | 50.0% | n/a | 49.2 | 63.6 | 8 | 24.7 |
-| DeMario Douglas | receiving yards | fanduel | 24.5 | -113 / -113 | 50.0% | n/a | 49.2 | 63.6 | 8 | 24.7 |
-| DeMario Douglas | receiving yards | williamhill_us | 26.5 | -115 / -114 | 50.1% | n/a | 49.2 | 63.6 | 8 | 22.7 |
-| DeMario Douglas | receiving yards | betmgm | 26.5 | -115 / -115 | 50.0% | n/a | 49.2 | 63.6 | 8 | 22.7 |
-| Eli Raridon | receiving yards | fanduel | 16.5 | -113 / -113 | 50.0% | n/a | 38.2 | 50.4 | 8 | 21.7 |
-| DeMario Douglas | receiving yards | draftkings | 27.5 | -115 / -109 | 50.6% | n/a | 49.2 | 63.6 | 8 | 21.7 |
-| DeMario Douglas | receiving yards | betonlineag | 27.5 | -119 / -109 | 51.0% | n/a | 49.2 | 63.6 | 8 | 21.7 |
-| DeMario Douglas | receiving yards | bovada | 27.5 | -120 / -110 | 51.0% | n/a | 49.2 | 63.6 | 8 | 21.7 |
-| Eli Raridon | receiving yards | williamhill_us | 17.5 | -114 / -115 | 49.9% | n/a | 38.2 | 50.4 | 8 | 20.7 |
+| DeMario Douglas | receiving yards | betonlineag | 24.5 | -114 / -114 | 50.0% | 50.9% | 49.2 | 63.6 | 8 | 24.7 |
+| DeMario Douglas | receiving yards | draftkings | 25.5 | -116 / -108 | 50.8% | n/a | 49.2 | 63.6 | 8 | 23.7 |
+| DeMario Douglas | receiving yards | williamhill_us | 25.5 | -115 / -114 | 50.1% | n/a | 49.2 | 63.6 | 8 | 23.7 |
+| DeMario Douglas | receiving yards | betrivers | 25.5 | -117 / -113 | 50.4% | n/a | 49.2 | 63.6 | 8 | 23.7 |
+| DeMario Douglas | receiving yards | bovada | 25.5 | -120 / -110 | 51.0% | n/a | 49.2 | 63.6 | 8 | 23.7 |
+| Demario Douglas | receiving yards | fanduel | 26.5 | -113 / -113 | 50.0% | n/a | 49.2 | 63.6 | 8 | 22.7 |
+| DeMario Douglas | receiving yards | fanduel | 26.5 | -113 / -113 | 50.0% | n/a | 49.2 | 63.6 | 8 | 22.7 |
+| DeMario Douglas | receiving yards | betmgm | 26.5 | -105 / -125 | 48.0% | n/a | 49.2 | 63.6 | 8 | 22.7 |
+| Eli Raridon | receiving yards | fanduel | 17.5 | -113 / -113 | 50.0% | n/a | 38.2 | 50.4 | 8 | 20.7 |
+| Eli Raridon | receiving yards | draftkings | 17.5 | -116 / -108 | 50.8% | n/a | 38.2 | 50.4 | 8 | 20.7 |
+| Eli Raridon | receiving yards | williamhill_us | 17.5 | -125 / -102 | 52.4% | n/a | 38.2 | 50.4 | 8 | 20.7 |
+| Eli Raridon | receiving yards | betonlineag | 17.5 | -112 / -115 | 49.7% | n/a | 38.2 | 50.4 | 8 | 20.7 |
+| Eli Raridon | receiving yards | betrivers | 17.5 | -115 / -115 | 50.0% | n/a | 38.2 | 50.4 | 8 | 20.7 |
 | Eli Raridon | receiving yards | betmgm | 17.5 | -115 / -115 | 50.0% | n/a | 38.2 | 50.4 | 8 | 20.7 |
-| Eli Raridon | receiving yards | draftkings | 18.5 | -111 / -113 | 49.8% | n/a | 38.2 | 50.4 | 8 | 19.7 |
-| Eli Raridon | receiving yards | betonlineag | 18.5 | -115 / -112 | 50.3% | n/a | 38.2 | 50.4 | 8 | 19.7 |
-| Eli Raridon | receiving yards | bovada | 18.5 | -115 / -115 | 50.0% | n/a | 38.2 | 50.4 | 8 | 19.7 |
-| DeMario Douglas | receiving yards | betrivers | 29.5 | -113 / -118 | 49.5% | 42.2% | 49.2 | 63.6 | 8 | 19.7 |
-| Eli Raridon | receiving yards | betrivers | 19.5 | -115 / -115 | 50.0% | n/a | 38.2 | 50.4 | 8 | 18.7 |
-| Justin Jefferson | receiving yards | circasports | 82.5 | -110 / -110 | 50.0% | n/a | 100.8 | 81.8 | 8 | 18.3 |
-| Corey Kiner | rushing yards | fanduel | 19.5 | -113 / -113 | 50.0% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Corey Kiner | rushing yards | draftkings | 19.5 | -114 / -110 | 50.4% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Corey Kiner | rushing yards | williamhill_us | 19.5 | -111 / -115 | 49.6% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Corey Kiner | rushing yards | betonlineag | 19.5 | -116 / -111 | 50.5% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Corey Kiner | rushing yards | betmgm | 19.5 | -120 / -110 | 51.0% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Corey Kiner | rushing yards | bovada | 19.5 | -115 / -115 | 50.0% | 47.8% | 36.1 | 35.6 | 8 | 16.6 |
-| Tai Felton | receiving yards | fanduel | 9.5 | -113 / -113 | 50.0% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Tai Felton | receiving yards | draftkings | 9.5 | -110 / -114 | 49.6% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Tai Felton | receiving yards | williamhill_us | 9.5 | +110 / -138 | 45.1% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Tai Felton | receiving yards | betrivers | 9.5 | -120 / -110 | 51.0% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Tai Felton | receiving yards | betmgm | 9.5 | -115 / -115 | 50.0% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Tai Felton | receiving yards | bovada | 9.5 | -115 / -115 | 50.0% | n/a | 25.4 | 33.2 | 6 | 15.9 |
-| Hunter Henry | receiving yards | fanduel | 20.5 | -113 / -113 | 50.0% | n/a | 36.0 | 34.1 | 8 | 15.5 |
-| Corey Kiner | rushing yards | betrivers | 21.5 | -117 / -114 | 50.3% | n/a | 36.1 | 35.6 | 8 | 14.6 |
-| Hunter Henry | receiving yards | williamhill_us | 21.5 | -114 / -114 | 50.0% | n/a | 36.0 | 34.1 | 8 | 14.5 |
-| Justin Jefferson | receiving yards | draftkings | 86.5 | -114 / -110 | 50.4% | n/a | 100.8 | 81.8 | 8 | 14.3 |
-| Justin Jefferson | receiving yards | williamhill_us | 86.5 | -120 / -112 | 50.8% | n/a | 100.8 | 81.8 | 8 | 14.3 |
-| Justin Jefferson | receiving yards | betrivers | 86.5 | -114 / -117 | 49.7% | n/a | 100.8 | 81.8 | 8 | 14.3 |
-| Hunter Henry | receiving yards | draftkings | 22.5 | -116 / -108 | 50.8% | n/a | 36.0 | 34.1 | 8 | 13.5 |
-| Hunter Henry | receiving yards | bovada | 22.5 | -120 / -110 | 51.0% | n/a | 36.0 | 34.1 | 8 | 13.5 |
-| Justin Jefferson | receiving yards | fanduel | 87.5 | -113 / -113 | 50.0% | 49.4% | 100.8 | 81.8 | 8 | 13.3 |
-| Justin Jefferson | receiving yards | betonlineag | 87.5 | -112 / -115 | 49.7% | 49.4% | 100.8 | 81.8 | 8 | 13.3 |
-| Justin Jefferson | receiving yards | betmgm | 87.5 | -115 / -115 | 50.0% | 49.4% | 100.8 | 81.8 | 8 | 13.3 |
-| Hunter Henry | receiving yards | betonlineag | 23.5 | -108 / -120 | 48.8% | 47.3% | 36.0 | 34.1 | 8 | 12.5 |
+| Tai Felton | receiving yards | williamhill_us | 5.5 | -118 / -112 | 50.6% | n/a | 25.4 | 33.2 | 6 | 19.9 |
+| Tai Felton | receiving yards | betrivers | 5.5 | -120 / -110 | 51.0% | n/a | 25.4 | 33.2 | 6 | 19.9 |
+| Eli Raridon | receiving yards | bovada | 18.5 | -110 / -120 | 49.0% | 50.2% | 38.2 | 50.4 | 8 | 19.7 |
+| Tai Felton | receiving yards | fanduel | 6.5 | -106 / -120 | 48.5% | n/a | 25.4 | 33.2 | 6 | 18.9 |
+| Tai Felton | receiving yards | draftkings | 6.5 | -109 / -115 | 49.4% | n/a | 25.4 | 33.2 | 6 | 18.9 |
+| Tai Felton | receiving yards | betonlineag | 6.5 | -114 / -114 | 50.0% | n/a | 25.4 | 33.2 | 6 | 18.9 |
+| Tai Felton | receiving yards | betmgm | 6.5 | -115 / -115 | 50.0% | n/a | 25.4 | 33.2 | 6 | 18.9 |
+| Tai Felton | receiving yards | bovada | 6.5 | -110 / -120 | 49.0% | n/a | 25.4 | 33.2 | 6 | 18.9 |
+| Corey Kiner | rushing yards | fanduel | 19.5 | -113 / -113 | 50.0% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | draftkings | 19.5 | -108 / -116 | 49.2% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | williamhill_us | 19.5 | -111 / -121 | 49.0% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | betonlineag | 19.5 | -111 / -116 | 49.5% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | betrivers | 19.5 | -113 / -117 | 49.6% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | betmgm | 19.5 | -115 / -115 | 50.0% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Corey Kiner | rushing yards | bovada | 19.5 | -110 / -120 | 49.0% | 49.1% | 36.1 | 35.6 | 8 | 16.6 |
+| Justin Jefferson | receiving yards | betmgm | 85.5 | -115 / -115 | 50.0% | n/a | 100.8 | 81.8 | 8 | 15.3 |
+| Justin Jefferson | receiving yards | circasports | 85.5 | -110 / -110 | 50.0% | n/a | 100.8 | 81.8 | 8 | 15.3 |
+| Hunter Henry | receiving yards | betrivers | 21.5 | -120 / -112 | 50.8% | n/a | 36.0 | 34.1 | 8 | 14.5 |
+| Hunter Henry | receiving yards | betmgm | 21.5 | -115 / -115 | 50.0% | n/a | 36.0 | 34.1 | 8 | 14.5 |
+| Justin Jefferson | receiving yards | fanduel | 86.5 | -113 / -113 | 50.0% | n/a | 100.8 | 81.8 | 8 | 14.3 |
+| Justin Jefferson | receiving yards | williamhill_us | 86.5 | -121 / -111 | 51.0% | n/a | 100.8 | 81.8 | 8 | 14.3 |
+| Justin Jefferson | receiving yards | betrivers | 86.5 | -115 / -115 | 50.0% | n/a | 100.8 | 81.8 | 8 | 14.3 |
+| Hunter Henry | receiving yards | fanduel | 22.5 | -113 / -113 | 50.0% | n/a | 36.0 | 34.1 | 8 | 13.5 |
+| Hunter Henry | receiving yards | draftkings | 22.5 | -111 / -113 | 49.8% | n/a | 36.0 | 34.1 | 8 | 13.5 |
+| Hunter Henry | receiving yards | williamhill_us | 22.5 | -114 / -114 | 50.0% | n/a | 36.0 | 34.1 | 8 | 13.5 |
+| Hunter Henry | receiving yards | bovada | 22.5 | -115 / -115 | 50.0% | n/a | 36.0 | 34.1 | 8 | 13.5 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -425,7 +426,7 @@ Defensive front: LDE Levi Drake Rodriguez, NT Caleb Banks, RDE Jalen Redmond, WL
 | Andrew Van Ginkel | LB |  | Out | Did Not Participate In Practice | Shoulder |
 | Jordan Addison | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Andrew Van Ginkel (LB) Out; Myles Price (WR) Out; Blake Cashman (LB) Questionable; Isaiah Rodgers (CB) Out.
+ESPN live list (designations only): Myles Price (WR) Out; Isaiah Rodgers (CB) Out; Jakobe Thomas (S) Out; Andrew Van Ginkel (LB) Out; Carson Wentz (QB) Out; Max Brosmer (QB) Out.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -651,7 +652,7 @@ Defensive front: LDE Christian Barmore, NT Cory Durden, RDE Milton Williams, WLB
 | Drake Maye | QB |  | Out | Did Not Participate In Practice | Fibula |
 | DeMario Douglas | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Drake Maye (QB) Out.
+ESPN live list (designations only): Drake Maye (QB) Out; Marcus Bryant (OT) Out; Channing Canada (CB) Out; Dametrious Crownover (OT) Out; Eric Gregory (DT) Out; Kyle Williams (WR) Out; TreVeyon Henderson (RB) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -667,7 +668,7 @@ Left for another team: none.
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
 | NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
@@ -695,20 +696,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-10T14:07:42+00:00 | 65ab6d2c2b9e |
-| pbp | OK | 2026-12-10T14:07:43+00:00 | bf79efb19ea7 |
-| rosters | OK | 2026-12-10T14:07:43+00:00 | 94227304b9d0 |
-| injuries | OK | 2026-12-10T14:07:43+00:00 | 356c2afa381a |
-| depth_charts | OK | 2026-12-10T14:07:44+00:00 | f706aae8a012 |
-| snap_counts | OK | 2026-12-10T14:07:44+00:00 | 0b09f1df4e23 |
-| ftn | OK | 2026-12-10T14:07:44+00:00 | b87264f5629e |
-| pfr_def | OK | 2026-12-10T14:07:45+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-10T14:07:45+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-10T14:07:46+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-10T14:07:46+00:00 | 16a0fc1ec89a |
-| ngs_rushing | OK | 2026-12-10T14:07:46+00:00 | aa22993d327c |
-| ngs_passing | OK | 2026-12-10T14:07:47+00:00 | f3b83c5d71a0 |
-| espn_injuries | OK | 2026-12-10T14:07:48+00:00 |  |
+| games | OK | 2026-12-11T00:38:41+00:00 | 3b5252f61bb3 |
+| pbp | OK | 2026-12-11T00:38:41+00:00 | bf79efb19ea7 |
+| rosters | OK | 2026-12-11T00:38:42+00:00 | 94227304b9d0 |
+| injuries | OK | 2026-12-11T00:38:42+00:00 | 356c2afa381a |
+| depth_charts | OK | 2026-12-11T00:38:42+00:00 | f706aae8a012 |
+| snap_counts | OK | 2026-12-11T00:38:43+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-11T00:38:43+00:00 | b87264f5629e |
+| pfr_def | OK | 2026-12-11T00:38:43+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-11T00:38:43+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-11T00:38:44+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-11T00:38:44+00:00 | 16a0fc1ec89a |
+| ngs_rushing | OK | 2026-12-11T00:38:44+00:00 | aa22993d327c |
+| ngs_passing | OK | 2026-12-11T00:38:45+00:00 | f3b83c5d71a0 |
+| espn_injuries | OK | 2026-12-11T00:38:46+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
