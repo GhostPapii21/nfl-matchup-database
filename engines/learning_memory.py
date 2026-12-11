@@ -404,7 +404,32 @@ def research_probability(baseline, recall, features):
     return min(0.98, max(0.02, float(baseline) + shift)), shift
 
 
-def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kickoff, features):
+
+def activation_refusal(lesson, forecast_at):
+    """Explain why a research lesson cannot affect a protected simulation."""
+    cutoff = stamp(forecast_at)
+    try:
+        observed = stamp(lesson["evidence_as_of"])
+        available = stamp(lesson["evidence_available_at"])
+        training = stamp(lesson["training_cutoff"])
+        validation = stamp(lesson["validation_cutoff"])
+        approved = stamp(lesson["approved_at"])
+        activated = stamp(lesson["activated_at"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return "activation_timeline_unverified"
+    refs = lesson.get("evidence_refs")
+    if (lesson.get("memory_version") != SCHEMA or not isinstance(refs, list)
+            or not refs or any(not isinstance(ref, str) or not ref.strip() for ref in refs)):
+        return "activation_provenance_unverified"
+    if not observed <= available <= validation or not training < validation < approved <= activated:
+        return "activation_timeline_invalid"
+    if activated > cutoff:
+        return "lesson_not_active_at_lock"
+    return None
+
+
+def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kickoff, features,
+           require_validated_activation=False):
     if engine not in ENGINES:
         raise ValueError("unknown engine")
     if stamp(forecast_at) >= stamp(kickoff):
@@ -425,10 +450,16 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
         elif isinstance(features, dict):
             row = features.get(lesson["signal_id"])
             feature_row = row if isinstance(row, dict) else None
+        chronology_refusal = (
+            activation_refusal(lesson, forecast_at)
+            if require_validated_activation and lesson["status"] == "active" else None
+        )
         if stamp(evidence_at) > stamp(forecast_at):
             disposition, reason = "rejected", "evidence_after_lock"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
+        elif chronology_refusal:
+            disposition, reason = "held", chronology_refusal
         elif lesson.get("pregame_safe") is False:
             disposition, reason = "rejected", "not_pregame_feature"
         elif feature_row is None:

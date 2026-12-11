@@ -473,7 +473,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     if require_lesson_recall:
         from .lesson_draw import draw_for, recall_defenses
         from .lesson_gate import LEDGER
-        _doc, draw_receipts, feats = recall_defenses(game_id, forecast_at, kickoff, LEDGER)
+        _doc, draw_receipts, feats = recall_defenses(
+            game_id, forecast_at, kickoff, LEDGER,
+            require_validated_activation=require_official_kickoff,
+        )
         cfg["lesson_draw"] = draw_for(draw_receipts, feats)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
