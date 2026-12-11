@@ -1,0 +1,173 @@
+{
+  "schema": "research_intake_v1",
+  "date": "2026-12-11",
+  "season": 2026,
+  "week": 14,
+  "status": "quarantined_unvalidated",
+  "production_activation": false,
+  "source": "User and assistant Friday research conversation; underlying stats require independent source verification",
+  "lessons": [
+    {
+      "id": "2026W14-FRI-OPP",
+      "rule": "Opponent-adjust defensive allowances by pregame RB archetype, baseline efficiency, workload, OL and script; retain recent games with shrinkage, never exclude solely by name.",
+      "example": "Bijan vs CLE; recent Jeanty/Marks/Brown/Perine sample may differ from earlier opponents.",
+      "test": "Test residual allowed vs expected on chronological holdout.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-DUAL",
+      "rule": "Model rushing and receiving jointly with script-dependent opportunity conservation.",
+      "example": "Bijan DET 18 rush/74 receiving; Swift vs Monangai.",
+      "test": "Grade component and combined errors by script.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-VOL",
+      "rule": "Separate defensive carry allowance from per-carry efficiency; avoid conditioning on realized carries as causal.",
+      "example": "Taylor vs PHI.",
+      "test": "Forecast carries pregame and test conditional efficiency.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-WR",
+      "rule": "Separate target volume, depth, route participation, first reads, red-zone usage and YAC; do not infer double coverage from box scores.",
+      "example": "Odunze vs Burden; Jefferson secondary beneficiary hypothesis.",
+      "test": "Validate coverage with charting; grade target and depth forecasts.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TE",
+      "rule": "Injury replacement snaps do not imply inherited receiving routes; split blocking and route duties.",
+      "example": "Loveland out per user; Roush vs Carlson.",
+      "test": "Verify official status and route/target redistribution.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TD",
+      "rule": "Separate goal-line share and team red-zone trips from yardage; account for QB competition and low totals.",
+      "example": "Taylor/Richardson, Swift/Monangai, Bijan.",
+      "test": "Grade TD calibration separately.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-QB",
+      "rule": "QB change can redistribute targets; do not assume turnover improvement without pressure-adjusted evidence.",
+      "example": "Dalton replacing Penix.",
+      "test": "Compare pressure, turnover and drive efficiency.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-GATE",
+      "rule": "Verify current injury, weather, sportsbook source and timestamp; preserve missingness; distinguish forecast provenance.",
+      "example": "Week 14 Friday board.",
+      "test": "No activation without evidence and holdout validation.",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    }
+  ],
+  "board": [
+    {
+      "player": "Bijan Robinson",
+      "market": "combined",
+      "projection": 129,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Jonathan Taylor",
+      "market": "rush",
+      "projection": 92,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Rome Odunze",
+      "market": "receiving",
+      "projection": 82,
+      "provenance": "analytical"
+    },
+    {
+      "player": "James Cook",
+      "market": "rush",
+      "projection": 111,
+      "provenance": "Grok supplied"
+    },
+    {
+      "player": "Chuba Hubbard",
+      "market": "rush",
+      "projection": 101,
+      "provenance": "Grok supplied"
+    },
+    {
+      "player": "Jonah Coleman",
+      "market": "rush",
+      "projection": 85,
+      "provenance": "Grok supplied"
+    },
+    {
+      "player": "Cade Otton",
+      "market": "receiving",
+      "projection": 46,
+      "provenance": "Grok supplied"
+    },
+    {
+      "player": "Nico Collins",
+      "market": "receptions",
+      "projection": 5.9,
+      "provenance": "Grok supplied"
+    },
+    {
+      "player": "D'Andre Swift",
+      "market": "combined",
+      "projection": 87,
+      "provenance": "conditional healthy"
+    },
+    {
+      "player": "Kyle Monangai",
+      "market": "rush",
+      "projection": 65,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Sam Roush",
+      "market": "receiving",
+      "projection": 19,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Stephen Carlson",
+      "market": "receiving",
+      "projection": 23,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Luther Burden III",
+      "market": "receiving",
+      "projection": 43,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Anthony Richardson",
+      "market": "rush",
+      "projection": 48,
+      "provenance": "analytical"
+    },
+    {
+      "player": "Tyler Warren",
+      "market": "receiving",
+      "projection": 47,
+      "provenance": "analytical"
+    }
+  ],
+  "notes": [
+    "Chicago hierarchy Odunze > Swift > Roush; Loveland out per user; Monangai contingency.",
+    "Bijan upside 140 combined, central 129; no unvalidated opponent-quality uplift.",
+    "Do not treat archived prices as live; no native SIM run.",
+    "Grade after games using immutable pregame snapshot, official gamebooks, then diagnose and validate before promotion."
+  ]
+}
