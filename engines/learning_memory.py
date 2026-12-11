@@ -274,6 +274,9 @@ SHRINK_K = 8.0
 MIN_SUPPORT = 8
 MIN_WEEKS = 3
 MIN_HOLDOUT = 4
+MIN_REVIEW_GAMES = 10
+MIN_REVIEW_REGIMES = 2
+REVIEW_HARM_P = 0.05
 MAX_SHIFT = 0.03
 HOLDOUT_FRACTION = 0.2
 
@@ -298,6 +301,7 @@ def empty_ledger():
         "grades": [],
         "diagnoses": [],
         "recalls": [],
+        "lesson_reviews": [],
     }
 
 
@@ -313,7 +317,7 @@ def load(path):
 
 
 def _reject_duplicates(doc):
-    for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"), ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
+    for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"), ("recalls", "recall_id"), ("diagnoses", "forecast_hash"), ("lesson_reviews", "review_id")):
         seen = set()
         for row in doc.get(key, []):
             ident = row[field]
@@ -333,7 +337,8 @@ def save(path, doc):
         if path.exists():
             old = json.loads(path.read_text())
             for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"),
-                               ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
+                               ("recalls", "recall_id"), ("diagnoses", "forecast_hash"),
+                               ("lesson_reviews", "review_id")):
                 previous = {row[field]: row for row in old.get(key, [])}
                 current = {row[field]: row for row in doc.get(key, [])}
                 if not previous.keys() <= current.keys():
@@ -582,6 +587,19 @@ def closed_loop(doc, forecast, result):
         "projection_ready": False,
     })
     doc.setdefault("diagnoses", []).append(diagnosis)
+    # Preserve game-level provenance for future lesson reviews. Legacy rows with
+    # no result source hash can still be graded but cannot drive a status change.
+    doc["grades"][-1].update({
+        "forecast_at": forecast["forecast_at"],
+        "kickoff": forecast["kickoff"],
+        "outcome_observed_at": result["observed_at"],
+        "outcome_source_hash": result.get("source_hash"),
+        "lesson_ids_applied": sorted({
+            item["lesson_id"] for item in rec.get("lessons", [])
+            if item.get("disposition") == "applied"
+        }),
+        "regime": forecast.get("regime", "unknown"),
+    })
     return {"grade": graded, "diagnosis": diagnosis, "shift": shift, "projection_ready": False}
 
 
@@ -621,17 +639,150 @@ def append_lesson(doc, lesson):
     return lesson
 
 
-def revise(doc, lesson_id, *, status, reason, holdout_improved):
+def _binomial_upper_tail(successes, trials):
+    if trials <= 0:
+        return 1.0
+    return sum(__import__("math").comb(trials, k) for k in range(successes, trials + 1)) / (2 ** trials)
+
+
+def review_lesson(doc, lesson_id, *, as_of=None):
+    """Review paired lesson effects on unique games; one game never changes status."""
+    current = {row["lesson_id"]: row for row in current_lessons(doc)}
+    lesson = current.get(lesson_id) or next((row for row in doc.get("lessons", []) if row["lesson_id"] == lesson_id), None)
+    if lesson is None:
+        raise ValueError("lesson is not current")
+    recalls = {row["recall_id"]: row for row in doc.get("recalls", [])}
+    by_game = {}
+    for grade_row in doc.get("grades", []):
+        if lesson_id not in grade_row.get("lesson_ids_applied", []) or not grade_row.get("outcome_source_hash"):
+            continue
+        recall_row = recalls.get(grade_row.get("recall_id"))
+        if recall_row is None:
+            continue
+        try:
+            forecast_at = stamp(grade_row["forecast_at"])
+            kickoff = stamp(grade_row["kickoff"])
+            observed_at = stamp(grade_row["outcome_observed_at"])
+            review_at = stamp(as_of or now_iso())
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not forecast_at < kickoff < observed_at <= review_at:
+            continue
+        if recall_row.get("memory_hash") is None or stamp(recall_row["forecast_at"]) != forecast_at:
+            continue
+        game_id = grade_row.get("game_id")
+        if game_id:
+            by_game.setdefault(game_id, []).append(grade_row)
+    games = []
+    for game_id, rows in sorted(by_game.items()):
+        games.append({
+            "game_id": game_id,
+            "brier_delta": sum(float(r["brier_delta"]) for r in rows) / len(rows),
+            "logloss_delta": sum(float(r["logloss_delta"]) for r in rows) / len(rows),
+            "regimes": sorted({r.get("regime", "unknown") for r in rows}),
+            "forecast_hashes": sorted(r["forecast_hash"] for r in rows),
+            "outcome_source_hashes": sorted({r["outcome_source_hash"] for r in rows}),
+        })
+    n = len(games)
+    adverse = sum(row["brier_delta"] > 0 for row in games)
+    non_ties = sum(row["brier_delta"] != 0 for row in games)
+    p_value = _binomial_upper_tail(adverse, non_ties)
+    mean_brier = sum(row["brier_delta"] for row in games) / n if n else None
+    mean_logloss = sum(row["logloss_delta"] for row in games) / n if n else None
+    regimes = {regime for row in games for regime in row["regimes"] if regime != "unknown"}
+    if n < MIN_REVIEW_GAMES:
+        recommendation = "collect_more_games"
+    elif len(regimes) < MIN_REVIEW_REGIMES:
+        recommendation = "collect_more_regimes"
+    elif mean_brier > 0 and mean_logloss > 0 and p_value <= REVIEW_HARM_P:
+        recommendation = "quarantine"
+    else:
+        recommendation = "retain_and_continue_review"
+    body = {
+        "lesson_id": lesson_id, "as_of": as_of or now_iso(),
+        "unique_game_count": n, "adverse_game_count": adverse,
+        "non_tied_game_count": non_ties, "mean_brier_delta": mean_brier,
+        "mean_logloss_delta": mean_logloss, "adverse_sign_test_p": p_value,
+        "minimum_games": MIN_REVIEW_GAMES, "minimum_observed_regimes": MIN_REVIEW_REGIMES,
+        "observed_regime_count": len(regimes), "quarantine_p_threshold": REVIEW_HARM_P,
+        "games": games, "recommendation": recommendation, "projection_ready": False,
+    }
+    body["review_id"] = digest({key: value for key, value in body.items() if key != "as_of"})
+    reviews = doc.setdefault("lesson_reviews", [])
+    prior = next((row for row in reviews if row["review_id"] == body["review_id"]), None)
+    if prior is None:
+        reviews.append(body)
+    if recommendation == "quarantine" and lesson_id in current and lesson.get("status") != "quarantined":
+        revise(doc, lesson_id, status="quarantined",
+               reason="ten_game_walk_forward_review_consistent_harm",
+               holdout_improved=False, review_id=body["review_id"])
+    return prior or body
+
+
+def revise(doc, lesson_id, *, status, reason, holdout_improved, review_id=None):
     current = {row["lesson_id"]: row for row in current_lessons(doc)}
     prior = current.get(lesson_id)
     if prior is None:
         raise ValueError("unknown lesson")
+    if status not in {"shadow", "quarantined", "retired"}:
+        raise ValueError("unsupported lesson lifecycle transition")
     if status == "active":
         raise ValueError("revisions cannot promote; the holdout gate owns promotion")
+    if status in {"quarantined", "retired"}:
+        review = next((row for row in doc.get("lesson_reviews", []) if row.get("review_id") == review_id), None)
+        if review is None or review.get("lesson_id") != lesson_id:
+            raise ValueError("lifecycle downgrade requires an immutable lesson review")
+        review_body = {key: value for key, value in review.items() if key not in {"review_id", "as_of"}}
+        if digest(review_body) != review_id:
+            raise ValueError("lesson review receipt hash mismatch")
+        game_rows = review.get("games", [])
+        if len({row.get("game_id") for row in game_rows}) != len(game_rows):
+            raise ValueError("lesson review must use unique games")
+        grades = {row["forecast_hash"]: row for row in doc.get("grades", [])}
+        reviewed = set()
+        for game in game_rows:
+            if not game.get("forecast_hashes"):
+                raise ValueError("lesson review game has no grade linkage")
+            linked = []
+            for forecast_hash in game["forecast_hashes"]:
+                if forecast_hash in reviewed:
+                    raise ValueError("lesson review repeats a graded forecast")
+                reviewed.add(forecast_hash)
+                row = grades.get(forecast_hash)
+                if (row is None or row.get("game_id") != game.get("game_id")
+                        or lesson_id not in row.get("lesson_ids_applied", [])
+                        or not row.get("outcome_source_hash")):
+                    raise ValueError("lesson review references unsupported grade evidence")
+                linked.append(row)
+            if (game.get("brier_delta") != sum(float(r["brier_delta"]) for r in linked) / len(linked)
+                    or game.get("logloss_delta") != sum(float(r["logloss_delta"]) for r in linked) / len(linked)
+                    or game.get("regimes") != sorted({r.get("regime", "unknown") for r in linked})
+                    or game.get("outcome_source_hashes") != sorted({r["outcome_source_hash"] for r in linked})):
+                raise ValueError("lesson review metrics or provenance do not match linked grades")
+        if review.get("unique_game_count") != len(game_rows) or len(game_rows) < MIN_REVIEW_GAMES:
+            raise ValueError("lesson review requires ten unique games")
+        adverse = sum(row["brier_delta"] > 0 for row in game_rows)
+        non_ties = sum(row["brier_delta"] != 0 for row in game_rows)
+        mean_brier = sum(row["brier_delta"] for row in game_rows) / len(game_rows)
+        mean_logloss = sum(row["logloss_delta"] for row in game_rows) / len(game_rows)
+        regime_count = len({regime for row in game_rows for regime in row["regimes"] if regime != "unknown"})
+        if (review.get("adverse_game_count") != adverse or review.get("non_tied_game_count") != non_ties
+                or review.get("adverse_sign_test_p") != _binomial_upper_tail(adverse, non_ties)
+                or review.get("mean_brier_delta") != mean_brier or review.get("mean_logloss_delta") != mean_logloss
+                or review.get("observed_regime_count") != regime_count):
+            raise ValueError("lesson review summary does not match linked games")
+        expected = ("collect_more_regimes" if regime_count < MIN_REVIEW_REGIMES else
+                    "quarantine" if mean_brier > 0 and mean_logloss > 0 and _binomial_upper_tail(adverse, non_ties) <= REVIEW_HARM_P else
+                    "retain_and_continue_review")
+        if review.get("recommendation") != expected:
+            raise ValueError("lesson review decision does not match its evidence")
+        if review.get("recommendation") != "quarantine":
+            raise ValueError("quarantine requires a repeated out-of-sample harm pattern")
     body = dict(prior)
     body["status"] = status
     body["holdout_improved"] = holdout_improved
     body["revision_reason"] = reason
+    body["review_id"] = review_id
     body["supersedes"] = prior["lesson_id"]
     body["created_at"] = now_iso()
     body["lesson_id"] = digest({"supersedes": prior["lesson_id"], "status": status, "reason": reason, "evidence_hash": prior["evidence_hash"]})

@@ -10,6 +10,7 @@ from engines.learning_memory import (
     append_lesson,
     authorized_shift,
     closed_loop,
+    current_lessons,
     empty_ledger,
     execution_target,
     load,
@@ -17,6 +18,7 @@ from engines.learning_memory import (
     recall,
     research_probability,
     revise,
+    review_lesson,
     save,
 )
 
@@ -137,11 +139,78 @@ def test_duplicate_and_immutable_memory(tmp_path):
 def test_revision_quarantines_without_erasing_history():
     doc = empty_ledger()
     original = append_lesson(doc, _lesson())
-    revised = revise(doc, original["lesson_id"], status="quarantined", reason="holdout_reversed", holdout_improved=False)
+    with pytest.raises(ValueError, match="immutable lesson review"):
+        revise(doc, original["lesson_id"], status="quarantined", reason="one bad Sunday", holdout_improved=False)
+    for index in range(1, 11):
+        _record_review_game(doc, original, index, 1)
+    review_lesson(doc, original["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    revised = current_lessons(doc)[0]
     assert revised["status"] == "quarantined"
     assert revised["supersedes"] == original["lesson_id"]
     assert doc["lessons"][0]["status"] == "active"
     assert doc["lessons"][0]["claim"] == "sack pressure"
+
+
+def _record_review_game(doc, lesson, index, outcome, *, game_id=None, market_suffix=""):
+    date = f"2026-10-{8 + index:02d}"
+    forecast_at, kickoff = f"{date}T15:00:00Z", f"{date}T17:00:00Z"
+    features = _features(observed_at=f"{date}T14:00:00Z")
+    receipt = recall(doc, engine="passing_yards", subject_role="quarterback", subject_id="qb1",
+                     situation="prior_sack_rate_above_league", forecast_at=forecast_at,
+                     kickoff=kickoff, features=features)
+    forecast = {
+        "game_id": game_id or f"g{index}", "market_id": f"passing_yards|qb1|trailing_mean{market_suffix}",
+        "kickoff": kickoff, "forecast_at": forecast_at, "p": 0.5, "baseline_p": 0.5,
+        "features": [features], "quotes": [], "lesson_recall": receipt,
+        "subject_role": "quarterback", "subject_id": "qb1", "engine": "passing_yards",
+        "regime": ("competitive", "leading", "trailing")[index % 3],
+    }
+    return closed_loop(doc, forecast, {"observed_at": f"{date}T22:00:00Z", "outcome": outcome,
+                                      "source_hash": f"official-result-{index}"})
+
+
+def test_one_game_is_diagnosed_but_cannot_quarantine_lesson():
+    doc = empty_ledger(); lesson = append_lesson(doc, _lesson())
+    _record_review_game(doc, lesson, 1, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-10T00:00:00Z")
+    assert report["unique_game_count"] == 1
+    assert report["recommendation"] == "collect_more_games"
+    assert current_lessons(doc)[0]["status"] == "active"
+
+
+def test_multiple_rows_from_one_game_count_once():
+    doc = empty_ledger(); lesson = append_lesson(doc, _lesson())
+    _record_review_game(doc, lesson, 1, 1, game_id="same")
+    _record_review_game(doc, lesson, 2, 1, game_id="same", market_suffix="|extra")
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-12T00:00:00Z")
+    assert report["unique_game_count"] == 1
+
+
+def test_nine_games_wait_and_ten_consistent_losses_quarantine_idempotently():
+    doc = empty_ledger(); lesson = append_lesson(doc, _lesson())
+    for index in range(1, 10): _record_review_game(doc, lesson, index, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["recommendation"] == "collect_more_games"
+    assert current_lessons(doc)[0]["status"] == "active"
+    _record_review_game(doc, lesson, 10, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["recommendation"] == "quarantine"
+    assert current_lessons(doc)[0]["status"] == "quarantined"
+    replay = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-21T00:00:00Z")
+    assert replay["review_id"] == report["review_id"]
+    assert len(doc["lesson_reviews"]) == 2
+
+
+def test_ten_successes_retain_lesson_and_unverified_outcomes_do_not_count():
+    doc = empty_ledger(); lesson = append_lesson(doc, _lesson())
+    for index in range(1, 11): _record_review_game(doc, lesson, index, 0)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["recommendation"] == "retain_and_continue_review"
+    assert current_lessons(doc)[0]["status"] == "active"
+    for row in doc["grades"]: row["outcome_source_hash"] = None
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["unique_game_count"] == 0
+    assert current_lessons(doc)[0]["status"] == "active"
 
 
 def test_closed_loop_refuses_silent_bypass_and_links_grade():
@@ -160,18 +229,18 @@ def test_closed_loop_refuses_silent_bypass_and_links_grade():
         "lesson_recall": receipt, "subject_role": "quarterback", "subject_id": "qb1",
         "engine": "passing_yards",
     }
-    out = closed_loop(doc, forecast, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": ""})
+    out = closed_loop(doc, forecast, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": "", "source_hash": "official-result"})
     assert out["projection_ready"] is False
     assert out["shift"] < 0
     assert out["grade"]["forecast_hash"] == doc["grades"][0]["forecast_hash"]
     assert doc["diagnoses"][0]["forecast_hash"] == out["grade"]["forecast_hash"]
-    again = closed_loop(doc, forecast, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": ""})
+    again = closed_loop(doc, forecast, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": "", "source_hash": "official-result"})
     assert again["grade"]["forecast_hash"] == out["grade"]["forecast_hash"]
     assert len(doc["grades"]) == 1
     missing = dict(forecast)
     missing["lesson_recall"] = None
     with pytest.raises(ValueError, match="mandatory"):
-        closed_loop(doc, missing, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": ""})
+        closed_loop(doc, missing, {"observed_at": "2026-10-08T22:00:00Z", "outcome": 0, "forecast_hash": "", "source_hash": "official-result"})
 
 
 def test_freeze_rejects_silent_recall():
