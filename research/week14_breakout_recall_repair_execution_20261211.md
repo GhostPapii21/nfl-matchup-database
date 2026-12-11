@@ -64,7 +64,7 @@ This run proves matchup-level MC/GR execution, not four-part breakout validation
 
 - Recall root cause and fail-closed repair: **PASS**
 - Kickoff/cutoff regression tests: **PASS (5)**
-- Nine-game MC and GR named-script execution: **PASS** (900,000 accepted trials per method across the three requested scripts; 1,200,000 including the separate residual bucket)
+- Nine-game MC and GR named-script execution: **PASS** (2,700,000 accepted trials per method across nine games × three named scripts; an additional 900,000 accepted residual draws per method are separate)
 - Bias acceptance: **BLOCKED** pending valid calibration and inspectable calibration/receipt evidence
 - Per-player four-part validation: **BLOCKED / incomplete**
 - Canonical board reconciliation and durable recall ingestion: **PARTIAL**; source records preserved, but no complete validated ingestion adapter exists
