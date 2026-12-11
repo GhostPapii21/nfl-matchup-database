@@ -69,3 +69,22 @@ This run proves matchup-level MC/GR execution, not four-part breakout validation
 - Per-player four-part validation: **BLOCKED / incomplete**
 - Canonical board reconciliation and durable recall ingestion: **PARTIAL**; source records preserved, but no complete validated ingestion adapter exists
 - Production activation/readiness: **NOT PROMOTED**
+
+
+## Weather and game environment (as of 2026-12-11 16:39Z)
+
+All nine matchup cards carried either an NWS hourly forecast or explicit indoor status. Outdoor forecast snapshots were retrieved between 11:48:12Z and 11:49:03Z, approximately 4h51m before this review, and include kickoff conditions plus a during-game range. Refresh again before kickoff; these are forecasts, not observations. Full source URLs, board hashes and per-game fields are recorded in the board manifest.
+
+| Game | Captured conditions | Production/environment consideration |
+|---|---|---|
+| ATL–CLE | 49°F, 14 mph, 89% precipitation chance, light rain | Wet-ball/footing and catch/depth uncertainty; do not apply an unvalidated yardage penalty. |
+| DEN–NYJ | 54°F, 8 mph, 0% precipitation | No adverse signal in the captured forecast. |
+| HOU–WAS | 56°F, 9 mph, 0% precipitation | No adverse signal in the captured forecast. |
+| IND–PHI | 55°F, 10 mph, 0% precipitation | No adverse signal in the captured forecast. |
+| TEN–DET | Dome | Outdoor weather not applicable. |
+| CHI–MIA | 81°F, wind up to 21 mph, 46% kickoff precipitation chance | Wind risk for downfield throws and kicking; showers uncertain. |
+| NO–CAR | 57°F, 5 mph, 33% kickoff precipitation chance, up to 61% during-game | Possible later-game wetness; no quantified production change. |
+| TB–BAL | 55°F, 9 mph, 0% precipitation | No adverse signal in the captured forecast. |
+| BUF–GB | 30°F at kickoff, 27°F minimum, 3 mph, dry | Cold-weather grip/footing context with low wind; no assumed volume or efficiency shift. |
+
+The source code’s weather intelligence labels SIM V7 weather consumption as `NOT_VERIFIED_IN_SIM_V7` and emits contextual cautions without automatic yardage penalties. Therefore the run outputs above **do not represent weather-adjusted simulations**. I recorded weather in the candidate manifest and preserved this gap rather than silently changing player projections. The existing NWS-based snapshot was fresh under the 12-hour check at review time, but a pregame refresh is still required.
