@@ -11,8 +11,8 @@ def test_thursday_packet_counts_the_lessons_and_stays_unready():
     for team in ("MIN", "NE"):
         counts = packet["sides"][team]["lesson_counts"]
         assert counts["considered"] == 37
-        assert counts["applied"] == 1
-        assert counts["rejected"] == 35
-        assert packet["sides"][team]["draw"]["inside_rb_shift"] == 0.03
+        assert counts["applied"] == 0
+        assert counts["rejected"] == 37
+        assert packet["sides"][team]["draw"]["inside_rb_shift"] == 0.0
         assert packet["sides"][team]["coverage_published_for_2026"] is False
     assert manifest()["projection_ready"] is False

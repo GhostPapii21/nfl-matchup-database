@@ -25,6 +25,25 @@ default flag is changed by this package.
 Markets: receiving yards, receptions, rushing yards, passing yards, combined
 (rush + rec) yards, anytime TD, spread, total.
 
+## Combined-yard forecast integrity
+
+SIM V7 forms the per-trial combined market from the same player's rushing and
+receiving draws. The archived walk-forward parquet files retain only marginal
+quantile grids, so the grader must not reconstruct a combined distribution by
+adding those grids independently. `grade.build()` now emits combined-yard rows
+only when a paired archive is supplied. The archive path is set with
+`POSTGAME_PAIRED_DRAWS`; its long-form schema, identity checks, point-in-time
+timestamps, trial completeness, input hash and code SHA are validated by
+`postgame_review.combined_yards`. With no paired archive, combined-yard
+forecasts are unavailable and therefore are not graded or learned from. Actual
+combined outcomes remain available from the box-score join.
+
+This checkout currently has no paired historical draw archive. Existing
+combined rows that were reconstructed from the two marginal quantile grids are
+not eligible evidence. Capturing new paired draws requires the simulation
+artifact writer to preserve the player/game/trial component arrays and their
+immutable run metadata.
+
 ## Commands
 
 ```bash

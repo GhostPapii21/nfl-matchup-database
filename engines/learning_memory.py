@@ -308,7 +308,10 @@ def save(path, doc):
         old = json.loads(path.read_text())
         for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"), ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
             previous = {row[field]: row for row in old.get(key, [])}
-            for row in doc.get(key, []):
+            current = {row[field]: row for row in doc.get(key, [])}
+            if not previous.keys() <= current.keys():
+                raise ValueError(f"append-only {key} history cannot be deleted or truncated")
+            for row in current.values():
                 prior = previous.get(row[field])
                 if prior is not None and prior != row:
                     raise ValueError(f"immutable {field} mutation")
@@ -322,6 +325,30 @@ def save(path, doc):
 def current_lessons(doc):
     superseded = {row.get("supersedes") for row in doc["lessons"] if row.get("supersedes")}
     return [row for row in doc["lessons"] if row["lesson_id"] not in superseded]
+
+
+ACTIVATION_FIELDS = ("evidence_available_at", "training_cutoff", "validation_cutoff",
+                     "approved_at", "activated_at", "memory_version", "evidence_refs")
+
+
+def activation_timeline_valid(lesson) -> bool:
+    """Whether a lesson has auditable, point-in-time activation provenance."""
+    if any(field not in lesson or lesson[field] in (None, "", []) for field in ACTIVATION_FIELDS):
+        return False
+    if lesson.get("memory_version") != SCHEMA:
+        return False
+    refs = lesson.get("evidence_refs")
+    if not isinstance(refs, list) or not refs:
+        return False
+    try:
+        available = stamp(lesson["evidence_available_at"])
+        train = stamp(lesson["training_cutoff"])
+        validation = stamp(lesson["validation_cutoff"])
+        approval = stamp(lesson["approved_at"])
+        activation = stamp(lesson["activated_at"])
+    except (TypeError, ValueError, KeyError):
+        return False
+    return available <= train <= validation < approval <= activation
 
 
 def memory_hash(doc):
@@ -394,6 +421,12 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
             disposition, reason = "rejected", "evidence_after_lock"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
+        elif not activation_timeline_valid(lesson):
+            disposition, reason = "rejected", "activation_timeline_unverified"
+        elif stamp(lesson["evidence_available_at"]) > stamp(forecast_at):
+            disposition, reason = "rejected", "evidence_unavailable_at_lock"
+        elif stamp(lesson["activated_at"]) > stamp(forecast_at):
+            disposition, reason = "rejected", "lesson_not_active_at_lock"
         elif lesson.get("pregame_safe") is False:
             disposition, reason = "rejected", "not_pregame_feature"
         elif feature_row is None:
@@ -545,6 +578,8 @@ def append_lesson(doc, lesson):
             raise ValueError("active lesson failed sample gate")
         if not lesson["holdout_improved"]:
             raise ValueError("active lesson failed holdout gate")
+        if not activation_timeline_valid(lesson):
+            raise ValueError("active lesson missing valid evidence-to-activation chronology")
     existing = {row["evidence_hash"]: row for row in doc["lessons"]}
     prior = existing.get(lesson["evidence_hash"])
     if prior is not None:
