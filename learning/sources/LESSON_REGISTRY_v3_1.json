@@ -1,0 +1,1495 @@
+{
+ "schema": "proposed -> shadow -> eligible-for-approval -> approved (approved only via APPROVALS.json, edited by Rico)",
+ "prereg_sha256": "b9bcc4ffd9cebc7fedd6536e680c8b58e166df5c8955560703589ee1d1253416",
+ "updated_at": "2026-12-07 06:23 PM ET",
+ "as_of_ord": 202613,
+ "kill_switch": false,
+ "lessons": {
+  "anytime_td:absent": {
+   "market": "anytime_td",
+   "lesson": "absent",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.00023978114898256584,
+   "last_ci": [
+    -0.00010037709976765606,
+    0.0005789557644372186
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:defense_bias": {
+   "market": "anytime_td",
+   "lesson": "defense_bias",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0006057708414869793,
+   "last_ci": [
+    -0.00018477103461345042,
+    0.0013784146664132801
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:ev_script_rb": {
+   "market": "anytime_td",
+   "lesson": "ev_script_rb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 4.379372955075531e-05,
+   "last_ci": [
+    -0.0006116043157519061,
+    0.0006623773632129044
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:global_bias": {
+   "market": "anytime_td",
+   "lesson": "global_bias",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0008361234900986871,
+   "last_ci": [
+    -4.291503234311841e-05,
+    0.0017244642989658189
+   ],
+   "weeks_qualified": 4,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:inj_report": {
+   "market": "anytime_td",
+   "lesson": "inj_report",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.00036857661338583184,
+   "last_ci": [
+    -0.0010857835944055952,
+    0.0002464270214876987
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:player_bias": {
+   "market": "anytime_td",
+   "lesson": "player_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0001250755900445846,
+   "last_ci": [
+    -0.0002683532778711391,
+    0.0005246331952242268
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:qb_change": {
+   "market": "anytime_td",
+   "lesson": "qb_change",
+   "status": "hurt (excluded)",
+   "current_week_status": "HURT",
+   "qualified_streak": 0,
+   "last_est": -7.220787547082024e-05,
+   "last_ci": [
+    -0.00014432313032987278,
+    -1.7867067525431946e-05
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:role_trend": {
+   "market": "anytime_td",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 1.4305078615809202e-05,
+   "last_ci": [
+    -0.0003662238714061081,
+    0.0003967130052675791
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:script": {
+   "market": "anytime_td",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -2.5642022072656975e-05,
+   "last_ci": [
+    -0.000340595395783204,
+    0.0002533805233779899
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:team_bias": {
+   "market": "anytime_td",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -6.555433467723164e-05,
+   "last_ci": [
+    -0.00015539041908962708,
+    2.0847919543030487e-05
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "anytime_td:weather": {
+   "market": "anytime_td",
+   "lesson": "weather",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -9.846231863012586e-07,
+   "last_ci": [
+    -7.112570497455025e-05,
+    6.932129032569898e-05
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:absent": {
+   "market": "combined_yds",
+   "lesson": "absent",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.09264452882876721,
+   "last_ci": [
+    -0.033409923559636484,
+    0.21543014598745122
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:cur_boom": {
+   "market": "combined_yds",
+   "lesson": "cur_boom",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.011162062794212805,
+   "last_ci": [
+    -0.05413976695933099,
+    0.02816339867767608
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:cur_def_pos": {
+   "market": "combined_yds",
+   "lesson": "cur_def_pos",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0012853858985379227,
+   "last_ci": [
+    -0.11591144410284458,
+    0.10447160855161435
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:cur_def_run": {
+   "market": "combined_yds",
+   "lesson": "cur_def_run",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.006873518842586878,
+   "last_ci": [
+    -0.01983721723769853,
+    0.00806254401379848
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:cur_pressure": {
+   "market": "combined_yds",
+   "lesson": "cur_pressure",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.02356841498855639,
+   "last_ci": [
+    -0.05011792067691106,
+    0.00012068763075678471
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:cur_tier": {
+   "market": "combined_yds",
+   "lesson": "cur_tier",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.017664815561967823,
+   "last_ci": [
+    -0.15451255478262488,
+    0.13119671715182404
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:defense_bias": {
+   "market": "combined_yds",
+   "lesson": "defense_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.029598634181573373,
+   "last_ci": [
+    -0.13723840352969216,
+    0.08443125097043645
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:ev_air": {
+   "market": "combined_yds",
+   "lesson": "ev_air",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 1,
+   "last_est": 0.14752627980408334,
+   "last_ci": [
+    0.02581629869656386,
+    0.2705000529351286
+   ],
+   "weeks_qualified": 3,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:ev_ngs": {
+   "market": "combined_yds",
+   "lesson": "ev_ngs",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.009647409864092765,
+   "last_ci": [
+    -0.013353905767308757,
+    0.03127393862832138
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:ev_ngs_rush": {
+   "market": "combined_yds",
+   "lesson": "ev_ngs_rush",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.009374028645905419,
+   "last_ci": [
+    -0.023070747206411665,
+    0.03971741366915774
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:ev_script_rb": {
+   "market": "combined_yds",
+   "lesson": "ev_script_rb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.021654172637664223,
+   "last_ci": [
+    -0.04771957067570908,
+    0.09515564605662027
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:global_bias": {
+   "market": "combined_yds",
+   "lesson": "global_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.15492791954286325,
+   "last_ci": [
+    -0.15766095588625273,
+    0.4601276912497804
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:inj_report": {
+   "market": "combined_yds",
+   "lesson": "inj_report",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.00656009751030987,
+   "last_ci": [
+    -0.1035877470786297,
+    0.0978935601868695
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:player_bias": {
+   "market": "combined_yds",
+   "lesson": "player_bias",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.030897486265880653,
+   "last_ci": [
+    -0.06772006204990068,
+    0.12762707867078632
+   ],
+   "weeks_qualified": 2,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:qb_change": {
+   "market": "combined_yds",
+   "lesson": "qb_change",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.002118119610855781,
+   "last_ci": [
+    -0.012026516020919663,
+    0.008175441627498614
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:role_trend": {
+   "market": "combined_yds",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.01714461840329882,
+   "last_ci": [
+    -0.004937772801552007,
+    0.0390255292728459
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:script": {
+   "market": "combined_yds",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.03504418852038185,
+   "last_ci": [
+    -0.03354384319899085,
+    0.10995064099994667
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:spread_cal": {
+   "market": "combined_yds",
+   "lesson": "spread_cal",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 14,
+   "last_est": 0.8656802002866331,
+   "last_ci": [
+    0.8437930319202203,
+    0.8868783151267722
+   ],
+   "weeks_qualified": 14,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:team_bias": {
+   "market": "combined_yds",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.02062366621022406,
+   "last_ci": [
+    -0.053635577735857004,
+    0.012415146427742541
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "combined_yds:weather": {
+   "market": "combined_yds",
+   "lesson": "weather",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.006414868400879683,
+   "last_ci": [
+    -0.015300014216948606,
+    0.025230824642998816
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 14,
+   "first_seen_status": null
+  },
+  "pass_yds:absent": {
+   "market": "pass_yds",
+   "lesson": "absent",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.19464448412777527,
+   "last_ci": [
+    -0.8156135535196497,
+    0.37565980706223623
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:cur_pressure": {
+   "market": "pass_yds",
+   "lesson": "cur_pressure",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.5913092724411596,
+   "last_ci": [
+    -1.8036730472675495,
+    0.5322359623069292
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:cur_qb": {
+   "market": "pass_yds",
+   "lesson": "cur_qb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.3946387710847569,
+   "last_ci": [
+    -0.31454925395491456,
+    1.1074647780968119
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:defense_bias": {
+   "market": "pass_yds",
+   "lesson": "defense_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.011077109508154333,
+   "last_ci": [
+    -0.8571806428532893,
+    0.8565563151085386
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:global_bias": {
+   "market": "pass_yds",
+   "lesson": "global_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -4.011314375185079,
+   "last_ci": [
+    -8.591409370124735,
+    0.8495113430890499
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:player_bias": {
+   "market": "pass_yds",
+   "lesson": "player_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.4660741982715073,
+   "last_ci": [
+    -0.4771353716180572,
+    1.486749724638075
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:qb_change": {
+   "market": "pass_yds",
+   "lesson": "qb_change",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.3383245385477638,
+   "last_ci": [
+    -1.5819570318752432,
+    0.701419664626687
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:role_trend": {
+   "market": "pass_yds",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.007515317709617245,
+   "last_ci": [
+    -0.5185468459538272,
+    0.47043341071157696
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:script": {
+   "market": "pass_yds",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0001330487775406173,
+   "last_ci": [
+    -1.2268542258701374,
+    1.1187737374642732
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:spread_cal": {
+   "market": "pass_yds",
+   "lesson": "spread_cal",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.8324398196916598,
+   "last_ci": [
+    0.7759556080545109,
+    0.8868269205920758
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:team_bias": {
+   "market": "pass_yds",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.03812075730803751,
+   "last_ci": [
+    -0.19353452587314288,
+    0.29158509033338853
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "pass_yds:weather": {
+   "market": "pass_yds",
+   "lesson": "weather",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 1,
+   "last_est": 0.6523009763943477,
+   "last_ci": [
+    0.14491584493891957,
+    1.0951512200524274
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 6,
+   "first_seen_status": null
+  },
+  "rec_yds:absent": {
+   "market": "rec_yds",
+   "lesson": "absent",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0017011429592841416,
+   "last_ci": [
+    -0.04727149003206658,
+    0.04114793035714233
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:cur_boom": {
+   "market": "rec_yds",
+   "lesson": "cur_boom",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.006377140363318627,
+   "last_ci": [
+    -0.023913814503753343,
+    0.011011533272747358
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:cur_def_pos": {
+   "market": "rec_yds",
+   "lesson": "cur_def_pos",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.046331195503638685,
+   "last_ci": [
+    -0.10249157303862311,
+    0.010875381745072249
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:cur_pressure": {
+   "market": "rec_yds",
+   "lesson": "cur_pressure",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.017235239260209607,
+   "last_ci": [
+    -0.045043403019365776,
+    0.01288869787468942
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:cur_qb": {
+   "market": "rec_yds",
+   "lesson": "cur_qb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.004539694454160345,
+   "last_ci": [
+    -0.02278557574219713,
+    0.013697144326449905
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:cur_tier": {
+   "market": "rec_yds",
+   "lesson": "cur_tier",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.06608466762034013,
+   "last_ci": [
+    -0.18462509894373333,
+    0.047495386226749786
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:defense_bias": {
+   "market": "rec_yds",
+   "lesson": "defense_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0039744904117416015,
+   "last_ci": [
+    -0.020805429788917404,
+    0.02957067973582505
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:ev_air": {
+   "market": "rec_yds",
+   "lesson": "ev_air",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.022581083253145107,
+   "last_ci": [
+    -0.02438469031001978,
+    0.0730736619181456
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:ev_ngs": {
+   "market": "rec_yds",
+   "lesson": "ev_ngs",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.010904152838550459,
+   "last_ci": [
+    -0.043782750118841585,
+    0.01948004006244481
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:global_bias": {
+   "market": "rec_yds",
+   "lesson": "global_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.23501501914022424,
+   "last_ci": [
+    -0.11294885382299988,
+    0.5392357520019978
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:inj_report": {
+   "market": "rec_yds",
+   "lesson": "inj_report",
+   "status": "hurt (excluded)",
+   "current_week_status": "HURT",
+   "qualified_streak": 0,
+   "last_est": -0.05899494430583422,
+   "last_ci": [
+    -0.12433671396714484,
+    -0.005334805909396896
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:market_gap": {
+   "market": "rec_yds",
+   "lesson": "market_gap",
+   "status": "eligible-for-approval",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 15,
+   "last_est": 0.3691050442155642,
+   "last_ci": [
+    0.1388041405873371,
+    0.5969684835183184
+   ],
+   "weeks_qualified": 15,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:player_bias": {
+   "market": "rec_yds",
+   "lesson": "player_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.006692144709466866,
+   "last_ci": [
+    -0.022240716375023912,
+    0.03922374119197241
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:qb_change": {
+   "market": "rec_yds",
+   "lesson": "qb_change",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0028174667732269107,
+   "last_ci": [
+    -0.009165546490252334,
+    0.0033661524772581456
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:role_trend": {
+   "market": "rec_yds",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0030426406583010782,
+   "last_ci": [
+    -0.02484573895294829,
+    0.020432437996433028
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:script": {
+   "market": "rec_yds",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.020065011536752657,
+   "last_ci": [
+    -0.05962649636892795,
+    0.014710834118190701
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:spread_cal": {
+   "market": "rec_yds",
+   "lesson": "spread_cal",
+   "status": "eligible-for-approval",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 15,
+   "last_est": 0.8412315827407446,
+   "last_ci": [
+    0.8197451293052764,
+    0.8616516489492244
+   ],
+   "weeks_qualified": 15,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:team_bias": {
+   "market": "rec_yds",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.005086609820199584,
+   "last_ci": [
+    -0.017782983313092752,
+    0.028392023916897484
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:weather": {
+   "market": "rec_yds",
+   "lesson": "weather",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 1,
+   "last_est": 0.018217278134245524,
+   "last_ci": [
+    0.0009297641030670674,
+    0.03650568059553289
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rec_yds:zone_fit": {
+   "market": "rec_yds",
+   "lesson": "zone_fit",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.007194471604401506,
+   "last_ci": [
+    -0.030999174907113906,
+    0.015984426198312352
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:absent": {
+   "market": "receptions",
+   "lesson": "absent",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0006426887190757204,
+   "last_ci": [
+    -0.006115551105217328,
+    0.004696107022681784
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:cur_def_pos": {
+   "market": "receptions",
+   "lesson": "cur_def_pos",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.00030201007741027504,
+   "last_ci": [
+    -0.005244535137231984,
+    0.004991453960622227
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:cur_pressure": {
+   "market": "receptions",
+   "lesson": "cur_pressure",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0019401668843486335,
+   "last_ci": [
+    -0.004899836158445891,
+    0.0008566562893589426
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:cur_qb": {
+   "market": "receptions",
+   "lesson": "cur_qb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -5.432358643556906e-05,
+   "last_ci": [
+    -0.001883704491198591,
+    0.001849597340847922
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:cur_tier": {
+   "market": "receptions",
+   "lesson": "cur_tier",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0031389194542022713,
+   "last_ci": [
+    -0.009556431802128826,
+    0.002928535561458726
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:defense_bias": {
+   "market": "receptions",
+   "lesson": "defense_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0001536470727811627,
+   "last_ci": [
+    -0.0024754803520348747,
+    0.001849998767875287
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:ev_air": {
+   "market": "receptions",
+   "lesson": "ev_air",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0037895027172857878,
+   "last_ci": [
+    -0.0025259026138937674,
+    0.009732817414894098
+   ],
+   "weeks_qualified": 2,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:ev_ngs": {
+   "market": "receptions",
+   "lesson": "ev_ngs",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0002757920339435749,
+   "last_ci": [
+    -0.0017065307779231941,
+    0.002244654447839317
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:global_bias": {
+   "market": "receptions",
+   "lesson": "global_bias",
+   "status": "hurt (excluded)",
+   "current_week_status": "HURT",
+   "qualified_streak": 0,
+   "last_est": -0.037036299926271596,
+   "last_ci": [
+    -0.05429828017131827,
+    -0.018227425921038015
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:inj_report": {
+   "market": "receptions",
+   "lesson": "inj_report",
+   "status": "hurt (excluded)",
+   "current_week_status": "HURT",
+   "qualified_streak": 0,
+   "last_est": -0.00819706259035599,
+   "last_ci": [
+    -0.015711725234966008,
+    -0.000890888038474481
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:market_gap": {
+   "market": "receptions",
+   "lesson": "market_gap",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 15,
+   "last_est": 0.03353297579784106,
+   "last_ci": [
+    0.01368339631396809,
+    0.052849333285448254
+   ],
+   "weeks_qualified": 15,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:player_bias": {
+   "market": "receptions",
+   "lesson": "player_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.002380070139333071,
+   "last_ci": [
+    -0.001100938768369176,
+    0.0060213583323460405
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:qb_change": {
+   "market": "receptions",
+   "lesson": "qb_change",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 9.009288700637035e-05,
+   "last_ci": [
+    -0.0008418646455304687,
+    0.0009326314602985973
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:role_trend": {
+   "market": "receptions",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.000530785851463776,
+   "last_ci": [
+    -0.003067836419510302,
+    0.001849231970644789
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:script": {
+   "market": "receptions",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.00031637449205081336,
+   "last_ci": [
+    -0.0029455172550217888,
+    0.003428046294934721
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:spread_cal": {
+   "market": "receptions",
+   "lesson": "spread_cal",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 15,
+   "last_est": 0.9090964583334038,
+   "last_ci": [
+    0.8943850096523835,
+    0.9229736832252018
+   ],
+   "weeks_qualified": 15,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:team_bias": {
+   "market": "receptions",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0015986370914253165,
+   "last_ci": [
+    -0.003957279520874292,
+    0.0007302265669014775
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:weather": {
+   "market": "receptions",
+   "lesson": "weather",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0013931973785730667,
+   "last_ci": [
+    -0.000906602284707648,
+    0.0035951269897181956
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "receptions:zone_fit": {
+   "market": "receptions",
+   "lesson": "zone_fit",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0009365286163541055,
+   "last_ci": [
+    -0.0027926209689824455,
+    0.004918232927309566
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:absent": {
+   "market": "rush_yds",
+   "lesson": "absent",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.005778725169473955,
+   "last_ci": [
+    -0.011251529439485089,
+    0.022017232509106793
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:cur_boom": {
+   "market": "rush_yds",
+   "lesson": "cur_boom",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -5.251255701447015e-05,
+   "last_ci": [
+    -0.0012255598924942445,
+    0.0010065036298909453
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:cur_def_run": {
+   "market": "rush_yds",
+   "lesson": "cur_def_run",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0019192235633788822,
+   "last_ci": [
+    -0.005024763022327198,
+    0.0011996380659594949
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:cur_tier": {
+   "market": "rush_yds",
+   "lesson": "cur_tier",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.000680902096957987,
+   "last_ci": [
+    -0.009500584268158927,
+    0.008530636221664535
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:defense_bias": {
+   "market": "rush_yds",
+   "lesson": "defense_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0006913007595988608,
+   "last_ci": [
+    -0.06713824017520739,
+    0.07130405262917168
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:ev_ngs_rush": {
+   "market": "rush_yds",
+   "lesson": "ev_ngs_rush",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0023283713182502045,
+   "last_ci": [
+    -0.005519296173538606,
+    0.0005165812207853259
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:ev_script_rb": {
+   "market": "rush_yds",
+   "lesson": "ev_script_rb",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0034885523499073893,
+   "last_ci": [
+    -0.012849927744450217,
+    0.0053877388856104595
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:global_bias": {
+   "market": "rush_yds",
+   "lesson": "global_bias",
+   "status": "hurt (excluded)",
+   "current_week_status": "HURT",
+   "qualified_streak": 0,
+   "last_est": -0.6134047155006557,
+   "last_ci": [
+    -0.8003302200521804,
+    -0.42332196848534986
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:inj_report": {
+   "market": "rush_yds",
+   "lesson": "inj_report",
+   "status": "eligible-for-approval",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 7,
+   "last_est": 0.009780575909453759,
+   "last_ci": [
+    0.0004329452113334781,
+    0.021021333402417366
+   ],
+   "weeks_qualified": 7,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:market_gap": {
+   "market": "rush_yds",
+   "lesson": "market_gap",
+   "status": "eligible-for-approval",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 15,
+   "last_est": 0.505274388332505,
+   "last_ci": [
+    0.3051235765698739,
+    0.7111171940092879
+   ],
+   "weeks_qualified": 15,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:player_bias": {
+   "market": "rush_yds",
+   "lesson": "player_bias",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.01086752909448081,
+   "last_ci": [
+    -0.02570925384214147,
+    0.045968181939708336
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:qb_change": {
+   "market": "rush_yds",
+   "lesson": "qb_change",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0025480416898853277,
+   "last_ci": [
+    -0.014104520349525786,
+    0.007874557265389376
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:role_trend": {
+   "market": "rush_yds",
+   "lesson": "role_trend",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.0022022503493328216,
+   "last_ci": [
+    -0.007830251433949663,
+    0.002918683762959167
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:script": {
+   "market": "rush_yds",
+   "lesson": "script",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": -0.00046997408765362737,
+   "last_ci": [
+    -0.004313774681825847,
+    0.0034285200501352835
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:spread_cal": {
+   "market": "rush_yds",
+   "lesson": "spread_cal",
+   "status": "shadow",
+   "current_week_status": "QUALIFIED",
+   "qualified_streak": 3,
+   "last_est": 0.822531380428164,
+   "last_ci": [
+    0.8072894074078807,
+    0.8374400768883782
+   ],
+   "weeks_qualified": 13,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:team_bias": {
+   "market": "rush_yds",
+   "lesson": "team_bias",
+   "status": "proposed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0028227966546842246,
+   "last_ci": [
+    -0.002712099566452695,
+    0.00855550328683894
+   ],
+   "weeks_qualified": 0,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  },
+  "rush_yds:weather": {
+   "market": "rush_yds",
+   "lesson": "weather",
+   "status": "lapsed",
+   "current_week_status": "NOT_PROVEN",
+   "qualified_streak": 0,
+   "last_est": 0.0013368351068315187,
+   "last_ci": [
+    -0.020747979248305442,
+    0.0206839049284939
+   ],
+   "weeks_qualified": 1,
+   "weeks_tested": 15,
+   "first_seen_status": null
+  }
+ },
+ "prereg_v3_1_sha256": "c00fb90d19f15bebf6517a41fd268d022a2393c93625eb974202de1a5af44a96"
+}
