@@ -355,3 +355,16 @@ records the exact status.
 For any future sport, use the same append-only schema but a distinct `sport`
 key and game-ID mapping. Each subsequent actual line movement can be compared
 against immutable prior captures for true CLV after a closing quote appears.
+
+
+### SIM V7 weather consumption
+
+SIM V7 now binds the captured weather forecast hash to the run input hash and writes a
+`weather_execution` receipt with source URL, retrieval age, roof, kickoff and during-game
+forecast, risk flags, and an explicit numeric-adjustment status. Stale or missing inputs
+remain visible; indoor games are marked not applicable. This is contextual consumption:
+it does **not** change MC/GR/Bias numerical distributions. Weather multipliers remain off
+because the available V7 weather comparison used kickoff observations on 19 games, and
+its uncertainty interval includes no improvement. Forecast-based chronological validation
+is required before any numerical adjustment can enter a simulation.
+
