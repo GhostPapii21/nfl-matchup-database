@@ -4,45 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): CLE -3, total 35.5.
 
-Generated 2026-12-11T07:00:34+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-11T11:48:14+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-11T07:00:32+00:00 UTC. At kickoff: 49 F, wind 14 mph S, 89% chance of precipitation, Light Rain. During the game: low 48 F, wind up to 14 mph, precipitation chance up to 89%. Roof: outdoors. Flags: PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-11T11:48:12+00:00 UTC. At kickoff: 49 F, wind 14 mph S, 89% chance of precipitation, Light Rain. During the game: low 48 F, wind up to 14 mph, precipitation chance up to 89%. Roof: outdoors. Flags: PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-11T06:54:42Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-11T11:42:31Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | CLE -3.5 | -102 | -125 | 47.6% | 52.4% | 6.0% | 2026-12-11T06:54:42+00:00 |
-| spread | pinnacle | CLE -3 | -109 | -104 | 50.6% | 49.4% | 3.1% | 2026-12-11T06:54:42+00:00 |
-| spread | consensus | CLE -3.5 | -103 | -120 | 48.2% | 51.8% | 5.3% | 2026-12-11T06:54:42+00:00 |
-| spread | betrivers | CLE -3.5 | -103 | -121 | 48.1% | 51.9% | 5.5% | 2026-12-11T06:54:42+00:00 |
-| spread | bet365 | CLE -3.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-11T06:54:42+00:00 |
-| spread | open | CLE -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T06:54:42+00:00 |
-| spread | draftkings | CLE -3 | -119 | -101 | 51.9% | 48.0% | 4.6% | 2026-12-11T06:54:42+00:00 |
-| spread | betmgm | CLE -3 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-11T06:54:42+00:00 |
-| spread | williamhill_us | CLE -3 | -120 | +100 | 52.2% | 47.8% | 4.5% | 2026-12-11T06:54:42+00:00 |
-| total | fanduel | Over 36.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-12-11T06:54:42+00:00 |
-| total | pinnacle | Over 36 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-11T06:54:42+00:00 |
-| total | betrivers | Over 36.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-11T06:54:42+00:00 |
-| total | consensus | Over 35.5 | -116 | -109 | 50.7% | 49.3% | 5.9% | 2026-12-11T06:54:42+00:00 |
-| total | draftkings | Over 35.5 | -113 | -106 | 50.8% | 49.2% | 4.5% | 2026-12-11T06:54:42+00:00 |
-| total | bet365 | Over 35.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-11T06:54:42+00:00 |
-| total | williamhill_us | Over 35.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-11T06:54:42+00:00 |
-| total | open | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T06:54:42+00:00 |
-| total | betmgm | Over 36 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-11T06:54:42+00:00 |
-| moneyline | fanduel | CLE | -180 | +152 | 61.8% | 38.2% | 4.0% | 2026-12-11T06:54:42+00:00 |
-| moneyline | pinnacle | CLE | -165 | +145 | 60.4% | 39.6% | 3.1% | 2026-12-11T06:54:42+00:00 |
-| moneyline | consensus | CLE | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-12-11T06:54:42+00:00 |
-| moneyline | open | CLE | -125 | +105 | 53.2% | 46.8% | 4.3% | 2026-12-11T06:54:42+00:00 |
-| moneyline | draftkings | CLE | -173 | +146 | 60.9% | 39.1% | 4.0% | 2026-12-11T06:54:42+00:00 |
-| moneyline | betrivers | CLE | -167 | +135 | 59.5% | 40.5% | 5.1% | 2026-12-11T06:54:42+00:00 |
-| moneyline | betmgm | CLE | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-12-11T06:54:42+00:00 |
-| moneyline | bet365 | CLE | -172 | +146 | 60.9% | 39.1% | 3.9% | 2026-12-11T06:54:42+00:00 |
-| moneyline | williamhill_us | CLE | -173 | +146 | 60.9% | 39.1% | 4.0% | 2026-12-11T06:54:42+00:00 |
+| spread | fanduel | CLE -3.5 | -102 | -125 | 47.6% | 52.4% | 6.0% | 2026-12-11T11:42:31+00:00 |
+| spread | pinnacle | CLE -3 | -109 | -104 | 50.6% | 49.4% | 3.1% | 2026-12-11T11:42:31+00:00 |
+| spread | consensus | CLE -3.5 | -103 | -120 | 48.2% | 51.8% | 5.3% | 2026-12-11T11:42:31+00:00 |
+| spread | betrivers | CLE -3.5 | -103 | -121 | 48.1% | 51.9% | 5.5% | 2026-12-11T11:42:31+00:00 |
+| spread | bet365 | CLE -3.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-11T11:42:31+00:00 |
+| spread | open | CLE -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T11:42:31+00:00 |
+| spread | draftkings | CLE -3 | -119 | -101 | 51.9% | 48.0% | 4.6% | 2026-12-11T11:42:31+00:00 |
+| spread | betmgm | CLE -3 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-11T11:42:31+00:00 |
+| spread | williamhill_us | CLE -3 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-11T11:42:31+00:00 |
+| total | fanduel | Over 35.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-11T11:42:31+00:00 |
+| total | pinnacle | Over 36 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-11T11:42:31+00:00 |
+| total | consensus | Over 35.5 | -115 | -108 | 50.7% | 49.3% | 5.4% | 2026-12-11T11:42:31+00:00 |
+| total | draftkings | Over 35.5 | -113 | -106 | 50.8% | 49.2% | 4.5% | 2026-12-11T11:42:31+00:00 |
+| total | betmgm | Over 35.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-11T11:42:31+00:00 |
+| total | bet365 | Over 35.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-11T11:42:31+00:00 |
+| total | williamhill_us | Over 35.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-11T11:42:31+00:00 |
+| total | betrivers | Over 36.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-11T11:42:31+00:00 |
+| total | open | Over 40.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-11T11:42:31+00:00 |
+| moneyline | fanduel | CLE | -180 | +152 | 61.8% | 38.2% | 4.0% | 2026-12-11T11:42:31+00:00 |
+| moneyline | pinnacle | CLE | -165 | +145 | 60.4% | 39.6% | 3.1% | 2026-12-11T11:42:31+00:00 |
+| moneyline | consensus | CLE | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-12-11T11:42:31+00:00 |
+| moneyline | open | CLE | -125 | +105 | 53.2% | 46.8% | 4.3% | 2026-12-11T11:42:31+00:00 |
+| moneyline | draftkings | CLE | -173 | +146 | 60.9% | 39.1% | 4.0% | 2026-12-11T11:42:31+00:00 |
+| moneyline | betrivers | CLE | -167 | +135 | 59.5% | 40.5% | 5.1% | 2026-12-11T11:42:31+00:00 |
+| moneyline | betmgm | CLE | -175 | +145 | 60.9% | 39.1% | 4.5% | 2026-12-11T11:42:31+00:00 |
+| moneyline | bet365 | CLE | -172 | +146 | 60.9% | 39.1% | 3.9% | 2026-12-11T11:42:31+00:00 |
+| moneyline | williamhill_us | CLE | -173 | +146 | 60.9% | 39.1% | 4.0% | 2026-12-11T11:42:31+00:00 |
 
 ### Player props beside the research baseline
 
@@ -404,7 +404,7 @@ Neutral-situation pass rate 46.3%; 58.8 plays per game; target share WR 55% / TE
 | defense allows | Deep middle | 9 | 4% | 78% | 23.11 | 6 |
 | defense allows | Deep right | 15 | 6% | 47% | 13.4 | 5 |
 
-### ATL lines (depth chart as of 2026-12-10T07:01:10Z)
+### ATL lines (depth chart as of 2026-12-11T07:01:00Z)
 
 Offensive line: LT Jake Matthews, LG Matthew Bergeron, C Corey Levin, RG Chris Lindstrom, RT Jawaan Taylor.  
 Defensive front: LDE Maason Smith, NT Gervon Dexter Sr., RDE Brandon Dorlus, WLB Cameron Thomas, SLB James Pearce Jr..
@@ -413,15 +413,18 @@ Defensive front: LDE Maason Smith, NT Gervon Dexter Sr., RDE Brandon Dorlus, WLB
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| Gervon Dexter Sr. | DT | yes | none listed | Limited Participation in Practice |  |
-| Matthew Bergeron | G | yes | none listed | Full Participation in Practice |  |
+| Gervon Dexter Sr. | DT | yes | none listed | Did Not Participate In Practice |  |
+| Matthew Bergeron | G | yes | none listed | Limited Participation in Practice |  |
+| Kendal Daniels | LB | yes | none listed | Limited Participation in Practice |  |
 | DeMarcco Hellams | S | yes | none listed | Limited Participation in Practice |  |
 | Sydney Brown | S | yes | none listed | Limited Participation in Practice |  |
-| Kyle Pitts | TE | yes | none listed | Limited Participation in Practice |  |
+| Jawaan Taylor | T | yes | none listed | Did Not Participate In Practice |  |
+| Kyle Pitts | TE | yes | none listed | Did Not Participate In Practice |  |
 | Billy Bowman Jr. | CB |  | none listed | Did Not Participate In Practice |  |
-| Za'Darius Smith | DE |  | none listed | Did Not Participate In Practice |  |
+| Za'Darius Smith | DE |  | none listed | Full Participation in Practice |  |
 | Samson Ebukam | DE |  | none listed | Limited Participation in Practice |  |
 | LaCale London | DT |  | none listed | Did Not Participate In Practice |  |
+| Cameron Williams | T |  | none listed | Did Not Participate In Practice |  |
 | Jahan Dotson | WR |  | none listed | Limited Participation in Practice |  |
 | Beaux Collins | WR |  | none listed | Did Not Participate In Practice |  |
 | Zachariah Branch | WR |  | none listed | Limited Participation in Practice |  |
@@ -430,6 +433,11 @@ ESPN live list (designations only): Billy Bowman Jr. (CB) Questionable; Brian Ro
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
+
+### ATL roster moves (last 4 weeks)
+
+Arrived: Jamal Hill (LB) from JAX.  
+Left for another team: none.
 
 ## CLE (last 8 games: weeks 5, 6, 7, 8, 9, 10, 12, 13)
 
@@ -626,7 +634,7 @@ Neutral-situation pass rate 55.8%; 62.8 plays per game; target share WR 55% / TE
 | defense allows | Deep middle | 11 | 4% | 36% | 11.82 | 4 |
 | defense allows | Deep right | 18 | 7% | 28% | 7.11 | 4 |
 
-### CLE lines (depth chart as of 2026-12-10T07:01:10Z)
+### CLE lines (depth chart as of 2026-12-11T07:01:00Z)
 
 Offensive line: LT Spencer Fano, LG Zion Johnson, C Elgton Jenkins, RG Austin Barber, RT Tytus Howard.  
 Defensive front: LDE Isaiah McGuire, LDT Mason Graham, RDT Maliek Collins, RDE Jared Verse, WLB Quincy Williams, SLB Justin Jefferson.
@@ -635,14 +643,14 @@ Defensive front: LDE Isaiah McGuire, LDT Mason Graham, RDT Maliek Collins, RDE J
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| Elgton Jenkins | C | yes | none listed | Did Not Participate In Practice |  |
-| Mason Graham | DT | yes | none listed | Did Not Participate In Practice |  |
+| Elgton Jenkins | C | yes | none listed | Limited Participation in Practice |  |
+| Mason Graham | DT | yes | none listed | Limited Participation in Practice |  |
 | Quincy Williams | LB | yes | none listed | Limited Participation in Practice |  |
 | Quinshon Judkins | RB | yes | none listed | Did Not Participate In Practice |  |
-| Tytus Howard | T | yes | none listed | Did Not Participate In Practice |  |
-| Harold Fannin Jr. | TE | yes | none listed | Did Not Participate In Practice |  |
+| Tytus Howard | T | yes | none listed | Limited Participation in Practice |  |
+| Harold Fannin Jr. | TE | yes | none listed | Limited Participation in Practice |  |
 | KC Concepcion | WR | yes | none listed | Limited Participation in Practice |  |
-| Toriano Pride Jr. | CB |  | none listed | Did Not Participate In Practice |  |
+| Toriano Pride Jr. | CB |  | none listed | Limited Participation in Practice |  |
 | Derek Barnett | DE |  | none listed | Limited Participation in Practice |  |
 | Mike Hall Jr. | DT |  | none listed | Limited Participation in Practice |  |
 | Jerry Jeudy | WR |  | none listed | Limited Participation in Practice |  |
@@ -693,20 +701,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-11T07:00:29+00:00 | 77ab97a74fa0 |
-| pbp | OK | 2026-12-11T07:00:29+00:00 | 7a7cd9e96e26 |
-| rosters | OK | 2026-12-11T07:00:29+00:00 | 94227304b9d0 |
-| injuries | OK | 2026-12-11T07:00:29+00:00 | 356c2afa381a |
-| depth_charts | OK | 2026-12-11T07:00:29+00:00 | f706aae8a012 |
-| snap_counts | OK | 2026-12-11T07:00:30+00:00 | 0b09f1df4e23 |
-| ftn | OK | 2026-12-11T07:00:30+00:00 | b87264f5629e |
-| pfr_def | OK | 2026-12-11T07:00:30+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-11T07:00:30+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-11T07:00:30+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-11T07:00:30+00:00 | 16a0fc1ec89a |
-| ngs_rushing | OK | 2026-12-11T07:00:31+00:00 | aa22993d327c |
-| ngs_passing | OK | 2026-12-11T07:00:31+00:00 | f3b83c5d71a0 |
-| espn_injuries | OK | 2026-12-11T07:00:31+00:00 |  |
+| games | OK | 2026-12-11T11:48:09+00:00 | f7c526015e66 |
+| pbp | OK | 2026-12-11T11:48:09+00:00 | 0e5b0a6b3f17 |
+| rosters | OK | 2026-12-11T11:48:09+00:00 | b039298d9593 |
+| injuries | OK | 2026-12-11T11:48:09+00:00 | aa597b2ae4d7 |
+| depth_charts | OK | 2026-12-11T11:48:09+00:00 | 1ca1723f9b07 |
+| snap_counts | OK | 2026-12-11T11:48:09+00:00 | 0b09f1df4e23 |
+| ftn | OK | 2026-12-11T11:48:10+00:00 | b87264f5629e |
+| pfr_def | OK | 2026-12-11T11:48:10+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-11T11:48:10+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-11T11:48:10+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-11T11:48:10+00:00 | c452bf9644ab |
+| ngs_rushing | OK | 2026-12-11T11:48:10+00:00 | 7ae4aace7723 |
+| ngs_passing | OK | 2026-12-11T11:48:10+00:00 | 338af32159c8 |
+| espn_injuries | OK | 2026-12-11T11:48:11+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-11T07:00:58+00:00",
+ "generated_utc": "2026-12-11T11:48:52+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -55,20 +55,20 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-11T06:54:42Z",
+  "retrieved_utc": "2026-12-11T11:42:31Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-11T06:54:42Z",
-   "betmgm": "2026-12-11T06:54:42Z",
-   "betonlineag": "2026-12-11T06:54:42Z",
-   "betrivers": "2026-12-11T06:54:42Z",
-   "bovada": "2026-12-11T06:54:42Z",
-   "consensus": "2026-12-11T06:54:42Z",
-   "draftkings": "2026-12-11T06:54:42Z",
-   "fanatics": "2026-12-11T06:54:42Z",
-   "fanduel": "2026-12-11T06:54:42Z",
-   "open": "2026-12-11T06:54:42Z",
-   "pinnacle": "2026-12-11T06:54:42Z",
-   "williamhill_us": "2026-12-11T06:54:42Z"
+   "bet365": "2026-12-11T11:42:31Z",
+   "betmgm": "2026-12-11T11:42:31Z",
+   "betonlineag": "2026-12-11T11:42:31Z",
+   "betrivers": "2026-12-11T11:42:31Z",
+   "bovada": "2026-12-11T11:42:31Z",
+   "consensus": "2026-12-11T11:42:31Z",
+   "draftkings": "2026-12-11T11:42:31Z",
+   "fanatics": "2026-12-11T11:42:31Z",
+   "fanduel": "2026-12-11T11:42:31Z",
+   "open": "2026-12-11T11:42:31Z",
+   "pinnacle": "2026-12-11T11:42:31Z",
+   "williamhill_us": "2026-12-11T11:42:31Z"
   },
   "markets": {
    "spread": {
@@ -80,15 +80,15 @@
      "fanduel": {
       "line": -3.0,
       "prices": {
-       "LV": -110.0,
-       "LAC": -110.0
+       "LV": -112.0,
+       "LAC": -108.0
       },
       "no_vig": {
-       "LV": 0.5,
-       "LAC": 0.5
+       "LV": 0.5043,
+       "LAC": 0.4957
       },
-      "hold": 0.0476,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0475,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -102,7 +102,21 @@
        "LAC": 0.4908
       },
       "hold": 0.0288,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": -3.0,
+      "prices": {
+       "LV": -110.0,
+       "LAC": -109.0
+      },
+      "no_vig": {
+       "LV": 0.5011,
+       "LAC": 0.4989
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -116,7 +130,7 @@
        "LAC": 0.4989
       },
       "hold": 0.0453,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -130,7 +144,7 @@
        "LAC": 0.5022
       },
       "hold": 0.043,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -144,21 +158,21 @@
        "LAC": 0.4978
       },
       "hold": 0.043,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
-     "consensus": {
-      "line": -2.5,
+     "bet365": {
+      "line": -3.5,
       "prices": {
-       "LV": -120.0,
-       "LAC": 116.0
+       "LV": 105.0,
+       "LAC": -125.0
       },
       "no_vig": {
-       "LV": 0.5409,
-       "LAC": 0.4591
+       "LV": 0.4675,
+       "LAC": 0.5325
       },
-      "hold": 0.0084,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0434,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -172,21 +186,7 @@
        "LAC": 0.4564
       },
       "hold": 0.0534,
-      "last_update": "2026-12-11T06:54:42+00:00",
-      "source": "direct"
-     },
-     "bet365": {
-      "line": -2.5,
-      "prices": {
-       "LV": -136.0,
-       "LAC": 116.0
-      },
-      "no_vig": {
-       "LV": 0.5545,
-       "LAC": 0.4455
-      },
-      "hold": 0.0392,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "open": {
@@ -200,7 +200,7 @@
        "LAC": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -217,22 +217,22 @@
      "line": -3.0,
      "n_books_at_line": 4,
      "no_vig": {
-      "LV": 0.5003,
-      "LAC": 0.4997
+      "LV": 0.5013,
+      "LAC": 0.4987
      }
     },
     "best_retail_price": {
      "LV": {
-      "book": "betmgm",
-      "price": -108.0,
-      "line": -3.0,
-      "break_even": 0.5192
+      "book": "bet365",
+      "price": 105.0,
+      "line": -3.5,
+      "break_even": 0.4878
      },
      "LAC": {
-      "book": "bet365",
-      "price": 116.0,
+      "book": "betrivers",
+      "price": 108.0,
       "line": -2.5,
-      "break_even": 0.463
+      "break_even": 0.4808
      }
     }
    },
@@ -245,15 +245,15 @@
      "fanduel": {
       "line": 43.5,
       "prices": {
-       "Over": -111.0,
-       "Under": -115.0
+       "Over": -104.0,
+       "Under": -120.0
       },
       "no_vig": {
-       "Over": 0.4958,
-       "Under": 0.5042
+       "Over": 0.4831,
+       "Under": 0.5169
       },
-      "hold": 0.061,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0553,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -267,21 +267,21 @@
        "Under": 0.4912
       },
       "hold": 0.0427,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": 43.5,
       "prices": {
-       "Over": -108.0,
-       "Under": -110.0
+       "Over": -105.0,
+       "Under": -112.0
       },
       "no_vig": {
-       "Over": 0.4978,
-       "Under": 0.5022
+       "Over": 0.4923,
+       "Under": 0.5077
       },
-      "hold": 0.043,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0405,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "open": {
@@ -295,7 +295,7 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -309,7 +309,7 @@
        "Under": 0.512
       },
       "hold": 0.0447,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -323,35 +323,35 @@
        "Under": 0.4968
       },
       "hold": 0.0543,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": 43.5,
       "prices": {
-       "Over": -108.0,
-       "Under": -110.0
+       "Over": -105.0,
+       "Under": -112.0
       },
       "no_vig": {
-       "Over": 0.4978,
-       "Under": 0.5022
+       "Over": 0.4923,
+       "Under": 0.5077
       },
-      "hold": 0.043,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0405,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": 43.5,
       "prices": {
-       "Over": -107.0,
-       "Under": -113.0
+       "Over": -105.0,
+       "Under": -115.0
       },
       "no_vig": {
-       "Over": 0.4935,
-       "Under": 0.5065
+       "Over": 0.4892,
+       "Under": 0.5108
       },
-      "hold": 0.0474,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0471,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -365,7 +365,7 @@
        "Under": 0.5011
       },
       "hold": 0.0453,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -382,13 +382,13 @@
      "line": 43.5,
      "n_books_at_line": 6,
      "no_vig": {
-      "Over": 0.4962,
-      "Under": 0.5038
+      "Over": 0.4924,
+      "Under": 0.5075
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "draftkings",
+      "book": "fanduel",
       "price": -104.0,
       "line": 43.5,
       "break_even": 0.5098
@@ -418,7 +418,7 @@
        "LAC": 0.4035
       },
       "hold": 0.0414,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -432,7 +432,7 @@
        "LAC": 0.3944
       },
       "hold": 0.0306,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "consensus": {
@@ -446,7 +446,7 @@
        "LAC": 0.4004
       },
       "hold": 0.0407,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -460,7 +460,7 @@
        "LAC": 0.3923
       },
       "hold": 0.0405,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -474,21 +474,21 @@
        "LAC": 0.3957
       },
       "hold": 0.053,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": null,
       "prices": {
        "LV": -165.0,
-       "LAC": 140.0
+       "LAC": 138.0
       },
       "no_vig": {
-       "LV": 0.5991,
-       "LAC": 0.4009
+       "LV": 0.5971,
+       "LAC": 0.4029
       },
-      "hold": 0.0393,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0428,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -502,7 +502,7 @@
        "LAC": 0.3994
       },
       "hold": 0.039,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -516,7 +516,7 @@
        "LAC": 0.4056
       },
       "hold": 0.0403,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -533,8 +533,8 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "LV": 0.6004,
-      "LAC": 0.3996
+      "LV": 0.6001,
+      "LAC": 0.3999
      }
     },
     "best_retail_price": {
@@ -569,7 +569,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -583,7 +583,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -597,7 +597,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -611,7 +611,7 @@
        "Under": 0.5105
       },
       "hold": 0.0561,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -625,7 +625,7 @@
        "Under": 0.5031
       },
       "hold": 0.0632,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -639,7 +639,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -653,7 +653,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -667,7 +667,7 @@
        "Under": 0.495
       },
       "hold": 0.0718,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -720,7 +720,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -761,15 +761,15 @@
      "fanduel": {
       "line": 80.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -114.0
+       "Over": -113.0,
+       "Under": -115.0
       },
       "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
+       "Over": 0.498,
+       "Under": 0.502
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -782,22 +782,22 @@
      "line": 80.5,
      "n_books_at_line": 1,
      "no_vig": {
-      "Over": 0.5,
-      "Under": 0.5
+      "Over": 0.498,
+      "Under": 0.502
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": -114.0,
+      "price": -113.0,
       "line": 80.5,
-      "break_even": 0.5327
+      "break_even": 0.5305
      },
      "Under": {
       "book": "fanduel",
-      "price": -114.0,
+      "price": -115.0,
       "line": 80.5,
-      "break_even": 0.5327
+      "break_even": 0.5349
      }
     }
    },
@@ -818,7 +818,7 @@
        "Under": 0.502
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -867,7 +867,7 @@
        "Under": 0.3712
       },
       "hold": 0.069,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -881,7 +881,7 @@
        "Under": 0.3712
       },
       "hold": 0.069,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -895,7 +895,7 @@
        "Under": 0.4069
       },
       "hold": 0.0593,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -909,7 +909,7 @@
        "Under": 0.4085
       },
       "hold": 0.0644,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -923,7 +923,7 @@
        "Under": 0.3853
       },
       "hold": 0.0638,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -937,7 +937,7 @@
        "Under": 0.3887
       },
       "hold": 0.0718,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -951,7 +951,7 @@
        "Under": 0.4085
       },
       "hold": 0.0644,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "fanatics": {
@@ -965,7 +965,7 @@
        "Under": 0.6368
       },
       "hold": 0.0797,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1018,7 +1018,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1032,7 +1032,7 @@
        "Under": 0.496
       },
       "hold": 0.0697,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1046,7 +1046,7 @@
        "Under": 0.4979
       },
       "hold": 0.0566,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1060,7 +1060,7 @@
        "Under": 0.4831
       },
       "hold": 0.0748,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1074,7 +1074,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1088,7 +1088,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1102,7 +1102,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1116,7 +1116,7 @@
        "Under": 0.5171
       },
       "hold": 0.0705,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1169,7 +1169,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1218,7 +1218,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1232,7 +1232,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1246,7 +1246,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1260,7 +1260,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1274,7 +1274,7 @@
        "Under": 0.5021
       },
       "hold": 0.0566,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1288,7 +1288,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -1302,7 +1302,7 @@
        "Under": 0.4939
       },
       "hold": 0.0696,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1316,7 +1316,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1369,7 +1369,7 @@
        "Under": 0.5282
       },
       "hold": 0.0702,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1383,7 +1383,7 @@
        "Under": 0.5282
       },
       "hold": 0.0702,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1397,7 +1397,7 @@
        "Under": 0.5031
       },
       "hold": 0.0588,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1411,7 +1411,7 @@
        "Under": 0.5232
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1425,7 +1425,7 @@
        "Under": 0.5123
       },
       "hold": 0.0647,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1439,7 +1439,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1453,7 +1453,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1498,15 +1498,15 @@
      "fanduel": {
       "line": 1.5,
       "prices": {
-       "Over": 128.0,
+       "Over": 124.0,
        "Under": -158.0
       },
       "no_vig": {
-       "Over": 0.4173,
-       "Under": 0.5827
+       "Over": 0.4216,
+       "Under": 0.5784
       },
-      "hold": 0.051,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0588,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1520,7 +1520,7 @@
        "Under": 0.5585
       },
       "hold": 0.0685,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1534,7 +1534,7 @@
        "Under": 0.5674
       },
       "hold": 0.0603,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1548,7 +1548,7 @@
        "Under": 0.5704
       },
       "hold": 0.0629,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1562,7 +1562,7 @@
        "Under": 0.5669
       },
       "hold": 0.064,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1576,7 +1576,7 @@
        "Under": 0.5752
       },
       "hold": 0.0699,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1590,7 +1590,7 @@
        "Under": 0.5633
       },
       "hold": 0.0651,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1607,16 +1607,16 @@
      "line": 1.5,
      "n_books_at_line": 6,
      "no_vig": {
-      "Over": 0.429,
-      "Under": 0.571
+      "Over": 0.4297,
+      "Under": 0.5703
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "fanduel",
-      "price": 128.0,
+      "price": 124.0,
       "line": 1.5,
-      "break_even": 0.4386
+      "break_even": 0.4464
      },
      "Under": {
       "book": "bovada",
@@ -1643,7 +1643,7 @@
        "Under": 0.5192
       },
       "hold": 0.0701,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1657,7 +1657,7 @@
        "Under": 0.5548
       },
       "hold": 0.0697,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1671,7 +1671,7 @@
        "Under": 0.5083
       },
       "hold": 0.0607,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1685,7 +1685,7 @@
        "Under": 0.5232
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1699,7 +1699,7 @@
        "Under": 0.5256
       },
       "hold": 0.0644,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1713,7 +1713,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1766,7 +1766,7 @@
        "Under": 0.5434
       },
       "hold": 0.0735,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1780,7 +1780,7 @@
        "Under": 0.5458
       },
       "hold": 0.0688,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1794,7 +1794,7 @@
        "Under": 0.5447
       },
       "hold": 0.0612,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1808,7 +1808,7 @@
        "Under": 0.5347
       },
       "hold": 0.0745,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1822,7 +1822,7 @@
        "Under": 0.5501
       },
       "hold": 0.0635,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1836,7 +1836,7 @@
        "Under": 0.5446
       },
       "hold": 0.0711,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1850,7 +1850,7 @@
        "Under": 0.5541
       },
       "hold": 0.068,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -1903,7 +1903,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -1917,7 +1917,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -1931,7 +1931,7 @@
        "Under": 0.4256
       },
       "hold": 0.0583,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -1945,7 +1945,7 @@
        "Under": 0.4367
       },
       "hold": 0.0651,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -1959,7 +1959,7 @@
        "Under": 0.4307
       },
       "hold": 0.065,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -1973,7 +1973,7 @@
        "Under": 0.4165
       },
       "hold": 0.0671,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -1987,7 +1987,7 @@
        "Under": 0.4248
       },
       "hold": 0.0699,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2040,7 +2040,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2054,7 +2054,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2068,7 +2068,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2082,7 +2082,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2096,7 +2096,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2110,7 +2110,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2124,7 +2124,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2138,7 +2138,7 @@
        "Under": 0.5142
       },
       "hold": 0.0688,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2191,7 +2191,7 @@
        "Under": 0.5282
       },
       "hold": 0.0702,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2205,7 +2205,7 @@
        "Under": 0.5282
       },
       "hold": 0.0702,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2219,7 +2219,7 @@
        "Under": 0.5146
       },
       "hold": 0.06,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2233,7 +2233,7 @@
        "Under": 0.5306
       },
       "hold": 0.0652,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2247,7 +2247,7 @@
        "Under": 0.5164
       },
       "hold": 0.0641,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2261,7 +2261,7 @@
        "Under": 0.509
       },
       "hold": 0.0715,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2275,7 +2275,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2320,15 +2320,15 @@
      "fanduel": {
       "line": 2.5,
       "prices": {
-       "Over": -106.0,
+       "Over": -104.0,
        "Under": -125.0
       },
       "no_vig": {
-       "Over": 0.4808,
-       "Under": 0.5192
+       "Over": 0.4785,
+       "Under": 0.5215
       },
-      "hold": 0.0701,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "hold": 0.0654,
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2342,7 +2342,7 @@
        "Under": 0.5192
       },
       "hold": 0.0701,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2356,7 +2356,7 @@
        "Under": 0.4948
       },
       "hold": 0.0587,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2370,7 +2370,7 @@
        "Under": 0.5153
       },
       "hold": 0.0665,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2384,7 +2384,7 @@
        "Under": 0.5164
       },
       "hold": 0.0641,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2398,7 +2398,7 @@
        "Under": 0.5347
       },
       "hold": 0.0745,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2412,7 +2412,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2429,8 +2429,8 @@
      "line": 2.5,
      "n_books_at_line": 6,
      "no_vig": {
-      "Over": 0.4883,
-      "Under": 0.5117
+      "Over": 0.4879,
+      "Under": 0.5121
      }
     },
     "best_retail_price": {
@@ -2465,7 +2465,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2514,7 +2514,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2528,7 +2528,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2542,7 +2542,7 @@
        "Under": 0.4949
       },
       "hold": 0.0675,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2556,7 +2556,7 @@
        "Under": 0.4969
       },
       "hold": 0.0632,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2570,7 +2570,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2584,7 +2584,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2598,7 +2598,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2651,7 +2651,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2665,7 +2665,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2679,7 +2679,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2693,7 +2693,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "fanatics": {
@@ -2707,7 +2707,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2721,7 +2721,7 @@
        "Under": 0.5105
       },
       "hold": 0.0561,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2735,7 +2735,7 @@
        "Under": 0.5052
       },
       "hold": 0.0631,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2749,7 +2749,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2763,7 +2763,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2816,7 +2816,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2830,7 +2830,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2844,7 +2844,7 @@
        "Under": 0.5084
       },
       "hold": 0.0563,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -2858,7 +2858,7 @@
        "Under": 0.5031
       },
       "hold": 0.0632,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -2872,7 +2872,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -2886,7 +2886,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -2900,7 +2900,7 @@
        "Under": 0.491
       },
       "hold": 0.0715,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -2914,7 +2914,7 @@
        "Under": 0.4739
       },
       "hold": 0.0707,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -2967,7 +2967,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -2981,7 +2981,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -2995,7 +2995,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3009,7 +3009,7 @@
        "Under": 0.5051
       },
       "hold": 0.0675,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3023,7 +3023,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3037,7 +3037,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -3051,7 +3051,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3104,7 +3104,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -3118,7 +3118,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -3132,7 +3132,7 @@
        "Under": 0.5
       },
       "hold": 0.0566,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3146,7 +3146,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -3160,7 +3160,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3174,7 +3174,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3188,7 +3188,7 @@
        "Under": 0.4949
       },
       "hold": 0.0675,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -3202,7 +3202,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3255,7 +3255,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -3269,7 +3269,7 @@
        "Under": 0.4727
       },
       "hold": 0.0683,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3283,7 +3283,7 @@
        "Under": 0.491
       },
       "hold": 0.0715,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -3297,7 +3297,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3311,7 +3311,7 @@
        "Under": 0.5031
       },
       "hold": 0.0632,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -3325,7 +3325,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3339,7 +3339,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -3353,7 +3353,7 @@
        "Under": 0.5142
       },
       "hold": 0.0688,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3406,7 +3406,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -3420,7 +3420,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -3434,7 +3434,7 @@
        "Under": 0.4895
       },
       "hold": 0.0561,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3448,7 +3448,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3462,7 +3462,7 @@
        "Under": 0.4918
       },
       "hold": 0.0651,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3476,7 +3476,7 @@
        "Under": 0.4899
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -3490,7 +3490,7 @@
        "Under": 0.516
       },
       "hold": 0.0728,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -3504,7 +3504,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "fanatics": {
@@ -3518,7 +3518,7 @@
        "Under": 0.4797
       },
       "hold": 0.0678,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3571,7 +3571,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -3585,7 +3585,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3638,7 +3638,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3652,7 +3652,7 @@
        "Under": 0.504
       },
       "hold": 0.0697,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3666,7 +3666,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -3680,7 +3680,7 @@
        "Under": 0.5063
       },
       "hold": 0.0564,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3694,7 +3694,7 @@
        "Under": 0.5101
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -3708,7 +3708,7 @@
        "Under": 0.495
       },
       "hold": 0.0718,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -3722,7 +3722,7 @@
        "Under": 0.509
       },
       "hold": 0.0715,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3771,7 +3771,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -3785,7 +3785,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3838,7 +3838,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -3852,7 +3852,7 @@
        "Under": 0.4216
       },
       "hold": 0.0588,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -3866,7 +3866,7 @@
        "Under": 0.4403
       },
       "hold": 0.0663,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "fanduel": {
@@ -3880,7 +3880,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -3894,7 +3894,7 @@
        "Under": 0.4398
       },
       "hold": 0.0624,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -3908,7 +3908,7 @@
        "Under": 0.4518
       },
       "hold": 0.0796,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -3922,7 +3922,7 @@
        "Under": 0.4248
       },
       "hold": 0.0699,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -3975,7 +3975,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -4007,7 +4007,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -4021,7 +4021,7 @@
        "Under": 0.498
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "fanduel": {
@@ -4035,7 +4035,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betonlineag": {
@@ -4049,7 +4049,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -4063,7 +4063,7 @@
        "Under": 0.4958
       },
       "hold": 0.0565,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "bovada": {
@@ -4077,7 +4077,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -4091,7 +4091,7 @@
        "Under": 0.505
       },
       "hold": 0.0718,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -4105,7 +4105,7 @@
        "Under": 0.5
       },
       "hold": 0.0698,
-      "last_update": "2026-12-11T06:54:42+00:00",
+      "last_update": "2026-12-11T11:42:31+00:00",
       "source": "direct"
      }
     },
@@ -4147,7 +4147,7 @@
     "label": "moneyline",
     "line": null,
     "book": "open",
-    "reason": "no-vig 0.336 vs median 0.600 of other books"
+    "reason": "no-vig 0.336 vs median 0.599 of other books"
    }
   ],
   "props_status": "OK",
@@ -5633,10 +5633,10 @@
      "book": "fanduel",
      "line": 80.5,
      "prices": {
-      "Over": -114.0,
-      "Under": -114.0
+      "Over": -113.0,
+      "Under": -115.0
      },
-     "no_vig_over": 0.5,
+     "no_vig_over": 0.498,
      "sharp_no_vig_over": null,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -5761,10 +5761,10 @@
      "book": "fanduel",
      "line": 1.5,
      "prices": {
-      "Over": 128.0,
+      "Over": 124.0,
       "Under": -158.0
      },
-     "no_vig_over": 0.4173,
+     "no_vig_over": 0.4216,
      "sharp_no_vig_over": 0.4415,
      "baseline_weighted_mean": null,
      "baseline_median": null,
@@ -6033,10 +6033,10 @@
      "book": "fanduel",
      "line": 2.5,
      "prices": {
-      "Over": -106.0,
+      "Over": -104.0,
       "Under": -125.0
      },
-     "no_vig_over": 0.4808,
+     "no_vig_over": 0.4785,
      "sharp_no_vig_over": 0.4808,
      "baseline_weighted_mean": 2.5,
      "baseline_median": 3.0,
@@ -6606,9 +6606,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-12-11T06:54:42Z",
+   "pulled_utc": "2026-12-11T11:42:31Z",
    "files": [
-    "pregame/price_freezes/2026-12-13_LAC@LV/freeze_20261211T070059Z.json"
+    "pregame/price_freezes/2026-12-13_LAC@LV/freeze_20261211T114854Z.json"
    ]
   }
  },
@@ -8954,7 +8954,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-10T07:01:10Z",
+    "as_of": "2026-12-11T07:01:00Z",
     "starters": [
      {
       "slot": "WR",
@@ -9189,8 +9189,126 @@
     ]
    },
    "injuries": {
-    "official_report": [],
-    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
+    "official_report": [
+     {
+      "player": "Khalil Mack",
+      "position": "DE",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Teair Tart",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Logan Taylor",
+      "position": "G",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Daiyan Henley",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Tony Jefferson",
+      "position": "S",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "David Njoku",
+      "position": "TE",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Derius Davis",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Bud Dupree",
+      "position": "DE",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Dalvin Tomlinson",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Kimani Vidal",
+      "position": "RB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Travis Burke",
+      "position": "T",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Theo Wease Jr.",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Tre Harris",
+      "position": "WR",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     }
+    ],
+    "official_report_status": "OK",
     "espn_live": [
      {
       "player": "Brenen Thompson",
@@ -11512,7 +11630,7 @@
      ]
     },
     "offense_snap_share": {
-     "Delmar Glaze": 1.0,
+     "DJ Glaze": 1.0,
      "Jackson Powers-Johnson": 1.0,
      "Kolton Miller": 1.0,
      "Spencer Burford": 1.0,
@@ -11523,7 +11641,7 @@
      "Michael Mayer": 0.759,
      "Tre Tucker": 0.725,
      "Jalen Nailor": 0.713,
-     "Trey Zuhn": 0.676,
+     "Trey Zuhn III": 0.676,
      "Ashton Jeanty": 0.632,
      "Caleb Rogers": 0.608,
      "Jack Bech": 0.528,
@@ -11692,7 +11810,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-10T07:01:10Z",
+    "as_of": "2026-12-11T07:01:00Z",
     "starters": [
      {
       "slot": "WR",
@@ -11923,8 +12041,99 @@
     ]
    },
    "injuries": {
-    "official_report": [],
-    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
+    "official_report": [
+     {
+      "player": "Jermod McCoy",
+      "position": "CB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Maxx Crosby",
+      "position": "DE",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Adam Butler",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Tonka Hemingway",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Quay Walker",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Nakobe Dean",
+      "position": "LB",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Treydan Stukes",
+      "position": "S",
+      "game_status": null,
+      "practice_status": "Full Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Brock Bowers",
+      "position": "TE",
+      "game_status": null,
+      "practice_status": "Limited Participation in Practice",
+      "injury": null,
+      "starter": true,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "Darrell Luter Jr.",
+      "position": "CB",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     },
+     {
+      "player": "JJ Pegues",
+      "position": "DT",
+      "game_status": null,
+      "practice_status": "Did Not Participate In Practice",
+      "injury": null,
+      "starter": false,
+      "source": "nflverse official report"
+     }
+    ],
+    "official_report_status": "OK",
     "espn_live": [
      {
       "player": "Tim Keenan III",
@@ -13156,98 +13365,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:29+00:00",
-   "sha256": "77ab97a74fa0f517da25eaf4e8b9558e892cee536d2a6a3deaaeadcaed36e194",
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
+   "sha256": "f7c526015e66cbd88c4a1c3cbdb20dc7eaf374796d192fb14e0906f16210874f",
    "bytes": 525169
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:29+00:00",
-   "sha256": "7a7cd9e96e26dcd3e82a4861d53cee3693b716b12501e54a4828f894c3ece605",
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
+   "sha256": "0e5b0a6b3f17086a88381b5577543c9ebcfe1c5c15b05cf152d50602f50d61a2",
    "bytes": 15435193
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:29+00:00",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
+   "sha256": "b039298d95934a31c52e651216b1979a33b71f6d944780bb31daa3821209ae40",
+   "bytes": 854568
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:29+00:00",
-   "sha256": "356c2afa381a786a78e730bbef2706073057f094d0aaf627ca3cf1fcd3e0eb37",
-   "bytes": 80098
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
+   "sha256": "aa597b2ae4d75719b38cb03430c2ee9bd951f7e864dfc31028c994e159ae428a",
+   "bytes": 80866
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:29+00:00",
-   "sha256": "f706aae8a01233154f0458a3e52d6705ebde19526bed135c86c6ee266486dde7",
-   "bytes": 3910364
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
+   "sha256": "1ca1723f9b07d4ba3fecfca9991f85088b66c8fa999f111b964ae51ae3cbce08",
+   "bytes": 3859621
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
+   "retrieved_utc": "2026-12-11T11:48:09+00:00",
    "sha256": "0b09f1df4e23736e2b275fdc2ce9d796e88d04bc998d640d46003738bfe833c9",
    "bytes": 176955
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
    "sha256": "b87264f5629ed5668dc13b097778a45a350b60d12f55590b94dca7beb927684f",
    "bytes": 391779
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
    "sha256": "fd0c85ba55f3e1f911966a2497cd3968a3bf6ca2061e57e3d833f06384c1bec4",
    "bytes": 118244
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
    "sha256": "70f47f286bb528e2873587b22d87e354e8678d8448853767455fafc2351939f7",
    "bytes": 40879
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
    "sha256": "81c2a9f8035a4d52c40b2bb6147e8ddee8f4eb33c7a01b2c4447cbdae9766c5c",
    "bytes": 33377
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:30+00:00",
-   "sha256": "16a0fc1ec89abccbbfc8bad85de9600cdbf5c15517d221980ea55a0f6b4a261b",
-   "bytes": 1190249
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
+   "sha256": "c452bf9644ab743d4afd0e435415e33433a214230a8e1373476b06c123c3e9a7",
+   "bytes": 1190664
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:31+00:00",
-   "sha256": "aa22993d327c9413bf458178348ad38ac212c4261682eb13ccafb3de6156c444",
-   "bytes": 409862
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
+   "sha256": "7ae4aace7723bca8efec042e3f7a182af77531e820db850c4a46fb5d5fe83591",
+   "bytes": 409969
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-11T07:00:31+00:00",
-   "sha256": "f3b83c5d71a06f3f7bd3cc0524a80914cd98230ba5115038dab872c584c5ff61",
-   "bytes": 774091
+   "retrieved_utc": "2026-12-11T11:48:10+00:00",
+   "sha256": "338af32159c8ee506f6d93f281add0c9779b7c0deed6ba935b41544c33991e9c",
+   "bytes": 774345
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-11T07:00:31+00:00"
+   "retrieved_utc": "2026-12-11T11:48:11+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -13323,7 +13532,7 @@
   {
    "phase": 11,
    "name": "Injury and depth chart",
-   "status": "PARTIAL",
+   "status": "AUTO",
    "detail": "Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures."
   },
   {
@@ -13352,7 +13561,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-11T07:00:31+00:00",
+  "checked_utc": "2026-12-11T11:48:11+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
