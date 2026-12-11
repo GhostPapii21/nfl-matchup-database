@@ -13,7 +13,7 @@ def test_restarted_cycle_reuses_completed_receipt_without_mutating_ledger(tmp_pa
     doc["source_sha256"] = fingerprint
     doc["completed_cycle_receipt"] = dict(
         status="RESEARCH_ONLY", executor="render", source_sha256=fingerprint,
-        ran_at="2026-12-11T15:00:00Z", projection_ready=False, ledger_hash="test-manifest",
+        ran_at="2026-12-11T15:00:00Z", projection_ready=False, ledger_hash=cycle._ledger_identity(doc),
     )
     save(state, doc)
     original = state.read_bytes()
