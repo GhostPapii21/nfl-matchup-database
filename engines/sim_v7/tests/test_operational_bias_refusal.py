@@ -6,6 +6,7 @@ from engines.sim_v7 import calibration_gate as gate, cli
 
 def test_legacy_artifact_never_reaches_simulation_from_protected_cli(tmp_path, monkeypatch):
     import json
+    from datetime import datetime
     from engines.learning_memory import empty_ledger
     from engines.sim_v7 import lesson_gate
 
@@ -16,12 +17,20 @@ def test_legacy_artifact_never_reaches_simulation_from_protected_cli(tmp_path, m
     led.write_text(json.dumps(empty_ledger()))
     monkeypatch.setattr(lesson_gate, "LEDGER", led)
     monkeypatch.setattr(cli.D, "REPO", str(tmp_path))
+    monkeypatch.setattr("sunday.kickoff.nfl_official_kickoff", lambda *_: {
+        "status": "OK", "pregame_capture": True, "kickoff_utc": datetime.fromisoformat(kick),
+        "as_of": when, "retrieved_utc": when,
+    })
     board = {"game": {"game_id": game_id}, "generated_utc": when,
              "weather": {"kickoff_utc": kick}}
     path = tmp_path / "dashboard" / "data" / f"{game_id}.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(board))
-    monkeypatch.setattr(cli, "game_config", lambda *_a, **_k: ({}, board))
+    def fixture_config(*_args, _validate_board, **_kwargs):
+        _validate_board(board)
+        return {}, board
+
+    monkeypatch.setattr(cli, "game_config", fixture_config)
     used = []
 
     def capture(_cfg, _methods, _scenarios, *, calib, calibration_eligible, **kw):
