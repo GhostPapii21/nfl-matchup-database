@@ -200,6 +200,8 @@ def audit_lessons(lessons: list[dict[str, Any]]) -> dict[str, Any]:
     states: dict[str, int] = {}
     reasons: dict[str, int] = {}
     defects = []
+    provenance_states: dict[str, int] = {}
+    performance_states: dict[str, int] = {}
     rows = []
     seen = set()
     for lesson in lessons:
@@ -215,13 +217,30 @@ def audit_lessons(lessons: list[dict[str, Any]]) -> dict[str, Any]:
         reason = str(lesson.get("reason") or "unspecified")
         reasons[reason] = reasons.get(reason, 0) + 1
         errors = validate_lesson(lesson)
+        legacy = lesson.get("legacy_unverified") is True
+        provenance_status = ("LEGACY_UNVERIFIED" if legacy else
+                             "VALID" if not errors else "INVALID")
+        if legacy and state != "active":
+            # Missing historical lifecycle metadata is an explicit legacy gap,
+            # not a malformed current-schema record and not OOS evidence.
+            errors = []
         baseline = lesson.get("holdout_brier_baseline")
         candidate = lesson.get("holdout_brier_candidate")
         delta = (float(baseline) - float(candidate)
                  if isinstance(baseline, (int, float)) and isinstance(candidate, (int, float))
                  and math.isfinite(float(baseline)) and math.isfinite(float(candidate)) else None)
+        if lesson.get("walk_forward_status"):
+            performance_status = lesson["walk_forward_status"]
+        elif lesson.get("holdout_n") is not None and delta is not None:
+            performance_status = "RECORDED_NOT_REPRODUCED"
+        else:
+            performance_status = "NOT_EVALUATED"
+        provenance_states[provenance_status] = provenance_states.get(provenance_status, 0) + 1
+        performance_states[performance_status] = performance_states.get(performance_status, 0) + 1
         rows.append({"lesson_id": lesson_id, "signal_id": lesson.get("signal_id"),
                      "engine": lesson.get("engine"), "status": state,
+                     "schema_provenance_status": provenance_status,
+                     "walk_forward_performance_status": performance_status,
                      "result": lesson.get("result"), "reason": reason,
                      "holdout_n": lesson.get("holdout_n"),
                      "recorded_holdout_brier_improvement": delta,
@@ -229,7 +248,10 @@ def audit_lessons(lessons: list[dict[str, Any]]) -> dict[str, Any]:
                      "schema_or_chronology_errors": errors})
         if errors:
             defects.append({"lesson_id": lesson_id, "status": state, "errors": errors})
-    return {"count": len(lessons), "states": states, "schema_or_chronology_defects": defects,
+    return {"count": len(lessons), "states": states,
+            "schema_provenance_states": provenance_states,
+            "walk_forward_performance_states": performance_states,
+            "schema_or_chronology_defects": defects,
             "recorded_reason_counts": reasons, "lesson_rows": rows,
             "activations_recommended": 0}
 
@@ -383,6 +405,8 @@ def render_markdown(report: dict[str, Any]) -> str:
     inventory = report.get("inventory_snapshot") or {}
     lines += ["", "## Lesson audit", "", f"- Records: {la['count']}",
               f"- States: `{json.dumps(la['states'], sort_keys=True)}`",
+              f"- Schema/provenance states: `{json.dumps(la.get('schema_provenance_states', {}), sort_keys=True)}`",
+              f"- Walk-forward performance states: `{json.dumps(la.get('walk_forward_performance_states', {}), sort_keys=True)}`",
               f"- Recorded disposition reasons: `{json.dumps(la['recorded_reason_counts'], sort_keys=True)}`",
               f"- Schema/chronology defects: {len(la['schema_or_chronology_defects'])}",
               "- The grader never activates lessons; promotion remains a separately governed decision.", ""]

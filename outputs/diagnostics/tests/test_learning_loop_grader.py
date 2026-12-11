@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from diagnostics.learning_loop_grader import (
@@ -5,6 +6,7 @@ from diagnostics.learning_loop_grader import (
     cognitive_digest, make_falsification_record, readiness_report, validate_lesson,
     normalize_legacy_lesson,
 )
+from diagnostics.backfill_lesson_chronology import migrate_document
 
 
 class LearningLoopGraderTests(unittest.TestCase):
@@ -108,6 +110,37 @@ class LearningLoopGraderTests(unittest.TestCase):
         self.assertAlmostEqual(out["oos_delta"], 0.05)
         self.assertEqual(out["status"], "quarantined")
         self.assertEqual(out["legacy_status"], "active")
+
+    def test_backfill_is_non_destructive_and_separates_provenance_from_performance(self):
+        source = {"lessons": [{"lesson_id": "legacy-1", "status": "active",
+            "signal_id": "old", "engine": "defense", "evidence_as_of": "2026-11-01T00:00:00Z",
+            "support_n": 8, "oppose_n": 2, "holdout_n": 5,
+            "holdout_brier_baseline": 0.25, "holdout_brier_candidate": 0.20}]}
+        original = json.dumps(source, sort_keys=True)
+        migrated = migrate_document(source, source_path="chronology.json",
+            source_revision="abc123", retrieved_at_utc="2026-12-11T00:00:00Z")
+        row = migrated["lessons"][0]
+        self.assertEqual(json.dumps(source, sort_keys=True), original)
+        self.assertEqual(row["status"], "quarantined")
+        self.assertTrue(row["legacy_unverified"])
+        self.assertIsNone(row["created_at_utc"])
+        self.assertEqual(row["as_of_utc"], "2026-11-01T00:00:00Z")
+        self.assertEqual(row["sample_size"], 10)
+        self.assertAlmostEqual(row["oos_delta"], 0.05)
+        audited = audit_lessons(migrated["lessons"])
+        self.assertEqual(audited["schema_provenance_states"], {"LEGACY_UNVERIFIED": 1})
+        self.assertEqual(audited["walk_forward_performance_states"],
+                         {"RECORDED_NOT_REPRODUCED": 1})
+        self.assertEqual(audited["schema_or_chronology_defects"], [])
+
+    def test_backfill_refuses_duplicate_ids_and_requires_retrieval_time(self):
+        duplicate = {"lessons": [{"lesson_id": "x"}, {"lesson_id": "x"}]}
+        with self.assertRaisesRegex(ValueError, "duplicate lesson_id"):
+            migrate_document(duplicate, source_path="chronology.json",
+                             source_revision="abc", retrieved_at_utc="2026-12-11T00:00:00Z")
+        with self.assertRaisesRegex(ValueError, "retrieval timestamp"):
+            migrate_document({"lessons": []}, source_path="chronology.json",
+                             source_revision="abc")
 
 
 if __name__ == "__main__":
