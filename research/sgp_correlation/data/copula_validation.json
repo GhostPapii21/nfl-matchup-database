@@ -1,0 +1,166 @@
+{
+ "note": "Does a Gaussian copula built from PAIRWISE tetrachoric correlations reproduce the empirical 3-leg joint? (research only)",
+ "in_sample": true,
+ "triples": [
+  {
+   "name": "QB1 pass yds x R1 rec yds x R2 rec yds",
+   "n": 2766,
+   "p_marginals": [
+    0.5072,
+    0.4577,
+    0.4671
+   ],
+   "pairwise_latent_rho": [
+    0.452,
+    0.377,
+    0.008
+   ],
+   "observed_joint": 0.1728,
+   "copula_pred_joint": 0.1711,
+   "independent": 0.1084,
+   "observed_lift": 1.594,
+   "copula_lift": 1.578,
+   "copula_error_pct_of_observed": -1.0
+  },
+  {
+   "name": "QB1 pass yds x R1 rec yds x game total over",
+   "n": 3031,
+   "p_marginals": [
+    0.5074,
+    0.4596,
+    0.485
+   ],
+   "pairwise_latent_rho": [
+    0.451,
+    0.346,
+    0.189
+   ],
+   "observed_joint": 0.1861,
+   "copula_pred_joint": 0.1903,
+   "independent": 0.1131,
+   "observed_lift": 1.645,
+   "copula_lift": 1.683,
+   "copula_error_pct_of_observed": 2.3
+  },
+  {
+   "name": "R1 rec yds x R2 rec yds x game total over",
+   "n": 3208,
+   "p_marginals": [
+    0.4507,
+    0.4666,
+    0.4835
+   ],
+   "pairwise_latent_rho": [
+    0.008,
+    0.177,
+    0.175
+   ],
+   "observed_joint": 0.1315,
+   "copula_pred_joint": 0.1277,
+   "independent": 0.1017,
+   "observed_lift": 1.294,
+   "copula_lift": 1.256,
+   "copula_error_pct_of_observed": -2.9
+  },
+  {
+   "name": "R1 rec yds x team pass attempts x game total over",
+   "n": 3539,
+   "p_marginals": [
+    0.4521,
+    0.488,
+    0.4821
+   ],
+   "pairwise_latent_rho": [
+    0.291,
+    0.183,
+    0.113
+   ],
+   "observed_joint": 0.1523,
+   "copula_pred_joint": 0.1518,
+   "independent": 0.1064,
+   "observed_lift": 1.432,
+   "copula_lift": 1.427,
+   "copula_error_pct_of_observed": -0.3
+  },
+  {
+   "name": "RB1 rush yds x team win x game total under",
+   "n": 3440,
+   "p_marginals": [
+    0.4706,
+    0.5047,
+    0.5119
+   ],
+   "pairwise_latent_rho": [
+    0.339,
+    -0.067,
+    -0.003
+   ],
+   "observed_joint": 0.1494,
+   "copula_pred_joint": 0.1437,
+   "independent": 0.1216,
+   "observed_lift": 1.229,
+   "copula_lift": 1.182,
+   "copula_error_pct_of_observed": -3.8
+  },
+  {
+   "name": "RB1 rush yds x team win x RB1 anytime TD",
+   "n": 3468,
+   "p_marginals": [
+    0.4712,
+    0.5049,
+    0.4279
+   ],
+   "pairwise_latent_rho": [
+    0.34,
+    0.369,
+    0.357
+   ],
+   "observed_joint": 0.1871,
+   "copula_pred_joint": 0.1836,
+   "independent": 0.1018,
+   "observed_lift": 1.838,
+   "copula_lift": 1.804,
+   "copula_error_pct_of_observed": -1.9
+  },
+  {
+   "name": "R1 rec yds x R1 receptions x QB1 pass yds",
+   "n": 3059,
+   "p_marginals": [
+    0.4606,
+    0.4034,
+    0.5083
+   ],
+   "pairwise_latent_rho": [
+    0.786,
+    0.45,
+    0.378
+   ],
+   "observed_joint": 0.2324,
+   "copula_pred_joint": 0.228,
+   "independent": 0.0945,
+   "observed_lift": 2.461,
+   "copula_lift": 2.414,
+   "copula_error_pct_of_observed": -1.9
+  },
+  {
+   "name": "RB1 rush yds x team win x R1 rec yds (floor)",
+   "n": 3207,
+   "p_marginals": [
+    0.681,
+    0.5117,
+    0.6614
+   ],
+   "pairwise_latent_rho": [
+    0.337,
+    -0.049,
+    0.034
+   ],
+   "observed_joint": 0.2635,
+   "copula_pred_joint": 0.2632,
+   "independent": 0.2305,
+   "observed_lift": 1.143,
+   "copula_lift": 1.142,
+   "copula_error_pct_of_observed": -0.1
+  }
+ ]
+}

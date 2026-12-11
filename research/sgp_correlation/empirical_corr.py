@@ -246,6 +246,10 @@ def main():
     add("same_team", "QB1 pass yds x team pass attempts", E("QB1", "pass_yds", t), "ev_t_pass_att_med")
     add("same_team", "QB1 2+ pass TD x R1 anytime TD", "ev_QB1_pass_td2", "ev_R1_td")
     add("same_team", "RB1 anytime TD x R1 anytime TD", "ev_RB1_td", "ev_R1_td")
+    add("same_team", "R1 rec yds x team pass attempts (>trailing median)", E("R1", "rec_yds", t), "ev_t_pass_att_med")
+    add("same_team", "R2 rec yds x team pass attempts (>trailing median)", E("R2", "rec_yds", t), "ev_t_pass_att_med")
+    add("same_team", "R1 rec yds x R1 anytime TD (same player)", E("R1", "rec_yds", t), "ev_R1_td")
+    add("same_team", "RB1 rush yds x RB1 anytime TD (same player)", E("RB1", "rush_yds", t), "ev_RB1_td")
     # script / result
     add("script", "RB1 rush yds x team win", E("RB1", "rush_yds", t), "ev_team_win")
     add("script", "RB1 rush yds x team covers", E("RB1", "rush_yds", t), "ev_team_cover")
@@ -259,6 +263,7 @@ def main():
     add("script", "QB1 pass yds x game total over (close)", E("QB1", "pass_yds", t), "ev_game_total_over")
     add("script", "RB1 rush yds x team win, team favored 3+", E("RB1", "rush_yds", t), "ev_team_win", lambda d: d.fav3 == 1)
     add("script", "RB1 rush yds x team win, team underdog 3+", E("RB1", "rush_yds", t), "ev_team_win", lambda d: d.dog3 == 1)
+    add("script", "R1 rec yds x team win, team favored 3+", E("R1", "rec_yds", t), "ev_team_win", lambda d: d.fav3 == 1)
     add("script", "R1 rec yds x team win, team underdog 3+", E("R1", "rec_yds", t), "ev_team_win", lambda d: d.dog3 == 1)
     # opposing
     add("opposing", "RB1 rush yds x opp RB1 rush yds", E("RB1", "rush_yds", t), "opp_" + E("RB1", "rush_yds", t))
@@ -304,6 +309,9 @@ def main():
         tri("RB1 rush yds x team win x game total under (close)", [E("RB1", "rush_yds", t), "ev_team_win", "ev_game_total_under"]),
         tri("QB1 pass yds x R1 rec yds x RB1 rush yds (same team)", [E("QB1", "pass_yds", t), E("R1", "rec_yds", t), E("RB1", "rush_yds", t)]),
         tri("R1 rec yds x R1 receptions x QB1 pass yds (same player + QB)", [E("R1", "rec_yds", t), E("R1", "rec", t), E("QB1", "pass_yds", t)]),
+        tri("R1 rec yds x R2 rec yds x game total over (close)", [E("R1", "rec_yds", t), E("R2", "rec_yds", t), "ev_game_total_over"]),
+        tri("R1 rec yds x team pass attempts x game total over (close)", [E("R1", "rec_yds", t), "ev_t_pass_att_med", "ev_game_total_over"]),
+        tri("RB1 rush yds x team win x RB1 anytime TD (same player + result)", [E("RB1", "rush_yds", t), "ev_team_win", "ev_RB1_td"]),
         tri("RB1 rush yds x team win x R1 rec yds (same team, floor tier)", [E("RB1", "rush_yds", "floor"), "ev_team_win", E("R1", "rec_yds", "floor")]),
     ]
     # placebo: pair an event with an event from a DIFFERENT game in the same season-week; lift must be ~1.00

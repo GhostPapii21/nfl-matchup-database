@@ -106,6 +106,11 @@ def ticket_tables(T):
     out["all_priced"] = dict(n=len(allp), wins=sum(t["res"] == "win" for t in allp), implied_wins=round(sum(1 / t["dec"] for t in allp), 2), mean_implied_p=round(float(np.mean([1 / t["dec"] for t in allp])), 4))
     rr = [t for t in T if t["res"] in ("win", "loss") and t.get("returned") is not None and t.get("stake") and not t.get("bonus_only")]
     out["cash_roi_overall"] = dict(tickets=len(rr), stake=round(sum(t["stake"] for t in rr), 2), returned=round(sum(t["returned"] for t in rr), 2), roi=round((sum(t["returned"] for t in rr) - sum(t["stake"] for t in rr)) / sum(t["stake"] for t in rr), 3), note="win/loss tickets with known stake and return only; excludes cashouts, partial payouts, bonus-bet stakes")
+    bysrc = {}
+    for s in sorted({t["src"] for t in T}):
+        q = [t for t in rr if t["src"] == s]
+        if q: bysrc[s] = dict(tickets=len(q), wins=sum(t["res"] == "win" for t in q), stake=round(sum(t["stake"] for t in q), 2), returned=round(sum(t["returned"] for t in q), 2), roi=round((sum(t["returned"] for t in q) - sum(t["stake"] for t in q)) / sum(t["stake"] for t in q), 3), dates=[min(t["date"] for t in q), max(t["date"] for t in q)])
+    out["cash_roi_by_source"] = bysrc
     out["unpriced_or_unknown_legs"] = dict(settled_no_odds=sum(1 for t in T if t["res"] in ("win", "loss") and not t["dec"]), settled_no_legcount=sum(1 for t in T if t["res"] in ("win", "loss") and t["legs"] is None), cashouts=sum(t["res"] == "cashout" for t in T), partial_payouts=sum(t["res"] == "partial" for t in T))
     # money: cash tickets with stake and known cash result
     cash = [t for t in T if t["src"] == "pnl_ledger" and not t.get("bonus_only")]
