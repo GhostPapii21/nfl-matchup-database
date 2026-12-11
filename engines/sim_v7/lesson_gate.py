@@ -58,17 +58,49 @@ def require_game_recall(lesson_recall, *, game_id, forecast_at, kickoff, ledger_
     return got
 
 
-def kickoff_of(board: dict) -> str:
-    kick = (board.get("weather") or {}).get("kickoff_utc")
-    if not isinstance(kick, str) or not kick.strip():
-        raise ValueError("mandatory pregame lesson recall missing")
-    return kick
+def kickoff_of(board: dict, *, repo=None, game_id: str | None = None,
+               forecast_at: str | None = None) -> str:
+    """Resolve the kickoff from the authoritative NFL schedule when operational.
+
+    Weather captures are not schedule records: indoor boards commonly omit a
+    weather timestamp. Research/test callers that do not provide a repository
+    and game id retain the legacy packet-only behavior. Operational callers
+    must prove a cutoff-valid NFL schedule capture and reject packet conflicts.
+    """
+    packet_kick = (board.get("weather") or {}).get("kickoff_utc")
+    if repo is None or not game_id:
+        if not isinstance(packet_kick, str) or not packet_kick.strip():
+            raise ValueError("kickoff timestamp missing from board")
+        return packet_kick
+
+    from sunday.kickoff import nfl_official_kickoff, parse_utc
+
+    resolved = nfl_official_kickoff(Path(repo), str(game_id))
+    if resolved.get("status") != "OK" or resolved.get("pregame_capture") is not True:
+        reason = resolved.get("reason") or "schedule is not a verified pregame capture"
+        raise ValueError(f"authoritative NFL kickoff unavailable: {reason}")
+    official = resolved.get("kickoff_utc")
+    official_dt = official if hasattr(official, "tzinfo") else parse_utc(official)
+    if official_dt is None:
+        raise ValueError("authoritative NFL kickoff is malformed")
+    if not forecast_at:
+        raise ValueError("forecast timestamp required to validate NFL schedule cutoff")
+    cutoff = stamp(forecast_at)
+    for key in ("as_of", "retrieved_utc"):
+        evidence_time = resolved.get(key)
+        if not evidence_time or stamp(evidence_time) > cutoff:
+            raise ValueError(f"NFL schedule {key} is later than the forecast cutoff")
+    if packet_kick:
+        packet_dt = parse_utc(packet_kick)
+        if packet_dt is None or packet_dt != official_dt:
+            raise ValueError("board kickoff conflicts with the authoritative NFL schedule")
+    return official_dt.isoformat()
 
 
 def validate_operational_board(board, *, repo, game_id, forecast_at, kickoff):
     """Bind the actual loaded board and dated source evidence before modeling."""
     forecast = stamp(forecast_at)
-    actual = stamp(kickoff_of(board))
+    actual = stamp(kickoff_of(board, repo=repo, game_id=game_id, forecast_at=forecast_at))
     if (board["game"].get("game_id") != game_id or board.get("result")
             or board["game"].get("result")):
         raise ValueError("operational board must be the requested pregame game")
@@ -106,9 +138,10 @@ def recall_for_game(game_id: str, forecast_at: str, kickoff: str, ledger_path: s
     )
 
 
-def receipt_for_board(game_id: str, board: dict, forecast_at: str | None, ledger_path: str | None = None):
-    kickoff = kickoff_of(board)
+def receipt_for_board(game_id: str, board: dict, forecast_at: str | None,
+                      ledger_path: str | None = None, *, repo=None):
     when = forecast_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    kickoff = kickoff_of(board, repo=repo, game_id=game_id, forecast_at=when)
     receipt = recall_for_game(game_id, when, kickoff, ledger_path)
     bound_recall(receipt, when, kickoff)
     return receipt, when, kickoff
