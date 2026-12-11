@@ -1,0 +1,1910 @@
+Warning: truncated output (original token count: 17098)
+Total output lines: 2031
+
+{
+  "domains": [
+    {
+      "domain": "games_players",
+      "missing": [
+        "activation_ratio",
+        "chronological_oos_skill_delta",
+        "bias_certification"
+      ],
+      "score_percent": null,
+      "status": "UNAVAILABLE",
+      "tau": 1.0,
+      "weight": 0.3
+    },
+    {
+      "domain": "game_script",
+      "missing": [
+        "activation_ratio",
+        "chronological_oos_skill_delta",
+        "bias_certification"
+      ],
+      "score_percent": null,
+      "status": "UNAVAILABLE",
+      "tau": 1.0,
+      "weight": 0.25
+    },
+    {
+      "domain": "environments",
+      "missing": [
+        "activation_ratio",
+        "chronological_oos_skill_delta",
+        "bias_certification"
+      ],
+      "score_percent": null,
+      "status": "UNAVAILABLE",
+      "tau": 1.0,
+      "weight": 0.2
+    },
+    {
+      "domain": "matchup_off_def",
+      "missing": [
+        "activation_ratio",
+        "chronological_oos_skill_delta",
+        "bias_certification"
+      ],
+      "score_percent": null,
+      "status": "UNAVAILABLE",
+      "tau": 1.0,
+      "weight": 0.25
+    }
+  ],
+  "gate_7": {
+    "id": "G7",
+    "label": "projection_ready gate",
+    "projection_ready": false,
+    "projection_ready_eligible": false,
+    "reason": "gates_1_to_6_not_all_pass",
+    "status": "BLOCKED"
+  },
+  "gates": [
+    {
+      "evidence": [],
+      "id": "G1",
+      "label": "Deduplicated and durable ingestion",
+      "reason": "Current deterministic upsert and cross-provider durable-recovery receipts were not available for verification.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [],
+      "id": "G2",
+      "label": "Chronology safeguards and paired-draw integrity",
+      "reason": "PR #268 remains open and draft; its branch is not current with main and GitHub reports mergeable=false. Paired-draw grading and activation chronology are not on main.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [],
+      "id": "G3",
+      "label": "Quarantine triage with walk-forward OOS evidence",
+      "reason": "Main chronology contains 51 quarantined lessons; PR #269 reports 8 Week 14 lessons still quarantined. No complete lesson-by-lesson walk-forward audit receipt was verified.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [],
+      "id": "G4",
+      "label": "Universal recall across production entry points",
+      "reason": "SIM V7 lesson_draw.py handles only inside_receiving_back_strength_persists, while chronology marks two lessons active.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [],
+      "id": "G5",
+      "label": "Per-engine and per-market residual and bias diagnostics",
+      "reason": "No complete per-engine and per-market residual, subgroup bias, and calibration report was verified.",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": [],
+      "id": "G6",
+      "label": "Hosted persistence and state recovery",
+      "reason": "No live hosted persistence, restart recovery, and cross-provider memory-hash receipt was verified.",
+      "status": "BLOCKED"
+    }
+  ],
+  "generated_at_utc": "2026-12-11T17:57:47.764336+00:00",
+  "intelligence_percent": null,
+  "intelligence_status": "UNAVAILABLE_INCOMPLETE_DOMAIN_EVIDENCE",
+  "inventory_snapshot": {
+    "chronology_fields_present": [
+      "lesson_id",
+      "signal_id",
+      "engine",
+      "status",
+      "evidence_as_of",
+      "support_n",
+      "oppose_n",
+      "holdout_n",
+      "holdout_brier_candidate",
+      "holdout_brier_baseline",
+      "holdout_improved",
+      "result",
+      "draw_weight",
+      "reason",
+      "reopen_when",
+      "projection_ready"
+    ],
+    "requested_lifecycle_fields_missing_from_main_chronology": [
+      "created_at_utc",
+      "domain",
+      "target_engines",
+      "target_markets",
+      "rule_type",
+      "bias_certified",
+      "evidence_available_at",
+      "training_cutoff",
+      "validation_cutoff",
+      "approved_at",
+      "activated_at"
+    ],
+    "retrieved_at_utc": "2026-12-11T17:48:48Z",
+    "revision": "460deb8d56bfed03ee686b7845d7c29a2f4e6797",
+    "source_url": "https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/learning_memory/chronology.json",
+    "status_counts": {
+      "active": 2,
+      "quarantined": 51
+    },
+    "total_lessons": 53,
+    "week14_research_lessons": 8,
+    "week14_status": "quarantined; PR #269 draft-only research intake"
+  },
+  "lesson_audit": {
+    "activations_recommended": 0,
+    "count": 53,
+    "lesson_rows": [
+      {
+        "engine": "defense",
+        "holdout_n": 28,
+        "lesson_id": "2b1421fca350af5f58246dbcc40c239abeb4d49ed4aaeb353a2241544e7a296e",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.01497599999999999,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "inside_receiving_back_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 26,
+        "lesson_id": "4937fd0e9bc11110c0cf0d0450734858e09d77f516eaad7d473d26344edab04c",
+        "reason": "holdout improved and the claim stayed inside the cap",
+        "recorded_holdout_brier_improvement": 0.024485000000000007,
+        "recorded_holdout_improved": true,
+        "result": "kept",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified",
+          "activation_chronology_incomplete"
+        ],
+        "signal_id": "inside_receiving_back_strength_persists",
+        "status": "active"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 23,
+        "lesson_id": "8e5cc0d127e71e07013ae4982893a9853473353deb83cd40a38921624918223a",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.01891900000000002,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "inside_runner_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 32,
+        "lesson_id": "4f927459abc90bda353ac127338d0abe405b65f39eb6f17e1ebdb8d36e87f4f3",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.012225000000000014,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "inside_runner_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 24,
+        "lesson_id": "d7361000e246d3df32b1f5612720f0890bd96a21ec6b69580c2efa84faf28ca1",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.013400000000000023,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "number_one_receiver_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 34,
+        "lesson_id": "6285ccf7142530b97eff61c0d6fac66b0fd5b14a344b498e5a3648ef0dd3d90b",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.011487999999999998,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "number_one_receiver_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 32,
+        "lesson_id": "da134e7084abe136a54fead708f6dc63ef5013871ecb1672b6851bc13532efce",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.0009000000000000119,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_receiver_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 26,
+        "lesson_id": "8a96699c357c6fbe138f81898d8bcc7b75d9e6dbf36d337d9503906a41bd1b08",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.012438000000000005,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_receiver_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "d3d678de01fe4f8450dc2400c4e6bda2d66206c539c3a667d806c8fbbed38621",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.019789,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_receiving_back_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 31,
+        "lesson_id": "6e44f7ee9a444c24a19611e43547668e00c34cb3b95ffaa41911255ee116e79d",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.003938999999999998,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_receiving_back_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "512263618cdd4f305d73d238ab8b71a74db5a29361a29ba985027b13980dabc1",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.00021099999999998897,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_runner_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "9d0f12b28d3c5d56d1b55b83c687ee54d149fbdd9a2ac33ca6360c82a09ff417",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": 0.00021099999999998897,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_runner_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 31,
+        "lesson_id": "6f3f47ae65565f056b9b8f1d7e23d8a0cee9144f00508dc524fbe595bc8a11a0",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.0020030000000000048,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "outside_runner_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 29,
+        "lesson_id": "623f1c221029599950d9669e14ee13e6642915ad20cf4f941e5b3c310f08b6fb",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.010209999999999997,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_left_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 29,
+        "lesson_id": "fe67d9d9e879dad370efee3691917ac4152b62437d96b797e0a2cb783d5a33bb",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.006072000000000022,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_left_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 22,
+        "lesson_id": "bfa12ba2f37ad2bb57d19e7650d364a7136814d2f16ab628046bd38352a04dff",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.011809000000000014,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_middle_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 36,
+        "lesson_id": "e4f21e299c0e17ec7527e8318c221f716d7849d8d0cc7ac8531f13842aabaa69",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.002566999999999986,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_middle_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 31,
+        "lesson_id": "412741340ac7ee3760f416e507ada0648588d192ab0556c563a78ae1bf5f4d78",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.011545000000000027,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_right_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "f544174e08045d73d767a66cabfcd46cc09c10ae23a3c5248acf4687aa18b725",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.0024329999999999907,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "pass_right_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "passing_yards",
+        "holdout_n": 36,
+        "lesson_id": "480e54a4c01e593f9b98b248a6065d03ae6f16b71eee55d028caf2db65dd662f",
+        "reason": "quarantined",
+        "recorded_holdout_brier_improvement": -0.0012579999999999814,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_sack_rate_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "touchdowns",
+        "holdout_n": 36,
+        "lesson_id": "3a391274a0818417e98f86916ad7d5d76a7386bd7e1afb4288097c4ae3448e6c",
+        "reason": "quarantined",
+        "recorded_holdout_brier_improvement": -0.004172000000000009,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_td_rate_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 32,
+        "lesson_id": "045a03e973e4cf438534068bb07f8e49ed38f3bdfb2b2fae6f2fba85ab0f55ef",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.008400000000000019,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "receiver_yards_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 26,
+        "lesson_id": "60c522dc488fd7bdc928d9629b9168eebb59c0ae6044ff083c93f4b01646ef1b",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.007823000000000024,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "receiver_yards_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 29,
+        "lesson_id": "14971728a0487f4595ba14e688cfbac46da298c9325e201919d056778a54c317",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.02055499999999999,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "receiving_back_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 29,
+        "lesson_id": "114adfed6e65bcc4fb070866772662e71d14be72a98ce9a569c6fb84c0422209",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.00013399999999999523,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "receiving_back_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "06a2042e65e9e18f84472a16cf50624a961b45b3eba0e8a8bb4848bdb10afa96",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.008678000000000019,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_left_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 31,
+        "lesson_id": "2eeb2e238625509092ae69ce237aeb669bf2acb7965a57f6d3f99e277a10caf3",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.0018679999999999808,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_left_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 32,
+        "lesson_id": "f674c0cca3d0fffd5f88eb276fc8c6c11225cfb479755f91cb062a52e02536a8",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.010274999999999979,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_middle_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 26,
+        "lesson_id": "4e5ace0ef4937c6bb464f70eb4562c7452d03f1ad82ae9c870d0f6ab927fb21e",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.014745999999999981,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_middle_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 25,
+        "lesson_id": "316dbca7ecdf37949b0f8e61957c7e2e87f8636d8108c2a0c052a0cf442c840d",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.006900000000000017,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_right_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 33,
+        "lesson_id": "05ba259d574c19b023a543876488352b929415ce3095740b77df00ba1ef95522",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.0036269999999999913,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_right_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 28,
+        "lesson_id": "b8e6120cca18d7276cdd9566ae29d77ec55f923cc10c35cd4c7c4249b50bebdc",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.005186000000000024,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_yards_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 30,
+        "lesson_id": "65ae4a1ad997f1bdc9cfbd09695ede4e773c86a99ed519412a2024143a8c0ebc",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.008908000000000027,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "rush_yards_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 27,
+        "lesson_id": "375cfddebad1e6354c0ae2fae6fa34ff08a185520d1e912ff2f4ba40e05373c2",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.01090000000000002,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "tight_end_yards_leak_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 31,
+        "lesson_id": "3e18bab5e0999f2e05e6f9d916e6f387d29e332e065ad607ac53977f3e74d54f",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 6.80000000000125e-05,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "tight_end_yards_strength_persists",
+        "status": "quarantined"
+      },
+      {
+        "engine": "passing_yards",
+        "holdout_n": 16,
+        "lesson_id": "a1243483b7385aa8a90eb7e2699eb8b0fef3568f543747b318ffa7b9bdddc0d1",
+        "reason": "holdout_loss_did_not_rise",
+        "recorded_holdout_brier_improvement": 0.0028499999999999914,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "official_book_adverse_weather",
+        "status": "quarantined"
+      },
+      {
+        "engine": "rushing_yards",
+        "holdout_n": 64,
+        "lesson_id": "a42c161b295766d9a32e6e5a58bad297dedb7d37c0eb2c7233126c3cee1b0db0",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement":…1098 tokens truncated…       "lesson_id": "5f8c6c6082d0486b9e8f4b7b5620a807ad17c0818b3a526c89517d8641da3a58",
+        "reason": "holdout_loss_did_not_rise",
+        "recorded_holdout_brier_improvement": -0.0023099999999999787,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_receptions_per_target_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receptions",
+        "holdout_n": 64,
+        "lesson_id": "b9da73cdbef92d1d3640cf63cc5410ad891fd3a1242fe619ac209e0c1d64f6dc",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.003993000000000024,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_receptions_per_target_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "rushing_yards",
+        "holdout_n": 31,
+        "lesson_id": "bab6ae247dd9afecaa3d795dcaaff51f13d6a44ebde24b9b458d4c1dd4f0381f",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.0011379999999999724,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_rush_ypc_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receptions",
+        "holdout_n": 43,
+        "lesson_id": "0b8e6e4102143df5479f052b088f10932b9b939bfd3e8b569f63a3fea7a6fd15",
+        "reason": "holdout_loss_did_not_rise",
+        "recorded_holdout_brier_improvement": -0.00012099999999998223,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_te_receptions_per_target_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receptions",
+        "holdout_n": 35,
+        "lesson_id": "f20c223c5c3f34452219d175eec97415f524afd713d8626d1a910e4031bb5efd",
+        "reason": "holdout_loss_did_not_rise",
+        "recorded_holdout_brier_improvement": -0.006728000000000012,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_te_receptions_per_target_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receiving_yards",
+        "holdout_n": 32,
+        "lesson_id": "8e9090f3422ce2b168ed27f08b038e4808583853a4e694d18924620c82676483",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.010274999999999979,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_te_ypt_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receiving_yards",
+        "holdout_n": 52,
+        "lesson_id": "985b89ed1694362e92bcadc775b0ead3675040244bc6ab9d4add664f528bb0f8",
+        "reason": "more_misses_than_hits",
+        "recorded_holdout_brier_improvement": -0.003906999999999994,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_te_ypt_above_league",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 206,
+        "lesson_id": "098aa347e362f109bfa0346c74a1d9a4a41a39c702397b2996476d2437b2d3c1",
+        "reason": "holdout improved and the claim stayed inside the cap",
+        "recorded_holdout_brier_improvement": 0.010177999999999993,
+        "recorded_holdout_improved": true,
+        "result": "kept",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified",
+          "activation_chronology_incomplete"
+        ],
+        "signal_id": "short_gain_tackler_limits_explosives",
+        "status": "active"
+      },
+      {
+        "engine": "rushing_yards",
+        "holdout_n": 25,
+        "lesson_id": "27bf3d75e2760a6d2c9bda7a497b016fefc9ccff0386b34ab662df7cd364f665",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": -0.009035999999999988,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "soft_defense_back_clears_average",
+        "status": "quarantined"
+      },
+      {
+        "engine": "receiving_yards",
+        "holdout_n": 49,
+        "lesson_id": "b33a58c702cf333789a2ac3560a707785f7c9a1a30452be21b58838b681ddaa9",
+        "reason": "holdout_loss_rose",
+        "recorded_holdout_brier_improvement": 0.002831,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "soft_defense_receiver_clears_average",
+        "status": "quarantined"
+      },
+      {
+        "engine": "defense",
+        "holdout_n": 3,
+        "lesson_id": "95c37f570d80e83d36020cf83d22c5a86111e59a0b2161e097b169e33f07135d",
+        "reason": "no_applicable_train_rows",
+        "recorded_holdout_brier_improvement": null,
+        "recorded_holdout_improved": false,
+        "result": "learned_failure",
+        "schema_or_chronology_errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "signal_id": "prior_highlight_blown_or_missed_tackle",
+        "status": "quarantined"
+      }
+    ],
+    "recorded_reason_counts": {
+      "holdout improved and the claim stayed inside the cap": 2,
+      "holdout_loss_did_not_rise": 4,
+      "holdout_loss_rose": 18,
+      "more_misses_than_hits": 26,
+      "no_applicable_train_rows": 1,
+      "quarantined": 2
+    },
+    "schema_or_chronology_defects": [
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "2b1421fca350af5f58246dbcc40c239abeb4d49ed4aaeb353a2241544e7a296e",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified",
+          "activation_chronology_incomplete"
+        ],
+        "lesson_id": "4937fd0e9bc11110c0cf0d0450734858e09d77f516eaad7d473d26344edab04c",
+        "status": "active"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "8e5cc0d127e71e07013ae4982893a9853473353deb83cd40a38921624918223a",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "4f927459abc90bda353ac127338d0abe405b65f39eb6f17e1ebdb8d36e87f4f3",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "d7361000e246d3df32b1f5612720f0890bd96a21ec6b69580c2efa84faf28ca1",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "6285ccf7142530b97eff61c0d6fac66b0fd5b14a344b498e5a3648ef0dd3d90b",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "da134e7084abe136a54fead708f6dc63ef5013871ecb1672b6851bc13532efce",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "8a96699c357c6fbe138f81898d8bcc7b75d9e6dbf36d337d9503906a41bd1b08",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "d3d678de01fe4f8450dc2400c4e6bda2d66206c539c3a667d806c8fbbed38621",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "6e44f7ee9a444c24a19611e43547668e00c34cb3b95ffaa41911255ee116e79d",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "512263618cdd4f305d73d238ab8b71a74db5a29361a29ba985027b13980dabc1",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "9d0f12b28d3c5d56d1b55b83c687ee54d149fbdd9a2ac33ca6360c82a09ff417",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "6f3f47ae65565f056b9b8f1d7e23d8a0cee9144f00508dc524fbe595bc8a11a0",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "623f1c221029599950d9669e14ee13e6642915ad20cf4f941e5b3c310f08b6fb",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "fe67d9d9e879dad370efee3691917ac4152b62437d96b797e0a2cb783d5a33bb",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "bfa12ba2f37ad2bb57d19e7650d364a7136814d2f16ab628046bd38352a04dff",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "e4f21e299c0e17ec7527e8318c221f716d7849d8d0cc7ac8531f13842aabaa69",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "412741340ac7ee3760f416e507ada0648588d192ab0556c563a78ae1bf5f4d78",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "f544174e08045d73d767a66cabfcd46cc09c10ae23a3c5248acf4687aa18b725",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "480e54a4c01e593f9b98b248a6065d03ae6f16b71eee55d028caf2db65dd662f",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "3a391274a0818417e98f86916ad7d5d76a7386bd7e1afb4288097c4ae3448e6c",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "045a03e973e4cf438534068bb07f8e49ed38f3bdfb2b2fae6f2fba85ab0f55ef",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "60c522dc488fd7bdc928d9629b9168eebb59c0ae6044ff083c93f4b01646ef1b",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "14971728a0487f4595ba14e688cfbac46da298c9325e201919d056778a54c317",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "114adfed6e65bcc4fb070866772662e71d14be72a98ce9a569c6fb84c0422209",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "06a2042e65e9e18f84472a16cf50624a961b45b3eba0e8a8bb4848bdb10afa96",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "2eeb2e238625509092ae69ce237aeb669bf2acb7965a57f6d3f99e277a10caf3",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "f674c0cca3d0fffd5f88eb276fc8c6c11225cfb479755f91cb062a52e02536a8",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "4e5ace0ef4937c6bb464f70eb4562c7452d03f1ad82ae9c870d0f6ab927fb21e",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "316dbca7ecdf37949b0f8e61957c7e2e87f8636d8108c2a0c052a0cf442c840d",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "05ba259d574c19b023a543876488352b929415ce3095740b77df00ba1ef95522",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "b8e6120cca18d7276cdd9566ae29d77ec55f923cc10c35cd4c7c4249b50bebdc",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "65ae4a1ad997f1bdc9cfbd09695ede4e773c86a99ed519412a2024143a8c0ebc",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "375cfddebad1e6354c0ae2fae6fa34ff08a185520d1e912ff2f4ba40e05373c2",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "3e18bab5e0999f2e05e6f9d916e6f387d29e332e065ad607ac53977f3e74d54f",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "a1243483b7385aa8a90eb7e2699eb8b0fef3568f543747b318ffa7b9bdddc0d1",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "a42c161b295766d9a32e6e5a58bad297dedb7d37c0eb2c7233126c3cee1b0db0",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "f287981bec87c92d19692ef112656e52993aceb181c3e2a5d9638c7c24cb7d4f",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "33971edf7e869063cf00f853e59a0566d0bc7849aaaf49da998dd79f9edcb80b",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "6bf3b5c4f6c161339e4adecca4bc76893a59d7814909baf299939d2daf56eff5",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "238c3a24ec1d4677c99ed22fc08a1498271da9601aef61bbba2721d2edfacc4c",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "d8c257c415102c71b7f4e92e34df20eda4e0023d66f37524d00d7c7a495c16a8",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "5f8c6c6082d0486b9e8f4b7b5620a807ad17c0818b3a526c89517d8641da3a58",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "b9da73cdbef92d1d3640cf63cc5410ad891fd3a1242fe619ac209e0c1d64f6dc",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "bab6ae247dd9afecaa3d795dcaaff51f13d6a44ebde24b9b458d4c1dd4f0381f",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "0b8e6e4102143df5479f052b088f10932b9b939bfd3e8b569f63a3fea7a6fd15",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "f20c223c5c3f34452219d175eec97415f524afd713d8626d1a910e4031bb5efd",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "8e9090f3422ce2b168ed27f08b038e4808583853a4e694d18924620c82676483",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "985b89ed1694362e92bcadc775b0ead3675040244bc6ab9d4add664f528bb0f8",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified",
+          "activation_chronology_incomplete"
+        ],
+        "lesson_id": "098aa347e362f109bfa0346c74a1d9a4a41a39c702397b2996476d2437b2d3c1",
+        "status": "active"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "27bf3d75e2760a6d2c9bda7a497b016fefc9ccff0386b34ab662df7cd364f665",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "b33a58c702cf333789a2ac3560a707785f7c9a1a30452be21b58838b681ddaa9",
+        "status": "quarantined"
+      },
+      {
+        "errors": [
+          "missing:created_at_utc",
+          "missing:domain",
+          "missing:target_engines",
+          "missing:target_markets",
+          "missing:rule_type",
+          "missing:sample_size",
+          "missing:oos_delta",
+          "missing:bias_certified"
+        ],
+        "lesson_id": "95c37f570d80e83d36020cf83d22c5a86111e59a0b2161e097b169e33f07135d",
+        "status": "quarantined"
+      }
+    ],
+    "states": {
+      "active": 2,
+      "quarantined": 51
+    }
+  },
+  "projection_ready": false,
+  "schema": "learning-loop-grader/1"
+}
