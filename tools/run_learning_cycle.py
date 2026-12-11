@@ -203,10 +203,23 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--ledger", required=True)
     parser.add_argument("--stats")
+    parser.add_argument("--receipt", type=Path, help="write execution receipt with raw ledger SHA-256")
     parser.add_argument("--url", default=PUBLIC_URL)
     args = parser.parse_args(argv)
     try:
-        run(args.ledger, args.stats, args.url)
+        before = file_sha256(Path(args.ledger)) if Path(args.ledger).is_file() else None
+        receipt = run(args.ledger, args.stats, args.url)
+        after = file_sha256(Path(args.ledger)) if Path(args.ledger).is_file() else None
+        if args.receipt is not None:
+            args.receipt.parent.mkdir(parents=True, exist_ok=True)
+            # This path is chosen by the runner, outside the canonical forecast tree.
+            args.receipt.write_text(json.dumps(receipt | {
+                "ledger_before_sha256": before, "ledger_after_sha256": after,
+                "revision": os.environ.get("RENDER_GIT_COMMIT") or os.environ.get("GITHUB_SHA"),
+                "projection_ready": False,
+            }, indent=2, sort_keys=True, allow_nan=False) + "\n")
+        if receipt["status"] != "RESEARCH_ONLY" or after is None:
+            return 6
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 6
