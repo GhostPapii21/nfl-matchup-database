@@ -1,0 +1,1551 @@
+{
+  "schema": "ghost6-week14-breakout-board-manifest/1",
+  "version": "2026-12-11.1",
+  "season": 2026,
+  "week": 14,
+  "status": "PARTIAL_RECONCILIATION",
+  "projection_ready": false,
+  "production_activation": false,
+  "source_cutoff": "2026-12-11T15:51:00Z",
+  "sources": [
+    {
+      "path": "research/week14_friday_learning_intake_20261211.json",
+      "blob_sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 15,
+      "lesson_count": 8
+    },
+    {
+      "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+      "blob_sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 10,
+      "lesson_count": 11
+    },
+    {
+      "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+      "blob_sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 7,
+      "lesson_count": 5
+    },
+    {
+      "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+      "blob_sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 7,
+      "lesson_count": 1
+    },
+    {
+      "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+      "blob_sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 6,
+      "lesson_count": 11
+    },
+    {
+      "path": "research/week14_breakout_native_comparison_20261211.json",
+      "blob_sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+      "status": "quarantined_unvalidated",
+      "production_activation": false,
+      "row_count": 26,
+      "lesson_count": 0
+    }
+  ],
+  "primary_native_comparison": {
+    "path": "research/week14_breakout_native_comparison_20261211.json",
+    "blob_sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+    "row_count": 26,
+    "unique_players": 22,
+    "all_native_projection_fields_null": true
+  },
+  "candidates": [
+    {
+      "candidate_name": "Amon-Ra St. Brown",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TEN_DET"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 3,
+          "source_record": {
+            "player": "Amon-Ra St. Brown",
+            "rec_yards": 98,
+            "receptions": 7
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 3,
+          "source_record": {
+            "player": "Amon-Ra St. Brown",
+            "market": "receiving_yards",
+            "projection": 98
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 4,
+          "source_record": {
+            "player": "Amon-Ra St. Brown",
+            "market": "receptions",
+            "projection": 7
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 18,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Amon-Ra St. Brown",
+            "market": "rec_yds",
+            "projection": 98,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 19,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Amon-Ra St. Brown",
+            "market": "receptions",
+            "projection": 7,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Anthony Richardson",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 13,
+          "source_record": {
+            "player": "Anthony Richardson",
+            "market": "rush",
+            "projection": 48,
+            "provenance": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Audric Estime",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 4,
+          "source_record": {
+            "player": "Audric Estime",
+            "rush": 36,
+            "rec": 5,
+            "combined": 41,
+            "prior_rush": 58
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Bijan Robinson",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_ATL_CLE"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 0,
+          "source_record": {
+            "player": "Bijan Robinson",
+            "market": "combined",
+            "projection": 129,
+            "provenance": "analytical"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 1,
+          "source_record": {
+            "game_id": "2026_14_ATL_CLE",
+            "player": "Bijan Robinson",
+            "market": "rush_rec_yds",
+            "projection": 129,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Bucky Irving",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 8,
+          "source_record": {
+            "player": "Bucky Irving",
+            "rush_yards": 91,
+            "carries": 23,
+            "combined_yards": 108,
+            "conditional": "healthy unrestricted"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 12,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Bucky Irving",
+            "market": "rush_rec_yds",
+            "projection": 108,
+            "source": "analytical",
+            "conditional": "healthy unrestricted",
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Cade Otton",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 6,
+          "source_record": {
+            "player": "Cade Otton",
+            "market": "receiving",
+            "projection": 46,
+            "provenance": "Grok supplied"
+          }
+        },
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 9,
+          "source_record": {
+            "player": "Cade Otton",
+            "rec_yards": 38,
+            "targets": 5.5,
+            "receptions": 3.5,
+            "prior_external_rec_yards": 46
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 14,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Cade Otton",
+            "market": "rec_yds",
+            "projection": 38,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Carnell Tate",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TEN_DET"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 0,
+          "source_record": {
+            "player": "Carnell Tate",
+            "targets": 9,
+            "receptions": 6,
+            "rec_yards": 91
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 1,
+          "source_record": {
+            "player": "Carnell Tate",
+            "market": "receiving_yards",
+            "projection": 91
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 2,
+          "source_record": {
+            "player": "Carnell Tate",
+            "market": "receptions",
+            "projection": 6
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 16,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Carnell Tate",
+            "market": "rec_yds",
+            "projection": 91,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 17,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Carnell Tate",
+            "market": "receptions",
+            "projection": 6,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Chris Godwin",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Chuba Hubbard",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_NO_CAR"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 4,
+          "source_record": {
+            "player": "Chuba Hubbard",
+            "market": "rush",
+            "projection": 101,
+            "provenance": "Grok supplied"
+          }
+        },
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 0,
+          "source_record": {
+            "player": "Chuba Hubbard",
+            "rush": 101,
+            "rec": 29,
+            "combined": 130
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 22,
+          "source_record": {
+            "game_id": "2026_14_NO_CAR",
+            "player": "Chuba Hubbard",
+            "market": "rush_yds",
+            "projection": 101,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 23,
+          "source_record": {
+            "game_id": "2026_14_NO_CAR",
+            "player": "Chuba Hubbard",
+            "market": "rush_rec_yds",
+            "projection": 130,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "D'Andre Swift",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_CHI_MIA"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 8,
+          "source_record": {
+            "player": "D'Andre Swift",
+            "market": "combined",
+            "projection": 87,
+            "provenance": "conditional healthy"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 6,
+          "source_record": {
+            "game_id": "2026_14_CHI_MIA",
+            "player": "D'Andre Swift",
+            "market": "rush_rec_yds",
+            "projection": 87,
+            "source": "analytical",
+            "conditional": "healthy unrestricted",
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Dalton Kincaid",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Dalton Schultz",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Darren Waller",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Derrick Henry",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 2,
+          "source_record": {
+            "player": "Derrick Henry",
+            "rush_yards": 76,
+            "carries": 18,
+            "combined_yards": 88
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 10,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Derrick Henry",
+            "market": "rush_yds",
+            "projection": 76,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Devaughn Vele",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Drake London",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Emeka Egbuka",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 7,
+          "source_record": {
+            "player": "Emeka Egbuka",
+            "rec_yards": 58,
+            "targets": 8,
+            "receptions": 5
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 13,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Emeka Egbuka",
+            "market": "rec_yds",
+            "projection": 58,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Gunnar Helm",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 5,
+          "source_record": {
+            "player": "Gunnar Helm",
+            "targets": 4,
+            "receptions": 2.7,
+            "rec_yards": 24
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Ja'Kobi Lane",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 6,
+          "source_record": {
+            "player": "Ja'Kobi Lane",
+            "rec_yards": 31,
+            "targets": 3.5,
+            "receptions": 1.8,
+            "conditional": "role sensitive to Bateman"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jacoby Brissett",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 0,
+          "source_record": {
+            "player": "Jacoby Brissett",
+            "pass_yards": 255,
+            "attempts": 35
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jahmyr Gibbs",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TEN_DET"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 2,
+          "source_record": {
+            "player": "Jahmyr Gibbs",
+            "rush_yards": 108,
+            "rec_yards": 35,
+            "combined_yards": 143,
+            "conditional": "healthy unrestricted",
+            "scenarios": [
+              {
+                "rush": 76,
+                "rec": 25
+              },
+              {
+                "rush": 48,
+                "rec": 16
+              }
+            ]
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 6,
+          "source_record": {
+            "player": "Jahmyr Gibbs",
+            "market": "combined_yards",
+            "projection": 143
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 21,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Jahmyr Gibbs",
+            "market": "rush_rec_yds",
+            "projection": 143,
+            "source": "analytical",
+            "conditional": "healthy unrestricted",
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jalen Coker",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_NO_CAR"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 2,
+          "source_record": {
+            "player": "Jalen Coker",
+            "rec": 52
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 25,
+          "source_record": {
+            "game_id": "2026_14_NO_CAR",
+            "player": "Jalen Coker",
+            "market": "rec_yds",
+            "projection": 52,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jalen McMillan",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "James Cook",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_BUF_GB"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 3,
+          "source_record": {
+            "player": "James Cook",
+            "market": "rush",
+            "projection": 111,
+            "provenance": "Grok supplied"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 0,
+          "source_record": {
+            "game_id": "2026_14_BUF_GB",
+            "player": "James Cook",
+            "market": "rush_yds",
+            "projection": 111,
+            "source": "Grok",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jameson Williams",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TEN_DET"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 4,
+          "source_record": {
+            "player": "Jameson Williams",
+            "rec_yards": 75,
+            "receptions": 4
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 5,
+          "source_record": {
+            "player": "Jameson Williams",
+            "market": "receiving_yards",
+            "projection": 75
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 20,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Jameson Williams",
+            "market": "rec_yds",
+            "projection": 75,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jonah Coleman",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_DEN_NYJ"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 5,
+          "source_record": {
+            "player": "Jonah Coleman",
+            "market": "rush",
+            "projection": 85,
+            "provenance": "Grok supplied"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 4,
+          "source_record": {
+            "game_id": "2026_14_DEN_NYJ",
+            "player": "Jonah Coleman",
+            "market": "rush_yds",
+            "projection": 85,
+            "source": "Grok",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jonathan Taylor",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_IND_PHI"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 1,
+          "source_record": {
+            "player": "Jonathan Taylor",
+            "market": "rush",
+            "projection": 92,
+            "provenance": "analytical"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 2,
+          "source_record": {
+            "game_id": "2026_14_IND_PHI",
+            "player": "Jonathan Taylor",
+            "market": "rush_yds",
+            "projection": 92,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 3,
+          "source_record": {
+            "game_id": "2026_14_IND_PHI",
+            "player": "Jonathan Taylor",
+            "market": "rush_rec_yds",
+            "projection": 109,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Jordyn Tyson",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Justice Hill",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 4,
+          "source_record": {
+            "player": "Justice Hill",
+            "status": "sleeper_unquantified"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Kyle Monangai",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 9,
+          "source_record": {
+            "player": "Kyle Monangai",
+            "market": "rush",
+            "projection": 65,
+            "provenance": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Kyle Pitts",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Luther Burden III",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 12,
+          "source_record": {
+            "player": "Luther Burden III",
+            "market": "receiving",
+            "projection": 43,
+            "provenance": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Mark Andrews",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 3,
+          "source_record": {
+            "player": "Mark Andrews",
+            "rec_yards": 34,
+            "receptions": 4.2
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 11,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Mark Andrews",
+            "market": "receptions",
+            "projection": 4.2,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Nico Collins",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_HOU_WAS"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 7,
+          "source_record": {
+            "player": "Nico Collins",
+            "market": "receptions",
+            "projection": 5.9,
+            "provenance": "Grok supplied"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 8,
+          "source_record": {
+            "game_id": "2026_14_HOU_WAS",
+            "player": "Nico Collins",
+            "market": "receptions",
+            "projection": 5.9,
+            "source": "Grok",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Rashod Bateman",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 5,
+          "source_record": {
+            "player": "Rashod Bateman",
+            "rec_yards": 42,
+            "targets": 4.5,
+            "receptions": 2.5,
+            "conditional": "healthy unrestricted"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Rome Odunze",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_CHI_MIA"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 2,
+          "source_record": {
+            "player": "Rome Odunze",
+            "market": "receiving",
+            "projection": 82,
+            "provenance": "analytical"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 5,
+          "source_record": {
+            "game_id": "2026_14_CHI_MIA",
+            "player": "Rome Odunze",
+            "market": "rec_yds",
+            "projection": 82,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Sam LaPorta",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 6,
+          "source_record": {
+            "player": "Sam LaPorta",
+            "targets": 5.5,
+            "receptions": 3.7,
+            "rec_yards": 39
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Sam Roush",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_CHI_MIA"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 10,
+          "source_record": {
+            "player": "Sam Roush",
+            "market": "receiving",
+            "projection": 19,
+            "provenance": "analytical"
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 7,
+          "source_record": {
+            "game_id": "2026_14_CHI_MIA",
+            "player": "Sam Roush",
+            "market": "rec_yds",
+            "projection": 19,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Spencer Rattler",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 5,
+          "source_record": {
+            "player": "Spencer Rattler",
+            "pass": 168,
+            "sacks": "3-4"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Stephen Carlson",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 11,
+          "source_record": {
+            "player": "Stephen Carlson",
+            "market": "receiving",
+            "projection": 23,
+            "provenance": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Tetairoa McMillan",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_NO_CAR"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 1,
+          "source_record": {
+            "player": "Tetairoa McMillan",
+            "rec": 78
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 24,
+          "source_record": {
+            "game_id": "2026_14_NO_CAR",
+            "player": "Tetairoa McMillan",
+            "market": "rec_yds",
+            "projection": 78,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Tommy Tremble",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "NOT_RESOLVED_IN_INTAKE",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [],
+      "note": "Requested secondary candidate; no matching player row was present in the six source JSONs. No market or estimate inferred."
+    },
+    {
+      "candidate_name": "Tony Pollard",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TEN_DET"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_ten_det_learning_intake_20261211.json",
+          "sha": "62c17d72ad85b95cbfd0d37ff2f2114ca0cabdf2",
+          "row_index": 1,
+          "source_record": {
+            "player": "Tony Pollard",
+            "carries": 19,
+            "rush_yards": 73,
+            "rec_yards": 27,
+            "combined_yards": 100
+          }
+        },
+        {
+          "path": "research/week14_friday_ten_det_td_scope_20261211.json",
+          "sha": "b396502ec07a09137e0891e9dbb84aebde2ded7f",
+          "row_index": 0,
+          "source_record": {
+            "player": "Tony Pollard",
+            "market": "combined_yards",
+            "projection": 100
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 15,
+          "source_record": {
+            "game_id": "2026_14_TEN_DET",
+            "player": "Tony Pollard",
+            "market": "rush_rec_yds",
+            "projection": 100,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Travis Etienne",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_no_car_learning_intake_20261211.json",
+          "sha": "4f595e43277aa67c00150e221fdf2064395266a1",
+          "row_index": 3,
+          "source_record": {
+            "player": "Travis Etienne",
+            "rush": 49,
+            "rec": 18,
+            "combined": 67,
+            "prior_rush": 67
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Tyler Warren",
+      "primary_native_comparison": false,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": null
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_learning_intake_20261211.json",
+          "sha": "7cb2193ebfae0a61b351685d1ed9596604454613",
+          "row_index": 14,
+          "source_record": {
+            "player": "Tyler Warren",
+            "market": "receiving",
+            "projection": 47,
+            "provenance": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_name": "Zay Flowers",
+      "primary_native_comparison": true,
+      "identity": {
+        "status": "UNVERIFIED_NAME_ONLY",
+        "gsis_id": null,
+        "team_id": null,
+        "game_id": "2026_14_TB_BAL"
+      },
+      "source_records": [
+        {
+          "path": "research/week14_friday_bal_tb_learning_intake_20261211.json",
+          "sha": "834f1fde113ccc670a7a249b3215dbdf44c7ea1a",
+          "row_index": 1,
+          "source_record": {
+            "player": "Zay Flowers",
+            "rec_yards": 82,
+            "receptions": 6,
+            "prior_rec_yards": [
+              84,
+              87
+            ]
+          }
+        },
+        {
+          "path": "research/week14_breakout_native_comparison_20261211.json",
+          "sha": "370f7f9e92d2adc2e042bf41e91e8fa928743ab7",
+          "row_index": 9,
+          "source_record": {
+            "game_id": "2026_14_TB_BAL",
+            "player": "Zay Flowers",
+            "market": "rec_yds",
+            "projection": 82,
+            "source": "analytical",
+            "conditional": null,
+            "mc": null,
+            "gr": null,
+            "bias": null
+          }
+        }
+      ]
+    }
+  ],
+  "unresolved_gaps": [
+    "Stable GSIS player IDs, team identity and eligibility were not verified for every candidate.",
+    "Intake files do not contain auditable full-season/rolling split ledgers or sufficient per-claim source timestamps, denominators and samples for the four-part statistical reports.",
+    "Equation W/X, RB-D, receiver and defensive intelligence calculations were not shown to be connected to these candidate rows or native simulations.",
+    "Actions artifacts contain per-game runs, but player-level output values were not extracted into this manifest; do not interpret game-level accepted counts as candidate validation.",
+    "No verified Bias calibration receipt or accepted Bias trials were established.",
+    "No baseline/enhanced/ablation pairs, postgame grades, or persistent learning-memory ingestion were produced.",
+    "Several requested secondary candidates are present only as names from the mission with no corresponding intake row; they intentionally have no inferred game, market, identity or projection."
+  ],
+  "known_revision": {
+    "player": "Cade Otton",
+    "earlier_friday_projection_rec_yards": 46,
+    "later_tb_bal_projection_rec_yards": 38,
+    "status": "CONFLICT_PRESERVED",
+    "note": "TB-BAL intake labels 46 as the prior external estimate; comparison board uses 38."
+  }
+}
