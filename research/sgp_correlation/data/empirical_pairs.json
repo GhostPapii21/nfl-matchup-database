@@ -1,0 +1,1785 @@
+{
+ "meta": {
+  "method": "Empirical SGP leg co-movement from nflverse play-by-play (research only, shadow, not wired anywhere).",
+  "pbp_files": [
+   "pbp_2018.parquet",
+   "pbp_2019.parquet",
+   "pbp_2020.parquet",
+   "pbp_2021.parquet",
+   "pbp_2022.parquet",
+   "pbp_2023.parquet",
+   "pbp_2025.parquet",
+   "pbp_2026_w1_13_pulled_20261208T1827ET.parquet"
+  ],
+  "pbp_seasons": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2025,
+   2026
+  ],
+  "missing_seasons": [
+   "2024 pbp not on box"
+  ],
+  "team_games_with_roles": 4004,
+  "games": 2018,
+  "window": 8,
+  "min_prior": 4,
+  "bootstrap": 2000,
+  "seed": 20261211,
+  "games_csv_sha256": "e3ae30fef05c15c6",
+  "computed_et": "2026-12-11 13:34 EST",
+  "pbp_2026_pull": "pbp_2026_w1_13_pulled_20261208T1827ET (see its .provenance.json)"
+ },
+ "pairs": [
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_R1_rec_yds_med",
+   "n": 3059,
+   "games": 1853,
+   "p_a": 0.5083,
+   "p_b": 0.4606,
+   "p_ab": 0.3079,
+   "p_ab_if_indep": 0.2341,
+   "lift": 1.315,
+   "lift_ci95": [
+    1.277,
+    1.357
+   ],
+   "phi": 0.296,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.339,
+    "2019": 1.229,
+    "2020": 1.327,
+    "2021": 1.324,
+    "2022": 1.353,
+    "2023": 1.346,
+    "2025": 1.325,
+    "2026": 1.266
+   },
+   "group": "same_team",
+   "name": "QB1 pass yds x R1 rec yds",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_R2_rec_yds_med",
+   "n": 2962,
+   "games": 1822,
+   "p_a": 0.5027,
+   "p_b": 0.47,
+   "p_ab": 0.2968,
+   "p_ab_if_indep": 0.2362,
+   "lift": 1.256,
+   "lift_ci95": [
+    1.218,
+    1.295
+   ],
+   "phi": 0.242,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.244,
+    "2019": 1.192,
+    "2020": 1.23,
+    "2021": 1.234,
+    "2022": 1.245,
+    "2023": 1.267,
+    "2025": 1.275,
+    "2026": 1.399
+   },
+   "group": "same_team",
+   "name": "QB1 pass yds x R2 rec yds",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_R1_rec_med",
+   "n": 3059,
+   "games": 1853,
+   "p_a": 0.5083,
+   "p_b": 0.4034,
+   "p_ab": 0.2648,
+   "p_ab_if_indep": 0.2051,
+   "lift": 1.291,
+   "lift_ci95": [
+    1.246,
+    1.334
+   ],
+   "phi": 0.244,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.385,
+    "2019": 1.21,
+    "2020": 1.297,
+    "2021": 1.335,
+    "2022": 1.248,
+    "2023": 1.373,
+    "2025": 1.283,
+    "2026": 1.199
+   },
+   "group": "same_team",
+   "name": "QB1 pass yds x R1 receptions",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_RB1_rush_yds_med",
+   "n": 2957,
+   "games": 1814,
+   "p_a": 0.5059,
+   "p_b": 0.4721,
+   "p_ab": 0.2178,
+   "p_ab_if_indep": 0.2388,
+   "lift": 0.912,
+   "lift_ci95": [
+    0.873,
+    0.95
+   ],
+   "phi": -0.084,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.869,
+    "2019": 1.012,
+    "2020": 0.984,
+    "2021": 0.859,
+    "2022": 0.833,
+    "2023": 0.905,
+    "2025": 0.919,
+    "2026": 0.895
+   },
+   "group": "same_team",
+   "name": "QB1 pass yds x RB1 rush yds",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_R2_rec_yds_med",
+   "n": 3237,
+   "games": 1890,
+   "p_a": 0.452,
+   "p_b": 0.4665,
+   "p_ab": 0.2129,
+   "p_ab_if_indep": 0.2108,
+   "lift": 1.01,
+   "lift_ci95": [
+    0.968,
+    1.051
+   ],
+   "phi": 0.008,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.942,
+    "2019": 0.958,
+    "2020": 1.018,
+    "2021": 0.97,
+    "2022": 0.965,
+    "2023": 1.091,
+    "2025": 1.062,
+    "2026": 1.07
+   },
+   "group": "same_team",
+   "name": "R1 rec yds x R2 rec yds",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_RB1_rush_yds_med",
+   "n": 3234,
+   "games": 1878,
+   "p_a": 0.4561,
+   "p_b": 0.4716,
+   "p_ab": 0.2096,
+   "p_ab_if_indep": 0.2151,
+   "lift": 0.975,
+   "lift_ci95": [
+    0.936,
+    1.014
+   ],
+   "phi": -0.022,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.852,
+    "2019": 1.059,
+    "2020": 1.015,
+    "2021": 0.854,
+    "2022": 0.923,
+    "2023": 0.979,
+    "2025": 1.034,
+    "2026": 1.072
+   },
+   "group": "same_team",
+   "name": "R1 rec yds x RB1 rush yds",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_R1_rec_med",
+   "n": 3603,
+   "games": 1957,
+   "p_a": 0.4538,
+   "p_b": 0.3994,
+   "p_ab": 0.3164,
+   "p_ab_if_indep": 0.1812,
+   "lift": 1.746,
+   "lift_ci95": [
+    1.694,
+    1.801
+   ],
+   "phi": 0.554,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.783,
+    "2019": 1.735,
+    "2020": 1.727,
+    "2021": 1.758,
+    "2022": 1.764,
+    "2023": 1.723,
+    "2025": 1.761,
+    "2026": 1.719
+   },
+   "group": "same_team",
+   "name": "R1 rec yds x R1 receptions (same player)",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_t_pass_att_med",
+   "n": 3448,
+   "games": 1910,
+   "p_a": 0.4713,
+   "p_b": 0.4881,
+   "p_ab": 0.1824,
+   "p_ab_if_indep": 0.23,
+   "lift": 0.793,
+   "lift_ci95": [
+    0.757,
+    0.827
+   ],
+   "phi": -0.191,
+   "seasons_lift_gt1": 0,
+   "seasons_lift_lt1": 8,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.788,
+    "2019": 0.761,
+    "2020": 0.747,
+    "2021": 0.81,
+    "2022": 0.73,
+    "2023": 0.812,
+    "2025": 0.871,
+    "2026": 0.846
+   },
+   "group": "same_team",
+   "name": "RB1 rush yds x team pass attempts (>trailing median)",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_t_rush_att_med",
+   "n": 3448,
+   "games": 1910,
+   "p_a": 0.4713,
+   "p_b": 0.4948,
+   "p_ab": 0.3208,
+   "p_ab_if_indep": 0.2332,
+   "lift": 1.376,
+   "lift_ci95": [
+    1.336,
+    1.414
+   ],
+   "phi": 0.351,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.362,
+    "2019": 1.349,
+    "2020": 1.34,
+    "2021": 1.419,
+    "2022": 1.459,
+    "2023": 1.39,
+    "2025": 1.282,
+    "2026": 1.404
+   },
+   "group": "same_team",
+   "name": "RB1 rush yds x team rush attempts (>trailing median)",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_t_pass_att_med",
+   "n": 3251,
+   "games": 1883,
+   "p_a": 0.5035,
+   "p_b": 0.4952,
+   "p_ab": 0.3433,
+   "p_ab_if_indep": 0.2494,
+   "lift": 1.377,
+   "lift_ci95": [
+    1.339,
+    1.416
+   ],
+   "phi": 0.376,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.503,
+    "2019": 1.29,
+    "2020": 1.376,
+    "2021": 1.357,
+    "2022": 1.375,
+    "2023": 1.308,
+    "2025": 1.52,
+    "2026": 1.349
+   },
+   "group": "same_team",
+   "name": "QB1 pass yds x team pass attempts",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_td2",
+   "b": "ev_R1_td",
+   "n": 3059,
+   "games": 1853,
+   "p_a": 0.4734,
+   "p_b": 0.3488,
+   "p_ab": 0.2478,
+   "p_ab_if_indep": 0.1651,
+   "lift": 1.501,
+   "lift_ci95": [
+    1.45,
+    1.56
+   ],
+   "phi": 0.347,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.312,
+    "2019": 1.664,
+    "2020": 1.382,
+    "2021": 1.508,
+    "2022": 1.6,
+    "2023": 1.578,
+    "2025": 1.533,
+    "2026": 1.414
+   },
+   "group": "same_team",
+   "name": "QB1 2+ pass TD x R1 anytime TD",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_td",
+   "b": "ev_R1_td",
+   "n": 3234,
+   "games": 1878,
+   "p_a": 0.4301,
+   "p_b": 0.3398,
+   "p_ab": 0.1515,
+   "p_ab_if_indep": 0.1462,
+   "lift": 1.037,
+   "lift_ci95": [
+    0.984,
+    1.092
+   ],
+   "phi": 0.023,
+   "seasons_lift_gt1": 6,
+   "seasons_lift_lt1": 2,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.203,
+    "2019": 0.921,
+    "2020": 1.106,
+    "2021": 1.023,
+    "2022": 1.068,
+    "2023": 1.034,
+    "2025": 1.027,
+    "2026": 0.897
+   },
+   "group": "same_team",
+   "name": "RB1 anytime TD x R1 anytime TD",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_team_win",
+   "n": 3468,
+   "games": 1919,
+   "p_a": 0.4712,
+   "p_b": 0.5049,
+   "p_ab": 0.293,
+   "p_ab_if_indep": 0.2379,
+   "lift": 1.232,
+   "lift_ci95": [
+    1.196,
+    1.268
+   ],
+   "phi": 0.221,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.205,
+    "2019": 1.279,
+    "2020": 1.223,
+    "2021": 1.248,
+    "2022": 1.184,
+    "2023": 1.246,
+    "2025": 1.23,
+    "2026": 1.231
+   },
+   "group": "script",
+   "name": "RB1 rush yds x team win",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_team_cover",
+   "n": 3420,
+   "games": 1894,
+   "p_a": 0.4716,
+   "p_b": 0.5061,
+   "p_ab": 0.2883,
+   "p_ab_if_indep": 0.2387,
+   "lift": 1.208,
+   "lift_ci95": [
+    1.173,
+    1.242
+   ],
+   "phi": 0.199,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.162,
+    "2019": 1.26,
+    "2020": 1.24,
+    "2021": 1.218,
+    "2022": 1.175,
+    "2023": 1.173,
+    "2025": 1.22,
+    "2026": 1.214
+   },
+   "group": "script",
+   "name": "RB1 rush yds x team covers",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_team_win",
+   "n": 3271,
+   "games": 1892,
+   "p_a": 0.5035,
+   "p_b": 0.5209,
+   "p_ab": 0.2681,
+   "p_ab_if_indep": 0.2623,
+   "lift": 1.022,
+   "lift_ci95": [
+    0.99,
+    1.053
+   ],
+   "phi": 0.023,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.943,
+    "2019": 0.99,
+    "2020": 1.053,
+    "2021": 0.977,
+    "2022": 0.998,
+    "2023": 1.105,
+    "2025": 1.067,
+    "2026": 1.016
+   },
+   "group": "script",
+   "name": "QB1 pass yds x team win",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_team_win",
+   "n": 3591,
+   "games": 1950,
+   "p_a": 0.4528,
+   "p_b": 0.5079,
+   "p_ab": 0.2387,
+   "p_ab_if_indep": 0.23,
+   "lift": 1.038,
+   "lift_ci95": [
+    1.002,
+    1.075
+   ],
+   "phi": 0.035,
+   "seasons_lift_gt1": 6,
+   "seasons_lift_lt1": 2,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.952,
+    "2019": 0.957,
+    "2020": 1.055,
+    "2021": 1.083,
+    "2022": 1.007,
+    "2023": 1.103,
+    "2025": 1.053,
+    "2026": 1.082
+   },
+   "group": "script",
+   "name": "R1 rec yds x team win",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_td",
+   "b": "ev_team_win",
+   "n": 3468,
+   "games": 1919,
+   "p_a": 0.4279,
+   "p_b": 0.5049,
+   "p_ab": 0.2731,
+   "p_ab_if_indep": 0.2161,
+   "lift": 1.264,
+   "lift_ci95": [
+    1.227,
+    1.301
+   ],
+   "phi": 0.23,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.26,
+    "2019": 1.29,
+    "2020": 1.168,
+    "2021": 1.258,
+    "2022": 1.24,
+    "2023": 1.343,
+    "2025": 1.276,
+    "2026": 1.256
+   },
+   "group": "script",
+   "name": "RB1 anytime TD x team win",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_game_total_over",
+   "n": 3451,
+   "games": 1909,
+   "p_a": 0.4715,
+   "p_b": 0.488,
+   "p_ab": 0.2408,
+   "p_ab_if_indep": 0.2301,
+   "lift": 1.047,
+   "lift_ci95": [
+    1.012,
+    1.081
+   ],
+   "phi": 0.043,
+   "seasons_lift_gt1": 7,
+   "seasons_lift_lt1": 1,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.106,
+    "2019": 1.064,
+    "2020": 1.02,
+    "2021": 1.042,
+    "2022": 0.959,
+    "2023": 1.015,
+    "2025": 1.053,
+    "2026": 1.17
+   },
+   "group": "script",
+   "name": "RB1 rush yds x game total over (close)",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_game_total_under",
+   "n": 3451,
+   "games": 1909,
+   "p_a": 0.4715,
+   "p_b": 0.512,
+   "p_ab": 0.2307,
+   "p_ab_if_indep": 0.2414,
+   "lift": 0.956,
+   "lift_ci95": [
+    0.922,
+    0.989
+   ],
+   "phi": -0.043,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.913,
+    "2019": 0.934,
+    "2020": 0.98,
+    "2021": 0.963,
+    "2022": 1.035,
+    "2023": 0.987,
+    "2025": 0.94,
+    "2026": 0.802
+   },
+   "group": "script",
+   "name": "RB1 rush yds x game total under (close)",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_game_total_over",
+   "n": 3573,
+   "games": 1940,
+   "p_a": 0.4528,
+   "p_b": 0.4828,
+   "p_ab": 0.2477,
+   "p_ab_if_indep": 0.2186,
+   "lift": 1.133,
+   "lift_ci95": [
+    1.093,
+    1.172
+   ],
+   "phi": 0.117,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.017,
+    "2019": 1.141,
+    "2020": 1.203,
+    "2021": 1.069,
+    "2022": 1.095,
+    "2023": 1.127,
+    "2025": 1.168,
+    "2026": 1.217
+   },
+   "group": "script",
+   "name": "R1 rec yds x game total over (close)",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_game_total_under",
+   "n": 3573,
+   "games": 1940,
+   "p_a": 0.4528,
+   "p_b": 0.5172,
+   "p_ab": 0.2051,
+   "p_ab_if_indep": 0.2342,
+   "lift": 0.876,
+   "lift_ci95": [
+    0.841,
+    0.912
+   ],
+   "phi": -0.117,
+   "seasons_lift_gt1": 0,
+   "seasons_lift_lt1": 8,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.986,
+    "2019": 0.862,
+    "2020": 0.793,
+    "2021": 0.942,
+    "2022": 0.924,
+    "2023": 0.891,
+    "2025": 0.815,
+    "2026": 0.753
+   },
+   "group": "script",
+   "name": "R1 rec yds x game total under (close)",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_game_total_over",
+   "n": 3249,
+   "games": 1882,
+   "p_a": 0.5035,
+   "p_b": 0.4845,
+   "p_ab": 0.3013,
+   "p_ab_if_indep": 0.2439,
+   "lift": 1.235,
+   "lift_ci95": [
+    1.199,
+    1.273
+   ],
+   "phi": 0.23,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.215,
+    "2019": 1.245,
+    "2020": 1.253,
+    "2021": 1.311,
+    "2022": 1.221,
+    "2023": 1.214,
+    "2025": 1.226,
+    "2026": 1.177
+   },
+   "group": "script",
+   "name": "QB1 pass yds x game total over (close)",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_team_win",
+   "n": 1362,
+   "games": 1362,
+   "p_a": 0.5051,
+   "p_b": 0.7012,
+   "p_ab": 0.3957,
+   "p_ab_if_indep": 0.3542,
+   "lift": 1.117,
+   "lift_ci95": [
+    1.081,
+    1.153
+   ],
+   "phi": 0.182,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.102,
+    "2019": 1.208,
+    "2020": 1.058,
+    "2021": 1.193,
+    "2022": 1.089,
+    "2023": 1.127,
+    "2025": 1.064,
+    "2026": 1.085
+   },
+   "group": "script",
+   "name": "RB1 rush yds x team win, team favored 3+",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_team_win",
+   "n": 1325,
+   "games": 1325,
+   "p_a": 0.4392,
+   "p_b": 0.3049,
+   "p_ab": 0.1781,
+   "p_ab_if_indep": 0.1339,
+   "lift": 1.33,
+   "lift_ci95": [
+    1.239,
+    1.428
+   ],
+   "phi": 0.193,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.224,
+    "2019": 1.22,
+    "2020": 1.341,
+    "2021": 1.285,
+    "2022": 1.273,
+    "2023": 1.458,
+    "2025": 1.43,
+    "2026": 1.403
+   },
+   "group": "script",
+   "name": "RB1 rush yds x team win, team underdog 3+",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_team_win",
+   "n": 1356,
+   "games": 1356,
+   "p_a": 0.4263,
+   "p_b": 0.3053,
+   "p_ab": 0.1401,
+   "p_ab_if_indep": 0.1301,
+   "lift": 1.077,
+   "lift_ci95": [
+    0.981,
+    1.177
+   ],
+   "phi": 0.044,
+   "seasons_lift_gt1": 6,
+   "seasons_lift_lt1": 2,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.78,
+    "2019": 0.818,
+    "2020": 1.122,
+    "2021": 1.199,
+    "2022": 1.017,
+    "2023": 1.331,
+    "2025": 1.177,
+    "2026": 1.038
+   },
+   "group": "script",
+   "name": "R1 rec yds x team win, team underdog 3+",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "opp_ev_RB1_rush_yds_med",
+   "n": 3110,
+   "games": 1555,
+   "p_a": 0.4759,
+   "p_b": 0.4759,
+   "p_ab": 0.2058,
+   "p_ab_if_indep": 0.2265,
+   "lift": 0.909,
+   "lift_ci95": [
+    0.854,
+    0.964
+   ],
+   "phi": -0.083,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.949,
+    "2019": 0.833,
+    "2020": 0.929,
+    "2021": 0.828,
+    "2022": 0.886,
+    "2023": 0.989,
+    "2025": 0.866,
+    "2026": 1.012
+   },
+   "group": "opposing",
+   "name": "RB1 rush yds x opp RB1 rush yds",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "opp_ev_QB1_pass_yds_med",
+   "n": 2933,
+   "games": 1790,
+   "p_a": 0.4681,
+   "p_b": 0.5066,
+   "p_ab": 0.2359,
+   "p_ab_if_indep": 0.2372,
+   "lift": 0.995,
+   "lift_ci95": [
+    0.958,
+    1.032
+   ],
+   "phi": -0.005,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.984,
+    "2019": 0.972,
+    "2020": 0.88,
+    "2021": 1.04,
+    "2022": 1.035,
+    "2023": 0.973,
+    "2025": 1.031,
+    "2026": 1.063
+   },
+   "group": "opposing",
+   "name": "RB1 rush yds x opp QB1 pass yds",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "opp_ev_t_pass_att_med",
+   "n": 3424,
+   "games": 1886,
+   "p_a": 0.4699,
+   "p_b": 0.4924,
+   "p_ab": 0.2474,
+   "p_ab_if_indep": 0.2314,
+   "lift": 1.069,
+   "lift_ci95": [
+    1.033,
+    1.106
+   ],
+   "phi": 0.064,
+   "seasons_lift_gt1": 7,
+   "seasons_lift_lt1": 1,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.145,
+    "2019": 1.078,
+    "2020": 0.968,
+    "2021": 1.055,
+    "2022": 1.091,
+    "2023": 1.072,
+    "2025": 1.063,
+    "2026": 1.131
+   },
+   "group": "opposing",
+   "name": "RB1 rush yds x opp team pass attempts",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "opp_ev_QB1_pass_yds_med",
+   "n": 2762,
+   "games": 1381,
+   "p_a": 0.5054,
+   "p_b": 0.5054,
+   "p_ab": 0.2679,
+   "p_ab_if_indep": 0.2555,
+   "lift": 1.049,
+   "lift_ci95": [
+    0.996,
+    1.102
+   ],
+   "phi": 0.05,
+   "seasons_lift_gt1": 5,
+   "seasons_lift_lt1": 3,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.982,
+    "2019": 1.054,
+    "2020": 1.148,
+    "2021": 1.158,
+    "2022": 0.97,
+    "2023": 0.948,
+    "2025": 1.099,
+    "2026": 1.03
+   },
+   "group": "opposing",
+   "name": "QB1 pass yds x opp QB1 pass yds",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "opp_ev_R1_rec_yds_med",
+   "n": 3292,
+   "games": 1646,
+   "p_a": 0.4572,
+   "p_b": 0.4572,
+   "p_ab": 0.212,
+   "p_ab_if_indep": 0.209,
+   "lift": 1.014,
+   "lift_ci95": [
+    0.955,
+    1.068
+   ],
+   "phi": 0.012,
+   "seasons_lift_gt1": 6,
+   "seasons_lift_lt1": 2,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.859,
+    "2019": 1.049,
+    "2020": 1.089,
+    "2021": 1.128,
+    "2022": 1.023,
+    "2023": 1.001,
+    "2025": 1.041,
+    "2026": 0.845
+   },
+   "group": "opposing",
+   "name": "R1 rec yds x opp R1 rec yds",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "opp_ev_RB1_rush_yds_med",
+   "n": 2933,
+   "games": 1790,
+   "p_a": 0.5066,
+   "p_b": 0.4681,
+   "p_ab": 0.2359,
+   "p_ab_if_indep": 0.2372,
+   "lift": 0.995,
+   "lift_ci95": [
+    0.957,
+    1.033
+   ],
+   "phi": -0.005,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.984,
+    "2019": 0.972,
+    "2020": 0.88,
+    "2021": 1.04,
+    "2022": 1.035,
+    "2023": 0.973,
+    "2025": 1.031,
+    "2026": 1.063
+   },
+   "group": "opposing",
+   "name": "QB1 pass yds x opp RB1 rush yds",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_floor",
+   "b": "ev_R1_rec_yds_floor",
+   "n": 3032,
+   "games": 1848,
+   "p_a": 0.6989,
+   "p_b": 0.6656,
+   "p_ab": 0.5211,
+   "p_ab_if_indep": 0.4652,
+   "lift": 1.12,
+   "lift_ci95": [
+    1.102,
+    1.139
+   ],
+   "phi": 0.259,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.095,
+    "2019": 1.133,
+    "2020": 1.106,
+    "2021": 1.157,
+    "2022": 1.11,
+    "2023": 1.14,
+    "2025": 1.108,
+    "2026": 1.093
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x R1 rec/pass/rush yds at floor",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_R1_rec_yds_med",
+   "n": 3059,
+   "games": 1853,
+   "p_a": 0.5083,
+   "p_b": 0.4606,
+   "p_ab": 0.3079,
+   "p_ab_if_indep": 0.2341,
+   "lift": 1.315,
+   "lift_ci95": [
+    1.277,
+    1.355
+   ],
+   "phi": 0.296,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.339,
+    "2019": 1.229,
+    "2020": 1.327,
+    "2021": 1.324,
+    "2022": 1.353,
+    "2023": 1.346,
+    "2025": 1.325,
+    "2026": 1.266
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x R1 rec/pass/rush yds at med",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_ceil",
+   "b": "ev_R1_rec_yds_ceil",
+   "n": 3059,
+   "games": 1853,
+   "p_a": 0.3158,
+   "p_b": 0.2759,
+   "p_ab": 0.1425,
+   "p_ab_if_indep": 0.0871,
+   "lift": 1.636,
+   "lift_ci95": [
+    1.544,
+    1.728
+   ],
+   "phi": 0.267,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.499,
+    "2019": 1.524,
+    "2020": 1.545,
+    "2021": 1.634,
+    "2022": 1.831,
+    "2023": 1.666,
+    "2025": 1.748,
+    "2026": 1.594
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x R1 rec/pass/rush yds at ceil",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_floor",
+   "b": "ev_R2_rec_yds_floor",
+   "n": 3220,
+   "games": 1888,
+   "p_a": 0.6634,
+   "p_b": 0.6696,
+   "p_ab": 0.4444,
+   "p_ab_if_indep": 0.4442,
+   "lift": 1.001,
+   "lift_ci95": [
+    0.983,
+    1.017
+   ],
+   "phi": 0.001,
+   "seasons_lift_gt1": 5,
+   "seasons_lift_lt1": 3,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.967,
+    "2019": 0.981,
+    "2020": 1.005,
+    "2021": 1.03,
+    "2022": 1.018,
+    "2023": 1.008,
+    "2025": 0.955,
+    "2026": 1.048
+   },
+   "group": "cushion_tiers",
+   "name": "R1 x R2 rec/pass/rush yds at floor",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "ev_R2_rec_yds_med",
+   "n": 3237,
+   "games": 1890,
+   "p_a": 0.452,
+   "p_b": 0.4665,
+   "p_ab": 0.2129,
+   "p_ab_if_indep": 0.2108,
+   "lift": 1.01,
+   "lift_ci95": [
+    0.968,
+    1.051
+   ],
+   "phi": 0.008,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.942,
+    "2019": 0.958,
+    "2020": 1.018,
+    "2021": 0.97,
+    "2022": 0.965,
+    "2023": 1.091,
+    "2025": 1.062,
+    "2026": 1.07
+   },
+   "group": "cushion_tiers",
+   "name": "R1 x R2 rec/pass/rush yds at med",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_ceil",
+   "b": "ev_R2_rec_yds_ceil",
+   "n": 3237,
+   "games": 1890,
+   "p_a": 0.2681,
+   "p_b": 0.2799,
+   "p_ab": 0.0726,
+   "p_ab_if_indep": 0.0751,
+   "lift": 0.967,
+   "lift_ci95": [
+    0.881,
+    1.059
+   ],
+   "phi": -0.012,
+   "seasons_lift_gt1": 4,
+   "seasons_lift_lt1": 4,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.934,
+    "2019": 0.882,
+    "2020": 1.079,
+    "2021": 1.01,
+    "2022": 0.795,
+    "2023": 1.069,
+    "2025": 1.032,
+    "2026": 0.898
+   },
+   "group": "cushion_tiers",
+   "name": "R1 x R2 rec/pass/rush yds at ceil",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_floor",
+   "b": "ev_RB1_rush_yds_floor",
+   "n": 2921,
+   "games": 1808,
+   "p_a": 0.6922,
+   "p_b": 0.6765,
+   "p_ab": 0.4594,
+   "p_ab_if_indep": 0.4683,
+   "lift": 0.981,
+   "lift_ci95": [
+    0.964,
+    0.998
+   ],
+   "phi": -0.041,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.975,
+    "2019": 0.99,
+    "2020": 0.994,
+    "2021": 0.945,
+    "2022": 1.019,
+    "2023": 0.967,
+    "2025": 0.972,
+    "2026": 0.993
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x RB1 rec/pass/rush yds at floor",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "ev_RB1_rush_yds_med",
+   "n": 2957,
+   "games": 1814,
+   "p_a": 0.5059,
+   "p_b": 0.4721,
+   "p_ab": 0.2178,
+   "p_ab_if_indep": 0.2388,
+   "lift": 0.912,
+   "lift_ci95": [
+    0.875,
+    0.95
+   ],
+   "phi": -0.084,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.869,
+    "2019": 1.012,
+    "2020": 0.984,
+    "2021": 0.859,
+    "2022": 0.833,
+    "2023": 0.905,
+    "2025": 0.919,
+    "2026": 0.895
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x RB1 rec/pass/rush yds at med",
+   "note": ""
+  },
+  {
+   "a": "ev_QB1_pass_yds_ceil",
+   "b": "ev_RB1_rush_yds_ceil",
+   "n": 2957,
+   "games": 1814,
+   "p_a": 0.3108,
+   "p_b": 0.2864,
+   "p_ab": 0.072,
+   "p_ab_if_indep": 0.089,
+   "lift": 0.809,
+   "lift_ci95": [
+    0.728,
+    0.891
+   ],
+   "phi": -0.081,
+   "seasons_lift_gt1": 1,
+   "seasons_lift_lt1": 7,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.662,
+    "2019": 0.715,
+    "2020": 0.894,
+    "2021": 0.654,
+    "2022": 0.699,
+    "2023": 0.851,
+    "2025": 0.892,
+    "2026": 1.117
+   },
+   "group": "cushion_tiers",
+   "name": "QB1 x RB1 rec/pass/rush yds at ceil",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_floor",
+   "b": "ev_team_win",
+   "n": 3452,
+   "games": 1916,
+   "p_a": 0.6805,
+   "p_b": 0.5055,
+   "p_ab": 0.3922,
+   "p_ab_if_indep": 0.344,
+   "lift": 1.14,
+   "lift_ci95": [
+    1.119,
+    1.163
+   ],
+   "phi": 0.207,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.164,
+    "2019": 1.183,
+    "2020": 1.124,
+    "2021": 1.168,
+    "2022": 1.102,
+    "2023": 1.131,
+    "2025": 1.122,
+    "2026": 1.135
+   },
+   "group": "cushion_tiers",
+   "name": "RB1 rush yds x team win at floor",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "ev_team_win",
+   "n": 3468,
+   "games": 1919,
+   "p_a": 0.4712,
+   "p_b": 0.5049,
+   "p_ab": 0.293,
+   "p_ab_if_indep": 0.2379,
+   "lift": 1.232,
+   "lift_ci95": [
+    1.197,
+    1.266
+   ],
+   "phi": 0.221,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.205,
+    "2019": 1.279,
+    "2020": 1.223,
+    "2021": 1.248,
+    "2022": 1.184,
+    "2023": 1.246,
+    "2025": 1.23,
+    "2026": 1.231
+   },
+   "group": "cushion_tiers",
+   "name": "RB1 rush yds x team win at median",
+   "note": ""
+  },
+  {
+   "a": "ev_RB1_rush_yds_ceil",
+   "b": "ev_team_win",
+   "n": 3468,
+   "games": 1919,
+   "p_a": 0.2881,
+   "p_b": 0.5049,
+   "p_ab": 0.1874,
+   "p_ab_if_indep": 0.1454,
+   "lift": 1.289,
+   "lift_ci95": [
+    1.238,
+    1.341
+   ],
+   "phi": 0.185,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.287,
+    "2019": 1.296,
+    "2020": 1.295,
+    "2021": 1.262,
+    "2022": 1.276,
+    "2023": 1.345,
+    "2025": 1.27,
+    "2026": 1.273
+   },
+   "group": "cushion_tiers",
+   "name": "RB1 rush yds x team win at ceiling",
+   "note": ""
+  },
+  {
+   "a": "ev_R1_rec_yds_floor",
+   "b": "ev_R1_rec_floor",
+   "n": 3600,
+   "games": 1957,
+   "p_a": 0.6606,
+   "p_b": 0.6858,
+   "p_ab": 0.5786,
+   "p_ab_if_indep": 0.453,
+   "lift": 1.277,
+   "lift_ci95": [
+    1.254,
+    1.302
+   ],
+   "phi": 0.571,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.245,
+    "2019": 1.279,
+    "2020": 1.285,
+    "2021": 1.307,
+    "2022": 1.274,
+    "2023": 1.291,
+    "2025": 1.27,
+    "2026": 1.249
+   },
+   "group": "cushion_tiers",
+   "name": "R1 rec yds x R1 receptions both at floor",
+   "note": ""
+  }
+ ],
+ "spread_bucket_leg_rates": [
+  {
+   "bucket": "fav 6+",
+   "team_games": 778,
+   "ev_RB1_rush_yds_med": {
+    "p": 0.5162,
+    "n": 680
+   },
+   "ev_R1_rec_yds_med": {
+    "p": 0.4457,
+    "n": 718
+   },
+   "ev_QB1_pass_yds_med": {
+    "p": 0.4949,
+    "n": 693
+   },
+   "ev_t_pass_att_med": {
+    "p": 0.4562,
+    "n": 754
+   },
+   "ev_t_rush_att_med": {
+    "p": 0.5451,
+    "n": 754
+   }
+  },
+  {
+   "bucket": "fav 3-5.5",
+   "team_games": 785,
+   "ev_RB1_rush_yds_med": {
+    "p": 0.4978,
+    "n": 687
+   },
+   "ev_R1_rec_yds_med": {
+    "p": 0.4888,
+    "n": 712
+   },
+   "ev_QB1_pass_yds_med": {
+    "p": 0.5079,
+    "n": 693
+   },
+   "ev_t_pass_att_med": {
+    "p": 0.4928,
+    "n": 759
+   },
+   "ev_t_rush_att_med": {
+    "p": 0.5257,
+    "n": 759
+   }
+  },
+  {
+   "bucket": "pick-ish (<3)",
+   "team_games": 897,
+   "ev_RB1_rush_yds_med": {
+    "p": 0.4668,
+    "n": 784
+   },
+   "ev_R1_rec_yds_med": {
+    "p": 0.4766,
+    "n": 812
+   },
+   "ev_QB1_pass_yds_med": {
+    "p": 0.4954,
+    "n": 755
+   },
+   "ev_t_pass_att_med": {
+    "p": 0.492,
+    "n": 870
+   },
+   "ev_t_rush_att_med": {
+    "p": 0.4943,
+    "n": 870
+   }
+  },
+  {
+   "bucket": "dog 3-5.5",
+   "team_games": 774,
+   "ev_RB1_rush_yds_med": {
+    "p": 0.43,
+    "n": 679
+   },
+   "ev_R1_rec_yds_med": {
+    "p": 0.4547,
+    "n": 695
+   },
+   "ev_QB1_pass_yds_med": {
+    "p": 0.5548,
+    "n": 611
+   },
+   "ev_t_pass_att_med": {
+    "p": 0.5241,
+    "n": 748
+   },
+   "ev_t_rush_att_med": {
+    "p": 0.4439,
+    "n": 748
+   }
+  },
+  {
+   "bucket": "dog 6+",
+   "team_games": 770,
+   "ev_RB1_rush_yds_med": {
+    "p": 0.4485,
+    "n": 651
+   },
+   "ev_R1_rec_yds_med": {
+    "p": 0.3964,
+    "n": 666
+   },
+   "ev_QB1_pass_yds_med": {
+    "p": 0.4659,
+    "n": 528
+   },
+   "ev_t_pass_att_med": {
+    "p": 0.4819,
+    "n": 745
+   },
+   "ev_t_rush_att_med": {
+    "p": 0.4416,
+    "n": 745
+   }
+  }
+ ],
+ "three_leg": [
+  {
+   "name": "QB1 pass yds x R1 rec yds x R2 rec yds (same team, median)",
+   "legs": [
+    "ev_QB1_pass_yds_med",
+    "ev_R1_rec_yds_med",
+    "ev_R2_rec_yds_med"
+   ],
+   "n": 2766,
+   "games": 1763,
+   "p_joint": 0.1728,
+   "p_if_indep": 0.1084,
+   "lift": 1.594,
+   "lift_ci95": [
+    1.505,
+    1.684
+   ]
+  },
+  {
+   "name": "QB1 pass yds x R1 rec yds x game total over (close)",
+   "legs": [
+    "ev_QB1_pass_yds_med",
+    "ev_R1_rec_yds_med",
+    "ev_game_total_over"
+   ],
+   "n": 3031,
+   "games": 1836,
+   "p_joint": 0.1861,
+   "p_if_indep": 0.1131,
+   "lift": 1.645,
+   "lift_ci95": [
+    1.55,
+    1.742
+   ]
+  },
+  {
+   "name": "R1 rec yds x opp R1 rec yds x game total over (close)",
+   "legs": [
+    "ev_R1_rec_yds_med",
+    "opp_ev_R1_rec_yds_med",
+    "ev_game_total_over"
+   ],
+   "n": 3266,
+   "games": 1633,
+   "p_joint": 0.1323,
+   "p_if_indep": 0.1003,
+   "lift": 1.319,
+   "lift_ci95": [
+    1.197,
+    1.446
+   ]
+  },
+  {
+   "name": "RB1 rush yds x team win x game total under (close)",
+   "legs": [
+    "ev_RB1_rush_yds_med",
+    "ev_team_win",
+    "ev_game_total_under"
+   ],
+   "n": 3440,
+   "games": 1903,
+   "p_joint": 0.1494,
+   "p_if_indep": 0.1216,
+   "lift": 1.229,
+   "lift_ci95": [
+    1.167,
+    1.289
+   ]
+  },
+  {
+   "name": "QB1 pass yds x R1 rec yds x RB1 rush yds (same team)",
+   "legs": [
+    "ev_QB1_pass_yds_med",
+    "ev_R1_rec_yds_med",
+    "ev_RB1_rush_yds_med"
+   ],
+   "n": 2772,
+   "games": 1756,
+   "p_joint": 0.131,
+   "p_if_indep": 0.1113,
+   "lift": 1.177,
+   "lift_ci95": [
+    1.098,
+    1.27
+   ]
+  },
+  {
+   "name": "R1 rec yds x R1 receptions x QB1 pass yds (same player + QB)",
+   "legs": [
+    "ev_R1_rec_yds_med",
+    "ev_R1_rec_med",
+    "ev_QB1_pass_yds_med"
+   ],
+   "n": 3059,
+   "games": 1853,
+   "p_joint": 0.2324,
+   "p_if_indep": 0.0945,
+   "lift": 2.461,
+   "lift_ci95": [
+    2.328,
+    2.602
+   ]
+  },
+  {
+   "name": "RB1 rush yds x team win x R1 rec yds (same team, floor tier)",
+   "legs": [
+    "ev_RB1_rush_yds_floor",
+    "ev_team_win",
+    "ev_R1_rec_yds_floor"
+   ],
+   "n": 3207,
+   "games": 1867,
+   "p_joint": 0.2635,
+   "p_if_indep": 0.2305,
+   "lift": 1.143,
+   "lift_ci95": [
+    1.101,
+    1.186
+   ]
+  }
+ ],
+ "placebo_control": [
+  {
+   "a": "ev_QB1_pass_yds_med",
+   "b": "_ctl",
+   "n": 3018,
+   "games": 1841,
+   "p_a": 0.5027,
+   "p_b": 0.4539,
+   "p_ab": 0.2372,
+   "p_ab_if_indep": 0.2282,
+   "lift": 1.04,
+   "lift_ci95": [
+    1.0,
+    1.078
+   ],
+   "phi": 0.036,
+   "seasons_lift_gt1": 8,
+   "seasons_lift_lt1": 0,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 1.124,
+    "2019": 1.089,
+    "2020": 1.011,
+    "2021": 1.011,
+    "2022": 1.023,
+    "2023": 1.018,
+    "2025": 1.034,
+    "2026": 1.025
+   },
+   "group": "placebo",
+   "name": "QB1 pass yds x R1 rec yds, different games"
+  },
+  {
+   "a": "ev_RB1_rush_yds_med",
+   "b": "_ctl",
+   "n": 3476,
+   "games": 1926,
+   "p_a": 0.4718,
+   "p_b": 0.4919,
+   "p_ab": 0.227,
+   "p_ab_if_indep": 0.2321,
+   "lift": 0.978,
+   "lift_ci95": [
+    0.942,
+    1.014
+   ],
+   "phi": -0.021,
+   "seasons_lift_gt1": 3,
+   "seasons_lift_lt1": 5,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.992,
+    "2019": 0.965,
+    "2020": 1.038,
+    "2021": 1.011,
+    "2022": 0.953,
+    "2023": 0.941,
+    "2025": 0.946,
+    "2026": 1.005
+   },
+   "group": "placebo",
+   "name": "RB1 rush yds x team win, different games"
+  },
+  {
+   "a": "ev_R1_rec_yds_med",
+   "b": "_ctl",
+   "n": 3579,
+   "games": 1954,
+   "p_a": 0.4538,
+   "p_b": 0.4864,
+   "p_ab": 0.2149,
+   "p_ab_if_indep": 0.2207,
+   "lift": 0.973,
+   "lift_ci95": [
+    0.936,
+    1.011
+   ],
+   "phi": -0.024,
+   "seasons_lift_gt1": 3,
+   "seasons_lift_lt1": 5,
+   "seasons_n": 8,
+   "lift_by_season": {
+    "2018": 0.919,
+    "2019": 1.016,
+    "2020": 1.005,
+    "2021": 0.925,
+    "2022": 0.982,
+    "2023": 0.898,
+    "2025": 1.06,
+    "2026": 0.969
+   },
+   "group": "placebo",
+   "name": "R1 rec yds x total over, different games"
+  }
+ ]
+}
