@@ -1,0 +1,207 @@
+{
+  "schema": "research_intake_v1",
+  "date": "2026-12-11",
+  "season": 2026,
+  "week": 14,
+  "matchup": "TB@BAL",
+  "status": "quarantined_unvalidated",
+  "production_activation": false,
+  "source": "Friday user/assistant research discussion; numerical claims are reported, not independently reverified in this commit",
+  "lessons": [
+    {
+      "id": "2026W14-FRI-RB-EXPLOSIVE",
+      "rule": "Separate explosive carry probability and nonexplosive efficiency",
+      "example": "Hubbard vs TB 25/198, two runs 71+48, remaining 23/79; Henry matchup",
+      "test": "Verify gamebook and lanes; grade mixture calibration",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-WR-SPATIAL",
+      "rule": "Separate pre-snap alignment, route destination and target location; condition on QB and coverage",
+      "example": "Flowers reported 30.5% left outside, 23.2% left slot; TB deep left/middle weakness; not proof of short-left weakness",
+      "test": "Verify charting, side convention, depth and sample; compare Pickens/Williams/Odunze with Burden/Coker/McConkey and Johnston counterexample",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TE-ARCHETYPE",
+      "rule": "Separate possession TE receptions from vertical yards",
+      "example": "Andrews 43/353 season; TB TE allowance 5.5 catches/60.8 yards reported",
+      "test": "Grade catches and yards separately by route role",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-QB-REGIME",
+      "rule": "Recompute target hierarchy after QB change, distinguish team samples",
+      "example": "Brissett three BAL starts: Flowers25 Hill15 Andrews14 Henry13 Bateman12 Lane11 Cuevas6 targets; McBride historical analogy not proof",
+      "test": "Reconcile complete gamebooks and QB-specific targets",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-QB-BLITZ",
+      "rule": "Match QB blitz response to defense blitz effectiveness",
+      "example": "Reported Brissett EPA +.05 clean of blitz vs -.22 blitz; TB blitz43.3%, EPA -.19",
+      "test": "Verify source definitions and team/time splits",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-QB-PRESSURE",
+      "rule": "Separate blitz, actual pressure, sacks and protection",
+      "example": "TB reported pressure18.5%, sack5.61%; Brissett BAL 4 sacks/113 attempts",
+      "test": "Measure pressured vs clean efficiency and OL matchups",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-QB-PA",
+      "rule": "Match play-action and depth efficiency",
+      "example": "Reported Brissett PA EPA+.05 vs conventional -.03; TB PA+.16 vs conventional -.13; intermediate QB EPA+.28",
+      "test": "Validate source and concept frequencies; no assumption run success necessary for PA",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-OFF-CORR",
+      "rule": "Jointly model early-down rush, down-distance, possessions and receiving opportunity",
+      "example": "Henry early-down success hypothesis; Flowers/Andrews/Hill short-intermediate outlets",
+      "test": "Test causal assumptions and conserve plays/targets",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TE-PRO",
+      "rule": "Blitz may increase TE/RB protection instead of targets",
+      "example": "Andrews and Hill outlet hypothesis",
+      "test": "Measure routes, blocks, release and blitz-specific targets",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-RB-CONSOLIDATION",
+      "rule": "Reallocate workload after backfield injury, conditional on health",
+      "example": "Gainwell IR reported; Irving 30/85 rush,3/33 receiving,80% snaps; Thursday DNP",
+      "test": "Verify injury and depth chart; model Tucker/Williams contingencies",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-PERSONNEL",
+      "rule": "Distinguish heavy personnel blocking from route opportunity",
+      "example": "TB reported 21% three-TE usage; Otton play-action hypothesis",
+      "test": "Verify personnel and route participation; grade target redistribution",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    }
+  ],
+  "board": [
+    {
+      "player": "Jacoby Brissett",
+      "pass_yards": 255,
+      "attempts": 35
+    },
+    {
+      "player": "Zay Flowers",
+      "rec_yards": 82,
+      "receptions": 6,
+      "prior_rec_yards": [
+        84,
+        87
+      ]
+    },
+    {
+      "player": "Derrick Henry",
+      "rush_yards": 76,
+      "carries": 18,
+      "combined_yards": 88
+    },
+    {
+      "player": "Mark Andrews",
+      "rec_yards": 34,
+      "receptions": 4.2
+    },
+    {
+      "player": "Justice Hill",
+      "status": "sleeper_unquantified"
+    },
+    {
+      "player": "Rashod Bateman",
+      "rec_yards": 42,
+      "targets": 4.5,
+      "receptions": 2.5,
+      "conditional": "healthy unrestricted"
+    },
+    {
+      "player": "Ja'Kobi Lane",
+      "rec_yards": 31,
+      "targets": 3.5,
+      "receptions": 1.8,
+      "conditional": "role sensitive to Bateman"
+    },
+    {
+      "player": "Emeka Egbuka",
+      "rec_yards": 58,
+      "targets": 8,
+      "receptions": 5
+    },
+    {
+      "player": "Bucky Irving",
+      "rush_yards": 91,
+      "carries": 23,
+      "combined_yards": 108,
+      "conditional": "healthy unrestricted"
+    },
+    {
+      "player": "Cade Otton",
+      "rec_yards": 38,
+      "targets": 5.5,
+      "receptions": 3.5,
+      "prior_external_rec_yards": 46
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "protected",
+      "qb": 290,
+      "attempts": 36,
+      "flowers": 98,
+      "flowers_rec": 6.8,
+      "andrews": 34,
+      "andrews_rec": 4,
+      "henry": 88,
+      "carries": 21
+    },
+    {
+      "name": "expected",
+      "qb": 255,
+      "attempts": 35,
+      "flowers": 82,
+      "flowers_rec": 6,
+      "andrews": 34,
+      "andrews_rec": 4.2,
+      "henry": 76,
+      "carries": 18
+    },
+    {
+      "name": "disrupted",
+      "qb": 210,
+      "attempts": 33,
+      "flowers": 64,
+      "flowers_rec": 5.2,
+      "andrews": 30,
+      "andrews_rec": 4,
+      "henry": 56,
+      "carries": 15
+    }
+  ],
+  "notes": [
+    "All forecasts analytical except explicitly labeled external; no native SIM execution or probability calibration.",
+    "User hypothesis: Henry establishes run, Flowers/Andrews/Hill exploit short-intermediate left; short-left vulnerability not confirmed by deep-left data.",
+    "TB side: Egbuka alignment and Mayfield pressure splits, BAL individual allowance ledgers, Hamilton role pending.",
+    "Reported injury watch: Winfield, Bateman, Irving, Godwin, BAL defensive front; verify final designations.",
+    "Postgame: immutable pregame snapshot, official gamebook grade, mechanism diagnosis, chronological holdout and recall test before promotion."
+  ]
+}
