@@ -41,7 +41,7 @@ Run 48823769967 completed all nine matrix jobs successfully. For every game, the
 
 The artifacts were available and unexpired at inspection. The workflow log does not provide a per-player extract, calibration receipt, or a verified Bias accepted-trial count. Bias is therefore **not certified/executed for acceptance**. No calibration bypass or substitute was used. The separate local TEN–DET diagnostic output explicitly refused Bias with `MISSING` calibration and `REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT`, 0 trials.
 
-The `Offline test suites` check for this head was still in progress at report time; this report does not mark that check passed.
+The independent `Offline test suites` workflow later completed successfully on code head `2028a73e94947d980f11f2efe9a9f4f3c6b9aac5`: `bash scripts/test_offline.sh`, exit 0, 1,815 passed and 49 skipped across 20 separate suite invocations. The NFL provider connector boundary tests and rocket validation workflow also completed successfully on that head. The later report-only commits do not change executable code.
 
 ## Board and equation status
 
@@ -63,7 +63,7 @@ This run proves matchup-level MC/GR execution, not four-part breakout validation
 ## Status
 
 - Recall root cause and fail-closed repair: **PASS**
-- Kickoff/cutoff regression tests: **PASS (5)**
+- Kickoff/cutoff regression tests: **PASS (5)**; repository offline suite **PASS (1,815 passed, 49 skipped)**
 - Nine-game MC and GR named-script execution: **PASS** (2,700,000 accepted trials per method across nine games × three named scripts; an additional 900,000 accepted residual draws per method are separate)
 - Bias acceptance: **BLOCKED** pending valid calibration and inspectable calibration/receipt evidence
 - Per-player four-part validation: **BLOCKED / incomplete**
