@@ -7,10 +7,10 @@ Every stat has n. Our own numbers come from files in this repo or on the box (pa
 
 ## 0. Headlines
 
-1. **Passing yards are banned as legs, so the best-known SGP pair (QB pass yds x WR1 rec yds, lift 1.32, n=3,059, positive in 8/8 seasons) is not available.** Without the QB leg, two receivers on the same team show **no** correlation (R1 x R2 rec yds lift 1.01 [0.97, 1.05], n=3,237). Stacking WR1+WR2 earns no correlation credit; their link runs through the QB and the game total.
+1. **Passing yards are banned as legs, so the best-known SGP pair (QB pass yds x WR1 rec yds, lift 1.31, n=3,059, positive in 8/8 seasons) is not available.** Without the QB leg, two receivers on the same team show **no** correlation (R1 x R2 rec yds lift 1.01 [0.97, 1.05], n=3,237). Stacking WR1+WR2 earns no correlation credit; their link runs through the QB and the game total.
 2. **Legal positive links that are stable:** RB1 rush yds x team win 1.23 [1.20, 1.27] (n=3,468); R1 rec yds x game total over 1.13 [1.09, 1.17]; R1 rec yds x team pass attempts 1.21; QB 2+ pass TD x R1 anytime TD 1.50 (TD market). **Same-player stacks are the strongest but are one bet priced twice** (R1 rec yds x receptions 1.75, n=3,603).
 3. **Two assumptions in the brief did not hold in our data:** RB1 rush over x the **opposing** team's pass volume is slightly **positive** (1.07 [1.03, 1.11]); the negative link is RB1 rush over x **his own** team's pass attempts (0.79 [0.76, 0.83], 8/8 seasons). And two same-team WRs do not compete (1.01).
-4. **Correlation is stronger in the tails.** QB x R1 lift rises from 1.12 (floor legs) to 1.32 (median) to 1.64 (ceiling legs). Alt-line "reach" legs are where shared failure and book repricing are largest; conservative floors carry little correlation.
+4. **Correlation is stronger in the tails.** QB x R1 lift rises from 1.12 (floor legs) to 1.31 (median) to 1.64 (ceiling legs). Alt-line "reach" legs are where shared failure and book repricing are largest; conservative floors carry little correlation.
 5. **Pairwise lifts cannot be multiplied, but a Gaussian copula built from pairwise latent correlations reproduced 8 observed 3-leg joints within -3.8% to +2.3% (in-sample).** So a pairwise matrix plus a copula is a workable joint estimator when no shared-state draws exist.
 6. **We have no joint draws.** sim_v6 simulates each leg alone (own RNG stream, own margin draw) and discards the draws; only quantiles and rung probabilities are saved. The possession-engine joint path (`slips/joint.py`) exists but its Wk 4-9 backtest did **not** beat independence (QB1+WR1: realized 19.0% vs sim joint 33.5%, n=142).
 7. **Our settled tickets cannot answer hit-rate-by-leg-count for 1-4 legs:** of 58 priced settled NFL tickets, 56 have 5+ legs (the 3-leg and 4-leg buckets have one ticket each; 1-2 legs: none). Model-built backtest slips (not priced) give 2-leg 24.95% (n=986) vs 3-leg 11.97% (n=142).
@@ -30,7 +30,7 @@ Every stat has n. Our own numbers come from files in this repo or on the box (pa
 - RB1 rush yds x team win, different games: lift 0.98 [0.94, 1.01], n=3,476
 - R1 rec yds x total over, different games: lift 0.97 [0.94, 1.01], n=3,579
   (The first sits at the edge of its interval; read QB x R1 lifts below ~1.05 as null.)
-- Cross-check **[PUBLIC]**: ET Parlays (2022-2025, 1,087 games, vs season median) reports QB pass x WR1 rec 1.352 [1.298, 1.414], QB pass x RB1 rush 0.921, WR1 x WR2 0.997, RB1 x opposing RB1 0.855, RB1 TD x WR1 TD 0.994, QB 2+ TD x WR1 TD 1.522. Ours agree in sign and size (1.32, 0.91, 1.01, 0.91, 1.04, 1.50). https://www.etparlays.com/nfl-prop-correlation-index, measured 2026-08-20.
+- Cross-check **[PUBLIC]**: ET Parlays (2022-2025, 1,087 games, vs season median) reports QB pass x WR1 rec 1.352 [1.298, 1.414], QB pass x RB1 rush 0.921, WR1 x WR2 0.997, RB1 x opposing RB1 0.855, RB1 TD x WR1 TD 0.994, QB 2+ TD x WR1 TD 1.522. Ours agree in sign and size (1.31, 0.91, 1.01, 0.91, 1.04, 1.50). https://www.etparlays.com/nfl-prop-correlation-index, measured 2026-08-20.
 
 ### 1.2 Same team
 | Pair (A x B, both hit) | n team-games | P(A) / P(B) | lift [95% CI] | seasons with lift>1 | phi |
@@ -136,7 +136,7 @@ Read: chaining works only through a joint model. Never multiply pairwise lifts (
 ### 1.8 The brief's assumptions vs our data
 | Assumption | Finding | Verdict |
 |---|---|---|
-| QB pass yds with his WR1 rec yds positive | 1.32 [1.28, 1.36], 8/8 seasons; but QB pass yds leg is banned | true, unusable as a leg; use as a signal for the receiver's script only |
+| QB pass yds with his WR1 rec yds positive | 1.31 [1.28, 1.36], 8/8 seasons; but QB pass yds leg is banned | true, unusable as a leg; use as a signal for the receiver's script only |
 | RB rush yds with team ML / favored lead script positive | RB1 x win 1.23; x cover 1.21. Stronger when the team is an underdog (1.33 [1.24, 1.43]) than when favored 3+ (1.12) | true |
 | Game total over with both teams' receivers | R1 x total over 1.13; R1 x opposing R1 alone 1.01; R1 x opp R1 x total over 1.32 [1.20, 1.45] | true only through the total; the total-over leg needs its own edge |
 | RB rush over vs the opposing team's pass volume negative | **1.07 [1.03, 1.11], positive**, 7/8 seasons >1 (the opponent passes more when trailing a rushing team) | **not supported** |
