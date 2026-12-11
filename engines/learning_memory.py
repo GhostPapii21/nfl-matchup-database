@@ -589,7 +589,7 @@ def review_lesson(doc, lesson_id, *, as_of=None):
     This is a conservative review trigger, not production promotion.
     """
     current = {row["lesson_id"]: row for row in current_lessons(doc)}
-    lesson = current.get(lesson_id)
+    lesson = current.get(lesson_id) or next((row for row in doc.get("lessons", []) if row["lesson_id"] == lesson_id), None)
     if lesson is None:
         raise ValueError("lesson is not current")
     recalls = {row["recall_id"]: row for row in doc.get("recalls", [])}
@@ -661,12 +661,14 @@ def review_lesson(doc, lesson_id, *, as_of=None):
         "recommendation": recommendation,
         "projection_ready": False,
     }
-    body["review_id"] = digest(body)
+    # The execution timestamp is descriptive. Identity is based on the frozen
+    # evidence set so rerunning the same review is idempotent.
+    body["review_id"] = digest({key: value for key, value in body.items() if key != "as_of"})
     reviews = doc.setdefault("lesson_reviews", [])
     prior = next((row for row in reviews if row["review_id"] == body["review_id"]), None)
     if prior is None:
         reviews.append(body)
-    if recommendation == "quarantine" and lesson.get("status") != "quarantined":
+    if recommendation == "quarantine" and lesson_id in current and lesson.get("status") != "quarantined":
         revise(
             doc, lesson_id, status="quarantined",
             reason="ten_game_walk_forward_review_consistent_harm",
@@ -688,7 +690,7 @@ def revise(doc, lesson_id, *, status, reason, holdout_improved, review_id=None):
         review = next((row for row in doc.get("lesson_reviews", []) if row.get("review_id") == review_id), None)
         if review is None or review.get("lesson_id") != lesson_id:
             raise ValueError("lifecycle downgrade requires an immutable lesson review")
-        review_body = {key: value for key, value in review.items() if key != "review_id"}
+        review_body = {key: value for key, value in review.items() if key not in {"review_id", "as_of"}}
         if digest(review_body) != review_id:
             raise ValueError("lesson review receipt hash mismatch")
         game_rows = review.get("games", [])
