@@ -132,3 +132,35 @@ def test_weights_untouched_by_build_and_overlay(tmp_path):
     B.build("2026-12-11", prior_paths=())
     LL.shadow_overlay({"market": "rushing_yards", "p": 0.5}, "2026-12-13", store_path=REPO_STORE)
     assert hashlib.sha256(cal.read_bytes()).hexdigest() == before
+
+
+
+def test_fitted_market_gap_moves_value_capped_and_labeled():
+    base = {"market": "receiving_yards", "subject_role": "WR", "subject_id": "X", "team": "DET", "value": 60.0, "line": 70.5}
+    out = LL.shadow_overlay(base, "2026-12-13", store_path=REPO_STORE)
+    assert out["baseline"]["value"] == 60.0
+    f = [x for x in out["fired"] if x["id"] == "boxreg:rec_yds:market_gap"]
+    assert f and f[0]["pulls_toward"] == "FanDuel line" and f[0]["fit_through_date"] < "2026-12-13"
+    assert abs(out["shadow"]["shift_log_value"]) <= LL.VALUE_CAP_LOG + 1e-12
+    assert out["shadow"]["value"] > 60.0
+
+
+def test_fitted_lessons_walk_forward_and_spread_cal_reported_only():
+    base = {"market": "rushing_yards", "subject_role": "RB", "subject_id": "X", "team": "DET", "value": 60.0, "line": 55.5,
+            "inj_out_car": 0.2}
+    early = LL.shadow_overlay(base, "2026-12-06", store_path=REPO_STORE)
+    assert early["fired"] == [] and early["shadow"]["value"] == 60.0  # registry evidence dated 2026-12-07
+    late = LL.shadow_overlay(base, "2026-12-13", store_path=REPO_STORE)
+    ids = {x["id"] for x in late["fired"]}
+    assert {"boxreg:rush_yds:market_gap", "boxreg:rush_yds:inj_report"} <= ids
+    rec = LL.shadow_overlay({"market": "receiving_yards", "value": 50.0, "line": 50.5}, "2026-12-13", store_path=REPO_STORE)
+    assert any(x["id"] == "boxreg:rec_yds:spread_cal" and x["kind"] == "reported_only" for x in rec["flags"])
+
+
+def test_pick_fit_strictly_before():
+    fit = {"by_target_ord": {"202613": {"b": 0.5, "n": 200, "fit_through_date": "2026-11-30"},
+                             "202614": {"b": 0.6, "n": 210, "fit_through_date": "2026-12-07"}}}
+    assert LL._pick_fit(fit, "2026-12-07")["b"] == 0.5
+    assert LL._pick_fit(fit, "2026-12-08")["b"] == 0.6
+    assert LL._pick_fit(fit, "2026-11-30") is None
+

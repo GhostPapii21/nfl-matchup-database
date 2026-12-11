@@ -272,6 +272,18 @@ def build(as_of: str | None = None, sources=None, prior_paths=(REPO_STORE, BOX_S
         lessons += from_sgp(src["sgp_pairs"], src["sgp_rules"], created)
     else:
         missing.append("sgp")
+    fits_path = HERE / "lessons_store" / "registry_fits.json"
+    if fits_path.exists():  # walk-forward per-player fits (learning/fit_registry_lessons.py), Rico OK Dec 11 4:41 PM ET
+        fits = json.loads(fits_path.read_text())
+        for x in lessons:
+            lid = x["id"].replace("boxreg:", "", 1)
+            if x.get("source_kind") == "box_registry" and lid in fits["fits"]:
+                x["fit"] = {"form": fits["forms"][lid], "by_target_ord": fits["fits"][lid], "cap_log": fits["cap_log"],
+                            "walk_forward_eval": fits["walk_forward_eval"].get(lid),
+                            "pulls_toward": "FanDuel line" if lid in fits["pulls_toward_fanduel"] else None,
+                            "source": "learning/lessons_store/registry_fits.json"}
+            elif x.get("source_kind") == "box_registry" and lid in fits.get("reported_only", {}):
+                x["fit"] = {"form": None, "reported_only": fits["reported_only"][lid]}
     ids = {x["id"] for x in lessons}
     retained = 0
     for prior in prior_paths:

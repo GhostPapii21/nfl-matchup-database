@@ -36,3 +36,21 @@ slip_pair(leg_a, leg_b, as_of_date, *, store_path=None) -> dict | None
 python3 -m learning.build_lessons_store --as-of YYYY-MM-DD   # writes repo + box store
 python3 -m pytest -q tests/test_lessons_loader.py
 ```
+
+
+## Render persistence (Rico OK Dec 11, 2026 4:41 PM ET)
+Render can't attach a disk to a cron job (render.com/docs/disks: "You can't add a disk to a cron job service", fetched Dec 11, 2026). The no-cost path is commit-back:
+- `tools/run_autonomous_research.sh` now runs `tools/persist_learning_state.sh restore` before the learning cycle, rebuilds the lesson store, then runs `save`. That saves the ledger, `lessons_shadow.json` and `registry_fits.json` to branch `data/learning-state`.
+- Until the token exists, the script prints `LEARNING_PERSIST=SKIPPED_NO_TOKEN` and changes nothing.
+
+**Rico's steps (one time):**
+1. GitHub, then Settings, Developer settings, Fine-grained tokens, Generate. Repository access: only GhostPapii21/nfl-matchup-database. Permissions: Contents, Read and write. Nothing else.
+2. Render dashboard, cron `nfl-autonomous-learning-research`, Environment, add `LEARNING_STATE_TOKEN` = that token. Save.
+3. The next 7:00 AM ET run should log `LEARNING_PERSIST=PUSHED branch=data/learning-state`. All git output is redacted, so the token never prints.
+
+## Fitted registry lessons (Rico OK Dec 11, 2026 4:41 PM ET)
+`learning/fit_registry_lessons.py` writes `lessons_store/registry_fits.json`. The builder attaches each fit to its lesson. `shadow_overlay` moves `shadow.value` by at most ±0.03 log; the baseline is unchanged.
+- rec_yds:market_gap and rush_yds:market_gap **pull toward the FanDuel line**. They take a numeric `line` in the baseline.
+- rush_yds:inj_report needs `inj_out_car` (the share of team carries held by teammates listed Out). It isn't computed by the Sunday tool yet, so it fires only when a caller provides it.
+- rec_yds:spread_cal is reported only. It scales the band width, not the median.
+

@@ -18,7 +18,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PBP_FILES = {
     2024: "data/historical/nflverse/play_by_play_2024.parquet",
     2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+    2026: "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",  # W1-13 input, Rico OK Dec 11 2026 4:41 PM ET (refs NFL-98)
 }
 PLAYERS_FILE = "fixtures/players.parquet"
 GAMES_FILE = "data/historical/nflverse/games.csv"
