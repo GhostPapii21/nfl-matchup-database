@@ -10,6 +10,7 @@ from engines.learning_memory import (
     append_lesson,
     authorized_shift,
     closed_loop,
+    current_lessons,
     empty_ledger,
     execution_target,
     load,
@@ -17,6 +18,7 @@ from engines.learning_memory import (
     recall,
     research_probability,
     revise,
+    review_lesson,
     save,
 )
 
@@ -137,11 +139,100 @@ def test_duplicate_and_immutable_memory(tmp_path):
 def test_revision_quarantines_without_erasing_history():
     doc = empty_ledger()
     original = append_lesson(doc, _lesson())
-    revised = revise(doc, original["lesson_id"], status="quarantined", reason="holdout_reversed", holdout_improved=False)
+    with pytest.raises(ValueError, match="immutable lesson review"):
+        revise(doc, original["lesson_id"], status="quarantined", reason="one bad Sunday", holdout_improved=False)
+    for index in range(1, 11):
+        _record_review_game(doc, original, index, 1)
+    review = review_lesson(doc, original["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    revised = current_lessons(doc)[0]
     assert revised["status"] == "quarantined"
     assert revised["supersedes"] == original["lesson_id"]
     assert doc["lessons"][0]["status"] == "active"
     assert doc["lessons"][0]["claim"] == "sack pressure"
+
+
+def _record_review_game(doc, lesson, index, outcome, *, game_id=None, market_suffix=""):
+    date = f"2026-10-{8 + index:02d}"
+    forecast_at = f"{date}T15:00:00Z"
+    kickoff = f"{date}T17:00:00Z"
+    features = _features(observed_at=f"{date}T14:00:00Z")
+    receipt = recall(
+        doc, engine="passing_yards", subject_role="quarterback", subject_id="qb1",
+        situation="prior_sack_rate_above_league", forecast_at=forecast_at,
+        kickoff=kickoff, features=features,
+    )
+    forecast = {
+        "game_id": game_id or f"g{index}", "market_id": f"passing_yards|qb1|trailing_mean{market_suffix}",
+        "kickoff": kickoff, "forecast_at": forecast_at,
+        "p": 0.5, "baseline_p": 0.5, "features": [features], "quotes": [],
+        "lesson_recall": receipt, "subject_role": "quarterback", "subject_id": "qb1",
+        "engine": "passing_yards", "regime": ("competitive", "leading", "trailing")[index % 3],
+    }
+    return closed_loop(doc, forecast, {
+        "observed_at": f"{date}T22:00:00Z", "outcome": outcome,
+        "source_hash": f"official-result-{index}",
+    })
+
+
+def test_one_game_is_diagnosed_but_cannot_quarantine_lesson():
+    doc = empty_ledger()
+    lesson = append_lesson(doc, _lesson())
+    _record_review_game(doc, lesson, 1, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-10T00:00:00Z")
+    assert report["unique_game_count"] == 1
+    assert report["recommendation"] == "collect_more_games"
+    assert len(current_lessons(doc)) == 1
+    assert current_lessons(doc)[0]["status"] == "active"
+
+
+def test_multiple_player_rows_from_one_game_count_once():
+    doc = empty_ledger()
+    lesson = append_lesson(doc, _lesson())
+    _record_review_game(doc, lesson, 1, 1, game_id="same-game")
+    _record_review_game(doc, lesson, 2, 1, game_id="same-game", market_suffix="|alternate")
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-12T00:00:00Z")
+    assert report["unique_game_count"] == 1
+    assert current_lessons(doc)[0]["status"] == "active"
+
+
+def test_nine_games_cannot_quarantine_and_ten_consistent_losses_can():
+    doc = empty_ledger()
+    lesson = append_lesson(doc, _lesson())
+    for index in range(1, 10):
+        _record_review_game(doc, lesson, index, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["unique_game_count"] == 9
+    assert report["recommendation"] == "collect_more_games"
+    assert current_lessons(doc)[0]["status"] == "active"
+    _record_review_game(doc, lesson, 10, 1)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["unique_game_count"] == 10
+    assert report["recommendation"] == "quarantine"
+    assert current_lessons(doc)[0]["status"] == "quarantined"
+    assert len(doc["lesson_reviews"]) == 2
+
+
+def test_ten_successes_or_mixed_results_do_not_auto_quarantine():
+    doc = empty_ledger()
+    lesson = append_lesson(doc, _lesson())
+    for index in range(1, 11):
+        _record_review_game(doc, lesson, index, 0)
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["recommendation"] == "retain_and_continue_review"
+    assert current_lessons(doc)[0]["status"] == "active"
+
+
+def test_unverified_or_future_outcomes_do_not_count_toward_review():
+    doc = empty_ledger()
+    lesson = append_lesson(doc, _lesson())
+    for index in range(1, 11):
+        _record_review_game(doc, lesson, index, 1)
+    for row in doc["grades"]:
+        row["outcome_source_hash"] = None
+    report = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-20T00:00:00Z")
+    assert report["unique_game_count"] == 0
+    assert report["recommendation"] == "collect_more_games"
+    assert current_lessons(doc)[0]["status"] == "active"
 
 
 def test_closed_loop_refuses_silent_bypass_and_links_grade():
