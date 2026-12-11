@@ -1,0 +1,569 @@
+{
+ "meta": {
+  "note": "Settled-slip payout and hit-rate tables for the SGP/correlation study (research only, shadow).",
+  "inputs": {
+   "copied_et": "2026-12-11 13:35 EST",
+   "nba_repo_origin_main_sha": "cd2f33651f126bca45ebdeb1bd6e1a2fb725aee5",
+   "files": {
+    "bet-log.csv": {
+     "sha256": "853df0c87527f205",
+     "rows": 497,
+     "source": "/workspace/bet-log.csv (box)"
+    },
+    "history_board_tickets.csv": {
+     "sha256": "849620e9bb91ce28",
+     "rows": 32,
+     "source": "repo rico_slips/data/history_board_tickets.csv @ main 460deb8d"
+    },
+    "history_tickets.csv": {
+     "sha256": "0a90abf137af849b",
+     "rows": 14,
+     "source": "repo rico_slips/data/history_tickets.csv @ main 460deb8d"
+    },
+    "nba_tracker.csv": {
+     "sha256": "6a4e6d9b082dd1bc",
+     "rows": 37,
+     "source": "GhostPapii21/nba-simulation-model origin/main:paper/holdout_recal_1122/tracker.csv"
+    },
+    "pnl_ledger.csv": {
+     "sha256": "c974699b8426b731",
+     "rows": 37,
+     "source": "/workspace/nfl-sim/bets/pnl_ledger.csv (box)"
+    },
+    "slips_2026-12-06.csv": {
+     "sha256": "a8f510b8019315c8",
+     "rows": 49,
+     "source": "repo rico_slips/data/slips_2026-12-06.csv @ main 460deb8d"
+    }
+   }
+  }
+ },
+ "nfl_tickets": {
+  "pool": {
+   "tickets_all": 76,
+   "by_source": {
+    "board_tickets": 27,
+    "pnl_ledger": 37,
+    "history_tickets": 7,
+    "dec6_screens": 5
+   },
+   "by_result": {
+    "loss": 61,
+    "partial": 3,
+    "win": 6,
+    "cashout": 4,
+    "other": 2
+   }
+  },
+  "by_leg_count": [
+   {
+    "legs": "1",
+    "roi_tickets": 0,
+    "roi_cash": null,
+    "settled_tickets": 0,
+    "wins": 0,
+    "hit_rate": null,
+    "priced_tickets": 0,
+    "median_decimal": null,
+    "geo_mean_leg_decimal": null,
+    "min_decimal": null,
+    "max_decimal": null,
+    "implied_wins_from_price": null,
+    "wins_among_priced": 0,
+    "note": "n<10: too small to read"
+   },
+   {
+    "legs": "2",
+    "roi_tickets": 0,
+    "roi_cash": null,
+    "settled_tickets": 0,
+    "wins": 0,
+    "hit_rate": null,
+    "priced_tickets": 0,
+    "median_decimal": null,
+    "geo_mean_leg_decimal": null,
+    "min_decimal": null,
+    "max_decimal": null,
+    "implied_wins_from_price": null,
+    "wins_among_priced": 0,
+    "note": "n<10: too small to read"
+   },
+   {
+    "legs": "3",
+    "roi_tickets": 1,
+    "roi_cash": 11.896,
+    "settled_tickets": 1,
+    "wins": 1,
+    "hit_rate": 1.0,
+    "priced_tickets": 1,
+    "median_decimal": 12.9,
+    "geo_mean_leg_decimal": 2.345,
+    "min_decimal": 12.9,
+    "max_decimal": 12.9,
+    "implied_wins_from_price": 0.08,
+    "wins_among_priced": 1,
+    "note": "n<10: too small to read"
+   },
+   {
+    "legs": "4",
+    "roi_tickets": 1,
+    "roi_cash": -1.0,
+    "settled_tickets": 1,
+    "wins": 0,
+    "hit_rate": 0.0,
+    "priced_tickets": 1,
+    "median_decimal": 43.1,
+    "geo_mean_leg_decimal": 2.562,
+    "min_decimal": 43.1,
+    "max_decimal": 43.1,
+    "implied_wins_from_price": 0.02,
+    "wins_among_priced": 0,
+    "note": "n<10: too small to read"
+   },
+   {
+    "legs": "5-6",
+    "roi_tickets": 15,
+    "roi_cash": -0.033,
+    "settled_tickets": 19,
+    "wins": 1,
+    "hit_rate": 0.0526,
+    "priced_tickets": 18,
+    "median_decimal": 25.2,
+    "geo_mean_leg_decimal": 1.742,
+    "min_decimal": 5.0,
+    "max_decimal": 254.9,
+    "implied_wins_from_price": 1.11,
+    "wins_among_priced": 1,
+    "note": ""
+   },
+   {
+    "legs": "7-9",
+    "roi_tickets": 19,
+    "roi_cash": 0.529,
+    "settled_tickets": 19,
+    "wins": 3,
+    "hit_rate": 0.1579,
+    "priced_tickets": 17,
+    "median_decimal": 27.8,
+    "geo_mean_leg_decimal": 1.65,
+    "min_decimal": 10.8,
+    "max_decimal": 502.5,
+    "implied_wins_from_price": 0.6,
+    "wins_among_priced": 3,
+    "note": ""
+   },
+   {
+    "legs": "10-12",
+    "roi_tickets": 18,
+    "roi_cash": -0.403,
+    "settled_tickets": 18,
+    "wins": 1,
+    "hit_rate": 0.0556,
+    "priced_tickets": 16,
+    "median_decimal": 27.4,
+    "geo_mean_leg_decimal": 1.422,
+    "min_decimal": 6.7,
+    "max_decimal": 1037.6,
+    "implied_wins_from_price": 0.71,
+    "wins_among_priced": 1,
+    "note": ""
+   },
+   {
+    "legs": "13+",
+    "roi_tickets": 5,
+    "roi_cash": -1.0,
+    "settled_tickets": 5,
+    "wins": 0,
+    "hit_rate": 0.0,
+    "priced_tickets": 5,
+    "median_decimal": 29.2,
+    "geo_mean_leg_decimal": 1.279,
+    "min_decimal": 25.6,
+    "max_decimal": 456.5,
+    "implied_wins_from_price": 0.13,
+    "wins_among_priced": 0,
+    "note": "n<10: too small to read"
+   }
+  ],
+  "all_priced": {
+   "n": 58,
+   "wins": 6,
+   "implied_wins": 2.65,
+   "mean_implied_p": 0.0457
+  },
+  "cash_roi_overall": {
+   "tickets": 61,
+   "stake": 1270.45,
+   "returned": 1187.98,
+   "roi": -0.065,
+   "note": "win/loss tickets with known stake and return only; excludes cashouts, partial payouts, bonus-bet stakes"
+  },
+  "unpriced_or_unknown_legs": {
+   "settled_no_odds": 9,
+   "settled_no_legcount": 4,
+   "cashouts": 4,
+   "partial_payouts": 3
+  },
+  "pnl_ledger_cash": {
+   "n": 30,
+   "cash_pnl_sum": -534.75,
+   "stake_sum": 737.56
+  }
+ },
+ "nfl_legs": {
+  "nfl_leg_rows": 330,
+  "nfl_tickets": 45,
+  "legs_hit": 206,
+  "legs_miss": 98,
+  "leg_hit_rate": 0.6776,
+  "by_category": {
+   "game_side_total": {
+    "hit": 12,
+    "miss": 6,
+    "n": 18,
+    "rate": 0.667
+   },
+   "other": {
+    "hit": 5,
+    "miss": 2,
+    "n": 7,
+    "rate": 0.714
+   },
+   "pass": {
+    "hit": 7,
+    "miss": 4,
+    "n": 11,
+    "rate": 0.636
+   },
+   "rec_yds": {
+    "hit": 77,
+    "miss": 19,
+    "n": 96,
+    "rate": 0.802
+   },
+   "receptions": {
+    "hit": 55,
+    "miss": 27,
+    "n": 82,
+    "rate": 0.671
+   },
+   "rush_rec_yds": {
+    "hit": 23,
+    "miss": 7,
+    "n": 30,
+    "rate": 0.767
+   },
+   "rush_yds": {
+    "hit": 15,
+    "miss": 18,
+    "n": 33,
+    "rate": 0.455
+   },
+   "td": {
+    "hit": 12,
+    "miss": 15,
+    "n": 27,
+    "rate": 0.444
+   }
+  },
+  "fully_graded_tickets": 36,
+  "by_ticket_size_fully_graded": [
+   {
+    "legs": "2",
+    "tickets": 2,
+    "won": 0,
+    "mean_frac_legs_hit": 0.75,
+    "exactly_one_miss": 1,
+    "two_misses": 0,
+    "three_plus": 0,
+    "independent_expected_hit_rate_at_pooled_leg_rate": 0.4591,
+    "independent_expected_wins": 0.92
+   },
+   {
+    "legs": "4",
+    "tickets": 5,
+    "won": 1,
+    "mean_frac_legs_hit": 0.65,
+    "exactly_one_miss": 2,
+    "two_misses": 1,
+    "three_plus": 1,
+    "independent_expected_hit_rate_at_pooled_leg_rate": 0.2108,
+    "independent_expected_wins": 1.05
+   },
+   {
+    "legs": "5-6",
+    "tickets": 9,
+    "won": 0,
+    "mean_frac_legs_hit": 0.578,
+    "exactly_one_miss": 2,
+    "two_misses": 4,
+    "three_plus": 3,
+    "independent_expected_hit_rate_at_pooled_leg_rate": 0.107,
+    "independent_expected_wins": 0.96
+   },
+   {
+    "legs": "7-9",
+    "tickets": 13,
+    "won": 2,
+    "mean_frac_legs_hit": 0.622,
+    "exactly_one_miss": 1,
+    "two_misses": 1,
+    "three_plus": 9,
+    "independent_expected_hit_rate_at_pooled_leg_rate": 0.0536,
+    "independent_expected_wins": 0.7
+   },
+   {
+    "legs": "10-12",
+    "tickets": 7,
+    "won": 1,
+    "mean_frac_legs_hit": 0.788,
+    "exactly_one_miss": 1,
+    "two_misses": 1,
+    "three_plus": 4,
+    "independent_expected_hit_rate_at_pooled_leg_rate": 0.0173,
+    "independent_expected_wins": 0.12
+   }
+  ]
+ },
+ "model_built_same_game_slips_wk4_9_BACKTEST": {
+  "n_rows": 1128,
+  "by_family_and_leg_count": [
+   {
+    "family": "G2_total_x_side",
+    "legs": 2,
+    "n": 340,
+    "hit_rate": 0.25,
+    "mean_p_joint": 0.2473,
+    "mean_p_indep": 0.2473,
+    "brier_joint": 0.2109,
+    "brier_indep": 0.2093
+   },
+   {
+    "family": "S2_qb_teampts",
+    "legs": 2,
+    "n": 154,
+    "hit_rate": 0.2987,
+    "mean_p_joint": 0.3187,
+    "mean_p_indep": 0.23,
+    "brier_joint": 0.213,
+    "brier_indep": 0.2155
+   },
+   {
+    "family": "S2_qb_wr1",
+    "legs": 2,
+    "n": 142,
+    "hit_rate": 0.1901,
+    "mean_p_joint": 0.3353,
+    "mean_p_indep": 0.2455,
+    "brier_joint": 0.1723,
+    "brier_indep": 0.1571
+   },
+   {
+    "family": "S2_rb_qb",
+    "legs": 2,
+    "n": 133,
+    "hit_rate": 0.2105,
+    "mean_p_joint": 0.2449,
+    "mean_p_indep": 0.2442,
+    "brier_joint": 0.1673,
+    "brier_indep": 0.1676
+   },
+   {
+    "family": "S2_rb_win",
+    "legs": 2,
+    "n": 150,
+    "hit_rate": 0.2867,
+    "mean_p_joint": 0.2791,
+    "mean_p_indep": 0.2487,
+    "brier_joint": 0.2108,
+    "brier_indep": 0.2107
+   },
+   {
+    "family": "X2_qb_qb",
+    "legs": 2,
+    "n": 67,
+    "hit_rate": 0.2537,
+    "mean_p_joint": 0.2261,
+    "mean_p_indep": 0.2466,
+    "brier_joint": 0.1903,
+    "brier_indep": 0.1897
+   },
+   {
+    "family": "S3_qb_wr1_over",
+    "legs": 3,
+    "n": 142,
+    "hit_rate": 0.1197,
+    "mean_p_joint": 0.202,
+    "mean_p_indep": 0.1222,
+    "brier_joint": 0.1156,
+    "brier_indep": 0.1084
+   }
+  ],
+  "all_2_leg": {
+   "n": 986,
+   "hit_rate": 0.2495,
+   "mean_p_joint": 0.2742,
+   "mean_p_indep": 0.2441
+  },
+  "all_3_leg": {
+   "n": 142,
+   "hit_rate": 0.1197,
+   "mean_p_joint": 0.202,
+   "mean_p_indep": 0.1222
+  }
+ },
+ "nba": {
+  "rows": 37,
+  "settled": 26,
+  "table": [
+   {
+    "group": "SGP(1 game)",
+    "legs": 3,
+    "n": 2,
+    "wins": 0,
+    "hit_rate": 0.0,
+    "mean_decimal": 5.59,
+    "mean_real_price_breakeven": 0.1801,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "all",
+    "legs": 2,
+    "n": 12,
+    "wins": 8,
+    "hit_rate": 0.667,
+    "mean_decimal": 3.123,
+    "mean_real_price_breakeven": 0.3212,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "all",
+    "legs": 3,
+    "n": 14,
+    "wins": 4,
+    "hit_rate": 0.286,
+    "mean_decimal": 5.012,
+    "mean_real_price_breakeven": 0.2069,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "holdout",
+    "legs": 2,
+    "n": 9,
+    "wins": 6,
+    "hit_rate": 0.667,
+    "mean_decimal": 3.158,
+    "mean_real_price_breakeven": 0.3176,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "holdout",
+    "legs": 3,
+    "n": 10,
+    "wins": 4,
+    "hit_rate": 0.4,
+    "mean_decimal": 5.096,
+    "mean_real_price_breakeven": 0.2061,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "multi-game",
+    "legs": 2,
+    "n": 12,
+    "wins": 8,
+    "hit_rate": 0.667,
+    "mean_decimal": 3.123,
+    "mean_real_price_breakeven": 0.3212,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "multi-game",
+    "legs": 3,
+    "n": 12,
+    "wins": 4,
+    "hit_rate": 0.333,
+    "mean_decimal": 4.916,
+    "mean_real_price_breakeven": 0.2114,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "retro",
+    "legs": 2,
+    "n": 3,
+    "wins": 2,
+    "hit_rate": 0.667,
+    "mean_decimal": 3.018,
+    "mean_real_price_breakeven": 0.3321,
+    "note": "NBA, cross-sport structure only"
+   },
+   {
+    "group": "retro",
+    "legs": 3,
+    "n": 4,
+    "wins": 0,
+    "hit_rate": 0.0,
+    "mean_decimal": 4.803,
+    "mean_real_price_breakeven": 0.209,
+    "note": "NBA, cross-sport structure only"
+   }
+  ]
+ },
+ "arithmetic_hold_at_minus110": [
+  {
+   "legs": 1,
+   "payout_multiple": 1.909,
+   "american": 91,
+   "hold_if_each_leg_is_50pct": 0.0455,
+   "break_even_hit_rate": 0.5238
+  },
+  {
+   "legs": 2,
+   "payout_multiple": 3.645,
+   "american": 264,
+   "hold_if_each_leg_is_50pct": 0.0888,
+   "break_even_hit_rate": 0.2744
+  },
+  {
+   "legs": 3,
+   "payout_multiple": 6.958,
+   "american": 596,
+   "hold_if_each_leg_is_50pct": 0.1303,
+   "break_even_hit_rate": 0.1437
+  },
+  {
+   "legs": 4,
+   "payout_multiple": 13.283,
+   "american": 1228,
+   "hold_if_each_leg_is_50pct": 0.1698,
+   "break_even_hit_rate": 0.0753
+  },
+  {
+   "legs": 5,
+   "payout_multiple": 25.359,
+   "american": 2436,
+   "hold_if_each_leg_is_50pct": 0.2075,
+   "break_even_hit_rate": 0.0394
+  },
+  {
+   "legs": 6,
+   "payout_multiple": 48.413,
+   "american": 4741,
+   "hold_if_each_leg_is_50pct": 0.2436,
+   "break_even_hit_rate": 0.0207
+  },
+  {
+   "legs": 7,
+   "payout_multiple": 92.424,
+   "american": 9142,
+   "hold_if_each_leg_is_50pct": 0.2779,
+   "break_even_hit_rate": 0.0108
+  },
+  {
+   "legs": 8,
+   "payout_multiple": 176.446,
+   "american": 17545,
+   "hold_if_each_leg_is_50pct": 0.3108,
+   "break_even_hit_rate": 0.0057
+  }
+ ]
+}
