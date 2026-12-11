@@ -1,0 +1,67 @@
+{
+  "schema": "research_intake_v1",
+  "date": "2026-12-11",
+  "season": 2026,
+  "week": 14,
+  "matchup": "TEN@DET",
+  "status": "quarantined_unvalidated",
+  "production_activation": false,
+  "selection_status": "user_locked_research_scope_not_market_price_lock",
+  "board": [
+    {
+      "player": "Tony Pollard",
+      "market": "combined_yards",
+      "projection": 100
+    },
+    {
+      "player": "Carnell Tate",
+      "market": "receiving_yards",
+      "projection": 91
+    },
+    {
+      "player": "Carnell Tate",
+      "market": "receptions",
+      "projection": 6
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "market": "receiving_yards",
+      "projection": 98
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "market": "receptions",
+      "projection": 7
+    },
+    {
+      "player": "Jameson Williams",
+      "market": "receiving_yards",
+      "projection": 75
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "market": "combined_yards",
+      "projection": 143
+    }
+  ],
+  "lessons": [
+    {
+      "id": "2026W14-FRI-TENDET-TD-PATH",
+      "confidence": "hypothesis",
+      "status": "pending_validation",
+      "rule": "Separate team scoring environment from rushing versus passing TD allocation, red-zone and inside-10 opportunities, and player availability; avoid independent TD assumptions.",
+      "evidence": "Inside Edge Week14: TEN 10 rush TD allowed W10-13, 8 red-zone rush TD, 5 WR receiving TD allowed; DET 8 rush TD scored. BetMGM Dec9: TEN 2.4 passing TD allowed last5 vs 1.5 season; St Brown 20 RZ targets, 7 inside10.",
+      "sources": [
+        "https://www.myinsideedge.com/nfl/week-14/titans-at-lions-prediction-preview/",
+        "https://sports.betmgm.com/en/blog/nfl/anytime-td-scorer-predictions-picks-week-14-bm16/"
+      ],
+      "test": "Reconcile official weekly TD ledger, opportunities inside 5/10/20, conditional injury workload, joint scoring outcomes; chronological calibration."
+    }
+  ],
+  "notes": [
+    "Reported total54.5 spread DET -9.5 implies DET32 TEN22.5; not synchronized price lock.",
+    "Gibbs healthy scenario only; user expects him to play but ankle workload unverified.",
+    "TD research Gibbs and St Brown primary, Tate secondary; no native SIM probabilities. External probabilities not training labels.",
+    "No wager placed."
+  ]
+}

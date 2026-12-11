@@ -1,0 +1,112 @@
+{
+  "schema": "research_intake_v1",
+  "date": "2026-12-11",
+  "season": 2026,
+  "week": 14,
+  "matchup": "TEN@DET",
+  "status": "quarantined_unvalidated",
+  "production_activation": false,
+  "source": "Friday research; NFL game center, team logs, PFN, Kooga, Fantasy Life, Reuters; reconcile before promotion",
+  "lessons": [
+    {
+      "id": "2026W14-FRI-TENDET-PACE",
+      "rule": "Detect coaching-driven pace regime changes",
+      "example": "TEN no-huddle shift; Ward efficiency and Tate opportunity",
+      "test": "Compare pre/post change with opponent adjustment",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TENDET-RB-DUAL-DET",
+      "rule": "Separate rushing suppression from receiving allowance",
+      "example": "DET RB rush -25%, receiving +31% per player-game; Pollard role",
+      "test": "Verify full ledger and script-conditioned targets",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TENDET-WR-PAIR",
+      "rule": "Allow simultaneous alpha and vertical receiver production",
+      "example": "Lamb/Pickens and Chase/Higgins vs TEN",
+      "test": "Conserve team targets and passing yards; test joint outcomes",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TENDET-TE-RECENCY",
+      "rule": "Adjust season TE vulnerability for recent opponent quality and role",
+      "example": "DET season 19.1 vs last4 7.3 TE PPR; Helm low volume",
+      "test": "Reconcile gamebooks and opponent-adjusted trend",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    },
+    {
+      "id": "2026W14-FRI-TENDET-INJURY-OL",
+      "rule": "Model RB health and OL losses jointly; no automatic backup transfer",
+      "example": "Gibbs ankle, Sewell MCL, Vaki/Pacheco contingencies",
+      "test": "Verify inactives and role scenarios",
+      "confidence": "hypothesis",
+      "status": "pending_validation"
+    }
+  ],
+  "board": [
+    {
+      "player": "Carnell Tate",
+      "targets": 9,
+      "receptions": 6,
+      "rec_yards": 91
+    },
+    {
+      "player": "Tony Pollard",
+      "carries": 19,
+      "rush_yards": 73,
+      "rec_yards": 27,
+      "combined_yards": 100
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "rush_yards": 108,
+      "rec_yards": 35,
+      "combined_yards": 143,
+      "conditional": "healthy unrestricted",
+      "scenarios": [
+        {
+          "rush": 76,
+          "rec": 25
+        },
+        {
+          "rush": 48,
+          "rec": 16
+        }
+      ]
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "rec_yards": 98,
+      "receptions": 7
+    },
+    {
+      "player": "Jameson Williams",
+      "rec_yards": 75,
+      "receptions": 4
+    },
+    {
+      "player": "Gunnar Helm",
+      "targets": 4,
+      "receptions": 2.7,
+      "rec_yards": 24
+    },
+    {
+      "player": "Sam LaPorta",
+      "targets": 5.5,
+      "receptions": 3.7,
+      "rec_yards": 39
+    }
+  ],
+  "notes": [
+    "Analytical not native SIM; no calibrated probabilities or synchronized market lock.",
+    "Verify alignment, route destinations, QB pressure splits, directional rushing, final injuries.",
+    "Gibbs six-game subset omits W12; no continuous rolling claim.",
+    "Grade immutable forecasts postgame and validate lessons before production recall."
+  ]
+}

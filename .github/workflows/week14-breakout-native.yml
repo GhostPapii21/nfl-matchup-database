@@ -1,0 +1,37 @@
+name: Week 14 breakout native simulation
+on:
+  push:
+    branches: [research/week14-friday-lessons-20261211]
+    paths:
+      - .github/workflows/week14-breakout-native.yml
+      - engines/sim_v7/cli.py
+      - engines/sim_v7/lesson_gate.py
+      - engines/sim_v7/tests/test_lesson_gate.py
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [2026_14_NO_CAR, 2026_14_TEN_DET, 2026_14_CHI_MIA, 2026_14_BUF_GB, 2026_14_TB_BAL, 2026_14_ATL_CLE, 2026_14_IND_PHI, 2026_14_DEN_NYJ, 2026_14_HOU_WAS]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-test.txt scipy
+      - name: Native simulation with mandatory recall
+        run: |
+          mkdir -p runs/week14-breakout
+          set -o pipefail
+          python -m engines.sim_v7.cli run --game ${{ matrix.game }} --n 100000 --seed 20261211 --cutoff 2026-12-11 --as-of 2026-12-11T15:51:00Z --out runs/week14-breakout 2>&1 | tee runs/week14-breakout/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breakout-${{ matrix.game }}
+          path: runs/week14-breakout/
