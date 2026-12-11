@@ -50,4 +50,4 @@ def test_nonfinite_weather_values_are_ignored():
     payload["weather"]["at_kickoff"]["wind_mph"] = float("nan")
     payload["weather"]["during_game"]["wind_mph_max"] = "Infinity"
     result = build_weather_context(payload, now=datetime(2026, 12, 11, 12, tzinfo=timezone.utc))
-    assert result["risk_flags"] == {"PRECIP_50_PLUS", "COLD_32_OR_BELOW"}
+    assert set(result["risk_flags"]) == {"PRECIP_50_PLUS", "COLD_32_OR_BELOW"}
