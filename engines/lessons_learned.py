@@ -181,6 +181,8 @@ def ready_from_evidence(lesson):
 
 
 def how_he_learned(lesson):
+    if lesson.get("how_learned") and str(lesson.get("signal_id", "")).endswith("_comes_back"):
+        return lesson["how_learned"]
     hits = lesson["support_n"]
     misses = lesson["oppose_n"]
     baseline = lesson.get("holdout_brier_baseline")

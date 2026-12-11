@@ -247,6 +247,27 @@ TRACK_SIGNALS = {
     "soft_defense_back_clears_average": {"engine": "rushing_yards", "role": "rusher", "direction": 1, "claim": "A running back facing a defense that has already allowed more rushing yards to backs than the league clears his own prior rushing average."},
 }
 ALL_SIGNALS = {**QB_SIGNALS, **TRACK_SIGNALS}
+
+
+def _reversion_claim(signal_id, spec):
+    return (
+        "The misses were the lesson on "
+        + signal_id.replace("_", " ")
+        + ". "
+        + spec["claim"]
+        + " That call lost. The next result comes back under the trailing mean more often than it repeats."
+    )
+
+
+for _signal_id, _spec in list(ALL_SIGNALS.items()):
+    ALL_SIGNALS[_signal_id + "_comes_back"] = {
+        "engine": _spec["engine"],
+        "role": _spec["role"],
+        "direction": -_spec["direction"],
+        "claim": _reversion_claim(_signal_id, _spec),
+        "corrects": _signal_id,
+    }
+
 SHRINK_K = 8.0
 MIN_SUPPORT = 8
 MIN_WEEKS = 3
