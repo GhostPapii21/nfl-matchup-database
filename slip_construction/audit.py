@@ -16,7 +16,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .common import (REPORTS, ROOT, TD_MARKETS, UNKNOWN, dump, fnum, guard_output, now_et,
+from .common import (PKG, REPORTS, ROOT, TD_MARKETS, UNKNOWN, dump, fnum, guard_output, now_et,
                      provenance, rate)
 
 THRESHOLDS = {
@@ -32,6 +32,8 @@ THRESHOLDS = {
     "leg_bloat_low_conviction_p": 0.60,# ... each miss had model p < 0.60 (unknown p => candidate only)
     "redundant_min_slips": 2,          # same missed leg (date, player, market, rung, side) on 2+ slips
     "script_big_spread": 7.0,          # underdog RB rush over with spread >= 7 conflicts with script
+    "under_cushion_vs_total": 7.0,     # a game-under rung 7+ pts above the market total is a cushion leg, not a script conflict
+    "player_market_min_slips": 3,      # same player+market (any rung) missed on 3+ slips => redundant_exposure
 }
 STRUCTURAL = ["over_reach_vs_projection", "game_script_conflict", "leg_bloat", "redundant_exposure"]
 BUCKETS = STRUCTURAL + ["projection_miss"]
@@ -45,6 +47,7 @@ DEFAULT_SOURCES = {
     "history_board_tickets": RICO / "data" / "history_board_tickets.csv",
     "history_tickets": RICO / "data" / "history_tickets.csv",
     "research_slips_glob": ROOT / "grading" / "results",
+    "normalized_glob": PKG / "data",   # settled_*.json in the normalized schema (README)
 }
 
 
@@ -202,8 +205,16 @@ def leg_bucket(leg: dict) -> str:
     return UNKNOWN
 
 
+def pkey(leg: dict) -> str:
+    return leg.get("player_resolved") or leg["player"]
+
+
 def leg_key(slip: dict, leg: dict) -> tuple:
-    return (slip["date"], leg["player"], leg["market"], leg["threshold"], leg["side"])
+    return (slip["date"], pkey(leg), leg["market"], leg["threshold"], leg["side"])
+
+
+def pm_key(slip: dict, leg: dict) -> tuple:
+    return (slip["date"], pkey(leg), leg["market"])
 
 
 def script_conflicts(legs: list) -> list:
@@ -214,7 +225,9 @@ def script_conflicts(legs: list) -> list:
     for g, ls in games.items():
         if g == UNKNOWN:
             continue
-        under = any(l["market"] in ("game_under", "total") and l["side"] == "under" for l in ls)
+        under = any(l["market"] in ("game_under", "total") and l["side"] == "under" and not (
+            l.get("total") is not None and l.get("threshold") is not None
+            and l["threshold"] - l["total"] >= THRESHOLDS["under_cushion_vs_total"]) for l in ls)
         overs = [l for l in ls if l["side"] == "over" and l["market"] not in ("game_under", "total")]
         if under and len(overs) >= 2:
             out.append(f"{g}: game-total under stacked with {len(overs)} player overs")
@@ -229,10 +242,13 @@ def script_conflicts(legs: list) -> list:
 
 
 def classify(slips: list) -> list:
-    exposure = Counter()
+    exposure, pm_miss = Counter(), defaultdict(set)
     for s in slips:
+        for k in {leg_key(s, l) for l in s["legs"]}:
+            exposure[k] += 1
         for l in s["legs"]:
-            exposure[leg_key(s, l)] += 1
+            if l["result"] == "miss" and s["status"] == "lost":
+                pm_miss[pm_key(s, l)].add(s["slip_id"])
     records = []
     for s in slips:
         rec = {k: s.get(k) for k in ("slip_id", "source", "date", "status", "status_basis", "odds", "boost", "timing")}
@@ -265,10 +281,13 @@ def classify(slips: list) -> list:
                 attrib["leg_bloat"] += len(misses)
             else:
                 rec["evidence"]["leg_bloat_candidate"] = "5+ legs lost by 1-2 legs; miss conviction unknown or >= 0.60"
-        red = [l for l in misses if exposure[leg_key(s, l)] >= THRESHOLDS["redundant_min_slips"]]
+        red = [l for l in misses if exposure[leg_key(s, l)] >= THRESHOLDS["redundant_min_slips"]
+               or len(pm_miss[pm_key(s, l)]) >= THRESHOLDS["player_market_min_slips"]]
         if red:
             attrib["redundant_exposure"] += len(red)
-            rec["evidence"]["redundant_legs"] = [f"{l['player']} {l['market']} {l['threshold']} on {exposure[leg_key(s, l)]} slips" for l in red]
+            rec["evidence"]["redundant_legs"] = [
+                f"{pkey(l)} {l['market']} {l['threshold']}: same rung on {exposure[leg_key(s, l)]} slips; "
+                f"player+market missed on {len(pm_miss[pm_key(s, l)])} lost slips" for l in red]
         rec["buckets"] = [b for b in BUCKETS if attrib[b]]
         rec["projection_coverage_complete"] = bool(misses) and all(b != UNKNOWN for b in lb)
         if not rec["projection_coverage_complete"]:
@@ -321,6 +340,8 @@ def build_report(slips: list, records: list, sources: list) -> dict:
             "multilabel_counts": {b: sum(b in r["buckets"] for r in lost) for b in BUCKETS},
             "leg_bloat_candidates_n": sum("leg_bloat_candidate" in r["evidence"] for r in lost),
         },
+        "redundant_exposure_detail": sorted({e for r in lost for e in r["evidence"].get("redundant_legs", [])}),
+        "rule_violations": [{"slip_id": s["slip_id"], "flags": s["rule_flags"]} for s in slips if s.get("rule_flags")],
         "hit_rate_by_leg_count": by_lc,
         "leg_hit_rate_by_cushion": {k: rate(v[0], v[1]) for k, v in sorted(cush.items())},
         "notes": [
@@ -357,6 +378,10 @@ def to_markdown(rep: dict) -> str:
           "", "| bucket | primary (n) | any label (n) |", "|---|---|---|"]
     for b in BUCKETS + ["insufficient_projection_data"]:
         L.append(f"| {b} | {lo['primary_counts'].get(b, 0)} | {lo['multilabel_counts'].get(b, '-')} |")
+    if rep.get("redundant_exposure_detail"):
+        L += ["", "## Redundant exposure (missed legs repeated across slips)"] + [f"- {e}" for e in rep["redundant_exposure_detail"]]
+    if rep.get("rule_violations"):
+        L += ["", "## Slip-rule violations"] + [f"- {v['slip_id']}: {', '.join(v['flags'])}" for v in rep["rule_violations"]]
     L += ["", "## Slip hit rate by leg count", "| legs | won/settled |", "|---|---|"]
     for k, v in rep["hit_rate_by_leg_count"].items():
         L.append(f"| {k} | {_fmt(v)} |")
@@ -374,9 +399,15 @@ def default_slips():
     slips += load_history(S["history_legs"], [S["history_board_tickets"], S["history_tickets"]])
     rs, used = load_research_slips(S["research_slips_glob"])
     slips += rs
+    norm = sorted(S["normalized_glob"].glob("settled_*.json")) if S["normalized_glob"].exists() else []
+    for p in norm:
+        slips += load_normalized(p)
     srcs = [provenance(S[k], sum(1 for _ in open(S[k])) - 1) for k in
             ("dec06_graded", "history_legs", "history_board_tickets", "history_tickets")]
     srcs += [provenance(p, None) for p in used]
+    for p in norm:
+        d = json.loads(p.read_text())
+        srcs.append({**provenance(p, len(d["slips"])), "origin": d.get("source", UNKNOWN)})
     return slips, srcs
 
 
