@@ -26,7 +26,7 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse, csv, glob, gzip, importlib.util, json, os, subprocess, sys, time
+import argparse, csv, glob, gzip, importlib.util, json, math, os, re, subprocess, sys, time
 from datetime import datetime, timezone, timedelta
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -100,6 +100,16 @@ def _latest(pattern: str):
     return files[-1] if files else None
 
 
+def _sim_pin(repo: str):
+    """Read sim_v7's 2026 pbp input from engines/sim_v7/data.py without importing the engine."""
+    try:
+        txt = open(os.path.join(repo, "engines", "sim_v7", "data.py")).read()
+    except OSError:
+        return None
+    m = re.search(r'2026:\s*"([^"]+)"', txt)
+    return m.group(1) if m else None
+
+
 def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
     """LIVE = present and dated before the slate; STALE = present but behind; UNKNOWN = not found. Never zero-filled."""
     L = {}
@@ -114,10 +124,11 @@ def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
         put("play_by_play", "LIVE", pbp, pulled, os.path.basename(pbp) + "; filtered to game_date < slate date for walk-forward")
     else:
         put("play_by_play", "UNKNOWN")
-    sim_pin = "pbp_2026_w1_12_pulled_20261201T1507Z.parquet"
-    put("sim_v7_pbp_pin", "STALE" if pbp and sim_pin not in pbp else "LIVE",
-        os.path.join(nv, sim_pin), "2026-12-01 10:07 AM ET",
-        "sim_v7 data.py pins 2026 pbp to w1-12; changing the pin is a model-input change (needs Rico's OK)")
+    sim_pin = _sim_pin(repo)
+    pin_pulled = sim_pin.split("pulled_")[-1].replace(".parquet", "") if sim_pin else "unknown"
+    put("sim_v7_pbp_pin", "UNKNOWN" if not sim_pin else ("STALE" if pbp and os.path.basename(sim_pin) not in pbp else "LIVE"),
+        os.path.join(repo, sim_pin) if sim_pin else None, pin_pulled,
+        "sim_v7 data.py PBP_FILES[2026] = %s (W1-13 input approved by Rico Dec 11 2026 4:41 PM ET)" % (os.path.basename(sim_pin) if sim_pin else "unknown"))
     sharp = sorted(glob.glob(os.path.join(BOX, "rcv-layer", "data", "sharp_weekly", "20*")))
     sharp_pub = os.path.join(repo, "data", "coverage", "sharp_public_team_scouting_2026.json")
     cov_src = None
@@ -195,8 +206,11 @@ def store_overlay(row_base: dict, date: str) -> dict:
         o = mod.shadow_overlay(row_base, date)
     except Exception as ex:
         return {"available": False, "error": repr(ex)[:200]}
+    sh = o.get("shadow") or {}
     return {"available": True, "fired": [f.get("id") for f in o.get("fired", [])],
-            "flags": [(f.get("id"), f.get("kind")) for f in o.get("flags", [])], "shift_p": (o.get("shadow") or {}).get("shift_p")}
+            "fired_detail": [{k: f.get(k) for k in ("id", "delta_log", "b", "fit_through_date", "pulls_toward", "reason")} for f in o.get("fired", [])],
+            "flags": [(f.get("id"), f.get("kind")) for f in o.get("flags", [])], "shift_p": sh.get("shift_p"),
+            "shift_log_value": sh.get("shift_log_value", 0.0) or 0.0}
 
 
 def _ev_date(l):
@@ -507,8 +521,15 @@ def assess_game(g, sim, lessons, slip, layers) -> dict:
             opp = home if p["team"] == away else away
             ov = overlay(pid, opp, mk, base, lessons)
             line = book_line(b, p["name"], mk)
+            num_line = line.get("line") if isinstance(line, dict) and isinstance(line.get("line"), (int, float)) else None
             so = store_overlay({"market": STORE_MARKET.get(mk, mk), "subject_role": p["pos"], "subject_id": pid, "team": p["team"],
-                                "opponent": opp, "value": base, "engine": "sim_v7"}, b["game"]["date"])
+                                "opponent": opp, "value": base, "line": num_line, "engine": "sim_v7"}, b["game"]["date"])
+            sl = so.get("shift_log_value", 0.0) if so.get("available") else 0.0
+            if sl and ov["overlay_median"] is not None:
+                # fitted store lessons (market_gap pulls toward the book line; capped +-0.03 log in the loader)
+                ov["overlay_median"] = round((max(ov["overlay_median"], 0) + 1) * math.exp(sl) - 1, 2)
+                ov["shift_pct"] = round((1 + ov["shift_pct"]) * math.exp(sl) - 1, 4)
+                ov["why"] += "; store: " + ", ".join("%s %+.4f log%s" % (f["id"], f["delta_log"] or 0, " (pulls toward %s line)" % line.get("book") if f.get("pulls_toward") else "") for f in so.get("fired_detail", []) if f.get("delta_log") is not None)
             rows.append({"player": p["name"], "player_id": pid, "team": p["team"], "pos": p["pos"], "market": mk,
                          "baseline": dict(p["median"]), "baseline_ref": base,
                          "overlay": ov["overlay_median"], "shift_pct": ov["shift_pct"], "lessons_fired": ov["fired"], "why": ov["why"],
