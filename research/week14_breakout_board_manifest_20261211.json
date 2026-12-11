@@ -1547,5 +1547,283 @@
     "later_tb_bal_projection_rec_yards": 38,
     "status": "CONFLICT_PRESERVED",
     "note": "TB-BAL intake labels 46 as the prior external estimate; comparison board uses 38."
+  },
+  "weather_review_as_of": "2026-12-11T16:39:40Z",
+  "weather_inputs": [
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "game_card_sha": "b372dbe018e1896f64ac467498ca22feaa782775",
+      "roof": "outdoors",
+      "stadium_id": "CLE00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/CLE/83,65/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:12+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 49,
+        "wind_mph": 14,
+        "wind_dir": "S",
+        "precip_chance_pct": 89,
+        "summary": "Light Rain"
+      },
+      "during_game": {
+        "temp_f_min": 48,
+        "wind_mph_max": 14,
+        "precip_chance_pct_max": 89
+      },
+      "flags": [
+        "PRECIP_50_PLUS"
+      ],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Outdoor forecast: light rain likely (89% kickoff precipitation chance), 49°F, sustained wind 14 mph.",
+        "Potential grip/footing and catch/depth disruption; no automatic projection change."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "game_card_sha": "a0cd958dfec02590a8e4b240e0d7f2af79df401b",
+      "roof": "outdoors",
+      "stadium_id": "NYC01",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/OKX/30,46/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:20+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 54,
+        "wind_mph": 8,
+        "wind_dir": "S",
+        "precip_chance_pct": 0,
+        "summary": "Sunny"
+      },
+      "during_game": {
+        "temp_f_min": 54,
+        "wind_mph_max": 8,
+        "precip_chance_pct_max": 0
+      },
+      "flags": [],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Mostly sunny, 54°F, 8 mph, 0% precipitation.",
+        "No notable adverse weather signal in this snapshot."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "game_card_sha": "423d381ebf61774442843feeccb0cd0682bd9acd",
+      "roof": "outdoors",
+      "stadium_id": "WAS00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/LWX/102,73/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:24+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 56,
+        "wind_mph": 9,
+        "wind_dir": "S",
+        "precip_chance_pct": 0,
+        "summary": "Mostly Sunny"
+      },
+      "during_game": {
+        "temp_f_min": 56,
+        "wind_mph_max": 9,
+        "precip_chance_pct_max": 0
+      },
+      "flags": [],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Mostly sunny, 56°F, 9 mph, 0% precipitation.",
+        "No notable adverse weather signal in this snapshot."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "game_card_sha": "ebe9877ba38279db52e9c022e36c2efb6314a3d0",
+      "roof": "outdoors",
+      "stadium_id": "PHI00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/PHI/50,76/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:29+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 55,
+        "wind_mph": 10,
+        "wind_dir": "S",
+        "precip_chance_pct": 0,
+        "summary": "Sunny"
+      },
+      "during_game": {
+        "temp_f_min": 54,
+        "wind_mph_max": 10,
+        "precip_chance_pct_max": 0
+      },
+      "flags": [],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Sunny, 55°F, 10 mph, 0% precipitation.",
+        "No notable adverse weather signal in this snapshot."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "game_card_sha": "a838d9f5cb4061c9f1632daa14648ffb15b10be4",
+      "roof": "dome",
+      "stadium_id": "DET00",
+      "weather_status": "INDOOR",
+      "source": null,
+      "source_url": null,
+      "retrieved_utc": null,
+      "kickoff_utc": null,
+      "at_kickoff": null,
+      "during_game": null,
+      "flags": [],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Dome; outdoor weather is not applicable to the game environment.",
+        "No weather adjustment."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "game_card_sha": "067c05c53bd771139939d5bc488077abe8a0415f",
+      "roof": "outdoors",
+      "stadium_id": "MIA00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/MFL/107,58/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:16+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 81,
+        "wind_mph": 21,
+        "wind_dir": "SE",
+        "precip_chance_pct": 46,
+        "summary": "Chance Rain Showers"
+      },
+      "during_game": {
+        "temp_f_min": 80,
+        "wind_mph_max": 21,
+        "precip_chance_pct_max": 46
+      },
+      "flags": [
+        "WIND_15_PLUS"
+      ],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Outdoor forecast: 81°F, wind up to 21 mph, 46% kickoff precipitation chance; chance of showers.",
+        "Wind can affect deep passing and kicking; precipitation remains uncertain. No automatic projection change."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "game_card_sha": "1a69af7a32450f16db7dbc3abaf840795b739df4",
+      "roof": "outdoors",
+      "stadium_id": "CAR00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/GSP/118,65/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:37+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 57,
+        "wind_mph": 5,
+        "wind_dir": "E",
+        "precip_chance_pct": 33,
+        "summary": "Chance Light Rain"
+      },
+      "during_game": {
+        "temp_f_min": 57,
+        "wind_mph_max": 5,
+        "precip_chance_pct_max": 61
+      },
+      "flags": [
+        "PRECIP_50_PLUS"
+      ],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Outdoor forecast: 57°F, 5 mph; kickoff precipitation chance 33%, during-game maximum 61%, chance of light rain.",
+        "Monitor later-game wetness and ball handling; no automatic projection change."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_TB_BAL",
+      "game_card_sha": "166538adc86732acb90780ac8e9a55bb0d5cd2cf",
+      "roof": "outdoors",
+      "stadium_id": "BAL00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/LWX/109,90/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:48:42+00:00",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "at_kickoff": {
+        "temp_f": 55,
+        "wind_mph": 9,
+        "wind_dir": "S",
+        "precip_chance_pct": 0,
+        "summary": "Mostly Sunny"
+      },
+      "during_game": {
+        "temp_f_min": 55,
+        "wind_mph_max": 9,
+        "precip_chance_pct_max": 0
+      },
+      "flags": [],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Mostly sunny, 55°F, 9 mph, 0% precipitation.",
+        "No notable adverse weather signal in this snapshot."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "game_card_sha": "6066728b70319dbe34cca8057c04d9fe23d121d8",
+      "roof": "outdoors",
+      "stadium_id": "GNB00",
+      "weather_status": "OK",
+      "source": "US National Weather Service hourly forecast",
+      "source_url": "https://api.weather.gov/gridpoints/GRB/78,31/forecast/hourly",
+      "retrieved_utc": "2026-12-11T11:49:03+00:00",
+      "kickoff_utc": "2026-12-14T01:20:00+00:00",
+      "at_kickoff": {
+        "temp_f": 30,
+        "wind_mph": 3,
+        "wind_dir": "SW",
+        "precip_chance_pct": 0,
+        "summary": "Partly Cloudy"
+      },
+      "during_game": {
+        "temp_f_min": 27,
+        "wind_mph_max": 3,
+        "precip_chance_pct_max": 0
+      },
+      "flags": [
+        "FREEZING"
+      ],
+      "observed_at_utc": "2026-12-11T16:39:40Z",
+      "context": [
+        "Outdoor forecast: 30°F at kickoff, 27°F minimum, 3 mph, 0% precipitation.",
+        "Cold, dry and low-wind: note cold grip/footing/kicking context; do not infer lower volume or change efficiency without validated evidence."
+      ],
+      "weather_adjustment": "NONE—SIM V7 weather consumption not verified; these are explanatory environment inputs only."
+    }
+  ],
+  "weather_model_contract": {
+    "weather_card_coverage": "9/9 cards contain a measured NWS forecast or explicit indoor status",
+    "engine_consumption": "NOT_VERIFIED_IN_SIM_V7",
+    "projection_changes_applied": false,
+    "refresh_required_before_kickoff": true,
+    "notes": "Weather is recorded as game-environment context. No numerical yardage, catch-rate, scoring, or volume modifier was applied because the SIM V7 path does not verify weather consumption and no weather-specific adjustment was validated for this board."
   }
 }
