@@ -2,6 +2,9 @@ name: Autonomous learning research
 
 on:
   workflow_dispatch:
+  schedule:
+    # Sundays in January 2027, 13:00 UTC. That month is the domain-transfer run.
+    - cron: "0 13 * 1 0"
   push:
     branches: [research/autonomous-learning-20261206]
     paths:
@@ -39,6 +42,10 @@ on:
       - "tests/test_gradient_adapt.py"
       - "tests/test_autonomous_learning.py"
       - "research/learning_memory/**"
+      - "engines/learning_quarantine.py"
+      - "engines/sunday_breakdown.py"
+      - "workflows/prompts/sunday_correlation_lesson/**"
+      - "tests/test_learning_quarantine.py"
       - ".github/workflows/autonomous-learning.yml"
 
 permissions:
@@ -54,6 +61,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Research learning tests
-        run: python -m pip install --disable-pip-version-check pytest && python -m pytest -q tests/test_autonomous_learning.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py
+        run: python -m pip install --disable-pip-version-check pytest && python -m pytest -q tests/test_autonomous_learning.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py tests/test_learning_quarantine.py engines/sim_v7/tests/test_lesson_draw.py engines/sim_v7/tests/test_lesson_gate.py
       - name: Same learning cycle Render runs
         run: python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json
+      - name: Domain transfer and Sunday memory breakdown
+        run: python -m engines.learning_quarantine --ledger research/learning_memory/ledger.json --write && python -m engines.sunday_breakdown --ledger research/learning_memory/ledger.json --identity research/team_identity_2026_w01_w12.json --out research/sunday_breakdown_latest.json
