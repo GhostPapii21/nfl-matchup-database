@@ -23,6 +23,16 @@ def _number(value):
     return result if math.isfinite(result) else None
 
 
+def _clean(value):
+    if isinstance(value, dict):
+        return {str(k): _clean(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_clean(v) for v in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
 def _timestamp(value):
     if not isinstance(value, str) or not value.strip():
         return None
@@ -76,16 +86,18 @@ def build_weather_context(board: dict, *, now: datetime | None = None) -> dict:
         status = "AVAILABLE_STALE"
 
     source_snapshot = {
+        "status": weather.get("status"),
         "source": weather.get("source"),
         "source_url": weather.get("url"),
         "retrieved_utc": weather.get("retrieved_utc"),
         "kickoff_utc": weather.get("kickoff_utc"),
         "roof": roof or None,
-        "at_kickoff": kickoff,
-        "during_game": during,
+        "at_kickoff": _clean(kickoff),
+        "during_game": _clean(during),
         "provider_flags": weather.get("flags") or [],
     }
-    canonical = json.dumps(source_snapshot, sort_keys=True, separators=(",", ":"), default=str)
+    source_snapshot = _clean(source_snapshot)
+    canonical = json.dumps(source_snapshot, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
     return {
         "schema": SCHEMA,
         "status": status,
@@ -97,8 +109,8 @@ def build_weather_context(board: dict, *, now: datetime | None = None) -> dict:
         "freshness_limit_hours": MAX_AGE_HOURS,
         "roof": roof or None,
         "indoor": indoor,
-        "at_kickoff": kickoff,
-        "during_game": during,
+        "at_kickoff": _clean(kickoff),
+        "during_game": _clean(during),
         "risk_flags": flags,
         "forecast_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
         "simulation_use": "INPUT_HASH_AND_CONTEXT",
