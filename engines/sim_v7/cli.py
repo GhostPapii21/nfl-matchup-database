@@ -859,7 +859,8 @@ def main(argv=None):
                 raise ValueError("mandatory pregame lesson recall missing")
             with open(board_path) as board_file:
                 board = json.load(board_file)
-            receipt, forecast_at, kickoff = receipt_for_board(gid, board, a.as_of)
+            receipt, forecast_at, kickoff = receipt_for_board(
+                gid, board, a.as_of, repo=D.REPO)
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
                                 as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
                                 lesson_recall=receipt, require_lesson_recall=True,
