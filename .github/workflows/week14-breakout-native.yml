@@ -2,7 +2,11 @@ name: Week 14 breakout native simulation
 on:
   push:
     branches: [research/week14-friday-lessons-20261211]
-    paths: [.github/workflows/week14-breakout-native.yml]
+    paths:
+      - .github/workflows/week14-breakout-native.yml
+      - engines/sim_v7/cli.py
+      - engines/sim_v7/lesson_gate.py
+      - engines/sim_v7/tests/test_lesson_gate.py
 permissions:
   contents: read
 jobs:
