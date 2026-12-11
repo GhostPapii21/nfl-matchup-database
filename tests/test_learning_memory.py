@@ -210,6 +210,9 @@ def test_nine_games_cannot_quarantine_and_ten_consistent_losses_can():
     assert report["recommendation"] == "quarantine"
     assert current_lessons(doc)[0]["status"] == "quarantined"
     assert len(doc["lesson_reviews"]) == 2
+    replay = review_lesson(doc, lesson["lesson_id"], as_of="2026-10-21T00:00:00Z")
+    assert replay["review_id"] == report["review_id"]
+    assert len(doc["lesson_reviews"]) == 2
 
 
 def test_ten_successes_or_mixed_results_do_not_auto_quarantine():
