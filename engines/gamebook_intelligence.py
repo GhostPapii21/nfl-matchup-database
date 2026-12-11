@@ -26,6 +26,7 @@ from engines.learning_memory import (
     TRACK_SIGNALS,
     append_lesson,
 )
+from engines.learning_quarantine import domain_ready
 
 GAMEBOOK_ROOT = Path("data/gamebooks/2026")
 FILM_PATH = Path("research/film_learning_2026/w01_w12_evidence.json")
@@ -459,7 +460,12 @@ def gate_signal(rows, signal_id, source_sha):
     gradient_train = [{"x": row["features"]["prior_rate"] - row["features"]["league_rate"], "y": row["y"], "baseline": 0.5} for row in gradient_rows if row["split"] == "train"]
     gradient_hold = [{"x": row["features"]["prior_rate"] - row["features"]["league_rate"], "y": row["y"], "baseline": 0.5} for row in gradient_rows if row["split"] == "holdout"]
     fitted = fit(spec["engine"], spec["role"], gradient_train, gradient_hold)
-    improved = brier_improved and fitted["updated"]
+    improved = domain_ready(
+        brier_improved=brier_improved,
+        support_n=support,
+        oppose_n=oppose,
+        pregame_safe=signal_id not in NOT_PREGAME,
+    )
     evidence_as_of = _plus(max(row["kickoff"] for row in train), 4)
     evidence = {
         "signal_id": signal_id,

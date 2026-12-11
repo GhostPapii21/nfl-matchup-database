@@ -32,6 +32,7 @@ from engines.film_archive import learning_access
 from engines.film_analyze import analysis_summary
 from engines.film_watch import watch_pending, watch_status
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
+from engines.learning_quarantine import isolate, load_prompt, promote_eligible
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
 CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
@@ -133,7 +134,15 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             "projection_ready": False,
             "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
         }
-    film_gov = film_governance()
+    try:
+        film_gov = film_governance()
+    except RuntimeError as exc:
+        film_gov = {
+            "pass": False,
+            "quarantined": True,
+            "reason": str(exc),
+            "projection_ready": False,
+        }
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
     for row in doc["grades"]:
@@ -152,6 +161,9 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
     checks = constraint_checklist(doc, meta)
     if not checks["passed"]:
         raise RuntimeError("constraint checklist failed: " + json.dumps(checks, sort_keys=True))
+    prompt = load_prompt()
+    transferred = promote_eligible(doc)
+    quarantine = isolate(doc)
     active = sorted({row["signal_id"] for row in current_lessons(doc) if row["status"] == "active"})
     quarantined = sorted(row["signal_id"] + ":" + row["subject_id"] for row in current_lessons(doc) if row["status"] == "quarantined")
     receipt = {
@@ -163,6 +175,13 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "graded": graded_n,
         "active_signals": active,
         "quarantined": quarantined,
+        "transferred": [row["signal_id"] for row in transferred],
+        "quarantine": {
+            "in_domain": quarantine["in_domain"],
+            "transfer_ready": quarantine["transfer_ready"],
+            "quarantined": quarantine["quarantined"],
+        },
+        "learning_prompt": prompt,
         "recurring": recurring(doc),
         "checklist": checks,
         "time_basis": "week_index_proxy_not_official_kickoff",

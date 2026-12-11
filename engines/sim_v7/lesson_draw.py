@@ -68,24 +68,37 @@ def recall_defenses(game_id, forecast_at, kickoff, ledger_path, card_path=CARD):
 
 
 def draw_for(receipts, features):
-    """Map each defense to the applied inside-back shift. Anything not applied is zero."""
+    """Map each defense to the lessons recall marked applied.
+
+    inside_rb_shift stays the one inside-back factor the points path already
+    uses. memory_shift is every applied lesson, still capped at 0.03.
+    A quarantined lesson is not in the receipt as applied, so it stays out.
+    """
     out = {}
     for team, receipt in receipts.items():
         shift = 0.0
+        memory = 0.0
         applied = []
+        memory_applied = []
         for row in receipt.get("lessons") or []:
             if row["disposition"] != "applied":
                 continue
+            piece = authorized_shift(row, features[team][row["signal_id"]])
+            memory += piece
+            memory_applied.append(row["signal_id"])
             if row["signal_id"] != "inside_receiving_back_strength_persists":
                 continue
-            shift += authorized_shift(row, features[team][row["signal_id"]])
+            shift += piece
             applied.append(row["signal_id"])
         shift = max(-MAX_SHIFT, min(MAX_SHIFT, shift))
+        memory = max(-MAX_SHIFT, min(MAX_SHIFT, memory))
         out[team] = {
             "inside_rb_shift": shift,
             "applied": applied,
-            "production_weight": shift,
-            "production_weight_changed": shift != 0.0,
+            "memory_shift": memory,
+            "memory_applied": memory_applied,
+            "production_weight": memory,
+            "production_weight_changed": memory != 0.0,
             "projection_ready": False,
         }
     return out
