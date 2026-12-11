@@ -33,6 +33,7 @@ from engines.film_analyze import analysis_summary
 from engines.film_watch import watch_pending, watch_status
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
 from engines.learning_quarantine import isolate, load_prompt, promote_eligible
+from engines.lessons_learned import catalog as learned_catalog
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
 CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
@@ -166,6 +167,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
     quarantine = isolate(doc)
     active = sorted({row["signal_id"] for row in current_lessons(doc) if row["status"] == "active"})
     quarantined = sorted(row["signal_id"] + ":" + row["subject_id"] for row in current_lessons(doc) if row["status"] == "quarantined")
+    learned = learned_catalog(doc)
     receipt = {
         "status": "RESEARCH_ONLY",
         "executor": execution_target(),
@@ -182,6 +184,12 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             "quarantined": quarantine["quarantined"],
         },
         "learning_prompt": prompt,
+        "learned": {
+            "learned_count": learned["learned_count"],
+            "ready_for_sunday": learned["ready_for_sunday"],
+            "still_to_learn": learned["still_to_learn_count"],
+            "new_lessons_blocked": False,
+        },
         "recurring": recurring(doc),
         "checklist": checks,
         "time_basis": "week_index_proxy_not_official_kickoff",
