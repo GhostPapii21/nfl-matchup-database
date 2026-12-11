@@ -2,7 +2,7 @@
  "title": "Slip Construction vs Projection Accuracy Report",
  "mode": "SHADOW / REPORT ONLY",
  "projection_ready": false,
- "generated_et": "2026-12-11 01:33 PM ET",
+ "generated_et": "2026-12-11 01:35 PM ET",
  "thresholds": {
   "over_reach_ratio": 1.0,
   "over_reach_p": 0.5,
@@ -12,7 +12,9 @@
   "leg_bloat_max_misses": 2,
   "leg_bloat_low_conviction_p": 0.6,
   "redundant_min_slips": 2,
-  "script_big_spread": 7.0
+  "script_big_spread": 7.0,
+  "under_cushion_vs_total": 7.0,
+  "player_market_min_slips": 3
  },
  "sources": [
   {
@@ -44,52 +46,86 @@
    "sha256": "674e72e2e63703360cae59d0385d690b82540e5977e67b89a8d08d6677198e2e",
    "committed_et": "2026-11-13 03:29 AM ET",
    "rows": null
+  },
+  {
+   "path": "slip_construction/data/settled_fd_20261210_min_ne.json",
+   "sha256": "1651607d7d3f071325da2780322973fd0d9aa0d2aa6aa16826deffa8729083dd",
+   "committed_et": "2026-12-11 01:35 PM ET",
+   "rows": 6,
+   "origin": "Rico FD app screenshots, received 1:33 PM ET Dec 11, 2026 (transcribed by Ghost6)"
   }
  ],
  "slips": {
-  "n": 51,
+  "n": 57,
   "by_status": {
-   "lost": 38,
+   "lost": 44,
    "cashed_out": 3,
    "won": 9,
    "unknown": 1
   }
  },
  "losses": {
-  "lost_n": 38,
-  "classified_n": 3,
-  "insufficient_projection_data_n": 35,
+  "lost_n": 44,
+  "classified_n": 4,
+  "insufficient_projection_data_n": 40,
   "structure_share": {
-   "hit": 3,
-   "n": 3,
+   "hit": 4,
+   "n": 4,
    "rate": 1.0,
    "wilson95": [
-    0.438,
+    0.51,
     1.0
    ]
   },
   "projection_share": {
    "hit": 0,
-   "n": 3,
+   "n": 4,
    "rate": 0.0,
    "wilson95": [
     0.0,
-    0.562
+    0.49
    ]
   },
   "primary_counts": {
    "over_reach_vs_projection": 3,
-   "insufficient_projection_data": 35
+   "insufficient_projection_data": 40,
+   "redundant_exposure": 1
   },
   "multilabel_counts": {
-   "over_reach_vs_projection": 4,
+   "over_reach_vs_projection": 7,
    "game_script_conflict": 4,
    "leg_bloat": 0,
-   "redundant_exposure": 11,
-   "projection_miss": 2
+   "redundant_exposure": 17,
+   "projection_miss": 6
   },
-  "leg_bloat_candidates_n": 6
+  "leg_bloat_candidates_n": 8
  },
+ "redundant_exposure_detail": [
+  "Derrick Henry 2+ TDs td_2plus 2.0: same rung on 5 slips; player+market missed on 3 lost slips",
+  "Jahmyr Gibbs 2+ TDs td_2plus 2.0: same rung on 7 slips; player+market missed on 4 lost slips",
+  "Jahmyr Gibbs td_1h 1.0: same rung on 2 slips; player+market missed on 2 lost slips",
+  "Jaxon Smith-Njigba anytime TD td_anytime 1.0: same rung on 3 slips; player+market missed on 2 lost slips",
+  "Jaxon Smith-Njigba over 18.5 fantasy pts fantasy 19.0: same rung on 2 slips; player+market missed on 1 lost slips",
+  "Jaylen Waddle receptions 6.0: same rung on 2 slips; player+market missed on 2 lost slips",
+  "Josh Allen or James Cook 2+ TDs td_2plus 2.0: same rung on 2 slips; player+market missed on 1 lost slips",
+  "Lamar Jackson or Derrick Henry 2+ TDs td_2plus 2.0: same rung on 2 slips; player+market missed on 1 lost slips",
+  "Mack Hollins rec_yds 15: same rung on 1 slips; player+market missed on 4 lost slips",
+  "Mack Hollins rec_yds 20: same rung on 1 slips; player+market missed on 4 lost slips",
+  "Mack Hollins rec_yds 25: same rung on 2 slips; player+market missed on 4 lost slips",
+  "Matthew Golden over 39.5 rec yds rec_yds 40.0: same rung on 2 slips; player+market missed on 1 lost slips",
+  "Nabers 60+ yds unknown None: same rung on 2 slips; player+market missed on 2 lost slips",
+  "Rhamondre Stevenson rush_rec_yds 50: same rung on 2 slips; player+market missed on 3 lost slips",
+  "Rhamondre Stevenson rush_rec_yds 60: same rung on 1 slips; player+market missed on 3 lost slips",
+  "T.J. Hockenson rec_yds 50: same rung on 2 slips; player+market missed on 2 lost slips"
+ ],
+ "rule_violations": [
+  {
+   "slip_id": "2026-12-10:fd-5",
+   "flags": [
+    "passing_yards_leg_violates_slip_rule"
+   ]
+  }
+ ],
  "hit_rate_by_leg_count": {
   "1": {
    "hit": 0,
@@ -123,11 +159,11 @@
   },
   "5+": {
    "hit": 8,
-   "n": 43,
-   "rate": 0.186,
+   "n": 49,
+   "rate": 0.163,
    "wilson95": [
-    0.097,
-    0.326
+    0.085,
+    0.29
    ]
   },
   "unknown": {
@@ -142,66 +178,75 @@
  },
  "leg_hit_rate_by_cushion": {
   "live_or_unknown_timing:ceiling": {
-   "hit": 14,
-   "n": 17,
-   "rate": 0.824,
+   "hit": 15,
+   "n": 18,
+   "rate": 0.833,
    "wilson95": [
-    0.59,
-    0.938
+    0.608,
+    0.942
    ]
   },
   "live_or_unknown_timing:floor": {
-   "hit": 1,
-   "n": 1,
-   "rate": 1.0,
+   "hit": 8,
+   "n": 10,
+   "rate": 0.8,
    "wilson95": [
-    0.207,
-    1.0
+    0.49,
+    0.943
    ]
   },
   "live_or_unknown_timing:median": {
    "hit": 3,
-   "n": 3,
-   "rate": 1.0,
+   "n": 4,
+   "rate": 0.75,
    "wilson95": [
-    0.438,
-    1.0
+    0.301,
+    0.954
    ]
   },
   "live_or_unknown_timing:unknown": {
-   "hit": 103,
-   "n": 172,
-   "rate": 0.599,
+   "hit": 109,
+   "n": 181,
+   "rate": 0.602,
    "wilson95": [
-    0.524,
-    0.669
+    0.529,
+    0.671
    ]
   },
-  "pregame:floor": {
-   "hit": 3,
-   "n": 3,
-   "rate": 1.0,
-   "wilson95": [
-    0.438,
-    1.0
-   ]
-  },
-  "pregame:median": {
+  "pregame:ceiling": {
    "hit": 0,
-   "n": 1,
+   "n": 3,
    "rate": 0.0,
    "wilson95": [
     0.0,
-    0.793
+    0.562
+   ]
+  },
+  "pregame:floor": {
+   "hit": 7,
+   "n": 9,
+   "rate": 0.778,
+   "wilson95": [
+    0.453,
+    0.937
+   ]
+  },
+  "pregame:median": {
+   "hit": 1,
+   "n": 2,
+   "rate": 0.5,
+   "wilson95": [
+    0.095,
+    0.905
    ]
   },
   "pregame:unknown": {
-   "hit": 31,
-   "n": 37,
-   "rate": 0.838,
+   "hit": 39,
+   "n": 49,
+   "rate": 0.796,
    "wilson95": [
-    0.689,
-    0.923
+    0.664,
+    0.885
    ]
   }
  },
