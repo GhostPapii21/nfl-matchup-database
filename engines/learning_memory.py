@@ -6,9 +6,11 @@ weights or can set projection_ready.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -325,18 +327,30 @@ def save(path, doc):
     doc["schema"] = SCHEMA
     doc["projection_ready"] = False
     _reject_duplicates(doc)
-    if path.exists():
-        old = json.loads(path.read_text())
-        for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"), ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
-            previous = {row[field]: row for row in old.get(key, [])}
-            for row in doc.get(key, []):
-                prior = previous.get(row[field])
-                if prior is not None and prior != row:
-                    raise ValueError(f"immutable {field} mutation")
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(doc, indent=2, sort_keys=True, allow_nan=False) + "\n")
-    os.replace(tmp, path)
+    with path.with_suffix(path.suffix + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists():
+            old = json.loads(path.read_text())
+            for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"),
+                               ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
+                previous = {row[field]: row for row in old.get(key, [])}
+                current = {row[field]: row for row in doc.get(key, [])}
+                if not previous.keys() <= current.keys():
+                    raise ValueError(f"append-only {key} history cannot be deleted or truncated")
+                for ident, prior in previous.items():
+                    if current[ident] != prior:
+                        raise ValueError(f"immutable {field} mutation")
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as handle:
+            tmp = Path(handle.name)
+            try:
+                json.dump(doc, handle, indent=2, sort_keys=True, allow_nan=False)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+                os.replace(tmp, path)
+            finally:
+                tmp.unlink(missing_ok=True)
     return doc
 
 

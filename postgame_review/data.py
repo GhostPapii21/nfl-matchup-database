@@ -36,6 +36,7 @@ CACHE = Path(os.environ.get("POSTGAME_CACHE", "/tmp/postgame_cache"))
 ODDS_BRANCH = os.environ.get("ODDS_HISTORY_BRANCH", "origin/claude/project-thread-4huwmz")
 PBP_DIR = Path(os.environ.get("NFLVERSE_PBP_DIR", "/tmp/nfldata"))   # only a fallback now: every season is in the repo
 GAMES_LEGACY = ROOT / "runs/simv7_wf/games_fresh_20261201.csv"
+PAIRED_DRAWS_DEFAULT = ROOT / "runs/simv7_wf/paired_player_draws.parquet"
 
 PBP_COLS = [
     "game_id", "season", "week", "season_type", "posteam", "defteam", "home_team", "away_team",
@@ -129,6 +130,20 @@ def engines() -> pd.DataFrame:
     for c in ("mc_q", "gr_q"):
         e[c] = [np.asarray(json.loads(x), float) if isinstance(x, str) else np.asarray(x, float) for x in e[c]]
     return e
+
+
+@lru_cache(None)
+def paired_player_draws() -> pd.DataFrame:
+    """Optional immutable long-form trial archive for joint yardage grading.
+
+    Set POSTGAME_PAIRED_DRAWS to a parquet file with the schema enforced by
+    postgame_review.combined_yards.validate_archive. Missing archive means
+    combined forecasts are unavailable; marginal quantiles are never added.
+    """
+    path = Path(os.environ.get("POSTGAME_PAIRED_DRAWS", PAIRED_DRAWS_DEFAULT))
+    if not path.exists():
+        return pd.DataFrame()
+    return pd.read_parquet(path, filters=[("method", "==", "mc"), ("scenario", "==", "unconditional")])
 
 
 @lru_cache(None)

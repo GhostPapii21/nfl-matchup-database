@@ -213,3 +213,15 @@ def test_load_refuses_projection_ready(tmp_path):
     path.write_text(json.dumps(doc))
     with pytest.raises(ValueError):
         load(path)
+
+
+def test_stale_writer_cannot_truncate_newer_memory(tmp_path):
+    path = tmp_path / "ledger.json"
+    save(path, empty_ledger())
+    stale = load(path)
+    newer = load(path)
+    append_lesson(newer, _lesson())
+    save(path, newer)
+    with pytest.raises(ValueError, match="cannot be deleted or truncated"):
+        save(path, stale)
+    assert load(path)["lessons"] == newer["lessons"]
