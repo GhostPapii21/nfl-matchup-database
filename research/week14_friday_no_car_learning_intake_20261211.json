@@ -1,0 +1,164 @@
+{
+  "schema": "research_intake_v1",
+  "date": "2026-12-11",
+  "season": 2026,
+  "week": 14,
+  "matchup": "NO@CAR",
+  "status": "quarantined_unvalidated",
+  "production_activation": false,
+  "simulation_status": "not_executed",
+  "requested_engines": [
+    "Monte Carlo",
+    "GR",
+    "Bias"
+  ],
+  "lessons": [
+    {
+      "id": "2026W14-FRI-NOCAR-1",
+      "rule": "REMATCH-01: first meeting mechanisms not raw outcomes",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-2",
+      "rule": "REMATCH-02: halftime efficiency changes",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-3",
+      "rule": "YAC-01: separate air yards and YAC",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-4",
+      "rule": "PENALTY-01: nullified plays separate",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-5",
+      "rule": "WR-ZERO-01: zero production not zero opportunity",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-6",
+      "rule": "DRIVE-01: late game coaching preferences",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-7",
+      "rule": "REMATCH-QB-01: QB change invalidates automatic target transfer",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-8",
+      "rule": "RB-EXPLOSIVE: separate explosive probability from ordinary efficiency",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-9",
+      "rule": "RUSH-TD: rushing yards not scoring efficiency",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-10",
+      "rule": "QB-PROTECTION: run success does not guarantee pass protection",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "2026W14-FRI-NOCAR-11",
+      "rule": "DIRECT-MATCHUP: shrink direct matchup evidence against opponent-adjusted baseline; test personnel and scheme changes",
+      "status": "pending_validation",
+      "confidence": "hypothesis"
+    }
+  ],
+  "evidence": {
+    "week10": {
+      "etienne": {
+        "carries": 8,
+        "yards": 14
+      },
+      "estime": {
+        "carries": 7,
+        "yards": 6
+      },
+      "hubbard": {
+        "rush": 92,
+        "rec": 80,
+        "explosive_rec_yards": 63
+      },
+      "coker": {
+        "targets": 4,
+        "rec": 0
+      }
+    },
+    "week13": {
+      "etienne": {
+        "carries": 17,
+        "yards": 118,
+        "documented_explosive_yards": 73
+      },
+      "estime": {
+        "carries": 19,
+        "yards": 106
+      },
+      "rattler": {
+        "attempts": 24,
+        "pass_yards": 114,
+        "sacks": 4
+      }
+    }
+  },
+  "board": [
+    {
+      "player": "Chuba Hubbard",
+      "rush": 101,
+      "rec": 29,
+      "combined": 130
+    },
+    {
+      "player": "Tetairoa McMillan",
+      "rec": 78
+    },
+    {
+      "player": "Jalen Coker",
+      "rec": 52
+    },
+    {
+      "player": "Travis Etienne",
+      "rush": 49,
+      "rec": 18,
+      "combined": 67,
+      "prior_rush": 67
+    },
+    {
+      "player": "Audric Estime",
+      "rush": 36,
+      "rec": 5,
+      "combined": 41,
+      "prior_rush": 58
+    },
+    {
+      "player": "Spencer Rattler",
+      "pass": 168,
+      "sacks": "3-4"
+    }
+  ],
+  "experiment": {
+    "control": "unmodified pregame baseline",
+    "treatment": "opponent-adjusted rematch features, workload, explosive mixture, QB regime",
+    "requirements": "100000 accepted draws per engine per arm where supported; same frozen inputs and seeds, no fabricated bias draws; report paired differences and postgame grade"
+  },
+  "notes": [
+    "Historical numbers from conversation require official ledger reconciliation.",
+    "Analytical forecasts only; no native outputs."
+  ]
+}
