@@ -132,6 +132,10 @@ class LearningLoopGraderTests(unittest.TestCase):
         self.assertEqual(audited["walk_forward_performance_states"],
                          {"RECORDED_NOT_REPRODUCED": 1})
         self.assertEqual(audited["schema_or_chronology_defects"], [])
+        corrupted = dict(row, lesson_id="")
+        corrupted_audit = audit_lessons([corrupted])
+        self.assertEqual(corrupted_audit["schema_provenance_states"], {"LEGACY_INVALID": 1})
+        self.assertTrue(corrupted_audit["schema_or_chronology_defects"])
 
     def test_backfill_refuses_duplicate_ids_and_requires_retrieval_time(self):
         duplicate = {"lessons": [{"lesson_id": "x"}, {"lesson_id": "x"}]}

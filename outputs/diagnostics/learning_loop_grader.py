@@ -65,15 +65,17 @@ def validate_lesson(lesson: dict[str, Any], *, kickoff_timestamp: str | None = N
             errors.append(f"missing:{field}")
     if "lesson_id" in lesson and (not isinstance(lesson["lesson_id"], str) or not lesson["lesson_id"].strip()):
         errors.append("invalid:lesson_id")
-    if "domain" in lesson and lesson["domain"] not in DOMAINS:
+    legacy = lesson.get("legacy_unverified") is True
+    if "domain" in lesson and lesson["domain"] not in DOMAINS and not (legacy and lesson["domain"] is None):
         errors.append("invalid:domain")
     if "status" in lesson and lesson["status"] not in LESSON_STATES:
         errors.append("invalid:status")
-    if "target_engines" in lesson and (not isinstance(lesson["target_engines"], list) or not lesson["target_engines"]):
+    if "target_engines" in lesson and (not isinstance(lesson["target_engines"], list) or
+                                       (not lesson["target_engines"] and not legacy)):
         errors.append("invalid:target_engines")
     target_markets = lesson.get("target_markets")
     if ("target_markets" in lesson and
-            (not isinstance(target_markets, list) or not target_markets or
+            (not isinstance(target_markets, list) or (not target_markets and not legacy) or
              any(not isinstance(item, str) for item in target_markets) or
              not set(target_markets).issubset(MARKETS))):
         errors.append("invalid:target_markets")
@@ -93,7 +95,7 @@ def validate_lesson(lesson: dict[str, Any], *, kickoff_timestamp: str | None = N
         if kickoff_timestamp and created >= _aware(kickoff_timestamp, "kickoff_timestamp"):
             errors.append("created_after_or_at_kickoff")
     except ValueError as exc:
-        if "created_at_utc" in lesson:
+        if "created_at_utc" in lesson and not (legacy and lesson.get("created_at_utc") is None):
             errors.append(f"invalid_timestamp:{exc}")
     chronology = ("evidence_available_at", "training_cutoff", "validation_cutoff",
                   "approved_at", "activated_at", "memory_version", "evidence_refs")
@@ -218,12 +220,9 @@ def audit_lessons(lessons: list[dict[str, Any]]) -> dict[str, Any]:
         reasons[reason] = reasons.get(reason, 0) + 1
         errors = validate_lesson(lesson)
         legacy = lesson.get("legacy_unverified") is True
-        provenance_status = ("LEGACY_UNVERIFIED" if legacy else
+        provenance_status = ("LEGACY_INVALID" if legacy and errors else
+                             "LEGACY_UNVERIFIED" if legacy else
                              "VALID" if not errors else "INVALID")
-        if legacy and state != "active":
-            # Missing historical lifecycle metadata is an explicit legacy gap,
-            # not a malformed current-schema record and not OOS evidence.
-            errors = []
         baseline = lesson.get("holdout_brier_baseline")
         candidate = lesson.get("holdout_brier_candidate")
         delta = (float(baseline) - float(candidate)

@@ -1,6 +1,6 @@
 # Learning Loop Readiness
 
-Generated: `2026-12-11T18:17:46.597724+00:00`
+Generated: `2026-12-11T18:25:48.448867+00:00`
 
 **Intelligence score:** UNAVAILABLE
 **projection_ready:** `false`
