@@ -6,9 +6,11 @@ weights or can set projection_ready.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -325,18 +327,30 @@ def save(path, doc):
     doc["schema"] = SCHEMA
     doc["projection_ready"] = False
     _reject_duplicates(doc)
-    if path.exists():
-        old = json.loads(path.read_text())
-        for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"), ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
-            previous = {row[field]: row for row in old.get(key, [])}
-            for row in doc.get(key, []):
-                prior = previous.get(row[field])
-                if prior is not None and prior != row:
-                    raise ValueError(f"immutable {field} mutation")
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(doc, indent=2, sort_keys=True, allow_nan=False) + "\n")
-    os.replace(tmp, path)
+    with path.with_suffix(path.suffix + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists():
+            old = json.loads(path.read_text())
+            for key, field in (("lessons", "lesson_id"), ("grades", "forecast_hash"),
+                               ("recalls", "recall_id"), ("diagnoses", "forecast_hash")):
+                previous = {row[field]: row for row in old.get(key, [])}
+                current = {row[field]: row for row in doc.get(key, [])}
+                if not previous.keys() <= current.keys():
+                    raise ValueError(f"append-only {key} history cannot be deleted or truncated")
+                for ident, prior in previous.items():
+                    if current[ident] != prior:
+                        raise ValueError(f"immutable {field} mutation")
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as handle:
+            tmp = Path(handle.name)
+            try:
+                json.dump(doc, handle, indent=2, sort_keys=True, allow_nan=False)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+                os.replace(tmp, path)
+            finally:
+                tmp.unlink(missing_ok=True)
     return doc
 
 
@@ -390,7 +404,32 @@ def research_probability(baseline, recall, features):
     return min(0.98, max(0.02, float(baseline) + shift)), shift
 
 
-def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kickoff, features):
+
+def activation_refusal(lesson, forecast_at):
+    """Explain why a research lesson cannot affect a protected simulation."""
+    cutoff = stamp(forecast_at)
+    try:
+        observed = stamp(lesson["evidence_as_of"])
+        available = stamp(lesson["evidence_available_at"])
+        training = stamp(lesson["training_cutoff"])
+        validation = stamp(lesson["validation_cutoff"])
+        approved = stamp(lesson["approved_at"])
+        activated = stamp(lesson["activated_at"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return "activation_timeline_unverified"
+    refs = lesson.get("evidence_refs")
+    if (lesson.get("memory_version") != SCHEMA or not isinstance(refs, list)
+            or not refs or any(not isinstance(ref, str) or not ref.strip() for ref in refs)):
+        return "activation_provenance_unverified"
+    if not observed <= available <= validation or not training < validation < approved <= activated:
+        return "activation_timeline_invalid"
+    if activated > cutoff:
+        return "lesson_not_active_at_lock"
+    return None
+
+
+def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kickoff, features,
+           require_validated_activation=False):
     if engine not in ENGINES:
         raise ValueError("unknown engine")
     if stamp(forecast_at) >= stamp(kickoff):
@@ -411,10 +450,16 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
         elif isinstance(features, dict):
             row = features.get(lesson["signal_id"])
             feature_row = row if isinstance(row, dict) else None
+        chronology_refusal = (
+            activation_refusal(lesson, forecast_at)
+            if require_validated_activation and lesson["status"] == "active" else None
+        )
         if stamp(evidence_at) > stamp(forecast_at):
             disposition, reason = "rejected", "evidence_after_lock"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
+        elif chronology_refusal:
+            disposition, reason = "held", chronology_refusal
         elif lesson.get("pregame_safe") is False:
             disposition, reason = "rejected", "not_pregame_feature"
         elif feature_row is None:

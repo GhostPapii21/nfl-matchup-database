@@ -448,8 +448,15 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   as_of: str | None = None, qb_scenario_file: str | None = None,
                   lesson_recall: dict | None = None, require_lesson_recall: bool = False,
                   forecast_at: str | None = None, kickoff: str | None = None,
-                  require_official_kickoff: bool = False) -> dict:
+                  require_official_kickoff: bool = False, paired_archive_path=None) -> dict:
     config_options = {}
+    archive_cells = []
+    if paired_archive_path is not None:
+        if not require_lesson_recall:
+            raise ValueError("paired archival requires protected pregame simulation")
+        from . import paired_archive
+
+        code_sha = paired_archive.clean_revision(D.REPO)
     if require_lesson_recall:
         from engines.autonomous_learning import stamp
         from .lesson_gate import require_game_recall, validate_operational_board
@@ -466,7 +473,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     if require_lesson_recall:
         from .lesson_draw import draw_for, recall_defenses
         from .lesson_gate import LEDGER
-        _doc, draw_receipts, feats = recall_defenses(game_id, forecast_at, kickoff, LEDGER)
+        _doc, draw_receipts, feats = recall_defenses(
+            game_id, forecast_at, kickoff, LEDGER,
+            require_validated_activation=require_official_kickoff,
+        )
         cfg["lesson_draw"] = draw_for(draw_receipts, feats)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
@@ -501,6 +511,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                                       else R["execution_status"])))
             continue
         exact_scores = "OK"
+        skill_ids = [gs for ctx in ctxs.values() for gs, role in zip(ctx.players.gsis, ctx.players.role)
+                     if role != "QB"]
         for s, cell in R["cells"].items():
             X = cell["X"]
             score_status = _exact_team_score_status(X, cfg)
@@ -518,6 +530,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 bucket.append({**common, **r, "calibration_status": cs})
             if not X:
                 continue
+            if paired_archive_path is not None and cell["execution_status"] == "OK" and score_status == "OK":
+                archive_cells.append((method, s, R["seed"], {
+                    gs: (X[f"{gs}|rushyds"], X[f"{gs}|recyds"]) for gs in skill_ids
+                }))
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     cs = _calib_status(method, mk, calib, is_res)
@@ -544,17 +560,22 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                     source_cutoff=SOURCE_CUTOFF, trial_count=sum(c["trial_count"] for c in R["cells"].values()),
                     execution_status=exact_scores, distribution=None, line_probabilities=[],
                     calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"))
+        unconditional_components = {}
+        archive_unconditional = (paired_archive_path is not None and include_residual and exact_scores == "OK"
+                                 and all(cell["execution_status"] == "OK" for cell in R["cells"].values()))
         for u in _unconditional_from_cells(R, series_fn):
             pid = u.get("player_id")
             mk = u["market"]
             draws = u.pop("draws", None)
+            if archive_unconditional and pid in skill_ids and mk in ("rush_yds", "rec_yds"):
+                unconditional_components.setdefault(pid, {})[mk] = draws
             lp = []
             if draws is not None and pid is not None:
                 lp = E.line_probs(draws, lines.get((pid, mk), []))
             elif draws is not None and exact_scores == "OK" and mk == "total_points" and "total" in lines:
                 lp = E.line_probs(draws, lines["total"]["lines"])
             row = dict(game_id=game_id, method=method, scenario="unconditional",
-                       trial_count=sum(c["trial_count"] for c in R["cells"].values()),
+                       trial_count=len(draws),
                        seed=R["seed"], input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
                        execution_status="OK", distribution=u["distribution"],
                        line_probabilities=lp,
@@ -573,6 +594,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 row.update(player_id=None, market=mk)
 
             unconditional_records.append(row)
+        if unconditional_components:
+            archive_cells.append((method, "unconditional", R["seed"], {
+                gs: (parts["rush_yds"], parts["rec_yds"]) for gs, parts in unconditional_components.items()
+            }))
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
     price_comparison=BP.evaluate(board,game_id,unconditional_records,
@@ -656,6 +681,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         meta["lesson_draw"] = cfg.get("lesson_draw")
         meta["lesson_draw_recall"] = draw_receipts
         meta["projection_ready"] = False
+    if paired_archive_path is not None:
+        meta["paired_archive"] = paired_archive.write(
+            paired_archive_path, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
+            source_cutoff=SOURCE_CUTOFF, input_hash=input_hash, code_sha=code_sha, cells=archive_cells,
+        )
     meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
@@ -828,6 +858,7 @@ def main(argv=None):
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
+    r.add_argument("--archive-paired-draws", action="store_true", help="write immutable paired Parquet draws")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -866,7 +897,9 @@ def main(argv=None):
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
                                 as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
                                 lesson_recall=receipt, require_lesson_recall=True,
-                                forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True)
+                                forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True,
+                                paired_archive_path=(os.path.join(a.out, f"{gid}.paired-draws.parquet")
+                                                     if a.archive_paired_draws else None))
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

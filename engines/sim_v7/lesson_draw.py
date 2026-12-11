@@ -43,7 +43,8 @@ def features_for(card):
     return out
 
 
-def recall_defenses(game_id, forecast_at, kickoff, ledger_path, card_path=CARD):
+def recall_defenses(game_id, forecast_at, kickoff, ledger_path, card_path=CARD, *,
+                     require_validated_activation=False):
     doc = load(ledger_path)
     cards = _cards(card_path)
     receipts = {}
@@ -61,6 +62,7 @@ def recall_defenses(game_id, forecast_at, kickoff, ledger_path, card_path=CARD):
             forecast_at=forecast_at,
             kickoff=kickoff,
             features=feat,
+            require_validated_activation=require_validated_activation,
         )
         receipts[team] = receipt
         features[team] = feat

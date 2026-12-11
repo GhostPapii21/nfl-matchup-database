@@ -213,3 +213,34 @@ def test_load_refuses_projection_ready(tmp_path):
     path.write_text(json.dumps(doc))
     with pytest.raises(ValueError):
         load(path)
+
+
+def test_stale_writer_cannot_truncate_newer_memory(tmp_path):
+    path = tmp_path / "ledger.json"
+    save(path, empty_ledger())
+    stale = load(path)
+    newer = load(path)
+    append_lesson(newer, _lesson())
+    save(path, newer)
+    with pytest.raises(ValueError, match="cannot be deleted or truncated"):
+        save(path, stale)
+    assert load(path)["lessons"] == newer["lessons"]
+
+
+def test_protected_recall_holds_legacy_and_future_activation():
+    request = dict(engine="passing_yards", subject_role="quarterback", subject_id="p",
+                   situation=None, forecast_at="2026-10-08T15:00:00Z",
+                   kickoff="2026-10-08T17:00:00Z", features=_features(),
+                   require_validated_activation=True)
+    d = empty_ledger()
+    append_lesson(d, _lesson())
+    assert recall(d, **request)["lessons"][0]["reason"] == "activation_timeline_unverified"
+    for activated, reason in (("2026-10-09T00:00:00Z", "lesson_not_active_at_lock"),
+                              ("2026-10-07T12:00:00Z", "active_and_applicable")):
+        doc = empty_ledger()
+        append_lesson(doc, _lesson(
+            evidence_available_at="2026-10-02T00:00:00Z", training_cutoff="2026-10-03T00:00:00Z",
+            validation_cutoff="2026-10-05T00:00:00Z", approved_at="2026-10-06T00:00:00Z",
+            activated_at=activated, memory_version=doc["schema"], evidence_refs=["frozen-fold-fixture"],
+        ))
+        assert recall(doc, **request)["lessons"][0]["reason"] == reason
