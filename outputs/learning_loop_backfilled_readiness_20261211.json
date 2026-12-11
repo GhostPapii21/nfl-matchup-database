@@ -1,4 +1,22 @@
 {
+  "adapter_audit": [
+    {
+      "feature_source": "team_identity_2026_w01_w12.json",
+      "handler": "engines/sim_v7/lesson_draw.py:draw_for",
+      "reason": "A signal-specific draw handler exists; only supported active team-card rows can enter its feature path.",
+      "signal_id": "inside_receiving_back_strength_persists",
+      "status": "PARTIALLY_WIRED",
+      "supporting_team_rows": 19,
+      "team_count": 32
+    },
+    {
+      "feature_source": null,
+      "handler": null,
+      "reason": "The lesson is about an identified defender\u2019s short-completion tackle count versus later 20-40-yard completion tackles. SIM V7 receives team-level cards, not a stable defender-level evidence feature or a validated projection mapping. No team proxy is substituted.",
+      "signal_id": "short_gain_tackler_limits_explosives",
+      "status": "UNSUPPORTED_INPUT"
+    }
+  ],
   "domains": [
     {
       "domain": "games_players",
@@ -80,10 +98,14 @@
       "status": "BLOCKED"
     },
     {
-      "evidence": [],
+      "evidence": [
+        "https://github.com/GhostPapii21/nfl-matchup-database/blob/main/engines/sim_v7/lesson_draw.py",
+        "https://github.com/GhostPapii21/nfl-matchup-database/blob/main/engines/learning_memory.py",
+        "https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/team_identity_2026_w01_w12.json"
+      ],
       "id": "G4",
       "label": "Universal recall across production entry points",
-      "reason": "SIM V7 lesson_draw.py handles only inside_receiving_back_strength_persists, while chronology marks two lessons active.",
+      "reason": "One active signal has a SIM V7 handler. The second signal is defender-specific, but the available team cards contain no defender-specific short-gain/long-completion feature; applying a team aggregate would change the lesson meaning.",
       "status": "BLOCKED"
     },
     {
@@ -101,7 +123,74 @@
       "status": "BLOCKED"
     }
   ],
-  "generated_at_utc": "2026-12-11T18:25:48.448867+00:00",
+  "generated_at_utc": "2026-12-11T18:31:51.965993+00:00",
+  "independent_oos_audit": {
+    "admitted_pair_count": 0,
+    "decision": "KEEP_QUARANTINED",
+    "historical_active_records_reviewed_separately": 2,
+    "historical_metrics_independently_reproduced": 0,
+    "historical_quarantined_count": 51,
+    "historical_quarantined_with_recorded_holdout_metrics": 50,
+    "historical_quarantined_without_holdout_metrics": 1,
+    "reason": "The repository paired-holdout protocol requires independently admitted, pre-kickoff baseline/learning forecasts with matching game, market, inputs, seed and official outcome receipts. The current audit reports no independent applied pairs; recorded chronology Brier summaries are not raw per-game pairs and cannot be rerun from aggregate counts.",
+    "sources": [
+      "https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/learning_memory/paired_holdout/README.md",
+      "https://github.com/GhostPapii21/nfl-matchup-database/blob/research/week14-friday-lessons-20261211/research/week14_friday_learning_intake_20261211.json"
+    ],
+    "status": "BLOCKED_NO_ADMITTED_PAIRS",
+    "week14_independent_pairs": 0,
+    "week14_lesson_count": 8,
+    "week14_lessons": [
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-OPP",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-DUAL",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-VOL",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-WR",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-TE",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-TD",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-QB",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      },
+      {
+        "decision": "KEEP_QUARANTINED",
+        "id": "2026W14-FRI-GATE",
+        "oos_status": "NOT_EVALUATED",
+        "sample_count": 0
+      }
+    ]
+  },
   "intelligence_percent": null,
   "intelligence_status": "UNAVAILABLE_INCOMPLETE_DOMAIN_EVIDENCE",
   "inventory_snapshot": {

@@ -194,6 +194,8 @@ def readiness_report(manifest: dict[str, Any], *, tau_by_domain: dict[str, float
         "intelligence_status": "SCORED" if overall is not None else "UNAVAILABLE_INCOMPLETE_DOMAIN_EVIDENCE",
         "lesson_audit": audit_lessons(manifest.get("lessons", [])),
         "inventory_snapshot": manifest.get("inventory_snapshot"),
+        "adapter_audit": manifest.get("adapter_audit", []),
+        "independent_oos_audit": manifest.get("independent_oos_audit", {}),
         "projection_ready": bool(manifest.get("projection_ready")) and gates_pass,
     }
 
@@ -428,6 +430,26 @@ def render_markdown(report: dict[str, Any]) -> str:
                         f"- Status counts: `{json.dumps(inventory.get('status_counts', {}), sort_keys=True)}`",
                         f"- Week 14 research lessons: {inventory.get('week14_research_lessons', 'unknown')}",
                         f"- Source: {inventory.get('source_url', 'unknown')}", ""]
+    if report.get("adapter_audit"):
+        lines += ["## Active lesson adapter audit", "", "| Signal | Status | Reason |", "|---|---|---|"]
+        for row in report["adapter_audit"]:
+            lines.append(f"| {row.get('signal_id', 'unknown')} | {row.get('status', 'unknown')} | {row.get('reason', '')} |")
+        lines.append("")
+    oos = report.get("independent_oos_audit") or {}
+    if oos:
+        lines += ["## Independent walk-forward evaluation audit", "",
+                  f"- Status: `{oos.get('status', 'unknown')}`",
+                  f"- Independently admitted pairs: `{oos.get('admitted_pair_count', 'unknown')}`",
+                  f"- Historical quarantined: `{oos.get('historical_quarantined_count', 'unknown')}`; recorded holdout metrics not reproduced: `{oos.get('historical_quarantined_with_recorded_holdout_metrics', 'unknown')}`; no holdout metric: `{oos.get('historical_quarantined_without_holdout_metrics', 'unknown')}`",
+                  f"- Decision: `{oos.get('decision', 'unknown')}`",
+                  f"- Reason: {oos.get('reason', '')}", ""]
+        if oos.get("week14_lessons"):
+            lines += ["| Week 14 lesson | OOS status | n | Decision |",
+                      "|---|---|---:|---|"]
+            for row in oos["week14_lessons"]:
+                lines.append(f"| {row.get('id')} | {row.get('oos_status')} | "
+                             f"{row.get('sample_count')} | {row.get('decision')} |")
+            lines.append("")
     return "\n".join(lines)
 
 

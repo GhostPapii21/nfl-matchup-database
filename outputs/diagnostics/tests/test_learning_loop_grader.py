@@ -4,7 +4,7 @@ import unittest
 from diagnostics.learning_loop_grader import (
     GATES, audit_lessons, bayesian_update, bernoulli_kl, domain_score,
     cognitive_digest, make_falsification_record, readiness_report, validate_lesson,
-    normalize_legacy_lesson,
+    normalize_legacy_lesson, render_markdown,
 )
 from diagnostics.backfill_lesson_chronology import migrate_document
 
@@ -16,6 +16,20 @@ class LearningLoopGraderTests(unittest.TestCase):
         self.assertTrue(all(g["status"] == "BLOCKED" for g in report["gates"]))
         self.assertFalse(report["projection_ready"])
         self.assertIsNone(report["intelligence_percent"])
+
+    def test_adapter_and_walk_forward_audits_are_explicit_report_fields(self):
+        adapter = [{"signal_id": "short_gain_tackler_limits_explosives",
+                    "status": "UNSUPPORTED_INPUT"}]
+        oos = {"status": "BLOCKED_NO_ADMITTED_PAIRS", "admitted_pair_count": 0,
+               "week14_lessons": [{"id": "w14-hypothesis", "oos_status": "NOT_EVALUATED",
+                                   "sample_count": 0, "decision": "KEEP_QUARANTINED"}]}
+        report = readiness_report({"adapter_audit": adapter, "independent_oos_audit": oos})
+        self.assertEqual(report["adapter_audit"], adapter)
+        self.assertEqual(report["independent_oos_audit"], oos)
+        md = render_markdown(report)
+        self.assertIn("UNSUPPORTED_INPUT", md)
+        self.assertIn("BLOCKED_NO_ADMITTED_PAIRS", md)
+        self.assertIn("w14-hypothesis", md)
 
     def test_all_six_gates_need_evidence_references(self):
         gates = {key: {"status": "PASS", "evidence": [f"receipt:{key}"]}

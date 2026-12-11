@@ -1,6 +1,6 @@
 # Learning Loop Readiness
 
-Generated: `2026-12-11T18:25:48.448867+00:00`
+Generated: `2026-12-11T18:31:51.965993+00:00`
 
 **Intelligence score:** UNAVAILABLE
 **projection_ready:** `false`
@@ -12,7 +12,7 @@ Generated: `2026-12-11T18:25:48.448867+00:00`
 | G1 Deduplicated and durable ingestion | BLOCKED | Current deterministic upsert and cross-provider durable-recovery receipts were not available for verification. |
 | G2 Chronology safeguards and paired-draw integrity | BLOCKED | PR #268 remains open and draft; its branch is not current with main and GitHub reports mergeable=false. Paired-draw grading and activation chronology are not on main. |
 | G3 Quarantine triage with walk-forward OOS evidence | BLOCKED | Main chronology contains 51 quarantined lessons; PR #269 reports 8 Week 14 lessons still quarantined. No complete lesson-by-lesson walk-forward audit receipt was verified. |
-| G4 Universal recall across production entry points | BLOCKED | SIM V7 lesson_draw.py handles only inside_receiving_back_strength_persists, while chronology marks two lessons active. |
+| G4 Universal recall across production entry points | BLOCKED | https://github.com/GhostPapii21/nfl-matchup-database/blob/main/engines/sim_v7/lesson_draw.py, https://github.com/GhostPapii21/nfl-matchup-database/blob/main/engines/learning_memory.py, https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/team_identity_2026_w01_w12.json |
 | G5 Per-engine and per-market residual and bias diagnostics | BLOCKED | No complete per-engine and per-market residual, subgroup bias, and calibration report was verified. |
 | G6 Hosted persistence and state recovery | BLOCKED | No live hosted persistence, restart recovery, and cross-provider memory-hash receipt was verified. |
 | G7 projection_ready gate | BLOCKED | gates_1_to_6_not_all_pass |
@@ -99,3 +99,29 @@ Generated: `2026-12-11T18:25:48.448867+00:00`
 - Week 14 research lessons: 8
 - Source: https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/learning_memory/chronology.json
 
+
+## Active lesson adapter audit
+
+| Signal | Status | Reason |
+|---|---|---|
+| inside_receiving_back_strength_persists | PARTIALLY_WIRED | A signal-specific draw handler exists; only supported active team-card rows can enter its feature path. |
+| short_gain_tackler_limits_explosives | UNSUPPORTED_INPUT | The lesson is about an identified defender’s short-completion tackle count versus later 20-40-yard completion tackles. SIM V7 receives team-level cards, not a stable defender-level evidence feature or a validated projection mapping. No team proxy is substituted. |
+
+## Independent walk-forward evaluation audit
+
+- Status: `BLOCKED_NO_ADMITTED_PAIRS`
+- Independently admitted pairs: `0`
+- Historical quarantined: `51`; recorded holdout metrics not reproduced: `50`; no holdout metric: `1`
+- Decision: `KEEP_QUARANTINED`
+- Reason: The repository paired-holdout protocol requires independently admitted, pre-kickoff baseline/learning forecasts with matching game, market, inputs, seed and official outcome receipts. The current audit reports no independent applied pairs; recorded chronology Brier summaries are not raw per-game pairs and cannot be rerun from aggregate counts.
+
+| Week 14 lesson | OOS status | n | Decision |
+|---|---|---:|---|
+| 2026W14-FRI-OPP | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-DUAL | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-VOL | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-WR | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-TE | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-TD | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-QB | NOT_EVALUATED | 0 | KEEP_QUARANTINED |
+| 2026W14-FRI-GATE | NOT_EVALUATED | 0 | KEEP_QUARANTINED |

@@ -82,6 +82,16 @@ a walk-forward rerun. PR #269 reports
 eight separate Week 14 research lessons, still quarantined in that draft intake.
 No lesson is promoted by this utility.
 
+The SIM V7 draw adapter has a handler for `inside_receiving_back_strength_persists`.
+The other recorded active signal, `short_gain_tackler_limits_explosives`, is defined
+on individual defender tackle history; the current team-card input does not provide
+that feature. No team-level substitute is applied. The eight Week 14 lessons have
+zero admitted independent paired outcomes in the current evaluation audit and remain
+`NOT_EVALUATED`. The 51 historical quarantined rows have 50 recorded holdout summaries
+that were not independently reproduced and one row without a holdout metric. The
+paired-holdout README documents zero independent applied pairs; the reported Brier
+summaries are not enough to reconstruct or certify a walk-forward evaluation.
+
 The generated `LEARNING_LOOP_READINESS.md` and `learning_loop_readiness.json`
 are a point-in-time assessment, not proof of hosted persistence, complete
 recall coverage, or out-of-sample improvement. Refresh the manifest from
