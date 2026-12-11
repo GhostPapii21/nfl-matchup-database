@@ -40,5 +40,13 @@
   "games": 193,
   "filter": "week <= 13",
   "written_by": "python -m pipeline.prepare_week",
-  "note": "As-of play-by-play for Week 14 snapshot locks (NFL-49 P4). Research only, not validated."
+  "note": "As-of play-by-play snapshot; weeks 1-13 outcomes are postgame facts and feature builders must enforce game_date < forecast cutoff.",
+  "rows": 33605,
+  "max_game_date": "2026-12-07",
+  "schema_fields": [
+    "game_date",
+    "game_id",
+    "season",
+    "week"
+  ]
 }
