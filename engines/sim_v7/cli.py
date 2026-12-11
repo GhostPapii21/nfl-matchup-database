@@ -447,7 +447,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   batch: int = 100_000, log=print, include_residual: bool = True,
                   as_of: str | None = None, qb_scenario_file: str | None = None,
                   lesson_recall: dict | None = None, require_lesson_recall: bool = False,
-                  forecast_at: str | None = None, kickoff: str | None = None) -> dict:
+                  forecast_at: str | None = None, kickoff: str | None = None,
+                  require_official_kickoff: bool = False) -> dict:
     config_options = {}
     if require_lesson_recall:
         from engines.autonomous_learning import stamp
@@ -457,7 +458,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             raise ValueError("simulation as-of differs from the lesson recall forecast time")
         as_of = forecast_at
         config_options["_validate_board"] = lambda b: validate_operational_board(
-            b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff)
+            b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
+            require_official=require_official_kickoff)
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file, **config_options)
     draw_receipts = None
@@ -468,7 +470,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         cfg["lesson_draw"] = draw_for(draw_receipts, feats)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
-        kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
+        kickoff_utc=kickoff if require_lesson_recall else (board.get("weather") or {}).get("kickoff_utc"))
     if require_lesson_recall:
         calib_gate = CG.operational_bias_eligibility(calib, calib_gate, forecast_at=forecast_at)
     bias_refused = require_lesson_recall and not calib_gate["eligible"]
@@ -856,7 +858,7 @@ def main(argv=None):
             from .lesson_gate import receipt_for_board
             board_path = os.path.join(D.REPO, "dashboard", "data", f"{gid}.json")
             if not os.path.isfile(board_path):
-                raise ValueError("mandatory pregame lesson recall missing")
+                raise FileNotFoundError(f"pregame board missing: {board_path}")
             with open(board_path) as board_file:
                 board = json.load(board_file)
             receipt, forecast_at, kickoff = receipt_for_board(
@@ -864,7 +866,7 @@ def main(argv=None):
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
                                 as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
                                 lesson_recall=receipt, require_lesson_recall=True,
-                                forecast_at=forecast_at, kickoff=kickoff)
+                                forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True)
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

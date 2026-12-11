@@ -50,8 +50,10 @@ def test_memory_survives_a_new_load(tmp_path):
     kickoff = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
     forecast_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     board = {"weather": {"kickoff_utc": kickoff}}
+    with pytest.raises(ValueError, match="authoritative lesson ledger is missing"):
+        receipt_for_board("2026_14_MIN_NE", board, forecast_at, ledger_path=str(path))
+    save(path, load(path))
     receipt, _when, _kick = receipt_for_board("2026_14_MIN_NE", board, forecast_at, ledger_path=str(path))
-    # receipt_for_board loads the missing file as an empty ledger and appends in memory only.
     # Persist that ledger the way a deployment would, then read it back from disk.
     loaded = load(path)
     from engines.learning_memory import recall

@@ -73,37 +73,48 @@ def kickoff_of(board: dict, *, repo=None, game_id: str | None = None,
             raise ValueError("kickoff timestamp missing from board")
         return packet_kick
 
-    from sunday.kickoff import nfl_official_kickoff, parse_utc
+    from sunday.kickoff import nfl_official_kickoff, packet_kickoff, parse_utc
 
     resolved = nfl_official_kickoff(Path(repo), str(game_id))
     if resolved.get("status") != "OK" or resolved.get("pregame_capture") is not True:
         reason = resolved.get("reason") or "schedule is not a verified pregame capture"
         raise ValueError(f"authoritative NFL kickoff unavailable: {reason}")
-    official = resolved.get("kickoff_utc")
-    official_dt = official if hasattr(official, "tzinfo") else parse_utc(official)
+    official_dt = parse_utc(resolved.get("kickoff_utc"))
     if official_dt is None:
         raise ValueError("authoritative NFL kickoff is malformed")
     if not forecast_at:
         raise ValueError("forecast timestamp required to validate NFL schedule cutoff")
     cutoff = stamp(forecast_at)
+    evidence_times = {}
     for key in ("as_of", "retrieved_utc"):
         evidence_time = resolved.get(key)
-        if not evidence_time or stamp(evidence_time) > cutoff:
+        if not isinstance(evidence_time, str) or parse_utc(evidence_time) is None:
+            raise ValueError(f"NFL schedule {key} is missing or malformed")
+        evidence_times[key] = stamp(evidence_time)
+        if evidence_times[key] > cutoff:
             raise ValueError(f"NFL schedule {key} is later than the forecast cutoff")
-    if packet_kick:
-        packet_dt = parse_utc(packet_kick)
-        if packet_dt is None or packet_dt != official_dt:
+    if evidence_times["as_of"] > evidence_times["retrieved_utc"] or evidence_times["retrieved_utc"] >= official_dt:
+        raise ValueError("NFL schedule evidence has invalid pregame chronology")
+    game = board.get("game") or {}
+    wall_clock = packet_kickoff({"game": {"date": game.get("date"), "kickoff_et": game.get("kickoff_et")}})
+    for clock in (packet_kick, game.get("kickoff_utc"), wall_clock):
+        if clock is not None and parse_utc(clock) != official_dt:
             raise ValueError("board kickoff conflicts with the authoritative NFL schedule")
+    if game.get("kickoff_et") is not None and wall_clock is None:
+        raise ValueError("board local kickoff is malformed")
     return official_dt.isoformat()
 
 
-def validate_operational_board(board, *, repo, game_id, forecast_at, kickoff):
+def validate_operational_board(board, *, repo, game_id, forecast_at, kickoff, require_official=False):
     """Bind the actual loaded board and dated source evidence before modeling."""
     forecast = stamp(forecast_at)
-    actual = stamp(kickoff_of(board, repo=repo, game_id=game_id, forecast_at=forecast_at))
     if (board["game"].get("game_id") != game_id or board.get("result")
             or board["game"].get("result")):
         raise ValueError("operational board must be the requested pregame game")
+    if require_official or not (board.get("weather") or {}).get("kickoff_utc"):
+        actual = stamp(kickoff_of(board, repo=repo, game_id=game_id, forecast_at=forecast_at))
+    else:
+        actual = stamp(kickoff_of(board))
     if actual != stamp(kickoff) or forecast >= actual:
         raise ValueError("lesson recall kickoff disagrees with actual board kickoff")
     generated = board.get("generated_utc")
@@ -116,6 +127,8 @@ def validate_operational_board(board, *, repo, game_id, forecast_at, kickoff):
         retrieved = source.get("retrieved_utc") if isinstance(source, dict) else None
         if retrieved and stamp(retrieved) > forecast:
             raise ValueError("board source is later than the forecast")
+    if require_official:
+        return
     from sunday.kickoff import nfl_official_kickoff
     nfl = nfl_official_kickoff(Path(repo), game_id)
     if (nfl["status"] == "OK" and nfl.get("pregame_capture")
@@ -125,7 +138,10 @@ def validate_operational_board(board, *, repo, game_id, forecast_at, kickoff):
 
 
 def recall_for_game(game_id: str, forecast_at: str, kickoff: str, ledger_path: str | None = None):
-    doc = load(ledger_path or LEDGER)
+    path = ledger_path or LEDGER
+    if not os.path.isfile(path):
+        raise ValueError("authoritative lesson ledger is missing")
+    doc = load(path)
     return recall(
         doc,
         engine="defense",
