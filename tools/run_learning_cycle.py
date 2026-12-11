@@ -7,9 +7,11 @@ before and after and must be unchanged.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -81,8 +83,22 @@ def _forecast(row, receipt):
     }
 
 
+
+def _ledger_identity(doc):
+    return digest({
+        "lessons": sorted(row["lesson_id"] for row in doc["lessons"]),
+        "grades": sorted(row["forecast_hash"] for row in doc["grades"]),
+    })
+
 def run(ledger_path, stats_path=None, url=PUBLIC_URL):
     ledger_path = Path(ledger_path)
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    with ledger_path.with_suffix(ledger_path.suffix + ".cycle-lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _run_locked(ledger_path, stats_path, url)
+
+
+def _run_locked(ledger_path, stats_path, url):
     doc = load(ledger_path)
     calibration_before = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     if stats_path is None:
@@ -99,6 +115,22 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             "pinned_sha256": pinned,
             "projection_ready": False,
             "ran_at": now_iso(),
+        }
+        print(json.dumps(receipt, sort_keys=True))
+        return receipt
+    previous = doc.get("completed_cycle_receipt")
+    if previous and previous.get("source_sha256") == source_sha:
+        if (previous.get("projection_ready") is not False or previous.get("status") != "RESEARCH_ONLY"
+                or previous.get("ledger_hash") != _ledger_identity(doc)):
+            raise ValueError("invalid stored learning receipt")
+        receipt = {
+            **previous,
+            "status": "RESEARCH_ONLY_ALREADY_PERSISTED",
+            "original_executor": previous["executor"],
+            "original_ran_at": previous["ran_at"],
+            "executor": execution_target(),
+            "ran_at": now_iso(),
+            "new_grades": 0,
         }
         print(json.dumps(receipt, sort_keys=True))
         return receipt
@@ -147,8 +179,9 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         }
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
+    by_recall_id = {item["recall_id"]: item for item in doc["recalls"]}
     for row in doc["grades"]:
-        receipt = next(item for item in doc["recalls"] if item["recall_id"] == row["recall_id"])
+        receipt = by_recall_id[row["recall_id"]]
         for lesson in receipt["lessons"]:
             if lesson["disposition"] == "applied" and lesson["evidence_as_of"] > receipt["forecast_at"]:
                 leakage += 1
@@ -206,8 +239,9 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
         "ran_at": now_iso(),
-        "ledger_hash": digest({"lessons": sorted(row["lesson_id"] for row in doc["lessons"]), "grades": len(doc["grades"])}),
+        "ledger_hash": _ledger_identity(doc),
     }
+    doc["completed_cycle_receipt"] = receipt
     save(ledger_path, doc)
     print(json.dumps(receipt, sort_keys=True))
     return receipt
@@ -234,12 +268,25 @@ def main(argv=None):
     parser.add_argument("--ledger", required=True)
     parser.add_argument("--stats")
     parser.add_argument("--url", default=PUBLIC_URL)
+    parser.add_argument("--receipt", type=Path)
     args = parser.parse_args(argv)
     try:
-        run(args.ledger, args.stats, args.url)
+        receipt = run(args.ledger, args.stats, args.url)
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 6
+    if args.receipt:
+        args.receipt.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=args.receipt.parent, mode="w", delete=False) as handle:
+            pending = Path(handle.name)
+            try:
+                json.dump(receipt, handle, sort_keys=True, allow_nan=False)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+                pending.replace(args.receipt)
+            finally:
+                pending.unlink(missing_ok=True)
     return 0
 
 
