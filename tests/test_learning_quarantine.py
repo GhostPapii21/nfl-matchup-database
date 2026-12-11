@@ -105,8 +105,8 @@ def test_sunday_recalls_before_it_speaks_and_does_not_invent_coverage():
     }
     packet = breakdown_sunday(doc, cards)
     assert packet["projection_ready"] is False
-    assert packet["sources"]["coverage_matchup"]["state"] == "quarantined"
-    assert packet["sources"]["defensive_coverage"]["state"] == "quarantined"
+    assert packet["sources"]["coverage_matchup"]["state"] == "still_to_learn"
+    assert packet["sources"]["defensive_coverage"]["state"] == "still_to_learn"
     assert "Not invented" in packet["sources"]["coverage_matchup"]["note"]
     game = next(row for row in packet["games"] if row["home"] == "CLE" or row["away"] == "CLE")
     side = game["sides"]["CLE"]

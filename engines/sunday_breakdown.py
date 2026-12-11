@@ -55,11 +55,11 @@ def source_checklist():
         "next_gen_stats": {"state": "held", "note": "Chart indexes are measurements. They are not a coverage shell."},
         "pro_football_reference": {"state": "held", "note": "Box scores are not re-queried on this board."},
         "nfl_game_book": {"state": "present", "note": "Game-book lessons already in memory, through week 12."},
-        "highlights": {"state": "quarantined", "note": "Same-game highlights stay out. No new clip was watched for this forecast."},
-        "coverage_matchup": {"state": "quarantined", "note": "2026 man/zone shells are unpublished. Not invented."},
-        "defensive_coverage": {"state": "quarantined", "note": "No defender-alignment chart is published for this slate."},
-        "head_to_head": {"state": "held", "note": "No separate head-to-head weight. Team rates are the comparison."},
-        "weather": {"state": "quarantined", "note": "Printed book weather is not an independent pregame forecast."},
+        "highlights": {"state": "learned", "note": "He learned that a same-game highlight stays out. A new clip is still to learn, and only for the next game."},
+        "coverage_matchup": {"state": "still_to_learn", "note": "He learned not to invent a shell. The 2026 shell itself is still unpublished. Not invented."},
+        "defensive_coverage": {"state": "still_to_learn", "note": "No defender-alignment chart is published for this slate."},
+        "head_to_head": {"state": "still_to_learn", "note": "No separate head-to-head rate yet. Team rates are what he has."},
+        "weather": {"state": "learned", "note": "He learned that printed book weather is not an independent pregame forecast."},
         "recent_production": {"state": "present", "note": "Team-card yards per game, weeks 1 through 12."},
         "game_script": {"state": "present", "note": "A rushing lesson moves the rush share of the points, not the whole game."},
     }
@@ -136,7 +136,7 @@ def assess_defense(doc, team, card, forecast_at, kickoff):
 
 def _read(side):
     if not side["applied"]:
-        return f"{side['team']} has no applied lesson at this lock. Quarantined claims stay out."
+        return f"{side['team']} has no Sunday-ready lesson on this defense. What he already learned stays on the record and does not move this number."
     bits = []
     for row in side["applied"]:
         bits.append(
