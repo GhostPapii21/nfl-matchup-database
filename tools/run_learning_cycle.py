@@ -54,6 +54,23 @@ def film_governance(root=FILM_MECHANISMS):
     return {"pass": True, "lessons": report["lessons"], "per_topic": report["per_topic"], "projection_ready": False}
 
 
+def slip_construction_step():
+    """Optional (SLIP_CONSTRUCTION_LESSONS=1). Writes slip_construction lessons to their own namespace and files,
+    quarantined. Hashes protected projection/calibration files before and after and fails on any change
+    (SLIP_CONSTRUCTION_WEIGHT_MUTATION). Other errors are reported, not fatal. refs NFL-105."""
+    if os.environ.get("SLIP_CONSTRUCTION_LESSONS") != "1":
+        return {"status": "SKIPPED_OPTIONAL", "projection_ready": False}
+    from slip_construction.lessons import cycle_step
+    try:
+        return cycle_step()
+    except RuntimeError as exc:
+        if "SLIP_CONSTRUCTION_WEIGHT_MUTATION" in str(exc):
+            raise
+        return {"status": "ERROR", "error": str(exc)[:300], "projection_ready": False}
+    except Exception as exc:  # optional step: never blocks the projection cycle
+        return {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"[:300], "projection_ready": False}
+
+
 def download(url, dest: Path):
     dest.parent.mkdir(parents=True, exist_ok=True)
     urllib.request.urlretrieve(url, dest)
@@ -134,6 +151,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
             "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
         }
     film_gov = film_governance()
+    slip_construction = slip_construction_step()
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
     for row in doc["grades"]:
@@ -173,6 +191,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "film_watch": _film_watch(),
         "film_analysis": analysis_summary(),
         "film_learning_governance": film_gov,
+        "slip_construction_lessons": slip_construction,
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
         "ran_at": now_iso(),
