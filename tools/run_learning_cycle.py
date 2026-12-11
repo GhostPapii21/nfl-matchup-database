@@ -34,6 +34,7 @@ from engines.film_watch import watch_pending, watch_status
 from engines.qb_learning import build_lessons, load_public_qb_rows, score_games, store_lessons
 from engines.learning_quarantine import isolate, load_prompt, promote_eligible
 from engines.lessons_learned import catalog as learned_catalog
+from engines.miss_correction import correct_misses
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
 CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
@@ -159,11 +160,12 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "silent_bypass_count": silent,
         "unrecalled_forecasts": 0 if graded_n else 1,
     }
+    prompt = load_prompt()
+    transferred = promote_eligible(doc)
+    reversions = correct_misses(doc)
     checks = constraint_checklist(doc, meta)
     if not checks["passed"]:
         raise RuntimeError("constraint checklist failed: " + json.dumps(checks, sort_keys=True))
-    prompt = load_prompt()
-    transferred = promote_eligible(doc)
     quarantine = isolate(doc)
     active = sorted({row["signal_id"] for row in current_lessons(doc) if row["status"] == "active"})
     quarantined = sorted(row["signal_id"] + ":" + row["subject_id"] for row in current_lessons(doc) if row["status"] == "quarantined")
@@ -178,6 +180,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "active_signals": active,
         "quarantined": quarantined,
         "transferred": [row["signal_id"] for row in transferred],
+        "called_the_other_way": [row["signal_id"] for row in reversions],
         "quarantine": {
             "in_domain": quarantine["in_domain"],
             "transfer_ready": quarantine["transfer_ready"],

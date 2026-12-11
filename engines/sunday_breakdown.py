@@ -11,6 +11,7 @@ from pathlib import Path
 
 from engines.learning_memory import MAX_SHIFT, authorized_shift, current_lessons, load, recall
 from engines.learning_quarantine import isolate, load_prompt, promote_eligible
+from engines.miss_correction import correct_misses
 
 FORECAST_AT = "2026-12-13T15:00:00Z"
 OBSERVED_AT = "2026-12-01T00:00:00Z"
@@ -70,12 +71,14 @@ def card_features(card, signal_ids):
     for bucket, strength in (("strengths", True), ("weaknesses", False)):
         for row in card.get(bucket) or []:
             signal_id = row.get("signal_id")
-            if signal_id not in signal_ids:
+            if not signal_id:
+                continue
+            reverted = signal_id + "_comes_back"
+            if signal_id not in signal_ids and reverted not in signal_ids:
                 continue
             yards = float(row["yards_per_game"])
             league = float(row["league_yards_per_game"])
-            out[signal_id] = {
-                "signal_id": signal_id,
+            base = {
                 "prior_n": int(card["games"]),
                 "prior_rate": -yards if strength else yards,
                 "league_rate": -league if strength else league,
@@ -83,6 +86,10 @@ def card_features(card, signal_ids):
                 "source_hash": "team_identity_2026_w01_w12",
                 "same_game_film": False,
             }
+            if signal_id in signal_ids:
+                out[signal_id] = {"signal_id": signal_id, **base}
+            if reverted in signal_ids:
+                out[reverted] = {"signal_id": reverted, **base}
     return out
 
 
@@ -195,8 +202,9 @@ def breakdown_sunday(doc, cards, forecast_at=FORECAST_AT):
 
 
 def prepare(doc, cards, forecast_at=FORECAST_AT):
-    """Force-feed transfers, then break the slate down from the new memory."""
+    """Force-feed transfers, turn proven misses into the other call, then break the slate down."""
     promote_eligible(doc)
+    correct_misses(doc)
     return breakdown_sunday(doc, cards, forecast_at)
 
 
