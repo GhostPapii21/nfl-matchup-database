@@ -130,7 +130,7 @@ def domain_score(domain: str, evidence: dict[str, Any], *, tau: float) -> dict[s
         raise ValueError(f"unknown domain: {domain}")
     if not math.isfinite(tau) or tau <= 0:
         raise ValueError("tau must be a finite positive target-improvement scale")
-    active = evidence.get("active_valid_lessons")
+    active = evidence.get("active_wired_valid_lessons")
     eligible = evidence.get("eligible_valid_lessons")
     delta = evidence.get("delta_skill")
     bias = evidence.get("bias_certification")
@@ -138,7 +138,7 @@ def domain_score(domain: str, evidence: dict[str, Any], *, tau: float) -> dict[s
     if (not isinstance(active, int) or isinstance(active, bool) or
             not isinstance(eligible, int) or isinstance(eligible, bool) or eligible <= 0
             or active < 0 or active > eligible):
-        missing.append("activation_ratio")
+        missing.append("wired_activation_ratio")
     if isinstance(delta, bool) or not isinstance(delta, (int, float)) or not math.isfinite(float(delta)):
         missing.append("chronological_oos_skill_delta")
     if bias not in (0.0, 1.0, 0, 1):
