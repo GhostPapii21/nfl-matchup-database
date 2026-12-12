@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_04_NYJ_CHI",
+ "week": 4,
+ "away": "NYJ",
+ "home": "CHI",
+ "score": "NYJ 12.0 - CHI 23.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "IlcC1zFWyVw",
+  "published_at_utc": "2026-10-04T20:22:38Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactic/Formation:** Chicago in pistol/heavy personnel with a tight end attached."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone handoff to D'Andre Swift aiming between right guard and right tackle; New York defensive line stacks the lane; Dane Belton (#6) fills down into the C-gap for the stop."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Jets rush 4 with an edge loop; edge defender generates pressure around the right tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Under-center play-action boot/rollout right by Tyson Bagent."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Shotgun 5-man protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Target:** Quick glance/slant over the middle to tight end Sam Roush/Colston Loveland into the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Protection:** Heavy play-action from under center; Jets defensive front holds edge discipline, forcing a contested throw off-platform."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Jets interior defensive linemen shoot A-gaps; Brandon Stephens and safety support stack the line at the goal line."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route:** Jets back up to own goal line; Geno Smith executes quick 3-step drop shotgun snap; quick slant/hitch to Garrett Wilson."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Clean pocket off a play-action fake."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Swift presses outside behind pulling tight end, plants his right foot, and cuts back against the flow into the B-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chicago brings an interior 4-man pressure with stunts; Jets offensive line allows rapid interior collapse."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 32,
+    "epa_play": -0.114,
+    "success": 0.438,
+    "third_down": "0/7",
+    "pressure_rate_allowed": 0.444,
+    "blitz_rate_faced": 0.278,
+    "rush_ypc": 4.21,
+    "avg_box_vs_run": 7.07,
+    "play_action_rate": 0.278,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "09:25",
+      "down": 1,
+      "yds": 58,
+      "desc": "(9:25) (Shotgun) 7-G.Smith pass deep middle to 18-I.Williams for 58 yards, TOUCHDOWN [96-J.van den Berg]."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:56",
+      "down": 2,
+      "yds": 10,
+      "desc": "(12:56) 0-B.Allen left tackle to CHI 39 for 10 yards (31-D.Thieneman; 32-X.Woods)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 90,
+    "epa_play": 0.088,
+    "success": 0.556,
+    "third_down": "7/17",
+    "pressure_rate_allowed": 0.05,
+    "blitz_rate_faced": 0.425,
+    "rush_ypc": 4.62,
+    "avg_box_vs_run": 6.84,
+    "play_action_rate": 0.425,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:27",
+      "down": 3,
+      "yds": 37,
+      "desc": "(:27) (Shotgun) 17-T.Bagent pass deep middle to 15-R.Odunze to NYJ 16 for 37 yards (29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:12",
+      "down": 2,
+      "yds": 26,
+      "desc": "(14:12) 25-K.Monangai right guard to NYJ 18 for 26 yards (6-D.Belton; 29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:18",
+      "down": 2,
+      "yds": 22,
+      "desc": "(6:18) (Shotgun) 17-T.Bagent pass deep right to 10-L.Burden pushed ob at NYJ 33 for 22 yards (21-B.Stephens)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:05",
+      "down": 3,
+      "yds": 21,
+      "desc": "(12:05) (Shotgun) 17-T.Bagent pass short middle to 15-R.Odunze to CHI 47 for 21 yards (6-D.Belton). New York Jets challenged the runner was down by contact ruli"
+     }
+    ]
+   }
+  }
+ }
+}

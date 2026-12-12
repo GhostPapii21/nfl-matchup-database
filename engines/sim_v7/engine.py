@@ -31,6 +31,7 @@ empirical scenario frequency (acceptance_rate / sum of rates over the exhaustive
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 
 import numpy as np
@@ -55,6 +56,89 @@ ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
 # (see opportunity.allocate_means). False reproduces the pre-fix engine for before/after comparisons.
 RUSH_FILL_RESERVE = True
+
+# RB V3 (research/rb_audit_2026-12-05, NFL-60). DEFAULT OFF. When on, MC only:
+#  * RB/FB carry shares = recency-weighted (half-life 3 appearances) share of team rushes over the player's own
+#    appearances in the window, renormalised over the rushers in ctx (pass inactives through team_context(exclude=)),
+#    drawn JOINTLY from Dirichlet(kappa * means) instead of independent Betas (kappa=7 fitted on 2025 dev).
+#  * RB/FB yards per carry = 9-bucket distribution (<0,0,1-3,4-6,7-9,10-14,15-19,20-39,40+), player counts shrunk
+#    to league with k=300 pseudo-carries, values drawn from the league's real in-bucket RB yards (the 40+ pool holds
+#    the real field-capped tail, so no draw exceeds an observed run), then x defence and game-efficiency factors.
+# Non-RB rushers, GR and every other market are unchanged. Set env SIMV7_RB_V3=1 or engine.RB_V3=True.
+RB_V3 = os.environ.get("SIMV7_RB_V3", "0") == "1"
+RB_V3_KAPPA = 7.0
+RB_V3_KEEP_RB_MASS = os.environ.get("SIMV7_RB_V3_KEEP_MASS", "0") == "1"  # off: worse on 2025 dev
+RB_V3_K_BUCKET = 300.0
+RB_V3_HALF_LIFE = 3.0
+RB_BUCKET_EDGES = np.array([-99, 0, 1, 4, 7, 10, 15, 20, 40])
+
+
+def _rb_v3_shares(ctx, ids):
+    """Recency-weighted share of team rushes over each player's appearances (rows with any touch) in the window."""
+    pg = ctx.pgame
+    g = ctx.games.set_index("game_id")
+    out = []
+    for gs in ids:
+        x = pg[(pg.gsis == gs) & ((pg.car + pg.tgt) > 0)].set_index("game_id")
+        x = x.loc[[i for i in ctx.game_ids if i in x.index]]
+        if x.empty:
+            # No measured role is not evidence for a fabricated two-percent share.
+            # An explicit current board prior may still supply workload downstream.
+            out.append(0.0)
+            continue
+        s = (x.car / g.ra.reindex(x.index).clip(lower=1)).values
+        w = 0.5 ** ((len(s) - 1 - np.arange(len(s))) / RB_V3_HALF_LIFE)
+        out.append(float((w * s).sum() / w.sum()))
+    return out
+
+
+def _rb_v3_joint_shares(rng, means, n, *, kappa=RB_V3_KAPPA, reserve=0.02):
+    """Draw active-player carry shares jointly; zero means stay exactly zero.
+
+    Any unallocated mass is the explicit residual OTHER bucket. This avoids a
+    per-player minimum concentration that gave zero-history players synthetic
+    carries while keeping the team carry multinomial conservative.
+    """
+    m = np.asarray(means, dtype=float)
+    if m.ndim != 1 or not np.isfinite(m).all() or (m < 0).any():
+        raise ValueError("invalid RB workload means")
+    if not 0 <= reserve < 1 or not np.isfinite(kappa) or kappa <= 0 or n < 0:
+        raise ValueError("invalid RB joint-share configuration")
+    total = float(m.sum())
+    cap = 1.0 - reserve
+    if total > cap:
+        m = m * (cap / total)
+    other = max(1.0 - float(m.sum()), reserve)
+    alpha = np.r_[m * kappa, other * kappa]
+    enabled = alpha > 0
+    draws = np.zeros((int(n), len(alpha)), dtype=float)
+    if n and enabled.any():
+        draws[:, enabled] = rng.dirichlet(alpha[enabled], int(n))
+    return draws[:, :-1]
+
+
+def _rb_v3_rush_yards(rng, carries, player_yards, lg, factor):
+    """Sum of per-carry bucket draws for one player across n trials (carries: int array length n)."""
+    pool = lg.get("rb_bucket_pools")
+    if pool is None:
+        raise ValueError("RB_V3 needs league rb_bucket_pools (data.league_params)")
+    lp = np.asarray(lg["rb_bucket_probs"], float)
+    ys = np.asarray(player_yards, float)
+    cnt = np.bincount(np.searchsorted(RB_BUCKET_EDGES, ys, side="right") - 1, minlength=9)[:9] if len(ys) else np.zeros(9)
+    p = (cnt + RB_V3_K_BUCKET * lp) / (cnt.sum() + RB_V3_K_BUCKET)
+    tot = int(carries.sum())
+    out = np.zeros(len(carries))
+    if tot == 0:
+        return out
+    b = rng.choice(9, size=tot, p=p / p.sum())
+    y = np.empty(tot)
+    for k in range(9):
+        m = b == k
+        if m.any():
+            y[m] = rng.choice(pool[k], m.sum())
+    idx = np.repeat(np.arange(len(carries)), carries.astype(int))
+    out = np.bincount(idx, weights=y, minlength=len(carries))
+    return out * factor
 
 
 def seed_for(base: int, *parts) -> int:
@@ -177,7 +261,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         # Mild opponent-defense points tilt when available
         opp = [x for x in teams if x != t][0]
         def_pts = float((plans[t].get("defensive") or {}).get("opp_points_factor", 1.0))
-        td = rng.poisson(P["lam_td"] * e * pace * def_pts)
+        lesson_pts = float(plans[t].get("lesson_points_factor", 1.0))
+        td = rng.poisson(P["lam_td"] * e * pace * def_pts * lesson_pts)
         fg = rng.poisson(P["lam_fg"] * pace * def_pts)
         tdq = rng.multinomial(td, P["qsh"])
         fgq = rng.multinomial(fg, P["qsh"])
@@ -235,9 +320,26 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                                         recent_five=OW.shares(ctx, rush_ids, "carry"),
                                         fill_reserve=RUSH_FILL_RESERVE)
         rush_means = OP.apply_workload(rush_means, rush_ids, P.get("workload"), "carry")
-        shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
-        tot = shr.sum(1, keepdims=True)
-        shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
+        posmap = ctx.players.set_index("gsis").pos
+        rb_mask = np.array([posmap.get(g_, "") in ("RB", "FB") for g_ in rush_ids], bool)
+        if RB_V3 and rush_ids and rb_mask.any():
+            v3 = _rb_v3_shares(ctx, rush_ids)
+            hist = [(v3[i], 0.0) if rb_mask[i] else (rush_means[i][0], 0.0) for i in range(len(rush_ids))]
+            m3 = np.array([m for m, _ in OP.allocate_means(
+                hist, rush_ids, opportunity.get("rushers") or {}, reserve=.02, fill_reserve=True)])
+            if RB_V3_KEEP_RB_MASS:  # redistribute among RBs only; total RB carry mass stays the base engine's
+                base_mass = sum(rush_means[i][0] for i in range(len(rush_ids)) if rb_mask[i])
+                if m3[rb_mask].sum() > 0:
+                    m3[rb_mask] = m3[rb_mask] * base_mass / m3[rb_mask].sum()
+                m3[~rb_mask] = [rush_means[i][0] for i in range(len(rush_ids)) if not rb_mask[i]]
+            if P.get("workload"):  # opt-in personnel scenario wins over the V3 RB split
+                m3 = np.array([mm for mm, _ in OP.apply_workload([(x, 0.0) for x in m3], rush_ids, P["workload"], "carry")])
+            dd_players = _rb_v3_joint_shares(rng, m3, n)
+            shr = dd_players * (1 - 1e-9)
+        else:
+            shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
+            tot = shr.sum(1, keepdims=True)
+            shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
         # Reserve a designed-QB slice from RA so scrambles are not double-counted into RA shares
         qb_des = rng.poisson(np.clip(designed_mu * pace, 0, 8)) if designed_mu > 0 else np.zeros(n, dtype=int)
         RA_skill = np.maximum(RA - qb_des, 0)
@@ -297,7 +399,11 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             y_m = (ys.sum() + 60 * lg["ypc"]) / (k + 60)
             y_v = ((ys.var() if k > 1 else lg["ypc_var"]) * k + lg["ypc_var"] * 60) / (k + 60)
             out[f"{g}|car"] = C[:, i]
-            out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e
+            rb_f = float(P.get("lesson_rb_rush_factor", 1.0)) if posmap.get(g, "") in ("RB", "FB") else 1.0
+            if RB_V3 and rb_mask[i]:
+                out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, a_ypc * e) * rb_f
+            else:
+                out[f"{g}|rushyds"] = _gamma_sum(rng, C[:, i], y_m * a_ypc, y_v, shift=6.0) * e * rb_f
             out[f"{g}|rushtd"] = UT[:, i]
         # QB: designed runs + scrambles (no double-count with skill RA)
         qb_des_yds = _gamma_sum(rng, qb_des, designed_ypc * a_ypc, max(lg["ypc_var"], 9.0), shift=3.0) * e
@@ -389,13 +495,31 @@ class DrivePool:
                 self.weights = np.clip(self.weights, 0.25, 2.5)
 
 
+def _drive_weights(weights, off_points, factor):
+    """Move a points factor into which historical drive is drawn.
+
+    The drive's own points stay as recorded. A factor under 1 makes a
+    higher-scoring drive less likely. A factor of 1 leaves the weights alone.
+    """
+    factor = float(factor)
+    if not np.isfinite(factor) or factor <= 0:
+        raise ValueError("drive factor must be finite and positive")
+    centered = np.asarray(off_points, dtype=np.float64) - np.mean(off_points)
+    tilt = np.exp(np.log(factor) * centered)
+    w = np.asarray(weights, dtype=np.float64) * tilt
+    if not np.isfinite(w).all() or w.sum() <= 0:
+        raise ValueError("drive weights collapsed")
+    return w
+
+
 def _weighted_choice(rng, pool_idx, weights, k):
     w = weights[pool_idx]
     w = w / w.sum()
     return rng.choice(pool_idx, size=k, replace=True, p=w)
 
 
-def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None, workload: dict | None = None) -> dict:
+def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
+             lesson_points: dict | None = None, workload: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
@@ -425,13 +549,17 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
                 sel = (b == bb) & (half == hh)
                 k = int(sel.sum())
                 if k:
-                    idx[sel] = _weighted_choice(rng, pool, P.weights, k)
+                    factor = P.def_factor_pts * float((lesson_points or {}).get(teams[t], 1.0))
+                    tilted = _drive_weights(P.weights, P.off, factor)
+                    idx[sel] = _weighted_choice(rng, pool, tilted, k)
             st = elapsed[m]
             end = st + P.dur[idx]
             cross = (st < 1800) & (end >= 1800)
             end = np.where(cross, 1800.0, np.minimum(end, 3600.0))
             q = np.minimum(((end - 1e-6) // 900).astype(int), 3)
-            off = P.off[idx] * P.def_factor_pts
+            # Historical drive points are already a touchdown, field goal, safety, or nothing.
+            # The pressure and lesson factors chose the drive. They do not scale the points.
+            off = P.off[idx]
             dfp = P.dfp[idx]
             score[m, t] += off
             score[m, 1 - t] += dfp
@@ -556,6 +684,13 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                     "completion", "yards_per_completion", "attempts") if k in adj
             })
             defenses[t] = adj
+    from .lesson_draw import points_factor
+    draw = game.get("lesson_draw") or {}
+    for t, plan in plans.items():
+        opp = [x for x in plans if x != t][0]
+        shift = float((draw.get(opp) or {}).get("inside_rb_shift") or 0.0)
+        plan["lesson_rb_rush_factor"] = 1.0 - max(0.0, shift)
+        plan["lesson_points_factor"] = points_factor(plan, shift)
     collect = list(scenarios)
     if include_residual and RESIDUAL_SCENARIO not in collect:
         collect = list(collect) + [RESIDUAL_SCENARIO]
@@ -577,7 +712,9 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             if base == "mc":
                 b = mc_batch(ctxs, plans, batch, rng)
             else:
-                b = gr_batch(ctxs, batch, rng, defenses=defenses, workload=game.get("workload"))
+                b = gr_batch(ctxs, batch, rng, defenses=defenses,
+                             lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans},
+                             workload=game.get("workload"))
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]

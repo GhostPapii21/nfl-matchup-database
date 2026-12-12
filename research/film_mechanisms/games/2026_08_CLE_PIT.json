@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_08_CLE_PIT",
+ "week": 8,
+ "away": "CLE",
+ "home": "PIT",
+ "score": "CLE 6.0 - PIT 27.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Cleveland_Browns_vs._Pittsburgh_Steelers_Game_Highlights_NFL_2026_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1044.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   98.5,
+   166.5,
+   240.5,
+   304.5,
+   366.5,
+   444.5,
+   508.5,
+   584.5,
+   654.5,
+   726.5,
+   788.5,
+   842.5,
+   908.5,
+   964.5,
+   1036.5
+  ],
+  "wide_shot_share": 0.726,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Cleveland_Browns_vs._Pittsburgh_Steelers_Game_Highlights_NFL_2026_Week_8.mp4",
+  "observations": [
+   {
+    "t": 584,
+    "obs": "CLE 2nd & goal at 6-13: PIT goal-line front holds.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "PIT"
+   },
+   {
+    "t": 788,
+    "obs": "CLE 2nd & 9 trailing 6-27: PIT pass rush in the pocket.",
+    "topics": [
+     "e_qb_mechanisms",
+     "d_defense_scheme"
+    ],
+    "team": "PIT"
+   }
+  ],
+  "summary": "PIT 13-6, 20-6, 27-6 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "_tkkFK0248w",
+  "published_at_utc": "2026-11-01T21:27:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, play execution, pressure, routes, and explosive plays directly visible in the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Jaquan Brisker on a delayed DB blitz through the interior gap; gets a clean hit on QB Deshaun Watson just after the pass release."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Shedeur Sanders enters at QB. Motion TE Fannin left-to-right. Play-action boot/dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Steelers edge pressure led by Nick Herbig (51), forcing Sanders to throw off-platform away from the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Sanders checks down to TE Fannin short left."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Routes:** Steelers 3rd & 7. Aaron Rodgers in shotgun, 5-man slide protection. Jaylen Warren runs a boundary wheel/out route down the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Watson drops back from under center."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Tackling:** Patrick Queen and interior defenders collapse the pocket immediately. Watson is sacked, stripping the ball forward for another fumble turnover."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone between center and right guard. Dowdle powers through arm tackles (breaking Denzel Ward's tackle) into the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** 4-man standard rush on 3rd & 7. Herbig beats the tackle outside with speed, collapsing the pocket from the edge for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Blocking/Rushing Lane:** Off-tackle lead run to the left. Key perimeter block sprung by WR/TE, opening a seam. Warren breaks through arm tackles into the open secondary."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** TE Pat Freiermuth across the middle on a drag/crosser; tackled near the 5-yard line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 69,
+    "epa_play": -0.183,
+    "success": 0.42,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.222,
+    "blitz_rate_faced": 0.278,
+    "rush_ypc": 2.13,
+    "avg_box_vs_run": 6.73,
+    "play_action_rate": 0.148,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:22",
+      "down": 3,
+      "yds": 37,
+      "desc": "(14:22) (Shotgun) 4-D.Watson pass deep right to 44-H.Fannin pushed ob at PIT 2 for 37 yards (3-J.Brisker; 28-R.Spears-Jennings)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:51",
+      "down": 1,
+      "yds": 27,
+      "desc": "(6:51) (Shotgun) 4-D.Watson pass short left to 44-H.Fannin pushed ob at CLE 40 for 27 yards (3-J.Brisker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:21",
+      "down": 1,
+      "yds": 25,
+      "desc": "(11:21) 4-D.Watson pass deep right to 44-H.Fannin to PIT 19 for 25 yards (5-J.Ramsey; 35-J.Dean)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 3,
+      "yds": 24,
+      "desc": "(2:00) (Shotgun) 4-D.Watson pass deep left to 1-K.Concepcion to PIT 44 for 24 yards (23-D.Everette; 28-R.Spears-Jennings) [90-T.Watt]."
+     }
+    ]
+   },
+   "PIT": {
+    "plays": 58,
+    "epa_play": 0.126,
+    "success": 0.466,
+    "third_down": "4/11",
+    "pressure_rate_allowed": 0.08,
+    "blitz_rate_faced": 0.4,
+    "rush_ypc": 6.06,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.24,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:23",
+      "down": 1,
+      "yds": 58,
+      "desc": "(10:23) (Shotgun) 8-A.Rodgers pass short left to 80-D.Washington pushed ob at CLE 1 for 58 yards (49-C.Schwesinger)."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:17",
+      "down": 3,
+      "yds": 51,
+      "desc": "(4:17) (Shotgun) 30-J.Warren up the middle to CLE 25 for 51 yards (49-C.Schwesinger)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:25",
+      "down": 2,
+      "yds": 28,
+      "desc": "(:25) (Shotgun) 8-A.Rodgers pass deep middle to 88-P.Freiermuth to CLE 16 for 28 yards (33-R.Hickman)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:54",
+      "down": 2,
+      "yds": 24,
+      "desc": "(7:54) (Shotgun) 8-A.Rodgers pass short right to 80-D.Washington pushed ob at CLE 37 for 24 yards (49-C.Schwesinger)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
  "schema": "readiness-report/1",
- "evaluated_utc": "2026-12-02T10:40:30+00:00",
+ "evaluated_utc": "2026-12-10T05:56:33+00:00",
  "report_only": true,
  "projection_ready_flag": false,
  "projection_ready_may_flip": false,
@@ -47,7 +47,6 @@
    "blockers": [
     "full_integration_acceptance=False (known_flags/KNOWN_LIMITATIONS.json)",
     "production_validated=False (known_flags/KNOWN_LIMITATIONS.json)",
-    "pristine evaluation status='UNSCORABLE_INSUFFICIENT_COVERAGE', games_scored=19, weeks_scored=['10', '11', '12'] vs min {'games_scored': 30, 'weeks': 3} (evaluation/EVALUATION.json)",
     "pristine_protocol_complete=False (known_flags/KNOWN_LIMITATIONS.json)"
    ]
   }
@@ -98,7 +97,7 @@
  },
  "holdout_first_week": 10,
  "spots_excluded": {
-  "push_or_unknown": 873,
+  "push_or_unknown": 1585,
   "no_real_price": 20,
   "price_after_kickoff": 0,
   "seen_week": 0
@@ -106,24 +105,26 @@
  "markets": [
   {
    "market": "ALL",
-   "spots": 1067,
-   "wins": 517,
-   "hit_rate": 0.4845,
-   "mean_break_even": 0.5433,
-   "edge_points": -5.88,
+   "spots": 1680,
+   "wins": 803,
+   "hit_rate": 0.478,
+   "mean_break_even": 0.5438,
+   "edge_points": -6.59,
    "ci95_points": [
-    -8.79,
-    -2.88
+    -8.93,
+    -4.2
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
@@ -173,151 +174,165 @@
   },
   {
    "market": "prop:receiving_yards",
-   "spots": 443,
-   "wins": 226,
-   "hit_rate": 0.5102,
-   "mean_break_even": 0.5384,
-   "edge_points": -2.82,
+   "spots": 696,
+   "wins": 330,
+   "hit_rate": 0.4741,
+   "mean_break_even": 0.5381,
+   "edge_points": -6.4,
    "ci95_points": [
-    -7.45,
-    1.76
+    -10.03,
+    -2.75
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "prop:receptions",
-   "spots": 334,
-   "wins": 169,
-   "hit_rate": 0.506,
-   "mean_break_even": 0.5434,
-   "edge_points": -3.74,
+   "spots": 522,
+   "wins": 272,
+   "hit_rate": 0.5211,
+   "mean_break_even": 0.5496,
+   "edge_points": -2.85,
    "ci95_points": [
-    -8.96,
-    1.45
+    -7.01,
+    1.31
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "prop:rushing_yards",
-   "spots": 219,
-   "wins": 84,
-   "hit_rate": 0.3836,
-   "mean_break_even": 0.5388,
-   "edge_points": -15.52,
+   "spots": 355,
+   "wins": 148,
+   "hit_rate": 0.4169,
+   "mean_break_even": 0.5405,
+   "edge_points": -12.36,
    "ci95_points": [
-    -21.88,
-    -9.13
+    -17.51,
+    -7.17
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:moneyline",
-   "spots": 22,
-   "wins": 13,
-   "hit_rate": 0.5909,
-   "mean_break_even": 0.7236,
-   "edge_points": -13.27,
+   "spots": 34,
+   "wins": 19,
+   "hit_rate": 0.5588,
+   "mean_break_even": 0.6498,
+   "edge_points": -9.1,
    "ci95_points": [
-    -31.27,
-    4.17
+    -24.54,
+    6.66
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:spread",
-   "spots": 20,
-   "wins": 11,
-   "hit_rate": 0.55,
-   "mean_break_even": 0.5251,
-   "edge_points": 2.49,
+   "spots": 32,
+   "wins": 18,
+   "hit_rate": 0.5625,
+   "mean_break_even": 0.5224,
+   "edge_points": 4.01,
    "ci95_points": [
-    -17.93,
-    22.89
+    -14.51,
+    20.03
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
-    "spots>=30": false,
-    "edge>=+3pts": false,
+    "spots>=30": true,
+    "edge>=+3pts": true,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   },
   {
    "market": "team:total",
-   "spots": 22,
-   "wins": 12,
-   "hit_rate": 0.5455,
-   "mean_break_even": 0.5255,
-   "edge_points": 2.0,
+   "spots": 34,
+   "wins": 14,
+   "hit_rate": 0.4118,
+   "mean_break_even": 0.5237,
+   "edge_points": -11.2,
    "ci95_points": [
-    -20.38,
-    20.44
+    -26.06,
+    6.28
    ],
    "weeks": [
     10,
-    11
+    11,
+    12,
+    13
    ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
    "live": false
   }
  ],
  "evidence_boundary": {
-  "evaluated_from": "committed evaluation/EVALUATION.json + snapshots/*/LOCK.json + pregame/packets on this tree",
+  "evaluated_from": "live evaluation.protocol validation of snapshots/*/LOCK.json + SCORE.json, plus pregame/packets",
   "derived_live": true,
-  "pristine_games_scored": 19,
+  "protocol_validation_error": null,
+  "pristine_games_scored": 31,
   "pristine_weeks_scored": [
    "10",
    "11",
-   "12"
+   "12",
+   "13"
   ],
   "pristine_scored_game_ids": [
    "2026_10_BUF_NYJ",
@@ -334,12 +349,59 @@
    "2026_11_PIT_PHI",
    "2026_11_TB_DET",
    "2026_11_TEN_DAL",
+   "2026_12_ATL_MIN",
+   "2026_12_BAL_HOU",
    "2026_12_CAR_TB",
+   "2026_12_CHI_DET",
    "2026_12_DEN_PIT",
    "2026_12_KC_BUF",
    "2026_12_LV_CLE",
-   "2026_12_NE_LAC"
+   "2026_12_NE_LAC",
+   "2026_12_NO_CIN",
+   "2026_12_NYG_IND",
+   "2026_12_NYJ_MIA",
+   "2026_12_PHI_DAL",
+   "2026_12_SEA_SF",
+   "2026_12_TEN_JAX",
+   "2026_12_WAS_ARI",
+   "2026_13_CAR_MIN",
+   "2026_13_HOU_PIT"
   ],
+  "stored_evaluation_scored_game_ids": [
+   "2026_10_BUF_NYJ",
+   "2026_10_WAS_NYG",
+   "2026_11_ARI_KC",
+   "2026_11_BAL_CAR",
+   "2026_11_CIN_WAS",
+   "2026_11_JAX_NYG",
+   "2026_11_LV_DEN",
+   "2026_11_MIA_BUF",
+   "2026_11_MIN_SF",
+   "2026_11_NO_CHI",
+   "2026_11_NYJ_LAC",
+   "2026_11_PIT_PHI",
+   "2026_11_TB_DET",
+   "2026_11_TEN_DAL",
+   "2026_12_ATL_MIN",
+   "2026_12_BAL_HOU",
+   "2026_12_CAR_TB",
+   "2026_12_CHI_DET",
+   "2026_12_DEN_PIT",
+   "2026_12_KC_BUF",
+   "2026_12_LV_CLE",
+   "2026_12_NE_LAC",
+   "2026_12_NO_CIN",
+   "2026_12_NYG_IND",
+   "2026_12_NYJ_MIA",
+   "2026_12_PHI_DAL",
+   "2026_12_SEA_SF",
+   "2026_12_TEN_JAX",
+   "2026_12_WAS_ARI",
+   "2026_13_CAR_MIN",
+   "2026_13_HOU_PIT"
+  ],
+  "stored_evaluation_only_game_ids_rejected": [],
+  "live_validated_only_game_ids": [],
   "snapshot_lock_game_ids": [
    "2026_10_BUF_NYJ",
    "2026_10_WAS_NYG",
@@ -355,16 +417,29 @@
    "2026_11_PIT_PHI",
    "2026_11_TB_DET",
    "2026_11_TEN_DAL",
+   "2026_12_ATL_MIN",
+   "2026_12_BAL_HOU",
    "2026_12_CAR_TB",
+   "2026_12_CHI_DET",
    "2026_12_DEN_PIT",
    "2026_12_KC_BUF",
    "2026_12_LV_CLE",
-   "2026_12_NE_LAC"
+   "2026_12_NE_LAC",
+   "2026_12_NO_CIN",
+   "2026_12_NYG_IND",
+   "2026_12_NYJ_MIA",
+   "2026_12_PHI_DAL",
+   "2026_12_SEA_SF",
+   "2026_12_TEN_JAX",
+   "2026_12_WAS_ARI",
+   "2026_13_CAR_MIN",
+   "2026_13_HOU_PIT"
   ],
   "snapshot_lock_weeks": [
    "10",
    "11",
-   "12"
+   "12",
+   "13"
   ],
   "w12_packet_count": 16,
   "w12_packet_ids": [
@@ -386,25 +461,14 @@
    "2026_12_WAS_ARI"
   ],
   "w12_with_lock": [
-   "2026_12_CAR_TB",
-   "2026_12_DEN_PIT",
-   "2026_12_KC_BUF",
-   "2026_12_LV_CLE",
-   "2026_12_NE_LAC"
-  ],
-  "w12_scored": [
-   "2026_12_CAR_TB",
-   "2026_12_DEN_PIT",
-   "2026_12_KC_BUF",
-   "2026_12_LV_CLE",
-   "2026_12_NE_LAC"
-  ],
-  "w12_remaining_eligible": [],
-  "w12_remaining_post_kickoff": [
    "2026_12_ATL_MIN",
    "2026_12_BAL_HOU",
+   "2026_12_CAR_TB",
    "2026_12_CHI_DET",
-   "2026_12_GB_LA",
+   "2026_12_DEN_PIT",
+   "2026_12_KC_BUF",
+   "2026_12_LV_CLE",
+   "2026_12_NE_LAC",
    "2026_12_NO_CIN",
    "2026_12_NYG_IND",
    "2026_12_NYJ_MIA",
@@ -413,16 +477,37 @@
    "2026_12_TEN_JAX",
    "2026_12_WAS_ARI"
   ],
-  "price_freeze_dir_count": 43,
-  "coverage_ceiling_if_remaining_w12_lock": 19,
+  "w12_scored": [
+   "2026_12_ATL_MIN",
+   "2026_12_BAL_HOU",
+   "2026_12_CAR_TB",
+   "2026_12_CHI_DET",
+   "2026_12_DEN_PIT",
+   "2026_12_KC_BUF",
+   "2026_12_LV_CLE",
+   "2026_12_NE_LAC",
+   "2026_12_NO_CIN",
+   "2026_12_NYG_IND",
+   "2026_12_NYJ_MIA",
+   "2026_12_PHI_DAL",
+   "2026_12_SEA_SF",
+   "2026_12_TEN_JAX",
+   "2026_12_WAS_ARI"
+  ],
+  "w12_remaining_eligible": [],
+  "w12_remaining_post_kickoff": [
+   "2026_12_GB_LA"
+  ],
+  "price_freeze_dir_count": 58,
+  "coverage_ceiling_if_remaining_w12_lock": 31,
   "min_coverage": {
    "games_scored": 30,
    "weeks": 3
   },
-  "shortfall_vs_min_games_at_ceiling": 11,
+  "shortfall_vs_min_games_at_ceiling": 0,
   "open_draft_prs_do_not_count": true,
   "price_freezes_do_not_count": true,
   "pristine_requires": "snapshots/<game_id>/<lock>/LOCK.json scored under the frozen protocol (pre-kickoff, n=100000, code_dirty=false, asof_checks=PASS, intact file hashes, SCORE.json)",
-  "note": "Holdout coverage is only SCORED rows from committed evaluation/EVALUATION.json (discovered via snapshots/*/*/LOCK.json): 19 scored, weeks ['10', '11', '12']. Committed snapshot LOCKs cover weeks ['10', '11', '12'] (19 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 5; already scored: 5. Price-freeze directories and open draft PRs never count toward pristine coverage. 11 Week 12 packet(s) already past kickoff without a LOCK (2026_12_ATL_MIN, 2026_12_BAL_HOU, 2026_12_CHI_DET, 2026_12_GB_LA, 2026_12_NO_CIN, 2026_12_NYG_IND, 2026_12_NYJ_MIA, 2026_12_PHI_DAL, 2026_12_SEA_SF, 2026_12_TEN_JAX, 2026_12_WAS_ARI) \u2014 cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Even at that ceiling, shortfall vs min_coverage {'games_scored': 30, 'weeks': 3} is 11 game(s) \u2014 later-week eligible LOCKs (e.g. Week 13+) are still required. All readiness flags stay fail-closed."
+  "note": "Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json and SCORE.json: 31 scored, weeks ['10', '11', '12', '13']. Committed snapshot LOCKs cover weeks ['10', '11', '12', '13'] (31 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 15; already scored: 15. Price-freeze directories and open draft PRs never count toward pristine coverage. 1 Week 12 packet(s) already past kickoff without a LOCK (2026_12_GB_LA) \u2014 cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Ceiling 31 meets games_scored floor 30; week floor still checked separately. All readiness flags stay fail-closed."
  }
 }

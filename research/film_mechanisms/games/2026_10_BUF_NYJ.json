@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_BUF_NYJ",
+ "week": 10,
+ "away": "BUF",
+ "home": "NYJ",
+ "score": "BUF 31.0 - NYJ 12.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Ix5ccUgKSh4",
+  "published_at_utc": "2026-11-15T21:22:59Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the tactical breakdown, rushing lanes, routes, pressures, and explosive plays observed directly from the video highlights:"
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane/Design:** James Cook outside zone run to the right side; stretches the edge before cutting upfield."
+   },
+   {
+    "label": "observed",
+    "text": "Route/Pass Concept:** Play-action rollout right; screen/flat pass to Khalil Shakir (#10)."
+   },
+   {
+    "label": "observed",
+    "text": "Result/Coverage:** Overthrown/incomplete against tight man coverage by Brandon Stephens."
+   },
+   {
+    "label": "observed",
+    "text": "01:20 \u2013 01:25 | Buffalo Quick Screen"
+   },
+   {
+    "label": "observed",
+    "text": "Route/Concept:** Tight end flat/under route to Dawson Knox (#88) underneath off play-action."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Jets bring a 5-man rush."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Tight end Dalton Kincaid (#86) runs a back-corner end-zone fade route."
+   },
+   {
+    "label": "observed",
+    "text": "03:11 \u2013 03:19 | 3rd Down Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Protection:** Buffalo sends a 6-man blitz on 3rd & 6."
+   },
+   {
+    "label": "observed",
+    "text": "Design:** Buffalo jumbo defensive front stacks the box and stuffs the interior rush attempt by fullback Andrew Beck."
+   },
+   {
+    "label": "observed",
+    "text": "03:46 \u2013 03:53 | Jets Power Run"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BUF": {
+    "plays": 54,
+    "epa_play": 0.302,
+    "success": 0.463,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.08,
+    "blitz_rate_faced": 0.32,
+    "rush_ypc": 7.03,
+    "avg_box_vs_run": 6.55,
+    "play_action_rate": 0.24,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:52",
+      "down": 1,
+      "yds": 74,
+      "desc": "(4:52) 4-J.Cook right tackle for 74 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:54",
+      "down": 1,
+      "yds": 54,
+      "desc": "(9:54) (Shotgun) 17-J.Allen pass deep right to 86-D.Kincaid pushed ob at NYJ 8 for 54 yards (6-D.Belton; 27-M.Moore)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:50",
+      "down": 1,
+      "yds": 45,
+      "desc": "(3:50) (No Huddle, Shotgun) 17-J.Allen pass deep middle to 2-D.Moore for 45 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:40",
+      "down": 2,
+      "yds": 32,
+      "desc": "(8:40) 17-J.Allen pass deep right to 2-D.Moore to NYJ 16 for 32 yards (21-B.Stephens)."
+     }
+    ]
+   },
+   "NYJ": {
+    "plays": 70,
+    "epa_play": -0.112,
+    "success": 0.443,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.24,
+    "blitz_rate_faced": 0.26,
+    "rush_ypc": 4.15,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.1,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:33",
+      "down": 1,
+      "yds": 33,
+      "desc": "(1:33) (Shotgun) 7-G.Smith pass deep left to 5-G.Wilson to BUF 36 for 33 yards (37-J.Hancock) [15-G.Rousseau]."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:12",
+      "down": 2,
+      "yds": 29,
+      "desc": "(14:12) (Shotgun) 10-C.Klubnik pass deep right to 5-G.Wilson to BUF 32 for 29 yards (22-A.Hooker). Penalty on BUF-9-B.Chubb, Defensive Offside, declined."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:34",
+      "down": 3,
+      "yds": 25,
+      "desc": "(6:34) (Shotgun) 7-G.Smith pass short left to 15-A.Mitchell pushed ob at BUF 33 for 25 yards (47-C.Benford)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:17",
+      "down": 2,
+      "yds": 24,
+      "desc": "(6:17) (Shotgun) 10-C.Klubnik pass short right to 20-B.Hall to BUF 40 for 24 yards (9-B.Chubb)."
+     }
+    ]
+   }
+  }
+ }
+}

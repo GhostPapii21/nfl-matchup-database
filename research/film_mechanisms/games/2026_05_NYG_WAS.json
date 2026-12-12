@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_05_NYG_WAS",
+ "week": 5,
+ "away": "NYG",
+ "home": "WAS",
+ "score": "NYG 27.0 - WAS 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "E9KI_S2-vwo",
+  "published_at_utc": "2026-10-11T21:35:01Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analysis of the timestamped plays, schematic tactics, rushing lanes, pass protection/pressures, explosive plays, and situational football based on the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:30 - 00:40 | Quick Out / Play-Action Boot"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Washington operates from 11 personnel under center. Strong-side zone play-action fake creates an easy rollout lane for Jayden Daniels."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Lane:** Clear roll pocket off play-action; no immediate defensive pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "00:42 - 00:50 | Shotgun Pass / Crosser"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Washington in shotgun, 2nd & 8. 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Giants generate pocket push up the interior, but Daniels steps into the throw cleanly."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Scheme:** Washington runs a counter/lead concept. Pulling tackle/guard (Josh Conerly Jr. #72 pulls around the left side)."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** A huge seal block opens the B/C-gap on the offense's left. Jacory Croskey-Merritt (#22) presses the hole, cuts behind the pulling block, bursts into the open field, and outruns the pursuit for a ~47-yard rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Pressure:** Washington brings a 4-man rush with coverage downfield on 3rd & 3."
+   },
+   {
+    "label": "unknown",
+    "text": "01:50 - 02:00 | 3rd & Long Pass vs. Pressure (Giants)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Washington sends a 5-man pressure look."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYG": {
+    "plays": 88,
+    "epa_play": 0.091,
+    "success": 0.477,
+    "third_down": "8/19",
+    "pressure_rate_allowed": 0.123,
+    "blitz_rate_faced": 0.385,
+    "rush_ypc": 3.3,
+    "avg_box_vs_run": 6.61,
+    "play_action_rate": 0.231,
+    "explosives": [
+     {
+      "qtr": 5,
+      "clock": "04:40",
+      "down": 1,
+      "yds": 28,
+      "desc": "(4:40) (No Huddle, Shotgun) 19-J.Winston pass deep middle to 1-M.Nabers to WAS 36 for 28 yards (20-Q.Martin)."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:04",
+      "down": 2,
+      "yds": 21,
+      "desc": "(10:04) (No Huddle, Shotgun) 19-J.Winston pass short middle to 84-T.Johnson to WAS 39 for 21 yards (39-J.Reaves; 20-Q.Martin)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:33",
+      "down": 4,
+      "yds": 21,
+      "desc": "(5:33) (Shotgun) 19-J.Winston pass short right to 29-T.Tracy to WAS 22 for 21 yards (39-J.Reaves; 29-R.Douglas)."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:35",
+      "down": 1,
+      "yds": 20,
+      "desc": "(2:35) 19-J.Winston pass deep left to 1-M.Nabers to WAS 35 for 20 yards (2-A.Robertson)."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 60,
+    "epa_play": 0.062,
+    "success": 0.433,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.184,
+    "blitz_rate_faced": 0.632,
+    "rush_ypc": 4.55,
+    "avg_box_vs_run": 6.27,
+    "play_action_rate": 0.263,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "07:56",
+      "down": 2,
+      "yds": 38,
+      "desc": "(7:56) (Shotgun) 5-J.Daniels scrambles up the middle for 38 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:07",
+      "down": 1,
+      "yds": 33,
+      "desc": "(13:07) (Shotgun) 22-J.Croskey-Merritt up the middle for 33 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:13",
+      "down": 3,
+      "yds": 26,
+      "desc": "(11:13) (Shotgun) 5-J.Daniels scrambles left tackle for 26 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:49",
+      "down": 2,
+      "yds": 25,
+      "desc": "(13:49) (Shotgun) 5-J.Daniels pass short right to 85-C.Okonkwo pushed ob at NYG 35 for 25 yards (20-G.Newsome)."
+     }
+    ]
+   }
+  }
+ }
+}

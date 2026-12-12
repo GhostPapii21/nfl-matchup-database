@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_WAS_NYG",
+ "week": 10,
+ "away": "WAS",
+ "home": "NYG",
+ "score": "WAS 24.0 - NYG 21.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "7UsUSgeGEqo",
+  "published_at_utc": "2026-11-13T04:34:55Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Shotgun formation, 11 personnel look with RB Cam Skattebo aligned to the quarterback's left."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane/Protection:** Washington rushes 4. Giants run inside zone/power; the interior offensive line creates a push between the A/B gaps, allowing Skattebo to gain 9 yards and convert 2nd & 7."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Shotgun handoff to Skattebo."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Skattebo presses the right B-gap before cutting off the tackle to cross midfield for an explosive gain into Washington territory."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Scheme:** Washington brings an interior linebacker blitz (Sunny Styles #52)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** RB Devin Singletary attempts to pick up the blitzing Styles head-on in pass protection. Styles runs directly through the block, generating immediate pressure and forcing an intentional throwaway."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Pressure:** Washington sends 4 rushers. The pocket collapses slightly, forcing McCarthy to step up."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** Linebacker Frankie Luvu carries the route step-for-step in man coverage, resulting in an incomplete pass and forcing a field goal attempt (missed at 02:28)."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage/Result:** Deonte Banks closes quickly from off-man coverage to contest at the catch point; the ball deflects high off a helmet, but Burks secures it on the second attempt to convert."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Washington generates edge and interior push with a standard front; McCarthy attempts to spin away from the collapsing pocket and is sacked by Dorance Armstrong."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Giants send a 6-man blitz (bringing safety Drew Phillips)."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Action/Protection:** Play-action fake to freeze linebackers. McCarthy finds TE Isaiah Likely working across the intermediate middle into the soft spot of zone coverage for a first down at midfield."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "WAS": {
+    "plays": 66,
+    "epa_play": 0.059,
+    "success": 0.591,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.049,
+    "blitz_rate_faced": 0.463,
+    "rush_ypc": 3.4,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.244,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "01:05",
+      "down": 3,
+      "yds": 32,
+      "desc": "(1:05) (No Huddle, Shotgun) 5-J.Daniels pass short middle to 3-S.Diggs for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:05",
+      "down": 3,
+      "yds": 31,
+      "desc": "(7:05) 5-J.Daniels pass short right to 14-A.Williams for 31 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 30,
+      "desc": "(2:00) (Shotgun) 5-J.Daniels pass deep right to 3-S.Diggs pushed ob at NYG 29 for 30 yards (5-K.Thibodeaux)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:17",
+      "down": 1,
+      "yds": 24,
+      "desc": "(10:17) (Shotgun) 5-J.Daniels pass deep right to 82-B.Sinnott to WAS 47 for 24 yards (22-A.Phillips)."
+     }
+    ]
+   },
+   "NYG": {
+    "plays": 64,
+    "epa_play": 0.084,
+    "success": 0.484,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.415,
+    "rush_ypc": 3.83,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.195,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "08:24",
+      "down": 3,
+      "yds": 66,
+      "desc": "(8:24) (Shotgun) 18-J.McCarthy pass deep middle to 9-I.Likely for 66 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:49",
+      "down": 1,
+      "yds": 37,
+      "desc": "(6:49) (Shotgun) 18-J.McCarthy pass deep left to 1-M.Nabers pushed ob at WAS 36 for 37 yards (2-A.Robertson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:15",
+      "down": 3,
+      "yds": 34,
+      "desc": "(6:15) (Shotgun) 18-J.McCarthy pass short left to 44-C.Skattebo pushed ob at WAS 21 for 34 yards (20-Q.Martin) [92-D.Armstrong]."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:24",
+      "down": 1,
+      "yds": 25,
+      "desc": "(12:24) (Shotgun) 18-J.McCarthy pass deep left to 88-M.Fields pushed ob at WAS 30 for 25 yards (35-P.Butler)."
+     }
+    ]
+   }
+  }
+ }
+}

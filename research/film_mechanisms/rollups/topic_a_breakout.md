@@ -1,0 +1,35 @@
+# a_breakout — wk1-12 2026 (shadow, quarantined)
+
+- [league] Receiving breakouts (100+ yds after averaging <50 in prior weeks, wk3-12): n=23, positions {'WR': 18, 'TE': 3, 'RB': 2}. Median targets 8.0 vs prior avg 4.56 (median jump +4.0); 65% include a 40+ yd catch; opponents averaged pass EPA allowed +0.085 vs league +0.055. Breakouts = a target spike plus at least one explosive play, against pass defenses somewhat softer than average. Whether the spike came from a role change or injury vacancy is a hypothesis to check with the injury layer. Joined with closed-loop v3 breakout_profiles (rows=48).
+- [ARI] ARI: breakout games by its players: none; breakouts allowed by its defense: 1 (M.Nabers wk4).
+- [ATL] ATL: breakout games by its players: D.London (WR) wk3 194 yds, 10 tgts vs prior avg 4.5; breakouts allowed by its defense: 0.
+- [BAL] BAL: breakout games by its players: none; breakouts allowed by its defense: 1 (C.Tate wk4).
+- [BUF] BUF: breakout games by its players: K.Coleman (WR) wk4 116 yds, 7 tgts vs prior avg 3.0, K.Shakir (WR) wk11 101 yds, 9 tgts vs prior avg 5.0; breakouts allowed by its defense: 0.
+- [CAR] CAR: breakout games by its players: J.Coker (WR) wk12 162 yds, 7 tgts vs prior avg 6.7; breakouts allowed by its defense: 1 (J.Williams wk4).
+- [CHI] CHI: breakout games by its players: none; breakouts allowed by its defense: 0.
+- [CIN] CIN: breakout games by its players: none; breakouts allowed by its defense: 1 (A.Williams wk11).
+- [CLE] CLE: breakout games by its players: K.Concepcion (WR) wk7 129 yds, 10 tgts vs prior avg 5.8, H.Fannin (TE) wk8 154 yds, 12 tgts vs prior avg 5.6; breakouts allowed by its defense: 1 (D.Metcalf wk4).
+- [DAL] DAL: breakout games by its players: none; breakouts allowed by its defense: 1 (C.McCaffrey wk10).
+- [DEN] DEN: breakout games by its players: none; breakouts allowed by its defense: 1 (E.Johnson wk8).
+- [DET] DET: breakout games by its players: J.Williams (WR) wk4 102 yds, 8 tgts vs prior avg 5.7; breakouts allowed by its defense: 1 (K.Sadiq wk3).
+- [GB] GB: breakout games by its players: none; breakouts allowed by its defense: 2 (D.London wk3, D.Douglas wk9).
+- [HOU] HOU: breakout games by its players: J.Noel (WR) wk6 107 yds, 4 tgts vs prior avg 3.4, K.Boutte (WR) wk9 125 yds, 5 tgts vs prior avg 3.3, T.Dell (WR) wk9 105 yds, 9 tgts vs prior avg 1.0; breakouts allowed by its defense: 0.
+- [IND] IND: breakout games by its players: none; breakouts allowed by its defense: 1 (M.Fields wk12).
+- [JAX] JAX: breakout games by its players: none; breakouts allowed by its defense: 1 (J.Noel wk6).
+- [KC] KC: breakout games by its players: T.Thornton (WR) wk4 111 yds, 8 tgts vs prior avg 2.3, E.Johnson (RB) wk8 128 yds, 5 tgts vs prior avg 2.2; breakouts allowed by its defense: 0.
+- [LA] LA: breakout games by its players: none; breakouts allowed by its defense: 0.
+- [LAC] LAC: breakout games by its players: none; breakouts allowed by its defense: 2 (K.Boutte wk9, T.Dell wk9).
+- [LV] LV: breakout games by its players: none; breakouts allowed by its defense: 2 (T.Thornton wk4, A.Mitchell wk8).
+- [MIA] MIA: breakout games by its players: none; breakouts allowed by its defense: 2 (T.Hockenson wk4, K.Shakir wk11).
+- [MIN] MIN: breakout games by its players: T.Hockenson (TE) wk4 119 yds, 13 tgts vs prior avg 4.3; breakouts allowed by its defense: 0.
+- [NE] NE: breakout games by its players: D.Douglas (WR) wk9 102 yds, 9 tgts vs prior avg 4.6; breakouts allowed by its defense: 2 (K.Coleman wk4, O.Cooper wk6).
+- [NO] NO: breakout games by its players: none; breakouts allowed by its defense: 0.
+- [NYG] NYG: breakout games by its players: M.Nabers (WR) wk4 112 yds, 7 tgts vs prior avg 6.3, M.Fields (WR) wk12 140 yds, 8 tgts vs prior avg 4.4; breakouts allowed by its defense: 0.
+- [NYJ] NYJ: breakout games by its players: K.Sadiq (TE) wk3 105 yds, 8 tgts vs prior avg 3.0, O.Cooper (WR) wk6 103 yds, 7 tgts vs prior avg 1.0, A.Mitchell (WR) wk8 142 yds, 9 tgts vs prior avg 6.0; breakouts allowed by its defense: 0.
+- [PHI] PHI: breakout games by its players: none; breakouts allowed by its defense: 0.
+- [PIT] PIT: breakout games by its players: D.Metcalf (WR) wk4 115 yds, 9 tgts vs prior avg 8.0; breakouts allowed by its defense: 1 (H.Fannin wk8).
+- [SEA] SEA: breakout games by its players: none; breakouts allowed by its defense: 0.
+- [SF] SF: breakout games by its players: C.McCaffrey (RB) wk10 161 yds, 4 tgts vs prior avg 5.6; breakouts allowed by its defense: 0.
+- [TB] TB: breakout games by its players: none; breakouts allowed by its defense: 1 (J.Coker wk12).
+- [TEN] TEN: breakout games by its players: C.Tate (WR) wk4 145 yds, 12 tgts vs prior avg 6.7; breakouts allowed by its defense: 1 (K.Concepcion wk7).
+- [WAS] WAS: breakout games by its players: A.Williams (WR) wk11 122 yds, 11 tgts vs prior avg 4.6; breakouts allowed by its defense: 0.

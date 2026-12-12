@@ -1,0 +1,554 @@
+{
+ "game_id": "2026_13_CAR_MIN",
+ "made_utc": "2026-12-06T20:06:34+00:00",
+ "board_built_utc": "2026-12-06T19:38:11+00:00",
+ "game": {
+  "game_id": "2026_13_CAR_MIN",
+  "season": 2026,
+  "week": 13,
+  "away": "CAR",
+  "home": "MIN",
+  "date": "2026-12-06",
+  "weekday": "Sunday",
+  "kickoff_et": "16:25",
+  "slot": "Sunday late window",
+  "site": "Home",
+  "stadium_id": "MIN01",
+  "roof": "dome",
+  "surface": "sportturf",
+  "away_rest_days": 6,
+  "home_rest_days": 7,
+  "division_game": false,
+  "listed_qbs": {
+   "CAR": "Bryce Young",
+   "MIN": "Kirk Cousins"
+  },
+  "coaches": {
+   "CAR": "Dave Canales",
+   "MIN": "Kevin O'Connell"
+  }
+ },
+ "implied_points": {
+  "MIN": 25.75,
+  "CAR": 19.25
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -6.5,
+  "total": 44.5,
+  "moneyline": {
+   "CAR": 242.0,
+   "MIN": -297.0
+  }
+ },
+ "weather": {
+  "status": "INDOORS",
+  "flag": null,
+  "note": "indoors: weather does not apply"
+ },
+ "inactives_used": {
+  "CAR": [
+   "Anthony Tyus III",
+   "Bobby Brown III",
+   "Chuba Hubbard",
+   "Derrick Brown",
+   "Haynes King",
+   "Ja'Tavion Sanders",
+   "Jonathon Brooks",
+   "Lee Hunter",
+   "Sam Hecht",
+   "TeRah Edwards",
+   "Tershawn Wharton",
+   "Trevor Etienne",
+   "Aaron Hall"
+  ],
+  "MIN": [
+   "Carson Wentz",
+   "Kirk Cousins",
+   "Kyler Murray"
+  ]
+ },
+ "availability": [
+  {
+   "team": "CAR",
+   "player": "Chuba Hubbard",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  },
+  {
+   "team": "CAR",
+   "player": "Trevor Etienne",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  },
+  {
+   "team": "MIN",
+   "player": "Tai Felton",
+   "flag": "ROLE IN DOUBT",
+   "note": "4% of targets last game vs 12% on the season, not on the report: his targets may go elsewhere"
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Thumb): confirm he is active"
+  },
+  {
+   "team": "MIN",
+   "player": "Myles Price",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Groin): confirm he is active"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "MIN",
+   "man_rate": 0.049,
+   "zone_rate": 0.861,
+   "two_high_rate": 0.666,
+   "coverage_season": 2026,
+   "blitz_rate": 0.707,
+   "blitz_rank": 1,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 9,
+    "by_week": [
+     0.74,
+     0.78,
+     0.54,
+     0.6,
+     0.62,
+     0.89,
+     0.79,
+     0.69,
+     0.65
+    ],
+    "low": 0.543,
+    "high": 0.889,
+    "man_rate": 0.07,
+    "pressure_rate": 0.404,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 1,
+   "pass_yards_rank": 1,
+   "wr_rank": 5,
+   "te_rank": 2,
+   "rb_rush_rank": 30,
+   "separation": {
+    "vs_norm_yards": 0.35,
+    "rank": 31,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Josh Metellus",
+     "pos": "S",
+     "yards": 262,
+     "targets": 32,
+     "grade": "target"
+    },
+    {
+     "player": "Byron Murphy",
+     "pos": "CB",
+     "yards": 235,
+     "targets": 32,
+     "grade": "avoid"
+    },
+    {
+     "player": "Blake Cashman",
+     "pos": "LB",
+     "yards": 163,
+     "targets": 20,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "CAR",
+   "man_rate": 0.09,
+   "zone_rate": 0.86,
+   "two_high_rate": 0.428,
+   "coverage_season": 2026,
+   "blitz_rate": 0.261,
+   "blitz_rank": 21,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 5,
+    "by_week": [
+     0.45,
+     0.51,
+     0.24,
+     0.32,
+     0.42,
+     0.45,
+     0.44,
+     0.24,
+     0.12
+    ],
+    "low": 0.116,
+    "high": 0.513,
+    "man_rate": 0.129,
+    "pressure_rate": 0.292,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 31,
+   "pass_yards_rank": 26,
+   "wr_rank": 26,
+   "te_rank": 15,
+   "rb_rush_rank": 18,
+   "separation": {
+    "vs_norm_yards": 0.0,
+    "rank": 18,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Zakee Wheatley",
+     "pos": "S",
+     "yards": 327,
+     "targets": 21,
+     "grade": "target"
+    },
+    {
+     "player": "Akayleb Evans",
+     "pos": "CB",
+     "yards": 268,
+     "targets": 27,
+     "grade": "target"
+    },
+    {
+     "player": "Devin Lloyd",
+     "pos": "LB",
+     "yards": 266,
+     "targets": 49,
+     "grade": "avoid"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "CAR",
+   "player": "Chuba Hubbard",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.683,
+   "p_market": 0.558,
+   "p_blend": 0.622,
+   "rank_score": 0.622,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Tommy Tremble",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.614,
+   "p_market": 0.588,
+   "p_blend": 0.601,
+   "rank_score": 0.571,
+   "model_shift_removed": -0.286,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Tetairoa McMillan",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.609,
+   "p_market": 0.528,
+   "p_blend": 0.569,
+   "rank_score": 0.569,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Chuba Hubbard",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 70.5,
+   "side": "Over",
+   "p_model": 0.62,
+   "p_market": 0.5,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Darren Waller",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.577,
+   "p_market": 0.583,
+   "p_blend": 0.58,
+   "rank_score": 0.55,
+   "model_shift_removed": -0.286,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Tetairoa McMillan",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 59.5,
+   "side": "Over",
+   "p_model": 0.593,
+   "p_market": 0.5,
+   "p_blend": 0.547,
+   "rank_score": 0.547,
+   "model_shift_removed": -0.409,
+   "books": 8,
+   "flags": [
+    "WR1 vs a blitz-heavy defense (71%): throws come out shorter and fewer go deep; fade his yards over, not his catches"
+   ]
+  },
+  {
+   "team": "CAR",
+   "player": "Mitchell Evans",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.604,
+   "p_market": 0.474,
+   "p_blend": 0.54,
+   "rank_score": 0.54,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.604,
+   "p_market": 0.535,
+   "p_blend": 0.57,
+   "rank_score": 0.54,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Mason",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 55.5,
+   "side": "Under",
+   "p_model": 0.603,
+   "p_market": 0.504,
+   "p_blend": 0.554,
+   "rank_score": 0.524,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Jalen Coker",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 48.5,
+   "side": "Over",
+   "p_model": 0.541,
+   "p_market": 0.501,
+   "p_blend": 0.521,
+   "rank_score": 0.521,
+   "model_shift_removed": -0.409,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 84.5,
+   "side": "Under",
+   "p_model": 0.611,
+   "p_market": 0.483,
+   "p_blend": 0.548,
+   "rank_score": 0.518,
+   "model_shift_removed": -0.409,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Jalen Coker",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.479,
+   "p_market": 0.553,
+   "p_blend": 0.516,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Darren Waller",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.52,
+   "p_market": 0.5,
+   "p_blend": 0.51,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.409,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 46.5,
+   "side": "Over",
+   "p_model": 0.508,
+   "p_market": 0.5,
+   "p_blend": 0.504,
+   "rank_score": 0.504,
+   "model_shift_removed": -0.409,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 40.5,
+   "side": "Under",
+   "p_model": 0.56,
+   "p_market": 0.5,
+   "p_blend": 0.53,
+   "rank_score": 0.5,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.528,
+   "p_market": 0.528,
+   "p_blend": 0.528,
+   "rank_score": 0.498,
+   "model_shift_removed": -0.286,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.541,
+   "p_market": 0.5,
+   "p_blend": 0.521,
+   "rank_score": 0.491,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 45.5,
+   "side": "Under",
+   "p_model": 0.532,
+   "p_market": 0.5,
+   "p_blend": 0.516,
+   "rank_score": 0.486,
+   "model_shift_removed": -0.409,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 6.5,
+   "side": "Under",
+   "p_model": 0.577,
+   "p_market": 0.437,
+   "p_blend": 0.507,
+   "rank_score": 0.477,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "CAR",
+   "player": "Tommy Tremble",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.614,
+   "p_market": 0.588,
+   "p_blend": 0.601,
+   "rank_score": 0.571,
+   "model_shift_removed": -0.286,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CAR",
+   "player": "Tetairoa McMillan",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.609,
+   "p_market": 0.528,
+   "p_blend": 0.569,
+   "rank_score": 0.569,
+   "model_shift_removed": -0.286,
+   "books": 7,
+   "flags": []
+  }
+ ]
+}

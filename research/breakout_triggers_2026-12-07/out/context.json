@@ -1,0 +1,500 @@
+{
+ "targets": {
+  "n_player_games": 4041,
+  "sd_log_targets_vs_expected": 0.5137385774211802,
+  "sd_log_team_volume": 0.24434547123163847,
+  "sd_log_share": 0.5501273588332517,
+  "share_of_variance_from_team_volume": 0.1647731828221106,
+  "share_of_variance_from_target_share": 0.8352268171778894,
+  "target_share_split_half_r": 0.7273012540286903,
+  "dropbacks_pregame_r2_heldout": 0.02416597591932501,
+  "dropbacks_pregame_coefs": {
+   "dropbacks_l4": 0.277,
+   "team_spread": 0.143,
+   "total_line": 0.103
+  },
+  "dropbacks_sd_game": 8.425969212351248,
+  "dropbacks_resid_sd_heldout": 8.290278612111862,
+  "dropbacks_resid_vs_margin_r": -0.24932098464719402,
+  "dropbacks_per_7pts_trailing": 1.037397872947456
+ },
+ "blitz": {
+  "n_3rd4th_dropbacks": 16188,
+  "blitz_rate": 0.3447615517667408,
+  "league_3rd4th_by_blitz": [
+   {
+    "blitz": 0,
+    "n": 10607,
+    "success": 0.372,
+    "sack": 0.086,
+    "epa": -0.009
+   },
+   {
+    "blitz": 1,
+    "n": 5581,
+    "success": 0.394,
+    "sack": 0.105,
+    "epa": -0.062
+   }
+  ],
+  "qb_seasons": 92,
+  "blitz_success_edge_r_2024_2025": 0.13042794133144162,
+  "blitz_success_edge_r_2025_2026": -0.005859730602814401,
+  "blitz_epa_edge_r_2024_2025": 0.24228872552268801,
+  "blitz_epa_edge_r_2025_2026": -0.3214384969128053,
+  "qb_pairs_2024_2025": 24,
+  "third_down_success_r_2024_2025": 0.20727279417440014,
+  "third_down_success_r_2025_2026": 0.5972806977096172,
+  "next_drive_run_rate_after_failed_3rd4th": [
+   {
+    "failed_3rd4th_vs_blitz": 0,
+    "n": 6153,
+    "next_drive_first3_run_rate": 0.4390270328836882
+   },
+   {
+    "failed_3rd4th_vs_blitz": 1,
+    "n": 3172,
+    "next_drive_first3_run_rate": 0.4501366120218579
+   }
+  ],
+  "all_drives_first3_run_rate": 0.46262373658434924
+ },
+ "backup_qb": {
+  "2024_qb_change_0": {
+   "n": 473,
+   "pts_minus_implied": 0.8176532769556025,
+   "ci95": [
+    0.03857029598308668,
+    1.6459038054968287
+   ]
+  },
+  "2024_qb_change_1": {
+   "n": 97,
+   "pts_minus_implied": 0.5180412371134021,
+   "ci95": [
+    -1.286340206185567,
+    2.237499999999998
+   ]
+  },
+  "2025_qb_change_0": {
+   "n": 458,
+   "pts_minus_implied": 0.46124454148471616,
+   "ci95": [
+    -0.35353438864628817,
+    1.2964246724890829
+   ]
+  },
+  "2025_qb_change_1": {
+   "n": 112,
+   "pts_minus_implied": 0.859375,
+   "ci95": [
+    -1.0829241071428573,
+    2.5870535714285716
+   ]
+  },
+  "2026_qb_change_0": {
+   "n": 300,
+   "pts_minus_implied": 0.5016666666666667,
+   "ci95": [
+    -0.5101458333333333,
+    1.463395833333333
+   ]
+  },
+  "2026_qb_change_1": {
+   "n": 58,
+   "pts_minus_implied": 1.0517241379310345,
+   "ci95": [
+    -1.3105603448275862,
+    3.431573275862066
+   ]
+  },
+  "all_qb_change": {
+   "n": 267,
+   "pts_minus_implied": 0.7771535580524345,
+   "ci95": [
+    -0.29213483146067415,
+    1.9018024344569282
+   ]
+  },
+  "list_2026_wk10_13": [
+   {
+    "game_id": "2026_11_MIN_SF",
+    "team": "MIN",
+    "qb_name": "K.Cousins",
+    "implied_tt": 20.0,
+    "pts": 10.0,
+    "resid": -10.0
+   },
+   {
+    "game_id": "2026_10_LA_ARI",
+    "team": "ARI",
+    "qb_name": "C.Beck",
+    "implied_tt": 14.2,
+    "pts": 6.0,
+    "resid": -8.2
+   },
+   {
+    "game_id": "2026_12_NE_LAC",
+    "team": "LAC",
+    "qb_name": "D.Uiagalelei",
+    "implied_tt": 16.8,
+    "pts": 10.0,
+    "resid": -6.8
+   },
+   {
+    "game_id": "2026_11_MIA_BUF",
+    "team": "MIA",
+    "qb_name": "K.McCord",
+    "implied_tt": 14.5,
+    "pts": 9.0,
+    "resid": -5.5
+   },
+   {
+    "game_id": "2026_11_ARI_KC",
+    "team": "ARI",
+    "qb_name": "J.Johnson",
+    "implied_tt": 12.5,
+    "pts": 7.0,
+    "resid": -5.5
+   },
+   {
+    "game_id": "2026_12_NYJ_MIA",
+    "team": "MIA",
+    "qb_name": "K.McCord",
+    "implied_tt": 16.5,
+    "pts": 12.0,
+    "resid": -4.5
+   },
+   {
+    "game_id": "2026_10_SEA_LV",
+    "team": "LV",
+    "qb_name": "F.Mendoza",
+    "implied_tt": 17.0,
+    "pts": 13.0,
+    "resid": -4.0
+   },
+   {
+    "game_id": "2026_10_SEA_LV",
+    "team": "SEA",
+    "qb_name": "D.Lock",
+    "implied_tt": 23.5,
+    "pts": 21.0,
+    "resid": -2.5
+   },
+   {
+    "game_id": "2026_10_LAC_BAL",
+    "team": "BAL",
+    "qb_name": "J.Brissett",
+    "implied_tt": 22.0,
+    "pts": 20.0,
+    "resid": -2.0
+   },
+   {
+    "game_id": "2026_12_WAS_ARI",
+    "team": "ARI",
+    "qb_name": "J.Johnson",
+    "implied_tt": 17.8,
+    "pts": 17.0,
+    "resid": -0.8
+   },
+   {
+    "game_id": "2026_10_WAS_NYG",
+    "team": "NYG",
+    "qb_name": "J.McCarthy",
+    "implied_tt": 21.0,
+    "pts": 21.0,
+    "resid": 0.0
+   },
+   {
+    "game_id": "2026_12_SEA_SF",
+    "team": "SF",
+    "qb_name": "M.Jones",
+    "implied_tt": 19.5,
+    "pts": 20.0,
+    "resid": 0.5
+   },
+   {
+    "game_id": "2026_12_LV_CLE",
+    "team": "LV",
+    "qb_name": "F.Mendoza",
+    "implied_tt": 15.5,
+    "pts": 16.0,
+    "resid": 0.5
+   },
+   {
+    "game_id": "2026_11_PIT_PHI",
+    "team": "PHI",
+    "qb_name": "J.Milton",
+    "implied_tt": 17.0,
+    "pts": 19.0,
+    "resid": 2.0
+   },
+   {
+    "game_id": "2026_12_BAL_HOU",
+    "team": "BAL",
+    "qb_name": "J.Brissett",
+    "implied_tt": 20.5,
+    "pts": 23.0,
+    "resid": 2.5
+   },
+   {
+    "game_id": "2026_11_JAX_NYG",
+    "team": "NYG",
+    "qb_name": "J.McCarthy",
+    "implied_tt": 19.8,
+    "pts": 23.0,
+    "resid": 3.2
+   },
+   {
+    "game_id": "2026_12_ATL_MIN",
+    "team": "MIN",
+    "qb_name": "K.Cousins",
+    "implied_tt": 24.0,
+    "pts": 28.0,
+    "resid": 4.0
+   },
+   {
+    "game_id": "2026_10_MIA_IND",
+    "team": "MIA",
+    "qb_name": "K.McCord",
+    "implied_tt": 16.5,
+    "pts": 22.0,
+    "resid": 5.5
+   },
+   {
+    "game_id": "2026_11_LV_DEN",
+    "team": "LV",
+    "qb_name": "F.Mendoza",
+    "implied_tt": 15.0,
+    "pts": 24.0,
+    "resid": 9.0
+   },
+   {
+    "game_id": "2026_10_MIN_GB",
+    "team": "MIN",
+    "qb_name": "K.Cousins",
+    "implied_tt": 20.0,
+    "pts": 30.0,
+    "resid": 10.0
+   },
+   {
+    "game_id": "2026_12_DEN_PIT",
+    "team": "PIT",
+    "qb_name": "M.Rudolph",
+    "implied_tt": 16.0,
+    "pts": 27.0,
+    "resid": 11.0
+   },
+   {
+    "game_id": "2026_12_NYG_IND",
+    "team": "NYG",
+    "qb_name": "J.McCarthy",
+    "implied_tt": 23.0,
+    "pts": 34.0,
+    "resid": 11.0
+   },
+   {
+    "game_id": "2026_12_NYG_IND",
+    "team": "IND",
+    "qb_name": "A.Richardson",
+    "implied_tt": 18.5,
+    "pts": 30.0,
+    "resid": 11.5
+   },
+   {
+    "game_id": "2026_11_BAL_CAR",
+    "team": "BAL",
+    "qb_name": "J.Brissett",
+    "implied_tt": 21.0,
+    "pts": 33.0,
+    "resid": 12.0
+   },
+   {
+    "game_id": "2026_12_NE_LAC",
+    "team": "NE",
+    "qb_name": "T.DeVito",
+    "implied_tt": 19.8,
+    "pts": 35.0,
+    "resid": 15.2
+   },
+   {
+    "game_id": "2026_12_PHI_DAL",
+    "team": "PHI",
+    "qb_name": "J.Milton",
+    "implied_tt": 20.5,
+    "pts": 39.0,
+    "resid": 18.5
+   }
+  ],
+  "miami_2026": [
+   {
+    "week": 1,
+    "qb_name": "M.Willis",
+    "implied_tt": 18.8,
+    "pts": 13.0,
+    "resid": -5.8
+   },
+   {
+    "week": 2,
+    "qb_name": "M.Willis",
+    "implied_tt": 16.0,
+    "pts": 13.0,
+    "resid": -3.0
+   },
+   {
+    "week": 3,
+    "qb_name": "M.Willis",
+    "implied_tt": 17.8,
+    "pts": 10.0,
+    "resid": -7.8
+   },
+   {
+    "week": 4,
+    "qb_name": "M.Willis",
+    "implied_tt": 14.2,
+    "pts": 10.0,
+    "resid": -4.2
+   },
+   {
+    "week": 5,
+    "qb_name": "M.Willis",
+    "implied_tt": 18.8,
+    "pts": 24.0,
+    "resid": 5.2
+   },
+   {
+    "week": 7,
+    "qb_name": "M.Willis",
+    "implied_tt": 18.0,
+    "pts": 28.0,
+    "resid": 10.0
+   },
+   {
+    "week": 8,
+    "qb_name": "M.Willis",
+    "implied_tt": 17.2,
+    "pts": 19.0,
+    "resid": 1.8
+   },
+   {
+    "week": 9,
+    "qb_name": "M.Willis",
+    "implied_tt": 21.5,
+    "pts": 9.0,
+    "resid": -12.5
+   },
+   {
+    "week": 10,
+    "qb_name": "K.McCord",
+    "implied_tt": 16.5,
+    "pts": 22.0,
+    "resid": 5.5
+   },
+   {
+    "week": 11,
+    "qb_name": "K.McCord",
+    "implied_tt": 14.5,
+    "pts": 9.0,
+    "resid": -5.5
+   },
+   {
+    "week": 12,
+    "qb_name": "K.McCord",
+    "implied_tt": 16.5,
+    "pts": 12.0,
+    "resid": -4.5
+   }
+  ]
+ },
+ "prop_line_moves_2026": {
+  "player_receiving_yards": {
+   "n_rows": 1698,
+   "share_moved": 0.10365135453474676,
+   "moved_up": {
+    "n": 79,
+    "beat_open_over": 0.5443037974683544,
+    "over_close": 0.45569620253164556
+   },
+   "moved_down": {
+    "n": 97,
+    "under_open": 0.5670103092783505,
+    "under_close": 0.4948453608247423
+   }
+  },
+  "player_receptions": {
+   "n_rows": 1168,
+   "share_moved": 0.059931506849315065,
+   "moved_up": {
+    "n": 30,
+    "beat_open_over": 0.7,
+    "over_close": 0.5333333333333333
+   },
+   "moved_down": {
+    "n": 40,
+    "under_open": 0.675,
+    "under_close": 0.45
+   }
+  },
+  "player_rushing_yards": {
+   "n_rows": 814,
+   "share_moved": 0.10810810810810811,
+   "moved_up": {
+    "n": 34,
+    "beat_open_over": 0.4117647058823529,
+    "over_close": 0.4117647058823529
+   },
+   "moved_down": {
+    "n": 54,
+    "under_open": 0.5740740740740741,
+    "under_close": 0.48148148148148145
+   }
+  },
+  "mean_move_by_situation": {
+   "qb_change": {
+    "player_receiving_yards": -0.14,
+    "player_rushing_yards": -0.25,
+    "player_receptions": -0.02
+   },
+   "teammate_out": {
+    "player_receiving_yards": 0.12,
+    "player_rushing_yards": -0.1,
+    "player_receptions": 0.0
+   },
+   "team_total_26plus": {
+    "player_receiving_yards": 0.34,
+    "player_rushing_yards": -0.19,
+    "player_receptions": 0.03
+   },
+   "big_dog": {
+    "player_receiving_yards": -0.17,
+    "player_rushing_yards": 0.05,
+    "player_receptions": -0.04
+   },
+   "big_fav": {
+    "player_receiving_yards": 0.08,
+    "player_rushing_yards": -0.19,
+    "player_receptions": 0.04
+   }
+  }
+ },
+ "game_total_moves_2026": {
+  "fanduel_total": {
+   "games": 100,
+   "moved_up_1plus": 28,
+   "up_over_open": 0.7142857142857143,
+   "up_over_close": 0.6428571428571429,
+   "moved_down_1plus": 46,
+   "down_under_open": 0.6956521739130435,
+   "down_under_close": 0.5434782608695652
+  },
+  "pinnacle_total": {
+   "games": 58,
+   "moved_up_1plus": 8,
+   "up_over_open": 0.75,
+   "up_over_close": 0.75,
+   "moved_down_1plus": 17,
+   "down_under_open": 0.8823529411764706,
+   "down_under_close": 0.7058823529411765
+  }
+ }
+}

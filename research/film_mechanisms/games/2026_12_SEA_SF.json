@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_SEA_SF",
+ "week": 12,
+ "away": "SEA",
+ "home": "SF",
+ "score": "SEA 17.0 - SF 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "aVuLEYcBGtQ",
+  "published_at_utc": "2026-11-30T00:59:51Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Routes:** 49ers deploy an empty/spread look. Christian McCaffrey works out of the backfield into the right flat on a quick checkdown route."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man standard rush by Seattle; 49ers provide clean slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** San Francisco executes pass protection; Seattle drops seven in zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "01:08 \u2013 01:16 | SEA Quick Screen vs. SF Blitz"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route:** 49ers dial up a five- or six-man aggressive interior blitz. Seattle answers with a designed wide receiver tunnel/smoke screen to Cooper Kupp on the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Seattle aligns in bunched receivers to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Darnold receives a firm pocket; 49ers' interior rusher gets a push, but Darnold steps into the throw and pumps before firing to Kupp."
+   },
+   {
+    "label": "unknown",
+    "text": "01:57 \u2013 02:08 | SEA Defensive Pressure (3rd & 10)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Seattle rushes four with an exterior loop. Edge rusher Derick Hall (No. 58) beats the offensive tackle cleanly off the edge, stripping/sacking Jones."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** San Francisco runs interior twist/bull rush; Kalia Davis/C.J. West collapse the pocket inside while Darnold loses footing/slips into the arms of the interior defensive linemen for a turnover on downs."
+   },
+   {
+    "label": "unknown",
+    "text": "02:49 \u2013 03:00 | SEA Edge Pressure (3rd & 8)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Seattle brings a 4-man rush. Hall gets quick backside pressure, forcing Mac Jones to roll right and throw away off balance along the sideline toward George Kittle."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SEA": {
+    "plays": 66,
+    "epa_play": -0.091,
+    "success": 0.379,
+    "third_down": "6/15",
+    "pressure_rate_allowed": 0.238,
+    "blitz_rate_faced": 0.286,
+    "rush_ypc": 3.54,
+    "avg_box_vs_run": 6.75,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "04:29",
+      "down": 3,
+      "yds": 56,
+      "desc": "(4:29) (Shotgun) 14-S.Darnold pass deep right to 11-J.Smith-Njigba for 56 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:36",
+      "down": 3,
+      "yds": 29,
+      "desc": "(:36) (Shotgun) 14-S.Darnold pass deep left to 11-J.Smith-Njigba ran ob at SF 43 for 29 yards (36-M.Sigle)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:41",
+      "down": 3,
+      "yds": 25,
+      "desc": "(:41) (Shotgun) 14-S.Darnold scrambles right guard to SEA 32 for 25 yards (20-U.Stout)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:14",
+      "down": 3,
+      "yds": 21,
+      "desc": "(10:14) (Shotgun) 14-S.Darnold pass deep middle to 11-J.Smith-Njigba to SEA 48 for 21 yards (27-J.Brown). SEA-75-A.Bradford was injured during the play."
+     }
+    ]
+   },
+   "SF": {
+    "plays": 62,
+    "epa_play": -0.03,
+    "success": 0.403,
+    "third_down": "6/14",
+    "pressure_rate_allowed": 0.135,
+    "blitz_rate_faced": 0.162,
+    "rush_ypc": 3.56,
+    "avg_box_vs_run": 6.76,
+    "play_action_rate": 0.162,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "09:19",
+      "down": 3,
+      "yds": 37,
+      "desc": "(9:19) (Shotgun) 10-M.Jones pass deep middle to 85-G.Kittle to SF 48 for 37 yards (21-D.Witherspoon; 39-T.Okada)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:20",
+      "down": 3,
+      "yds": 30,
+      "desc": "(6:20) (Shotgun) 10-M.Jones pass deep left to 5-M.Evans pushed ob at SEA 20 for 30 yards (29-J.Jobe)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:37",
+      "down": 2,
+      "yds": 29,
+      "desc": "(3:37) (Shotgun) 10-M.Jones pass short middle to 19-D.Samuel pushed ob at SF 46 for 29 yards (20-J.Love)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:56",
+      "down": 1,
+      "yds": 25,
+      "desc": "(1:56) (Shotgun) 10-M.Jones pass short left to 19-D.Samuel to SEA 18 for 25 yards (39-T.Okada)."
+     }
+    ]
+   }
+  }
+ }
+}

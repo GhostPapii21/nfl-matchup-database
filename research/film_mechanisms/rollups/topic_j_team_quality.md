@@ -1,0 +1,53 @@
+# j_team_quality — wk1-12 2026 (shadow, quarantined)
+
+- [league] Across 32 teams (wk1-12), the team-level metrics most tied to point differential per game are: off_epa_play r=+0.80; off_pass_epa r=+0.76; off_third_down_conv r=+0.71; def_pass_epa r=-0.68; def_epa_play r=-0.67; off_success r=+0.65. Team quality is explained first by these efficiency terms, not by volume.
+- [ARI] ARI: point diff/game -11.8 (rank 32/32); on the six quality drivers, z-scores: off_epa_play -0.8, off_pass_epa -0.9, off_third_down_conv -0.3, def_pass_epa -2.3, def_epa_play -1.6, off_success -0.1.
+- [ARI] Broadcast graphic: total yards ARI 110 vs LA 26 at that point (ARI 0-3 on the scoreboard): yards did not convert to points for ARI.
+- [ATL] ATL: point diff/game -6.5 (rank 27/32); on the six quality drivers, z-scores: off_epa_play -1.0, off_pass_epa -1.7, off_third_down_conv -1.1, def_pass_epa -0.2, def_epa_play -0.3, off_success -0.3.
+- [ATL] ATL late onside/kick coverage situation trailing 31-23.
+- [ATL] Graphic: ATL 4th-down conversions 1 for 3 in this game while trailing 0-16.
+- [BAL] BAL: point diff/game -4.6 (rank 24/32); on the six quality drivers, z-scores: off_epa_play -0.1, off_pass_epa -0.1, off_third_down_conv -0.6, def_pass_epa -0.3, def_epa_play -0.3, off_success +0.2.
+- [BAL] BAL 4th & 4 field-goal unit trailing 7-16.
+- [BUF] BUF: point diff/game +9.8 (rank 3/32); on the six quality drivers, z-scores: off_epa_play +1.2, off_pass_epa +0.8, off_third_down_conv +1.3, def_pass_epa +0.6, def_epa_play +0.4, off_success +0.9.
+- [BUF] BUF 4th-down snap (BUF 13, LV 13): BUF going for it.
+- [CAR] CAR: point diff/game +0.3 (rank 17/32); on the six quality drivers, z-scores: off_epa_play +0.5, off_pass_epa +0.2, off_third_down_conv -0.5, def_pass_epa -0.2, def_epa_play -0.4, off_success -0.2.
+- [CAR] CAR 2nd & goal up 25-14 in Q4, heavy set.
+- [CHI] CHI: point diff/game +6.3 (rank 7/32); on the six quality drivers, z-scores: off_epa_play +0.4, off_pass_epa +0.3, off_third_down_conv +1.1, def_pass_epa +0.9, def_epa_play +0.6, off_success +0.7.
+- [CIN] CIN: point diff/game +8.5 (rank 5/32); on the six quality drivers, z-scores: off_epa_play +1.7, off_pass_epa +1.7, off_third_down_conv +2.2, def_pass_epa +0.2, def_epa_play +0.1, off_success +1.6.
+- [CLE] CLE: point diff/game -3.2 (rank 21/32); on the six quality drivers, z-scores: off_epa_play -0.6, off_pass_epa -0.2, off_third_down_conv -0.7, def_pass_epa +0.5, def_epa_play +0.5, off_success -0.4.
+- [DAL] DAL: point diff/game +2.0 (rank 13/32); on the six quality drivers, z-scores: off_epa_play +1.6, off_pass_epa +1.4, off_third_down_conv +1.1, def_pass_epa -1.6, def_epa_play -1.9, off_success +1.5.
+- [DAL_vs_LA] DAL vs LA: largest standardized gaps are def_rush_epa (favors LA, 3.5 sd); def_epa_play (favors LA, 3.5 sd); def_third_down_conv (favors LA, 3.3 sd); off_motion_rate (favors LA, 3.0 sd). Point diff/game +2.0 vs +6.7.
+- [DEN] DEN: point diff/game +0.4 (rank 15/32); on the six quality drivers, z-scores: off_epa_play -0.3, off_pass_epa -0.3, off_third_down_conv -1.4, def_pass_epa +0.5, def_epa_play +0.4, off_success -1.1.
+- [DEN] DEN receiver laying out for a catch at the goal line in the 4th quarter: DEN won the game on a contested end-zone ball.
+- [DEN] DEN 3rd & goal late in Q4 vs LAC goal-line defense; DEN scored to go ahead.
+- [DET] DET: point diff/game +5.8 (rank 8/32); on the six quality drivers, z-scores: off_epa_play +1.5, off_pass_epa +1.3, off_third_down_conv +0.4, def_pass_epa -0.8, def_epa_play -1.1, off_success +1.7.
+- [DET] DET 4th-down conversion graphic on screen while DET leads 7-0: DET goes for it rather than kicking.
+- [GB] GB: point diff/game -0.7 (rank 19/32); on the six quality drivers, z-scores: off_epa_play -0.1, off_pass_epa +0.4, off_third_down_conv -0.5, def_pass_epa +0.6, def_epa_play +0.4, off_success -0.9.
+- [HOU] HOU: point diff/game +3.6 (rank 10/32); on the six quality drivers, z-scores: off_epa_play +0.6, off_pass_epa +0.9, off_third_down_conv +0.4, def_pass_epa +0.2, def_epa_play +0.1, off_success -0.3.
+- [IND] IND: point diff/game -7.5 (rank 28/32); on the six quality drivers, z-scores: off_epa_play -1.4, off_pass_epa -1.9, off_third_down_conv -1.2, def_pass_epa -0.3, def_epa_play -0.6, off_success -0.9.
+- [JAX] JAX: point diff/game +12.5 (rank 1/32); on the six quality drivers, z-scores: off_epa_play +1.1, off_pass_epa +1.2, off_third_down_conv +1.1, def_pass_epa +1.0, def_epa_play +1.5, off_success +0.7.
+- [KC] KC: point diff/game +9.5 (rank 4/32); on the six quality drivers, z-scores: off_epa_play +1.3, off_pass_epa +1.0, off_third_down_conv +0.3, def_pass_epa +1.5, def_epa_play +1.6, off_success +1.1.
+- [LA] LA: point diff/game +6.7 (rank 6/32); on the six quality drivers, z-scores: off_epa_play +0.8, off_pass_epa +0.5, off_third_down_conv +0.9, def_pass_epa +1.3, def_epa_play +1.6, off_success +1.5.
+- [LA] NYG 4th & 10 down 6-28: LA's early-down stops forced long yardage all game.
+- [LA] LA 2nd & 10 from under center with receivers stacked tight to the formation (condensed splits typical of LA's motion/stack offense).
+- [LA] LA defense in a deep, soft alignment at 34-34 late; LA's usual 3rd-down strength did not hold vs BUF (LA allowed 34+).
+- [LA] LA game-winning field goal attempt with :01 left (ARI 15, LA 16 shown).
+- [LAC] LAC: point diff/game -11.2 (rank 31/32); on the six quality drivers, z-scores: off_epa_play -1.8, off_pass_epa -1.6, off_third_down_conv -1.2, def_pass_epa -0.5, def_epa_play -0.7, off_success -1.2.
+- [LV] LV: point diff/game -4.1 (rank 23/32); on the six quality drivers, z-scores: off_epa_play -0.1, off_pass_epa +0.3, off_third_down_conv +0.6, def_pass_epa -1.2, def_epa_play -1.1, off_success -0.4.
+- [MIA] MIA: point diff/game -9.5 (rank 29/32); on the six quality drivers, z-scores: off_epa_play -1.2, off_pass_epa -1.0, off_third_down_conv -1.2, def_pass_epa -0.8, def_epa_play -0.6, off_success -1.6.
+- [MIA] Graphic: MIA red-zone efficiency 0/2 while trailing 3-9: MIA's drives stall inside the 20.
+- [MIN] MIN: point diff/game +3.5 (rank 11/32); on the six quality drivers, z-scores: off_epa_play -1.2, off_pass_epa -1.1, off_third_down_conv -0.6, def_pass_epa +1.8, def_epa_play +1.7, off_success -0.7.
+- [NE] NE: point diff/game +0.4 (rank 15/32); on the six quality drivers, z-scores: off_epa_play +0.3, off_pass_epa +0.5, off_third_down_conv +0.0, def_pass_epa -0.4, def_epa_play -0.2, off_success +0.5.
+- [NO] NO: point diff/game -4.7 (rank 25/32); on the six quality drivers, z-scores: off_epa_play -0.6, off_pass_epa -0.2, off_third_down_conv +1.0, def_pass_epa -0.5, def_epa_play -0.6, off_success -0.6.
+- [NYG] NYG: point diff/game +1.5 (rank 14/32); on the six quality drivers, z-scores: off_epa_play +0.0, off_pass_epa +0.3, off_third_down_conv -0.3, def_pass_epa +0.2, def_epa_play +0.3, off_success -0.4.
+- [NYJ] NYJ: point diff/game -3.8 (rank 22/32); on the six quality drivers, z-scores: off_epa_play -0.1, off_pass_epa +0.0, off_third_down_conv -0.3, def_pass_epa -0.9, def_epa_play -0.9, off_success +0.4.
+- [NYJ] NYJ field-goal attempt on 4th & 12 (NYJ 10, NE 17): red-zone drive stalled.
+- [PHI] PHI: point diff/game -6.3 (rank 26/32); on the six quality drivers, z-scores: off_epa_play -1.0, off_pass_epa -0.8, off_third_down_conv -0.9, def_pass_epa -0.8, def_epa_play -0.8, off_success -1.9.
+- [PIT] PIT: point diff/game +3.2 (rank 12/32); on the six quality drivers, z-scores: off_epa_play -0.4, off_pass_epa -0.8, off_third_down_conv -0.3, def_pass_epa +0.8, def_epa_play +1.1, off_success -0.8.
+- [PIT] PIT field goal on 4th & 2 at 3-13: PIT red-zone trip ends in 3.
+- [SEA] SEA: point diff/game +4.1 (rank 9/32); on the six quality drivers, z-scores: off_epa_play -0.4, off_pass_epa +0.1, off_third_down_conv +0.3, def_pass_epa +1.2, def_epa_play +1.3, off_success -0.3.
+- [SF] SF: point diff/game +10.3 (rank 2/32); on the six quality drivers, z-scores: off_epa_play +2.0, off_pass_epa +2.0, off_third_down_conv +2.5, def_pass_epa +0.3, def_epa_play +0.6, off_success +2.0.
+- [SF] SF 2-point attempt graphic at 27-26: compressed goal-line set, both lines in tight.
+- [TB] TB: point diff/game -0.4 (rank 18/32); on the six quality drivers, z-scores: off_epa_play -0.8, off_pass_epa -1.3, off_third_down_conv -0.0, def_pass_epa +1.1, def_epa_play +0.9, off_success -0.5.
+- [TEN] TEN: point diff/game -10.0 (rank 30/32); on the six quality drivers, z-scores: off_epa_play -0.7, off_pass_epa -0.7, off_third_down_conv -0.8, def_pass_epa -2.1, def_epa_play -1.8, off_success +0.2.
+- [WAS] WAS: point diff/game -1.4 (rank 20/32); on the six quality drivers, z-scores: off_epa_play -0.2, off_pass_epa -0.2, off_third_down_conv -1.2, def_pass_epa -0.1, def_epa_play -0.1, off_success -0.4.

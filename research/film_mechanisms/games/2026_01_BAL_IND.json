@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_BAL_IND",
+ "week": 1,
+ "away": "BAL",
+ "home": "IND",
+ "score": "BAL 41.0 - IND 23.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "iyDolDtuiT0",
+  "published_at_utc": "2026-09-13T20:32:29Z",
+  "tactical_lines": [
+   {
+    "label": "inferred",
+    "text": "Inferred:** Zone coverage (downfield defenders dropping into hooks/curl-flat zones allowing Downs into the void)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Exact deep safety configuration (off-screen pre-snap)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "2. 01:05 \u2013 01:12 (Alec Pierce Play-Action Catch)"
+   },
+   {
+    "label": "observed",
+    "text": "Protection / Scheme:** Play-action fake under center with heavy run-action pass blocking."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Linebackers bite on play-action, opening the middle-of-the-field window."
+   },
+   {
+    "label": "observed",
+    "text": "4. 02:07 \u2013 02:22 (Lamar Jackson to Zay Flowers Screen/Deep Pass)"
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Colts played single-high or bust in coverage along the perimeter given the cushion Flowers received."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Box:** Colts stack the box with 8 defenders."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior push collapsing the center of the pocket."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zone coverage underneath; Roquan Smith drops into the low-hole/middle hook zone directly in front of the slant route."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Defensive end winning outside edge, forcing Jackson to step up, break an arm tackle, and scramble outside right."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Outside zone / stretch to the left pylon; cuts just outside the left tackle."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 64,
+    "epa_play": 0.212,
+    "success": 0.5,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.094,
+    "blitz_rate_faced": 0.406,
+    "rush_ypc": 5.22,
+    "avg_box_vs_run": 6.72,
+    "play_action_rate": 0.344,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "07:04",
+      "down": 2,
+      "yds": 54,
+      "desc": "(7:04) (Shotgun) 8-L.Jackson pass short middle to 4-Z.Flowers for 54 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 3,
+      "yds": 53,
+      "desc": "(15:00) (Shotgun) 8-L.Jackson pass deep left to 17-C.Moore to IND 19 for 53 yards (0-C.Bynum)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:27",
+      "down": 1,
+      "yds": 49,
+      "desc": "(10:27) 8-L.Jackson pass deep left to 4-Z.Flowers to IND 2 for 49 yards (27-J.Walley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:12",
+      "down": 1,
+      "yds": 32,
+      "desc": "(5:12) 22-D.Henry left tackle for 32 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 54,
+    "epa_play": -0.15,
+    "success": 0.426,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.257,
+    "blitz_rate_faced": 0.229,
+    "rush_ypc": 5.16,
+    "avg_box_vs_run": 6.32,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "14:10",
+      "down": 3,
+      "yds": 25,
+      "desc": "(14:10) (Shotgun) 17-D.Jones pass short middle to 2-J.Downs to BAL 33 for 25 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:02",
+      "down": 2,
+      "yds": 23,
+      "desc": "(11:02) (No Huddle, Shotgun) 17-D.Jones pass deep middle to 14-A.Pierce to BAL 9 for 23 yards (0-R.Smith; 24-M.Starks). BAL-44-M.Humphrey was injured during the"
+     },
+     {
+      "qtr": 3,
+      "clock": "04:24",
+      "down": 1,
+      "yds": 21,
+      "desc": "(4:24) 28-J.Taylor right tackle to IND 25 for 21 yards (2-N.Wiggins)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:50",
+      "down": 1,
+      "yds": 18,
+      "desc": "(12:50) 28-J.Taylor left tackle to IND 34 for 18 yards (32-T.Simpson)."
+     }
+    ]
+   }
+  }
+ }
+}

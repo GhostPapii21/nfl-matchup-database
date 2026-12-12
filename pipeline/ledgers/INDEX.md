@@ -1,9 +1,23 @@
 # NFL-56 slate ledger
 
-Checked 2026-12-01 01:25 UTC. Research only; `projection_ready` is false.
+Checked 2026-12-11 01:18 UTC. Research only; `projection_ready` is false.
 
-**100k ran for 0 of 1 games; 1 refused.**
+**100k ran for 1 of 15 games; 0 refused.**
 
 | Game | Kickoff (ET) | Phase 15 inactives (source, pull time) | Phases | 100k entry point (checked) | First refusal reason |
 | --- | --- | --- | --- | --- | --- |
-| [2026_12_CAR_TB](2026_12_CAR_TB.md) | 2026-11-30 20:15 | AUTO; CAR https://www.panthers.com/news/week-12-inactives-at-tampa-bay-two-defensive-starters-out-against-bucs, TB https://www.buccaneers.com/news/bucs-panthers-inactives-sirvocea-dennis-ruled-out-monday-night; pulled 2026-11-30 07:01 PM ET | AUTO 2, MISSING 10, NOT_YET 1, PARTIAL 2 | REFUSED (2026-12-01 00:46 UTC) | G4: ftn_charting GAP: latest published asset (as-of 2026-11-30T18:00:59+00:00, nflverse_asset_digest_match) is missing completed-game coverage for: 2026_12_NO_CIN, 2026_12_BAL_HOU, 2026_12_NYG_IND, 2026_12_TEN_JAX, 2026_12_NYJ_MIA, 2026_12_ATL_MIN, 2026_12_NE_LAC, 2026_12_WAS_ARI, 2026_12_SEA_SF, 2026_12_LV_CLE. |
+| [2026_14_MIN_NE](2026_14_MIN_NE.md) | 2026-12-10 20:15 | AUTO; MIN https://www.vikings.com/news/inactives-patriots-week-14-2026, NE https://www.patriots.com/news/week-14-inactives-vikings-at-patriots; pulled 2026-12-10 07:02 PM ET | AUTO 2, MISSING 10, PARTIAL 1, PARTIAL_RESEARCH_ONLY 1, STALE 1 | RAN_RESEARCH_ONLY (2026-12-11 00:38 UTC) | - |
+| 2026_14_ATL_CLE | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_CHI_MIA | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_DEN_NYJ | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_HOU_WAS | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_IND_PHI | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_KC_CIN | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_NO_CAR | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_TB_BAL | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_TEN_DET | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_LAC_LV | 2026-12-13 16:05 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_LA_SF | 2026-12-13 16:25 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_NYG_SEA | 2026-12-13 16:25 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_BUF_GB | 2026-12-13 20:20 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_14_PIT_JAX | 2026-12-14 20:15 | - | no ledger yet | NOT_CHECKED | - |

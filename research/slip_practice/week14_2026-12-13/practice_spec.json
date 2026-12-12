@@ -1,0 +1,92 @@
+{
+  "schema_version": "ghost6-slip-practice-spec/1.0",
+  "status": "practice_only_no_bets_placed",
+  "snapshot_id": "week14-2026-12-13-research",
+  "bankroll_reference_usd": 200,
+  "stake_options_usd": [
+    10,
+    20,
+    25
+  ],
+  "max_five_slot_exposure_usd": 125,
+  "bankroll_increase_required": false,
+  "bankroll_increase_auto_enabled": false,
+  "candidate_slip_count": 5,
+  "formats": [
+    {
+      "format_id": "five_leg_game_lines",
+      "count": 3,
+      "legs": 5,
+      "allowed_markets": [
+        "spread",
+        "total"
+      ],
+      "player_props_allowed": false
+    },
+    {
+      "format_id": "eight_leg_mixed",
+      "count": 2,
+      "legs": 8,
+      "allowed_markets": [
+        "spread",
+        "total",
+        "moneyline",
+        "receiving_yards",
+        "receptions",
+        "rushing_yards"
+      ],
+      "must_include_player_prop": true,
+      "must_include_game_market": true
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "P1",
+      "format_id": "five_leg_game_lines",
+      "stake_usd": null,
+      "legs": [],
+      "generation_status": "not_generated_missing_current_model_forecast_and_paired_draw_validation"
+    },
+    {
+      "slot_id": "P2",
+      "format_id": "five_leg_game_lines",
+      "stake_usd": null,
+      "legs": [],
+      "generation_status": "not_generated_missing_current_model_forecast_and_paired_draw_validation"
+    },
+    {
+      "slot_id": "P3",
+      "format_id": "five_leg_game_lines",
+      "stake_usd": null,
+      "legs": [],
+      "generation_status": "not_generated_missing_current_model_forecast_and_paired_draw_validation"
+    },
+    {
+      "slot_id": "P4",
+      "format_id": "eight_leg_mixed",
+      "stake_usd": null,
+      "legs": [],
+      "generation_status": "not_generated_missing_current_model_forecast_and_paired_draw_validation"
+    },
+    {
+      "slot_id": "P5",
+      "format_id": "eight_leg_mixed",
+      "stake_usd": null,
+      "legs": [],
+      "generation_status": "not_generated_missing_current_model_forecast_and_paired_draw_validation"
+    }
+  ],
+  "generation_gates": [
+    "Use quotes only while within 6 hours of the current clock; otherwise refresh.",
+    "Require an eligible, timestamp-matched model distribution for each prop leg.",
+    "Use paired trial-level outcomes for same-game/joint probabilities; do not multiply marginal probabilities when dependence is material or unknown.",
+    "Keep baseline and learning-enabled views separate.",
+    "Do not generate or recommend a slip where price, player identity, forecast, or dependence evidence is missing.",
+    "Practice mode only: no sportsbook submissions, wagers, or automatic staking."
+  ],
+  "market_coverage_gaps": [
+    "Pinnacle player props unavailable.",
+    "Passing yards and combined yards unavailable in this price capture.",
+    "Alternate ladders unavailable."
+  ]
+}

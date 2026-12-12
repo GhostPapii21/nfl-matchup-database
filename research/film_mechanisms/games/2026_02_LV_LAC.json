@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_LV_LAC",
+ "week": 2,
+ "away": "LV",
+ "home": "LAC",
+ "score": "LV 26.0 - LAC 14.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "cyk5Vci3k-c",
+  "published_at_utc": "2026-09-20T23:30:45Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Defensive Pressure/Front**: Unknown (action occurs immediately at perimeter boundary)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: None prominent; quick release beats rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Observed**: Out/flat route to tight end David Njoku to the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Interior pocket collapse and right defensive end flushing the QB."
+   },
+   {
+    "label": "unknown",
+    "text": "Rush Count / Pressure**: Observed standard pass rush allowed upfield to set up screen blocking."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane / Route**: Screen route to tight end Michael Mayer behind interior linemen releasing to the second level."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Edge rush contained cleanly."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage**: Zone undercut or off-man break by defensive back Cam Hart; *inferred* zone coverage over middle field."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Left edge pressure by defensive end."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Edge rushers collapsing the pocket corners; defensive lineman wins inside tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Interior defensive line (Tonka Hemingway gets hands up in throwing lane)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin**: Interior surge; Dalvin Tomlinson penetrates straight through the interior line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LV": {
+    "plays": 60,
+    "epa_play": -0.026,
+    "success": 0.35,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.273,
+    "blitz_rate_faced": 0.303,
+    "rush_ypc": 2.07,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.242,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:31",
+      "down": 2,
+      "yds": 42,
+      "desc": "(:31) (Shotgun) 8-K.Cousins pass deep left to 1-T.Tucker to LAC 42 for 42 yards (20-C.Hart) [45-T.Tuipulotu]."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:57",
+      "down": 1,
+      "yds": 40,
+      "desc": "(11:57) (No Huddle, Shotgun) 8-K.Cousins pass deep left to 1-T.Tucker for 40 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:26",
+      "down": 1,
+      "yds": 27,
+      "desc": "(5:26) 8-K.Cousins pass short left to 81-D.Young pushed ob at LAC 13 for 27 yards (4-T.Still; 3-D.James) [48-B.Dupree]."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:14",
+      "down": 1,
+      "yds": 20,
+      "desc": "(3:14) (Shotgun) 8-K.Cousins pass short left to 18-J.Bech to LAC 7 for 16 yards (26-D.Jackson). FUMBLES (26-D.Jackson), and recovers at LAC 3. 18-J.Bech ran ob "
+     }
+    ]
+   },
+   "LAC": {
+    "plays": 67,
+    "epa_play": -0.223,
+    "success": 0.403,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.265,
+    "blitz_rate_faced": 0.235,
+    "rush_ypc": 3.79,
+    "avg_box_vs_run": 6.33,
+    "play_action_rate": 0.235,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "11:14",
+      "down": 3,
+      "yds": 53,
+      "desc": "(11:14) (Shotgun) 10-J.Herbert pass deep left to 9-T.Harris pushed ob at LV 5 for 53 yards (11-J.Chinn)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:04",
+      "down": 1,
+      "yds": 17,
+      "desc": "(:04) (Shotgun) 8-O.Hampton up the middle to LV 48 for 17 yards (7-Q.Walker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:57",
+      "down": 1,
+      "yds": 11,
+      "desc": "(6:57) (Shotgun) 34-K.Mitchell left end pushed ob at LV 11 for 11 yards (31-T.Stukes)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:26",
+      "down": 1,
+      "yds": 10,
+      "desc": "(6:26) 8-O.Hampton left end to LV 1 for 10 yards (17-N.Dean)."
+     }
+    ]
+   }
+  }
+ }
+}

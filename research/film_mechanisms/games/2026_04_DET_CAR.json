@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_DET_CAR",
+ "week": 4,
+ "away": "DET",
+ "home": "CAR",
+ "score": "DET 26.0 - CAR 32.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "sD0WZLGybRw",
+  "published_at_utc": "2026-10-05T04:12:51Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:30 \u2013 00:37**: Detroit Lions operate out of shotgun with standard protection. Jared Goff throws an out-route along the sideline to Jameson Williams for a 1st down conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "00:40 \u2013 00:50**: Play-action fake creates a clean intermediate passing pocket; Goff connects over the middle on an in-breaking route to Amon-Ra St. Brown for an 18-yard explosive gain."
+   },
+   {
+    "label": "unknown",
+    "text": "00:53 \u2013 01:00**: 3rd & 12. Carolina brings interior pressure; Goff escapes the pocket to his right and executes a throwaway under pursuit."
+   },
+   {
+    "label": "unknown",
+    "text": "01:13 \u2013 01:21**: Carolina Panthers under center, singleback formation. Detroit defensive front fills interior gaps, leaving no initial rushing lane for Chuba Hubbard; Bryce Young checks down to tight end Tommy Tremble in the flat."
+   },
+   {
+    "label": "unknown",
+    "text": "01:23 \u2013 01:31**: 3rd & 9. Detroit runs a defensive line twist/stunt; Young quickly steps into a short intermediate throw to Tetairoa McMillan over the middle to convert."
+   },
+   {
+    "label": "unknown",
+    "text": "02:22 \u2013 02:29**: 3rd & 10. Carolina sends a 5-man blitz; Goff checks down over the middle to Jahmyr Gibbs, tackled well short by Nick Scott."
+   },
+   {
+    "label": "unknown",
+    "text": "03:10 \u2013 03:20 (Red Zone)**: Play-action out of 11 personnel; Young throws a 22-yard explosive corner route over the top to McMillan down to the Detroit 15-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "03:25 \u2013 03:33 (Red Zone)**: Carolina runs an outside zone toss/stretch to the left perimeter; tight end Tommy Tremble and offensive lineman Rasheed Walker seal the edge, opening a clean rushing lane for Hubbard's touchdown scamper."
+   },
+   {
+    "label": "unknown",
+    "text": "04:15 \u2013 04:22**: Quick perimeter screen out to Jahmyr Gibbs with pull-blocking ahead; Gibbs cuts outside to pick up the 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "04:58 \u2013 05:08**: 3rd & 9. Detroit brings a 5-man blitz; Carolina offensive line picks up the rushers; Young fires over the middle to McMillan for a 25-yard explosive conversion near midfield."
+   },
+   {
+    "label": "unknown",
+    "text": "05:14 \u2013 05:21**: 2nd & 10. Lions run an overload blitz from the edge; Young is pressured immediately and taken down for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "05:35 \u2013 05:45 (Red Zone / Explosive)**: Single-high safety look by Detroit; McMillan executes an outside-release fade/corner route against man coverage from D.J. Reed, catching a touchdown in the back-right corner of the end zone."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DET": {
+    "plays": 71,
+    "epa_play": 0.116,
+    "success": 0.465,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.056,
+    "blitz_rate_faced": 0.315,
+    "rush_ypc": 2.71,
+    "avg_box_vs_run": 6.35,
+    "play_action_rate": 0.222,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "07:53",
+      "down": 1,
+      "yds": 57,
+      "desc": "(7:53) (Shotgun) 16-J.Goff pass deep left to 18-I.TeSlaa to CAR 12 for 57 yards (29-A.Evans)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:21",
+      "down": 1,
+      "yds": 49,
+      "desc": "(:21) (Shotgun) 16-J.Goff pass deep right to 1-J.Williams to CAR 23 for 49 yards (22-L.Ransom; 29-A.Evans)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:54",
+      "down": 1,
+      "yds": 25,
+      "desc": "(8:54) (Shotgun) 16-J.Goff pass short middle to 87-S.LaPorta to DET 49 for 25 yards (20-Z.Wheatley)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:01",
+      "down": 2,
+      "yds": 21,
+      "desc": "(5:01) (Shotgun) 16-J.Goff pass short middle to 87-S.LaPorta to CAR 15 for 21 yards (29-A.Evans; 22-L.Ransom) [3-P.Umanmielen]."
+     }
+    ]
+   },
+   "CAR": {
+    "plays": 73,
+    "epa_play": 0.23,
+    "success": 0.534,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.25,
+    "blitz_rate_faced": 0.167,
+    "rush_ypc": 4.96,
+    "avg_box_vs_run": 6.76,
+    "play_action_rate": 0.375,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "08:14",
+      "down": 2,
+      "yds": 32,
+      "desc": "(8:14) (Shotgun) 9-B.Young pass deep right to 4-T.McMillan for 32 yards, TOUCHDOWN [98-D.Wonnum]."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:43",
+      "down": 1,
+      "yds": 32,
+      "desc": "(14:43) 30-C.Hubbard left tackle pushed ob at CAR 46 for 32 yards (53-T.Nowaske). Penalty on DET-50-S.Gill-Howard, Defensive Offside, declined."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:14",
+      "down": 3,
+      "yds": 26,
+      "desc": "(11:14) (Shotgun) 9-B.Young pass short middle to 4-T.McMillan pushed ob at DET 48 for 26 yards (2-E.Rakestraw)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:28",
+      "down": 1,
+      "yds": 25,
+      "desc": "(3:28) 30-C.Hubbard right guard to DET 2 for 25 yards (4-D.Reed)."
+     }
+    ]
+   }
+  }
+ }
+}

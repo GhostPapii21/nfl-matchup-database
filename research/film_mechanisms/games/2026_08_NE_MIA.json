@@ -1,0 +1,197 @@
+{
+ "game_id": "2026_08_NE_MIA",
+ "week": 8,
+ "away": "NE",
+ "home": "MIA",
+ "score": "NE 24.0 - MIA 19.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261102_New_England_Patriots_vs_Miami_Dolphins_Highlights_2026_NFL_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 839.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   22.5,
+   68.5,
+   104.5,
+   140.5,
+   218.5,
+   256.5,
+   314.5,
+   396.5,
+   450.5,
+   506.5,
+   552.5,
+   602.5,
+   644.5,
+   720.5,
+   778.5,
+   824.5
+  ],
+  "wide_shot_share": 0.329,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261102_New_England_Patriots_vs_Miami_Dolphins_Highlights_2026_NFL_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 506,
+    "obs": "NE receiver open in the flat behind MIA's underneath zone.",
+    "topics": [
+     "g_coverage_vs_team_type",
+     "f_receiving_te"
+    ],
+    "team": "MIA"
+   }
+  ],
+  "summary": "MIA 13-3, then NE 17-13 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "EL_8uTSc1PY",
+  "published_at_utc": "2026-11-02T00:42:12Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an observational breakdown of the plays, tactics, pressure, routes, and explosive actions from the broadcast clip:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Dolphins empty-look/shotgun concept; pass protection breaks down."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Rush:** Patriots rush four; interior and edge collapse force Malik Willis out of the pocket to his left. Christian Ellis pursues; Willis takes a sack/loss."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Offense/Tactic:** Patriots run play-action under center. Heavy protection package (7-man protection with TE/RB staying in/checking)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Route/Explosive Play:** TE Hunter Henry runs a deep post/corner-post route against intermediate zone/man coverage; Drake Maye delivers deep down the left sideline for an explosive 20+ yard gain inside the Miami 20 (Red Zone entry)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Offense/Tactic:** Shotgun formation, quick 3-step timing pass."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Route:** TE Raridon runs a quick out toward the left boundary, secures the catch for a 6-yard gain."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Pressure:** Miami rushes 4; clean pocket for Maye."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Offense/Tactic:** Shotgun 3-receiver look."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Protection/Pressure:** Miami brings a 4-man rush; clean pocket initially, but secondary covers up first options. Linebacker Jordan Brooks loops/closes late."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Offense:** Shotgun single-back set."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Pressure:** Patriots edge pressure forces Willis off his spot immediately. Willis attempts to evade backward; interior DL Cory Durden cleans up for the sack."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NE": {
+    "plays": 57,
+    "epa_play": 0.105,
+    "success": 0.474,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.115,
+    "blitz_rate_faced": 0.077,
+    "rush_ypc": 4.16,
+    "avg_box_vs_run": 6.77,
+    "play_action_rate": 0.231,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:50",
+      "down": 2,
+      "yds": 48,
+      "desc": "(12:50) 10-D.Maye pass deep right to 3-D.Douglas for 48 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:30",
+      "down": 2,
+      "yds": 43,
+      "desc": "(9:30) (Shotgun) 10-D.Maye pass incomplete deep right to 18-K.Williams (16-M.Taaffe). New England challenged the incomplete pass ruling, and the play was REVERS"
+     },
+     {
+      "qtr": 3,
+      "clock": "07:17",
+      "down": 1,
+      "yds": 26,
+      "desc": "(7:17) 10-D.Maye to NE 42 for -1 yards. FUMBLES, and recovers at NE 42. 10-D.Maye pass deep left to 3-D.Douglas to MIA 31 for 26 yards (16-M.Taaffe)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:49",
+      "down": 1,
+      "yds": 20,
+      "desc": "(10:49) 74-C.Lomu reported in as eligible. 10-D.Maye pass deep left to 85-H.Henry pushed ob at MIA 21 for 20 yards (11-D.Trader)."
+     }
+    ]
+   },
+   "MIA": {
+    "plays": 64,
+    "epa_play": -0.005,
+    "success": 0.438,
+    "third_down": "7/14",
+    "pressure_rate_allowed": 0.15,
+    "blitz_rate_faced": 0.225,
+    "rush_ypc": 3.08,
+    "avg_box_vs_run": 6.29,
+    "play_action_rate": 0.15,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:10",
+      "down": 2,
+      "yds": 35,
+      "desc": "(2:10) (Shotgun) 2-M.Willis pass deep left to 21-K.Coleman for 35 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:18",
+      "down": 2,
+      "yds": 23,
+      "desc": "(14:18) 2-M.Willis pass deep right to 6-M.Washington pushed ob at NE 41 for 23 yards (0-C.Gonzalez)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:46",
+      "down": 2,
+      "yds": 16,
+      "desc": "(11:46) 0-O.Gordon up the middle to NE 48 for 16 yards (4-C.Woodson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:31",
+      "down": 3,
+      "yds": 11,
+      "desc": "(3:31) (Shotgun) 0-O.Gordon up the middle to MIA 34 for 11 yards (4-C.Woodson; 31-K.Byard)."
+     }
+    ]
+   }
+  }
+ }
+}

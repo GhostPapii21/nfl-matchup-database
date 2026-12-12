@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_04_PIT_CLE",
+ "week": 4,
+ "away": "PIT",
+ "home": "CLE",
+ "score": "PIT 24.0 - CLE 27.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_rematches_PIT_CLE_film_PIT_CLE_wk4_2026_highlights.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1188.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   26.5,
+   116.5,
+   218.5,
+   290.5,
+   376.5,
+   460.5,
+   524.5,
+   628.5,
+   688.5,
+   766.5,
+   824.5,
+   874.5,
+   960.5,
+   1030.5,
+   1096.5,
+   1174.5
+  ],
+  "wide_shot_share": 0.438,
+  "reviewed_asset": "nfl-database_rematches_PIT_CLE_film_PIT_CLE_wk4_2026_highlights.mp4",
+  "observations": [
+   {
+    "t": 766,
+    "obs": "CLE edge rusher beats the PIT tackle and closes on the QB: CLE wins with a 4-man rush.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "CLE"
+   },
+   {
+    "t": 116,
+    "obs": "PIT 1st & 5 inside run, pile at the line vs CLE's front.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "PIT"
+   },
+   {
+    "t": 628,
+    "obs": "PIT 3rd & 5 from shotgun spread; CLE plays off coverage with the rush.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "CLE"
+   }
+  ],
+  "summary": "TNF. Scorebug path PIT 7-0, CLE 21-7, PIT 16-24 late, final PIT 24, CLE 27 (t=1174).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "qJn2zHTs9BY",
+  "published_at_utc": "2026-10-02T04:07:01Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a timestamped breakdown of observed tactical concepts, protections, pressures, rushing/passing execution, explosive gains, and red zone sequences, strictly separated from inferences and unconfirmed items."
+   },
+   {
+    "label": "observed",
+    "text": "Formation:* 11 personnel, shotgun with running back offset left."
+   },
+   {
+    "label": "observed",
+    "text": "00:31 \u2013 00:44 | Steelers Pressure & Open-Field Tackle (3rd & 3):"
+   },
+   {
+    "label": "observed",
+    "text": "Pass Rush/Blitz:* Steelers bring interior blitz/pressure; linebacker loops through the A/B gap."
+   },
+   {
+    "label": "observed",
+    "text": "Replay Analysis (00:46 \u2013 00:52):* Edge T.J. Watt beats right tackle Titus Howard to generate immediate pocket pressure."
+   },
+   {
+    "label": "observed",
+    "text": "Run Concept:* Inside zone/duo design. Running back Jaylen Warren (#30) cuts into the interior B-gap for a positive gain of ~4 yards against Cleveland's 4-man front."
+   },
+   {
+    "label": "observed",
+    "text": "Execution:* Aaron Rodgers hits DK Metcalf (#4) between the hashes; Metcalf powers forward through contact to convert for a 14-yard first down."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:* Quick flat/out route to tight end Darnell Washington (#80) in the flat on the left perimeter."
+   },
+   {
+    "label": "observed",
+    "text": "01:28 \u2013 01:37 | Steelers Motion & Redirection (3rd & 3):"
+   },
+   {
+    "label": "observed",
+    "text": "Execution:* 3x1 set to the left; Rodgers works opposite the trips side and finds Metcalf on an underneath crossing route to move the chains at the Cleveland 40."
+   },
+   {
+    "label": "observed",
+    "text": "01:42 \u2013 01:50 | Steelers Screen/Checkdown (2nd & 10):"
+   },
+   {
+    "label": "observed",
+    "text": "02:07 \u2013 02:16 | Browns Defensive Pressure & Sack (2nd & 9):"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PIT": {
+    "plays": 69,
+    "epa_play": 0.112,
+    "success": 0.493,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.204,
+    "blitz_rate_faced": 0.347,
+    "rush_ypc": 4.6,
+    "avg_box_vs_run": 6.05,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:06",
+      "down": 2,
+      "yds": 49,
+      "desc": "(1:06) (Shotgun) 8-A.Rodgers pass deep middle to 14-R.Wilson to CLE 23 for 49 yards (7-T.Campbell)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:07",
+      "down": 2,
+      "yds": 43,
+      "desc": "(13:07) 8-A.Rodgers pass deep right to 4-D.Metcalf to CLE 32 for 43 yards (26-M.Harden) [21-D.Ward]."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:14",
+      "down": 2,
+      "yds": 28,
+      "desc": "(2:14) (No Huddle, Shotgun) 8-A.Rodgers pass deep left to 4-D.Metcalf pushed ob at CLE 11 for 28 yards (7-T.Campbell). CLE-7-T.Campbell was injured during the p"
+     },
+     {
+      "qtr": 2,
+      "clock": "07:19",
+      "down": 1,
+      "yds": 24,
+      "desc": "(7:19) (No Huddle) 30-J.Warren left end to CLE 30 for 24 yards (7-T.Campbell; 54-S.Williams)."
+     }
+    ]
+   },
+   "CLE": {
+    "plays": 62,
+    "epa_play": 0.105,
+    "success": 0.516,
+    "third_down": "4/10",
+    "pressure_rate_allowed": 0.128,
+    "blitz_rate_faced": 0.308,
+    "rush_ypc": 3.74,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.128,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "10:38",
+      "down": 1,
+      "yds": 60,
+      "desc": "(10:38) (Shotgun) 4-D.Watson pass deep left to 12-D.Boston to PIT 14 for 60 yards (23-D.Everette)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:22",
+      "down": 1,
+      "yds": 28,
+      "desc": "(12:22) (Shotgun) 38-J.McLaughlin right end for 28 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:13",
+      "down": 2,
+      "yds": 25,
+      "desc": "(3:13) (Shotgun) 4-D.Watson pass short left to 1-K.Concepcion to PIT 24 for 25 yards (23-D.Everette)."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:59",
+      "down": 1,
+      "yds": 21,
+      "desc": "(2:59) (Shotgun) 4-D.Watson pass deep left to 1-K.Concepcion to PIT 44 for 21 yards (3-J.Brisker) [97-C.Heyward]."
+     }
+    ]
+   }
+  }
+ }
+}

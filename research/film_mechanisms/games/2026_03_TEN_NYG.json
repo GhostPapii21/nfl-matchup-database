@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_03_TEN_NYG",
+ "week": 3,
+ "away": "TEN",
+ "home": "NYG",
+ "score": "TEN 7.0 - NYG 12.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "GmCLbwLRGqA",
+  "published_at_utc": "2026-09-27T20:22:07Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, schemes, rush lanes, route concepts, pressure, protection, red zone execution, and explosive plays from the clip:"
+   },
+   {
+    "label": "observed",
+    "text": "Pass Rush / Protection:** Tennessee generates edge collapse and interior pressure. Winston is flushed right out of structure."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:** Play-action boot/roll to the left side off under-center play-fake."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Intermediate out/sail route towards the sideline to TE Isaiah Likely for a 1st down."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:** Quick out/hitch to Malik Nabers against press-man/tight boundary coverage. Alontae Taylor contests right at the catch point, stopping Nabers short of the line to gain."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:** Quick perimeter screen/smoke to Wan'Dale Robinson."
+   },
+   {
+    "label": "observed",
+    "text": "02:28\u201302:37 | Defensive Pressure / Protection Breakdown:"
+   },
+   {
+    "label": "observed",
+    "text": "Pass Rush:** Titans front runs an interior stunt/bull-rush. Jeffery Simmons and Jermaine Johnson split the interior/edge gaps, collapsing the pocket rapidly for a sack before Winston can finish a secondary read."
+   },
+   {
+    "label": "observed",
+    "text": "Route/Coverage:** Corner/deep out toward the boundary. Jevon Holland breaks from two-high/deep alignment to deliver a contested hit at the sideline, forcing an incompletion."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:** Power/Inside Zone run between the tackles."
+   },
+   {
+    "label": "observed",
+    "text": "Defense:** Single-high safety alignment."
+   },
+   {
+    "label": "observed",
+    "text": "Pass Rush:** Titans edge pressure forces Winston to vacate the pocket forward and through the B-gap. Winston scrambles upfield, pump-faking the intermediate defender to slide for a 1st down."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TEN": {
+    "plays": 60,
+    "epa_play": -0.107,
+    "success": 0.433,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.051,
+    "blitz_rate_faced": 0.282,
+    "rush_ypc": 3.86,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.282,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "03:50",
+      "down": 1,
+      "yds": 20,
+      "desc": "(3:50) 1-C.Ward pass short left to 14-C.Tate pushed ob at NYG 28 for 20 yards (12-C.Hood)."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:43",
+      "down": 1,
+      "yds": 16,
+      "desc": "(12:43) 20-T.Pollard right tackle to TEN 25 for 16 yards (52-A.Reese)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:42",
+      "down": 2,
+      "yds": 12,
+      "desc": "(2:42) (Shotgun) 20-T.Pollard right guard to NYG 12 for 12 yards (22-A.Phillips)."
+     }
+    ]
+   },
+   "NYG": {
+    "plays": 63,
+    "epa_play": -0.132,
+    "success": 0.365,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.185,
+    "blitz_rate_faced": 0.185,
+    "rush_ypc": 3.44,
+    "avg_box_vs_run": 6.53,
+    "play_action_rate": 0.259,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "10:07",
+      "down": 3,
+      "yds": 30,
+      "desc": "(10:07) (Shotgun) 19-J.Winston pass deep left to 44-C.Skattebo to TEN 38 for 30 yards (37-A.Hooker) [98-J.Simmons]."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:07",
+      "down": 1,
+      "yds": 13,
+      "desc": "(10:07) 44-C.Skattebo right guard to TEN 9 for 13 yards (37-A.Hooker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:47",
+      "down": 1,
+      "yds": 11,
+      "desc": "(7:47) 23-N.Harris left end to TEN 5 for 11 yards (53-A.Hill)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 10,
+      "desc": "(14:54) 44-C.Skattebo up the middle to NYG 40 for 10 yards (23-K.Winston). FUMBLES (23-K.Winston), touched at NYG 40, ball out of bounds at NYG 44."
+     }
+    ]
+   }
+  }
+ }
+}

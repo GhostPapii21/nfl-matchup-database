@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_11_NO_CHI",
+ "week": 11,
+ "away": "NO",
+ "home": "CHI",
+ "score": "NO 13.0 - CHI 21.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "TAvO7hOMR70",
+  "published_at_utc": "2026-11-22T21:34:43Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed Tactic / Rushing Lane:** Inside zone run by RB D'Andre Swift. The interior offensive line seals the A/B gaps, and Swift cuts off left guard/center for a first-down gain."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Play / Route:** Quick perimeter wide receiver screen/flat route to Luther Burden III."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactic / Explosive Play:** Play-action fake under center. QB Caleb Williams delivers an intermediate/deep dig/out route toward the right sideline to Rome Odunze (~25+ yard chunk gain into the red zone)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** Standard 6-man play-action protection holding against a 4-man rush."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Coverage:** Saints rush 4 with simulated pressure pre-snap. Williams escapes pocket collapse to the right, throw toward the back pylon is incomplete."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Route / Pressure:** Play-action dropback by Tyler Shough. Bears generate immediate edge pressure. Shough throws off-platform on the run to Chris Olave running an out-route to the boundary for a completion."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Protection:** Bears send a safety blitz (Cam Lewis) from the slot/overhang. Saints protection fails to pick up the unblocked free rusher, resulting in a drive-ending sack."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Rushing:** 4-man defensive rush by New Orleans collapses the interior pocket. Williams scrambles out to the left sideline past defensive leverage to convert with his legs."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Route / Pressure:** Caleb Williams faces edge containment, breaks out to the right off-schedule, and finds TE Colston Loveland working open on an extended scramble drill back toward the boundary."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Protection:** Saints dial up a cover-zero or 6-man blitz. Williams dumps quickly underneath to Loveland on a shallow cross/drag; tackled short of the line to gain."
+   },
+   {
+    "label": "observed",
+    "text": "Play / Defense:** Bears go for it on 4th down. Saints bring aggressive blitz pressure. Williams targets Kalif Raymond in the end zone on a fade/corner route; broken up by DB Jordan Howden. Turnover on downs."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Turnover:** Bootleg/play-action rollout right. Montez Sweat generates fast pressure, forcing a compromised throw by Shough. Intercepted by rookie Dylan Thieneman."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NO": {
+    "plays": 71,
+    "epa_play": -0.116,
+    "success": 0.394,
+    "third_down": "8/16",
+    "pressure_rate_allowed": 0.192,
+    "blitz_rate_faced": 0.192,
+    "rush_ypc": 4.53,
+    "avg_box_vs_run": 6.63,
+    "play_action_rate": 0.231,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:54",
+      "down": 2,
+      "yds": 46,
+      "desc": "(5:54) (Shotgun) 3-T.Etienne left end to CHI 4 for 46 yards (1-J.Johnson)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:31",
+      "down": 2,
+      "yds": 30,
+      "desc": "(:31) (Shotgun) 6-T.Shough scrambles up the middle to CHI 46 for 30 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:15",
+      "down": 1,
+      "yds": 24,
+      "desc": "(7:15) 6-T.Shough pass deep left to 12-C.Olave to NO 44 for 24 yards (44-N.Sewell)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 59,
+    "epa_play": -0.058,
+    "success": 0.424,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.103,
+    "blitz_rate_faced": 0.448,
+    "rush_ypc": 4.5,
+    "avg_box_vs_run": 6.57,
+    "play_action_rate": 0.241,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:52",
+      "down": 3,
+      "yds": 40,
+      "desc": "(10:52) (Shotgun) 18-C.Williams pass deep left to 13-Z.Thomas pushed ob at NO 34 for 40 yards (7-J.Sanker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:54",
+      "down": 1,
+      "yds": 30,
+      "desc": "(8:54) 13-Z.Thomas left end to NO 16 for 30 yards (23-J.Blackmon; 31-J.Howden)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:33",
+      "down": 2,
+      "yds": 19,
+      "desc": "(:33) 36-S.Ahmed right tackle to CHI 47 for 19 yards (29-Q.Riley). NO-29-Q.Riley was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:48",
+      "down": 1,
+      "yds": 13,
+      "desc": "(12:48) 4-D.Swift left tackle to CHI 33 for 13 yards (31-J.Howden; 55-K.Elliss)."
+     }
+    ]
+   }
+  }
+ }
+}

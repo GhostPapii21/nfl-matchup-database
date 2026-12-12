@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_08_TEN_CIN",
+ "week": 8,
+ "away": "TEN",
+ "home": "CIN",
+ "score": "TEN 36.0 - CIN 43.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Tennessee_Titans_vs_Cincinnati_Bengals_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1288.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   12.5,
+   84.5,
+   154.5,
+   228.5,
+   294.5,
+   378.5,
+   446.5,
+   542.5,
+   634.5,
+   746.5,
+   846.5,
+   938.5,
+   1026.5,
+   1106.5,
+   1196.5,
+   1280.5
+  ],
+  "wide_shot_share": 0.677,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Tennessee_Titans_vs_Cincinnati_Bengals_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 634,
+    "obs": "TEN 3rd & 4 run into a CIN front with 7 defenders near the line.",
+    "topics": [
+     "d_defense_scheme",
+     "b_rb_production"
+    ],
+    "team": "CIN"
+   },
+   {
+    "t": 746,
+    "obs": "TEN receiver catching at the goal line between CIN defenders.",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "TEN"
+   }
+  ],
+  "summary": "CIN 21-13 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "fZ27uy5PB7I",
+  "published_at_utc": "2026-11-01T21:58:41Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of observed tactics, rushing lanes, routes, pressures, protections, red zone sequences, and explosive plays directly from the video clips, with inferences and unknown aspects distinguished:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Routes:** Pre-snap jet motion from Wan'Dale Robinson across the formation. Cam Ward takes a shotgun snap, steps up, and hits Robinson running an intermediate crosser over the middle for ~18 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** 4-man standard rush by Cincinnati; Ward finds an interior pocket lane to step into before releasing."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Routes:** TE Gunnar Helm in motion across the formation; runs an out-breaking flat route toward the left sideline. Ward delivers on rhythm for an 11-yard gain."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** Play-action fake creates a clean half-roll pocket to Ward\u2019s left."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Rushing Lane:** Heavy pistol/shotgun set with dual backs. Play fake; Ward keeps on a bootleg/scramble around the left edge and beats the contain defender to the sideline for a 7-yard conversion."
+   },
+   {
+    "label": "observed",
+    "text": "Inference:** Likely a designed sprint-out/run-pass option (RPO) based on tight end and line flow."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics:** Ward stands in the shotgun, faces interior pressure from CIN #98, steps left, and fires a slant/shallow cross to TE Daniel Bellinger into the CIN 10."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Cincinnati sends edge heat; Ward flushes right, escapes the tackle box, and throws away through the back of the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Route & Tactics:** Titans utilize pre-snap motion. Cam Ward throws a quick swing pass into the flat to Tony Pollard out of the backfield; Pollard forces a missed tackle in space and advances for ~14 yards."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Lane:** Power run design. Left guard Peter Skoronski pulls around the right side through the C-gap. Pollard cuts directly behind the pulling guard, cuts back inside, breaks a tackle at the second level, hurdles/shakes an "
+   },
+   {
+    "label": "observed",
+    "text": "Observed Tactics & Routes:** Play-action roll to Burrow\u2019s left. Ja'Marr Chase runs a deep out/comeback to the boundary, securing a 13-yard chain-moving completion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TEN": {
+    "plays": 75,
+    "epa_play": 0.082,
+    "success": 0.52,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.143,
+    "blitz_rate_faced": 0.245,
+    "rush_ypc": 5.31,
+    "avg_box_vs_run": 6.15,
+    "play_action_rate": 0.245,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:04",
+      "down": 2,
+      "yds": 40,
+      "desc": "(8:04) (No Huddle, Shotgun) 20-T.Pollard right tackle for 40 yards, TOUCHDOWN. CIN-44-D.Knight was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:15",
+      "down": 2,
+      "yds": 28,
+      "desc": "(10:15) (No Huddle, Shotgun) 1-C.Ward pass short right to 17-C.Dike to CIN 21 for 28 yards (23-D.Hill)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:05",
+      "down": 3,
+      "yds": 25,
+      "desc": "(5:05) (No Huddle) 1-C.Ward pass short right to 84-G.Helm to CIN 15 for 25 yards (28-J.Newton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:06",
+      "down": 1,
+      "yds": 24,
+      "desc": "(11:06) (No Huddle) 1-C.Ward pass short left to 84-G.Helm to CIN 48 for 24 yards (6-B.Cook) [99-M.Murphy]."
+     }
+    ]
+   },
+   "CIN": {
+    "plays": 73,
+    "epa_play": 0.165,
+    "success": 0.589,
+    "third_down": "7/12",
+    "pressure_rate_allowed": 0.161,
+    "blitz_rate_faced": 0.286,
+    "rush_ypc": 3.76,
+    "avg_box_vs_run": 6.24,
+    "play_action_rate": 0.089,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:51",
+      "down": 3,
+      "yds": 32,
+      "desc": "(6:51) (Shotgun) 9-J.Burrow pass deep middle to 5-T.Higgins to TEN 26 for 32 yards (26-M.Harris)."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:27",
+      "down": 3,
+      "yds": 30,
+      "desc": "(13:27) (Shotgun) 9-J.Burrow pass deep middle to 1-J.Chase for 30 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:12",
+      "down": 1,
+      "yds": 28,
+      "desc": "(2:12) (Shotgun) 9-J.Burrow pass short middle to 88-M.Gesicki to TEN 39 for 28 yards (53-A.Hill)."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:18",
+      "down": 1,
+      "yds": 25,
+      "desc": "(7:18) (Shotgun) 9-J.Burrow pass deep left to 88-M.Gesicki for 25 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

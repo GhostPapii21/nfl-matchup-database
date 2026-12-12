@@ -1,0 +1,23 @@
+  2026_13_SF_NYG mc: raw=800000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.3844, 'competitive': 0.16692, 'underdog_chases': 0.1274, 'residual': 0.32128} in 9.57s
+  2026_13_SF_NYG bias: raw=800000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.38343, 'competitive': 0.16678, 'underdog_chases': 0.12785, 'residual': 0.32194} in 10.14s
+  2026_13_SF_NYG gr: raw=600000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.2954, 'competitive': 0.18986, 'underdog_chases': 0.19035, 'residual': 0.32439} in 5.49s
+2026_13_SF_NYG: 1764 records -> runs/board_feed_wk13_retro/sim_v7/2026_13_SF_NYG.sim_v7.json (48.7s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/nfl-matchup-database/engines/spatial/slate.py", line 22, in <module>
+    from .build import Context, VARIANTS, team_spec
+  File "/home/user/nfl-matchup-database/engines/spatial/build.py", line 14, in <module>
+    from scipy.special import logit as _logit, expit
+ModuleNotFoundError: No module named 'scipy'
+  2026_13_PHI_ARI mc: raw=600000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.318827, 'competitive': 0.219538, 'underdog_chases': 0.177268, 'residual': 0.284367} in 7.09s
+  2026_13_PHI_ARI bias: raw=600000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.320007, 'competitive': 0.219488, 'underdog_chases': 0.176548, 'residual': 0.283957} in 7.53s
+  2026_13_PHI_ARI gr: raw=500000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.222902, 'competitive': 0.307363, 'underdog_chases': 0.239962, 'residual': 0.229772} in 5.13s
+2026_13_PHI_ARI: 1764 records -> runs/board_feed_wk13_retro/sim_v7/2026_13_PHI_ARI.sim_v7.json (35.3s)
+2026_13_PHI_ARI 36.5 s
+  2026_13_BUF_NE mc: raw=1100000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.39795, 'competitive': 0.17312, 'underdog_chases': 0.09468, 'residual': 0.33425} in 14.79s
+  2026_13_BUF_NE bias: raw=1100000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.39756, 'competitive': 0.17265, 'underdog_chases': 0.09501, 'residual': 0.33478} in 15.68s
+  2026_13_BUF_NE gr: raw=1000000 accepted={'favorite_controls': 100000, 'competitive': 100000, 'underdog_chases': 100000, 'residual': 100000} freq={'favorite_controls': 0.24764, 'competitive': 0.18949, 'underdog_chases': 0.11037, 'residual': 0.4525} in 11.2s
+2026_13_BUF_NE: 1926 records -> runs/board_feed_wk13_retro/sim_v7/2026_13_BUF_NE.sim_v7.json (57.7s)
+2026_13_BUF_NE 40.6 s
+2026_13_SF_NYG 38.7 s

@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 DATE_RE = re.compile(r'"date"\s*:\s*"([^"]+)"')
 NFL_SCHEDULE_REL = "data/schedule/nfl_official_schedule.json"
+GAME_ID_RE = re.compile(r"([0-9]{4})_([0-9]{2})_[A-Z]{2,3}_[A-Z]{2,3}")
 
 
 def parse_utc(value) -> datetime | None:
@@ -135,9 +136,18 @@ def _same(a: datetime | None, b: datetime | None) -> bool:
 
 def nfl_official_kickoff(repo: Path, game_id: str, path: Path | None = None) -> dict:
     """The only authoritative clock: an offline NFL.com schedule capture with retrieval metadata."""
-    path = path or (repo / NFL_SCHEDULE_REL)
+    scope = None
+    if path is None:
+        path = repo / NFL_SCHEDULE_REL
+        match = GAME_ID_RE.fullmatch(game_id)
+        if match:
+            season, week = match.groups()
+            candidate = path.with_name(f"nfl_official_schedule_{season}_{week}.json")
+            if candidate.exists() or candidate.is_symlink():
+                scope = (int(season), int(week))
+                path = candidate
     rel = str(path.relative_to(repo)) if path.is_relative_to(repo) else str(path)
-    if not path.is_file():
+    if (scope and path.is_symlink()) or not path.is_file():
         return {
             "status": "UNAVAILABLE",
             "path": rel,
@@ -156,10 +166,31 @@ def nfl_official_kickoff(repo: Path, game_id: str, path: Path | None = None) -> 
     except (OSError, ValueError) as exc:
         return {"status": "UNAVAILABLE", "path": rel, "kickoff_utc": None, "source": None,
                 "retrieved_utc": None, "as_of": None, "reason": f"NFL schedule file unreadable: {exc}"}
+    if not isinstance(payload, dict):
+        return {"status": "UNAVAILABLE", "path": rel, "kickoff_utc": None, "source": None,
+                "retrieved_utc": None, "as_of": None, "reason": "NFL schedule capture must be an object."}
     source = str(payload.get("source") or "")
     retrieved = payload.get("retrieved_utc")
     as_of = payload.get("as_of")
     games = payload.get("games") if isinstance(payload.get("games"), dict) else {}
+    if scope:
+        season, week = scope
+        expected_source = f"https://www.nfl.com/schedules/{season}/by-week/week-{week}"
+        fetched = parse_utc(retrieved) if isinstance(retrieved, str) else None
+        stamped = parse_utc(as_of) if isinstance(as_of, str) else None
+        if (source != expected_source or type(payload.get("season")) is not int
+                or type(payload.get("week")) is not int or payload["season"] != season
+                or payload["week"] != week or not fetched or not stamped
+                or stamped > fetched or fetched > datetime.now(timezone.utc)
+                or not re.fullmatch(r"[a-f0-9]{64}", str(payload.get("source_sha256", "")))
+                or type(payload.get("source_bytes")) is not int or payload["source_bytes"] <= 0
+                or not games or any(not GAME_ID_RE.fullmatch(gid)
+                                     or not gid.startswith(f"{season}_{week:02d}_")
+                                     or not isinstance(clock, str) or not parse_utc(clock)
+                                     for gid, clock in games.items())):
+            return {"status": "UNAVAILABLE", "path": rel, "kickoff_utc": None, "source": source or None,
+                    "retrieved_utc": retrieved, "as_of": as_of,
+                    "reason": "Scoped NFL schedule has invalid source, scope, timestamps, or capture metadata."}
     if "nfl.com/schedules" not in source or not retrieved or not as_of:
         return {
             "status": "UNAVAILABLE", "path": rel, "kickoff_utc": None, "source": source or None,
@@ -169,6 +200,8 @@ def nfl_official_kickoff(repo: Path, game_id: str, path: Path | None = None) -> 
     note = str(payload.get("note") or "")
     pregame_capture = "not a historical pregame capture" not in note.lower()
     kick = parse_utc(games.get(game_id))
+    if scope:
+        pregame_capture = pregame_capture and bool(kick and fetched < kick and stamped < kick)
     if kick is None:
         return {
             "status": "UNAVAILABLE", "path": rel, "kickoff_utc": None, "source": source,

@@ -1,0 +1,32 @@
+/workspace/tmp/lf_repro.sh: line 4: rsync: command not found
+== R1 box loop rerun (needs /tmp/pgr)
+ls: cannot access '/tmp/pgr': No such file or directory
+/workspace/tmp/lf_repro.sh: line 7: cd: /workspace/tmp/lf_quarantine/closed_loop: No such file or directory
+rc=1
+== R2 repo sim/engines readers of box registries
+0
+== R3 ledger statuses + recall dispositions for Wk14 games (main ledger copy)
+current lessons 53 Counter({'quarantined': 51, 'active': 2})
+max evidence_as_of 2026-11-29T17:00:00Z
+dispositions {('rejected', 'not_active'): 210, ('held', 'not_applicable'): 9, ('applied', 'active_and_applicable'): 3}
+draw shifts {'2026_14_DAL_DET': {'DAL': 0.03, 'DET': 0.03}, '2026_14_LAC_BUF': {'BUF': 0.0, 'LAC': 0.0}, '2026_14_SEA_ATL': {'ATL': 0.0, 'SEA': 0.03}}
+== R4 render cron branch vs main
+214
+44:permissions:
+45-  contents: read
+0
+== R5 film governance on main (rc) and film lesson statuses
+rc=0
+Counter({'shadow_quarantined': 214})
+film-mechanisms-wf branch governance rc=7
+== R6 box registry eligible lessons that never reach repo ledger
+{'proposed': 73, 'lapsed': 10, 'hurt (excluded)': 5, 'shadow': 7, 'eligible-for-approval': 4}
+['rec_yds:market_gap', 'rec_yds:spread_cal', 'rush_yds:inj_report', 'rush_yds:market_gap']
+
+== R1 rerun with tar copy (2026-12-11 ~3:53 PM ET)
+rc=1
+    from postgame_review import features as FE, learn as L  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'postgame_review'
+== Render (read-only API, ~3:58 PM ET): crn-dcao8a2vcj2c73al8ut0 branch research/autonomous-learning-20261206; runs Dec 8/9/10/11 nonZeroExit 2; Dec 11 log: 6 failed, 133 passed in engines/sim_v7/tests (QB_SCENARIO_ROSTER_HASH_MISMATCH)
+== main: pytest engines/sim_v7/tests/{test_fd_dk_refresh,test_sim_v7,test_week13_qb_scenarios}.py -> 16 passed

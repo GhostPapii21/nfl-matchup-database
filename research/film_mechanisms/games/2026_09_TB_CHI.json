@@ -1,0 +1,204 @@
+{
+ "game_id": "2026_09_TB_CHI",
+ "week": 9,
+ "away": "TB",
+ "home": "CHI",
+ "score": "TB 24.0 - CHI 27.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261109_Tampa_Bay_Buccaneers_vs_Chicago_Bears_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1106.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   34.5,
+   114.5,
+   196.5,
+   252.5,
+   320.5,
+   374.5,
+   430.5,
+   502.5,
+   570.5,
+   674.5,
+   760.5,
+   826.5,
+   892.5,
+   952.5,
+   1020.5,
+   1086.5
+  ],
+  "wide_shot_share": 0.675,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261109_Tampa_Bay_Buccaneers_vs_Chicago_Bears_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 502,
+    "obs": "TB 1st & 10 trailing 3-17: CHI rally tackles the receiver after a short gain.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "CHI"
+   },
+   {
+    "t": 952,
+    "obs": "TB run at 16-24 met by CHI front at the line.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "CHI"
+   }
+  ],
+  "summary": "CHI 14-3, 17-3, 24-16, then TB 24, CHI 27 at the end on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "O1fZ6Zkabgc",
+  "published_at_utc": "2026-11-09T05:04:55Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offense/Tactics:** Chicago operates from 11 personnel (1 RB, 1 TE) in shotgun. Standard 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Lane:** Quick out/flat route to TE Sam LaPorta/Roush near the left boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:** Buccaneers rush 4. The defensive edge collapses the pocket depth; Williams steps up into the interior rushing lane and scrambles up the middle for a 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "01:02 \u2013 01:13 | Play-Action Intermediate Pass (Chicago)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Under-center play-action boot/dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Intermediate comeback/curl route along the right sideline to rookie WR Xavier Thomas (#12) against off-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone/Tactics:** 3rd & 7 at the TB 10-yard line. Motion across the formation by Luther Burden III."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man pressure from Tampa; Williams breaks contain to his left outside the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Tampa Bay runs an interior dive/zone with RB Bucky Irving out of shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Chicago lines up in a loaded front (\"all up look\" simulated pressure). Edge/DL Austin Booker shoots the interior B-gap/tackle gap to stuff Irving short on 3rd & 4."
+   },
+   {
+    "label": "unknown",
+    "text": "02:02 \u2013 02:12 | Perimeter Screen to Rome Odunze"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Chicago runs a tunnel/bubble screen to the left perimeter from shotgun."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TB": {
+    "plays": 67,
+    "epa_play": -0.157,
+    "success": 0.373,
+    "third_down": "2/13",
+    "pressure_rate_allowed": 0.158,
+    "blitz_rate_faced": 0.184,
+    "rush_ypc": 4.34,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.237,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:41",
+      "down": 1,
+      "yds": 58,
+      "desc": "(12:41) 6-B.Mayfield pass deep middle to 15-T.Johnson to CHI 2 for 58 yards (6-K.Gordon). CHI-6-K.Gordon was injured during the play."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:03",
+      "down": 3,
+      "yds": 44,
+      "desc": "(4:03) (Shotgun) 6-B.Mayfield pass deep left to 1-K.Gainwell to CHI 20 for 44 yards (1-J.Johnson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 25,
+      "desc": "(15:00) 7-B.Irving left tackle to CHI 33 for 25 yards (98-M.Sweat). FUMBLES (98-M.Sweat), ball out of bounds at CHI 31."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:38",
+      "down": 1,
+      "yds": 21,
+      "desc": "(:38) (Shotgun) 6-B.Mayfield pass short right to 2-E.Egbuka to CHI 22 for 21 yards (99-J.Simmons)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 59,
+    "epa_play": -0.186,
+    "success": 0.441,
+    "third_down": "7/14",
+    "pressure_rate_allowed": 0.098,
+    "blitz_rate_faced": 0.659,
+    "rush_ypc": 3.11,
+    "avg_box_vs_run": 6.22,
+    "play_action_rate": 0.317,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "06:11",
+      "down": 3,
+      "yds": 56,
+      "desc": "(6:11) (Shotgun) 18-C.Williams pass short middle to 10-L.Burden for 56 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:47",
+      "down": 2,
+      "yds": 38,
+      "desc": "(:47) (Shotgun) 18-C.Williams pass deep left to 84-C.Loveland pushed ob at TB 16 for 38 yards (5-I.Melifonwu)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:51",
+      "down": 1,
+      "yds": 26,
+      "desc": "(4:51) 18-C.Williams pass deep right to 10-L.Burden ran ob at TB 13 for 26 yards (5-I.Melifonwu)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:24",
+      "down": 1,
+      "yds": 23,
+      "desc": "(7:24) (Shotgun) 18-C.Williams pass short right to 15-R.Odunze pushed ob at CHI 42 for 23 yards (23-T.Smith)."
+     }
+    ]
+   }
+  }
+ }
+}
