@@ -251,3 +251,11 @@ def test_ratio_keeps_mean():
     g = _synthetic_games()
     p = kn.margin_pmf(3, g)["pmf"]
     assert sum(k * v for k, v in p.items()) == A(3.0, abs=0.05)
+
+
+def test_calibrate_total_to_market():
+    g = _synthetic_games()
+    t = kn.total_pmf(44, g)["pmf"]
+    r = kn.calibrate_to_market(t, 44.5, 0.53, kind="total")
+    o = kn.total_probs(r["pmf"], 44.5, "over")
+    assert o["win"] / (o["win"] + o["lose"]) == A(0.53, abs=1e-6)
