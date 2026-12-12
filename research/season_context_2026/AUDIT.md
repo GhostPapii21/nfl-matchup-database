@@ -1,6 +1,6 @@
-# 2026 data audit, Weeks 1-12
+# 2026 data audit, Weeks 1-13
 
-Play-by-play complete: **yes**. Quarter scores add up to every final: **yes**. Official game book quarter scores checked against play-by-play: **179 games, 0 disagreements**.
+Play-by-play complete: **yes**. Quarter scores add up to every final: **yes**. Official game book quarter scores checked against play-by-play: **193 games, 0 disagreements**.
 
 | Week | Games | Final scores | Play-by-play | Quarters verified | NFL game books |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@ Play-by-play complete: **yes**. Quarter scores add up to every final: **yes**. O
 | 10 | 14 | 14 | 14 | 14 | 14 |
 | 11 | 13 | 13 | 13 | 13 | 13 |
 | 12 | 16 | 16 | 16 | 16 | 16 |
+| 13 | 14 | 14 | 14 | 14 | 14 |
 
 ## Flags
 

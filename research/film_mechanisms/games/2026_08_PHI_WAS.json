@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_08_PHI_WAS",
+ "week": 8,
+ "away": "PHI",
+ "home": "WAS",
+ "score": "PHI 10.0 - WAS 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "40wesZPReUc",
+  "published_at_utc": "2026-11-02T04:44:43Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, schemes, rush lanes, pass protection, pressure, and explosive plays from the clip, followed by inferences and unknowns:"
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Eagles run play-action rollout to the right. Commanders maintain edge containment, forcing Tanner McKee to tuck and slide for roughly 5 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** McKee operates from shotgun, hits Makai Lemon along the right sideline near the 42-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Eagles in shotgun. Saquon Barkley releases out of the backfield on a wheel/fade route down the right sideline. McKee delivers a touch pass over trailing man coverage down to the Washington 2-yard line (~38 yards)."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Direct snap to Saquon Barkley from the 2-yard line. He presses the interior A/B gap, presses the line of scrimmage, bounces laterally out to the right pylon, and dives in for the touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** 3rd & 6. Jayden Daniels steps up through interior pocket pressure, breaks right, and fires a laser to Treylon Burks on the sideline for a contested toe-tap conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "06:01 \u2013 06:07 | Pressure / Sack"
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Daniels drops back, encounters edge contain widening out, steps cleanly through the B-gap void, and scrambles 15 yards up the middle before sliding for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Austin Ekeler takes an off-tackle sweep/outside zone to the right, hits the edge past an unblocked corner, and accelerates for an 18-yard explosive gain down to the 8-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Washington aligns in a condensed trips set to the left. The inside receiver releases vertical/rub, creating natural traffic for Stefon Diggs running a shallow whip/pivot or shallow cross into the front-left pylon for an 8-yard touch"
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** 3rd & 3. Eagles handoff inside to Elijah Mitchell. Washington interior collapses the A-gap; safety Nick Cross rallies downhill from the box to stuff the run for no gain."
+   },
+   {
+    "label": "unknown",
+    "text": "10:41 \u2013 10:50 | Cover 0 / Blitz Pick & Explosive Pass"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PHI": {
+    "plays": 69,
+    "epa_play": -0.134,
+    "success": 0.391,
+    "third_down": "5/16",
+    "pressure_rate_allowed": 0.205,
+    "blitz_rate_faced": 0.341,
+    "rush_ypc": 2.64,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.159,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "00:02",
+      "down": 4,
+      "yds": 34,
+      "desc": "(:02) (Shotgun) 16-T.McKee pass short left to 87-E.Stowers to WAS 8 for 34 yards (23-T.Amos; 25-N.Cross)."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:29",
+      "down": 1,
+      "yds": 24,
+      "desc": "(5:29) (Shotgun) 16-T.McKee pass deep left to 26-S.Barkley ran ob at WAS 2 for 24 yards. Penalty on WAS-29-R.Douglas, Illegal Contact, declined."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:40",
+      "down": 1,
+      "yds": 20,
+      "desc": "(9:40) 16-T.McKee pass deep left to 9-M.Lemon ran ob at WAS 42 for 20 yards (23-T.Amos)."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 59,
+    "epa_play": 0.011,
+    "success": 0.407,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.143,
+    "blitz_rate_faced": 0.457,
+    "rush_ypc": 4.67,
+    "avg_box_vs_run": 5.92,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "02:51",
+      "down": 1,
+      "yds": 53,
+      "desc": "(2:51) (Shotgun) 5-J.Daniels pass deep right to 13-T.Burks to PHI 7 for 53 yards (27-Q.Mitchell). Penalty on PHI-27-Q.Mitchell, Illegal Contact, declined."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:18",
+      "down": 1,
+      "yds": 33,
+      "desc": "(2:18) 1-R.White left tackle to PHI 4 for 33 yards (24-A.Mukuba)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:19",
+      "down": 2,
+      "yds": 30,
+      "desc": "(8:19) (Shotgun) 5-J.Daniels pass deep right to 14-A.Williams to PHI 37 for 30 yards (23-K.Moore)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:07",
+      "down": 2,
+      "yds": 21,
+      "desc": "(10:07) 5-J.Daniels pass deep right to 13-T.Burks pushed ob at WAS 36 for 21 yards (2-T.Woolen)."
+     }
+    ]
+   }
+  }
+ }
+}

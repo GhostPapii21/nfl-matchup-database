@@ -1,0 +1,570 @@
+{
+ "game_id": "2026_14_MIN_NE",
+ "made_utc": "2026-12-11T00:02:21+00:00",
+ "board_built_utc": "2026-12-10T22:37:52+00:00",
+ "game": {
+  "game_id": "2026_14_MIN_NE",
+  "season": 2026,
+  "week": 14,
+  "away": "MIN",
+  "home": "NE",
+  "date": "2026-12-10",
+  "weekday": "Thursday",
+  "kickoff_et": "20:15",
+  "slot": "Thursday Night Football",
+  "site": "Home",
+  "stadium_id": "BOS00",
+  "roof": "outdoors",
+  "surface": "fieldturf",
+  "away_rest_days": 4,
+  "home_rest_days": 4,
+  "division_game": false,
+  "listed_qbs": {
+   "MIN": "Kirk Cousins",
+   "NE": "Tommy DeVito"
+  },
+  "coaches": {
+   "MIN": "Kevin O'Connell",
+   "NE": "Mike Vrabel"
+  }
+ },
+ "implied_points": {
+  "NE": 17.5,
+  "MIN": 22.0
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 4.5,
+  "total": 39.5,
+  "moneyline": {
+   "MIN": -243.0,
+   "NE": 201.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 3.0,
+   "precip_pct_max": 2,
+   "retrieved_utc": "2026-12-10T22:36:55+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 3.0,
+   "precip_pct_max": 3,
+   "summary": "Partly Cloudy"
+  },
+  "observed_now": {
+   "station": "KOWD",
+   "at": "2026-12-10T22:53:00+00:00",
+   "text": "Clear",
+   "wind_mph": 3.4
+  }
+ },
+ "inactives_used": {
+  "MIN": [
+   "Andrew Van Ginkel",
+   "Blake Cashman",
+   "Carson Wentz",
+   "Kirk Cousins",
+   "Kyler Murray"
+  ],
+  "NE": [
+   "Carlton Davis III",
+   "Christian Barmore",
+   "Channing Canada",
+   "Dametrious Crownover",
+   "Drake Maye",
+   "Kyle Williams",
+   "Marcus Bryant"
+  ]
+ },
+ "availability": [
+  {
+   "team": "NE",
+   "player": "Kyle Williams",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "NE",
+   "man_rate": 0.26,
+   "zone_rate": 0.678,
+   "two_high_rate": 0.481,
+   "coverage_season": 2026,
+   "blitz_rate": 0.313,
+   "blitz_rank": 14,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 5,
+    "by_week": [
+     0.44,
+     0.41,
+     0.52,
+     0.26,
+     0.23,
+     0.52,
+     0.59,
+     0.22,
+     0.3,
+     0.24
+    ],
+    "low": 0.216,
+    "high": 0.59,
+    "man_rate": 0.35,
+    "pressure_rate": 0.313,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 17,
+   "pass_yards_rank": 31,
+   "wr_rank": 30,
+   "te_rank": 13,
+   "rb_rush_rank": 19,
+   "separation": {
+    "vs_norm_yards": 0.06,
+    "rank": 19,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Christian Gonzalez",
+     "pos": "CB",
+     "yards": 496,
+     "targets": 41,
+     "grade": "target"
+    },
+    {
+     "player": "Marcus Jones",
+     "pos": "CB",
+     "yards": 287,
+     "targets": 35,
+     "grade": "neutral"
+    },
+    {
+     "player": "Christian Elliss",
+     "pos": "LB",
+     "yards": 239,
+     "targets": 36,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "MIN",
+   "man_rate": 0.049,
+   "zone_rate": 0.861,
+   "two_high_rate": 0.666,
+   "coverage_season": 2026,
+   "blitz_rate": 0.683,
+   "blitz_rank": 1,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 9,
+    "by_week": [
+     0.74,
+     0.78,
+     0.54,
+     0.6,
+     0.62,
+     0.89,
+     0.79,
+     0.69,
+     0.65
+    ],
+    "low": 0.543,
+    "high": 0.889,
+    "man_rate": 0.07,
+    "pressure_rate": 0.404,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 1,
+   "pass_yards_rank": 3,
+   "wr_rank": 5,
+   "te_rank": 7,
+   "rb_rush_rank": 24,
+   "separation": {
+    "vs_norm_yards": 0.32,
+    "rank": 30,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Josh Metellus",
+     "pos": "S",
+     "yards": 273,
+     "targets": 34,
+     "grade": "target"
+    },
+    {
+     "player": "James Pierre",
+     "pos": "CB",
+     "yards": 211,
+     "targets": 35,
+     "grade": "neutral"
+    },
+    {
+     "player": "Byron Murphy",
+     "pos": "CB",
+     "yards": 197,
+     "targets": 36,
+     "grade": "avoid"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.791,
+   "p_market": 0.559,
+   "p_blend": 0.687,
+   "rank_score": 0.657,
+   "model_shift_removed": -0.304,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Mack Hollins",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.706,
+   "p_market": 0.58,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "DeMario Douglas",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.73,
+   "p_market": 0.541,
+   "p_blend": 0.641,
+   "rank_score": 0.641,
+   "model_shift_removed": -0.304,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Eli Raridon",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.686,
+   "p_market": 0.589,
+   "p_blend": 0.639,
+   "rank_score": 0.639,
+   "model_shift_removed": -0.304,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "DeMario Douglas",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 25.5,
+   "side": "Over",
+   "p_model": 0.692,
+   "p_market": 0.5,
+   "p_blend": 0.6,
+   "rank_score": 0.6,
+   "model_shift_removed": -0.065,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Hunter Henry",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.634,
+   "p_market": 0.533,
+   "p_blend": 0.584,
+   "rank_score": 0.584,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.651,
+   "p_market": 0.56,
+   "p_blend": 0.607,
+   "rank_score": 0.577,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Under",
+   "p_model": 0.679,
+   "p_market": 0.5,
+   "p_blend": 0.592,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.065,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 7.5,
+   "side": "Under",
+   "p_model": 0.608,
+   "p_market": 0.556,
+   "p_blend": 0.582,
+   "rank_score": 0.552,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Rhamondre Stevenson",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.556,
+   "p_market": 0.569,
+   "p_blend": 0.562,
+   "rank_score": 0.532,
+   "model_shift_removed": -0.304,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.453,
+   "p_market": 0.597,
+   "p_blend": 0.525,
+   "rank_score": 0.525,
+   "model_shift_removed": -0.304,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Hunter Henry",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.539,
+   "p_market": 0.5,
+   "p_blend": 0.52,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.065,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Mack Hollins",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Over",
+   "p_model": 0.519,
+   "p_market": 0.5,
+   "p_blend": 0.51,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.065,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 40.5,
+   "side": "Under",
+   "p_model": 0.575,
+   "p_market": 0.5,
+   "p_blend": 0.538,
+   "rank_score": 0.508,
+   "model_shift_removed": -0.065,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Aaron Jones",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 36.5,
+   "side": "Under",
+   "p_model": 0.565,
+   "p_market": 0.504,
+   "p_blend": 0.534,
+   "rank_score": 0.504,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 86.5,
+   "side": "Over",
+   "p_model": 0.502,
+   "p_market": 0.5,
+   "p_blend": 0.501,
+   "rank_score": 0.501,
+   "model_shift_removed": -0.065,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Mason",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 48.5,
+   "side": "Under",
+   "p_model": 0.56,
+   "p_market": 0.489,
+   "p_blend": 0.524,
+   "rank_score": 0.494,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Rhamondre Stevenson",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 55.5,
+   "side": "Under",
+   "p_model": 0.529,
+   "p_market": 0.51,
+   "p_blend": 0.52,
+   "rank_score": 0.49,
+   "model_shift_removed": 0.0,
+   "books": 9,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "MIN",
+   "player": "T.J. Hockenson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.791,
+   "p_market": 0.559,
+   "p_blend": 0.687,
+   "rank_score": 0.657,
+   "model_shift_removed": -0.304,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Mack Hollins",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.706,
+   "p_market": 0.58,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "DeMario Douglas",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.73,
+   "p_market": 0.541,
+   "p_blend": 0.641,
+   "rank_score": 0.641,
+   "model_shift_removed": -0.304,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "NE",
+   "player": "Eli Raridon",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.686,
+   "p_market": 0.589,
+   "p_blend": 0.639,
+   "rank_score": 0.639,
+   "model_shift_removed": -0.304,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "MIN",
+   "player": "Jordan Addison",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.651,
+   "p_market": 0.56,
+   "p_blend": 0.607,
+   "rank_score": 0.577,
+   "model_shift_removed": -0.304,
+   "books": 8,
+   "flags": []
+  }
+ ]
+}

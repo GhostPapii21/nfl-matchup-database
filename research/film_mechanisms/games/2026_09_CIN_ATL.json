@@ -1,0 +1,197 @@
+{
+ "game_id": "2026_09_CIN_ATL",
+ "week": 9,
+ "away": "CIN",
+ "home": "ATL",
+ "score": "CIN 34.0 - ATL 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Cincinnati_Bengals_vs._Atlanta_Falcons_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 908.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   58.5,
+   124.5,
+   170.5,
+   224.5,
+   272.5,
+   340.5,
+   398.5,
+   474.5,
+   514.5,
+   602.5,
+   642.5,
+   712.5,
+   774.5,
+   822.5,
+   898.5
+  ],
+  "wide_shot_share": 0.623,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Cincinnati_Bengals_vs._Atlanta_Falcons_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 474,
+    "obs": "CIN TE (#81) catching in space after an ATL defender falls: missed tackle extends the TE gain.",
+    "topics": [
+     "f_receiving_te",
+     "h_te_susceptibility"
+    ],
+    "team": "ATL"
+   }
+  ],
+  "summary": "CIN 21-10, 24-17 on the scorebug; CIN 1st & goal graphic (red-zone efficiency).",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "IFMku2Sz3bA",
+  "published_at_utc": "2026-11-08T17:48:04Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "The breakdown below details observed tactics, rushing lanes, passing routes, protection schemes, pressure packages, red-zone actions, and explosive plays directly visible in the footage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Standard Cincinnati 4-man front; clean release."
+   },
+   {
+    "label": "unknown",
+    "text": "00:34 \u2013 00:41 | Play-Action Flat Concept"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Atlanta executes play-action boot/roll."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Play-action fake creates a clean launching window."
+   },
+   {
+    "label": "unknown",
+    "text": "00:44 \u2013 00:54 | Heavy Personnel Power/Sweep (Explosive Play)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Atlanta shows 3-TE heavy front (13 personnel)."
+   },
+   {
+    "label": "unknown",
+    "text": "00:56 \u2013 01:05 | Scramble Drill / Escaping Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Tactic:** Atlanta passing play with motion (Pitts)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Cincinnati gets interior/edge push. Penix flushes out to his left, finding an open lane to scramble inside the 10-yard line (drawing a defensive holding flag)."
+   },
+   {
+    "label": "unknown",
+    "text": "01:13 \u2013 01:21 | Red Zone / Play-Action Goal Line Touchdown"
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:** Heavy play-action run fake to Robinson draws the linebackers; tight end Charlie Woerner leaks across the formation into the flat for an uncontested 1-yard TD pass."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CIN": {
+    "plays": 56,
+    "epa_play": 0.345,
+    "success": 0.536,
+    "third_down": "6/10",
+    "pressure_rate_allowed": 0.176,
+    "blitz_rate_faced": 0.294,
+    "rush_ypc": 5.32,
+    "avg_box_vs_run": 6.14,
+    "play_action_rate": 0.088,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:55",
+      "down": 3,
+      "yds": 47,
+      "desc": "(8:55) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase for 47 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:57",
+      "down": 1,
+      "yds": 42,
+      "desc": "(:57) (Shotgun) 9-J.Burrow pass deep left to 81-D.Meyers to ATL 41 for 42 yards (31-X.Watts)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:46",
+      "down": 1,
+      "yds": 31,
+      "desc": "(10:46) (Shotgun) 9-J.Burrow pass short right to 1-J.Chase pushed ob at CIN 43 for 31 yards (3-J.Bates)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:53",
+      "down": 1,
+      "yds": 19,
+      "desc": "(2:53) (Shotgun) 30-C.Brown up the middle to ATL 8 for 19 yards (3-J.Bates; 29-S.Brown)."
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 62,
+    "epa_play": 0.081,
+    "success": 0.468,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.0,
+    "blitz_rate_faced": 0.171,
+    "rush_ypc": 5.1,
+    "avg_box_vs_run": 6.33,
+    "play_action_rate": 0.146,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:49",
+      "down": 3,
+      "yds": 28,
+      "desc": "(10:49) (Shotgun) 9-M.Penix pass deep left to 7-B.Robinson pushed ob at CIN 33 for 28 yards (6-B.Cook)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:14",
+      "down": 3,
+      "yds": 23,
+      "desc": "(7:14) (Shotgun) 9-M.Penix scrambles left tackle to CIN 17 for 23 yards (0-D.Turner)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:31",
+      "down": 3,
+      "yds": 21,
+      "desc": "(12:31) 7-B.Robinson left end to CIN 19 for 21 yards (99-M.Murphy; 49-B.Carter)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:07",
+      "down": 2,
+      "yds": 21,
+      "desc": "(:07) (Shotgun) 9-M.Penix pass short right to 5-D.London pushed ob at CIN 39 for 21 yards (0-D.Turner; 49-B.Carter)."
+     }
+    ]
+   }
+  }
+ }
+}

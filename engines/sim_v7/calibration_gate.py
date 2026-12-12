@@ -65,6 +65,34 @@ def calibration_eligibility(artifact: dict | None, engine: str,
             "market_eligibility":metrics}
 
 
+def operational_bias_eligibility(artifact, base_gate, *, forecast_at):
+    """The protected route never uses a legacy, future or unusable PIT map."""
+    from engines.autonomous_learning import stamp
+
+    if base_gate.get("eligible") is not True:
+        return {**base_gate, "mode": "REFUSED_UNVALIDATED_ARTIFACT"}
+    reasons = list(base_gate.get("reasons") or [])
+    a = artifact or {}
+    try:
+        if stamp(a["as_of"]) > stamp(forecast_at):
+            reasons.append("CALIBRATION_NOT_AVAILABLE_AS_OF_FORECAST")
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        reasons.append("CALIBRATION_FORECAST_TIME_UNPROVEN")
+    if ((base_gate.get("market_eligibility") or {}).get("pass_yds") or {}).get("eligible") is not True:
+        reasons.append("PASSING_YARDS_ANCHOR_HOLDOUT_NOT_ELIGIBLE")
+    try:
+        levels = np.asarray(((a.get("markets") or {}).get("pass_yds") or {}).get("ginv"), dtype=float)
+        valid = (levels.shape == (101,) and np.isfinite(levels).all()
+                 and (levels >= 0).all() and (levels <= 1).all()
+                 and (np.diff(levels) >= -1e-8).all())
+    except (AttributeError, TypeError, ValueError, OverflowError):
+        valid = False
+    if not valid:
+        reasons.append("PASSING_YARDS_ANCHOR_MAP_INVALID")
+    return {**base_gate, "eligible": not reasons, "reasons": reasons,
+            "mode": "MATCHING_ENGINE_ONLY" if not reasons else "REFUSED_UNVALIDATED_ARTIFACT"}
+
+
 def draw_integrity(X: dict, ctxs: dict) -> dict:
     """Detect impossible player counts *before* accepting any scenario cell."""
     errors=[]

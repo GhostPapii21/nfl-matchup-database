@@ -1,0 +1,52 @@
+{
+  "file": "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+  "publisher": "nflverse (nflverse-data releases, CC-BY 4.0)",
+  "pulled_et": "20261208T1827ET",
+  "pulled_utc": "2026-12-08T23:27:51+00:00",
+  "release_sha256": "23b879079d9113e02759e5fbaf62efc4de023c2a2d8634b9930fbfbe9c1971bd",
+  "release_weeks_present": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "sha256": "e28cdf938bf53d0da4d4400dbd0d538366d681d2f0a1dd7450e7dbec5757c309",
+  "season": 2026,
+  "weeks_present": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "games": 193,
+  "filter": "week <= 13",
+  "written_by": "python -m pipeline.prepare_week",
+  "note": "As-of play-by-play snapshot; weeks 1-13 outcomes are postgame facts and feature builders must enforce game_date < forecast cutoff.",
+  "rows": 33605,
+  "max_game_date": "2026-12-07",
+  "schema_fields": [
+    "game_date",
+    "game_id",
+    "season",
+    "week"
+  ]
+}

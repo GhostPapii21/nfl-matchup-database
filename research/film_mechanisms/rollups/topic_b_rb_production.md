@@ -1,0 +1,106 @@
+# b_rb_production — wk1-12 2026 (shadow, quarantined)
+
+- [league] League RB runs: 4.31 ypc into light boxes (<=6, n=3785) vs 3.84 into 7+ (n=4489). Box count is the first limiter defenses use on RBs.
+- [ARI:J.Love] J.Love (ARI): 76 carries, 3.53 ypc, success 42.1%, stuffed 23.7%; ypc 3.57 vs light box / nan vs 8+ box (faced 8+ on 0.0%); 14 targets. Limited by: in his below-median games (opp SEA, DET, DAL) avg box 6.47 vs 6.53 in better games.
+- [ARI:T.Allgeier] T.Allgeier (ARI): 122 carries, 4.01 ypc, success 36.1%, stuffed 15.6%; ypc 4.37 vs light box / 2.09 vs 8+ box (faced 8+ on 9.0%); 27 targets. Limited by: in his below-median games (opp LA, DEN, SEA) avg box 6.69 vs 6.44 in better games.
+- [ATL] CHI ball carrier tackled after a gain on 2nd & 6, ATL tacklers on the ground.
+- [ATL:B.Robinson] B.Robinson (ATL): 62 carries, 5.19 ypc, success 43.5%, stuffed 14.5%; ypc 4.88 vs light box / 6.28 vs 8+ box (faced 8+ on 29.0%); 47 targets. Limited by: in his below-median games (opp PIT, CAR, SF, TB, KC) avg box 6.65 vs 6.69 in better games.
+- [ATL:Bi.Robinson] Bi.Robinson (ATL): 150 carries, 5.20 ypc, success 44.7%, stuffed 14.0%; ypc 5.10 vs light box / 4.62 vs 8+ box (faced 8+ on 5.3%); 47 targets. Limited by: in his below-median games (opp PIT, CAR, SF, TB, KC) avg box 6.65 vs 6.69 in better games.
+- [BAL] CLE defenders swarming a BAL ball carrier in a pile: CLE stops BAL's run at the line.
+- [BAL:D.Henry] D.Henry (BAL): 218 carries, 4.02 ypc, success 44.0%, stuffed 18.8%; ypc 4.81 vs light box / 2.00 vs 8+ box (faced 8+ on 11.0%); 27 targets. Limited by: in his below-median games (opp DAL, TEN, CLE, CIN, JAX, LAC) avg box 6.88 vs 6.63 in better games.
+- [BAL:J.Hill] J.Hill (BAL): 50 carries, 7.08 ypc, success 40.0%, stuffed 12.0%; ypc 5.77 vs light box / 6.00 vs 8+ box (faced 8+ on 2.0%); 43 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [BUF] Goal-line pile at the 1: QB-sneak/push style short-yardage play into a stacked NE line.
+- [BUF] BUF inside run into an NE front with 7 at the line; pile at the line of scrimmage.
+- [BUF] BUF ball carrier driving through an LA tackle attempt near the line: BUF's run game gets yards after contact vs LA.
+- [BUF] BUF ball carrier stiff-arming a BAL defender into open field.
+- [BUF:J.Cook] J.Cook (BUF): 241 carries, 4.88 ypc, success 48.5%, stuffed 9.5%; ypc 5.04 vs light box / 3.13 vs 8+ box (faced 8+ on 6.2%); 22 targets. Limited by: in his below-median games (opp LV, BAL, MIN, MIA, KC) avg box 6.54 vs 6.72 in better games.
+- [CAR] CAR 1st & 10 run inside vs PHI front: CAR gains on early downs.
+- [CAR:C.Hubbard] C.Hubbard (CAR): 213 carries, 4.83 ypc, success 45.5%, stuffed 14.6%; ypc 6.09 vs light box / 3.67 vs 8+ box (faced 8+ on 2.8%); 41 targets. Limited by: in his below-median games (opp ATL, CLE, PHI, GB, NO) avg box 6.49 vs 6.59 in better games.
+- [CHI] CHI 3rd & goal push at the 1 (CHI 14-7).
+- [CHI] TB run at 16-24 met by CHI front at the line.
+- [CHI:D.Swift] D.Swift (CHI): 177 carries, 3.91 ypc, success 40.7%, stuffed 15.8%; ypc 4.16 vs light box / 1.18 vs 8+ box (faced 8+ on 6.2%); 39 targets. Limited by: in his below-median games (opp MIN, ATL, NE, SEA, TB) avg box 6.61 vs 6.51 in better games.
+- [CHI:K.Monangai] K.Monangai (CHI): 76 carries, 4.70 ypc, success 44.7%, stuffed 14.5%; ypc 6.52 vs light box / 1.71 vs 8+ box (faced 8+ on 9.2%); 8 targets. Limited by: in his below-median games (opp PHI, NO, DET) avg box 6.48 vs 6.73 in better games.
+- [CIN] Goal-line pile with both lines low: short-yardage TD push.
+- [CIN] TEN 3rd & 4 run into a CIN front with 7 defenders near the line.
+- [CIN:C.Brown] C.Brown (CIN): 131 carries, 3.62 ypc, success 35.9%, stuffed 16.8%; ypc 4.16 vs light box / 1.77 vs 8+ box (faced 8+ on 9.9%); 64 targets. Limited by: in his below-median games (opp TB, JAX, MIA, BAL, NO) avg box 6.51 vs 6.29 in better games.
+- [CIN:S.Perine] S.Perine (CIN): 72 carries, 3.93 ypc, success 43.1%, stuffed 12.5%; ypc 3.89 vs light box / 4.00 vs 8+ box (faced 8+ on 6.9%); 19 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [CLE] CLE 2nd & 6 run into NO front with 7 in the box.
+- [CLE:Q.Judkins] Q.Judkins (CLE): 138 carries, 3.37 ypc, success 33.3%, stuffed 21.0%; ypc 4.29 vs light box / 2.00 vs 8+ box (faced 8+ on 8.7%); 31 targets. Limited by: in his below-median games (opp JAX, TB, PIT, PIT, NO) avg box 6.74 vs 6.53 in better games.
+- [DAL] DAL inside run into a GB front with 7 near the line; no lane between the tackles (AI text for this game also records GB loading 7 and stopping Javonte Williams on 4th down).
+- [DAL:J.Williams] J.Williams (DAL): 217 carries, 3.96 ypc, success 44.2%, stuffed 14.3%; ypc 5.02 vs light box / 1.36 vs 8+ box (faced 8+ on 5.1%); 36 targets. Limited by: in his below-median games (opp NYG, WAS, HOU, ARI, TEN, PHI) avg box 6.67 vs 6.56 in better games.
+- [DAL:T.Goodson] T.Goodson (DAL): 40 carries, 4.08 ypc, success 52.5%, stuffed 20.0%; ypc 3.74 vs light box / -2.00 vs 8+ box (faced 8+ on 2.5%); 8 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [DEN] DEN ball carrier running free through the second level with no LA defender in frame: a late explosive run against LA's front.
+- [DEN] DEN 1st & goal with ARI defenders packed at the goal line.
+- [DEN:J.Coleman] J.Coleman (DEN): 86 carries, 3.81 ypc, success 45.3%, stuffed 16.3%; ypc 3.81 vs light box / 5.00 vs 8+ box (faced 8+ on 8.1%); 29 targets. Limited by: in his below-median games (opp KC, CAR, PIT) avg box 6.54 vs 6.79 in better games.
+- [DEN:J.Dobbins] J.Dobbins (DEN): 99 carries, 3.27 ypc, success 30.3%, stuffed 18.2%; ypc 3.12 vs light box / 2.29 vs 8+ box (faced 8+ on 7.1%); 10 targets. Limited by: in his below-median games (opp JAX, LA, SEA) avg box 6.46 vs 6.44 in better games.
+- [DET] GB 1st & 10 run met in the backfield by DET defenders.
+- [DET] DET ball carrier tackled near the sideline by MIA defenders after a short gain.
+- [DET:J.Gibbs] J.Gibbs (DET): 243 carries, 5.36 ypc, success 51.4%, stuffed 19.3%; ypc 6.07 vs light box / 3.84 vs 8+ box (faced 8+ on 10.3%); 63 targets. Limited by: in his below-median games (opp BUF, CAR, GB, MIA, TB) avg box 6.62 vs 6.61 in better games.
+- [DET:S.Vaki] S.Vaki (DET): 43 carries, 4.21 ypc, success 39.5%, stuffed 7.0%; ypc 4.91 vs light box / 2.50 vs 8+ box (faced 8+ on 4.7%); 13 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [GB] CAR 3rd & 1 trailing 10-20: GB front packed with 8, CAR short-yardage run.
+- [GB:K.Johnson] K.Johnson (GB): 60 carries, 3.78 ypc, success 40.0%, stuffed 31.7%; ypc 3.86 vs light box / 9.25 vs 8+ box (faced 8+ on 6.7%); 5 targets. Limited by: in his below-median games (opp NYJ, LA) avg box 6.19 vs 6.65 in better games.
+- [GB:M.Lloyd] M.Lloyd (GB): 62 carries, 2.77 ypc, success 38.7%, stuffed 17.7%; ypc 3.00 vs light box / 1.00 vs 8+ box (faced 8+ on 1.6%); 21 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [HOU] HOU run into a JAX pile at the line on 2nd & 10.
+- [HOU:D.Montgomery] D.Montgomery (HOU): 91 carries, 3.08 ypc, success 30.8%, stuffed 22.0%; ypc 3.53 vs light box / 2.15 vs 8+ box (faced 8+ on 14.3%); 14 targets. Limited by: in his below-median games (opp DAL, BAL) avg box 6.44 vs 7.10 in better games.
+- [HOU:W.Marks] W.Marks (HOU): 114 carries, 3.54 ypc, success 36.0%, stuffed 20.2%; ypc 3.75 vs light box / 3.57 vs 8+ box (faced 8+ on 12.3%); 29 targets. Limited by: in his below-median games (opp CIN, JAX, NYG) avg box 6.86 vs 6.36 in better games.
+- [IND:J.Taylor] J.Taylor (IND): 209 carries, 4.27 ypc, success 40.7%, stuffed 19.6%; ypc 4.75 vs light box / 4.00 vs 8+ box (faced 8+ on 3.3%); 49 targets. Limited by: in his below-median games (opp KC, HOU, PIT, JAX, DAL, HOU) avg box 6.39 vs 6.51 in better games.
+- [IND:S.McGowan] S.McGowan (IND): 58 carries, 5.03 ypc, success 48.3%, stuffed 17.2%; ypc 6.37 vs light box / 5.75 vs 8+ box (faced 8+ on 6.9%); 7 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [JAX] JAX 1st & 10 from under center with a tight formation and CIN loading 7-8 near the line: early-down run look.
+- [JAX] JAX 2nd & 3 inside run met by HOU's front at the line.
+- [JAX] IND 3rd & 1 trailing 0-28: JAX defenders stop the ball carrier at the line.
+- [JAX:B.Tuten] B.Tuten (JAX): 158 carries, 4.06 ypc, success 41.8%, stuffed 18.4%; ypc 3.64 vs light box / 3.15 vs 8+ box (faced 8+ on 8.2%); 23 targets. Limited by: in his below-median games (opp PHI, HOU, BAL, TEN, NYG) avg box 6.48 vs 6.62 in better games.
+- [JAX:C.Rodriguez] C.Rodriguez (JAX): 75 carries, 3.99 ypc, success 46.7%, stuffed 8.0%; ypc 3.40 vs light box / 5.86 vs 8+ box (faced 8+ on 9.3%); 7 targets. Limited by: in his below-median games (opp BAL, TEN) avg box 6.66 vs 6.95 in better games.
+- [KC] KC 1st & 10 inside run; LAC defenders get off blocks and tackle near the line.
+- [KC:E.Johnson] E.Johnson (KC): 88 carries, 4.42 ypc, success 48.9%, stuffed 12.5%; ypc 4.23 vs light box / 3.67 vs 8+ box (faced 8+ on 3.4%); 31 targets. Limited by: in his below-median games (opp DEN, BUF) avg box 6.59 vs 6.29 in better games.
+- [KC:K.Walker] K.Walker (KC): 159 carries, 5.48 ypc, success 49.1%, stuffed 14.5%; ypc 5.68 vs light box / 8.50 vs 8+ box (faced 8+ on 6.3%); 36 targets. Limited by: in his below-median games (opp IND, MIA, SEA, DEN) avg box 6.44 vs 6.65 in better games.
+- [LA] LA inside run into a PHI front with 7 at the line; small gain.
+- [LA] LA goal-to-go snap with a heavy formation inside the PHI 5; LA scored to cut it to 17-20.
+- [LA] ARI ball carrier tackled at the line by LA defenders on 2nd & 6.
+- [LA] LA ball carrier tackled in the open field by multiple SF defenders.
+- [LA:B.Corum] B.Corum (LA): 135 carries, 5.41 ypc, success 56.3%, stuffed 9.6%; ypc 4.90 vs light box / 5.36 vs 8+ box (faced 8+ on 10.4%); 24 targets. Limited by: in his below-median games (opp SF, ARI, LV, WAS) avg box 6.76 vs 7.08 in better games.
+- [LA:K.Williams] K.Williams (LA): 151 carries, 4.38 ypc, success 45.7%, stuffed 12.6%; ypc 5.17 vs light box / 4.12 vs 8+ box (faced 8+ on 15.9%); 56 targets. Limited by: in his below-median games (opp SF, BUF, LAC, WAS, ARI) avg box 7.10 vs 6.69 in better games.
+- [LAC:K.Vidal] K.Vidal (LAC): 50 carries, 4.34 ypc, success 34.0%, stuffed 20.0%; ypc 3.94 vs light box / 0.67 vs 8+ box (faced 8+ on 6.0%); 25 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [LAC:O.Hampton] O.Hampton (LAC): 160 carries, 4.14 ypc, success 44.4%, stuffed 20.0%; ypc 4.45 vs light box / 2.50 vs 8+ box (faced 8+ on 7.5%); 18 targets. Limited by: in his below-median games (opp ARI, LV, BUF, DEN, LA) avg box 6.59 vs 6.69 in better games.
+- [LV] NYJ ball carrier breaking an LV tackle in the open field.
+- [LV:A.Jeanty] A.Jeanty (LV): 148 carries, 3.38 ypc, success 35.8%, stuffed 26.4%; ypc 3.90 vs light box / 2.61 vs 8+ box (faced 8+ on 12.2%); 70 targets. Limited by: in his below-median games (opp LAC, NE, BUF, LA, SEA) avg box 6.40 vs 6.63 in better games.
+- [LV:M.Washington] M.Washington (LV): 97 carries, 3.70 ypc, success 33.0%, stuffed 23.7%; ypc 4.00 vs light box / 7.00 vs 8+ box (faced 8+ on 3.1%); 8 targets. Limited by: in his below-median games (opp KC, SEA, CLE) avg box 6.47 vs 6.56 in better games.
+- [MIA:D.Achane] D.Achane (MIA): 34 carries, 3.74 ypc, success 38.2%, stuffed 20.6%; ypc 3.88 vs light box / 3.25 vs 8+ box (faced 8+ on 11.8%); 12 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [MIA:O.Gordon] O.Gordon (MIA): 154 carries, 4.37 ypc, success 35.1%, stuffed 15.6%; ypc 5.06 vs light box / 1.90 vs 8+ box (faced 8+ on 13.0%); 25 targets. Limited by: in his below-median games (opp KC, NE, DET, IND) avg box 6.76 vs 6.67 in better games.
+- [MIN:A.Jones] A.Jones (MIN): 143 carries, 4.13 ypc, success 43.4%, stuffed 16.8%; ypc 4.32 vs light box / 4.28 vs 8+ box (faced 8+ on 12.6%); 27 targets. Limited by: in his below-median games (opp GB, TB, IND, SF) avg box 6.61 vs 6.83 in better games.
+- [MIN:J.Mason] J.Mason (MIN): 83 carries, 4.06 ypc, success 36.1%, stuffed 14.5%; ypc 4.82 vs light box / 2.50 vs 8+ box (faced 8+ on 9.6%); 8 targets. Limited by: in his below-median games (opp DET, GB, SF) avg box 6.57 vs 6.73 in better games.
+- [NE] NE goal-to-go with a heavy formation and LV's 8-man goal-line front.
+- [NE:C.Kiner] C.Kiner (NE): 67 carries, 4.43 ypc, success 41.8%, stuffed 17.9%; ypc 3.30 vs light box / 3.33 vs 8+ box (faced 8+ on 17.9%); 2 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [NE:R.Stevenson] R.Stevenson (NE): 126 carries, 4.06 ypc, success 45.2%, stuffed 14.3%; ypc 5.49 vs light box / 3.17 vs 8+ box (faced 8+ on 9.5%); 37 targets. Limited by: in his below-median games (opp SEA, BUF, NYJ) avg box 6.93 vs 6.44 in better games.
+- [NO] Goal-line pile with the ball carrier going over the top (NO 3, NYG 10).
+- [NO:K.Miller] K.Miller (NO): 57 carries, 2.79 ypc, success 29.8%, stuffed 21.1%; ypc 3.00 vs light box / -0.60 vs 8+ box (faced 8+ on 8.8%); 13 targets. Limited by: in his below-median games (opp MIN, PIT) avg box 6.71 vs 6.79 in better games.
+- [NO:T.Etienne] T.Etienne (NO): 67 carries, 3.96 ypc, success 40.3%, stuffed 25.4%; ypc 4.24 vs light box / -0.33 vs 8+ box (faced 8+ on 4.5%); 24 targets. Limited by: in his below-median games (opp BAL, CAR, CIN) avg box 6.24 vs 6.37 in better games.
+- [NYG] NYG 1st & 10 in a compressed under-center formation vs an LA front of ~7-8 at the line.
+- [NYG] NYG 2nd & 10 run up the middle with NO defenders flowing; short gain.
+- [NYG:C.Skattebo] C.Skattebo (NYG): 143 carries, 4.08 ypc, success 39.9%, stuffed 15.4%; ypc 4.48 vs light box / 3.50 vs 8+ box (faced 8+ on 8.4%); 25 targets. Limited by: in his below-median games (opp LA, TEN, ARI, JAX) avg box 6.74 vs 6.58 in better games.
+- [NYG:D.Singletary] D.Singletary (NYG): 49 carries, 3.02 ypc, success 30.6%, stuffed 20.4%; ypc 2.00 vs light box / 12.33 vs 8+ box (faced 8+ on 6.1%); 14 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [NYJ] NYJ goal-line run into a pile of LV defenders (NYJ 30).
+- [NYJ:B.Allen] B.Allen (NYJ): 157 carries, 4.89 ypc, success 51.0%, stuffed 15.9%; ypc 4.98 vs light box / 3.88 vs 8+ box (faced 8+ on 5.1%); 28 targets. Limited by: in his below-median games (opp TEN, CHI, NE, KC, MIA) avg box 6.85 vs 6.50 in better games.
+- [NYJ:B.Hall] B.Hall (NYJ): 108 carries, 3.46 ypc, success 38.9%, stuffed 23.1%; ypc 3.61 vs light box / 4.38 vs 8+ box (faced 8+ on 12.0%); 23 targets. Limited by: in his below-median games (opp GB, DET, MIA) avg box 6.99 vs 6.57 in better games.
+- [PHI] PHI goal-line push with the pile moving forward (QB push/sneak style).
+- [PHI] 4th & 1 pile at the line; short-yardage push by PHI.
+- [PHI] NYG 1st & 10 run into PHI's 7-8 man front.
+- [PHI:D.Pierce] D.Pierce (PHI): 37 carries, 2.59 ypc, success 37.8%, stuffed 35.1%; ypc 2.55 vs light box / nan vs 8+ box (faced 8+ on 0.0%); 11 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [PHI:S.Barkley] S.Barkley (PHI): 91 carries, 4.15 ypc, success 34.1%, stuffed 25.3%; ypc 4.82 vs light box / 2.33 vs 8+ box (faced 8+ on 6.6%); 11 targets. Limited by: in his below-median games (opp WAS, NYG) avg box 6.46 vs 6.53 in better games.
+- [PIT] PIT 1st & 5 inside run, pile at the line vs CLE's front.
+- [PIT] Pile after a short-yardage snap with PIT up 13-10; NO defenders stand the runner up.
+- [PIT:J.Warren] J.Warren (PIT): 155 carries, 5.12 ypc, success 39.4%, stuffed 18.1%; ypc 5.31 vs light box / 2.00 vs 8+ box (faced 8+ on 5.2%); 47 targets. Limited by: in his below-median games (opp ATL, NE, TB, PHI, DEN) avg box 6.48 vs 6.51 in better games.
+- [PIT:R.Dowdle] R.Dowdle (PIT): 67 carries, 4.27 ypc, success 37.3%, stuffed 14.9%; ypc 4.48 vs light box / 6.10 vs 8+ box (faced 8+ on 14.9%); 25 targets. Limited by: in his below-median games (opp ATL, CLE) avg box 6.52 vs 6.97 in better games.
+- [SEA:E.Wilson] E.Wilson (SEA): 111 carries, 3.63 ypc, success 36.0%, stuffed 15.3%; ypc 4.14 vs light box / 1.00 vs 8+ box (faced 8+ on 4.5%); 9 targets. Limited by: in his below-median games (opp WAS, SF, DEN) avg box 6.59 vs 6.78 in better games.
+- [SEA:J.Price] J.Price (SEA): 64 carries, 3.67 ypc, success 32.8%, stuffed 23.4%; ypc 3.17 vs light box / 2.00 vs 8+ box (faced 8+ on 1.6%); 17 targets. Limited by: in his below-median games (opp CHI, ARI, SF) avg box 6.64 vs 6.43 in better games.
+- [SF] SF 1st & goal run with the WAS defense compressed at the goal line (SF 23, WAS 10).
+- [SF] SF short-yardage run with a pile at the line (SF 28, LV 17).
+- [SF:C.McCaffrey] C.McCaffrey (SF): 140 carries, 4.45 ypc, success 47.9%, stuffed 11.4%; ypc 5.16 vs light box / 2.12 vs 8+ box (faced 8+ on 5.7%); 58 targets. Limited by: in his below-median games (opp MIA, DEN, WAS, LV, MIN) avg box 6.72 vs 6.44 in better games.
+- [SF:K.Black] K.Black (SF): 88 carries, 4.20 ypc, success 42.0%, stuffed 19.3%; ypc 4.00 vs light box / 0.50 vs 8+ box (faced 8+ on 2.3%); 9 targets. Limited by: in his below-median games (opp LA, WAS) avg box 6.72 vs 6.70 in better games.
+- [TB] TB 1st & 10 with heavy formation; ATL loads the box.
+- [TB:B.Irving] B.Irving (TB): 200 carries, 5.18 ypc, success 44.0%, stuffed 12.5%; ypc 4.00 vs light box / 1.33 vs 8+ box (faced 8+ on 4.5%); 34 targets. Limited by: in his below-median games (opp MIN, GB, PIT, CAR, DET) avg box 6.77 vs 6.57 in better games.
+- [TB:K.Gainwell] K.Gainwell (TB): 67 carries, 4.79 ypc, success 46.3%, stuffed 16.4%; ypc 5.00 vs light box / nan vs 8+ box (faced 8+ on 0.0%); 30 targets. Limited by: unknown (fewer than 4 games with 8+ carries).
+- [TEN] TEN 2nd & 6 run between the tackles into IND's 7-man front.
+- [TEN:T.Pollard] T.Pollard (TEN): 183 carries, 4.44 ypc, success 50.3%, stuffed 15.8%; ypc 4.87 vs light box / 2.27 vs 8+ box (faced 8+ on 6.0%); 36 targets. Limited by: in his below-median games (opp BAL, HOU, IND, JAX, JAX) avg box 6.69 vs 6.34 in better games.
+- [WAS] Goal-line pile, WAS defenders stacking LA's short-yardage run.
+- [WAS:J.Croskey-Merritt] J.Croskey-Merritt (WAS): 92 carries, 3.34 ypc, success 38.0%, stuffed 16.3%; ypc 3.38 vs light box / 2.00 vs 8+ box (faced 8+ on 5.4%); 14 targets. Limited by: in his below-median games (opp SEA, IND, ARI) avg box 6.69 vs 6.41 in better games.
+- [WAS:R.White] R.White (WAS): 69 carries, 4.16 ypc, success 43.5%, stuffed 17.4%; ypc 3.84 vs light box / 3.50 vs 8+ box (faced 8+ on 2.9%); 25 targets. Limited by: unknown (fewer than 4 games with 8+ carries).

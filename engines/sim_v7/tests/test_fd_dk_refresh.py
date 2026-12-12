@@ -8,6 +8,7 @@ def test_valid_direct_quote_replaces_only_matching_book(tmp_path,monkeypatch):
     t=datetime(2026,11,28,21,tzinfo=timezone.utc)
     p=tmp_path/"game.json"
     p.write_text(json.dumps({"game":{"game_id":"g","home":"CIN","away":"NO"},
+      "weather":{"kickoff_utc":"2026-11-29T18:00:00Z"},
       "books":{"retrieved_utc":"2026-11-28T04:00:00Z","markets":{
         "receiving_yards|WR":{"sides":["Over","Under"],"books":{
           "fanduel":{"line":90.5,"prices":{"Over":-110,"Under":-110},
@@ -31,6 +32,7 @@ def test_stale_pull_does_not_rewrite_stale_price(tmp_path,monkeypatch):
     t=datetime(2026,11,28,21,tzinfo=timezone.utc)
     p=tmp_path/"game.json"
     raw=json.dumps({"game":{"game_id":"g","home":"CIN","away":"NO"},
+                    "weather":{"kickoff_utc":"2026-11-29T18:00:00Z"},
                     "books":{"markets":{}}})
     p.write_text(raw)
     block={"markets":{"receptions|WR":{"sides":["Over","Under"],"books":{
@@ -40,4 +42,16 @@ def test_stale_pull_does_not_rewrite_stale_price(tmp_path,monkeypatch):
     status=R.update_board(p,now=t)
     assert status["updated"]==0
     assert status["status"]=="NO_NEW_VALID_PAIRS"
+    assert p.read_text()==raw
+
+
+def test_missing_kickoff_is_refused_without_rewrite(tmp_path,monkeypatch):
+    t=datetime(2026,11,28,21,tzinfo=timezone.utc)
+    p=tmp_path/"game.json"
+    raw=json.dumps({"game":{"game_id":"g","home":"CIN","away":"NO"},"books":{"markets":{}}})
+    p.write_text(raw)
+    monkeypatch.setattr(R.DB,"books_block",lambda *_args,**_kw:{"markets":{}})
+    status=R.update_board(p,now=t)
+    assert status["status"]=="REFUSED_MISSING_OR_PAST_KICKOFF"
+    assert status["updated"]==0
     assert p.read_text()==raw

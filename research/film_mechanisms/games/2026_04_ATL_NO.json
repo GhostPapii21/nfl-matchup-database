@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_04_ATL_NO",
+ "week": 4,
+ "away": "ATL",
+ "home": "NO",
+ "score": "ATL 45.0 - NO 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "8qB8fHEgpkg",
+  "published_at_utc": "2026-10-06T03:43:52Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Formation / Pre-Snap:** Atlanta in 11/12 personnel, motion with TE/FB across the formation to the left."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic / Play Design:** Quick perimeter screen/smoke route to WR Drake London."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection / Pressure:** Fast ball release; Saints bring standard front, no pressure registered."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic / Play Design:** Play-action fake to Bijan Robinson, developing a tight end screen to Austin Hooper leaking into the left flat behind released offensive linemen."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation:** Single-back under center, tight alignment."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme / Rushing Lane:** Outside zone / off-tackle left. Left tackle Jake Matthews (No. 70) reaches and washes the defensive end inside; the pulling/lead blocker seals the alley off the left edge, creating an expansive cutback/running l"
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:** Bijan Robinson presses the frontside, hits the crease untouched, bursts through the secondary, and outruns the defense."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection / Pressure:** 4-man Atlanta rush; pocket is clean."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme:** Inside zone / split-zone handoff to Bijan Robinson. Robinson presses the B-gap, makes a hard plant cutback into the backside A-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Play-action rollout/bootleg to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Rush:** Saints bring a 5-man rush with pressure forcing quarterback Michael Penix Jr. to release early."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Under-center play-action shot play."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ATL": {
+    "plays": 55,
+    "epa_play": 0.405,
+    "success": 0.6,
+    "third_down": "4/8",
+    "pressure_rate_allowed": 0.045,
+    "blitz_rate_faced": 0.591,
+    "rush_ypc": 6.27,
+    "avg_box_vs_run": 6.73,
+    "play_action_rate": 0.364,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:43",
+      "down": 2,
+      "yds": 59,
+      "desc": "(13:43) 7-Bi.Robinson left end for 59 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:52",
+      "down": 1,
+      "yds": 37,
+      "desc": "(7:52) (Shotgun) 9-M.Penix pass deep middle to 5-D.London to NO 49 for 37 yards (21-J.Reid). Penalty on NO-1-K.McKinstry, Illegal Contact, declined."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:57",
+      "down": 1,
+      "yds": 31,
+      "desc": "(9:57) 9-M.Penix pass deep middle to 4-J.Dotson for 31 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:55",
+      "down": 1,
+      "yds": 28,
+      "desc": "(12:55) 9-M.Penix pass short left to 8-K.Pitts to NO 44 for 28 yards (23-J.Blackmon)."
+     }
+    ]
+   },
+   "NO": {
+    "plays": 74,
+    "epa_play": -0.012,
+    "success": 0.405,
+    "third_down": "6/16",
+    "pressure_rate_allowed": 0.196,
+    "blitz_rate_faced": 0.268,
+    "rush_ypc": 2.61,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.214,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:44",
+      "down": 1,
+      "yds": 44,
+      "desc": "(:44) (Shotgun) 6-T.Shough pass deep left to 12-C.Olave to ATL 10 for 44 yards (31-X.Watts) [22-Y.Abdullah]."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:19",
+      "down": 2,
+      "yds": 23,
+      "desc": "(9:19) (Shotgun) 6-T.Shough pass deep right to 83-J.Johnson pushed ob at NO 34 for 23 yards (26-C.Henderson) [96-Z.Harrison]."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:02",
+      "down": 4,
+      "yds": 23,
+      "desc": "(3:02) (Shotgun) 6-T.Shough pass deep left to 12-C.Olave to ATL 27 for 23 yards (33-B.Bowman) [52-S.Ebukam]."
+     }
+    ]
+   }
+  }
+ }
+}

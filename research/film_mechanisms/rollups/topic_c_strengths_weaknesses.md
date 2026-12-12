@@ -1,0 +1,45 @@
+# c_strengths_weaknesses — wk1-12 2026 (shadow, quarantined)
+
+- [league] Top-8 vs bottom-8 teams by point diff/game: biggest average z-score gaps are off_epa_play +2.3 sd, off_pass_epa +2.2 sd, off_success +2.1 sd, off_early_down_success +1.9 sd, off_third_down_conv +1.9 sd. Good teams' shared strength is efficiency (EPA/success, 3rd downs); bad teams' shared weakness is the same terms, not tendencies like PA or motion rate.
+- [ARI] ARI strengths: def_rush_epa=-0.072 (z +0.6), def_third_avg_togo=7.29 (z +0.6), def_explosive_rate=0.083 (z +0.1). Weaknesses: def_pass_epa=0.259 (z -2.3), def_third_pressure_rate=0.096 (z -2.2), off_explosive_rate=0.054 (z -2.1).
+- [ARI] DET 1st & 10 from shotgun with receivers spread wide vs ARI's 6-man box and soft deep alignment.
+- [ARI] DET receiver catching near the sideline/end zone with the ARI defender beaten: ARI's pass defense (weakest pass EPA allowed in the data layer) leaked again.
+- [ATL] ATL strengths: off_pressure_rate=0.089 (z +2.5), off_third_pressure_rate=0.089 (z +2.4), off_rush_epa=0.027 (z +1.1). Weaknesses: off_turnover_rate=0.031 (z -1.9), off_pass_epa=-0.14 (z -1.7), def_explosive_rate=0.101 (z -1.3).
+- [BAL] BAL strengths: def_pressure_rate=0.175 (z +1.0), def_third_pressure_rate=0.221 (z +0.6), off_early_down_success=0.464 (z +0.5). Weaknesses: def_turnover_rate=0.013 (z -1.1), off_third_pressure_rate=0.238 (z -0.9), off_pressure_rate=0.164 (z -0.7).
+- [BUF] BUF strengths: def_third_pressure_rate=0.281 (z +1.9), off_explosive_rate=0.109 (z +1.8), off_rush_epa=0.059 (z +1.6). Weaknesses: def_early_down_success=0.471 (z -0.9), off_turnover_rate=0.023 (z -0.7), def_rush_epa=-0.036 (z -0.3).
+- [CAR] CAR strengths: def_explosive_rate=0.072 (z +0.8), off_rush_epa=0.006 (z +0.8), off_explosive_rate=0.093 (z +0.7). Weaknesses: def_pressure_rate=0.11 (z -1.4), def_third_down_conv=0.441 (z -1.4), off_third_pressure_rate=0.252 (z -1.3).
+- [CAR] CAR 1st & 10 run inside vs PHI front: CAR gains on early downs.
+- [CHI] CHI strengths: def_third_down_conv=0.264 (z +2.1), def_third_avg_togo=8.024 (z +2.0), off_third_pressure_rate=0.127 (z +1.5). Weaknesses: off_turnover_rate=0.026 (z -1.1), def_rush_epa=-0.013 (z -0.9), def_explosive_rate=0.091 (z -0.6).
+- [CIN] CIN strengths: off_third_down_conv=0.474 (z +2.2), off_pass_epa=0.252 (z +1.7), off_epa_play=0.148 (z +1.7). Weaknesses: off_third_pressure_rate=0.264 (z -1.5), def_explosive_rate=0.094 (z -0.8), off_pressure_rate=0.163 (z -0.7).
+- [CLE] CLE strengths: def_third_pressure_rate=0.267 (z +1.6), def_success=0.418 (z +0.9), def_third_avg_togo=7.406 (z +0.8). Weaknesses: def_explosive_rate=0.104 (z -1.6), off_third_pressure_rate=0.262 (z -1.5), off_pressure_rate=0.181 (z -1.4).
+- [DAL] DAL strengths: off_epa_play=0.145 (z +1.6), off_success=0.501 (z +1.5), off_pass_epa=0.215 (z +1.4). Weaknesses: def_epa_play=0.127 (z -1.9), def_rush_epa=0.021 (z -1.8), def_pass_epa=0.196 (z -1.6).
+- [DAL] GB receiver well behind the DAL defender down the field (score DAL 0, GB 10): DAL deep-coverage breakdown on a GB explosive.
+- [DAL] GB receiver open in space downfield with DAL defenders trailing (DAL 0, GB 17); repeat of the deep-pass leak.
+- [DAL] ARI 3rd & 11 at 17-24: DAL rushes 4, ARI keeps the drive alive (ARI 17 later).
+- [DEN] DEN strengths: off_pressure_rate=0.09 (z +2.4), def_third_pressure_rate=0.296 (z +2.3), def_pressure_rate=0.192 (z +1.7). Weaknesses: off_explosive_rate=0.063 (z -1.4), off_third_down_conv=0.311 (z -1.4), off_success=0.403 (z -1.1).
+- [DEN] DEN ball carrier running free through the second level with no LA defender in frame: a late explosive run against LA's front.
+- [DET] DET strengths: off_early_down_success=0.524 (z +1.9), off_explosive_rate=0.109 (z +1.8), off_success=0.509 (z +1.7). Weaknesses: def_third_down_conv=0.427 (z -1.1), def_epa_play=0.077 (z -1.1), def_turnover_rate=0.013 (z -1.0).
+- [GB] GB strengths: def_turnover_rate=0.028 (z +1.7), def_explosive_rate=0.073 (z +0.8), def_pass_epa=0.001 (z +0.6). Weaknesses: off_rush_epa=-0.186 (z -2.0), off_success=0.409 (z -0.9), off_early_down_success=0.406 (z -0.9).
+- [HOU] HOU strengths: off_turnover_rate=0.008 (z +1.6), def_early_down_success=0.412 (z +1.1), def_success=0.416 (z +1.0). Weaknesses: off_rush_epa=-0.116 (z -0.9), def_turnover_rate=0.014 (z -0.9), def_explosive_rate=0.089 (z -0.4).
+- [IND] IND strengths: def_third_down_conv=0.307 (z +1.3), off_rush_epa=-0.007 (z +0.6), def_third_avg_togo=7.314 (z +0.6). Weaknesses: off_pass_epa=-0.165 (z -1.9), def_explosive_rate=0.104 (z -1.5), off_epa_play=-0.099 (z -1.4).
+- [JAX] JAX strengths: def_rush_epa=-0.148 (z +2.6), def_epa_play=-0.073 (z +1.5), def_explosive_rate=0.067 (z +1.2). Weaknesses: off_third_pressure_rate=0.229 (z -0.8), def_pressure_rate=0.138 (z -0.4), def_third_pressure_rate=0.2 (z +0.1).
+- [KC] KC strengths: def_epa_play=-0.082 (z +1.6), def_third_avg_togo=7.799 (z +1.6), off_turnover_rate=0.009 (z +1.6). Weaknesses: def_third_pressure_rate=0.132 (z -1.4), def_pressure_rate=0.12 (z -1.1), off_third_pressure_rate=0.225 (z -0.7).
+- [LA] LA strengths: def_third_down_conv=0.271 (z +2.0), def_rush_epa=-0.113 (z +1.7), def_epa_play=-0.082 (z +1.6). Weaknesses: def_pressure_rate=0.114 (z -1.3), def_third_avg_togo=6.579 (z -0.8), off_turnover_rate=0.021 (z -0.3).
+- [LAC] LAC strengths: off_third_pressure_rate=0.157 (z +0.8), def_third_pressure_rate=0.212 (z +0.4), def_turnover_rate=0.021 (z +0.3). Weaknesses: off_epa_play=-0.129 (z -1.8), off_turnover_rate=0.029 (z -1.7), off_pass_epa=-0.129 (z -1.6).
+- [LV] LV strengths: off_third_down_conv=0.402 (z +0.6), def_turnover_rate=0.022 (z +0.5), def_third_pressure_rate=0.215 (z +0.4). Weaknesses: def_early_down_success=0.505 (z -2.2), def_third_avg_togo=5.98 (z -2.0), def_success=0.5 (z -1.9).
+- [LV] NE receiver running after the catch through LV tacklers on the ground: missed tackles extend the play.
+- [LV] NYJ ball carrier breaking an LV tackle in the open field.
+- [LV] SF receivers running free downfield vs LV defenders out of position.
+- [MIA] MIA strengths: off_third_pressure_rate=0.155 (z +0.9), def_third_pressure_rate=0.198 (z +0.1), off_pressure_rate=0.15 (z -0.1). Weaknesses: off_early_down_success=0.373 (z -1.7), off_success=0.382 (z -1.6), def_third_avg_togo=6.271 (z -1.4).
+- [MIN] MIN strengths: def_pressure_rate=0.238 (z +3.4), def_third_avg_togo=8.262 (z +2.5), def_turnover_rate=0.028 (z +1.8). Weaknesses: off_epa_play=-0.078 (z -1.2), off_pass_epa=-0.073 (z -1.1), off_success=0.417 (z -0.7).
+- [NE] NE strengths: off_explosive_rate=0.094 (z +0.7), off_pass_epa=0.113 (z +0.5), off_success=0.463 (z +0.5). Weaknesses: off_turnover_rate=0.031 (z -1.9), def_third_avg_togo=6.412 (z -1.1), def_explosive_rate=0.098 (z -1.1).
+- [NO] NO strengths: off_third_down_conv=0.42 (z +1.0), def_third_pressure_rate=0.216 (z +0.5), off_third_pressure_rate=0.176 (z +0.4). Weaknesses: off_explosive_rate=0.061 (z -1.6), off_rush_epa=-0.152 (z -1.5), def_third_down_conv=0.437 (z -1.3).
+- [NYG] NYG strengths: def_success=0.428 (z +0.6), def_rush_epa=-0.07 (z +0.6), def_early_down_success=0.433 (z +0.4). Weaknesses: def_pressure_rate=0.122 (z -1.0), off_pressure_rate=0.166 (z -0.8), def_third_pressure_rate=0.162 (z -0.8).
+- [NYJ] NYJ strengths: off_early_down_success=0.478 (z +0.8), off_turnover_rate=0.014 (z +0.8), off_success=0.462 (z +0.4). Weaknesses: def_success=0.48 (z -1.2), def_third_pressure_rate=0.142 (z -1.2), def_early_down_success=0.478 (z -1.2).
+- [PHI] PHI strengths: def_early_down_success=0.419 (z +0.9), def_third_avg_togo=7.368 (z +0.7), off_third_pressure_rate=0.165 (z +0.7). Weaknesses: def_turnover_rate=0.007 (z -2.3), off_early_down_success=0.363 (z -2.0), off_explosive_rate=0.056 (z -1.9).
+- [PIT] PIT strengths: def_rush_epa=-0.113 (z +1.7), def_epa_play=-0.051 (z +1.1), def_third_down_conv=0.317 (z +1.1). Weaknesses: off_early_down_success=0.405 (z -1.0), off_success=0.413 (z -0.8), off_pass_epa=-0.036 (z -0.8).
+- [SEA] SEA strengths: def_early_down_success=0.378 (z +2.4), def_explosive_rate=0.055 (z +2.1), def_success=0.386 (z +2.0). Weaknesses: off_pressure_rate=0.178 (z -1.3), off_rush_epa=-0.138 (z -1.3), off_turnover_rate=0.026 (z -1.1).
+- [SF] SF strengths: off_third_down_conv=0.488 (z +2.5), def_explosive_rate=0.054 (z +2.2), off_pass_epa=0.289 (z +2.0). Weaknesses: def_third_down_conv=0.397 (z -0.5), def_pressure_rate=0.151 (z +0.1), def_third_pressure_rate=0.2 (z +0.1).
+- [TB] TB strengths: def_turnover_rate=0.029 (z +1.9), def_pass_epa=-0.042 (z +1.1), def_epa_play=-0.041 (z +0.9). Weaknesses: off_pass_epa=-0.096 (z -1.3), off_epa_play=-0.051 (z -0.8), def_pressure_rate=0.131 (z -0.6).
+- [TEN] TEN strengths: off_third_pressure_rate=0.115 (z +1.8), off_pressure_rate=0.125 (z +0.9), off_early_down_success=0.467 (z +0.5). Weaknesses: def_pass_epa=0.24 (z -2.1), def_epa_play=0.121 (z -1.8), def_success=0.495 (z -1.8).
+- [WAS] WAS strengths: def_turnover_rate=0.027 (z +1.5), off_turnover_rate=0.011 (z +1.1), def_explosive_rate=0.071 (z +0.9). Weaknesses: off_third_down_conv=0.32 (z -1.2), def_third_avg_togo=6.441 (z -1.1), def_early_down_success=0.475 (z -1.1).

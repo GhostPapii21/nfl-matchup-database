@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_11_NYJ_LAC",
+ "week": 11,
+ "away": "NYJ",
+ "home": "LAC",
+ "score": "NYJ 27.0 - LAC 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "gvZYsXcr_6g",
+  "published_at_utc": "2026-11-23T00:01:06Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Formation / Concept:** NYJ 11 personnel, single-back under center. Play-action boot/rollout to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** LAC rushes four; play-action freeze allows clean rollout protection for Geno Smith."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Concept:** NYJ empty/spread set from shotgun. LAC aligns in a nickel blitz look."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** LAC brings a 5-man blitz/pressure through the interior and edge. Smith is hit immediately upon release."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Concept:** LAC heavy personnel under center with a motioning tight end."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Concept:** LAC shotgun, offset running back. NYJ in zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes & Result:** Quick wide receiver screen / smoke route to the left perimeter for Keaton Mitchell, tackled in space after a short gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** LAC inside zone/duo between the A/B gap to Hampton; tackled after 4 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** NYJ rushes 5; David Bailey (#31) loops off edge/interior on a blitz, applying immediate direct pressure in Herbert\u2019s face."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** NYJ shotgun dropback pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Kenyon Sadiq receives a handoff on an inside trap/counter action, churning forward between the tackles for 9 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Play-action bootleg right by Geno Smith off inside dive fake."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 60,
+    "epa_play": 0.24,
+    "success": 0.55,
+    "third_down": "9/11",
+    "pressure_rate_allowed": 0.042,
+    "blitz_rate_faced": 0.208,
+    "rush_ypc": 4.47,
+    "avg_box_vs_run": 6.44,
+    "play_action_rate": 0.292,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "11:12",
+      "down": 2,
+      "yds": 26,
+      "desc": "(11:12) (Shotgun) 20-B.Hall left end pushed ob at LAC 16 for 26 yards (22-G.Smith)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:12",
+      "down": 1,
+      "yds": 21,
+      "desc": "(13:12) (Shotgun) 7-G.Smith pass deep right to 15-A.Mitchell ran ob at LAC 35 for 21 yards."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:47",
+      "down": 3,
+      "yds": 15,
+      "desc": "(:47) 0-B.Allen left tackle to LAC 40 for 15 yards (26-D.Jackson)."
+     }
+    ]
+   },
+   "LAC": {
+    "plays": 60,
+    "epa_play": 0.168,
+    "success": 0.533,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.229,
+    "rush_ypc": 5.4,
+    "avg_box_vs_run": 6.28,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 36,
+      "desc": "(15:00) 8-O.Hampton left end pushed ob at NYJ 8 for 36 yards (29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:33",
+      "down": 1,
+      "yds": 22,
+      "desc": "(4:33) (Shotgun) 10-J.Herbert pass short right to 9-T.Harris to NYJ 8 for 22 yards (29-M.Fitzpatrick; 6-D.Belton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:38",
+      "down": 1,
+      "yds": 17,
+      "desc": "(12:38) 28-K.Vidal up the middle to LAC 40 for 17 yards (6-D.Belton; 29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:06",
+      "down": 3,
+      "yds": 10,
+      "desc": "(:06) (Shotgun) 10-J.Herbert right guard for 10 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

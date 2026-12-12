@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_IND_KC",
+ "week": 2,
+ "away": "IND",
+ "home": "KC",
+ "score": "IND 30.0 - KC 33.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "baPzspvJv5Q",
+  "published_at_utc": "2026-09-21T04:15:58Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man defensive line rush from Kansas City; no blitz. Left defensive end tries an outside rush, interior is stood up."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Tight End #84 Tyler Warren aligns in a bunch right, motions slightly pre-snap, runs an outward stem and breaks back toward the post/back middle of the end zone."
+   },
+   {
+    "label": "inferred",
+    "text": "Coverage:** Man-to-man coverage (L'Jarius Sneed is matched up tightly on Warren)."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** Colts send a 4-man rush. Light edge rush from right end and interior push."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zone coverage visible underneath; linebackers drop into hook/curl windows leaving space behind them."
+   },
+   {
+    "label": "inferred",
+    "text": "Cover 3 or Cover 4 shell given deep defensive backs retreating off the snap."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man rush from the Colts. Defensive line is washed wide/controlled."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** TE Travis Kelce runs a whip/pivot route toward the right sideline pylon."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man coverage by Colts safety/DB #27, who trails to the outside."
+   },
+   {
+    "label": "inferred",
+    "text": "Goal-line man-to-man (Cover 1 / Cover 0 variation)."
+   },
+   {
+    "label": "observed",
+    "text": "Play Type:** Play-action rollout / sprintout right."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** Edge defender bites down on the run fake, leaving zero backside edge pressure on Mahomes' bootleg."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "IND": {
+    "plays": 65,
+    "epa_play": 0.165,
+    "success": 0.508,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.114,
+    "blitz_rate_faced": 0.343,
+    "rush_ypc": 3.73,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.486,
+    "explosives": [
+     {
+      "qtr": 5,
+      "clock": "05:04",
+      "down": 1,
+      "yds": 48,
+      "desc": "(5:04) 17-D.Jones pass deep middle to 13-L.Treadwell to KC 15 for 50 yards (20-N.Williams). FUMBLES (20-N.Williams), RECOVERED by KC-38-L.Sneed at KC 15. The Re"
+     },
+     {
+      "qtr": 2,
+      "clock": "01:04",
+      "down": 1,
+      "yds": 24,
+      "desc": "(1:04) 28-J.Taylor right end for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:03",
+      "down": 2,
+      "yds": 20,
+      "desc": "(12:03) (Shotgun) 17-D.Jones pass deep left to 2-J.Downs ran ob at KC 34 for 20 yards (17-A.Gilman)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:29",
+      "down": 1,
+      "yds": 12,
+      "desc": "(12:29) 28-J.Taylor right end to KC 30 for 12 yards (17-A.Gilman; 21-J.Hicks)."
+     }
+    ]
+   },
+   "KC": {
+    "plays": 80,
+    "epa_play": 0.152,
+    "success": 0.537,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.077,
+    "blitz_rate_faced": 0.173,
+    "rush_ypc": 4.82,
+    "avg_box_vs_run": 6.46,
+    "play_action_rate": 0.365,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:38",
+      "down": 3,
+      "yds": 45,
+      "desc": "(10:38) (Shotgun) 15-P.Mahomes pass deep right to 2-T.Thornton to IND 1 for 45 yards (57-J.Carlies)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:03",
+      "down": 1,
+      "yds": 31,
+      "desc": "(:03) (Shotgun) 15-P.Mahomes pass short middle to 4-R.Rice to IND 23 for 31 yards (29-C.Taylor-Britt; 30-H.Wohler)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:43",
+      "down": 1,
+      "yds": 30,
+      "desc": "(14:43) 15-P.Mahomes pass short right to 4-R.Rice to IND 40 for 30 yards (1-A.Gardner)."
+     },
+     {
+      "qtr": 5,
+      "clock": "08:38",
+      "down": 3,
+      "yds": 30,
+      "desc": "(8:38) (Shotgun) 15-P.Mahomes pass deep right to 2-T.Thornton to IND 40 for 30 yards (30-H.Wohler)."
+     }
+    ]
+   }
+  }
+ }
+}

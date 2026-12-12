@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_MIA_BUF",
+ "week": 11,
+ "away": "MIA",
+ "home": "BUF",
+ "score": "MIA 9.0 - BUF 26.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "F69kepglAY0",
+  "published_at_utc": "2026-11-22T21:27:33Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of observed tactics, rushing lanes, pass protection, pressure, routes, explosive plays, and red zone sequences, strictly based on the visible footage."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Formation/Tactics**: Buffalo lines up in shotgun, single-back set."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Formation/Tactics**: Play-action bootleg/rollout to the right by Josh Allen."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure**: Buffalo keeps RB Ty Johnson in pass pro. Miami sends a targeted internal rush; Jordan Brooks (#20) blitzes unblocked through the A/B-gap gap void, collapsing the pocket immediately for an inside sack."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure**: Miami sends a standard pass set; Buffalo brings a four-man rush that collapses both edges and pushes through the middle, sacking quarterback Kyle McCord."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Scheme**: Buffalo aligns in punt formation on 4th & 8. Direct snap/rollout toss to tight end/upback Keleki Latu (#80), who runs a delayed leak into the right flat against Miami\u2019s return/punt-safe look for a first down."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure**: Miami rushes four; Allen is flushed to his right under pursuit."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure**: Buffalo rushes four; McCord steps back under pressure and launches a deep shot along the left boundary to Chris Bell, falling incomplete at the back pylon."
+   },
+   {
+    "label": "observed",
+    "text": "Concept**: Play-action; Allen hits Dawson Knox on an intermediate shallow cross/drag for a RAC first down."
+   },
+   {
+    "label": "observed",
+    "text": "Concept & Protection**: Clean 5-man pocket. Moore runs a shallow cross/drag underneath zone coverage for an easy conversion."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure**: Buffalo rushes four; edge pressure forces McCord to step up and tuck to scramble, stopped short of the marker."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Coverage**: Allen throws over the intermediate middle; ball is tipped by a underneath linebacker/safety and intercepted by Miami's Rodriguez."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIA": {
+    "plays": 57,
+    "epa_play": -0.215,
+    "success": 0.298,
+    "third_down": "2/14",
+    "pressure_rate_allowed": 0.205,
+    "blitz_rate_faced": 0.308,
+    "rush_ypc": 5.0,
+    "avg_box_vs_run": 6.56,
+    "play_action_rate": 0.205,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:32",
+      "down": 2,
+      "yds": 24,
+      "desc": "(13:32) 0-O.Gordon left end to BUF 30 for 24 yards (21-D.Igbinosun; 24-C.Bishop)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:48",
+      "down": 1,
+      "yds": 21,
+      "desc": "(12:48) 14-K.McCord pass deep left to 6-M.Washington to BUF 9 for 21 yards (21-D.Igbinosun) [9-B.Chubb]."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:22",
+      "down": 3,
+      "yds": 15,
+      "desc": "(11:22) (Shotgun) 6-M.Washington right guard to BUF 39 for 15 yards (22-A.Hooker)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:03",
+      "down": 4,
+      "yds": 13,
+      "desc": "(1:03) (Shotgun) 0-O.Gordon left tackle pushed ob at BUF 43 for 13 yards (29-J.Kilgore)."
+     }
+    ]
+   },
+   "BUF": {
+    "plays": 78,
+    "epa_play": 0.007,
+    "success": 0.436,
+    "third_down": "9/17",
+    "pressure_rate_allowed": 0.115,
+    "blitz_rate_faced": 0.154,
+    "rush_ypc": 3.69,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.212,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "03:22",
+      "down": 2,
+      "yds": 38,
+      "desc": "(3:22) 17-J.Allen pass deep right to 10-K.Shakir to MIA 30 for 38 yards (16-M.Taaffe)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:01",
+      "down": 1,
+      "yds": 32,
+      "desc": "(13:01) 17-J.Allen pass deep right to 10-K.Shakir ran ob at MIA 18 for 32 yards (23-Z.Anderson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:19",
+      "down": 4,
+      "yds": 30,
+      "desc": "(7:19) (Punt formation) 39-T.Doman pass deep middle to 83-K.Latu to MIA 36 for 30 yards (6-M.Washington; 19-K.Louis)."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:56",
+      "down": 2,
+      "yds": 23,
+      "desc": "(1:56) (Shotgun) 17-J.Allen pass short middle to 88-D.Knox to MIA 39 for 23 yards (16-M.Taaffe; 3-C.Johnson)."
+     }
+    ]
+   }
+  }
+ }
+}

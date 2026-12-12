@@ -1,0 +1,203 @@
+{
+ "game_id": "2026_08_CAR_GB",
+ "week": 8,
+ "away": "CAR",
+ "home": "GB",
+ "score": "CAR 19.0 - GB 27.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_tnf_film_car_gb_highlights.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 715.0
+   },
+   {
+    "asset": "nfl-database_week8_tnf_film_car_gb_highlights_full.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1054.8
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261030_Carolina_Panthers_vs_Green_Bay_Packers_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1054.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   26.5,
+   94.5,
+   200.5,
+   254.5,
+   314.5,
+   364.5,
+   402.5,
+   490.5,
+   566.5,
+   622.5,
+   702.5,
+   776.5,
+   842.5,
+   888.5,
+   960.5,
+   1042.5
+  ],
+  "wide_shot_share": 0.387,
+  "reviewed_asset": "nfl-database_week8_tnf_film_car_gb_highlights_full.mp4",
+  "observations": [
+   {
+    "t": 622,
+    "obs": "CAR 3rd & 1 trailing 10-20: GB front packed with 8, CAR short-yardage run.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "GB"
+   },
+   {
+    "t": 776,
+    "obs": "CAR 3rd & 9 at 13-27: GB rushes 4 and covers.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "GB"
+   }
+  ],
+  "summary": "GB 20-10, 27-13 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "L6m1RUIXLB4",
+  "published_at_utc": "2026-10-30T03:45:33Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Inference:** Inside zone/duo concept designed to generate vertical push between the tackles."
+   },
+   {
+    "label": "unknown",
+    "text": "00:57 \u2013 01:06 | Pressure & Sack"
+   },
+   {
+    "label": "unknown",
+    "text": "01:29 \u2013 01:38 | Quick Game / Screen Stop"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Green Bay calls a perimeter screen/swing route to Josh Jacobs out of the backfield. Carolina flows fast laterally, defeating perimeter blocks to make the stop short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "01:39 \u2013 01:48 | Pressure Impact"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Green Bay sends a blitz off the edge. Bryce Young is hit during release, resulting in an errant, fluttering incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "02:11 \u2013 02:28 | Blitz Beater & Explosive Play"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Carolina sends heavy blitz pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Tight end Tucker Kraft runs an in-breaking route between the linebackers and safeties into the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "03:13 \u2013 03:24 | Play-Action Pass"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Carolina executes play-action to suck up the second-level linebackers."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Tight end Tommy Tremble releases on a crosser, securing the pass for a conversion into Green Bay territory."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CAR": {
+    "plays": 71,
+    "epa_play": -0.112,
+    "success": 0.366,
+    "third_down": "5/19",
+    "pressure_rate_allowed": 0.188,
+    "blitz_rate_faced": 0.354,
+    "rush_ypc": 3.57,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:45",
+      "down": 4,
+      "yds": 26,
+      "desc": "(5:45) (Shotgun) 9-B.Young pass short middle to 18-J.Coker for 26 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:50",
+      "down": 3,
+      "yds": 18,
+      "desc": "(6:50) 30-C.Hubbard left tackle pushed ob at GB 42 for 18 yards (29-X.McKinney)."
+     }
+    ]
+   },
+   "GB": {
+    "plays": 69,
+    "epa_play": 0.083,
+    "success": 0.449,
+    "third_down": "9/17",
+    "pressure_rate_allowed": 0.0,
+    "blitz_rate_faced": 0.442,
+    "rush_ypc": 2.54,
+    "avg_box_vs_run": 6.38,
+    "play_action_rate": 0.023,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "09:19",
+      "down": 1,
+      "yds": 53,
+      "desc": "(9:19) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson to CAR 26 for 53 yards (24-W.Lee). GB-9-C.Watson was injured during the play. CAR-24-W.Lee was injured"
+     },
+     {
+      "qtr": 1,
+      "clock": "07:02",
+      "down": 3,
+      "yds": 24,
+      "desc": "(7:02) (No Huddle, Shotgun) 10-J.Love pass short left to 9-C.Watson to CAR 14 for 24 yards (20-Z.Wheatley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:51",
+      "down": 3,
+      "yds": 24,
+      "desc": "(1:51) (Shotgun) 10-J.Love pass deep left to 0-M.Golden for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:00",
+      "down": 1,
+      "yds": 18,
+      "desc": "(9:00) 83-S.Williams right end to CAR 8 for 18 yards (20-Z.Wheatley)."
+     }
+    ]
+   }
+  }
+ }
+}

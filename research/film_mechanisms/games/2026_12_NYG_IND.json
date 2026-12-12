@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_NYG_IND",
+ "week": 12,
+ "away": "NYG",
+ "home": "IND",
+ "score": "NYG 34.0 - IND 30.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "rNUTGdo8t0Q",
+  "published_at_utc": "2026-11-29T21:28:17Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Defensive Front & Pre-Snap Look:** Colts show an \"all-up\" Cover 0 mug alignment with multiple linebackers/DBs walked up to the line of scrimmage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Rush:** Colts drop into standard coverage and rush four down linemen. Edge rusher JT Tuimoloau generates clean pressure off the edge/interior loop to take down J.J. McCarthy for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Jet/orbit motion pre-snap to create numbers leverage to the boundary. Heavy zone/gap run scheme."
+   },
+   {
+    "label": "unknown",
+    "text": "Result:** Rumbles inside the tackle box down to the 13-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Designed quarterback counter/draw for Anthony Richardson."
+   },
+   {
+    "label": "unknown",
+    "text": "Play-Action & Route:** Play-action fake to Taylor; Richardson hits Taylor leaking out on a perimeter swing/flat route."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Scheme:** Giants send a fire blitz. DB/Linebacker Abdul Carter flies completely unblocked off the edge."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Mesh/crosser. Malik Nabers catches a crossing route over the middle in stride against zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Turnover:** Abdul Carter bursts into the backfield right into Richardson\u2019s face. Forced into a hurried throw off his back foot across the field, intercepted by Jevon Holland along the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Heavy play-action boot/roll concept. McCarthy fakes the inside handoff; wide receiver Malachi Fields sneaks across the formation to the back corner of the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Play-action crossing route to tight end Tyler Warren over the intermediate middle for 15+ yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Turnover:** Colts blitz interior/edge. McCarthy gets hit as he releases; floating ball intercepted by rookie DB A.J. Haulcy."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYG": {
+    "plays": 54,
+    "epa_play": 0.115,
+    "success": 0.481,
+    "third_down": "1/10",
+    "pressure_rate_allowed": 0.25,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 5.27,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.286,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "03:25",
+      "down": 3,
+      "yds": 56,
+      "desc": "(3:25) (Shotgun) 18-J.McCarthy pass short left to 1-M.Nabers to IND 11 for 56 yards (29-C.Taylor-Britt)."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:02",
+      "down": 2,
+      "yds": 49,
+      "desc": "(9:02) 80-X.Gipson left end for 49 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:13",
+      "down": 2,
+      "yds": 48,
+      "desc": "(11:13) 18-J.McCarthy pass deep left to 88-M.Fields to IND 17 for 48 yards (1-A.Gardner)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:31",
+      "down": 2,
+      "yds": 40,
+      "desc": "(7:31) 18-J.McCarthy pass short middle to 88-M.Fields pushed ob at IND 47 for 40 yards (25-A.Haulcy)."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 64,
+    "epa_play": 0.023,
+    "success": 0.406,
+    "third_down": "3/12",
+    "pressure_rate_allowed": 0.1,
+    "blitz_rate_faced": 0.3,
+    "rush_ypc": 4.5,
+    "avg_box_vs_run": 6.15,
+    "play_action_rate": 0.233,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 61,
+      "desc": "(15:00) (Shotgun) 5-A.Richardson pass deep middle to 6-A.Gould to NYG 5 for 61 yards (21-P.Adebo)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:25",
+      "down": 2,
+      "yds": 32,
+      "desc": "(2:25) (Shotgun) 28-J.Taylor right end for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:40",
+      "down": 3,
+      "yds": 31,
+      "desc": "(:40) (Shotgun) 5-A.Richardson scrambles up the middle to NYG 29 for 31 yards (24-A.Washington)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:05",
+      "down": 2,
+      "yds": 30,
+      "desc": "(12:05) 28-J.Taylor right end for 30 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

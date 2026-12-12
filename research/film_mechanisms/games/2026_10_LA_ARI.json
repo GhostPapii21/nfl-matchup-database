@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_10_LA_ARI",
+ "week": 10,
+ "away": "LA",
+ "home": "ARI",
+ "score": "LA 34.0 - ARI 6.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "1208aE3TLNY",
+  "published_at_utc": "2026-11-16T00:24:52Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Empty-look pass play from shotgun; quick three-step drop timing throw targeting the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Out route to TE Trey McBride toward the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man standard rush by Rams defensive front; clean pocket allowed on-schedule throw."
+   },
+   {
+    "label": "unknown",
+    "text": "Explosive Play:** Beck hits TE/WR Simi Fehoko over the middle for a 30+ yard chunk gain into Rams territory."
+   },
+   {
+    "label": "unknown",
+    "text": "00:44 \u2013 00:53 | Rams Defense (Pressure/Sack)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** 3rd & 2. Arizona attempts a play-action pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Interior pressure generated quickly; defensive lineman Braden Fiske (#55) sheds the block through the A/B-gap to sack Beck."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** 3rd & 10. Empty formation (20 personnel split out wide)."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** 4th & 6 gamble. Arizona plays single-high man coverage on the perimeter."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Play-action rollout/pocket movement."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** 2nd & 20. Zone coverage across intermediate middle."
+   },
+   {
+    "label": "unknown",
+    "text": "03:18 \u2013 03:26 | Rams Defense (Interior Pressure / Sack)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LA": {
+    "plays": 74,
+    "epa_play": 0.248,
+    "success": 0.541,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.172,
+    "blitz_rate_faced": 0.241,
+    "rush_ypc": 4.53,
+    "avg_box_vs_run": 7.38,
+    "play_action_rate": 0.31,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:39",
+      "down": 3,
+      "yds": 44,
+      "desc": "(13:39) (Shotgun) 9-M.Stafford pass deep right to 4-K.Mumpfield to ARI 31 for 44 yards (29-D.Burke). Penalty on ARI-29-D.Burke, Defensive Holding, declined."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:56",
+      "down": 4,
+      "yds": 31,
+      "desc": "(6:56) (Shotgun) 9-M.Stafford pass deep left to 8-T.Atwell to ARI 9 for 31 yards (35-K.King)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:51",
+      "down": 2,
+      "yds": 27,
+      "desc": "(2:51) (Shotgun) 9-M.Stafford pass short right to 4-K.Mumpfield to ARI 20 for 27 yards (1-Ma.Wilson) [55-D.Stills]."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:22",
+      "down": 2,
+      "yds": 22,
+      "desc": "(1:22) (Shotgun) 9-M.Stafford pass short left to 6-C.Daniels to ARI 46 for 22 yards (29-D.Burke; 28-A.Wingard)."
+     }
+    ]
+   },
+   "ARI": {
+    "plays": 35,
+    "epa_play": -0.478,
+    "success": 0.343,
+    "third_down": "0/7",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.2,
+    "rush_ypc": 3.3,
+    "avg_box_vs_run": 6.7,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:43",
+      "down": 2,
+      "yds": 31,
+      "desc": "(4:43) (Shotgun) 19-C.Beck pass deep left to 81-D.Duvernay to LA 30 for 31 yards (37-Q.Lake)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:11",
+      "down": 2,
+      "yds": 21,
+      "desc": "(13:11) (Shotgun) Direct snap to 22-T.Allgeier. 19-C.Beck pass deep middle to 80-S.Fehoko to LA 32 for 21 yards (48-O.Speights)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_PHI_DAL",
+ "week": 12,
+ "away": "PHI",
+ "home": "DAL",
+ "score": "PHI 39.0 - DAL 38.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "jXmdND-z0_8",
+  "published_at_utc": "2026-11-27T01:51:16Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Blitz:** Eagles rush 4, Dallas uses 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Target:** Quick screen/flat route to RB Javonte Williams (#33) to the left side behind a perimeter stalk block by WR Ryan Flournoy (#19)."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Scheme:** Counter/power run to Javonte Williams following pulling interior line blocks."
+   },
+   {
+    "label": "unknown",
+    "text": "Target:** CeeDee Lamb (#88) cuts across the field behind the second level. Linebacker De\u2019Vondre Campbell (#11) bites on intermediate flow/QB eyes, opening a wide void in zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Call/Scheme:** Direct inside zone handoff from shotgun to Javonte Williams behind a double-team combination on the defensive tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Blitz:** Cowboys send a standard 4-man pass rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** TE Dallas Goedert (#88) runs an underneath drag/flat release toward the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** DeVonta Smith (#6) operates from the slot, running an intermediate out/speed-in break against off-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Clean 5-man protection pickup vs. 4 rushers."
+   },
+   {
+    "label": "unknown",
+    "text": "Explosive Play:** Prescott steps back in an empty/spread set and launches a contested deep ball over cornerback Riq Woolen (#2). Pickens high-points the ball down to the Philadelphia 32."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design:** Play-action rollout/boot concept. Prescott fakes the handoff, draws immediate edge pressure from Nolan Smith (#3), and drops a touch pass to KaVontae Turpin (#9) sneaking into the flat behind a crack/rub block by CeeDee Lamb."
+   },
+   {
+    "label": "unknown",
+    "text": "Defensive Scheme:** Dallas rushes 4. Edge pressure from Donovan Ezeiruaku (#6) flushes Milton left."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PHI": {
+    "plays": 57,
+    "epa_play": 0.146,
+    "success": 0.474,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.119,
+    "blitz_rate_faced": 0.19,
+    "rush_ypc": 3.53,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.238,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "04:18",
+      "down": 2,
+      "yds": 50,
+      "desc": "(4:18) (Shotgun) 14-J.Milton pass deep right to 6-D.Smith for 50 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:24",
+      "down": 1,
+      "yds": 45,
+      "desc": "(:24) (Shotgun) 14-J.Milton pass deep right to 6-D.Smith for 45 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:46",
+      "down": 2,
+      "yds": 25,
+      "desc": "(5:46) (Shotgun) 14-J.Milton pass deep right to 19-E.Moore ran ob at DAL 45 for 25 yards (2-C.Durant)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:35",
+      "down": 2,
+      "yds": 24,
+      "desc": "(11:35) 14-J.Milton pass deep right to 6-D.Smith to PHI 48 for 24 yards (2-C.Durant)."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 77,
+    "epa_play": 0.143,
+    "success": 0.442,
+    "third_down": "7/17",
+    "pressure_rate_allowed": 0.19,
+    "blitz_rate_faced": 0.262,
+    "rush_ypc": 3.77,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.19,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "13:04",
+      "down": 2,
+      "yds": 39,
+      "desc": "(13:04) (Shotgun) 4-D.Prescott pass deep left to 88-C.Lamb ran ob at PHI 32 for 39 yards (54-J.Trotter)."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:56",
+      "down": 3,
+      "yds": 36,
+      "desc": "(1:56) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens to PHI 33 for 36 yards (2-T.Woolen)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:43",
+      "down": 2,
+      "yds": 31,
+      "desc": "(:43) 4-D.Prescott pass short right to 9-K.Turpin for 31 yards, TOUCHDOWN [52-J.Greenard]."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:56",
+      "down": 3,
+      "yds": 28,
+      "desc": "(10:56) (Shotgun) 4-D.Prescott pass deep middle to 88-C.Lamb to PHI 7 for 28 yards (29-M.Epps; 24-A.Mukuba)."
+     }
+    ]
+   }
+  }
+ }
+}

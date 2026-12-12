@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_05_CHI_GB",
+ "week": 5,
+ "away": "CHI",
+ "home": "GB",
+ "score": "CHI 7.0 - GB 31.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261011_Chicago_Bears_vs._Green_Bay_Packers_Game_Highlights_NFL_2026_Season_Week_5.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 986.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   10.5,
+   44.5,
+   88.5,
+   126.5,
+   180.5,
+   218.5,
+   262.5,
+   318.5,
+   400.5,
+   460.5,
+   534.5,
+   620.5,
+   682.5,
+   732.5,
+   830.5,
+   946.5
+  ],
+  "wide_shot_share": 0.527,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261011_Chicago_Bears_vs._Green_Bay_Packers_Game_Highlights_NFL_2026_Season_Week_5.mp4",
+  "observations": [
+   {
+    "t": 262,
+    "obs": "CHI 4th & goal: GB goal-line front stuffs it; CHI comes away empty (GB 14-0).",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "GB"
+   },
+   {
+    "t": 620,
+    "obs": "GB receiver with open space after the catch vs CHI defenders trailing: YAC-driven gain.",
+    "topics": [
+     "f_receiving_te",
+     "i_wr_100_yards"
+    ],
+    "team": "GB"
+   },
+   {
+    "t": 180,
+    "obs": "GB 2nd & 5 from shotgun; CHI two-high shell visible deep.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "CHI"
+   }
+  ],
+  "summary": "GB 14-0, 20-0, 31-7 on the scorebug. CHI failed on 4th & goal (graphic: CHI 6-for-10 on 4th downs this season).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "SWAC-z8sGjQ",
+  "published_at_utc": "2026-10-11T20:54:45Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of observed tactics, schemes, rush lanes, routes, pressures, red zone plays, and explosive gains from the video clip:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route:** GB lines up in shotgun, bunch formation to the right. Tucker Kraft runs a flat/drag route underneath, catching a quick shovel/flip pass from Jordan Love after play-action motion."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Slide protection right; minimal pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route:** 3rd & 3. GB motions receiver right to left. Love scrambles left under edge pressure and throws sidearm on the run along the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Bears generate edge pressure forcing Love out of the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Play-Action:** 1st & 10 from Chicago's 42. GB runs play-action fake to MarShawn Lloyd."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Christian Watson runs a vertical post/go route down the right sideline, beating single man-to-man coverage over the top."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 2nd & 10. Tyson Bagent in shotgun, quick drop. Throws over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage & Result:** Green Bay plays zone coverage in the intermediate middle; the ball is deflected at the line/underneath level and intercepted by safety Xavier McKinney."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 2nd & Goal inside the 5. GB lines up under center with two tight ends and Watson motioning across as a lead blocker."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** MarShawn Lloyd takes a handoff off right tackle/C-gap, cuts inside the tight end block, and finishes in the end zone for a touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 3rd & 4. D\u2019Andre Swift takes a handoff on an inside zone run between the guard and center (A-gap) to convert for a first down."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CHI": {
+    "plays": 69,
+    "epa_play": -0.258,
+    "success": 0.406,
+    "third_down": "4/15",
+    "pressure_rate_allowed": 0.188,
+    "blitz_rate_faced": 0.146,
+    "rush_ypc": 3.19,
+    "avg_box_vs_run": 6.48,
+    "play_action_rate": 0.229,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:47",
+      "down": 1,
+      "yds": 23,
+      "desc": "(14:47) (Shotgun) 11-C.Keenum pass short middle to 10-L.Burden to GB 8 for 23 yards (33-E.Williams)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:46",
+      "down": 1,
+      "yds": 20,
+      "desc": "(9:46) (Shotgun) 11-C.Keenum pass deep left to 15-R.Odunze to GB 47 for 20 yards (58-I.McDuffie; 33-E.Williams)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:44",
+      "down": 3,
+      "yds": 12,
+      "desc": "(5:44) 4-D.Swift right tackle to GB 15 for 12 yards (33-E.Williams)."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:11",
+      "down": 1,
+      "yds": 11,
+      "desc": "(11:11) 13-Z.Thomas left end ran ob at GB 24 for 11 yards (7-J.Bullard)."
+     }
+    ]
+   },
+   "GB": {
+    "plays": 59,
+    "epa_play": 0.165,
+    "success": 0.424,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.139,
+    "blitz_rate_faced": 0.333,
+    "rush_ypc": 2.87,
+    "avg_box_vs_run": 6.74,
+    "play_action_rate": 0.389,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:19",
+      "down": 3,
+      "yds": 53,
+      "desc": "(13:19) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson for 53 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:49",
+      "down": 1,
+      "yds": 50,
+      "desc": "(12:49) 10-J.Love pass deep middle to 0-M.Golden to CHI 31 for 50 yards (1-J.Johnson) [90-N.Gallimore]."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:08",
+      "down": 1,
+      "yds": 46,
+      "desc": "(4:08) 10-J.Love pass deep right to 85-T.Kraft pushed ob at CHI 16 for 46 yards (24-M.Muhammad)."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:57",
+      "down": 1,
+      "yds": 42,
+      "desc": "(5:57) 10-J.Love pass deep left to 9-C.Watson for 42 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

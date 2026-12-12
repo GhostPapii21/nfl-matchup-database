@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_01_NYJ_TEN",
+ "week": 1,
+ "away": "NYJ",
+ "home": "TEN",
+ "score": "NYJ 23.0 - TEN 10.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "vt9DKUJ_Q-Y",
+  "published_at_utc": "2026-09-13T20:49:48Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 5-man rush by Tennessee (4 down linemen plus a blitzing linebacker off the offensive right/A-gap)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 1 / Man blitz coverage behind the 5-man rush (defenders trailing crossers in man technique with a single deep safety rotated back)."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Pre-snap motion into an end-around / jet reverse sweep to receiver K. Saadiq (#16)."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Off-tackle / edge run to the right pylon following lead perimeter blocks from tight end Mason Taylor (#85)."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure:** 4-man standard rush by NYJ. Edge pressure flushes the QB (Cam Ward)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Man coverage or match zone behind the rush, resulting in defenders turning their backs to the quarterback, enabling the scramble."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone between the center and right guard (A-gap/B-gap cutback) by Braelon Allen (#0)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Titans playing base run defense with a 4-man front and 2 linebackers in the box."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Zone coverage (linebackers sitting at the sticks in hook/curl drops before driving on the throw)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Deep safety coverage shell (Cover 2 vs. Cover 3)."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Play 6: 06:33 \u2013 06:44 (Jets Play-Action Explosive Play)"
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Under-center play-action fake to the running back."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 64,
+    "epa_play": 0.122,
+    "success": 0.516,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.036,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 4.03,
+    "avg_box_vs_run": 6.61,
+    "play_action_rate": 0.321,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "11:14",
+      "down": 1,
+      "yds": 40,
+      "desc": "(11:14) (Shotgun) 7-G.Smith pass deep right to 15-A.Mitchell to TEN 11 for 40 yards (37-A.Hooker)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:19",
+      "down": 2,
+      "yds": 31,
+      "desc": "(12:19) (Shotgun) 7-G.Smith pass deep right to 5-G.Wilson pushed ob at TEN 41 for 31 yards (24-A.Taylor)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:10",
+      "down": 3,
+      "yds": 30,
+      "desc": "(12:10) (Shotgun) 7-G.Smith pass short left to 11-O.Cooper to TEN 4 for 30 yards (24-A.Taylor; 11-J.Johnson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:20",
+      "down": 1,
+      "yds": 22,
+      "desc": "(7:20) 7-G.Smith pass deep left to 5-G.Wilson pushed ob at TEN 32 for 22 yards (18-C.Flott)."
+     }
+    ]
+   },
+   "TEN": {
+    "plays": 50,
+    "epa_play": -0.111,
+    "success": 0.48,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.15,
+    "blitz_rate_faced": 0.3,
+    "rush_ypc": 4.7,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.175,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "03:08",
+      "down": 1,
+      "yds": 13,
+      "desc": "(3:08) (Shotgun) 20-T.Pollard left end pushed ob at NYJ 44 for 13 yards (8-A.Cisco)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:16",
+      "down": 2,
+      "yds": 10,
+      "desc": "(3:16) (No Huddle, Shotgun) 2-T.Spears up the middle to NYJ 11 for 10 yards (31-D.Bailey)."
+     }
+    ]
+   }
+  }
+ }
+}

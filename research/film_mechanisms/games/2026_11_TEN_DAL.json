@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_TEN_DAL",
+ "week": 11,
+ "away": "TEN",
+ "home": "DAL",
+ "score": "TEN 30.0 - DAL 51.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "8oWgHgf_c_w",
+  "published_at_utc": "2026-11-22T21:23:48Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:23\u201300:33**: **Tactics & Route/Lane** \u2014 Dallas runs play-action roll out to the right. James Mitchell executes a shallow flat route to the right sideline, securing the catch for a 13-yard explosive first down."
+   },
+   {
+    "label": "unknown",
+    "text": "00:36\u201300:43**: **Pressure & Route** \u2014 3rd & 7. Tennessee brings a 5-man pressure. Dallas picks it up cleanly in pass protection; Prescott targets CeeDee Lamb working an out route to the right sideline for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "00:57\u201301:03**: **Red Zone / Rushing Lane** \u2014 2nd & Goal. Dallas calls an inside zone/power carry for Javonte Williams behind left guard/center. Williams pushes through the interior crease for a goal-line touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "02:30\u201302:37**: **Pressure & Conversion** \u2014 Tennessee brings a safety/linebacker blitz. Prescott gets rid of the ball quickly under immediate contact to CeeDee Lamb working a quick slant/hitch, converting 2nd & 10."
+   },
+   {
+    "label": "unknown",
+    "text": "02:43\u201302:51**: **Route / Explosive** \u2014 Dallas runs play-action screen/flat release to CeeDee Lamb along the right sideline, breaking past defenders for an explosive gain into the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "02:56\u201303:06**: **Rushing Lane / Explosive Touchdown** \u2014 KaVontae Turpin motions into the backfield, receives an offset sweep/counter handoff behind pulling blocks, and breaks outside off tackle for a 22-yard touchdown run down the left side"
+   },
+   {
+    "label": "unknown",
+    "text": "03:24\u201303:32**: **Pressure / Sack** \u2014 3rd & 6. Dallas runs an aggressive interior rush stunt; edge rusher James Houston beats the tackle cleanly for a drive-ending sack on Cam Ward."
+   },
+   {
+    "label": "unknown",
+    "text": "04:35\u201304:41**: **Pressure / Sack** \u2014 Tennessee empty backfield. Dallas collapses the pocket with interior penetration (credited Elijah Garcia) for an 8-yard sack."
+   },
+   {
+    "label": "unknown",
+    "text": "04:47\u201304:54**: **Pressure / Pass Rush Tactic** \u2014 3rd & 8. Dallas rushes 4; interior defensive lineman Quinnen Williams gets his hands up in the passing lane, batting down Ward's quick throw."
+   },
+   {
+    "label": "unknown",
+    "text": "05:31\u201305:38**: **Play Action / Pressure** \u2014 Prescott rolls right on a naked bootleg; under pursuit from the unblocked edge, he flips a touch pass to TE Luke Schoonmaker underneath to convert."
+   },
+   {
+    "label": "unknown",
+    "text": "06:26\u201306:33**: **Pressure & Scramble Drill** \u2014 3rd & 7. Heavy pressure forces Ward out of the pocket to his right; he throws off-platform along the boundary to Elic Ayomanor for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "07:22\u201307:31**: **Pressure & Off-Script** \u2014 Dallas defensive end Gary collapses the pocket; Ward escapes a near-sack to his right, finding Calvin Ridley open along the sideline."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TEN": {
+    "plays": 67,
+    "epa_play": 0.106,
+    "success": 0.582,
+    "third_down": "3/9",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.128,
+    "rush_ypc": 4.43,
+    "avg_box_vs_run": 6.04,
+    "play_action_rate": 0.179,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "07:31",
+      "down": 1,
+      "yds": 59,
+      "desc": "(7:31) (Shotgun) 1-C.Ward pass short left to 14-C.Tate for 59 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:23",
+      "down": 1,
+      "yds": 22,
+      "desc": "(8:23) 1-C.Ward pass deep right to 17-C.Dike to DAL 43 for 22 yards (2-C.Durant) [92-Q.Williams]."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:06",
+      "down": 4,
+      "yds": 21,
+      "desc": "(3:06) (Shotgun) 1-C.Ward pass deep middle to 0-C.Ridley to DAL 34 for 21 yards (28-S.Revel)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:53",
+      "down": 1,
+      "yds": 14,
+      "desc": "(8:53) 20-T.Pollard up the middle to TEN 46 for 14 yards (14-M.Bell)."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 63,
+    "epa_play": 0.463,
+    "success": 0.698,
+    "third_down": "4/6",
+    "pressure_rate_allowed": 0.028,
+    "blitz_rate_faced": 0.444,
+    "rush_ypc": 5.41,
+    "avg_box_vs_run": 6.89,
+    "play_action_rate": 0.5,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:22",
+      "down": 2,
+      "yds": 31,
+      "desc": "(12:22) 4-D.Prescott pass deep middle to 3-G.Pickens to TEN 34 for 31 yards (25-Jo.Williams; 23-K.Winston)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:43",
+      "down": 2,
+      "yds": 30,
+      "desc": "(4:43) 4-D.Prescott pass deep left to 3-G.Pickens pushed ob at TEN 2 for 30 yards (25-Jo.Williams)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:47",
+      "down": 1,
+      "yds": 29,
+      "desc": "(14:47) 77-B.Jones reported in as eligible. 4-D.Prescott pass deep right to 88-C.Lamb to TEN 27 for 29 yards (53-A.Hill)."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:49",
+      "down": 1,
+      "yds": 27,
+      "desc": "(4:49) 4-D.Prescott pass short middle to 84-J.Mitchell to TEN 47 for 27 yards (25-Jo.Williams)."
+     }
+    ]
+   }
+  }
+ }
+}

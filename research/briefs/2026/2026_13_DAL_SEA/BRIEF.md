@@ -1,6 +1,6 @@
 # Game-day brief: DAL at SEA (2026-12-07 20:15 ET)
 
-Made 2026-12-08T00:01:41+00:00 from the board built 2026-12-07T22:36:35+00:00. Projected score: SEA 28.5, DAL 22.5. Spread (home) -6.0, total 51.5. Research only.
+Made 2026-12-08T00:17:05+00:00 from the board built 2026-12-07T22:36:35+00:00. Projected score: SEA 28.5, DAL 22.5. Spread (home) -6.0, total 51.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 14.0 mph, rain chance up to 44% (forecast 2026-12-07T22:36:14+00:00).

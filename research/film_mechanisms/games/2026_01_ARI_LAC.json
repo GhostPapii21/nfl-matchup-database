@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_01_ARI_LAC",
+ "week": 1,
+ "away": "ARI",
+ "home": "LAC",
+ "score": "ARI 26.0 - LAC 14.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "UKqM7fT42uk",
+  "published_at_utc": "2026-09-13T23:52:23Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure:** Chargers rush 4 down linemen; standard pass protection (5 offensive linemen + RB chip/check). No immediate interior pressure; pocket holds cleanly."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** TE Trey McBride (#85) runs an intermediate crosser/over route crossing behind linebackers through the middle of the field."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Chargers in zone coverage (middle-of-field open pre-snap transitioning into Cover 3/Cover 4 distribution)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cardinals utilized play-action/run fake to create a throwing window at intermediate depth."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Full backend safety rotation off-screen at the snap."
+   },
+   {
+    "label": "observed",
+    "text": "Rush / Box Count:** Chargers have 8 defenders near/in the box."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 4 / Quarters zone based on cushion and safeties staying deep outside the hashes."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure:** Cardinals rush 4; edge containment holds. Herbert delivers from a clean pocket."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 1 or Match Coverage due to tight trail technique."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Off-screen safety depth."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Strong-side inside zone/gap between guard and tackle (A/B-gap right), cutting slightly back through arm tackles at the 5-yard line into the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Box:** Cardinals load 7 defenders in the box; 5 offensive linemen + TE blocking down."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 72,
+    "epa_play": 0.117,
+    "success": 0.472,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.119,
+    "blitz_rate_faced": 0.238,
+    "rush_ypc": 3.6,
+    "avg_box_vs_run": 6.43,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "11:27",
+      "down": 2,
+      "yds": 33,
+      "desc": "(11:27) (Shotgun) 7-J.Brissett pass deep left to 18-M.Harrison to ARI 45 for 33 yards (20-C.Hart) [53-D.Phillips]."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:56",
+      "down": 1,
+      "yds": 27,
+      "desc": "(14:56) 7-J.Brissett pass deep right to 85-T.McBride to LAC 43 for 27 yards (2-E.Molden)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:35",
+      "down": 2,
+      "yds": 18,
+      "desc": "(12:35) 4-J.Love right end pushed ob at LAC 43 for 18 yards (0-D.Henley)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:48",
+      "down": 1,
+      "yds": 11,
+      "desc": "(8:48) 22-T.Allgeier right end to LAC 14 for 11 yards (99-J.Caldwell; 2-E.Molden)."
+     }
+    ]
+   },
+   "LAC": {
+    "plays": 55,
+    "epa_play": -0.101,
+    "success": 0.4,
+    "third_down": "2/8",
+    "pressure_rate_allowed": 0.103,
+    "blitz_rate_faced": 0.179,
+    "rush_ypc": 3.25,
+    "avg_box_vs_run": 6.25,
+    "play_action_rate": 0.308,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "04:37",
+      "down": 2,
+      "yds": 26,
+      "desc": "(4:37) (Shotgun) 10-J.Herbert pass short left to 86-O.Gadsden pushed ob at ARI 21 for 26 yards (28-A.Wingard)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:57",
+      "down": 2,
+      "yds": 23,
+      "desc": "(6:57) (Shotgun) 10-J.Herbert pass deep middle to 15-L.McConkey to ARI 34 for 23 yards (3-B.Baker)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:51",
+      "down": 1,
+      "yds": 14,
+      "desc": "(14:51) 8-O.Hampton right end to ARI 42 for 14 yards (50-J.Gibbens)."
+     }
+    ]
+   }
+  }
+ }
+}

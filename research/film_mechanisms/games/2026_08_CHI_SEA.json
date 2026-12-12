@@ -1,0 +1,210 @@
+{
+ "game_id": "2026_08_CHI_SEA",
+ "week": 8,
+ "away": "CHI",
+ "home": "SEA",
+ "score": "CHI 34.0 - SEA 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "betguru-nfl_runs_2026-11-02_CHI_SEA_video_loeb.mp4",
+    "type": "clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 99.5
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261103_Chicago_Bears_vs_Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1109.1
+   },
+   {
+    "asset": "research_week9_coverage_routes_2026-11-07_video_NFL_2026_W8_CHI_at_SEA_highlights_j8XRNpYOsos_480p_videoonly.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1109.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   12.5,
+   62.5,
+   158.5,
+   218.5,
+   292.5,
+   354.5,
+   434.5,
+   526.5,
+   602.5,
+   674.5,
+   736.5,
+   816.5,
+   882.5,
+   966.5,
+   1030.5,
+   1078.5
+  ],
+  "wide_shot_share": 0.508,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261103_Chicago_Bears_vs_Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 674,
+    "obs": "SEA defense vs CHI 2nd & 10 with pressure at the QB.",
+    "topics": [
+     "e_qb_mechanisms"
+    ],
+    "team": "CHI"
+   },
+   {
+    "t": 816,
+    "obs": "CHI TE (#84) in traffic among SEA defenders after a catch/block in the box.",
+    "topics": [
+     "f_receiving_te",
+     "h_te_susceptibility"
+    ],
+    "team": "SEA"
+   }
+  ],
+  "summary": "CHI 13-9, 20-9 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "j8XRNpYOsos",
+  "published_at_utc": "2026-11-03T04:39:34Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analytical breakdown of observed tactical elements, rushing lanes, route concepts, protections, pressures, red zone execution, and explosive plays directly visible in the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Chicago operates 11/12 personnel look; Caleb Williams releases the ball quickly on an intermediate curl/hook route to TE Colston Loveland sitting in the soft spot of Seattle\u2019s zone coverage for a first down conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "01:03 \u2013 01:10 (Short Yardage Bootleg / Pressure):"
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Play-action fake to D'Andre Swift; naked bootleg right by Caleb Williams."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Leonard Williams reads the bootleg immediately, unblocked off the edge, delivering a pressure/hit on the throwaway."
+   },
+   {
+    "label": "unknown",
+    "text": "01:16 \u2013 01:21 (4th & Short Power Conversion):"
+   },
+   {
+    "label": "unknown",
+    "text": "01:31 \u2013 01:37 (Inside Zone/Duo Run Lane):"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Heavy 13 personnel look. Rollout by Williams under edge pressure to his right; hits Loveland extending along the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Execution (Goal Line):** Chicago lines up near the goal line, runs play-action roll to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "02:22 \u2013 02:27 (Bears Interior Pressure / Sack):"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Rush:** 4-man rush. DT Gervon Dexter Sr. penetrates through the interior A/B gap right off the snap, bypassing the Seattle guard for a quick-collapse sack on Sam Darnold."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Chicago drops 7 after showing blitz with Kyler Gordon at the line. Front 4 squeezes the pocket, forcing Darnold to scramble right where he is tackled short."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CHI": {
+    "plays": 69,
+    "epa_play": 0.137,
+    "success": 0.478,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.083,
+    "blitz_rate_faced": 0.306,
+    "rush_ypc": 3.79,
+    "avg_box_vs_run": 6.55,
+    "play_action_rate": 0.472,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "09:01",
+      "down": 3,
+      "yds": 39,
+      "desc": "(9:01) (Shotgun) 14-K.Raymond right end to SEA 5 for 39 yards (28-N.Pritchett)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:09",
+      "down": 2,
+      "yds": 24,
+      "desc": "(3:09) (Shotgun) Direct snap to 4-D.Swift. 18-C.Williams pass deep left to 15-R.Odunze to SEA 28 for 24 yards (21-D.Witherspoon)."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:34",
+      "down": 1,
+      "yds": 23,
+      "desc": "(9:34) (Shotgun) 18-C.Williams pass deep middle to 10-L.Burden to SEA 49 for 23 yards (20-J.Love)."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:57",
+      "down": 1,
+      "yds": 23,
+      "desc": "(11:57) 18-C.Williams pass deep middle to 15-R.Odunze to SEA 46 for 23 yards (29-J.Jobe)."
+     }
+    ]
+   },
+   "SEA": {
+    "plays": 62,
+    "epa_play": -0.095,
+    "success": 0.403,
+    "third_down": "1/13",
+    "pressure_rate_allowed": 0.133,
+    "blitz_rate_faced": 0.267,
+    "rush_ypc": 3.59,
+    "avg_box_vs_run": 6.82,
+    "play_action_rate": 0.289,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:37",
+      "down": 3,
+      "yds": 43,
+      "desc": "(:37) (Shotgun) 14-S.Darnold pass deep left to 11-J.Smith-Njigba for 43 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:41",
+      "down": 1,
+      "yds": 21,
+      "desc": "(1:41) 14-S.Darnold pass short right to 11-J.Smith-Njigba pushed ob at CHI 33 for 21 yards (21-C.Lewis)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:51",
+      "down": 2,
+      "yds": 13,
+      "desc": "(4:51) 26-Z.Charbonnet up the middle to CHI 49 for 13 yards (31-D.Thieneman)."
+     }
+    ]
+   }
+  }
+ }
+}
