@@ -128,3 +128,9 @@ Re-run the slate after official inactives. The roster/status pull must be newer,
 - **The sim alone does not beat the line.** The 59% WR side rate in wk10-13 did not replicate in wk6-9 (51%). Pooled it is about 55% on 555 lines, so it is not proven.
 - **The book blend helps slightly.** `0.2 * sim + 0.8 * line` was fit on wk6-9 and scored once on wk10-13: receiving MAE 22.00 vs the line's 22.16, gain +0.17 yd with a 90% game-clustered CI of 0.01 to 0.31. Rushing gain +0.06 is not significant. Passing has n=24.
 - This matches the post-game loop's earlier lesson to move about 80% toward the book. The breakdown now shows `FanDuel line -> blend` wherever a line is saved (`sim/blend_weights.json`).
+
+## Learning-loop wiring (on main)
+
+- **Pre-game:** `nfl-pregame-packets.yml` runs `sim.sunday_slate_engine` on every game-day packet run for the games that have not kicked off. That includes Sun 9:30 / 2:30 / 6:30 ET, so the 2:30 run comes after inactives for the late games. It fetches NWS weather, writes `runs/blueprint_slate_2026_wkNN/` (a timestamped copy per run) and stores the theses.
+- **Post-game:** `nfl-pbp-log.yml` runs `sim.grade_theses` for the newest thesis week after each play-by-play refresh. It grades only the newest pre-kickoff thesis per game, and grading is idempotent. Mechanisms that need FTN charting wait until nflverse posts it, and the grader retries them on later runs.
+- **Feedback:** the reasoner reads live grades from `mechanism_grades.jsonl`, counting only those graded before each new `as_of`. An edge type gets weight once its record beats the control.

@@ -280,8 +280,12 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
         games = games[games.game_id.isin(game_ids)]
     if games.empty:
         raise ValueError(f"no games on {slate_date} in week {week}")
-    first = games.kickoff_ts.min()
     now = pd.Timestamp(datetime.now(timezone.utc))
+    if as_of is None:
+        games = games[games.kickoff_ts > now + pd.Timedelta(minutes=1)]   # live run: only games not started yet
+        if games.empty:
+            raise ValueError(f"every game on {slate_date} has already kicked off")
+    first = games.kickoff_ts.min()
     as_of = pd.Timestamp(as_of) if as_of is not None else min(now, first - pd.Timedelta(minutes=1))
     as_of = as_of.tz_localize("UTC") if as_of.tzinfo is None else as_of
     if not as_of < first:
@@ -342,6 +346,8 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
         os.makedirs(out_dir, exist_ok=True)
         json.dump(out, open(os.path.join(out_dir, f"breakdown_wk{week}.json"), "w"), indent=1, default=str)
         open(os.path.join(out_dir, f"BREAKDOWN_WK{week}.md"), "w").write(render_markdown(out))
+        stamp = out["created_at"].replace(":", "").replace("+0000", "Z")
+        open(os.path.join(out_dir, f"BREAKDOWN_WK{week}_{stamp}.md"), "w").write(render_markdown(out))
     return out
 
 
