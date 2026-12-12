@@ -86,6 +86,9 @@ def run_game(gid, path, cutoff, n, seed, out_dir, ctx, *, verified=None):
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         qbs[tm] = qb
         specs[tm] = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS["V3_plus_def_completion"])
+        if g.get("workload"):   # opt-in personnel scenario carried in the frozen sim_v7 JSON (absent by default)
+            from .workload import apply_workload
+            specs[tm] = apply_workload(specs[tm], g["workload"])
     res = {m: simulate_game(specs[home], specs[away], mu, ctx.vol.margin_sd, n, seed, mode=m) for m in MODES}
     checks = {}
     records, impact, heat = [], [], {}

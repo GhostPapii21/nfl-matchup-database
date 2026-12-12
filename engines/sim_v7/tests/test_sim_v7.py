@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime, timedelta
 import json
 
@@ -78,7 +79,8 @@ def test_deterministic_seed(historical_dashboard_board):
     kw = dict(n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
     a = cli.simulate_game(GAME, as_of=as_of, **kw)
     b = cli.simulate_game(GAME, as_of=as_of, **kw)
-    assert json.dumps(a["records"], default=float) == json.dumps(b["records"], default=float)
+    h = lambda d: hashlib.sha256(json.dumps(d["records"], default=float).encode()).hexdigest()
+    assert h(a) == h(b)  # digests: a failure reports fast instead of diffing megabytes
 
     # Cutoff is part of point-in-time evidence identity, not a random seed.
     later = (datetime.fromisoformat(as_of) + timedelta(seconds=1)).isoformat()
