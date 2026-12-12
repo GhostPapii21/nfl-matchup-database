@@ -1,0 +1,9 @@
+{
+ "note": "projection = w * sim median + (1 - w) * FanDuel main line. w fit on 2026 wk6-9 (min MAE), scored once on wk10-13 with game-day inactives.",
+ "weights": {"rec_yds": 0.2, "rush_yds": 0.15, "pass_yds": 0.25},
+ "heldout_wk10_13": {
+  "rec_yds": {"n": 376, "line_mae": 22.16, "blend_mae": 22.0, "gain": 0.166, "gain_ci90": [0.014, 0.312]},
+  "rush_yds": {"n": 166, "line_mae": 24.33, "blend_mae": 24.27, "gain": 0.06, "gain_ci90": [-0.201, 0.316]},
+  "pass_yds": {"n": 24, "line_mae": 67.5, "blend_mae": 60.51, "gain": 6.995, "gain_ci90": [0.018, 13.984], "warning": "n=24, too small"}
+ }
+}
