@@ -96,6 +96,40 @@ def allocate_means(history: list, ids: list, priors: dict, *,
     return [(float(m), float(v)) for m,v in means]
 
 
+def apply_workload(means: list, ids: list, workload: dict | None, kind: str) -> list:
+    """Opt-in returning-player workload scenario (Equation V evidence). Empty/None -> means returned unchanged
+    (production default). workload = {gsis: {"carry": r, "target": r}}: the player's mean share is multiplied by r
+    and the share he gives up (or takes) is redistributed to the OTHER modelled players of the same list in proportion
+    to their means, so team opportunity is conserved and the OTHER bucket is untouched. r = 0 means inactive.
+    {"carry_share": s, "target_share": s} sets the expected share to the pre-absence baseline share x ratio directly
+    (Equation V defines the ratio against the pre-absence baseline; the blended engine mean of a player back from a
+    multi-week absence is diluted by the missed games through the board/last-five priors)."""
+    if not workload:
+        return means
+    out = [[float(m), float(v)] for m, v in means]
+    for i, pid in enumerate(ids):
+        w = workload.get(pid) or {}
+        r, absval = w.get(kind), w.get(f"{kind}_share")
+        if r is None and absval is None:
+            continue
+        old = out[i][0]
+        if absval is not None:
+            new = max(min(float(absval), .85), 1e-4)
+            r = new / max(old, 1e-9)
+        else:
+            r = max(0.0, float(r))
+            new = max(min(old * r, .85), 1e-4)
+        delta = old - new
+        rest = [j for j in range(len(out)) if j != i and ids[j] not in workload]
+        tot = sum(out[j][0] for j in rest)
+        out[i][0] = new
+        out[i][1] = max(min(out[i][1] * (r * r if r < 1 else 1.0), new * (1 - new) * 0.9), 1e-8)
+        if tot > 0:
+            for j in rest:
+                out[j][0] = min(out[j][0] + delta * out[j][0] / tot, .85)
+    return [(float(m), float(v)) for m, v in out]
+
+
 def blend_recent_catch_rate(baseline: float, recent: dict | None,
                             weight: float = .20, min_targets: int = 10) -> float:
     """Shrink the last-five catch rate toward the league/season posterior.
