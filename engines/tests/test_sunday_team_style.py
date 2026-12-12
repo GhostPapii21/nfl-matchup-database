@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from engines.learning_quarantine import load_prompt
 from engines.sunday_breakdown import _read_json, _style_matchup
 
 
@@ -52,6 +53,11 @@ class SundayStyleIntegrationTests(unittest.TestCase):
             with gzip.open(path, "wt", encoding="utf-8") as handle:
                 json.dump(expected, handle)
             self.assertEqual(_read_json(path), expected)
+
+    def test_original_sunday_lesson_prompt_is_available(self):
+        prompt = load_prompt()
+        self.assertEqual(prompt["bytes"], len(Path(prompt["path"]).read_bytes()))
+        self.assertFalse(prompt["projection_ready"])
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Week 1–13 team-style memory and Week 14 matchup review
 
+Tracking: NFL-60 (SIM V7 integration and validation).
+
 This is a point-in-time, descriptive research artifact from the checked-in nflverse 2026 regular-season play-by-play extract through Week 13. It is separate from the production lesson ledger: it does not modify projection weights, create active lessons, or set `projection_ready`.
 
 ## Contents
@@ -26,6 +28,8 @@ PYTHONPATH=.:/path/to/pyarrow-dependencies python -m engines.team_style_memory \
 ```
 
 The checked-in machine-readable snapshots are compressed with gzip to keep repository transfers compact. To rebuild the Sunday breakdown from the snapshot, pass `--team-style research/team_style_memory_2026_w1_13.json.gz` to `engines.sunday_breakdown`.
+
+The Sunday correlation lesson prompt is restored at `workflows/prompts/sunday_correlation_lesson/PROMPT.md` from its original repository revision (`49d5cac74663018b7f5e167971e71d8d9d0b9ce2`). Its content is validated by `engines.learning_quarantine.load_prompt`; the Sunday packet records the prompt hash. Projection readiness remains false.
 
 The checked-in roster extract covers Weeks 1–12, while PBP runs through Week 13. Week 13 player-position joins can therefore be unknown and are excluded from position-specific defense aggregation rather than guessed. Missing roster matches are represented by counts.
 
