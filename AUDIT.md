@@ -22,6 +22,7 @@ explicitly not beating closing lines. These are compatible if both are scored, s
 | Game results + one pre-game line per game, 1999-2026 | `data/historical/nflverse/games.csv` | 7,548 games; spread, total, ML and juice present for every game 2010-2025 (2026 through about week 9). Enough for a key-number margin and total distribution (3,207 games 2015+). Single snapshot, not a named sharp close. |
 | Timestamped multi-book quotes (main lines + props + alts) | `pregame/direct_lines/*.json`, saved by GitHub Actions; full history is the git history of that folder | FanDuel every run. **Pinnacle direct since 2026-11-19** (62 runs through 12-05; game lines, halves, quarters, rec/rush yds, receptions). Action Network multi-book game lines in 48 of those runs. DraftKings and Caesars fail with HTTP 403 in every run since 11-19. |
 | Odds API line history | `pregame/line_history/*.jsonl` | Week 10 only (14 games, 149 snapshots, DK/FD/Pinnacle). Not continued. |
+| Odds API quote bodies, weeks 3-9 | `data/historical/odds_canonical/ghost6_inventory/sportsbook_observations.csv.gz` (pushed 2026-11-26) | 264,785 observations. Game lines from 10+ books weeks 6-9 (Pinnacle weeks 6 and 8), props weeks 3-9, about 5-8 timestamps per game. *Correction 12-05: an earlier version of this audit called these hash-only; they are in the repo.* |
 | Price freezes before kickoff | `pregame/price_freezes/` | 43 game freezes (Week 10 onward). |
 | FanDuel alt ladders | git history of `pregame/direct_lines` (extracted in PR #209) | Weeks 8-12, 56 games, 9,082 rungs, about 3 h before kickoff. |
 | Odds math | `pregame/odds.py`, `calibration/clv_tracking.py`, `grading/core.py`, `engines/sim_v7/market_clv.py`, `research/edge_2026/fair_price.py`, `market_calibration/push_probability.py` | Each has its own implied/de-vig (multiplicative only). No power or Shin, no Kelly anywhere, no shared tests. |
@@ -38,10 +39,10 @@ explicitly not beating closing lines. These are compatible if both are scored, s
    Before that there is no named sharp close; nflverse's line is one unnamed snapshot.
 2. **More than one soft book.** DraftKings and Caesars direct pulls are blocked (403). FanDuel is the only soft
    book with props; Action Network gives other books' game lines only. A scanner with one soft book is thin.
-3. **A historical odds dataset with open-to-close paths before week 10.** The 265k week 3-9 quote bodies noted in
-   `data/historical/MANIFEST.md` are hash-only (not in the repo). The Odds API historical endpoint needs the real
-   key, which exists only as a GitHub Actions secret (the cloud env has a 3-character placeholder; the host
-   answers 401). Action Network answers 403 from this cloud env.
+3. **Odds history for weeks 1-5 game lines, and Pinnacle in weeks 7, 9-10.** Weeks 3-9 quote bodies are in the
+   repo (see section 1); weeks 1-2 have nothing. The Odds API historical endpoint needs the real key, which exists
+   only as a GitHub Actions secret, and on 2026-12-05 the API answered "API key is deactivated" from Actions too.
+   Action Network answers 403 from this cloud env (works from Actions).
 4. **Shared, tested odds/EV/Kelly/CLV utilities.** Built in this PR as `betmath/` (deliverable 2).
 5. **Key-number margin and total distributions for alt lines, half points and teasers.** Built in `betmath/keynumbers.py`.
 6. **Steam / reverse-line-movement / stale-line detection.** None. Snapshot cadence (Actions schedule, irregular,
@@ -106,11 +107,11 @@ explicitly not beating closing lines. These are compatible if both are scored, s
 | Action Network API | 403 here (works from Actions) |
 | github.com nflverse releases | 403 here (games.csv already in the repo) |
 
-Practical route to a historical dataset (deliverable 3): rebuild line paths from the git history of
-`pregame/direct_lines` (FanDuel + Pinnacle + Action Network, weeks 10-14 now, growing every run), plus nflverse
-results and closing-ish lines for 1999-2026. Backfilling earlier weeks needs either the Odds API historical endpoint
-run inside GitHub Actions (costs credits; needs Rico's OK) or a licensed feed. Adding a tighter pre-kickoff
-Pinnacle snapshot (T-10 min) would fix L5 going forward.
+Deliverable 3 (built, `data_ingest/odds_history`, see `data/odds_history/README.md`) joins the week 3-9 Odds API
+bodies, the week 10 line history, every committed version of `pregame/direct_lines` and the price freezes.
+Weeks 1-11 can be topped up by `data_ingest/odds_backfill` in GitHub Actions once the Odds API key is active again.
+Only 18 of 58 played games with a Pinnacle spread have a saved quote within 60 minutes of kickoff, so a T-10 min
+Pinnacle snapshot would fix L5 going forward.
 
 ## 7. Recommended order from here
 
