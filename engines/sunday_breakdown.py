@@ -6,6 +6,7 @@ and projection_ready stays false.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -29,6 +30,15 @@ SOURCES = (
     "recent_production",
     "game_script",
 )
+STYLE_TEAM_ALIASES = {"WSH": "WAS", "LAR": "LA"}
+
+
+def _read_json(path):
+    path = Path(path)
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            return json.load(handle)
+    return json.loads(path.read_text())
 # Week 14 Sunday through Monday night. Times are kickoff UTC from the phase index.
 SLATE = (
     ("2026_14_ATL_CLE", "ATL", "CLE", "2026-12-13T18:00:00Z", "Sun 1:00"),
@@ -152,8 +162,64 @@ def _read(side):
     return f"{side['team']} memory shift {side['memory_shift']:+.4f}. " + " ".join(bits)
 
 
-def breakdown_sunday(doc, cards, forecast_at=FORECAST_AT):
-    prompt = load_prompt()
+def _style_matchup(style_doc, offense, defense):
+    """Summarize measured team-style evidence without shifting projections."""
+    if not style_doc:
+        return {"status": "unavailable", "reason": "no team-style memory supplied", "projection_effect": "none"}
+    teams = style_doc.get("teams", {})
+    offense_key = STYLE_TEAM_ALIASES.get(offense, offense)
+    defense_key = STYLE_TEAM_ALIASES.get(defense, defense)
+    if offense_key not in teams or defense_key not in teams:
+        return {"status": "unavailable", "reason": f"team style missing for {offense} or {defense}", "projection_effect": "none"}
+    off = teams[offense_key]
+    deff = teams[defense_key]
+    oi, di = off["offense"], deff["defense"]
+    return {
+        "status": "descriptive_only",
+        "source_window": f"Weeks {style_doc.get('week_start')} through {style_doc.get('week_end')} {style_doc.get('season')}",
+        "source_sha256": style_doc.get("source_sha256"),
+        "sample_games": {"offense": oi.get("games"), "defense": di.get("games")},
+        "offense": {
+            "source_team_id": offense_key,
+            "pass_rate": oi.get("pass_rate"), "neutral_pass_rate": oi.get("neutral_pass_rate"),
+            "shotgun_dropback_rate": oi.get("shotgun_dropback_rate"), "under_center_dropback_rate": oi.get("under_center_dropback_rate"),
+            "pass_location_attempt_share": oi.get("pass_location_attempt_share"), "pass_depth_attempt_share": oi.get("pass_depth_attempt_share"),
+            "game_script_play_mix": oi.get("script"), "explosive_pass_20plus_rate": oi.get("explosive_pass_20plus", {}).get("per_pass_play"),
+            "explosive_rush_10plus_rate": oi.get("explosive_rush_10plus", {}).get("per_rush_play"),
+            "quarterbacks": off.get("quarterbacks", [])[:2], "leading_running_backs": off.get("running_backs", [])[:3],
+            "leading_receivers": off.get("receivers", [])[:6], "receiver_pairs": off.get("receiver_duos", [])[:5],
+            "unavailable": oi.get("not_measured", {}),
+        },
+        "opposing_defense": {
+            "pass_yards_allowed_per_game": di.get("pass_yards_allowed_per_game"), "rush_yards_allowed_per_game": di.get("rush_yards_allowed_per_game"),
+            "pass_location_target_record_share": di.get("pass_location_target_record_share"),
+            "run_lane_yards_allowed": di.get("run_lane_yards_allowed"),
+            "run_location_gap_profile_allowed": di.get("run_location_gap_profile_allowed"),
+            "pass_location_profile_allowed": di.get("pass_location_profile_allowed"),
+            "positional_receiving_allowed": di.get("positional_receiving_allowed"),
+            "explosive_pass_20plus_rate": di.get("explosive_pass_20plus", {}).get("per_pass_play"),
+            "explosive_rush_10plus_rate": di.get("explosive_rush_10plus", {}).get("per_rush_play"),
+            "sacks_per_dropback_faced": di.get("sacks_per_dropback_faced"), "qb_hits_recorded": di.get("qb_hits_recorded"),
+            "early_season_ftn_blitz_context": di.get("early_season_ftn_blitz_context"),
+            "unavailable": {"blitz_rate": di.get("blitz_rate_note"), "true_pressure_rate": di.get("pressure_note"), "coverage_shell": di.get("coverage_note")},
+        },
+        "interpretation_guard": "Observed team-level rates are descriptive, not player-level assignments or causal matchup effects. No projection changes.",
+        "projection_effect": "none",
+    }
+
+
+def breakdown_sunday(doc, cards, forecast_at=FORECAST_AT, team_style=None):
+    try:
+        prompt = load_prompt()
+    except FileNotFoundError as exc:
+        # The explanation packet may still render, but the missing prompt is
+        # visible as a blocker. Mandatory recall below remains fail-closed.
+        prompt = {
+            "state": "unavailable",
+            "path": str(getattr(exc, "filename", "")),
+            "error": "required Sunday correlation prompt file is missing",
+            "projection_ready": False,
+        }
     report = isolate(doc)
     games = []
     for game_id, away, home, kickoff, label in SLATE:
@@ -180,6 +246,10 @@ def breakdown_sunday(doc, cards, forecast_at=FORECAST_AT):
             "sides": sides,
             "assessment": " ".join([_read(sides[away]), _read(sides[home]), *offense_note])
             or "No applied memory.",
+            "team_style_matchups": {
+                away: _style_matchup(team_style, away, home),
+                home: _style_matchup(team_style, home, away),
+            },
             "coverage_invented": False,
             "projection_ready": False,
         })
@@ -195,17 +265,24 @@ def breakdown_sunday(doc, cards, forecast_at=FORECAST_AT):
         },
         "sources": source_checklist(),
         "required_sources": list(SOURCES),
+        "team_style_memory": {
+            "state": "present_research_only" if team_style else "unavailable",
+            "source_window": f"Weeks {team_style.get('week_start')}-{team_style.get('week_end')} {team_style.get('season')}" if team_style else None,
+            "source_sha256": team_style.get("source_sha256") if team_style else None,
+            "projection_effect": "none",
+            "note": "Descriptive, source-hashed team/player tendencies are attached per matchup; unavailable charting fields remain unavailable." if team_style else "No team-style evidence file supplied.",
+        },
         "games": games,
         "automatic_recall": True,
         "projection_ready": False,
     }
 
 
-def prepare(doc, cards, forecast_at=FORECAST_AT):
+def prepare(doc, cards, forecast_at=FORECAST_AT, team_style=None):
     """Force-feed transfers, turn proven misses into the other call, then break the slate down."""
     promote_eligible(doc)
     correct_misses(doc)
-    return breakdown_sunday(doc, cards, forecast_at)
+    return breakdown_sunday(doc, cards, forecast_at, team_style)
 
 
 def _cards(path):
@@ -217,17 +294,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--ledger", required=True)
     parser.add_argument("--identity", required=True)
+    parser.add_argument("--team-style", help="Research-only Week 1-13 team style memory JSON")
     parser.add_argument("--out")
+    parser.add_argument("--forecast-at", default=FORECAST_AT)
     args = parser.parse_args(argv)
     doc = load(args.ledger)
-    packet = prepare(doc, _cards(args.identity))
+    team_style = _read_json(args.team_style) if args.team_style else None
+    packet = prepare(doc, _cards(args.identity), forecast_at=args.forecast_at, team_style=team_style)
     text = json.dumps(packet, indent=2, sort_keys=True)
     if args.out:
         Path(args.out).write_text(text + "\n")
     print(json.dumps({
         "games": len(packet["games"]),
         "quarantine": packet["quarantine"],
-        "prompt": packet["prompt"]["sha256"],
+        "prompt": packet["prompt"].get("sha256"),
+        "prompt_state": packet["prompt"].get("state", "available"),
         "projection_ready": False,
     }, sort_keys=True))
     return packet
