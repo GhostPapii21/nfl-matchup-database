@@ -65,31 +65,58 @@ Held-out log loss vs FanDuel (negative = better):
 That is the core answer. Every layer we add is built from the same public stats FanDuel already uses. On volume, the
 part that matters most, the book is ahead of us. Layers on top can't fix that.
 
-## Leads to track live (not proven: about 80 cells were looked at, so some will be chance)
-- Yards median gap ≥ 15 at the early line: 51 bets, 72.5% (overs 71%, unders 75%). Many unders are depth WRs with a
-  median of 0 against lines of 15.5-20.5. At ±10 it is only 53%, so it is not monotone.
-- Fade target spikes: last-3 targets ≥ 1.5 above season → under hit 62% in both markets (n=34).
-- W_vol (`p_eq`) yards edge ≥ 8 pts at the close: 60 bets, 63%, ROI +20% [+2, +35]. The earlier all-books test (`research/book_test_2026-12-02`)
-  did not clear 0 for W_vol.
+## Follow-up 2026-12-12: the same tests on 2024-25 (9,569 graded FanDuel lines)
+The repo already holds FanDuel receiving yards and receptions lines for 2024 (270 games) and 2025 (266 games), saved
+from The Odds API about 14 minutes before kickoff (`data/historical/odds_canonical/blitz_v2/raw_oddsapi`). That is
+12x the 2026 sample. These are closing lines only, so no CLV here. `hist_build.py` → `hist_rows.csv`,
+`hist_analyze.py` → `hist_results.json`. Dev = 2024 (4,779 lines, 238 games), held-out = 2025 (4,790 lines, 234 games).
+The model is the same volume-first model, fed only season-to-date games before each week.
+
+| Test (held-out 2025 unless noted) | Result | Verdict |
+|---|---|---|
+| From-scratch model vs FanDuel, log loss | worse by +.040 (yds) and +.057 (rec), CIs exclude 0, both seasons | book wins |
+| No-vig threshold bets (threshold chosen on 2024) | yds 3 pts: 1,895 bets 49.3%, ROI −6.6% [−10, −3]; rec 12 pts: 833 bets 49.6%, ROI −7.5% [−13, −2] | loses, CI below 0 |
+| Every threshold 3-16 pts, both markets, both seasons | ROI −3% to −10% | no threshold works |
+| Line-anchored model, log loss vs FanDuel | yds −.0016 [−.0028, −.0005]; rec −.0001 [−.002, +.002] | tiny gain on yards only |
+| Anchored yards bets, edge ≥ 2 pts | 463 bets (401 unders), 55.7% [51.7, 59.6], ROI +5.5% [−1.5, +13] | best result, CI crosses 0 |
+| Anchored receptions bets ≥ 4 pts | 419 bets 46.3%, ROI −12.9% [−20, −6] | loses |
+| Targets: model vs line-implied MAE | targets 2.11 vs 1.98; receptions 1.62 vs 1.53 (CIs exclude 0, both seasons) | line knows volume better |
+| (actual − line) on (model − line) | slope −0.13 [−0.24, −0.01] rec; −0.04 targets | our disagreement is noise or worse |
+| Blanket unders | unders hit 52-55%, but FanDuel prices them at −110 to −120: ROI −1.6% to +1.9%, CIs cross 0 | priced in |
+
+**The leads from the 2026 sample, checked on 2024-25:**
+- **Yards median gap ≥ 15: dead.** 2024 overs 42.4% (ROI −19%), 2025 overs 44.9% (−15%), both CIs below 0. Unders
+  were break-even. The 72% on 51 bets in 2026 was luck.
+- **Fade a target spike (last 3 games ≥ 1.5 targets above the season average) → under: mixed.** 2025 yards unders
+  59.5% n=215, ROI +12.7% [+3, +22]; ≥ 2.5 above: 62.9% n=70. But 2024 was 53.0% (+1%) for yards and 49.2% (−8%) for
+  receptions. It failed in the dev season, so it is not proven. Track it live; do not bet it yet.
+- **W_vol at 8+ pts:** can't be tested here (no engine rows for 2024-25).
+
+**What the bigger sample settles:** the 2026 conclusions hold with 12x the data. A model rebuilt from public stats
+loses to FanDuel's closing line, and no threshold fixes it. The line predicts targets better than we do. Starting
+from the line and nudging it is the only version that doesn't lose, and its best case (+5.5% on yards bets, 87% of them
+unders) is not proven. The edge is not in the closing-line math. It has to come from earlier lines (CLV, which
+we can only measure on 2026 snapshots) or from news FanDuel hasn't priced yet.
 
 ## What to change
-1. **Bet early, grade by CLV.** Props are up ~83 h before kickoff. Take model leans on the Thursday/Friday line. Stop
-   acting on model-vs-line gaps in the last hours: that is where the model loses. Log the early and closing price of every
-   lean and report average CLV each week. It settles in weeks, while hit rate needs a season.
-2. **Anchor on the line.** Start from FanDuel's no-vig probability. Let only a few features shift it: median gap, target
-   trend (fade), and news. Stop rebuilding the line from scratch.
-3. **The missing input is news, not math.** The line beats us on volume. Our only realistic volume edge is knowing
-   about inactives or a role change before FanDuel moves. That means the post-inactives re-run (~90 min before
-   kickoff), and comparing against the snapshot just before the news.
-4. **Get more lines.** n per strategy needed at −110: 2-pt edge ≈ 1,700 bets, 3-pt ≈ 750, 5-pt ≈ 270. We have
-   30 games with open/close history. Keep the snapshot workflow running every week. A paid historical props archive
-   (2023-25) would get to that size; otherwise it takes most of a season.
+1. **Bet early, grade by CLV.** Props are up ~83 h before kickoff. Take leans on the Thursday/Friday line. Stop
+   acting on model-vs-line gaps near kickoff: 2024-25 shows that loses 6-10% at every threshold. Log the early and
+   closing price of every lean and report average CLV each week (`market_scanner` on PR #214 has the tracker).
+2. **Anchor on the line.** Start from FanDuel's no-vig probability. Drop the median-gap rule (dead on 2024-25).
+   Keep the target-spike fade as a tracked challenger only.
+3. **The missing input is news, not math.** Our only realistic volume edge is knowing about inactives or a role
+   change before FanDuel moves: the post-inactives re-run (~90 min before kickoff), compared against the snapshot
+   just before the news.
+4. **Sample size.** 2024-25 gives ~4,800 lines per season at the close, enough to prove or kill a 3-pt edge. For
+   early-line CLV we still only have 2026 (snapshots from week 10). The 3-hourly snapshot workflow on main keeps adding to it.
 
 ## Reproduce
 ```
 git fetch --shallow-since=2026-10-20 origin main
-pip install pyarrow scipy
+pip install pyarrow scipy pandas
 python3 research/edge_vs_market_2026-12-05/build_snapshots.py   # snapshots.csv
 python3 research/edge_vs_market_2026-12-05/features.py          # rows.csv (~10 s)
 python3 research/edge_vs_market_2026-12-05/analyze.py           # results.json (~3 min, bootstraps)
+python3 research/edge_vs_market_2026-12-05/hist_build.py        # hist_rows.csv, 2024-25 (~1 min)
+python3 research/edge_vs_market_2026-12-05/hist_analyze.py      # hist_results.json (~15 s)
 ```
