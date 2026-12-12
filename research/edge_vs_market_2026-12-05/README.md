@@ -98,6 +98,55 @@ from the line and nudging it is the only version that doesn't lose, and its best
 unders) is not proven. The edge is not in the closing-line math. It has to come from earlier lines (CLV, which
 we can only measure on 2026 snapshots) or from news FanDuel hasn't priced yet.
 
+## Follow-up 2026-12-12 (2): injury and inactive check before betting
+Rico's point: an early bet only holds if the player's role holds to Sunday, so the injury read comes first.
+`injury_build.py` joins the nflverse injury reports (final game status, final practice status, injury type) and
+season-to-date baselines (targets, target share, snap share) to the 2024-25 FanDuel lines; `injury_analyze.py` →
+`injury_results.json`; `injury_2026_check.py` repeats it on 2026 weeks 10-12. Closing lines (~14 min before kickoff),
+CIs are 90% game-cluster bootstraps. Limitation: nflverse keeps one report per player-week, so the Wed-Thu-Fri trend
+is reduced to the last practice status.
+
+**1. Will he play?** WR/TE/RB, 2024-25 (all listings, not only props):
+| Status (final practice) | n | Played |
+|---|---|---|
+| Questionable, full practice | 173 | 65% |
+| Questionable, limited | 406 | 61% |
+| Questionable, DNP | 100 | 48% |
+| Questionable, hamstring (any practice) | 73 | 48% |
+| Doubtful (any) | 90 | 0% |
+Props on players who don't play are voided, so the betting question is workload when they do.
+
+**2. Questionable and played (450 props, 230 player-games):** snap share −4.3 pts vs his baseline [−6.2, −2.3],
+targets 95% of baseline [89%, 101%]. Q with a full or DNP final practice: targets ~85% of baseline. FanDuel already
+shades these lines (line = 0.89x our baseline projection vs 0.94x for unlisted players). Unders +1.3% ROI [−9, +11]:
+**priced in, no edge.** Their overs lose (receptions −18% [−29, −7]). The 2026 data agrees: the line drops 2 pts of
+probability toward the under between the early line and the close for Q players. FanDuel reacts to the Q tag.
+
+**3. Practice report only, no game designation (on Wed-Fri report, cleared for Sunday): the one gap FanDuel leaves.**
+| Sample | Props | Unders hit | Under ROI |
+|---|---|---|---|
+| 2024 | 908 | 52.9% | −0.9% |
+| 2025 | 892 | 59.6% | +11.4% |
+| 2024-25 pooled | 1,800 | 56.2% | **+5.2% [+0.4, +9.9]** |
+| 2026 wk10-12 | 161 | 57.8% | +5.7% |
+- Unlisted players: unders 50-52%, ROI −3% to −6%.
+- FanDuel does not move these lines: 2026 early-to-close move +0.25 pts (toward the over). The market treats "full
+  practice by Friday" as healthy. These players' yards came in at 0.83x baseline while the line sat at 0.92x.
+- By injury: hamstring (127 props) unders 67% in 2024 and 71% in 2025 (ROI +26%, +33%); ankle (202) 64% and 60%
+  (+22%, +14%). These are subgroups picked after looking at about 10 injury types, and 2026 has only 26 such props
+  (42%). Treat them as the strongest candidates, not proven.
+
+**4. A key WR/TE (≥ 20% target share) out or doubtful:** teammates' targets rise 34% [24%, 45%] (WR +43%, TE +40%,
+RB +13%), snaps +7 pts. FanDuel raises their lines to 1.10x baseline. Actual came in at 1.20x, so it under-adjusts a
+little. Overs: WR teammates 50% (ROI −5%, priced), **TE teammates 58.8% n=102, ROI +11% [−8, +31]** (not proven).
+
+**What this means for the early-bet workflow**
+- Fold the report in before any lean: Doubtful = skip; Questionable = skip overs, workload ~95% of targets and −4 pts
+  snaps; a teammate WR1/TE1 out = +34% targets for the rest, mostly priced for WRs but not fully for TEs.
+- The tested gap is the player who was on the practice report and then cleared. FanDuel prices him as fully healthy.
+  It needs the Friday report, so the bet goes in Friday or Saturday, not Tuesday. Track it as a challenger (pooled
+  +5.2%, CI above 0 on 1,800 bets, one flat season).
+
 ## What to change
 1. **Bet early, grade by CLV.** Props are up ~83 h before kickoff. Take leans on the Thursday/Friday line. Stop
    acting on model-vs-line gaps near kickoff: 2024-25 shows that loses 6-10% at every threshold. Log the early and
@@ -119,4 +168,7 @@ python3 research/edge_vs_market_2026-12-05/features.py          # rows.csv (~10 
 python3 research/edge_vs_market_2026-12-05/analyze.py           # results.json (~3 min, bootstraps)
 python3 research/edge_vs_market_2026-12-05/hist_build.py        # hist_rows.csv, 2024-25 (~1 min)
 python3 research/edge_vs_market_2026-12-05/hist_analyze.py      # hist_results.json (~15 s)
+python3 research/edge_vs_market_2026-12-05/injury_build.py      # injury_rows.csv
+python3 research/edge_vs_market_2026-12-05/injury_analyze.py    # injury_results.json
+python3 research/edge_vs_market_2026-12-05/injury_2026_check.py <injuries_2026.parquet from nflverse releases>
 ```
