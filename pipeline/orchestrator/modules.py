@@ -210,6 +210,18 @@ def sim_v6_contract(call: GameCall) -> ModuleResult:
     }, warnings=["tools/sim_v6.py is absent; no substitute engine was run"])
 
 
+def ai_intelligence(call: GameCall) -> ModuleResult:
+    import json
+    from pipeline.ai_intelligence import compile_packet
+    def optional(path):
+        p=ROOT/path
+        return json.loads(p.read_text()) if p.is_file() else None
+    gid=call.game_id
+    doc=compile_packet(call.packet,optional(f"dashboard/data/{gid}.json"),
+        optional(f"dashboard/engine_feed/{gid}.json"),optional(f"pregame/direct_lines/{gid}.json"),as_of=call.as_of)
+    return ModuleResult(status="PARTIAL",output=doc,warnings=doc["limitations"])
+
+
 def default_registry() -> list[ModuleSpec]:
     """Existing modules only. Independent work depends on game identity and fans out together."""
     identity = ("game_identity",)
@@ -254,6 +266,11 @@ def default_registry() -> list[ModuleSpec]:
             inputs=("pregame packet", "known_flags", "engine config"),
             freshness=("official_inactives", "four_book_prices"),
             output_contract="pipeline.sim100k.preflight gates; engine not invoked",
+        ),
+        ModuleSpec(
+            "ai_intelligence", "adapter", ai_intelligence, depends_on=identity, timeout_sec=20, retries=0,
+            inputs=("pregame packet", "dashboard board", "engine feed", "direct book snapshot"),
+            output_contract="ai-matchup-intelligence/1; research-only evidence and gap inventory",
         ),
         ModuleSpec(
             "sim_v6_contract", "stub", sim_v6_contract, depends_on=identity, timeout_sec=5, retries=0,

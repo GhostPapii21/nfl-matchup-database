@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_NO_DET",
+ "week": 1,
+ "away": "NO",
+ "home": "DET",
+ "score": "NO 30.0 - DET 31.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "KC4OW2m3hjs",
+  "published_at_utc": "2026-09-13T21:06:11Z",
+  "tactical_lines": [
+   {
+    "label": "unknown_label",
+    "text": "Unknown**: Saints secondary pre-snap deep coverage structure (off-screen at snap)."
+   },
+   {
+    "label": "observed",
+    "text": "Play Type**: Power/lead interior run."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane**: Off-tackle / C-gap right, behind tight end Sam LaPorta and tackle Penei Sewell."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Box**: Heavy goal-line front by New Orleans (8+ in the box)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Lions deployed a heavy goal-line personnel package (multiple tight ends/extra linemen)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin**: Defensive end edge rush around the right tackle (beating Penei Sewell off the edge)."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage**: Man-to-man coverage (cornerback Quincy Riley trailing St. Brown with inside leverage)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Cover 1 or Cover 0 based on tight man trail with no underneath safety bracket."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Perimeter seal blocking secured by the tight end and climbing guard."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage**: Tight press-man by Rock Ya-Sin."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred**: Single-high or zero safety assistance due to goal-line spacing."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage**: Man-to-man coverage (safety/corner trailing over top)."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NO": {
+    "plays": 88,
+    "epa_play": 0.066,
+    "success": 0.455,
+    "third_down": "8/19",
+    "pressure_rate_allowed": 0.138,
+    "blitz_rate_faced": 0.323,
+    "rush_ypc": 3.78,
+    "avg_box_vs_run": 6.74,
+    "play_action_rate": 0.154,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "08:49",
+      "down": 1,
+      "yds": 47,
+      "desc": "(8:49) 6-T.Shough pass deep right to 12-C.Olave to DET 32 for 47 yards (4-D.Reed)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:23",
+      "down": 2,
+      "yds": 42,
+      "desc": "(1:23) (Shotgun) 6-T.Shough pass deep middle to 12-C.Olave to DET 9 for 42 yards (4-D.Reed) [97-A.Hutchinson]. NO-12-C.Olave was injured during the play. Penalt"
+     },
+     {
+      "qtr": 4,
+      "clock": "10:03",
+      "down": 3,
+      "yds": 31,
+      "desc": "(10:03) (Shotgun) 6-T.Shough pass deep right to 14-D.Vele to DET 16 for 31 yards (12-T.Harper)."
+     },
+     {
+      "qtr": 5,
+      "clock": "01:53",
+      "down": 1,
+      "yds": 27,
+      "desc": "(1:53) (Shotgun) 6-T.Shough pass deep right to 83-J.Johnson pushed ob at DET 8 for 27 yards (12-T.Harper)."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 77,
+    "epa_play": 0.015,
+    "success": 0.494,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.195,
+    "blitz_rate_faced": 0.22,
+    "rush_ypc": 4.53,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.341,
+    "explosives": [
+     {
+      "qtr": 5,
+      "clock": "06:19",
+      "down": 2,
+      "yds": 22,
+      "desc": "(6:19) (Shotgun) 16-J.Goff pass deep left to 1-J.Williams ran ob at NO 5 for 22 yards."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:11",
+      "down": 2,
+      "yds": 21,
+      "desc": "(6:11) 0-J.Gibbs right end to NO 24 for 21 yards (23-J.Blackmon). DET-73-C.Mahogany was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:08",
+      "down": 1,
+      "yds": 18,
+      "desc": "(14:08) 0-J.Gibbs left guard to NO 12 for 18 yards (23-J.Blackmon; 1-K.McKinstry)."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:34",
+      "down": 1,
+      "yds": 15,
+      "desc": "(7:34) 0-J.Gibbs left tackle pushed ob at NO 35 for 15 yards (21-J.Reid)."
+     }
+    ]
+   }
+  }
+ }
+}

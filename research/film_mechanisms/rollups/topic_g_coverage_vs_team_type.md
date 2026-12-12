@@ -1,0 +1,67 @@
+# g_coverage_vs_team_type — wk1-12 2026 (shadow, quarantined)
+
+- [league:off_type_depth] Pressure-call proxy for coverage (blitz = fewer in coverage): deep-aDOT no-blitz EPA/db +0.099 (n=4553); deep-aDOT blitz EPA/db +0.051 (n=2120); short-aDOT no-blitz EPA/db +0.008 (n=4522); short-aDOT blitz EPA/db -0.042 (n=1966). Actual shells (Cover 1/2/3/4/6, man vs zone) are unknown in 2026 data; film frames rarely show the full shell.
+- [league:off_type_mobile] Pressure-call proxy for coverage (blitz = fewer in coverage): scramble-high no-blitz EPA/db +0.036 (n=4496); scramble-high blitz EPA/db +0.015 (n=2041); scramble-low no-blitz EPA/db +0.070 (n=4579); scramble-low blitz EPA/db -0.003 (n=2045). Actual shells (Cover 1/2/3/4/6, man vs zone) are unknown in 2026 data; film frames rarely show the full shell.
+- [league:off_type_pa] Pressure-call proxy for coverage (blitz = fewer in coverage): PA-heavy no-blitz EPA/db +0.072 (n=4487); PA-heavy blitz EPA/db +0.005 (n=2038); PA-light no-blitz EPA/db +0.035 (n=4588); PA-light blitz EPA/db +0.007 (n=2048). Actual shells (Cover 1/2/3/4/6, man vs zone) are unknown in 2026 data; film frames rarely show the full shell.
+- [ARI] ARI defense: EPA/db allowed +0.19 when blitzing (130) vs +0.27 sending 4 or fewer without blitz (263); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [ARI] DET 1st & 10 from shotgun with receivers spread wide vs ARI's 6-man box and soft deep alignment.
+- [ATL] ATL defense: EPA/db allowed -0.03 when blitzing (108) vs +0.11 sending 4 or fewer without blitz (304); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [BAL] BAL defense: EPA/db allowed -0.02 when blitzing (140) vs +0.10 sending 4 or fewer without blitz (297); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [BAL] CLE 3rd & 6: BAL drops 7 with a 4-man rush; CLE throw falls short of the marker.
+- [BAL] Telestrated pre-snap: a circled defender aligned in the box over the slot; the clip breaks down one player's matchup rather than the full game.
+- [BUF] BUF defense: EPA/db allowed -0.01 when blitzing (158) vs -0.03 sending 4 or fewer without blitz (284); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [BUF] LAC receiver working against a BUF defender in man trail coverage near the sideline.
+- [CAR] CAR defense: EPA/db allowed -0.06 when blitzing (128) vs +0.07 sending 4 or fewer without blitz (314); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [CHI] CHI defense: EPA/db allowed -0.01 when blitzing (135) vs -0.07 sending 4 or fewer without blitz (254); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [CHI] GB 2nd & 5 from shotgun; CHI two-high shell visible deep.
+- [CHI] NE 3rd & 12 at 14-27: CHI two-deep coverage behind a 4-man rush.
+- [CIN] CIN defense: EPA/db allowed +0.07 when blitzing (79) vs +0.01 sending 4 or fewer without blitz (354); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [CIN] JAX 3rd & 9, shotgun with 3 receivers to one side; CIN shows two deep safeties (two-high shell visible).
+- [CIN] JAX 3rd & 10 completed into the middle of the field between CIN zone defenders (JAX 16, CIN 10).
+- [CLE] CLE defense: EPA/db allowed -0.09 when blitzing (113) vs +0.03 sending 4 or fewer without blitz (289); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [CLE] PIT 3rd & 5 from shotgun spread; CLE plays off coverage with the rush.
+- [DAL] DAL defense: EPA/db allowed +0.16 when blitzing (96) vs +0.18 sending 4 or fewer without blitz (343); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [DAL] ARI 1st & 10 trailing 10-17: DAL plays deep zone with safeties at 12+ yards.
+- [DEN] DEN defense: EPA/db allowed -0.08 when blitzing (156) vs +0.06 sending 4 or fewer without blitz (286); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [DET] DET defense: EPA/db allowed -0.02 when blitzing (131) vs +0.15 sending 4 or fewer without blitz (348); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [GB] GB defense: EPA/db allowed -0.09 when blitzing (152) vs -0.00 sending 4 or fewer without blitz (275); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [GB] DAL dropback vs GB 4-man rush, pocket intact; GB won with coverage, not blitz, on this snap.
+- [GB] DET offense in shotgun with receivers wide; GB shows a light box.
+- [HOU] HOU defense: EPA/db allowed +0.12 when blitzing (97) vs -0.02 sending 4 or fewer without blitz (320); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [HOU] LAC 3rd & 4 trailing 9-24: HOU defenders closing in zone underneath.
+- [HOU] LAC 1st & 10 at 9-31 vs HOU deep zone alignment.
+- [HOU] HOU defenders spread in coverage on a BUF snap in the red zone; tight camera hides the shell.
+- [IND] IND defense: EPA/db allowed +0.06 when blitzing (83) vs +0.08 sending 4 or fewer without blitz (309); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [IND] DAL 3rd & 4 from shotgun; IND plays a 6-man box with deep safeties.
+- [JAX] JAX defense: EPA/db allowed -0.17 when blitzing (134) vs -0.01 sending 4 or fewer without blitz (287); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [JAX] JAX defensive back in tight trail coverage on a PHI receiver on the sideline: JAX contested outside throws.
+- [KC] KC defense: EPA/db allowed -0.08 when blitzing (113) vs -0.10 sending 4 or fewer without blitz (300); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [KC] LAC 3rd & 4 trailing 3-16: KC defenders spread across the field in zone depth.
+- [KC] NYJ 1st & 10 at 12-28: KC plays soft zone with safeties deep.
+- [LA] LA defense: EPA/db allowed -0.01 when blitzing (106) vs -0.13 sending 4 or fewer without blitz (275); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [LA] NYG 2nd & 14 after a loss: LA defenders keep everything in front (deep zone depth).
+- [LA] BUF 1st & 10, spread formation; LA shows two deep safeties.
+- [LA] LAC 1st & 10 trailing 9-17: LA defense in two-deep zone.
+- [LAC] LAC defense: EPA/db allowed +0.05 when blitzing (87) vs +0.11 sending 4 or fewer without blitz (266); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [LV] LV defense: EPA/db allowed +0.10 when blitzing (119) vs +0.19 sending 4 or fewer without blitz (298); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [MIA] MIA defense: EPA/db allowed +0.07 when blitzing (74) vs +0.15 sending 4 or fewer without blitz (270); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [MIA] NE receiver open in the flat behind MIA's underneath zone.
+- [MIN] MIN defense: EPA/db allowed -0.10 when blitzing (259) vs -0.09 sending 4 or fewer without blitz (103); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [MIN] Telestrator circle on a MIN defender's alignment pre-snap; breakdown of one matchup.
+- [MIN] DET 2nd & 6 vs MIN defense showing a two-deep look.
+- [NE] NE defense: EPA/db allowed +0.09 when blitzing (135) vs +0.07 sending 4 or fewer without blitz (258); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [NE] GB receiver catching over the middle with an NE defender diving: middle of the field open vs NE.
+- [NO] NO defense: EPA/db allowed -0.01 when blitzing (141) vs +0.12 sending 4 or fewer without blitz (245); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [NYG] NYG defense: EPA/db allowed -0.04 when blitzing (153) vs +0.04 sending 4 or fewer without blitz (251); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [NYJ] NYJ defense: EPA/db allowed +0.11 when blitzing (146) vs +0.09 sending 4 or fewer without blitz (266); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [PHI] PHI defense: EPA/db allowed +0.24 when blitzing (100) vs +0.08 sending 4 or fewer without blitz (319); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [PHI] PHI defenders pressed at the line on LA receivers (press-man look) with LA trailing 10-20.
+- [PHI] NYG 2nd & 7 pass with PHI in two-deep zone.
+- [PIT] PIT defense: EPA/db allowed +0.16 when blitzing (125) vs -0.11 sending 4 or fewer without blitz (305); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [SEA] SEA defense: EPA/db allowed -0.17 when blitzing (92) vs -0.04 sending 4 or fewer without blitz (302); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [SEA] ARI 1st & 10 trailing: SEA safeties deep, rally to the catch.
+- [SF] SF defense: EPA/db allowed +0.05 when blitzing (127) vs -0.02 sending 4 or fewer without blitz (309); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [TB] TB defense: EPA/db allowed -0.19 when blitzing (171) vs +0.03 sending 4 or fewer without blitz (224); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).
+- [TEN] TEN defense: EPA/db allowed +0.32 when blitzing (105) vs +0.21 sending 4 or fewer without blitz (305); its better call so far is no-blitz. Coverage shell behind it: unknown (no shell labels).
+- [TEN] IND 2nd & 10 trailing 20-26 late: TEN drops into zone with 4 rushers.
+- [WAS] WAS defense: EPA/db allowed +0.00 when blitzing (193) vs +0.09 sending 4 or fewer without blitz (252); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).

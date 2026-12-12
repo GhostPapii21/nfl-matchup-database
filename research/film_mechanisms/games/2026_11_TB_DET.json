@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_11_TB_DET",
+ "week": 11,
+ "away": "TB",
+ "home": "DET",
+ "score": "TB 21.0 - DET 31.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "PWphJLZ89e4",
+  "published_at_utc": "2026-11-22T21:34:27Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:** Tampa Bay runs play-action boot/rollout. Detroit defensive line penetrates immediately. Baker Mayfield is sacked from behind, fumbling; Tampa Bay recovers for a heavy loss (2nd & 19)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:** Detroit 4-man front wins quickly off edge/interior, collapsing the roll pocket."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Mayfield throws a quick underneath checkdown/screen to RB Kenneth Gainwell. Detroit rallies for an open-field tackle at the TB 37."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd-down pass attempt. Detroit applies interior/edge pressure, collapsing the pocket. Mayfield scrambles up the middle, tackled short around the TB 39."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics/Routes:** Detroit sends motion out of the backfield to vacate coverage. Goff drops back against a 4-man rush and hits TE Sam LaPorta over the middle on an intermediate seam/crossing route."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Protection:** DT Vita Vea gets strong interior penetration/push into Goff\u2019s lap. Goff\u2019s pass attempt is batted down at the line of scrimmage."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics/Routes:** TB runs a swing/screen pass to Gainwell out of motion behind perimeter blocking for a 14-yard explosive gain and a 1st down across midfield."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Quick intermediate toss to TE LaPorta for an 11-yard first down gain near midfield."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Play-action intermediate strike over the middle to Amon-Ra St. Brown; LB Alex Anzalone in primary shallow coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Red Zone / Scoring Play:** Detroit sets up in empty/spread look. Amon-Ra St. Brown runs an out/corner route to the front pylon; Goff delivers a 13-yard touchdown pass."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Mayfield targets TE Cade Otton on an underneath crosser to convert the 3rd down to the TB 35."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Protection:** Detroit brings a blitz/pressure package. DB Chuck Clark rushes unblocked or beats protection off the edge to sack Mayfield for a 9-yard loss."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TB": {
+    "plays": 68,
+    "epa_play": 0.091,
+    "success": 0.485,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.111,
+    "blitz_rate_faced": 0.222,
+    "rush_ypc": 3.65,
+    "avg_box_vs_run": 7.0,
+    "play_action_rate": 0.089,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:10",
+      "down": 2,
+      "yds": 23,
+      "desc": "(:10) (Shotgun) 6-B.Mayfield pass deep right to 17-T.Hurst for 23 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:00",
+      "down": 1,
+      "yds": 23,
+      "desc": "(5:00) 7-B.Irving up the middle pushed ob at DET 14 for 23 yards (23-R.Ya-Sin)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:26",
+      "down": 2,
+      "yds": 14,
+      "desc": "(10:26) (Shotgun) 1-K.Gainwell right end to DET 42 for 14 yards (32-B.Branch; 36-C.Clark)."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 56,
+    "epa_play": 0.287,
+    "success": 0.607,
+    "third_down": "7/11",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.367,
+    "rush_ypc": 3.88,
+    "avg_box_vs_run": 7.04,
+    "play_action_rate": 0.3,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "09:10",
+      "down": 2,
+      "yds": 57,
+      "desc": "(9:10) (Shotgun) 16-J.Goff pass deep middle to 1-J.Williams for 57 yards, TOUCHDOWN [51-D.Walker]."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:42",
+      "down": 2,
+      "yds": 47,
+      "desc": "(12:42) (Shotgun) 16-J.Goff pass deep right to 87-S.LaPorta pushed ob at TB 39 for 47 yards (23-T.Smith)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:58",
+      "down": 2,
+      "yds": 27,
+      "desc": "(3:58) (Shotgun) 16-J.Goff pass deep left to 89-B.Wright to TB 37 for 27 yards (21-B.Morrison)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:11",
+      "down": 2,
+      "yds": 26,
+      "desc": "(3:11) 0-J.Gibbs up the middle to TB 7 for 26 yards (5-I.Melifonwu)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight_changed": false,
+  "rule": "Cleared means this game's yards beat the average of that player's earlier games. At least three earlier games are required. Weather, sacks, interceptions, and the quarterback who played describe that game. Only the opponent's earlier yards allowed is graded as a pregame claim.",
+  "positions": {
+    "WR": {
+      "games": 351,
+      "cleared": 155,
+      "cleared_rate": 0.442,
+      "holdout_rate": 0.478,
+      "on_a_miss_more_often_than_a_clear": {
+        "hard_defense": {
+          "share_of_misses": 0.505,
+          "share_of_clears": 0.426
+        },
+        "soft_defense": {
+          "share_of_misses": 0.495,
+          "share_of_clears": 0.574
+        },
+        "printed_rain_snow_or_15_mph": {
+          "share_of_misses": 0.179,
+          "share_of_clears": 0.142
+        },
+        "quarterback_was_not_the_prior_leader": {
+          "share_of_misses": 0.189,
+          "share_of_clears": 0.187
+        }
+      }
+    },
+    "TE": {
+      "games": 199,
+      "cleared": 83,
+      "cleared_rate": 0.417,
+      "holdout_rate": 0.306,
+      "on_a_miss_more_often_than_a_clear": {
+        "hard_defense": {
+          "share_of_misses": 0.526,
+          "share_of_clears": 0.53
+        },
+        "soft_defense": {
+          "share_of_misses": 0.474,
+          "share_of_clears": 0.47
+        },
+        "printed_rain_snow_or_15_mph": {
+          "share_of_misses": 0.164,
+          "share_of_clears": 0.157
+        },
+        "quarterback_was_not_the_prior_leader": {
+          "share_of_misses": 0.233,
+          "share_of_clears": 0.133
+        }
+      }
+    },
+    "RB": {
+      "games": 205,
+      "cleared": 89,
+      "cleared_rate": 0.434,
+      "holdout_rate": 0.449,
+      "on_a_miss_more_often_than_a_clear": {
+        "hard_defense": {
+          "share_of_misses": 0.534,
+          "share_of_clears": 0.506
+        },
+        "soft_defense": {
+          "share_of_misses": 0.466,
+          "share_of_clears": 0.494
+        },
+        "printed_rain_snow_or_15_mph": {
+          "share_of_misses": 0.181,
+          "share_of_clears": 0.157
+        },
+        "quarterback_was_not_the_prior_leader": {
+          "share_of_misses": 0.267,
+          "share_of_clears": 0.18
+        }
+      },
+      "rb1_games": 197,
+      "rb2_games": 8,
+      "rb1_cleared_rate": 0.426,
+      "rb2_cleared_rate": 0.625
+    }
+  },
+  "quarterback": {
+    "games": 211,
+    "cleared_rate": 0.498,
+    "holdout_rate": 0.5,
+    "on_a_miss_more_often_than_a_clear": {
+      "sacks_above_his_own_average": {
+        "share_of_misses": 0.434,
+        "share_of_clears": 0.41
+      },
+      "threw_an_interception": {
+        "share_of_misses": 0.538,
+        "share_of_clears": 0.524
+      },
+      "printed_rain_snow_or_15_mph": {
+        "share_of_misses": 0.16,
+        "share_of_clears": 0.19
+      }
+    },
+    "already_graded": "A quarterback with an above-league prior sack rate did not finish under his own passing average often enough. That lesson stays quarantined."
+  },
+  "depth_chart": {
+    "weeks_the_prior_lead_back_changed": 10,
+    "changes_with_an_average_to_beat": 8,
+    "new_lead_back_cleared_his_own_average": 0.25,
+    "note": "RB1 is whoever had the most rush attempts before that week. A change means a different back held the lead than the week before. This is not an official depth chart."
+  },
+  "lessons": [
+    {
+      "signal_id": "soft_defense_receiver_clears_average",
+      "status": "quarantined",
+      "support_n": 55,
+      "oppose_n": 68,
+      "holdout_brier_candidate": 0.247169,
+      "holdout_brier_baseline": 0.25,
+      "projection_ready": false
+    },
+    {
+      "signal_id": "soft_defense_tight_end_clears_average",
+      "status": "quarantined",
+      "support_n": 27,
+      "oppose_n": 35,
+      "holdout_brier_candidate": 0.260926,
+      "holdout_brier_baseline": 0.25,
+      "projection_ready": false
+    },
+    {
+      "signal_id": "soft_defense_back_clears_average",
+      "status": "quarantined",
+      "support_n": 30,
+      "oppose_n": 32,
+      "holdout_brier_candidate": 0.259036,
+      "holdout_brier_baseline": 0.25,
+      "projection_ready": false
+    }
+  ]
+}

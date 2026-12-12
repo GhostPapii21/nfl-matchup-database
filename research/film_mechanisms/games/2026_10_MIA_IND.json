@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_MIA_IND",
+ "week": 10,
+ "away": "MIA",
+ "home": "IND",
+ "score": "MIA 22.0 - IND 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "8qPlVF26TS4",
+  "published_at_utc": "2026-11-15T21:48:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Dolphins bring four with dynamic rush angles. The right-side pass rush collapses the pocket rapidly against the Colts' right tackle/guard."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Colts rush 4 against a 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes/Tactics:** Dolphins run quick shallow crossing concepts; Kyle McCord takes the underneath checkdown to tight end D.J. Hermon short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Coverage:** Colts rush 4 with zone coverage underneath. Linebacker/safety drops into throwing window; pass tipped/batted down incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Routes:** Play-action rollout; Daniel Jones finds Laquon Treadwell on a crosser over the middle, working against zone coverage for a first-down completion."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Guard and tight end establish seal blocks on the perimeter; Taylor uses a strong stiff-arm on the boundary safety/corner to turn the corner inside the 15-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Dolphins attempt a wide receiver screen into the boundary; Colts linebackers read the release immediately, blow through the perimeter blockers, and tackle for a loss."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Concept:** Double-pass trick play. Backward lateral/screen pass to Malik Washington, who stops and throws a deep post downfield."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Coverage Breakdown:** Jalen Tolbert runs a deep wheel/post behind the Colts safety, who bit hard forward on the initial screen throw, resulting in a wide-open 40-yard touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Dolphins bring 5 rushers (single safety blitz look). Daniel Jones has a clean pocket on a 5-step drop."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Concept:** Inside zone cutback by Gordon; reads the defensive end crashing inside, cuts off the backside tackle into the second level for a 12+ yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action boot/leak. Gordon leaks out into the flat as the primary checkdown, secures a one-handed stab catch, and cuts upfield."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIA": {
+    "plays": 68,
+    "epa_play": -0.087,
+    "success": 0.368,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.195,
+    "blitz_rate_faced": 0.244,
+    "rush_ypc": 2.85,
+    "avg_box_vs_run": 7.0,
+    "play_action_rate": 0.244,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:03",
+      "down": 3,
+      "yds": 38,
+      "desc": "(1:03) (Shotgun) 14-K.McCord pass deep left to 7-C.Douglas pushed ob at IND 6 for 38 yards (33-K.Harris)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:01",
+      "down": 1,
+      "yds": 34,
+      "desc": "(12:01) (Shotgun) 6-M.Washington pass deep right to 1-J.Tolbert for 34 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:07",
+      "down": 2,
+      "yds": 31,
+      "desc": "(14:07) (Shotgun) 14-K.McCord pass deep right to 6-M.Washington pushed ob at IND 33 for 31 yards (0-C.Bynum; 7-C.Ward) [50-B.Boettcher]."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:45",
+      "down": 2,
+      "yds": 22,
+      "desc": "(11:45) (Shotgun) 14-K.McCord pass deep middle to 7-C.Douglas to IND 40 for 22 yards (0-C.Bynum)."
+     }
+    ]
+   },
+   "IND": {
+    "plays": 57,
+    "epa_play": -0.207,
+    "success": 0.404,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.154,
+    "rush_ypc": 5.26,
+    "avg_box_vs_run": 6.39,
+    "play_action_rate": 0.308,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:16",
+      "down": 3,
+      "yds": 30,
+      "desc": "(5:16) (Shotgun) 17-D.Jones pass short right to 16-A.Dulin to IND 43 for 30 yards (3-C.Johnson; 16-M.Taaffe) [78-K.Grant]."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:48",
+      "down": 2,
+      "yds": 23,
+      "desc": "(2:48) 20-S.McGowan right end to MIA 1 for 23 yards (11-D.Trader)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:48",
+      "down": 1,
+      "yds": 22,
+      "desc": "(11:48) (Shotgun) 17-D.Jones pass deep left to 6-A.Gould pushed ob at MIA 48 for 22 yards (16-M.Taaffe)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:59",
+      "down": 1,
+      "yds": 17,
+      "desc": "(3:59) (Shotgun) 28-J.Taylor right guard to MIA 28 for 17 yards (19-K.Louis)."
+     }
+    ]
+   }
+  }
+ }
+}

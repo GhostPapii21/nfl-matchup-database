@@ -1,0 +1,197 @@
+{
+ "game_id": "2026_09_DET_MIA",
+ "week": 9,
+ "away": "DET",
+ "home": "MIA",
+ "score": "DET 19.0 - MIA 9.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Detroit_Lions_vs._Miami_Dolphins_Game_Highlights_NFL_2026_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 738.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   38.5,
+   82.5,
+   118.5,
+   138.5,
+   176.5,
+   226.5,
+   260.5,
+   314.5,
+   354.5,
+   418.5,
+   466.5,
+   506.5,
+   570.5,
+   610.5,
+   666.5,
+   730.5
+  ],
+  "wide_shot_share": 0.374,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Detroit_Lions_vs._Miami_Dolphins_Game_Highlights_NFL_2026_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 466,
+    "obs": "Graphic: MIA red-zone efficiency 0/2 while trailing 3-9: MIA's drives stall inside the 20.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "MIA"
+   },
+   {
+    "t": 418,
+    "obs": "DET ball carrier tackled near the sideline by MIA defenders after a short gain.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "DET"
+   }
+  ],
+  "summary": "DET 6-3, 9-3 with a red-zone efficiency graphic for MIA (0/2) on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "cfpgrM5JfsQ",
+  "published_at_utc": "2026-11-08T21:41:31Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactical plays, lanes, pressure, and explosive plays from the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense (DET):** 3rd & 4. Jared Goff in shotgun. Routes: Amon-Ra St. Brown runs an over/crossing route across the middle past the sticks."
+   },
+   {
+    "label": "unknown",
+    "text": "00:32 \u2013 00:58 (Pressure / Turnovers / Ruling)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense (DET):** 3rd & 3. Shotgun dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge rusher/blitzer generates immediate edge collapse. Defensive tackle/interior rush hits Goff's throwing arm as he attempts to deliver."
+   },
+   {
+    "label": "unknown",
+    "text": "01:28 \u2013 01:44 (Red Zone / Goal Line / Pressure)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense (DET):** 3rd & Goal from the 6. Motion by Sam LaPorta across the formation."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense (MIA):** Miami brings a 5-man pressure. Outside linebacker Josh Uche loops/rushes cleanly off the edge unchecked to track down Goff."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense (DET):** 1st & 10. Play-action dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "03:00 \u2013 03:09 (Interior Blitz / Pressure)"
+   },
+   {
+    "label": "unknown",
+    "text": "Defense (MIA):** 3rd & 7. Miami dials up an overload A-gap/interior blitz, immediately forcing Goff to throw off-platform off his back foot."
+   },
+   {
+    "label": "unknown",
+    "text": "03:38 \u2013 03:49 (Third Down Pressure)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DET": {
+    "plays": 58,
+    "epa_play": 0.001,
+    "success": 0.466,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.25,
+    "blitz_rate_faced": 0.156,
+    "rush_ypc": 3.77,
+    "avg_box_vs_run": 6.58,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:00",
+      "down": 1,
+      "yds": 31,
+      "desc": "(4:00) 16-J.Goff pass deep left to 1-J.Williams pushed ob at MIA 34 for 31 yards (11-D.Trader)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:00",
+      "down": 1,
+      "yds": 16,
+      "desc": "(11:00) Direct snap to 0-J.Gibbs. 0-J.Gibbs left end ran ob at MIA 6 for 16 yards (8-J.Brents)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:28",
+      "down": 1,
+      "yds": 11,
+      "desc": "(7:28) 0-J.Gibbs left tackle to MIA 35 for 11 yards (8-J.Brents; 78-K.Grant)."
+     }
+    ]
+   },
+   "MIA": {
+    "plays": 57,
+    "epa_play": -0.168,
+    "success": 0.316,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.189,
+    "blitz_rate_faced": 0.351,
+    "rush_ypc": 3.5,
+    "avg_box_vs_run": 7.05,
+    "play_action_rate": 0.189,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:55",
+      "down": 4,
+      "yds": 46,
+      "desc": "(14:55) (Punt formation) 48-B.Pinion pass short middle to 30-K.Allen to DET 18 for 46 yards (35-J.Bachie; 17-T.Martin)."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:30",
+      "down": 2,
+      "yds": 20,
+      "desc": "(3:30) (Shotgun) 2-M.Willis pass deep right to 7-C.Douglas to DET 19 for 20 yards (21-R.McCreary; 32-B.Branch)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:46",
+      "down": 2,
+      "yds": 16,
+      "desc": "(2:46) 21-K.Coleman left end to DET 49 for 16 yards (30-K.Dorsey)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:45",
+      "down": 3,
+      "yds": 11,
+      "desc": "(:45) (Shotgun) 0-O.Gordon up the middle to DET 34 for 11 yards (36-C.Clark)."
+     }
+    ]
+   }
+  }
+ }
+}

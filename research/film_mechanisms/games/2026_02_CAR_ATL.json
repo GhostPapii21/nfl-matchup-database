@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_02_CAR_ATL",
+ "week": 2,
+ "away": "CAR",
+ "home": "ATL",
+ "score": "CAR 34.0 - ATL 3.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6zdUT_bY1Gg",
+  "published_at_utc": "2026-09-20T20:29:58Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Offensive Concept:** Play-action bootleg right. QB keeps on an edge rollout."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard pass rush, no immediate interior/edge penetration."
+   },
+   {
+    "label": "observed",
+    "text": "Offensive Play:** QB scramble right under pressure, throwaway incomplete out of the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "Pass Concept:** Quick sprint/motion release out of the backfield flat by Chuba Hubbard."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure:** 4-man rush. Immediate interior penetration from the defensive tackle (#92) flushing Young right."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Look-in/slant between the numbers to tight end Kyle Pitts."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Contested catch/tight man coverage by defensive back; PBU/drop forced at contact."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone run between center and right guard."
+   },
+   {
+    "label": "observed",
+    "text": "Offensive Concept:** Reverse/jet motion sweep to wide receiver Drake London behind pulling blocks."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end executes an inside counter/edge bend, taking Young down for a sack."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Defensive tackle generates interior push; QB escapes with a spin move left."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Edge pressure forces QB scramble."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CAR": {
+    "plays": 65,
+    "epa_play": 0.055,
+    "success": 0.4,
+    "third_down": "6/14",
+    "pressure_rate_allowed": 0.15,
+    "blitz_rate_faced": 0.275,
+    "rush_ypc": 2.64,
+    "avg_box_vs_run": 6.8,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:48",
+      "down": 2,
+      "yds": 55,
+      "desc": "(:48) (Shotgun) 9-B.Young pass deep middle to 17-X.Legette to ATL 10 for 55 yards (21-M.Hughes)."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:43",
+      "down": 2,
+      "yds": 28,
+      "desc": "(11:43) (Shotgun) 9-B.Young pass deep left to 4-T.McMillan pushed ob at ATL 24 for 28 yards (26-C.Henderson)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:17",
+      "down": 1,
+      "yds": 27,
+      "desc": "(8:17) 9-B.Young pass deep left to 4-T.McMillan to ATL 36 for 27 yards (31-X.Watts)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:03",
+      "down": 2,
+      "yds": 26,
+      "desc": "(12:03) (Shotgun) 9-B.Young pass deep right to 4-T.McMillan to ATL 5 for 26 yards (24-Aj.Terrell). PENALTY on ATL-95-G.Dexter, Roughing the Passer, 3 yards, enf"
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 69,
+    "epa_play": -0.382,
+    "success": 0.304,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.512,
+    "rush_ypc": 4.32,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.171,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:57",
+      "down": 2,
+      "yds": 11,
+      "desc": "(1:57) 7-Bi.Robinson left tackle to CAR 29 for 11 yards (58-B.Okereke)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:29",
+      "down": 1,
+      "yds": 11,
+      "desc": "(8:29) 7-Bi.Robinson up the middle to CAR 42 for 11 yards (20-Z.Wheatley)."
+     }
+    ]
+   }
+  }
+ }
+}

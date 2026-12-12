@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_BAL_HOU",
+ "week": 12,
+ "away": "BAL",
+ "home": "HOU",
+ "score": "BAL 23.0 - HOU 26.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "2UOGxHxrq1w",
+  "published_at_utc": "2026-11-29T21:35:31Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, schemes, rush lanes, route concepts, pressure/protection packages, and key explosive/red zone sequences from the broadcast clip:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & 5. Houston deploys 11 personnel from shotgun. Stroud takes a 3-step drop with solid pocket protection against a 4-man front rush. Outside out/curl route caught on the sideline by Marvin Harrison Jr. for the conversion."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & 10. Houston shows play-action rollout/dropback. Tank Dell runs a vertical/post route downfield, beating corner Kyu Blu Kelly and safety help over the top for a 40+ yard explosive reception."
+   },
+   {
+    "label": "observed",
+    "text": "Tactic:** Houston exploits single-high coverage variance; Baltimore safety Keon Martin arrives late on the tackle."
+   },
+   {
+    "label": "observed",
+    "text": "00:30 \u2013 00:38 | Ravens Defense / 3rd Down Pressure"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 12. Ravens show two-high shell, rush 4 with a simulated twist inside. Short dump-off to Woody Mims well short of the sticks, tackled by linebacker Mike Green."
+   },
+   {
+    "label": "observed",
+    "text": "00:59 \u2013 01:08 | Pressure & Strip-Sack (Texans Defense)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 2. Ravens offensive line gets pinched by interior bull rush and edge pressure. Stroud is hit from the blindside/interior, resulting in a loose ball recovered by Houston."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Ravens front forces collapse of both B-gaps."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 11. Shotgun pass. Jacoby Brissett steps into a deep pocket against a 4-man rush. WR Devontez Walker works a double-move (out-and-up/stop-and-go) against CB Derek Stingley Jr., hauling in a 58-yard completion inside the 10-"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 4th & 2. Houston runs play-action roll. Ravens front generates immediate edge collapse and interior pressure. Stroud forced to throw off-platform/hit as he throws; pass falls incomplete. Turnover on downs."
+   },
+   {
+    "label": "observed",
+    "text": "03:58 \u2013 04:04:** 3rd & Goal fade attempt to Mark Andrews broken up by Jalen Pitre in tight man coverage. Ravens settle for a field goal."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 61,
+    "epa_play": 0.063,
+    "success": 0.41,
+    "third_down": "2/13",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.179,
+    "rush_ypc": 3.91,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.357,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 75,
+      "desc": "(14:54) (Shotgun) 11-J.Brissett pass deep left to 4-Z.Flowers for 75 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:46",
+      "down": 3,
+      "yds": 57,
+      "desc": "(7:46) (Shotgun) 11-J.Brissett pass deep right to 81-D.Walker pushed ob at HOU 3 for 57 yards (24-D.Stingley) [96-L.Hall]."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:06",
+      "down": 1,
+      "yds": 27,
+      "desc": "(3:06) 11-J.Brissett pass short right to 88-M.Hibner to HOU 30 for 27 yards (33-J.Hummel)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:43",
+      "down": 2,
+      "yds": 25,
+      "desc": "(2:43) 22-D.Henry left tackle to HOU 35 for 25 yards (2-C.Bullock)."
+     }
+    ]
+   },
+   "HOU": {
+    "plays": 76,
+    "epa_play": 0.03,
+    "success": 0.434,
+    "third_down": "8/18",
+    "pressure_rate_allowed": 0.269,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 2.29,
+    "avg_box_vs_run": 5.71,
+    "play_action_rate": 0.135,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:39",
+      "down": 2,
+      "yds": 37,
+      "desc": "(13:39) (Shotgun) 7-C.Stroud pass deep left to 1-T.Dell to BAL 23 for 37 yards (38-K.Martin)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:07",
+      "down": 1,
+      "yds": 32,
+      "desc": "(3:07) (Shotgun) 7-C.Stroud pass deep left to 18-M.Harrison for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 5,
+      "clock": "06:52",
+      "down": 3,
+      "yds": 31,
+      "desc": "(6:52) (Shotgun) 7-C.Stroud pass deep left to 12-N.Collins to HOU 47 for 31 yards (27-T.Tampa) [14-K.Hamilton]. Penalty on BAL-27-T.Tampa, Defensive Pass Interf"
+     },
+     {
+      "qtr": 4,
+      "clock": "13:25",
+      "down": 1,
+      "yds": 29,
+      "desc": "(13:25) (Shotgun) 7-C.Stroud pass short right to 83-M.Klein to BAL 47 for 29 yards (24-M.Starks; 32-T.Simpson). ** Injury Update: BAL-15-M.Green has returned to"
+     }
+    ]
+   }
+  }
+ }
+}

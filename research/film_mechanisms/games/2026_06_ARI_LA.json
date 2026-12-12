@@ -1,0 +1,206 @@
+{
+ "game_id": "2026_06_ARI_LA",
+ "week": 6,
+ "away": "ARI",
+ "home": "LA",
+ "score": "ARI 18.0 - LA 16.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Arizona_Cardinals_vs._Los_Angeles_Rams_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1010.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   46.5,
+   94.5,
+   150.5,
+   172.5,
+   272.5,
+   320.5,
+   500.5,
+   634.5,
+   738.5,
+   766.5,
+   794.5,
+   814.5,
+   846.5,
+   932.5,
+   978.5
+  ],
+  "wide_shot_share": 0.313,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Arizona_Cardinals_vs._Los_Angeles_Rams_Game_Highlights_NFL_2026_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 272,
+    "obs": "Broadcast graphic: total yards ARI 110 vs LA 26 at that point (ARI 0-3 on the scoreboard): yards did not convert to points for ARI.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "ARI"
+   },
+   {
+    "t": 500,
+    "obs": "ARI ball carrier tackled at the line by LA defenders on 2nd & 6.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "LA"
+   },
+   {
+    "t": 978,
+    "obs": "LA game-winning field goal attempt with :01 left (ARI 15, LA 16 shown).",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "Low-scoring: ARI 6-9, 15-9, LA field goal at :01 on the scorebug with ARI 15, LA 16. Early graphic showed total yards ARI 110, LA 26.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "kXX4xq2el10",
+  "published_at_utc": "2026-10-18T23:11:28Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analytical breakdown of the observed tactics, play designs, pressure/protection schemes, and situational outcomes from the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route Concept:** Stafford operates from shotgun with an offset back. Routes emphasize an immediate boundary out/flat route to tight end Tyler Higbee to beat standard zone spacing."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man standard rush by Arizona; solid pocket baseline, no initial penetration."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Empty/spread look on short yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge rusher Zaven Collins (#25) exploits single-block edge isolation with immediate quickness, collapsing Stafford\u2019s right side."
+   },
+   {
+    "label": "unknown",
+    "text": "Personnel & Formation:** 13 personnel (three tight ends) under center. Play-action boot/dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "00:54 \u2013 01:03 | Rams Turnover / Zone Coverage Interception (3rd & 5)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Brissett in shotgun. Rams show man coverage pre-snap but drop into underneath match/zone principles."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme:** Inside Zone/Duo from pistol/under-center look. Blake Corum attacks the interior A/B-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "01:50 \u2013 01:57 | Arizona Red Zone Pressure (3rd & 12)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Scheme:** Arizona sends a 4-man front with stunts/twists creating interior push."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Shallow crossing route from the slot/tight alignment to Bam Knight out of the backfield/underneath."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 72,
+    "epa_play": -0.032,
+    "success": 0.472,
+    "third_down": "5/17",
+    "pressure_rate_allowed": 0.139,
+    "blitz_rate_faced": 0.139,
+    "rush_ypc": 3.33,
+    "avg_box_vs_run": 7.19,
+    "play_action_rate": 0.111,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "01:04",
+      "down": 2,
+      "yds": 31,
+      "desc": "(1:04) (Shotgun) 20-Z.Knight left end to LA 10 for 31 yards (37-Q.Lake)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:57",
+      "down": 2,
+      "yds": 26,
+      "desc": "(8:57) (Shotgun) 7-J.Brissett pass short middle to 85-T.McBride to LA 27 for 26 yards (3-K.Curl)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:47",
+      "down": 1,
+      "yds": 21,
+      "desc": "(:47) (Shotgun) 7-J.Brissett pass deep middle to 86-J.Brooks to LA 44 for 21 yards (30-J.Wallace). PENALTY on LA-30-J.Wallace, Unnecessary Roughness, 15 yards, "
+     },
+     {
+      "qtr": 3,
+      "clock": "02:39",
+      "down": 1,
+      "yds": 13,
+      "desc": "(2:39) 20-Z.Knight left end pushed ob at ARI 40 for 13 yards (53-N.Landman)."
+     }
+    ]
+   },
+   "LA": {
+    "plays": 57,
+    "epa_play": -0.059,
+    "success": 0.474,
+    "third_down": "4/10",
+    "pressure_rate_allowed": 0.216,
+    "blitz_rate_faced": 0.378,
+    "rush_ypc": 4.6,
+    "avg_box_vs_run": 6.2,
+    "play_action_rate": 0.216,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:01",
+      "down": 1,
+      "yds": 43,
+      "desc": "(2:01) (Shotgun) 9-M.Stafford pass short middle to 12-P.Nacua to ARI 34 for 43 yards (21-G.Williams) [56-D.Robinson]."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:37",
+      "down": 1,
+      "yds": 14,
+      "desc": "(5:37) 23-K.Williams up the middle to ARI 46 for 14 yards (50-J.Gibbens)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:56",
+      "down": 2,
+      "yds": 13,
+      "desc": "(5:56) 24-B.Corum up the middle to LA 48 for 13 yards (21-G.Williams)."
+     }
+    ]
+   }
+  }
+ }
+}

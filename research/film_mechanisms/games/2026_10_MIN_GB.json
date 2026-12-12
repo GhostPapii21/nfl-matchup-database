@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_MIN_GB",
+ "week": 10,
+ "away": "MIN",
+ "home": "GB",
+ "score": "MIN 30.0 - GB 10.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "l8WKDp6IfQA",
+  "published_at_utc": "2026-11-15T21:16:03Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:** The Vikings execute a play-action bootleg to the right. Kirk Cousins rolls into space without immediate frontside edge pressure and looks deep right toward Justin Jefferson. The pass sails high and out of bounds."
+   },
+   {
+    "label": "observed",
+    "text": "00:28 \u2013 00:36 | Blitz/Pressure Scheme & Quick Route Defense"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & 9. Jordan Love drops back into his own end zone. Minnesota rushes four, dropping defensive end Andrew Van Ginkel into underneath zone coverage in the intermediate flat. Love checks down to tight end Mark Redman. Van Ginkel"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & Goal (Minnesota at the GB 12). Green Bay brings edge rusher Baron Sorrell unblocked/crashing off the perimeter on a stunt/angle rush, collapsing the pocket from Cousins\u2019 right side for a drive-stalling sack."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 1. Tucker Kraft takes a direct sneak snap under center, immediately pitch-tossing backward to Love. Love sets and unloads a deep pass down the right seam to Christian Watson for a 30+ yard explosive gain against man-match "
+   },
+   {
+    "label": "observed",
+    "text": "01:40 \u2013 01:50 | Minnesota Blitz & Sack"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 7. Minnesota dials up inside-out pressure. Dallas Turner drives through internal/edge pass protection, winning quickly with a speed-to-power rush to sack Love."
+   },
+   {
+    "label": "observed",
+    "text": "02:14 \u2013 02:23 | Zone Blitz / Pocket Compression"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Green Bay generates quick interior pressure off play-action, forcing Cousins to step up into congested traffic where he is dragged down."
+   },
+   {
+    "label": "observed",
+    "text": "02:26 \u2013 02:35 | 3rd Down Out-Route vs. Man Coverage"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 23. Minnesota deploys a bunched overload route concept to create spacing deep. Cousins steps into protection and lofts a 20+ yard seam/post pass to Myles Price, who survives contact from safety Braden Cisse, breaks the tac"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Dallas Turner generates pressure off the edge, forcing an immediate, hurried checkdown from Love to MarShawn Lloyd into immediate perimeter pursuit."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIN": {
+    "plays": 68,
+    "epa_play": 0.037,
+    "success": 0.456,
+    "third_down": "8/18",
+    "pressure_rate_allowed": 0.105,
+    "blitz_rate_faced": 0.421,
+    "rush_ypc": 3.93,
+    "avg_box_vs_run": 6.83,
+    "play_action_rate": 0.421,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "02:54",
+      "down": 3,
+      "yds": 38,
+      "desc": "(2:54) (Shotgun) 8-K.Cousins pass deep left to 4-M.Price for 38 yards, TOUCHDOWN. GB-2-B.Cisse was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:59",
+      "down": 3,
+      "yds": 24,
+      "desc": "(6:59) (Shotgun) 8-K.Cousins pass deep left to 13-T.Felton pushed ob at GB 1 for 24 yards (36-K.Hadden)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:36",
+      "down": 1,
+      "yds": 20,
+      "desc": "(8:36) (Shotgun) 8-K.Cousins pass short middle to 86-G.Bartholomew for 20 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:10",
+      "down": 1,
+      "yds": 19,
+      "desc": "(12:10) 33-A.Jones up the middle to GB 8 for 19 yards (58-I.McDuffie)."
+     }
+    ]
+   },
+   "GB": {
+    "plays": 55,
+    "epa_play": -0.222,
+    "success": 0.364,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.316,
+    "blitz_rate_faced": 0.658,
+    "rush_ypc": 3.29,
+    "avg_box_vs_run": 6.35,
+    "play_action_rate": 0.079,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "05:43",
+      "down": 1,
+      "yds": 32,
+      "desc": "(5:43) (No Huddle) 10-J.Love pass deep right to 87-J.Sturdivant for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:43",
+      "down": 3,
+      "yds": 24,
+      "desc": "(7:43) (Shotgun) 10-J.Love pass deep middle to 83-S.Williams to MIN 44 for 24 yards (26-T.Jackson)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:51",
+      "down": 1,
+      "yds": 20,
+      "desc": "(1:51) (Shotgun) 10-J.Love pass short left to 0-M.Golden to GB 36 for 20 yards (22-H.Smith; 44-J.Metellus)."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:01",
+      "down": 1,
+      "yds": 11,
+      "desc": "(2:01) 32-M.Lloyd left guard to MIN 45 for 11 yards (44-J.Metellus)."
+     }
+    ]
+   }
+  }
+ }
+}

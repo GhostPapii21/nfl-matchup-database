@@ -1,0 +1,453 @@
+{
+ "main": {
+  "R1_hi_yds_def": {
+   "n": 108,
+   "over_hit": 0.333,
+   "over_hit_dev": 0.295,
+   "over_hit_held": 0.359,
+   "n_dev": 44,
+   "n_held": 64,
+   "over_roi": -0.379,
+   "over_roi_ci": [
+    -0.527,
+    -0.219
+   ],
+   "under_n": 64,
+   "under_hit": 0.641,
+   "under_roi": 0.208,
+   "under_roi_ci": [
+    0.051,
+    0.346
+   ]
+  },
+  "R2_alpha": {
+   "n": 48,
+   "over_hit": 0.604,
+   "over_hit_dev": 0.56,
+   "over_hit_held": 0.652,
+   "n_dev": 25,
+   "n_held": 23,
+   "over_roi": 0.133,
+   "over_roi_ci": [
+    -0.061,
+    0.331
+   ],
+   "under_n": 24,
+   "under_hit": 0.333,
+   "under_roi": -0.372,
+   "under_roi_ci": [
+    -0.672,
+    -0.102
+   ]
+  },
+  "R3_short_below_avg": {
+   "n": 84,
+   "over_hit": 0.655,
+   "over_hit_dev": 0.674,
+   "over_hit_held": 0.634,
+   "n_dev": 43,
+   "n_held": 41,
+   "over_roi": 0.227,
+   "over_roi_ci": [
+    0.078,
+    0.369
+   ],
+   "under_n": 45,
+   "under_hit": 0.356,
+   "under_roi": -0.33,
+   "under_roi_ci": [
+    -0.494,
+    -0.172
+   ]
+  },
+  "R4_mid_soft_lane": {
+   "n": 33,
+   "over_hit": 0.636,
+   "over_hit_dev": 0.6,
+   "over_hit_held": 0.667,
+   "n_dev": 15,
+   "n_held": 18,
+   "over_roi": 0.197,
+   "over_roi_ci": [
+    -0.084,
+    0.448
+   ],
+   "under_n": 20,
+   "under_hit": 0.3,
+   "under_roi": -0.435,
+   "under_roi_ci": [
+    -0.731,
+    -0.107
+   ]
+  },
+  "R4_mid_tough_lane": {
+   "n": 50,
+   "over_hit": 0.4,
+   "over_hit_dev": 0.435,
+   "over_hit_held": 0.37,
+   "n_dev": 23,
+   "n_held": 27,
+   "over_roi": -0.248,
+   "over_roi_ci": [
+    -0.482,
+    -0.03
+   ],
+   "under_n": 27,
+   "under_hit": 0.63,
+   "under_roi": 0.181,
+   "under_roi_ci": [
+    -0.095,
+    0.552
+   ]
+  },
+  "R5_deep": {
+   "n": 93,
+   "over_hit": 0.505,
+   "over_hit_dev": 0.553,
+   "over_hit_held": 0.457,
+   "n_dev": 47,
+   "n_held": 46,
+   "over_roi": -0.049,
+   "over_roi_ci": [
+    -0.195,
+    0.1
+   ],
+   "under_n": 48,
+   "under_hit": 0.542,
+   "under_roi": 0.021,
+   "under_roi_ci": [
+    -0.181,
+    0.232
+   ]
+  },
+  "R6_default": {
+   "n": 78,
+   "over_hit": 0.449,
+   "over_hit_dev": 0.524,
+   "over_hit_held": 0.361,
+   "n_dev": 42,
+   "n_held": 36,
+   "over_roi": -0.145,
+   "over_roi_ci": [
+    -0.313,
+    0.024
+   ],
+   "under_n": 36,
+   "under_hit": 0.639,
+   "under_roi": 0.204,
+   "under_roi_ci": [
+    -0.058,
+    0.442
+   ]
+  }
+ },
+ "rungs": {
+  "AGREE|line-20": {
+   "n": 349,
+   "players": 122,
+   "hit": 0.828,
+   "priced": 0.847,
+   "roi": -0.021,
+   "roi_ci": [
+    -0.083,
+    0.04
+   ]
+  },
+  "AGREE|line-10": {
+   "n": 215,
+   "players": 141,
+   "hit": 0.595,
+   "priced": 0.683,
+   "roi": -0.127,
+   "roi_ci": [
+    -0.225,
+    -0.04
+   ]
+  },
+  "AGREE|main": {
+   "n": 201,
+   "players": 143,
+   "hit": 0.493,
+   "priced": 0.515,
+   "roi": -0.027,
+   "roi_ci": [
+    -0.189,
+    0.111
+   ]
+  },
+  "AGREE|line+10": {
+   "n": 164,
+   "players": 143,
+   "hit": 0.36,
+   "priced": 0.373,
+   "roi": 0.012,
+   "roi_ci": [
+    -0.187,
+    0.206
+   ]
+  },
+  "AGREE|line+20": {
+   "n": 728,
+   "players": 143,
+   "hit": 0.118,
+   "priced": 0.161,
+   "roi": -0.281,
+   "roi_ci": [
+    -0.49,
+    -0.037
+   ]
+  },
+  "OVER_LEAN|line-20": {
+   "n": 163,
+   "players": 68,
+   "hit": 0.896,
+   "priced": 0.858,
+   "roi": 0.04,
+   "roi_ci": [
+    -0.016,
+    0.096
+   ]
+  },
+  "OVER_LEAN|line-10": {
+   "n": 152,
+   "players": 95,
+   "hit": 0.809,
+   "priced": 0.708,
+   "roi": 0.14,
+   "roi_ci": [
+    0.042,
+    0.229
+   ]
+  },
+  "OVER_LEAN|main": {
+   "n": 165,
+   "players": 101,
+   "hit": 0.618,
+   "priced": 0.51,
+   "roi": 0.203,
+   "roi_ci": [
+    0.068,
+    0.332
+   ]
+  },
+  "OVER_LEAN|line+10": {
+   "n": 134,
+   "players": 101,
+   "hit": 0.381,
+   "priced": 0.336,
+   "roi": 0.101,
+   "roi_ci": [
+    -0.102,
+    0.308
+   ]
+  },
+  "OVER_LEAN|line+20": {
+   "n": 407,
+   "players": 101,
+   "hit": 0.165,
+   "priced": 0.15,
+   "roi": 0.025,
+   "roi_ci": [
+    -0.347,
+    0.416
+   ]
+  },
+  "OVER_OK|line-20": {
+   "n": 153,
+   "players": 45,
+   "hit": 0.804,
+   "priced": 0.841,
+   "roi": -0.046,
+   "roi_ci": [
+    -0.142,
+    0.053
+   ]
+  },
+  "OVER_OK|line-10": {
+   "n": 45,
+   "players": 45,
+   "hit": 0.667,
+   "priced": 0.645,
+   "roi": 0.03,
+   "roi_ci": [
+    -0.113,
+    0.181
+   ]
+  },
+  "OVER_OK|main": {
+   "n": 45,
+   "players": 45,
+   "hit": 0.578,
+   "priced": 0.533,
+   "roi": 0.081,
+   "roi_ci": [
+    -0.123,
+    0.278
+   ]
+  },
+  "OVER_OK|line+10": {
+   "n": 45,
+   "players": 45,
+   "hit": 0.467,
+   "priced": 0.428,
+   "roi": 0.084,
+   "roi_ci": [
+    -0.179,
+    0.343
+   ]
+  },
+  "OVER_OK|line+20": {
+   "n": 226,
+   "players": 45,
+   "hit": 0.19,
+   "priced": 0.197,
+   "roi": -0.094,
+   "roi_ci": [
+    -0.496,
+    0.364
+   ]
+  },
+  "SKIP_OVER|line-20": {
+   "n": 93,
+   "players": 33,
+   "hit": 0.86,
+   "priced": 0.854,
+   "roi": 0.008,
+   "roi_ci": [
+    -0.113,
+    0.103
+   ]
+  },
+  "SKIP_OVER|line-10": {
+   "n": 63,
+   "players": 40,
+   "hit": 0.508,
+   "priced": 0.694,
+   "roi": -0.26,
+   "roi_ci": [
+    -0.473,
+    -0.05
+   ]
+  },
+  "SKIP_OVER|main": {
+   "n": 59,
+   "players": 41,
+   "hit": 0.339,
+   "priced": 0.518,
+   "roi": -0.346,
+   "roi_ci": [
+    -0.594,
+    -0.106
+   ]
+  },
+  "SKIP_OVER|line+10": {
+   "n": 49,
+   "players": 41,
+   "hit": 0.224,
+   "priced": 0.367,
+   "roi": -0.384,
+   "roi_ci": [
+    -0.667,
+    -0.071
+   ]
+  },
+  "SKIP_OVER|line+20": {
+   "n": 209,
+   "players": 41,
+   "hit": 0.048,
+   "priced": 0.154,
+   "roi": -0.723,
+   "roi_ci": [
+    -0.952,
+    -0.401
+   ]
+  },
+  "UNDER_LEAN|line-20": {
+   "n": 230,
+   "players": 83,
+   "hit": 0.717,
+   "priced": 0.85,
+   "roi": -0.157,
+   "roi_ci": [
+    -0.251,
+    -0.069
+   ]
+  },
+  "UNDER_LEAN|line-10": {
+   "n": 142,
+   "players": 93,
+   "hit": 0.486,
+   "priced": 0.688,
+   "roi": -0.304,
+   "roi_ci": [
+    -0.421,
+    -0.186
+   ]
+  },
+  "UNDER_LEAN|main": {
+   "n": 131,
+   "players": 96,
+   "hit": 0.359,
+   "priced": 0.52,
+   "roi": -0.321,
+   "roi_ci": [
+    -0.492,
+    -0.137
+   ]
+  },
+  "UNDER_LEAN|line+10": {
+   "n": 109,
+   "players": 96,
+   "hit": 0.266,
+   "priced": 0.373,
+   "roi": -0.288,
+   "roi_ci": [
+    -0.457,
+    -0.102
+   ]
+  },
+  "UNDER_LEAN|line+20": {
+   "n": 477,
+   "players": 96,
+   "hit": 0.088,
+   "priced": 0.16,
+   "roi": -0.556,
+   "roi_ci": [
+    -0.722,
+    -0.381
+   ]
+  }
+ },
+ "engine_x_call": {
+  "AGREE": {
+   "AGREE": "47% n47",
+   "FADE": "49% n88",
+   "NO_ENGINE": "46% n28",
+   "STEP_UP": "50% n8"
+  },
+  "OVER_LEAN": {
+   "AGREE": "57% n42",
+   "FADE": "76% n37",
+   "NO_ENGINE": "62% n16",
+   "STEP_UP": "64% n22"
+  },
+  "OVER_OK": {
+   "AGREE": "61% n23",
+   "FADE": "59% n17",
+   "NO_ENGINE": "50% n4",
+   "STEP_UP": "75% n4"
+  },
+  "SKIP_OVER": {
+   "AGREE": "41% n17",
+   "FADE": "37% n19",
+   "NO_ENGINE": "56% n9",
+   "STEP_UP": "20% n5"
+  },
+  "UNDER_LEAN": {
+   "AGREE": "39% n31",
+   "FADE": "29% n56",
+   "NO_ENGINE": "8% n12",
+   "STEP_UP": "78% n9"
+  }
+ }
+}

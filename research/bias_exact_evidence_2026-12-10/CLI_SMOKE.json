@@ -1,0 +1,133 @@
+{
+  "bias_calibration_eligible": false,
+  "bias_mode": "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY",
+  "calibration_refusal_reasons": [
+    "ENGINE_VERSION_MISMATCH",
+    "FEATURE_SIGNATURE_MISSING_OR_MISMATCH",
+    "PROXY_OR_UNVERIFIED_MARKET_LINES",
+    "NO_EXACT_ENGINE_CHRONOLOGICAL_HOLDOUT"
+  ],
+  "command": "python -m engines.sim_v7.cli run --game 2026_14_MIN_NE --as-of 2026-12-10T05:40:00Z --n 100 --out .review-runs",
+  "command_exit": 0,
+  "engine": "sim_v7.3.1-rush-fill-reserve",
+  "note": "Research smoke only; this base has GR invalid team-score records. No holdout score or fit.",
+  "output_sha256": "092cef49de41a4419a4ea461f278dd3aa6ad94d734c1a9d5eb8f56fb8ee4ac58",
+  "per_cell_record_status_counts": [
+    {
+      "method": "bias",
+      "record_count": 196,
+      "scenario": "competitive",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "bias",
+      "record_count": 196,
+      "scenario": "favorite_controls",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "bias",
+      "record_count": 196,
+      "scenario": "residual",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "bias",
+      "record_count": 196,
+      "scenario": "underdog_chases",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 176,
+      "scenario": "competitive",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 20,
+      "scenario": "competitive",
+      "status": "REFUSED_INVALID_TEAM_SCORE_DRAWS",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 176,
+      "scenario": "favorite_controls",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 20,
+      "scenario": "favorite_controls",
+      "status": "REFUSED_INVALID_TEAM_SCORE_DRAWS",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 176,
+      "scenario": "residual",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 20,
+      "scenario": "residual",
+      "status": "REFUSED_INVALID_TEAM_SCORE_DRAWS",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 176,
+      "scenario": "underdog_chases",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "gr",
+      "record_count": 20,
+      "scenario": "underdog_chases",
+      "status": "REFUSED_INVALID_TEAM_SCORE_DRAWS",
+      "trials": 100
+    },
+    {
+      "method": "mc",
+      "record_count": 196,
+      "scenario": "competitive",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "mc",
+      "record_count": 196,
+      "scenario": "favorite_controls",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "mc",
+      "record_count": 196,
+      "scenario": "residual",
+      "status": "OK",
+      "trials": 100
+    },
+    {
+      "method": "mc",
+      "record_count": 196,
+      "scenario": "underdog_chases",
+      "status": "OK",
+      "trials": 100
+    }
+  ],
+  "projection_ready": false,
+  "schema": "sim-v7-bias-legacy-cli-smoke/1",
+  "source_tree": "64a80bbd67b4b5220ab1629f01bfec4844c1a38c",
+  "strict_acceptance": false
+}

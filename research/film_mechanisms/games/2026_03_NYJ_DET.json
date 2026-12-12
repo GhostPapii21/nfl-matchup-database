@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_NYJ_DET",
+ "week": 3,
+ "away": "NYJ",
+ "home": "DET",
+ "score": "NYJ 24.0 - DET 31.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "xsJzYyK4mGE",
+  "published_at_utc": "2026-09-27T20:28:58Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:31 \u2013 00:36 (Jets):** *Sprintout / Quick Out.* Play-action roll right by QB Geno Smith designed to get outside the tackle box for a fast perimeter hitch/out to WR Garrett Wilson on the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "00:54 \u2013 01:03 (Lions):** *Play-Action Boot/Crosser.* Under-center play-action fake to RB Jahmyr Gibbs with TE Sam LaPorta running shallow motion. Jared Goff targets WR Jameson Williams cross-field on an intermediate over route into the vaca"
+   },
+   {
+    "label": "unknown",
+    "text": "01:08 \u2013 01:14 (Lions):** *Play-Action Dig/Out.* Goff executes back-to-back under-center play-action; finds LaPorta attacking intermediate depth against zone coverage over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "01:19 \u2013 01:24 (Lions):** *Mesh/Underneath Crossing.* On 3rd & 2, Detroit works TE Brock Wright on a quick shallow crossing route beneath zone linebackers to gain the first down."
+   },
+   {
+    "label": "unknown",
+    "text": "05:37 \u2013 05:44 (Jets):** *Seam Route / Explosive Red Zone Score.* 2nd & 12 from Detroit's 14-yard line. TE Kenyon Sadiq attacks the vertical seam, splitting the safety and cornerback, making a diving catch in the end zone."
+   },
+   {
+    "label": "unknown",
+    "text": "08:48 \u2013 08:55 (Lions):** *Play-Action Deep Corner/Sail.* Goff hits Sam LaPorta deep down the right sideline between zone layers for a 38-yard explosive play."
+   },
+   {
+    "label": "unknown",
+    "text": "09:50 \u2013 09:56 (Jets):** *Post/Dig down the boundary.* Under pressure, Geno Smith drops a deep shot downfield over coverage to Garrett Wilson."
+   },
+   {
+    "label": "unknown",
+    "text": "11:27 \u2013 11:33 (Lions):** *Deep Over/Post Shot.* Goff launches deep downfield off play-action to Jameson Williams, who beats single coverage over the top."
+   },
+   {
+    "label": "unknown",
+    "text": "14:26 \u2013 14:34 (Jets):** *Sideline Out/Comeback.* 3rd & 4; Smith hits Garrett Wilson on an out route right along the boundary against press-man technique."
+   },
+   {
+    "label": "unknown",
+    "text": "15:39 \u2013 15:49 (Lions):** *Deep In/Crossing Route (Explosive).* Play-action crosser to Isaac TeSlaa across intermediate zone coverage, running through missed tackles down into the red zone."
+   },
+   {
+    "label": "unknown",
+    "text": "02:00 \u2013 02:07 (Jets):** *Zone Run (Left Tackle).* Breece Hall works off left tackle/tight end block, plants his foot, and spins off interior defenders to reach the Lions' 22-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "02:14 \u2013 02:20 (Jets):** *Power/Duo A-Gap.* Hall attacks the interior A/B gap between guard and center for short-yardage conversion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 64,
+    "epa_play": 0.113,
+    "success": 0.484,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.128,
+    "blitz_rate_faced": 0.191,
+    "rush_ypc": 2.71,
+    "avg_box_vs_run": 7.47,
+    "play_action_rate": 0.106,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "13:59",
+      "down": 1,
+      "yds": 43,
+      "desc": "(13:59) (Shotgun) 7-G.Smith pass deep left to 16-K.Sadiq to DET 13 for 43 yards (21-R.McCreary; 36-C.Clark)."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:37",
+      "down": 1,
+      "yds": 32,
+      "desc": "(9:37) 7-G.Smith pass deep middle to 5-G.Wilson to DET 23 for 32 yards (4-D.Reed)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:40",
+      "down": 2,
+      "yds": 24,
+      "desc": "(5:40) (Shotgun) 7-G.Smith pass deep right to 16-K.Sadiq for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:11",
+      "down": 4,
+      "yds": 23,
+      "desc": "(4:11) (Shotgun) 7-G.Smith pass deep right to 5-G.Wilson to DET 1 for 22 yards (4-D.Reed). Penalty on DET-4-D.Reed, Defensive Pass Interference, declined. New Y"
+     }
+    ]
+   },
+   "DET": {
+    "plays": 63,
+    "epa_play": 0.186,
+    "success": 0.635,
+    "third_down": "5/10",
+    "pressure_rate_allowed": 0.135,
+    "blitz_rate_faced": 0.486,
+    "rush_ypc": 4.81,
+    "avg_box_vs_run": 6.85,
+    "play_action_rate": 0.405,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:06",
+      "down": 1,
+      "yds": 49,
+      "desc": "(4:06) (Shotgun) 16-J.Goff pass deep middle to 18-I.TeSlaa to NYJ 16 for 49 yards (8-A.Cisco)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:25",
+      "down": 1,
+      "yds": 28,
+      "desc": "(13:25) 16-J.Goff pass deep right to 87-S.LaPorta pushed ob at NYJ 41 for 28 yards (56-D.Davis)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:29",
+      "down": 2,
+      "yds": 21,
+      "desc": "(2:29) 16-J.Goff pass deep left to 1-J.Williams ran ob at NYJ 21 for 21 yards."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:06",
+      "down": 2,
+      "yds": 17,
+      "desc": "(11:06) 0-J.Gibbs right end for 17 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_01_WAS_PHI",
+ "week": 1,
+ "away": "WAS",
+ "home": "PHI",
+ "score": "WAS 22.0 - PHI 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "UYunnfDMXGc",
+  "published_at_utc": "2026-09-14T00:09:24Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Rush Count / Pressure Origin:** Observed 4-man front rush; interior defensive line penetrates immediately to shut down the interior lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Type:** QB Scramble / Pressure Escape."
+   },
+   {
+    "label": "unknown",
+    "text": "Rush Count:** Observed 5-man rush (blitz scheme)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin:** Observed A-gap interior rush paired with an edge contain, forcing Jalen Hurts to step up through the vacated right B-gap scramble lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** Observed tight boundary Man-to-Man coverage (press-bail into trail/stride technique) by CB Riq Woolen (#2), resulting in an incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** *Inferred* underneath Zone coverage based on defenders rallying and tackling immediately upon catch."
+   },
+   {
+    "label": "unknown",
+    "text": "Rush Count:** Observed 5-man rush / interior pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Origin:** Observed Frankie Luvu (#4) delayed blitzer penetrating right A/B gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Observed:** Tight End delay release / screen underneath."
+   },
+   {
+    "label": "unknown",
+    "text": "Rush Count:** Observed 4-man defensive line rush letting screen develop."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Play-action heavy max protection (7-man protection with 2 inline tight ends staying in briefly)."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** Observed single-high / Cover 1 or Cover 3; receiver beats perimeter cornerback over top inside the 10-yard line (**Explosive Play**)."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "WAS": {
+    "plays": 69,
+    "epa_play": 0.076,
+    "success": 0.435,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.05,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 3.55,
+    "avg_box_vs_run": 6.24,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:12",
+      "down": 3,
+      "yds": 33,
+      "desc": "(12:12) (Shotgun) 5-J.Daniels pass deep left to 14-A.Williams pushed ob at PHI 14 for 33 yards (11-J.Campbell)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:53",
+      "down": 1,
+      "yds": 11,
+      "desc": "(14:53) 22-J.Croskey-Merritt left tackle to WAS 47 for 11 yards (29-M.Epps; 11-J.Campbell)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:21",
+      "down": 1,
+      "yds": 11,
+      "desc": "(6:21) (Shotgun) 22-J.Croskey-Merritt right tackle to WAS 44 for 11 yards (29-M.Epps)."
+     }
+    ]
+   },
+   "PHI": {
+    "plays": 53,
+    "epa_play": 0.043,
+    "success": 0.358,
+    "third_down": "6/14",
+    "pressure_rate_allowed": 0.147,
+    "blitz_rate_faced": 0.382,
+    "rush_ypc": 4.74,
+    "avg_box_vs_run": 6.47,
+    "play_action_rate": 0.206,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "01:57",
+      "down": 2,
+      "yds": 64,
+      "desc": "(1:57) 1-J.Hurts pass deep right to 13-D.Wicks to WAS 6 for 64 yards (39-J.Reaves)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:12",
+      "down": 3,
+      "yds": 43,
+      "desc": "(6:12) (Shotgun) 1-J.Hurts pass short middle to 88-D.Goedert for 43 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:10",
+      "down": 3,
+      "yds": 42,
+      "desc": "(8:10) (No Huddle, Shotgun) 26-S.Barkley right guard to WAS 12 for 42 yards (39-J.Reaves; 25-N.Cross)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:01",
+      "down": 3,
+      "yds": 31,
+      "desc": "(2:01) (Shotgun) 1-J.Hurts pass deep right to 6-D.Smith pushed ob at WAS 24 for 31 yards (29-R.Douglas)."
+     }
+    ]
+   }
+  }
+ }
+}

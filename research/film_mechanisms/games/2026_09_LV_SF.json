@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_09_LV_SF",
+ "week": 9,
+ "away": "LV",
+ "home": "SF",
+ "score": "LV 17.0 - SF 38.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261109_Las_Vegas_Raiders_vs._San_Francisco_49ers_Game_Highlights_2026_NFL_Season_Week.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 914.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   18.5,
+   50.5,
+   96.5,
+   132.5,
+   170.5,
+   218.5,
+   280.5,
+   322.5,
+   430.5,
+   546.5,
+   624.5,
+   666.5,
+   726.5,
+   782.5,
+   840.5,
+   910.5
+  ],
+  "wide_shot_share": 0.484,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261109_Las_Vegas_Raiders_vs._San_Francisco_49ers_Game_Highlights_2026_NFL_Season_Week.mp4",
+  "observations": [
+   {
+    "t": 624,
+    "obs": "SF short-yardage run with a pile at the line (SF 28, LV 17).",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "SF"
+   },
+   {
+    "t": 430,
+    "obs": "SF receivers running free downfield vs LV defenders out of position.",
+    "topics": [
+     "c_strengths_weaknesses",
+     "f_receiving_te"
+    ],
+    "team": "LV"
+   }
+  ],
+  "summary": "SF 21-10, 28-17 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "sNQJenFh30k",
+  "published_at_utc": "2026-11-09T00:22:20Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Clean 5-man slide protection against a 4-man standard rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Purdy aligns under center, play-action rollout/bootleg to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Max/7-man protection with standard 4-man rush. Pocket stays completely clean."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone carry by Christian McCaffrey hitting the B-gap between left guard and tackle, bursting down to the 1-yard line (1st & Goal)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man rush; clean pocket initially for Kirk Cousins."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Coverage:** Cousins looks for tight end Brock Bowers on an out route to the sideline; Upton Stout provides tight trail coverage causing an incomplete pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:** Raiders bring interior rush that collapses the front side late."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action fake with Juszczyk in motion. Purdy rolls right, finds no receivers open in the flat, tucks, and scrambles inside the right pylon for a 6-yard rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action rollout; Cousins connects with Jack Bech on a quick sideline out/comeback for a first down into SF territory."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Raiders bring pressure off the edge (Quay Walker); Purdy drifts back, climbs, and hits Jordan Watkins on a deep crossing route between zones for a 28-yard explosive gain to the LV 42."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action rollout; Purdy steps out of bounds near the LV 13 after an 8-yard scramble under chase from the defense."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man rush; stone-walled protection by SF offensive line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LV": {
+    "plays": 49,
+    "epa_play": -0.228,
+    "success": 0.408,
+    "third_down": "6/10",
+    "pressure_rate_allowed": 0.176,
+    "blitz_rate_faced": 0.265,
+    "rush_ypc": 1.6,
+    "avg_box_vs_run": 6.53,
+    "play_action_rate": 0.235,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "13:06",
+      "down": 3,
+      "yds": 33,
+      "desc": "(13:06) (Shotgun) 8-K.Cousins pass short middle to 89-B.Bowers pushed ob at SF 1 for 33 yards (27-J.Brown)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:19",
+      "down": 2,
+      "yds": 24,
+      "desc": "(4:19) (Shotgun) 8-K.Cousins pass deep middle to 87-M.Mayer to SF 1 for 24 yards (20-U.Stout; 27-J.Brown). FUMBLES (20-U.Stout), RECOVERED by SF-54-F.Warner at "
+     },
+     {
+      "qtr": 3,
+      "clock": "09:34",
+      "down": 2,
+      "yds": 21,
+      "desc": "(9:34) (Shotgun) 8-K.Cousins pass deep middle to 89-B.Bowers for 21 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:43",
+      "down": 1,
+      "yds": 20,
+      "desc": "(:43) (Shotgun) 8-K.Cousins pass short middle to 89-B.Bowers to SF 29 for 20 yards (36-M.Sigle) [99-D.Buckner]."
+     }
+    ]
+   },
+   "SF": {
+    "plays": 70,
+    "epa_play": 0.173,
+    "success": 0.557,
+    "third_down": "8/13",
+    "pressure_rate_allowed": 0.088,
+    "blitz_rate_faced": 0.265,
+    "rush_ypc": 4.36,
+    "avg_box_vs_run": 6.75,
+    "play_action_rate": 0.324,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:21",
+      "down": 1,
+      "yds": 37,
+      "desc": "(8:21) (Shotgun) 13-B.Purdy pass deep middle to 85-G.Kittle pushed ob at SF 48 for 37 yards (11-J.Chinn)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:44",
+      "down": 3,
+      "yds": 37,
+      "desc": "(:44) (Shotgun) 13-B.Purdy pass deep middle to 17-J.Watkins for 37 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:41",
+      "down": 1,
+      "yds": 24,
+      "desc": "(10:41) 13-B.Purdy pass deep middle to 17-J.Watkins to LV 49 for 24 yards (5-E.Stokes)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:51",
+      "down": 2,
+      "yds": 18,
+      "desc": "(6:51) 26-K.Black left end pushed ob at LV 21 for 18 yards (11-J.Chinn)."
+     }
+    ]
+   }
+  }
+ }
+}

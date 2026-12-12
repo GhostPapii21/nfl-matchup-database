@@ -1,0 +1,528 @@
+{
+ "slips": 5,
+ "legs_logged": 48,
+ "slip_table": [
+  {
+   "slip_id": "S1",
+   "legs": 11,
+   "odds": 2727,
+   "stake": NaN,
+   "status": "open",
+   "returned": NaN,
+   "timing": "live_inferred",
+   "blocks": 3
+  },
+  {
+   "slip_id": "S2",
+   "legs": 10,
+   "odds": 2761,
+   "stake": 10.0,
+   "status": "open",
+   "returned": NaN,
+   "timing": "live",
+   "blocks": 4
+  },
+  {
+   "slip_id": "S3",
+   "legs": 8,
+   "odds": 2431,
+   "stake": 11.5,
+   "status": "cashed_out",
+   "returned": 10.73,
+   "timing": "live",
+   "blocks": 6
+  },
+  {
+   "slip_id": "S4",
+   "legs": 10,
+   "odds": 2305,
+   "stake": 15.0,
+   "status": "lost",
+   "returned": 0.0,
+   "timing": "pregame",
+   "blocks": 4
+  },
+  {
+   "slip_id": "S5",
+   "legs": 10,
+   "odds": 51337,
+   "stake": 5.0,
+   "status": "lost",
+   "returned": 0.0,
+   "timing": "unknown",
+   "blocks": 6
+  }
+ ],
+ "market_mix": {
+  "receptions": 7,
+  "rush_yds": 13,
+  "rec_yds": 9,
+  "pass_yds": 2,
+  "td_2plus": 2,
+  "td_anytime": 10,
+  "td_1h": 2,
+  "rush_rec_yds": 2,
+  "td_anytime_either": 1
+ },
+ "family_mix": {
+  "receptions": 7,
+  "yardage": 26,
+  "TD": 15
+ },
+ "td_share": 0.312,
+ "hit_rate_by_family": {
+  "TD": "5/11",
+  "receptions": "4/6",
+  "yardage": "22/25"
+ },
+ "hit_rate_by_market": {
+  "pass_yds": "2/2",
+  "rec_yds": "9/9",
+  "receptions": "4/6",
+  "rush_rec_yds": "1/2",
+  "rush_yds": "10/12",
+  "td_1h": "0/2",
+  "td_2plus": "0/1",
+  "td_anytime": "4/7",
+  "td_anytime_either": "1/1"
+ },
+ "blocks": [
+  {
+   "slip": "S1",
+   "block": "S1A",
+   "type": "sgp",
+   "legs": 3,
+   "state": "miss",
+   "td_legs": 0,
+   "killers": [
+    "Jaylen Waddle receptions 6.0"
+   ]
+  },
+  {
+   "slip": "S1",
+   "block": "S1B",
+   "type": "sgp",
+   "legs": 4,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S1",
+   "block": "S1C",
+   "type": "sgp",
+   "legs": 3,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S2",
+   "block": "S2A",
+   "type": "sgp",
+   "legs": 3,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S2",
+   "block": "S2B",
+   "type": "sgp",
+   "legs": 2,
+   "state": "miss",
+   "td_legs": 0,
+   "killers": [
+    "Jaylen Waddle receptions 6.0",
+    "Ollie Gordon II rush_yds 60.0"
+   ]
+  },
+  {
+   "slip": "S2",
+   "block": "S2C",
+   "type": "sgp",
+   "legs": 3,
+   "state": "pending",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S2",
+   "block": "S2D",
+   "type": "sgp",
+   "legs": 2,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S3",
+   "block": "S3A",
+   "type": "sgp",
+   "legs": 3,
+   "state": "miss",
+   "td_legs": 1,
+   "killers": [
+    "Bucky Irving td_2plus 2.0"
+   ]
+  },
+  {
+   "slip": "S3",
+   "block": "S3B",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S3",
+   "block": "S3C",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S3",
+   "block": "S3D",
+   "type": "single",
+   "legs": 1,
+   "state": "void",
+   "td_legs": 1,
+   "killers": []
+  },
+  {
+   "slip": "S3",
+   "block": "S3E",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S3",
+   "block": "S3F",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S4",
+   "block": "S4A",
+   "type": "sgp",
+   "legs": 3,
+   "state": "miss",
+   "td_legs": 1,
+   "killers": [
+    "Jahmyr Gibbs td_1h 1.0",
+    "Bijan Robinson rush_yds 80.0"
+   ]
+  },
+  {
+   "slip": "S4",
+   "block": "S4B",
+   "type": "sgp",
+   "legs": 3,
+   "state": "miss",
+   "td_legs": 1,
+   "killers": [
+    "Omarion Hampton rush_rec_yds 70.0"
+   ]
+  },
+  {
+   "slip": "S4",
+   "block": "S4C",
+   "type": "sgp",
+   "legs": 3,
+   "state": "hit",
+   "td_legs": 0,
+   "killers": []
+  },
+  {
+   "slip": "S4",
+   "block": "S4D",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 1,
+   "killers": []
+  },
+  {
+   "slip": "S5",
+   "block": "S5A",
+   "type": "sgp",
+   "legs": 2,
+   "state": "miss",
+   "td_legs": 2,
+   "killers": [
+    "Josh Jacobs td_anytime 1.0"
+   ]
+  },
+  {
+   "slip": "S5",
+   "block": "S5B",
+   "type": "sgp",
+   "legs": 2,
+   "state": "miss",
+   "td_legs": 2,
+   "killers": [
+    "Bijan Robinson td_anytime 1.0",
+    "Jahmyr Gibbs td_1h 1.0"
+   ]
+  },
+  {
+   "slip": "S5",
+   "block": "S5C",
+   "type": "sgp",
+   "legs": 2,
+   "state": "miss",
+   "td_legs": 2,
+   "killers": [
+    "Tony Pollard td_anytime 1.0"
+   ]
+  },
+  {
+   "slip": "S5",
+   "block": "S5D",
+   "type": "sgp",
+   "legs": 2,
+   "state": "pending",
+   "td_legs": 2,
+   "killers": []
+  },
+  {
+   "slip": "S5",
+   "block": "S5E",
+   "type": "single",
+   "legs": 1,
+   "state": "hit",
+   "td_legs": 1,
+   "killers": []
+  },
+  {
+   "slip": "S5",
+   "block": "S5F",
+   "type": "single",
+   "legs": 1,
+   "state": "pending",
+   "td_legs": 1,
+   "killers": []
+  }
+ ],
+ "block_hit_rate": {
+  "false": "9/11",
+  "true": "2/8"
+ },
+ "killer_legs": [
+  {
+   "slip_id": "S1",
+   "player": "Jaylen Waddle",
+   "market": "receptions",
+   "line": 6.0,
+   "actual": 5.0,
+   "our_p": 0.159,
+   "fd_break_even": 0.175
+  },
+  {
+   "slip_id": "S2",
+   "player": "Jaylen Waddle",
+   "market": "receptions",
+   "line": 6.0,
+   "actual": 5.0,
+   "our_p": 0.159,
+   "fd_break_even": 0.175
+  },
+  {
+   "slip_id": "S2",
+   "player": "Ollie Gordon II",
+   "market": "rush_yds",
+   "line": 60.0,
+   "actual": 32.0,
+   "our_p": 0.389,
+   "fd_break_even": 0.424
+  },
+  {
+   "slip_id": "S3",
+   "player": "Bucky Irving",
+   "market": "td_2plus",
+   "line": 2.0,
+   "actual": 1.0,
+   "our_p": 0.243,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S4",
+   "player": "Jahmyr Gibbs",
+   "market": "td_1h",
+   "line": 1.0,
+   "actual": 0.0,
+   "our_p": 0.474,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S4",
+   "player": "Bijan Robinson",
+   "market": "rush_yds",
+   "line": 80.0,
+   "actual": 18.0,
+   "our_p": 0.57,
+   "fd_break_even": 0.612
+  },
+  {
+   "slip_id": "S4",
+   "player": "Omarion Hampton",
+   "market": "rush_rec_yds",
+   "line": 70.0,
+   "actual": 49.0,
+   "our_p": NaN,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S5",
+   "player": "Josh Jacobs",
+   "market": "td_anytime",
+   "line": 1.0,
+   "actual": 0.0,
+   "our_p": 0.474,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S5",
+   "player": "Bijan Robinson",
+   "market": "td_anytime",
+   "line": 1.0,
+   "actual": 0.0,
+   "our_p": 0.501,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S5",
+   "player": "Jahmyr Gibbs",
+   "market": "td_1h",
+   "line": 1.0,
+   "actual": 0.0,
+   "our_p": 0.474,
+   "fd_break_even": NaN
+  },
+  {
+   "slip_id": "S5",
+   "player": "Tony Pollard",
+   "market": "td_anytime",
+   "line": 1.0,
+   "actual": 0.0,
+   "our_p": 0.522,
+   "fd_break_even": NaN
+  }
+ ],
+ "killer_family": {
+  "receptions": 2,
+  "yardage": 3,
+  "TD": 6
+ },
+ "per_slip_misses": {
+  "S1": {
+   "misses": 1,
+   "td_misses": 0,
+   "non_td_misses": 1
+  },
+  "S2": {
+   "misses": 2,
+   "td_misses": 0,
+   "non_td_misses": 2
+  },
+  "S3": {
+   "misses": 1,
+   "td_misses": 1,
+   "non_td_misses": 0
+  },
+  "S4": {
+   "misses": 3,
+   "td_misses": 1,
+   "non_td_misses": 2
+  },
+  "S5": {
+   "misses": 4,
+   "td_misses": 4,
+   "non_td_misses": 0
+  }
+ },
+ "mean_our_p_by_family": {
+  "TD": 0.512,
+  "receptions": 0.404,
+  "yardage": 0.443
+ },
+ "value_by_family": {
+  "TD": 0.04,
+  "receptions": -0.028,
+  "yardage": -0.039
+ },
+ "rung_over_engine_median": {
+  "receptions": 3.0,
+  "yardage": 1.1349999999999998
+ },
+ "rung_minus_fd_line": {
+  "rec_yds": 2.0,
+  "receptions": 1.0,
+  "rush_rec_yds": -25.5,
+  "rush_yds": 6.0
+ },
+ "actions_on_his_legs": {
+  "FADE": 13,
+  "STEP_UP": 2,
+  "AGREE": 14,
+  "NO_READ": 2
+ },
+ "same_player_multi_legs": [
+  "S4: Bucky Irving",
+  "S4: Jahmyr Gibbs"
+ ],
+ "injury_voids": [
+  {
+   "slip_id": "S3",
+   "player": "Jahmyr Gibbs",
+   "market": "td_anytime"
+  },
+  {
+   "slip_id": "S4",
+   "player": "Jahmyr Gibbs",
+   "market": "rush_yds"
+  }
+ ],
+ "slip_chance": [
+  {
+   "slip": "S1",
+   "our_chance": null,
+   "unpriced_legs": 2,
+   "odds": 2727
+  },
+  {
+   "slip": "S2",
+   "our_chance": null,
+   "unpriced_legs": 1,
+   "odds": 2761
+  },
+  {
+   "slip": "S3",
+   "our_chance": null,
+   "unpriced_legs": 1,
+   "odds": 2431
+  },
+  {
+   "slip": "S4",
+   "our_chance": null,
+   "unpriced_legs": 2,
+   "odds": 2305
+  },
+  {
+   "slip": "S5",
+   "our_chance": 0.0005,
+   "odds": 51337,
+   "ev_per_dollar": -0.72
+  }
+ ]
+}

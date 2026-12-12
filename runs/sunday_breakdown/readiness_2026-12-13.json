@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-13",
+ "games": [
+  "2026_14_ATL_CLE",
+  "2026_14_BUF_GB",
+  "2026_14_CHI_MIA",
+  "2026_14_DEN_NYJ",
+  "2026_14_HOU_WAS",
+  "2026_14_IND_PHI",
+  "2026_14_KC_CIN",
+  "2026_14_LAC_LV",
+  "2026_14_LA_SF",
+  "2026_14_NO_CAR",
+  "2026_14_NYG_SEA",
+  "2026_14_TB_BAL",
+  "2026_14_TEN_DET"
+ ],
+ "layers": {
+  "play_by_play": {
+   "status": "LIVE",
+   "path": "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+   "pulled": "20261208T1827ET",
+   "note": "pbp_2026_w1_13_pulled_20261208T1827ET.parquet; filtered to game_date < slate date for walk-forward"
+  },
+  "sim_v7_pbp_pin": {
+   "status": "STALE",
+   "path": "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+   "pulled": "2026-12-01 10:07 AM ET",
+   "note": "sim_v7 data.py pins 2026 pbp to w1-12; changing the pin is a model-input change (needs Rico's OK)"
+  },
+  "sharp_coverage": {
+   "status": "LIVE",
+   "path": "/workspace/rcv-layer/data/sharp_weekly/2026-12-08_wk13",
+   "pulled": "2026-12-08_wk13",
+   "note": "Sharp Football Analysis (public table) (updated December 1)"
+  },
+  "nextgen_stats": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "NGS via nflverse (receiving/rushing/passing); url https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet"
+  },
+  "pro_football_reference": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "PFR advanced stats via nflverse; url https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet"
+  },
+  "injuries_nflverse": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "nflverse injuries; url https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet"
+  },
+  "injuries_espn": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "ESPN injury API; url https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+  },
+  "snap_counts": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "nflverse snap counts; url https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
+  },
+  "ftn_charting": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "FTN charting via nflverse; url https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet"
+  },
+  "nfl_gamebooks": {
+   "status": "LIVE",
+   "path": "data/gamebooks/2026/wk13",
+   "pulled": "2026-12-11 03:49 PM ET",
+   "note": "13 week folders (postgame books; context only)"
+  },
+  "film_highlights": {
+   "status": "LIVE",
+   "path": "/workspace/rcv-layer/closed_loop/film_index/film_index.csv",
+   "pulled": "2026-12-10 12:46 PM ET",
+   "note": "film index + film mechanisms (shadow_quarantined; context only, never shifts numbers)"
+  },
+  "defense_allowed_by_position": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:49 AM ET",
+   "note": "board sides.defense_allowed (pbp-derived)"
+  },
+  "coverage_defenders": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:49 AM ET",
+   "note": "board sides.defenders (PFR coverage) + coverage_profile"
+  },
+  "head_to_head": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:49 AM ET",
+   "note": "board h2h (nflverse schedules)"
+  },
+  "weather": {
+   "status": "STALE",
+   "path": null,
+   "pulled": "2026-12-11 06:48 AM ET",
+   "note": "NWS forecast on 11/13 boards; FLAG ONLY, never changes numbers"
+  },
+  "recent_production": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:49 AM ET",
+   "note": "board sides.roles game logs"
+  },
+  "game_script_market": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:49 AM ET",
+   "note": "consensus spread/total (nflverse schedule; not a timestamped book quote)"
+  },
+  "book_prop_lines": {
+   "status": "LIVE",
+   "path": null,
+   "pulled": "2026-12-11 06:42 AM ET",
+   "note": "direct free pulls; Odds API not used (paid)"
+  },
+  "lesson_registry": {
+   "status": "LIVE",
+   "path": "/workspace/rcv-layer/closed_loop/LESSON_REGISTRY.json",
+   "pulled": "2026-12-10 12:46 PM ET",
+   "note": ""
+  },
+  "lessons_v3_1_weekly": {
+   "status": "LIVE",
+   "path": "/workspace/rcv-layer/closed_loop/results/v3_1/lesson_weekly_v3_1.csv",
+   "pulled": "2026-12-10 12:46 PM ET",
+   "note": ""
+  },
+  "structured_player_lessons": {
+   "status": "LIVE",
+   "path": "/workspace/rcv-layer/closed_loop/results/v2/structured_lessons_by_week.csv.gz",
+   "pulled": "2026-12-10 12:46 PM ET",
+   "note": ""
+  }
+ }
+}

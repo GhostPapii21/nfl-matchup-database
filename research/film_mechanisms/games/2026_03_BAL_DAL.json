@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_BAL_DAL",
+ "week": 3,
+ "away": "BAL",
+ "home": "DAL",
+ "score": "BAL 34.0 - DAL 31.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "7gWPdESD1og",
+  "published_at_utc": "2026-09-28T00:18:43Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Outside zone / stretch handoff to Derrick Henry going off right tackle. Henry cuts outside off edge sealing blocks for a 7-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "00:50 \u2013 00:58 | 3rd & 4 Dropback & Pressure (BAL):"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Dallas sends a 4-man rush. Lamar Jackson drops deep, backpedals away from interior collapse, and throws an off-platform deep out/corner route to Mark Andrews near the right sideline, overthrown."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route:** Play-action fake into a naked bootleg right by Dak Prescott. Targets TE Luke Schoonmaker on a crossing route sliding toward the right sideline for a 9-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route:** Prescott in shotgun with standard pocket protection. Throws an in-breaking dig/crossing route over the middle to George Pickens between safety coverage for a 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Inside zone/duo handoff to Javonte Williams. A cutback lane opens between the left guard and center; Williams breaks into the second level for an explosive 17-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:** Ravens bring a simulated pressure/blitz look. Dallas offensive line picks up the rush initially, but linebacker Roquan Smith loops inside through the A-gap unblocked to force a sack/throwaway, stopping the touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Route:** Dallas generates edge rush pressure. Jackson scrambles and checks down underneath to Andrews on a shallow cross; stopped just short of the sticks on a spin move."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route:** KaVontae Turpin in pre-snap orbit motion. Prescott targets Turpin on an out-breaking route toward the right sideline; Turpin breaks a tackle to gain the 1st down inside the 5."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Power run design with pulling blockers (tight end and guard). Javonte Williams hits the off-tackle gap cleanly for a 3-yard rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Lamar Jackson keeps on a designed zone-read/option keeper around the right edge. TE Mark Andrews executes a downfield lead block, springing Jackson for a 21-yard sideline rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Lane:** Direct snap to Derrick Henry in the Wildcat inside the 5-yard line. Henry cuts off the left tackle behind a seal block by offensive lineman/tight end for a rushing touchdown."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 64,
+    "epa_play": 0.195,
+    "success": 0.516,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.036,
+    "blitz_rate_faced": 0.321,
+    "rush_ypc": 4.83,
+    "avg_box_vs_run": 6.89,
+    "play_action_rate": 0.357,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:21",
+      "down": 2,
+      "yds": 31,
+      "desc": "(:21) (Shotgun) 8-L.Jackson pass deep left to 7-R.Bateman to DAL 23 for 31 yards (11-A.Clark)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:54",
+      "down": 1,
+      "yds": 29,
+      "desc": "(5:54) 22-D.Henry right tackle pushed ob at DAL 22 for 29 yards (28-S.Revel)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:07",
+      "down": 1,
+      "yds": 27,
+      "desc": "(:07) (Shotgun) 8-L.Jackson pass deep middle to 4-Z.Flowers to DAL 38 for 27 yards (27-R.Steward)."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:12",
+      "down": 2,
+      "yds": 22,
+      "desc": "(3:12) (Shotgun) 8-L.Jackson pass short middle to 4-Z.Flowers to DAL 20 for 22 yards (14-M.Bell)."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 73,
+    "epa_play": 0.116,
+    "success": 0.493,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.149,
+    "blitz_rate_faced": 0.426,
+    "rush_ypc": 4.96,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.234,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:25",
+      "down": 2,
+      "yds": 49,
+      "desc": "(12:25) (Shotgun) 4-D.Prescott pass deep left to 88-C.Lamb pushed ob at BAL 46 for 49 yards (44-M.Humphrey)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:50",
+      "down": 2,
+      "yds": 22,
+      "desc": "(8:50) 33-J.Williams left tackle to BAL 45 for 22 yards (24-M.Starks; 21-J.Hawkins)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:11",
+      "down": 2,
+      "yds": 17,
+      "desc": "(11:11) 33-J.Williams left tackle to BAL 17 for 17 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:39",
+      "down": 1,
+      "yds": 15,
+      "desc": "(3:39) 33-J.Williams left tackle to DAL 48 for 15 yards (24-M.Starks; 14-K.Hamilton)."
+     }
+    ]
+   }
+  }
+ }
+}

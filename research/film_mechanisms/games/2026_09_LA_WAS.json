@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_09_LA_WAS",
+ "week": 9,
+ "away": "LA",
+ "home": "WAS",
+ "score": "LA 20.0 - WAS 13.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Los_Angeles_Rams_vs._Washington_Commanders_Game_Highlights_NFL_2026_Season_Wee.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 764.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   76.5,
+   122.5,
+   166.5,
+   224.5,
+   296.5,
+   346.5,
+   402.5,
+   444.5,
+   484.5,
+   530.5,
+   592.5,
+   632.5,
+   674.5,
+   712.5,
+   756.5
+  ],
+  "wide_shot_share": 0.62,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Los_Angeles_Rams_vs._Washington_Commanders_Game_Highlights_NFL_2026_Season_Wee.mp4",
+  "observations": [
+   {
+    "t": 444,
+    "obs": "Goal-line pile, WAS defenders stacking LA's short-yardage run.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "WAS"
+   },
+   {
+    "t": 530,
+    "obs": "LA 3rd & 4 from shotgun vs WAS 6-man front.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "WAS"
+   }
+  ],
+  "summary": "LA 13-10, 20-13 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "N9qwPsA9FI0",
+  "published_at_utc": "2026-11-08T21:41:43Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analysis of observed football tactics, rushing lanes, passing routes, pressure, protections, and critical situations based strictly on the provided video clips:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route:** Daniels takes a quick drop against off-man/zone coverage and throws a short perimeter hook/out to WR Van Jefferson breaking near the right boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Protection:** Clean pocket protection. TE Chigoziem Okonkwo runs an intermediate crossing/in-route across the middle behind the linebacker level."
+   },
+   {
+    "label": "unknown",
+    "text": "00:46 \u2013 00:54 | LA Pressure / Extended Play"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Interior push forces Daniels to scramble right towards the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Stafford works off play-action; finds Nacua on a dig/intermediate in-breaking route between zone defenders down to the WAS 38."
+   },
+   {
+    "label": "unknown",
+    "text": "02:09 \u2013 02:18 | Washington Play-Action Boot/Slide"
+   },
+   {
+    "label": "unknown",
+    "text": "02:24 \u2013 02:37 | Washington Explosive Play (Screen/Checkdown)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Daniels dumps off to RB Rachaad White in the flat against LA blitz pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic/Route (Diagrammed at 02:55):** Stack/bunch release concept. Van Jefferson stems outside, cuts back underneath on a quick slant/whip return across the goal line."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Rachaad White takes an inside zone handoff straight up the A-gap between center and right guard for a 13-yard first down."
+   },
+   {
+    "label": "unknown",
+    "text": "03:38 \u2013 03:45 | Rams Pass Rush Pressure"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LA": {
+    "plays": 74,
+    "epa_play": 0.014,
+    "success": 0.446,
+    "third_down": "3/15",
+    "pressure_rate_allowed": 0.109,
+    "blitz_rate_faced": 0.37,
+    "rush_ypc": 4.39,
+    "avg_box_vs_run": 6.86,
+    "play_action_rate": 0.13,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:46",
+      "down": 2,
+      "yds": 21,
+      "desc": "(6:46) 9-M.Stafford pass deep right to 12-P.Nacua to LA 36 for 21 yards (52-S.Styles)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:02",
+      "down": 1,
+      "yds": 15,
+      "desc": "(14:02) 24-B.Corum right tackle to WAS 27 for 15 yards (20-Q.Martin)."
+     },
+     {
+      "qtr": 4,
+      "clock": "07:39",
+      "down": 2,
+      "yds": 15,
+      "desc": "(7:39) 12-P.Nacua left end pushed ob at LA 32 for 15 yards (52-S.Styles). WAS-2-A.Robertson was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:00",
+      "down": 1,
+      "yds": 12,
+      "desc": "(4:00) 24-B.Corum right end ran ob at WAS 32 for 12 yards (20-Q.Martin; 25-N.Cross)."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 60,
+    "epa_play": -0.127,
+    "success": 0.367,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.14,
+    "blitz_rate_faced": 0.279,
+    "rush_ypc": 2.65,
+    "avg_box_vs_run": 6.29,
+    "play_action_rate": 0.093,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 45,
+      "desc": "(15:00) 5-J.Daniels pass short right to 1-R.White to LA 7 for 45 yards (3-K.Curl; 48-O.Speights)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:52",
+      "down": 1,
+      "yds": 42,
+      "desc": "(:52) (Shotgun) 5-J.Daniels pass deep right to 3-S.Diggs to LA 49 for 42 yards (30-J.Wallace)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:55",
+      "down": 1,
+      "yds": 21,
+      "desc": "(3:55) (No Huddle, Shotgun) 5-J.Daniels pass deep middle to 12-V.Jefferson to LA 43 for 21 yards (3-K.Curl)."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:02",
+      "down": 1,
+      "yds": 14,
+      "desc": "(9:02) (Shotgun) 1-R.White right guard to WAS 43 for 14 yards (3-K.Curl; 30-J.Wallace)."
+     }
+    ]
+   }
+  }
+ }
+}

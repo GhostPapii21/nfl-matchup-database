@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_06_HOU_JAX",
+ "week": 6,
+ "away": "HOU",
+ "home": "JAX",
+ "score": "HOU 34.0 - JAX 31.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Houston_Texans_vs._Jacksonville_Jaguars_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1025.4
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   30.5,
+   154.5,
+   226.5,
+   260.5,
+   326.5,
+   382.5,
+   432.5,
+   480.5,
+   530.5,
+   610.5,
+   646.5,
+   706.5,
+   752.5,
+   856.5,
+   972.5,
+   1018.5
+  ],
+  "wide_shot_share": 0.265,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Houston_Texans_vs._Jacksonville_Jaguars_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 382,
+    "obs": "HOU run into a JAX pile at the line on 2nd & 10.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "HOU"
+   },
+   {
+    "t": 856,
+    "obs": "JAX 2nd & 3 inside run met by HOU's front at the line.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "JAX"
+   },
+   {
+    "t": 480,
+    "obs": "HOU 3rd & goal: receiver goes to the ground at the sideline in the end zone (contested).",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "HOU"
+   }
+  ],
+  "summary": "HOU 10-7, JAX 14-10, HOU 31-21, 31-28, final HOU 34, JAX 31 (t=1018).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "SQT1S7J4s-o",
+  "published_at_utc": "2026-10-18T17:01:50Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics / Route:** Jaguars open with empty/spread look. Brenton Strange runs a vertical seam route."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Clean pocket; 4-man standard Houston rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Route:** Jaguars run a running back swing screen to Le'Quint Allen on 3rd & 7."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Defense:** Houston plays aggressive rally-and-tackle flow on the perimeter; unblocked defenders blow up the play short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "00:48 \u2013 Third-Down In-Cut / Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Texans mug the A-gaps showing Cover 0 pre-snap, then drop into underneath zone."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** 4-man rush forces a high throw from C.J. Stroud over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Empty backfield formation."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Protection:** Solid initial wall, but Will Anderson Jr. counters inside to flush Trevor Lawrence up into the B-gap for a short scramble."
+   },
+   {
+    "label": "unknown",
+    "text": "01:13 \u2013 Short-Yardage Power Rushing Lane"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Jaguars in condensed heavy bunch. Direct handoff to Bhayshul Tuten."
+   },
+   {
+    "label": "unknown",
+    "text": "01:21 \u2013 Texans Third-Down Blitz"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "HOU": {
+    "plays": 63,
+    "epa_play": 0.249,
+    "success": 0.492,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.051,
+    "blitz_rate_faced": 0.41,
+    "rush_ypc": 4.54,
+    "avg_box_vs_run": 6.88,
+    "play_action_rate": 0.128,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:48",
+      "down": 1,
+      "yds": 50,
+      "desc": "(:48) (Shotgun) 7-C.Stroud pass deep middle to 13-J.Noel to JAX 13 for 50 yards (4-Jar.Jones)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:50",
+      "down": 1,
+      "yds": 42,
+      "desc": "(6:50) 57-B.Fisher reported in as eligible. 7-C.Stroud pass deep right to 12-N.Collins to JAX 9 for 42 yards (12-T.Hunter)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:41",
+      "down": 1,
+      "yds": 34,
+      "desc": "(6:41) (Shotgun) 7-C.Stroud pass short middle to 13-J.Noel pushed ob at JAX 35 for 34 yards (6-A.Johnson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:58",
+      "down": 1,
+      "yds": 25,
+      "desc": "(:58) 57-B.Fisher reported in as eligible. 25-J.Jordan left tackle for 25 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "JAX": {
+    "plays": 69,
+    "epa_play": 0.153,
+    "success": 0.522,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.07,
+    "blitz_rate_faced": 0.372,
+    "rush_ypc": 3.65,
+    "avg_box_vs_run": 6.85,
+    "play_action_rate": 0.186,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:45",
+      "down": 1,
+      "yds": 28,
+      "desc": "(4:45) 16-T.Lawrence pass deep left to 3-J.Meyers pushed ob at HOU 19 for 28 yards (2-C.Bullock)."
+     },
+     {
+      "qtr": 2,
+      "clock": "06:56",
+      "down": 2,
+      "yds": 27,
+      "desc": "(6:56) (Shotgun) 16-T.Lawrence pass short right to 33-B.Tuten for 27 yards, TOUCHDOWN. HOU-0-A.Al-Shaair was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:35",
+      "down": 3,
+      "yds": 27,
+      "desc": "(8:35) (Shotgun) 16-T.Lawrence pass deep left to 11-P.Washington to HOU 27 for 27 yards (3-K.Lassiter)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:06",
+      "down": 2,
+      "yds": 26,
+      "desc": "(:06) (Shotgun) 16-T.Lawrence pass short middle to 12-T.Hunter pushed ob at HOU 30 for 26 yards (0-A.Al-Shaair; 39-H.To'oTo'o)."
+     }
+    ]
+   }
+  }
+ }
+}

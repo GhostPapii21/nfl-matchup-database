@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_JAX_DEN",
+ "week": 2,
+ "away": "JAX",
+ "home": "DEN",
+ "score": "JAX 13.0 - DEN 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "bGoj6Mktog0",
+  "published_at_utc": "2026-09-20T23:33:13Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure:** Jacksonville rushes 4 down linemen; no blitz."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Inside zone blocking concept."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Rush Count:** Jacksonville runs play-action with 6-man protection (RB stays in briefly). Denver rushes 4."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Denver edge rush generates mild pressure off the quarterback's right edge."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Denver shows single-high/Cover 3 look pre-snap; corner plays off-man/deep third leverage."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Rush Count:** Shotgun 5-man slide protection. Denver brings a 4-man rush."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Clean pocket; no immediate pressure."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Denver plays Cover 1 / Cover 3 middle-of-field-closed (MOFC); defender trailing in catch-man technique."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Rush Count:** Denver utilizes 5-man protection from pistol with pre-snap jet motion. Jacksonville rushes 4."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end generates outside pressure, forcing Bo Nix to break contain to his right."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Outside corner Buster Brown matched in man coverage down the boundary."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / TFL Origin:** Jacksonville edge defender Josh Hines-Allen penetrates and seals the perimeter unblocked, blowing up the play for a 2-yard loss."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "JAX": {
+    "plays": 60,
+    "epa_play": -0.022,
+    "success": 0.45,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.194,
+    "blitz_rate_faced": 0.278,
+    "rush_ypc": 3.96,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "13:06",
+      "down": 2,
+      "yds": 32,
+      "desc": "(13:06) (Shotgun) 16-T.Lawrence pass deep middle to 11-P.Washington to DEN 1 for 32 yards (22-B.Jones)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:11",
+      "down": 3,
+      "yds": 28,
+      "desc": "(11:11) (No Huddle, Shotgun) 16-T.Lawrence pass deep left to 3-J.Meyers to DEN 38 for 28 yards (9-T.Hufanga)."
+     },
+     {
+      "qtr": 2,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 22,
+      "desc": "(15:00) (Shotgun) 16-T.Lawrence pass short left to 7-Bri.Thomas to DEN 25 for 22 yards (22-B.Jones)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:51",
+      "down": 1,
+      "yds": 16,
+      "desc": "(14:51) 33-B.Tuten right end pushed ob at JAX 47 for 16 yards (49-A.Singleton)."
+     }
+    ]
+   },
+   "DEN": {
+    "plays": 59,
+    "epa_play": 0.099,
+    "success": 0.475,
+    "third_down": "4/10",
+    "pressure_rate_allowed": 0.091,
+    "blitz_rate_faced": 0.424,
+    "rush_ypc": 4.12,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.273,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "10:04",
+      "down": 1,
+      "yds": 49,
+      "desc": "(10:04) (Shotgun) 10-B.Nix pass deep middle to 17-J.Waddle to JAX 1 for 49 yards (1-M.Brown)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:41",
+      "down": 3,
+      "yds": 29,
+      "desc": "(3:41) (Shotgun) 10-B.Nix pass deep right to 17-J.Waddle to JAX 44 for 29 yards (2-J.Lewis). Penalty on JAX-1-M.Brown, Defensive Holding, declined."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:17",
+      "down": 1,
+      "yds": 27,
+      "desc": "(3:17) (No Huddle, Shotgun) 10-B.Nix pass deep left to 11-T.Franklin ran ob at JAX 9 for 27 yards."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:52",
+      "down": 2,
+      "yds": 27,
+      "desc": "(3:52) (Shotgun) 10-B.Nix pass short left to 28-T.Badie to JAX 36 for 27 yards (2-J.Lewis)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,6005 @@
+{
+ "n_lines": 494,
+ "weeks": [
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "by_archetype": {
+  "ALPHA": {
+   "all": {
+    "label": "ALPHA",
+    "over": {
+     "n": 61,
+     "games": 45,
+     "hit": 0.557,
+     "priced": 0.532,
+     "roi": 0.045,
+     "roi_ci": [
+      -0.135,
+      0.223
+     ]
+    },
+    "under": {
+     "n": 33,
+     "games": 24,
+     "hit": 0.394,
+     "priced": 0.531,
+     "roi": -0.257,
+     "roi_ci": [
+      -0.515,
+      -0.002
+     ]
+    },
+    "mean_actual_minus_line": 6.7,
+    "median_actual_minus_line": 4.5
+   },
+   "dev": {
+    "label": "ALPHA",
+    "over": {
+     "n": 29,
+     "games": 22,
+     "hit": 0.517,
+     "priced": 0.534,
+     "roi": -0.038,
+     "roi_ci": [
+      -0.299,
+      0.21
+     ]
+    },
+    "under": {
+     "n": 1,
+     "games": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 1.7,
+    "median_actual_minus_line": 2.5
+   },
+   "held": {
+    "label": "ALPHA",
+    "over": {
+     "n": 32,
+     "games": 23,
+     "hit": 0.594,
+     "priced": 0.531,
+     "roi": 0.119,
+     "roi_ci": [
+      -0.134,
+      0.382
+     ]
+    },
+    "under": {
+     "n": 32,
+     "games": 23,
+     "hit": 0.406,
+     "priced": 0.531,
+     "roi": -0.234,
+     "roi_ci": [
+      -0.497,
+      0.019
+     ]
+    },
+    "mean_actual_minus_line": 11.3,
+    "median_actual_minus_line": 7.0
+   }
+  },
+  "DEEP": {
+   "all": {
+    "label": "DEEP",
+    "over": {
+     "n": 125,
+     "games": 53,
+     "hit": 0.464,
+     "priced": 0.529,
+     "roi": -0.128,
+     "roi_ci": [
+      -0.267,
+      0.009
+     ]
+    },
+    "under": {
+     "n": 66,
+     "games": 28,
+     "hit": 0.545,
+     "priced": 0.53,
+     "roi": 0.028,
+     "roi_ci": [
+      -0.135,
+      0.192
+     ]
+    },
+    "mean_actual_minus_line": 4.4,
+    "median_actual_minus_line": -3.5
+   },
+   "dev": {
+    "label": "DEEP",
+    "over": {
+     "n": 61,
+     "games": 26,
+     "hit": 0.475,
+     "priced": 0.528,
+     "roi": -0.108,
+     "roi_ci": [
+      -0.332,
+      0.128
+     ]
+    },
+    "under": {
+     "n": 2,
+     "games": 1,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 5.0,
+    "median_actual_minus_line": -4.5
+   },
+   "held": {
+    "label": "DEEP",
+    "over": {
+     "n": 64,
+     "games": 27,
+     "hit": 0.453,
+     "priced": 0.531,
+     "roi": -0.147,
+     "roi_ci": [
+      -0.32,
+      0.009
+     ]
+    },
+    "under": {
+     "n": 64,
+     "games": 27,
+     "hit": 0.547,
+     "priced": 0.53,
+     "roi": 0.031,
+     "roi_ci": [
+      -0.13,
+      0.197
+     ]
+    },
+    "mean_actual_minus_line": 3.8,
+    "median_actual_minus_line": -2.5
+   }
+  },
+  "MID": {
+   "all": {
+    "label": "MID",
+    "over": {
+     "n": 138,
+     "games": 56,
+     "hit": 0.464,
+     "priced": 0.532,
+     "roi": -0.126,
+     "roi_ci": [
+      -0.248,
+      -0.01
+     ]
+    },
+    "under": {
+     "n": 78,
+     "games": 29,
+     "hit": 0.551,
+     "priced": 0.531,
+     "roi": 0.037,
+     "roi_ci": [
+      -0.126,
+      0.195
+     ]
+    },
+    "mean_actual_minus_line": 4.8,
+    "median_actual_minus_line": -1.5
+   },
+   "dev": {
+    "label": "MID",
+    "over": {
+     "n": 62,
+     "games": 28,
+     "hit": 0.5,
+     "priced": 0.535,
+     "roi": -0.059,
+     "roi_ci": [
+      -0.23,
+      0.101
+     ]
+    },
+    "under": {
+     "n": 2,
+     "games": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 6.2,
+    "median_actual_minus_line": 0.5
+   },
+   "held": {
+    "label": "MID",
+    "over": {
+     "n": 76,
+     "games": 28,
+     "hit": 0.434,
+     "priced": 0.53,
+     "roi": -0.181,
+     "roi_ci": [
+      -0.338,
+      -0.026
+     ]
+    },
+    "under": {
+     "n": 76,
+     "games": 28,
+     "hit": 0.566,
+     "priced": 0.531,
+     "roi": 0.064,
+     "roi_ci": [
+      -0.085,
+      0.221
+     ]
+    },
+    "mean_actual_minus_line": 3.7,
+    "median_actual_minus_line": -3.0
+   }
+  },
+  "SHORT": {
+   "all": {
+    "label": "SHORT",
+    "over": {
+     "n": 170,
+     "games": 57,
+     "hit": 0.512,
+     "priced": 0.53,
+     "roi": -0.038,
+     "roi_ci": [
+      -0.164,
+      0.084
+     ]
+    },
+    "under": {
+     "n": 87,
+     "games": 29,
+     "hit": 0.517,
+     "priced": 0.531,
+     "roi": -0.025,
+     "roi_ci": [
+      -0.192,
+      0.136
+     ]
+    },
+    "mean_actual_minus_line": 4.0,
+    "median_actual_minus_line": 0.5
+   },
+   "dev": {
+    "label": "SHORT",
+    "over": {
+     "n": 87,
+     "games": 29,
+     "hit": 0.552,
+     "priced": 0.529,
+     "roi": 0.033,
+     "roi_ci": [
+      -0.152,
+      0.198
+     ]
+    },
+    "under": {
+     "n": 4,
+     "games": 1,
+     "hit": 0.25,
+     "priced": 0.534,
+     "roi": -0.529,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 5.3,
+    "median_actual_minus_line": 2.5
+   },
+   "held": {
+    "label": "SHORT",
+    "over": {
+     "n": 83,
+     "games": 28,
+     "hit": 0.47,
+     "priced": 0.53,
+     "roi": -0.113,
+     "roi_ci": [
+      -0.283,
+      0.054
+     ]
+    },
+    "under": {
+     "n": 83,
+     "games": 28,
+     "hit": 0.53,
+     "priced": 0.531,
+     "roi": -0.001,
+     "roi_ci": [
+      -0.162,
+      0.169
+     ]
+    },
+    "mean_actual_minus_line": 2.6,
+    "median_actual_minus_line": -2.5
+   }
+  }
+ },
+ "line_below_avg": {
+  "ALPHA": {
+   "all": {
+    "label": "ALPHA",
+    "over": {
+     "n": 33,
+     "games": 27,
+     "hit": 0.606,
+     "priced": 0.533,
+     "roi": 0.138,
+     "roi_ci": [
+      -0.093,
+      0.378
+     ]
+    },
+    "under": {
+     "n": 15,
+     "games": 13,
+     "hit": 0.267,
+     "priced": 0.531,
+     "roi": -0.497,
+     "roi_ci": [
+      -0.791,
+      -0.12
+     ]
+    },
+    "mean_actual_minus_line": 8.5,
+    "median_actual_minus_line": 11.5
+   },
+   "dev": {
+    "label": "ALPHA",
+    "over": {
+     "n": 18,
+     "games": 14,
+     "hit": 0.5,
+     "priced": 0.534,
+     "roi": -0.065,
+     "roi_ci": [
+      -0.344,
+      0.264
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "mean_actual_minus_line": 1.2,
+    "median_actual_minus_line": 3.5
+   },
+   "held": {
+    "label": "ALPHA",
+    "over": {
+     "n": 15,
+     "games": 13,
+     "hit": 0.733,
+     "priced": 0.531,
+     "roi": 0.382,
+     "roi_ci": [
+      0.06,
+      0.75
+     ]
+    },
+    "under": {
+     "n": 15,
+     "games": 13,
+     "hit": 0.267,
+     "priced": 0.531,
+     "roi": -0.497,
+     "roi_ci": [
+      -0.855,
+      -0.151
+     ]
+    },
+    "mean_actual_minus_line": 17.3,
+    "median_actual_minus_line": 21.5
+   }
+  },
+  "DEEP": {
+   "all": {
+    "label": "DEEP",
+    "over": {
+     "n": 93,
+     "games": 50,
+     "hit": 0.495,
+     "priced": 0.532,
+     "roi": -0.075,
+     "roi_ci": [
+      -0.236,
+      0.09
+     ]
+    },
+    "under": {
+     "n": 52,
+     "games": 26,
+     "hit": 0.538,
+     "priced": 0.53,
+     "roi": 0.015,
+     "roi_ci": [
+      -0.171,
+      0.196
+     ]
+    },
+    "mean_actual_minus_line": 8.6,
+    "median_actual_minus_line": -0.5
+   },
+   "dev": {
+    "label": "DEEP",
+    "over": {
+     "n": 42,
+     "games": 25,
+     "hit": 0.548,
+     "priced": 0.534,
+     "roi": 0.017,
+     "roi_ci": [
+      -0.24,
+      0.301
+     ]
+    },
+    "under": {
+     "n": 1,
+     "games": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 12.1,
+    "median_actual_minus_line": 4.0
+   },
+   "held": {
+    "label": "DEEP",
+    "over": {
+     "n": 51,
+     "games": 25,
+     "hit": 0.451,
+     "priced": 0.531,
+     "roi": -0.151,
+     "roi_ci": [
+      -0.343,
+      0.031
+     ]
+    },
+    "under": {
+     "n": 51,
+     "games": 25,
+     "hit": 0.549,
+     "priced": 0.53,
+     "roi": 0.035,
+     "roi_ci": [
+      -0.146,
+      0.212
+     ]
+    },
+    "mean_actual_minus_line": 5.8,
+    "median_actual_minus_line": -1.5
+   }
+  },
+  "MID": {
+   "all": {
+    "label": "MID",
+    "over": {
+     "n": 79,
+     "games": 42,
+     "hit": 0.456,
+     "priced": 0.537,
+     "roi": -0.148,
+     "roi_ci": [
+      -0.305,
+      0.006
+     ]
+    },
+    "under": {
+     "n": 49,
+     "games": 25,
+     "hit": 0.592,
+     "priced": 0.532,
+     "roi": 0.112,
+     "roi_ci": [
+      -0.097,
+      0.319
+     ]
+    },
+    "mean_actual_minus_line": 3.1,
+    "median_actual_minus_line": -2.5
+   },
+   "dev": {
+    "label": "MID",
+    "over": {
+     "n": 31,
+     "games": 18,
+     "hit": 0.548,
+     "priced": 0.549,
+     "roi": 0.015,
+     "roi_ci": [
+      -0.207,
+      0.24
+     ]
+    },
+    "under": {
+     "n": 1,
+     "games": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 9.5,
+    "median_actual_minus_line": 3.5
+   },
+   "held": {
+    "label": "MID",
+    "over": {
+     "n": 48,
+     "games": 24,
+     "hit": 0.396,
+     "priced": 0.529,
+     "roi": -0.253,
+     "roi_ci": [
+      -0.476,
+      -0.036
+     ]
+    },
+    "under": {
+     "n": 48,
+     "games": 24,
+     "hit": 0.604,
+     "priced": 0.532,
+     "roi": 0.135,
+     "roi_ci": [
+      -0.061,
+      0.341
+     ]
+    },
+    "mean_actual_minus_line": -1.1,
+    "median_actual_minus_line": -3.5
+   }
+  },
+  "SHORT": {
+   "all": {
+    "label": "SHORT",
+    "over": {
+     "n": 98,
+     "games": 50,
+     "hit": 0.602,
+     "priced": 0.531,
+     "roi": 0.128,
+     "roi_ci": [
+      -0.022,
+      0.269
+     ]
+    },
+    "under": {
+     "n": 55,
+     "games": 25,
+     "hit": 0.436,
+     "priced": 0.531,
+     "roi": -0.177,
+     "roi_ci": [
+      -0.318,
+      -0.02
+     ]
+    },
+    "mean_actual_minus_line": 7.8,
+    "median_actual_minus_line": 3.5
+   },
+   "dev": {
+    "label": "SHORT",
+    "over": {
+     "n": 47,
+     "games": 26,
+     "hit": 0.66,
+     "priced": 0.532,
+     "roi": 0.226,
+     "roi_ci": [
+      -0.021,
+      0.44
+     ]
+    },
+    "under": {
+     "n": 4,
+     "games": 1,
+     "hit": 0.25,
+     "priced": 0.534,
+     "roi": -0.529,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 9.8,
+    "median_actual_minus_line": 7.5
+   },
+   "held": {
+    "label": "SHORT",
+    "over": {
+     "n": 51,
+     "games": 24,
+     "hit": 0.549,
+     "priced": 0.53,
+     "roi": 0.038,
+     "roi_ci": [
+      -0.125,
+      0.197
+     ]
+    },
+    "under": {
+     "n": 51,
+     "games": 24,
+     "hit": 0.451,
+     "priced": 0.531,
+     "roi": -0.15,
+     "roi_ci": [
+      -0.302,
+      0.003
+     ]
+    },
+    "mean_actual_minus_line": 6.0,
+    "median_actual_minus_line": 2.5
+   }
+  },
+  "line also below season median": {
+   "all": {
+    "label": "line also below season median",
+    "over": {
+     "n": 232,
+     "games": 58,
+     "hit": 0.543,
+     "priced": 0.533,
+     "roi": 0.019,
+     "roi_ci": [
+      -0.111,
+      0.137
+     ]
+    },
+    "under": {
+     "n": 130,
+     "games": 30,
+     "hit": 0.485,
+     "priced": 0.531,
+     "roi": -0.088,
+     "roi_ci": [
+      -0.215,
+      0.047
+     ]
+    },
+    "mean_actual_minus_line": 6.3,
+    "median_actual_minus_line": 2.0
+   },
+   "dev": {
+    "label": "line also below season median",
+    "over": {
+     "n": 107,
+     "games": 29,
+     "hit": 0.589,
+     "priced": 0.536,
+     "roi": 0.098,
+     "roi_ci": [
+      -0.112,
+      0.304
+     ]
+    },
+    "under": {
+     "n": 5,
+     "games": 1,
+     "hit": 0.2,
+     "priced": 0.534,
+     "roi": -0.623,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 8.2,
+    "median_actual_minus_line": 3.5
+   },
+   "held": {
+    "label": "line also below season median",
+    "over": {
+     "n": 125,
+     "games": 29,
+     "hit": 0.504,
+     "priced": 0.53,
+     "roi": -0.049,
+     "roi_ci": [
+      -0.179,
+      0.078
+     ]
+    },
+    "under": {
+     "n": 125,
+     "games": 29,
+     "hit": 0.496,
+     "priced": 0.531,
+     "roi": -0.066,
+     "roi_ci": [
+      -0.193,
+      0.067
+     ]
+    },
+    "mean_actual_minus_line": 4.7,
+    "median_actual_minus_line": 0.5
+   }
+  },
+  "line at/above season median": {
+   "all": {
+    "label": "line at/above season median",
+    "over": {
+     "n": 71,
+     "games": 48,
+     "hit": 0.493,
+     "priced": 0.533,
+     "roi": -0.084,
+     "roi_ci": [
+      -0.266,
+      0.106
+     ]
+    },
+    "under": {
+     "n": 41,
+     "games": 26,
+     "hit": 0.537,
+     "priced": 0.531,
+     "roi": 0.011,
+     "roi_ci": [
+      -0.264,
+      0.274
+     ]
+    },
+    "mean_actual_minus_line": 8.8,
+    "median_actual_minus_line": -0.5
+   },
+   "dev": {
+    "label": "line at/above season median",
+    "over": {
+     "n": 31,
+     "games": 23,
+     "hit": 0.548,
+     "priced": 0.537,
+     "roi": 0.003,
+     "roi_ci": [
+      -0.239,
+      0.248
+     ]
+    },
+    "under": {
+     "n": 1,
+     "games": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "mean_actual_minus_line": 13.0,
+    "median_actual_minus_line": 7.5
+   },
+   "held": {
+    "label": "line at/above season median",
+    "over": {
+     "n": 40,
+     "games": 25,
+     "hit": 0.45,
+     "priced": 0.531,
+     "roi": -0.152,
+     "roi_ci": [
+      -0.435,
+      0.121
+     ]
+    },
+    "under": {
+     "n": 40,
+     "games": 25,
+     "hit": 0.55,
+     "priced": 0.531,
+     "roi": 0.037,
+     "roi_ci": [
+      -0.246,
+      0.315
+     ]
+    },
+    "mean_actual_minus_line": 5.5,
+    "median_actual_minus_line": -3.0
+   }
+  }
+ },
+ "conditions": {
+  "lane_soft (top third: defense weak where this archetype lives)": {
+   "ALL": {
+    "all": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 165,
+      "games": 44,
+      "hit": 0.497,
+      "priced": 0.531,
+      "roi": -0.073,
+      "roi_ci": [
+       -0.197,
+       0.054
+      ]
+     },
+     "under": {
+      "n": 94,
+      "games": 23,
+      "hit": 0.457,
+      "priced": 0.531,
+      "roi": -0.138,
+      "roi_ci": [
+       -0.309,
+       0.037
+      ]
+     },
+     "mean_actual_minus_line": 5.5,
+     "median_actual_minus_line": -0.5
+    },
+    "dev": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 78,
+      "games": 22,
+      "hit": 0.474,
+      "priced": 0.532,
+      "roi": -0.126,
+      "roi_ci": [
+       -0.327,
+       0.087
+      ]
+     },
+     "under": {
+      "n": 7,
+      "games": 1,
+      "hit": 0.143,
+      "priced": 0.533,
+      "roi": -0.731,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 3.4,
+     "median_actual_minus_line": -4.5
+    },
+    "held": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 87,
+      "games": 22,
+      "hit": 0.517,
+      "priced": 0.53,
+      "roi": -0.024,
+      "roi_ci": [
+       -0.183,
+       0.136
+      ]
+     },
+     "under": {
+      "n": 87,
+      "games": 22,
+      "hit": 0.483,
+      "priced": 0.531,
+      "roi": -0.09,
+      "roi_ci": [
+       -0.254,
+       0.064
+      ]
+     },
+     "mean_actual_minus_line": 7.5,
+     "median_actual_minus_line": 1.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 21,
+      "games": 18,
+      "hit": 0.524,
+      "priced": 0.532,
+      "roi": -0.026,
+      "roi_ci": [
+       -0.354,
+       0.269
+      ]
+     },
+     "under": {
+      "n": 8,
+      "games": 8,
+      "hit": 0.375,
+      "priced": 0.531,
+      "roi": -0.293,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.0,
+     "median_actual_minus_line": 2.5
+    },
+    "dev": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 14,
+      "games": 11,
+      "hit": 0.5,
+      "priced": 0.532,
+      "roi": -0.077,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -7.6,
+     "median_actual_minus_line": -4.5
+    },
+    "held": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 7,
+      "games": 7,
+      "hit": 0.571,
+      "priced": 0.531,
+      "roi": 0.077,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 7,
+      "games": 7,
+      "hit": 0.429,
+      "priced": 0.531,
+      "roi": -0.192,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 21.2,
+     "median_actual_minus_line": 7.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 42,
+      "games": 22,
+      "hit": 0.452,
+      "priced": 0.532,
+      "roi": -0.154,
+      "roi_ci": [
+       -0.382,
+       0.047
+      ]
+     },
+     "under": {
+      "n": 22,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.262,
+       0.167
+      ]
+     },
+     "mean_actual_minus_line": 2.7,
+     "median_actual_minus_line": -5.0
+    },
+    "dev": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 22,
+      "games": 10,
+      "hit": 0.409,
+      "priced": 0.534,
+      "roi": -0.242,
+      "roi_ci": [
+       -0.582,
+       0.108
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.4,
+     "median_actual_minus_line": -6.0
+    },
+    "held": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 20,
+      "games": 12,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.293,
+       0.167
+      ]
+     },
+     "under": {
+      "n": 20,
+      "games": 12,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.293,
+       0.178
+      ]
+     },
+     "mean_actual_minus_line": 8.3,
+     "median_actual_minus_line": -1.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 46,
+      "games": 25,
+      "hit": 0.609,
+      "priced": 0.528,
+      "roi": 0.142,
+      "roi_ci": [
+       -0.046,
+       0.33
+      ]
+     },
+     "under": {
+      "n": 31,
+      "games": 14,
+      "hit": 0.355,
+      "priced": 0.531,
+      "roi": -0.331,
+      "roi_ci": [
+       -0.56,
+       -0.149
+      ]
+     },
+     "mean_actual_minus_line": 10.6,
+     "median_actual_minus_line": 4.5
+    },
+    "dev": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 17,
+      "games": 12,
+      "hit": 0.588,
+      "priced": 0.524,
+      "roi": 0.092,
+      "roi_ci": [
+       -0.373,
+       0.439
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 11.1,
+     "median_actual_minus_line": 4.5
+    },
+    "held": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 29,
+      "games": 13,
+      "hit": 0.621,
+      "priced": 0.53,
+      "roi": 0.172,
+      "roi_ci": [
+       0.001,
+       0.384
+      ]
+     },
+     "under": {
+      "n": 29,
+      "games": 13,
+      "hit": 0.379,
+      "priced": 0.531,
+      "roi": -0.285,
+      "roi_ci": [
+       -0.508,
+       -0.113
+      ]
+     },
+     "mean_actual_minus_line": 10.2,
+     "median_actual_minus_line": 4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 57,
+      "games": 29,
+      "hit": 0.474,
+      "priced": 0.534,
+      "roi": -0.124,
+      "roi_ci": [
+       -0.354,
+       0.111
+      ]
+     },
+     "under": {
+      "n": 32,
+      "games": 17,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.411,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": 4.4,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 27,
+      "games": 13,
+      "hit": 0.481,
+      "priced": 0.538,
+      "roi": -0.127,
+      "roi_ci": [
+       -0.415,
+       0.192
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.538,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 4.7,
+     "median_actual_minus_line": -1.5
+    },
+    "held": {
+     "label": "lane_soft (top third: defense weak where this archetype lives)",
+     "over": {
+      "n": 30,
+      "games": 16,
+      "hit": 0.467,
+      "priced": 0.531,
+      "roi": -0.12,
+      "roi_ci": [
+       -0.453,
+       0.216
+      ]
+     },
+     "under": {
+      "n": 30,
+      "games": 16,
+      "hit": 0.533,
+      "priced": 0.531,
+      "roi": 0.005,
+      "roi_ci": [
+       -0.331,
+       0.338
+      ]
+     },
+     "mean_actual_minus_line": 4.1,
+     "median_actual_minus_line": -4.5
+    }
+   }
+  },
+  "lane_tough (bottom third)": {
+   "ALL": {
+    "all": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 165,
+      "games": 41,
+      "hit": 0.473,
+      "priced": 0.531,
+      "roi": -0.108,
+      "roi_ci": [
+       -0.236,
+       0.021
+      ]
+     },
+     "under": {
+      "n": 88,
+      "games": 19,
+      "hit": 0.534,
+      "priced": 0.531,
+      "roi": 0.005,
+      "roi_ci": [
+       -0.202,
+       0.209
+      ]
+     },
+     "mean_actual_minus_line": 2.7,
+     "median_actual_minus_line": -0.5
+    },
+    "dev": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 77,
+      "games": 22,
+      "hit": 0.481,
+      "priced": 0.532,
+      "roi": -0.091,
+      "roi_ci": [
+       -0.252,
+       0.07
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 3.0,
+     "median_actual_minus_line": -0.5
+    },
+    "held": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 88,
+      "games": 19,
+      "hit": 0.466,
+      "priced": 0.53,
+      "roi": -0.122,
+      "roi_ci": [
+       -0.324,
+       0.095
+      ]
+     },
+     "under": {
+      "n": 88,
+      "games": 19,
+      "hit": 0.534,
+      "priced": 0.531,
+      "roi": 0.005,
+      "roi_ci": [
+       -0.213,
+       0.21
+      ]
+     },
+     "mean_actual_minus_line": 2.5,
+     "median_actual_minus_line": -1.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 21,
+      "games": 19,
+      "hit": 0.619,
+      "priced": 0.532,
+      "roi": 0.165,
+      "roi_ci": [
+       -0.144,
+       0.464
+      ]
+     },
+     "under": {
+      "n": 9,
+      "games": 9,
+      "hit": 0.222,
+      "priced": 0.531,
+      "roi": -0.581,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 9.9,
+     "median_actual_minus_line": 10.5
+    },
+    "dev": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.5,
+      "priced": 0.534,
+      "roi": -0.06,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 4.1,
+     "median_actual_minus_line": 3.5
+    },
+    "held": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 9,
+      "games": 9,
+      "hit": 0.778,
+      "priced": 0.531,
+      "roi": 0.466,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 9,
+      "games": 9,
+      "hit": 0.222,
+      "priced": 0.531,
+      "roi": -0.581,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 17.6,
+     "median_actual_minus_line": 28.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 44,
+      "games": 25,
+      "hit": 0.5,
+      "priced": 0.528,
+      "roi": -0.06,
+      "roi_ci": [
+       -0.294,
+       0.197
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 12,
+      "hit": 0.52,
+      "priced": 0.531,
+      "roi": -0.02,
+      "roi_ci": [
+       -0.348,
+       0.277
+      ]
+     },
+     "mean_actual_minus_line": 4.4,
+     "median_actual_minus_line": 0.0
+    },
+    "dev": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 19,
+      "games": 13,
+      "hit": 0.526,
+      "priced": 0.525,
+      "roi": -0.013,
+      "roi_ci": [
+       -0.397,
+       0.434
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 6.3,
+     "median_actual_minus_line": 6.5
+    },
+    "held": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 25,
+      "games": 12,
+      "hit": 0.48,
+      "priced": 0.531,
+      "roi": -0.095,
+      "roi_ci": [
+       -0.394,
+       0.229
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 12,
+      "hit": 0.52,
+      "priced": 0.531,
+      "roi": -0.02,
+      "roi_ci": [
+       -0.344,
+       0.279
+      ]
+     },
+     "mean_actual_minus_line": 2.9,
+     "median_actual_minus_line": -0.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 46,
+      "games": 21,
+      "hit": 0.413,
+      "priced": 0.534,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.469,
+       -0.003
+      ]
+     },
+     "under": {
+      "n": 23,
+      "games": 8,
+      "hit": 0.609,
+      "priced": 0.533,
+      "roi": 0.14,
+      "roi_ci": [
+       -0.181,
+       0.564
+      ]
+     },
+     "mean_actual_minus_line": 1.1,
+     "median_actual_minus_line": -1.5
+    },
+    "dev": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 23,
+      "games": 13,
+      "hit": 0.435,
+      "priced": 0.54,
+      "roi": -0.185,
+      "roi_ci": [
+       -0.512,
+       0.152
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -0.5
+    },
+    "held": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 23,
+      "games": 8,
+      "hit": 0.391,
+      "priced": 0.528,
+      "roi": -0.262,
+      "roi_ci": [
+       -0.686,
+       0.053
+      ]
+     },
+     "under": {
+      "n": 23,
+      "games": 8,
+      "hit": 0.609,
+      "priced": 0.533,
+      "roi": 0.14,
+      "roi_ci": [
+       -0.184,
+       0.532
+      ]
+     },
+     "mean_actual_minus_line": 0.5,
+     "median_actual_minus_line": -1.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 58,
+      "games": 32,
+      "hit": 0.466,
+      "priced": 0.531,
+      "roi": -0.119,
+      "roi_ci": [
+       -0.311,
+       0.075
+      ]
+     },
+     "under": {
+      "n": 30,
+      "games": 15,
+      "hit": 0.567,
+      "priced": 0.531,
+      "roi": 0.068,
+      "roi_ci": [
+       -0.183,
+       0.319
+      ]
+     },
+     "mean_actual_minus_line": 4.6,
+     "median_actual_minus_line": -2.5
+    },
+    "dev": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 28,
+      "games": 17,
+      "hit": 0.5,
+      "priced": 0.532,
+      "roi": -0.05,
+      "roi_ci": [
+       -0.346,
+       0.245
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 7.7,
+     "median_actual_minus_line": 3.5
+    },
+    "held": {
+     "label": "lane_tough (bottom third)",
+     "over": {
+      "n": 30,
+      "games": 15,
+      "hit": 0.433,
+      "priced": 0.531,
+      "roi": -0.183,
+      "roi_ci": [
+       -0.45,
+       0.06
+      ]
+     },
+     "under": {
+      "n": 30,
+      "games": 15,
+      "hit": 0.567,
+      "priced": 0.531,
+      "roi": 0.068,
+      "roi_ci": [
+       -0.192,
+       0.346
+      ]
+     },
+     "mean_actual_minus_line": 1.6,
+     "median_actual_minus_line": -3.0
+    }
+   }
+  },
+  "pass_yds_allowed_pg >= 240": {
+   "ALL": {
+    "all": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 197,
+      "games": 41,
+      "hit": 0.406,
+      "priced": 0.532,
+      "roi": -0.241,
+      "roi_ci": [
+       -0.361,
+       -0.113
+      ]
+     },
+     "under": {
+      "n": 108,
+      "games": 21,
+      "hit": 0.611,
+      "priced": 0.531,
+      "roi": 0.152,
+      "roi_ci": [
+       0.02,
+       0.282
+      ]
+     },
+     "mean_actual_minus_line": 0.5,
+     "median_actual_minus_line": -6.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 93,
+      "games": 21,
+      "hit": 0.43,
+      "priced": 0.534,
+      "roi": -0.204,
+      "roi_ci": [
+       -0.432,
+       0.023
+      ]
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.1,
+     "median_actual_minus_line": -3.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 104,
+      "games": 20,
+      "hit": 0.385,
+      "priced": 0.531,
+      "roi": -0.275,
+      "roi_ci": [
+       -0.408,
+       -0.137
+      ]
+     },
+     "under": {
+      "n": 104,
+      "games": 20,
+      "hit": 0.615,
+      "priced": 0.531,
+      "roi": 0.16,
+      "roi_ci": [
+       0.023,
+       0.295
+      ]
+     },
+     "mean_actual_minus_line": -1.0,
+     "median_actual_minus_line": -8.0
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 22,
+      "games": 19,
+      "hit": 0.409,
+      "priced": 0.538,
+      "roi": -0.25,
+      "roi_ci": [
+       -0.533,
+       0.025
+      ]
+     },
+     "under": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.583,
+      "priced": 0.531,
+      "roi": 0.1,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.1,
+     "median_actual_minus_line": -9.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 10,
+      "games": 9,
+      "hit": 0.4,
+      "priced": 0.547,
+      "roi": -0.293,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -9.0,
+     "median_actual_minus_line": -7.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.417,
+      "priced": 0.531,
+      "roi": -0.215,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.583,
+      "priced": 0.531,
+      "roi": 0.1,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 3.6,
+     "median_actual_minus_line": -10.0
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 50,
+      "games": 32,
+      "hit": 0.4,
+      "priced": 0.53,
+      "roi": -0.246,
+      "roi_ci": [
+       -0.442,
+       -0.035
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 16,
+      "hit": 0.64,
+      "priced": 0.53,
+      "roi": 0.206,
+      "roi_ci": [
+       -0.058,
+       0.457
+      ]
+     },
+     "mean_actual_minus_line": 3.8,
+     "median_actual_minus_line": -5.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 26,
+      "games": 17,
+      "hit": 0.423,
+      "priced": 0.528,
+      "roi": -0.2,
+      "roi_ci": [
+       -0.51,
+       0.116
+      ]
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 7.6,
+     "median_actual_minus_line": -7.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 24,
+      "games": 15,
+      "hit": 0.375,
+      "priced": 0.531,
+      "roi": -0.295,
+      "roi_ci": [
+       -0.554,
+       -0.058
+      ]
+     },
+     "under": {
+      "n": 24,
+      "games": 15,
+      "hit": 0.625,
+      "priced": 0.53,
+      "roi": 0.178,
+      "roi_ci": [
+       -0.09,
+       0.45
+      ]
+     },
+     "mean_actual_minus_line": -0.2,
+     "median_actual_minus_line": -4.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 52,
+      "games": 30,
+      "hit": 0.423,
+      "priced": 0.531,
+      "roi": -0.204,
+      "roi_ci": [
+       -0.401,
+       -0.002
+      ]
+     },
+     "under": {
+      "n": 32,
+      "games": 16,
+      "hit": 0.531,
+      "priced": 0.531,
+      "roi": 0.001,
+      "roi_ci": [
+       -0.257,
+       0.272
+      ]
+     },
+     "mean_actual_minus_line": 1.1,
+     "median_actual_minus_line": -6.0
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 21,
+      "games": 15,
+      "hit": 0.381,
+      "priced": 0.533,
+      "roi": -0.288,
+      "roi_ci": [
+       -0.573,
+       -0.015
+      ]
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.0,
+     "median_actual_minus_line": -10.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 31,
+      "games": 15,
+      "hit": 0.452,
+      "priced": 0.53,
+      "roi": -0.147,
+      "roi_ci": [
+       -0.413,
+       0.147
+      ]
+     },
+     "under": {
+      "n": 31,
+      "games": 15,
+      "hit": 0.548,
+      "priced": 0.531,
+      "roi": 0.034,
+      "roi_ci": [
+       -0.232,
+       0.3
+      ]
+     },
+     "mean_actual_minus_line": 0.4,
+     "median_actual_minus_line": -5.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 73,
+      "games": 36,
+      "hit": 0.397,
+      "priced": 0.533,
+      "roi": -0.263,
+      "roi_ci": [
+       -0.471,
+       -0.053
+      ]
+     },
+     "under": {
+      "n": 39,
+      "games": 19,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": [
+       -0.031,
+       0.52
+      ]
+     },
+     "mean_actual_minus_line": -1.4,
+     "median_actual_minus_line": -5.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 36,
+      "games": 18,
+      "hit": 0.472,
+      "priced": 0.536,
+      "roi": -0.133,
+      "roi_ci": [
+       -0.433,
+       0.137
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 1.4,
+     "median_actual_minus_line": -1.0
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg >= 240",
+     "over": {
+      "n": 37,
+      "games": 18,
+      "hit": 0.324,
+      "priced": 0.531,
+      "roi": -0.389,
+      "roi_ci": [
+       -0.667,
+       -0.102
+      ]
+     },
+     "under": {
+      "n": 37,
+      "games": 18,
+      "hit": 0.676,
+      "priced": 0.531,
+      "roi": 0.274,
+      "roi_ci": [
+       -0.011,
+       0.56
+      ]
+     },
+     "mean_actual_minus_line": -4.1,
+     "median_actual_minus_line": -9.5
+    }
+   }
+  },
+  "pass_yds_allowed_pg < 200": {
+   "ALL": {
+    "all": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 46,
+      "games": 11,
+      "hit": 0.522,
+      "priced": 0.529,
+      "roi": -0.021,
+      "roi_ci": [
+       -0.278,
+       0.223
+      ]
+     },
+     "under": {
+      "n": 22,
+      "games": 5,
+      "hit": 0.545,
+      "priced": 0.531,
+      "roi": 0.028,
+      "roi_ci": [
+       -0.246,
+       0.436
+      ]
+     },
+     "mean_actual_minus_line": 6.3,
+     "median_actual_minus_line": 1.0
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 24,
+      "games": 6,
+      "hit": 0.583,
+      "priced": 0.527,
+      "roi": 0.092,
+      "roi_ci": [
+       -0.253,
+       0.441
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 5.6,
+     "median_actual_minus_line": 4.0
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 22,
+      "games": 5,
+      "hit": 0.455,
+      "priced": 0.531,
+      "roi": -0.143,
+      "roi_ci": [
+       -0.551,
+       0.131
+      ]
+     },
+     "under": {
+      "n": 22,
+      "games": 5,
+      "hit": 0.545,
+      "priced": 0.531,
+      "roi": 0.028,
+      "roi_ci": [
+       -0.246,
+       0.414
+      ]
+     },
+     "mean_actual_minus_line": 7.0,
+     "median_actual_minus_line": -7.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 6,
+      "games": 5,
+      "hit": 0.5,
+      "priced": 0.525,
+      "roi": -0.051,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.3,
+     "median_actual_minus_line": 2.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 3,
+      "games": 2,
+      "hit": 0.333,
+      "priced": 0.519,
+      "roi": -0.358,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -9.5,
+     "median_actual_minus_line": -5.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 14.2,
+     "median_actual_minus_line": 36.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 11,
+      "games": 7,
+      "hit": 0.545,
+      "priced": 0.534,
+      "roi": 0.013,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 4,
+      "games": 3,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 10.2,
+     "median_actual_minus_line": 7.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 7,
+      "games": 4,
+      "hit": 0.571,
+      "priced": 0.536,
+      "roi": 0.053,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 8.6,
+     "median_actual_minus_line": 7.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 4,
+      "games": 3,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 4,
+      "games": 3,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 13.0,
+     "median_actual_minus_line": 1.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 14,
+      "games": 7,
+      "hit": 0.571,
+      "priced": 0.538,
+      "roi": 0.048,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 9,
+      "games": 3,
+      "hit": 0.444,
+      "priced": 0.531,
+      "roi": -0.162,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 5.5,
+     "median_actual_minus_line": 3.0
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 5,
+      "games": 4,
+      "hit": 0.6,
+      "priced": 0.551,
+      "roi": 0.048,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 5.9,
+     "median_actual_minus_line": 1.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 9,
+      "games": 3,
+      "hit": 0.556,
+      "priced": 0.531,
+      "roi": 0.047,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 9,
+      "games": 3,
+      "hit": 0.444,
+      "priced": 0.531,
+      "roi": -0.162,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 5.3,
+     "median_actual_minus_line": 4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 15,
+      "games": 10,
+      "hit": 0.467,
+      "priced": 0.518,
+      "roi": -0.097,
+      "roi_ci": [
+       -0.598,
+       0.407
+      ]
+     },
+     "under": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.833,
+      "priced": 0.531,
+      "roi": 0.571,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 5.8,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 9,
+      "games": 6,
+      "hit": 0.667,
+      "priced": 0.51,
+      "roi": 0.295,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 8.2,
+     "median_actual_minus_line": 10.5
+    },
+    "held": {
+     "label": "pass_yds_allowed_pg < 200",
+     "over": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.167,
+      "priced": 0.531,
+      "roi": -0.686,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.833,
+      "priced": 0.531,
+      "roi": 0.571,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.2,
+     "median_actual_minus_line": -10.0
+    }
+   }
+  },
+  "wrte_yds_allowed_pg >= 200": {
+   "ALL": {
+    "all": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 280,
+      "games": 50,
+      "hit": 0.457,
+      "priced": 0.531,
+      "roi": -0.144,
+      "roi_ci": [
+       -0.241,
+       -0.042
+      ]
+     },
+     "under": {
+      "n": 161,
+      "games": 25,
+      "hit": 0.547,
+      "priced": 0.531,
+      "roi": 0.029,
+      "roi_ci": [
+       -0.085,
+       0.153
+      ]
+     },
+     "mean_actual_minus_line": 3.2,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 128,
+      "games": 26,
+      "hit": 0.484,
+      "priced": 0.532,
+      "roi": -0.101,
+      "roi_ci": [
+       -0.28,
+       0.084
+      ]
+     },
+     "under": {
+      "n": 9,
+      "games": 1,
+      "hit": 0.222,
+      "priced": 0.532,
+      "roi": -0.581,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 4.4,
+     "median_actual_minus_line": -1.5
+    },
+    "held": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 152,
+      "games": 24,
+      "hit": 0.434,
+      "priced": 0.53,
+      "roi": -0.181,
+      "roi_ci": [
+       -0.297,
+       -0.075
+      ]
+     },
+     "under": {
+      "n": 152,
+      "games": 24,
+      "hit": 0.566,
+      "priced": 0.531,
+      "roi": 0.065,
+      "roi_ci": [
+       -0.045,
+       0.181
+      ]
+     },
+     "mean_actual_minus_line": 2.2,
+     "median_actual_minus_line": -4.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 33,
+      "games": 26,
+      "hit": 0.515,
+      "priced": 0.533,
+      "roi": -0.043,
+      "roi_ci": [
+       -0.29,
+       0.21
+      ]
+     },
+     "under": {
+      "n": 19,
+      "games": 15,
+      "hit": 0.474,
+      "priced": 0.531,
+      "roi": -0.107,
+      "roi_ci": [
+       -0.476,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": 4.2,
+     "median_actual_minus_line": 2.5
+    },
+    "dev": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 15,
+      "games": 12,
+      "hit": 0.533,
+      "priced": 0.536,
+      "roi": -0.025,
+      "roi_ci": [
+       -0.384,
+       0.297
+      ]
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 0.3,
+     "median_actual_minus_line": 2.5
+    },
+    "held": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 18,
+      "games": 14,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.435,
+       0.29
+      ]
+     },
+     "under": {
+      "n": 18,
+      "games": 14,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.411,
+       0.297
+      ]
+     },
+     "mean_actual_minus_line": 7.4,
+     "median_actual_minus_line": -0.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 73,
+      "games": 40,
+      "hit": 0.411,
+      "priced": 0.53,
+      "roi": -0.23,
+      "roi_ci": [
+       -0.398,
+       -0.06
+      ]
+     },
+     "under": {
+      "n": 38,
+      "games": 20,
+      "hit": 0.632,
+      "priced": 0.53,
+      "roi": 0.19,
+      "roi_ci": [
+       -0.002,
+       0.386
+      ]
+     },
+     "mean_actual_minus_line": 3.3,
+     "median_actual_minus_line": -4.5
+    },
+    "dev": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 37,
+      "games": 21,
+      "hit": 0.459,
+      "priced": 0.529,
+      "roi": -0.141,
+      "roi_ci": [
+       -0.396,
+       0.15
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 6.8,
+     "median_actual_minus_line": -6.5
+    },
+    "held": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 36,
+      "games": 19,
+      "hit": 0.361,
+      "priced": 0.531,
+      "roi": -0.321,
+      "roi_ci": [
+       -0.531,
+       -0.131
+      ]
+     },
+     "under": {
+      "n": 36,
+      "games": 19,
+      "hit": 0.639,
+      "priced": 0.53,
+      "roi": 0.204,
+      "roi_ci": [
+       0.015,
+       0.414
+      ]
+     },
+     "mean_actual_minus_line": -0.3,
+     "median_actual_minus_line": -4.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 76,
+      "games": 40,
+      "hit": 0.474,
+      "priced": 0.53,
+      "roi": -0.107,
+      "roi_ci": [
+       -0.266,
+       0.06
+      ]
+     },
+     "under": {
+      "n": 51,
+      "games": 22,
+      "hit": 0.529,
+      "priced": 0.532,
+      "roi": -0.005,
+      "roi_ci": [
+       -0.204,
+       0.175
+      ]
+     },
+     "mean_actual_minus_line": 4.5,
+     "median_actual_minus_line": -3.0
+    },
+    "dev": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 27,
+      "games": 19,
+      "hit": 0.519,
+      "priced": 0.531,
+      "roi": -0.025,
+      "roi_ci": [
+       -0.317,
+       0.281
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 6.0,
+     "median_actual_minus_line": 2.5
+    },
+    "held": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 49,
+      "games": 21,
+      "hit": 0.449,
+      "priced": 0.529,
+      "roi": -0.153,
+      "roi_ci": [
+       -0.332,
+       0.041
+      ]
+     },
+     "under": {
+      "n": 49,
+      "games": 21,
+      "hit": 0.551,
+      "priced": 0.532,
+      "roi": 0.035,
+      "roi_ci": [
+       -0.149,
+       0.221
+      ]
+     },
+     "mean_actual_minus_line": 3.7,
+     "median_actual_minus_line": -3.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 98,
+      "games": 44,
+      "hit": 0.459,
+      "priced": 0.533,
+      "roi": -0.144,
+      "roi_ci": [
+       -0.315,
+       0.019
+      ]
+     },
+     "under": {
+      "n": 53,
+      "games": 22,
+      "hit": 0.528,
+      "priced": 0.531,
+      "roi": -0.004,
+      "roi_ci": [
+       -0.231,
+       0.268
+      ]
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 49,
+      "games": 23,
+      "hit": 0.469,
+      "priced": 0.535,
+      "roi": -0.135,
+      "roi_ci": [
+       -0.382,
+       0.095
+      ]
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.25,
+      "priced": 0.534,
+      "roi": -0.529,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 2.9,
+     "median_actual_minus_line": -1.5
+    },
+    "held": {
+     "label": "wrte_yds_allowed_pg >= 200",
+     "over": {
+      "n": 49,
+      "games": 21,
+      "hit": 0.449,
+      "priced": 0.531,
+      "roi": -0.154,
+      "roi_ci": [
+       -0.414,
+       0.123
+      ]
+     },
+     "under": {
+      "n": 49,
+      "games": 21,
+      "hit": 0.551,
+      "priced": 0.531,
+      "roi": 0.039,
+      "roi_ci": [
+       -0.215,
+       0.299
+      ]
+     },
+     "mean_actual_minus_line": 0.5,
+     "median_actual_minus_line": -4.5
+    }
+   }
+  },
+  "explosive_rate_allowed top third": {
+   "ALL": {
+    "all": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 169,
+      "games": 32,
+      "hit": 0.479,
+      "priced": 0.529,
+      "roi": -0.095,
+      "roi_ci": [
+       -0.237,
+       0.054
+      ]
+     },
+     "under": {
+      "n": 108,
+      "games": 20,
+      "hit": 0.491,
+      "priced": 0.531,
+      "roi": -0.075,
+      "roi_ci": [
+       -0.265,
+       0.104
+      ]
+     },
+     "mean_actual_minus_line": 2.2,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 61,
+      "games": 12,
+      "hit": 0.426,
+      "priced": 0.527,
+      "roi": -0.196,
+      "roi_ci": [
+       -0.44,
+       0.055
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -4.4,
+     "median_actual_minus_line": -6.5
+    },
+    "held": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 108,
+      "games": 20,
+      "hit": 0.509,
+      "priced": 0.53,
+      "roi": -0.039,
+      "roi_ci": [
+       -0.205,
+       0.142
+      ]
+     },
+     "under": {
+      "n": 108,
+      "games": 20,
+      "hit": 0.491,
+      "priced": 0.531,
+      "roi": -0.075,
+      "roi_ci": [
+       -0.267,
+       0.097
+      ]
+     },
+     "mean_actual_minus_line": 5.9,
+     "median_actual_minus_line": 1.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 20,
+      "games": 15,
+      "hit": 0.55,
+      "priced": 0.532,
+      "roi": 0.029,
+      "roi_ci": [
+       -0.235,
+       0.284
+      ]
+     },
+     "under": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.417,
+      "priced": 0.531,
+      "roi": -0.215,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 6.3,
+     "median_actual_minus_line": 4.5
+    },
+    "dev": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 8,
+      "games": 5,
+      "hit": 0.5,
+      "priced": 0.534,
+      "roi": -0.077,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -15.2,
+     "median_actual_minus_line": -12.0
+    },
+    "held": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.583,
+      "priced": 0.531,
+      "roi": 0.1,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.417,
+      "priced": 0.531,
+      "roi": -0.215,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 20.8,
+     "median_actual_minus_line": 9.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 44,
+      "games": 25,
+      "hit": 0.455,
+      "priced": 0.532,
+      "roi": -0.144,
+      "roi_ci": [
+       -0.369,
+       0.099
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 15,
+      "hit": 0.52,
+      "priced": 0.53,
+      "roi": -0.02,
+      "roi_ci": [
+       -0.203,
+       0.167
+      ]
+     },
+     "mean_actual_minus_line": 3.9,
+     "median_actual_minus_line": -3.0
+    },
+    "dev": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 19,
+      "games": 10,
+      "hit": 0.421,
+      "priced": 0.532,
+      "roi": -0.205,
+      "roi_ci": [
+       -0.664,
+       0.28
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -2.5,
+     "median_actual_minus_line": -5.5
+    },
+    "held": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 25,
+      "games": 15,
+      "hit": 0.48,
+      "priced": 0.531,
+      "roi": -0.097,
+      "roi_ci": [
+       -0.277,
+       0.097
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 15,
+      "hit": 0.52,
+      "priced": 0.53,
+      "roi": -0.02,
+      "roi_ci": [
+       -0.203,
+       0.167
+      ]
+     },
+     "mean_actual_minus_line": 8.8,
+     "median_actual_minus_line": -0.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 48,
+      "games": 26,
+      "hit": 0.562,
+      "priced": 0.526,
+      "roi": 0.068,
+      "roi_ci": [
+       -0.145,
+       0.255
+      ]
+     },
+     "under": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.461,
+       0.002
+      ]
+     },
+     "mean_actual_minus_line": 4.0,
+     "median_actual_minus_line": 3.0
+    },
+    "dev": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 14,
+      "games": 9,
+      "hit": 0.5,
+      "priced": 0.516,
+      "roi": -0.036,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -1.6,
+     "median_actual_minus_line": -2.0
+    },
+    "held": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.588,
+      "priced": 0.53,
+      "roi": 0.111,
+      "roi_ci": [
+       -0.116,
+       0.355
+      ]
+     },
+     "under": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.453,
+       0.001
+      ]
+     },
+     "mean_actual_minus_line": 6.2,
+     "median_actual_minus_line": 7.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 57,
+      "games": 27,
+      "hit": 0.404,
+      "priced": 0.529,
+      "roi": -0.239,
+      "roi_ci": [
+       -0.479,
+       -0.004
+      ]
+     },
+     "under": {
+      "n": 37,
+      "games": 16,
+      "hit": 0.568,
+      "priced": 0.531,
+      "roi": 0.07,
+      "roi_ci": [
+       -0.246,
+       0.414
+      ]
+     },
+     "mean_actual_minus_line": -2.2,
+     "median_actual_minus_line": -6.5
+    },
+    "dev": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 20,
+      "games": 11,
+      "hit": 0.35,
+      "priced": 0.527,
+      "roi": -0.347,
+      "roi_ci": [
+       -0.635,
+       -0.017
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -3.9,
+     "median_actual_minus_line": -8.0
+    },
+    "held": {
+     "label": "explosive_rate_allowed top third",
+     "over": {
+      "n": 37,
+      "games": 16,
+      "hit": 0.432,
+      "priced": 0.53,
+      "roi": -0.181,
+      "roi_ci": [
+       -0.5,
+       0.153
+      ]
+     },
+     "under": {
+      "n": 37,
+      "games": 16,
+      "hit": 0.568,
+      "priced": 0.531,
+      "roi": 0.07,
+      "roi_ci": [
+       -0.246,
+       0.4
+      ]
+     },
+     "mean_actual_minus_line": -1.3,
+     "median_actual_minus_line": -6.5
+    }
+   }
+  },
+  "deep yds/target allowed top third": {
+   "ALL": {
+    "all": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 168,
+      "games": 32,
+      "hit": 0.512,
+      "priced": 0.528,
+      "roi": -0.037,
+      "roi_ci": [
+       -0.192,
+       0.114
+      ]
+     },
+     "under": {
+      "n": 90,
+      "games": 17,
+      "hit": 0.422,
+      "priced": 0.531,
+      "roi": -0.204,
+      "roi_ci": [
+       -0.393,
+       -0.019
+      ]
+     },
+     "mean_actual_minus_line": 4.6,
+     "median_actual_minus_line": 1.0
+    },
+    "dev": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 87,
+      "games": 16,
+      "hit": 0.471,
+      "priced": 0.527,
+      "roi": -0.118,
+      "roi_ci": [
+       -0.332,
+       0.103
+      ]
+     },
+     "under": {
+      "n": 9,
+      "games": 1,
+      "hit": 0.222,
+      "priced": 0.532,
+      "roi": -0.581,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 3.9,
+     "median_actual_minus_line": -3.5
+    },
+    "held": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 81,
+      "games": 16,
+      "hit": 0.556,
+      "priced": 0.53,
+      "roi": 0.049,
+      "roi_ci": [
+       -0.152,
+       0.244
+      ]
+     },
+     "under": {
+      "n": 81,
+      "games": 16,
+      "hit": 0.444,
+      "priced": 0.531,
+      "roi": -0.162,
+      "roi_ci": [
+       -0.355,
+       0.024
+      ]
+     },
+     "mean_actual_minus_line": 5.4,
+     "median_actual_minus_line": 2.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 21,
+      "games": 19,
+      "hit": 0.429,
+      "priced": 0.525,
+      "roi": -0.183,
+      "roi_ci": [
+       -0.504,
+       0.16
+      ]
+     },
+     "under": {
+      "n": 13,
+      "games": 11,
+      "hit": 0.538,
+      "priced": 0.531,
+      "roi": 0.015,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.5,
+     "median_actual_minus_line": -11.5
+    },
+    "dev": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 9,
+      "games": 9,
+      "hit": 0.444,
+      "priced": 0.517,
+      "roi": -0.14,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.5,
+     "median_actual_minus_line": -9.5
+    },
+    "held": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.417,
+      "priced": 0.531,
+      "roi": -0.215,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 12,
+      "games": 10,
+      "hit": 0.583,
+      "priced": 0.531,
+      "roi": 0.1,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.4,
+     "median_actual_minus_line": -12.0
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 45,
+      "games": 25,
+      "hit": 0.467,
+      "priced": 0.532,
+      "roi": -0.129,
+      "roi_ci": [
+       -0.351,
+       0.112
+      ]
+     },
+     "under": {
+      "n": 22,
+      "games": 14,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.34,
+       0.229
+      ]
+     },
+     "mean_actual_minus_line": 6.3,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 25,
+      "games": 12,
+      "hit": 0.44,
+      "priced": 0.533,
+      "roi": -0.186,
+      "roi_ci": [
+       -0.494,
+       0.156
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 4.0,
+     "median_actual_minus_line": -5.5
+    },
+    "held": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 20,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.372,
+       0.257
+      ]
+     },
+     "under": {
+      "n": 20,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.344,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": 9.3,
+     "median_actual_minus_line": 0.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 45,
+      "games": 26,
+      "hit": 0.6,
+      "priced": 0.527,
+      "roi": 0.134,
+      "roi_ci": [
+       -0.055,
+       0.32
+      ]
+     },
+     "under": {
+      "n": 25,
+      "games": 14,
+      "hit": 0.36,
+      "priced": 0.531,
+      "roi": -0.321,
+      "roi_ci": [
+       -0.581,
+       -0.095
+      ]
+     },
+     "mean_actual_minus_line": 7.3,
+     "median_actual_minus_line": 4.5
+    },
+    "dev": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 22,
+      "games": 13,
+      "hit": 0.591,
+      "priced": 0.524,
+      "roi": 0.12,
+      "roi_ci": [
+       -0.225,
+       0.41
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 10.0,
+     "median_actual_minus_line": 5.5
+    },
+    "held": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 23,
+      "games": 13,
+      "hit": 0.609,
+      "priced": 0.531,
+      "roi": 0.147,
+      "roi_ci": [
+       -0.058,
+       0.389
+      ]
+     },
+     "under": {
+      "n": 23,
+      "games": 13,
+      "hit": 0.391,
+      "priced": 0.531,
+      "roi": -0.262,
+      "roi_ci": [
+       -0.508,
+       -0.058
+      ]
+     },
+     "mean_actual_minus_line": 4.6,
+     "median_actual_minus_line": 4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 57,
+      "games": 28,
+      "hit": 0.509,
+      "priced": 0.528,
+      "roi": -0.047,
+      "roi_ci": [
+       -0.269,
+       0.176
+      ]
+     },
+     "under": {
+      "n": 30,
+      "games": 14,
+      "hit": 0.367,
+      "priced": 0.532,
+      "roi": -0.309,
+      "roi_ci": [
+       -0.607,
+       0.01
+      ]
+     },
+     "mean_actual_minus_line": 3.7,
+     "median_actual_minus_line": 0.5
+    },
+    "dev": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 31,
+      "games": 15,
+      "hit": 0.419,
+      "priced": 0.527,
+      "roi": -0.225,
+      "roi_ci": [
+       -0.518,
+       0.027
+      ]
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.25,
+      "priced": 0.534,
+      "roi": -0.529,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 1.3,
+     "median_actual_minus_line": -3.5
+    },
+    "held": {
+     "label": "deep yds/target allowed top third",
+     "over": {
+      "n": 26,
+      "games": 13,
+      "hit": 0.615,
+      "priced": 0.529,
+      "roi": 0.165,
+      "roi_ci": [
+       -0.162,
+       0.512
+      ]
+     },
+     "under": {
+      "n": 26,
+      "games": 13,
+      "hit": 0.385,
+      "priced": 0.532,
+      "roi": -0.275,
+      "roi_ci": [
+       -0.61,
+       0.061
+      ]
+     },
+     "mean_actual_minus_line": 6.6,
+     "median_actual_minus_line": 4.5
+    }
+   }
+  },
+  "1+ starting CB/S out": {
+   "ALL": {
+    "all": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 182,
+      "games": 32,
+      "hit": 0.456,
+      "priced": 0.53,
+      "roi": -0.136,
+      "roi_ci": [
+       -0.253,
+       -0.012
+      ]
+     },
+     "under": {
+      "n": 126,
+      "games": 21,
+      "hit": 0.556,
+      "priced": 0.531,
+      "roi": 0.047,
+      "roi_ci": [
+       -0.096,
+       0.184
+      ]
+     },
+     "mean_actual_minus_line": 1.5,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 56,
+      "games": 11,
+      "hit": 0.482,
+      "priced": 0.531,
+      "roi": -0.08,
+      "roi_ci": [
+       -0.296,
+       0.118
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 0.6,
+     "median_actual_minus_line": -1.5
+    },
+    "held": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 126,
+      "games": 21,
+      "hit": 0.444,
+      "priced": 0.53,
+      "roi": -0.161,
+      "roi_ci": [
+       -0.3,
+       -0.005
+      ]
+     },
+     "under": {
+      "n": 126,
+      "games": 21,
+      "hit": 0.556,
+      "priced": 0.531,
+      "roi": 0.047,
+      "roi_ci": [
+       -0.107,
+       0.181
+      ]
+     },
+     "mean_actual_minus_line": 1.9,
+     "median_actual_minus_line": -4.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 22,
+      "games": 19,
+      "hit": 0.5,
+      "priced": 0.534,
+      "roi": -0.064,
+      "roi_ci": [
+       -0.407,
+       0.272
+      ]
+     },
+     "under": {
+      "n": 16,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.476,
+       0.331
+      ]
+     },
+     "mean_actual_minus_line": 0.9,
+     "median_actual_minus_line": 1.5
+    },
+    "dev": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 6,
+      "games": 6,
+      "hit": 0.5,
+      "priced": 0.543,
+      "roi": -0.08,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 1.2,
+     "median_actual_minus_line": 7.5
+    },
+    "held": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 16,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.461,
+       0.382
+      ]
+     },
+     "under": {
+      "n": 16,
+      "games": 13,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": [
+       -0.476,
+       0.347
+      ]
+     },
+     "mean_actual_minus_line": 0.8,
+     "median_actual_minus_line": -0.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 47,
+      "games": 26,
+      "hit": 0.447,
+      "priced": 0.532,
+      "roi": -0.161,
+      "roi_ci": [
+       -0.372,
+       0.061
+      ]
+     },
+     "under": {
+      "n": 38,
+      "games": 20,
+      "hit": 0.526,
+      "priced": 0.531,
+      "roi": -0.008,
+      "roi_ci": [
+       -0.272,
+       0.239
+      ]
+     },
+     "mean_actual_minus_line": 0.8,
+     "median_actual_minus_line": -4.5
+    },
+    "dev": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 9,
+      "games": 6,
+      "hit": 0.333,
+      "priced": 0.536,
+      "roi": -0.388,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -7.6,
+     "median_actual_minus_line": -6.5
+    },
+    "held": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 38,
+      "games": 20,
+      "hit": 0.474,
+      "priced": 0.531,
+      "roi": -0.107,
+      "roi_ci": [
+       -0.327,
+       0.141
+      ]
+     },
+     "under": {
+      "n": 38,
+      "games": 20,
+      "hit": 0.526,
+      "priced": 0.531,
+      "roi": -0.008,
+      "roi_ci": [
+       -0.267,
+       0.22
+      ]
+     },
+     "mean_actual_minus_line": 2.8,
+     "median_actual_minus_line": -2.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 55,
+      "games": 26,
+      "hit": 0.436,
+      "priced": 0.53,
+      "roi": -0.168,
+      "roi_ci": [
+       -0.334,
+       0.017
+      ]
+     },
+     "under": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.559,
+      "priced": 0.531,
+      "roi": 0.053,
+      "roi_ci": [
+       -0.215,
+       0.305
+      ]
+     },
+     "mean_actual_minus_line": 1.6,
+     "median_actual_minus_line": -4.5
+    },
+    "dev": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 21,
+      "games": 9,
+      "hit": 0.429,
+      "priced": 0.529,
+      "roi": -0.171,
+      "roi_ci": [
+       -0.377,
+       0.034
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 1.1,
+     "median_actual_minus_line": -4.5
+    },
+    "held": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.441,
+      "priced": 0.53,
+      "roi": -0.167,
+      "roi_ci": [
+       -0.421,
+       0.096
+      ]
+     },
+     "under": {
+      "n": 34,
+      "games": 17,
+      "hit": 0.559,
+      "priced": 0.531,
+      "roi": 0.053,
+      "roi_ci": [
+       -0.21,
+       0.314
+      ]
+     },
+     "mean_actual_minus_line": 1.9,
+     "median_actual_minus_line": -4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 58,
+      "games": 29,
+      "hit": 0.466,
+      "priced": 0.529,
+      "roi": -0.113,
+      "roi_ci": [
+       -0.374,
+       0.128
+      ]
+     },
+     "under": {
+      "n": 38,
+      "games": 19,
+      "hit": 0.605,
+      "priced": 0.531,
+      "roi": 0.141,
+      "roi_ci": [
+       -0.175,
+       0.426
+      ]
+     },
+     "mean_actual_minus_line": 2.2,
+     "median_actual_minus_line": -3.0
+    },
+    "dev": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 20,
+      "games": 10,
+      "hit": 0.6,
+      "priced": 0.528,
+      "roi": 0.153,
+      "roi_ci": [
+       -0.304,
+       0.42
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 3.8,
+     "median_actual_minus_line": 3.5
+    },
+    "held": {
+     "label": "1+ starting CB/S out",
+     "over": {
+      "n": 38,
+      "games": 19,
+      "hit": 0.395,
+      "priced": 0.53,
+      "roi": -0.252,
+      "roi_ci": [
+       -0.548,
+       0.047
+      ]
+     },
+     "under": {
+      "n": 38,
+      "games": 19,
+      "hit": 0.605,
+      "priced": 0.531,
+      "roi": 0.141,
+      "roi_ci": [
+       -0.175,
+       0.436
+      ]
+     },
+     "mean_actual_minus_line": 1.4,
+     "median_actual_minus_line": -5.5
+    }
+   }
+  },
+  "2+ starting CB/S out": {
+   "ALL": {
+    "all": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 31,
+      "games": 7,
+      "hit": 0.419,
+      "priced": 0.53,
+      "roi": -0.208,
+      "roi_ci": [
+       -0.438,
+       0.05
+      ]
+     },
+     "under": {
+      "n": 24,
+      "games": 5,
+      "hit": 0.667,
+      "priced": 0.533,
+      "roi": 0.257,
+      "roi_ci": [
+       0.028,
+       0.508
+      ]
+     },
+     "mean_actual_minus_line": 4.7,
+     "median_actual_minus_line": -4.5
+    },
+    "dev": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 7,
+      "games": 2,
+      "hit": 0.714,
+      "priced": 0.535,
+      "roi": 0.324,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 21.1,
+     "median_actual_minus_line": 13.5
+    },
+    "held": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 24,
+      "games": 5,
+      "hit": 0.333,
+      "priced": 0.528,
+      "roi": -0.364,
+      "roi_ci": [
+       -0.623,
+       -0.141
+      ]
+     },
+     "under": {
+      "n": 24,
+      "games": 5,
+      "hit": 0.667,
+      "priced": 0.533,
+      "roi": 0.257,
+      "roi_ci": [
+       0.028,
+       0.51
+      ]
+     },
+     "mean_actual_minus_line": -0.1,
+     "median_actual_minus_line": -7.0
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 4,
+      "games": 4,
+      "hit": 0.5,
+      "priced": 0.542,
+      "roi": -0.095,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 39.5,
+     "median_actual_minus_line": 28.0
+    },
+    "dev": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.576,
+      "roi": 0.735,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 115.5,
+     "median_actual_minus_line": 115.5
+    },
+    "held": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 14.2,
+     "median_actual_minus_line": -7.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -0.5,
+     "median_actual_minus_line": 0.5
+    },
+    "dev": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 0
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": null,
+     "median_actual_minus_line": null
+    },
+    "held": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -0.5,
+     "median_actual_minus_line": 0.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 9,
+      "games": 6,
+      "hit": 0.333,
+      "priced": 0.532,
+      "roi": -0.384,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 7,
+      "games": 5,
+      "hit": 0.714,
+      "priced": 0.533,
+      "roi": 0.346,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -3.4,
+     "median_actual_minus_line": -17.5
+    },
+    "dev": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.544,
+      "roi": -0.143,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -6.0,
+     "median_actual_minus_line": -6.0
+    },
+    "held": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 7,
+      "games": 5,
+      "hit": 0.286,
+      "priced": 0.528,
+      "roi": -0.453,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 7,
+      "games": 5,
+      "hit": 0.714,
+      "priced": 0.533,
+      "roi": 0.346,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.6,
+     "median_actual_minus_line": -17.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 12,
+      "games": 7,
+      "hit": 0.417,
+      "priced": 0.524,
+      "roi": -0.19,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 8,
+      "games": 5,
+      "hit": 0.75,
+      "priced": 0.535,
+      "roi": 0.414,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -2.5
+    },
+    "dev": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 4,
+      "games": 2,
+      "hit": 0.75,
+      "priced": 0.52,
+      "roi": 0.455,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 11.0,
+     "median_actual_minus_line": 8.5
+    },
+    "held": {
+     "label": "2+ starting CB/S out",
+     "over": {
+      "n": 8,
+      "games": 5,
+      "hit": 0.25,
+      "priced": 0.526,
+      "roi": -0.512,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 8,
+      "games": 5,
+      "hit": 0.75,
+      "priced": 0.535,
+      "roi": 0.414,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -3.0,
+     "median_actual_minus_line": -6.5
+    }
+   }
+  },
+  "1+ starting LB out": {
+   "ALL": {
+    "all": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 77,
+      "games": 17,
+      "hit": 0.506,
+      "priced": 0.533,
+      "roi": -0.052,
+      "roi_ci": [
+       -0.242,
+       0.146
+      ]
+     },
+     "under": {
+      "n": 39,
+      "games": 9,
+      "hit": 0.462,
+      "priced": 0.531,
+      "roi": -0.13,
+      "roi_ci": [
+       -0.462,
+       0.22
+      ]
+     },
+     "mean_actual_minus_line": 3.0,
+     "median_actual_minus_line": 1.5
+    },
+    "dev": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 38,
+      "games": 8,
+      "hit": 0.474,
+      "priced": 0.535,
+      "roi": -0.12,
+      "roi_ci": [
+       -0.309,
+       0.041
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 4.3,
+     "median_actual_minus_line": -1.0
+    },
+    "held": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 39,
+      "games": 9,
+      "hit": 0.538,
+      "priced": 0.531,
+      "roi": 0.015,
+      "roi_ci": [
+       -0.338,
+       0.347
+      ]
+     },
+     "under": {
+      "n": 39,
+      "games": 9,
+      "hit": 0.462,
+      "priced": 0.531,
+      "roi": -0.13,
+      "roi_ci": [
+       -0.494,
+       0.22
+      ]
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": 1.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 8,
+      "games": 7,
+      "hit": 0.625,
+      "priced": 0.537,
+      "roi": 0.164,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 18.0,
+     "median_actual_minus_line": 6.0
+    },
+    "dev": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 5,
+      "games": 4,
+      "hit": 0.6,
+      "priced": 0.54,
+      "roi": 0.108,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 25.5,
+     "median_actual_minus_line": 10.5
+    },
+    "held": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 5.5,
+     "median_actual_minus_line": 1.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 16,
+      "games": 11,
+      "hit": 0.375,
+      "priced": 0.523,
+      "roi": -0.283,
+      "roi_ci": [
+       -0.661,
+       0.068
+      ]
+     },
+     "under": {
+      "n": 10,
+      "games": 7,
+      "hit": 0.6,
+      "priced": 0.531,
+      "roi": 0.131,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -0.9,
+     "median_actual_minus_line": -7.0
+    },
+    "dev": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 6,
+      "games": 4,
+      "hit": 0.333,
+      "priced": 0.512,
+      "roi": -0.346,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 4.5,
+     "median_actual_minus_line": -16.5
+    },
+    "held": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 10,
+      "games": 7,
+      "hit": 0.4,
+      "priced": 0.531,
+      "roi": -0.246,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 10,
+      "games": 7,
+      "hit": 0.6,
+      "priced": 0.531,
+      "roi": 0.131,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -4.1,
+     "median_actual_minus_line": -2.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 21,
+      "games": 14,
+      "hit": 0.429,
+      "priced": 0.538,
+      "roi": -0.206,
+      "roi_ci": [
+       -0.486,
+       0.133
+      ]
+     },
+     "under": {
+      "n": 9,
+      "games": 7,
+      "hit": 0.444,
+      "priced": 0.531,
+      "roi": -0.162,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.2,
+     "median_actual_minus_line": -1.5
+    },
+    "dev": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 12,
+      "games": 7,
+      "hit": 0.333,
+      "priced": 0.543,
+      "roi": -0.396,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -4.0,
+     "median_actual_minus_line": -3.0
+    },
+    "held": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 9,
+      "games": 7,
+      "hit": 0.556,
+      "priced": 0.531,
+      "roi": 0.047,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 9,
+      "games": 7,
+      "hit": 0.444,
+      "priced": 0.531,
+      "roi": -0.162,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 0.3,
+     "median_actual_minus_line": 4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 32,
+      "games": 17,
+      "hit": 0.594,
+      "priced": 0.534,
+      "roi": 0.112,
+      "roi_ci": [
+       -0.198,
+       0.408
+      ]
+     },
+     "under": {
+      "n": 17,
+      "games": 9,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.731,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": 4.6,
+     "median_actual_minus_line": 4.0
+    },
+    "dev": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 15,
+      "games": 8,
+      "hit": 0.6,
+      "priced": 0.538,
+      "roi": 0.115,
+      "roi_ci": [
+       -0.242,
+       0.441
+      ]
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 3.9,
+     "median_actual_minus_line": 3.5
+    },
+    "held": {
+     "label": "1+ starting LB out",
+     "over": {
+      "n": 17,
+      "games": 9,
+      "hit": 0.588,
+      "priced": 0.531,
+      "roi": 0.109,
+      "roi_ci": [
+       -0.372,
+       0.616
+      ]
+     },
+     "under": {
+      "n": 17,
+      "games": 9,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.667,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": 5.1,
+     "median_actual_minus_line": 6.5
+    }
+   }
+  },
+  "CB/S out AND soft lane": {
+   "ALL": {
+    "all": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 61,
+      "games": 20,
+      "hit": 0.41,
+      "priced": 0.53,
+      "roi": -0.226,
+      "roi_ci": [
+       -0.397,
+       -0.045
+      ]
+     },
+     "under": {
+      "n": 50,
+      "games": 15,
+      "hit": 0.56,
+      "priced": 0.531,
+      "roi": 0.056,
+      "roi_ci": [
+       -0.158,
+       0.257
+      ]
+     },
+     "mean_actual_minus_line": -1.2,
+     "median_actual_minus_line": -6.5
+    },
+    "dev": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 11,
+      "games": 5,
+      "hit": 0.273,
+      "priced": 0.528,
+      "roi": -0.485,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -14.0,
+     "median_actual_minus_line": -14.5
+    },
+    "held": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 50,
+      "games": 15,
+      "hit": 0.44,
+      "priced": 0.53,
+      "roi": -0.169,
+      "roi_ci": [
+       -0.37,
+       0.04
+      ]
+     },
+     "under": {
+      "n": 50,
+      "games": 15,
+      "hit": 0.56,
+      "priced": 0.531,
+      "roi": 0.056,
+      "roi_ci": [
+       -0.158,
+       0.245
+      ]
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -5.0
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 7,
+      "games": 7,
+      "hit": 0.571,
+      "priced": 0.531,
+      "roi": 0.076,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 5,
+      "games": 5,
+      "hit": 0.4,
+      "priced": 0.531,
+      "roi": -0.246,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -4.1,
+     "median_actual_minus_line": 7.5
+    },
+    "dev": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 2,
+      "games": 2,
+      "hit": 0.5,
+      "priced": 0.533,
+      "roi": -0.061,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -35.5,
+     "median_actual_minus_line": -35.5
+    },
+    "held": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 5,
+      "games": 5,
+      "hit": 0.6,
+      "priced": 0.531,
+      "roi": 0.131,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 5,
+      "games": 5,
+      "hit": 0.4,
+      "priced": 0.531,
+      "roi": -0.246,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 8.5,
+     "median_actual_minus_line": 7.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 19,
+      "games": 13,
+      "hit": 0.368,
+      "priced": 0.534,
+      "roi": -0.308,
+      "roi_ci": [
+       -0.603,
+       -0.008
+      ]
+     },
+     "under": {
+      "n": 14,
+      "games": 10,
+      "hit": 0.571,
+      "priced": 0.531,
+      "roi": 0.077,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -2.9,
+     "median_actual_minus_line": -10.5
+    },
+    "dev": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 5,
+      "games": 3,
+      "hit": 0.2,
+      "priced": 0.543,
+      "roi": -0.631,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -12.5,
+     "median_actual_minus_line": -14.5
+    },
+    "held": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 14,
+      "games": 10,
+      "hit": 0.429,
+      "priced": 0.531,
+      "roi": -0.192,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 14,
+      "games": 10,
+      "hit": 0.571,
+      "priced": 0.531,
+      "roi": 0.077,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 0.6,
+     "median_actual_minus_line": -9.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 20,
+      "games": 9,
+      "hit": 0.55,
+      "priced": 0.525,
+      "roi": 0.043,
+      "roi_ci": [
+       -0.237,
+       0.365
+      ]
+     },
+     "under": {
+      "n": 17,
+      "games": 7,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.581,
+       0.091
+      ]
+     },
+     "mean_actual_minus_line": 5.9,
+     "median_actual_minus_line": 4.0
+    },
+    "dev": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 3,
+      "games": 2,
+      "hit": 0.333,
+      "priced": 0.499,
+      "roi": -0.352,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -4.8,
+     "median_actual_minus_line": -17.5
+    },
+    "held": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 17,
+      "games": 7,
+      "hit": 0.588,
+      "priced": 0.53,
+      "roi": 0.112,
+      "roi_ci": [
+       -0.215,
+       0.481
+      ]
+     },
+     "under": {
+      "n": 17,
+      "games": 7,
+      "hit": 0.412,
+      "priced": 0.531,
+      "roi": -0.224,
+      "roi_ci": [
+       -0.581,
+       0.109
+      ]
+     },
+     "mean_actual_minus_line": 7.8,
+     "median_actual_minus_line": 4.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 16,
+      "games": 10,
+      "hit": 0.312,
+      "priced": 0.527,
+      "roi": -0.406,
+      "roi_ci": [
+       -0.802,
+       0.088
+      ]
+     },
+     "under": {
+      "n": 13,
+      "games": 7,
+      "hit": 0.692,
+      "priced": 0.531,
+      "roi": 0.305,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -1.2,
+     "median_actual_minus_line": -5.5
+    },
+    "dev": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.514,
+      "roi": -0.346,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -2.2,
+     "median_actual_minus_line": -3.5
+    },
+    "held": {
+     "label": "CB/S out AND soft lane",
+     "over": {
+      "n": 13,
+      "games": 7,
+      "hit": 0.308,
+      "priced": 0.531,
+      "roi": -0.42,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 13,
+      "games": 7,
+      "hit": 0.692,
+      "priced": 0.531,
+      "roi": 0.305,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -1.0,
+     "median_actual_minus_line": -9.5
+    }
+   }
+  },
+  "man_pct >= 30 (snapshot)": {
+   "ALL": {
+    "all": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 12,
+      "games": 3,
+      "hit": 0.5,
+      "priced": 0.546,
+      "roi": -0.082,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.75,
+      "priced": 0.531,
+      "roi": 0.414,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 4.6,
+     "median_actual_minus_line": 0.5
+    },
+    "dev": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 8,
+      "games": 2,
+      "hit": 0.625,
+      "priced": 0.554,
+      "roi": 0.142,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 6.6,
+     "median_actual_minus_line": 8.5
+    },
+    "held": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.25,
+      "priced": 0.531,
+      "roi": -0.529,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.75,
+      "priced": 0.531,
+      "roi": 0.414,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 0.5,
+     "median_actual_minus_line": -11.0
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.556,
+      "roi": 0.8,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 28.5,
+     "median_actual_minus_line": 28.5
+    },
+    "dev": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.556,
+      "roi": 0.8,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 28.5,
+     "median_actual_minus_line": 28.5
+    },
+    "held": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 0
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": null,
+     "median_actual_minus_line": null
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 3,
+      "games": 2,
+      "hit": 0.0,
+      "priced": 0.519,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -25.8,
+     "median_actual_minus_line": -15.5
+    },
+    "dev": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.495,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -55.5,
+     "median_actual_minus_line": -55.5
+    },
+    "held": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -11.0,
+     "median_actual_minus_line": -11.0
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 3,
+      "games": 3,
+      "hit": 0.333,
+      "priced": 0.555,
+      "roi": -0.374,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -8.2,
+     "median_actual_minus_line": -12.5
+    },
+    "dev": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 2,
+      "games": 2,
+      "hit": 0.5,
+      "priced": 0.568,
+      "roi": -0.061,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -1.0,
+     "median_actual_minus_line": -1.0
+    },
+    "held": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -22.5,
+     "median_actual_minus_line": -22.5
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 5,
+      "games": 3,
+      "hit": 0.8,
+      "priced": 0.555,
+      "roi": 0.469,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 25.7,
+     "median_actual_minus_line": 9.5
+    },
+    "dev": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 4,
+      "games": 2,
+      "hit": 0.75,
+      "priced": 0.561,
+      "roi": 0.365,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": 20.5,
+     "median_actual_minus_line": 8.5
+    },
+    "held": {
+     "label": "man_pct >= 30 (snapshot)",
+     "over": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 46.5,
+     "median_actual_minus_line": 46.5
+    }
+   }
+  },
+  "mofo_pct >= 55, two-high shell (snapshot)": {
+   "ALL": {
+    "all": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 121,
+      "games": 25,
+      "hit": 0.488,
+      "priced": 0.53,
+      "roi": -0.086,
+      "roi_ci": [
+       -0.257,
+       0.095
+      ]
+     },
+     "under": {
+      "n": 57,
+      "games": 11,
+      "hit": 0.526,
+      "priced": 0.531,
+      "roi": -0.008,
+      "roi_ci": [
+       -0.315,
+       0.282
+      ]
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -0.5
+    },
+    "dev": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 68,
+      "games": 15,
+      "hit": 0.5,
+      "priced": 0.53,
+      "roi": -0.066,
+      "roi_ci": [
+       -0.258,
+       0.134
+      ]
+     },
+     "under": {
+      "n": 4,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 1.8,
+     "median_actual_minus_line": 0.0
+    },
+    "held": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 53,
+      "games": 10,
+      "hit": 0.472,
+      "priced": 0.531,
+      "roi": -0.111,
+      "roi_ci": [
+       -0.409,
+       0.209
+      ]
+     },
+     "under": {
+      "n": 53,
+      "games": 10,
+      "hit": 0.528,
+      "priced": 0.531,
+      "roi": -0.004,
+      "roi_ci": [
+       -0.327,
+       0.294
+      ]
+     },
+     "mean_actual_minus_line": 1.7,
+     "median_actual_minus_line": -6.5
+    }
+   },
+   "ALPHA": {
+    "all": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 13,
+      "games": 11,
+      "hit": 0.462,
+      "priced": 0.527,
+      "roi": -0.136,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 6,
+      "games": 6,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -8.0,
+     "median_actual_minus_line": -5.5
+    },
+    "dev": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 7,
+      "games": 5,
+      "hit": 0.286,
+      "priced": 0.524,
+      "roi": -0.472,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 0
+     },
+     "mean_actual_minus_line": -8.5,
+     "median_actual_minus_line": -11.5
+    },
+    "held": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 6,
+      "games": 6,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 6,
+      "games": 6,
+      "hit": 0.333,
+      "priced": 0.531,
+      "roi": -0.372,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -7.5,
+     "median_actual_minus_line": 5.5
+    }
+   },
+   "DEEP": {
+    "all": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 30,
+      "games": 18,
+      "hit": 0.5,
+      "priced": 0.535,
+      "roi": -0.078,
+      "roi_ci": [
+       -0.353,
+       0.194
+      ]
+     },
+     "under": {
+      "n": 15,
+      "games": 9,
+      "hit": 0.533,
+      "priced": 0.531,
+      "roi": 0.005,
+      "roi_ci": [
+       -0.411,
+       0.45
+      ]
+     },
+     "mean_actual_minus_line": 2.8,
+     "median_actual_minus_line": -3.0
+    },
+    "dev": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 16,
+      "games": 10,
+      "hit": 0.5,
+      "priced": 0.539,
+      "roi": -0.096,
+      "roi_ci": [
+       -0.428,
+       0.243
+      ]
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 1.0,
+      "priced": 0.531,
+      "roi": 0.885,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": -1.9,
+     "median_actual_minus_line": -3.0
+    },
+    "held": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 14,
+      "games": 8,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 14,
+      "games": 8,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 8.3,
+     "median_actual_minus_line": 1.5
+    }
+   },
+   "MID": {
+    "all": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 38,
+      "games": 22,
+      "hit": 0.553,
+      "priced": 0.531,
+      "roi": 0.048,
+      "roi_ci": [
+       -0.196,
+       0.281
+      ]
+     },
+     "under": {
+      "n": 15,
+      "games": 9,
+      "hit": 0.4,
+      "priced": 0.531,
+      "roi": -0.246,
+      "roi_ci": [
+       -0.556,
+       0.1
+      ]
+     },
+     "mean_actual_minus_line": 4.8,
+     "median_actual_minus_line": 2.0
+    },
+    "dev": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 24,
+      "games": 14,
+      "hit": 0.542,
+      "priced": 0.531,
+      "roi": 0.03,
+      "roi_ci": [
+       -0.301,
+       0.356
+      ]
+     },
+     "under": {
+      "n": 1,
+      "games": 1,
+      "hit": 0.0,
+      "priced": 0.531,
+      "roi": -1.0,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 5.7,
+     "median_actual_minus_line": 1.5
+    },
+    "held": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 14,
+      "games": 8,
+      "hit": 0.571,
+      "priced": 0.531,
+      "roi": 0.077,
+      "roi_ci": null
+     },
+     "under": {
+      "n": 14,
+      "games": 8,
+      "hit": 0.429,
+      "priced": 0.531,
+      "roi": -0.192,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 3.2,
+     "median_actual_minus_line": 7.0
+    }
+   },
+   "SHORT": {
+    "all": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 40,
+      "games": 23,
+      "hit": 0.425,
+      "priced": 0.528,
+      "roi": -0.202,
+      "roi_ci": [
+       -0.444,
+       0.074
+      ]
+     },
+     "under": {
+      "n": 21,
+      "games": 10,
+      "hit": 0.667,
+      "priced": 0.531,
+      "roi": 0.257,
+      "roi_ci": [
+       -0.102,
+       0.616
+      ]
+     },
+     "mean_actual_minus_line": 1.2,
+     "median_actual_minus_line": -3.5
+    },
+    "dev": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 21,
+      "games": 14,
+      "hit": 0.524,
+      "priced": 0.525,
+      "roi": -0.019,
+      "roi_ci": [
+       -0.329,
+       0.308
+      ]
+     },
+     "under": {
+      "n": 2,
+      "games": 1,
+      "hit": 0.5,
+      "priced": 0.531,
+      "roi": -0.058,
+      "roi_ci": null
+     },
+     "mean_actual_minus_line": 3.5,
+     "median_actual_minus_line": 0.5
+    },
+    "held": {
+     "label": "mofo_pct >= 55, two-high shell (snapshot)",
+     "over": {
+      "n": 19,
+      "games": 9,
+      "hit": 0.316,
+      "priced": 0.531,
+      "roi": -0.405,
+      "roi_ci": [
+       -0.812,
+       -0.008
+      ]
+     },
+     "under": {
+      "n": 19,
+      "games": 9,
+      "hit": 0.684,
+      "priced": 0.531,
+      "roi": 0.29,
+      "roi_ci": [
+       -0.113,
+       0.676
+      ]
+     },
+     "mean_actual_minus_line": -1.4,
+     "median_actual_minus_line": -8.5
+    }
+   }
+  }
+ },
+ "n_archetype_condition_cells": 52,
+ "logloss": {
+  "market only": [
+   0.694,
+   0.6966
+  ],
+  "market + engine gap": [
+   0.6933,
+   0.6955
+  ],
+  "+ archetype": [
+   0.6935,
+   0.6969
+  ],
+  "+ archetype + lane softness (one slope)": [
+   0.695,
+   0.6993
+  ],
+  "+ archetype x lane softness": [
+   0.6955,
+   0.6968
+  ],
+  "+ archetype x lane + archetype x CB/S out": [
+   0.7001,
+   0.6984
+  ],
+  "FanDuel no-vig as-is": [
+   0.6931,
+   0.6852
+  ]
+ },
+ "rungs": {
+  "ALPHA|mid|line-20": {
+   "n": 61,
+   "players": 18,
+   "hit": 0.885,
+   "priced": 0.852,
+   "roi": 0.048,
+   "dev_hit": 1.0,
+   "held_hit": 0.844
+  },
+  "ALPHA|mid|line-10": {
+   "n": 18,
+   "players": 18,
+   "hit": 0.722,
+   "priced": 0.655,
+   "roi": 0.105,
+   "dev_hit": 1.0,
+   "held_hit": 0.615
+  },
+  "ALPHA|mid|main": {
+   "n": 18,
+   "players": 18,
+   "hit": 0.667,
+   "priced": 0.544,
+   "roi": 0.229,
+   "dev_hit": 0.8,
+   "held_hit": 0.615
+  },
+  "ALPHA|mid|line+10": {
+   "n": 18,
+   "players": 18,
+   "hit": 0.556,
+   "priced": 0.437,
+   "roi": 0.26,
+   "dev_hit": 0.8,
+   "held_hit": 0.462
+  },
+  "ALPHA|mid|line+20": {
+   "n": 92,
+   "players": 18,
+   "hit": 0.348,
+   "priced": 0.202,
+   "roi": 0.774,
+   "dev_hit": 0.48,
+   "held_hit": 0.299
+  },
+  "ALPHA|soft|line-20": {
+   "n": 78,
+   "players": 22,
+   "hit": 0.705,
+   "priced": 0.834,
+   "roi": -0.159,
+   "dev_hit": 0.708,
+   "held_hit": 0.7
+  },
+  "ALPHA|soft|line-10": {
+   "n": 22,
+   "players": 22,
+   "hit": 0.5,
+   "priced": 0.637,
+   "roi": -0.229,
+   "dev_hit": 0.5,
+   "held_hit": 0.5
+  },
+  "ALPHA|soft|main": {
+   "n": 22,
+   "players": 22,
+   "hit": 0.5,
+   "priced": 0.528,
+   "roi": -0.073,
+   "dev_hit": 0.5,
+   "held_hit": 0.5
+  },
+  "ALPHA|soft|line+10": {
+   "n": 22,
+   "players": 22,
+   "hit": 0.364,
+   "priced": 0.426,
+   "roi": -0.165,
+   "dev_hit": 0.286,
+   "held_hit": 0.5
+  },
+  "ALPHA|soft|line+20": {
+   "n": 108,
+   "players": 22,
+   "hit": 0.148,
+   "priced": 0.191,
+   "roi": -0.27,
+   "dev_hit": 0.101,
+   "held_hit": 0.231
+  },
+  "ALPHA|tough|line-20": {
+   "n": 58,
+   "players": 17,
+   "hit": 0.741,
+   "priced": 0.836,
+   "roi": -0.112,
+   "dev_hit": 0.727,
+   "held_hit": 0.76
+  },
+  "ALPHA|tough|line-10": {
+   "n": 17,
+   "players": 17,
+   "hit": 0.647,
+   "priced": 0.633,
+   "roi": 0.02,
+   "dev_hit": 0.6,
+   "held_hit": 0.714
+  },
+  "ALPHA|tough|main": {
+   "n": 17,
+   "players": 17,
+   "hit": 0.471,
+   "priced": 0.52,
+   "roi": -0.083,
+   "dev_hit": 0.4,
+   "held_hit": 0.571
+  },
+  "ALPHA|tough|line+10": {
+   "n": 17,
+   "players": 17,
+   "hit": 0.412,
+   "priced": 0.417,
+   "roi": 0.002,
+   "dev_hit": 0.4,
+   "held_hit": 0.429
+  },
+  "ALPHA|tough|line+20": {
+   "n": 84,
+   "players": 17,
+   "hit": 0.083,
+   "priced": 0.194,
+   "roi": -0.724,
+   "dev_hit": 0.059,
+   "held_hit": 0.121
+  },
+  "DEEP|mid|line-20": {
+   "n": 73,
+   "players": 26,
+   "hit": 0.753,
+   "priced": 0.842,
+   "roi": -0.11,
+   "dev_hit": 0.667,
+   "held_hit": 0.853
+  },
+  "DEEP|mid|line-10": {
+   "n": 48,
+   "players": 31,
+   "hit": 0.604,
+   "priced": 0.674,
+   "roi": -0.103,
+   "dev_hit": 0.593,
+   "held_hit": 0.619
+  },
+  "DEEP|mid|main": {
+   "n": 50,
+   "players": 33,
+   "hit": 0.46,
+   "priced": 0.504,
+   "roi": -0.062,
+   "dev_hit": 0.538,
+   "held_hit": 0.375
+  },
+  "DEEP|mid|line+10": {
+   "n": 40,
+   "players": 33,
+   "hit": 0.275,
+   "priced": 0.364,
+   "roi": -0.175,
+   "dev_hit": 0.35,
+   "held_hit": 0.2
+  },
+  "DEEP|mid|line+20": {
+   "n": 159,
+   "players": 33,
+   "hit": 0.138,
+   "priced": 0.166,
+   "roi": -0.139,
+   "dev_hit": 0.169,
+   "held_hit": 0.11
+  },
+  "DEEP|soft|line-20": {
+   "n": 107,
+   "players": 37,
+   "hit": 0.794,
+   "priced": 0.846,
+   "roi": -0.061,
+   "dev_hit": 0.75,
+   "held_hit": 0.851
+  },
+  "DEEP|soft|line-10": {
+   "n": 72,
+   "players": 44,
+   "hit": 0.542,
+   "priced": 0.679,
+   "roi": -0.205,
+   "dev_hit": 0.553,
+   "held_hit": 0.529
+  },
+  "DEEP|soft|main": {
+   "n": 65,
+   "players": 45,
+   "hit": 0.415,
+   "priced": 0.518,
+   "roi": -0.206,
+   "dev_hit": 0.429,
+   "held_hit": 0.4
+  },
+  "DEEP|soft|line+10": {
+   "n": 53,
+   "players": 45,
+   "hit": 0.34,
+   "priced": 0.376,
+   "roi": -0.116,
+   "dev_hit": 0.37,
+   "held_hit": 0.308
+  },
+  "DEEP|soft|line+20": {
+   "n": 243,
+   "players": 45,
+   "hit": 0.136,
+   "priced": 0.162,
+   "roi": -0.241,
+   "dev_hit": 0.133,
+   "held_hit": 0.139
+  },
+  "DEEP|tough|line-20": {
+   "n": 68,
+   "players": 22,
+   "hit": 0.794,
+   "priced": 0.845,
+   "roi": -0.06,
+   "dev_hit": 0.767,
+   "held_hit": 0.84
+  },
+  "DEEP|tough|line-10": {
+   "n": 38,
+   "players": 26,
+   "hit": 0.684,
+   "priced": 0.68,
+   "roi": -0.008,
+   "dev_hit": 0.556,
+   "held_hit": 0.8
+  },
+  "DEEP|tough|main": {
+   "n": 38,
+   "players": 27,
+   "hit": 0.579,
+   "priced": 0.527,
+   "roi": 0.091,
+   "dev_hit": 0.5,
+   "held_hit": 0.636
+  },
+  "DEEP|tough|line+10": {
+   "n": 32,
+   "players": 27,
+   "hit": 0.375,
+   "priced": 0.392,
+   "roi": -0.031,
+   "dev_hit": 0.462,
+   "held_hit": 0.316
+  },
+  "DEEP|tough|line+20": {
+   "n": 150,
+   "players": 27,
+   "hit": 0.133,
+   "priced": 0.17,
+   "roi": -0.32,
+   "dev_hit": 0.158,
+   "held_hit": 0.108
+  },
+  "MID|mid|line-20": {
+   "n": 82,
+   "players": 31,
+   "hit": 0.817,
+   "priced": 0.85,
+   "roi": -0.037,
+   "dev_hit": 0.877,
+   "held_hit": 0.68
+  },
+  "MID|mid|line-10": {
+   "n": 57,
+   "players": 34,
+   "hit": 0.544,
+   "priced": 0.688,
+   "roi": -0.216,
+   "dev_hit": 0.559,
+   "held_hit": 0.522
+  },
+  "MID|mid|main": {
+   "n": 45,
+   "players": 34,
+   "hit": 0.489,
+   "priced": 0.523,
+   "roi": -0.039,
+   "dev_hit": 0.583,
+   "held_hit": 0.381
+  },
+  "MID|mid|line+10": {
+   "n": 37,
+   "players": 34,
+   "hit": 0.405,
+   "priced": 0.384,
+   "roi": 0.109,
+   "dev_hit": 0.409,
+   "held_hit": 0.4
+  },
+  "MID|mid|line+20": {
+   "n": 182,
+   "players": 34,
+   "hit": 0.104,
+   "priced": 0.158,
+   "roi": -0.388,
+   "dev_hit": 0.096,
+   "held_hit": 0.118
+  },
+  "MID|soft|line-20": {
+   "n": 105,
+   "players": 38,
+   "hit": 0.838,
+   "priced": 0.849,
+   "roi": -0.021,
+   "dev_hit": 0.791,
+   "held_hit": 0.871
+  },
+  "MID|soft|line-10": {
+   "n": 58,
+   "players": 39,
+   "hit": 0.724,
+   "priced": 0.684,
+   "roi": 0.048,
+   "dev_hit": 0.696,
+   "held_hit": 0.743
+  },
+  "MID|soft|main": {
+   "n": 53,
+   "players": 40,
+   "hit": 0.604,
+   "priced": 0.519,
+   "roi": 0.17,
+   "dev_hit": 0.667,
+   "held_hit": 0.562
+  },
+  "MID|soft|line+10": {
+   "n": 42,
+   "players": 40,
+   "hit": 0.381,
+   "priced": 0.381,
+   "roi": 0.01,
+   "dev_hit": 0.412,
+   "held_hit": 0.36
+  },
+  "MID|soft|line+20": {
+   "n": 209,
+   "players": 40,
+   "hit": 0.139,
+   "priced": 0.161,
+   "roi": -0.245,
+   "dev_hit": 0.19,
+   "held_hit": 0.108
+  },
+  "MID|tough|line-20": {
+   "n": 94,
+   "players": 34,
+   "hit": 0.851,
+   "priced": 0.854,
+   "roi": -0.002,
+   "dev_hit": 0.917,
+   "held_hit": 0.735
+  },
+  "MID|tough|line-10": {
+   "n": 65,
+   "players": 41,
+   "hit": 0.492,
+   "priced": 0.695,
+   "roi": -0.283,
+   "dev_hit": 0.613,
+   "held_hit": 0.382
+  },
+  "MID|tough|main": {
+   "n": 61,
+   "players": 42,
+   "hit": 0.328,
+   "priced": 0.517,
+   "roi": -0.367,
+   "dev_hit": 0.367,
+   "held_hit": 0.29
+  },
+  "MID|tough|line+10": {
+   "n": 50,
+   "players": 42,
+   "hit": 0.22,
+   "priced": 0.367,
+   "roi": -0.396,
+   "dev_hit": 0.269,
+   "held_hit": 0.167
+  },
+  "MID|tough|line+20": {
+   "n": 213,
+   "players": 42,
+   "hit": 0.047,
+   "priced": 0.153,
+   "roi": -0.728,
+   "dev_hit": 0.074,
+   "held_hit": 0.011
+  },
+  "SHORT|mid|line-20": {
+   "n": 94,
+   "players": 34,
+   "hit": 0.883,
+   "priced": 0.857,
+   "roi": 0.03,
+   "dev_hit": 0.869,
+   "held_hit": 0.909
+  },
+  "SHORT|mid|line-10": {
+   "n": 84,
+   "players": 55,
+   "hit": 0.69,
+   "priced": 0.71,
+   "roi": -0.027,
+   "dev_hit": 0.837,
+   "held_hit": 0.486
+  },
+  "SHORT|mid|main": {
+   "n": 92,
+   "players": 57,
+   "hit": 0.554,
+   "priced": 0.504,
+   "roi": 0.097,
+   "dev_hit": 0.636,
+   "held_hit": 0.432
+  },
+  "SHORT|mid|line+10": {
+   "n": 80,
+   "players": 57,
+   "hit": 0.287,
+   "priced": 0.324,
+   "roi": -0.077,
+   "dev_hit": 0.353,
+   "held_hit": 0.172
+  },
+  "SHORT|mid|line+20": {
+   "n": 215,
+   "players": 57,
+   "hit": 0.06,
+   "priced": 0.147,
+   "roi": -0.7,
+   "dev_hit": 0.071,
+   "held_hit": 0.045
+  },
+  "SHORT|soft|line-20": {
+   "n": 61,
+   "players": 29,
+   "hit": 0.934,
+   "priced": 0.867,
+   "roi": 0.081,
+   "dev_hit": 0.947,
+   "held_hit": 0.913
+  },
+  "SHORT|soft|line-10": {
+   "n": 64,
+   "players": 38,
+   "hit": 0.672,
+   "priced": 0.715,
+   "roi": -0.071,
+   "dev_hit": 0.677,
+   "held_hit": 0.667
+  },
+  "SHORT|soft|main": {
+   "n": 63,
+   "players": 39,
+   "hit": 0.492,
+   "priced": 0.517,
+   "roi": -0.061,
+   "dev_hit": 0.483,
+   "held_hit": 0.5
+  },
+  "SHORT|soft|line+10": {
+   "n": 49,
+   "players": 39,
+   "hit": 0.388,
+   "priced": 0.345,
+   "roi": 0.155,
+   "dev_hit": 0.333,
+   "held_hit": 0.44
+  },
+  "SHORT|soft|line+20": {
+   "n": 160,
+   "players": 39,
+   "hit": 0.119,
+   "priced": 0.144,
+   "roi": -0.125,
+   "dev_hit": 0.105,
+   "held_hit": 0.135
+  },
+  "SHORT|tough|line-20": {
+   "n": 107,
+   "players": 43,
+   "hit": 0.766,
+   "priced": 0.856,
+   "roi": -0.102,
+   "dev_hit": 0.836,
+   "held_hit": 0.674
+  },
+  "SHORT|tough|line-10": {
+   "n": 74,
+   "players": 49,
+   "hit": 0.635,
+   "priced": 0.701,
+   "roi": -0.092,
+   "dev_hit": 0.735,
+   "held_hit": 0.55
+  },
+  "SHORT|tough|main": {
+   "n": 77,
+   "players": 52,
+   "hit": 0.455,
+   "priced": 0.514,
+   "roi": -0.115,
+   "dev_hit": 0.5,
+   "held_hit": 0.419
+  },
+  "SHORT|tough|line+10": {
+   "n": 61,
+   "players": 52,
+   "hit": 0.344,
+   "priced": 0.351,
+   "roi": -0.064,
+   "dev_hit": 0.444,
+   "held_hit": 0.265
+  },
+  "SHORT|tough|line+20": {
+   "n": 232,
+   "players": 52,
+   "hit": 0.121,
+   "priced": 0.149,
+   "roi": -0.158,
+   "dev_hit": 0.115,
+   "held_hit": 0.126
+  }
+ }
+}

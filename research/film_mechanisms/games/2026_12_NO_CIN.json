@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_NO_CIN",
+ "week": 12,
+ "away": "NO",
+ "home": "CIN",
+ "score": "NO 9.0 - CIN 19.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "q_oHaSZLQ4Y",
+  "published_at_utc": "2026-11-29T21:16:14Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Standard 4-man rush from the Saints; Bengals provide a clean 5-man pass protection pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Saints rush 4; edge defenders wash past the pocket depth, opening a front-side scramble lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Saints utilize empty/spread spacing. Chris Olave runs an out-breaking route toward the left sideline near the first-down marker. Ball delivered on-time against off-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Result:** On 4th & Goal, pressure collapses the front while TE Oscar Delp is contested tightly along the baseline, resulting in an incomplete pass and turnover on downs."
+   },
+   {
+    "label": "unknown",
+    "text": "02:47 \u2013 02:56 | Defensive Pressure / Interior Penetration"
+   },
+   {
+    "label": "unknown",
+    "text": "03:34 \u2013 03:52 | Explosive Play Action / TE Screen/Leak"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Bengals execute pre-snap motion with TE Tanner Hudson/Endries across the formation."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Burrow fakes inside and hits the tight end leaking into space along the flat/sideline, creating an explosive catch-and-run for 31 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Saints pack the box with a heavy front. Bengals run between the A/B gaps; the interior line is completely stalemated with no cutback lane, forcing a 4th down."
+   },
+   {
+    "label": "unknown",
+    "text": "05:47 \u2013 05:56 | Interior Collapse Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Follow-up (11:13):** Play-action fake creates inside-out flow; Burrow's pass over the middle is tipped/deflected in traffic into the hands of Colbie Young in the back of the end zone for a touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Explosive:** Shough hits Olave on a deep shot down the right seam inside the 5-yard line against single-high coverage."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NO": {
+    "plays": 70,
+    "epa_play": -0.033,
+    "success": 0.371,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.085,
+    "blitz_rate_faced": 0.298,
+    "rush_ypc": 3.04,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.17,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "00:58",
+      "down": 3,
+      "yds": 40,
+      "desc": "(:58) (Shotgun) 6-T.Shough pass deep right to 12-C.Olave ran ob at CIN 4 for 40 yards."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:24",
+      "down": 1,
+      "yds": 27,
+      "desc": "(6:24) (No Huddle, Shotgun) 6-T.Shough pass deep right to 12-C.Olave ran ob at CIN 23 for 27 yards (27-J.Battle)."
+     },
+     {
+      "qtr": 2,
+      "clock": "15:00",
+      "down": 3,
+      "yds": 22,
+      "desc": "(15:00) (Shotgun) 6-T.Shough pass short right to 0-J.Tyson ran ob at CIN 46 for 22 yards (27-J.Battle)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:46",
+      "down": 2,
+      "yds": 20,
+      "desc": "(12:46) 6-T.Shough pass short right to 12-C.Olave to CIN 39 for 20 yards (0-D.Turner)."
+     }
+    ]
+   },
+   "CIN": {
+    "plays": 57,
+    "epa_play": 0.062,
+    "success": 0.386,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.267,
+    "rush_ypc": 3.48,
+    "avg_box_vs_run": 6.19,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:40",
+      "down": 3,
+      "yds": 43,
+      "desc": "(13:40) (Shotgun) 9-J.Burrow pass deep left to 80-A.Iosivas to NO 32 for 43 yards (29-Q.Riley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:03",
+      "down": 1,
+      "yds": 31,
+      "desc": "(12:03) 9-J.Burrow pass short right to 84-J.Endries pushed ob at NO 49 for 31 yards (22-M.Emerson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "04:10",
+      "down": 3,
+      "yds": 17,
+      "desc": "(4:10) 34-S.Perine up the middle to CIN 26 for 17 yards (94-C.Jordan)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:37",
+      "down": 2,
+      "yds": 12,
+      "desc": "(10:37) (Shotgun) 34-S.Perine left tackle pushed ob at NO 3 for 12 yards (1-K.McKinstry)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "game_id": "2026_09_NYJ_KC",
+ "week": 9,
+ "away": "NYJ",
+ "home": "KC",
+ "score": "NYJ 12.0 - KC 35.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_New_York_Jets_vs._Kansas_City_Chiefs_Game_Highlights_NFL_2026_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 806.6
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   440.5,
+   510.5,
+   538.5,
+   550.5,
+   558.5,
+   568.5,
+   576.5,
+   584.5,
+   608.5,
+   624.5,
+   640.5,
+   652.5,
+   660.5,
+   670.5,
+   684.5,
+   720.5
+  ],
+  "wide_shot_share": 0.144,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_New_York_Jets_vs._Kansas_City_Chiefs_Game_Highlights_NFL_2026_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 608,
+    "obs": "KC rush flushing the NYJ QB from the pocket.",
+    "topics": [
+     "e_qb_mechanisms",
+     "d_defense_scheme"
+    ],
+    "team": "KC"
+   },
+   {
+    "t": 652,
+    "obs": "NYJ 1st & 10 at 12-28: KC plays soft zone with safeties deep.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "KC"
+   }
+  ],
+  "summary": "KC 28-12 late on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "wlsz9L78_o8",
+  "published_at_utc": "2026-11-08T21:41:36Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, routes, pressures, protections, red-zone moments, and explosive plays:"
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Chiefs show blitz looks with linebackers creeping into the A-gaps. At the snap, nickel/linebacker pressure fires from the slot while interior rushers compress."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** 4-man rush by Kansas City; defensive tackle collapses the pocket into quarterback Geno Smith\u2019s face, forcing an off-platform dump-off."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Routes:** Jets dial up a quick tight-end delay/seam to the rookie TE (Saddiq)."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Cover 2/Cover 3 zone underneath; linebackers rally downhill immediately upon release."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme/Rushing Lane:** Inside zone handoff to Breece Hall. A cutback lane opens between the right guard and tackle (B-gap) through interior seal blocks, picking up ~8 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Coverage:** Chiefs drop into goal-line man-to-man coverage and execute an interior stunt. Immediate push up the middle forces Geno Smith to throw off his back foot."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection vs. Pressure:** Chiefs bring a 5-man blitz; Jets offensive line picks it up cleanly in slide protection, giving Smith a clean pocket to take a deep vertical shot."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Chiefs empty the backfield (or 5-out). Travis Kelce runs an intermediate crossing route/option sit over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Quick Game:** Chiefs run quick slant to Xavier Worthy vs. off-man coverage. On-time release and accurate ball placement moves the chains."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone / Touchdown Design:** Misdirection screen/leak concept. The entire offensive line and flow sell wide-zone/sweep to the right, pulling defensive keys with them. Kenneth Walker III delays and leaks backside out through the left B-gap"
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Jets run power/gap scheme to the right with Braelon Allen. Pulling lead blockers open an off-tackle C-gap lane for a chunk run and first down."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 63,
+    "epa_play": -0.259,
+    "success": 0.397,
+    "third_down": "2/13",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.359,
+    "rush_ypc": 4.08,
+    "avg_box_vs_run": 6.58,
+    "play_action_rate": 0.308,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:27",
+      "down": 2,
+      "yds": 16,
+      "desc": "(5:27) 20-B.Hall left guard to NYJ 49 for 16 yards (8-K.Fulton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:08",
+      "down": 2,
+      "yds": 12,
+      "desc": "(12:08) 0-B.Allen up the middle to KC 38 for 12 yards (27-C.Conner)."
+     }
+    ]
+   },
+   "KC": {
+    "plays": 65,
+    "epa_play": 0.166,
+    "success": 0.6,
+    "third_down": "6/12",
+    "pressure_rate_allowed": 0.222,
+    "blitz_rate_faced": 0.361,
+    "rush_ypc": 5.38,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.333,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:14",
+      "down": 1,
+      "yds": 38,
+      "desc": "(4:14) 15-P.Mahomes pass short middle to 87-T.Kelce pushed ob at NYJ 44 for 38 yards (1-A.Thomas) [91-J.Briggs]."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:45",
+      "down": 2,
+      "yds": 25,
+      "desc": "(5:45) (Shotgun) 15-P.Mahomes pass short right to 9-K.Walker for 25 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:37",
+      "down": 1,
+      "yds": 21,
+      "desc": "(2:37) 15-P.Mahomes pass short right to 4-R.Rice to NYJ 24 for 21 yards (6-D.Belton; 23-D.Ponds)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:16",
+      "down": 3,
+      "yds": 13,
+      "desc": "(1:16) 34-J.Ott up the middle to NYJ 44 for 13 yards (29-M.Fitzpatrick; 31-D.Bailey)."
+     }
+    ]
+   }
+  }
+ }
+}

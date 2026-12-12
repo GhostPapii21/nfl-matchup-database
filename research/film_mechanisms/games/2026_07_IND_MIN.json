@@ -1,0 +1,203 @@
+{
+ "game_id": "2026_07_IND_MIN",
+ "week": 7,
+ "away": "IND",
+ "home": "MIN",
+ "score": "IND 10.0 - MIN 16.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Josh_Downs_2026-10-25_Indianapolis_Colts_at_Minnesota_Vikings.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 624.3
+   },
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Laquon_Treadwell_2026-10-25_Indianapolis_Colts_at_Minnesota_Vikings.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 624.3
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   28.5,
+   58.5,
+   104.5,
+   142.5,
+   182.5,
+   218.5,
+   252.5,
+   298.5,
+   334.5,
+   368.5,
+   422.5,
+   460.5,
+   498.5,
+   534.5,
+   570.5,
+   608.5
+  ],
+  "wide_shot_share": 0.737,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Josh_Downs_2026-10-25_Indianapolis_Colts_at_Minnesota_Vikings.webm",
+  "observations": [
+   {
+    "t": 422,
+    "obs": "Telestrator circle on a MIN defender's alignment pre-snap; breakdown of one matchup.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "MIN"
+   },
+   {
+    "t": 368,
+    "obs": "IND 3rd & 3 shotgun with trips vs MIN in a two-deep look.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "MIN"
+   }
+  ],
+  "summary": "Player clip with telestrator; MIN 13-10 late.",
+  "limits": "Player clip only."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "4PyjDuD7-4I",
+  "published_at_utc": "2026-10-25T20:08:57Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Play Design:* Indianapolis outside zone/pitch stretch to the left side with Jonathan Taylor."
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:* Heavy blocking displacement by the left tackle, left guard Quenton Nelson, and tight end Mo Alie-Cox creating a wide B/C-gap cutback lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:* Indianapolis direct handoff to McGowan running behind right guard/tackle inside zone, churning past contact to gain the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection, Pressure, & Sacks"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure Scheme:* Minnesota shows a standard rush, collapsing the interior pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Rush:* Minnesota rushes four with stunts. Daniel Jones attempts to step up, but the interior pocket collapses; Jones is sacked for a big loss before the half, forcing a field goal attempt."
+   },
+   {
+    "label": "unknown",
+    "text": "Blitz/Pressure:* Minnesota brings front-seven pressure, closing space instantly on Daniel Jones, forcing an inaccurate, rushed throw intended for Will Mallory that falls incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:* Play-action shot play. Jefferson runs a deep vertical/post-corner down the left sideline, tracking a 30+ yard deep ball between two boundary defenders."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:* Play-action boot/rollout with tight end Bartholomew running a shallow drag/flat route crossing underneath the defense, producing significant yards after catch (YAC)."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design:* Minnesota aligns tight end T.J. Hockenson on the right side. At the snap, Hockenson releases underneath across the formation behind the line of scrimmage, leaking toward the left front pylon."
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:* The Colts defense is caught in traffic on the crossing motion; Murray drops a lofted pass over the pursuit to Hockenson for the 6-yard touchdown."
+   },
+   {
+    "label": "inferred",
+    "text": "Offensive tempo:* Minnesota appeared to mix deliberate huddle breaks with standard motion checks at the line to diagnose secondary alignments."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "IND": {
+    "plays": 61,
+    "epa_play": -0.084,
+    "success": 0.443,
+    "third_down": "8/15",
+    "pressure_rate_allowed": 0.296,
+    "blitz_rate_faced": 0.778,
+    "rush_ypc": 4.35,
+    "avg_box_vs_run": 6.91,
+    "play_action_rate": 0.222,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "09:20",
+      "down": 1,
+      "yds": 38,
+      "desc": "(9:20) 28-J.Taylor left tackle for 38 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:27",
+      "down": 2,
+      "yds": 14,
+      "desc": "(4:27) (Shotgun) 20-S.McGowan up the middle to MIN 45 for 14 yards (26-T.Jackson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:14",
+      "down": 2,
+      "yds": 12,
+      "desc": "(14:14) (Shotgun) 28-J.Taylor left tackle to IND 32 for 12 yards (7-B.Murphy; 22-H.Smith)."
+     }
+    ]
+   },
+   "MIN": {
+    "plays": 57,
+    "epa_play": -0.057,
+    "success": 0.386,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.156,
+    "blitz_rate_faced": 0.281,
+    "rush_ypc": 3.92,
+    "avg_box_vs_run": 6.8,
+    "play_action_rate": 0.406,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 3,
+      "yds": 35,
+      "desc": "(15:00) (Shotgun) 1-K.Murray scrambles right tackle pushed ob at IND 5 for 35 yards (0-C.Bynum). IND-29-C.Taylor-Britt was injured during the play."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:00",
+      "down": 2,
+      "yds": 22,
+      "desc": "(11:00) (Shotgun) 1-K.Murray pass deep right to 87-T.Hockenson to IND 39 for 22 yards (25-A.Haulcy)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:23",
+      "down": 2,
+      "yds": 21,
+      "desc": "(11:23) 1-K.Murray pass deep left to 18-J.Jefferson ran ob at MIN 25 for 21 yards [52-G.Gumbs]."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:52",
+      "down": 2,
+      "yds": 20,
+      "desc": "(2:52) 1-K.Murray pass short right to 14-J.Jennings to IND 28 for 20 yards (25-A.Haulcy)."
+     }
+    ]
+   }
+  }
+ }
+}

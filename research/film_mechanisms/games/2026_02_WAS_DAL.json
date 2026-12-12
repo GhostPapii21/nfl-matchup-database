@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_WAS_DAL",
+ "week": 2,
+ "away": "WAS",
+ "home": "DAL",
+ "score": "WAS 20.0 - DAL 37.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "s6KiKu6PZgk",
+  "published_at_utc": "2026-09-20T23:53:29Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Play Type:** Play-action pass to running back Javonte Williams into the left flat."
+   },
+   {
+    "label": "observed",
+    "text": "Pass Protection:** 6-man slide/standard play-action protection."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end edge contain; minimal initial penetration."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Washington was sitting in zone coverage (Cover 3 or Quarters), leaving the flat vacated after deep drops."
+   },
+   {
+    "label": "observed",
+    "text": "Play Type:** Red zone play-action pass scramble."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Collapse up the interior (DT push)."
+   },
+   {
+    "label": "observed",
+    "text": "Play Type:** Play-action pass; touchdown throw to CeeDee Lamb."
+   },
+   {
+    "label": "observed",
+    "text": "Route Visible:** Lamb runs a quick slant/hitch from the left slot near the goal line."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 6-man half-slide play-action protection."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man coverage on Lamb (Mike Sainristil #0), with linebackers biting on play-action inside."
+   },
+   {
+    "label": "observed",
+    "text": "Play Type:** Play-action rollout pass to tight end Ben Sinnott."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Edge rush off offensive right side, forcing Daniels to throw immediately on the run."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "WAS": {
+    "plays": 71,
+    "epa_play": 0.02,
+    "success": 0.535,
+    "third_down": "8/15",
+    "pressure_rate_allowed": 0.13,
+    "blitz_rate_faced": 0.261,
+    "rush_ypc": 4.4,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.239,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:27",
+      "down": 2,
+      "yds": 26,
+      "desc": "(14:27) (Shotgun) 8-M.Mariota pass short right to 17-T.McLaurin to DAL 30 for 26 yards (34-J.Thompson; 55-J.Barham)."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:24",
+      "down": 3,
+      "yds": 24,
+      "desc": "(2:24) (Shotgun) 5-J.Daniels pass deep right to 17-T.McLaurin to WAS 46 for 24 yards (14-M.Bell)."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:12",
+      "down": 2,
+      "yds": 20,
+      "desc": "(9:12) 5-J.Daniels scrambles up the middle to DAL 42 for 20 yards (34-J.Thompson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:09",
+      "down": 1,
+      "yds": 20,
+      "desc": "(9:09) (Shotgun) 8-M.Mariota pass deep right to 3-S.Diggs for 20 yards, TOUCHDOWN [91-O.Ogbonnia]."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 55,
+    "epa_play": 0.193,
+    "success": 0.564,
+    "third_down": "7/12",
+    "pressure_rate_allowed": 0.162,
+    "blitz_rate_faced": 0.459,
+    "rush_ypc": 2.39,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.351,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "08:05",
+      "down": 1,
+      "yds": 38,
+      "desc": "(8:05) (Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb ran ob at WAS 26 for 38 yards (25-N.Cross)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:16",
+      "down": 2,
+      "yds": 35,
+      "desc": "(6:16) (Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb pushed ob at WAS 38 for 35 yards (20-Q.Martin)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:13",
+      "down": 2,
+      "yds": 24,
+      "desc": "(3:13) (Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:40",
+      "down": 1,
+      "yds": 23,
+      "desc": "(12:40) (Shotgun) 4-D.Prescott pass deep middle to 88-C.Lamb to WAS 16 for 23 yards (2-A.Robertson)."
+     }
+    ]
+   }
+  }
+ }
+}

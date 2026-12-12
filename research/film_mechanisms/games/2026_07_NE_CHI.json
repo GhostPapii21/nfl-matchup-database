@@ -1,0 +1,197 @@
+{
+ "game_id": "2026_07_NE_CHI",
+ "week": 7,
+ "away": "NE",
+ "home": "CHI",
+ "score": "NE 24.0 - CHI 30.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_live_film_tnf_1022_ne_chi_nfl_highlights.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1191.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   26.5,
+   84.5,
+   154.5,
+   230.5,
+   300.5,
+   372.5,
+   432.5,
+   502.5,
+   562.5,
+   624.5,
+   688.5,
+   756.5,
+   836.5,
+   932.5,
+   1026.5,
+   1168.5
+  ],
+  "wide_shot_share": 0.541,
+  "reviewed_asset": "nfl-sim_live_film_tnf_1022_ne_chi_nfl_highlights.mp4",
+  "observations": [
+   {
+    "t": 624,
+    "obs": "NE 3rd & 2 trailing 14-20: CHI defenders closing on the throw near the sticks.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "CHI"
+   },
+   {
+    "t": 756,
+    "obs": "NE 3rd & 12 at 14-27: CHI two-deep coverage behind a 4-man rush.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "CHI"
+   }
+  ],
+  "summary": "CHI 20-7, 20-14, 27-14 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Urfce838vEc",
+  "published_at_utc": "2026-10-23T03:40:26Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, routes, pressures, protections, red zone sequences, and explosive plays, with inferences and unknown elements separated."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Tactic:** Empty backfield look; Drake Maye executes a quick drop and pump-fake before throwing to the left boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Four-man Bears pass rush; standard slide/man protection gives Maye clean initial timing."
+   },
+   {
+    "label": "unknown",
+    "text": "Formation / Tactic:** Shotgun with split/tandem backs flanking the QB (Henderson & Stevenson)."
+   },
+   {
+    "label": "unknown",
+    "text": "Route / Play:** Screen/swing pass to TreVeyon Henderson (#32) on the right perimeter."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Chicago dials up an overload nickel blitz from the defensive right / offensive left. Kyler Gordon (#6) blitzes free off the perimeter. Protection fails to slide far enough to account for the unblocked extra rusher."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design & Route:** Caleb Williams takes a quick drop off play-action/under-center drop and delivers to Luther Burden III (#10) on a quick out/in-breaking route near the right boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Route:** Chicago shows double A-gap blitz pre-snap; drops into underneath zone at snap. Edge pressure forces Maye to hurry a boundary throw to Kyle Williams, broken up incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic / Route:** Pre-snap motion by Burden (#10). Williams dumps a checkdown to D'Andre Swift (#4) leaking out to the left flat into underneath zone space."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage / Tackle:** Patriots rally cleanly in zone coverage to stop Swift well short of the marker (tackle by Elliss #53 & Spillane #14)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Result:** Chicago shows blitz look with linebackers, then rushes four/five with Devin Bush flowing fast to the perimeter. Screen/flat throw to Demario Douglas (#3) is blown up behind the line for no gain by Kyler Gordon (#6)."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Design / Route:** Play-action rollout right; deep over / crosser to Luther Burden III (#10)."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NE": {
+    "plays": 52,
+    "epa_play": 0.162,
+    "success": 0.462,
+    "third_down": "2/7",
+    "pressure_rate_allowed": 0.135,
+    "blitz_rate_faced": 0.378,
+    "rush_ypc": 2.93,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.054,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:03",
+      "down": 1,
+      "yds": 48,
+      "desc": "(:03) (Shotgun) 10-D.Maye pass short right to 38-R.Stevenson for 48 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:52",
+      "down": 1,
+      "yds": 30,
+      "desc": "(3:52) (Shotgun) 10-D.Maye pass deep right to 82-E.Raridon for 30 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:54",
+      "down": 1,
+      "yds": 13,
+      "desc": "(12:54) 38-R.Stevenson left guard to CHI 7 for 13 yards (21-C.Lewis; 29-T.Stevenson)."
+     }
+    ]
+   },
+   "CHI": {
+    "plays": 68,
+    "epa_play": 0.144,
+    "success": 0.441,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.61,
+    "rush_ypc": 3.63,
+    "avg_box_vs_run": 6.52,
+    "play_action_rate": 0.439,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "02:32",
+      "down": 2,
+      "yds": 58,
+      "desc": "(2:32) (Shotgun) 18-C.Williams pass deep left to 10-L.Burden to NE 4 for 58 yards (31-K.Byard)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:30",
+      "down": 1,
+      "yds": 26,
+      "desc": "(11:30) 18-C.Williams pass short right to 10-L.Burden to NE 28 for 26 yards (4-C.Woodson)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:21",
+      "down": 3,
+      "yds": 24,
+      "desc": "(:21) (Shotgun) 18-C.Williams pass short right to 10-L.Burden for 24 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:21",
+      "down": 2,
+      "yds": 22,
+      "desc": "(2:21) (Shotgun) 18-C.Williams pass deep middle to 10-L.Burden to NE 48 for 22 yards (22-C.Woods; 14-R.Spillane). PENALTY on NE-50-G.Jacas, Roughing the Passer,"
+     }
+    ]
+   }
+  }
+ }
+}

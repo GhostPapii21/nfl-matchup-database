@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_02_CIN_HOU",
+ "week": 2,
+ "away": "CIN",
+ "home": "HOU",
+ "score": "CIN 20.0 - HOU 6.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Bi13ofXC0xY",
+  "published_at_utc": "2026-09-20T20:32:58Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end (offensive right side) generates initial push, forcing Burrow to release quickly."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin / Sacking Player:** Will Anderson Jr. (#51) slants and penetrates through the interior/B-gap, collapsing Burrow's pocket; cleaned up by Hall."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Texas dialed up an interior stunt/twist between defensive tackle and end."
+   },
+   {
+    "label": "observed",
+    "text": "Formation / Rushing Lane:** Texans lined up in Pistol. Hand-off inside zone to D. Montgomery attempting to hit the interior A/B-gap."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing lane:** Chase Brown takes an inside zone handoff, cuts into the A-gap between center and right guard with good burst to the second level."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Duo or inside zone blocking scheme by the Bengals' interior line."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Tight end Dalton Schultz runs an out-and-up / wheel route along the right sideline against man/zone boundary coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** Play-action rollout/bootleg to the right by Joe Burrow."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin / Sack:** Danielle Hunter (#55) attacks off the edge/gap directly into the backfield, overpowering the tackle/running back chip to sack Burrow."
+   },
+   {
+    "label": "observed",
+    "text": "Play Design:** Play-action fake to Montgomery; tight end Moreau runs a seam/vertical route straight up the field."
+   },
+   {
+    "label": "observed",
+    "text": "Rush count:** Cincinnati rushes 4; no immediate pressure."
+   },
+   {
+    "label": "observed",
+    "text": "Alignment:** Houston in heavy goal-line/short-yardage under center."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CIN": {
+    "plays": 59,
+    "epa_play": -0.059,
+    "success": 0.339,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.25,
+    "blitz_rate_faced": 0.194,
+    "rush_ypc": 3.74,
+    "avg_box_vs_run": 7.04,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "03:37",
+      "down": 1,
+      "yds": 32,
+      "desc": "(3:37) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:21",
+      "down": 3,
+      "yds": 23,
+      "desc": "(4:21) (Shotgun) 9-J.Burrow pass short middle to 5-T.Higgins to HOU 32 for 23 yards (0-A.Al-Shaair). ** Injury Update: CIN-71-A.Mims has returned to the game."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:18",
+      "down": 3,
+      "yds": 23,
+      "desc": "(14:18) (Shotgun) 9-J.Burrow pass deep right to 5-T.Higgins pushed ob at HOU 44 for 23 yards (24-D.Stingley)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:46",
+      "down": 2,
+      "yds": 21,
+      "desc": "(12:46) (Shotgun) 9-J.Burrow pass short middle to 5-T.Higgins to CIN 44 for 21 yards (6-R.Blankenship; 24-D.Stingley)."
+     }
+    ]
+   },
+   "HOU": {
+    "plays": 79,
+    "epa_play": -0.177,
+    "success": 0.38,
+    "third_down": "5/18",
+    "pressure_rate_allowed": 0.109,
+    "blitz_rate_faced": 0.094,
+    "rush_ypc": 2.07,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.156,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "03:57",
+      "down": 3,
+      "yds": 35,
+      "desc": "(3:57) (Shotgun) 7-C.Stroud pass short right to 86-D.Schultz to 50 for 35 yards (27-J.Battle)."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:16",
+      "down": 1,
+      "yds": 31,
+      "desc": "(12:16) (Shotgun) 7-C.Stroud pass deep left to 13-J.Noel ran ob at CIN 49 for 31 yards."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:25",
+      "down": 3,
+      "yds": 25,
+      "desc": "(1:25) (No Huddle, Shotgun) 7-C.Stroud pass deep middle to 86-D.Schultz to CIN 40 for 25 yards (27-J.Battle)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:08",
+      "down": 1,
+      "yds": 25,
+      "desc": "(10:08) 7-C.Stroud pass short middle to 87-F.Moreau to CIN 42 for 25 yards (6-B.Cook)."
+     }
+    ]
+   }
+  }
+ }
+}

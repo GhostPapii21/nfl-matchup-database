@@ -1,0 +1,190 @@
+{
+ "game_id": "2026_08_BAL_BUF",
+ "week": 8,
+ "away": "BAL",
+ "home": "BUF",
+ "score": "BAL 10.0 - BUF 36.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Baltimore_Ravens_vs_Buffalo_Bills_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1018.1
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   82.5,
+   158.5,
+   220.5,
+   300.5,
+   370.5,
+   422.5,
+   520.5,
+   612.5,
+   662.5,
+   722.5,
+   798.5,
+   854.5,
+   896.5,
+   956.5,
+   1010.5
+  ],
+  "wide_shot_share": 0.599,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Baltimore_Ravens_vs_Buffalo_Bills_Game_Highlights_2026_NFL_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 662,
+    "obs": "BAL 4th & 4 field-goal unit trailing 7-16.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "BAL"
+   },
+   {
+    "t": 722,
+    "obs": "BUF ball carrier stiff-arming a BAL defender into open field.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "BUF"
+   }
+  ],
+  "summary": "BUF 16-7, 23-10 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "3xMS3qL2KwY",
+  "published_at_utc": "2026-11-01T21:58:29Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offense/Defense:** Buffalo in shotgun, Ravens show single-high safety."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Ravens rush 4; pocket remains clean."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Concept:** Play-action rollout/boot concept; fake to running back."
+   },
+   {
+    "label": "unknown",
+    "text": "Play Action/Route:** Shotgun play-action; Allen rolls right under slight edge pressure and delivers a crossing/drag route underneath to Shakir."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Ravens 5-man slide protection. Defensive tackle/end Gregory Rousseau generates inside push and hits Lamar Jackson\u2019s throwing hand/arm on the follow-through."
+   },
+   {
+    "label": "unknown",
+    "text": "Personnel/QB:** Tyler Huntley at quarterback. Shotgun 3-WR set."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Route:** 4-man rush by Buffalo; Huntley checks down on a flat/angle route to Justice Hill. Buffalo rally-tackles immediately well short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Play-action fake from under center. Allen fires a rapid strike over the middle on an intermediate dig/in-breaking route to Dalton Kincaid."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme:** Inside zone handoff to James Cook up the middle. Solid interior double-team creates a 6-yard lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Buffalo collapses interior pocket. Huntley bails forward, attempts off-platform throw on the run to Justice Hill, incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Turnover:** Ravens rush 4. Deflected pass at the line of scrimmage pops into the air; intercepted by Ravens DT Broderick Washington."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme:** Stretch/outside zone to Derrick Henry to the left edge. Tight end and tackle seal edge; Henry uses a stiff arm to pick up explosive yardage down to the 2-yard line (1st & Goal)."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 50,
+    "epa_play": -0.388,
+    "success": 0.38,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.375,
+    "blitz_rate_faced": 0.625,
+    "rush_ypc": 4.06,
+    "avg_box_vs_run": 6.39,
+    "play_action_rate": 0.156,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:06",
+      "down": 3,
+      "yds": 22,
+      "desc": "(14:06) (Shotgun) 12-J.Fagnano pass deep right to 7-R.Bateman to BUF 43 for 22 yards (3-D.Hamlin). PENALTY on BUF-91-E.Oliver, Roughing the Passer, 15 yards, en"
+     },
+     {
+      "qtr": 1,
+      "clock": "04:10",
+      "down": 1,
+      "yds": 12,
+      "desc": "(4:10) 22-D.Henry right end pushed ob at BUF 5 for 12 yards (33-T.Couch)."
+     }
+    ]
+   },
+   "BUF": {
+    "plays": 79,
+    "epa_play": 0.023,
+    "success": 0.481,
+    "third_down": "4/15",
+    "pressure_rate_allowed": 0.1,
+    "blitz_rate_faced": 0.425,
+    "rush_ypc": 3.46,
+    "avg_box_vs_run": 6.77,
+    "play_action_rate": 0.175,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "09:44",
+      "down": 1,
+      "yds": 49,
+      "desc": "(9:44) (Shotgun) 17-J.Allen pass deep middle to 2-D.Moore to BAL 5 for 49 yards (44-M.Humphrey)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:45",
+      "down": 1,
+      "yds": 40,
+      "desc": "(13:45) 17-J.Allen pass deep left to 86-D.Kincaid to BAL 13 for 40 yards (25-K.Wallace)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:43",
+      "down": 1,
+      "yds": 26,
+      "desc": "(13:43) 17-J.Allen pass short right to 10-K.Shakir to BAL 23 for 26 yards (44-M.Humphrey; 0-R.Smith)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:04",
+      "down": 2,
+      "yds": 23,
+      "desc": "(6:04) 17-J.Allen pass deep left to 86-D.Kincaid for 23 yards, TOUCHDOWN."
+     }
+    ]
+   }
+  }
+ }
+}

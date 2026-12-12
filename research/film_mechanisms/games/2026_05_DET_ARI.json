@@ -1,0 +1,220 @@
+{
+ "game_id": "2026_05_DET_ARI",
+ "week": 5,
+ "away": "DET",
+ "home": "ARI",
+ "score": "DET 45.0 - ARI 21.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Jahmyr_Gibbs_2026-10-11_Detroit_Lions_at_Arizona_Cardinals.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.3
+   },
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Trey_McBride_2026-10-11_Detroit_Lions_at_Arizona_Cardinals.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.3
+   },
+   {
+    "asset": "nfl-sim_notes_film_video_20261012_Detroit_Lions_vs._Arizona_Cardinals_Game_Highlights_NFL_2026_Week_5.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.3
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   92.5,
+   174.5,
+   226.5,
+   300.5,
+   360.5,
+   410.5,
+   468.5,
+   520.5,
+   580.5,
+   640.5,
+   694.5,
+   738.5,
+   796.5,
+   852.5,
+   894.5
+  ],
+  "wide_shot_share": 0.651,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261012_Detroit_Lions_vs._Arizona_Cardinals_Game_Highlights_NFL_2026_Week_5.mp4",
+  "observations": [
+   {
+    "t": 226,
+    "obs": "DET 4th-down conversion graphic on screen while DET leads 7-0: DET goes for it rather than kicking.",
+    "topics": [
+     "j_team_quality",
+     "e_qb_mechanisms"
+    ],
+    "team": "DET"
+   },
+   {
+    "t": 580,
+    "obs": "DET 1st & 10 from shotgun with receivers spread wide vs ARI's 6-man box and soft deep alignment.",
+    "topics": [
+     "g_coverage_vs_team_type",
+     "c_strengths_weaknesses"
+    ],
+    "team": "ARI"
+   },
+   {
+    "t": 852,
+    "obs": "DET receiver catching near the sideline/end zone with the ARI defender beaten: ARI's pass defense (weakest pass EPA allowed in the data layer) leaked again.",
+    "topics": [
+     "c_strengths_weaknesses",
+     "i_wr_100_yards"
+    ],
+    "team": "ARI"
+   }
+  ],
+  "summary": "DET pulled away: 21-7, 31-7, 38-14, 45-14 on the scorebug. DET 4th-down conversion graphics appear (aggressive 4th-down approach).",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "a7ixKMcIHHs",
+  "published_at_utc": "2026-10-12T00:20:31Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Offense (DET):** Shotgun, 11 personnel (3 WR, 1 TE, 1 RB)."
+   },
+   {
+    "label": "observed",
+    "text": "Pass Protection / Rush:** ARI brings a 5-man blitz. Safety/DB Budda Baker shoots unblocked right up the A/B-gap gap lane. Gibbs/OL slide cannot pick him up cleanly in time."
+   },
+   {
+    "label": "observed",
+    "text": "Offense (ARI):** Under center, single-back heavy set."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Routes:** Play-action fake into an immediate quick hitch/out to TE Trey McBride working over the middle into the left flat."
+   },
+   {
+    "label": "observed",
+    "text": "Offense (ARI):** Heavy package (3 TEs bunched to the left)."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Routes:** Under-center play-action boot/roll to the right. TE Elijah Higgins runs a shallow crosser/drag underneath coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Offense (ARI):** Shotgun spread."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Routes:** WR Kendrick Bourne runs an intermediate crosser/in-breaking route across the middle against zone coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Routes:** WR Michael Wilson runs a quick slant/in-breaker against off-man coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Execution:** Snap under center; handoff/pitch to WR Michael Wilson running an end-around to the right. Wilson pulls up to pass and lofts it back to QB Jacoby Brissett leaking into the right flat on a wheel/slip route."
+   },
+   {
+    "label": "observed",
+    "text": "Red Zone Offense (ARI):** Heavy goal-line set, play-action rollout to the right."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Routes:** Flood/roll concept. TE Teagan Quitoriano runs a corner route to the back right pylon; TE McBride crosses beneath him."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DET": {
+    "plays": 66,
+    "epa_play": 0.294,
+    "success": 0.47,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.147,
+    "blitz_rate_faced": 0.353,
+    "rush_ypc": 5.09,
+    "avg_box_vs_run": 6.62,
+    "play_action_rate": 0.412,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "09:50",
+      "down": 3,
+      "yds": 39,
+      "desc": "(9:50) (Shotgun) 16-J.Goff pass deep right to 1-J.Williams for 39 yards, TOUCHDOWN. ARI-97-W.Nolen was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:38",
+      "down": 4,
+      "yds": 38,
+      "desc": "(9:38) 16-J.Goff pass short right to 87-S.LaPorta for 38 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:04",
+      "down": 1,
+      "yds": 36,
+      "desc": "(3:04) 16-J.Goff pass deep left to 14-A.St. Brown pushed ob at ARI 24 for 36 yards (16-M.Melton)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:29",
+      "down": 1,
+      "yds": 23,
+      "desc": "(8:29) 16-J.Goff pass short left to 0-J.Gibbs to DET 48 for 23 yards (51-R.Lopez; 91-L.Collier). ARI-31-W.Williams was injured during the play."
+     }
+    ]
+   },
+   "ARI": {
+    "plays": 72,
+    "epa_play": 0.018,
+    "success": 0.458,
+    "third_down": "8/18",
+    "pressure_rate_allowed": 0.185,
+    "blitz_rate_faced": 0.259,
+    "rush_ypc": 2.11,
+    "avg_box_vs_run": 6.78,
+    "play_action_rate": 0.241,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 38,
+      "desc": "(14:54) 7-J.Brissett pass deep right to 84-E.Higgins pushed ob at DET 28 for 38 yards (4-D.Reed)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:36",
+      "down": 3,
+      "yds": 23,
+      "desc": "(:36) (No Huddle, Shotgun) 7-J.Brissett pass deep left to 17-K.Bourne to DET 49 for 23 yards (21-R.McCreary)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:18",
+      "down": 3,
+      "yds": 22,
+      "desc": "(10:18) (Shotgun) 7-J.Brissett pass short middle to 17-K.Bourne to DET 30 for 22 yards (21-R.McCreary)."
+     }
+    ]
+   }
+  }
+ }
+}

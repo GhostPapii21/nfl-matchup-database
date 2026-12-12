@@ -27,7 +27,7 @@ WINDOWS = (("L3", 3), ("L5", 5), ("L6", 6), ("L7", 7), ("L10", 10))
 QB_SPLITS = ("all", "pressure", "pressure_proxy", "blitz", "four_man", "oop", "play_action", "man_zone", "coverage",
              "shell", "def_package")
 DEF_SPLITS = ("all", "man_zone", "shell", "blitz", "pressure", "pressure_proxy")
-NGS_PASS = "data/historical/nflverse/charting/ngs_passing.parquet"
+NGS_PASS = "data/historical/nflverse/charting/ngs_passing_pulled_20261210T0509Z.parquet"
 
 
 def _windows(df: pd.DataFrame, ent: str, cutoff: str, season: int, extra_windows=True) -> pd.DataFrame:
@@ -212,7 +212,7 @@ def receiver_tables(cutoff: str, season: int):
     zone["zone_share"] = zone.att / zone.groupby(["rid", "window"]).att.transform("sum")
     # NGS weekly separation / cushion / YAC over expected (measured tracking aggregates, all targets)
     try:
-        ng = pd.read_parquet(os.path.join(REPO, "data/historical/nflverse/charting/ngs_receiving.parquet"))
+        ng = pd.read_parquet(os.path.join(REPO, data.NGS_REC))
         ng = ng[(ng.season_type == "REG") & (ng.week > 0)]
         g = X[["rid", "window", "season", "week"]].drop_duplicates()
         m = g.merge(ng, left_on=["rid", "season", "week"], right_on=["player_gsis_id", "season", "week"])
@@ -379,6 +379,50 @@ def build(cutoff: str, season: int, out: str):
                          "receiver_profile": len(prof), "def_zone": len(DZ), "def_tendency": len(DT)}
     man["qbs"] = int(resp.qb_id.nunique())
     man["defenses"] = int(DT.defteam.nunique())
+    # Bind the output to exact input snapshots. Retrieval time is distinct from
+    # data-through time, and the strict feature cutoff remains exclusive.
+    from datetime import datetime, timezone
+    from .data import provenance, pbp
+    man["schema"] = "spatial-intelligence-profile/2"
+    generated = datetime.now(timezone.utc)
+    man["generated_utc"] = generated.isoformat()
+    man["source_checksums_sha256"] = provenance()
+    catalog_path = os.path.join(os.path.dirname(__file__), "DATA_MANIFEST.json")
+    with open(catalog_path, encoding="utf-8") as f:
+        catalog = {row["file"]: row for row in json.load(f)}
+    source_meta = {}
+    for rel, checksum in man["source_checksums_sha256"].items():
+        src = catalog.get(rel, {})
+        pulled = src.get("pulled_utc") or src.get("retrieved_utc")
+        age_hours = None
+        freshness = "unknown"
+        source_seasons = src.get("seasons") or ([src["season"]] if src.get("season") else [])
+        if pulled:
+            try:
+                stamp = datetime.fromisoformat(pulled.replace("Z", "+00:00"))
+                age_hours = round((generated - stamp.astimezone(timezone.utc)).total_seconds() / 3600, 2)
+                # Closed seasons are immutable historical evidence: their age
+                # does not make them stale. Keep retrieval age for auditability.
+                if source_seasons and max(source_seasons) < season:
+                    freshness = "historical_complete"
+                else:
+                    freshness = "fresh" if age_hours <= 48 else "stale"
+            except (TypeError, ValueError):
+                freshness = "unknown"
+        source_meta[rel] = {
+            "source_url": src.get("source_url"), "publisher": src.get("publisher"),
+            "source_last_modified_utc": src.get("source_last_modified_utc"),
+            "retrieved_utc": pulled, "data_through_week": max(src.get("weeks_present") or [], default=None),
+            "seasons": source_seasons,
+            "weeks_present": src.get("weeks_present") or [],
+            "age_hours_at_generation": age_hours, "freshness": freshness,
+            "sha256": checksum,
+        }
+    man["source_metadata"] = source_meta
+    man["source_data_through"] = {
+        str(int(y)): {"max_game_date": str(g.game_date.max()), "max_week": int(g.week.max())}
+        for y, g in pbp().groupby("season")
+    }
     json.dump(man, open(os.path.join(out, "coverage_manifest.json"), "w"), indent=1)
     return man
 

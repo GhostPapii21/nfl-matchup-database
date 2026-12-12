@@ -25,6 +25,13 @@ def _plays(season: int) -> pd.DataFrame:
     except Exception:
         for c in ("is_drop", "is_catchable_ball", "n_blitzers", "is_play_action", "is_screen_pass"):
             p[c] = np.nan
+    # game state at the snap (pre-snap score from the offense's view; win prob where logged)
+    sd = p.score_differential
+    p["lead9"] = (sd >= 9).astype(int)
+    p["trail9"] = (sd <= -9).astype(int)
+    wp = pd.to_numeric(p.get("wp"), errors="coerce")
+    late = pd.to_numeric(p.get("qtr"), errors="coerce").fillna(1) >= 3
+    p["garbage"] = (late & ((wp <= 0.10) | (wp >= 0.90) | (wp.isna() & (sd.abs() >= 17)))).astype(int)
     p["zone"] = np.where(p.pass_location.notna(),
                          p.pass_location.astype(str) + "_" + np.where(p.air_yards.fillna(0) >= 15, "deep", "short"), None)
     return p
@@ -63,10 +70,16 @@ def player_games(season: int) -> pd.DataFrame:
         pass_att=("att", "sum"), pass_yds=("py", "sum"), pass_td=("pass_touchdown", "sum"),
         ints=("interception", "sum"), dropbacks=("play_id", "size")).reset_index().rename(columns={"passer_player_id": "player_id"})
 
+    # how much of the player's volume came in garbage time or while trailing big (why a line got padded or capped)
+    opp = pd.concat([tg[key + ["posteam", "defteam", "receiver_player_id", "garbage", "trail9", "lead9"]].rename(columns={"receiver_player_id": "player_id"}),
+                     ru[key + ["posteam", "defteam", "rusher_player_id", "garbage", "trail9", "lead9"]].rename(columns={"rusher_player_id": "player_id"})])
+    gs = opp.groupby(key + ["posteam", "defteam", "player_id"]).agg(garbage_opp_share=("garbage", "mean"), trail9_opp_share=("trail9", "mean"),
+                                                                    lead9_opp_share=("lead9", "mean")).reset_index()
     out = rec.merge(rush, on=key + ["posteam", "defteam", "player_id"], how="outer")
     out = out.merge(pas, on=key + ["posteam", "defteam", "player_id"], how="outer")
     num = [c for c in out.columns if c not in key + ["posteam", "defteam", "player_id", "catchable"]]
     out[num] = out[num].fillna(0)
+    out = out.merge(gs, on=key + ["posteam", "defteam", "player_id"], how="left")
     out["any_td"] = ((out.rec_td + out.rush_td) > 0).astype(int)
     out["combined_yds"] = out.rec_yds + out.rush_yds
     out = out.rename(columns={"posteam": "team", "defteam": "opp"})
@@ -92,11 +105,21 @@ def team_games(season: int) -> pd.DataFrame:
     p["db"] = p.qb_dropback.fillna(0)
     t = p.groupby(key).agg(plays=("play_id", "size"), dropbacks=("db", "sum"), rush_att=("rush_attempt", "sum"),
                            pass_oe=("pass_oe", "mean"), turnovers=("to", "sum"), score_diff_avg=("score_differential", "mean"),
-                           opp=("defteam", "first"), epa_play=("epa", "mean")).reset_index()
+                           opp=("defteam", "first"), epa_play=("epa", "mean"), lead9_share=("lead9", "mean"),
+                           trail9_share=("trail9", "mean"), garbage_share=("garbage", "mean"),
+                           provisional=("source", lambda x: int((x == "espn_provisional").any()))).reset_index()
+    h1 = p[pd.to_numeric(p.qtr, errors="coerce") <= 2].groupby(key).agg(h1_pts=("posteam_score_post", "max"), h1_opp=("defteam_score_post", "max"))
+    t = t.merge((h1.h1_pts.fillna(0) - h1.h1_opp.fillna(0)).rename("halftime_margin").reset_index(), on=key, how="left")
     # primary passer = most dropbacks
     pp = p[p.passer_player_id.notna()].groupby(key + ["passer_player_id"]).size().reset_index(name="n")
-    pp = pp.sort_values("n").drop_duplicates(key, keep="last").rename(columns={"passer_player_id": "qb_id"})
-    t = t.merge(pp[key + ["qb_id"]], on=key, how="left")
+    pp = pp.sort_values("n")
+    second = pp.groupby(key).n.apply(lambda x: x.iloc[-2] if len(x) > 1 else 0).rename("qb2_dropbacks").reset_index()
+    pp = pp.drop_duplicates(key, keep="last").rename(columns={"passer_player_id": "qb_id"})
+    t = t.merge(pp[key + ["qb_id"]], on=key, how="left").merge(second, on=key, how="left")
+    first = p[p.passer_player_id.notna()].sort_values(["game_id", "play_id"]).groupby(key).passer_player_id.first().rename("qb_first").reset_index()
+    t = t.merge(first, on=key, how="left")
+    # starter knocked out / benched mid-game: the QB who took the first dropback is not the main passer, or a 2nd QB got 8+
+    t["qb_in_game_change"] = ((t.qb2_dropbacks.fillna(0) >= 8) | (t.qb_first.notna() & (t.qb_first != t.qb_id))).astype(int)
     g = D.games()
     g = g[g.season == season]
     rows = []

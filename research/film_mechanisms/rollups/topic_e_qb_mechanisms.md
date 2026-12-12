@@ -1,0 +1,58 @@
+# e_qb_mechanisms — wk1-12 2026 (shadow, quarantined)
+
+- [league] League dropbacks: EPA/db +0.172 clean vs -0.679 when hit or sacked; +0.054 vs no blitz and +0.006 vs blitz. Pressure (not the blitz call itself) is what breaks QBs. 19 of 32 teams used 2+ QBs with 20+ dropbacks in wk1-12.
+- [ARI:J.Brissett] J.Brissett (ARI): EPA/db -0.06, CPOE -0.3, aDOT 7.2; clean +0.08 vs pressured -0.68 (pressure 19.3%); vs blitz -0.23 vs no blitz -0.00; PA EPA +0.04; scramble 0.0%. QB change/rotation: J.Brissett wk1-8 (322 db, EPA/db -0.06); G.Minshew wk8-9 (54 db, EPA/db +0.16); J.Johnson wk11-12 (50 db, EPA/db -0.30); C.Beck wk10-10 (23 db, EPA/db -0.59).
+- [ATL:M.Penix] M.Penix (ATL): EPA/db -0.10, CPOE -5.2, aDOT 7.8; clean +0.02 vs pressured -1.48 (pressure 8.3%); vs blitz -0.15 vs no blitz -0.07; PA EPA -0.12; scramble 0.0%. QB change/rotation: M.Penix wk3-12 (277 db, EPA/db -0.10); C.Rush wk1-2 (44 db, EPA/db -0.51).
+- [BAL:T.Huntley] T.Huntley (BAL): EPA/db -0.02, CPOE +0.9, aDOT 6.2; clean +0.09 vs pressured -0.45 (pressure 19.8%); vs blitz +0.13 vs no blitz -0.08; PA EPA +0.15; scramble 0.0%. QB change/rotation: T.Huntley wk4-8 (121 db, EPA/db -0.02); J.Brissett wk10-12 (116 db, EPA/db +0.01); L.Jackson wk1-8 (102 db, EPA/db +0.30); J.Fagnano wk8-9 (43 db, EPA/db -0.52).
+- [BUF] DET 3rd & 10 trailing 0-21: BUF four-man rush collapsing the pocket around the DET QB.
+- [BUF] Goal-line pile at the 1: QB-sneak/push style short-yardage play into a stacked NE line.
+- [BUF:J.Allen] J.Allen (BUF): EPA/db +0.09, CPOE +0.3, aDOT 8.9; clean +0.18 vs pressured -0.45 (pressure 15.0%); vs blitz -0.04 vs no blitz +0.16; PA EPA +0.18; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [CAR:B.Young] B.Young (CAR): EPA/db +0.05, CPOE +2.1, aDOT 8.0; clean +0.20 vs pressured -0.62 (pressure 17.7%); vs blitz -0.08 vs no blitz +0.11; PA EPA +0.03; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [CHI] SEA defense vs CHI 2nd & 10 with pressure at the QB.
+- [CHI:C.Williams] C.Williams (CHI): EPA/db +0.10, CPOE +4.8, aDOT 8.3; clean +0.25 vs pressured -0.84 (pressure 14.2%); vs blitz -0.05 vs no blitz +0.22; PA EPA +0.14; scramble 0.0%. QB change/rotation: C.Williams wk1-12 (282 db, EPA/db +0.10); T.Bagent wk2-5 (67 db, EPA/db -0.07); C.Keenum wk3-5 (55 db, EPA/db -0.06).
+- [CIN:J.Burrow] J.Burrow (CIN): EPA/db +0.24, CPOE +9.4, aDOT 7.4; clean +0.37 vs pressured -0.37 (pressure 17.7%); vs blitz +0.18 vs no blitz +0.26; PA EPA +0.01; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [CLE] CLE edge rusher beats the PIT tackle and closes on the QB: CLE wins with a 4-man rush.
+- [CLE:D.Watson] D.Watson (CLE): EPA/db -0.02, CPOE -1.0, aDOT 7.4; clean +0.20 vs pressured -0.83 (pressure 20.5%); vs blitz -0.04 vs no blitz -0.00; PA EPA -0.00; scramble 0.0%. QB change/rotation: D.Watson wk1-12 (365 db, EPA/db -0.02); S.Sanders wk3-12 (39 db, EPA/db +0.01).
+- [DAL:D.Prescott] D.Prescott (DAL): EPA/db +0.18, CPOE +1.6, aDOT 8.8; clean +0.29 vs pressured -0.46 (pressure 15.0%); vs blitz +0.10 vs no blitz +0.22; PA EPA +0.19; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [DEN] CAR 2nd & 6 pass rush pressure by DEN reaching the QB.
+- [DEN:B.Nix] B.Nix (DEN): EPA/db -0.04, CPOE -3.0, aDOT 6.1; clean +0.04 vs pressured -0.76 (pressure 10.1%); vs blitz -0.20 vs no blitz +0.04; PA EPA +0.13; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [DET] DET 4th-down conversion graphic on screen while DET leads 7-0: DET goes for it rather than kicking.
+- [DET:J.Goff] J.Goff (DET): EPA/db +0.18, CPOE +0.9, aDOT 7.7; clean +0.30 vs pressured -0.41 (pressure 16.6%); vs blitz +0.21 vs no blitz +0.17; PA EPA +0.08; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [GB:J.Love] J.Love (GB): EPA/db +0.08, CPOE +0.2, aDOT 9.4; clean +0.18 vs pressured -0.38 (pressure 17.0%); vs blitz +0.06 vs no blitz +0.09; PA EPA +0.33; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [HOU:C.Stroud] C.Stroud (HOU): EPA/db +0.13, CPOE +1.5, aDOT 9.3; clean +0.27 vs pressured -0.77 (pressure 14.1%); vs blitz +0.27 vs no blitz +0.07; PA EPA +0.24; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [IND:D.Jones] D.Jones (IND): EPA/db -0.20, CPOE -6.1, aDOT 7.6; clean -0.02 vs pressured -0.94 (pressure 18.6%); vs blitz -0.19 vs no blitz -0.20; PA EPA -0.14; scramble 0.0%. QB change/rotation: D.Jones wk1-11 (377 db, EPA/db -0.20); A.Richardson wk8-12 (30 db, EPA/db -0.15).
+- [JAX] JAX 1st & 10 from under center with a tight formation and CIN loading 7-8 near the line: early-down run look.
+- [JAX:T.Lawrence] T.Lawrence (JAX): EPA/db +0.21, CPOE +4.1, aDOT 8.7; clean +0.33 vs pressured -0.50 (pressure 14.7%); vs blitz +0.09 vs no blitz +0.26; PA EPA +0.42; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [KC] LAC 4th & 6 trailing 6-19: KC rush collapses the pocket; drive ends.
+- [KC] KC rush flushing the NYJ QB from the pocket.
+- [KC:P.Mahomes] P.Mahomes (KC): EPA/db +0.18, CPOE +1.7, aDOT 6.3; clean +0.26 vs pressured -0.22 (pressure 17.7%); vs blitz +0.15 vs no blitz +0.19; PA EPA +0.29; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [LA] NYG 3rd & 10: LA rusher on top of the NYG QB / ball carrier on the ground: pressure ends the drive on 3rd-and-long.
+- [LA] LA pass rusher working through the LV protection toward the QB.
+- [LA] LA 2nd & 10 from shotgun with a clean pocket (LA 28, LV 6).
+- [LA:M.Stafford] M.Stafford (LA): EPA/db +0.09, CPOE +0.5, aDOT 7.4; clean +0.17 vs pressured -0.39 (pressure 14.3%); vs blitz -0.02 vs no blitz +0.14; PA EPA +0.09; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [LAC] LAC defender on top of the DEN QB (#10) after a sack/hit.
+- [LAC:J.Herbert] J.Herbert (LAC): EPA/db -0.18, CPOE -3.7, aDOT 7.4; clean +0.03 vs pressured -0.93 (pressure 22.2%); vs blitz -0.05 vs no blitz -0.23; PA EPA -0.18; scramble 0.0%. QB change/rotation: J.Herbert wk1-11 (311 db, EPA/db -0.18); D.Uiagalelei wk9-12 (42 db, EPA/db -0.27).
+- [LV:K.Cousins] K.Cousins (LV): EPA/db +0.12, CPOE +0.2, aDOT 8.1; clean +0.24 vs pressured -0.44 (pressure 17.0%); vs blitz +0.18 vs no blitz +0.10; PA EPA +0.31; scramble 0.0%. QB change/rotation: K.Cousins wk1-9 (323 db, EPA/db +0.12); F.Mendoza wk5-12 (106 db, EPA/db -0.06).
+- [MIA] MIA QB scrambling from a CIN rusher diving at his legs: CIN pressure forces off-schedule throws.
+- [MIA:M.Willis] M.Willis (MIA): EPA/db -0.09, CPOE -4.8, aDOT 9.4; clean +0.09 vs pressured -0.98 (pressure 17.0%); vs blitz -0.06 vs no blitz -0.11; PA EPA -0.04; scramble 0.0%. QB change/rotation: M.Willis wk1-9 (230 db, EPA/db -0.09); K.McCord wk10-12 (115 db, EPA/db -0.31).
+- [MIN] MIN defenders on the ground around the DET QB after pressure (3rd-down attempt graphic).
+- [MIN] BUF 1st & 25 after a penalty: MIN front collapses the pocket.
+- [MIN:K.Murray] K.Murray (MIN): EPA/db -0.10, CPOE +2.0, aDOT 7.7; clean +0.04 vs pressured -0.81 (pressure 16.1%); vs blitz -0.42 vs no blitz +0.04; PA EPA -0.00; scramble 0.0%. QB change/rotation: K.Murray wk1-8 (168 db, EPA/db -0.10); K.Cousins wk10-12 (103 db, EPA/db -0.04); C.Wentz wk1-11 (75 db, EPA/db -0.21).
+- [NE] NE pass rush at the NYJ QB on 1st & 10 with defenders in the backfield.
+- [NE:D.Maye] D.Maye (NE): EPA/db +0.09, CPOE +7.0, aDOT 9.1; clean +0.24 vs pressured -0.68 (pressure 16.6%); vs blitz +0.02 vs no blitz +0.11; PA EPA -0.12; scramble 0.0%. QB change/rotation: D.Maye wk1-10 (296 db, EPA/db +0.09); T.DeVito wk3-12 (60 db, EPA/db -0.12).
+- [NO:T.Shough] T.Shough (NO): EPA/db -0.01, CPOE -0.3, aDOT 7.9; clean +0.12 vs pressured -0.75 (pressure 15.7%); vs blitz -0.08 vs no blitz +0.02; PA EPA +0.08; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [NYG:J.Winston] J.Winston (NYG): EPA/db -0.07, CPOE -6.4, aDOT 9.1; clean +0.03 vs pressured -0.47 (pressure 19.6%); vs blitz -0.10 vs no blitz -0.05; PA EPA -0.12; scramble 0.0%. QB change/rotation: J.Winston wk2-12 (184 db, EPA/db -0.07); J.McCarthy wk6-12 (173 db, EPA/db +0.06); J.Dart wk1-2 (36 db, EPA/db +0.49).
+- [NYJ:G.Smith] G.Smith (NYJ): EPA/db +0.07, CPOE +4.3, aDOT 7.5; clean +0.26 vs pressured -0.83 (pressure 17.5%); vs blitz -0.02 vs no blitz +0.10; PA EPA +0.09; scramble 0.0%. QB change/rotation: G.Smith wk1-12 (366 db, EPA/db +0.07); C.Klubnik wk10-10 (23 db, EPA/db -0.35).
+- [PHI] PHI goal-line push with the pile moving forward (QB push/sneak style).
+- [PHI:J.Hurts] J.Hurts (PHI): EPA/db -0.04, CPOE -2.2, aDOT 7.5; clean +0.07 vs pressured -0.62 (pressure 16.8%); vs blitz -0.15 vs no blitz +0.03; PA EPA -0.21; scramble 0.0%. QB change/rotation: J.Hurts wk1-5 (167 db, EPA/db -0.04); T.McKee wk6-8 (124 db, EPA/db -0.15); J.Milton wk9-12 (100 db, EPA/db -0.08).
+- [PIT] PIT 2nd & goal at 16-16 late: PIT's late comeback reaches the goal line.
+- [PIT] CLE 2nd & 9 trailing 6-27: PIT pass rush in the pocket.
+- [PIT:A.Rodgers] A.Rodgers (PIT): EPA/db -0.06, CPOE -1.6, aDOT 7.4; clean +0.07 vs pressured -0.78 (pressure 15.7%); vs blitz -0.17 vs no blitz -0.03; PA EPA +0.20; scramble 0.0%. QB change/rotation: A.Rodgers wk1-11 (388 db, EPA/db -0.06); M.Rudolph wk2-12 (20 db, EPA/db -0.08).
+- [SEA] SF 3rd & 5: SEA defenders converge on the SF QB short of the sticks: 3rd-down stop via pressure/rally.
+- [SEA] SEA 3rd & 10 late (SEA 11, DEN 14): SEA lives on 3rd-and-long throws.
+- [SEA] ARI 3rd down: SEA rusher on the ARI QB (3RD graphic).
+- [SEA:S.Darnold] S.Darnold (SEA): EPA/db -0.07, CPOE -1.3, aDOT 6.8; clean +0.15 vs pressured -0.90 (pressure 21.1%); vs blitz +0.01 vs no blitz -0.11; PA EPA -0.08; scramble 0.0%. QB change/rotation: S.Darnold wk1-12 (261 db, EPA/db -0.07); D.Lock wk1-10 (98 db, EPA/db +0.30).
+- [SF:B.Purdy] B.Purdy (SF): EPA/db +0.30, CPOE +6.4, aDOT 7.9; clean +0.38 vs pressured -0.22 (pressure 12.9%); vs blitz +0.48 vs no blitz +0.21; PA EPA +0.09; scramble 0.0%. QB change/rotation: B.Purdy wk1-11 (302 db, EPA/db +0.30); M.Jones wk11-12 (37 db, EPA/db -0.00).
+- [TB:B.Mayfield] B.Mayfield (TB): EPA/db -0.15, CPOE -2.0, aDOT 8.0; clean +0.06 vs pressured -1.20 (pressure 16.5%); vs blitz -0.31 vs no blitz -0.09; PA EPA -0.20; scramble 0.0%. QB change/rotation: B.Mayfield wk1-12 (248 db, EPA/db -0.15); J.Daniels wk3-6 (107 db, EPA/db -0.18).
+- [TEN:C.Ward] C.Ward (TEN): EPA/db -0.09, CPOE +1.0, aDOT 6.8; clean +0.04 vs pressured -0.91 (pressure 13.9%); vs blitz -0.04 vs no blitz -0.11; PA EPA -0.01; scramble 0.0%. no QB change (one passer with 20+ dropbacks).
+- [WAS:J.Daniels] J.Daniels (WAS): EPA/db -0.02, CPOE +3.2, aDOT 7.7; clean +0.10 vs pressured -0.74 (pressure 14.3%); vs blitz +0.09 vs no blitz -0.08; PA EPA +0.13; scramble 0.0%. QB change/rotation: J.Daniels wk1-12 (294 db, EPA/db -0.02); M.Mariota wk2-4 (54 db, EPA/db +0.10); A.Kaliakmanis wk4-4 (34 db, EPA/db -0.25).

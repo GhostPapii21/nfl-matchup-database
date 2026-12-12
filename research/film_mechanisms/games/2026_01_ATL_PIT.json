@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_ATL_PIT",
+ "week": 1,
+ "away": "ATL",
+ "home": "PIT",
+ "score": "ATL 13.0 - PIT 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "TQcletbGnAk",
+  "published_at_utc": "2026-09-13T20:34:46Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** Atlanta sends a 4-man rush (base 4-down front). Edge rushers crash outside; interior pocket remains relatively clean initially."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man-to-man by cornerback A.J. Terrell on the perimeter with single-high safety help shaded far off-screen."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Pre-snap show of a 2-high shell that rotated to single-high post-snap."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** Pittsburgh rushes 4. Alex Highsmith generates edge pressure off the defense\u2019s right/offense\u2019s left tackle."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard rush by Atlanta. Pressure generates through the interior B-gap/A-gap push from defensive lineman Mason Smith."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Rodgers threw the ball into the turf intentionally to avoid a sack under immediate interior pressure."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Split-safety zone shell (Cover 2 / Cover 4 look), with the nickel/linebacker trailing underneath and safety converging to break up the pass."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Precise deep zone coverage variation (Cover 2 vs. Quarters)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection / Scheme:** Play-action fake under center. Standard max-protection look with tight end/back remaining in the box momentarily."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Rodgers targeted 1-on-1 boundary match based on pre-snap press coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Steelers show pre-snap blitz, but back off and drop 7 into coverage, rushing 4."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane / Concept:** Screen/swing pass to Bijan Robinson on the perimeter. Robinson secures the catch, cuts through the secondary force defenders down the right sideline."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ATL": {
+    "plays": 60,
+    "epa_play": -0.285,
+    "success": 0.367,
+    "third_down": "2/12",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.071,
+    "rush_ypc": 3.75,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "04:41",
+      "down": 1,
+      "yds": 24,
+      "desc": "(4:41) 13-C.Rush pass short left to 7-Bi.Robinson to PIT 31 for 24 yards (5-J.Ramsey). FUMBLES (5-J.Ramsey), recovered by ATL-4-J.Dotson at PIT 28."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:19",
+      "down": 3,
+      "yds": 23,
+      "desc": "(1:19) (Shotgun) 13-C.Rush pass short right to 7-Bi.Robinson for 23 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:14",
+      "down": 2,
+      "yds": 21,
+      "desc": "(8:14) 13-C.Rush pass deep left to 5-D.London pushed ob at ATL 41 for 21 yards (22-A.Samuel). PENALTY on PIT-22-A.Samuel, Unnecessary Roughness, 15 yards, enfor"
+     },
+     {
+      "qtr": 3,
+      "clock": "00:02",
+      "down": 1,
+      "yds": 20,
+      "desc": "(:02) 7-Bi.Robinson right end to ATL 44 for 20 yards (3-J.Brisker; 55-C.Holcomb)."
+     }
+    ]
+   },
+   "PIT": {
+    "plays": 65,
+    "epa_play": -0.206,
+    "success": 0.338,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.128,
+    "blitz_rate_faced": 0.17,
+    "rush_ypc": 3.39,
+    "avg_box_vs_run": 6.33,
+    "play_action_rate": 0.234,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "06:43",
+      "down": 1,
+      "yds": 28,
+      "desc": "(6:43) 8-A.Rodgers pass deep left to 11-M.Pittman pushed ob at PIT 48 for 28 yards (26-C.Henderson) [52-S.Ebukam]."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:18",
+      "down": 2,
+      "yds": 21,
+      "desc": "(10:18) (Shotgun) 8-A.Rodgers pass short left to 11-M.Pittman to ATL 26 for 21 yards (53-K.Daniels; 24-Aj.Terrell)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:49",
+      "down": 3,
+      "yds": 20,
+      "desc": "(1:49) (Shotgun) 8-A.Rodgers pass deep middle to 14-R.Wilson to ATL 41 for 20 yards (0-D.Deablo)."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:55",
+      "down": 2,
+      "yds": 17,
+      "desc": "(9:55) 30-J.Warren right tackle to ATL 35 for 17 yards (0-D.Deablo; 24-Aj.Terrell). PIT-76-T.Fautanu was injured during the play."
+     }
+    ]
+   }
+  }
+ }
+}

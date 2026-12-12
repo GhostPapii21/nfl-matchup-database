@@ -1,0 +1,12 @@
+253 held-out lines; analyst actions {'PASS': 178, 'UNDER': 40, 'OVER': 35}
+  AI analyst (blind)                                   over 57% n35 ROI +8% [-0.155, 0.29] | under 57% n40 ROI +8% [-0.13, 0.283] | all 57% n75 ROI +8% [-0.084, 0.257]
+  tier x defense rules (in-sample design, optimistic)  over 65% n82 ROI +22% [0.093, 0.347] | under 64% n64 ROI +21% [0.06, 0.351] | all 64% n146 ROI +22% [0.123, 0.307]
+  PR 209 engine actions                                over 54% n26 ROI +1% [-0.293, 0.286] | under 54% n97 ROI +1% [-0.167, 0.157] | all 54% n123 ROI +1% [-0.118, 0.137]
+  gradient boosting                                    over 42% n117 ROI -21% [-0.371, -0.058] | under 56% n70 ROI +5% [-0.149, 0.239] | all 47% n187 ROI -11% [-0.239, 0.012]
+  interaction logistic                                 over 46% n76 ROI -13% [-0.325, 0.038] | under 55% n75 ROI +3% [-0.107, 0.156] | all 50% n151 ROI -5% [-0.167, 0.053]
+analyst vs rules where both bet: {'n_both_bet': 41, 'same_side': 21}
+both agree: {'over': {'n': 12, 'hit': 0.667, 'priced': 0.531, 'roi': 0.257, 'roi_ci': None}, 'under': {'n': 9, 'hit': 0.667, 'priced': 0.529, 'roi': 0.257, 'roi_ci': None}, 'all_bets': {'n': 21, 'hit': 0.667, 'roi': 0.257, 'roi_ci': [-0.017, 0.508]}}
+  ALPHA {'n': 10, 'hit': 0.7, 'roi': 0.319, 'roi_ci': [-0.058, 0.696]}
+  DEEP {'n': 21, 'hit': 0.667, 'roi': 0.257, 'roi_ci': [-0.017, 0.571]}
+  MID {'n': 22, 'hit': 0.409, 'roi': -0.229, 'roi_ci': [-0.551, 0.092]}
+  SHORT {'n': 22, 'hit': 0.591, 'roi': 0.114, 'roi_ci': [-0.181, 0.414]}

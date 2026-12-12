@@ -1,0 +1,26 @@
+# IND — mechanisms, wk1-12 2026 (shadow, quarantined)
+
+- **a_breakout** IND: breakout games by its players: none; breakouts allowed by its defense: 1 (M.Fields wk12).  
+  _n={"breakouts_for": 0, "breakouts_allowed": 1}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **b_rb_production** J.Taylor (IND): 209 carries, 4.27 ypc, success 40.7%, stuffed 19.6%; ypc 4.75 vs light box / 4.00 vs 8+ box (faced 8+ on 3.3%); 49 targets. Limited by: in his below-median games (opp KC, HOU, PIT, JAX, DAL, HOU) avg box 6.39 vs 6.51 in better games.  
+  _n={"carries": 209, "games_8plus": 12}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **b_rb_production** S.McGowan (IND): 58 carries, 5.03 ypc, success 48.3%, stuffed 17.2%; ypc 6.37 vs light box / 5.75 vs 8+ box (faced 8+ on 6.9%); 7 targets. Limited by: unknown (fewer than 4 games with 8+ carries).  
+  _n={"carries": 58, "games_8plus": 2}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **c_strengths_weaknesses** IND strengths: def_third_down_conv=0.307 (z +1.3), off_rush_epa=-0.007 (z +0.6), def_third_avg_togo=7.314 (z +0.6). Weaknesses: off_pass_epa=-0.165 (z -1.9), def_explosive_rate=0.104 (z -1.5), off_epa_play=-0.099 (z -1.4).  
+  _n={"off_plays": 762, "def_plays": 741}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **d_defense_scheme** IND defense: 3rd-down conv allowed 30.7% (n=153), avg 3rd-down distance forced 7.3, blitz rate 21.1%, pressure rate 13.8%, 3rd-down pressure 18.9%, avg box vs run 6.74.  
+  _n={"third_downs": 153}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **e_qb_mechanisms** D.Jones (IND): EPA/db -0.20, CPOE -6.1, aDOT 7.6; clean -0.02 vs pressured -0.94 (pressure 18.6%); vs blitz -0.19 vs no blitz -0.20; PA EPA -0.14; scramble 0.0%. QB change/rotation: D.Jones wk1-11 (377 db, EPA/db -0.20); A.Richardson wk8-12 (30 db, EPA/db -0.15).  
+  _n={"dropbacks": 377, "qbs_20plus_db": 2}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **f_receiving_te** IND receiving tree: T.Warren TE 16% tgt share, aDOT 5.2, YAC/rec 4.0, 27% middle, EPA/tgt -0.11; K.Allen WR 13% tgt share, aDOT 8.0, YAC/rec 2.6, 26% middle, EPA/tgt +0.07; J.Downs WR 13% tgt share, aDOT 9.6, YAC/rec 3.7, 21% middle, EPA/tgt +0.20.  
+  _n={"targets": 185}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **g_coverage_vs_team_type** IND defense: EPA/db allowed +0.06 when blitzing (83) vs +0.08 sending 4 or fewer without blitz (309); its better call so far is blitz. Coverage shell behind it: unknown (no shell labels).  
+  _n={"dropbacks": 392}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **g_coverage_vs_team_type** DAL 3rd & 4 from shotgun; IND plays a 6-man box with deep safeties.  
+  _n={"frames": 1}; film 2026_09_DAL_IND (GhostPapii21/nfl-film-archive) (2026-12-10 00:08 EST)_
+- **h_te_susceptibility** IND allows 44.8 TE rec yds/game (-7.2 vs those TEs' own avg; LB yds/tgt allowed 8.6, S yds/tgt 10.1; 72 TE targets, EPA/target +0.24, 19% to the middle); short-middle EPA allowed +0.01; blitz 21.1%; missed tackles/game 4.8.  
+  _n={"te_targets": 72}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/pfr_advstats/advstats_week_def_2026_pulled_20261210T0428Z.parquet (2026-12-09 11:28 PM ET)_
+- **i_wr_100_yards** IND WRs: 0 100+ yd games (none). IND defense allowed 3 WR 100+ games, avg 3.7 catches of 20+ in those.  
+  _n={"wr_100_games": 0, "allowed": 3}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET)_
+- **j_team_quality** IND: point diff/game -7.5 (rank 28/32); on the six quality drivers, z-scores: off_epa_play -1.4, off_pass_epa -1.9, off_third_down_conv -1.2, def_pass_epa -0.3, def_epa_play -0.6, off_success -0.9.  
+  _n={"games": 12}; nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet (2026-12-08 6:27 PM ET); nfl-matchup-database:data/historical/nflverse/games_2026_pulled_20261210T0428Z.csv (2026-12-09 11:28 PM ET)_

@@ -1,0 +1,134 @@
+{
+ "game_id": "2026_01_DAL_NYG",
+ "week": 1,
+ "away": "DAL",
+ "home": "NYG",
+ "score": "DAL 20.0 - NYG 28.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "9R8P93W2iKE",
+  "published_at_utc": "2026-09-14T04:04:41Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man standard rush by NYG defensive line with no extra blitzers."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Likely Cover 1 or Cover 3 based on single deep safety post-snap."
+   },
+   {
+    "label": "observed",
+    "text": "Run Scheme / Rushing Lane:** Heavy goal-line jumbo package (Patrick Ricard lined up as fullback/H-back). Power/Lead run right off the tackle/tight end side through the C-gap."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Power-O or Lead strong design utilizing multiple blocking tight ends/fullbacks to seal edge."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Off-man coverage on the boundary; cornerback gives ground and breaks forward on the throw."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 4-man rush from the front four."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Press-man single coverage without inside/underneath help."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** Free rusher off the blind side (safety Caleb Downs, blitzing off the edge unblocked)."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** 5-man rush (Giants bring inside linebacker/slot pressure)."
+   },
+   {
+    "label": "observed",
+    "text": "Throw/Coverage:** Throw down the right boundary into Cover 2/Cover 4 zone shell; intercepted along the sideline by safety Jevon Holland sliding with a knee in bounds."
+   },
+   {
+    "label": "observed",
+    "text": "Route Concept:** Tight end Isaiah Likely motions across the formation to the left flat on a delayed slip/wheel route into the flat/corner."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage Breakdown:** Dallas defense is in zone coverage, but both underneath defenders bite on inside routes/play fake, leaving the left flat completely vacant."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DAL": {
+    "plays": 58,
+    "epa_play": 0.219,
+    "success": 0.5,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.073,
+    "blitz_rate_faced": 0.171,
+    "rush_ypc": 3.24,
+    "avg_box_vs_run": 6.24,
+    "play_action_rate": 0.146,
+    "explosives": []
+   },
+   "NYG": {
+    "plays": 66,
+    "epa_play": 0.307,
+    "success": 0.636,
+    "third_down": "9/10",
+    "pressure_rate_allowed": 0.152,
+    "blitz_rate_faced": 0.273,
+    "rush_ypc": 4.85,
+    "avg_box_vs_run": 6.73,
+    "play_action_rate": 0.303,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "09:38",
+      "down": 2,
+      "yds": 22,
+      "desc": "(9:38) (Shotgun) 6-J.Dart left end ran ob at DAL 37 for 22 yards (0-D.Overshown). PENALTY on DAL-0-D.Overshown, Unnecessary Roughness, 15 yards, enforced at DAL"
+     },
+     {
+      "qtr": 2,
+      "clock": "05:38",
+      "down": 1,
+      "yds": 16,
+      "desc": "(5:38) 6-J.Dart left end ran ob at NYG 31 for 16 yards (55-J.Barham)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:01",
+      "down": 2,
+      "yds": 13,
+      "desc": "(3:01) (Shotgun) 44-C.Skattebo left guard to NYG 48 for 13 yards (57-M.Lawrence)."
+     },
+     {
+      "qtr": 4,
+      "clock": "12:04",
+      "down": 2,
+      "yds": 10,
+      "desc": "(12:04) 44-C.Skattebo left end to DAL 31 for 7 yards (2-C.Durant). FUMBLES (2-C.Durant), and recovers at DAL 29. 44-C.Skattebo to DAL 28 for 1 yard (6-D.Ezeirua"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -149,6 +149,45 @@ own. Log every model version and score (MODEL_LOG.md per CLAUDE.md).
 - Sample size every time. Under about 1,000 bets, results prove very little;
   say so plainly. If something cannot be validated, say that instead of guessing.
 
+## 6b. When Rico asks for slips ("make me slips", "give me a parlay")
+
+Build them **his way**, with better legs. His style, from his own FanDuel slips
+(`rico_slips/README.md`, log in `rico_slips/data/`):
+- 8-11 leg FanDuel "Same Game Parlay+" around +2,000 to +3,000, built from 2-4 leg
+  same-game blocks across 3-4 games plus a few singles. $5-$15 stakes, Bet Protect+.
+- Mostly alt yardage rungs (rush, rec, pass, rush+rec) and alt receptions, written
+  as FanDuel shows them ("Bucky Irving 80+ rush yds"). Pregame he steps down below
+  the line; he also builds slips live.
+- He likes TD legs (anytime, 2+, first half). The 2+ and half TDs are what kill his
+  slips: 2+ TD legs hit 4/14 since September (1/8 where we have the price, vs 30% needed).
+  Single-player anytime TDs on lead backs held up better (22/30). On 12-06 blocks without
+  a TD leg hit 9/11, blocks with one hit 2/8.
+- His full record, Sep 25 to Dec 6 (`python -m rico_slips.history`, write-up in
+  `rico_slips/out/HISTORY.md`): NFL legs 176/261 (67%), but tickets cashed 5/43, because
+  8-15 legs at 67-75% each almost never all hit. Yardage alt rungs are his best NFL market
+  and held in all four stretches (64%, 67%, 78%, 88%). Where we have the price, his legs
+  hit 50% vs 51% needed: he picks well, but no better than FanDuel's price yet (40 legs).
+  NHL shots (18/21) and WNBA are one night each: do not carry them over to NFL.
+
+Run `python -m rico_slips.generate --games <game ids> [--inactive ...]` and give
+him the blocks and the stacked SGP+. Rules (keep them unless a backtest beats them):
+1. No overs on FADE players. Anchor on STEP UP players' alt-down rungs.
+2. Each block near his price (default +250) with the highest hit chance at that price.
+3. One leg per player; never the same leg on two slips.
+4. At most one TD leg per slip, anytime only, 45%+ by `rico_slips/td_model.py`, and only
+   if FanDuel pays more than our fair price. No 2+ TD or first-half TD legs. If he asks
+   for them anyway, give our chance and fair price next to it.
+5. Re-run after inactives. Show every leg as: player, FanDuel rung, price, our chance, why,
+   and Rico's own record on that market and rung (the generator prints it).
+6. Say the slip's real chance and that FanDuel's SGP price is shorter than the leg product.
+   Never promise profit: alt rungs are priced 3-7 points above their hit rate.
+7. Receptions rungs of 6+ only on STEP UP players (his 6+ receptions legs hit 8/18, vs 23/31
+   at 1-5). Prefer FanDuel alt rungs over PrizePicks/Underdog main lines for the same stat.
+After the games, add his settled slips to `rico_slips/data/` (new file per day) and run
+`python -m rico_slips.analyze`, then append the graded legs to
+`rico_slips/data/history_handlog.csv` and re-run `python -m rico_slips.history` so his
+record by market and rung keeps growing.
+
 ## 7. Lessons already learned (as of 2026-12-06; re-check, do not just trust)
 
 Proven or strongest evidence:

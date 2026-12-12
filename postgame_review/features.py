@@ -155,3 +155,87 @@ def build(A: pd.DataFrame) -> pd.DataFrame:
     fcols = [c for g in GROUPS.values() for c in g]
     A[fcols] = A[fcols].astype(float).fillna(0.0)
     return A
+
+
+# ---------------------------------------------------------------- PFR contact / tackling / coverage (opt-in)
+# Built from Pro Football Reference advanced stats (postgame_review.pfr_adv). Every value for a game in week w
+# uses only games from weeks before w (rolling sums are shifted one game). They are NOT in GROUPS, so the
+# production learner and live reads do not change unless a caller passes groups=GROUPS | PFR_GROUPS.
+PFR_GROUPS = {
+    "pfr_contact": ["f_yaco", "f_brk"],               # player: yards after contact per carry, broken tackles per touch
+    "pfr_tackling": ["f_def_mt", "f_def_yaco"],       # opponent: missed-tackle rate, yards after contact allowed per carry
+    "pfr_coverage": ["f_def_cov", "f_def_cov_active"],  # opponent: coverage yds/target (team; defenders who played)
+}
+PFR_MARKETS = {
+    "pfr_contact": {"f_yaco": ("rush_yds", "combined_yds"), "f_brk": ("rush_yds", "combined_yds", "rec_yds", "receptions")},
+    "pfr_tackling": {"f_def_mt": ("rush_yds", "combined_yds", "rec_yds"), "f_def_yaco": ("rush_yds", "combined_yds")},
+    "pfr_coverage": {"f_def_cov": ("rec_yds", "receptions", "pass_yds"), "f_def_cov_active": ("rec_yds", "receptions", "pass_yds")},
+}
+
+
+def _roll_prior(df, by, cols, n):
+    """Sum of each col over the previous n rows within `by` (rows sorted by ord), excluding the current row."""
+    df = df.sort_values(by + ["ord"]) if isinstance(by, list) else df
+    g = df.groupby(by)
+    return pd.DataFrame({c: g[c].transform(lambda x: x.shift(1).rolling(n, min_periods=1).sum()) for c in cols}, index=df.index).fillna(0)
+
+
+def pfr_features(A: pd.DataFrame, seasons=(2024, 2025, 2026), first_season_for_league=2024) -> pd.DataFrame:
+    """Add the PFR feature columns to A (rows keyed by game_id, player_id, team, opp, market, ord)."""
+    from . import pfr_adv as P
+    A = A.copy()
+    off = pd.concat([P.offense_games(s) for s in seasons], ignore_index=True).dropna(subset=["gsis_id"])
+    off = off.groupby(["game_id", "season", "week", "team", "opp", "gsis_id"], as_index=False)[
+        ["carries", "ybc", "yaco", "rush_brk", "rec_brk"]].sum(min_count=1).fillna(0)
+    from . import pbp_log as PL
+    box = []
+    for s in seasons:
+        pp = PL.load_season(s, columns=["game_id", "receiver_player_id", "complete_pass"])
+        box.append(pp[pp.complete_pass == 1].groupby(["game_id", "receiver_player_id"]).size().rename("receptions").reset_index()
+                   .rename(columns={"receiver_player_id": "player_id"}))
+    box = pd.concat(box, ignore_index=True)
+    off = off.merge(box.rename(columns={"player_id": "gsis_id"}), on=["game_id", "gsis_id"], how="left").fillna({"receptions": 0})
+    off["ord"] = order(off.season, off.week)
+    off["brk"] = off.rush_brk + off.rec_brk
+    off["touch"] = off.carries + off.receptions
+    lg0 = off[off.season == first_season_for_league]
+    lg_yaco = lg0.yaco.sum() / max(lg0.carries.sum(), 1)
+    lg_brk = lg0.brk.sum() / max(lg0.touch.sum(), 1)
+    off = off.sort_values(["gsis_id", "ord"])
+    r = _roll_prior(off, "gsis_id", ["yaco", "carries", "brk", "touch"], 12)
+    off["f_yaco"] = (r.yaco + 25 * lg_yaco) / (r.carries + 25) - lg_yaco
+    off["f_brk"] = ((r.brk + 40 * lg_brk) / (r.touch + 40) - lg_brk) * 100   # broken tackles per 100 touches vs league
+    A = A.merge(off[["game_id", "gsis_id", "f_yaco", "f_brk"]].rename(columns={"gsis_id": "player_id"}),
+                on=["game_id", "player_id"], how="left")
+
+    # opponent tackling: missed-tackle rate and yards after contact allowed, rolling 6 games before this one
+    dteam = pd.concat([P.team_defense_games(s) for s in seasons], ignore_index=True)
+    ya = off.groupby(["game_id", "opp"], as_index=False)[["yaco", "carries"]].sum().rename(columns={"opp": "team"})
+    dteam = dteam.merge(ya, on=["game_id", "team"], how="left").fillna({"yaco": 0, "carries": 0})
+    dteam["ord"] = order(dteam.season, dteam.week)
+    l0 = dteam[dteam.season == first_season_for_league]
+    lg_mt = l0.missed_tackles.sum() / max((l0.missed_tackles + l0.tackles).sum(), 1)
+    lg_cov = l0.cov_yds.sum() / max(l0.cov_tgt.sum(), 1)
+    dteam = dteam.sort_values(["team", "ord"])
+    r = _roll_prior(dteam, "team", ["missed_tackles", "tackles", "yaco", "carries", "cov_yds", "cov_tgt"], 6)
+    dteam["f_def_mt"] = ((r.missed_tackles + 60 * lg_mt) / (r.missed_tackles + r.tackles + 60) - lg_mt) * 100
+    dteam["f_def_yaco"] = (r.yaco + 60 * lg_yaco) / (r.carries + 60) - lg_yaco
+    dteam["f_def_cov"] = (r.cov_yds + 60 * lg_cov) / (r.cov_tgt + 60) - lg_cov
+
+    # coverage of the defenders who actually played this game (their own prior yds/target, last 16 games)
+    dd = pd.concat([P.defense_games(s) for s in seasons], ignore_index=True)
+    dd["ord"] = order(dd.season, dd.week)
+    dd = dd.sort_values(["pfr_player_id", "ord"])
+    rd = _roll_prior(dd, "pfr_player_id", ["cov_yds", "cov_tgt"], 16)
+    dd["p_yds"], dd["p_tgt"] = rd.cov_yds, rd.cov_tgt
+    act = dd.groupby(["game_id", "team"], as_index=False)[["p_yds", "p_tgt"]].sum()
+    act["f_def_cov_active"] = (act.p_yds + 60 * lg_cov) / (act.p_tgt + 60) - lg_cov
+    dteam = dteam.merge(act[["game_id", "team", "f_def_cov_active"]], on=["game_id", "team"], how="left")
+    A = A.merge(dteam[["game_id", "team", "f_def_mt", "f_def_yaco", "f_def_cov", "f_def_cov_active"]].rename(columns={"team": "opp"}),
+                on=["game_id", "opp"], how="left")
+    for grp in PFR_MARKETS.values():
+        for c, mks in grp.items():
+            A[c] = np.where(A.market.isin(mks), A[c].astype(float), np.nan)
+    cols = [c for g in PFR_GROUPS.values() for c in g]
+    A[cols] = A[cols].astype(float).fillna(0.0)
+    return A

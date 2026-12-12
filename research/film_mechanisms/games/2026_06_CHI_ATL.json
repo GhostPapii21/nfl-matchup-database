@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_06_CHI_ATL",
+ "week": 6,
+ "away": "CHI",
+ "home": "ATL",
+ "score": "CHI 31.0 - ATL 23.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_Chicago_Bears_vs_Atlanta_Falcons_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1128.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   14.5,
+   100.5,
+   200.5,
+   258.5,
+   308.5,
+   382.5,
+   444.5,
+   568.5,
+   634.5,
+   694.5,
+   752.5,
+   838.5,
+   912.5,
+   984.5,
+   1054.5,
+   1126.5
+  ],
+  "wide_shot_share": 0.532,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_Chicago_Bears_vs_Atlanta_Falcons_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 444,
+    "obs": "CHI 3rd & goal push at the 1 (CHI 14-7).",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "CHI"
+   },
+   {
+    "t": 308,
+    "obs": "CHI ball carrier tackled after a gain on 2nd & 6, ATL tacklers on the ground.",
+    "topics": [
+     "b_rb_production",
+     "d_defense_scheme"
+    ],
+    "team": "ATL"
+   },
+   {
+    "t": 1054,
+    "obs": "ATL late onside/kick coverage situation trailing 31-23.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "ATL"
+   }
+  ],
+  "summary": "CHI 14-0, 21-7, 31-13, 31-23 late on the scorebug.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "H82sLvw_lcU",
+  "published_at_utc": "2026-10-18T20:46:38Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Play-action bootleg/rollout right. Offensive line slides left in zone stretch flow while Caleb Williams rolls to the perimeter unpressured."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Atlanta simulates pressure, dropping into soft zone boundary coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane & Scheme:** Inside zone/downhill split-zone run by Roschon Johnson. Offensive line washes the 3-technique and defensive end out, opening an interior B-gap crease."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man standard Atlanta rush. Interior pressure forces Williams off his spot; Williams scrambles left to buy second-reaction time."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Play-action rollout by Michael Penix Jr. Chicago runs an edge crash/contain blitz; defensive lineman Kentavious Street defeats the tight end reach block unblocked to the quarterback."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Bears rush 4; edge collapse forces Penix to step up and flush out of the pocket left."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action rollout left."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Counter screen / middle screen to D'Andre Swift. Left tackle and center release out to seal second-level linebackers."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Atlanta sends a 5-man zone dog pressure up the middle, speeding up Williams\u2019 delivery to the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Outside zone toss/stretch right. Bijan Robinson presses the edge, cuts back through the B-gap crease, and explodes through the second level."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Deep shot off maximum protection play-action. Drake London wins single coverage down the right sideline/end zone, but the pass from Penix overshoots him. Incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Run Fit:** Bears shoot linebackers into the interior gaps (A and B gap blitz); Robinson is met immediately at the line of scrimmage for no gain."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CHI": {
+    "plays": 76,
+    "epa_play": 0.038,
+    "success": 0.487,
+    "third_down": "9/18",
+    "pressure_rate_allowed": 0.156,
+    "blitz_rate_faced": 0.222,
+    "rush_ypc": 3.13,
+    "avg_box_vs_run": 6.45,
+    "play_action_rate": 0.333,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:28",
+      "down": 1,
+      "yds": 25,
+      "desc": "(4:28) 18-C.Williams pass short right to 10-L.Burden pushed ob at ATL 18 for 25 yards (29-S.Brown)."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:15",
+      "down": 3,
+      "yds": 23,
+      "desc": "(5:15) (Shotgun) 18-C.Williams pass deep middle to 15-R.Odunze to ATL 43 for 23 yards (21-M.Hughes)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:28",
+      "down": 1,
+      "yds": 22,
+      "desc": "(4:28) 18-C.Williams pass deep right to 10-L.Burden to ATL 30 for 22 yards (29-S.Brown)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:33",
+      "down": 3,
+      "yds": 14,
+      "desc": "(:33) (Shotgun) 4-D.Swift right tackle to CHI 26 for 14 yards (53-K.Daniels)."
+     }
+    ]
+   },
+   "ATL": {
+    "plays": 53,
+    "epa_play": -0.186,
+    "success": 0.34,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.167,
+    "blitz_rate_faced": 0.524,
+    "rush_ypc": 5.64,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.119,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "07:11",
+      "down": 1,
+      "yds": 41,
+      "desc": "(7:11) (Shotgun) 9-M.Penix pass deep left to 4-J.Dotson to CHI 16 for 41 yards (31-D.Thieneman)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:19",
+      "down": 1,
+      "yds": 39,
+      "desc": "(7:19) 9-M.Penix pass deep left to 5-D.London to CHI 15 for 39 yards (44-N.Sewell)."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:08",
+      "down": 2,
+      "yds": 33,
+      "desc": "(11:08) (No Huddle, Shotgun) 9-M.Penix pass short right to 4-J.Dotson pushed ob at CHI 43 for 33 yards (20-C.Phillips)."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:41",
+      "down": 1,
+      "yds": 29,
+      "desc": "(10:41) (No Huddle, Shotgun) 9-M.Penix pass short right to 8-K.Pitts pushed ob at CHI 14 for 29 yards (39-J.Blackwell)."
+     }
+    ]
+   }
+  }
+ }
+}

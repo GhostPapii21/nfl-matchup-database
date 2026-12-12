@@ -1,0 +1,2621 @@
+{
+ "schema": "nfl56-sim100k/2",
+ "game_id": "2026_14_MIN_NE",
+ "trials_requested": 100000,
+ "projection_ready": false,
+ "research_only": true,
+ "ran": true,
+ "ok": true,
+ "gates": {
+  "G0_entrypoint": "PASS",
+  "G1_flags": "PASS",
+  "G2_nfl43": "PASS",
+  "G3_packet": "PASS",
+  "G4_freshness": "PASS",
+  "G5_phases": "PASS",
+  "G7_asof": "PASS",
+  "G6_rocket": "PASS"
+ },
+ "reasons": [],
+ "checked_utc": "2026-12-11T00:38:49+00:00",
+ "entrypoint": {
+  "status": "OK",
+  "entrypoint": "core/possession_engine_v0/validation/entrypoint.py:run_validation",
+  "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1",
+  "denied": [
+   "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+   "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/role_policy_metrics.json"
+  ]
+ },
+ "result": {
+  "engine": "core/possession_engine_v0 simulate_games + NFL-43 semantics (via snapshots/lock.py run_sim)",
+  "config_id": "min_ne_2026-12-10_data_only_nfl43",
+  "config_path": "core/possession_engine_v0/config/min_ne_2026-12-10_data_only_nfl43.json",
+  "config_sha256": "bf1ec662e211d6c3f72fd0f1a84d3570f257363c391ec4ffacbe660eff68421b",
+  "semantics_used": {
+   "penalties": "canonical_log_v1",
+   "returns": "asof_league_v1",
+   "overtime": "official_2025_regular_season"
+  },
+  "defense_interaction": {
+   "mode": "h2h_only"
+  },
+  "pbp": "pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pbp_sha256": "e28cdf938bf53d0da4d4400dbd0d538366d681d2f0a1dd7450e7dbec5757c309",
+  "price_freeze": "freeze_20261211T003849Z.json",
+  "price_freeze_pulled_utc": "2026-12-11T00:32:17Z",
+  "n": 100000,
+  "seed": 1791889459,
+  "chunks": 3,
+  "chunk_seeds": [
+   1791889459,
+   1792889462,
+   1793889465
+  ],
+  "runtime_sec": 1580.9,
+  "model_weights_changed": false,
+  "nfl42_entrypoint": {
+   "status": "OK",
+   "authorized_sha256": "8a9d72949c122923ca149b635cd04290373112abc50930b85de5332491a201a1"
+  },
+  "summary": {
+   "n": 100000,
+   "home": "NE",
+   "away": "MIN",
+   "points": {
+    "NE": 22.41593,
+    "MIN": 21.61501
+   },
+   "margin_home": {
+    "mean": 0.80092,
+    "sd": 14.040397685023029,
+    "p10_25_50_75_90": [
+     -17.0,
+     -9.0,
+     1.0,
+     10.0,
+     18.0
+    ]
+   },
+   "total": {
+    "mean": 44.03094,
+    "sd": 12.608798623040975,
+    "p10_25_50_75_90": [
+     28.0,
+     36.0,
+     44.0,
+     52.0,
+     61.0
+    ]
+   },
+   "p_home_win": 0.51703,
+   "p_away_win": 0.47216,
+   "p_tie": 0.01081,
+   "p_ot": 0.04363,
+   "halves": {
+    "h1_home": 10.6816,
+    "h1_away": 11.18519,
+    "h2_home": 11.62186,
+    "h2_away": 10.3221
+   },
+   "quarters": {
+    "q1_home": 4.79513,
+    "q1_away": 5.45331,
+    "q2_home": 5.88647,
+    "q2_away": 5.73188,
+    "q3_home": 5.80143,
+    "q3_away": 4.61028,
+    "q4_home": 5.82043,
+    "q4_away": 5.71182
+   },
+   "nfl43": {
+    "pen_yds_home": 49.10864,
+    "pen_yds_away": 41.08047,
+    "n_pen": 12.5799,
+    "ret_td_home": 0.01587,
+    "ret_td_away": 0.01519,
+    "def_td_home": 0.12624,
+    "def_td_away": 0.15214
+   },
+   "vs_market": [
+    {
+     "market": "spread",
+     "book": "fanduel",
+     "side": "Minnesota Vikings",
+     "line": -5.5,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.4896,
+     "reference_only": false
+    },
+    {
+     "market": "spread",
+     "book": "pinnacle",
+     "side": "Minnesota Vikings",
+     "line": -5.0,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.01343,
+     "p_book_novig": 0.4919,
+     "reference_only": true
+    },
+    {
+     "market": "spread",
+     "book": "draftkings",
+     "side": "Minnesota Vikings",
+     "line": -4.5,
+     "p_model_cover": 0.35583,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5217,
+     "reference_only": false
+    },
+    {
+     "market": "spread",
+     "book": "williamhill_us",
+     "side": "Minnesota Vikings",
+     "line": -4.5,
+     "p_model_cover": 0.35583,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.514,
+     "reference_only": false
+    },
+    {
+     "market": "spread",
+     "book": "open",
+     "side": "Minnesota Vikings",
+     "line": 4.5,
+     "p_model_cover": 0.60704,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5,
+     "reference_only": true
+    },
+    {
+     "market": "spread",
+     "book": "bet365",
+     "side": "Minnesota Vikings",
+     "line": -5.5,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.4826,
+     "reference_only": false
+    },
+    {
+     "market": "spread",
+     "book": "consensus",
+     "side": "Minnesota Vikings",
+     "line": -5.0,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.01343,
+     "p_book_novig": 0.5,
+     "reference_only": true
+    },
+    {
+     "market": "spread",
+     "book": "betrivers",
+     "side": "Minnesota Vikings",
+     "line": -5.0,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.01343,
+     "p_book_novig": 0.4957,
+     "reference_only": false
+    },
+    {
+     "market": "spread",
+     "book": "betmgm",
+     "side": "Minnesota Vikings",
+     "line": -5.0,
+     "p_model_cover": 0.3424,
+     "p_model_push": 0.01343,
+     "p_book_novig": 0.5,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "fanduel",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.4958,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "pinnacle",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5046,
+     "reference_only": true
+    },
+    {
+     "market": "total",
+     "book": "consensus",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5064,
+     "reference_only": true
+    },
+    {
+     "market": "total",
+     "book": "draftkings",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5174,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "betmgm",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5022,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "bet365",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "williamhill_us",
+     "side": "Over",
+     "line": 39.5,
+     "p_model": 0.63705,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5108,
+     "reference_only": false
+    },
+    {
+     "market": "total",
+     "book": "open",
+     "side": "Over",
+     "line": 43.5,
+     "p_model": 0.50896,
+     "p_model_push": 0.0,
+     "p_book_novig": 0.5,
+     "reference_only": true
+    },
+    {
+     "market": "total",
+     "book": "betrivers",
+     "side": "Over",
+     "line": 40.0,
+     "p_model": 0.59902,
+     "p_model_push": 0.03803,
+     "p_book_novig": 0.4978,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "fanduel",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6854,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "pinnacle",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6766,
+     "reference_only": true
+    },
+    {
+     "market": "moneyline",
+     "book": "consensus",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6806,
+     "reference_only": true
+    },
+    {
+     "market": "moneyline",
+     "book": "draftkings",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6866,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "betrivers",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6704,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "betmgm",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6742,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "bet365",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6854,
+     "reference_only": false
+    },
+    {
+     "market": "moneyline",
+     "book": "williamhill_us",
+     "side": "Minnesota Vikings",
+     "p_model_win": 0.47216,
+     "p_model_win_ex_tie": 0.4773198273334749,
+     "p_book_novig": 0.6806,
+     "reference_only": false
+    }
+   ],
+   "market_divergence": {
+    "max_abs_moneyline_gap": 0.2092801726665251,
+    "flag": "LARGE_DIVERGENCE_TREAT_AS_MODEL_ERROR_UNTIL_SHOWN_OTHERWISE"
+   }
+  },
+  "player_box": {
+   "schema": "nfl75-player-box/1",
+   "reconciliation": {
+    "trials": 100000,
+    "failures": 0,
+    "first_failures": [],
+    "checks": [
+     "player_sum_eq_team",
+     "plays_eq_engine_snaps",
+     "plays_eq_play_types",
+     "pass_att_eq_targets_plus_untargeted",
+     "off_td_eq_engine_td_events",
+     "turnovers_eq_engine_turnover_events",
+     "yards_eq_engine_snap_yards",
+     "rec_yds_eq_engine_ledger",
+     "rush_yds_eq_engine_ledger",
+     "pass_yds_eq_engine_ledger",
+     "sacks_made_eq_sacks_taken"
+    ]
+   },
+   "n_columns": 223,
+   "summary": {
+    "NE": {
+     "R.Stevenson": {
+      "carries": {
+       "mean": 11.99002,
+       "median": 12.0,
+       "p10": 8.0,
+       "p25": 10.0,
+       "p75": 14.0,
+       "p90": 16.0
+      },
+      "rush_yds": {
+       "mean": 53.31339,
+       "median": 48.0,
+       "p10": 21.0,
+       "p25": 32.0,
+       "p75": 69.0,
+       "p90": 93.0
+      },
+      "targets": {
+       "mean": 3.65082,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0
+      },
+      "rec": {
+       "mean": 3.01067,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "rec_yds": {
+       "mean": 25.86987,
+       "median": 21.0,
+       "p10": 3.0,
+       "p25": 10.0,
+       "p75": 37.0,
+       "p90": 55.0
+      },
+      "fumbles_lost": {
+       "mean": 0.19365,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_td": {
+       "mean": 0.22197,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.37836,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      }
+     },
+     "D.Maye": {
+      "pass_att": {
+       "mean": 23.32564,
+       "median": 23.0,
+       "p10": 17.0,
+       "p25": 20.0,
+       "p75": 27.0,
+       "p90": 30.0
+      },
+      "int_thrown": {
+       "mean": 0.92749,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "sacks_taken": {
+       "mean": 1.65872,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "sack_yds": {
+       "mean": -9.4251,
+       "median": -9.0,
+       "p10": -21.0,
+       "p25": -14.0,
+       "p75": -2.0,
+       "p90": 0.0
+      },
+      "pass_cmp": {
+       "mean": 15.37809,
+       "median": 15.0,
+       "p10": 10.0,
+       "p25": 13.0,
+       "p75": 18.0,
+       "p90": 21.0
+      },
+      "pass_yds": {
+       "mean": 200.74983,
+       "median": 197.0,
+       "p10": 121.0,
+       "p25": 155.0,
+       "p75": 242.0,
+       "p90": 286.0
+      },
+      "carries": {
+       "mean": 3.03995,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "rush_yds": {
+       "mean": 21.00135,
+       "median": 18.0,
+       "p10": 2.0,
+       "p25": 9.0,
+       "p75": 30.0,
+       "p90": 43.0
+      },
+      "rush_td": {
+       "mean": 0.20415,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "pass_td": {
+       "mean": 1.40591,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "fumbles_lost": {
+       "mean": 0.17048,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "R.Doubs": {
+      "targets": {
+       "mean": 2.35777,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec": {
+       "mean": 1.38549,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_yds": {
+       "mean": 29.2308,
+       "median": 20.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 45.0,
+       "p90": 73.0
+      },
+      "rec_td": {
+       "mean": 0.31135,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      }
+     },
+     "C.Kiner": {
+      "carries": {
+       "mean": 6.21893,
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 9.0
+      },
+      "rush_yds": {
+       "mean": 27.58741,
+       "median": 24.0,
+       "p10": 8.0,
+       "p25": 14.0,
+       "p75": 38.0,
+       "p90": 52.0
+      },
+      "targets": {
+       "mean": 0.17209,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.17209,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 1.36823,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 7.0
+      },
+      "fumbles_lost": {
+       "mean": 0.08257,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.1456,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_td": {
+       "mean": 0.00325,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "H.Henry": {
+      "targets": {
+       "mean": 3.65532,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0
+      },
+      "rec": {
+       "mean": 3.10529,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 6.0
+      },
+      "rec_yds": {
+       "mean": 35.24596,
+       "median": 32.0,
+       "p10": 8.0,
+       "p25": 18.0,
+       "p75": 49.0,
+       "p90": 67.0
+      },
+      "rec_td": {
+       "mean": 0.15738,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "UNASSIGNED": {
+      "sacks_made": {
+       "mean": 2.64511,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "def_int": {
+       "mean": 0.95763,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      }
+     },
+     "T.DeVito": {
+      "pass_att": {
+       "mean": 6.41221,
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 5.0,
+       "p75": 8.0,
+       "p90": 10.0
+      },
+      "pass_cmp": {
+       "mean": 4.15605,
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 5.0,
+       "p90": 7.0
+      },
+      "pass_yds": {
+       "mean": 49.77549,
+       "median": 43.0,
+       "p10": 12.0,
+       "p25": 24.0,
+       "p75": 69.0,
+       "p90": 96.0
+      },
+      "carries": {
+       "mean": 0.82931,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rush_yds": {
+       "mean": 6.41562,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 11.0,
+       "p90": 18.0
+      },
+      "sacks_taken": {
+       "mean": 1.08128,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 2.0
+      },
+      "sack_yds": {
+       "mean": -8.50381,
+       "median": -8.0,
+       "p10": -20.0,
+       "p25": -12.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_td": {
+       "mean": 0.27988,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "int_thrown": {
+       "mean": 0.19192,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.01656,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "M.Hollins": {
+      "targets": {
+       "mean": 3.20649,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 6.0
+      },
+      "rec": {
+       "mean": 2.43841,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 5.0
+      },
+      "rec_yds": {
+       "mean": 28.16273,
+       "median": 25.0,
+       "p10": 5.0,
+       "p25": 12.0,
+       "p75": 40.0,
+       "p90": 56.0
+      },
+      "rec_td": {
+       "mean": 0.12431,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "T.Henderson": {
+      "carries": {
+       "mean": 4.38002,
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 7.0
+      },
+      "rush_yds": {
+       "mean": 15.42756,
+       "median": 13.0,
+       "p10": 2.0,
+       "p25": 7.0,
+       "p75": 21.0,
+       "p90": 31.0
+      },
+      "targets": {
+       "mean": 0.68065,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec": {
+       "mean": 0.51594,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 3.39955,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 6.0,
+       "p90": 9.0
+      },
+      "fumbles_lost": {
+       "mean": 0.08221,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.07614,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rec_td": {
+       "mean": 0.01481,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "L.Larison": {
+      "targets": {
+       "mean": 0.5093,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "carries": {
+       "mean": 0.53241,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": 1.40219,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 4.0
+      },
+      "rec": {
+       "mean": 0.34659,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 1.22878,
+       "median": 0.0,
+       "p10": -2.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 5.0
+      },
+      "rec_td": {
+       "mean": 0.03165,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.00075,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "D.Douglas": {
+      "targets": {
+       "mean": 5.18476,
+       "median": 5.0,
+       "p10": 2.0,
+       "p25": 4.0,
+       "p75": 7.0,
+       "p90": 8.0
+      },
+      "rec": {
+       "mean": 3.50505,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0
+      },
+      "rec_yds": {
+       "mean": 48.00543,
+       "median": 43.0,
+       "p10": 8.0,
+       "p25": 20.0,
+       "p75": 68.0,
+       "p90": 95.0
+      },
+      "rec_td": {
+       "mean": 0.31479,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "carries": {
+       "mean": 0.08761,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_yds": {
+       "mean": 0.17522,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "fumbles_lost": {
+       "mean": 0.10398,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "K.Williams": {
+      "targets": {
+       "mean": 1.49658,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec": {
+       "mean": 0.59991,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec_yds": {
+       "mean": 16.48232,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 34.0,
+       "p90": 49.0
+      },
+      "rec_td": {
+       "mean": 0.21165,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "E.Chism": {
+      "targets": {
+       "mean": 2.03133,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec": {
+       "mean": 1.6192,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_yds": {
+       "mean": 16.45202,
+       "median": 15.0,
+       "p10": 0.0,
+       "p25": 4.0,
+       "p75": 25.0,
+       "p90": 37.0
+      },
+      "carries": {
+       "mean": 0.08067,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_yds": {
+       "mean": 0.16097,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_att": {
+       "mean": 0.08824,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_cmp": {
+       "mean": 0.08824,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_yds": {
+       "mean": 1.39415,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rec_td": {
+       "mean": 0.05589,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "fumbles_lost": {
+       "mean": 0.10698,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "pass_td": {
+       "mean": 0.00262,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.00076,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "E.Raridon": {
+      "targets": {
+       "mean": 2.70586,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "rec": {
+       "mean": 1.78987,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec_yds": {
+       "mean": 35.0739,
+       "median": 29.0,
+       "p10": 0.0,
+       "p25": 11.0,
+       "p75": 53.0,
+       "p90": 79.0
+      },
+      "rec_td": {
+       "mean": 0.21129,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "A.Brown": {
+      "targets": {
+       "mean": 2.20146,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec": {
+       "mean": 0.93729,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec_yds": {
+       "mean": 10.38941,
+       "median": 6.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 18.0,
+       "p90": 27.0
+      },
+      "rec_td": {
+       "mean": 0.0276,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "R.Gilliam": {
+      "targets": {
+       "mean": 0.28381,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.19658,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 1.01047,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 6.0
+      },
+      "rec_td": {
+       "mean": 0.00247,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     }
+    },
+    "MIN": {
+     "J.Mason": {
+      "carries": {
+       "mean": 9.18273,
+       "median": 9.0,
+       "p10": 5.0,
+       "p25": 7.0,
+       "p75": 11.0,
+       "p90": 13.0
+      },
+      "rush_yds": {
+       "mean": 37.95608,
+       "median": 36.0,
+       "p10": 15.0,
+       "p25": 23.0,
+       "p75": 50.0,
+       "p90": 65.0
+      },
+      "targets": {
+       "mean": 0.97802,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 2.0
+      },
+      "rec": {
+       "mean": 0.38966,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 1.25629,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 6.0
+      },
+      "rush_td": {
+       "mean": 0.2284,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_td": {
+       "mean": 0.00378,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "K.Cousins": {
+      "pass_att": {
+       "mean": 12.67187,
+       "median": 12.0,
+       "p10": 8.0,
+       "p25": 10.0,
+       "p75": 15.0,
+       "p90": 17.0
+      },
+      "pass_cmp": {
+       "mean": 8.60773,
+       "median": 8.0,
+       "p10": 5.0,
+       "p25": 7.0,
+       "p75": 10.0,
+       "p90": 12.0
+      },
+      "pass_yds": {
+       "mean": 92.36258,
+       "median": 88.0,
+       "p10": 42.0,
+       "p25": 62.0,
+       "p75": 118.0,
+       "p90": 149.0
+      },
+      "pass_td": {
+       "mean": 0.60607,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "int_thrown": {
+       "mean": 0.4003,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "sacks_taken": {
+       "mean": 0.59464,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "sack_yds": {
+       "mean": -4.52536,
+       "median": 0.0,
+       "p10": -12.0,
+       "p25": -9.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "carries": {
+       "mean": 0.7052,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rush_yds": {
+       "mean": 2.12818,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 4.0,
+       "p90": 8.0
+      },
+      "rush_td": {
+       "mean": 0.00691,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "A.Jones": {
+      "carries": {
+       "mean": 14.34584,
+       "median": 14.0,
+       "p10": 10.0,
+       "p25": 12.0,
+       "p75": 17.0,
+       "p90": 19.0
+      },
+      "rush_yds": {
+       "mean": 59.76868,
+       "median": 58.0,
+       "p10": 31.0,
+       "p25": 43.0,
+       "p75": 74.0,
+       "p90": 91.0
+      },
+      "targets": {
+       "mean": 2.82646,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "rec": {
+       "mean": 2.1381,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec_yds": {
+       "mean": 13.73187,
+       "median": 12.0,
+       "p10": 0.0,
+       "p25": 4.0,
+       "p75": 20.0,
+       "p90": 30.0
+      },
+      "fumbles_lost": {
+       "mean": 0.09312,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rec_td": {
+       "mean": 0.18614,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.3478,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      }
+     },
+     "UNASSIGNED": {
+      "def_int": {
+       "mean": 1.11941,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 2.0
+      },
+      "sacks_made": {
+       "mean": 2.74,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      }
+     },
+     "K.Murray": {
+      "pass_att": {
+       "mean": 14.2506,
+       "median": 14.0,
+       "p10": 10.0,
+       "p25": 12.0,
+       "p75": 17.0,
+       "p90": 19.0
+      },
+      "pass_cmp": {
+       "mean": 9.08786,
+       "median": 9.0,
+       "p10": 5.0,
+       "p25": 7.0,
+       "p75": 11.0,
+       "p90": 13.0
+      },
+      "pass_yds": {
+       "mean": 95.53733,
+       "median": 91.0,
+       "p10": 46.0,
+       "p25": 66.0,
+       "p75": 121.0,
+       "p90": 150.0
+      },
+      "sacks_taken": {
+       "mean": 1.41044,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "sack_yds": {
+       "mean": -9.61799,
+       "median": -8.0,
+       "p10": -22.0,
+       "p25": -16.0,
+       "p75": -1.0,
+       "p90": 0.0
+      },
+      "carries": {
+       "mean": 1.91364,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rush_yds": {
+       "mean": 17.85257,
+       "median": 13.0,
+       "p10": 0.0,
+       "p25": 5.0,
+       "p75": 27.0,
+       "p90": 41.0
+      },
+      "pass_td": {
+       "mean": 0.70709,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "int_thrown": {
+       "mean": 0.36139,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.07276,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "G.Bartholomew": {
+      "targets": {
+       "mean": 1.542,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec": {
+       "mean": 1.20222,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_yds": {
+       "mean": 8.80458,
+       "median": 5.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 14.0,
+       "p90": 22.0
+      },
+      "rec_td": {
+       "mean": 0.13647,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "D.Claiborne": {
+      "carries": {
+       "mean": 0.58762,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rush_yds": {
+       "mean": 1.17849,
+       "median": 0.0,
+       "p10": -1.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 5.0
+      },
+      "targets": {
+       "mean": 0.12806,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.12806,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 0.5124,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 2.0
+      },
+      "rec_td": {
+       "mean": 0.0006,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.00028,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "T.Felton": {
+      "targets": {
+       "mean": 2.6246,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 1.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "rec": {
+       "mean": 1.31555,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_yds": {
+       "mean": 12.6291,
+       "median": 8.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 21.0,
+       "p90": 32.0
+      },
+      "rec_td": {
+       "mean": 0.03516,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "carries": {
+       "mean": 0.17207,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": 2.66383,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 11.0
+      },
+      "rush_td": {
+       "mean": 0.0071,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "T.Hockenson": {
+      "targets": {
+       "mean": 5.63491,
+       "median": 5.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 7.0,
+       "p90": 9.0
+      },
+      "rec": {
+       "mean": 4.65955,
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 3.0,
+       "p75": 6.0,
+       "p90": 7.0
+      },
+      "rec_yds": {
+       "mean": 47.45999,
+       "median": 44.0,
+       "p10": 16.0,
+       "p25": 28.0,
+       "p75": 63.0,
+       "p90": 83.0
+      },
+      "rec_td": {
+       "mean": 0.32593,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      }
+     },
+     "C.Wentz": {
+      "pass_att": {
+       "mean": 5.82599,
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 7.0,
+       "p90": 9.0
+      },
+      "pass_cmp": {
+       "mean": 2.70452,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "pass_yds": {
+       "mean": 27.04422,
+       "median": 24.0,
+       "p10": 3.0,
+       "p25": 10.0,
+       "p75": 39.0,
+       "p90": 56.0
+      },
+      "carries": {
+       "mean": 0.56763,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rush_yds": {
+       "mean": 0.755,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 3.0
+      },
+      "sacks_taken": {
+       "mean": 0.54615,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "sack_yds": {
+       "mean": -3.20636,
+       "median": 0.0,
+       "p10": -9.0,
+       "p25": -6.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "int_thrown": {
+       "mean": 0.19594,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "fumbles_lost": {
+       "mean": 0.10101,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_td": {
+       "mean": 0.13352,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.00428,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "M.Price": {
+      "targets": {
+       "mean": 1.60053,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec": {
+       "mean": 0.94302,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec_yds": {
+       "mean": 6.57158,
+       "median": 4.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 9.0,
+       "p90": 22.0
+      },
+      "carries": {
+       "mean": 0.17857,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": 1.2467,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 2.0
+      },
+      "rec_td": {
+       "mean": 0.06272,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.00333,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "fumbles_lost": {
+       "mean": 0.00926,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "J.Addison": {
+      "targets": {
+       "mean": 3.81452,
+       "median": 4.0,
+       "p10": 2.0,
+       "p25": 2.0,
+       "p75": 5.0,
+       "p90": 6.0
+      },
+      "rec": {
+       "mean": 2.00499,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 3.0,
+       "p90": 4.0
+      },
+      "rec_yds": {
+       "mean": 29.39632,
+       "median": 22.0,
+       "p10": 0.0,
+       "p25": 7.0,
+       "p75": 46.0,
+       "p90": 68.0
+      },
+      "carries": {
+       "mean": 0.18239,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": 0.17086,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rec_td": {
+       "mean": 0.19149,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.00125,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "J.Jennings": {
+      "targets": {
+       "mean": 1.40055,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec": {
+       "mean": 0.90348,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec_yds": {
+       "mean": 7.57735,
+       "median": 5.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 13.0,
+       "p90": 20.0
+      },
+      "rec_td": {
+       "mean": 0.01405,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "J.Jefferson": {
+      "targets": {
+       "mean": 9.45113,
+       "median": 9.0,
+       "p10": 6.0,
+       "p25": 7.0,
+       "p75": 11.0,
+       "p90": 13.0
+      },
+      "rec": {
+       "mean": 5.98861,
+       "median": 6.0,
+       "p10": 3.0,
+       "p25": 4.0,
+       "p75": 8.0,
+       "p90": 9.0
+      },
+      "rec_yds": {
+       "mean": 77.62423,
+       "median": 73.0,
+       "p10": 29.0,
+       "p25": 48.0,
+       "p75": 102.0,
+       "p90": 132.0
+      },
+      "fumbles_lost": {
+       "mean": 0.09368,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rec_td": {
+       "mean": 0.48336,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "carries": {
+       "mean": 0.19404,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": -0.9337,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "M.Bredeson": {
+      "targets": {
+       "mean": 0.19561,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      }
+     },
+     "M.Brosmer": {
+      "pass_att": {
+       "mean": 0.6578,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "pass_cmp": {
+       "mean": 0.56323,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "pass_yds": {
+       "mean": 5.338,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 8.0,
+       "p90": 19.0
+      },
+      "sacks_taken": {
+       "mean": 0.09388,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "sack_yds": {
+       "mean": -0.56219,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "pass_td": {
+       "mean": 0.01924,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "J.Oliver": {
+      "targets": {
+       "mean": 0.36882,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.16762,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 2.5578,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 9.0
+      },
+      "rec_td": {
+       "mean": 0.00241,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "D.Dallas": {
+      "targets": {
+       "mean": 0.6236,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec": {
+       "mean": 0.6236,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "rec_yds": {
+       "mean": 4.07118,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 9.0,
+       "p90": 11.0
+      },
+      "carries": {
+       "mean": 0.42782,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rush_yds": {
+       "mean": 1.52278,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 4.0,
+       "p90": 4.0
+      },
+      "rec_td": {
+       "mean": 0.0154,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "rush_td": {
+       "mean": 0.00213,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "B.Yurosek": {
+      "targets": {
+       "mean": 0.40323,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.30271,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 4.12127,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 7.0,
+       "p90": 20.0
+      },
+      "rec_td": {
+       "mean": 0.00598,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     },
+     "J.Jones": {
+      "targets": {
+       "mean": 0.19617,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec": {
+       "mean": 0.19617,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 1.0
+      },
+      "rec_yds": {
+       "mean": 3.96817,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 16.0
+      },
+      "rec_td": {
+       "mean": 0.00243,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     }
+    }
+   },
+   "team_summary": {
+    "NE": {
+     "TEAM": {
+      "plays": {
+       "mean": 59.72501,
+       "median": 60.0,
+       "p10": 50.0,
+       "p25": 55.0,
+       "p75": 65.0,
+       "p90": 69.0
+      },
+      "carries": {
+       "mean": 27.15892,
+       "median": 27.0,
+       "p10": 21.0,
+       "p25": 24.0,
+       "p75": 31.0,
+       "p90": 34.0
+      },
+      "rush_yds": {
+       "mean": 125.48371,
+       "median": 122.0,
+       "p10": 76.0,
+       "p25": 96.0,
+       "p75": 151.0,
+       "p90": 180.0
+      },
+      "pass_att": {
+       "mean": 29.82609,
+       "median": 30.0,
+       "p10": 23.0,
+       "p25": 26.0,
+       "p75": 33.0,
+       "p90": 37.0
+      },
+      "targets": {
+       "mean": 28.13624,
+       "median": 28.0,
+       "p10": 22.0,
+       "p25": 25.0,
+       "p75": 32.0,
+       "p90": 35.0
+      },
+      "other_yds": {
+       "mean": 0.0,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "int_thrown": {
+       "mean": 1.11941,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 2.0
+      },
+      "sacks_taken": {
+       "mean": 2.74,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "sack_yds": {
+       "mean": -17.92891,
+       "median": -17.0,
+       "p10": -34.0,
+       "p25": -25.0,
+       "p75": -9.0,
+       "p90": -3.0
+      },
+      "pass_cmp": {
+       "mean": 19.62238,
+       "median": 19.0,
+       "p10": 14.0,
+       "p25": 17.0,
+       "p75": 23.0,
+       "p90": 25.0
+      },
+      "pass_yds": {
+       "mean": 251.91947,
+       "median": 248.0,
+       "p10": 163.0,
+       "p25": 201.0,
+       "p75": 299.0,
+       "p90": 346.0
+      },
+      "rec": {
+       "mean": 19.62238,
+       "median": 19.0,
+       "p10": 14.0,
+       "p25": 17.0,
+       "p75": 23.0,
+       "p90": 25.0
+      },
+      "rec_yds": {
+       "mean": 251.91947,
+       "median": 248.0,
+       "p10": 163.0,
+       "p25": 201.0,
+       "p75": 299.0,
+       "p90": 346.0
+      },
+      "sacks_made": {
+       "mean": 2.64511,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "untargeted_att": {
+       "mean": 1.68985,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rush_td": {
+       "mean": 0.82232,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "def_int": {
+       "mean": 0.95763,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "pass_td": {
+       "mean": 1.68841,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_td": {
+       "mean": 1.68841,
+       "median": 2.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "fumbles_lost": {
+       "mean": 0.73987,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "safeties_allowed": {
+       "mean": 0.05687,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     }
+    },
+    "MIN": {
+     "TEAM": {
+      "plays": {
+       "mean": 64.50892,
+       "median": 64.0,
+       "p10": 55.0,
+       "p25": 60.0,
+       "p75": 69.0,
+       "p90": 74.0
+      },
+      "carries": {
+       "mean": 28.45755,
+       "median": 28.0,
+       "p10": 22.0,
+       "p25": 25.0,
+       "p75": 32.0,
+       "p90": 35.0
+      },
+      "rush_yds": {
+       "mean": 124.30947,
+       "median": 122.0,
+       "p10": 80.0,
+       "p25": 99.0,
+       "p75": 147.0,
+       "p90": 172.0
+      },
+      "pass_att": {
+       "mean": 33.40626,
+       "median": 33.0,
+       "p10": 26.0,
+       "p25": 30.0,
+       "p75": 37.0,
+       "p90": 41.0
+      },
+      "targets": {
+       "mean": 31.78821,
+       "median": 32.0,
+       "p10": 25.0,
+       "p25": 28.0,
+       "p75": 35.0,
+       "p90": 39.0
+      },
+      "other_yds": {
+       "mean": 0.00022,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "def_int": {
+       "mean": 1.11941,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 2.0,
+       "p90": 2.0
+      },
+      "pass_cmp": {
+       "mean": 20.96334,
+       "median": 21.0,
+       "p10": 15.0,
+       "p25": 18.0,
+       "p75": 24.0,
+       "p90": 27.0
+      },
+      "pass_yds": {
+       "mean": 220.28213,
+       "median": 217.0,
+       "p10": 143.0,
+       "p25": 177.0,
+       "p75": 260.0,
+       "p90": 302.0
+      },
+      "rec": {
+       "mean": 20.96334,
+       "median": 21.0,
+       "p10": 15.0,
+       "p25": 18.0,
+       "p75": 24.0,
+       "p90": 27.0
+      },
+      "rec_yds": {
+       "mean": 220.28213,
+       "median": 217.0,
+       "p10": 143.0,
+       "p25": 177.0,
+       "p75": 260.0,
+       "p90": 302.0
+      },
+      "pass_td": {
+       "mean": 1.46592,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "rec_td": {
+       "mean": 1.46592,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "sacks_made": {
+       "mean": 2.74,
+       "median": 3.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "sacks_taken": {
+       "mean": 2.64511,
+       "median": 2.0,
+       "p10": 1.0,
+       "p25": 2.0,
+       "p75": 4.0,
+       "p90": 5.0
+      },
+      "sack_yds": {
+       "mean": -17.9119,
+       "median": -17.0,
+       "p10": -34.0,
+       "p25": -25.0,
+       "p75": -9.0,
+       "p90": -3.0
+      },
+      "untargeted_att": {
+       "mean": 1.61805,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 1.0,
+       "p75": 2.0,
+       "p90": 3.0
+      },
+      "int_thrown": {
+       "mean": 0.95763,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "fumbles_lost": {
+       "mean": 0.29707,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 1.0
+      },
+      "rush_td": {
+       "mean": 0.67424,
+       "median": 1.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 1.0,
+       "p90": 2.0
+      },
+      "safeties_allowed": {
+       "mean": 0.03867,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      },
+      "other_td": {
+       "mean": 0.00011,
+       "median": 0.0,
+       "p10": 0.0,
+       "p25": 0.0,
+       "p75": 0.0,
+       "p90": 0.0
+      }
+     }
+    }
+   },
+   "attribution": "core/possession_engine_v0/player_box.py docstring",
+   "research_only": true
+  }
+ },
+ "status": "RAN_RESEARCH_ONLY"
+}

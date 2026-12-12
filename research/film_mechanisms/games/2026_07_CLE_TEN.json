@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_07_CLE_TEN",
+ "week": 7,
+ "away": "CLE",
+ "home": "TEN",
+ "score": "CLE 27.0 - TEN 24.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "_4OJ6iu8K1I",
+  "published_at_utc": "2026-10-25T20:19:34Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analytical breakdown of the observed plays, tactics, rushing lanes, pass protection/pressure, red zone sequences, and explosive gains based on the provided video clips:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Inside Zone handoff to RB Tony Pollard."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Cleveland shows base 4-man front with two-high shell, safeties filling late."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Concept:** Quick timing strike to WR Carnell Tate running a curl/dig against soft off-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Cleveland rushes 4; clean pocket with no early interior or edge penetration."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** No-huddle, split-back/inside zone handoff to Tony Pollard."
+   },
+   {
+    "label": "unknown",
+    "text": "Blocking:** Pulling offensive linemen seal the edge; Pollard stays disciplined along the pylon, absorbs contact from a defensive back, and powers in for a 5-yard rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Quick perimeter screen to KC Concepcion with two boundary lead blockers."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Outside zone toss/stretch to RB Quinshon Judkins to the left perimeter."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Concept:** Heavy I-formation / goal-line power run up the middle to Judkins."
+   },
+   {
+    "label": "unknown",
+    "text": "Cam Ward scrambles off play-action; stopped at the half-yard line by Cleveland interior defensive front."
+   },
+   {
+    "label": "unknown",
+    "text": "Watson throws a quick completion to TE Harold Fannin Jr., but Tennessee LB Anthony Hill Jr. punches the football out. Titans safety Tony Adams recovers the fumble."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 70,
+    "epa_play": 0.151,
+    "success": 0.571,
+    "third_down": "5/11",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.22,
+    "rush_ypc": 6.07,
+    "avg_box_vs_run": 6.38,
+    "play_action_rate": 0.195,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "00:28",
+      "down": 1,
+      "yds": 36,
+      "desc": "(:28) (Shotgun) 4-D.Watson pass short left to 44-H.Fannin to TEN 19 for 36 yards (23-K.Winston)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:08",
+      "down": 2,
+      "yds": 32,
+      "desc": "(5:08) (Shotgun) 4-D.Watson pass short right to 1-K.Concepcion to TEN 20 for 32 yards (18-C.Flott)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:16",
+      "down": 1,
+      "yds": 30,
+      "desc": "(6:16) 10-Q.Judkins left tackle pushed ob at TEN 5 for 30 yards (23-K.Winston)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:13",
+      "down": 3,
+      "yds": 23,
+      "desc": "(7:13) (Shotgun) 4-D.Watson pass short left to 1-K.Concepcion to TEN 47 for 23 yards (37-A.Hooker; 53-A.Hill). The penalty was assisted by replay."
+     }
+    ]
+   },
+   "TEN": {
+    "plays": 63,
+    "epa_play": -0.043,
+    "success": 0.397,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.121,
+    "blitz_rate_faced": 0.212,
+    "rush_ypc": 4.53,
+    "avg_box_vs_run": 6.27,
+    "play_action_rate": 0.152,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:04",
+      "down": 1,
+      "yds": 36,
+      "desc": "(13:04) (No Huddle, Shotgun) 20-T.Pollard right tackle for 36 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:33",
+      "down": 4,
+      "yds": 26,
+      "desc": "(2:33) (Shotgun) 1-C.Ward pass deep middle to 5-E.Ayomanor to CLE 17 for 26 yards (33-R.Hickman) [54-S.Williams]."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:04",
+      "down": 1,
+      "yds": 17,
+      "desc": "(14:04) (Shotgun) 20-T.Pollard up the middle pushed ob at 50 for 17 yards (33-R.Hickman). CLE-94-M.Graham was injured during the play. ** Injury Update: CLE-26-"
+     },
+     {
+      "qtr": 3,
+      "clock": "06:02",
+      "down": 2,
+      "yds": 14,
+      "desc": "(6:02) (No Huddle, Shotgun) 20-T.Pollard up the middle to TEN 40 for 14 yards (7-T.Campbell; 33-R.Hickman)."
+     }
+    ]
+   }
+  }
+ }
+}

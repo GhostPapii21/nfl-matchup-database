@@ -1,0 +1,1776 @@
+{
+ "n": 494,
+ "logloss": {
+  "p_fanduel": [
+   0.6931,
+   0.6852,
+   0.6893
+  ],
+  "p_market_refit": [
+   0.6932,
+   0.6966,
+   0.6948
+  ],
+  "p_logit_interactions": [
+   0.71,
+   0.71,
+   0.71
+  ],
+  "p_gbm": [
+   0.7644,
+   0.7314,
+   0.7484
+  ]
+ },
+ "brier": {},
+ "policies": {
+  "every over": {
+   "all": {
+    "over": {
+     "n": 494,
+     "hit": 0.492,
+     "priced": 0.53,
+     "roi": -0.075,
+     "roi_ci": [
+      -0.15,
+      0.002
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 494,
+     "hit": 0.492,
+     "roi": -0.075,
+     "roi_ci": [
+      -0.149,
+      -0.0
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 255,
+     "hit": 0.471,
+     "priced": 0.53,
+     "roi": -0.112,
+     "roi_ci": [
+      -0.213,
+      -0.013
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 255,
+     "hit": 0.471,
+     "roi": -0.112,
+     "roi_ci": [
+      -0.214,
+      -0.01
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 239,
+     "hit": 0.515,
+     "priced": 0.531,
+     "roi": -0.035,
+     "roi_ci": [
+      -0.144,
+      0.083
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 239,
+     "hit": 0.515,
+     "roi": -0.035,
+     "roi_ci": [
+      -0.159,
+      0.075
+     ]
+    }
+   }
+  },
+  "every under": {
+   "all": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 264,
+     "hit": 0.519,
+     "priced": 0.531,
+     "roi": -0.022,
+     "roi_ci": [
+      -0.118,
+      0.075
+     ]
+    },
+    "all_bets": {
+     "n": 264,
+     "hit": 0.519,
+     "roi": -0.022,
+     "roi_ci": [
+      -0.125,
+      0.073
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 255,
+     "hit": 0.529,
+     "priced": 0.531,
+     "roi": -0.003,
+     "roi_ci": [
+      -0.107,
+      0.092
+     ]
+    },
+    "all_bets": {
+     "n": 255,
+     "hit": 0.529,
+     "roi": -0.003,
+     "roi_ci": [
+      -0.104,
+      0.095
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 9,
+     "hit": 0.222,
+     "priced": 0.532,
+     "roi": -0.581,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 9,
+     "hit": 0.222,
+     "roi": -0.581,
+     "roi_ci": [
+      -0.581,
+      -0.581
+     ]
+    }
+   }
+  },
+  "PR 209 engine actions (step up = over, fade = under)": {
+   "all": {
+    "over": {
+     "n": 48,
+     "hit": 0.604,
+     "priced": 0.54,
+     "roi": 0.123,
+     "roi_ci": [
+      -0.086,
+      0.307
+     ]
+    },
+    "under": {
+     "n": 103,
+     "hit": 0.515,
+     "priced": 0.531,
+     "roi": -0.03,
+     "roi_ci": [
+      -0.192,
+      0.124
+     ]
+    },
+    "all_bets": {
+     "n": 151,
+     "hit": 0.543,
+     "roi": 0.018,
+     "roi_ci": [
+      -0.099,
+      0.152
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 26,
+     "hit": 0.538,
+     "priced": 0.531,
+     "roi": 0.013,
+     "roi_ci": [
+      -0.296,
+      0.254
+     ]
+    },
+    "under": {
+     "n": 97,
+     "hit": 0.536,
+     "priced": 0.531,
+     "roi": 0.01,
+     "roi_ci": [
+      -0.151,
+      0.158
+     ]
+    },
+    "all_bets": {
+     "n": 123,
+     "hit": 0.537,
+     "roi": 0.011,
+     "roi_ci": [
+      -0.105,
+      0.143
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 22,
+     "hit": 0.682,
+     "priced": 0.551,
+     "roi": 0.252,
+     "roi_ci": [
+      -0.046,
+      0.48
+     ]
+    },
+    "under": {
+     "n": 6,
+     "hit": 0.167,
+     "priced": 0.531,
+     "roi": -0.686,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 28,
+     "hit": 0.571,
+     "roi": 0.051,
+     "roi_ci": [
+      -0.247,
+      0.432
+     ]
+    }
+   }
+  },
+  "tier x defense rules (rules.py)": {
+   "all": {
+    "over": {
+     "n": 165,
+     "hit": 0.636,
+     "priced": 0.53,
+     "roi": 0.194,
+     "roi_ci": [
+      0.091,
+      0.298
+     ]
+    },
+    "under": {
+     "n": 64,
+     "hit": 0.641,
+     "priced": 0.531,
+     "roi": 0.208,
+     "roi_ci": [
+      0.058,
+      0.351
+     ]
+    },
+    "all_bets": {
+     "n": 229,
+     "hit": 0.638,
+     "roi": 0.198,
+     "roi_ci": [
+      0.109,
+      0.278
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 82,
+     "hit": 0.646,
+     "priced": 0.53,
+     "roi": 0.22,
+     "roi_ci": [
+      0.095,
+      0.34
+     ]
+    },
+    "under": {
+     "n": 64,
+     "hit": 0.641,
+     "priced": 0.531,
+     "roi": 0.208,
+     "roi_ci": [
+      0.06,
+      0.352
+     ]
+    },
+    "all_bets": {
+     "n": 146,
+     "hit": 0.644,
+     "roi": 0.215,
+     "roi_ci": [
+      0.118,
+      0.307
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 83,
+     "hit": 0.627,
+     "priced": 0.53,
+     "roi": 0.168,
+     "roi_ci": [
+      0.009,
+      0.339
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 83,
+     "hit": 0.627,
+     "roi": 0.168,
+     "roi_ci": [
+      -0.019,
+      0.35
+     ]
+    }
+   }
+  },
+  "interaction logistic": {
+   "all": {
+    "over": {
+     "n": 155,
+     "hit": 0.503,
+     "priced": 0.525,
+     "roi": -0.052,
+     "roi_ci": [
+      -0.183,
+      0.08
+     ]
+    },
+    "under": {
+     "n": 77,
+     "hit": 0.545,
+     "priced": 0.531,
+     "roi": 0.028,
+     "roi_ci": [
+      -0.093,
+      0.149
+     ]
+    },
+    "all_bets": {
+     "n": 232,
+     "hit": 0.517,
+     "roi": -0.026,
+     "roi_ci": [
+      -0.114,
+      0.06
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 76,
+     "hit": 0.461,
+     "priced": 0.53,
+     "roi": -0.132,
+     "roi_ci": [
+      -0.343,
+      0.047
+     ]
+    },
+    "under": {
+     "n": 75,
+     "hit": 0.547,
+     "priced": 0.531,
+     "roi": 0.03,
+     "roi_ci": [
+      -0.095,
+      0.155
+     ]
+    },
+    "all_bets": {
+     "n": 151,
+     "hit": 0.503,
+     "roi": -0.051,
+     "roi_ci": [
+      -0.165,
+      0.053
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 79,
+     "hit": 0.544,
+     "priced": 0.521,
+     "roi": 0.025,
+     "roi_ci": [
+      -0.153,
+      0.186
+     ]
+    },
+    "under": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 81,
+     "hit": 0.543,
+     "roi": 0.022,
+     "roi_ci": [
+      -0.149,
+      0.173
+     ]
+    }
+   }
+  },
+  "gradient boosting": {
+   "all": {
+    "over": {
+     "n": 183,
+     "hit": 0.481,
+     "priced": 0.528,
+     "roi": -0.092,
+     "roi_ci": [
+      -0.219,
+      0.039
+     ]
+    },
+    "under": {
+     "n": 72,
+     "hit": 0.556,
+     "priced": 0.53,
+     "roi": 0.047,
+     "roi_ci": [
+      -0.134,
+      0.231
+     ]
+    },
+    "all_bets": {
+     "n": 255,
+     "hit": 0.502,
+     "roi": -0.052,
+     "roi_ci": [
+      -0.156,
+      0.053
+     ]
+    }
+   },
+   "held": {
+    "over": {
+     "n": 117,
+     "hit": 0.419,
+     "priced": 0.53,
+     "roi": -0.21,
+     "roi_ci": [
+      -0.366,
+      -0.057
+     ]
+    },
+    "under": {
+     "n": 70,
+     "hit": 0.557,
+     "priced": 0.53,
+     "roi": 0.05,
+     "roi_ci": [
+      -0.152,
+      0.238
+     ]
+    },
+    "all_bets": {
+     "n": 187,
+     "hit": 0.471,
+     "roi": -0.113,
+     "roi_ci": [
+      -0.252,
+      0.018
+     ]
+    }
+   },
+   "dev": {
+    "over": {
+     "n": 66,
+     "hit": 0.591,
+     "priced": 0.525,
+     "roi": 0.118,
+     "roi_ci": [
+      -0.115,
+      0.325
+     ]
+    },
+    "under": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 68,
+     "hit": 0.588,
+     "roi": 0.113,
+     "roi_ci": [
+      -0.104,
+      0.314
+     ]
+    }
+   }
+  }
+ },
+ "by_tier": {
+  "over_hit": {
+   "stingy (<215 pass yds/g)": {
+    "ALPHA": "67% n9 (priced 50%)",
+    "DEEP": "50% n24 (priced 50%)",
+    "MID": "54% n24 (priced 51%)",
+    "SHORT": "59% n29 (priced 50%)"
+   },
+   "middle": {
+    "ALPHA": "59% n39 (priced 51%)",
+    "DEEP": "51% n69 (priced 50%)",
+    "MID": "48% n88 (priced 50%)",
+    "SHORT": "57% n104 (priced 50%)"
+   },
+   "leaky (250+)": {
+    "ALPHA": "38% n13 (priced 50%)",
+    "DEEP": "34% n32 (priced 50%)",
+    "MID": "35% n26 (priced 51%)",
+    "SHORT": "30% n37 (priced 51%)"
+   }
+  },
+  "rules_side": {
+   "ALPHA|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 9,
+     "hit": 0.667,
+     "priced": 0.528,
+     "roi": 0.257,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 9,
+     "hit": 0.667,
+     "roi": 0.257,
+     "roi_ci": [
+      -0.167,
+      0.665
+     ]
+    }
+   },
+   "ALPHA|middle": {
+    "over": {
+     "n": 39,
+     "hit": 0.59,
+     "priced": 0.533,
+     "roi": 0.105,
+     "roi_ci": [
+      -0.131,
+      0.314
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 39,
+     "hit": 0.59,
+     "roi": 0.105,
+     "roi_ci": [
+      -0.123,
+      0.34
+     ]
+    }
+   },
+   "ALPHA|leaky (250+)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 9,
+     "hit": 0.556,
+     "priced": 0.531,
+     "roi": 0.047,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 9,
+     "hit": 0.556,
+     "roi": 0.047,
+     "roi_ci": [
+      -0.372,
+      0.466
+     ]
+    }
+   },
+   "DEEP|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 0
+    }
+   },
+   "DEEP|middle": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 0
+    }
+   },
+   "DEEP|leaky (250+)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 18,
+     "hit": 0.556,
+     "priced": 0.53,
+     "roi": 0.047,
+     "roi_ci": [
+      -0.327,
+      0.335
+     ]
+    },
+    "all_bets": {
+     "n": 18,
+     "hit": 0.556,
+     "roi": 0.047,
+     "roi_ci": [
+      -0.327,
+      0.331
+     ]
+    }
+   },
+   "MID|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 2,
+     "hit": 1.0,
+     "priced": 0.533,
+     "roi": 0.888,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 2,
+     "hit": 1.0,
+     "roi": 0.888,
+     "roi_ci": [
+      0.888,
+      0.888
+     ]
+    }
+   },
+   "MID|middle": {
+    "over": {
+     "n": 31,
+     "hit": 0.613,
+     "priced": 0.525,
+     "roi": 0.152,
+     "roi_ci": [
+      -0.132,
+      0.398
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 31,
+     "hit": 0.613,
+     "roi": 0.152,
+     "roi_ci": [
+      -0.119,
+      0.403
+     ]
+    }
+   },
+   "MID|leaky (250+)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 18,
+     "hit": 0.611,
+     "priced": 0.531,
+     "roi": 0.152,
+     "roi_ci": [
+      -0.206,
+      0.552
+     ]
+    },
+    "all_bets": {
+     "n": 18,
+     "hit": 0.611,
+     "roi": 0.152,
+     "roi_ci": [
+      -0.206,
+      0.552
+     ]
+    }
+   },
+   "SHORT|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 19,
+     "hit": 0.579,
+     "priced": 0.524,
+     "roi": 0.088,
+     "roi_ci": [
+      -0.266,
+      0.417
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 19,
+     "hit": 0.579,
+     "roi": 0.088,
+     "roi_ci": [
+      -0.261,
+      0.416
+     ]
+    }
+   },
+   "SHORT|middle": {
+    "over": {
+     "n": 65,
+     "hit": 0.677,
+     "priced": 0.533,
+     "roi": 0.268,
+     "roi_ci": [
+      0.103,
+      0.434
+     ]
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 65,
+     "hit": 0.677,
+     "roi": 0.268,
+     "roi_ci": [
+      0.1,
+      0.424
+     ]
+    }
+   },
+   "SHORT|leaky (250+)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 19,
+     "hit": 0.789,
+     "priced": 0.531,
+     "roi": 0.488,
+     "roi_ci": [
+      0.22,
+      0.728
+     ]
+    },
+    "all_bets": {
+     "n": 19,
+     "hit": 0.789,
+     "roi": 0.488,
+     "roi_ci": [
+      0.199,
+      0.76
+     ]
+    }
+   }
+  },
+  "p_gbm_side": {
+   "ALPHA|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 6,
+     "hit": 0.5,
+     "priced": 0.523,
+     "roi": -0.043,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 7,
+     "hit": 0.429,
+     "roi": -0.179,
+     "roi_ci": [
+      -0.725,
+      0.273
+     ]
+    }
+   },
+   "ALPHA|middle": {
+    "over": {
+     "n": 23,
+     "hit": 0.478,
+     "priced": 0.535,
+     "roi": -0.104,
+     "roi_ci": [
+      -0.419,
+      0.208
+     ]
+    },
+    "under": {
+     "n": 4,
+     "hit": 0.25,
+     "priced": 0.531,
+     "roi": -0.529,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 27,
+     "hit": 0.444,
+     "roi": -0.167,
+     "roi_ci": [
+      -0.436,
+      0.107
+     ]
+    }
+   },
+   "ALPHA|leaky (250+)": {
+    "over": {
+     "n": 3,
+     "hit": 0.333,
+     "priced": 0.536,
+     "roi": -0.41,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 5,
+     "hit": 0.6,
+     "priced": 0.531,
+     "roi": 0.131,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 8,
+     "hit": 0.5,
+     "roi": -0.072,
+     "roi_ci": [
+      -0.543,
+      0.399
+     ]
+    }
+   },
+   "DEEP|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 9,
+     "hit": 0.444,
+     "priced": 0.53,
+     "roi": -0.159,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 1,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 10,
+     "hit": 0.4,
+     "roi": -0.243,
+     "roi_ci": [
+      -0.624,
+      0.255
+     ]
+    }
+   },
+   "DEEP|middle": {
+    "over": {
+     "n": 28,
+     "hit": 0.429,
+     "priced": 0.53,
+     "roi": -0.188,
+     "roi_ci": [
+      -0.508,
+      0.118
+     ]
+    },
+    "under": {
+     "n": 10,
+     "hit": 0.7,
+     "priced": 0.531,
+     "roi": 0.319,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 38,
+     "hit": 0.5,
+     "roi": -0.054,
+     "roi_ci": [
+      -0.339,
+      0.209
+     ]
+    }
+   },
+   "DEEP|leaky (250+)": {
+    "over": {
+     "n": 5,
+     "hit": 1.0,
+     "priced": 0.537,
+     "roi": 0.862,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 10,
+     "hit": 0.6,
+     "priced": 0.529,
+     "roi": 0.131,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 15,
+     "hit": 0.733,
+     "roi": 0.375,
+     "roi_ci": [
+      0.028,
+      0.709
+     ]
+    }
+   },
+   "MID|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 10,
+     "hit": 0.3,
+     "priced": 0.526,
+     "roi": -0.415,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 1,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 11,
+     "hit": 0.364,
+     "roi": -0.297,
+     "roi_ci": [
+      -0.686,
+      0.159
+     ]
+    }
+   },
+   "MID|middle": {
+    "over": {
+     "n": 29,
+     "hit": 0.517,
+     "priced": 0.522,
+     "roi": -0.023,
+     "roi_ci": [
+      -0.263,
+      0.24
+     ]
+    },
+    "under": {
+     "n": 15,
+     "hit": 0.533,
+     "priced": 0.531,
+     "roi": 0.005,
+     "roi_ci": [
+      -0.462,
+      0.45
+     ]
+    },
+    "all_bets": {
+     "n": 44,
+     "hit": 0.523,
+     "roi": -0.013,
+     "roi_ci": [
+      -0.25,
+      0.232
+     ]
+    }
+   },
+   "MID|leaky (250+)": {
+    "over": {
+     "n": 9,
+     "hit": 0.333,
+     "priced": 0.529,
+     "roi": -0.365,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 6,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 15,
+     "hit": 0.4,
+     "roi": -0.242,
+     "roi_ci": [
+      -0.625,
+      0.139
+     ]
+    }
+   },
+   "SHORT|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 10,
+     "hit": 0.4,
+     "priced": 0.526,
+     "roi": -0.252,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 5,
+     "hit": 0.4,
+     "priced": 0.531,
+     "roi": -0.246,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 15,
+     "hit": 0.4,
+     "roi": -0.25,
+     "roi_ci": [
+      -0.557,
+      0.156
+     ]
+    }
+   },
+   "SHORT|middle": {
+    "over": {
+     "n": 40,
+     "hit": 0.6,
+     "priced": 0.527,
+     "roi": 0.136,
+     "roi_ci": [
+      -0.166,
+      0.415
+     ]
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.429,
+     "priced": 0.531,
+     "roi": -0.192,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 47,
+     "hit": 0.574,
+     "roi": 0.087,
+     "roi_ci": [
+      -0.148,
+      0.322
+     ]
+    }
+   },
+   "SHORT|leaky (250+)": {
+    "over": {
+     "n": 11,
+     "hit": 0.273,
+     "priced": 0.531,
+     "roi": -0.487,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.857,
+     "priced": 0.531,
+     "roi": 0.616,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 18,
+     "hit": 0.5,
+     "roi": -0.058,
+     "roi_ci": [
+      -0.372,
+      0.289
+     ]
+    }
+   }
+  },
+  "p_logit_interactions_side": {
+   "ALPHA|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 6,
+     "hit": 0.667,
+     "priced": 0.523,
+     "roi": 0.272,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 8,
+     "hit": 0.625,
+     "roi": 0.189,
+     "roi_ci": [
+      -0.236,
+      0.66
+     ]
+    }
+   },
+   "ALPHA|middle": {
+    "over": {
+     "n": 18,
+     "hit": 0.389,
+     "priced": 0.525,
+     "roi": -0.248,
+     "roi_ci": [
+      -0.579,
+      0.089
+     ]
+    },
+    "under": {
+     "n": 3,
+     "hit": 0.667,
+     "priced": 0.531,
+     "roi": 0.257,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 21,
+     "hit": 0.429,
+     "roi": -0.176,
+     "roi_ci": [
+      -0.465,
+      0.118
+     ]
+    }
+   },
+   "ALPHA|leaky (250+)": {
+    "over": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.545,
+     "roi": -0.115,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.429,
+     "priced": 0.531,
+     "roi": -0.192,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 9,
+     "hit": 0.444,
+     "roi": -0.175,
+     "roi_ci": [
+      -0.594,
+      0.257
+     ]
+    }
+   },
+   "DEEP|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 12,
+     "hit": 0.5,
+     "priced": 0.528,
+     "roi": -0.066,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 14,
+     "hit": 0.5,
+     "roi": -0.065,
+     "roi_ci": [
+      -0.469,
+      0.297
+     ]
+    }
+   },
+   "DEEP|middle": {
+    "over": {
+     "n": 12,
+     "hit": 0.583,
+     "priced": 0.531,
+     "roi": 0.102,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 15,
+     "hit": 0.533,
+     "priced": 0.531,
+     "roi": 0.005,
+     "roi_ci": [
+      -0.372,
+      0.346
+     ]
+    },
+    "all_bets": {
+     "n": 27,
+     "hit": 0.556,
+     "roi": 0.048,
+     "roi_ci": [
+      -0.232,
+      0.346
+     ]
+    }
+   },
+   "DEEP|leaky (250+)": {
+    "over": {
+     "n": 3,
+     "hit": 0.667,
+     "priced": 0.517,
+     "roi": 0.257,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 15,
+     "hit": 0.6,
+     "priced": 0.529,
+     "roi": 0.131,
+     "roi_ci": [
+      -0.192,
+      0.414
+     ]
+    },
+    "all_bets": {
+     "n": 18,
+     "hit": 0.611,
+     "roi": 0.152,
+     "roi_ci": [
+      -0.152,
+      0.436
+     ]
+    }
+   },
+   "MID|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 12,
+     "hit": 0.5,
+     "priced": 0.53,
+     "roi": -0.054,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 0
+    },
+    "all_bets": {
+     "n": 12,
+     "hit": 0.5,
+     "roi": -0.054,
+     "roi_ci": [
+      -0.435,
+      0.218
+     ]
+    }
+   },
+   "MID|middle": {
+    "over": {
+     "n": 30,
+     "hit": 0.533,
+     "priced": 0.515,
+     "roi": 0.017,
+     "roi_ci": [
+      -0.27,
+      0.276
+     ]
+    },
+    "under": {
+     "n": 11,
+     "hit": 0.545,
+     "priced": 0.531,
+     "roi": 0.028,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 41,
+     "hit": 0.537,
+     "roi": 0.02,
+     "roi_ci": [
+      -0.226,
+      0.224
+     ]
+    }
+   },
+   "MID|leaky (250+)": {
+    "over": {
+     "n": 2,
+     "hit": 0.0,
+     "priced": 0.531,
+     "roi": -1.0,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 8,
+     "hit": 0.625,
+     "priced": 0.532,
+     "roi": 0.178,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 10,
+     "hit": 0.5,
+     "roi": -0.058,
+     "roi_ci": [
+      -0.623,
+      0.542
+     ]
+    }
+   },
+   "SHORT|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 19,
+     "hit": 0.526,
+     "priced": 0.527,
+     "roi": -0.018,
+     "roi_ci": [
+      -0.356,
+      0.342
+     ]
+    },
+    "under": {
+     "n": 3,
+     "hit": 0.333,
+     "priced": 0.531,
+     "roi": -0.372,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 22,
+     "hit": 0.5,
+     "roi": -0.066,
+     "roi_ci": [
+      -0.398,
+      0.287
+     ]
+    }
+   },
+   "SHORT|middle": {
+    "over": {
+     "n": 34,
+     "hit": 0.529,
+     "priced": 0.529,
+     "roi": -0.019,
+     "roi_ci": [
+      -0.256,
+      0.214
+     ]
+    },
+    "under": {
+     "n": 6,
+     "hit": 0.167,
+     "priced": 0.531,
+     "roi": -0.686,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 40,
+     "hit": 0.475,
+     "roi": -0.119,
+     "roi_ci": [
+      -0.339,
+      0.112
+     ]
+    }
+   },
+   "SHORT|leaky (250+)": {
+    "over": {
+     "n": 5,
+     "hit": 0.2,
+     "priced": 0.531,
+     "roi": -0.623,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 5,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 10,
+     "hit": 0.6,
+     "roi": 0.131,
+     "roi_ci": [
+      -0.294,
+      0.51
+     ]
+    }
+   }
+  },
+  "engine_side": {
+   "ALPHA|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.526,
+     "roi": -0.037,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 1,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 3,
+     "hit": 0.667,
+     "roi": 0.27,
+     "roi_ci": [
+      -0.037,
+      0.885
+     ]
+    }
+   },
+   "ALPHA|middle": {
+    "over": {
+     "n": 2,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 9,
+     "hit": 0.222,
+     "priced": 0.531,
+     "roi": -0.581,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 11,
+     "hit": 0.364,
+     "roi": -0.315,
+     "roi_ci": [
+      -0.657,
+      0.2
+     ]
+    }
+   },
+   "ALPHA|leaky (250+)": {
+    "over": {
+     "n": 1,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 5,
+     "hit": 0.6,
+     "priced": 0.531,
+     "roi": 0.131,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 6,
+     "hit": 0.667,
+     "roi": 0.257,
+     "roi_ci": [
+      -0.372,
+      0.885
+     ]
+    }
+   },
+   "DEEP|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 1,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.571,
+     "priced": 0.531,
+     "roi": 0.077,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 8,
+     "hit": 0.625,
+     "roi": 0.178,
+     "roi_ci": [
+      -0.293,
+      0.649
+     ]
+    }
+   },
+   "DEEP|middle": {
+    "over": {
+     "n": 2,
+     "hit": 0.5,
+     "priced": 0.546,
+     "roi": -0.109,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 16,
+     "hit": 0.375,
+     "priced": 0.531,
+     "roi": -0.293,
+     "roi_ci": [
+      -0.623,
+      -0.002
+     ]
+    },
+    "all_bets": {
+     "n": 18,
+     "hit": 0.389,
+     "roi": -0.273,
+     "roi_ci": [
+      -0.581,
+      -0.008
+     ]
+    }
+   },
+   "DEEP|leaky (250+)": {
+    "over": {
+     "n": 4,
+     "hit": 0.75,
+     "priced": 0.534,
+     "roi": 0.401,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.857,
+     "priced": 0.531,
+     "roi": 0.616,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 11,
+     "hit": 0.818,
+     "roi": 0.538,
+     "roi_ci": [
+      0.2,
+      0.879
+     ]
+    }
+   },
+   "MID|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 4,
+     "hit": 0.75,
+     "priced": 0.558,
+     "roi": 0.389,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 3,
+     "hit": 1.0,
+     "priced": 0.531,
+     "roi": 0.885,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 7,
+     "hit": 0.857,
+     "roi": 0.602,
+     "roi_ci": [
+      0.077,
+      0.886
+     ]
+    }
+   },
+   "MID|middle": {
+    "over": {
+     "n": 9,
+     "hit": 0.444,
+     "priced": 0.538,
+     "roi": -0.16,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 15,
+     "hit": 0.467,
+     "priced": 0.531,
+     "roi": -0.12,
+     "roi_ci": [
+      -0.596,
+      0.296
+     ]
+    },
+    "all_bets": {
+     "n": 24,
+     "hit": 0.458,
+     "roi": -0.135,
+     "roi_ci": [
+      -0.45,
+      0.149
+     ]
+    }
+   },
+   "MID|leaky (250+)": {
+    "over": {
+     "n": 0
+    },
+    "under": {
+     "n": 10,
+     "hit": 0.6,
+     "priced": 0.531,
+     "roi": 0.131,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 10,
+     "hit": 0.6,
+     "roi": 0.131,
+     "roi_ci": [
+      -0.275,
+      0.649
+     ]
+    }
+   },
+   "SHORT|stingy (<215 pass yds/g)": {
+    "over": {
+     "n": 5,
+     "hit": 0.6,
+     "priced": 0.536,
+     "roi": 0.112,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 4,
+     "hit": 0.5,
+     "priced": 0.531,
+     "roi": -0.058,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 9,
+     "hit": 0.556,
+     "roi": 0.037,
+     "roi_ci": [
+      -0.529,
+      0.517
+     ]
+    }
+   },
+   "SHORT|middle": {
+    "over": {
+     "n": 14,
+     "hit": 0.5,
+     "priced": 0.543,
+     "roi": -0.085,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 19,
+     "hit": 0.368,
+     "priced": 0.531,
+     "roi": -0.306,
+     "roi_ci": [
+      -0.764,
+      0.066
+     ]
+    },
+    "all_bets": {
+     "n": 33,
+     "hit": 0.424,
+     "roi": -0.212,
+     "roi_ci": [
+      -0.532,
+      0.094
+     ]
+    }
+   },
+   "SHORT|leaky (250+)": {
+    "over": {
+     "n": 4,
+     "hit": 0.75,
+     "priced": 0.539,
+     "roi": 0.386,
+     "roi_ci": null
+    },
+    "under": {
+     "n": 7,
+     "hit": 0.857,
+     "priced": 0.531,
+     "roi": 0.616,
+     "roi_ci": null
+    },
+    "all_bets": {
+     "n": 11,
+     "hit": 0.818,
+     "roi": 0.532,
+     "roi_ci": [
+      0.047,
+      0.876
+     ]
+    }
+   }
+  }
+ },
+ "gbm_importance_in_sample": {
+  "med_gap": 0.0557,
+  "eg": 0.0342,
+  "d_pass_yds_pg": 0.0328,
+  "d_pass_att_pg": 0.0239,
+  "mofo_pct": 0.0238,
+  "tshare": 0.0216,
+  "cov_fit": 0.0214,
+  "avg_gap": 0.021,
+  "d_expl_rate": 0.0167,
+  "cv": 0.0155,
+  "mkt": 0.0148,
+  "adot": 0.0127,
+  "catch_rate": 0.0104,
+  "team_fav": 0.0093,
+  "total_line": 0.0086,
+  "lane_z": 0.008,
+  "db_out": 0.0065,
+  "d_pos_yds_pg": 0.0052,
+  "dome": 0.0026,
+  "man_pct": 0.0026,
+  "implied_tt": 0.0021,
+  "A_MID": 0.0021,
+  "lb_out": 0.0,
+  "A_ALPHA": 0.0,
+  "A_DEEP": 0.0,
+  "A_SHORT": 0.0
+ }
+}

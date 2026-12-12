@@ -1,0 +1,94 @@
+# d_defense_scheme — wk1-12 2026 (shadow, quarantined)
+
+- [league] Defensive 3rd-down conversion allowed (league range 26.4%-44.1%) is most tied to the distance the defense forces on 3rd (corr with avg yards-to-go r=-0.40); 3rd-down pressure rate (r=-0.19) and 3rd-down blitz rate (r=-0.21) are weak links. Mechanism to test forward: early-down defense (forcing 3rd-and-long) matters more than 3rd-down pressure calls.
+- [ARI] ARI defense: 3rd-down conv allowed 41.9% (n=155), avg 3rd-down distance forced 7.3, blitz rate 32.7%, pressure rate 13.0%, 3rd-down pressure 9.6%, avg box vs run 6.64.
+- [ATL] ATL defense: 3rd-down conv allowed 39.7% (n=146), avg 3rd-down distance forced 6.7, blitz rate 25.5%, pressure rate 16.6%, 3rd-down pressure 19.6%, avg box vs run 6.57.
+- [ATL] CHI ball carrier tackled after a gain on 2nd & 6, ATL tacklers on the ground.
+- [BAL] BAL defense: 3rd-down conv allowed 36.7% (n=166), avg 3rd-down distance forced 6.9, blitz rate 31.9%, pressure rate 17.5%, 3rd-down pressure 22.1%, avg box vs run 6.41.
+- [BAL] CLE 3rd & 6: BAL drops 7 with a 4-man rush; CLE throw falls short of the marker.
+- [BUF] BUF defense: 3rd-down conv allowed 31.7% (n=145), avg 3rd-down distance forced 7.0, blitz rate 35.7%, pressure rate 19.0%, 3rd-down pressure 28.1%, avg box vs run 6.67.
+- [BUF] DET 3rd & 10 trailing 0-21: BUF four-man rush collapsing the pocket around the DET QB.
+- [BUF] DET 3rd & 8 (scorebug overlay), BUF tackles the receiver short of the sticks: rally tackling underneath on 3rd down.
+- [CAR] CAR defense: 3rd-down conv allowed 44.1% (n=152), avg 3rd-down distance forced 6.7, blitz rate 28.2%, pressure rate 11.0%, 3rd-down pressure 15.4%, avg box vs run 6.43.
+- [CAR] PHI 3rd & 9 trailing 7-13: CAR defenders in coverage drop with a 4-man rush.
+- [CHI] CHI defense: 3rd-down conv allowed 26.4% (n=125), avg 3rd-down distance forced 8.0, blitz rate 34.1%, pressure rate 15.5%, 3rd-down pressure 19.6%, avg box vs run 6.76.
+- [CHI] NE 3rd & 2 trailing 14-20: CHI defenders closing on the throw near the sticks.
+- [CHI] TB 1st & 10 trailing 3-17: CHI rally tackles the receiver after a short gain.
+- [CIN] CIN defense: 3rd-down conv allowed 40.3% (n=150), avg 3rd-down distance forced 7.0, blitz rate 18.3%, pressure rate 13.3%, 3rd-down pressure 19.2%, avg box vs run 6.44.
+- [CIN] JAX 3rd & 9, shotgun with 3 receivers to one side; CIN shows two deep safeties (two-high shell visible).
+- [CIN] JAX 3rd & 10 shotgun; CIN rushes with 4-5 and the rest drop: CIN plays coverage on 3rd-and-long.
+- [CIN] TEN 3rd & 4 run into a CIN front with 7 defenders near the line.
+- [CLE] CLE defense: 3rd-down conv allowed 36.8% (n=155), avg 3rd-down distance forced 7.4, blitz rate 29.2%, pressure rate 15.7%, 3rd-down pressure 26.7%, avg box vs run 6.45.
+- [CLE] CLE edge rusher beats the PIT tackle and closes on the QB: CLE wins with a 4-man rush.
+- [CLE] BAL 3rd & 5 vs CLE front with 6 at the line.
+- [DAL] DAL defense: 3rd-down conv allowed 43.7% (n=158), avg 3rd-down distance forced 7.0, blitz rate 22.7%, pressure rate 13.1%, 3rd-down pressure 13.7%, avg box vs run 6.48.
+- [DAL] DAL inside run into a GB front with 7 near the line; no lane between the tackles (AI text for this game also records GB loading 7 and stopping Javonte Williams on 4th down).
+- [DAL] ARI 3rd & 11 at 17-24: DAL rushes 4, ARI keeps the drive alive (ARI 17 later).
+- [DEN] DEN defense: 3rd-down conv allowed 41.2% (n=165), avg 3rd-down distance forced 6.7, blitz rate 35.3%, pressure rate 19.2%, 3rd-down pressure 29.6%, avg box vs run 6.66.
+- [DEN] SEA 3rd & 4: DEN defenders bring the SEA ball carrier down short of the marker.
+- [DEN] ARI ball carrier dragged down near the sideline by DEN defenders.
+- [DEN] KC 3rd & 2 vs DEN in a 7-man front near the line (KC 17, DEN 13).
+- [DEN] Pile after KC 3rd-down snap; DEN defenders celebrate a stop.
+- [DEN] CAR 2nd & 6 pass rush pressure by DEN reaching the QB.
+- [DET] DET defense: 3rd-down conv allowed 42.7% (n=158), avg 3rd-down distance forced 7.3, blitz rate 27.8%, pressure rate 15.9%, 3rd-down pressure 21.2%, avg box vs run 6.82.
+- [DET] GB 1st & 10 run met in the backfield by DET defenders.
+- [GB] GB defense: 3rd-down conv allowed 40.7% (n=163), avg 3rd-down distance forced 7.1, blitz rate 35.9%, pressure rate 14.0%, 3rd-down pressure 15.5%, avg box vs run 6.62.
+- [GB] DAL 3rd & 4, shotgun spread 3x1; GB shows ~6 in the box with depth defenders off-screen.
+- [GB] CHI 4th & goal: GB goal-line front stuffs it; CHI comes away empty (GB 14-0).
+- [GB] CAR 3rd & 1 trailing 10-20: GB front packed with 8, CAR short-yardage run.
+- [GB] CAR 3rd & 9 at 13-27: GB rushes 4 and covers.
+- [GB] NE 3rd & 5 trailing 14-42: GB defenders spread in zone.
+- [HOU] HOU defense: 3rd-down conv allowed 33.8% (n=151), avg 3rd-down distance forced 7.2, blitz rate 23.0%, pressure rate 16.3%, 3rd-down pressure 23.8%, avg box vs run 6.80.
+- [HOU] LAC 3rd & 4 trailing 9-24: HOU defenders closing in zone underneath.
+- [IND] IND defense: 3rd-down conv allowed 30.7% (n=153), avg 3rd-down distance forced 7.3, blitz rate 21.1%, pressure rate 13.8%, 3rd-down pressure 18.9%, avg box vs run 6.74.
+- [JAX] JAX defense: 3rd-down conv allowed 31.2% (n=141), avg 3rd-down distance forced 7.3, blitz rate 31.7%, pressure rate 13.8%, 3rd-down pressure 20.0%, avg box vs run 6.88.
+- [JAX] JAX 2nd & 3 inside run met by HOU's front at the line.
+- [JAX] IND 3rd & 1 trailing 0-28: JAX defenders stop the ball carrier at the line.
+- [KC] KC defense: 3rd-down conv allowed 36.2% (n=164), avg 3rd-down distance forced 7.8, blitz rate 27.1%, pressure rate 12.0%, 3rd-down pressure 13.2%, avg box vs run 6.65.
+- [KC] LAC 4th & 6 trailing 6-19: KC rush collapses the pocket; drive ends.
+- [KC] KC rush flushing the NYJ QB from the pocket.
+- [LA] LA defense: 3rd-down conv allowed 27.1% (n=140), avg 3rd-down distance forced 6.6, blitz rate 28.5%, pressure rate 11.4%, 3rd-down pressure 19.0%, avg box vs run 6.65.
+- [LA] NYG 3rd & 10: LA rusher on top of the NYG QB / ball carrier on the ground: pressure ends the drive on 3rd-and-long.
+- [LA] NYG 2nd & 14 after a loss: LA defenders keep everything in front (deep zone depth).
+- [LA] NYG 4th & 10 down 6-28: LA's early-down stops forced long yardage all game.
+- [LA] LA defense vs DEN in the red zone (LA 16, DEN 6): LA's front holds, DEN settles for points; LA red-zone defense held early.
+- [LA] LA defense in a deep, soft alignment at 34-34 late; LA's usual 3rd-down strength did not hold vs BUF (LA allowed 34+).
+- [LA] ARI ball carrier tackled at the line by LA defenders on 2nd & 6.
+- [LA] LA pass rusher working through the LV protection toward the QB.
+- [LAC] LAC defense: 3rd-down conv allowed 39.4% (n=132), avg 3rd-down distance forced 6.6, blitz rate 25.1%, pressure rate 14.7%, 3rd-down pressure 21.2%, avg box vs run 6.53.
+- [LAC] LAC defender on top of the DEN QB (#10) after a sack/hit.
+- [LAC] DEN ball carrier/QB taken down at the line on 3rd & 6 by multiple LAC defenders.
+- [LV] LV defense: 3rd-down conv allowed 43.6% (n=149), avg 3rd-down distance forced 6.0, blitz rate 28.2%, pressure rate 13.9%, 3rd-down pressure 21.5%, avg box vs run 6.51.
+- [LV] BUF 3rd & 2 at 23-23 with a 3rd-down conversion graphic; LV defense in a 6-man box.
+- [MIA] MIA defense: 3rd-down conv allowed 43.6% (n=140), avg 3rd-down distance forced 6.3, blitz rate 21.6%, pressure rate 14.5%, 3rd-down pressure 19.8%, avg box vs run 6.66.
+- [MIA] MIA QB scrambling from a CIN rusher diving at his legs: CIN pressure forces off-schedule throws.
+- [MIN] MIN defense: 3rd-down conv allowed 31.7% (n=145), avg 3rd-down distance forced 8.3, blitz rate 71.4%, pressure rate 23.8%, 3rd-down pressure 23.7%, avg box vs run 6.72.
+- [MIN] IND 3rd & 3 shotgun with trips vs MIN in a two-deep look.
+- [MIN] MIN defenders on the ground around the DET QB after pressure (3rd-down attempt graphic).
+- [MIN] BUF 1st & 25 after a penalty: MIN front collapses the pocket.
+- [NE] NE defense: 3rd-down conv allowed 35.1% (n=148), avg 3rd-down distance forced 6.4, blitz rate 34.9%, pressure rate 15.2%, 3rd-down pressure 17.5%, avg box vs run 6.55.
+- [NE] BUF 2nd & goal: NE packs the box with 8+ at the goal line.
+- [NE] LV 3rd & 2 trailing 17-38: NE defense lines up 7 near the line, forcing a short-yardage pass.
+- [NE] NYJ 4th & 1: pile at the line vs NE's short-yardage front.
+- [NE] NE pass rush at the NYJ QB on 1st & 10 with defenders in the backfield.
+- [NO] NO defense: 3rd-down conv allowed 43.7% (n=152), avg 3rd-down distance forced 6.5, blitz rate 37.0%, pressure rate 14.3%, 3rd-down pressure 21.6%, avg box vs run 6.55.
+- [NO] CLE 4th & 1 push at the line vs the NO short-yardage front.
+- [NYG] NYG defense: 3rd-down conv allowed 36.1% (n=148), avg 3rd-down distance forced 7.2, blitz rate 37.1%, pressure rate 12.2%, 3rd-down pressure 16.2%, avg box vs run 6.69.
+- [NYG] NYG 2nd & 10 run up the middle with NO defenders flowing; short gain.
+- [NYJ] NYJ defense: 3rd-down conv allowed 36.0% (n=161), avg 3rd-down distance forced 6.4, blitz rate 35.1%, pressure rate 14.4%, 3rd-down pressure 14.2%, avg box vs run 6.67.
+- [PHI] PHI defense: 3rd-down conv allowed 38.2% (n=174), avg 3rd-down distance forced 7.4, blitz rate 25.1%, pressure rate 11.8%, 3rd-down pressure 15.0%, avg box vs run 6.44.
+- [PHI] NYG 1st & 10 run into PHI's 7-8 man front.
+- [PIT] PIT defense: 3rd-down conv allowed 31.7% (n=145), avg 3rd-down distance forced 7.4, blitz rate 29.0%, pressure rate 14.0%, 3rd-down pressure 17.4%, avg box vs run 6.62.
+- [PIT] CLE 2nd & goal at 6-13: PIT goal-line front holds.
+- [PIT] CLE 2nd & 9 trailing 6-27: PIT pass rush in the pocket.
+- [SEA] SEA defense: 3rd-down conv allowed 31.8% (n=158), avg 3rd-down distance forced 6.6, blitz rate 23.0%, pressure rate 18.6%, 3rd-down pressure 26.6%, avg box vs run 6.48.
+- [SEA] SF 3rd & 5: SEA defenders converge on the SF QB short of the sticks: 3rd-down stop via pressure/rally.
+- [SEA] ARI 3rd down: SEA rusher on the ARI QB (3RD graphic).
+- [SF] SF defense: 3rd-down conv allowed 39.7% (n=156), avg 3rd-down distance forced 7.4, blitz rate 29.7%, pressure rate 15.1%, 3rd-down pressure 20.0%, avg box vs run 6.60.
+- [SF] SEA 4th-down snap late with SF up 29-26; pile at the line.
+- [SF] WAS 1st & 10 trailing 3-20: SF's 4-man front gets into the backfield.
+- [TB] TB defense: 3rd-down conv allowed 34.3% (n=143), avg 3rd-down distance forced 6.7, blitz rate 43.0%, pressure rate 13.1%, 3rd-down pressure 17.7%, avg box vs run 6.78.
+- [TEN] TEN defense: 3rd-down conv allowed 41.6% (n=137), avg 3rd-down distance forced 7.0, blitz rate 25.4%, pressure rate 12.1%, 3rd-down pressure 19.6%, avg box vs run 6.50.
+- [WAS] WAS defense: 3rd-down conv allowed 38.2% (n=152), avg 3rd-down distance forced 6.4, blitz rate 43.6%, pressure rate 14.8%, 3rd-down pressure 18.6%, avg box vs run 6.58.
+- [WAS] Goal-line pile, WAS defenders stacking LA's short-yardage run.
+- [WAS] LA 3rd & 4 from shotgun vs WAS 6-man front.

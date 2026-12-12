@@ -1,0 +1,198 @@
+{
+ "game_id": "2026_08_LAC_LA",
+ "week": 8,
+ "away": "LAC",
+ "home": "LA",
+ "score": "LAC 9.0 - LA 24.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261102_Los_Angeles_Chargers_vs_Los_Angeles_Rams_Game_Highlights_2026_NFL_Season_Week_.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 836.3
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   8.5,
+   68.5,
+   118.5,
+   166.5,
+   208.5,
+   256.5,
+   302.5,
+   344.5,
+   392.5,
+   450.5,
+   526.5,
+   568.5,
+   648.5,
+   712.5,
+   770.5,
+   820.5
+  ],
+  "wide_shot_share": 0.624,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261102_Los_Angeles_Chargers_vs_Los_Angeles_Rams_Game_Highlights_2026_NFL_Season_Week_.mp4",
+  "observations": [
+   {
+    "t": 450,
+    "obs": "LA TE (#89) after a catch tackled by LAC defenders on 2nd & 10.",
+    "topics": [
+     "f_receiving_te",
+     "h_te_susceptibility"
+    ],
+    "team": "LAC"
+   },
+   {
+    "t": 568,
+    "obs": "LAC 1st & 10 trailing 9-17: LA defense in two-deep zone.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "LA 10-9, 17-9 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Z5w0O7Jprdk",
+  "published_at_utc": "2026-11-02T00:13:34Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offensive Concept**: Quick perimeter hitch/flat off play-action rollout to Puka Nacua."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure**: Chargers rush 4 with a simulated blitz front; Stafford receives a clean initial pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept & Turnovers**: Stafford targets an out route/deep sideline pass intended for Konata Mumpfield. Cornerback Tarheeb Still (#4) jumps underneath in trail/zone coverage for the **Interception**."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure**: Rams run an interior twist (stunt). Herbert attempts to deliver quickly down the left boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept**: Shotgun formation, 1st & 10. Quick receiver drag/crosser to Nacua underneath man-match coverage, picked up for an 8-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure**: Herbert climbs the pocket under pressure off the right edge; steps through vertical interior lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection/Pressure**: Interior blitz/stunt by Braden Fiske; Herbert drifts left to evade unblocked edge/gap pressure, firing a strike to Quentin Johnston breaking back towards the sideline for a 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "Short-Yardage Run**: 3rd & 1 at the RAM 16. Power dive run up the A-gap by Kimani Vidal/Hampton; stopped short by Tyler Davis and interior defensive line penetration (leading to Chargers FG at 02:24)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Rush**: 4-man pressure by Chargers; Tuli Tuipulotu sheds his blocker from the backside edge/interior to trip Stafford for a sack/loss on 2nd down."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass & Route**: Deep crosser down the right sideline to tight end Charlie Kolar for an **uncontested 23-yard explosive gain**."
+   },
+   {
+    "label": "unknown",
+    "text": "Run Scheme**: Between-the-tackles inside zone/duo to Vidal. Rams front (Braden Fiske & Aaron Donald) collapse interior gaps, yielding negligible yardage and forcing 4th down (Chargers FG at 03:41)."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept**: Pre-snap motion by Nacua into the flat. Quick swing screen; stopped just shy of the goal line by Tony Jefferson."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LAC": {
+    "plays": 60,
+    "epa_play": -0.275,
+    "success": 0.3,
+    "third_down": "6/17",
+    "pressure_rate_allowed": 0.105,
+    "blitz_rate_faced": 0.289,
+    "rush_ypc": 2.41,
+    "avg_box_vs_run": 6.82,
+    "play_action_rate": 0.184,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:04",
+      "down": 3,
+      "yds": 54,
+      "desc": "(:04) (Shotgun) 10-J.Herbert pass deep right to 15-L.McConkey to LA 1 for 54 yards (35-J.Watson; 5-K.Kinchens)."
+     },
+     {
+      "qtr": 1,
+      "clock": "03:55",
+      "down": 1,
+      "yds": 30,
+      "desc": "(3:55) 10-J.Herbert pass short left to 15-L.McConkey to LA 35 for 30 yards (37-Q.Lake)."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:26",
+      "down": 1,
+      "yds": 21,
+      "desc": "(8:26) 10-J.Herbert pass deep middle to 1-Q.Johnston to LAC 41 for 21 yards (48-O.Speights; 37-Q.Lake)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:32",
+      "down": 1,
+      "yds": 20,
+      "desc": "(12:32) (Shotgun) 10-J.Herbert pass short right to 88-C.Kolar pushed ob at LA 35 for 20 yards (3-K.Curl)."
+     }
+    ]
+   },
+   "LA": {
+    "plays": 54,
+    "epa_play": 0.003,
+    "success": 0.463,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.074,
+    "blitz_rate_faced": 0.259,
+    "rush_ypc": 4.78,
+    "avg_box_vs_run": 7.22,
+    "play_action_rate": 0.259,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:29",
+      "down": 2,
+      "yds": 40,
+      "desc": "(1:29) (No Huddle, Shotgun) 9-M.Stafford pass deep left to 8-T.Atwell to LAC 17 for 40 yards (4-T.Still)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:48",
+      "down": 1,
+      "yds": 23,
+      "desc": "(10:48) 24-B.Corum up the middle for 23 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:22",
+      "down": 1,
+      "yds": 13,
+      "desc": "(13:22) 24-B.Corum up the middle pushed ob at LA 45 for 13 yards (27-R.Mickens)."
+     }
+    ]
+   }
+  }
+ }
+}

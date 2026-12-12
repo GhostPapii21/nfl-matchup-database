@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_08_LV_NYJ",
+ "week": 8,
+ "away": "LV",
+ "home": "NYJ",
+ "score": "LV 38.0 - NYJ 33.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Las_Vegas_Raiders_vs._New_York_Jets_Game_Highlights_NFL_2026_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 939.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   20.5,
+   102.5,
+   166.5,
+   224.5,
+   282.5,
+   350.5,
+   398.5,
+   480.5,
+   538.5,
+   582.5,
+   632.5,
+   678.5,
+   722.5,
+   792.5,
+   848.5,
+   932.5
+  ],
+  "wide_shot_share": 0.504,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Las_Vegas_Raiders_vs._New_York_Jets_Game_Highlights_NFL_2026_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 678,
+    "obs": "NYJ goal-line run into a pile of LV defenders (NYJ 30).",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "NYJ"
+   },
+   {
+    "t": 582,
+    "obs": "NYJ ball carrier breaking an LV tackle in the open field.",
+    "topics": [
+     "b_rb_production",
+     "c_strengths_weaknesses"
+    ],
+    "team": "LV"
+   }
+  ],
+  "summary": "NYJ 23-21, 30-21 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "-fuyn2BZZAI",
+  "published_at_utc": "2026-11-01T21:45:39Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, rushing lanes, route concepts, pressure, protection, red zone situations, and explosive plays from the provided game footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:13 \u2013 00:27 | Play-Action Pass / Deep Out (Explosive Pass)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Jets show single-back under center, 12 personnel. Heavy play-action fake to RB Braelon Allen (#0) to pull linebackers downhill."
+   },
+   {
+    "label": "unknown",
+    "text": "00:28 \u2013 00:40 | Outside Zone Toss"
+   },
+   {
+    "label": "unknown",
+    "text": "Blocking Lane:** Front-side seal by tight end and tackle; Allen hits the C/D gap outside perimeter for an explosive 21-yard run down to the LV 24."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Pre-snap jet motion with Wilson left-to-right. Sprint/rollout right concept targeting TE Kylen Granson/Chigoziem Okonkwo (#16)."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Raiders in shotgun, 11 personnel. Standard 5-man pass protection against a 4-man rush."
+   },
+   {
+    "label": "unknown",
+    "text": "01:47 \u2013 02:22 | Goal Line Red Zone: TE Crossing Route (Touchdown)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Heavy 13 personnel looks condensed near the line. TE Brock Bowers (#89) lines up as an attached tight end, releases across the formation on a shallow crossing/drag route under the underneath defenders."
+   },
+   {
+    "label": "unknown",
+    "text": "03:28 \u2013 03:39 | Edge Pressure / Sack"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Raiders 3rd & 2 in shotgun."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Jets show 5-man pressure. Edge rusher Will McDonald IV (#99) dips underneath the left tackle's punch, generating rapid edge penetration to record the sack."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LV": {
+    "plays": 61,
+    "epa_play": 0.23,
+    "success": 0.541,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.467,
+    "rush_ypc": 3.13,
+    "avg_box_vs_run": 6.77,
+    "play_action_rate": 0.433,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 45,
+      "desc": "(15:00) (Shotgun) 8-K.Cousins pass short left to 2-A.Jeanty to NYJ 13 for 45 yards (44-J.Sherwood; 29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 3,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 27,
+      "desc": "(15:00) 8-K.Cousins pass deep middle to 89-B.Bowers to NYJ 38 for 27 yards (6-D.Belton)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:59",
+      "down": 1,
+      "yds": 23,
+      "desc": "(8:59) (Shotgun) 8-K.Cousins pass short middle to 89-B.Bowers to NYJ 7 for 23 yards (6-D.Belton; 29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:39",
+      "down": 2,
+      "yds": 15,
+      "desc": "(13:39) 4-M.Washington left end pushed ob at NYJ 19 for 15 yards (44-J.Sherwood)."
+     }
+    ]
+   },
+   "NYJ": {
+    "plays": 64,
+    "epa_play": 0.17,
+    "success": 0.516,
+    "third_down": "4/11",
+    "pressure_rate_allowed": 0.079,
+    "blitz_rate_faced": 0.237,
+    "rush_ypc": 6.23,
+    "avg_box_vs_run": 6.54,
+    "play_action_rate": 0.237,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "06:11",
+      "down": 1,
+      "yds": 47,
+      "desc": "(6:11) (Shotgun) 7-G.Smith pass deep left to 15-A.Mitchell to LV 13 for 47 yards (31-T.Stukes)."
+     },
+     {
+      "qtr": 1,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 31,
+      "desc": "(15:00) 7-G.Smith pass deep left to 5-G.Wilson to LV 34 for 31 yards (31-T.Stukes). LV-26-D.Porter was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:42",
+      "down": 2,
+      "yds": 24,
+      "desc": "(8:42) (Shotgun) 0-B.Allen up the middle to LV 21 for 24 yards (3-T.Johnson; 5-E.Stokes)."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:09",
+      "down": 1,
+      "yds": 22,
+      "desc": "(9:09) 7-G.Smith pass deep left to 16-K.Sadiq to LV 21 for 22 yards (44-T.Eichenberg)."
+     }
+    ]
+   }
+  }
+ }
+}

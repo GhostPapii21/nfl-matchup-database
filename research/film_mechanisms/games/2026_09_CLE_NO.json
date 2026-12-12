@@ -1,0 +1,204 @@
+{
+ "game_id": "2026_09_CLE_NO",
+ "week": 9,
+ "away": "CLE",
+ "home": "NO",
+ "score": "CLE 22.0 - NO 23.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Cleveland_Browns_vs._New_Orleans_Saints_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1193.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   22.5,
+   100.5,
+   182.5,
+   274.5,
+   342.5,
+   414.5,
+   484.5,
+   572.5,
+   640.5,
+   704.5,
+   778.5,
+   872.5,
+   938.5,
+   1022.5,
+   1100.5,
+   1188.5
+  ],
+  "wide_shot_share": 0.743,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Cleveland_Browns_vs._New_Orleans_Saints_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 778,
+    "obs": "CLE 4th & 1 push at the line vs the NO short-yardage front.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "NO"
+   },
+   {
+    "t": 704,
+    "obs": "CLE 2nd & 6 run into NO front with 7 in the box.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "CLE"
+   }
+  ],
+  "summary": "CLE 6-3, NO 9-13 late on the scorebug (low-scoring).",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "yidVkmPmxcU",
+  "published_at_utc": "2026-11-08T21:44:20Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analytical breakdown of observed tactics, rushing lanes, pass coverage/routes, pressure/protection schemes, and explosive plays directly visible in the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:48 \u2013 00:54**: Off-tackle / outside zone run to the left by Estim\u00e9. Left tackle seals the edge, opening the perimeter lane to create an explosive 17-yard gain into the secondary."
+   },
+   {
+    "label": "unknown",
+    "text": "06:16 \u2013 06:23**: Judkins downhill carry inside the red zone; cuts through the right C-gap off tight end blocking, breaking a tackle at the 7 to reach the 3-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "17:40 \u2013 17:52**: Alvin Kamara on an inside zone stretch; presses the line, locates an open B-gap lane to the right side, and cuts upfield for a chunk first-down gain."
+   },
+   {
+    "label": "unknown",
+    "text": "18:20 \u2013 18:26**: Red zone corner/fade route to Juwan Johnson in the back corner of the end zone against man coverage for a touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "3. Pressure & Protection Breakdown"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure*: New Orleans sends internal linebacker pressure on 3rd & 7."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure*: Cleveland defensive tackle Mike Hall Jr. generates an interior bull rush on a 4-man standard rush, breaking the Saints' center/guard pocket pocket to record a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure*: Saints edge Chase Young applies immediate pressure from the edge; Sanders attempts to scramble outside, but defensive tackle Bryan Bresee / Carl Granderson cleans up for the sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure*: Red zone pressure from Chase Young off the left edge, collapsing the blindside pocket for a sack on 2nd & Goal."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure*: Chase Young wins again around the edge, hitting Sanders\u2019 arm during the release to force an incomplete pass on 3rd & Goal."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic*: Corner/nickel blitz. Myles Harden enters unblocked from the slot off the offensive right edge, bringing down Shough untouched for a sack."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 70,
+    "epa_play": -0.017,
+    "success": 0.371,
+    "third_down": "8/18",
+    "pressure_rate_allowed": 0.227,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 2.77,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.114,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:33",
+      "down": 1,
+      "yds": 64,
+      "desc": "(5:33) (Shotgun) 2-S.Sanders pass deep right to 1-K.Concepcion for 64 yards, TOUCHDOWN [55-K.Elliss]."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:15",
+      "down": 1,
+      "yds": 60,
+      "desc": "(11:15) (Shotgun) 2-S.Sanders pass deep right to 12-D.Boston pushed ob at NO 3 for 60 yards (1-K.McKinstry)."
+     },
+     {
+      "qtr": 5,
+      "clock": "01:11",
+      "down": 3,
+      "yds": 39,
+      "desc": "(1:11) (Shotgun) 2-S.Sanders pass short right to 44-H.Fannin for 39 yards, TOUCHDOWN [1-K.McKinstry]."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:41",
+      "down": 3,
+      "yds": 30,
+      "desc": "(:41) (Shotgun) 2-S.Sanders pass deep left to 3-J.Jeudy to NO 40 for 30 yards (22-M.Emerson) [99-C.Young]."
+     }
+    ]
+   },
+   "NO": {
+    "plays": 74,
+    "epa_play": -0.001,
+    "success": 0.459,
+    "third_down": "7/16",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.208,
+    "rush_ypc": 4.27,
+    "avg_box_vs_run": 6.54,
+    "play_action_rate": 0.229,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "09:41",
+      "down": 2,
+      "yds": 52,
+      "desc": "(9:41) (Shotgun) 6-T.Shough pass deep middle to 19-B.Brown to CLE 11 for 52 yards (33-R.Hickman). The ball spot was assisted by replay."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:29",
+      "down": 3,
+      "yds": 36,
+      "desc": "(1:29) (Shotgun) 6-T.Shough pass deep right to 12-C.Olave to NO 44 for 36 yards (26-M.Harden)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:17",
+      "down": 1,
+      "yds": 33,
+      "desc": "(1:17) (No Huddle, Shotgun) 6-T.Shough pass deep left to 12-C.Olave pushed ob at CLE 10 for 33 yards (7-T.Campbell; 28-E.McNeil-Warren)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:17",
+      "down": 1,
+      "yds": 18,
+      "desc": "(11:17) 66-W.Sherman reported in as eligible. 30-A.Estime left guard to CLE 31 for 18 yards (49-C.Schwesinger)."
+     }
+    ]
+   }
+  }
+ }
+}

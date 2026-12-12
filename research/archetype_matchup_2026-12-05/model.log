@@ -1,0 +1,31 @@
+494 receiving-yards main lines, all scored out of sample
+
+== Log loss (lower is better), held wk11-12 | dev wk8-10 | all ==
+  p_fanduel              [0.6931, 0.6852, 0.6893]
+  p_market_refit         [0.6932, 0.6966, 0.6948]
+  p_logit_interactions   [0.71, 0.71, 0.71]
+  p_gbm                  [0.7644, 0.7314, 0.7484]
+
+== Betting policies at the main line (model: bet when it differs from FanDuel no-vig by 6%+) ==
+  every over                                           over 49% n494 ROI -8% [-0.15, 0.002] | under -
+                                                        held: over 47% n255 ROI -11% [-0.213, -0.013] | under -
+  every under                                          over - | under 52% n264 ROI -2% [-0.118, 0.075]
+                                                        held: over - | under 53% n255 ROI -0% [-0.107, 0.092]
+  PR 209 engine actions (step up = over, fade = under) over 60% n48 ROI +12% [-0.086, 0.307] | under 52% n103 ROI -3% [-0.192, 0.124]
+                                                        held: over 54% n26 ROI +1% [-0.296, 0.254] | under 54% n97 ROI +1% [-0.151, 0.158]
+  tier x defense rules (rules.py)                      over 64% n165 ROI +19% [0.091, 0.298] | under 64% n64 ROI +21% [0.058, 0.351]
+                                                        held: over 65% n82 ROI +22% [0.095, 0.34] | under 64% n64 ROI +21% [0.06, 0.352]
+  interaction logistic                                 over 50% n155 ROI -5% [-0.183, 0.08] | under 55% n77 ROI +3% [-0.093, 0.149]
+                                                        held: over 46% n76 ROI -13% [-0.343, 0.047] | under 55% n75 ROI +3% [-0.095, 0.155]
+  gradient boosting                                    over 48% n183 ROI -9% [-0.219, 0.039] | under 56% n72 ROI +5% [-0.134, 0.231]
+                                                        held: over 42% n117 ROI -21% [-0.366, -0.057] | under 56% n70 ROI +5% [-0.152, 0.238]
+
+== Over hit at main by archetype x defense tier (all out of sample rows) ==
+def_tier  stingy (<215 pass yds/g)                 middle          leaky (250+)
+archetype                                                                      
+ALPHA          67% n9 (priced 50%)   59% n39 (priced 51%)  38% n13 (priced 50%)
+DEEP          50% n24 (priced 50%)   51% n69 (priced 50%)  34% n32 (priced 50%)
+MID           54% n24 (priced 51%)   48% n88 (priced 50%)  35% n26 (priced 51%)
+SHORT         59% n29 (priced 50%)  57% n104 (priced 50%)  30% n37 (priced 51%)
+
+GBM permutation importance (in-sample, all weeks): [('med_gap', np.float64(0.0557)), ('eg', np.float64(0.0342)), ('d_pass_yds_pg', np.float64(0.0328)), ('d_pass_att_pg', np.float64(0.0239)), ('mofo_pct', np.float64(0.0238)), ('tshare', np.float64(0.0216)), ('cov_fit', np.float64(0.0214)), ('avg_gap', np.float64(0.021)), ('d_expl_rate', np.float64(0.0167)), ('cv', np.float64(0.0155))]

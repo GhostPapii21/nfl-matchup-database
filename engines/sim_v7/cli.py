@@ -88,9 +88,11 @@ def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict |
 
 
 def game_config(game_id: str, as_of: str | None = None,
-                qb_scenario_file: str | None = None) -> tuple[dict, dict]:
+                qb_scenario_file: str | None = None, *, _validate_board=None) -> tuple[dict, dict]:
     path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
     b = json.load(open(path))
+    if _validate_board is not None:
+        _validate_board(b)
     g = b["game"]
     home, away = D.NV.get(g["home"], g["home"]), D.NV.get(g["away"], g["away"])
     hs, tot = b["market"].get("home_spread"), b["market"].get("total")
@@ -342,9 +344,35 @@ def _player_series(X: dict, ctx) -> dict:
     return res
 
 
+def _exact_team_score_status(X, cfg):
+    """A realized score must stay on football's integer lattice before settlement."""
+    keys = [f"{t}|{p}" for t in (cfg["home"], cfg["away"])
+            for p in ("pts", "q1", "q2", "q3", "q4")]
+    if any(k not in X for k in keys):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    arrays = [np.asarray(X[k], dtype=np.float64) for k in keys]
+    if any(x.ndim != 1 or x.shape != arrays[0].shape for x in arrays):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    if any(not x.size or not np.all(np.isfinite(x) & (x >= 0) & (x == np.floor(x)))
+           for x in arrays):
+        return "REFUSED_INVALID_TEAM_SCORE_DRAWS"
+    if any(not np.array_equal(arrays[i], sum(arrays[i+1:i+5])) for i in (0, 5)):
+        return "REFUSED_UNRECONCILED_TEAM_SCORE_DRAWS"
+    return "OK"
+
+
 def _game_records(X, cfg, fav, dog, lines):
     h, a = cfg["home"], cfg["away"]
     recs = []
+    status = _exact_team_score_status(X, cfg)
+    if status != "OK":
+        points = [f"{t}{p}_points" for t in (h, a)
+                  for p in ("", "_1h", "_q1", "_q2", "_q3", "_q4")]
+        return [dict(player_id=None, market=k, distribution=None, line_probabilities=[],
+                     execution_status=status)
+                for k in [*points, "total_points", "home_margin",
+                          *(f"q{i}_winner" for i in (1, 2, 3, 4)),
+                          "1h_winner", "game_winner_regulation"]]
     hq = np.stack([X[f"{h}|q{i}"] for i in (1, 2, 3, 4)], 1)
     aq = np.stack([X[f"{a}|q{i}"] for i in (1, 2, 3, 4)], 1)
     series = {f"{h}_points": X[f"{h}|pts"], f"{a}_points": X[f"{a}|pts"], "total_points": X[f"{h}|pts"] + X[f"{a}|pts"],
@@ -394,12 +422,10 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
     bags = {}
     for s, cell in cells.items():
         X = cell.get("X") or {}
-        if not X:
+        w = float(freq.get(s, 0.0))
+        if not X or w <= 0:
             continue
         series = key_series_fn(X)
-        w = float(freq.get(s, 0.0))
-        if w <= 0:
-            continue
         for k, v in series.items():
             bags.setdefault(k, []).append((w, np.asarray(v, dtype=np.float64)))
     out = []
@@ -419,19 +445,56 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
                   batch: int = 100_000, log=print, include_residual: bool = True,
-                  as_of: str | None = None, qb_scenario_file: str | None = None) -> dict:
+                  as_of: str | None = None, qb_scenario_file: str | None = None,
+                  lesson_recall: dict | None = None, require_lesson_recall: bool = False,
+                  forecast_at: str | None = None, kickoff: str | None = None,
+                  require_official_kickoff: bool = False, paired_archive_path=None) -> dict:
+    config_options = {}
+    archive_cells = []
+    if paired_archive_path is not None:
+        if not require_lesson_recall:
+            raise ValueError("paired archival requires protected pregame simulation")
+        from . import paired_archive
+
+        code_sha = paired_archive.clean_revision(D.REPO)
+    if require_lesson_recall:
+        from engines.autonomous_learning import stamp
+        from .lesson_gate import require_game_recall, validate_operational_board
+        require_game_recall(lesson_recall, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff)
+        if as_of is not None and stamp(as_of) != stamp(forecast_at):
+            raise ValueError("simulation as-of differs from the lesson recall forecast time")
+        as_of = forecast_at
+        config_options["_validate_board"] = lambda b: validate_operational_board(
+            b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
+            require_official=require_official_kickoff)
     t0 = time.time()
-    cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file)
+    cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file, **config_options)
+    draw_receipts = None
+    if require_lesson_recall:
+        from .lesson_draw import draw_for, recall_defenses
+        from .lesson_gate import LEDGER
+        _doc, draw_receipts, feats = recall_defenses(
+            game_id, forecast_at, kickoff, LEDGER,
+            require_validated_activation=require_official_kickoff,
+        )
+        cfg["lesson_draw"] = draw_for(draw_receipts, feats)
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
-        kickoff_utc=(board.get("weather") or {}).get("kickoff_utc"))
-    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch, calib=calib, log=log,
+        kickoff_utc=kickoff if require_lesson_recall else (board.get("weather") or {}).get("kickoff_utc"))
+    if require_lesson_recall:
+        calib_gate = CG.operational_bias_eligibility(calib, calib_gate, forecast_at=forecast_at)
+    bias_refused = require_lesson_recall and not calib_gate["eligible"]
+    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch,
+                      calib=None if bias_refused else calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual)
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
+    from .weather_context import build_weather_context
+    weather_context = build_weather_context(board)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1", "game_trigger_v1")
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1",
+                                "game_trigger_v1", weather_context["forecast_sha256"])
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
@@ -442,10 +505,19 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
                 records.append(dict(game_id=game_id, player_id=None, market="*", method=method, scenario=s, trial_count=0,
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
-                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=R["execution_status"]))
+                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
+                                    execution_status=("REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+                                                      if method == "bias" and bias_refused and calib
+                                                      else R["execution_status"])))
             continue
+        exact_scores = "OK"
+        skill_ids = [gs for ctx in ctxs.values() for gs, role in zip(ctx.players.gsis, ctx.players.role)
+                     if role != "QB"]
         for s, cell in R["cells"].items():
             X = cell["X"]
+            score_status = _exact_team_score_status(X, cfg)
+            if exact_scores == "OK" and score_status != "OK" and (R.get("scenario_frequency") or {}).get(s, 0) > 0:
+                exact_scores = score_status
             is_res = bool(cell.get("is_residual"))
             common = dict(game_id=game_id, method=method, scenario=s, trial_count=cell["trial_count"], seed=R["seed"],
                           input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=cell["execution_status"],
@@ -455,7 +527,13 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             bucket = residual_records if is_res else records
             for r in _game_records(X, cfg, run["fav"], run["dog"], lines):
                 cs = _calib_status(method, r["market"], calib, is_res)
-                bucket.append(dict(common, **r, calibration_status=cs))
+                bucket.append({**common, **r, "calibration_status": cs})
+            if not X:
+                continue
+            if paired_archive_path is not None and cell["execution_status"] == "OK" and score_status == "OK":
+                archive_cells.append((method, s, R["seed"], {
+                    gs: (X[f"{gs}|rushyds"], X[f"{gs}|recyds"]) for gs in skill_ids
+                }))
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     cs = _calib_status(method, mk, calib, is_res)
@@ -466,25 +544,38 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         def series_fn(X):
             out = {}
             h, a = cfg["home"], cfg["away"]
-            out[f"{h}_points"] = X[f"{h}|pts"]
-            out[f"{a}_points"] = X[f"{a}|pts"]
-            out["total_points"] = X[f"{h}|pts"] + X[f"{a}|pts"]
-            out["home_margin"] = X[f"{h}|pts"] - X[f"{a}|pts"]
+            if exact_scores == "OK":
+                out[f"{h}_points"] = X[f"{h}|pts"]
+                out[f"{a}_points"] = X[f"{a}|pts"]
+                out["total_points"] = X[f"{h}|pts"] + X[f"{a}|pts"]
+                out["home_margin"] = X[f"{h}|pts"] - X[f"{a}|pts"]
             for ctx in ctxs.values():
                 for (gs, mk), v in _player_series(X, ctx).items():
                     out[(gs, mk)] = v
             return out
+        if exact_scores != "OK":
+            for mk in (f"{cfg['home']}_points", f"{cfg['away']}_points", "total_points", "home_margin"):
+                unconditional_records.append(dict(game_id=game_id, player_id=None, market=mk,
+                    method=method, scenario="unconditional", seed=R["seed"], input_hash=input_hash,
+                    source_cutoff=SOURCE_CUTOFF, trial_count=sum(c["trial_count"] for c in R["cells"].values()),
+                    execution_status=exact_scores, distribution=None, line_probabilities=[],
+                    calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"))
+        unconditional_components = {}
+        archive_unconditional = (paired_archive_path is not None and include_residual and exact_scores == "OK"
+                                 and all(cell["execution_status"] == "OK" for cell in R["cells"].values()))
         for u in _unconditional_from_cells(R, series_fn):
             pid = u.get("player_id")
             mk = u["market"]
             draws = u.pop("draws", None)
+            if archive_unconditional and pid in skill_ids and mk in ("rush_yds", "rec_yds"):
+                unconditional_components.setdefault(pid, {})[mk] = draws
             lp = []
             if draws is not None and pid is not None:
                 lp = E.line_probs(draws, lines.get((pid, mk), []))
-            elif draws is not None and mk == "total_points" and "total" in lines:
+            elif draws is not None and exact_scores == "OK" and mk == "total_points" and "total" in lines:
                 lp = E.line_probs(draws, lines["total"]["lines"])
             row = dict(game_id=game_id, method=method, scenario="unconditional",
-                       trial_count=sum(c["trial_count"] for c in R["cells"].values()),
+                       trial_count=len(draws),
                        seed=R["seed"], input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
                        execution_status="OK", distribution=u["distribution"],
                        line_probabilities=lp,
@@ -501,7 +592,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 row.update(player_id=pid, player_name=nm, team=team, position=pos, market=mk)
             else:
                 row.update(player_id=None, market=mk)
+
             unconditional_records.append(row)
+        if unconditional_components:
+            archive_cells.append((method, "unconditional", R["seed"], {
+                gs: (parts["rush_yds"], parts["rec_yds"]) for gs, parts in unconditional_components.items()
+            }))
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
     price_comparison=BP.evaluate(board,game_id,unconditional_records,
@@ -509,6 +605,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     matchup_report = MI.build(board)
     meta = dict(engine=E.ENGINE_VERSION, matchup_intelligence=matchup_report,
                 matchup_intelligence_gate=matchup_report["gate"],
+                weather_execution=weather_context,
                 not_original_sim_v6=True, game=cfg, fav=run["fav"],
                 methods={m: run["results"][m].get("seconds") for m in methods},
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},
@@ -516,6 +613,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 probability_calibration_gate=calib_gate,
                 sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
+                                       else "REFUSED_UNVALIDATED_ARTIFACT" if bias_refused
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
                                           K=(calib or {}).get("K_selected"),
@@ -578,6 +676,17 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from . import ftn_blitz_target_profiles as FTN
     meta["ftn_blitz_target_profiles"] = FTN.build(game_id,board)
     meta["orchestrator_trigger"] = OC.build(board, ctxs, matchup_report, ftn_profile=meta["ftn_blitz_target_profiles"])
+    if require_lesson_recall:
+        meta["lesson_recall"] = lesson_recall
+        meta["lesson_draw"] = cfg.get("lesson_draw")
+        meta["lesson_draw_recall"] = draw_receipts
+        meta["projection_ready"] = False
+    if paired_archive_path is not None:
+        meta["paired_archive"] = paired_archive.write(
+            paired_archive_path, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
+            source_cutoff=SOURCE_CUTOFF, input_hash=input_hash, code_sha=code_sha, cells=archive_cells,
+        )
+    meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records)
 
@@ -652,27 +761,60 @@ def _receiver_breakdown(doc: dict, out_dir: str, matchup_md: str | None) -> dict
 
 def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
     """Sunday-stack receipt: 3 methods x 3 primary scenarios x n_required, residual separate."""
+    if type(n_required) is not int or n_required <= 0:
+        raise ValueError("required accepted trials must be a positive integer")
+    meta = doc.get("meta") or {}
+    game_id = (meta.get("game") or {}).get("game_id")
+    gate = meta.get("probability_calibration_gate") or {}
+    bias_eligible = (gate.get("eligible") is True
+                     and meta.get("bias_reweighting_mode") == "MATCHING_ENGINE_JOINT_PIT"
+                     and gate.get("engine") == gate.get("artifact_engine") == meta.get("engine")
+                     and bool(meta.get("engine")))
     primary = {}
+    refusals = {}
     residual = {}
     for r in doc.get("records") or []:
-        if r.get("market") != "total_points":
-            continue
-        primary[(r["method"], r["scenario"])] = r
+        key = (r.get("method"), r.get("scenario"))
+        if r.get("market") == "total_points":
+            primary.setdefault(key, []).append(r)
+        elif r.get("market") == "*" and str(r.get("execution_status", "")).startswith("REFUSED"):
+            refusals[key] = r["execution_status"]
     for r in doc.get("residual_records") or []:
         if r.get("market") != "total_points":
             continue
         residual[(r["method"], r["scenario"])] = r
+    expected_keys = [(m, s) for m in E.METHODS for s in E.PRIMARY_SCENARIOS]
+    hashes = {r.get("input_hash") for key in expected_keys for r in primary.get(key, [])}
+    cutoffs = {r.get("source_cutoff") for key in expected_keys for r in primary.get(key, [])}
     cells = []
-    ok = True
-    for m in E.METHODS:
-        for s in E.PRIMARY_SCENARIOS:
-            row = primary.get((m, s))
-            trials = (row or {}).get("trial_count", 0) or 0
-            status = (row or {}).get("execution_status", "MISSING")
-            if trials < n_required or status != "OK":
-                ok = False
-            cells.append(dict(method=m, scenario=s, trial_count=trials, status=status,
-                              acceptance_rate=(row or {}).get("scenario_acceptance_rate")))
+    for m, s in expected_keys:
+        rows = primary.get((m, s), [])
+        row = rows[0] if len(rows) == 1 else {}
+        trials = row.get("trial_count", 0)
+        status = row.get("execution_status", refusals.get((m, s), "MISSING"))
+        if len(rows) > 1:
+            status = "REFUSED_DUPLICATE_PRIMARY_CELL"
+        elif row and (m, s) in refusals:
+            status = "REFUSED_CONTRADICTORY_PRIMARY_CELL"
+        elif status == "OK":
+            if type(trials) is not int or trials != n_required:
+                status = "REFUSED_WRONG_ACCEPTED_TRIAL_COUNT"
+            elif (not game_id or row.get("game_id") != game_id or row.get("player_id") is not None
+                  or row.get("is_residual") is not False):
+                status = "REFUSED_WRONG_PRIMARY_CELL_SCOPE"
+            elif (len(hashes) != 1 or not row.get("input_hash")
+                  or len(cutoffs) != 1 or not row.get("source_cutoff")):
+                status = "REFUSED_INCONSISTENT_PRIMARY_CELL_INPUTS"
+            elif (type(row.get("seed")) is not int
+                  or type(row.get("raw_trials_generated")) is not int
+                  or row["raw_trials_generated"] < trials
+                  or not row.get("distribution")):
+                status = "REFUSED_MISSING_PRIMARY_CELL_EVIDENCE"
+            elif m == "bias" and not bias_eligible:
+                status = "REFUSED_BIAS_NOT_CALIBRATED"
+        cells.append(dict(method=m, scenario=s, trial_count=trials, status=status,
+                          acceptance_rate=row.get("scenario_acceptance_rate")))
+    ok = all(c["status"] == "OK" for c in cells)
     res_cells = []
     for m in E.METHODS:
         row = residual.get((m, E.RESIDUAL_SCENARIO))
@@ -696,9 +838,9 @@ def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
         "scenario_frequency_by_method": doc.get("meta", {}).get("scenario_frequency_by_method"),
         "defensive_integration": doc.get("meta", {}).get("defensive_integration"),
         "calibration": doc.get("meta", {}).get("calibration_artifact"),
-        "input_hash": (doc.get("records") or [{}])[0].get("input_hash"),
-        "source_cutoff": SOURCE_CUTOFF,
-        "game_id": doc.get("meta", {}).get("game", {}).get("game_id"),
+        "input_hash": next(iter(hashes)) if len(hashes) == 1 else None,
+        "source_cutoff": next(iter(cutoffs)) if len(cutoffs) == 1 else None,
+        "game_id": game_id,
         "runtime_seconds": doc.get("meta", {}).get("runtime_seconds"),
     }
 
@@ -716,6 +858,7 @@ def main(argv=None):
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
+    r.add_argument("--archive-paired-draws", action="store_true", help="write immutable paired Parquet draws")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
@@ -743,8 +886,20 @@ def main(argv=None):
     for gid in games:
         t0 = time.time()
         try:
+            from .lesson_gate import receipt_for_board
+            board_path = os.path.join(D.REPO, "dashboard", "data", f"{gid}.json")
+            if not os.path.isfile(board_path):
+                raise FileNotFoundError(f"pregame board missing: {board_path}")
+            with open(board_path) as board_file:
+                board = json.load(board_file)
+            receipt, forecast_at, kickoff = receipt_for_board(
+                gid, board, a.as_of, repo=D.REPO)
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file)
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
+                                lesson_recall=receipt, require_lesson_recall=True,
+                                forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True,
+                                paired_archive_path=(os.path.join(a.out, f"{gid}.paired-draws.parquet")
+                                                     if a.archive_paired_draws else None))
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_01_MIA_LV",
+ "week": 1,
+ "away": "MIA",
+ "home": "LV",
+ "score": "MIA 13.0 - LV 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "bi4dvOh4tPA",
+  "published_at_utc": "2026-09-14T00:12:21Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end generates outside pressure, forcing an on-time rhythm release."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Miami executes zone coverage underneath; the underneath zone sits on the shallow crosser, vacating the intermediate window behind it."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Pressure Origin:** Miami rushes 4; Raiders standard 5-man line protection."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man-to-man coverage underneath on the running back."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Raiders matched in man coverage downfield with backs turned to the passer, delaying pursuit against the scramble."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count & Protection:** Miami rushes 4; Raiders offensive line sells play-action to the right."
+   },
+   {
+    "label": "observed",
+    "text": "Visible Route / Tactical Concept:** Play-action fake induces linebackers forward; Jeanty releases softly into the left flat on a screen/swing route with open grass."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Pure play-action constraint call designed to exploit aggressive run-fill tendencies in the red zone."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Inside zone with designed cutback read."
+   },
+   {
+    "label": "observed",
+    "text": "10:54:** 3rd & 6; Raiders execute a 4-man pass rush. Edge rusher Maxx Crosby creates inward-driving edge pressure from the offensive left, collapsing the pocket to record the sack."
+   },
+   {
+    "label": "observed",
+    "text": "11:29:** 3rd & 10; Raiders send 5 rushers (blitz pressure through interior A/B gaps combined with edge collapse by Crosby and Kwity Paye). Pocket folds completely with no rushing lane available."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Note: All observations are strictly limited to visible broadcast angles within these highlight sequences; full-game play-calling tendencies, blitz percentages, and coverage split rates cannot be extrapolated."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIA": {
+    "plays": 55,
+    "epa_play": -0.16,
+    "success": 0.382,
+    "third_down": "2/10",
+    "pressure_rate_allowed": 0.225,
+    "blitz_rate_faced": 0.15,
+    "rush_ypc": 2.33,
+    "avg_box_vs_run": 7.0,
+    "play_action_rate": 0.125,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:21",
+      "down": 2,
+      "yds": 30,
+      "desc": "(5:21) (Shotgun) 2-M.Willis pass deep middle to 6-M.Washington to LV 44 for 30 yards (31-T.Stukes). LV-26-D.Porter was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:13",
+      "down": 2,
+      "yds": 30,
+      "desc": "(:13) (Shotgun) 2-M.Willis pass deep middle to 7-C.Douglas to LV 19 for 30 yards (7-Q.Walker)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:29",
+      "down": 1,
+      "yds": 25,
+      "desc": "(14:29) (Shotgun) 2-M.Willis pass deep right to 18-C.Bell to LV 27 for 25 yards (31-T.Stukes) [98-M.Crosby]."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:35",
+      "down": 2,
+      "yds": 25,
+      "desc": "(5:35) (Shotgun) 2-M.Willis pass deep right to 7-C.Douglas pushed ob at LV 22 for 25 yards (31-T.Stukes)."
+     }
+    ]
+   },
+   "LV": {
+    "plays": 65,
+    "epa_play": 0.0,
+    "success": 0.477,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.062,
+    "blitz_rate_faced": 0.312,
+    "rush_ypc": 4.03,
+    "avg_box_vs_run": 7.36,
+    "play_action_rate": 0.312,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "12:00",
+      "down": 2,
+      "yds": 21,
+      "desc": "(12:00) 8-K.Cousins pass deep left to 1-T.Tucker to MIA 24 for 21 yards (16-M.Taaffe) [94-J.Phillips]."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:27",
+      "down": 2,
+      "yds": 18,
+      "desc": "(3:27) 4-M.Washington left guard to MIA 28 for 18 yards (11-D.Trader)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:24",
+      "down": 2,
+      "yds": 15,
+      "desc": "(8:24) (Shotgun) 2-A.Jeanty right tackle to MIA 40 for 15 yards (23-Z.Anderson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:31",
+      "down": 1,
+      "yds": 11,
+      "desc": "(10:31) 2-A.Jeanty up the middle to LV 18 for 11 yards (3-C.Johnson; 4-J.Marshall)."
+     }
+    ]
+   }
+  }
+ }
+}

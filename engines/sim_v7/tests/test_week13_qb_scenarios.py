@@ -1,4 +1,5 @@
 """Week 13 QB inputs are independent, cutoff-checked, and unweighted."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -28,7 +29,8 @@ def _contains_numeric_probability(value):
 
 
 @pytest.mark.parametrize("scenario_id", sorted(EXPECTED))
-def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(monkeypatch, scenario_id):
+def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(
+        monkeypatch, scenario_id, historical_dashboard_board):
     game_id, expected_ids = EXPECTED[scenario_id]
     path = INPUTS / f"{scenario_id}.json"
     manifest = json.loads(path.read_text())
@@ -36,6 +38,12 @@ def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(mo
     assert manifest["source_cutoff"] == "2026-12-06"
     assert set(manifest["team_qbs"]) == set(expected_ids)
     assert not _contains_numeric_probability(manifest)
+    original = historical_dashboard_board(game_id)
+    roster = original["sources"]["rosters"]
+    assert roster["sha256"] == manifest["roster_snapshot"]["sha256"]
+    assert roster["retrieved_utc"] == manifest["roster_snapshot"]["retrieved_utc"]
+    with (ROOT / cli.ROSTER_2026).open("rb") as source:
+        assert hashlib.file_digest(source, "sha256").hexdigest() == roster["sha256"]
     monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-06")
     cfg, board = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path))
     assert cfg["starter_qb_ids"] == expected_ids

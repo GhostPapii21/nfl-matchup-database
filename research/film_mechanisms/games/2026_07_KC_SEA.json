@@ -1,0 +1,134 @@
+{
+ "game_id": "2026_07_KC_SEA",
+ "week": 7,
+ "away": "KC",
+ "home": "SEA",
+ "score": "KC 3.0 - SEA 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "dIfN83Krivs",
+  "published_at_utc": "2026-10-26T03:25:42Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an observational breakdown of the plays, tactics, rushing lanes, routes, pressures, and protections shown in the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Scheme:** KC in shotgun, single-back set. Kenneth Walker receives an inside handoff."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Seattle brings a standard 4-man rush with disciplined lane integrity."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Seattle under center, pre-snap orbit motion into a quick wide receiver screen to Jaxon Smith-Njigba to the right flat; picks up 5 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Route:** Empty backfield quick-game protection. Sam Darnold fires quickly to Smith-Njigba working a slant/in-breaking route over the middle, converting the first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Seattle motions Smith-Njigba across the formation. KC rushes 4 and drops into zone/man match coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Protection:** Seattle edge rusher gets inside push. Mahomes steps up through interior pressure and delivers off-platform to Justin Watson sitting in a soft spot over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Demarcus Lawrence applies edge heat from the blindside."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Explosive:** Mahomes drifts to the flat and lofts a touch throw across the field to Noah Gray leaking across intermediate zone coverage for a first-down explosive gain into Seattle territory."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Derick Hall generates interior penetration/hurry."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Darnold off play-action rolls right with rollout slide protection; completes deep down the right sideline to tight end AJ Barner, who makes a contested grab against boundary coverage for a 14-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Tactics:** Darnold works from shotgun against standard 4-man pressure. Hits Cooper Kupp on a sharp crossing route over the middle for a conversion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "KC": {
+    "plays": 53,
+    "epa_play": -0.115,
+    "success": 0.358,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.184,
+    "blitz_rate_faced": 0.237,
+    "rush_ypc": 2.4,
+    "avg_box_vs_run": 6.33,
+    "play_action_rate": 0.132,
+    "explosives": []
+   },
+   "SEA": {
+    "plays": 69,
+    "epa_play": 0.102,
+    "success": 0.478,
+    "third_down": "11/16",
+    "pressure_rate_allowed": 0.067,
+    "blitz_rate_faced": 0.267,
+    "rush_ypc": 3.49,
+    "avg_box_vs_run": 6.82,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "11:19",
+      "down": 3,
+      "yds": 33,
+      "desc": "(11:19) (Shotgun) 14-S.Darnold pass short middle to 11-J.Smith-Njigba to KC 20 for 33 yards (20-N.Williams; 17-A.Gilman)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:49",
+      "down": 3,
+      "yds": 28,
+      "desc": "(1:49) (Shotgun) 14-S.Darnold pass deep left to 11-J.Smith-Njigba pushed ob at KC 1 for 27 yards (5-M.Delane). The Replay Official reviewed the runner was out o"
+     },
+     {
+      "qtr": 2,
+      "clock": "00:35",
+      "down": 1,
+      "yds": 28,
+      "desc": "(:35) (Shotgun) 14-S.Darnold pass deep left to 11-J.Smith-Njigba ran ob at KC 2 for 28 yards."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:16",
+      "down": 1,
+      "yds": 21,
+      "desc": "(1:16) (Shotgun) 14-S.Darnold pass short middle to 11-J.Smith-Njigba to KC 43 for 21 yards (27-C.Conner)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "name": "FILM_LEARNING_GOVERNANCE",
+ "version": "1.0",
+ "adopted_et": "2026-12-10 00:00 ET (drafted Dec 9-10, 2026)",
+ "requested_by": "Rico (t1286u, Dec 9 2026)",
+ "refs": [
+  "NFL-98",
+  "NFL-99",
+  "NFL-100"
+ ],
+ "mode": "shadow_only",
+ "scope": {
+  "season": 2026,
+  "weeks": [
+   1,
+   12
+  ],
+  "teams": 32,
+  "inputs": [
+   "archived game film (GhostPapii21/nfl-film-archive release assets)",
+   "AI video-analysis text w01_w12_evidence.json",
+   "highlight captions",
+   "nflverse pbp",
+   "FTN charting",
+   "NGS",
+   "PFR advstats",
+   "snap counts",
+   "rosters",
+   "closed-loop breakout profiles"
+  ]
+ },
+ "required_topics": {
+  "a_breakout": {
+   "title": "Breakout games: what causes them and which player types have them (join existing loop breakout data)",
+   "per_team": true
+  },
+  "b_rb_production": {
+   "title": "RB production per team: what each RB does, how he is limited, how opponents limit him",
+   "per_team": true
+  },
+  "c_strengths_weaknesses": {
+   "title": "Strengths and weaknesses of every team",
+   "per_team": true
+  },
+  "d_defense_scheme": {
+   "title": "Defensive schemes and mechanisms incl. third-down conversion rates",
+   "per_team": true
+  },
+  "e_qb_mechanisms": {
+   "title": "QB roles, changes, mechanisms",
+   "per_team": true
+  },
+  "f_receiving_te": {
+   "title": "Receiving and tight-end mechanisms",
+   "per_team": true
+  },
+  "g_coverage_vs_team_type": {
+   "title": "Which coverages work vs which team types",
+   "per_team": true
+  },
+  "h_te_susceptibility": {
+   "title": "Why some defenses are TE-susceptible and others are not",
+   "per_team": true
+  },
+  "i_wr_100_yards": {
+   "title": "Why some WRs get 100-200 yards and others do not",
+   "per_team": true
+  },
+  "j_team_quality": {
+   "title": "Team-quality differentiators (e.g. DAL vs LAR)",
+   "per_team": true,
+   "required_pairs": [
+    [
+     "DAL",
+     "LA"
+    ]
+   ]
+  }
+ },
+ "teams": [
+  "ARI",
+  "ATL",
+  "BAL",
+  "BUF",
+  "CAR",
+  "CHI",
+  "CIN",
+  "CLE",
+  "DAL",
+  "DEN",
+  "DET",
+  "GB",
+  "HOU",
+  "IND",
+  "JAX",
+  "KC",
+  "LA",
+  "LAC",
+  "LV",
+  "MIA",
+  "MIN",
+  "NE",
+  "NO",
+  "NYG",
+  "NYJ",
+  "PHI",
+  "PIT",
+  "SEA",
+  "SF",
+  "TB",
+  "TEN",
+  "WAS"
+ ],
+ "lesson_schema": {
+  "required_fields": [
+   "lesson_id",
+   "topic",
+   "scope",
+   "mechanism",
+   "evidence",
+   "sample_size",
+   "status",
+   "applies_to_sims",
+   "walk_forward"
+  ],
+  "evidence_item_required": [
+   "source",
+   "pulled"
+  ],
+  "film_evidence_item_required": [
+   "game_id",
+   "asset",
+   "timestamp_s",
+   "observation"
+  ],
+  "allowed_status": [
+   "shadow_quarantined",
+   "insufficient_evidence"
+  ],
+  "applies_to_sims_must_be": false,
+  "insufficient_evidence_requires": [
+   "reason",
+   "needed_data"
+  ],
+  "numbers_rule": "No invented numbers. Every figure comes from a listed source with its pull time; missing = 'unknown', never 0."
+ },
+ "cycle_rules": [
+  "Every learning cycle must output, for each of the 10 topics, at least one league-level lesson AND one lesson per team (or an explicit insufficient_evidence record for that team/topic).",
+  "A cycle FAILS (weekly_loop rc=7; governance_check.py exit 7) if any topic is missing, any team is uncovered for a per-team topic, the DAL vs LA pair is missing, or any lesson breaks the schema.",
+  "Every film-available game in the window must have a per-game mechanism file recording film_analyzed=true/false and why; games without film are recorded data_only.",
+  "Lessons stay shadow_quarantined until a pre-registered walk-forward test (2026 wk14+, forward only) passes AND Rico approves in APPROVALS.json. No lesson changes sim_v7, weights, formulas, calibration, projection_ready or protocol files.",
+  "Film is post-game evidence only; never a pregame feature for the same game.",
+  "Coverage-shell claims need a film observation (game, timestamp) or an external labeled source; otherwise the shell is 'unknown'."
+ ],
+ "forbidden": [
+  "projection_ready changes",
+  "calibration_fitted_claim / full_integration_acceptance / production_validated / pristine_protocol_complete changes",
+  "editing evaluation/PRISTINE_EVALUATION_PROTOCOL.json or PROTOCOL_FREEZE.json",
+  "PFF login or credential storage",
+  "YouTube scraping where data exists",
+  "paid Odds API pulls"
+ ]
+}
