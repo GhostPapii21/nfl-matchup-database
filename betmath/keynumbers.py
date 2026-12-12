@@ -129,9 +129,11 @@ def half_point_value(pmf: Mapping[int, float], line: float) -> dict:
             "gain_points": dec(b) - dec(a)}
 
 
-def calibrate_to_market(pmf: Mapping[int, float], line: float, p_market_win_decisive: float, max_shift: float = 3.0) -> dict:
-    """Shift a margin pmf by a fractional number of points (mass split between neighbours) so the decisive
-    win probability at `line` matches the de-vigged market. Used to price alt lines off the sharp main line."""
+def calibrate_to_market(pmf: Mapping[int, float], line: float, p_market_win_decisive: float, max_shift: float = 3.0,
+                        kind: str = "side") -> dict:
+    """Shift a pmf by a fractional number of points (mass split between neighbours) so the decisive win probability
+    at `line` matches the de-vigged market. kind "side": margin pmf, win = side covering `line` (betting notation);
+    kind "total": total-points pmf, win = over `line`. Used to price alt lines off the sharp main line."""
     def shifted(d):
         lo_d = math.floor(d)
         frac = d - lo_d
@@ -143,7 +145,7 @@ def calibrate_to_market(pmf: Mapping[int, float], line: float, p_market_win_deci
         return out
 
     def gap(d):
-        s = side_probs(shifted(d), line)
+        s = side_probs(shifted(d), line) if kind == "side" else total_probs(shifted(d), line, "over")
         return s["win"] / (s["win"] + s["lose"]) - p_market_win_decisive
 
     lo, hi = -max_shift, max_shift
