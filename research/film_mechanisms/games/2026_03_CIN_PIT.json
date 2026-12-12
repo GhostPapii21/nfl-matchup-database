@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_CIN_PIT",
+ "week": 3,
+ "away": "CIN",
+ "home": "PIT",
+ "score": "CIN 27.0 - PIT 30.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "sqOhOfjHhaI",
+  "published_at_utc": "2026-09-27T20:41:23Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Empty/spread look. Standard dropback by Aaron Rodgers."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** None; clean pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Shotgun 3x1 set. Cincinnati brings a 4-man pressure with zone coverage behind it."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Explosive:** Roman Wilson runs a vertical seam/post route from the slot, stacking the defensive back and safety. Deep touchdown pass (40 yards)."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge rush collapses the pocket late, but Rodgers releases cleanly."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Under center, 11 personnel with pre-snap motion across the formation (Ja'Marr Chase)."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone / blast handoff to Chase Brown right up the A-gap/middle, finding open space between center and guard for a 12-yard explosive gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Shotgun, quick-game pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection & Pressure:** 4-man Pittsburgh rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Shotgun 3x1 set."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Scheme:** Red zone shotgun dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Pittsburgh defensive tackle pushes the pocket; Burrow steps up and scrambles slightly forward/right."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CIN": {
+    "plays": 57,
+    "epa_play": 0.236,
+    "success": 0.544,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.293,
+    "rush_ypc": 4.38,
+    "avg_box_vs_run": 6.25,
+    "play_action_rate": 0.244,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:39",
+      "down": 1,
+      "yds": 28,
+      "desc": "(:39) (Shotgun) 9-J.Burrow pass deep right to 5-T.Higgins for 28 yards, TOUCHDOWN [69-S.Joseph]."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:33",
+      "down": 4,
+      "yds": 25,
+      "desc": "(13:33) (Shotgun) 9-J.Burrow pass deep middle to 88-M.Gesicki for 25 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:21",
+      "down": 3,
+      "yds": 23,
+      "desc": "(10:21) (Shotgun) 9-J.Burrow pass short left to 81-D.Meyers pushed ob at PIT 28 for 23 yards (5-J.Ramsey; 20-R.Jenkins) [90-T.Watt]."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:11",
+      "down": 4,
+      "yds": 21,
+      "desc": "(10:11) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase pushed ob at PIT 21 for 21 yards (22-A.Samuel)."
+     }
+    ]
+   },
+   "PIT": {
+    "plays": 59,
+    "epa_play": 0.149,
+    "success": 0.492,
+    "third_down": "7/13",
+    "pressure_rate_allowed": 0.205,
+    "blitz_rate_faced": 0.179,
+    "rush_ypc": 6.4,
+    "avg_box_vs_run": 6.35,
+    "play_action_rate": 0.205,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "06:16",
+      "down": 1,
+      "yds": 47,
+      "desc": "(6:16) 8-A.Rodgers pass short right to 80-D.Washington to CIN 32 for 47 yards (29-K.Dugger)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:17",
+      "down": 3,
+      "yds": 38,
+      "desc": "(13:17) (Shotgun) 8-A.Rodgers pass deep left to 14-R.Wilson for 38 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:16",
+      "down": 1,
+      "yds": 35,
+      "desc": "(10:16) 30-J.Warren left end to CIN 30 for 35 yards (53-B.Mafe; 23-D.Hill). ** Injury Update: CIN-44-D.Knight has returned to the game."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 30,
+      "desc": "(14:55) 8-A.Rodgers pass short middle to 30-J.Warren to CIN 43 for 30 yards (27-J.Battle)."
+     }
+    ]
+   }
+  }
+ }
+}

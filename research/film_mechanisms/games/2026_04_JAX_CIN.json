@@ -1,0 +1,216 @@
+{
+ "game_id": "2026_04_JAX_CIN",
+ "week": 4,
+ "away": "JAX",
+ "home": "CIN",
+ "score": "JAX 22.0 - CIN 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Tee_Higgins_2026-10-04_Jacksonville_Jaguars_at_Cincinnati_Bengals.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 298.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   0.5,
+   16.5,
+   32.5,
+   54.5,
+   72.5,
+   88.5,
+   102.5,
+   120.5,
+   136.5,
+   170.5,
+   192.5,
+   204.5,
+   222.5,
+   252.5,
+   276.5,
+   290.5
+  ],
+  "wide_shot_share": 0.691,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Tee_Higgins_2026-10-04_Jacksonville_Jaguars_at_Cincinnati_Bengals.webm",
+  "observations": [
+   {
+    "t": 88,
+    "obs": "JAX 3rd & 9, shotgun with 3 receivers to one side; CIN shows two deep safeties (two-high shell visible).",
+    "topics": [
+     "g_coverage_vs_team_type",
+     "d_defense_scheme"
+    ],
+    "team": "CIN"
+   },
+   {
+    "t": 170,
+    "obs": "JAX 1st & 10 from under center with a tight formation and CIN loading 7-8 near the line: early-down run look.",
+    "topics": [
+     "b_rb_production",
+     "e_qb_mechanisms"
+    ],
+    "team": "JAX"
+   },
+   {
+    "t": 276,
+    "obs": "JAX 3rd & 10 shotgun; CIN rushes with 4-5 and the rest drop: CIN plays coverage on 3rd-and-long.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "CIN"
+   },
+   {
+    "t": 252,
+    "obs": "JAX 3rd & 10 completed into the middle of the field between CIN zone defenders (JAX 16, CIN 10).",
+    "topics": [
+     "g_coverage_vs_team_type",
+     "f_receiving_te"
+    ],
+    "team": "CIN"
+   }
+  ],
+  "summary": "Asset is a condensed CBS broadcast (many snaps with down & distance). JAX led 3-0, 13-10, 22-10. JAX moved the ball from shotgun spread on 3rd down and used heavy under-center looks on early downs.",
+  "limits": "Condensed broadcast; frames are wide shots but too small to count every defender."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "a2zogEoiXV0",
+  "published_at_utc": "2026-10-04T20:48:04Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Offensive Tactic:** Jacksonville runs an inside zone handoff to RB Bhayshul Tuten."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection & Pressure:** Cincinnati generates interior pressure; Myles Murphy disengages and sacks Trevor Lawrence."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Pass Concept:** Lawrence hits TE Brenton Strange on an intermediate dig/crosser over the middle, which turns into a catch-and-run for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Tactic:** Play-action/jet motion fake; Joe Burrow sets up in the pocket and hits WR Tee Higgins on an out route toward the right sideline for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Concept:** Burrow throws a quick perimeter screen/flat toss to WR Dontayvion Wicks/Andrei Iosivas (No. 81) on the left side; receiver breaks an initial tackle for a 15-yard first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Tactic:** Jet sweep handoff to Tee Higgins motioning across the backfield. Stopped just short on 3rd down."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Route:** Jacksonville brings a 5-man pressure. Burrow delivers under pressure to Chase running a quick intermediate in-route for the conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection/Pressure:** Play-action rollout; Jaguars defensive line collapses the edge; Arik Armstead sacks Burrow."
+   },
+   {
+    "label": "unknown",
+    "text": "Screen / Penalty:** Screen pass to Chase on the left perimeter. Jarrian Jones penalized for a facemask/horse-collar tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "4. Second Half Pressure, Coverage & Key Turnovers"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** DE Arik Armstead beats protection inside to record another sack on Burrow."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Touchdown:** Cincinnati sets up empty/spread; TE Mike Gesicki works a crossing route through the middle of the red-zone zone coverage, splitting the safeties for an 8-yard touchdown reception."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "JAX": {
+    "plays": 58,
+    "epa_play": 0.115,
+    "success": 0.448,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.219,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 4.35,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.281,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:49",
+      "down": 1,
+      "yds": 29,
+      "desc": "(5:49) 16-T.Lawrence pass short right to 19-J.Cameron pushed ob at CIN 3 for 29 yards (42-O.Burks)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:42",
+      "down": 1,
+      "yds": 25,
+      "desc": "(6:42) (Shotgun) 24-C.Rodriguez left guard for 25 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:25",
+      "down": 3,
+      "yds": 23,
+      "desc": "(6:25) (Shotgun) 16-T.Lawrence pass short middle to 85-B.Strange to JAX 34 for 23 yards (22-R.Yeast)."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:09",
+      "down": 2,
+      "yds": 22,
+      "desc": "(5:09) 16-T.Lawrence pass deep middle to 3-J.Meyers to CIN 41 for 22 yards (49-B.Carter)."
+     }
+    ]
+   },
+   "CIN": {
+    "plays": 76,
+    "epa_play": 0.025,
+    "success": 0.461,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.175,
+    "blitz_rate_faced": 0.175,
+    "rush_ypc": 1.38,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:58",
+      "down": 3,
+      "yds": 29,
+      "desc": "(1:58) (Shotgun) 9-J.Burrow pass deep right to 81-D.Meyers to CIN 49 for 29 yards (25-R.Lane)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:44",
+      "down": 1,
+      "yds": 29,
+      "desc": "(1:44) (Shotgun) 9-J.Burrow pass deep right to 82-M.Tinsley ran ob at CIN 46 for 29 yards."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 26,
+      "desc": "(15:00) (Shotgun) 9-J.Burrow pass deep right to 5-T.Higgins to JAX 10 for 26 yards (6-A.Johnson; 25-R.Lane)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_BAL_CAR",
+ "week": 11,
+ "away": "BAL",
+ "home": "CAR",
+ "score": "BAL 33.0 - CAR 35.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "wdlsXc0by8U",
+  "published_at_utc": "2026-11-22T21:30:45Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Baltimore lines up in shotgun with Derrick Henry flanking Jacoby Brissett. Carolina brings a four-man rush with an interior push."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Coverage:** Man coverage on the perimeter; incomplete pass intended for the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Bryce Young is operating deep in his own territory near the end zone. Mike Green (#15) beats the right edge/tackle inside to wrap up Young."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Play-action rollout look; Carolina shows single-high/man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "02:26 \u2013 02:35 | 2nd & 7 (Ravens Screen Execution)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Bubble/tunnel screen setup targeting the perimeter with pulling linemen in space; Panthers flow laterally to tackle short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Five-man rush collapses the pocket around Brissett. Brissett steps up, evades defensive tackle contact, and dumps a swing pass to Hill underneath for a chain-moving conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Quick glance/in route by Tetairoa McMillan over the middle vs. off-man coverage for an easy first-down catch and run."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Ravens send an interior blitz. Bryce Young hangs in the pocket and absorbs a hit just as he throws."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Direct snap to running back Chuba Hubbard, who flips the ball back to a sweeping Bryce Young (flea-flicker / reverse design). Young rolls right and lofts a touch pass over the defense to tight end Mitchell Evans in the corner of "
+   },
+   {
+    "label": "unknown",
+    "text": "04:12 \u2013 04:18 | 1st & 10 (Ravens Gap Scheme)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Lane:** Duo/Power run between the tackles for Derrick Henry, pushing the pile forward for an 8-yard interior gain."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "BAL": {
+    "plays": 65,
+    "epa_play": 0.092,
+    "success": 0.492,
+    "third_down": "4/11",
+    "pressure_rate_allowed": 0.119,
+    "blitz_rate_faced": 0.119,
+    "rush_ypc": 6.83,
+    "avg_box_vs_run": 6.26,
+    "play_action_rate": 0.333,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "11:30",
+      "down": 1,
+      "yds": 52,
+      "desc": "(11:30) (Shotgun) Direct snap to 22-D.Henry. 11-J.Brissett pass deep right to 7-R.Bateman for 52 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:17",
+      "down": 1,
+      "yds": 36,
+      "desc": "(12:17) 43-J.Hill up the middle to CAR 1 for 36 yards (24-W.Lee). FUMBLES (24-W.Lee), touched at CAR 1, ball out of bounds in End Zone, Touchback."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:08",
+      "down": 3,
+      "yds": 34,
+      "desc": "(3:08) (Shotgun) 11-J.Brissett pass deep right to 81-D.Walker pushed ob at CAR 19 for 34 yards (7-T.Moehrig)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:20",
+      "down": 2,
+      "yds": 26,
+      "desc": "(14:20) (Shotgun) 11-J.Brissett pass short left to 4-Z.Flowers pushed ob at BAL 48 for 26 yards (24-W.Lee)."
+     }
+    ]
+   },
+   "CAR": {
+    "plays": 68,
+    "epa_play": 0.059,
+    "success": 0.485,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.343,
+    "rush_ypc": 4.52,
+    "avg_box_vs_run": 6.3,
+    "play_action_rate": 0.257,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:52",
+      "down": 2,
+      "yds": 35,
+      "desc": "(:52) (Shotgun) 9-B.Young pass deep left to 18-J.Coker to BAL 23 for 35 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:44",
+      "down": 1,
+      "yds": 29,
+      "desc": "(8:44) 9-B.Young pass deep right to 4-T.McMillan pushed ob at BAL 43 for 29 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:00",
+      "down": 1,
+      "yds": 27,
+      "desc": "(7:00) (Shotgun) 9-B.Young pass deep middle to 88-D.Waller to BAL 4 for 27 yards (27-T.Tampa; 24-M.Starks)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:08",
+      "down": 1,
+      "yds": 26,
+      "desc": "(12:08) (Shotgun) 30-C.Hubbard right guard pushed ob at BAL 3 for 26 yards (2-N.Wiggins)."
+     }
+    ]
+   }
+  }
+ }
+}

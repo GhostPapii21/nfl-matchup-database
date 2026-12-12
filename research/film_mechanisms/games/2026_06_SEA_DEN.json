@@ -1,0 +1,191 @@
+{
+ "game_id": "2026_06_SEA_DEN",
+ "week": 6,
+ "away": "SEA",
+ "home": "DEN",
+ "score": "SEA 14.0 - DEN 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261016_Seattle_Seahawks_vs_Denver_Broncos_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1239.0
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   8.5,
+   98.5,
+   182.5,
+   264.5,
+   330.5,
+   406.5,
+   482.5,
+   548.5,
+   634.5,
+   728.5,
+   786.5,
+   884.5,
+   976.5,
+   1070.5,
+   1158.5,
+   1212.5
+  ],
+  "wide_shot_share": 0.522,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261016_Seattle_Seahawks_vs_Denver_Broncos_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 330,
+    "obs": "SEA 3rd & 4: DEN defenders bring the SEA ball carrier down short of the marker.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "DEN"
+   },
+   {
+    "t": 482,
+    "obs": "SEA 3rd & 10: SEA receiver catches along the sideline with a DEN defender closing.",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "SEA"
+   },
+   {
+    "t": 1070,
+    "obs": "SEA 3rd & 10 late (SEA 11, DEN 14): SEA lives on 3rd-and-long throws.",
+    "topics": [
+     "e_qb_mechanisms"
+    ],
+    "team": "SEA"
+   }
+  ],
+  "summary": "DEN led 7-3 and 14-3 on the scorebug, then SEA closed to 11-14.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6uFD3NGt0GE",
+  "published_at_utc": "2026-10-16T03:46:56Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Formation:** SEA in shotgun, 3x1 set. Quick-game concept designed to defeat off-coverage/leverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** 4-man DEN front. Quick throw negates rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Pre-snap motion/shift splitting the back out wide."
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept:** Quick perimeter hitch/screen design to Jaxon Smith-Njigba (#11)."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Play-action boot/drop out of pistol/under-center look."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Defensive line interior push plus edge collapse; blitz/penetration off the front side."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Standard dropback passing look; DEN brings a 4-to-5-man pass rush. Edge rusher Chop Robinson (#51) beats the tackle around the edge."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** DEN offense in shotgun. Inside zone/gap run; SEA defensive front maintains interior gap integrity, spilling the runner to minimal yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing/Screen Lane:** Play-action fake drawing the aggressive pass rush, releasing RJ Harvey (#12) on an RB screen into the boundary with pulling offensive linemen setting a convoy."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Routes:** Empty/spread look. Nix surveys and hits tight end Evan Engram (#1) over the middle sitting in a soft pocket behind linebackers for a 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Red zone concept. Under pressure, Nix dumps a shallow pass to RJ Harvey (#12), who breaks multiple arm tackles inside the 10-yard line down to the 4-yard line (1st & Goal)."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** Under-center offset I/pistol. Power/zone handoff to J.K. Dobbins (#27) slicing off right tackle/C-gap untouched into the end zone. Score: DEN 7, SEA 3."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "SEA": {
+    "plays": 82,
+    "epa_play": -0.079,
+    "success": 0.39,
+    "third_down": "7/17",
+    "pressure_rate_allowed": 0.263,
+    "blitz_rate_faced": 0.333,
+    "rush_ypc": 3.76,
+    "avg_box_vs_run": 6.4,
+    "play_action_rate": 0.123,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:52",
+      "down": 2,
+      "yds": 42,
+      "desc": "(10:52) (Shotgun) 14-S.Darnold pass deep right to 22-R.Shaheed to DEN 27 for 42 yards (23-J.Barron)."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:42",
+      "down": 2,
+      "yds": 32,
+      "desc": "(2:42) (Shotgun) 14-S.Darnold pass deep middle to 11-J.Smith-Njigba to DEN 48 for 32 yards (22-B.Jones)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:23",
+      "down": 2,
+      "yds": 13,
+      "desc": "(6:23) 36-G.Holani left guard to DEN 1 for 13 yards (30-T.Rapp; 22-B.Jones)."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:10",
+      "down": 2,
+      "yds": 11,
+      "desc": "(5:10) (Shotgun) 23-E.Wilson left end to DEN 49 for 11 yards (40-J.Strnad)."
+     }
+    ]
+   },
+   "DEN": {
+    "plays": 59,
+    "epa_play": -0.073,
+    "success": 0.305,
+    "third_down": "3/14",
+    "pressure_rate_allowed": 0.152,
+    "blitz_rate_faced": 0.212,
+    "rush_ypc": 2.77,
+    "avg_box_vs_run": 6.15,
+    "play_action_rate": 0.242,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "08:43",
+      "down": 1,
+      "yds": 16,
+      "desc": "(8:43) (Shotgun) 27-J.Dobbins left guard to SEA 40 for 16 yards (13-E.Jones; 39-T.Okada)."
+     }
+    ]
+   }
+  }
+ }
+}

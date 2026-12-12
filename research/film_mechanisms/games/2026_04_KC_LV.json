@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_KC_LV",
+ "week": 4,
+ "away": "KC",
+ "home": "LV",
+ "score": "KC 30.0 - LV 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "UH-pYLB0KQ4",
+  "published_at_utc": "2026-10-05T00:10:17Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a tactical breakdown of key plays and sequences observed in the video, categorized by tactics, protection/pressure, routes, rushing lanes, red zone, and explosives, followed by clear distinctions between direct observations, inferen"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** KC aligns in shotgun, 11 personnel. Raiders present a standard 4-man rush with two high safeties. KC executes half-slide pass protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Clean pocket initially; RT holds edge, Mahomes steps up and misses over the head of Worthy."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Rushing Lane:** KC lines up in Fullhouse/Power-I short yardage. Heavy interior blast into the A-gap/B-gap; Raiders DL and linebackers shoot gaps to plug interior lanes for no gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Play-Action:** Raiders run 13 personnel (3 tight ends). Play-action boot/toss fake to the right."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Explosive:** Raiders bring a 4-man pressure. Mahomes drops in shotgun and launches a deep vertical go route to Worthy down the right sideline, making a contested catch against man coverage inside the 10-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Tactic:** KC runs a bunch/rub concept to the right. Tyquan Thornton (#2) runs a sprint flat/whip off a natural pick from the inside receiver, catching an uncontested TD pass near the pylon."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Kenneth Walker runs outside zone/stretch to the left perimeter, cutting around the tackle's seal and picking up 10+ yards through contact."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone with Walker breaking multiple wrap-up tackles between the tackles, bouncing off linebackers to finish forward for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Chiefs show an overloaded 5-man front with mugged linebackers. Raiders deploy half-slide protection. Cousins throws a rhythm dig to the intermediate middle to Tre Tucker, broken up by contact (drawing an unnecessary ro"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Raiders execute a running back slip screen to Gentry (#2). Nick Bolton (#32) sifts through the pulling offensive linemen, diagnoses the screen immediately, and tackles Gentry short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Screen:** Raiders execute a wide receiver/back tunnel screen to Gentry to the left. The left tackle and guard release as escort pullers, creating a perimeter alley for a 15-yard gain down the sideline."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "KC": {
+    "plays": 59,
+    "epa_play": 0.15,
+    "success": 0.424,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.4,
+    "rush_ypc": 7.88,
+    "avg_box_vs_run": 6.21,
+    "play_action_rate": 0.371,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:30",
+      "down": 1,
+      "yds": 76,
+      "desc": "(:30) 9-K.Walker right guard pushed ob at LV 8 for 76 yards (3-T.Johnson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:35",
+      "down": 3,
+      "yds": 55,
+      "desc": "(3:35) (Shotgun) 15-P.Mahomes pass deep left to 2-T.Thornton to LV 5 for 55 yards (31-T.Stukes). KC-2-T.Thornton was injured during the play. PENALTY on LV-7-Q."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:50",
+      "down": 1,
+      "yds": 42,
+      "desc": "(1:50) (Shotgun) 15-P.Mahomes pass deep left to 2-T.Thornton pushed ob at LV 5 for 42 yards (35-H.Masses)."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:33",
+      "down": 3,
+      "yds": 41,
+      "desc": "(4:33) (Shotgun) 15-P.Mahomes pass deep middle to 1-X.Worthy to LV 7 for 41 yards (5-E.Stokes)."
+     }
+    ]
+   },
+   "LV": {
+    "plays": 80,
+    "epa_play": 0.069,
+    "success": 0.5,
+    "third_down": "5/16",
+    "pressure_rate_allowed": 0.189,
+    "blitz_rate_faced": 0.208,
+    "rush_ypc": 2.67,
+    "avg_box_vs_run": 6.44,
+    "play_action_rate": 0.245,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:36",
+      "down": 1,
+      "yds": 28,
+      "desc": "(13:36) (Shotgun) 8-K.Cousins pass short left to 2-A.Jeanty pushed ob at KC 26 for 28 yards (43-J.Cochrane)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:18",
+      "down": 1,
+      "yds": 27,
+      "desc": "(8:18) 8-K.Cousins pass deep left to 80-I.Thomas for 27 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:00",
+      "down": 2,
+      "yds": 27,
+      "desc": "(9:00) (Shotgun) 8-K.Cousins pass deep left to 82-C.White to LV 37 for 27 yards (5-M.Delane) [23-D.Tranquill]."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:25",
+      "down": 2,
+      "yds": 23,
+      "desc": "(:25) (Shotgun) 8-K.Cousins pass deep middle to 1-T.Tucker to KC 49 for 23 yards (27-C.Conner)."
+     }
+    ]
+   }
+  }
+ }
+}

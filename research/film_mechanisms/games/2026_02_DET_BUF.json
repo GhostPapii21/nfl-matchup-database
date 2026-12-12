@@ -1,0 +1,212 @@
+{
+ "game_id": "2026_02_DET_BUF",
+ "week": 2,
+ "away": "DET",
+ "home": "BUF",
+ "score": "DET 31.0 - BUF 41.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_mnf12_film_BUF_wk2_DET.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.5
+   },
+   {
+    "asset": "nfl-sim_mnf12_film_user_BUF_w2.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 912.5
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   76.5,
+   126.5,
+   172.5,
+   342.5,
+   400.5,
+   476.5,
+   602.5,
+   692.5,
+   882.5
+  ],
+  "wide_shot_share": 0.094,
+  "reviewed_asset": "nfl-sim_mnf12_film_BUF_wk2_DET.mp4",
+  "observations": [
+   {
+    "t": 342,
+    "obs": "DET 3rd & 10 trailing 0-21: BUF four-man rush collapsing the pocket around the DET QB.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "BUF"
+   },
+   {
+    "t": 126,
+    "obs": "DET 3rd & 8 (scorebug overlay), BUF tackles the receiver short of the sticks: rally tackling underneath on 3rd down.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "BUF"
+   },
+   {
+    "t": 400,
+    "obs": "DET receiver catches with a BUF defender in tight trail position (DET 7, BUF 27).",
+    "topics": [
+     "f_receiving_te"
+    ],
+    "team": "DET"
+   }
+  ],
+  "summary": "BUF led 21-0 and 34-17 on the scorebug; frames show BUF's rush closing the pocket on DET third-and-long.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "ULjOfKcZl4o",
+  "published_at_utc": "2026-09-18T04:02:44Z",
+  "tactical_lines": [
+   {
+    "label": "inferred",
+    "text": "Inferred:** Standard gap-scheme/zone power look."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Secondary shell depth at snap (off-screen)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 5-man slide/half-slide protection with play-action fake."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Right edge (Aidan Hutchinson beats RT Spencer Brown off the snap to force the strip-sack)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Single-high shell implied by Detroit's box count."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zone coverage; Shakir settles in the intermediate void between linebackers and safeties."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count:** 4-man pass rush with DT interior stunt."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure (DT Walker) collapsed pocket, completed by edge rusher Greg Rousseau collapsing Goff from behind."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 5-man line empty-back set; interior protection defeated."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone run by Jahmyr Gibbs through the left A/B-gap to midfield."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Defensive tackle and edge (Rousseau) collapse pocket off play action. Sack on Jared Goff."
+   },
+   {
+    "label": "observed",
+    "text": "Concept:** Play-action rollout right; Knox releases to the flat/corner uncovered."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DET": {
+    "plays": 65,
+    "epa_play": 0.256,
+    "success": 0.508,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.217,
+    "blitz_rate_faced": 0.304,
+    "rush_ypc": 3.11,
+    "avg_box_vs_run": 6.16,
+    "play_action_rate": 0.283,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "00:28",
+      "down": 2,
+      "yds": 34,
+      "desc": "(:28) 16-J.Goff pass deep left to 14-A.St. Brown pushed ob at BUF 32 for 34 yards (21-D.Igbinosun)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:48",
+      "down": 1,
+      "yds": 27,
+      "desc": "(1:48) (Shotgun) 16-J.Goff pass deep middle to 14-A.St. Brown for 27 yards, TOUCHDOWN [51-M.Danna]."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:28",
+      "down": 1,
+      "yds": 22,
+      "desc": "(:28) (Shotgun) 16-J.Goff pass short right to 14-A.St. Brown to BUF 44 for 22 yards (37-J.Hancock; 47-C.Benford)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:36",
+      "down": 3,
+      "yds": 21,
+      "desc": "(13:36) (Shotgun) 16-J.Goff pass deep right to 14-A.St. Brown pushed ob at BUF 45 for 21 yards (47-C.Benford)."
+     }
+    ]
+   },
+   "BUF": {
+    "plays": 71,
+    "epa_play": 0.368,
+    "success": 0.606,
+    "third_down": "9/12",
+    "pressure_rate_allowed": 0.19,
+    "blitz_rate_faced": 0.548,
+    "rush_ypc": 5.41,
+    "avg_box_vs_run": 6.86,
+    "play_action_rate": 0.405,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "03:49",
+      "down": 3,
+      "yds": 43,
+      "desc": "(3:49) (Shotgun) 17-J.Allen pass deep middle to 5-J.Palmer for 43 yards, TOUCHDOWN [50-S.Gill-Howard]."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:22",
+      "down": 1,
+      "yds": 35,
+      "desc": "(4:22) 4-J.Cook left guard pushed ob at DET 13 for 35 yards (4-D.Reed)."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:14",
+      "down": 2,
+      "yds": 25,
+      "desc": "(5:14) (Shotgun) 17-J.Allen pass deep middle to 86-D.Kincaid to DET 42 for 25 yards (29-A.Maddox; 4-D.Reed)."
+     },
+     {
+      "qtr": 3,
+      "clock": "02:07",
+      "down": 1,
+      "yds": 23,
+      "desc": "(2:07) (Shotgun) 17-J.Allen pass short left to 86-D.Kincaid pushed ob at DET 6 for 23 yards (36-C.Clark; 45-D.White)."
+     }
+    ]
+   }
+  }
+ }
+}

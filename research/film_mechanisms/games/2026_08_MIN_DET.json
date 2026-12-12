@@ -1,0 +1,205 @@
+{
+ "game_id": "2026_08_MIN_DET",
+ "week": 8,
+ "away": "MIN",
+ "home": "DET",
+ "score": "MIN 15.0 - DET 19.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Minnesota_Vikings_vs._Detroit_Lions_Game_Highlights_NFL_2026_Season_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 896.7
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   8.5,
+   56.5,
+   106.5,
+   152.5,
+   236.5,
+   280.5,
+   334.5,
+   386.5,
+   448.5,
+   502.5,
+   572.5,
+   616.5,
+   658.5,
+   734.5,
+   790.5,
+   866.5
+  ],
+  "wide_shot_share": 0.676,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Minnesota_Vikings_vs._Detroit_Lions_Game_Highlights_NFL_2026_Season_Week_8.mp4",
+  "observations": [
+   {
+    "t": 572,
+    "obs": "MIN defenders on the ground around the DET QB after pressure (3rd-down attempt graphic).",
+    "topics": [
+     "e_qb_mechanisms",
+     "d_defense_scheme"
+    ],
+    "team": "MIN"
+   },
+   {
+    "t": 448,
+    "obs": "DET 2nd & 6 vs MIN defense showing a two-deep look.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "MIN"
+   }
+  ],
+  "summary": "DET 6-7 early, MIN 7-12 later on the scorebug (low-scoring).",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "pB59Bt0uklY",
+  "published_at_utc": "2026-11-01T21:45:07Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics, Scheme, Pressure & Execution (Timestamped)"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Heavy play-action bootleg rollout right by Kyler Murray. Tight end Ben Yurosek leaks across into the intermediate middle void."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Minnesota brings simulated/creeper pressure, showing an overloaded front. Linebacker Eric Wilson generates immediate interior penetration right through the A-gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Detroit dials up a blitz, creating unblocked interior pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Minnesota crowds the line of scrimmage with an 8-man front looking to mug gaps. They drop defenders into coverage while sending a standard 4-man pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Minnesota shows a 6-man front and brings a 5-man rush. Man coverage on the perimeter without safety help over the top."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Explosive Play:** Jameson Williams runs a deep vertical post/go route against single man coverage. Deep completion down to inside the Minnesota 10-yard line (red zone entry)."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone run behind the guard/tackle gap. Jahmyr Gibbs displays patience, accelerates through arm tackles down inside the 12-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Minnesota sends a delayed blitz. Williams falls on a crossing route/in-cut, resulting in an easy interception for James Pierre."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense:** Detroit blitzes off the perimeter. Murray scrambles away from pressure, fires off-platform out of bounds."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Andrew Van Ginkel generates perimeter pressure on Goff, who makes an off-balance sidearm throw to St. Brown for the fourth-down/short-yardage attempt."
+   },
+   {
+    "label": "unknown",
+    "text": "Defense/Pressure:** Detroit rushes only 3 defensive linemen but generates interior collapse via rookie Skyler Gill-Howard, who beats the guard to register a sack."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIN": {
+    "plays": 51,
+    "epa_play": -0.065,
+    "success": 0.431,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.176,
+    "blitz_rate_faced": 0.176,
+    "rush_ypc": 3.53,
+    "avg_box_vs_run": 6.47,
+    "play_action_rate": 0.441,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "10:16",
+      "down": 1,
+      "yds": 51,
+      "desc": "(10:16) 1-K.Murray pass deep middle to 3-J.Addison to DET 10 for 51 yards (30-K.Dorsey)."
+     },
+     {
+      "qtr": 1,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 24,
+      "desc": "(15:00) 1-K.Murray pass short right to 85-B.Yurosek to DET 41 for 24 yards (21-R.McCreary; 32-B.Branch)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 1,
+      "yds": 22,
+      "desc": "(2:00) (Shotgun) 1-K.Murray scrambles up the middle ran ob at MIN 47 for 22 yards (23-R.Ya-Sin)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:51",
+      "down": 3,
+      "yds": 22,
+      "desc": "(:51) (Shotgun) 1-K.Murray pass deep right to 87-T.Hockenson to DET 16 for 22 yards (32-B.Branch). The player down by contact was assisted by replay."
+     }
+    ]
+   },
+   "DET": {
+    "plays": 69,
+    "epa_play": -0.004,
+    "success": 0.478,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.258,
+    "blitz_rate_faced": 0.806,
+    "rush_ypc": 6.11,
+    "avg_box_vs_run": 5.95,
+    "play_action_rate": 0.355,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:55",
+      "down": 3,
+      "yds": 46,
+      "desc": "(4:55) (Shotgun) 16-J.Goff pass deep middle to 1-J.Williams to MIN 9 for 46 yards (7-B.Murphy). PENALTY on DET-1-J.Williams, Taunting, 15 yards, enforced at MIN"
+     },
+     {
+      "qtr": 3,
+      "clock": "04:50",
+      "down": 1,
+      "yds": 30,
+      "desc": "(4:50) 0-J.Gibbs up the middle for 30 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:12",
+      "down": 2,
+      "yds": 19,
+      "desc": "(:12) (Shotgun) 0-J.Gibbs up the middle to MIN 19 for 19 yards (7-B.Murphy)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:39",
+      "down": 1,
+      "yds": 17,
+      "desc": "(8:39) 0-J.Gibbs right tackle ran ob at DET 48 for 17 yards (44-J.Metellus)."
+     }
+    ]
+   }
+  }
+ }
+}

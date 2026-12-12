@@ -1,0 +1,134 @@
+{
+ "game_id": "2026_12_WAS_ARI",
+ "week": 12,
+ "away": "WAS",
+ "home": "ARI",
+ "score": "WAS 27.0 - ARI 17.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "ARgv6d60ExE",
+  "published_at_utc": "2026-11-30T00:42:33Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "0:29 \u2013 Cardinals 3rd & 1 Play-Action Shot"
+   },
+   {
+    "label": "observed",
+    "text": "Observed Situation:** 3rd & 1, 14:17 1Q, ball on AZ 35. 12 personnel shown (two tight ends)."
+   },
+   {
+    "label": "observed",
+    "text": "Observed Execution:** Play-action fake to Tyler Allgeier. Quarterback Josh Johnson drops back from center, faces no immediate penetration, and launches a deep shot to TE Trey McBride on an over/corner route. McBride dives, but the pass fall"
+   },
+   {
+    "label": "observed",
+    "text": "Pressure/Protection:** Six-man protection holds up cleanly; Washington rushes four."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:** Arizona brings 5 rushers. Washington picks up the blitz cleanly with a 6-man slide/back protection."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics/Pressure:** Washington rushes four. LB Frankie Luvu reads Johnson\u2019s eyes in underneath zone coverage."
+   },
+   {
+    "label": "observed",
+    "text": "2:09 \u2013 Washington Red Zone WR Screen"
+   },
+   {
+    "label": "observed",
+    "text": "Tactics & Route:** Quick tunnel/bubble screen to Antonio Williams to the right perimeter."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics & Pressure:** Washington creates interior pocket push with a 4-man rush. Johnson scrambles/dances in the collapsing pocket."
+   },
+   {
+    "label": "observed",
+    "text": "3:50 \u2013 Washington Touchdown (Croskey-Merritt Power Run)"
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** B-gap to off-tackle right. Croskey-Merritt cuts off Cosmi's block and powers into the end zone."
+   },
+   {
+    "label": "observed",
+    "text": "Rush/Protection:** Arizona rushes 4 with interior stunt. Josh Sweat disengages from tackle, pursues Daniels as he attempts to step up and scramble, dropping him for a sack alongside Baron Browning."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "WAS": {
+    "plays": 57,
+    "epa_play": -0.055,
+    "success": 0.404,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.114,
+    "blitz_rate_faced": 0.286,
+    "rush_ypc": 2.55,
+    "avg_box_vs_run": 6.45,
+    "play_action_rate": 0.286,
+    "explosives": []
+   },
+   "ARI": {
+    "plays": 63,
+    "epa_play": -0.215,
+    "success": 0.508,
+    "third_down": "6/13",
+    "pressure_rate_allowed": 0.241,
+    "blitz_rate_faced": 0.552,
+    "rush_ypc": 4.18,
+    "avg_box_vs_run": 6.26,
+    "play_action_rate": 0.138,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:00",
+      "down": 1,
+      "yds": 28,
+      "desc": "(2:00) (Shotgun) 15-K.Slovis pass deep right to 85-T.McBride ran ob at WAS 6 for 28 yards."
+     },
+     {
+      "qtr": 2,
+      "clock": "09:44",
+      "down": 2,
+      "yds": 24,
+      "desc": "(9:44) (Shotgun) 20-Z.Knight left tackle pushed ob at WAS 15 for 24 yards (39-J.Reaves)."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:49",
+      "down": 3,
+      "yds": 22,
+      "desc": "(4:49) (Shotgun) 9-J.Johnson pass short middle to 80-S.Fehoko to ARI 43 for 22 yards (20-Q.Martin)."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:40",
+      "down": 1,
+      "yds": 13,
+      "desc": "(9:40) (Shotgun) 22-T.Allgeier left tackle to ARI 38 for 13 yards (39-J.Reaves)."
+     }
+    ]
+   }
+  }
+ }
+}

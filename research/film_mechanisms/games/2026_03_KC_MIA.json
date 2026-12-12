@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_03_KC_MIA",
+ "week": 3,
+ "away": "KC",
+ "home": "MIA",
+ "score": "KC 24.0 - MIA 10.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "eyM7QUODW6c",
+  "published_at_utc": "2026-09-27T20:34:59Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactic & Protection:** Kansas City lines up under center with heavy personnel (multiple tight ends). Play-action fake to Kenneth Walker III. Five-man offensive line protection with tight end release; Miami rushes four."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Rushing Lane / Touchdown:** KC lines up in an offset I-formation. Pre-snap motion by Xavier Worthy. Walker takes an outside sweep/toss toward the left boundary, follows the pull block from the offensive line, cuts inside the corner"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** KC shows pressure; Miami keeps six in protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Pressure:** Chiefs send a 5-man blitz."
+   },
+   {
+    "label": "unknown",
+    "text": "Execution:** Willis throws under pressure to Ryan Miller, who scoops an out-breaking route along the left sideline near the 6-yard line for a first-and-goal conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Rushing Lane:** Miami runs an inside handoff to Melvin Gordon III out of shotgun. Gordon identifies a wide cutback lane between center and guard, driving up the middle down to the 3-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Touchdown:** Power rush right. Gordon takes the handoff, follows lead blocker Kadyn Proctor clearing out the edge, and powers through contact to twist into the end zone for a 3-yard score."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Walker inside zone carry up the middle, wrapped up after a short gain by linebacker Jacob Rodriguez."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Play-action fake to Walker. Mahomes dumps a perimeter flat pass/swing route to Rashee Rice running toward the right sideline, who turns up the boundary for an 18-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Explosive Play:** Heavy play-action boot/rollout. Mahomes executes a play fake and drops back from Miami pressure, finding Tyquan Thornton wide open down the right sideline for a deep catch inside the 15-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone / Penalty:** Shotgun mesh. Mahomes is sacked in the backfield by Jordyn Brooks. However, illegal contact is called downfield on Miami safety Michael Taaffe (#16) for holding Kelce on a rub route (confirmed on replay review at 03:51"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Jet motion by Gordon. Willis drops back and hits Malik Washington on a quick shallow drag route to the boundary."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "KC": {
+    "plays": 52,
+    "epa_play": 0.156,
+    "success": 0.558,
+    "third_down": "3/9",
+    "pressure_rate_allowed": 0.179,
+    "blitz_rate_faced": 0.143,
+    "rush_ypc": 3.62,
+    "avg_box_vs_run": 6.58,
+    "play_action_rate": 0.429,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 48,
+      "desc": "(14:55) 15-P.Mahomes pass deep middle to 87-T.Kelce to MIA 19 for 48 yards (11-D.Trader)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:16",
+      "down": 2,
+      "yds": 34,
+      "desc": "(5:16) 15-P.Mahomes pass deep right to 4-R.Rice to MIA 15 for 34 yards (3-C.Johnson) [92-Z.Sieler]."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:47",
+      "down": 1,
+      "yds": 24,
+      "desc": "(13:47) 15-P.Mahomes pass deep left to 83-N.Gray to MIA 8 for 24 yards (40-W.Gay)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:10",
+      "down": 1,
+      "yds": 22,
+      "desc": "(3:10) 9-K.Walker right tackle to KC 47 for 22 yards (16-M.Taaffe)."
+     }
+    ]
+   },
+   "MIA": {
+    "plays": 73,
+    "epa_play": -0.105,
+    "success": 0.329,
+    "third_down": "8/16",
+    "pressure_rate_allowed": 0.021,
+    "blitz_rate_faced": 0.277,
+    "rush_ypc": 2.92,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.319,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:10",
+      "down": 1,
+      "yds": 44,
+      "desc": "(6:10) 2-M.Willis pass short middle to 18-C.Bell pushed ob at KC 44 for 44 yards (17-A.Gilman; 31-J.Bassa)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:15",
+      "down": 2,
+      "yds": 42,
+      "desc": "(14:15) 2-M.Willis pass deep middle to 85-G.Dulcich to KC 30 for 42 yards (20-N.Williams)."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:39",
+      "down": 2,
+      "yds": 30,
+      "desc": "(9:39) (Shotgun) 2-M.Willis pass short left to 6-M.Washington to KC 34 for 30 yards (5-M.Delane)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:42",
+      "down": 2,
+      "yds": 11,
+      "desc": "(10:42) (Shotgun) 28-D.Achane left end to MIA 33 for 11 yards (17-A.Gilman). MIA-28-D.Achane was injured during the play."
+     }
+    ]
+   }
+  }
+ }
+}

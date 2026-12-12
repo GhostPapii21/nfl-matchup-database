@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_07_DAL_PHI",
+ "week": 7,
+ "away": "DAL",
+ "home": "PHI",
+ "score": "DAL 38.0 - PHI 21.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6Hdk00wyWZk",
+  "published_at_utc": "2026-10-27T03:34:11Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, route concepts, pressure, protection, red zone plays, and explosive gains based on the footage provided:"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Dallas in shotgun, 11 personnel. Prescott fakes inside zone read and throws a quick rhythm perimeter pass to tight end Jake Ferguson on an out/flat concept against off coverage to convert for a first down."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone run by Javonte Williams through the A-gap/front side behind a double team, picking up an explosive chunk gain (~14+ yards)."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:** Philadelphia rushes 4 with interior push. Dallas offensive line holds firm pockets."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:** Under-center singleback play-action rollout. Dallas edge rusher generates fast backside containment pressure."
+   },
+   {
+    "label": "observed",
+    "text": "Explosive Run / Lane:** Barkley takes a shotgun handoff, presses the B-gap, executes a sharp cutback into the open second level, breaks a tackle, and gains ~26 yards out of bounds."
+   },
+   {
+    "label": "observed",
+    "text": "Route Concept / Explosive Pass:** Play-action rollout by Tanner McKee. Makai Lemon runs an intermediate crossing route from left to right into soft zone coverage along the sideline, gaining 21 yards inside the red zone."
+   },
+   {
+    "label": "observed",
+    "text": "Red Zone / Rushing Lane:** Outside zone toss/stretch to the right side. Saquon Barkley bounces outside the edge block, beats the force defender, and scores an 8-yard touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Explosive Pass:** Prescott operates from an empty/spread shotgun look. Philadelphia rushes 4. Receiver Ryan Flournoy runs an intermediate deep dig/cross into a void in the Eagles' cover shell for a 34-yard explosive play."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Heavy interior power run by Javonte Williams between left guard and center, driving the pile inside the 20-yard line into the red zone."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics / Route:** Dallas aligns in shotgun. CeeDee Lamb works one-on-one from the slot/isolated route against Cooper DeJean on an out-and-up/fade towards the right pylon."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Route:** McKee in shotgun; Dallas rushes 4. Quick slant/stick route to tight end Dallas Goedert short of the sticks; Joey Porter Jr. makes a stop just short of the 4th-down line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DAL": {
+    "plays": 67,
+    "epa_play": 0.288,
+    "success": 0.567,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.0,
+    "blitz_rate_faced": 0.3,
+    "rush_ypc": 5.35,
+    "avg_box_vs_run": 6.54,
+    "play_action_rate": 0.233,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "09:05",
+      "down": 3,
+      "yds": 35,
+      "desc": "(9:05) (Shotgun) 4-D.Prescott pass deep right to 19-R.Flournoy pushed ob at PHI 34 for 35 yards (24-A.Mukuba)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:28",
+      "down": 2,
+      "yds": 34,
+      "desc": "(13:28) 77-B.Jones reported in as eligible. 33-J.Williams left tackle to PHI 25 for 34 yards (24-A.Mukuba)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:19",
+      "down": 1,
+      "yds": 30,
+      "desc": "(:19) (No Huddle, Shotgun) 4-D.Prescott pass deep right to 88-C.Lamb ran ob at PHI 9 for 30 yards."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:44",
+      "down": 3,
+      "yds": 21,
+      "desc": "(5:44) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens for 21 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "PHI": {
+    "plays": 66,
+    "epa_play": 0.036,
+    "success": 0.424,
+    "third_down": "5/14",
+    "pressure_rate_allowed": 0.075,
+    "blitz_rate_faced": 0.175,
+    "rush_ypc": 4.62,
+    "avg_box_vs_run": 6.12,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "11:55",
+      "down": 1,
+      "yds": 29,
+      "desc": "(11:55) (Shotgun) 26-S.Barkley left tackle ran ob at DAL 34 for 29 yards (50-S.James)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:19",
+      "down": 1,
+      "yds": 21,
+      "desc": "(11:19) (Shotgun) 16-T.McKee pass short left to 9-M.Lemon pushed ob at DAL 13 for 21 yards (14-M.Bell; 25-J.Porter)."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:09",
+      "down": 1,
+      "yds": 12,
+      "desc": "(4:09) 39-D.Pierce left end to DAL 45 for 12 yards (11-A.Clark; 24-M.Hooker)."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 12,
+      "desc": "(14:54) (Shotgun) 26-S.Barkley left guard to PHI 28 for 12 yards (14-M.Bell; 24-M.Hooker)."
+     }
+    ]
+   }
+  }
+ }
+}

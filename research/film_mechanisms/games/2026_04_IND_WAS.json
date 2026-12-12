@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_IND_WAS",
+ "week": 4,
+ "away": "IND",
+ "home": "WAS",
+ "score": "IND 30.0 - WAS 13.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "VSkRsq4Tlfg",
+  "published_at_utc": "2026-10-04T16:52:55Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Observed:** Indianapolis drops back on 2nd & 10. Washington\u2019s edge rusher Odafe Oweh beats the offensive tackle with inside-driving pressure into Daniel Jones\u2019 lap, stripping the football for a fumble recovered by Washington inside the Indi"
+   },
+   {
+    "label": "observed",
+    "text": "02:11 \u2013 02:19 (Goal-Line Interior Pressure / Sack)"
+   },
+   {
+    "label": "observed",
+    "text": "03:16 \u2013 03:29 (Inside Zone / Second-Effort Conversion)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** Jonathan Taylor runs an inside zone between the guard and tackle, driving through contact at the line of scrimmage for a first down."
+   },
+   {
+    "label": "observed",
+    "text": "04:04 \u2013 04:12 (All-Out Blitz / Forced Incompletion)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 8. Indianapolis sends a blitz; rookie backup QB Athan Kaliakmanis gets hit mid-throw, resulting in an incomplete pass."
+   },
+   {
+    "label": "observed",
+    "text": "04:40 \u2013 04:52 (Zone Coverage Bait / Interception)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 4th & 1 for Washington from shotgun. Direct handoff up the middle is stuffed at the line of scrimmage by Indianapolis\u2019 interior defensive line and linebackers for a turnover on downs."
+   },
+   {
+    "label": "observed",
+    "text": "07:01 \u2013 07:15 (Simulated Pressure / Cover 0 Show with Bail)"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 3rd & 6. Colts defense aligns showing Cover 0 mugged up at the line of scrimmage before bailing defenders into underneath coverage while rushing four. Kaliakmanis takes a shot deep down the right sideline, which falls incomplete"
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 2nd & 1. Jones hits Ashton Dulin crossing from the slot into the boundary, turning upfield for a chain-moving gain."
+   },
+   {
+    "label": "observed",
+    "text": "Observed:** 1st & Goal. Taylor takes an off-tackle run to the right edge and powers into the end zone for his second rushing touchdown."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "IND": {
+    "plays": 64,
+    "epa_play": -0.044,
+    "success": 0.453,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.139,
+    "blitz_rate_faced": 0.5,
+    "rush_ypc": 4.68,
+    "avg_box_vs_run": 6.86,
+    "play_action_rate": 0.222,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "00:38",
+      "down": 2,
+      "yds": 23,
+      "desc": "(:38) (No Huddle, Shotgun) 17-D.Jones pass short right to 16-A.Dulin pushed ob at WAS 49 for 23 yards (2-A.Robertson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:21",
+      "down": 2,
+      "yds": 12,
+      "desc": "(14:21) 28-J.Taylor left guard to WAS 24 for 12 yards (48-J.Josephs; 39-J.Reaves)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:38",
+      "down": 1,
+      "yds": 12,
+      "desc": "(13:38) 28-J.Taylor right tackle ran ob at WAS 12 for 12 yards (29-R.Douglas)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:10",
+      "down": 1,
+      "yds": 11,
+      "desc": "(8:10) (Shotgun) 20-S.McGowan left guard to WAS 35 for 11 yards (29-R.Douglas; 4-F.Luvu)."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 64,
+    "epa_play": -0.184,
+    "success": 0.266,
+    "third_down": "2/16",
+    "pressure_rate_allowed": 0.227,
+    "blitz_rate_faced": 0.159,
+    "rush_ypc": 4.15,
+    "avg_box_vs_run": 6.95,
+    "play_action_rate": 0.182,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "06:56",
+      "down": 1,
+      "yds": 48,
+      "desc": "(6:56) (Shotgun) 16-A.Kaliakmanis pass deep right to 6-D.Brown to IND 36 for 48 yards (1-A.Gardner)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:47",
+      "down": 1,
+      "yds": 47,
+      "desc": "(10:47) (Shotgun) 16-A.Kaliakmanis pass deep left to 13-T.Burks for 47 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:39",
+      "down": 1,
+      "yds": 35,
+      "desc": "(10:39) (Shotgun) 8-M.Mariota left end to IND 46 for 35 yards (99-D.Buckner)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:28",
+      "down": 3,
+      "yds": 35,
+      "desc": "(8:28) (Shotgun) 8-M.Mariota pass short left to 22-J.Croskey-Merritt pushed ob at IND 7 for 35 yards (51-A.Davis-Gaither)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -64,6 +64,9 @@ def teams_slate(ctx: Context, gid, fz_meta, cutoff, season=2026, sp_variant=SP_V
         rec = sorted(set(c.loc[c.reason.str.startswith("PROJECTED"), "player_id"]) | (base - exclude))
         rush = sorted({p for p in rec if POS_GROUP.get(pos.get(p, "WR")) == "RB"} | ({qb} if qb else set()))
         spec = team_spec(ctx, tm, op, qb, rec, rush, VARIANTS[sp_variant])
+        if g.get("workload"):   # opt-in personnel scenario carried in the frozen sim_v7 JSON (absent by default)
+            from engines.spatial.workload import apply_workload
+            spec = apply_workload(spec, g["workload"])
         e = state.get(tm, {"rush": {}, "tgt": {}})
         active = set(rec) | set(rush)
         out[tm] = TeamIn(team=tm, opp=op, season=season, coach=coach_of(gid, tm), qb=qb, spec=spec,

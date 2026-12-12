@@ -1,0 +1,1472 @@
+{
+ "data": {
+  "rungs": 9082,
+  "games": 56,
+  "player_markets": 940,
+  "weeks": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "read_model": {
+  "two_way_fits": {
+   "fit_wk8-9": {
+    "a": -0.13748330964472466,
+    "b": 1.0184904999641837,
+    "c": 0.6083317772466371
+   },
+   "fit_wk10-12": {
+    "a": -0.18058222989023653,
+    "b": 0.9238728849189266,
+    "c": 0.32683366236585193
+   }
+  },
+  "final": {
+   "a": -0.16217341625349393,
+   "b": 0.971194628532007,
+   "c": 0.4677392672260271,
+   "fitted_on": "2026 wk8-12 FanDuel alt-over rungs",
+   "n": 9082
+  },
+  "log_loss_out_of_sample": {
+   "fanduel_break_even": 0.5060622984514896,
+   "fanduel_devig_const": 0.502067043828974,
+   "read": 0.5008863399423137,
+   "engine_only": 0.5704631080753044
+  }
+ },
+ "leg_calibration": {
+  "read_out_of_sample": [
+   {
+    "bucket": "(0.0, 0.1]",
+    "n": 1440,
+    "predicted": 0.073,
+    "hit": 0.062,
+    "fanduel_be": 0.088,
+    "flat_roi": -0.334
+   },
+   {
+    "bucket": "(0.1, 0.2]",
+    "n": 1778,
+    "predicted": 0.145,
+    "hit": 0.133,
+    "fanduel_be": 0.17,
+    "flat_roi": -0.234
+   },
+   {
+    "bucket": "(0.2, 0.3]",
+    "n": 1160,
+    "predicted": 0.249,
+    "hit": 0.272,
+    "fanduel_be": 0.289,
+    "flat_roi": -0.055
+   },
+   {
+    "bucket": "(0.3, 0.4]",
+    "n": 905,
+    "predicted": 0.348,
+    "hit": 0.365,
+    "fanduel_be": 0.398,
+    "flat_roi": -0.079
+   },
+   {
+    "bucket": "(0.4, 0.5]",
+    "n": 717,
+    "predicted": 0.446,
+    "hit": 0.464,
+    "fanduel_be": 0.502,
+    "flat_roi": -0.065
+   },
+   {
+    "bucket": "(0.5, 0.6]",
+    "n": 737,
+    "predicted": 0.548,
+    "hit": 0.556,
+    "fanduel_be": 0.607,
+    "flat_roi": -0.079
+   },
+   {
+    "bucket": "(0.6, 0.7]",
+    "n": 740,
+    "predicted": 0.651,
+    "hit": 0.647,
+    "fanduel_be": 0.705,
+    "flat_roi": -0.081
+   },
+   {
+    "bucket": "(0.7, 0.8]",
+    "n": 695,
+    "predicted": 0.752,
+    "hit": 0.737,
+    "fanduel_be": 0.796,
+    "flat_roi": -0.075
+   },
+   {
+    "bucket": "(0.8, 0.9]",
+    "n": 661,
+    "predicted": 0.851,
+    "hit": 0.823,
+    "fanduel_be": 0.883,
+    "flat_roi": -0.067
+   },
+   {
+    "bucket": "(0.9, 1.0]",
+    "n": 249,
+    "predicted": 0.916,
+    "hit": 0.912,
+    "fanduel_be": 0.932,
+    "flat_roi": -0.021
+   }
+  ],
+  "fanduel_break_even": [
+   {
+    "bucket": "(0.0, 0.1]",
+    "n": 1003,
+    "predicted": 0.077,
+    "hit": 0.049,
+    "fanduel_be": 0.077,
+    "flat_roi": -0.391
+   },
+   {
+    "bucket": "(0.1, 0.2]",
+    "n": 1829,
+    "predicted": 0.143,
+    "hit": 0.112,
+    "fanduel_be": 0.143,
+    "flat_roi": -0.228
+   },
+   {
+    "bucket": "(0.2, 0.3]",
+    "n": 1061,
+    "predicted": 0.248,
+    "hit": 0.223,
+    "fanduel_be": 0.248,
+    "flat_roi": -0.105
+   },
+   {
+    "bucket": "(0.3, 0.4]",
+    "n": 964,
+    "predicted": 0.347,
+    "hit": 0.331,
+    "fanduel_be": 0.347,
+    "flat_roi": -0.047
+   },
+   {
+    "bucket": "(0.4, 0.5]",
+    "n": 782,
+    "predicted": 0.451,
+    "hit": 0.409,
+    "fanduel_be": 0.451,
+    "flat_roi": -0.092
+   },
+   {
+    "bucket": "(0.5, 0.6]",
+    "n": 671,
+    "predicted": 0.55,
+    "hit": 0.513,
+    "fanduel_be": 0.55,
+    "flat_roi": -0.066
+   },
+   {
+    "bucket": "(0.6, 0.7]",
+    "n": 729,
+    "predicted": 0.65,
+    "hit": 0.579,
+    "fanduel_be": 0.65,
+    "flat_roi": -0.11
+   },
+   {
+    "bucket": "(0.7, 0.8]",
+    "n": 808,
+    "predicted": 0.75,
+    "hit": 0.698,
+    "fanduel_be": 0.75,
+    "flat_roi": -0.069
+   },
+   {
+    "bucket": "(0.8, 0.9]",
+    "n": 808,
+    "predicted": 0.852,
+    "hit": 0.787,
+    "fanduel_be": 0.852,
+    "flat_roi": -0.076
+   },
+   {
+    "bucket": "(0.9, 1.0]",
+    "n": 427,
+    "predicted": 0.927,
+    "hit": 0.888,
+    "fanduel_be": 0.927,
+    "flat_roi": -0.043
+   }
+  ],
+  "engine_only": [
+   {
+    "bucket": "(0.0, 0.1]",
+    "n": 1921,
+    "predicted": 0.045,
+    "hit": 0.081,
+    "fanduel_be": 0.126,
+    "flat_roi": -0.38
+   },
+   {
+    "bucket": "(0.1, 0.2]",
+    "n": 1351,
+    "predicted": 0.148,
+    "hit": 0.172,
+    "fanduel_be": 0.222,
+    "flat_roi": -0.207
+   },
+   {
+    "bucket": "(0.2, 0.3]",
+    "n": 1047,
+    "predicted": 0.248,
+    "hit": 0.278,
+    "fanduel_be": 0.306,
+    "flat_roi": -0.082
+   },
+   {
+    "bucket": "(0.3, 0.4]",
+    "n": 948,
+    "predicted": 0.349,
+    "hit": 0.395,
+    "fanduel_be": 0.412,
+    "flat_roi": -0.013
+   },
+   {
+    "bucket": "(0.4, 0.5]",
+    "n": 909,
+    "predicted": 0.448,
+    "hit": 0.495,
+    "fanduel_be": 0.534,
+    "flat_roi": -0.062
+   },
+   {
+    "bucket": "(0.5, 0.6]",
+    "n": 766,
+    "predicted": 0.548,
+    "hit": 0.604,
+    "fanduel_be": 0.654,
+    "flat_roi": -0.064
+   },
+   {
+    "bucket": "(0.6, 0.7]",
+    "n": 784,
+    "predicted": 0.649,
+    "hit": 0.726,
+    "fanduel_be": 0.752,
+    "flat_roi": -0.036
+   },
+   {
+    "bucket": "(0.7, 0.8]",
+    "n": 658,
+    "predicted": 0.748,
+    "hit": 0.801,
+    "fanduel_be": 0.842,
+    "flat_roi": -0.048
+   },
+   {
+    "bucket": "(0.8, 0.9]",
+    "n": 338,
+    "predicted": 0.841,
+    "hit": 0.867,
+    "fanduel_be": 0.89,
+    "flat_roi": -0.025
+   },
+   {
+    "bucket": "(0.9, 1.0]",
+    "n": 27,
+    "predicted": 0.915,
+    "hit": 0.889,
+    "fanduel_be": 0.901,
+    "flat_roi": -0.015
+   }
+  ]
+ },
+ "tags": {
+  "line-20": {
+   "AGREE": {
+    "n": 361,
+    "player_games": 221,
+    "fanduel_be": 0.83,
+    "read": 0.796,
+    "hit": 0.792,
+    "flat_roi": -0.044,
+    "by_half": {
+     "wk10-12": {
+      "n": 154,
+      "player_games": 102,
+      "fanduel_be": 0.837,
+      "read": 0.819,
+      "hit": 0.779,
+      "flat_roi": -0.067
+     },
+     "wk8-9": {
+      "n": 207,
+      "player_games": 119,
+      "fanduel_be": 0.825,
+      "read": 0.778,
+      "hit": 0.802,
+      "flat_roi": -0.026
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 266,
+      "player_games": 152,
+      "fanduel_be": 0.834,
+      "read": 0.8,
+      "hit": 0.782,
+      "flat_roi": -0.062
+     },
+     "rush_yds": {
+      "n": 95,
+      "player_games": 69,
+      "fanduel_be": 0.818,
+      "read": 0.784,
+      "hit": 0.821,
+      "flat_roi": 0.009
+     }
+    }
+   },
+   "FADE": {
+    "n": 545,
+    "player_games": 305,
+    "fanduel_be": 0.827,
+    "read": 0.771,
+    "hit": 0.763,
+    "flat_roi": -0.078,
+    "by_half": {
+     "wk10-12": {
+      "n": 214,
+      "player_games": 131,
+      "fanduel_be": 0.83,
+      "read": 0.786,
+      "hit": 0.78,
+      "flat_roi": -0.06
+     },
+     "wk8-9": {
+      "n": 331,
+      "player_games": 174,
+      "fanduel_be": 0.826,
+      "read": 0.761,
+      "hit": 0.752,
+      "flat_roi": -0.09
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 420,
+      "player_games": 227,
+      "fanduel_be": 0.823,
+      "read": 0.767,
+      "hit": 0.776,
+      "flat_roi": -0.057
+     },
+     "rush_yds": {
+      "n": 125,
+      "player_games": 78,
+      "fanduel_be": 0.843,
+      "read": 0.782,
+      "hit": 0.72,
+      "flat_roi": -0.15
+     }
+    }
+   },
+   "STEP_UP": {
+    "n": 76,
+    "player_games": 54,
+    "fanduel_be": 0.861,
+    "read": 0.857,
+    "hit": 0.855,
+    "flat_roi": -0.002,
+    "by_half": {
+     "wk10-12": {
+      "n": 46,
+      "player_games": 34,
+      "fanduel_be": 0.868,
+      "read": 0.877,
+      "hit": 0.848,
+      "flat_roi": -0.015
+     },
+     "wk8-9": {
+      "n": 30,
+      "player_games": 20,
+      "fanduel_be": 0.851,
+      "read": 0.826,
+      "hit": 0.867,
+      "flat_roi": 0.017
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 32,
+      "player_games": 22,
+      "fanduel_be": 0.871,
+      "read": 0.867,
+      "hit": 0.875,
+      "flat_roi": 0.01
+     },
+     "rush_yds": {
+      "n": 44,
+      "player_games": 32,
+      "fanduel_be": 0.855,
+      "read": 0.849,
+      "hit": 0.841,
+      "flat_roi": -0.011
+     }
+    }
+   }
+  },
+  "line-10": {
+   "AGREE": {
+    "n": 386,
+    "player_games": 269,
+    "fanduel_be": 0.701,
+    "read": 0.66,
+    "hit": 0.65,
+    "flat_roi": -0.067,
+    "by_half": {
+     "wk10-12": {
+      "n": 195,
+      "player_games": 128,
+      "fanduel_be": 0.715,
+      "read": 0.687,
+      "hit": 0.631,
+      "flat_roi": -0.111
+     },
+     "wk8-9": {
+      "n": 191,
+      "player_games": 141,
+      "fanduel_be": 0.686,
+      "read": 0.631,
+      "hit": 0.67,
+      "flat_roi": -0.022
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 295,
+      "player_games": 195,
+      "fanduel_be": 0.705,
+      "read": 0.664,
+      "hit": 0.62,
+      "flat_roi": -0.116
+     },
+     "rush_yds": {
+      "n": 91,
+      "player_games": 74,
+      "fanduel_be": 0.687,
+      "read": 0.645,
+      "hit": 0.747,
+      "flat_roi": 0.091
+     }
+    }
+   },
+   "FADE": {
+    "n": 656,
+    "player_games": 436,
+    "fanduel_be": 0.699,
+    "read": 0.618,
+    "hit": 0.581,
+    "flat_roi": -0.171,
+    "by_half": {
+     "wk10-12": {
+      "n": 287,
+      "player_games": 187,
+      "fanduel_be": 0.714,
+      "read": 0.638,
+      "hit": 0.592,
+      "flat_roi": -0.17
+     },
+     "wk8-9": {
+      "n": 369,
+      "player_games": 249,
+      "fanduel_be": 0.687,
+      "read": 0.603,
+      "hit": 0.572,
+      "flat_roi": -0.171
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 478,
+      "player_games": 315,
+      "fanduel_be": 0.691,
+      "read": 0.617,
+      "hit": 0.592,
+      "flat_roi": -0.148
+     },
+     "rush_yds": {
+      "n": 178,
+      "player_games": 121,
+      "fanduel_be": 0.72,
+      "read": 0.623,
+      "hit": 0.551,
+      "flat_roi": -0.232
+     }
+    }
+   },
+   "STEP_UP": {
+    "n": 157,
+    "player_games": 103,
+    "fanduel_be": 0.734,
+    "read": 0.731,
+    "hit": 0.745,
+    "flat_roi": 0.018,
+    "by_half": {
+     "wk10-12": {
+      "n": 88,
+      "player_games": 61,
+      "fanduel_be": 0.739,
+      "read": 0.755,
+      "hit": 0.727,
+      "flat_roi": -0.005
+     },
+     "wk8-9": {
+      "n": 69,
+      "player_games": 42,
+      "fanduel_be": 0.727,
+      "read": 0.7,
+      "hit": 0.768,
+      "flat_roi": 0.049
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 78,
+      "player_games": 48,
+      "fanduel_be": 0.728,
+      "read": 0.722,
+      "hit": 0.808,
+      "flat_roi": 0.117
+     },
+     "rush_yds": {
+      "n": 79,
+      "player_games": 55,
+      "fanduel_be": 0.74,
+      "read": 0.739,
+      "hit": 0.684,
+      "flat_roi": -0.079
+     }
+    }
+   }
+  },
+  "main": {
+   "AGREE": {
+    "n": 169,
+    "player_games": 169,
+    "fanduel_be": 0.537,
+    "read": 0.488,
+    "hit": 0.521,
+    "flat_roi": -0.025,
+    "by_half": {
+     "wk10-12": {
+      "n": 18,
+      "player_games": 18,
+      "fanduel_be": 0.541,
+      "read": 0.504,
+      "hit": 0.611,
+      "flat_roi": 0.125
+     },
+     "wk8-9": {
+      "n": 151,
+      "player_games": 151,
+      "fanduel_be": 0.537,
+      "read": 0.487,
+      "hit": 0.51,
+      "flat_roi": -0.042
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 119,
+      "player_games": 119,
+      "fanduel_be": 0.541,
+      "read": 0.492,
+      "hit": 0.521,
+      "flat_roi": -0.034
+     },
+     "rush_yds": {
+      "n": 50,
+      "player_games": 50,
+      "fanduel_be": 0.529,
+      "read": 0.48,
+      "hit": 0.52,
+      "flat_roi": -0.002
+     }
+    }
+   },
+   "FADE": {
+    "n": 305,
+    "player_games": 305,
+    "fanduel_be": 0.517,
+    "read": 0.437,
+    "hit": 0.439,
+    "flat_roi": -0.157,
+    "by_half": {
+     "wk10-12": {
+      "n": 33,
+      "player_games": 33,
+      "fanduel_be": 0.531,
+      "read": 0.438,
+      "hit": 0.515,
+      "flat_roi": -0.03
+     },
+     "wk8-9": {
+      "n": 272,
+      "player_games": 272,
+      "fanduel_be": 0.515,
+      "read": 0.437,
+      "hit": 0.43,
+      "flat_roi": -0.173
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 209,
+      "player_games": 209,
+      "fanduel_be": 0.52,
+      "read": 0.445,
+      "hit": 0.445,
+      "flat_roi": -0.15
+     },
+     "rush_yds": {
+      "n": 96,
+      "player_games": 96,
+      "fanduel_be": 0.511,
+      "read": 0.419,
+      "hit": 0.427,
+      "flat_roi": -0.173
+     }
+    }
+   },
+   "STEP_UP": {
+    "n": 70,
+    "player_games": 70,
+    "fanduel_be": 0.55,
+    "read": 0.54,
+    "hit": 0.629,
+    "flat_roi": 0.145,
+    "by_half": {
+     "wk10-12": {
+      "n": 13,
+      "player_games": 13,
+      "fanduel_be": 0.533,
+      "read": 0.558,
+      "hit": 0.692,
+      "flat_roi": 0.3
+     },
+     "wk8-9": {
+      "n": 57,
+      "player_games": 57,
+      "fanduel_be": 0.555,
+      "read": 0.536,
+      "hit": 0.614,
+      "flat_roi": 0.11
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 43,
+      "player_games": 43,
+      "fanduel_be": 0.553,
+      "read": 0.542,
+      "hit": 0.721,
+      "flat_roi": 0.322
+     },
+     "rush_yds": {
+      "n": 27,
+      "player_games": 27,
+      "fanduel_be": 0.546,
+      "read": 0.537,
+      "hit": 0.481,
+      "flat_roi": -0.137
+     }
+    }
+   }
+  },
+  "line+10": {
+   "AGREE": {
+    "n": 406,
+    "player_games": 306,
+    "fanduel_be": 0.368,
+    "read": 0.332,
+    "hit": 0.34,
+    "flat_roi": -0.055,
+    "by_half": {
+     "wk10-12": {
+      "n": 210,
+      "player_games": 155,
+      "fanduel_be": 0.349,
+      "read": 0.314,
+      "hit": 0.343,
+      "flat_roi": 0.025
+     },
+     "wk8-9": {
+      "n": 196,
+      "player_games": 151,
+      "fanduel_be": 0.387,
+      "read": 0.351,
+      "hit": 0.337,
+      "flat_roi": -0.141
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 299,
+      "player_games": 219,
+      "fanduel_be": 0.371,
+      "read": 0.335,
+      "hit": 0.324,
+      "flat_roi": -0.117
+     },
+     "rush_yds": {
+      "n": 107,
+      "player_games": 87,
+      "fanduel_be": 0.359,
+      "read": 0.326,
+      "hit": 0.383,
+      "flat_roi": 0.119
+     }
+    }
+   },
+   "FADE": {
+    "n": 712,
+    "player_games": 496,
+    "fanduel_be": 0.355,
+    "read": 0.285,
+    "hit": 0.331,
+    "flat_roi": -0.056,
+    "by_half": {
+     "wk10-12": {
+      "n": 318,
+      "player_games": 224,
+      "fanduel_be": 0.349,
+      "read": 0.268,
+      "hit": 0.333,
+      "flat_roi": -0.039
+     },
+     "wk8-9": {
+      "n": 394,
+      "player_games": 272,
+      "fanduel_be": 0.359,
+      "read": 0.299,
+      "hit": 0.33,
+      "flat_roi": -0.07
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 476,
+      "player_games": 339,
+      "fanduel_be": 0.371,
+      "read": 0.306,
+      "hit": 0.345,
+      "flat_roi": -0.078
+     },
+     "rush_yds": {
+      "n": 236,
+      "player_games": 157,
+      "fanduel_be": 0.322,
+      "read": 0.245,
+      "hit": 0.305,
+      "flat_roi": -0.013
+     }
+    }
+   },
+   "STEP_UP": {
+    "n": 226,
+    "player_games": 138,
+    "fanduel_be": 0.348,
+    "read": 0.356,
+    "hit": 0.389,
+    "flat_roi": 0.076,
+    "by_half": {
+     "wk10-12": {
+      "n": 128,
+      "player_games": 81,
+      "fanduel_be": 0.33,
+      "read": 0.348,
+      "hit": 0.328,
+      "flat_roi": -0.087
+     },
+     "wk8-9": {
+      "n": 98,
+      "player_games": 57,
+      "fanduel_be": 0.37,
+      "read": 0.367,
+      "hit": 0.469,
+      "flat_roi": 0.289
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 133,
+      "player_games": 76,
+      "fanduel_be": 0.35,
+      "read": 0.354,
+      "hit": 0.398,
+      "flat_roi": 0.082
+     },
+     "rush_yds": {
+      "n": 93,
+      "player_games": 62,
+      "fanduel_be": 0.344,
+      "read": 0.359,
+      "hit": 0.376,
+      "flat_roi": 0.068
+     }
+    }
+   }
+  },
+  "line+20": {
+   "AGREE": {
+    "n": 376,
+    "player_games": 300,
+    "fanduel_be": 0.251,
+    "read": 0.226,
+    "hit": 0.218,
+    "flat_roi": -0.112,
+    "by_half": {
+     "wk10-12": {
+      "n": 183,
+      "player_games": 149,
+      "fanduel_be": 0.243,
+      "read": 0.214,
+      "hit": 0.224,
+      "flat_roi": 0.006
+     },
+     "wk8-9": {
+      "n": 193,
+      "player_games": 151,
+      "fanduel_be": 0.259,
+      "read": 0.238,
+      "hit": 0.212,
+      "flat_roi": -0.224
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 279,
+      "player_games": 218,
+      "fanduel_be": 0.244,
+      "read": 0.219,
+      "hit": 0.208,
+      "flat_roi": -0.137
+     },
+     "rush_yds": {
+      "n": 97,
+      "player_games": 82,
+      "fanduel_be": 0.271,
+      "read": 0.247,
+      "hit": 0.247,
+      "flat_roi": -0.039
+     }
+    }
+   },
+   "FADE": {
+    "n": 674,
+    "player_games": 490,
+    "fanduel_be": 0.231,
+    "read": 0.185,
+    "hit": 0.202,
+    "flat_roi": -0.093,
+    "by_half": {
+     "wk10-12": {
+      "n": 283,
+      "player_games": 223,
+      "fanduel_be": 0.236,
+      "read": 0.176,
+      "hit": 0.212,
+      "flat_roi": -0.101
+     },
+     "wk8-9": {
+      "n": 391,
+      "player_games": 267,
+      "fanduel_be": 0.227,
+      "read": 0.191,
+      "hit": 0.194,
+      "flat_roi": -0.088
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 462,
+      "player_games": 339,
+      "fanduel_be": 0.245,
+      "read": 0.2,
+      "hit": 0.214,
+      "flat_roi": -0.124
+     },
+     "rush_yds": {
+      "n": 212,
+      "player_games": 151,
+      "fanduel_be": 0.201,
+      "read": 0.153,
+      "hit": 0.175,
+      "flat_roi": -0.026
+     }
+    }
+   },
+   "STEP_UP": {
+    "n": 215,
+    "player_games": 137,
+    "fanduel_be": 0.208,
+    "read": 0.217,
+    "hit": 0.27,
+    "flat_roi": 0.294,
+    "by_half": {
+     "wk10-12": {
+      "n": 107,
+      "player_games": 80,
+      "fanduel_be": 0.214,
+      "read": 0.225,
+      "hit": 0.243,
+      "flat_roi": 0.025
+     },
+     "wk8-9": {
+      "n": 108,
+      "player_games": 57,
+      "fanduel_be": 0.203,
+      "read": 0.21,
+      "hit": 0.296,
+      "flat_roi": 0.56
+     }
+    },
+    "by_market": {
+     "rec_yds": {
+      "n": 136,
+      "player_games": 76,
+      "fanduel_be": 0.199,
+      "read": 0.206,
+      "hit": 0.25,
+      "flat_roi": 0.222
+     },
+     "rush_yds": {
+      "n": 79,
+      "player_games": 61,
+      "fanduel_be": 0.224,
+      "read": 0.237,
+      "hit": 0.304,
+      "flat_roi": 0.416
+     }
+    }
+   }
+  }
+ },
+ "residual_correlation": {
+  "used": {
+   "same_player": 0.1,
+   "same_rec_yds_rec_yds": 0.0,
+   "same_rec_yds_rush_yds": -0.04,
+   "same_rush_yds_rush_yds": 0.03,
+   "opp_rec_yds_rec_yds": 0.02,
+   "opp_rec_yds_rush_yds": -0.02,
+   "opp_rush_yds_rush_yds": -0.1
+  },
+  "measured": {
+   "opp_rec_yds_rec_yds": {
+    "2025": {
+     "n": 1513,
+     "r": 0.035
+    },
+    "2026": {
+     "n": 1497,
+     "r": 0.01
+    }
+   },
+   "opp_rec_yds_rush_yds": {
+    "2025": {
+     "n": 1442,
+     "r": -0.015
+    },
+    "2026": {
+     "n": 1291,
+     "r": -0.02
+    }
+   },
+   "opp_rush_yds_rush_yds": {
+    "2025": {
+     "n": 342,
+     "r": -0.171
+    },
+    "2026": {
+     "n": 275,
+     "r": -0.05
+    }
+   },
+   "same_player": {
+    "2025": {
+     "n": 77,
+     "r": 0.159
+    },
+    "2026": {
+     "n": 77,
+     "r": 0.06
+    }
+   },
+   "same_rec_yds_rec_yds": {
+    "2025": {
+     "n": 1224,
+     "r": 0.015
+    },
+    "2026": {
+     "n": 1208,
+     "r": -0.003
+    }
+   },
+   "same_rec_yds_rush_yds": {
+    "2025": {
+     "n": 1365,
+     "r": -0.046
+    },
+    "2026": {
+     "n": 1219,
+     "r": -0.04
+    }
+   },
+   "same_rush_yds_rush_yds": {
+    "2025": {
+     "n": 172,
+     "r": -0.066
+    },
+    "2026": {
+     "n": 138,
+     "r": 0.121
+    }
+   }
+  }
+ },
+ "slip_probability_calibration": {
+  "2_legs_cross_game": {
+   "n": 3184,
+   "mean_pred": 0.3352,
+   "mean_hit": 0.3439,
+   "brier_copula": 0.2098,
+   "brier_independent": 0.2098,
+   "buckets": [
+    {
+     "bucket": "(0.05, 0.1]",
+     "n": 11,
+     "predicted_copula": 0.097,
+     "predicted_independent": 0.097,
+     "fanduel_be": 0.127,
+     "hit": 0.0
+    },
+    {
+     "bucket": "(0.1, 0.2]",
+     "n": 641,
+     "predicted_copula": 0.158,
+     "predicted_independent": 0.158,
+     "fanduel_be": 0.205,
+     "hit": 0.204
+    },
+    {
+     "bucket": "(0.2, 0.3]",
+     "n": 898,
+     "predicted_copula": 0.251,
+     "predicted_independent": 0.251,
+     "fanduel_be": 0.313,
+     "hit": 0.276
+    },
+    {
+     "bucket": "(0.3, 0.4]",
+     "n": 701,
+     "predicted_copula": 0.346,
+     "predicted_independent": 0.346,
+     "fanduel_be": 0.418,
+     "hit": 0.354
+    },
+    {
+     "bucket": "(0.4, 0.5]",
+     "n": 443,
+     "predicted_copula": 0.447,
+     "predicted_independent": 0.447,
+     "fanduel_be": 0.518,
+     "hit": 0.386
+    },
+    {
+     "bucket": "(0.5, 0.6]",
+     "n": 271,
+     "predicted_copula": 0.546,
+     "predicted_independent": 0.546,
+     "fanduel_be": 0.613,
+     "hit": 0.542
+    },
+    {
+     "bucket": "(0.6, 0.8]",
+     "n": 206,
+     "predicted_copula": 0.679,
+     "predicted_independent": 0.679,
+     "fanduel_be": 0.737,
+     "hit": 0.68
+    },
+    {
+     "bucket": "(0.8, 1.0]",
+     "n": 13,
+     "predicted_copula": 0.824,
+     "predicted_independent": 0.824,
+     "fanduel_be": 0.858,
+     "hit": 0.769
+    }
+   ]
+  },
+  "2_legs_same_game": {
+   "n": 6000,
+   "mean_pred": 0.3364,
+   "mean_hit": 0.352,
+   "brier_copula": 0.21208,
+   "brier_independent": 0.21192,
+   "buckets": [
+    {
+     "bucket": "(0.05, 0.1]",
+     "n": 22,
+     "predicted_copula": 0.095,
+     "predicted_independent": 0.1,
+     "fanduel_be": 0.143,
+     "hit": 0.136
+    },
+    {
+     "bucket": "(0.1, 0.2]",
+     "n": 1156,
+     "predicted_copula": 0.158,
+     "predicted_independent": 0.161,
+     "fanduel_be": 0.21,
+     "hit": 0.201
+    },
+    {
+     "bucket": "(0.2, 0.3]",
+     "n": 1817,
+     "predicted_copula": 0.251,
+     "predicted_independent": 0.252,
+     "fanduel_be": 0.314,
+     "hit": 0.28
+    },
+    {
+     "bucket": "(0.3, 0.4]",
+     "n": 1252,
+     "predicted_copula": 0.347,
+     "predicted_independent": 0.348,
+     "fanduel_be": 0.416,
+     "hit": 0.363
+    },
+    {
+     "bucket": "(0.4, 0.5]",
+     "n": 779,
+     "predicted_copula": 0.448,
+     "predicted_independent": 0.449,
+     "fanduel_be": 0.521,
+     "hit": 0.454
+    },
+    {
+     "bucket": "(0.5, 0.6]",
+     "n": 517,
+     "predicted_copula": 0.547,
+     "predicted_independent": 0.548,
+     "fanduel_be": 0.617,
+     "hit": 0.516
+    },
+    {
+     "bucket": "(0.6, 0.8]",
+     "n": 438,
+     "predicted_copula": 0.676,
+     "predicted_independent": 0.677,
+     "fanduel_be": 0.732,
+     "hit": 0.635
+    },
+    {
+     "bucket": "(0.8, 1.0]",
+     "n": 19,
+     "predicted_copula": 0.831,
+     "predicted_independent": 0.831,
+     "fanduel_be": 0.859,
+     "hit": 0.789
+    }
+   ]
+  },
+  "3_legs_cross_game": {
+   "n": 3205,
+   "mean_pred": 0.1912,
+   "mean_hit": 0.2056,
+   "brier_copula": 0.15434,
+   "brier_independent": 0.15434,
+   "buckets": [
+    {
+     "bucket": "(0.0, 0.05]",
+     "n": 50,
+     "predicted_copula": 0.043,
+     "predicted_independent": 0.043,
+     "fanduel_be": 0.068,
+     "hit": 0.06
+    },
+    {
+     "bucket": "(0.05, 0.1]",
+     "n": 575,
+     "predicted_copula": 0.078,
+     "predicted_independent": 0.078,
+     "fanduel_be": 0.113,
+     "hit": 0.104
+    },
+    {
+     "bucket": "(0.1, 0.2]",
+     "n": 1369,
+     "predicted_copula": 0.146,
+     "predicted_independent": 0.146,
+     "fanduel_be": 0.199,
+     "hit": 0.164
+    },
+    {
+     "bucket": "(0.2, 0.3]",
+     "n": 748,
+     "predicted_copula": 0.242,
+     "predicted_independent": 0.242,
+     "fanduel_be": 0.307,
+     "hit": 0.271
+    },
+    {
+     "bucket": "(0.3, 0.4]",
+     "n": 285,
+     "predicted_copula": 0.343,
+     "predicted_independent": 0.343,
+     "fanduel_be": 0.421,
+     "hit": 0.298
+    },
+    {
+     "bucket": "(0.4, 0.5]",
+     "n": 116,
+     "predicted_copula": 0.446,
+     "predicted_independent": 0.446,
+     "fanduel_be": 0.523,
+     "hit": 0.431
+    },
+    {
+     "bucket": "(0.5, 0.6]",
+     "n": 48,
+     "predicted_copula": 0.54,
+     "predicted_independent": 0.54,
+     "fanduel_be": 0.61,
+     "hit": 0.542
+    },
+    {
+     "bucket": "(0.6, 0.8]",
+     "n": 14,
+     "predicted_copula": 0.66,
+     "predicted_independent": 0.66,
+     "fanduel_be": 0.729,
+     "hit": 0.571
+    }
+   ]
+  },
+  "3_legs_same_game": {
+   "n": 4000,
+   "mean_pred": 0.1903,
+   "mean_hit": 0.2075,
+   "brier_copula": 0.15279,
+   "brier_independent": 0.15263,
+   "buckets": [
+    {
+     "bucket": "(0.0, 0.05]",
+     "n": 91,
+     "predicted_copula": 0.043,
+     "predicted_independent": 0.046,
+     "fanduel_be": 0.073,
+     "hit": 0.11
+    },
+    {
+     "bucket": "(0.05, 0.1]",
+     "n": 726,
+     "predicted_copula": 0.078,
+     "predicted_independent": 0.081,
+     "fanduel_be": 0.118,
+     "hit": 0.113
+    },
+    {
+     "bucket": "(0.1, 0.2]",
+     "n": 1737,
+     "predicted_copula": 0.147,
+     "predicted_independent": 0.149,
+     "fanduel_be": 0.204,
+     "hit": 0.156
+    },
+    {
+     "bucket": "(0.2, 0.3]",
+     "n": 848,
+     "predicted_copula": 0.242,
+     "predicted_independent": 0.244,
+     "fanduel_be": 0.312,
+     "hit": 0.258
+    },
+    {
+     "bucket": "(0.3, 0.4]",
+     "n": 358,
+     "predicted_copula": 0.342,
+     "predicted_independent": 0.345,
+     "fanduel_be": 0.424,
+     "hit": 0.327
+    },
+    {
+     "bucket": "(0.4, 0.5]",
+     "n": 153,
+     "predicted_copula": 0.44,
+     "predicted_independent": 0.442,
+     "fanduel_be": 0.518,
+     "hit": 0.523
+    },
+    {
+     "bucket": "(0.5, 0.6]",
+     "n": 59,
+     "predicted_copula": 0.55,
+     "predicted_independent": 0.552,
+     "fanduel_be": 0.623,
+     "hit": 0.593
+    },
+    {
+     "bucket": "(0.6, 0.8]",
+     "n": 28,
+     "predicted_copula": 0.652,
+     "predicted_independent": 0.653,
+     "fanduel_be": 0.713,
+     "hit": 0.571
+    }
+   ]
+  }
+ },
+ "slip_strategies": {
+  "read_2leg (read>=.50, best value)": {
+   "slips": 24,
+   "predicted_hit": 0.437,
+   "fanduel_implied": 0.415,
+   "actual_hit": 0.458,
+   "hits": 11,
+   "avg_payout_decimal": 3.08,
+   "flat_roi": 0.001,
+   "roi_ci90": [
+    -0.427,
+    0.466
+   ],
+   "leg_hit_rate": 0.667
+  },
+  "read_3leg (read>=.50, best value)": {
+   "slips": 24,
+   "predicted_hit": 0.366,
+   "fanduel_implied": 0.365,
+   "actual_hit": 0.375,
+   "hits": 9,
+   "avg_payout_decimal": 4.99,
+   "flat_roi": -0.054,
+   "roi_ci90": [
+    -0.563,
+    0.551
+   ],
+   "leg_hit_rate": 0.694
+  },
+  "anchor_3leg (read>=.75, any player)": {
+   "slips": 24,
+   "predicted_hit": 0.625,
+   "fanduel_implied": 0.628,
+   "actual_hit": 0.708,
+   "hits": 17,
+   "avg_payout_decimal": 1.71,
+   "flat_roi": 0.151,
+   "roi_ci90": [
+    -0.125,
+    0.444
+   ],
+   "leg_hit_rate": 0.861
+  },
+  "anchor_3leg_step_up_players (read>=.75, STEP_UP players only)": {
+   "slips": 22,
+   "predicted_hit": 0.577,
+   "fanduel_implied": 0.578,
+   "actual_hit": 0.773,
+   "hits": 17,
+   "avg_payout_decimal": 1.82,
+   "flat_roi": 0.328,
+   "roi_ci90": [
+    0.042,
+    0.603
+   ],
+   "leg_hit_rate": 0.879
+  },
+  "step_up_2leg_main (main line overs, STEP_UP)": {
+   "slips": 18,
+   "predicted_hit": 0.305,
+   "fanduel_implied": 0.298,
+   "actual_hit": 0.222,
+   "hits": 4,
+   "avg_payout_decimal": 3.4,
+   "flat_roi": -0.244,
+   "roi_ci90": [
+    -0.804,
+    0.343
+   ],
+   "leg_hit_rate": 0.556
+  },
+  "step_up_2leg_line+10 (line+5..15 rung, STEP_UP)": {
+   "slips": 24,
+   "predicted_hit": 0.117,
+   "fanduel_implied": 0.1,
+   "actual_hit": 0.0,
+   "hits": 0,
+   "avg_payout_decimal": 11.22,
+   "flat_roi": -1.0,
+   "roi_ci90": [
+    -1.0,
+    -1.0
+   ],
+   "leg_hit_rate": 0.292
+  },
+  "step_up_2leg_line+20 (line+15..25 rung, STEP_UP)": {
+   "slips": 24,
+   "predicted_hit": 0.04,
+   "fanduel_implied": 0.032,
+   "actual_hit": 0.042,
+   "hits": 1,
+   "avg_payout_decimal": 44.24,
+   "flat_roi": -0.249,
+   "roi_ci90": [
+    -1.0,
+    1.252
+   ],
+   "leg_hit_rate": 0.208
+  },
+  "same_game_2leg (read>=.60)": {
+   "slips": 25,
+   "predicted_hit": 0.569,
+   "fanduel_implied": 0.55,
+   "actual_hit": 0.6,
+   "hits": 15,
+   "avg_payout_decimal": 2.04,
+   "flat_roi": 0.147,
+   "roi_ci90": [
+    -0.19,
+    0.508
+   ],
+   "leg_hit_rate": 0.78
+  },
+  "CONTROL book_favs_3leg (FanDuel be>=.75, heaviest first, no read)": {
+   "slips": 24,
+   "predicted_hit": 0.787,
+   "fanduel_implied": 0.838,
+   "actual_hit": 0.75,
+   "hits": 18,
+   "avg_payout_decimal": 1.19,
+   "flat_roi": -0.108,
+   "roi_ci90": [
+    -0.301,
+    0.044
+   ],
+   "leg_hit_rate": 0.903
+  },
+  "CONTROL random_3leg (read>=.75, random picks, 100 draws)": {
+   "slips": 2400,
+   "predicted_hit": 0.597,
+   "actual_hit": 0.556,
+   "flat_roi": -0.166
+  }
+ }
+}

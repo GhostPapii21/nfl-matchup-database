@@ -1,0 +1,177 @@
+{
+ "game_id": "2026_09_ARI_SEA",
+ "week": 9,
+ "away": "ARI",
+ "home": "SEA",
+ "score": "ARI 3.0 - SEA 17.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261109_Arizona_Cardinals_vs._Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 789.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   10.5,
+   52.5,
+   106.5,
+   168.5,
+   254.5,
+   340.5,
+   380.5,
+   418.5,
+   456.5,
+   500.5,
+   544.5,
+   590.5,
+   630.5,
+   680.5,
+   736.5,
+   784.5
+  ],
+  "wide_shot_share": 0.608,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261109_Arizona_Cardinals_vs._Seattle_Seahawks_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 456,
+    "obs": "ARI 3rd down: SEA rusher on the ARI QB (3RD graphic).",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "SEA"
+   },
+   {
+    "t": 544,
+    "obs": "ARI 1st & 10 trailing: SEA safeties deep, rally to the catch.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "SEA"
+   }
+  ],
+  "summary": "SEA 14-3, 17-3 on the scorebug.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "de07dP1hlt8",
+  "published_at_utc": "2026-11-09T00:32:36Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "00:14 \u2013 00:22 | Play-Action Quick In-Breaker"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Schemes:** Seattle lines up in 11 personnel (single-back). Drew Lock executes a play-action fake before delivering a rapid strike over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Solid 5-man slide protection; Arizona rushes 4 without generating penetration."
+   },
+   {
+    "label": "unknown",
+    "text": "00:28 \u2013 00:35 | 3rd & 5 Blitz / Incompletion"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Schemes:** Arizona shows pre-snap congestion at the line of scrimmage and executes an overload pressure scheme."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Arizona brings extra rushers off the edge, flushing Lock rapidly out of the pocket to his right."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Schemes:** Arizona operates out of shotgun. Quick 3-step rhythm pass targeting the sideline boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Clean pocket allowing Gardner Minshew room to step up into the throw."
+   },
+   {
+    "label": "unknown",
+    "text": "01:03 \u2013 01:13 | Inside Zone / Cutback Run"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Schemes:** Arizona runs inside zone split action out of single-back under center."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Running back Tyler Allgeier presses the frontside A-gap, finds the lane cluttered, cuts back across the center to the backside B-gap, breaking arm tackles for a 15+ yard pickup."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Schemes:** Arizona operates in the fringe red zone. 3rd-down empty spread look."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ARI": {
+    "plays": 53,
+    "epa_play": -0.114,
+    "success": 0.415,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.114,
+    "blitz_rate_faced": 0.371,
+    "rush_ypc": 2.78,
+    "avg_box_vs_run": 6.11,
+    "play_action_rate": 0.171,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "12:53",
+      "down": 3,
+      "yds": 25,
+      "desc": "(12:53) (Shotgun) 15-G.Minshew pass deep left to 82-R.Virgil ran ob at ARI 32 for 25 yards. Seattle challenged the pass completion ruling, and the play was Uphe"
+     },
+     {
+      "qtr": 2,
+      "clock": "08:13",
+      "down": 1,
+      "yds": 23,
+      "desc": "(8:13) (Shotgun) 15-G.Minshew pass short left to 14-Mi.Wilson ran ob at SEA 39 for 23 yards (20-J.Love)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:00",
+      "down": 1,
+      "yds": 17,
+      "desc": "(12:00) 22-T.Allgeier left tackle to SEA 34 for 17 yards (20-J.Love)."
+     }
+    ]
+   },
+   "SEA": {
+    "plays": 63,
+    "epa_play": 0.083,
+    "success": 0.46,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.094,
+    "blitz_rate_faced": 0.469,
+    "rush_ypc": 3.48,
+    "avg_box_vs_run": 6.35,
+    "play_action_rate": 0.219,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:22",
+      "down": 1,
+      "yds": 17,
+      "desc": "(4:22) 26-Z.Charbonnet up the middle to SEA 29 for 17 yards (28-A.Wingard; 3-B.Baker)."
+     }
+    ]
+   }
+  }
+ }
+}

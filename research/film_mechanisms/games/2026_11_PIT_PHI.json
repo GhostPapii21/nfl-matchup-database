@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_PIT_PHI",
+ "week": 11,
+ "away": "PIT",
+ "home": "PHI",
+ "score": "PIT 16.0 - PHI 19.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "9ORFm2xTKNs",
+  "published_at_utc": "2026-11-22T21:26:43Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics, Rushing Lanes, Route Concepts, and Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Pittsburgh shows shotgun, single back (Warren). Quick swing/flat screen out right to DK Metcalf behind a perimeter block by Bernard."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Eagles run outside zone/stretch to the right out of shotgun with pre-snap jet/orbit motion. Saquon Barkley bends it off the right tackle/tight end edge seal, cutting upfield along the sideline for a 12-yard explosive gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 5-man protection. Pittsburgh outside linebacker Alex Highsmith wins off the edge against the tackle, executing a strip-sack on Joe Milton III."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Shotgun 3x1. Shallow cross/drag underneath to Pat Freiermuth."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Cameron Heyward generates edge push/pursuit, flushing Milton out of the pocket to his right."
+   },
+   {
+    "label": "unknown",
+    "text": "Play:** Play-action rollout; Milton hits DeVonta Smith on an intermediate boundary comeback/out route near the sideline for a chain-moving gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Pistol formation. Inside-to-outside zone handoff to Barkley. Barkley exploits a cutback lane off the left guard/tackle, breaks through the second level, and accelerates into the end zone for a 26-yard rushing touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Play-action roll out to the left for Aaron Rodgers. No immediate open target, Rodgers scrambles along the sideline to slide past the marker for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Eagles run a twist/stunt up front; Jalyx Hunt loops through from behind to bring down Rodgers for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** 4-man standard rush by Philadelphia. Defensive interior collapses the pocket; defensive lineman registers a sack up the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Empty backfield for Pittsburgh (5-man protection). Edge rusher Jonathan Greenard bends around the edge, misses on the first swipe, but stays relentless to take down Rodgers for a consecutive drive-killing sack."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PIT": {
+    "plays": 71,
+    "epa_play": -0.113,
+    "success": 0.352,
+    "third_down": "5/18",
+    "pressure_rate_allowed": 0.111,
+    "blitz_rate_faced": 0.056,
+    "rush_ypc": 3.12,
+    "avg_box_vs_run": 6.24,
+    "play_action_rate": 0.167,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "08:27",
+      "down": 1,
+      "yds": 33,
+      "desc": "(8:27) 8-A.Rodgers pass deep left to 14-R.Wilson to PHI 31 for 33 yards (29-M.Epps). Penalty on PHI-31-J.Jones, Defensive Holding, declined."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:26",
+      "down": 3,
+      "yds": 20,
+      "desc": "(1:26) (Shotgun) 8-A.Rodgers pass deep left to 84-M.Hurleman for 20 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:36",
+      "down": 1,
+      "yds": 11,
+      "desc": "(2:36) (Shotgun) 30-J.Warren up the middle to PHI 31 for 11 yards (29-M.Epps)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:13",
+      "down": 1,
+      "yds": 10,
+      "desc": "(3:13) 13-R.Dowdle left tackle to PIT 46 for 10 yards (17-A.Ebiketie)."
+     }
+    ]
+   },
+   "PHI": {
+    "plays": 51,
+    "epa_play": -0.156,
+    "success": 0.314,
+    "third_down": "4/14",
+    "pressure_rate_allowed": 0.115,
+    "blitz_rate_faced": 0.462,
+    "rush_ypc": 3.76,
+    "avg_box_vs_run": 6.28,
+    "play_action_rate": 0.192,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "00:43",
+      "down": 1,
+      "yds": 38,
+      "desc": "(:43) (Shotgun) 26-S.Barkley left end for 38 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "04:45",
+      "down": 2,
+      "yds": 38,
+      "desc": "(4:45) (Shotgun) 14-J.Milton pass short left to 88-D.Goedert to PIT 13 for 38 yards (57-K.Henry)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:27",
+      "down": 3,
+      "yds": 29,
+      "desc": "(6:27) (Shotgun) 14-J.Milton pass deep left to 80-D.Cooper ran ob at PIT 43 for 29 yards."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:40",
+      "down": 1,
+      "yds": 12,
+      "desc": "(12:40) (Shotgun) 26-S.Barkley left end pushed ob at PIT 28 for 12 yards (23-D.Everette)."
+     }
+    ]
+   }
+  }
+ }
+}

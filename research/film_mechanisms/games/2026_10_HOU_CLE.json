@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_HOU_CLE",
+ "week": 10,
+ "away": "HOU",
+ "home": "CLE",
+ "score": "HOU 24.0 - CLE 27.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "DJaODmVRaUo",
+  "published_at_utc": "2026-11-15T21:29:01Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Defense:** Browns interior line compresses the point of attack for a minimal gain/short stop."
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Protection & Pressure:** Browns rush four with edge contain. Pressure collapses from Stroud\u2019s left side, forcing him out of the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Routes:** Shotgun quick drop. Nico Collins runs an intermediate dig/in-breaking route over the middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Routes:** Shotgun empty backfield. Collins aligns out wide and runs an end-zone slant/fade hybrid toward the front pylon/goal line against single coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Defense:** Quick release beats the Browns' 4-man pressure. Touchdown Texans."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Texans rush four; edge pressure from both flanks flushes Deshaun Watson, collapsing the pocket rapidly."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Routes:** Play-action rollout/boot. Stroud delivers a deep intermediate strike over the boundary to Collins executing a deep out/corner route for ~25 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Shotgun mesh/flat pass to Woody Marks leaking out of the backfield to convert the 3rd & 1."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** Browns play aggressive man-to-man coverage at the goal line; pass intended for Tank Dell on a quick slant is broken up."
+   },
+   {
+    "label": "unknown",
+    "text": "02:22 \u2013 02:36 | Texans Defensive Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Pass Rush:** Texans dial up blitz pressure; safety Jalen Pitre loops freely on a corner/nickel blitz. Watson is chased down and sacked."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Stroud navigates vertical interior rush lane, tucks the ball, and scrambles through the open middle vacated by two-high safeties for a chunk first down."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "HOU": {
+    "plays": 67,
+    "epa_play": -0.02,
+    "success": 0.358,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.044,
+    "blitz_rate_faced": 0.556,
+    "rush_ypc": 3.09,
+    "avg_box_vs_run": 6.55,
+    "play_action_rate": 0.156,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "11:59",
+      "down": 1,
+      "yds": 29,
+      "desc": "(11:59) (Shotgun) 7-C.Stroud pass short right to 19-X.Hutchinson to CLE 21 for 29 yards (26-M.Harden)."
+     },
+     {
+      "qtr": 1,
+      "clock": "00:53",
+      "down": 1,
+      "yds": 29,
+      "desc": "(:53) (Shotgun) 7-C.Stroud pass deep right to 1-T.Dell to CLE 46 for 29 yards (9-G.Delpit)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:58",
+      "down": 1,
+      "yds": 22,
+      "desc": "(7:58) 7-C.Stroud pass short left to 12-N.Collins to HOU 42 for 22 yards (26-M.Harden)."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:35",
+      "down": 1,
+      "yds": 13,
+      "desc": "(10:35) (Shotgun) 21-E.Demercado left guard to CLE 11 for 13 yards (21-D.Ward; 28-E.McNeil-Warren)."
+     }
+    ]
+   },
+   "CLE": {
+    "plays": 67,
+    "epa_play": 0.019,
+    "success": 0.433,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.149,
+    "blitz_rate_faced": 0.234,
+    "rush_ypc": 3.55,
+    "avg_box_vs_run": 6.9,
+    "play_action_rate": 0.17,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:05",
+      "down": 1,
+      "yds": 65,
+      "desc": "(5:05) (Shotgun) 4-D.Watson pass deep middle to 3-J.Jeudy to HOU 6 for 65 yards (29-M.Stewart)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:11",
+      "down": 1,
+      "yds": 30,
+      "desc": "(1:11) (Shotgun) 4-D.Watson pass deep middle to 44-H.Fannin to HOU 5 for 30 yards (35-J.Hansen; 29-M.Stewart)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:58",
+      "down": 3,
+      "yds": 21,
+      "desc": "(13:58) (Shotgun) 4-D.Watson pass short left to 10-Q.Judkins pushed ob at HOU 39 for 21 yards (2-C.Bullock)."
+     },
+     {
+      "qtr": 2,
+      "clock": "10:32",
+      "down": 1,
+      "yds": 20,
+      "desc": "(10:32) (Shotgun) 4-D.Watson scrambles left end ran ob at HOU 33 for 20 yards (35-J.Hansen)."
+     }
+    ]
+   }
+  }
+ }
+}

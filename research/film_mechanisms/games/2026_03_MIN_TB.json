@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_03_MIN_TB",
+ "week": 3,
+ "away": "MIN",
+ "home": "TB",
+ "score": "MIN 23.0 - TB 16.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "PwKZhQg5n6w",
+  "published_at_utc": "2026-09-27T23:58:11Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Formation/Alignment:** Tampa Bay 11 personnel, shotgun formation. Wide receiver Ted Hurst is aligned in the slot/inside right."
+   },
+   {
+    "label": "observed",
+    "text": "Protection & Pressure:** Clean pocket for Baker Mayfield with standard 4-man rush by Minnesota."
+   },
+   {
+    "label": "observed",
+    "text": "Pre-Snap:** Jordan Addison goes in jet/orbit motion across the formation."
+   },
+   {
+    "label": "observed",
+    "text": "Protection/Pressure:** Tampa Bay executes an interior rush stunt/pressure. Linebacker Alex Anzalone loops through the interior A/B-gap unblocked."
+   },
+   {
+    "label": "observed",
+    "text": "Tactic/Route:** Tight end Cade Otton executes a deep crossing route/over route from left to right against zone/off-man coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Defensive Tactic:** Minnesota floods the end zone coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Jordan Addison runs an outside vertical/corner-fade route toward the back-right pylon against single man coverage."
+   },
+   {
+    "label": "observed",
+    "text": "Defensive Scheme/Pressure:** Tampa Bay rushes 4. Interior defensive tackle Vita Vea pushes the pocket and raises both arms in the throwing lane."
+   },
+   {
+    "label": "observed",
+    "text": "11:23 \u2013 11:34 | Tampa Bay 3rd Down Blitz"
+   },
+   {
+    "label": "observed",
+    "text": "Minnesota runs an overload/delayed pressure package."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure:** Minnesota sends a simulated/delayed pressure. Linebacker Eric Wilson penetrates the pocket, forcing Mayfield to step up and evade."
+   },
+   {
+    "label": "observed",
+    "text": "Quarterback Action:** Under severe pressure, Mayfield is hit as he attempts an off-platform heave."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIN": {
+    "plays": 59,
+    "epa_play": -0.223,
+    "success": 0.271,
+    "third_down": "2/19",
+    "pressure_rate_allowed": 0.108,
+    "blitz_rate_faced": 0.405,
+    "rush_ypc": 2.77,
+    "avg_box_vs_run": 6.77,
+    "play_action_rate": 0.243,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "04:17",
+      "down": 3,
+      "yds": 41,
+      "desc": "(4:17) (No Huddle, Shotgun) 1-K.Murray pass deep left to 3-J.Addison for 41 yards, TOUCHDOWN [50-V.Vea]."
+     },
+     {
+      "qtr": 2,
+      "clock": "05:26",
+      "down": 1,
+      "yds": 30,
+      "desc": "(5:26) 1-K.Murray pass deep left to 3-J.Addison ran ob at TB 43 for 30 yards. Tampa Bay challenged the pass completion ruling, and the play was Upheld. The ruli"
+     },
+     {
+      "qtr": 1,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 22,
+      "desc": "(14:54) 1-K.Murray pass deep middle to 18-J.Jefferson to MIN 46 for 22 yards (25-J.Parrish)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:21",
+      "down": 1,
+      "yds": 14,
+      "desc": "(12:21) 33-A.Jones right end to MIN 34 for 14 yards (31-A.Winfield; 25-J.Parrish)."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 69,
+    "epa_play": -0.228,
+    "success": 0.246,
+    "third_down": "2/19",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.64,
+    "rush_ypc": 2.21,
+    "avg_box_vs_run": 6.95,
+    "play_action_rate": 0.14,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "06:50",
+      "down": 1,
+      "yds": 40,
+      "desc": "(6:50) (Shotgun) 6-B.Mayfield pass deep middle to 17-T.Hurst for 40 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "08:42",
+      "down": 3,
+      "yds": 37,
+      "desc": "(8:42) 6-B.Mayfield pass short right to 88-C.Otton to MIN 7 for 37 yards (44-J.Metellus; 55-E.Wilson)."
+     },
+     {
+      "qtr": 4,
+      "clock": "13:23",
+      "down": 1,
+      "yds": 21,
+      "desc": "(13:23) (Shotgun) 6-B.Mayfield pass short middle to 2-E.Egbuka to MIN 45 for 21 yards (44-J.Metellus)."
+     }
+    ]
+   }
+  }
+ }
+}

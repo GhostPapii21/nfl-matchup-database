@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_05_TB_DAL",
+ "week": 5,
+ "away": "TB",
+ "home": "DAL",
+ "score": "TB 24.0 - DAL 16.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "OmJqJI7pJpI",
+  "published_at_utc": "2026-10-09T03:45:10Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Result:** Juggled sideline completion against boundary zone coverage for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone with an offset tight end sealing the edge; the center and left guard execute a combo block to reach the second-level linebacker, creating a cutback lane between the A and B gaps."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Dallas uses play-action with 6-man protection against a standard 4-man rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Goal-line heavy set. Power/duo run between the right guard and tackle."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Dallas brings 4-man rush; defensive ends generate outside containment pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pocket:** Clean pocket against 4-man pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Bootleg/rollout right off play-action designed to clear run-pass option looks."
+   },
+   {
+    "label": "unknown",
+    "text": "02:12 \u2013 02:20 (TB 3rd & 4 | Red Zone Blitz & Conversion)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Tactics:** Dallas shows blitz look pre-snap and brings extra pass rushers."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Result:** Daniels hits Emeka Egbuka on a quick quick-hitch/pivot route underneath against man coverage to reach inside the 10-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Red Zone:** Swing/flat pass off pre-snap motion to Bucky Irving running toward the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "03:05 \u2013 03:12 (DAL 3rd & 10 | Pressure & Incomplete)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TB": {
+    "plays": 70,
+    "epa_play": 0.12,
+    "success": 0.486,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.028,
+    "blitz_rate_faced": 0.306,
+    "rush_ypc": 6.41,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.306,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 72,
+      "desc": "(14:54) 7-B.Irving left tackle pushed ob at DAL 14 for 72 yards (13-C.Downs)."
+     },
+     {
+      "qtr": 3,
+      "clock": "09:36",
+      "down": 2,
+      "yds": 64,
+      "desc": "(9:36) (Shotgun) 10-J.Daniels pass deep right to 15-T.Johnson pushed ob at DAL 15 for 64 yards (24-M.Hooker)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:11",
+      "down": 2,
+      "yds": 22,
+      "desc": "(1:11) 7-B.Irving right tackle to TB 32 for 22 yards (24-M.Hooker)."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:31",
+      "down": 3,
+      "yds": 21,
+      "desc": "(6:31) (Shotgun) 10-J.Daniels pass deep left to 2-E.Egbuka to DAL 27 for 21 yards (26-D.Bland). The first down was assisted by replay."
+     }
+    ]
+   },
+   "DAL": {
+    "plays": 59,
+    "epa_play": 0.0,
+    "success": 0.525,
+    "third_down": "4/10",
+    "pressure_rate_allowed": 0.091,
+    "blitz_rate_faced": 0.386,
+    "rush_ypc": 3.33,
+    "avg_box_vs_run": 6.6,
+    "play_action_rate": 0.159,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:52",
+      "down": 1,
+      "yds": 48,
+      "desc": "(1:52) (Shotgun) 4-D.Prescott pass deep middle to 19-R.Flournoy to TB 39 for 48 yards (34-A.Anzalone; 23-T.Smith)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:45",
+      "down": 3,
+      "yds": 27,
+      "desc": "(12:45) (Shotgun) 4-D.Prescott pass short left to 3-G.Pickens to TB 34 for 27 yards (5-I.Melifonwu)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:22",
+      "down": 2,
+      "yds": 26,
+      "desc": "(3:22) (No Huddle, Shotgun) 4-D.Prescott pass short right to 19-R.Flournoy to TB 44 for 26 yards (22-K.Scott)."
+     },
+     {
+      "qtr": 1,
+      "clock": "13:19",
+      "down": 2,
+      "yds": 21,
+      "desc": "(13:19) 33-J.Williams up the middle to TB 29 for 21 yards (23-T.Smith)."
+     }
+    ]
+   }
+  }
+ }
+}

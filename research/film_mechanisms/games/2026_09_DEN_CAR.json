@@ -1,0 +1,190 @@
+{
+ "game_id": "2026_09_DEN_CAR",
+ "week": 9,
+ "away": "DEN",
+ "home": "CAR",
+ "score": "DEN 26.0 - CAR 21.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261108_Denver_Broncos_vs._Carolina_Panthers_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1091.9
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   12.5,
+   76.5,
+   154.5,
+   202.5,
+   282.5,
+   346.5,
+   400.5,
+   458.5,
+   514.5,
+   602.5,
+   680.5,
+   856.5,
+   920.5,
+   966.5,
+   1036.5,
+   1088.5
+  ],
+  "wide_shot_share": 0.604,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261108_Denver_Broncos_vs._Carolina_Panthers_Game_Highlights_2026_NFL_Season_Week_9.mp4",
+  "observations": [
+   {
+    "t": 680,
+    "obs": "CAR 2nd & 6 pass rush pressure by DEN reaching the QB.",
+    "topics": [
+     "d_defense_scheme",
+     "e_qb_mechanisms"
+    ],
+    "team": "DEN"
+   }
+  ],
+  "summary": "DEN 10-7, 13-14, 19-14 on the scorebug; graphic notes a 1-possession streak.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "owBZ7u9L6B8",
+  "published_at_utc": "2026-11-08T21:26:22Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the key tactical plays, rushing lanes, pass protection, pressure, red-zone actions, and explosive plays observed in the broadcast highlights:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense/Defense:** Denver opens in 11 personnel against single-high coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Denver provides a clean 5-man slide protection; Carolina rushes 4."
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Play-action dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "01:10 \u2013 01:16 | Power Run Lane"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** 2nd & 5, Jonah Coleman on an inside zone/gap run."
+   },
+   {
+    "label": "unknown",
+    "text": "01:17 \u2013 01:36 | Red Zone / Third & Goal Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Carolina brings a 4-man rush that collapses the interior pocket. Nix steps up, pumps, and scrambles toward the right sideline under pursuit."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:** Play-action roll/pocket slide provides clean time for Nix."
+   },
+   {
+    "label": "unknown",
+    "text": "02:48 \u2013 02:55 | Screen / Short Checkdown with YAC"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Designed boot/dump-off in the flat to TE Evan Engram."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Concept:** Quick slant/in-breaking route to Courtland Sutton from the left side against off-man/zone coverage."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DEN": {
+    "plays": 73,
+    "epa_play": 0.155,
+    "success": 0.493,
+    "third_down": "6/12",
+    "pressure_rate_allowed": 0.067,
+    "blitz_rate_faced": 0.156,
+    "rush_ypc": 2.96,
+    "avg_box_vs_run": 6.04,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "05:46",
+      "down": 3,
+      "yds": 26,
+      "desc": "(5:46) (Shotgun) 10-B.Nix pass deep left to 13-P.Bryant for 26 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:30",
+      "down": 1,
+      "yds": 22,
+      "desc": "(7:30) 10-B.Nix pass deep right to 17-J.Waddle ran ob at CAR 48 for 22 yards (35-M.Wilson)."
+     },
+     {
+      "qtr": 1,
+      "clock": "08:05",
+      "down": 1,
+      "yds": 11,
+      "desc": "(8:05) (Shotgun) 27-J.Dobbins right tackle to DEN 30 for 11 yards (21-N.Scott)."
+     }
+    ]
+   },
+   "CAR": {
+    "plays": 66,
+    "epa_play": 0.109,
+    "success": 0.5,
+    "third_down": "3/10",
+    "pressure_rate_allowed": 0.109,
+    "blitz_rate_faced": 0.174,
+    "rush_ypc": 4.15,
+    "avg_box_vs_run": 6.6,
+    "play_action_rate": 0.239,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "03:18",
+      "down": 4,
+      "yds": 25,
+      "desc": "(3:18) (Shotgun) 9-B.Young pass deep left to 13-J.Metchie to DEN 9 for 25 yards (30-T.Rapp). PENALTY on DEN-99-Z.Allen, Roughing the Passer, 5 yards, enforced a"
+     },
+     {
+      "qtr": 2,
+      "clock": "01:49",
+      "down": 4,
+      "yds": 23,
+      "desc": "(1:49) (Shotgun) 30-C.Hubbard left end to DEN 12 for 23 yards (30-T.Rapp)."
+     },
+     {
+      "qtr": 3,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 21,
+      "desc": "(15:00) 9-B.Young pass deep left to 88-D.Waller pushed ob at DEN 44 for 21 yards (34-J.Skinner)."
+     },
+     {
+      "qtr": 4,
+      "clock": "01:49",
+      "down": 1,
+      "yds": 20,
+      "desc": "(1:49) (Shotgun) 9-B.Young pass short left to 4-T.McMillan to DEN 36 for 20 yards (34-J.Skinner)."
+     }
+    ]
+   }
+  }
+ }
+}

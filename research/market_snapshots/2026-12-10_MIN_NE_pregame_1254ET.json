@@ -1,0 +1,976 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "MIN_NE_2026-12-10_pregame_1254ET",
+  "event": {
+    "away": "MIN",
+    "home": "NE",
+    "season": 2026,
+    "week": 14,
+    "game_date": "2026-12-10",
+    "kickoff_local": "2026-12-10T20:15:00-05:00",
+    "status_at_capture": "scheduled",
+    "final_inactives_status": "not_yet_captured"
+  },
+  "snapshot": {
+    "retrieved_at_utc": "2026-12-10T19:03:39Z",
+    "retrieved_at_local": "2026-12-10T14:03:39-05:00",
+    "provider_capture_time_local": "2026-12-10T12:54:00-05:00",
+    "provider_capture_time_precision": "minute",
+    "type": "pregame_market_snapshot",
+    "immutable": true,
+    "strict_as_of_note": "The player-prop board was captured by Edge Labs at 12:54 PM ET. Retrieved 2:03 PM ET. Prices may have moved since capture. The separate game-line comparison page says refreshed about every 10 minutes, but does not publish an exact quote timestamp; do not substitute retrieval time for quote time."
+  },
+  "sources": [
+    {
+      "id": "edgelabs_player_props",
+      "url": "https://edgelabs.bet/nfl/props?game=2026_14_MIN_NE#board",
+      "provider": "Edge Labs public odds comparison",
+      "accessible": true,
+      "quote_time": "2026-12-10T12:54:00-05:00",
+      "retrieved_at": "2026-12-10T19:03:39Z",
+      "books": [
+        "DraftKings",
+        "FanDuel",
+        "BetMGM"
+      ],
+      "fields": [
+        "main player prop lines",
+        "over odds",
+        "under odds",
+        "line-change metadata"
+      ],
+      "note": "public page reports the displayed capture time; provider says market board is lines-only. Pinnacle not covered."
+    },
+    {
+      "id": "pats_empire_game_lines",
+      "url": "https://thepatsempire.com/odds/minnesota-vikings-at-new-england-patriots-2026-12-10",
+      "provider": "The Pats Empire Line (comparison page)",
+      "accessible": true,
+      "quote_time": null,
+      "retrieved_at": "2026-12-10T19:03:39Z",
+      "books": [
+        "DraftKings",
+        "FanDuel",
+        "BetMGM",
+        "Pinnacle"
+      ],
+      "fields": [
+        "moneyline",
+        "spread",
+        "total"
+      ],
+      "note": "Page says 11 venues and refreshed every 10 minutes; exact quote time is not exposed. These are the values displayed at retrieval, not guaranteed live book API quotes."
+    },
+    {
+      "id": "fanduel_direct",
+      "url": "https://sportsbook.fanduel.com/football/nfl/minnesota-vikings-@-new-england-patriots-36387059?tab=passing-props",
+      "provider": "FanDuel Sportsbook direct event page",
+      "accessible": true,
+      "quote_time": "2026-12-10T14:00:27-05:00",
+      "retrieved_at": "2026-12-10T19:03:39Z",
+      "books": [
+        "FanDuel"
+      ],
+      "fields": [
+        "main event lines",
+        "Tommy DeVito passing yards",
+        "Tommy DeVito alternate passing yards"
+      ],
+      "note": "Footer displayed 12/10/2026 2:00:27 PM ET. The capture was limited to event markets and one QB's passing-yards accordion."
+    }
+  ],
+  "game_lines": {
+    "source_id": "pats_empire_game_lines",
+    "books": {
+      "DraftKings": {
+        "moneyline": {
+          "MIN": -238,
+          "NE": 197
+        },
+        "spread": {
+          "MIN": {
+            "line": -4.5,
+            "price": -114
+          },
+          "NE": {
+            "line": 4.5,
+            "price": -106
+          }
+        },
+        "total": {
+          "line": 40.5,
+          "over": -102,
+          "under": -118
+        }
+      },
+      "FanDuel": {
+        "moneyline": {
+          "MIN": -230,
+          "NE": 190
+        },
+        "spread": {
+          "MIN": {
+            "line": -4.5,
+            "price": -110
+          },
+          "NE": {
+            "line": 4.5,
+            "price": -110
+          }
+        },
+        "total": {
+          "line": 39.5,
+          "over": -114,
+          "under": -106
+        }
+      },
+      "BetMGM": {
+        "moneyline": {
+          "MIN": -235,
+          "NE": 190
+        },
+        "spread": {
+          "MIN": {
+            "line": -4.5,
+            "price": -110
+          },
+          "NE": {
+            "line": 4.5,
+            "price": -108
+          }
+        },
+        "total": {
+          "line": 40,
+          "over": -112,
+          "under": -105
+        }
+      },
+      "Pinnacle": {
+        "moneyline": {
+          "MIN": -220,
+          "NE": 195
+        },
+        "spread": {
+          "MIN": {
+            "line": -4.5,
+            "price": -106
+          },
+          "NE": {
+            "line": 4.5,
+            "price": -104
+          }
+        },
+        "total": {
+          "line": 40.5,
+          "over": -104,
+          "under": -110
+        }
+      }
+    },
+    "quotes_note": "Bookmaker lines and prices transcribed from comparison page display. No ticket or wager was placed."
+  },
+  "player_markets": {
+    "source_id": "edgelabs_player_props",
+    "market_definitions": {
+      "passing_yards": "Player passing yards",
+      "rushing_yards": "Player rushing yards",
+      "receiving_yards": "Player receiving yards",
+      "receptions": "Player receptions"
+    },
+    "books_covered": [
+      "DraftKings",
+      "FanDuel",
+      "BetMGM"
+    ],
+    "fourth_requested_book": {
+      "book": "Pinnacle",
+      "status": "not_available_in_this_source_capture"
+    },
+    "players": [
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "markets": {
+          "passing_yards": {
+            "DraftKings": {
+              "line": 236.5,
+              "over": -112,
+              "under": -112
+            },
+            "FanDuel": {
+              "line": 238.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 237.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 0.5,
+              "over": -117,
+              "under": -107
+            },
+            "FanDuel": {
+              "line": 0.5,
+              "over": -130,
+              "under": 102
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          }
+        }
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "markets": {
+          "passing_yards": {
+            "DraftKings": {
+              "line": 169.5,
+              "over": -112,
+              "under": -112
+            },
+            "FanDuel": {
+              "line": 168.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 173.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 18.5,
+              "over": -113,
+              "under": -111
+            },
+            "FanDuel": {
+              "line": 19.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 15.5,
+              "over": -135,
+              "under": 100
+            }
+          }
+        }
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "markets": {
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 57.5,
+              "over": -110,
+              "under": -114
+            },
+            "FanDuel": {
+              "line": 53.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 55.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 20.5,
+              "over": -114,
+              "under": -110
+            },
+            "FanDuel": {
+              "line": 19.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 19.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 3.5,
+              "over": 110,
+              "under": -140
+            },
+            "FanDuel": {
+              "line": 3.5,
+              "over": 128,
+              "under": -172
+            },
+            "BetMGM": {
+              "line": 3.5,
+              "over": 115,
+              "under": -155
+            }
+          }
+        }
+      },
+      {
+        "player": "Jordan Mason",
+        "team": "MIN",
+        "markets": {
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 49.5,
+              "over": -109,
+              "under": -115
+            },
+            "FanDuel": {
+              "line": 50.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 47.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 1.5,
+              "over": -116,
+              "under": -108
+            },
+            "FanDuel": {
+              "line": 1.5,
+              "over": -102,
+              "under": -125
+            },
+            "BetMGM": {
+              "line": 1.5,
+              "over": -120,
+              "under": -110
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 0.5,
+              "over": -177,
+              "under": 138
+            },
+            "FanDuel": {
+              "status": "not_captured"
+            },
+            "BetMGM": {
+              "line": 0.5,
+              "over": -165,
+              "under": 125
+            }
+          }
+        }
+      },
+      {
+        "player": "Aaron Jones",
+        "team": "MIN",
+        "markets": {
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 36.5,
+              "over": -115,
+              "under": -109
+            },
+            "FanDuel": {
+              "line": 35.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 37.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 12.5,
+              "over": -113,
+              "under": -111
+            },
+            "FanDuel": {
+              "line": 11.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 10.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 1.5,
+              "over": -187,
+              "under": 145
+            },
+            "FanDuel": {
+              "line": 2.5,
+              "over": 154,
+              "under": -210
+            },
+            "BetMGM": {
+              "line": 1.5,
+              "over": -185,
+              "under": 135
+            }
+          }
+        }
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "markets": {
+          "rushing_yards": {
+            "DraftKings": {
+              "line": 20.5,
+              "over": -110,
+              "under": -114
+            },
+            "FanDuel": {
+              "line": 19.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 19.5,
+              "over": -120,
+              "under": -111
+            }
+          }
+        }
+      },
+      {
+        "player": "Justin Jefferson",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 86.5,
+              "over": -112,
+              "under": -112
+            },
+            "FanDuel": {
+              "line": 86.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 87.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 7.5,
+              "over": 113,
+              "under": -144
+            },
+            "FanDuel": {
+              "line": 7.5,
+              "over": 118,
+              "under": -158
+            },
+            "BetMGM": {
+              "line": 7.5,
+              "over": 105,
+              "under": -140
+            }
+          }
+        }
+      },
+      {
+        "player": "T.J. Hockenson",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 40.5,
+              "over": -110,
+              "under": -114
+            },
+            "FanDuel": {
+              "line": 39.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 41.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 4.5,
+              "over": 111,
+              "under": -142
+            },
+            "FanDuel": {
+              "line": 4.5,
+              "over": 118,
+              "under": -158
+            },
+            "BetMGM": {
+              "line": 4.5,
+              "over": 110,
+              "under": -150
+            }
+          }
+        }
+      },
+      {
+        "player": "Jordan Addison",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 38.5,
+              "over": -113,
+              "under": -111
+            },
+            "FanDuel": {
+              "line": 40.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 38.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 3.5,
+              "over": 122,
+              "under": -156
+            },
+            "FanDuel": {
+              "line": 3.5,
+              "over": 116,
+              "under": -154
+            },
+            "BetMGM": {
+              "line": 3.5,
+              "over": 120,
+              "under": -160
+            }
+          }
+        }
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 31.5,
+              "over": -112,
+              "under": -112
+            },
+            "FanDuel": {
+              "line": 29.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 30.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 2.5,
+              "over": -174,
+              "under": 136
+            },
+            "FanDuel": {
+              "line": 2.5,
+              "over": -158,
+              "under": 118
+            },
+            "BetMGM": {
+              "line": 2.5,
+              "over": -165,
+              "under": 125
+            }
+          }
+        }
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 25.5,
+              "over": -115,
+              "under": -109
+            },
+            "FanDuel": {
+              "line": 24.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 2.5,
+              "over": -136,
+              "under": 106
+            },
+            "FanDuel": {
+              "line": 2.5,
+              "over": -138,
+              "under": 104
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          }
+        }
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 21.5,
+              "over": -116,
+              "under": -109
+            },
+            "FanDuel": {
+              "line": 22.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 22.5,
+              "over": -115,
+              "under": -115
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 2.5,
+              "over": -130,
+              "under": 102
+            },
+            "FanDuel": {
+              "line": 2.5,
+              "over": -138,
+              "under": 104
+            },
+            "BetMGM": {
+              "line": 2.5,
+              "over": -145,
+              "under": 105
+            }
+          }
+        }
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 21.5,
+              "over": -110,
+              "under": -114
+            },
+            "FanDuel": {
+              "line": 21.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 21.5,
+              "over": -120,
+              "under": -111
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 1.5,
+              "over": -191,
+              "under": 149
+            },
+            "FanDuel": {
+              "line": 1.5,
+              "over": -182,
+              "under": 136
+            },
+            "BetMGM": {
+              "line": 2.5,
+              "over": 145,
+              "under": -200
+            }
+          }
+        }
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 17.5,
+              "over": -113,
+              "under": -111
+            },
+            "FanDuel": {
+              "line": 17.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 16.5,
+              "over": -125,
+              "under": -105
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 1.5,
+              "over": -178,
+              "under": 139
+            },
+            "FanDuel": {
+              "line": 1.5,
+              "over": -172,
+              "under": 128
+            },
+            "BetMGM": {
+              "line": 1.5,
+              "over": -165,
+              "under": 125
+            }
+          }
+        }
+      },
+      {
+        "player": "Cody White",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 12.5,
+              "over": -115,
+              "under": -109
+            },
+            "FanDuel": {
+              "line": 11.5,
+              "over": -113,
+              "under": -113
+            },
+            "BetMGM": {
+              "line": 10.5,
+              "over": -140,
+              "under": 105
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 1.5,
+              "over": 142,
+              "under": -183
+            },
+            "FanDuel": {
+              "line": 1.5,
+              "over": 142,
+              "under": -192
+            },
+            "BetMGM": {
+              "line": 1.5,
+              "over": 135,
+              "under": -185
+            }
+          }
+        }
+      },
+      {
+        "player": "Tai Felton",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 5.5,
+              "over": -115,
+              "under": -109
+            },
+            "FanDuel": {
+              "line": 7.5,
+              "over": -106,
+              "under": -120
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 0.5,
+              "over": -170,
+              "under": 133
+            },
+            "FanDuel": {
+              "line": 0.5,
+              "over": -198,
+              "under": 146
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          }
+        }
+      },
+      {
+        "player": "Gavin Bartholomew",
+        "team": "MIN",
+        "markets": {
+          "receiving_yards": {
+            "DraftKings": {
+              "line": 4.5,
+              "over": -117,
+              "under": -107
+            },
+            "FanDuel": {
+              "line": 5.5,
+              "over": -102,
+              "under": -125
+            },
+            "BetMGM": {
+              "status": "not_captured"
+            }
+          },
+          "receptions": {
+            "DraftKings": {
+              "line": 0.5,
+              "over": -180,
+              "under": 140
+            },
+            "FanDuel": {
+              "line": 0.5,
+              "over": -172,
+              "under": 128
+            },
+            "BetMGM": {
+              "line": 0.5,
+              "over": -190,
+              "under": 140
+            }
+          }
+        }
+      }
+    ]
+  },
+  "alternate_lines": {
+    "requested_offsets_yards": {
+      "below_main": [
+        10,
+        15
+      ],
+      "above_main": [
+        10,
+        15
+      ]
+    },
+    "availability": "Exact ±10/±15 thresholds were not exposed in the public multi-book player-board capture. No prices have been inferred or interpolated.",
+    "observed_direct_fanduel": {
+      "source_id": "fanduel_direct",
+      "player": "Tommy DeVito",
+      "market": "passing_yards",
+      "main": {
+        "line": 168.5,
+        "over": -113,
+        "under": -113,
+        "displayed_at_local": "2026-12-10T14:00:02-05:00"
+      },
+      "posted_alt_over_ladder": [
+        {
+          "threshold": 100,
+          "american_odds": -900
+        },
+        {
+          "threshold": 125,
+          "american_odds": -390
+        },
+        {
+          "threshold": 150,
+          "american_odds": -192
+        },
+        {
+          "threshold": 175,
+          "american_odds": 102
+        },
+        {
+          "threshold": 200,
+          "american_odds": 182
+        },
+        {
+          "threshold": 225,
+          "american_odds": 320
+        }
+      ],
+      "requested_exact_lines": {
+        "below_10": 158.5,
+        "below_15": 153.5,
+        "above_10": 178.5,
+        "above_15": 183.5
+      },
+      "requested_exact_line_status": "not_observed",
+      "note": "FanDuel displayed these alternate passing yard thresholds in increments of 25 yards. Only Over prices were displayed in the expanded ladder; no under prices were captured. Do not recast thresholds as ±10/15."
+    },
+    "all_other_player_market_ladders": "not_captured"
+  },
+  "limitations": [
+    "Player-prop price coverage is the three books exposed by Edge Labs: DraftKings, FanDuel, BetMGM. Pinnacle player props remain unknown.",
+    "Player-prop capture is 12:54 PM ET and may be stale by game time.",
+    "The public board contains main lines, not alt ladders. The exact requested offsets are unavailable unless a sportsbook displays those thresholds directly.",
+    "Only players with one of the requested prop markets posted on the comparison board are listed; this is not a complete official active roster.",
+    "Final inactives and post-activation refresh remain outstanding.",
+    "No odds are interpolated; a missing book line is recorded as not_captured."
+  ],
+  "next_snapshot_contract": {
+    "create_new_immutable_file": true,
+    "filename_pattern": "YYYY-MM-DD_MIN_NE_pregame_<HHMM>ET.json",
+    "refresh_after": "official final inactives approximately 90 minutes before kickoff",
+    "do_not_overwrite": true,
+    "repeat_fields": [
+      "retrieval timestamp UTC and ET",
+      "provider quote/capture timestamp with precision",
+      "book name",
+      "main line",
+      "over/under price",
+      "alt-line threshold and both side prices when displayed",
+      "source URL",
+      "source status and gaps"
+    ]
+  },
+  "no_recommendation_or_wager": true
+}

@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_01_TB_CIN",
+ "week": 1,
+ "away": "TB",
+ "home": "CIN",
+ "score": "TB 27.0 - CIN 33.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "6Jc-OI39Qng",
+  "published_at_utc": "2026-09-13T20:28:15Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Pre-snap Motion:** Emeka Egbuka (#2) motions from right to left across the formation."
+   },
+   {
+    "label": "observed",
+    "text": "Protection / Rush:** Play-action fake; Cincinnati rushes 4 down linemen."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Cover 1 / Man-free based on the defensive back trailing Egbuka in man across the field."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Initial pocket integrity holds; edge rushers push wide."
+   },
+   {
+    "label": "observed",
+    "text": "Formations:** Empty backfield (5 wide/spread)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive end generates outside pressure, forcing Mayfield to step up and scramble right; Mayfield throws away."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred Coverage:** Man-to-man coverage across all wideouts with deep single safety help (no open receivers visible on the scramble)."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Zyon McCollum in tight press/man coverage on the boundary; breaks up pass at the catch point."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive edge and interior pocket collapse Mayfield. Demetrius Knight Jr. (#44) scoops the loose ball and returns it for a defensive touchdown."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count:** Cincinnati sends 5 (blitz from second level/off the edge)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure gets immediate penetration, resulting in a sack on Mayfield (flag thrown on play)."
+   },
+   {
+    "label": "observed",
+    "text": "Pre-snap Motion:** Iosivas in jet motion."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "TB": {
+    "plays": 56,
+    "epa_play": -0.062,
+    "success": 0.554,
+    "third_down": "5/10",
+    "pressure_rate_allowed": 0.154,
+    "blitz_rate_faced": 0.205,
+    "rush_ypc": 3.47,
+    "avg_box_vs_run": 6.59,
+    "play_action_rate": 0.41,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "03:56",
+      "down": 3,
+      "yds": 30,
+      "desc": "(3:56) (Shotgun) 6-B.Mayfield pass short middle to 14-C.Godwin to CIN 38 for 30 yards (44-D.Knight)."
+     },
+     {
+      "qtr": 3,
+      "clock": "08:34",
+      "down": 3,
+      "yds": 22,
+      "desc": "(8:34) (Shotgun) 6-B.Mayfield pass short left to 7-B.Irving pushed ob at CIN 42 for 22 yards (6-B.Cook)."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:54",
+      "down": 1,
+      "yds": 10,
+      "desc": "(1:54) 7-B.Irving left end for 10 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "CIN": {
+    "plays": 63,
+    "epa_play": 0.026,
+    "success": 0.508,
+    "third_down": "8/14",
+    "pressure_rate_allowed": 0.158,
+    "blitz_rate_faced": 0.447,
+    "rush_ypc": 4.04,
+    "avg_box_vs_run": 6.8,
+    "play_action_rate": 0.132,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:37",
+      "down": 3,
+      "yds": 29,
+      "desc": "(13:37) (Shotgun) 9-J.Burrow pass short middle to 5-T.Higgins pushed ob at TB 44 for 29 yards (31-A.Winfield) [97-A.Muhammad]."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:51",
+      "down": 1,
+      "yds": 25,
+      "desc": "(:51) (No Huddle, Shotgun) 9-J.Burrow pass short right to 88-M.Gesicki to TB 20 for 25 yards (27-Z.McCollum)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:37",
+      "down": 3,
+      "yds": 24,
+      "desc": "(1:37) (Shotgun) 9-J.Burrow pass deep left to 88-M.Gesicki to CIN 46 for 24 yards (31-A.Winfield)."
+     },
+     {
+      "qtr": 3,
+      "clock": "12:55",
+      "down": 1,
+      "yds": 13,
+      "desc": "(12:55) (Shotgun) 30-C.Brown right end pushed ob at TB 31 for 13 yards (23-T.Smith)."
+     }
+    ]
+   }
+  }
+ }
+}

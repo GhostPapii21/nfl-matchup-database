@@ -1,0 +1,122 @@
+== .
+..........s............................................................. [ 48%]
+........................................................................ [ 97%]
+....                                                                     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] test_circa_parse.py:159: OCR toolchain (pymupdf, numpy, scipy, tesseract) not installed; layout tests above cover the cache
+147 passed, 1 skipped in 3.81s
+== core/period_engine_v0
+..................s......................                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_player_evidence.py:8: optional_inputs/outlier_props.csv is a local-only input and is not published
+40 passed, 1 skipped in 23.66s
+== core/possession_engine_v0
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 93%]
+..........................                                               [100%]
+386 passed in 530.93s (0:08:50)
+== data/gamebooks
+.............                                                            [100%]
+13 passed in 0.92s
+== data/scheme_profiles
+...........                                                              [100%]
+11 passed in 5.36s
+== .
+..................s...........................                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] pregame/tests/test_player_credit.py:116: nflverse 2026 pbp + weekly stats not cached locally
+45 passed, 1 skipped in 1.76s
+== .
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed in 2.03s
+== .
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 91%]
+.....................                                                    [100%]
+237 passed in 7.64s
+== .
+...............................................................          [100%]
+63 passed in 2.14s
+== data/redistributable/teams
+.......                                                                  [100%]
+7 passed in 0.04s
+== market_calibration
+........ss.s...............s............................................ [ 20%]
+........................................................................ [ 41%]
+...........................................ss........................... [ 62%]
+.................................................s....ssssssssssssssssss [ 83%]
+sssss.ssssssssss............................sss.........                 [100%]
+=========================== short test summary info ============================
+SKIPPED [41] tests/conftest.py:36: saved quote CSVs are not published; supply them under market_calibration/saved_quotes/ to run
+SKIPPED [1] tests/test_fitted_dispersion.py:136: pinned nflverse file absent: /tmp/nflverse_pbp/play_by_play_2018.parquet (set NFLVERSE_PBP_DIR)
+SKIPPED [1] tests/test_fitted_dispersion.py:150: pinned nflverse file absent: /tmp/nflverse_pbp/play_by_play_2018.parquet (set NFLVERSE_PBP_DIR)
+301 passed, 43 skipped in 4.30s
+== research/nfl_sim_integration_2026-11-06/source_run_gate
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 4.38s
+== .
+..............                                                           [100%]
+14 passed in 1.45s
+== .
+..................                                                       [100%]
+18 passed in 0.22s
+== .
+............                                                             [100%]
+12 passed in 1.03s
+== .
+.....................sss................................................ [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 88%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+calibration/tests/test_qb_rush_prior.py: 6 warnings
+calibration/tests/test_simv56_pmodel.py: 9 warnings
+calibration/tests/test_volume_fix.py: 18 warnings
+  /private/tmp/nfl-pr207-current/calibration/simv56_pmodel.py:200: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    res[e] = pd.read_csv(out, float_precision=FLOAT_PRECISION)
+
+calibration/tests/test_selective_edge_emit.py::test_tampered_or_missing_provenance_is_not_countable[<lambda>-prob_provenance_missing]
+  /private/tmp/nfl-pr207-current/calibration/tests/test_selective_edge_emit.py:441: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    (lambda t: t.drop(columns=["qb_overrides"], inplace=True), "prob_provenance_missing"),
+
+calibration/tests/test_simv56_pmodel.py: 17 warnings
+calibration/tests/test_volume_fix.py: 8 warnings
+  /private/tmp/nfl-pr207-current/calibration/simv56_pmodel.py:216: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    return pd.read_csv(io.StringIO(df.to_csv(index=False)), float_precision=FLOAT_PRECISION)
+
+calibration/tests/test_simv56_pmodel.py::test_phase4_in_memory_value_is_within_tolerance_on_any_pandas
+calibration/tests/test_simv56_pmodel.py::test_phase4_in_memory_value_is_within_tolerance_on_any_pandas
+calibration/tests/test_simv56_pmodel.py::test_phase4_in_memory_value_is_within_tolerance_on_any_pandas
+  /private/tmp/nfl-pr207-current/calibration/tests/test_simv56_pmodel.py:86: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    v = pd.read_csv(io.StringIO(buf.getvalue()), float_precision=fp).p_under.iloc[0]
+
+calibration/tests/test_simv56_pmodel.py::test_phase4_legs_fixture_matches_the_committed_reproduction
+  /private/tmp/nfl-pr207-current/calibration/tests/test_simv56_pmodel.py:94: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    r = pd.read_csv(Path(SV.ROOT) / "research/runs/2026-11-13_simv56_pmodel/reproduction_w8_w9.csv",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] calibration/tests/test_opportunity_fit.py:30: uncommitted nflverse 2025 PBP / players table missing
+SKIPPED [1] calibration/tests/test_opportunity_fit.py:35: uncommitted nflverse 2025 PBP / players table missing
+SKIPPED [1] calibration/tests/test_opportunity_fit.py:45: uncommitted nflverse 2025 PBP / players table missing
+242 passed, 3 skipped, 63 warnings in 73.73s (0:01:13)
+== .
+...........                                                              [100%]
+11 passed in 3.22s
+== .
+.........................                                                [100%]
+25 passed in 34.99s
+== .
+.........................................................                [100%]
+57 passed in 0.97s
+== .
+..........                                                               [100%]
+10 passed in 0.72s
+test_offline: all suites passed

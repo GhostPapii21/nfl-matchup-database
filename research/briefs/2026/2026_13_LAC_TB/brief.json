@@ -1,0 +1,588 @@
+{
+ "game_id": "2026_13_LAC_TB",
+ "made_utc": "2026-12-06T17:06:36+00:00",
+ "board_built_utc": "2026-12-06T14:37:55+00:00",
+ "game": {
+  "game_id": "2026_13_LAC_TB",
+  "season": 2026,
+  "week": 13,
+  "away": "LAC",
+  "home": "TB",
+  "date": "2026-12-06",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "TAM00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 6,
+  "division_game": false,
+  "listed_qbs": {
+   "LAC": "Justin Herbert",
+   "TB": "Baker Mayfield"
+  },
+  "coaches": {
+   "LAC": "Jim Harbaugh",
+   "TB": "Todd Bowles"
+  }
+ },
+ "implied_points": {
+  "TB": 23.75,
+  "LAC": 17.75
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -6.0,
+  "total": 41.5,
+  "moneyline": {
+   "LAC": 233.0,
+   "TB": -285.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 7.0,
+   "precip_pct_max": 1,
+   "retrieved_utc": "2026-12-06T14:36:35+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 7.0,
+   "precip_pct_max": 1,
+   "summary": "Sunny"
+  },
+  "observed_now": {
+   "station": "KTPA",
+   "at": "2026-12-06T15:53:00+00:00",
+   "text": "Mostly Cloudy",
+   "wind_mph": 11.4
+  }
+ },
+ "inactives_used": {},
+ "availability": [
+  {
+   "team": "LAC",
+   "player": "Oronde Gadsden II",
+   "flag": "ROLE IN DOUBT",
+   "note": "3% of targets last game vs 12% on the season, not on the report: his targets may go elsewhere"
+  },
+  {
+   "team": "LAC",
+   "player": "Charlie Kolar",
+   "flag": "ROLE IN DOUBT",
+   "note": "3% of targets last game vs 12% on the season, not on the report: his targets may go elsewhere"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "TB",
+   "man_rate": 0.145,
+   "zone_rate": 0.797,
+   "two_high_rate": 0.354,
+   "coverage_season": 2026,
+   "blitz_rate": 0.421,
+   "blitz_rank": 3,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 6,
+    "by_week": [
+     0.46,
+     0.43,
+     0.41,
+     0.3,
+     0.43,
+     0.44,
+     0.26,
+     0.32,
+     0.66
+    ],
+    "low": 0.263,
+    "high": 0.659,
+    "man_rate": 0.17,
+    "pressure_rate": 0.24,
+    "weeks": "1-9",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 24,
+   "pass_yards_rank": 22,
+   "wr_rank": 22,
+   "te_rank": 25,
+   "rb_rush_rank": 13,
+   "separation": {
+    "vs_norm_yards": 0.25,
+    "rank": 28,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Jacob Parrish",
+     "pos": "CB",
+     "yards": 395,
+     "targets": 49,
+     "grade": "neutral"
+    },
+    {
+     "player": "Zyon McCollum",
+     "pos": "CB",
+     "yards": 308,
+     "targets": 45,
+     "grade": "avoid"
+    },
+    {
+     "player": "Keionte Scott",
+     "pos": "CB",
+     "yards": 231,
+     "targets": 38,
+     "grade": "target"
+    }
+   ]
+  },
+  {
+   "defense": "LAC",
+   "man_rate": 0.132,
+   "zone_rate": 0.749,
+   "two_high_rate": 0.499,
+   "coverage_season": 2026,
+   "blitz_rate": 0.247,
+   "blitz_rank": 25,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 0,
+    "by_week": [
+     0.26,
+     0.28,
+     0.23,
+     0.23,
+     0.34,
+     0.31,
+     0.27,
+     0.17,
+     0.16
+    ],
+    "low": 0.16,
+    "high": 0.345,
+    "man_rate": 0.188,
+    "pressure_rate": 0.314,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 22,
+   "pass_yards_rank": 13,
+   "wr_rank": 13,
+   "te_rank": 28,
+   "rb_rush_rank": 23,
+   "separation": {
+    "vs_norm_yards": -0.08,
+    "rank": 14,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Tarheeb Still",
+     "pos": "CB",
+     "yards": 240,
+     "targets": 31,
+     "grade": "target"
+    },
+    {
+     "player": "Elijah Molden",
+     "pos": "S",
+     "yards": 232,
+     "targets": 17,
+     "grade": "target"
+    },
+    {
+     "player": "Genesis Smith",
+     "pos": "S",
+     "yards": 184,
+     "targets": 22,
+     "grade": "target"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "TB",
+   "player": "Ted Hurst III",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.612,
+   "p_market": 0.567,
+   "p_blend": 0.59,
+   "rank_score": 0.59,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Cade Otton",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.595,
+   "p_market": 0.577,
+   "p_blend": 0.586,
+   "rank_score": 0.586,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 92.5,
+   "side": "Over",
+   "p_model": 0.657,
+   "p_market": 0.507,
+   "p_blend": 0.584,
+   "rank_score": 0.584,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Keaton Mitchell",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.673,
+   "p_market": 0.479,
+   "p_blend": 0.579,
+   "rank_score": 0.579,
+   "model_shift_removed": -0.503,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Chris Godwin Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.571,
+   "p_market": 0.573,
+   "p_blend": 0.572,
+   "rank_score": 0.572,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Omarion Hampton",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.558,
+   "p_market": 0.567,
+   "p_blend": 0.563,
+   "rank_score": 0.563,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Ladd McConkey",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.635,
+   "p_market": 0.5,
+   "p_blend": 0.569,
+   "rank_score": 0.539,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Cade Otton",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 24.5,
+   "side": "Over",
+   "p_model": 0.569,
+   "p_market": 0.503,
+   "p_blend": 0.536,
+   "rank_score": 0.536,
+   "model_shift_removed": -0.337,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Tre Harris",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 34.5,
+   "side": "Over",
+   "p_model": 0.565,
+   "p_market": 0.497,
+   "p_blend": 0.531,
+   "rank_score": 0.531,
+   "model_shift_removed": -0.337,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Tre Harris",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.525,
+   "p_market": 0.595,
+   "p_blend": 0.56,
+   "rank_score": 0.53,
+   "model_shift_removed": -0.503,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Omarion Hampton",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 66.5,
+   "side": "Over",
+   "p_model": 0.56,
+   "p_market": 0.498,
+   "p_blend": 0.529,
+   "rank_score": 0.529,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Chris Godwin Jr.",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.558,
+   "p_market": 0.499,
+   "p_blend": 0.528,
+   "rank_score": 0.528,
+   "model_shift_removed": -0.337,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Charlie Kolar",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.546,
+   "p_market": 0.5,
+   "p_blend": 0.523,
+   "rank_score": 0.523,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.458,
+   "p_market": 0.582,
+   "p_blend": 0.52,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Emeka Egbuka",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.479,
+   "p_market": 0.548,
+   "p_blend": 0.513,
+   "rank_score": 0.513,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Emeka Egbuka",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Under",
+   "p_model": 0.58,
+   "p_market": 0.5,
+   "p_blend": 0.54,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.337,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Quentin Johnston",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.485,
+   "p_market": 0.524,
+   "p_blend": 0.505,
+   "rank_score": 0.505,
+   "model_shift_removed": -0.503,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Ladd McConkey",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Under",
+   "p_model": 0.563,
+   "p_market": 0.498,
+   "p_blend": 0.53,
+   "rank_score": 0.5,
+   "model_shift_removed": -0.337,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Quentin Johnston",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Under",
+   "p_model": 0.534,
+   "p_market": 0.494,
+   "p_blend": 0.514,
+   "rank_score": 0.484,
+   "model_shift_removed": -0.337,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Ted Hurst III",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Under",
+   "p_model": 0.514,
+   "p_market": 0.506,
+   "p_blend": 0.51,
+   "rank_score": 0.48,
+   "model_shift_removed": -0.337,
+   "books": 7,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "TB",
+   "player": "Ted Hurst III",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.612,
+   "p_market": 0.567,
+   "p_blend": 0.59,
+   "rank_score": 0.59,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Cade Otton",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.595,
+   "p_market": 0.577,
+   "p_blend": 0.586,
+   "rank_score": 0.586,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 92.5,
+   "side": "Over",
+   "p_model": 0.657,
+   "p_market": 0.507,
+   "p_blend": 0.584,
+   "rank_score": 0.584,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Keaton Mitchell",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.673,
+   "p_market": 0.479,
+   "p_blend": 0.579,
+   "rank_score": 0.579,
+   "model_shift_removed": -0.503,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "LAC",
+   "player": "Omarion Hampton",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.558,
+   "p_market": 0.567,
+   "p_blend": 0.563,
+   "rank_score": 0.563,
+   "model_shift_removed": -0.503,
+   "books": 7,
+   "flags": []
+  }
+ ]
+}

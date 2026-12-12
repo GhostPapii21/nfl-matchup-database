@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_11_CIN_WAS",
+ "week": 11,
+ "away": "CIN",
+ "home": "WAS",
+ "score": "CIN 20.0 - WAS 22.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "C3ZJX7on7OE",
+  "published_at_utc": "2026-11-24T04:37:01Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Pressure:* Washington edge rusher (No. 45, Edgerrin Cooper) generates pressure beating the tackle cleanly off the edge; Burrow is brought down for an 8-yard sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes/Pressure:* 4-man rush forces Burrow to break the pocket to his right. He targets Ja'Marr Chase breaking towards the right boundary on an extended scramble drill; incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:* Cincinnati brings a 5-man blitz/stunt. Bengals defensive front quickly collapses the pocket interior and edges, bringing down Jayden Daniels for a sack/loss."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:* Bengals show a heavy front at the line, dropping back into zone coverage at snap. Daniels targets an out/speed out towards the sideline; incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes/Tactics:* Washington brings pressure. Burrow steps right, finds Samaje Perine leaking out on an underneath option/flat route to pick up the 1st down."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Coverage:* Burrow targets rookie Colbie Young on a go/back-shoulder route along the right sideline against press man; Rasheen Mathis/Rasul Douglas breaks up the pass."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:* Inside zone/duo run to the left B-gap. Running back Jacory Croskey-Merritt hits the off-tackle crease behind pulling/sealing blocks for an 18-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes:* Play-action rollout pass to the right flat to Antonio Williams, converting for a 16-yard explosive pickup."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:* Wide receiver screen to the boundary designed to beat soft coverage; Cincinnati DB Jordan Battle triggers instantly and makes a tackle behind/at the line of scrimmage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure/Routes:* DB Nick Cross blitzes from the slot. Burrow steps left outside the pocket, firing an off-platform pass downfield to Perine running an intermediate crossing route along the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:* Power run up the A-gap with Perine; Washington defensive interior stuffs the gap short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:* Bengals bring edge pressure; Boye Mafe loops around the left tackle and sacks Daniels from behind."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CIN": {
+    "plays": 57,
+    "epa_play": 0.054,
+    "success": 0.439,
+    "third_down": "4/12",
+    "pressure_rate_allowed": 0.182,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 2.46,
+    "avg_box_vs_run": 6.38,
+    "play_action_rate": 0.068,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "03:02",
+      "down": 3,
+      "yds": 44,
+      "desc": "(3:02) (Shotgun) 9-J.Burrow pass short middle to 34-S.Perine pushed ob at WAS 34 for 44 yards (39-J.Reaves)."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:00",
+      "down": 1,
+      "yds": 32,
+      "desc": "(2:00) (Shotgun) 9-J.Burrow pass deep right to 88-M.Gesicki to WAS 33 for 32 yards (39-J.Reaves)."
+     },
+     {
+      "qtr": 2,
+      "clock": "02:00",
+      "down": 2,
+      "yds": 31,
+      "desc": "(2:00) (Shotgun) 9-J.Burrow pass deep left to 5-T.Higgins for 31 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:34",
+      "down": 1,
+      "yds": 11,
+      "desc": "(13:34) (Shotgun) 34-S.Perine right tackle to CIN 30 for 11 yards (20-Q.Martin; 4-F.Luvu)."
+     }
+    ]
+   },
+   "WAS": {
+    "plays": 66,
+    "epa_play": 0.074,
+    "success": 0.455,
+    "third_down": "2/11",
+    "pressure_rate_allowed": 0.119,
+    "blitz_rate_faced": 0.167,
+    "rush_ypc": 3.71,
+    "avg_box_vs_run": 6.08,
+    "play_action_rate": 0.31,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "13:44",
+      "down": 1,
+      "yds": 47,
+      "desc": "(13:44) 5-J.Daniels scrambles up the middle to CIN 14 for 47 yards (6-B.Cook)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:23",
+      "down": 2,
+      "yds": 42,
+      "desc": "(:23) (Shotgun) 5-J.Daniels pass deep middle to 14-A.Williams to CIN 8 for 42 yards (0-D.Turner)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:54",
+      "down": 2,
+      "yds": 32,
+      "desc": "(:54) (Shotgun) 5-J.Daniels pass deep middle to 85-C.Okonkwo to CIN 6 for 32 yards (28-J.Newton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:48",
+      "down": 2,
+      "yds": 29,
+      "desc": "(6:48) (Shotgun) 5-J.Daniels pass deep middle to 3-S.Diggs to CIN 46 for 29 yards (28-J.Newton)."
+     }
+    ]
+   }
+  }
+ }
+}

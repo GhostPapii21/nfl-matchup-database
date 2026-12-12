@@ -1,0 +1,42 @@
+name: NGS receiving weekly snapshot (nflverse, free; research cache)
+
+# Downloads the free nflverse Next Gen Stats receiving release and stores a dated snapshot under data/ngs_snapshots/
+# (pull time in ET + sha256 in a manifest). nflverse overwrites the release in place, so our own pull time is the only
+# provable as-of time. Walk-forward loader: analysis/receiver_layers/ngs_pull.py (weeks < game week, never week 0).
+# No API key, no secrets, no paid calls. Commits only data/ngs_snapshots/. Does not touch projections, flags or weights.
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "30 13 * * 2"     # Tuesdays ~8:30 AM ET (9:30 EDT): after Monday night's NGS weekly rows post
+    - cron: "30 13 * * 3"     # Wednesday backstop (a no-op when the file is unchanged)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ngs-receiving-weekly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install pandas pyarrow
+      - name: Pull NGS receiving snapshot
+        run: python -m analysis.receiver_layers.ngs_pull --skip-if-unchanged | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ngs_snapshots
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "NGS receiving weekly snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done
+          exit 1

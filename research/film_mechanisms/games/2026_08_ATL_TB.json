@@ -1,0 +1,203 @@
+{
+ "game_id": "2026_08_ATL_TB",
+ "week": 8,
+ "away": "ATL",
+ "home": "TB",
+ "score": "ATL 0.0 - TB 16.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261101_Atlanta_Falcons_vs._Tampa_Bay_Buccaneers_Game_Highlights_NFL_2026_Week_8.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 564.8
+   },
+   {
+    "asset": "research_week9_coverage_routes_2026-11-07_video_NFL_2026_W8_ATL_TB_highlights_lGnOFwQPXD4_480p_videoonly.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 564.7
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   16.5,
+   46.5,
+   96.5,
+   132.5,
+   172.5,
+   212.5,
+   242.5,
+   274.5,
+   310.5,
+   356.5,
+   386.5,
+   414.5,
+   450.5,
+   478.5,
+   506.5,
+   542.5
+  ],
+  "wide_shot_share": 0.762,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261101_Atlanta_Falcons_vs._Tampa_Bay_Buccaneers_Game_Highlights_NFL_2026_Week_8.mp4",
+  "observations": [
+   {
+    "t": 356,
+    "obs": "Graphic: ATL 4th-down conversions 1 for 3 in this game while trailing 0-16.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "ATL"
+   },
+   {
+    "t": 414,
+    "obs": "TB 1st & 10 with heavy formation; ATL loads the box.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "TB"
+   }
+  ],
+  "summary": "TB 9-0, 16-0 on the scorebug; graphic: ATL 1-for-3 on 4th downs this game.",
+  "limits": "Middle row of the wide sheet reviewed (4 frames)."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "lGnOFwQPXD4",
+  "published_at_utc": "2026-11-01T21:19:54Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the key tactical plays, rushing lanes, pass coverage/routes, pressure/protection, red zone, and explosive plays observed in the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Routes:** Falcons run play-action from under center. WR Jahan Dotson runs an intermediate crossing/in-route deep across the middle into soft coverage, finding the open zone near midfield for a large gain before being shoved out by Z"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Lane:** Bucs run power/inside zone to the right side. RB Bucky Irving executes a sharp jump-cut into the right C-gap/edge, beats second-level defenders to the outside, and gains big yardage down the right sideline into Atlanta terri"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Routes:** Backed up near their own 2-yard line, Penix operates from shotgun with a standard drop. Jahan Dotson runs a deep post/seam route over the middle, catches it at the 35, and carries it deep into Tampa Bay territory before be"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 2nd & Goal from the 4-yard line. Bucs run a goal-line power concept with pulling interior lineman Ben Bredeson (#68) leading through the right A/B gap."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 4th & 1. Falcons utilize a QB sneak/push formation under center, driving the pile across the line of scrimmage for the conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Bucs lean on inside zone/duo schemes to close out the game, repeatedly feeding Kenny Gainwell between the tackles to burn clock and reset downs."
+   },
+   {
+    "label": "unknown",
+    "text": "4. Coverage, Pressure & Turnovers"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Coverage:** Play-action rollout pass by Penix over the intermediate middle. Linebacker Alex Anzalone reads the quarterback's eyes, steps underneath the passing lane, and secures the interception."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** 3rd & 10. Penix drops back from shotgun into Tampa's zone look; Penix attempts to force a throw between coverage layers, and Anzalone jumps the route over the intermediate middle for his second interception, returning it into th"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** 3rd & 2. Penix drops to pass; interior defensive push deflects/bats the pass into the air at the line of scrimmage, resulting in an incompletion."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Specific defensive front calls (e.g., precise blitz assignments, exact safety cover-shell adjustments) and complete wide receiver route trees away from the broadcast camera frame cannot be confirmed from these condensed broadcast"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "ATL": {
+    "plays": 53,
+    "epa_play": -0.398,
+    "success": 0.283,
+    "third_down": "0/12",
+    "pressure_rate_allowed": 0.0,
+    "blitz_rate_faced": 0.385,
+    "rush_ypc": 3.41,
+    "avg_box_vs_run": 6.56,
+    "play_action_rate": 0.269,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:35",
+      "down": 1,
+      "yds": 76,
+      "desc": "(4:35) (Shotgun) 9-M.Penix pass deep left to 4-J.Dotson to TB 22 for 76 yards (31-A.Winfield)."
+     },
+     {
+      "qtr": 2,
+      "clock": "14:54",
+      "down": 1,
+      "yds": 26,
+      "desc": "(14:54) 62-C.Levin reported in as eligible. 7-Bi.Robinson left guard pushed ob at TB 36 for 26 yards (25-J.Parrish)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:13",
+      "down": 2,
+      "yds": 10,
+      "desc": "(3:13) 7-Bi.Robinson left tackle to TB 45 for 10 yards (45-J.Trotter; 25-J.Parrish)."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 59,
+    "epa_play": -0.126,
+    "success": 0.424,
+    "third_down": "4/13",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.4,
+    "rush_ypc": 5.96,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "06:31",
+      "down": 2,
+      "yds": 46,
+      "desc": "(6:31) (Shotgun) 7-B.Irving left end to ATL 35 for 46 yards (26-C.Henderson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "04:59",
+      "down": 2,
+      "yds": 28,
+      "desc": "(4:59) 1-K.Gainwell left end to ATL 6 for 28 yards (53-K.Daniels; 92-M.Smith)."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:55",
+      "down": 1,
+      "yds": 24,
+      "desc": "(9:55) 7-B.Irving up the middle to ATL 33 for 24 yards (3-J.Bates; 52-S.Ebukam)."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:11",
+      "down": 1,
+      "yds": 20,
+      "desc": "(7:11) (Shotgun) 1-K.Gainwell left tackle to ATL 28 for 20 yards (24-A.Terrell)."
+     }
+    ]
+   }
+  }
+ }
+}

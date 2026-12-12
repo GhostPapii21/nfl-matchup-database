@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_02_CLE_TB",
+ "week": 2,
+ "away": "CLE",
+ "home": "TB",
+ "score": "CLE 23.0 - TB 19.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Q5PgGZKMUqk",
+  "published_at_utc": "2026-09-20T22:27:52Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard pass rush by TB defensive front; pressure collapses the interior, forcing QB Deshaun Watson to flush right."
+   },
+   {
+    "label": "observed",
+    "text": "Protection:** 5-man slide protection with play-action fake to the running back."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Exact deep safety coverage structure off-screen."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Sweeping horizontally to the right perimeter off pre-snap motion."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure / Defense:** TB edge/linebacker (Diaby) diagnoses instantly and penetrates into the backfield to secure a tackle for loss."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone opening between left guard and center, cut back through the interior into the second level, bouncing outside to the right boundary."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** TE Fannin underneath crosser/flat (dropped)."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior pressure forces Mayfield up through the B-gap; he escapes right to scramble past the marker."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Cleveland zone coverage; defensive back (Hardin) undercuts the out/corner route along the left sideline for the interception."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Interior push collapsing the center/guard gap straight into Watson."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 5-man pressure; nickel/safety blitz off the offensive right slot/edge (Kee\u2019Tahn Scott) arrives free and takes down Watson near the 5-yard line."
+   },
+   {
+    "label": "observed",
+    "text": "Pressure Origin:** Left defensive tackle (Mason Graham) beats interior protection cleanly up the A/B-gap."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 56,
+    "epa_play": 0.013,
+    "success": 0.464,
+    "third_down": "5/13",
+    "pressure_rate_allowed": 0.111,
+    "blitz_rate_faced": 0.528,
+    "rush_ypc": 1.68,
+    "avg_box_vs_run": 7.2,
+    "play_action_rate": 0.222,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "01:33",
+      "down": 1,
+      "yds": 55,
+      "desc": "(1:33) (Shotgun) 4-D.Watson pass short middle to 12-D.Boston for 55 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "09:50",
+      "down": 1,
+      "yds": 21,
+      "desc": "(9:50) 4-D.Watson pass short left to 44-H.Fannin pushed ob at TB 36 for 21 yards (34-A.Anzalone; 31-A.Winfield) [0-Y.Diaby]."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 65,
+    "epa_play": -0.144,
+    "success": 0.385,
+    "third_down": "7/18",
+    "pressure_rate_allowed": 0.116,
+    "blitz_rate_faced": 0.256,
+    "rush_ypc": 5.05,
+    "avg_box_vs_run": 6.59,
+    "play_action_rate": 0.186,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:00",
+      "down": 1,
+      "yds": 49,
+      "desc": "(12:00) 6-B.Mayfield pass deep middle to 15-T.Johnson to CLE 21 for 49 yards (7-T.Campbell)."
+     },
+     {
+      "qtr": 1,
+      "clock": "06:27",
+      "down": 2,
+      "yds": 38,
+      "desc": "(6:27) (Shotgun) 7-B.Irving left end to CLE 33 for 38 yards (49-C.Schwesinger)."
+     },
+     {
+      "qtr": 3,
+      "clock": "15:00",
+      "down": 1,
+      "yds": 24,
+      "desc": "(15:00) 6-B.Mayfield pass deep right to 14-C.Godwin pushed ob at CLE 41 for 24 yards (20-N.Igbinoghene)."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:11",
+      "down": 3,
+      "yds": 21,
+      "desc": "(12:11) (Shotgun) 6-B.Mayfield pass deep left to 17-T.Hurst to TB 42 for 21 yards (7-T.Campbell)."
+     }
+    ]
+   }
+  }
+ }
+}

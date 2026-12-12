@@ -1,3 +1,5 @@
+import hashlib
+from datetime import datetime, timedelta
 import json
 
 import numpy as np
@@ -71,10 +73,22 @@ def test_methods_are_distinct(doc):
         assert np.mean(bd) > 0.1
 
 
-def test_deterministic_seed():
-    a = cli.simulate_game(GAME, n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
-    b = cli.simulate_game(GAME, n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
-    assert json.dumps(a["records"], default=float) == json.dumps(b["records"], default=float)
+def test_deterministic_seed(historical_dashboard_board):
+    board = historical_dashboard_board(GAME)
+    as_of = board["board_built_utc"]
+    kw = dict(n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
+    a = cli.simulate_game(GAME, as_of=as_of, **kw)
+    b = cli.simulate_game(GAME, as_of=as_of, **kw)
+    h = lambda d: hashlib.sha256(json.dumps(d["records"], default=float).encode()).hexdigest()
+    assert h(a) == h(b)  # digests: a failure reports fast instead of diffing megabytes
+
+    # Cutoff is part of point-in-time evidence identity, not a random seed.
+    later = (datetime.fromisoformat(as_of) + timedelta(seconds=1)).isoformat()
+    original, _ = cli.game_config(GAME, as_of=as_of)
+    shifted, _ = cli.game_config(GAME, as_of=later)
+    assert original["starter_qb_ids"] == shifted["starter_qb_ids"]
+    assert original["qb_resolution_fingerprint"] != shifted["qb_resolution_fingerprint"]
+    assert D.context_hash(original) != D.context_hash(shifted)
 
 
 def test_player_production_tied_to_team_scoring():

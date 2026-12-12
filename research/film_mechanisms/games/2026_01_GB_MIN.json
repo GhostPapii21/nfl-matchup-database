@@ -1,0 +1,149 @@
+{
+ "game_id": "2026_01_GB_MIN",
+ "week": 1,
+ "away": "GB",
+ "home": "MIN",
+ "score": "GB 22.0 - MIN 39.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "d6wKdU-5kME",
+  "published_at_utc": "2026-09-14T00:28:05Z",
+  "tactical_lines": [
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man standard rush from Minnesota's defensive front; quick penetration generated off the offensive right side (defensive left)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** 2-deep safety structure (Cover 2 or Cover 4) given two defensive backs bracketing the deep vertical route."
+   },
+   {
+    "label": "observed",
+    "text": "Rushing Lane:** Inside zone / A-gap to B-gap off the left guard/tackle side, bouncing slightly forward into the second level."
+   },
+   {
+    "label": "observed",
+    "text": "Rush Count / Pressure Origin:** 4-man rush; defensive end #15 generates outside edge pressure off the offensive right tackle."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Man coverage underneath (#2 trailing in man-to-man pursuit)."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Single-high safety structure displaced by the route concepts, leaving sideline open."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Responsibilities of the off-screen weakside safety."
+   },
+   {
+    "label": "observed",
+    "text": "Coverage:** Press-man / single coverage by #29 Xavier McKinney."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Green Bay planned Cover 1 / single-high man against empty/spread set, exploited once free play occurred."
+   },
+   {
+    "label": "observed",
+    "text": "Route:** Watson runs a flat/drag motioning across and leaking into the back-right flat."
+   },
+   {
+    "label": "inferred",
+    "text": "Inferred:** Play-action rollout designed to displace defensive flow toward the left side."
+   },
+   {
+    "label": "unknown_label",
+    "text": "Unknown:** Whether a specific defender blew a man-assignment or dropped outside zone leverage."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "GB": {
+    "plays": 68,
+    "epa_play": -0.121,
+    "success": 0.382,
+    "third_down": "3/12",
+    "pressure_rate_allowed": 0.326,
+    "blitz_rate_faced": 0.804,
+    "rush_ypc": 3.0,
+    "avg_box_vs_run": 5.86,
+    "play_action_rate": 0.196,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "07:54",
+      "down": 2,
+      "yds": 81,
+      "desc": "(7:54) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson for 81 yards, TOUCHDOWN. MIN-2-I.Rodgers was injured during the play."
+     },
+     {
+      "qtr": 3,
+      "clock": "06:47",
+      "down": 2,
+      "yds": 43,
+      "desc": "(6:47) 10-J.Love pass deep right to 18-J.Smith to MIN 7 for 43 yards (2-I.Rodgers)."
+     },
+     {
+      "qtr": 4,
+      "clock": "15:00",
+      "down": 2,
+      "yds": 42,
+      "desc": "(15:00) (Shotgun) 10-J.Love pass deep middle to 0-M.Golden to MIN 26 for 42 yards (44-J.Metellus)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:36",
+      "down": 1,
+      "yds": 32,
+      "desc": "(:36) (Shotgun) 10-J.Love pass deep left to 9-C.Watson to MIN 7 for 32 yards (7-B.Murphy). Penalty on MIN-7-B.Murphy, Defensive Pass Interference, declined."
+     }
+    ]
+   },
+   "MIN": {
+    "plays": 61,
+    "epa_play": 0.078,
+    "success": 0.443,
+    "third_down": "8/17",
+    "pressure_rate_allowed": 0.152,
+    "blitz_rate_faced": 0.455,
+    "rush_ypc": 3.57,
+    "avg_box_vs_run": 6.43,
+    "play_action_rate": 0.273,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "02:02",
+      "down": 1,
+      "yds": 39,
+      "desc": "(2:02) (No Huddle, Shotgun) 11-C.Wentz pass deep left to 18-J.Jefferson for 39 yards, TOUCHDOWN. Penalty on GB-90-L.Van Ness, Defensive Offside, declined."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:09",
+      "down": 1,
+      "yds": 28,
+      "desc": "(9:09) 27-J.Mason left end to GB 11 for 28 yards (33-E.Williams)."
+     }
+    ]
+   }
+  }
+ }
+}

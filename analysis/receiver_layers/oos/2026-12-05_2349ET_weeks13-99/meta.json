@@ -1,0 +1,87 @@
+{
+ "run_et": "2026-12-05 11:49 PM ET",
+ "weeks": [
+  13,
+  99
+ ],
+ "git_ref": "origin/main",
+ "git_ref_sha": "fe194986d777275561b00d0a4093f02e707e14e5",
+ "nflverse_pull": {
+  "games.csv": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+   "sha256": "e5fbef65126067eaa2e8f6f607d9abbee2f044ba65f377a6a818ec3b2d610a18",
+   "bytes": 2193813,
+   "pulled_at_et": "2026-12-05 11:49 PM ET"
+  },
+  "stats_player_week_2026.csv": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+   "sha256": "609c75e851e226e07a985711a3b0e9b22ca895f13b40c61187a47a9a57f2e22c",
+   "bytes": 5569197,
+   "pulled_at_et": "2026-12-05 11:49 PM ET"
+  },
+  "snap_counts_2026.csv": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv",
+   "sha256": "9ef6b5a1b127b8b8001bee5869036f29f32682279f5719208d53f6a6063d5030",
+   "bytes": 1511988,
+   "pulled_at_et": "2026-12-05 11:49 PM ET"
+  },
+  "play_by_play_2026.csv.gz": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+   "sha256": "593d85d47bdb114783b13ff6fd90b33390e732980a7f0f30270166d3cdfa8869",
+   "bytes": 12613098,
+   "pulled_at_et": "2026-12-05 11:49 PM ET"
+  },
+  "injuries_2026.csv": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv",
+   "sha256": "fc70a039dea6545c3175b481306f548030a3d71d15366518001872741358250f",
+   "bytes": 479027,
+   "pulled_at_et": "2026-12-05 11:49 PM ET"
+  }
+ },
+ "ngs": {
+  "snapshot": "2026-12-05 11:48 PM ET",
+  "file": "data/ngs_snapshots/ngs_receiving_2026-12-05_2348ET.parquet",
+  "max_week": 13
+ },
+ "games_in_range": 93,
+ "games_graded": 1,
+ "games_missing_lines": 0,
+ "lines_total": 17,
+ "rows_graded": 11,
+ "lines_dropped": 6,
+ "coverage": {
+  "L1_hist_ge30": 8,
+  "L1_nosharp": 8,
+  "L1_sharp": 8,
+  "L1_sharp_by_week": {
+   "13": 8
+  },
+  "sharp_snapshot_used": {
+   "2026-12-01": 11
+  },
+  "NGS": 7,
+  "depth_proxy": 10,
+  "L2_strict": 11,
+  "L2_nv": 11,
+  "L2_strict_by_week": {
+   "13": 11
+  },
+  "L3_signals": {
+   "S1": 0,
+   "S2": 0,
+   "S3": 3,
+   "S4": 0,
+   "S5": 0
+  },
+  "L3_S2_known_rows": 0,
+  "L3_S2_obs_leaky": 0,
+  "L3_fired": 3,
+  "L3_up_calls": 3,
+  "L3_down_calls": 0
+ },
+ "dropped_by_reason": {
+  "position RB (not WR/TE)": 4,
+  "fewer than 2 prior games": 2
+ },
+ "snap_component_missing_rows": 0
+}

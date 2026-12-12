@@ -50,7 +50,7 @@ def _weather(board):
         "during_game": span,
         "flags": list(wx.get("flags") or []),
         "board_verdict": board.get("weather_verdict"),
-        "sim_weather_consumption": "NOT_VERIFIED_IN_SIM_V7",
+        "sim_weather_consumption": "CONTEXTUAL_ONLY_IN_RUN_RECEIPT; NUMERIC_ADJUSTMENT_NOT_APPLIED",
         "effects": [],
     }
     if not kick:

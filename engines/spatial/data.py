@@ -13,16 +13,17 @@ from .zones import zone_index, rush_lane_index
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PBP_FILES = {
     2024: "data/historical/nflverse/play_by_play_2024.parquet",
-    2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_12_pulled_20261201T1507Z.parquet",
+    2025: "data/historical/nflverse/pbp_2025.parquet",
+    2026: "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
 }
 FTN_FILES = {2025: "data/historical/nflverse/charting/ftn_charting_2025.parquet",
-             2026: "data/historical/nflverse/charting/ftn_charting_2026.parquet"}
-NGS_REC = "data/historical/nflverse/charting/ngs_receiving.parquet"
+             2026: "data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet"}
+NGS_REC = "data/historical/nflverse/charting/ngs_receiving_pulled_20261210T0509Z.parquet"
+NGS_PASS = "data/historical/nflverse/charting/ngs_passing_pulled_20261210T0509Z.parquet"
 SNAPS = {2024: "data/historical/nflverse/snap_counts_2024.parquet",
          2025: "data/historical/nflverse/snaps_2025.parquet",
-         2026: "data/historical/nflverse/snaps_2026_w1_12_pulled_20261201T1507Z.parquet"}
-ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
+         2026: "data/historical/nflverse/snaps_2026_pulled_20261208T1550Z.parquet"}
+ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_pulled_20261210T0428Z.parquet"
 PLAYERS = "fixtures/players.parquet"
 
 COLS = ["game_id", "play_id", "season", "week", "game_date", "season_type", "posteam", "defteam", "home_team",
@@ -45,7 +46,7 @@ def sha256(path):
 
 
 def provenance() -> dict:
-    files = list(PBP_FILES.values()) + list(FTN_FILES.values()) + [NGS_REC, ROSTER_2026] + list(SNAPS.values())
+    files = list(PBP_FILES.values()) + list(FTN_FILES.values()) + [NGS_REC, NGS_PASS, ROSTER_2026] + list(SNAPS.values())
     return {f: sha256(os.path.join(REPO, f)) for f in files if os.path.exists(os.path.join(REPO, f))}
 
 

@@ -1,0 +1,192 @@
+{
+ "game_id": "2026_05_PHI_JAX",
+ "week": 5,
+ "away": "PHI",
+ "home": "JAX",
+ "score": "PHI 17.0 - JAX 19.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261011_Philadelphia_Eagles_vs._Jacksonville_Jaguars_Game_Highlights_2026_NFL_Season_W.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1128.8
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   20.5,
+   114.5,
+   158.5,
+   202.5,
+   268.5,
+   344.5,
+   444.5,
+   508.5,
+   576.5,
+   658.5,
+   722.5,
+   824.5,
+   882.5,
+   952.5,
+   1036.5,
+   1116.5
+  ],
+  "wide_shot_share": 0.426,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261011_Philadelphia_Eagles_vs._Jacksonville_Jaguars_Game_Highlights_2026_NFL_Season_W.mp4",
+  "observations": [
+   {
+    "t": 344,
+    "obs": "PHI goal-line push with the pile moving forward (QB push/sneak style).",
+    "topics": [
+     "e_qb_mechanisms",
+     "b_rb_production"
+    ],
+    "team": "PHI"
+   },
+   {
+    "t": 444,
+    "obs": "4th & 1 pile at the line; short-yardage push by PHI.",
+    "topics": [
+     "b_rb_production"
+    ],
+    "team": "PHI"
+   },
+   {
+    "t": 952,
+    "obs": "JAX defensive back in tight trail coverage on a PHI receiver on the sideline: JAX contested outside throws.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "JAX"
+   }
+  ],
+  "summary": "London-style neutral field graphics. JAX led 7-0 and 16-14 late; score close throughout.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "WXw2IIj01Sg",
+  "published_at_utc": "2026-10-11T17:29:35Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Route/Target:** Quick dig/slant over the middle to tight end Nate Boerkircher against zone coverage for a first-down gain to the 40-yard line."
+   },
+   {
+    "label": "unknown",
+    "text": "01:29 \u2013 1st Quarter | 1st & 20 | Strip-Sack / Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Rush/Pressure:** Interior pass rush creates penetration; edge defender collapses the pocket from Lawrence\u2019s front side."
+   },
+   {
+    "label": "unknown",
+    "text": "01:42 \u2013 1st Quarter | 3rd & 37 | Screen/Quick Flat"
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Quick perimeter screen/out to Parker Washington into the right boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "01:51 \u2013 1st Quarter | 2nd & 7 | Empty Protection / In-Cut"
+   },
+   {
+    "label": "unknown",
+    "text": "Formation & Protection:** Philadelphia lines up in an empty backfield set. Jacksonville sends a standard 4-man rush."
+   },
+   {
+    "label": "unknown",
+    "text": "Route/Target:** Hurts delivers over the middle on a crossing/sit route to tight end Dallas Goedert near midfield."
+   },
+   {
+    "label": "unknown",
+    "text": "Concept:** Swing screen to running back Will Shipley to the left. Wide receiver Arian Smith/A.J. Lemon provides the stalk block on the perimeter to spring Shipley for a 7-yard gain."
+   },
+   {
+    "label": "unknown",
+    "text": "02:46 \u2013 1st Quarter | 4th & 1 | Short-Yardage Power Rush"
+   },
+   {
+    "label": "unknown",
+    "text": "03:20 \u2013 1st Quarter | 1st & 10 | Play-Action Boot / Explosive Touchdown"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:** Naked play-action rollout to the right with Lawrence rolling away from the run fake."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "PHI": {
+    "plays": 62,
+    "epa_play": -0.07,
+    "success": 0.339,
+    "third_down": "6/17",
+    "pressure_rate_allowed": 0.111,
+    "blitz_rate_faced": 0.4,
+    "rush_ypc": 1.18,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.2,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "05:41",
+      "down": 3,
+      "yds": 62,
+      "desc": "(5:41) (Shotgun) 1-J.Hurts pass deep right to 80-D.Cooper for 62 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "JAX": {
+    "plays": 72,
+    "epa_play": 0.02,
+    "success": 0.347,
+    "third_down": "5/16",
+    "pressure_rate_allowed": 0.152,
+    "blitz_rate_faced": 0.348,
+    "rush_ypc": 2.96,
+    "avg_box_vs_run": 6.58,
+    "play_action_rate": 0.196,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "05:36",
+      "down": 1,
+      "yds": 51,
+      "desc": "(5:36) 16-T.Lawrence pass short right to 11-P.Washington for 51 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "11:38",
+      "down": 3,
+      "yds": 32,
+      "desc": "(11:38) (Shotgun) 16-T.Lawrence pass short left to 19-J.Cameron pushed ob at PHI 45 for 32 yards (23-K.Moore)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:26",
+      "down": 4,
+      "yds": 27,
+      "desc": "(3:26) (Shotgun) 16-T.Lawrence pass deep right to 11-P.Washington for 27 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:59",
+      "down": 1,
+      "yds": 27,
+      "desc": "(8:59) (Shotgun) 16-T.Lawrence pass deep left to 85-B.Strange to PHI 1 for 27 yards (23-K.Moore)."
+     }
+    ]
+   }
+  }
+ }
+}

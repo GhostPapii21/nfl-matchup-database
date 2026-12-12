@@ -1,0 +1,661 @@
+{
+ "game_id": "2026_13_HOU_PIT",
+ "made_utc": "2026-12-07T00:06:35+00:00",
+ "board_built_utc": "2026-12-06T23:37:48+00:00",
+ "game": {
+  "game_id": "2026_13_HOU_PIT",
+  "season": 2026,
+  "week": 13,
+  "away": "HOU",
+  "home": "PIT",
+  "date": "2026-12-06",
+  "weekday": "Sunday",
+  "kickoff_et": "20:20",
+  "slot": "Sunday Night Football",
+  "site": "Home",
+  "stadium_id": "PIT00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 9,
+  "division_game": false,
+  "listed_qbs": {
+   "HOU": "C.J. Stroud",
+   "PIT": "Mason Rudolph"
+  },
+  "coaches": {
+   "HOU": "DeMeco Ryans",
+   "PIT": "Mike McCarthy"
+  }
+ },
+ "implied_points": {
+  "PIT": 17.25,
+  "HOU": 18.75
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 2.5,
+  "total": 36.5,
+  "moneyline": {
+   "HOU": -131.0,
+   "PIT": 111.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 16.0,
+   "precip_pct_max": 94,
+   "retrieved_utc": "2026-12-06T23:36:10+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: it is light rain and fog/mist at KAGC now. Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 16.0,
+   "precip_pct_max": 94,
+   "summary": "Rain"
+  },
+  "observed_now": {
+   "station": "KAGC",
+   "at": "2026-12-06T23:30:00+00:00",
+   "text": "Light Rain and Fog/Mist",
+   "wind_mph": 15.0
+  }
+ },
+ "inactives_used": {
+  "HOU": [
+   "Kayshon Boutte",
+   "Jake Hansen",
+   "Danielle Hunter",
+   "Blake Fisher",
+   "Braden Smith",
+   "Wyatt Teller",
+   "Nikko Remigio"
+  ],
+  "PIT": [
+   "Brandin Echols",
+   "Cameron Heyward",
+   "DeShon Elliott",
+   "Derrick Harmon",
+   "Jack Sawyer",
+   "Kevin Jobity Jr.",
+   "Gennings Dunker",
+   "Sebastian Castro",
+   "Drew Allar",
+   "Eli Heidenreich",
+   "Kaden Wetjen"
+  ]
+ },
+ "availability": [
+  {
+   "team": "HOU",
+   "player": "Tank Dell",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Shoulder): confirm he is active"
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Hamstring): confirm he is active"
+  },
+  {
+   "team": "PIT",
+   "player": "Pat Freiermuth",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Illness): confirm he is active"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "PIT",
+   "man_rate": 0.142,
+   "zone_rate": 0.797,
+   "two_high_rate": 0.507,
+   "coverage_season": 2026,
+   "blitz_rate": 0.297,
+   "blitz_rank": 18,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 1,
+    "by_week": [
+     0.08,
+     0.48,
+     0.28,
+     0.3,
+     0.22,
+     0.25,
+     0.29,
+     0.3,
+     0.27
+    ],
+    "low": 0.077,
+    "high": 0.481,
+    "man_rate": 0.143,
+    "pressure_rate": 0.286,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 27,
+   "pass_yards_rank": 27,
+   "wr_rank": 20,
+   "te_rank": 17,
+   "rb_rush_rank": 1,
+   "separation": {
+    "vs_norm_yards": -0.09,
+    "rank": 13,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Jaquan Brisker",
+     "pos": "S",
+     "yards": 256,
+     "targets": 35,
+     "grade": "neutral"
+    },
+    {
+     "player": "Jamel Dean",
+     "pos": "CB",
+     "yards": 251,
+     "targets": 45,
+     "grade": "avoid"
+    },
+    {
+     "player": "Payton Wilson",
+     "pos": "LB",
+     "yards": 241,
+     "targets": 45,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "HOU",
+   "man_rate": 0.139,
+   "zone_rate": 0.817,
+   "two_high_rate": 0.429,
+   "coverage_season": 2026,
+   "blitz_rate": 0.236,
+   "blitz_rank": 25,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 2,
+    "by_week": [
+     0.16,
+     0.22,
+     0.24,
+     0.14,
+     0.15,
+     0.4,
+     0.37,
+     0.21,
+     0.24
+    ],
+    "low": 0.14,
+    "high": 0.395,
+    "man_rate": 0.15,
+    "pressure_rate": 0.305,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 11,
+   "pass_yards_rank": 24,
+   "wr_rank": 28,
+   "te_rank": 3,
+   "rb_rush_rank": 14,
+   "separation": {
+    "vs_norm_yards": 0.16,
+    "rank": 24,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Derek Stingley Jr.",
+     "pos": "CB",
+     "yards": 385,
+     "targets": 39,
+     "grade": "target"
+    },
+    {
+     "player": "Kamari Lassiter",
+     "pos": "CB",
+     "yards": 334,
+     "targets": 53,
+     "grade": "neutral"
+    },
+    {
+     "player": "Calen Bullock",
+     "pos": "S",
+     "yards": 324,
+     "targets": 27,
+     "grade": "target"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "HOU",
+   "player": "David Montgomery",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 40.5,
+   "side": "Under",
+   "p_model": 0.746,
+   "p_market": 0.5,
+   "p_blend": 0.632,
+   "rank_score": 0.602,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Rico Dowdle",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.646,
+   "p_market": 0.546,
+   "p_blend": 0.597,
+   "rank_score": 0.597,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Pat Freiermuth",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.599,
+   "p_market": 0.58,
+   "p_blend": 0.589,
+   "rank_score": 0.589,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.576,
+   "p_market": 0.588,
+   "p_blend": 0.582,
+   "rank_score": 0.582,
+   "model_shift_removed": -0.036,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Woody Marks",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.559,
+   "p_market": 0.59,
+   "p_blend": 0.575,
+   "rank_score": 0.575,
+   "model_shift_removed": -0.036,
+   "books": 1,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Germie Bernard",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.604,
+   "p_market": 0.5,
+   "p_blend": 0.553,
+   "rank_score": 0.553,
+   "model_shift_removed": -0.258,
+   "books": 9,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "HOU",
+   "player": "Dalton Schultz",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.657,
+   "p_market": 0.5,
+   "p_blend": 0.58,
+   "rank_score": 0.55,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Dalton Schultz",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 23.5,
+   "side": "Under",
+   "p_model": 0.611,
+   "p_market": 0.5,
+   "p_blend": 0.556,
+   "rank_score": 0.526,
+   "model_shift_removed": -0.258,
+   "books": 9,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "PIT",
+   "player": "Rico Dowdle",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 36.5,
+   "side": "Under",
+   "p_model": 0.607,
+   "p_market": 0.5,
+   "p_blend": 0.554,
+   "rank_score": 0.524,
+   "model_shift_removed": 0.0,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Xavier Hutchinson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 24.5,
+   "side": "Over",
+   "p_model": 0.553,
+   "p_market": 0.492,
+   "p_blend": 0.523,
+   "rank_score": 0.523,
+   "model_shift_removed": -0.258,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "PIT",
+   "player": "Germie Bernard",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.536,
+   "p_market": 0.51,
+   "p_blend": 0.523,
+   "rank_score": 0.523,
+   "model_shift_removed": -0.036,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Darnell Washington",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.561,
+   "p_market": 0.449,
+   "p_blend": 0.505,
+   "rank_score": 0.505,
+   "model_shift_removed": -0.036,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Tank Dell",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.556,
+   "p_market": 0.51,
+   "p_blend": 0.533,
+   "rank_score": 0.503,
+   "model_shift_removed": -0.036,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Under",
+   "p_model": 0.56,
+   "p_market": 0.506,
+   "p_blend": 0.533,
+   "rank_score": 0.503,
+   "model_shift_removed": -0.258,
+   "books": 6,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "PIT",
+   "player": "DK Metcalf",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.494,
+   "p_market": 0.509,
+   "p_blend": 0.502,
+   "rank_score": 0.502,
+   "model_shift_removed": -0.036,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Nico Collins",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 58.5,
+   "side": "Over",
+   "p_model": 0.502,
+   "p_market": 0.5,
+   "p_blend": 0.501,
+   "rank_score": 0.501,
+   "model_shift_removed": -0.258,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "PIT",
+   "player": "DK Metcalf",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Over",
+   "p_model": 0.509,
+   "p_market": 0.493,
+   "p_blend": 0.501,
+   "rank_score": 0.501,
+   "model_shift_removed": -0.258,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "HOU",
+   "player": "Nico Collins",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.522,
+   "p_market": 0.523,
+   "p_blend": 0.522,
+   "rank_score": 0.492,
+   "model_shift_removed": -0.036,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Jaylen Warren",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 61.5,
+   "side": "Under",
+   "p_model": 0.544,
+   "p_market": 0.5,
+   "p_blend": 0.522,
+   "rank_score": 0.492,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Jaylen Warren",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.518,
+   "p_market": 0.505,
+   "p_blend": 0.511,
+   "rank_score": 0.481,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Xavier Hutchinson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.502,
+   "p_market": 0.519,
+   "p_blend": 0.51,
+   "rank_score": 0.48,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Tank Dell",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Under",
+   "p_model": 0.517,
+   "p_market": 0.5,
+   "p_blend": 0.509,
+   "rank_score": 0.479,
+   "model_shift_removed": -0.258,
+   "books": 9,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "team": "HOU",
+   "player": "David Montgomery",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 40.5,
+   "side": "Under",
+   "p_model": 0.746,
+   "p_market": 0.5,
+   "p_blend": 0.632,
+   "rank_score": 0.602,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Rico Dowdle",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.646,
+   "p_market": 0.546,
+   "p_blend": 0.597,
+   "rank_score": 0.597,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "PIT",
+   "player": "Pat Freiermuth",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.599,
+   "p_market": 0.58,
+   "p_blend": 0.589,
+   "rank_score": 0.589,
+   "model_shift_removed": -0.036,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.576,
+   "p_market": 0.588,
+   "p_blend": 0.582,
+   "rank_score": 0.582,
+   "model_shift_removed": -0.036,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Woody Marks",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.559,
+   "p_market": 0.59,
+   "p_blend": 0.575,
+   "rank_score": 0.575,
+   "model_shift_removed": -0.036,
+   "books": 1,
+   "flags": []
+  }
+ ]
+}

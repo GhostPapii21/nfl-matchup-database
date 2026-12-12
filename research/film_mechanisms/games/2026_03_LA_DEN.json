@@ -1,0 +1,232 @@
+{
+ "game_id": "2026_03_LA_DEN",
+ "week": 3,
+ "away": "LA",
+ "home": "DEN",
+ "score": "LA 26.0 - DEN 30.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_mnf12_film_user_w3_DEN_hl.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1421.7
+   },
+   {
+    "asset": "nfl-sim_mnf12_film_user_w3_DEN_hl_seg_w3_DEN_hl_00.mp4",
+    "type": "segment",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 903.3
+   },
+   {
+    "asset": "nfl-sim_mnf12_film_user_w3_DEN_hl_seg_w3_DEN_hl_01.mp4",
+    "type": "segment",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 518.4
+   },
+   {
+    "asset": "nfl-sim_mnf12_film_wk3_LA_DEN.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 1421.7
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   36.5,
+   134.5,
+   206.5,
+   316.5,
+   422.5,
+   528.5,
+   602.5,
+   736.5,
+   842.5,
+   912.5,
+   1012.5,
+   1100.5,
+   1150.5,
+   1226.5,
+   1320.5,
+   1418.5
+  ],
+  "wide_shot_share": 0.43,
+  "reviewed_asset": "nfl-sim_mnf12_film_user_w3_DEN_hl.mp4",
+  "observations": [
+   {
+    "t": 1012,
+    "obs": "DEN ball carrier running free through the second level with no LA defender in frame: a late explosive run against LA's front.",
+    "topics": [
+     "b_rb_production",
+     "c_strengths_weaknesses"
+    ],
+    "team": "DEN"
+   },
+   {
+    "t": 1226,
+    "obs": "DEN receiver laying out for a catch at the goal line in the 4th quarter: DEN won the game on a contested end-zone ball.",
+    "topics": [
+     "f_receiving_te",
+     "j_team_quality"
+    ],
+    "team": "DEN"
+   },
+   {
+    "t": 602,
+    "obs": "LA defense vs DEN in the red zone (LA 16, DEN 6): LA's front holds, DEN settles for points; LA red-zone defense held early.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "LA"
+   }
+  ],
+  "summary": "Scorebug path LA 16-0 \u2192 16-16 \u2192 LA 26-23 \u2192 final DEN 30, LA 26 (t=1418). DEN came back from 16 down with explosive runs and an end-zone catch late.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "EL-uDgYSYlI",
+  "published_at_utc": "2026-09-28T04:25:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of observed tactics, rushing lanes, routes, pressures, protection schemes, red zone sequences, and explosive plays directly from the video highlights:"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Defensive Tactic:** Edge rusher Nik Bonitto (No. 15) uses speed around the left tackle/tuck, collapses the pocket, and records a strip-sack/sack alongside linebacker Alex Singleton (No. 49)."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics / Routes:** Play-action rollout bootleg by Matthew Stafford to the right. Davante Adams (No. 17) runs an out/comeback towards the right sideline in single coverage against Patrick Surtain II (No. 2)."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Tactic:** Play-action fake handoff to Kyren Williams (No. 23). Tight end Tyler Higbee (No. 89) aligns in-line, sells an inside run block/wham, then slips into the flat on a chip-and-release slide route."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Rams send 5-man rush. Defensive front collapses the pocket."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Tactic:** Bo Nix steps up under direct pressure and dumps a checkdown screen to RJ Harvey (No. 12) out of the backfield."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes & Concept:** Nix unloads off a quick play-action out route to running back Harvey into the right boundary for a 19-yard explosive gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Coverage:** Rams show double A-gap pressure look and bring heat (blitz). Coverage holds underneath; linebacker Omar Speights clean on an interior twist to sack Nix."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Rushing:** Bonitto executes a sharp inside spin move off the edge into Stafford, forcing a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Route:** Rams bring edge blitz; Nix throws off his back foot while getting hit to Courtland Sutton running a quick in-breaking slant for a 20+ yard first-down conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "Red Zone Tactic & Route Concept:** Denver runs mesh/crossing routes near the goal line against Rams man-to-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Defensive Penetration:** Denver runs an interior stunt; defensive tackle Zach Allen (No. 99) drives through center/guard slide protection for a direct sack on Stafford."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LA": {
+    "plays": 84,
+    "epa_play": 0.006,
+    "success": 0.452,
+    "third_down": "8/19",
+    "pressure_rate_allowed": 0.23,
+    "blitz_rate_faced": 0.41,
+    "rush_ypc": 4.61,
+    "avg_box_vs_run": 6.7,
+    "play_action_rate": 0.23,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "07:03",
+      "down": 1,
+      "yds": 49,
+      "desc": "(7:03) (Shotgun) 9-M.Stafford pass short middle to 17-D.Adams ran ob at DEN 42 for 49 yards (9-T.Hufanga)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:46",
+      "down": 2,
+      "yds": 48,
+      "desc": "(3:46) (No Huddle, Shotgun) 9-M.Stafford pass deep right to 4-K.Mumpfield for 48 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:19",
+      "down": 1,
+      "yds": 30,
+      "desc": "(1:19) 23-K.Williams up the middle to DEN 37 for 30 yards (21-R.Moss). ** Injury Update: LA-18-T.Ferguson has returned to the game."
+     },
+     {
+      "qtr": 2,
+      "clock": "07:36",
+      "down": 2,
+      "yds": 22,
+      "desc": "(7:36) (Shotgun) 9-M.Stafford pass deep left to 17-D.Adams pushed ob at DEN 15 for 22 yards (2-P.Surtain) [99-Z.Allen]."
+     }
+    ]
+   },
+   "DEN": {
+    "plays": 65,
+    "epa_play": 0.021,
+    "success": 0.4,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.077,
+    "blitz_rate_faced": 0.231,
+    "rush_ypc": 3.0,
+    "avg_box_vs_run": 6.42,
+    "play_action_rate": 0.256,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "03:26",
+      "down": 2,
+      "yds": 39,
+      "desc": "(3:26) (Shotgun) 10-B.Nix pass short right to 13-P.Bryant to LA 36 for 39 yards (3-K.Curl)."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:00",
+      "down": 2,
+      "yds": 27,
+      "desc": "(14:00) (Shotgun) 10-B.Nix pass deep left to 14-C.Sutton ran ob at LA 44 for 27 yards. Penalty on LA-30-J.Wallace, Defensive Pass Interference, declined."
+     },
+     {
+      "qtr": 4,
+      "clock": "02:35",
+      "down": 1,
+      "yds": 21,
+      "desc": "(2:35) (Shotgun) 10-B.Nix pass short right to 11-T.Franklin to LA 15 for 21 yards (22-T.McDuffie)."
+     },
+     {
+      "qtr": 3,
+      "clock": "03:52",
+      "down": 1,
+      "yds": 14,
+      "desc": "(3:52) 17-J.Waddle left end to LA 20 for 14 yards (91-K.Turner)."
+     }
+    ]
+   }
+  }
+ }
+}

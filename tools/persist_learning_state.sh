@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Persist the learning ledger + lesson store across Render cron runs (refs NFL-98).
+# Rico OK Dec 11, 2026 4:41 PM ET. No-cost path: commit-back to branch data/learning-state.
+# Needs env var LEARNING_STATE_TOKEN on the Render cron (a fine-grained GitHub token, this repo only,
+# Contents: read and write). Without it this script does nothing and says so (exit 0).
+# The token is never printed: all git output is passed through a redaction filter.
+#   tools/persist_learning_state.sh restore   # before the learning cycle
+#   tools/persist_learning_state.sh save      # after the learning cycle
+set -uo pipefail
+MODE="${1:-}"
+BRANCH="${LEARNING_STATE_BRANCH:-data/learning-state}"
+REPO_SLUG="${LEARNING_STATE_REPO:-GhostPapii21/nfl-matchup-database}"
+FILES=(research/learning_memory/ledger.json learning/lessons_store/lessons_shadow.json learning/lessons_store/registry_fits.json)
+if [ -z "${LEARNING_STATE_TOKEN:-}" ]; then
+  echo "LEARNING_PERSIST=SKIPPED_NO_TOKEN mode=$MODE (set LEARNING_STATE_TOKEN on the cron to persist)"
+  exit 0
+fi
+URL="https://x-access-token:${LEARNING_STATE_TOKEN}@github.com/${REPO_SLUG}.git"
+redact() { sed -e "s#${LEARNING_STATE_TOKEN}#***#g" -e 's#x-access-token:[^@]*@#x-access-token:***@#g'; }
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+git clone -q --depth 1 --branch "$BRANCH" "$URL" "$WORK/state" 2>&1 | redact
+case "$MODE" in
+  restore)
+    if [ -d "$WORK/state/.git" ]; then
+      for f in "${FILES[@]}"; do [ -f "$WORK/state/$f" ] && mkdir -p "$(dirname "$f")" && cp "$WORK/state/$f" "$f" && echo "LEARNING_RESTORED $f"; done
+    else
+      echo "LEARNING_RESTORE=NO_STATE_BRANCH_YET ($BRANCH)"
+    fi ;;
+  save)
+    if [ ! -d "$WORK/state/.git" ]; then
+      mkdir -p "$WORK/state" && git -C "$WORK/state" init -q && git -C "$WORK/state" checkout -q -b "$BRANCH"
+      git -C "$WORK/state" remote add origin "$URL"
+    fi
+    for f in "${FILES[@]}"; do [ -f "$f" ] && mkdir -p "$WORK/state/$(dirname "$f")" && cp "$f" "$WORK/state/$f"; done
+    git -C "$WORK/state" add -A
+    if git -C "$WORK/state" diff --cached --quiet; then echo "LEARNING_PERSIST=UNCHANGED"; exit 0; fi
+    git -C "$WORK/state" -c user.name="nfl-learning-cron" -c user.email="nfl-learning-cron@users.noreply.github.com" \
+      commit -q -m "learning state $(date -u +%FT%TZ) (shadow only, refs NFL-98)"
+    git -C "$WORK/state" push -q origin "HEAD:refs/heads/$BRANCH" 2>&1 | redact
+    echo "LEARNING_PERSIST=PUSHED branch=$BRANCH" ;;
+  *) echo "usage: $0 restore|save"; exit 2 ;;
+esac

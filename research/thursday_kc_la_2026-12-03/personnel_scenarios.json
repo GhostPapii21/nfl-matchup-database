@@ -1,0 +1,100 @@
+{
+ "_doc": "KC@LA Thursday personnel scenarios (research, opt-in: engines.sim_v7.cli run --personnel <file restricted to one scenario>). No scenario weights are assigned (none are fabricated). Engine default (S0) dilutes a player back from a multi-week absence through the board/last-five priors, so S1-S3 set Walker's share from his pre-absence baseline. LA-side scenarios only change LA players; KC-side only KC.",
+ "S0_engine_default": {
+  "2026_13_KC_LA": {
+   "label": "S0 engine default (feed as merged in #199; Walker 'returning', diluted share)",
+   "exclude_add": [],
+   "workload": {},
+   "evidence": [
+    "Chiefs practice report Mon 11/30 + Tue 12/1: Walker (groin) FULL participant (arrowheadpride.com/kansas-city-chiefs-injuries/218122, retrieved 2026-12-02T17:30Z)",
+    "Andy Reid: Walker expected to play Thursday (Forbes 2026-12-02 08:15 ET, citing Nate Taylor)"
+   ]
+  }
+ },
+ "S1_walker_full": {
+  "2026_13_KC_LA": {
+   "label": "S1 Walker full pre-absence workload (ratio 1.0)",
+   "exclude_add": [],
+   "workload": {
+    "00-0038134": {
+     "carry_share": 0.815,
+     "target_share": 0.15
+    }
+   },
+   "evidence": [
+    "Chiefs practice report Mon 11/30 + Tue 12/1: Walker (groin) FULL participant (arrowheadpride.com/kansas-city-chiefs-injuries/218122, retrieved 2026-12-02T17:30Z)",
+    "Andy Reid: Walker expected to play Thursday (Forbes 2026-12-02 08:15 ET, citing Nate Taylor)",
+    "Pre-absence baseline (2026 wk1-9, nflverse pbp_2026_w1_12_pulled_20261201T1507Z): 159/195 designed runs = 0.815 carry share, 37/247 targets = 0.150 target share, 15/16 carries inside the 5",
+    "Missed wk10-12 (groin). Emmett Johnson 22/23/17 carries in those games."
+   ]
+  }
+ },
+ "S2_walker_V_median": {
+  "2026_13_KC_LA": {
+   "label": "S2 Walker Equation-V median return workload (carry 0.71, target 0.74 of baseline)",
+   "exclude_add": [],
+   "workload": {
+    "00-0038134": {
+     "carry_share": 0.5786,
+     "target_share": 0.111
+    }
+   },
+   "evidence": [
+    "Chiefs practice report Mon 11/30 + Tue 12/1: Walker (groin) FULL participant (arrowheadpride.com/kansas-city-chiefs-injuries/218122, retrieved 2026-12-02T17:30Z)",
+    "Andy Reid: Walker expected to play Thursday (Forbes 2026-12-02 08:15 ET, citing Nate Taylor)",
+    "Pre-absence baseline (2026 wk1-9, nflverse pbp_2026_w1_12_pulled_20261201T1507Z): 159/195 designed runs = 0.815 carry share, 37/247 targets = 0.150 target share, 15/16 carries inside the 5",
+    "Missed wk10-12 (groin). Emmett Johnson 22/23/17 carries in those games.",
+    "Equation V round 1 (research/eq_vwx_2026-12-02/v_model_2025.json, fitted 2025): FP|RB cell carry ratio P25/P50/P75 0.44/0.71/1.02 (cell n=11, k=50 pooled), target 0.46/0.74/1.11. Rejected-as-promotion in round 2 (V2) only; V1 is the frozen round-1 candidate."
+   ]
+  }
+ },
+ "S3_walker_V_p25": {
+  "2026_13_KC_LA": {
+   "label": "S3 Walker eased in (Equation-V P25: carry 0.44, target 0.46 of baseline)",
+   "exclude_add": [],
+   "workload": {
+    "00-0038134": {
+     "carry_share": 0.3586,
+     "target_share": 0.069
+    }
+   },
+   "evidence": [
+    "Chiefs practice report Mon 11/30 + Tue 12/1: Walker (groin) FULL participant (arrowheadpride.com/kansas-city-chiefs-injuries/218122, retrieved 2026-12-02T17:30Z)",
+    "Andy Reid: Walker expected to play Thursday (Forbes 2026-12-02 08:15 ET, citing Nate Taylor)",
+    "Pre-absence baseline (2026 wk1-9, nflverse pbp_2026_w1_12_pulled_20261201T1507Z): 159/195 designed runs = 0.815 carry share, 37/247 targets = 0.150 target share, 15/16 carries inside the 5",
+    "Missed wk10-12 (groin). Emmett Johnson 22/23/17 carries in those games.",
+    "Equation V round 1 (research/eq_vwx_2026-12-02/v_model_2025.json, fitted 2025): FP|RB cell carry ratio P25/P50/P75 0.44/0.71/1.02 (cell n=11, k=50 pooled), target 0.46/0.74/1.11. Rejected-as-promotion in round 2 (V2) only; V1 is the frozen round-1 candidate."
+   ]
+  }
+ },
+ "S4_kyren_out": {
+  "2026_13_KC_LA": {
+   "label": "S4 Kyren Williams inactive (LA-side conditional; KC side = S2)",
+   "exclude_add": [
+    "00-0037840"
+   ],
+   "workload": {
+    "00-0038134": {
+     "carry_share": 0.5786,
+     "target_share": 0.111
+    }
+   },
+   "evidence": [
+    "Rams practice: Kyren Williams (toe) LIMITED Mon/Tue; turf toe for over a month (Pelissero via arrowheadpride.com)",
+    "Reported expected to play (rotoballer.com 2009584; thefantasyfootballers.com 650900): this is a conditional scenario only"
+   ]
+  }
+ },
+ "S5_walker_out": {
+  "2026_13_KC_LA": {
+   "label": "S5 Walker inactive (KC-side conditional; no setback reported)",
+   "exclude_add": [
+    "00-0038134"
+   ],
+   "workload": {},
+   "evidence": [
+    "conditional only; no setback reported as of 2026-12-02T17:30Z"
+   ]
+  }
+ }
+}

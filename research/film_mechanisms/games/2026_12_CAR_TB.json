@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_12_CAR_TB",
+ "week": 12,
+ "away": "CAR",
+ "home": "TB",
+ "score": "CAR 38.0 - TB 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "xKogXztzgqM",
+  "published_at_utc": "2026-12-01T04:29:47Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "07:48 \u2013 07:54:** Hubbard takes an off-tackle run to the right side, powering through multiple tacklers across the goal line for a touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "00:30 \u2013 00:36:** Emeka Egbuka (#2) runs an out/flat route to the left boundary from the slot, catching Baker Mayfield\u2019s pass for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "01:39 \u2013 01:44:** McMillan runs a quick wide receiver screen/tunnel route to the right boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "10:55 \u2013 10:59:** TE Bower Sharp (#84) runs an underneath crossing route to the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "00:53 \u2013 00:57:** Jaylen Phillips (#5) blows up an end-around/reverse motion in the backfield for a loss."
+   },
+   {
+    "label": "unknown",
+    "text": "01:49 \u2013 01:56:** Tampa Bay rushes 4; Yaya Diaby generates interior pressure, sheds the block, and sacks Bryce Young."
+   },
+   {
+    "label": "unknown",
+    "text": "03:45 \u2013 03:52:** Carolina brings pressure; Umanmielen (#56) trips up Mayfield in the pocket for a sack on 3rd down."
+   },
+   {
+    "label": "unknown",
+    "text": "07:07 \u2013 07:12:** Alex Anzalone blitzes off the second level, forcing a hurried throw by Young."
+   },
+   {
+    "label": "unknown",
+    "text": "11:46 \u2013 11:51:** Carolina gets pressure inside on Mayfield; linebacker Tyrel Dodson (#33) reads Mayfield\u2019s eyes, steps in front of the pass, and intercepts it."
+   },
+   {
+    "label": "unknown",
+    "text": "04:45 \u2013 04:50:** Carolina completes a 9-yard play-action pass to TE Mitchell Evans for a touchdown."
+   },
+   {
+    "label": "unknown",
+    "text": "07:08 \u2013 07:15:** Bryce Young completion under pressure to Jalen Coker down to the Tampa Bay 24 (~25 yards)."
+   },
+   {
+    "label": "inferred",
+    "text": "Carolina primarily utilized heavy power/gap-blocking concepts in the red zone given the presence of extra offensive linemen in jumbo packages during goal-line situations."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CAR": {
+    "plays": 61,
+    "epa_play": 0.309,
+    "success": 0.443,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.242,
+    "blitz_rate_faced": 0.424,
+    "rush_ypc": 6.96,
+    "avg_box_vs_run": 6.61,
+    "play_action_rate": 0.364,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:54",
+      "down": 2,
+      "yds": 71,
+      "desc": "(14:54) (Shotgun) 30-C.Hubbard right tackle to TB 10 for 71 yards (25-J.Parrish)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:11",
+      "down": 2,
+      "yds": 60,
+      "desc": "(:11) (Shotgun) 9-B.Young pass deep middle to 18-J.Coker pushed ob at TB 3 for 60 yards (45-J.Trotter) [94-C.Kancey]."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:09",
+      "down": 3,
+      "yds": 48,
+      "desc": "(13:09) (Shotgun) 30-C.Hubbard right guard to TB 3 for 48 yards (22-K.Scott)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:33",
+      "down": 3,
+      "yds": 45,
+      "desc": "(13:33) (Shotgun) 9-B.Young pass deep right to 18-J.Coker to TB 24 for 45 yards (27-Z.McCollum)."
+     }
+    ]
+   },
+   "TB": {
+    "plays": 70,
+    "epa_play": 0.041,
+    "success": 0.486,
+    "third_down": "7/15",
+    "pressure_rate_allowed": 0.127,
+    "blitz_rate_faced": 0.145,
+    "rush_ypc": 9.6,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.091,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 69,
+      "desc": "(14:55) 7-B.Irving right guard for 69 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "12:30",
+      "down": 1,
+      "yds": 36,
+      "desc": "(12:30) 7-B.Irving right guard to CAR 32 for 36 yards (55-D.Lloyd)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:27",
+      "down": 1,
+      "yds": 26,
+      "desc": "(11:27) 6-B.Mayfield pass deep middle to 88-C.Otton to CAR 33 for 26 yards (55-D.Lloyd)."
+     },
+     {
+      "qtr": 4,
+      "clock": "10:20",
+      "down": 1,
+      "yds": 23,
+      "desc": "(10:20) (No Huddle, Shotgun) 6-B.Mayfield pass short right to 15-T.Johnson to CAR 18 for 23 yards (20-Z.Wheatley; 94-A.Hall)."
+     }
+    ]
+   }
+  }
+ }
+}

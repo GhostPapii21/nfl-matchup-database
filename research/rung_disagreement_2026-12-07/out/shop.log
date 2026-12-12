@@ -1,0 +1,83 @@
+    market  side  props  games  share_other_book_better  share_better_number  fd_hit  shop_hit  fd_roi  shop_roi  gain_pts  gain_lo  gain_hi                                              top_books
+   rec_yds  over   1566    134                    0.708                0.480   0.519     0.533  -0.027     0.003     0.030    0.017    0.044   {'draftkings': 294, 'betrivers': 292, 'betmgm': 220}
+   rec_yds under   1566    134                    0.859                0.679   0.481     0.503  -0.095    -0.053     0.042    0.029    0.055   {'draftkings': 430, 'betrivers': 280, 'betmgm': 252}
+receptions  over   1057     87                    0.751                0.003   0.497     0.498  -0.065    -0.026     0.039    0.030    0.053    {'pinnacle': 284, 'draftkings': 166, 'betmgm': 134}
+receptions under   1057     87                    0.807                0.000   0.503     0.503  -0.093    -0.057     0.036    0.031    0.044    {'draftkings': 232, 'pinnacle': 225, 'betmgm': 145}
+  rush_yds  over    759    134                    0.655                0.404   0.473     0.490  -0.108    -0.072     0.037    0.017    0.057 {'betrivers': 130, 'pinnacle': 116, 'draftkings': 115}
+  rush_yds under    759    134                    0.818                0.577   0.527     0.544  -0.013     0.022     0.034    0.018    0.050  {'draftkings': 218, 'betrivers': 129, 'pinnacle': 86}
+pinnacle_minus_fd_pts  props  games  fd_fair   hit    lo    hi  roi_at_fd
+                  0-2    895     70    0.498 0.495 0.462 0.528     -0.069
+                  2-4    161     60    0.484 0.509 0.433 0.585     -0.023
+                  4-7     38     22    0.459 0.526 0.373 0.675      0.077
+                   7+     41     13    0.412 0.415 0.278 0.566     -0.025
+    market   n  dropped  no_play  moved  med_abs_move
+   rec_yds 905    0.139    0.097  0.565           1.0
+receptions 887    0.144    0.099  0.089           0.0
+  rush_yds 433    0.150    0.088  0.538           1.0
+{
+ "shopping_alt_fd_vs_dk": {
+  "rungs": 6721,
+  "games": 32,
+  "dk_better_share": 0.5746168724892129,
+  "avg_be_gap_pts_fd_minus_dk": 0.0032221303904026288,
+  "hit": 0.3370034221098051,
+  "fd_roi": -0.161887257322686,
+  "best_of_two_roi": -0.11522172416073272,
+  "gain_lo": 0.0358487666809257,
+  "gain_hi": 0.06093528310882177
+ },
+ "pinnacle_vs_fd": {
+  "props": 1135,
+  "games": 70,
+  "ll_fd_novig": 0.6912992060241108,
+  "ll_pinnacle_novig": 0.6905975881142266
+ },
+ "open_close_main": {
+  "player_markets_with_12h_spread": 2225,
+  "games": 75,
+  "median_hours_open_before_ko": 64.90305555555555,
+  "median_hours_close_before_ko": 1.048888888888889,
+  "dropped_before_close_share": 0.14337078651685392,
+  "did_not_play_share (no stat row)": 0.09617977528089888,
+  "dropped_and_did_not_play_share": 0.023370786516853932,
+  "on_board_at_close_but_did_not_play": 0.07280898876404494,
+  "line_moved_share": 0.411697247706422,
+  "abs_move_median_when_moved": 2.0,
+  "moved_15pct_or_more_share": 0.12844036697247707,
+  "log_loss_open_novig": 0.6881992589502801,
+  "log_loss_close_novig": 0.6870811364906438,
+  "over_hit_at_open_line": 0.5051605504587156,
+  "over_hit_at_close_line": 0.5097477064220184,
+  "n_graded": 1744,
+  "hindsight_bet_toward_move": {
+   "n": 718,
+   "hit_at_open": 0.5389972144846796,
+   "hit_at_close": 0.4832869080779944
+  }
+ },
+ "open_close_alt": {
+  "rungs": 7517,
+  "games": 44,
+  "price_shortened_share": 0.27098576559797793,
+  "price_lengthened_share": 0.2990554742583477,
+  "hit": 0.39523746175335905,
+  "open_be": 0.416844939277921,
+  "close_be": 0.41551280007406344,
+  "roi_all_at_open": -0.08287525450586644,
+  "roi_all_at_close": -0.08301892753926261,
+  "ll_open": 0.5110937950662273,
+  "ll_close": 0.5077353566473973,
+  "shortened_rungs_hit_vs_open_be": [
+   0.42513500245459007,
+   0.41253387018890864
+  ],
+  "lengthened_rungs_hit_vs_open_be": [
+   0.3959074733096085,
+   0.4699932114755741
+  ],
+  "roi_open_minus_close_lo_hi": [
+   -0.014395627562019285,
+   0.016011455163150206
+  ]
+ }
+}

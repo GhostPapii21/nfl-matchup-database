@@ -4,8 +4,9 @@ Phases (by kickoff date, never shuffled):
   train       2025 weeks 5-18     rows only ever used to fit
   validation  2026 weeks 3-7      walk-forward; selects the shrink constant K
   test        2026 weeks 8-11     walk-forward with the chosen K; this scorecard decides calibration_status
-For week W every model input is built from plays with game_date < first kickoff of week W (no leakage), and the
-recalibration map used to score week W is fitted only on rows from earlier weeks.
+For each game, history is every schedule game with a kickoff strictly earlier than that game's kickoff.
+A game with no kickoff time is not leakage-free: it falls back to earlier dates only. A week-minimum date is not used.
+The recalibration map used to score week W is fitted only on rows from earlier weeks.
 Games named in any *LOCK*.json file (frozen evaluation locks) are excluded from every phase.
 
 Usage:
@@ -23,6 +24,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
+from engines.asof import earlier_games
 from . import data as D
 from . import engine as E
 
@@ -49,6 +51,7 @@ def backtest(season: int, weeks, n: int = 2000, seed: int = 7, log=print) -> pd.
     P = D.load_pbp()
     sched = pd.read_csv(f"{D.REPO}/{D.GAMES_FILE}")
     locks = D.lock_game_ids()
+    catalog = list(zip(sched.game_id.astype(str), sched.gameday.astype(str), sched.gametime))
     rows = []
     rng = np.random.default_rng(seed)
     for W in weeks:
@@ -63,9 +66,16 @@ def backtest(season: int, weeks, n: int = 2000, seed: int = 7, log=print) -> pd.
             g = wk[wk.game_id == gid]
             home, away = g.home_team.iloc[0], g.away_team.iloc[0]
             s = sched[sched.game_id == gid]
-            imp = implied_from_schedule(s.iloc[0].to_dict()) if len(s) else None
+            row = s.iloc[0] if len(s) else None
+            day = str(row.gameday) if row is not None else str(g.game_date.iloc[0])
+            clock = "" if row is None else row.gametime
+            ids, leakage_free = earlier_games(catalog, day, clock)
+            imp = implied_from_schedule(row.to_dict()) if row is not None else None
             try:
-                ctxs = {t: D.team_context(t, cutoff) for t in (home, away)}
+                if leakage_free:
+                    ctxs = {t: D.team_context(t, day, before_game_ids=frozenset(ids)) for t in (home, away)}
+                else:
+                    ctxs = {t: D.team_context(t, day) for t in (home, away)}
             except Exception as ex:
                 log(f"skip {gid}: {ex}")
                 continue
@@ -75,7 +85,10 @@ def backtest(season: int, weeks, n: int = 2000, seed: int = 7, log=print) -> pd.
             act = D.actual_player_stats(gid)
             ag = D.actual_game(gid)
             fav = home if (imp and imp[home] >= imp[away]) or (not imp and plans[home]["implied"] >= plans[away]["implied"]) else away
-            base = dict(season=season, week=W, game_id=gid, cutoff=cutoff, market_source="schedule" if imp else "derived")
+            base = dict(season=season, week=W, game_id=gid, cutoff=day,
+                        leakage_free=leakage_free,
+                        cutoff_precision="kickoff" if leakage_free else "date",
+                        market_source="schedule" if imp else "derived")
             for t in (home, away):
                 ctx = ctxs[t]
                 for gs, st in E.stat_keys(ctx):

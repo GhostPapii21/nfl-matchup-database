@@ -1,0 +1,134 @@
+{
+ "game_id": "2026_05_MIN_NO",
+ "week": 5,
+ "away": "MIN",
+ "home": "NO",
+ "score": "MIN 23.0 - NO 13.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "OeaSf-kDpYA",
+  "published_at_utc": "2026-10-11T20:44:59Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Tactics & Protection:** Minnesota deploys 12 personnel with inline tight ends. Saints present an over-front rushing four. Standard pocket protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Pressure:** Saints show a two-high shell and bring a safety blitz off the boundary."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Execution:** Kyler Murray detects the overload blitz off the edge, drifts, and delivers on a hot read."
+   },
+   {
+    "label": "unknown",
+    "text": "Routes:** Quick out/flat route to tight end Ben Yurosek beating man-coverage leverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Route (Red Zone Explosive):** Minnesota lines up in I-Formation with a fullback (Max Bredeson). Play-action boot/pump fake off an inside handoff look."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Route:** Saints rush four; defensive interior gets push. Murray is forced to step up and flush out to the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Protection:** Vikings deploy an aggressive zone-blitz look, sending five rushers. Saints run five-man half-slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Red Zone Screen:** Minnesota sets up a boundary WR tunnel screen to Myles Price behind pulling interior linemen."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics & Execution:** Saints 4th-down conversion attempt. Quick release timing throw vs. off-man coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Empty/spread formation. QB checks down underneath to Devaughn Vele on a shallow dig/drag."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone run by Kendre Miller targeting the front-side B-gap between guard and tackle. Gain of 9 yards."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Power/duo run through the right C-gap behind double teams into the red zone inside the 10-yard line."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIN": {
+    "plays": 67,
+    "epa_play": -0.102,
+    "success": 0.478,
+    "third_down": "9/18",
+    "pressure_rate_allowed": 0.073,
+    "blitz_rate_faced": 0.366,
+    "rush_ypc": 3.92,
+    "avg_box_vs_run": 6.5,
+    "play_action_rate": 0.415,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "02:26",
+      "down": 1,
+      "yds": 32,
+      "desc": "(2:26) 1-K.Murray pass deep left to 82-J.Jones to NO 38 for 32 yards (21-J.Reid)."
+     },
+     {
+      "qtr": 1,
+      "clock": "12:28",
+      "down": 1,
+      "yds": 23,
+      "desc": "(12:28) (Shotgun) 1-K.Murray pass deep left to 13-T.Felton to NO 25 for 23 yards (23-J.Blackmon) [50-C.Wooden]."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:00",
+      "down": 3,
+      "yds": 21,
+      "desc": "(1:00) (Shotgun) 1-K.Murray pass deep right to 18-J.Jefferson to NO 39 for 21 yards (1-K.McKinstry)."
+     },
+     {
+      "qtr": 3,
+      "clock": "01:52",
+      "down": 1,
+      "yds": 19,
+      "desc": "(1:52) 33-A.Jones right tackle to NO 19 for 19 yards (21-J.Reid; 98-T.Wilson)."
+     }
+    ]
+   },
+   "NO": {
+    "plays": 45,
+    "epa_play": -0.25,
+    "success": 0.333,
+    "third_down": "2/10",
+    "pressure_rate_allowed": 0.148,
+    "blitz_rate_faced": 0.593,
+    "rush_ypc": 3.06,
+    "avg_box_vs_run": 6.67,
+    "play_action_rate": 0.037,
+    "explosives": []
+   }
+  }
+ }
+}

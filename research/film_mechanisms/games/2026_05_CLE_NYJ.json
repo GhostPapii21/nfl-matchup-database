@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_05_CLE_NYJ",
+ "week": 5,
+ "away": "CLE",
+ "home": "NYJ",
+ "score": "CLE 12.0 - NYJ 17.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "p_DHFA3Sfys",
+  "published_at_utc": "2026-10-11T20:44:31Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, routes, rushing lanes, pressure, protection, red-zone actions, and explosive plays from the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action dropback from shotgun. Garrett Wilson runs an intermediate dig/crossing route into the vacated middle."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Play-action fake under center. Wilson works an intermediate route across the middle against zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Empty/spread look. Wilson stems inside on an over/crosser against off-coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Jets defensive front penetrates quickly after Watson mishandles the snap; David Bailey wraps up Watson for no gain/short loss."
+   },
+   {
+    "label": "unknown",
+    "text": "01:40 \u2013 01:48 | Outside Zone / Edge Rush"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Watson throws a quick 3-step perimeter pass to the boundary flat against off-man/zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** Motion across formation; quick out-route to Denzel Boston along the sideline converts 3rd & 5."
+   },
+   {
+    "label": "unknown",
+    "text": "02:16 \u2013 02:22 | Red-Zone Inside Zone"
+   },
+   {
+    "label": "unknown",
+    "text": "Offensive Concept:** 3rd & 5 from the 8-yard line; Watson is pressured by interior collapse and lofts an end-zone pass to Boston vs. tight boundary coverage by Brandon Stephens (incomplete)."
+   },
+   {
+    "label": "unknown",
+    "text": "02:48 \u2013 02:56 | Interior Power / Gap Run"
+   },
+   {
+    "label": "unknown",
+    "text": "03:07 \u2013 03:13 | Interior Pressure / Sack"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CLE": {
+    "plays": 69,
+    "epa_play": -0.211,
+    "success": 0.29,
+    "third_down": "4/17",
+    "pressure_rate_allowed": 0.271,
+    "blitz_rate_faced": 0.396,
+    "rush_ypc": 2.86,
+    "avg_box_vs_run": 6.05,
+    "play_action_rate": 0.146,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "14:26",
+      "down": 2,
+      "yds": 30,
+      "desc": "(14:26) (Shotgun) 4-D.Watson pass deep right to 0-I.Bond ran ob at NYJ 45 for 30 yards (2-J.Brownlee) [52-K.Enagbare]."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:21",
+      "down": 3,
+      "yds": 29,
+      "desc": "(6:21) (Shotgun) 4-D.Watson pass deep left to 12-D.Boston for 29 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 2,
+      "clock": "01:10",
+      "down": 2,
+      "yds": 24,
+      "desc": "(1:10) (Shotgun) 4-D.Watson pass deep right to 0-I.Bond to CLE 35 for 24 yards (2-J.Brownlee)."
+     },
+     {
+      "qtr": 2,
+      "clock": "11:45",
+      "down": 3,
+      "yds": 20,
+      "desc": "(11:45) 4-D.Watson pass short right to 0-I.Bond pushed ob at NYJ 23 for 20 yards (6-D.Belton)."
+     }
+    ]
+   },
+   "NYJ": {
+    "plays": 68,
+    "epa_play": -0.116,
+    "success": 0.412,
+    "third_down": "8/18",
+    "pressure_rate_allowed": 0.216,
+    "blitz_rate_faced": 0.297,
+    "rush_ypc": 4.23,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.162,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "09:25",
+      "down": 2,
+      "yds": 32,
+      "desc": "(9:25) (Shotgun) 7-G.Smith pass short right to 5-G.Wilson for 32 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:07",
+      "down": 3,
+      "yds": 22,
+      "desc": "(3:07) (Shotgun) 0-B.Allen left tackle for 22 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:28",
+      "down": 1,
+      "yds": 21,
+      "desc": "(11:28) (Shotgun) 7-G.Smith pass deep left to 5-G.Wilson to CLE 47 for 21 yards (21-D.Ward)."
+     },
+     {
+      "qtr": 3,
+      "clock": "07:17",
+      "down": 3,
+      "yds": 18,
+      "desc": "(7:17) (Shotgun) 0-B.Allen right end pushed ob at CLE 11 for 18 yards (33-R.Hickman)."
+     }
+    ]
+   }
+  }
+ }
+}

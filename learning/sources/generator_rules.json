@@ -1,0 +1,119 @@
+{
+ "_doc": "Machine-readable generator rules (research/shadow). Evidence in REPORT.md and data/empirical_pairs.json. Not wired to any production path.",
+ "banned_markets": [
+  "pass_yds",
+  "passing_yards"
+ ],
+ "same_player_redundant_markets": [
+  "rec_yds",
+  "receptions",
+  "anytime_td",
+  "rush_yds"
+ ],
+ "max_pairwise_lift": 1.6,
+ "max_slip_lift_vs_independent": 2,
+ "max_legs_by_tier": {
+  "singles_pairs": 2,
+  "sgp3": 3,
+  "ceiling": 4
+ },
+ "min_leg_probability": {
+  "floor_leg": 0.6,
+  "sgp3_leg": 0.55,
+  "ceiling_leg": 0.3
+ },
+ "min_conservative_edge_after_tax": {
+  "single": 0.03,
+  "pair": 0.04,
+  "sgp3": 0.05,
+  "ceiling": 0.08
+ },
+ "stake_cap_fraction_of_unit": {
+  "singles_pairs": 1,
+  "sgp3": 0.5,
+  "ceiling": 0.15
+ },
+ "conflict_pairs": [
+  {
+   "id": "C1_rb_over_vs_pass_volume",
+   "scope": "same_team",
+   "a": {
+    "role": "RB1",
+    "market": "rush_yds",
+    "side": "over"
+   },
+   "b": {
+    "role": "TEAM",
+    "market": "team_pass_attempts",
+    "side": "over"
+   },
+   "why": "RB1 rush over x own pass attempts over lift 0.79 [0.76,0.83], n=3448, 8/8 seasons <1"
+  },
+  {
+   "id": "C2_rb_over_vs_qb_over",
+   "scope": "same_team",
+   "a": {
+    "role": "RB1",
+    "market": "rush_yds",
+    "side": "over"
+   },
+   "b": {
+    "role": "QB1",
+    "market": "pass_yds",
+    "side": "over"
+   },
+   "why": "QB1 pass yds x RB1 rush yds lift 0.91 [0.87,0.95], n=2957 (QB leg banned anyway)"
+  },
+  {
+   "id": "C4_two_opp_rb_overs",
+   "scope": "opposing",
+   "a": {
+    "role": "RB1",
+    "market": "rush_yds",
+    "side": "over"
+   },
+   "b": {
+    "role": "RB1",
+    "market": "rush_yds",
+    "side": "over"
+   },
+   "why": "RB1 x opposing RB1 lift 0.91 [0.85,0.96], n=3110, 7/8 seasons <1"
+  },
+  {
+   "id": "C5_wr_over_vs_total_under",
+   "scope": "same_team",
+   "a": {
+    "role": "R1",
+    "market": "rec_yds",
+    "side": "over"
+   },
+   "b": {
+    "role": "GAME",
+    "market": "total",
+    "side": "under"
+   },
+   "why": "R1 rec yds x total under lift 0.88 [0.84,0.91], n=3573, 8/8 seasons <1"
+  },
+  {
+   "id": "C6_rb_over_vs_total_over_weak",
+   "scope": "same_team",
+   "a": {
+    "role": "RB1",
+    "market": "rush_yds",
+    "side": "over"
+   },
+   "b": {
+    "role": "GAME",
+    "market": "total",
+    "side": "over"
+   },
+   "why": "near independent (lift 1.05 [1.01,1.08]); do not use total over as the script story for an RB leg"
+  }
+ ],
+ "no_benefit_pairs": [
+  {
+   "id": "N1_rb_x_r1",
+   "why": "RB1 rush yds x R1 rec yds lift 0.975 [0.94,1.01], n=3234; R1 x R2 rec yds lift 1.01 [0.97,1.05], n=3237: pairing adds no correlation, so each leg must stand alone on its own edge"
+  }
+ ]
+}

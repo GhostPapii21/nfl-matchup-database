@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_10_LAC_BAL",
+ "week": 10,
+ "away": "LAC",
+ "home": "BAL",
+ "score": "LAC 23.0 - BAL 20.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "iXTg27Lenug",
+  "published_at_utc": "2026-11-17T04:36:53Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is an analytical breakdown of timestamped tactical events, schemes, lanes, pressure, routes, and explosive plays observed in the broadcast footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "Route Concept & Coverage:** Jacoby Brissett throws an underneath quick out/pivot route to TE Mark Andrews. Chargers play off-zone/sticks coverage (likely Cover 3/4 variant), rallying to limit Andrews short of the line to gain."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection & Pressure:** Ravens rush 4. Justin Herbert steps up through an interior pocket lane."
+   },
+   {
+    "label": "unknown",
+    "text": "Coverage:** CB Donte Jackson plays tight press-man/trail technique on Rashod Bateman on a shallow in-breaking route, breaking up the pass at the catch point."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Protection:** Ravens run an interior stunt; DT Nnamdi Madubuike and LB Trenton Simpson penetrate the interior pocket, forcing Herbert to flush right and throw away incomplete."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Rush:** Chargers DT Khyiris Tomlinson executes an interior bull-rush/swim move, collapsing the pocket rapidly to wrap up Brissett for an interior sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection / Pressure:** Ravens collapse pocket edges; Herbert scrambles right to buy second-reaction time."
+   },
+   {
+    "label": "unknown",
+    "text": "03:34 \u2013 03:42 | BAL 2nd & 9 (Play-Action \u2013 Explosive)"
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme:** Heavy play-action boot/dropback."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure / Run Defense:** Baltimore DE Mike Green crashes the backfield unblocked off the edge on an outside flip to Lambert-Smith, recording a tackle for loss."
+   },
+   {
+    "label": "unknown",
+    "text": "Scheme & Coverage:** Screen/quick throw underneath to Harris; Baltimore DBs rally instantly, keeping the play well short of the 1st-down line."
+   },
+   {
+    "label": "unknown",
+    "text": "Route / Pressure:** J-Coby Lane runs an in-breaking glance/slant. Brissett delivers under pressure into congested middle coverage; pass is deflected/tipped by LB Denzel Perryman and intercepted by S Cam Hart."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "LAC": {
+    "plays": 57,
+    "epa_play": 0.021,
+    "success": 0.491,
+    "third_down": "2/13",
+    "pressure_rate_allowed": 0.241,
+    "blitz_rate_faced": 0.31,
+    "rush_ypc": 3.89,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.172,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "03:53",
+      "down": 2,
+      "yds": 31,
+      "desc": "(3:53) (Shotgun) 10-J.Herbert pass incomplete deep right to 9-T.Harris [32-T.Simpson]. Los Angeles Chargers challenged the incomplete pass ruling, and the play "
+     },
+     {
+      "qtr": 1,
+      "clock": "12:06",
+      "down": 2,
+      "yds": 22,
+      "desc": "(12:06) (Shotgun) 10-J.Herbert pass deep right to 9-T.Harris pushed ob at BAL 26 for 22 yards (14-K.Hamilton)."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:46",
+      "down": 3,
+      "yds": 22,
+      "desc": "(10:46) (Shotgun) 10-J.Herbert scrambles up the middle for 22 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 3,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 19,
+      "desc": "(14:55) (Shotgun) 8-O.Hampton right guard to LAC 44 for 19 yards (2-N.Wiggins; 14-K.Hamilton)."
+     }
+    ]
+   },
+   "BAL": {
+    "plays": 68,
+    "epa_play": -0.053,
+    "success": 0.441,
+    "third_down": "5/12",
+    "pressure_rate_allowed": 0.173,
+    "blitz_rate_faced": 0.212,
+    "rush_ypc": 1.0,
+    "avg_box_vs_run": 6.88,
+    "play_action_rate": 0.25,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "01:52",
+      "down": 1,
+      "yds": 31,
+      "desc": "(1:52) (Shotgun) 11-J.Brissett pass deep middle to 6-J.Lane to LAC 49 for 31 yards (27-R.Mickens)."
+     },
+     {
+      "qtr": 3,
+      "clock": "05:08",
+      "down": 3,
+      "yds": 25,
+      "desc": "(5:08) (Shotgun) 11-J.Brissett pass short left to 43-J.Hill pushed ob at LAC 17 for 25 yards (22-G.Smith)."
+     },
+     {
+      "qtr": 2,
+      "clock": "13:21",
+      "down": 2,
+      "yds": 24,
+      "desc": "(13:21) (Shotgun) 11-J.Brissett pass deep middle to 7-R.Bateman to LAC 2 for 24 yards (20-C.Hart)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:11",
+      "down": 1,
+      "yds": 21,
+      "desc": "(:11) (Shotgun) 11-J.Brissett pass deep right to 6-J.Lane ran ob at BAL 41 for 21 yards (20-C.Hart)."
+     }
+    ]
+   }
+  }
+ }
+}

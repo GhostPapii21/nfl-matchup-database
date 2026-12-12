@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_04_MIA_MIN",
+ "week": 4,
+ "away": "MIA",
+ "home": "MIN",
+ "score": "MIA 10.0 - MIN 15.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "YHo13wCIHT4",
+  "published_at_utc": "2026-10-04T23:59:18Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, play breakdowns, pressure, protections, and key situations from the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:36 \u2013 00:43 | Pressure & Protection Breakdown (Sack)"
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Interior pass rush collapses the pocket. Zach Sieler (MIA #92) penetrates up the A/B-gap quickly, wrapping up Kyler Murray for a sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Malik Willis executes a quick perimeter throw (smoke/bubble screen concept) to tight end Will Kacmarek (#84) releasing flat into the boundary for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Inside zone run designed between guard-tackle gap; Kyle Van Noy (#17) and interior linemen penetrate early, stuffing Jaylen Wright for no gain."
+   },
+   {
+    "label": "unknown",
+    "text": "01:31 \u2013 01:39 | Heavy Blitz & Pressure"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Minnesota dials up a 6-man blitz look."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Immediate pressure forces Willis to drift backward and heave a low-percentage 50/50 ball down the sideline, resulting in an incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Jauan Jennings runs an intermediate crosser/dig over the middle; Murray hits him in stride against zone coverage to regain positive yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "02:43 \u2013 02:54 | Rushing Lane / Counter-Gap Scheme"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** 4-man pressure collapses edges; Willis breaks contain, bounces off linebacker Blake Cashman (#51), and lunges forward for a second-effort conversion."
+   },
+   {
+    "label": "unknown",
+    "text": "03:31 \u2013 03:45 | Third Down Pressure / Sack"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "MIA": {
+    "plays": 39,
+    "epa_play": -0.188,
+    "success": 0.333,
+    "third_down": "2/9",
+    "pressure_rate_allowed": 0.2,
+    "blitz_rate_faced": 0.7,
+    "rush_ypc": 5.95,
+    "avg_box_vs_run": 6.37,
+    "play_action_rate": 0.3,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "14:08",
+      "down": 3,
+      "yds": 53,
+      "desc": "(14:08) (Shotgun) 0-O.Gordon left tackle pushed ob at MIN 11 for 53 yards (7-B.Murphy; 22-H.Smith)."
+     },
+     {
+      "qtr": 1,
+      "clock": "07:18",
+      "down": 2,
+      "yds": 12,
+      "desc": "(7:18) 0-O.Gordon up the middle to MIA 33 for 12 yards (26-T.Jackson; 51-B.Cashman)."
+     },
+     {
+      "qtr": 3,
+      "clock": "00:15",
+      "down": 1,
+      "yds": 12,
+      "desc": "(:15) 0-O.Gordon left guard for 12 yards, TOUCHDOWN."
+     }
+    ]
+   },
+   "MIN": {
+    "plays": 75,
+    "epa_play": -0.025,
+    "success": 0.4,
+    "third_down": "8/17",
+    "pressure_rate_allowed": 0.17,
+    "blitz_rate_faced": 0.234,
+    "rush_ypc": 4.04,
+    "avg_box_vs_run": 6.36,
+    "play_action_rate": 0.234,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "04:22",
+      "down": 2,
+      "yds": 27,
+      "desc": "(4:22) (Shotgun) 1-K.Murray pass short middle to 3-J.Addison to MIA 40 for 27 yards (3-C.Johnson; 8-J.Brents)."
+     },
+     {
+      "qtr": 4,
+      "clock": "03:01",
+      "down": 2,
+      "yds": 22,
+      "desc": "(3:01) (Shotgun) 1-K.Murray pass deep right to 87-T.Hockenson to MIA 15 for 22 yards (20-J.Brooks)."
+     },
+     {
+      "qtr": 2,
+      "clock": "00:55",
+      "down": 1,
+      "yds": 20,
+      "desc": "(:55) (Shotgun) 1-K.Murray pass deep right to 87-T.Hockenson to MIA 26 for 20 yards (23-Z.Anderson)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:13",
+      "down": 2,
+      "yds": 19,
+      "desc": "(10:13) (Shotgun) 33-A.Jones right end pushed ob at MIA 35 for 19 yards (20-J.Brooks)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "nfl-market-final-actuals-recovery/1",
+  "purpose": "Recover postgame player actuals without modifying original packets, quotes, forecast locks, or previous ESPN source captures.",
+  "archive_scope": "Final summary header and box-score fields from the public ESPN response; full-response SHA captured at fetch, normalized file SHA separately.",
+  "projection_ready": false,
+  "events": [
+    {
+      "game_id": "2026_11_ARI_KC",
+      "event": "401873067",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873067",
+      "retrieved_utc": "2026-12-10T12:46:52+00:00",
+      "sha256_full_response": "006e6f981b28b6a469c636f1d8d297fc8cdd76c9c56cf35b6a4410d53f3da0e9",
+      "bytes_full_response": 561101,
+      "file": "espn_summary_2026_11_ARI_KC_401873067.json",
+      "sha256_saved_header_boxscore": "b5623b399fa112336eee2ccb30bd6fa37899f76ca096ee823575b9b444e14530"
+    },
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "event": "401873068",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873068",
+      "retrieved_utc": "2026-12-10T12:46:52+00:00",
+      "sha256_full_response": "db473d0171cf618c7fb0fe8c44a20d2b08a7b2eaf93d00f72e54670132cd00c6",
+      "bytes_full_response": 632040,
+      "file": "espn_summary_2026_11_BAL_CAR_401873068.json",
+      "sha256_saved_header_boxscore": "3d6fbb426c512786fe306b50917d444228060c274110cc774e6045b03ae6b513"
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "event": "401873070",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873070",
+      "retrieved_utc": "2026-12-10T12:46:52+00:00",
+      "sha256_full_response": "5828d789a7cfe54f7254de372c4c3a54515212703acd7a8130ada06b821cdf81",
+      "bytes_full_response": 591562,
+      "file": "espn_summary_2026_11_MIA_BUF_401873070.json",
+      "sha256_saved_header_boxscore": "22f24e3f39414ebe93c817d7ac22b69570dd38175a60de6cea4cb50b397cfbea"
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "event": "401873071",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873071",
+      "retrieved_utc": "2026-12-10T12:47:08+00:00",
+      "sha256_full_response": "6b98b984fdb2740bd202aa75d653afd6dd03536036c006ed5f57aa56dbeddf4e",
+      "bytes_full_response": 585277,
+      "file": "espn_summary_2026_11_NO_CHI_401873071.json",
+      "sha256_saved_header_boxscore": "96ffd088249c6231068d222f26e6a325c4d1779f95983b837c8c9abe43bf421b"
+    },
+    {
+      "game_id": "2026_11_PIT_PHI",
+      "event": "401873076",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873076",
+      "retrieved_utc": "2026-12-10T12:47:08+00:00",
+      "sha256_full_response": "47030c04e194faccbb520bce4cbd1dc542ea42ee95679fc8bf1031df7cde1f17",
+      "bytes_full_response": 593945,
+      "file": "espn_summary_2026_11_PIT_PHI_401873076.json",
+      "sha256_saved_header_boxscore": "1c129f50f8bdd6f5b96ca30e58b245a56908edc34014f104c8f51af333c0713e"
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "event": "401873072",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873072",
+      "retrieved_utc": "2026-12-10T12:47:08+00:00",
+      "sha256_full_response": "f5b7cba784eb60436d3979213405aa438686491ff031949e766cc4efbe175bd7",
+      "bytes_full_response": 560493,
+      "file": "espn_summary_2026_11_TB_DET_401873072.json",
+      "sha256_saved_header_boxscore": "6ac6fad3c077b272822358d9ed2c361515466dea9fd953ba95d8fd5510a99ce4"
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "event": "401873073",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873073",
+      "retrieved_utc": "2026-12-10T12:47:17+00:00",
+      "sha256_full_response": "ef4753ce960058077b2ba5df5ecf632f3bb61b6c78f8da5755238b8a7e5b336a",
+      "bytes_full_response": 587501,
+      "file": "espn_summary_2026_11_TEN_DAL_401873073.json",
+      "sha256_saved_header_boxscore": "f4ef60df1ab7ff6e1c25b0d7e20a1b3ce6f15120ef46f021924705331b426b4d"
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "event": "401873083",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873083",
+      "retrieved_utc": "2026-12-10T12:47:17+00:00",
+      "sha256_full_response": "1bcdfcf7c82ab25b4f12b9b45c8920d3a17f6c42c9c7a64dfa14f8c900c1c266",
+      "bytes_full_response": 571364,
+      "file": "espn_summary_2026_12_DEN_PIT_401873083.json",
+      "sha256_saved_header_boxscore": "d8d79b77dd8f88e650bb443af8a3662dce5d8344ca1b835d5a175cf0e838166f"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+ "game_id": "2026_04_DAL_HOU",
+ "week": 4,
+ "away": "DAL",
+ "home": "HOU",
+ "score": "DAL 34.0 - HOU 30.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Yayn1UWwu1Y",
+  "published_at_utc": "2026-10-04T20:33:53Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped tactical observations, rushing lanes, routes, pressure, protection, red zone situations, and explosive plays:"
+   },
+   {
+    "label": "unknown",
+    "text": "Offense:** Texans (1st & 10 from HOU 15). Play-action pass from under center. Clean pocket with standard 5-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Route & Lane:** Nico Collins runs a deep crossing/over route across the field into wide-open space against Dallas zone coverage for a 47-yard gain."
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Texans run play-action bootleg. Defensive contain flows inside, opening a scramble/keeper rush lane to the right sideline for C.J. Stroud to pick up the 1st down."
+   },
+   {
+    "label": "observed",
+    "text": "01:46 \u2013 01:56 (Pressure / QB Rush Lane)"
+   },
+   {
+    "label": "observed",
+    "text": "02:28 \u2013 02:37 (Pass Rush & Pressure)"
+   },
+   {
+    "label": "observed",
+    "text": "Offense:** Texans 1st & 10 from HOU 8. Inside zone handoff to Woody Marks. Left-side interior blocking establishes a cutback lane between the A/B-gap for a first-down run."
+   },
+   {
+    "label": "observed",
+    "text": "Offense:** Texans 2nd & 1. Maximum-style play-action protection."
+   },
+   {
+    "label": "observed",
+    "text": "03:55 \u2013 04:10 (Protection & Pressure Scheme)"
+   },
+   {
+    "label": "observed",
+    "text": "Tactics:** Dallas 3rd & 5. Cowboys align tight end Jake Ferguson inline to assist in chipping/blocking edge Will Anderson Jr. Prescott gets the ball out on an out-route to CeeDee Lamb for the first down."
+   },
+   {
+    "label": "observed",
+    "text": "04:12 \u2013 04:26 (Defensive Alignment / Stunt)"
+   },
+   {
+    "label": "observed",
+    "text": "Defense:** Texans kick Will Anderson Jr. inside over the guard (3-technique/interior) to prevent chip assistance. Pressure forces a checkdown pass to Javonte Williams short of the sticks on 3rd & 6."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "DAL": {
+    "plays": 78,
+    "epa_play": 0.171,
+    "success": 0.474,
+    "third_down": "5/15",
+    "pressure_rate_allowed": 0.189,
+    "blitz_rate_faced": 0.151,
+    "rush_ypc": 2.72,
+    "avg_box_vs_run": 6.64,
+    "play_action_rate": 0.226,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:43",
+      "down": 1,
+      "yds": 53,
+      "desc": "(10:43) 4-D.Prescott pass deep middle to 3-G.Pickens to HOU 11 for 53 yards (3-K.Lassiter)."
+     },
+     {
+      "qtr": 3,
+      "clock": "13:40",
+      "down": 1,
+      "yds": 30,
+      "desc": "(13:40) 4-D.Prescott pass deep left to 88-C.Lamb to HOU 8 for 30 yards (3-K.Lassiter; 2-C.Bullock)."
+     },
+     {
+      "qtr": 4,
+      "clock": "00:52",
+      "down": 1,
+      "yds": 22,
+      "desc": "(:52) (Shotgun) 4-D.Prescott pass deep left to 3-G.Pickens pushed ob at HOU 12 for 22 yards (6-R.Blankenship)."
+     },
+     {
+      "qtr": 4,
+      "clock": "14:00",
+      "down": 2,
+      "yds": 21,
+      "desc": "(14:00) (Shotgun) 4-D.Prescott pass short left to 88-C.Lamb to HOU 20 for 21 yards (6-R.Blankenship; 35-J.Hansen)."
+     }
+    ]
+   },
+   "HOU": {
+    "plays": 53,
+    "epa_play": 0.153,
+    "success": 0.472,
+    "third_down": "3/9",
+    "pressure_rate_allowed": 0.143,
+    "blitz_rate_faced": 0.257,
+    "rush_ypc": 2.78,
+    "avg_box_vs_run": 6.83,
+    "play_action_rate": 0.314,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:21",
+      "down": 2,
+      "yds": 52,
+      "desc": "(4:21) 7-C.Stroud pass deep left to 13-J.Noel pushed ob at DAL 31 for 52 yards (26-D.Bland)."
+     },
+     {
+      "qtr": 1,
+      "clock": "14:55",
+      "down": 1,
+      "yds": 45,
+      "desc": "(14:55) (Shotgun) 7-C.Stroud pass deep middle to 12-N.Collins to DAL 40 for 45 yards (24-M.Hooker)."
+     },
+     {
+      "qtr": 4,
+      "clock": "06:55",
+      "down": 1,
+      "yds": 26,
+      "desc": "(6:55) (Shotgun) 7-C.Stroud pass short middle to 19-X.Hutchinson to HOU 34 for 26 yards (27-R.Steward)."
+     },
+     {
+      "qtr": 3,
+      "clock": "10:57",
+      "down": 2,
+      "yds": 22,
+      "desc": "(10:57) (Shotgun) 7-C.Stroud pass deep right to 12-N.Collins for 22 yards, TOUCHDOWN. PENALTY on DAL-27-R.Steward, Unnecessary Roughness, 8 yards, enforced betw"
+     }
+    ]
+   }
+  }
+ }
+}

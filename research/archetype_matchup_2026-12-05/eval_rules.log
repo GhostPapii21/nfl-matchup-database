@@ -1,0 +1,43 @@
+== Main line, by rule: over hit (dev / held) | over ROI [90% CI] | under hit, ROI (two-sided wk10-12 only) ==
+R1_hi_yds_def        n=108 over 33% (30% n44 / 36% n64) ROI -38% [-0.527, -0.219] | under n64 0.641 ROI 0.208 [0.051, 0.346]
+R2_alpha             n= 48 over 60% (56% n25 / 65% n23) ROI +13% [-0.061, 0.331] | under n24 0.333 ROI -0.372 [-0.672, -0.102]
+R3_short_below_avg   n= 84 over 66% (67% n43 / 63% n41) ROI +23% [0.078, 0.369] | under n45 0.356 ROI -0.33 [-0.494, -0.172]
+R4_mid_soft_lane     n= 33 over 64% (60% n15 / 67% n18) ROI +20% [-0.084, 0.448] | under n20 0.3 ROI -0.435 [-0.731, -0.107]
+R4_mid_tough_lane    n= 50 over 40% (44% n23 / 37% n27) ROI -25% [-0.482, -0.03] | under n27 0.63 ROI 0.181 [-0.095, 0.552]
+R5_deep              n= 93 over 50% (55% n47 / 46% n46) ROI -5% [-0.195, 0.1] | under n48 0.542 ROI 0.021 [-0.181, 0.232]
+R6_default           n= 78 over 45% (52% n42 / 36% n36) ROI -14% [-0.313, 0.024] | under n36 0.639 ROI 0.204 [-0.058, 0.442]
+
+== Engine action (PR 209) x matchup call: over hit at main ==
+call             AGREE OVER_LEAN  OVER_OK SKIP_OVER UNDER_LEAN
+engine_action                                                 
+AGREE          47% n47   57% n42  61% n23   41% n17    39% n31
+FADE           49% n88   76% n37  59% n17   37% n19    29% n56
+NO_ENGINE      46% n28   62% n16   50% n4    56% n9     8% n12
+STEP_UP         50% n8   64% n22   75% n4    20% n5     78% n9
+
+== Alt-over rungs by matchup call: hit vs FanDuel break-even, ROI ==
+AGREE       line-20  n= 349 (122 player-games) hit 83% vs 85% ROI -2% [-0.083, 0.04]
+AGREE       line-10  n= 215 (141 player-games) hit 60% vs 68% ROI -13% [-0.225, -0.04]
+AGREE       main     n= 201 (143 player-games) hit 49% vs 52% ROI -3% [-0.189, 0.111]
+AGREE       line+10  n= 164 (143 player-games) hit 36% vs 37% ROI +1% [-0.187, 0.206]
+AGREE       line+20  n= 728 (143 player-games) hit 12% vs 16% ROI -28% [-0.49, -0.037]
+OVER_LEAN   line-20  n= 163 (68 player-games) hit 90% vs 86% ROI +4% [-0.016, 0.096]
+OVER_LEAN   line-10  n= 152 (95 player-games) hit 81% vs 71% ROI +14% [0.042, 0.229]
+OVER_LEAN   main     n= 165 (101 player-games) hit 62% vs 51% ROI +20% [0.068, 0.332]
+OVER_LEAN   line+10  n= 134 (101 player-games) hit 38% vs 34% ROI +10% [-0.102, 0.308]
+OVER_LEAN   line+20  n= 407 (101 player-games) hit 16% vs 15% ROI +2% [-0.347, 0.416]
+OVER_OK     line-20  n= 153 (45 player-games) hit 80% vs 84% ROI -5% [-0.142, 0.053]
+OVER_OK     line-10  n=  45 (45 player-games) hit 67% vs 64% ROI +3% [-0.113, 0.181]
+OVER_OK     main     n=  45 (45 player-games) hit 58% vs 53% ROI +8% [-0.123, 0.278]
+OVER_OK     line+10  n=  45 (45 player-games) hit 47% vs 43% ROI +8% [-0.179, 0.343]
+OVER_OK     line+20  n= 226 (45 player-games) hit 19% vs 20% ROI -9% [-0.496, 0.364]
+SKIP_OVER   line-20  n=  93 (33 player-games) hit 86% vs 85% ROI +1% [-0.113, 0.103]
+SKIP_OVER   line-10  n=  63 (40 player-games) hit 51% vs 69% ROI -26% [-0.473, -0.05]
+SKIP_OVER   main     n=  59 (41 player-games) hit 34% vs 52% ROI -35% [-0.594, -0.106]
+SKIP_OVER   line+10  n=  49 (41 player-games) hit 22% vs 37% ROI -38% [-0.667, -0.071]
+SKIP_OVER   line+20  n= 209 (41 player-games) hit 5% vs 15% ROI -72% [-0.952, -0.401]
+UNDER_LEAN  line-20  n= 230 (83 player-games) hit 72% vs 85% ROI -16% [-0.251, -0.069]
+UNDER_LEAN  line-10  n= 142 (93 player-games) hit 49% vs 69% ROI -30% [-0.421, -0.186]
+UNDER_LEAN  main     n= 131 (96 player-games) hit 36% vs 52% ROI -32% [-0.492, -0.137]
+UNDER_LEAN  line+10  n= 109 (96 player-games) hit 27% vs 37% ROI -29% [-0.457, -0.102]
+UNDER_LEAN  line+20  n= 477 (96 player-games) hit 9% vs 16% ROI -56% [-0.722, -0.381]

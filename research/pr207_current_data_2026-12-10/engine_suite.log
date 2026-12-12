@@ -1,0 +1,8 @@
+Engine regression execution receipt
+Repository: GhostPapii21/nfl-matchup-database
+Base revision: 8360d15c86897302643337bc2ac7b8248627a445
+Command:
+PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 /private/tmp/nfl-intel-venv/bin/python -m pytest -q -p no:cacheprovider engines/spatial/tests engines/sim_v7/tests
+Exit code: 0
+Result: 237 passed, 3 warnings in 133.24s
+Warnings: pandas 4 keyword-only transition in engines/spatial/fit.py:472; no test failures.

@@ -1,0 +1,213 @@
+{
+ "game_id": "2026_06_NYJ_NE",
+ "week": 6,
+ "away": "NYJ",
+ "home": "NE",
+ "score": "NYJ 19.0 - NE 26.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-sim_notes_film_video_20261018_New_York_Jets_vs_New_England_Patriots_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+    "type": "highlight",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 864.2
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   12.5,
+   48.5,
+   88.5,
+   138.5,
+   180.5,
+   220.5,
+   264.5,
+   296.5,
+   342.5,
+   382.5,
+   416.5,
+   458.5,
+   496.5,
+   544.5,
+   616.5,
+   816.5
+  ],
+  "wide_shot_share": 0.481,
+  "reviewed_asset": "nfl-sim_notes_film_video_20261018_New_York_Jets_vs_New_England_Patriots_Game_Highlights_2026_NFL_Season_Week_6.mp4",
+  "observations": [
+   {
+    "t": 264,
+    "obs": "NYJ 4th & 1: pile at the line vs NE's short-yardage front.",
+    "topics": [
+     "d_defense_scheme"
+    ],
+    "team": "NE"
+   },
+   {
+    "t": 544,
+    "obs": "NYJ field-goal attempt on 4th & 12 (NYJ 10, NE 17): red-zone drive stalled.",
+    "topics": [
+     "j_team_quality"
+    ],
+    "team": "NYJ"
+   },
+   {
+    "t": 496,
+    "obs": "NE pass rush at the NYJ QB on 1st & 10 with defenders in the backfield.",
+    "topics": [
+     "e_qb_mechanisms",
+     "d_defense_scheme"
+    ],
+    "team": "NE"
+   }
+  ],
+  "summary": "NE 7-3, 17-10, 23-13, 26-16 on the scorebug. NYJ settled for field goals in the red zone.",
+  "limits": "Highlight-cut wide frames only; coverage shell rarely fully visible; observations are frame-level, coarse."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "CDcGaEkMy6s",
+  "published_at_utc": "2026-10-18T20:32:47Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is the breakdown of timestamped football tactics, rushing lanes, routes, pressures, protections, red zone sequences, and explosive plays observed strictly within the footage:"
+   },
+   {
+    "label": "unknown",
+    "text": "00:15 \u2013 00:20 (Passing Scheme/Route):** Jets run play-action boot/roll right. Geno Smith hits TE Mason Taylor executing an out route/flat leak towards the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "00:27 \u2013 00:34 (Play-Action / Route):** Jets run play-action rollout left. Smith delivers on the move to Garrett Wilson running an intermediate over/crossing route."
+   },
+   {
+    "label": "unknown",
+    "text": "00:38 \u2013 00:44 (Pressure & Coverage):** 3rd & 20; Patriots send 4-man pressure. Deep pass down the right seam/sideline to Mason Taylor is contested and broken up by DBs in coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "01:01 \u2013 01:06 (Pressure & Line Play):** 3rd & 3; Patriots empty backfield pass protection. Jets LB Demario Davis times an interior rush lane/A-gap mug and bats Drake Maye's pass down at the line of scrimmage."
+   },
+   {
+    "label": "unknown",
+    "text": "01:14 \u2013 01:19 (Patriots Blitz / Sack):** 2nd & 9; Patriots send a 5-man blitz overload. Left edge rusher wraps up Geno Smith for a clean sack."
+   },
+   {
+    "label": "unknown",
+    "text": "01:24 \u2013 01:30 (Patriots Blitz / Sack):** 3rd & 16; Patriots send a 5-man pressure. DL Christian Barmore penetrates inside through the guard-center gap for a back-to-back drive-killing sack."
+   },
+   {
+    "label": "unknown",
+    "text": "01:34 \u2013 01:40 (Misdirection / Quick Game):** 1st & 10; Patriots run orbit/motion action faking handoff to TreVeyon Henderson; Maye throws a quick hitch/stop route outside to A.J. Brown."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection:* Jets rush only 3 defensive linemen, dropping 8 into zone coverage."
+   },
+   {
+    "label": "unknown",
+    "text": "02:23 \u2013 02:29 (Screen / Swing Pass):** Quick swing/screen to RB Braelon Allen out of the backfield to the left flat."
+   },
+   {
+    "label": "unknown",
+    "text": "02:32 \u2013 02:37 (Rushing Lane):** 2nd & 12; Braelon Allen takes inside zone between left guard and center, bursts through arm tackles into second level."
+   },
+   {
+    "label": "unknown",
+    "text": "02:55 \u2013 03:03 (Screen Execution):** 2nd & 14; Jets set up a middle slip screen to Ray Davis behind released offensive line blocks."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 61,
+    "epa_play": -0.04,
+    "success": 0.492,
+    "third_down": "3/11",
+    "pressure_rate_allowed": 0.171,
+    "blitz_rate_faced": 0.429,
+    "rush_ypc": 3.77,
+    "avg_box_vs_run": 6.69,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 3,
+      "clock": "10:32",
+      "down": 1,
+      "yds": 48,
+      "desc": "(10:32) 7-G.Smith pass deep left to 11-O.Cooper for 48 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:54",
+      "down": 1,
+      "yds": 16,
+      "desc": "(1:54) (Shotgun) 0-B.Allen left tackle pushed ob at NE 38 for 16 yards (25-M.Jones)."
+     },
+     {
+      "qtr": 1,
+      "clock": "02:34",
+      "down": 2,
+      "yds": 13,
+      "desc": "(2:34) (Shotgun) 0-B.Allen right guard to NYJ 46 for 13 yards (0-C.Gonzalez)."
+     },
+     {
+      "qtr": 1,
+      "clock": "11:44",
+      "down": 1,
+      "yds": 11,
+      "desc": "(11:44) (Shotgun) 0-B.Allen left guard to NE 25 for 11 yards (25-M.Jones; 4-C.Woodson)."
+     }
+    ]
+   },
+   "NE": {
+    "plays": 67,
+    "epa_play": 0.041,
+    "success": 0.463,
+    "third_down": "8/15",
+    "pressure_rate_allowed": 0.114,
+    "blitz_rate_faced": 0.314,
+    "rush_ypc": 3.88,
+    "avg_box_vs_run": 7.06,
+    "play_action_rate": 0.143,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "04:18",
+      "down": 2,
+      "yds": 42,
+      "desc": "(4:18) (Shotgun) 10-D.Maye pass deep right to 87-R.Doubs for 42 yards, TOUCHDOWN. NE-87-R.Doubs was injured during the play."
+     },
+     {
+      "qtr": 4,
+      "clock": "11:16",
+      "down": 3,
+      "yds": 39,
+      "desc": "(11:16) (Shotgun) 10-D.Maye pass deep right to 3-D.Douglas to NYJ 33 for 39 yards (44-J.Sherwood). FUMBLES (44-J.Sherwood), RECOVERED by NYJ-29-M.Fitzpatrick at"
+     },
+     {
+      "qtr": 3,
+      "clock": "14:16",
+      "down": 2,
+      "yds": 21,
+      "desc": "(14:16) (Shotgun) 10-D.Maye scrambles right guard to NYJ 45 for 21 yards (29-M.Fitzpatrick)."
+     },
+     {
+      "qtr": 2,
+      "clock": "03:18",
+      "down": 3,
+      "yds": 12,
+      "desc": "(3:18) 38-R.Stevenson up the middle to NYJ 30 for 12 yards (44-J.Sherwood)."
+     }
+    ]
+   }
+  }
+ }
+}

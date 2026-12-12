@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_12_NYJ_MIA",
+ "week": 12,
+ "away": "NYJ",
+ "home": "MIA",
+ "score": "NYJ 23.0 - MIA 12.0",
+ "status": "data_only",
+ "film": {
+  "assets": [],
+  "sampler": null,
+  "frames_reviewed_at_s": null,
+  "wide_shot_share": null,
+  "reviewed_asset": null,
+  "observations": [],
+  "summary": null,
+  "limits": null
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "Y9Ne4bTAgPg",
+  "published_at_utc": "2026-11-29T21:45:21Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Protection/Pass Concept:** Play-action fake from under center. Jets run standard 6-man slide protection."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Clean pocket for Geno Smith."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics/Pressure:** Miami brings a 5-man blitz with an overload, generating quick pressure."
+   },
+   {
+    "label": "unknown",
+    "text": "01:03 \u2013 01:29 (Explosive Play-Action)"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactics:** Jets execute under-center play-action boot/rollout look."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:** Mason Taylor releases up the right intermediate seam into a vacated pocket in zone coverage (gain of ~25 yards)."
+   },
+   {
+    "label": "unknown",
+    "text": "Protection/Pressure:** Jets send a 4-man rush; quarterback Kyle McCord delivers from a clean pocket to the sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure & Throw:** McCord attacks the boundary deep; coverage prevents separation, resulting in an overthrown incompletion."
+   },
+   {
+    "label": "unknown",
+    "text": "04:10 \u2013 04:18 (Jets Pressure & Sack)"
+   },
+   {
+    "label": "unknown",
+    "text": "Pressure:** Edge rusher David Bailey beats the right tackle around the arc on 2nd & 9 for an edge sack."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:** Breece Hall carries on an inside zone run between the guards, fighting through the A-gap into the second level."
+   },
+   {
+    "label": "unknown",
+    "text": "05:41 \u2013 05:52 (4th-Down Edge Pressure)"
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "NYJ": {
+    "plays": 52,
+    "epa_play": -0.048,
+    "success": 0.404,
+    "third_down": "3/13",
+    "pressure_rate_allowed": 0.208,
+    "blitz_rate_faced": 0.25,
+    "rush_ypc": 2.75,
+    "avg_box_vs_run": 6.93,
+    "play_action_rate": 0.208,
+    "explosives": [
+     {
+      "qtr": 2,
+      "clock": "06:28",
+      "down": 3,
+      "yds": 54,
+      "desc": "(6:28) (Shotgun) 7-G.Smith pass deep middle to 15-A.Mitchell for 54 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "05:30",
+      "down": 1,
+      "yds": 38,
+      "desc": "(5:30) 7-G.Smith pass deep right to 5-G.Wilson to MIA 24 for 38 yards (40-W.Gay; 16-M.Taaffe). FUMBLES (40-W.Gay), RECOVERED by MIA-11-D.Trader at MIA 24."
+     },
+     {
+      "qtr": 1,
+      "clock": "10:58",
+      "down": 1,
+      "yds": 24,
+      "desc": "(10:58) 7-G.Smith pass short right to 85-M.Taylor to MIA 35 for 24 yards (3-C.Johnson). FUMBLES (3-C.Johnson), RECOVERED by MIA-16-M.Taaffe at MIA 28. 16-M.Taaf"
+     },
+     {
+      "qtr": 4,
+      "clock": "10:36",
+      "down": 1,
+      "yds": 24,
+      "desc": "(10:36) 7-G.Smith pass deep right to 5-G.Wilson to MIA 25 for 24 yards (95-E.Watts)."
+     }
+    ]
+   },
+   "MIA": {
+    "plays": 72,
+    "epa_play": -0.177,
+    "success": 0.347,
+    "third_down": "1/18",
+    "pressure_rate_allowed": 0.118,
+    "blitz_rate_faced": 0.255,
+    "rush_ypc": 3.14,
+    "avg_box_vs_run": 6.57,
+    "play_action_rate": 0.157,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "02:17",
+      "down": 1,
+      "yds": 38,
+      "desc": "(2:17) (No Huddle, Shotgun) 14-K.McCord pass deep middle to 85-G.Dulcich to NYJ 7 for 38 yards (6-D.Belton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "05:50",
+      "down": 2,
+      "yds": 20,
+      "desc": "(5:50) (No Huddle, Shotgun) 14-K.McCord pass deep right to 7-C.Douglas ran ob at NYJ 40 for 20 yards. NYJ-31-D.Bailey was injured during the play."
+     },
+     {
+      "qtr": 2,
+      "clock": "04:58",
+      "down": 1,
+      "yds": 12,
+      "desc": "(4:58) 0-O.Gordon up the middle to NYJ 30 for 12 yards (6-D.Belton; 21-B.Stephens)."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -317,7 +317,12 @@ def main(argv=None) -> int:
     ap.add_argument("--rush-dist", action="store_true",
                     help="NFL-75 opt-in: also write <game>.rush_dist.{json,cdf.csv,summary.csv} (per-player rushing-"
                          "yards distribution + P(under L)) from the per-player box lines; needs --write")
+    ap.add_argument("--receiver-breakdown", action="store_true",
+                    help="Rico t580u: also write <game>.receiver_breakdown.{csv,json,md} (receiver/TE layer, observational "
+                         "only) via the sim_v7 receiver hook; needs --write")
     a = ap.parse_args(argv)
+    if a.receiver_breakdown and not a.write:
+        ap.error("--receiver-breakdown needs --write")
     if a.rush_dist and not a.write:
         ap.error("--rush-dist needs --write")
     code, rep = run(a.game, a.packet)
@@ -347,6 +352,10 @@ def main(argv=None) -> int:
                                   pbp_path=pbp_path if pbp_path and pbp_path.exists() else None,
                                   meta={k: res.get(k) for k in ("n", "seed", "config_id", "pbp") if k in res})
             RD.write(d, PH.LEDGERS)
+        if a.receiver_breakdown and rep["status"] != "REFUSED":  # Rico t580u: receiver/TE breakdown (observational)
+            from engines.sim_v7 import cli as SIM_CLI
+            # matchup_md=None: emit() already wrote <game>.receiver_breakdown.md here; there is no matchup.md in this path
+            SIM_CLI._receiver_breakdown({"meta": {"game": {"game_id": a.game}, "sim100k": rep}}, str(PH.LEDGERS), None)
     return code
 
 

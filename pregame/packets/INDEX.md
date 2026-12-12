@@ -4,16 +4,17 @@ Research only. `projection_ready` is false. Start with `pregame/ANALYST_PROMPT.m
 
 | Game | Slot | Kickoff (ET) | Brief | Data | Updated (UTC) | Book prices | Weather | Play-by-play |
 |---|---|---|---|---|---|---|---|---|
-| CIN at CLE (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_CIN_CLE/brief.md) | [json](2026_13_CIN_CLE/packet.json) | 2026-12-04T11:15:45+00:00 | OK | OK | current |
-| DET at ATL (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_DET_ATL/brief.md) | [json](2026_13_DET_ATL/packet.json) | 2026-12-04T11:15:47+00:00 | OK | OK | current |
-| GB at NO (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_GB_NO/brief.md) | [json](2026_13_GB_NO/packet.json) | 2026-12-04T11:15:49+00:00 | OK | INDOOR | current |
-| JAX at CHI (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_JAX_CHI/brief.md) | [json](2026_13_JAX_CHI/packet.json) | 2026-12-04T11:15:51+00:00 | OK | OK | current |
-| LAC at TB (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_LAC_TB/brief.md) | [json](2026_13_LAC_TB/packet.json) | 2026-12-04T11:15:53+00:00 | OK | OK | current |
-| SF at NYG (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_SF_NYG/brief.md) | [json](2026_13_SF_NYG/packet.json) | 2026-12-04T11:15:56+00:00 | OK | OK | current |
-| WAS at TEN (week 13) | Sunday early window | 2026-12-06 13:00 | [brief](2026_13_WAS_TEN/brief.md) | [json](2026_13_WAS_TEN/packet.json) | 2026-12-04T11:15:58+00:00 | OK | OK | current |
-| MIA at DEN (week 13) | Sunday late window | 2026-12-06 16:05 | [brief](2026_13_MIA_DEN/brief.md) | [json](2026_13_MIA_DEN/packet.json) | 2026-12-04T11:16:00+00:00 | OK | OK | current |
-| PHI at ARI (week 13) | Sunday late window | 2026-12-06 16:05 | [brief](2026_13_PHI_ARI/brief.md) | [json](2026_13_PHI_ARI/packet.json) | 2026-12-04T11:16:02+00:00 | OK | OK | current |
-| BUF at NE (week 13) | Sunday late window | 2026-12-06 16:25 | [brief](2026_13_BUF_NE/brief.md) | [json](2026_13_BUF_NE/packet.json) | 2026-12-04T11:16:04+00:00 | OK | OK | current |
-| CAR at MIN (week 13) | Sunday late window | 2026-12-06 16:25 | [brief](2026_13_CAR_MIN/brief.md) | [json](2026_13_CAR_MIN/packet.json) | 2026-12-04T11:16:07+00:00 | OK | INDOOR | current |
-| HOU at PIT (week 13) | Sunday Night Football | 2026-12-06 20:20 | [brief](2026_13_HOU_PIT/brief.md) | [json](2026_13_HOU_PIT/packet.json) | 2026-12-04T11:16:09+00:00 | OK | OK | current |
-| DAL at SEA (week 13) | Monday Night Football | 2026-12-07 20:15 | [brief](2026_13_DAL_SEA/brief.md) | [json](2026_13_DAL_SEA/packet.json) | 2026-12-04T11:16:11+00:00 | OK | OK | current |
+| ATL at CLE (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_ATL_CLE/brief.md) | [json](2026_14_ATL_CLE/packet.json) | 2026-12-12T15:07:04+00:00 | OK | OK | current |
+| CHI at MIA (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_CHI_MIA/brief.md) | [json](2026_14_CHI_MIA/packet.json) | 2026-12-12T15:07:06+00:00 | OK | OK | current |
+| DEN at NYJ (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_DEN_NYJ/brief.md) | [json](2026_14_DEN_NYJ/packet.json) | 2026-12-12T15:07:09+00:00 | OK | OK | current |
+| HOU at WAS (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_HOU_WAS/brief.md) | [json](2026_14_HOU_WAS/packet.json) | 2026-12-12T15:07:12+00:00 | OK | OK | current |
+| IND at PHI (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_IND_PHI/brief.md) | [json](2026_14_IND_PHI/packet.json) | 2026-12-12T15:07:15+00:00 | OK | OK | current |
+| KC at CIN (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_KC_CIN/brief.md) | [json](2026_14_KC_CIN/packet.json) | 2026-12-12T15:07:18+00:00 | OK | OK | current |
+| NO at CAR (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_NO_CAR/brief.md) | [json](2026_14_NO_CAR/packet.json) | 2026-12-12T15:07:20+00:00 | OK | OK | current |
+| TB at BAL (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_TB_BAL/brief.md) | [json](2026_14_TB_BAL/packet.json) | 2026-12-12T15:07:23+00:00 | OK | OK | current |
+| TEN at DET (week 14) | Sunday early window | 2026-12-13 13:00 | [brief](2026_14_TEN_DET/brief.md) | [json](2026_14_TEN_DET/packet.json) | 2026-12-12T15:07:26+00:00 | OK | INDOOR | current |
+| LAC at LV (week 14) | Sunday late window | 2026-12-13 16:05 | [brief](2026_14_LAC_LV/brief.md) | [json](2026_14_LAC_LV/packet.json) | 2026-12-12T15:07:28+00:00 | OK | INDOOR | current |
+| LA at SF (week 14) | Sunday late window | 2026-12-13 16:25 | [brief](2026_14_LA_SF/brief.md) | [json](2026_14_LA_SF/packet.json) | 2026-12-12T15:07:31+00:00 | OK | OK | current |
+| NYG at SEA (week 14) | Sunday late window | 2026-12-13 16:25 | [brief](2026_14_NYG_SEA/brief.md) | [json](2026_14_NYG_SEA/packet.json) | 2026-12-12T15:07:34+00:00 | OK | OK | current |
+| BUF at GB (week 14) | Sunday Night Football | 2026-12-13 20:20 | [brief](2026_14_BUF_GB/brief.md) | [json](2026_14_BUF_GB/packet.json) | 2026-12-12T15:07:37+00:00 | OK | OK | current |
+| PIT at JAX (week 14) | Monday Night Football | 2026-12-14 20:15 | [brief](2026_14_PIT_JAX/brief.md) | [json](2026_14_PIT_JAX/packet.json) | 2026-12-12T15:07:39+00:00 | OK | OK | current |

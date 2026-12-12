@@ -1,0 +1,170 @@
+{
+ "game_id": "2026_07_CIN_BAL",
+ "week": 7,
+ "away": "CIN",
+ "home": "BAL",
+ "score": "CIN 35.0 - BAL 13.0",
+ "status": "film_analyzed",
+ "film": {
+  "assets": [
+   {
+    "asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Tee_Higgins_2026-10-25_Cincinnati_Bengals_at_Baltimore_Ravens.webm",
+    "type": "player clip",
+    "release_tag": "nfl-2026-film",
+    "duration_s": 294.7
+   }
+  ],
+  "sampler": "wide_v2",
+  "frames_reviewed_at_s": [
+   274.5,
+   276.5,
+   278.5,
+   280.5
+  ],
+  "wide_shot_share": 0.027,
+  "reviewed_asset": "nfl-database_week8_betguru_2026-11-01_raw_film_Tee_Higgins_2026-10-25_Cincinnati_Bengals_at_Baltimore_Ravens.webm",
+  "observations": [
+   {
+    "t": 274,
+    "obs": "Telestrated pre-snap: a circled defender aligned in the box over the slot; the clip breaks down one player's matchup rather than the full game.",
+    "topics": [
+     "g_coverage_vs_team_type"
+    ],
+    "team": "BAL"
+   }
+  ],
+  "summary": "Player-clip asset with telestrator markings (film breakdown style).",
+  "limits": "Player clip only; not a game cut."
+ },
+ "ai_video_text": {
+  "source": "w01_w12_evidence.json (AI-written description of the official highlight video; post-game; model not recorded)",
+  "pulled": "branch origin/research/autonomous-learning-20261206 @4cbb5751 (committed 2026-12-06 11:53 AM ET)",
+  "video": "LJRRMbR4BrE",
+  "published_at_utc": "2026-10-25T20:15:09Z",
+  "tactical_lines": [
+   {
+    "label": "unknown",
+    "text": "Here is a breakdown of the observed tactics, play design, explosive plays, red zone sequences, and pressure/protection dynamics based strictly on the video:"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Play-action/read-option look to Derrick Henry into a naked bootleg rollout by Tyler Huntley to the left flat."
+   },
+   {
+    "label": "unknown",
+    "text": "Route:* Tight end/H-back flat route by Cuevas releasing underneath into the left boundary for a first down."
+   },
+   {
+    "label": "unknown",
+    "text": "01:00 \u2013 01:10 (Ravens Offense - Screen / Explosive TD):"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Tunnel/bubble screen to Zay Flowers to the left perimeter on 3rd & 9."
+   },
+   {
+    "label": "unknown",
+    "text": "Blocking:* Ravens release offensive linemen and perimeter receivers as lead blockers along the sideline. Flowers cuts back across the grain through traffic, turning an underneath screen into a **48-yard explosive touchdown**."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Bengals run inside zone/power on 3rd & 1 to Samaje Perine."
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Quick hitch/smoke route to Zay Flowers along the left sideline to escape own goal-line pressure; Flowers breaks a tackle to generate positive yardage."
+   },
+   {
+    "label": "unknown",
+    "text": "Rushing Lane:* Pitch/toss right to Chase Brown. The right tackle/tight end pin the edge defender inside while the lead puller seals the boundary corner, allowing Brown to turn the corner on the right sideline."
+   },
+   {
+    "label": "unknown",
+    "text": "12:16 \u2013 12:24 (Bengals Offense - Counter/Power):"
+   },
+   {
+    "label": "unknown",
+    "text": "13:42 \u2013 13:52 (Bengals Offense - Tunnel Screen):"
+   },
+   {
+    "label": "unknown",
+    "text": "Tactic:* Ja'Marr Chase receives a tunnel screen to the right boundary, cuts inside the tackle attempt of Marlon Humphrey, and breaks free down the sideline into the secondary."
+   }
+  ]
+ },
+ "data_mechanisms": {
+  "source": "nfl-matchup-database:data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+  "pulled": "2026-12-08 6:27 PM ET",
+  "ftn_pulled": "2026-12-09 11:28 PM ET",
+  "by_team": {
+   "CIN": {
+    "plays": 53,
+    "epa_play": 0.309,
+    "success": 0.604,
+    "third_down": "6/11",
+    "pressure_rate_allowed": 0.176,
+    "blitz_rate_faced": 0.294,
+    "rush_ypc": 3.37,
+    "avg_box_vs_run": 6.58,
+    "play_action_rate": 0.147,
+    "explosives": [
+     {
+      "qtr": 4,
+      "clock": "12:52",
+      "down": 2,
+      "yds": 44,
+      "desc": "(12:52) (Shotgun) 9-J.Burrow pass deep middle to 5-T.Higgins to BAL 23 for 44 yards (38-K.Martin; 14-K.Hamilton)."
+     },
+     {
+      "qtr": 4,
+      "clock": "08:37",
+      "down": 1,
+      "yds": 43,
+      "desc": "(8:37) (Shotgun) 9-J.Burrow pass deep right to 5-T.Higgins pushed ob at BAL 6 for 43 yards (2-N.Wiggins). The penalty was assisted by replay."
+     },
+     {
+      "qtr": 4,
+      "clock": "09:19",
+      "down": 1,
+      "yds": 30,
+      "desc": "(9:19) (Shotgun) 9-J.Burrow pass short left to 1-J.Chase pushed ob at BAL 49 for 30 yards (39-K.Jackson). ** Injury Update: BAL-0-R.Smith has returned to the ga"
+     },
+     {
+      "qtr": 4,
+      "clock": "12:00",
+      "down": 1,
+      "yds": 15,
+      "desc": "(12:00) (Shotgun) 34-S.Perine left tackle pushed ob at BAL 8 for 15 yards (40-T.Buchanan)."
+     }
+    ]
+   },
+   "BAL": {
+    "plays": 67,
+    "epa_play": -0.052,
+    "success": 0.448,
+    "third_down": "9/18",
+    "pressure_rate_allowed": 0.146,
+    "blitz_rate_faced": 0.195,
+    "rush_ypc": 2.73,
+    "avg_box_vs_run": 6.65,
+    "play_action_rate": 0.22,
+    "explosives": [
+     {
+      "qtr": 1,
+      "clock": "13:45",
+      "down": 3,
+      "yds": 48,
+      "desc": "(13:45) (Shotgun) 5-T.Huntley pass short right to 4-Z.Flowers for 48 yards, TOUCHDOWN."
+     },
+     {
+      "qtr": 1,
+      "clock": "01:28",
+      "down": 3,
+      "yds": 20,
+      "desc": "(1:28) (Shotgun) 5-T.Huntley pass short middle to 4-Z.Flowers to BAL 36 for 20 yards (6-B.Cook)."
+     }
+    ]
+   }
+  }
+ }
+}
