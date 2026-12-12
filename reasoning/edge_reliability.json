@@ -1,0 +1,238 @@
+{
+ "schema": "edge-reliability/2",
+ "dev": "2025 wk5-18 + 2026 wk5-9",
+ "held_out": "2026 wk10-13",
+ "edge_types": {
+  "blitz_beater": {
+   "dev": {
+    "n": 33,
+    "hit_rate": 0.364,
+    "control_n": 490,
+    "control_rate": 0.516,
+    "lift": -0.153,
+    "z": -1.7
+   },
+   "held_out": {
+    "n": 6,
+    "hit_rate": 1.0,
+    "control_n": 83,
+    "control_rate": 0.482,
+    "lift": 0.518,
+    "z": 2.45
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 33,
+   "dev_hits": 11,
+   "held_out_hit_rate": 1.0,
+   "held_out_n": 6
+  },
+  "blitz_struggler": {
+   "dev": {
+    "n": 33,
+    "hit_rate": 0.424,
+    "control_n": 491,
+    "control_rate": 0.499,
+    "lift": -0.075,
+    "z": -0.83
+   },
+   "held_out": {
+    "n": 10,
+    "hit_rate": 0.9,
+    "control_n": 79,
+    "control_rate": 0.43,
+    "lift": 0.47,
+    "z": 2.83
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 33,
+   "dev_hits": 14,
+   "held_out_hit_rate": 0.9,
+   "held_out_n": 10
+  },
+  "four_man_vs_slow_qb": {
+   "dev": {
+    "n": 24,
+    "hit_rate": 0.542,
+    "control_n": 471,
+    "control_rate": 0.463,
+    "lift": 0.079,
+    "z": 0.76
+   },
+   "held_out": {
+    "n": 10,
+    "hit_rate": 0.5,
+    "control_n": 80,
+    "control_rate": 0.375,
+    "lift": 0.125,
+    "z": 0.77
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 24,
+   "dev_hits": 14,
+   "held_out_hit_rate": 0.5,
+   "held_out_n": 10
+  },
+  "checkdown_volume": {
+   "dev": {
+    "n": 118,
+    "hit_rate": 0.407,
+    "control_n": 1635,
+    "control_rate": 0.416,
+    "lift": -0.009,
+    "z": -0.19
+   },
+   "held_out": {
+    "n": 26,
+    "hit_rate": 0.269,
+    "control_n": 348,
+    "control_rate": 0.414,
+    "lift": -0.145,
+    "z": -1.44
+   },
+   "held_out_verdict": "fails",
+   "dev_n": 118,
+   "dev_hits": 58,
+   "held_out_hit_rate": 0.269,
+   "held_out_n": 26
+  },
+  "spatial_breakout": {
+   "dev": {
+    "n": 54,
+    "hit_rate": 0.444,
+    "control_n": 1722,
+    "control_rate": 0.408,
+    "lift": 0.037,
+    "z": 0.54
+   },
+   "held_out": {
+    "n": 10,
+    "hit_rate": 0.3,
+    "control_n": 367,
+    "control_rate": 0.414,
+    "lift": -0.114,
+    "z": -0.72
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 54,
+   "dev_hits": 29,
+   "held_out_hit_rate": 0.3,
+   "held_out_n": 10
+  },
+  "spatial_fade": {
+   "dev": {
+    "n": 18,
+    "hit_rate": 0.778,
+    "control_n": 1758,
+    "control_rate": 0.589,
+    "lift": 0.188,
+    "z": 1.62
+   },
+   "held_out": {
+    "n": 0,
+    "hit_rate": null,
+    "control_n": 377,
+    "control_rate": 0.5888594164456233,
+    "lift": null,
+    "z": null
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 18,
+   "dev_hits": 12,
+   "held_out_hit_rate": null,
+   "held_out_n": 0
+  },
+  "wind_cap": {
+   "dev": {
+    "n": 42,
+    "hit_rate": 0.619,
+    "control_n": 481,
+    "control_rate": 0.439,
+    "lift": 0.18,
+    "z": 2.26
+   },
+   "held_out": {
+    "n": 11,
+    "hit_rate": 0.545,
+    "control_n": 79,
+    "control_rate": 0.481,
+    "lift": 0.064,
+    "z": 0.4
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 42,
+   "dev_hits": 29,
+   "held_out_hit_rate": 0.545,
+   "held_out_n": 11
+  },
+  "script_limited_rb": {
+   "dev": {
+    "n": 94,
+    "hit_rate": 0.553,
+    "control_n": 571,
+    "control_rate": 0.555,
+    "lift": -0.002,
+    "z": -0.04
+   },
+   "held_out": {
+    "n": 19,
+    "hit_rate": 0.579,
+    "control_n": 128,
+    "control_rate": 0.555,
+    "lift": 0.024,
+    "z": 0.2
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 94,
+   "dev_hits": 47,
+   "held_out_hit_rate": 0.579,
+   "held_out_n": 19
+  },
+  "script_boost_rb": {
+   "dev": {
+    "n": 112,
+    "hit_rate": 0.482,
+    "control_n": 553,
+    "control_rate": 0.438,
+    "lift": 0.045,
+    "z": 0.87
+   },
+   "held_out": {
+    "n": 18,
+    "hit_rate": 0.444,
+    "control_n": 129,
+    "control_rate": 0.442,
+    "lift": 0.003,
+    "z": 0.02
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 112,
+   "dev_hits": 61,
+   "held_out_hit_rate": 0.444,
+   "held_out_n": 18
+  },
+  "drive_sustain": {
+   "dev": {
+    "n": 57,
+    "hit_rate": 0.474,
+    "control_n": 499,
+    "control_rate": 0.517,
+    "lift": -0.043,
+    "z": -0.62
+   },
+   "held_out": {
+    "n": 11,
+    "hit_rate": 0.364,
+    "control_n": 103,
+    "control_rate": 0.505,
+    "lift": -0.141,
+    "z": -0.89
+   },
+   "held_out_verdict": "too_small",
+   "dev_n": 57,
+   "dev_hits": 26,
+   "held_out_hit_rate": 0.364,
+   "held_out_n": 11
+  }
+ },
+ "rows": 11150
+}
