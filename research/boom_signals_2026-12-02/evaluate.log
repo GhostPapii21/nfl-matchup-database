@@ -1,0 +1,120 @@
+
+== rec_yds|T|dev->eval n=1763 hits=114 raw ll 0.1790 recal ll 0.1793 slope 1.02 recal-raw +0.0003 [-0.0001,+0.0007]
+  deep_rate      coef -0.02  dLL +0.0003 [+0.0001,+0.0005]  dBrier +0.00007 (hurts)
+  adot           coef +0.03  dLL -0.0002 [-0.0004,-0.0000]  dBrier -0.00006 <== helps
+  expl_per_tgt   coef +0.08  dLL -0.0006 [-0.0013,+0.0001]  dBrier -0.00019
+  yacoe          coef +0.04  dLL -0.0000 [-0.0003,+0.0003]  dBrier -0.00001
+  ay_share       coef +0.08  dLL -0.0007 [-0.0012,-0.0003]  dBrier -0.00020 <== helps
+  tgt_share      coef +0.29  dLL -0.0008 [-0.0020,+0.0005]  dBrier -0.00015
+  wopr           coef +0.25  dLL -0.0015 [-0.0026,-0.0005]  dBrier -0.00038 <== helps
+  rec_cv         coef -0.12  dLL -0.0003 [-0.0009,+0.0003]  dBrier -0.00000
+  ymax           coef +0.12  dLL -0.0004 [-0.0011,+0.0003]  dBrier -0.00001
+  implied_tt     coef +0.24  dLL -0.0006 [-0.0028,+0.0014]  dBrier -0.00003
+  team_spread    coef +0.08  dLL -0.0002 [-0.0008,+0.0004]  dBrier -0.00000
+  total_line_f   coef +0.28  dLL -0.0001 [-0.0026,+0.0023]  dBrier +0.00004
+  opp_pass_expl  coef -0.02  dLL +0.0001 [-0.0001,+0.0003]  dBrier +0.00004
+  deep_x_opp     coef -0.03  dLL +0.0004 [+0.0001,+0.0006]  dBrier +0.00011 (hurts)
+  ALL            dLL +0.0002 [-0.0033,+0.0037]  low-p hits {'n': 32, 'raw_mean_p': 0.04251183847336577, 'recal_mean_p': 0.04033311735055124, 'all_feat_mean_p': 0.043793380624479676}
+
+== rec_yds|T|eval->dev n=1932 hits=102 raw ll 0.1561 recal ll 0.1566 slope 1.02 recal-raw +0.0006 [-0.0004,+0.0016]
+  deep_rate      coef +0.25  dLL +0.0023 [+0.0001,+0.0047]  dBrier +0.00081 (hurts)
+  adot           coef +0.30  dLL +0.0014 [-0.0006,+0.0034]  dBrier +0.00066
+  expl_per_tgt   coef +0.19  dLL +0.0003 [-0.0012,+0.0018]  dBrier +0.00040
+  yacoe          coef +0.02  dLL -0.0000 [-0.0002,+0.0001]  dBrier +0.00000
+  ay_share       coef +0.52  dLL +0.0019 [-0.0003,+0.0042]  dBrier +0.00079
+  tgt_share      coef +0.37  dLL -0.0003 [-0.0019,+0.0014]  dBrier -0.00017
+  wopr           coef +0.66  dLL +0.0008 [-0.0016,+0.0032]  dBrier +0.00030
+  rec_cv         coef -0.25  dLL +0.0002 [-0.0011,+0.0016]  dBrier +0.00019
+  ymax           coef +0.18  dLL -0.0002 [-0.0010,+0.0006]  dBrier -0.00006
+  implied_tt     coef +0.15  dLL -0.0010 [-0.0021,-0.0000]  dBrier -0.00010 <== helps
+  team_spread    coef +0.08  dLL -0.0001 [-0.0006,+0.0004]  dBrier -0.00001
+  total_line_f   coef +0.14  dLL -0.0013 [-0.0025,-0.0001]  dBrier -0.00013 <== helps
+  opp_pass_expl  coef +0.07  dLL +0.0002 [-0.0003,+0.0006]  dBrier +0.00004
+  deep_x_opp     coef +0.25  dLL +0.0024 [+0.0001,+0.0048]  dBrier +0.00086 (hurts)
+  ALL            dLL +0.0029 [-0.0010,+0.0068]  low-p hits {'n': 31, 'raw_mean_p': 0.04447911649346268, 'recal_mean_p': 0.04922138082338486, 'all_feat_mean_p': 0.047249643333698306}
+
+== rec_yds|T2|dev->eval n=1763 hits=211 raw ll 0.2784 recal ll 0.2779 slope 1.01 recal-raw -0.0004 [-0.0008,-0.0000]
+  deep_rate      coef +0.04  dLL -0.0002 [-0.0007,+0.0003]  dBrier -0.00007
+  adot           coef +0.13  dLL -0.0005 [-0.0017,+0.0008]  dBrier -0.00016
+  expl_per_tgt   coef +0.11  dLL -0.0007 [-0.0020,+0.0004]  dBrier -0.00027
+  yacoe          coef +0.01  dLL -0.0000 [-0.0001,+0.0000]  dBrier -0.00001
+  ay_share       coef +0.19  dLL -0.0007 [-0.0021,+0.0008]  dBrier -0.00032
+  tgt_share      coef +0.26  dLL -0.0000 [-0.0013,+0.0013]  dBrier -0.00030
+  wopr           coef +0.33  dLL -0.0006 [-0.0022,+0.0011]  dBrier -0.00047
+  rec_cv         coef -0.14  dLL -0.0009 [-0.0019,+0.0001]  dBrier -0.00010
+  ymax           coef +0.07  dLL +0.0001 [-0.0005,+0.0005]  dBrier -0.00001
+  implied_tt     coef +0.34  dLL -0.0016 [-0.0052,+0.0018]  dBrier -0.00050
+  team_spread    coef +0.20  dLL -0.0005 [-0.0025,+0.0014]  dBrier -0.00016
+  total_line_f   coef +0.27  dLL -0.0011 [-0.0046,+0.0024]  dBrier -0.00039
+  opp_pass_expl  coef +0.22  dLL +0.0019 [-0.0007,+0.0044]  dBrier +0.00068
+  deep_x_opp     coef +0.08  dLL -0.0003 [-0.0012,+0.0007]  dBrier -0.00010
+  ALL            dLL -0.0008 [-0.0057,+0.0043]  low-p hits {'n': 48, 'raw_mean_p': 0.057996117529544845, 'recal_mean_p': 0.05895711353114991, 'all_feat_mean_p': 0.0641989111375939}
+
+== rec_yds|T2|eval->dev n=1932 hits=197 raw ll 0.2488 recal ll 0.2496 slope 1.00 recal-raw +0.0008 [-0.0010,+0.0024]
+  deep_rate      coef +0.09  dLL +0.0001 [-0.0009,+0.0011]  dBrier -0.00003
+  adot           coef +0.14  dLL -0.0004 [-0.0017,+0.0009]  dBrier -0.00016
+  expl_per_tgt   coef +0.13  dLL -0.0004 [-0.0017,+0.0010]  dBrier -0.00033
+  yacoe          coef +0.04  dLL +0.0000 [-0.0005,+0.0005]  dBrier +0.00000
+  ay_share       coef +0.20  dLL -0.0005 [-0.0018,+0.0007]  dBrier -0.00010
+  tgt_share      coef +0.15  dLL -0.0005 [-0.0014,+0.0004]  dBrier -0.00006
+  wopr           coef +0.27  dLL -0.0008 [-0.0023,+0.0006]  dBrier -0.00013
+  rec_cv         coef -0.26  dLL +0.0001 [-0.0016,+0.0018]  dBrier +0.00031
+  ymax           coef -0.01  dLL +0.0000 [-0.0000,+0.0000]  dBrier +0.00001
+  implied_tt     coef +0.21  dLL -0.0035 [-0.0055,-0.0014]  dBrier -0.00102 <== helps
+  team_spread    coef +0.13  dLL -0.0013 [-0.0026,-0.0000]  dBrier -0.00045 <== helps
+  total_line_f   coef +0.17  dLL -0.0024 [-0.0043,-0.0007]  dBrier -0.00063 <== helps
+  opp_pass_expl  coef +0.03  dLL -0.0005 [-0.0007,-0.0002]  dBrier -0.00015 <== helps
+  deep_x_opp     coef +0.09  dLL -0.0002 [-0.0012,+0.0008]  dBrier -0.00013
+  ALL            dLL -0.0044 [-0.0080,-0.0006]  low-p hits {'n': 39, 'raw_mean_p': 0.050563720845582645, 'recal_mean_p': 0.0593606486420012, 'all_feat_mean_p': 0.06543008796887778}
+
+== rush_yds|T|dev->eval n=746 hits=53 raw ll 0.2007 recal ll 0.1943 slope 0.58 recal-raw -0.0064 [-0.0175,+0.0039]
+  breakaway      coef +0.13  dLL +0.0001 [-0.0018,+0.0020]  dBrier -0.00015
+  expl10         coef +0.19  dLL +0.0001 [-0.0021,+0.0025]  dBrier -0.00022
+  rush_cv        coef -0.09  dLL +0.0006 [-0.0002,+0.0014]  dBrier +0.00007
+  cmean          coef -0.21  dLL -0.0001 [-0.0016,+0.0013]  dBrier -0.00001
+  implied_tt     coef +0.12  dLL +0.0000 [-0.0016,+0.0017]  dBrier -0.00006
+  team_spread    coef +0.13  dLL -0.0004 [-0.0022,+0.0013]  dBrier -0.00003
+  total_line_f   coef +0.02  dLL +0.0001 [-0.0003,+0.0005]  dBrier -0.00001
+  opp_rush_expl  coef +0.21  dLL +0.0016 [-0.0009,+0.0042]  dBrier +0.00048
+  opp_rush_b15   coef +0.03  dLL +0.0002 [-0.0002,+0.0006]  dBrier +0.00008
+  brk_x_opp      coef +0.15  dLL +0.0004 [-0.0014,+0.0022]  dBrier +0.00003
+  ALL            dLL +0.0002 [-0.0072,+0.0082]  low-p hits {'n': 18, 'raw_mean_p': 0.037226018051805886, 'recal_mean_p': 0.0545386293459142, 'all_feat_mean_p': 0.07004969547210901}
+
+== rush_yds|T|eval->dev n=849 hits=45 raw ll 0.1747 recal ll 0.1705 slope 0.65 recal-raw -0.0042 [-0.0141,+0.0045]
+  breakaway      coef +0.10  dLL -0.0001 [-0.0017,+0.0014]  dBrier +0.00004
+  expl10         coef +0.17  dLL +0.0003 [-0.0017,+0.0021]  dBrier +0.00019
+  rush_cv        coef +0.36  dLL +0.0024 [+0.0001,+0.0047]  dBrier +0.00080 (hurts)
+  cmean          coef -0.34  dLL +0.0006 [-0.0008,+0.0021]  dBrier +0.00043
+  implied_tt     coef +0.04  dLL -0.0002 [-0.0008,+0.0003]  dBrier -0.00006
+  team_spread    coef +0.17  dLL +0.0002 [-0.0023,+0.0029]  dBrier +0.00007
+  total_line_f   coef -0.14  dLL +0.0011 [-0.0004,+0.0027]  dBrier +0.00030
+  opp_rush_expl  coef +0.15  dLL +0.0009 [-0.0014,+0.0031]  dBrier +0.00034
+  opp_rush_b15   coef -0.01  dLL -0.0000 [-0.0001,+0.0000]  dBrier -0.00001
+  brk_x_opp      coef +0.07  dLL -0.0003 [-0.0015,+0.0009]  dBrier -0.00008
+  ALL            dLL +0.0102 [+0.0038,+0.0165]  low-p hits {'n': 18, 'raw_mean_p': 0.03409338424362117, 'recal_mean_p': 0.07235019542210429, 'all_feat_mean_p': 0.10248466418625346}
+
+== rush_yds|T2|dev->eval n=746 hits=86 raw ll 0.2777 recal ll 0.2621 slope 0.65 recal-raw -0.0155 [-0.0291,-0.0034]
+  breakaway      coef +0.10  dLL -0.0007 [-0.0025,+0.0010]  dBrier -0.00012
+  expl10         coef +0.22  dLL -0.0015 [-0.0048,+0.0019]  dBrier -0.00047
+  rush_cv        coef -0.24  dLL +0.0025 [-0.0002,+0.0051]  dBrier +0.00055
+  cmean          coef +0.23  dLL -0.0006 [-0.0033,+0.0019]  dBrier +0.00007
+  implied_tt     coef +0.09  dLL -0.0002 [-0.0016,+0.0013]  dBrier -0.00022
+  team_spread    coef +0.10  dLL -0.0012 [-0.0028,+0.0004]  dBrier -0.00058
+  total_line_f   coef +0.02  dLL +0.0003 [-0.0001,+0.0006]  dBrier +0.00009
+  opp_rush_expl  coef +0.24  dLL +0.0005 [-0.0029,+0.0039]  dBrier -0.00002
+  opp_rush_b15   coef +0.16  dLL +0.0009 [-0.0015,+0.0032]  dBrier +0.00006
+  brk_x_opp      coef +0.19  dLL -0.0008 [-0.0038,+0.0020]  dBrier -0.00023
+  ALL            dLL -0.0029 [-0.0090,+0.0036]  low-p hits {'n': 20, 'raw_mean_p': 0.039131478233824145, 'recal_mean_p': 0.07311377749935977, 'all_feat_mean_p': 0.0722308304484315}
+
+== rush_yds|T2|eval->dev n=849 hits=92 raw ll 0.2647 recal ll 0.2558 slope 0.62 recal-raw -0.0089 [-0.0209,+0.0016]
+  breakaway      coef +0.15  dLL +0.0001 [-0.0028,+0.0032]  dBrier -0.00024
+  expl10         coef +0.28  dLL +0.0007 [-0.0033,+0.0049]  dBrier +0.00019
+  rush_cv        coef +0.27  dLL +0.0033 [+0.0008,+0.0057]  dBrier +0.00093 (hurts)
+  cmean          coef +0.21  dLL -0.0006 [-0.0017,+0.0006]  dBrier -0.00023
+  implied_tt     coef +0.06  dLL -0.0003 [-0.0014,+0.0007]  dBrier -0.00008
+  team_spread    coef +0.23  dLL +0.0010 [-0.0032,+0.0055]  dBrier +0.00066
+  total_line_f   coef -0.18  dLL +0.0017 [-0.0005,+0.0038]  dBrier +0.00072
+  opp_rush_expl  coef +0.18  dLL -0.0006 [-0.0040,+0.0025]  dBrier +0.00003
+  opp_rush_b15   coef +0.05  dLL -0.0004 [-0.0012,+0.0004]  dBrier -0.00008
+  brk_x_opp      coef +0.15  dLL -0.0014 [-0.0043,+0.0019]  dBrier -0.00073
+  ALL            dLL +0.0130 [+0.0032,+0.0229]  low-p hits {'n': 23, 'raw_mean_p': 0.04614597376295729, 'recal_mean_p': 0.10095245905520657, 'all_feat_mean_p': 0.14806910550473149}
