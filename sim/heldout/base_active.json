@@ -1,0 +1,90 @@
+{
+ "teams": {
+  "n": 114,
+  "sim_bias": -0.74,
+  "sim_mae": 7.85,
+  "market_n": 114,
+  "market_mae": 7.39,
+  "sim_mae_same_rows": 7.85,
+  "market_bias": -1.01,
+  "corr_sim_market": 0.644
+ },
+ "players": {
+  "QB_pass_yds": {
+   "n": 112,
+   "sim_median_mae": 77.45,
+   "trailing_mean_mae": 72.61,
+   "sim_bias": -4.55,
+   "band_coverage_p25_p75": 0.429
+  },
+  "RB_rush_yds": {
+   "n": 270,
+   "sim_median_mae": 21.03,
+   "trailing_mean_mae": 22.61,
+   "sim_bias": -5.09,
+   "band_coverage_p25_p75": 0.444
+  },
+  "TE_rec_yds": {
+   "n": 192,
+   "sim_median_mae": 15.6,
+   "trailing_mean_mae": 16.95,
+   "sim_bias": 3.48,
+   "band_coverage_p25_p75": 0.547
+  },
+  "WR_rec_yds": {
+   "n": 369,
+   "sim_median_mae": 24.55,
+   "trailing_mean_mae": 25.35,
+   "sim_bias": -4.04,
+   "band_coverage_p25_p75": 0.523
+  }
+ },
+ "vs_fanduel": {
+  "QB_pass_yds": {
+   "n": 24,
+   "line_mae": 67.5,
+   "sim_median_mae": 68.1,
+   "trailing_mean_mae": 81.25,
+   "sim_side_hit_rate": 0.708,
+   "sim_side_hit_rate_confident": 0.789,
+   "confident_n": 19,
+   "over_rate": 0.708
+  },
+  "RB_rush_yds": {
+   "n": 166,
+   "line_mae": 24.33,
+   "sim_median_mae": 25.48,
+   "trailing_mean_mae": 27.2,
+   "sim_side_hit_rate": 0.506,
+   "sim_side_hit_rate_confident": 0.554,
+   "confident_n": 101,
+   "over_rate": 0.518
+  },
+  "TE_rec_yds": {
+   "n": 122,
+   "line_mae": 16.09,
+   "sim_median_mae": 16.04,
+   "trailing_mean_mae": 16.22,
+   "sim_side_hit_rate": 0.549,
+   "sim_side_hit_rate_confident": 0.6,
+   "confident_n": 40,
+   "over_rate": 0.566
+  },
+  "WR_rec_yds": {
+   "n": 254,
+   "line_mae": 25.08,
+   "sim_median_mae": 25.08,
+   "trailing_mean_mae": 25.81,
+   "sim_side_hit_rate": 0.591,
+   "sim_side_hit_rate_confident": 0.616,
+   "confident_n": 112,
+   "over_rate": 0.524
+  }
+ },
+ "config": {
+  "features": [],
+  "efficiency": null,
+  "active_set": true,
+  "n": 300
+ }
+}

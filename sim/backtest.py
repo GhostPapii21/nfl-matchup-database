@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from collections import defaultdict
 
@@ -32,7 +33,28 @@ from sim.sunday_slate_engine import _simulate
 STAT_OF = {"QB": "pass_yds", "RB": "rush_yds", "WR": "rec_yds", "TE": "rec_yds"}
 
 
-def run(weeks, n=300, seed=3):
+MARKET_OF = {"pass_yds": "player_passing_yards", "rush_yds": "player_rushing_yards", "rec_yds": "player_receiving_yards"}
+
+
+def fanduel_lines(season=2026) -> pd.DataFrame:
+    """Last pre-kickoff FanDuel main line (over side) per game / player / market, with gsis ids."""
+    q = pd.read_csv(os.path.join(D.REPO, "data", "odds_history", "clean", "quotes_props.csv.gz"))
+    q = q[(q.season == season) & (q.book == "fanduel") & (~q.alt.astype(bool)) & (q.selection == "over")
+          & q.pregame.astype(bool) & q.market.isin(MARKET_OF.values())]
+    q = q[pd.to_datetime(q.snapshot_utc, utc=True) < pd.to_datetime(q.kickoff_utc, utc=True)]
+    q = q.sort_values("snapshot_utc").groupby(["game_id", "player", "market"]).tail(1)
+    r = pd.read_parquet(D.latest(f"data/historical/nflverse/roster_weekly_{season}_pulled_*.parquet"),
+                        columns=["gsis_id", "full_name", "team", "week"])
+    r["team"] = r["team"].replace(D.TEAM_ALIAS)
+    r["key"] = r.full_name.str.lower().str.replace(r"[^a-z]", "", regex=True)
+    q["key"] = q.player.str.lower().str.replace(r"[^a-z]", "", regex=True)
+    q["teams"] = q.game_id.str.split("_").str[2:]
+    m = q.merge(r[["key", "gsis_id", "team", "week"]], on=["key", "week"], how="left")
+    m = m[[t in ts for t, ts in zip(m.team.fillna(""), m.teams)]]
+    return m[["game_id", "gsis_id", "market", "line"]].drop_duplicates(["game_id", "gsis_id", "market"])
+
+
+def run(weeks, n=300, seed=3, features=(), efficiency=None, active_set=False):
     plays = D.plays_2026()
     g = D.games()
     g = g[(g.season == 2026) & (g.game_type == "REG")]
@@ -52,9 +74,9 @@ def run(weeks, n=300, seed=3):
             if pgm.empty:
                 continue
             ctx = game_ctx(row, bp, pgm)
-            ctx["absent"] = set()
+            ctx["absent"] = D.gameday_inactives(2026, w) if active_set else set()
             edges = reason_game(bp, ctx, rel={})
-            gs, box, team = _simulate(bp, ctx, edges, pools, n, seed + i)
+            gs, box, team = _simulate(bp, ctx, edges, pools, n, seed + i, features=features, efficiency=efficiency)
             score = {row["home_team"]: row["home_score"], row["away_team"]: row["away_score"]}
             for t in (ctx["home"], ctx["away"]):
                 raw = t if t in score else {v: k for k, v in D.TEAM_ALIAS.items()}.get(t, t)
@@ -81,9 +103,17 @@ def run(weeks, n=300, seed=3):
                 player_rows.append({"week": w, "game_id": row["game_id"], "gsis": pid, "pos": pos, "stat": stat,
                                     "actual": act, "sim_mean": float(arr.mean()), "sim_p50": float(p50),
                                     "p25": float(p25), "p75": float(p75),
-                                    "trailing_mean": (meta.get("mean") or {}).get(stat)})
+                                    "trailing_mean": (meta.get("mean") or {}).get(stat),
+                                    "draws": arr})
         print(f"week {w} done: {len(team_rows)} team rows, {len(player_rows)} player rows", flush=True)
-    return summarize(pd.DataFrame(team_rows), pd.DataFrame(player_rows))
+    pr = pd.DataFrame(player_rows)
+    fd = fanduel_lines()
+    fd["stat"] = fd.market.map({v: k for k, v in MARKET_OF.items()})
+    pr = pr.merge(fd[["game_id", "gsis_id", "stat", "line"]], left_on=["game_id", "gsis", "stat"],
+                  right_on=["game_id", "gsis_id", "stat"], how="left").drop(columns=["gsis_id"])
+    pr["p_over"] = [float((d > l).mean()) if pd.notna(l) else None for d, l in zip(pr.draws, pr.line)]
+    pr = pr.drop(columns=["draws"])
+    return summarize(pd.DataFrame(team_rows), pr), pr
 
 
 def summarize(t: pd.DataFrame, p: pd.DataFrame) -> dict:
@@ -106,6 +136,22 @@ def summarize(t: pd.DataFrame, p: pd.DataFrame) -> dict:
             "trailing_mean_mae": round(float((g.trailing_mean - g.actual).abs().mean()), 2),
             "sim_bias": round(float((g.sim_mean - g.actual).mean()), 2),
             "band_coverage_p25_p75": round(float(((g.actual >= g.p25) & (g.actual <= g.p75)).mean()), 3)}
+    b = p.dropna(subset=["line"])
+    b = b[b.actual != b.line]
+    out["vs_fanduel"] = {}
+    for (pos, stat), g in b.groupby(["pos", "stat"]):
+        if len(g) < 10:
+            continue
+        over = g.actual > g.line
+        pick_over = g.sim_p50 > g.line
+        conf = (g.p_over - 0.5).abs() >= 0.1
+        out["vs_fanduel"][f"{pos}_{stat}"] = {
+            "n": int(len(g)), "line_mae": round(float((g.line - g.actual).abs().mean()), 2),
+            "sim_median_mae": round(float((g.sim_p50 - g.actual).abs().mean()), 2),
+            "trailing_mean_mae": round(float((g.trailing_mean - g.actual).abs().mean()), 2),
+            "sim_side_hit_rate": round(float((pick_over == over).mean()), 3),
+            "sim_side_hit_rate_confident": round(float((pick_over[conf] == over[conf]).mean()), 3) if conf.any() else None,
+            "confident_n": int(conf.sum()), "over_rate": round(float(over.mean()), 3)}
     return out
 
 
@@ -114,10 +160,16 @@ def main(argv=None):
     ap.add_argument("--weeks", default="6-13")
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--features", default="")
+    ap.add_argument("--efficiency", type=float)
+    ap.add_argument("--active-set", action="store_true", help="drop game-day inactives (known ~90 min pre-kickoff)")
     a = ap.parse_args(argv)
     lo, hi = (int(x) for x in a.weeks.split("-"))
-    res = run(range(lo, hi + 1), n=a.n)
+    feats = tuple(f for f in a.features.split(",") if f)
+    res, rows = run(range(lo, hi + 1), n=a.n, features=feats, efficiency=a.efficiency, active_set=a.active_set)
+    res["config"] = {"features": list(feats), "efficiency": a.efficiency, "active_set": a.active_set, "n": a.n}
     json.dump(res, open(a.out, "w"), indent=1)
+    rows.to_csv(a.out.replace(".json", "_rows.csv"), index=False)
     print(json.dumps(res, indent=1))
 
 

@@ -21,7 +21,7 @@ from reasoning.edge_backtest import game_ctx
 from sim.pbp_sim import GameSim, Pools
 
 
-def run(weeks, grid, n):
+def run(weeks, grid, n, features=()):
     g = D.games()
     g = g[(g.season == 2026) & (g.game_type == "REG")]
     plays = D.plays_2026()
@@ -40,7 +40,7 @@ def run(weeks, grid, n):
             ctx["wind_mph"] = None
             actual += [row["home_score"], row["away_score"]]
             for k in grid:
-                gs = GameSim(bp, ctx, [], pools, efficiency=k)
+                gs = GameSim(bp, ctx, [], pools, efficiency=k, features=features)
                 rng = random.Random(11)
                 pts = []
                 for _ in range(n):
@@ -51,7 +51,7 @@ def run(weeks, grid, n):
     act = float(np.mean(actual))
     res = {str(k): round(float(np.mean(v)) * 1.0, 2) for k, v in sims.items()}
     best = min(grid, key=lambda k: abs(np.mean(sims[k]) - act))
-    return {"weeks": list(weeks), "actual_pts_per_team": round(act, 2), "sim_pts_by_multiplier": res,
+    return {"weeks": list(weeks), "features": list(features), "actual_pts_per_team": round(act, 2), "sim_pts_by_multiplier": res,
             "best": best, "n_sims_per_game": n}
 
 
@@ -60,9 +60,11 @@ def main(argv=None):
     ap.add_argument("--weeks", default="6-9")
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--out")
+    ap.add_argument("--features", default="", help="comma list from sim.pbp_sim.ALL_FEATURES")
     a = ap.parse_args(argv)
     lo, hi = (int(x) for x in a.weeks.split("-"))
-    res = run(range(lo, hi + 1), [1.0, 1.05, 1.1, 1.15, 1.2, 1.25], a.n)
+    feats = tuple(f for f in a.features.split(",") if f)
+    res = run(range(lo, hi + 1), [1.1, 1.15, 1.2, 1.25, 1.3], a.n, feats)
     print(json.dumps(res, indent=1))
     if a.out:
         json.dump(res, open(a.out, "w"), indent=1)

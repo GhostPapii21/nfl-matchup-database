@@ -529,6 +529,69 @@ def player_baselines(p: pd.DataFrame, pos: dict) -> dict:
     return out
 
 
+def charted_layer(p: pd.DataFrame, as_of: pd.Timestamp, season: int) -> dict:
+    """Measured (charted) metrics from PFR advanced stats and NGS receiving, as of a time.
+
+    pressure here is PFR's charted pressure (hurries + hits + sacks), not the sack-or-hit proxy."""
+    out = {"source": "nflverse pfr_advstats (PFR charting) + NGS weekly receiving", "qb": {}, "defense": {},
+           "team_rush": {}, "rusher": {}, "receiver": {}, "league": {}}
+    try:
+        ps = D.asof_filter(D.pfr("pass", season), as_of)
+        de = D.asof_filter(D.pfr("def", season), as_of)
+        ru = D.asof_filter(D.pfr("rush", season), as_of)
+        rc = D.asof_filter(D.pfr("rec", season), as_of)
+    except FileNotFoundError:
+        return out
+    db = p[p.is_db & p.passer_player_id.notna()].groupby(["game_id", "passer_player_id"]).size().rename("db")
+    q = ps.merge(db, left_on=["game_id", "gsis"], right_index=True, how="inner")
+    q = q[q.db > 0]
+    if len(q):
+        out["league"]["qb_pressured_rate"] = _r(q.times_pressured.sum() / q.db.sum())
+        out["league"]["bad_throw_rate"] = _r(q.passing_bad_throws.sum() / max(q.db.sum(), 1))
+        for gid, g in q.groupby("gsis"):
+            out["qb"][gid] = {"dropbacks": int(g.db.sum()), "pressured_rate": _r(g.times_pressured.sum() / g.db.sum()),
+                              "bad_throw_rate": _r(g.passing_bad_throws.sum() / g.db.sum()),
+                              "blitzed_rate_pfr": _r(g.times_blitzed.sum() / g.db.sum())}
+    opp_db = p[p.is_db].groupby(["game_id", "posteam"]).size().rename("opp_db").reset_index()
+    tp = de.groupby(["game_id", "team"]).def_pressures.sum().rename("pressures").reset_index()
+    tp = tp.merge(opp_db, left_on="game_id", right_on="game_id")
+    tp = tp[tp.posteam != tp.team]
+    if len(tp):
+        out["league"]["def_pressure_rate"] = _r(tp.pressures.sum() / tp.opp_db.sum())
+        for team, g in tp.groupby("team"):
+            out["defense"][team] = {"dropbacks": int(g.opp_db.sum()), "pressure_rate": _r(g.pressures.sum() / g.opp_db.sum())}
+    if len(ru):
+        out["league"]["ybc_per_carry"] = _r(ru.rushing_yards_before_contact.sum() / max(ru.carries.sum(), 1), 3)
+        out["league"]["yac_per_carry"] = _r(ru.rushing_yards_after_contact.sum() / max(ru.carries.sum(), 1), 3)
+        for team, g in ru.groupby("team"):
+            out["team_rush"][team] = {"carries": int(g.carries.sum()),
+                                      "ybc_per_carry": _r(g.rushing_yards_before_contact.sum() / max(g.carries.sum(), 1), 3)}
+        for gid, g in ru.dropna(subset=["gsis"]).groupby("gsis"):
+            out["rusher"][gid] = {"carries": int(g.carries.sum()),
+                                  "yac_per_carry": _r(g.rushing_yards_after_contact.sum() / max(g.carries.sum(), 1), 3)}
+    tg = p[p.is_att & p.receiver_player_id.notna()].groupby(["game_id", "receiver_player_id"]).size().rename("tg")
+    rr = rc.merge(tg, left_on=["game_id", "gsis"], right_index=True, how="inner")
+    if len(rr):
+        out["league"]["drop_rate"] = _r(rr.receiving_drop.fillna(0).sum() / rr.tg.sum())
+        for gid, g in rr.groupby("gsis"):
+            out["receiver"].setdefault(gid, {})["drop_rate"] = _r(g.receiving_drop.fillna(0).sum() / g.tg.sum())
+            out["receiver"][gid]["targets"] = int(g.tg.sum())
+    stamps = [x.avail_ts.max() for x in (ps, de, ru, rc) if len(x)]
+    n = D.asof_filter(D.ngs_receiving(), as_of)
+    n = n[n.season == season]
+    if len(n):
+        stamps.append(n.avail_ts.max())
+    out["max_avail_ts"] = str(max(stamps)) if stamps else None
+    if len(n):
+        w = n.dropna(subset=["avg_separation"])
+        out["league"]["separation"] = _r(np.average(w.avg_separation, weights=w.targets.clip(lower=1)), 3)
+        for gid, g in w.groupby("player_gsis_id"):
+            out["receiver"].setdefault(gid, {})["separation"] = _r(np.average(g.avg_separation,
+                                                                              weights=g.targets.clip(lower=1)), 3)
+            out["receiver"][gid]["ngs_targets"] = int(g.targets.sum())
+    return out
+
+
 # --------------------------------------------------------------------------- blueprint
 
 def _roster_positions(as_of: pd.Timestamp) -> dict:
@@ -608,9 +671,12 @@ class Blueprint:
             "weather": weather_layer(p, hist) if with_weather else {},
             "def_rank_epa_db": def_rank,
             "players": player_baselines(p, pos),
+            "charted": charted_layer(p, as_of, season),
             "unobservable": UNOBSERVABLE,
         }
         stamps = [x.avail_ts.max() for x in (p, hist, part, ngs, sharp) if len(x)]
+        if layers["charted"].get("max_avail_ts"):
+            stamps.append(pd.Timestamp(layers["charted"]["max_avail_ts"]))
         mx = max(stamps) if stamps else as_of - pd.Timedelta(days=9999)
         assert mx < as_of, "point-in-time violation"
         src = {"season": season, "plays_season": int(len(p)), "games_season": int(p.game_id.nunique()),

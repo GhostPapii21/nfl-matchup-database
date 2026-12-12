@@ -39,7 +39,13 @@ LEAGUE_SEC_PER_PLAY = 28.0
 # One global yards multiplier, fit on DEV weeks 6-9 only (sim.calibrate) so league-average simulated
 # points match actual league points. The iid play draws lose the sequencing real offenses have
 # (play calls built for the sticks), which shows up as too few short 3rd downs and ~5 pts/team low.
-EFFICIENCY = 1.2  # sim/calibration_dev.json
+EFFICIENCY = 1.2  # sim/calibration_dev.json (base features)
+# Charted-metric features (2026-12-12). Each is a switch so its value can be tested held-out.
+#   pfr_pressure : tilt pressure odds by PFR charted pressure rates (QB faced x defense created)
+#   accuracy     : catch odds tilted by QB bad-throw rate, receiver drop rate and NGS separation
+#   contact      : RB carry yards tilted by the back's own yards after contact
+SEPARATION_LOGIT_PER_YD = 0.38   # fit on 2025 NGS season totals (receivers with 30+ targets): prior season only
+ALL_FEATURES = ("pfr_pressure", "accuracy", "contact")
 FG_MAKE = [(20, 0.99), (30, 0.96), (40, 0.88), (50, 0.74), (57, 0.55), (70, 0.0)]
 
 
@@ -139,8 +145,11 @@ def _pick(rng, keys, cum, tot):
 class Side:
     """Everything one offense needs against one defense."""
 
-    def __init__(self, bp, pools: Pools, off, de, qb_id, ctx, active_edges):
+    def __init__(self, bp, pools: Pools, off, de, qb_id, ctx, active_edges, features=()):
         self.off, self.de, self.qb = off, de, qb_id
+        self.features = set(features)
+        C = bp.layers.get("charted") or {}
+        CL = C.get("league") or {}
         L = bp.layers
         lgd = L["defense"]["league"]
         self.lg_blitz = lgd["rate_5plus"] or 0.3
@@ -165,9 +174,41 @@ class Side:
                 qv = _shrink(qq.get(key), nq, lgv, m)
                 return combine(qv, dv, lgv)
             self.grp[gname] = {"pressure": comb("pressure_rate"), "sack": comb("sack_rate"),
+                               "pressure_raw": comb("pressure_rate"),
                                "int": comb("int_rate"), "throwaway": _shrink(dd.get("throwaway_rate"), nd,
                                                                              lg.get("throwaway_rate") or 0.03, 80),
                                "scramble": _shrink(qq.get("scramble_rate"), nq, 0.05, 80)}
+        if "pfr_pressure" in self.features and CL.get("qb_pressured_rate") and CL.get("def_pressure_rate"):
+            lgq, lgd_ = CL["qb_pressured_rate"], CL["def_pressure_rate"]
+            cq = (C["qb"].get(qb_id) or {})
+            cd = (C["defense"].get(de) or {})
+            qv = _shrink(cq.get("pressured_rate"), cq.get("dropbacks"), lgq, 150)
+            dv = _shrink(cd.get("pressure_rate"), cd.get("dropbacks"), lgd_, 150)
+            tilt = combine(qv / lgq * lgd_, dv, lgd_) / lgd_
+            for g in self.grp.values():
+                g["pressure"] = min(0.6, g["pressure"] * tilt)
+        self.qb_acc = 0.0
+        self.rec_acc = {}
+        if "accuracy" in self.features and CL.get("bad_throw_rate"):
+            cq = C["qb"].get(qb_id) or {}
+            lgb = CL["bad_throw_rate"]
+            qb_b = _shrink(cq.get("bad_throw_rate"), cq.get("dropbacks"), lgb, 200)
+            self.qb_acc = _logit(1 - qb_b) - _logit(1 - lgb)
+            lgdrop, lgsep = CL.get("drop_rate") or 0.045, CL.get("separation") or 2.95
+            for rid, cr in (C.get("receiver") or {}).items():
+                x = 0.0
+                if cr.get("drop_rate") is not None:
+                    x += _logit(1 - _shrink(cr["drop_rate"], cr.get("targets"), lgdrop, 80)) - _logit(1 - lgdrop)
+                if cr.get("separation") is not None:
+                    n = cr.get("ngs_targets") or 0
+                    x += SEPARATION_LOGIT_PER_YD * (cr["separation"] - lgsep) * n / (n + 40)
+                self.rec_acc[rid] = x
+        self.rush_mult = {}
+        if "contact" in self.features and CL.get("yac_per_carry"):
+            ybc, yac = CL["ybc_per_carry"], CL["yac_per_carry"]
+            for gid, cr in (C.get("rusher") or {}).items():
+                v = _shrink(cr["yac_per_carry"], cr["carries"], yac, 60)
+                self.rush_mult[gid] = (ybc + v) / (ybc + yac)
         # zones: QB tendency, wind trim on DEEP
         sp = L["spatial"]
         qz = (sp["qbs"].get(qb_id) or {}).get("zones") or {}
@@ -246,9 +287,9 @@ class Side:
     def blitz_p(self, down):
         return self.blitz_by_down.get("1st" if down == 1 else "2nd" if down == 2 else "3rd/4th")
 
-    def catch_p(self, z, pressured):
+    def catch_p(self, z, pressured, rid=None):
         lg = self.lg_catch.get(z, 0.65)
-        x = _logit(lg)
+        x = _logit(lg) + self.qb_acc + self.rec_acc.get(rid, 0.0)
         dc = self.dcatch.get(z)
         if dc is not None:
             x += (_logit(_shrink(dc, self.dn[z], lg, 40)) - _logit(lg))
@@ -261,13 +302,14 @@ class Side:
 
 
 class GameSim:
-    def __init__(self, bp, ctx, active_edges=(), pools: Pools | None = None, efficiency: float | None = None):
+    def __init__(self, bp, ctx, active_edges=(), pools: Pools | None = None, efficiency: float | None = None,
+                 features=()):
         self.bp, self.ctx = bp, ctx
         self.eff = EFFICIENCY if efficiency is None else efficiency
         self.pools = pools or Pools(bp.as_of)
         h, a = ctx["home"], ctx["away"]
-        self.sides = {h: Side(bp, self.pools, h, a, ctx["qb_ids"].get(h), ctx, active_edges),
-                      a: Side(bp, self.pools, a, h, ctx["qb_ids"].get(a), ctx, active_edges)}
+        self.sides = {h: Side(bp, self.pools, h, a, ctx["qb_ids"].get(h), ctx, active_edges, features),
+                      a: Side(bp, self.pools, a, h, ctx["qb_ids"].get(a), ctx, active_edges, features)}
 
     # --------------------------------------------------------------- one game
     def play_game(self, rng: random.Random):
@@ -344,6 +386,7 @@ class GameSim:
                 pressured = rng.random() < g["pressure"]
                 T["pressure"] += pressured
                 psack = g["sack"] / max(g["pressure"], 1e-3) if pressured else 0.0
+                # with a pressure tilt the sack rate itself stays as measured (sacks are not re-tilted)
                 if pressured and rng.random() < min(psack, 0.6):
                     gained = s.pools.sack[int(rng.random() * len(s.pools.sack))]
                     st[s.qb]["sacks"] += 1
@@ -380,7 +423,7 @@ class GameSim:
                     if stress and self._is_checkdown(z):
                         T["checkdowns_stress"] += 1
                     st[rid]["targets"] += 1
-                    if rng.random() < s.catch_p(z, pressured) * s.edge_mult[(rid, "receptions")]:
+                    if rng.random() < s.catch_p(z, pressured, rid) * s.edge_mult[(rid, "receptions")]:
                         pool = s.pools.zone_yards_sit.get((z, down >= 3, lb)) or s.pools.zone_yards[z]
                         y = pool[int(rng.random() * len(pool))]
                         y = int(round(y * s.ypc_mult[z] * s.ypa_wind * s.edge_mult[(rid, "rec_yds")] * self.eff))
@@ -399,7 +442,8 @@ class GameSim:
                 else:
                     pool = s.run_off if rng.random() < 0.5 else s.run_def
                 gained = min(pool[int(rng.random() * len(pool))], yl)
-                gained = min(int(round(gained * s.edge_mult[(rid, "rush_yds")] * self.eff)), yl)
+                gained = min(int(round(gained * s.edge_mult[(rid, "rush_yds")] * self.eff
+                                       * s.rush_mult.get(rid, 1.0))), yl)
                 st[rid]["carries"] += 1
                 st[rid]["rush_yds"] += gained
                 who, how = rid, "rush"

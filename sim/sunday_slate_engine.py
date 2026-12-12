@@ -66,8 +66,8 @@ def _weather_for(weather: dict | None, game_id: str, kickoff: pd.Timestamp):
     return float(f["during_game"]["wind_mph_max"]), f, "NWS forecast"
 
 
-def _simulate(bp, ctx, edges, pools, n, seed):
-    gs = GameSim(bp, ctx, [e for e in edges if e.weight > 0], pools)
+def _simulate(bp, ctx, edges, pools, n, seed, features=(), efficiency=None):
+    gs = GameSim(bp, ctx, [e for e in edges if e.weight > 0], pools, efficiency=efficiency, features=features)
     rng = random.Random(seed)
     box = defaultdict(lambda: defaultdict(list))
     team = {t: defaultdict(list) for t in (ctx["home"], ctx["away"])}
@@ -195,7 +195,11 @@ def render_markdown(rep: dict) -> str:
          "**How to read the tags.** A tag without \"(unproven)\" comes from a causal edge that beat a control group "
          "out of sample and is allowed to move the sim. \"(unproven)\" means the mechanism is real in the data we "
          "have but has not held up held-out yet, so it explains the matchup and does not change the numbers.", "",
-         "**Edge reliability right now:** " + rep["reliability_line"], ""]
+         "**Edge reliability right now:** " + rep["reliability_line"], "",
+         "**Book blend.** Where a FanDuel main line is saved, `blend` = 20% sim median + 80% line for receiving "
+         "yards (15% / 25% for rushing / passing). Fit on weeks 6-9, scored once on weeks 10-13: receiving-yard MAE "
+         "22.00 vs the line's 22.16 (gain 0.17 yd, 90% CI 0.01-0.31). Rushing gain is not significant. Passing has "
+         "only n=24. The sim on its own does not beat the line.", ""]
     for g in rep["games"]:
         h, a = g["home"], g["away"]
         L += [f"## {a} @ {h}", ""]
@@ -229,7 +233,8 @@ def render_markdown(rep: dict) -> str:
             L.append(f"  - {e['subject_name']} ({e['team']}): {e['cause']}; {e['mechanism']}. "
                      f"[{e['status']}, n={e['n']}, held-out: {e['held_out']}]")
         L += ["", "### Player projections and takeaways", "",
-              "| Player | Pos | Line (P25 / P50 / P75) | Season avg | Tags | Why |", "|---|---|---|---|---|---|"]
+              "| Player | Pos | Line (P25 / P50 / P75) | Season avg | FanDuel line -> blend | Tags | Why |",
+              "|---|---|---|---|---|---|---|"]
         for p in sorted(g["players"], key=lambda r: (r["team"], -(r.get("pass_yds", {}).get("mean", 0) * 10
                                                                  + r["rec_yds"]["mean"] + r["rush_yds"]["mean"]))):
             if "pass_yds" in p:
@@ -244,8 +249,9 @@ def render_markdown(rep: dict) -> str:
             if p["rec_yds"]["mean"] + p["rush_yds"]["mean"] + p.get("pass_yds", {}).get("mean", 0) < 8:
                 continue
             why = " ".join(p["why"])[:300] or "Usage-driven: no matchup edge fired."
+            fdl = "; ".join(f"{k.split('_')[0]} {v['line']} -> {v['book_blend']}" for k, v in (p.get("fanduel") or {}).items())
             L.append(f"| {p['name']} ({p['team']}) | {p['pos'] or ''} | {proj} | "
-                     f"{avg if avg is not None else ''} | {', '.join(p['tags'])} | {why} |")
+                     f"{avg if avg is not None else ''} | {fdl} | {', '.join(p['tags'])} | {why} |")
         L.append("")
     L += ["## What this system cannot see", ""]
     for k, v in rep["unobservable"].items():
@@ -288,6 +294,15 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
     rteam = dict(zip(roster.gsis_id, roster.team))
     rel_path = os.path.join(REPO, "reasoning", "edge_reliability.json")
     rel_json = json.load(open(rel_path)) if os.path.exists(rel_path) else {}
+    try:
+        from sim.backtest import fanduel_lines
+        fd = fanduel_lines()
+        fd = fd[fd.game_id.isin(games.game_id)]
+        fdmap = {(r.game_id, r.gsis_id, r.market): float(r.line) for r in fd.itertuples()}
+    except Exception:  # no saved props: blend column is left empty
+        fdmap = {}
+    bw = json.load(open(os.path.join(REPO, "sim", "blend_weights.json")))["weights"]
+    mk = {"pass_yds": "player_passing_yards", "rush_yds": "player_rushing_yards", "rec_yds": "player_receiving_yards"}
     reports = []
     created = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for i, row in enumerate(games.sort_values(["kickoff_ts", "game_id"]).to_dict("records")):
@@ -308,6 +323,12 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
             e.baseline = _baseline(bp, e.subject, e.effect_stat)
         gs, box, team = _simulate(bp, ctx, edges, pools, n_sims, seed + i)
         rep = _game_report(bp, row, ctx, edges, gs, box, team, note)
+        for p in rep["players"]:
+            for stat in ("pass_yds", "rush_yds", "rec_yds"):
+                line = fdmap.get((row["game_id"], p["gsis"], mk[stat]))
+                if line is not None and stat in p:
+                    p.setdefault("fanduel", {})[stat] = {"line": line, "book_blend": round(
+                        bw[stat] * p[stat]["p50"] + (1 - bw[stat]) * line, 1)}
         reports.append(rep)
     out = {"schema": "sunday-breakdown/1", "week": week, "slate_date": slate_date, "created_at": created,
            "as_of": bp.as_of, "max_data_ts": bp.max_data_ts, "n_sims": n_sims,

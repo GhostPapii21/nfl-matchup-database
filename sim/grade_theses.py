@@ -75,7 +75,10 @@ def grade_week(week: int, *, root: str = THESES, ledger: str = LEDGER_FILE, now=
     done = _graded_keys(ledger)
     new = []
     files = sorted(glob.glob(os.path.join(root, f"2026_wk{week:02d}", "*.json")))
-    for f in files:
+    newest = {}
+    for f in files:                      # grade only the newest pre-kickoff thesis per game (e.g. post-inactives)
+        newest[os.path.basename(f).split(".")[0]] = f
+    for f in sorted(newest.values()):
         th = json.load(open(f))
         gid = th["game_id"]
         pg = plays[plays.game_id == gid]

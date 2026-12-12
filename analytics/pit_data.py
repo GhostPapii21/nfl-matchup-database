@@ -273,3 +273,58 @@ def sharp_coverage() -> pd.DataFrame:
     c["team"] = c["team"].replace(TEAM_ALIAS)
     c["avail_ts"] = pd.to_datetime(c["pulled_utc"], utc=True)
     return c
+
+
+# --------------------------------------------------------------------------- 2026-12-12 additions: free charted metrics
+# PFR advanced charting (re-published by nflverse, CC-BY): measured pressures / hurries / blitzes, bad throws,
+# drops, yards before / after contact. NGS weekly receiving: separation and cushion. A per-game row is treated
+# as known 48 h after kickoff (nflverse posts PFR 1-2 days after a game).
+PFR_DIR = os.path.join(NFLV, "pfr_advstats")
+PFR_LAG = timedelta(hours=48)
+
+
+def _pfr_files(kind: str, season: int) -> str:
+    if season == 2026:
+        return latest(f"data/historical/nflverse/pfr_advstats/advstats_week_{kind}_2026_pulled_*.parquet")
+    return os.path.join(PFR_DIR, f"advstats_week_{kind}_{season}.parquet")
+
+
+@lru_cache(maxsize=1)
+def pfr_gsis() -> dict:
+    m = pd.read_csv(os.path.join(PFR_DIR, "pfr_gsis_map.csv"))
+    return dict(zip(m.pfr_id, m.gsis_id))
+
+
+@lru_cache(maxsize=16)
+def pfr(kind: str, season: int = 2026) -> pd.DataFrame:
+    d = pd.read_parquet(_pfr_files(kind, season))
+    d = d[d.game_type == "REG"].copy() if "game_type" in d else d
+    d["gsis"] = d["pfr_player_id"].map(pfr_gsis())
+    for c in ("team", "opponent"):
+        d[c] = d[c].replace(TEAM_ALIAS)
+    k = games()[["game_id", "kickoff_ts"]]
+    d = d.merge(k, on="game_id", how="left").dropna(subset=["kickoff_ts"])
+    d["avail_ts"] = d["kickoff_ts"] + PFR_LAG
+    return d
+
+
+@lru_cache(maxsize=1)
+def ngs_receiving() -> pd.DataFrame:
+    n = pd.read_parquet(latest("data/historical/nflverse/charting/ngs_receiving_pulled_*.parquet"))
+    n = n[(n.season >= 2025) & (n.week > 0)].copy()
+    g = games()
+    last = g[g.season >= 2025].groupby(["season", "week"]).kickoff_ts.max()
+    n["avail_ts"] = pd.to_datetime([last.get((s, w)) for s, w in zip(n.season, n.week)], utc=True) + timedelta(days=1)
+    n["team_abbr"] = n["team_abbr"].replace(TEAM_ALIAS)
+    return n.dropna(subset=["avail_ts"])
+
+
+def gameday_inactives(season: int, week: int) -> set:
+    """Game-day INA/RES/etc. status for a past week from the newest weekly roster pull.
+
+    Official inactives are public ~90 min before kickoff, so using them for a backtest is the same information a
+    live run gets after inactives. Only valid for weeks that are already played."""
+    r = pd.read_parquet(latest(f"data/historical/nflverse/roster_weekly_{season}_pulled_*.parquet"),
+                        columns=["gsis_id", "week", "status"])
+    r = r[r.week == week]
+    return set(r.loc[r.status.isin(["INA", "RES", "CUT", "DEV", "RET", "EXE"]), "gsis_id"])

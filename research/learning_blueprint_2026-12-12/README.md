@@ -87,3 +87,44 @@ python -m pytest -q analytics/tests reasoning/tests sim/tests
 ```
 
 Re-run the slate after official inactives. The roster/status pull must be newer, and the engine uses the newest pull that predates `as_of`.
+
+## Follow-up (2026-12-12 evening): missing data search, charted metrics, book comparison
+
+**Searched for the missing metrics.**
+- **Per-play 2026 coverage, time to throw and routes/alignment:** not free anywhere.
+  - nflverse `pbp_participation_2026` is still 404. FTN releases participation only after the season.
+  - PFF, FTN, SIS, SportsData and FantasyPoints are paid.
+  - Sharp's team blitz/pressure tables for the 2026 season are behind the paywall; only excerpts are public.
+  - NGS throw coordinates sit behind the NGS site's private API. That was not scraped (terms, and an earlier refusal).
+- **Free and usable:**
+  - nflverse `pfr_advstats` (PFR charting, CC-BY): per QB per game pressures, hurries, blitzes faced and bad throws; per defender pressures; drops; yards before/after contact.
+  - NGS weekly receiving: separation and cushion.
+  - Both were already stored. They are now in the blueprint as `layers["charted"]`, with a 48 h availability lag.
+  - These replace the sack-or-hit proxy with **measured** pressure (league 24% of dropbacks vs about 15% for the proxy).
+
+**Tested as switchable sim features** (`--features pfr_pressure,accuracy,contact`). Each was recalibrated on wk6-9 (the multiplier stays 1.2) and scored on wk10-13 and wk6-9. Files are in `sim/heldout/`.
+
+| Variant (wk10-13) | RB rush MAE | WR rec MAE | TE rec MAE | QB pass MAE | Team pts MAE |
+|---|---|---|---|---|---|
+| base (no inactives) | 23.31 | 25.08 | 15.49 | 77.45 | 7.85 |
+| + game-day inactives | **21.03** | **24.55** | 15.60 | 77.45 | 7.85 |
+| + inactives + PFR pressure | 21.24 | 24.74 | 15.55 | 78.21 | 7.81 |
+| + inactives + accuracy (bad throws, drops, separation) | 21.34 | 25.62 | 15.87 | 77.35 | 7.87 |
+| + inactives + contact (RB yards after contact) | 21.20 | 24.76 | 15.53 | 77.52 | 7.94 |
+| + inactives + all three | 21.19 | 25.53 | 15.54 | 78.01 | 7.90 |
+
+- **Game-day inactives** (public about 90 min before kickoff) are the real gain. The RB bias went from -11.8 to -5.1 yds, and wk6-9 shows the same thing.
+- **None of the charted metrics tightens accuracy.** They stay off by default and are kept for re-testing as weeks accumulate.
+
+**How close to the books** (FanDuel main lines, last pre-kickoff quote; base + inactives):
+
+| | wk6-9 line MAE / sim MAE | wk10-13 line MAE / sim MAE | sim side hit rate wk6-9 / wk10-13 |
+|---|---|---|---|
+| WR rec yds | 24.86 / 25.58 (n=301) | 25.08 / 25.08 (n=254) | 51.2% / 59.1% |
+| TE rec yds | 19.16 / 19.85 (n=149) | 16.09 / 16.04 (n=122) | 55.0% / 54.9% |
+| RB rush yds | 21.76 / 22.93 (n=205) | 24.33 / 25.48 (n=166) | 47.3% / 50.6% |
+| QB pass yds | 55.5 / 62.4 (n=105) | 67.5 / 68.1 (n=24) | 56.2% / 70.8% |
+
+- **The sim alone does not beat the line.** The 59% WR side rate in wk10-13 did not replicate in wk6-9 (51%). Pooled it is about 55% on 555 lines, so it is not proven.
+- **The book blend helps slightly.** `0.2 * sim + 0.8 * line` was fit on wk6-9 and scored once on wk10-13: receiving MAE 22.00 vs the line's 22.16, gain +0.17 yd with a 90% game-clustered CI of 0.01 to 0.31. Rushing gain +0.06 is not significant. Passing has n=24.
+- This matches the post-game loop's earlier lesson to move about 80% toward the book. The breakdown now shows `FanDuel line -> blend` wherever a line is saved (`sim/blend_weights.json`).
