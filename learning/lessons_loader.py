@@ -4,6 +4,7 @@ API (stable; the Sunday-breakdown worker depends on it):
     load_lessons(as_of_date, lane, *, statuses=None, store_path=None) -> list[dict]
     shadow_overlay(baseline, as_of_date, *, features=None, store_path=None) -> dict
     slip_pair(leg_a, leg_b, as_of_date, *, store_path=None) -> dict | None
+    latest_slip_lessons(as_of_date, *, source_kind=None, store_path=None) -> dict[key, lesson]
 
 Store resolution: store_path arg > $NFL_LESSONS_STORE > /workspace/nfl-learning/lessons_store/lessons_shadow.json
 (box, durable) > learning/lessons_store/lessons_shadow.json (repo copy).
@@ -184,3 +185,16 @@ def slip_pair(leg_a: str, leg_b: str, as_of_date, *, store_path=None):
                     "exclude": x["effect"]["direction"] == -1, "rule": x["condition"]["generator_rule"],
                     "evidence": x["evidence"], "status": x["status"]}
     return None
+
+
+def latest_slip_lessons(as_of_date, *, source_kind=None, store_path=None) -> dict:
+    """slip_construction lane only (refs NFL-105): for each lesson key, the newest version whose evidence is strictly
+    before as_of_date (walk-forward series). Read-only; never feeds shadow_overlay or any projection weight."""
+    best = {}
+    for x in load_lessons(as_of_date, "slip_construction", store_path=store_path):
+        if source_kind and x.get("source_kind") != source_kind:
+            continue
+        k = (x.get("condition") or {}).get("key") or x["id"]
+        if k not in best or x["evidence"]["as_of_date"] > best[k]["evidence"]["as_of_date"]:
+            best[k] = x
+    return best

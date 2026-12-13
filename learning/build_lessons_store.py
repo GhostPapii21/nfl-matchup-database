@@ -44,6 +44,8 @@ SOURCES = {
     "sgp_pairs": SRC / "empirical_pairs.json",
     "sgp_rules": SRC / "generator_rules.json",
     "slip_auditor": SRC / "slip_construction_lessons.json",
+    # walk-forward series (one lesson set per settled date, each from strictly earlier slips), refs NFL-105
+    "slip_auditor_series": SRC / "slip_construction_lessons_series.json",
     "dec6": SRC / "fd_20261206_loss_diagnosis.md",
 }
 
@@ -226,7 +228,11 @@ def from_slip_auditor(path, created):
             evidence={"n": x.get("n"), "hit": x.get("hit"), "ci": x.get("wilson95"), "weeks": "unknown",
                       "as_of_week": "unknown", "as_of_date": _date(x.get("evidence_as_of"))},
             status="quarantined", gate=json.dumps(x.get("promotion_rule"))[:300],
-            source=f"research/slip-auditor-20261211@74c01bab:slip_construction/lessons/slip_construction_lessons.json#{x['lesson_id']}",
+            source=(f"research/slip-auditor-20261211@74c01bab:slip_construction/lessons/slip_construction_lessons.json#{x['lesson_id']}"
+                    if not doc.get("walk_forward_series") else
+                    f"slip_construction/lessons/slip_construction_lessons_series.json#{x['lesson_id']} (as_of {x.get('as_of')})"),
+            as_of_slate=x.get("as_of"), walk_forward_series=bool(doc.get("walk_forward_series")),
+            applies_to="slip_builder_rules_only",
             created_at=created, source_kind="slip_auditor"))
     return out
 
@@ -262,7 +268,8 @@ def build(as_of: str | None = None, sources=None, prior_paths=(REPO_STORE, BOX_S
     created = now_et()
     lessons, missing = [], []
     plan = [("ledger", from_ledger), ("box_registry", from_box_registry), ("candidates", from_candidates),
-            ("film", from_film), ("slip_auditor", from_slip_auditor), ("dec6", from_dec6)]
+            ("film", from_film), ("slip_auditor", from_slip_auditor), ("slip_auditor_series", from_slip_auditor),
+            ("dec6", from_dec6)]
     for name, fn in plan:
         if Path(src[name]).exists():
             lessons += fn(src[name], created)
@@ -284,7 +291,11 @@ def build(as_of: str | None = None, sources=None, prior_paths=(REPO_STORE, BOX_S
                             "source": "learning/lessons_store/registry_fits.json"}
             elif x.get("source_kind") == "box_registry" and lid in fits.get("reported_only", {}):
                 x["fit"] = {"form": None, "reported_only": fits["reported_only"][lid]}
-    ids = {x["id"] for x in lessons}
+    dedup, ids = [], set()
+    for x in lessons:  # the same slip-auditor lesson can appear in the single-as_of file and the series
+        if x["id"] not in ids:
+            ids.add(x["id"]); dedup.append(x)
+    lessons = dedup
     retained = 0
     for prior in prior_paths:
         if prior and Path(prior).exists():
@@ -323,9 +334,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of")
     ap.add_argument("--repo-only", action="store_true")
+    ap.add_argument("--out", help="write ONLY this new path (no in-place overwrite of the repo/box stores, no history copy)")
     a = ap.parse_args(argv)
     store = build(a.as_of)
-    paths = write(store, (REPO_STORE,) if a.repo_only else (REPO_STORE, BOX_STORE))
+    if a.out:
+        out = Path(a.out)
+        if out.resolve() in (REPO_STORE.resolve(), BOX_STORE.resolve()):
+            raise SystemExit("--out must be a new path, not the live store")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(store, indent=1, sort_keys=False, default=str))
+        paths = [str(out)]
+    else:
+        paths = write(store, (REPO_STORE,) if a.repo_only else (REPO_STORE, BOX_STORE))
     print(json.dumps({"written": paths, "counts": store["counts"], "missing_sources": store["missing_sources"],
                       "retained_from_prior": store["retained_from_prior"], "projection_ready": False}))
 

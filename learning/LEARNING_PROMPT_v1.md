@@ -33,6 +33,8 @@ SGP study (2,018 games / 4,004 team-games, nflverse pbp 2018–2023, 2025, 2026 
 - Rules: credit only the lower CI bound; ≥300 team-games; unknown pair = independent + flag; never multiply pair lifts (copula); same-player stacks = one bet; correlation grows toward alt-line tails; passing yards off slips.
 Dec 6 slate (fd_20261206_loss_diagnosis.md): TD specials 0 for 4; legs cleared in 4+ of last 5 hit 18 of 20 vs 6 of 10; 79.2% leg rate makes long slips fail; one fragile player per day; skip legs −300 or shorter; live legs hit 31/37 but 0 of 4 live slips paid.
 Slip auditor (research/slip-auditor-20261211@74c01bab): 18 quarantined lessons; promotion needs ≥30 walk-forward test slips over ≥4 dates and Rico's OK.
+Slip auditor walk-forward series (refs NFL-105, research/slip-generator-20261212): `python -m slip_construction.lessons --as-of D` also writes `slip_construction_lessons_series.json` (one lesson set per settled date, each built only from slips settled strictly before it; all quarantined). The store keeps every version; read the newest valid one with `learning.lessons_loader.latest_slip_lessons(game_date, source_kind="slip_auditor")`. Skill: `research/skills/slip-auditor/SKILL.md`.
+Slip generator (shadow, refs NFL-106): `research/slip_generator/` reads the slip lane read-only: SGP pairs feed the copula hit rate; slip-auditor lessons are context only (not blended while quarantined). It never reads or writes the projection lane; `tests/test_slip_lane_isolation.py` proves shadow_overlay output is identical with and without slip lessons in the store.
 
 ## Step 5: Critical game read
 For each game: baseline → fired lessons (with why) → watch flags → what would make the read wrong. Never present a shadow number as production. Missing data is "unknown", not zero. Every figure needs a source and pull time.
@@ -40,6 +42,6 @@ For each game: baseline → fired lessons (with why) → watch flags → what wo
 ## Step 6: Monthly re-run (Jan 2027)
 1. Refresh sources (ledger via `tools.run_learning_cycle`; box registry via closed_loop weekly_loop after the /tmp/pgr fold is rebuilt; SGP refit on past games only).
 2. Copy refreshed registry/SGP/slip files into `learning/sources/`.
-3. `python3 -m learning.build_lessons_store --as-of YYYY-MM-DD` (prior lessons are retained, never silently dropped).
-4. `python3 -m pytest -q tests/test_lessons_loader.py`.
+3. `python3 -m learning.build_lessons_store --as-of YYYY-MM-DD --out <new path>` (prior lessons are retained, never silently dropped; `--out` never overwrites the live store; replacing it needs Rico's OK).
+4. `python3 -m pytest -q tests/test_lessons_loader.py tests/test_slip_lane_isolation.py`.
 5. Fresh research branch, `refs NFL-98`; no merge without Rico.

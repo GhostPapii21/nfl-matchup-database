@@ -113,6 +113,22 @@ def walk_forward(slips: list) -> dict:
                       "pre-registered and Rico must OK it."}
 
 
+def build_series(slips: list, final_as_of: str | None = None) -> list:
+    """Walk-forward lesson series for the learning loop (refs NFL-105): one lesson set per settled date D, each built
+    only from slips settled strictly before D, plus one set as of final_as_of. The lesson store keeps every version;
+    learning.lessons_loader.load_lessons(game_date, "slip_construction") then returns only versions whose evidence
+    date is before the game date, and consumers take the latest per key."""
+    dates = sorted({s["date"] for s in slips if s.get("date") and s["date"] != UNKNOWN})
+    cuts = dates[1:] + ([final_as_of] if final_as_of and (not dates or final_as_of > dates[-1]) else [])
+    out, seen = [], set()
+    for d in cuts:
+        for l in build_lessons(slips, d):
+            assert l["evidence_as_of"] < d and l["status"] == "quarantined" and not l["projection_weights_touched"]
+            if l["lesson_id"] not in seen:
+                seen.add(l["lesson_id"]); out.append(l)
+    return out
+
+
 def run(as_of: str | None = None, out_dir: Path = LESSONS, slips=None) -> dict:
     as_of = as_of or date.today().isoformat()
     if slips is None:
@@ -123,8 +139,11 @@ def run(as_of: str | None = None, out_dir: Path = LESSONS, slips=None) -> dict:
     dump(out_dir / "slip_construction_lessons.json", {"namespace": NAMESPACE, "as_of": as_of, "generated_et": now_et(),
                                                      "lessons": lessons})
     dump(out_dir / "walk_forward.json", wf)
+    series = build_series(slips, as_of)
+    dump(out_dir / "slip_construction_lessons_series.json", {"namespace": NAMESPACE, "as_of": as_of, "generated_et": now_et(),
+                                                            "walk_forward_series": True, "lessons": series})
     return {"as_of": as_of, "lessons": len(lessons), "quarantined": sum(l["status"] == "quarantined" for l in lessons),
-            "walk_forward_rows": len(wf["rows"]), "out": str(out_dir)}
+            "walk_forward_rows": len(wf["rows"]), "series_lessons": len(series), "out": str(out_dir)}
 
 
 def cycle_step(as_of: str | None = None, runner=None, root: Path = ROOT) -> dict:

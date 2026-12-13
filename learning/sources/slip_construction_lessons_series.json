@@ -1,0 +1,3861 @@
+{
+ "namespace": "slip_construction",
+ "as_of": "2026-12-13",
+ "generated_et": "2026-12-12 11:02 PM ET",
+ "walk_forward_series": true,
+ "lessons": [
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "5+-leg slips won 0 of 1 settled before 2026-09-27.",
+   "lesson_id": "128861913f9f8a7a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "0 of 1 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "1e5767f551095be3"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "0 of 1 lost slips carried game_script_conflict.",
+   "lesson_id": "d40e68758f94816d"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "0 of 1 lost slips carried leg_bloat.",
+   "lesson_id": "100e835e11c7cf0b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "0 of 1 lost slips carried redundant_exposure.",
+   "lesson_id": "49038a3ae45e0df9"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "0 of 1 lost slips carried projection_miss.",
+   "lesson_id": "6e56897ca3510893"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-09-27",
+   "evidence_as_of": "2026-09-25",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 1,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "ed8d6f8b88483ce5"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "5+-leg slips won 0 of 6 settled before 2026-10-01.",
+   "lesson_id": "d834d03dc3ecc87b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "0 of 6 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "ac8332951da31da5"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "0 of 6 lost slips carried game_script_conflict.",
+   "lesson_id": "8b2f789bc470905e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "0 of 6 lost slips carried leg_bloat.",
+   "lesson_id": "6ac4d10df51cfa43"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "0 of 6 lost slips carried redundant_exposure.",
+   "lesson_id": "5dd2f518af7f3c37"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39
+   ],
+   "claim": "0 of 6 lost slips carried projection_miss.",
+   "lesson_id": "47fec2a09384a12c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-01",
+   "evidence_as_of": "2026-09-27",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 6,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "b174b8146d32d2c5"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 3,
+   "n": 17,
+   "rate": 0.176,
+   "wilson95": [
+    0.062,
+    0.41
+   ],
+   "claim": "5+-leg slips won 3 of 17 settled before 2026-10-02.",
+   "lesson_id": "dcaff58169e6b221"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.215
+   ],
+   "claim": "0 of 14 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "b8d2bf89ed61b982"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.215
+   ],
+   "claim": "0 of 14 lost slips carried game_script_conflict.",
+   "lesson_id": "d73bfdec033edf29"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.215
+   ],
+   "claim": "0 of 14 lost slips carried leg_bloat.",
+   "lesson_id": "7ebf8bc7a6a614ed"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 14,
+   "rate": 0.357,
+   "wilson95": [
+    0.163,
+    0.612
+   ],
+   "claim": "5 of 14 lost slips carried redundant_exposure.",
+   "lesson_id": "0157cf073b7568bd"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.215
+   ],
+   "claim": "0 of 14 lost slips carried projection_miss.",
+   "lesson_id": "7e28c0457f32107f"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "a0f455de49bcef58"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-02",
+   "evidence_as_of": "2026-10-01",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 17,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 40,
+   "n": 73,
+   "rate": 0.548,
+   "wilson95": [
+    0.434,
+    0.657
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 40 of 73.",
+   "lesson_id": "c3d068907ff22fbe"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 3,
+   "n": 20,
+   "rate": 0.15,
+   "wilson95": [
+    0.052,
+    0.36
+   ],
+   "claim": "5+-leg slips won 3 of 20 settled before 2026-10-04.",
+   "lesson_id": "2a0213f9d01da701"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 17,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.184
+   ],
+   "claim": "0 of 17 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "98e64b0752a8b418"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 17,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.184
+   ],
+   "claim": "0 of 17 lost slips carried game_script_conflict.",
+   "lesson_id": "a5974beb55d01c49"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 17,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.184
+   ],
+   "claim": "0 of 17 lost slips carried leg_bloat.",
+   "lesson_id": "6576ceb6176f40f2"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 17,
+   "rate": 0.294,
+   "wilson95": [
+    0.133,
+    0.531
+   ],
+   "claim": "5 of 17 lost slips carried redundant_exposure.",
+   "lesson_id": "669385b3e3b2539d"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 17,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.184
+   ],
+   "claim": "0 of 17 lost slips carried projection_miss.",
+   "lesson_id": "7272212d70a24bdc"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "1b475f5b150081fe"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-04",
+   "evidence_as_of": "2026-10-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 20,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 49,
+   "n": 91,
+   "rate": 0.538,
+   "wilson95": [
+    0.437,
+    0.637
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 49 of 91.",
+   "lesson_id": "3d6e1bb956809653"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-10-05.",
+   "lesson_id": "fd170d8831a62e5b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 3,
+   "n": 22,
+   "rate": 0.136,
+   "wilson95": [
+    0.047,
+    0.333
+   ],
+   "claim": "5+-leg slips won 3 of 22 settled before 2026-10-05.",
+   "lesson_id": "c9cecd194bbada2a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.161
+   ],
+   "claim": "0 of 20 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "33831bad5f9d0da4"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.161
+   ],
+   "claim": "0 of 20 lost slips carried game_script_conflict.",
+   "lesson_id": "2a780aaed8cbe044"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.161
+   ],
+   "claim": "0 of 20 lost slips carried leg_bloat.",
+   "lesson_id": "4d059c1fc4b071ab"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 20,
+   "rate": 0.25,
+   "wilson95": [
+    0.112,
+    0.469
+   ],
+   "claim": "5 of 20 lost slips carried redundant_exposure.",
+   "lesson_id": "fec413d2632274f0"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.161
+   ],
+   "claim": "0 of 20 lost slips carried projection_miss.",
+   "lesson_id": "a746cc418cf14948"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "67407092b18ac608"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-05",
+   "evidence_as_of": "2026-10-04",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 23,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "0bc2e1afbcddec60"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-10-26.",
+   "lesson_id": "27dfd9997461a1ab"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 5,
+   "n": 26,
+   "rate": 0.192,
+   "wilson95": [
+    0.085,
+    0.379
+   ],
+   "claim": "5+-leg slips won 5 of 26 settled before 2026-10-26.",
+   "lesson_id": "74410b995d257226"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 22,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.149
+   ],
+   "claim": "0 of 22 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "6b542f81c2d6e10c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 22,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.149
+   ],
+   "claim": "0 of 22 lost slips carried game_script_conflict.",
+   "lesson_id": "68d27ac38fea48fd"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 22,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.149
+   ],
+   "claim": "0 of 22 lost slips carried leg_bloat.",
+   "lesson_id": "53203404753c0943"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 22,
+   "rate": 0.227,
+   "wilson95": [
+    0.101,
+    0.434
+   ],
+   "claim": "5 of 22 lost slips carried redundant_exposure.",
+   "lesson_id": "d40d1a54433b080a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 22,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.149
+   ],
+   "claim": "0 of 22 lost slips carried projection_miss.",
+   "lesson_id": "42b713684e6b6180"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "450a90ce5d1f092d"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-26",
+   "evidence_as_of": "2026-10-05",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 27,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "ed6f84f14b667e7f"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-10-29.",
+   "lesson_id": "fe908d7eadf59d8a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 5,
+   "n": 28,
+   "rate": 0.179,
+   "wilson95": [
+    0.079,
+    0.356
+   ],
+   "claim": "5+-leg slips won 5 of 28 settled before 2026-10-29.",
+   "lesson_id": "f825b05c119e97e4"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 24,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.138
+   ],
+   "claim": "0 of 24 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "9a7280c91d409f41"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 24,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.138
+   ],
+   "claim": "0 of 24 lost slips carried game_script_conflict.",
+   "lesson_id": "af74f777ec57fc8d"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 24,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.138
+   ],
+   "claim": "0 of 24 lost slips carried leg_bloat.",
+   "lesson_id": "96fc207a0155fb0a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 24,
+   "rate": 0.208,
+   "wilson95": [
+    0.092,
+    0.405
+   ],
+   "claim": "5 of 24 lost slips carried redundant_exposure.",
+   "lesson_id": "7eee75a7aa92b8f9"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 24,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.138
+   ],
+   "claim": "0 of 24 lost slips carried projection_miss.",
+   "lesson_id": "9bac14d30b3589ec"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "f199ff83dcc3abc4"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-10-29",
+   "evidence_as_of": "2026-10-26",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 30,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "b01f64a9830ad8b5"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-11-02.",
+   "lesson_id": "c041a0d13626c3ca"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 5,
+   "n": 29,
+   "rate": 0.172,
+   "wilson95": [
+    0.076,
+    0.345
+   ],
+   "claim": "5+-leg slips won 5 of 29 settled before 2026-11-02.",
+   "lesson_id": "aabc631e2203634b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 25,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.133
+   ],
+   "claim": "0 of 25 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "a5fade695dc3d4a7"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 25,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.133
+   ],
+   "claim": "0 of 25 lost slips carried game_script_conflict.",
+   "lesson_id": "432326095d00233c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 25,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.133
+   ],
+   "claim": "0 of 25 lost slips carried leg_bloat.",
+   "lesson_id": "b84e00fac42940bd"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 25,
+   "rate": 0.2,
+   "wilson95": [
+    0.089,
+    0.391
+   ],
+   "claim": "5 of 25 lost slips carried redundant_exposure.",
+   "lesson_id": "af98bb15091a0e9e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 25,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.133
+   ],
+   "claim": "0 of 25 lost slips carried projection_miss.",
+   "lesson_id": "86e81e82154bb53c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "ef53c3d78f4373b4"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-02",
+   "evidence_as_of": "2026-10-29",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 31,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "9980186ca51eb968"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-11-13.",
+   "lesson_id": "366a4b42aa947888"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 5,
+   "n": 29,
+   "rate": 0.172,
+   "wilson95": [
+    0.076,
+    0.345
+   ],
+   "claim": "5+-leg slips won 5 of 29 settled before 2026-11-13.",
+   "lesson_id": "79bac658fd3f1972"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:unknown",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "claim": "unknown-leg slips won 0 of 2 settled before 2026-11-13.",
+   "lesson_id": "a9d006d4cfeacc59"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.125
+   ],
+   "claim": "0 of 27 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "8577d85f4cb583ae"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.125
+   ],
+   "claim": "0 of 27 lost slips carried game_script_conflict.",
+   "lesson_id": "2305117c217b5a32"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.125
+   ],
+   "claim": "0 of 27 lost slips carried leg_bloat.",
+   "lesson_id": "51f182e58d38c4ac"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 5,
+   "n": 27,
+   "rate": 0.185,
+   "wilson95": [
+    0.082,
+    0.367
+   ],
+   "claim": "5 of 27 lost slips carried redundant_exposure.",
+   "lesson_id": "af71bfdd0acb36b6"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.125
+   ],
+   "claim": "0 of 27 lost slips carried projection_miss.",
+   "lesson_id": "8bfb0b03c614e5fe"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "e07fa4e714fca386"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-13",
+   "evidence_as_of": "2026-11-02",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 34,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "18719f90240d1430"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-11-30.",
+   "lesson_id": "5b232c604be6ca85"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 6,
+   "n": 33,
+   "rate": 0.182,
+   "wilson95": [
+    0.086,
+    0.344
+   ],
+   "claim": "5+-leg slips won 6 of 33 settled before 2026-11-30.",
+   "lesson_id": "c5f91372b1fbdb3b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:unknown",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "claim": "unknown-leg slips won 0 of 2 settled before 2026-11-30.",
+   "lesson_id": "7a076749f0494fa7"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.114
+   ],
+   "claim": "0 of 30 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "13277c64463c9307"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.114
+   ],
+   "claim": "0 of 30 lost slips carried game_script_conflict.",
+   "lesson_id": "1ad3c3a651c544e4"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.114
+   ],
+   "claim": "0 of 30 lost slips carried leg_bloat.",
+   "lesson_id": "c554340e00b1703b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 7,
+   "n": 30,
+   "rate": 0.233,
+   "wilson95": [
+    0.118,
+    0.409
+   ],
+   "claim": "7 of 30 lost slips carried redundant_exposure.",
+   "lesson_id": "bee7dc10244c1e40"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    -0.0,
+    0.114
+   ],
+   "claim": "0 of 30 lost slips carried projection_miss.",
+   "lesson_id": "d05ce567953803c6"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "b4c320b636795124"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 64,
+   "n": 122,
+   "rate": 0.525,
+   "wilson95": [
+    0.437,
+    0.611
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 64 of 122.",
+   "lesson_id": "b5be810f0041ee39"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-11-30",
+   "evidence_as_of": "2026-11-13",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 39,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:unknown",
+   "metric": "leg hit rate",
+   "hit": 26,
+   "n": 30,
+   "rate": 0.867,
+   "wilson95": [
+    0.703,
+    0.947
+   ],
+   "claim": "Legs at cushion pregame:unknown hit 26 of 30.",
+   "lesson_id": "4643ab706a93e8fa"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:3",
+   "metric": "slip win rate",
+   "hit": 1,
+   "n": 1,
+   "rate": 1.0,
+   "wilson95": [
+    0.207,
+    1.0
+   ],
+   "claim": "3-leg slips won 1 of 1 settled before 2026-12-06.",
+   "lesson_id": "69d4cbd47e869439"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-12-06.",
+   "lesson_id": "84202ea48b85dca0"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 8,
+   "n": 39,
+   "rate": 0.205,
+   "wilson95": [
+    0.108,
+    0.355
+   ],
+   "claim": "5+-leg slips won 8 of 39 settled before 2026-12-06.",
+   "lesson_id": "1db1f1953a065d30"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:unknown",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "claim": "unknown-leg slips won 0 of 2 settled before 2026-12-06.",
+   "lesson_id": "6e9bfb736addddf2"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 34,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.102
+   ],
+   "claim": "0 of 34 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "c342a566c6f6e1c5"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 1,
+   "n": 34,
+   "rate": 0.029,
+   "wilson95": [
+    0.005,
+    0.149
+   ],
+   "claim": "1 of 34 lost slips carried game_script_conflict.",
+   "lesson_id": "71f698e9dec70633"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 34,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.102
+   ],
+   "claim": "0 of 34 lost slips carried leg_bloat.",
+   "lesson_id": "8d770d211d8eecae"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 7,
+   "n": 34,
+   "rate": 0.206,
+   "wilson95": [
+    0.103,
+    0.368
+   ],
+   "claim": "7 of 34 lost slips carried redundant_exposure.",
+   "lesson_id": "4312a74f23fa3103"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 34,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.102
+   ],
+   "claim": "0 of 34 lost slips carried projection_miss.",
+   "lesson_id": "beee8af33da670ce"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 0,
+   "n": 0,
+   "rate": "unknown",
+   "wilson95": "unknown",
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "e8f12dc3430de5ac"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 96,
+   "n": 160,
+   "rate": 0.6,
+   "wilson95": [
+    0.523,
+    0.673
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 96 of 160.",
+   "lesson_id": "4c81eda6abab0dd3"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-06",
+   "evidence_as_of": "2026-11-30",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 46,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:unknown",
+   "metric": "leg hit rate",
+   "hit": 28,
+   "n": 32,
+   "rate": 0.875,
+   "wilson95": [
+    0.719,
+    0.95
+   ],
+   "claim": "Legs at cushion pregame:unknown hit 28 of 32.",
+   "lesson_id": "1acba5bbf5f893c1"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:3",
+   "metric": "slip win rate",
+   "hit": 1,
+   "n": 1,
+   "rate": 1.0,
+   "wilson95": [
+    0.207,
+    1.0
+   ],
+   "claim": "3-leg slips won 1 of 1 settled before 2026-12-10.",
+   "lesson_id": "ab02358e3ff330ea"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-12-10.",
+   "lesson_id": "fe171ce15b140a58"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 8,
+   "n": 43,
+   "rate": 0.186,
+   "wilson95": [
+    0.097,
+    0.326
+   ],
+   "claim": "5+-leg slips won 8 of 43 settled before 2026-12-10.",
+   "lesson_id": "85811b2dc527611e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:unknown",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "claim": "unknown-leg slips won 0 of 2 settled before 2026-12-10.",
+   "lesson_id": "f8e8aa80bc57cd78"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 4,
+   "n": 38,
+   "rate": 0.105,
+   "wilson95": [
+    0.042,
+    0.241
+   ],
+   "claim": "4 of 38 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "5de13c33fbbef436"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 4,
+   "n": 38,
+   "rate": 0.105,
+   "wilson95": [
+    0.042,
+    0.241
+   ],
+   "claim": "4 of 38 lost slips carried game_script_conflict.",
+   "lesson_id": "7975716da72f9be6"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 38,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.092
+   ],
+   "claim": "0 of 38 lost slips carried leg_bloat.",
+   "lesson_id": "1b52a3e45cdbfa54"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 11,
+   "n": 38,
+   "rate": 0.289,
+   "wilson95": [
+    0.17,
+    0.448
+   ],
+   "claim": "11 of 38 lost slips carried redundant_exposure.",
+   "lesson_id": "15fe2c53c0ae0091"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 2,
+   "n": 38,
+   "rate": 0.053,
+   "wilson95": [
+    0.015,
+    0.173
+   ],
+   "claim": "2 of 38 lost slips carried projection_miss.",
+   "lesson_id": "7382dd2cf95bba3a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 3,
+   "n": 3,
+   "rate": 1.0,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "0ab431539331f5fe"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:ceiling",
+   "metric": "leg hit rate",
+   "hit": 14,
+   "n": 17,
+   "rate": 0.824,
+   "wilson95": [
+    0.59,
+    0.938
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:ceiling hit 14 of 17.",
+   "lesson_id": "9e1e8cee5f5c3861"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:floor",
+   "metric": "leg hit rate",
+   "hit": 1,
+   "n": 1,
+   "rate": 1.0,
+   "wilson95": [
+    0.207,
+    1.0
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:floor hit 1 of 1.",
+   "lesson_id": "8002800d7b826401"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:median",
+   "metric": "leg hit rate",
+   "hit": 3,
+   "n": 3,
+   "rate": 1.0,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:median hit 3 of 3.",
+   "lesson_id": "7088f36da8b09549"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 103,
+   "n": 172,
+   "rate": 0.599,
+   "wilson95": [
+    0.524,
+    0.669
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 103 of 172.",
+   "lesson_id": "d4b373865621b5af"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:floor",
+   "metric": "leg hit rate",
+   "hit": 3,
+   "n": 3,
+   "rate": 1.0,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "claim": "Legs at cushion pregame:floor hit 3 of 3.",
+   "lesson_id": "b78aea14efb39e9e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:median",
+   "metric": "leg hit rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "Legs at cushion pregame:median hit 0 of 1.",
+   "lesson_id": "b728636808e0112e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-10",
+   "evidence_as_of": "2026-12-06",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 51,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:unknown",
+   "metric": "leg hit rate",
+   "hit": 31,
+   "n": 37,
+   "rate": 0.838,
+   "wilson95": [
+    0.689,
+    0.923
+   ],
+   "claim": "Legs at cushion pregame:unknown hit 31 of 37.",
+   "lesson_id": "0f5e9a12773c0d7e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:3",
+   "metric": "slip win rate",
+   "hit": 1,
+   "n": 1,
+   "rate": 1.0,
+   "wilson95": [
+    0.207,
+    1.0
+   ],
+   "claim": "3-leg slips won 1 of 1 settled before 2026-12-13.",
+   "lesson_id": "70fde8a3e864ab8b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:4",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793
+   ],
+   "claim": "4-leg slips won 0 of 1 settled before 2026-12-13.",
+   "lesson_id": "f4ebca2118ab826f"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:5+",
+   "metric": "slip win rate",
+   "hit": 8,
+   "n": 49,
+   "rate": 0.163,
+   "wilson95": [
+    0.085,
+    0.29
+   ],
+   "claim": "5+-leg slips won 8 of 49 settled before 2026-12-13.",
+   "lesson_id": "700c8e6c2e928460"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "leg_count_win_rate:unknown",
+   "metric": "slip win rate",
+   "hit": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "claim": "unknown-leg slips won 0 of 2 settled before 2026-12-13.",
+   "lesson_id": "ea1b87244420f21f"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:over_reach_vs_projection",
+   "metric": "share of lost slips carrying the label",
+   "hit": 7,
+   "n": 44,
+   "rate": 0.159,
+   "wilson95": [
+    0.079,
+    0.294
+   ],
+   "claim": "7 of 44 lost slips carried over_reach_vs_projection.",
+   "lesson_id": "2b5fe657a5aac94e"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:game_script_conflict",
+   "metric": "share of lost slips carrying the label",
+   "hit": 4,
+   "n": 44,
+   "rate": 0.091,
+   "wilson95": [
+    0.036,
+    0.212
+   ],
+   "claim": "4 of 44 lost slips carried game_script_conflict.",
+   "lesson_id": "81297e61d107579c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:leg_bloat",
+   "metric": "share of lost slips carrying the label",
+   "hit": 0,
+   "n": 44,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.08
+   ],
+   "claim": "0 of 44 lost slips carried leg_bloat.",
+   "lesson_id": "3729544095284971"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:redundant_exposure",
+   "metric": "share of lost slips carrying the label",
+   "hit": 17,
+   "n": 44,
+   "rate": 0.386,
+   "wilson95": [
+    0.257,
+    0.534
+   ],
+   "claim": "17 of 44 lost slips carried redundant_exposure.",
+   "lesson_id": "f644e2e808f412d9"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "loss_bucket_share:projection_miss",
+   "metric": "share of lost slips carrying the label",
+   "hit": 6,
+   "n": 44,
+   "rate": 0.136,
+   "wilson95": [
+    0.064,
+    0.267
+   ],
+   "claim": "6 of 44 lost slips carried projection_miss.",
+   "lesson_id": "bb27043bafa96d6b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "structure_vs_projection",
+   "metric": "structural primary among classified losses",
+   "hit": 4,
+   "n": 4,
+   "rate": 1.0,
+   "wilson95": [
+    0.51,
+    1.0
+   ],
+   "claim": "Share of fully-projected lost slips whose primary cause was structural.",
+   "lesson_id": "33c1f75b7acc2158"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:ceiling",
+   "metric": "leg hit rate",
+   "hit": 15,
+   "n": 18,
+   "rate": 0.833,
+   "wilson95": [
+    0.608,
+    0.942
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:ceiling hit 15 of 18.",
+   "lesson_id": "8dea649b82ef4fe1"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:floor",
+   "metric": "leg hit rate",
+   "hit": 8,
+   "n": 10,
+   "rate": 0.8,
+   "wilson95": [
+    0.49,
+    0.943
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:floor hit 8 of 10.",
+   "lesson_id": "c974e5167d6e112b"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:median",
+   "metric": "leg hit rate",
+   "hit": 3,
+   "n": 4,
+   "rate": 0.75,
+   "wilson95": [
+    0.301,
+    0.954
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:median hit 3 of 4.",
+   "lesson_id": "0153bb8686df4b8a"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:live_or_unknown_timing:unknown",
+   "metric": "leg hit rate",
+   "hit": 109,
+   "n": 181,
+   "rate": 0.602,
+   "wilson95": [
+    0.529,
+    0.671
+   ],
+   "claim": "Legs at cushion live_or_unknown_timing:unknown hit 109 of 181.",
+   "lesson_id": "a84e0150eef0fd9d"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:ceiling",
+   "metric": "leg hit rate",
+   "hit": 0,
+   "n": 3,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "claim": "Legs at cushion pregame:ceiling hit 0 of 3.",
+   "lesson_id": "b77c82054061189c"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:floor",
+   "metric": "leg hit rate",
+   "hit": 7,
+   "n": 9,
+   "rate": 0.778,
+   "wilson95": [
+    0.453,
+    0.937
+   ],
+   "claim": "Legs at cushion pregame:floor hit 7 of 9.",
+   "lesson_id": "2fd9b589b6485728"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:median",
+   "metric": "leg hit rate",
+   "hit": 1,
+   "n": 2,
+   "rate": 0.5,
+   "wilson95": [
+    0.095,
+    0.905
+   ],
+   "claim": "Legs at cushion pregame:median hit 1 of 2.",
+   "lesson_id": "523c5a1345114250"
+  },
+  {
+   "namespace": "slip_construction",
+   "as_of": "2026-12-13",
+   "evidence_as_of": "2026-12-10",
+   "status": "quarantined",
+   "shadow": true,
+   "applies_to": "slip_builder_rules_only",
+   "projection_weights_touched": false,
+   "projection_ready": false,
+   "train_slips_n": 57,
+   "promotion_rule": {
+    "min_walk_forward_test_slips": 30,
+    "min_test_dates": 4,
+    "direction_must_hold_on_share_of_dates": 0.75,
+    "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+    "auto_promote": false
+   },
+   "key": "cushion_hit_rate:pregame:unknown",
+   "metric": "leg hit rate",
+   "hit": 39,
+   "n": 49,
+   "rate": 0.796,
+   "wilson95": [
+    0.664,
+    0.885
+   ],
+   "claim": "Legs at cushion pregame:unknown hit 39 of 49.",
+   "lesson_id": "bbe10569167f9529"
+  }
+ ]
+}
