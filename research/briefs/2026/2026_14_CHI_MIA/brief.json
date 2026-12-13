@@ -1,0 +1,500 @@
+{
+ "game_id": "2026_14_CHI_MIA",
+ "made_utc": "2026-12-13T16:51:47+00:00",
+ "board_built_utc": "2026-12-13T14:38:44+00:00",
+ "game": {
+  "game_id": "2026_14_CHI_MIA",
+  "season": 2026,
+  "week": 14,
+  "away": "CHI",
+  "home": "MIA",
+  "date": "2026-12-13",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "MIA00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 7,
+  "division_game": false,
+  "listed_qbs": {
+   "CHI": "Caleb Williams",
+   "MIA": "Kyle McCord"
+  },
+  "coaches": {
+   "CHI": "Ben Johnson",
+   "MIA": "Jeff Hafley"
+  }
+ },
+ "implied_points": {
+  "MIA": 11.25,
+  "CHI": 28.25
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 16.5,
+  "total": 39.5,
+  "moneyline": {
+   "CHI": -1880.0,
+   "MIA": 1000.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 18.0,
+   "precip_pct_max": 24,
+   "retrieved_utc": "2026-12-13T14:37:10+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: observed wind 18 mph (board had 18). Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 18.0,
+   "precip_pct_max": 24,
+   "summary": "Slight Chance Rain Showers"
+  },
+  "observed_now": {
+   "station": "KHWO",
+   "at": "2026-12-13T15:53:00+00:00",
+   "text": "Mostly Cloudy",
+   "wind_mph": 18.3
+  }
+ },
+ "inactives_used": {},
+ "availability": [
+  {
+   "team": "CHI",
+   "player": "D'Andre Swift",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Knee): confirm he is active"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "MIA",
+   "man_rate": 0.137,
+   "zone_rate": 0.768,
+   "two_high_rate": 0.515,
+   "coverage_season": 2026,
+   "blitz_rate": 0.183,
+   "blitz_rank": 32,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 0,
+    "by_week": [
+     0.26,
+     0.32,
+     0.12,
+     0.26,
+     0.24,
+     0.12,
+     0.08,
+     0.17,
+     0.12
+    ],
+    "low": 0.077,
+    "high": 0.32,
+    "man_rate": 0.138,
+    "pressure_rate": 0.286,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 16,
+   "pass_yards_rank": 13,
+   "wr_rank": 20,
+   "te_rank": 3,
+   "rb_rush_rank": 27,
+   "separation": {
+    "vs_norm_yards": 0.47,
+    "rank": 32,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Chris Johnson",
+     "pos": "CB",
+     "yards": 367,
+     "targets": 36,
+     "grade": "target"
+    },
+    {
+     "player": "Jason Marshall",
+     "pos": "?",
+     "yards": 259,
+     "targets": 32,
+     "grade": "target"
+    },
+    {
+     "player": "Jacob Rodriguez",
+     "pos": "LB",
+     "yards": 239,
+     "targets": 37,
+     "grade": "target"
+    }
+   ]
+  },
+  {
+   "defense": "CHI",
+   "man_rate": 0.248,
+   "zone_rate": 0.698,
+   "two_high_rate": 0.486,
+   "coverage_season": 2026,
+   "blitz_rate": 0.329,
+   "blitz_rank": 12,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 4,
+    "by_week": [
+     0.35,
+     0.5,
+     0.39,
+     0.22,
+     0.29,
+     0.51,
+     0.37,
+     0.15,
+     0.25
+    ],
+    "low": 0.154,
+    "high": 0.513,
+    "man_rate": 0.284,
+    "pressure_rate": 0.306,
+    "weeks": "1-9",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 10,
+   "pass_yards_rank": 26,
+   "wr_rank": 24,
+   "te_rank": 16,
+   "rb_rush_rank": 11,
+   "separation": {
+    "vs_norm_yards": -0.25,
+    "rank": 5,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Jaylon Johnson",
+     "pos": "CB",
+     "yards": 316,
+     "targets": 38,
+     "grade": "neutral"
+    },
+    {
+     "player": "Devin Bush Jr.",
+     "pos": "?",
+     "yards": 191,
+     "targets": 34,
+     "grade": "avoid"
+    },
+    {
+     "player": "Tyrique Stevenson",
+     "pos": "CB",
+     "yards": 191,
+     "targets": 28,
+     "grade": "neutral"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "CHI",
+   "player": "Kyle Monangai",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 79.5,
+   "side": "Under",
+   "p_model": 0.946,
+   "p_market": 0.5,
+   "p_blend": 0.807,
+   "rank_score": 0.777,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIA",
+   "player": "Greg Dulcich",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.606,
+   "p_market": 0.583,
+   "p_blend": 0.594,
+   "rank_score": 0.594,
+   "model_shift_removed": -0.053,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Sam Roush",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.632,
+   "p_market": 0.49,
+   "p_blend": 0.562,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Stephen Carlson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.624,
+   "p_market": 0.495,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": -0.053,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIA",
+   "player": "Caleb Douglas",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 47.5,
+   "side": "Over",
+   "p_model": 0.593,
+   "p_market": 0.5,
+   "p_blend": 0.547,
+   "rank_score": 0.547,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "MIA",
+   "player": "Caleb Douglas",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.541,
+   "p_market": 0.545,
+   "p_blend": 0.543,
+   "rank_score": 0.543,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Rome Odunze",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.553,
+   "p_market": 0.518,
+   "p_blend": 0.536,
+   "rank_score": 0.536,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Rome Odunze",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 51.5,
+   "side": "Over",
+   "p_model": 0.572,
+   "p_market": 0.5,
+   "p_blend": 0.536,
+   "rank_score": 0.536,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "CHI",
+   "player": "Kalif Raymond",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.581,
+   "p_market": 0.544,
+   "p_blend": 0.563,
+   "rank_score": 0.533,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Luther Burden III",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.599,
+   "p_market": 0.5,
+   "p_blend": 0.55,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIA",
+   "player": "Greg Dulcich",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 25.5,
+   "side": "Over",
+   "p_model": 0.537,
+   "p_market": 0.5,
+   "p_blend": 0.518,
+   "rank_score": 0.518,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "MIA",
+   "player": "Kevin Coleman Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.486,
+   "p_market": 0.546,
+   "p_blend": 0.516,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "MIA",
+   "player": "Jaylen Wright",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.457,
+   "p_market": 0.575,
+   "p_blend": 0.516,
+   "rank_score": 0.516,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Zavion Thomas",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.496,
+   "p_market": 0.511,
+   "p_blend": 0.504,
+   "rank_score": 0.504,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Luther Burden III",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 56.5,
+   "side": "Under",
+   "p_model": 0.55,
+   "p_market": 0.503,
+   "p_blend": 0.526,
+   "rank_score": 0.496,
+   "model_shift_removed": 0.0,
+   "books": 9,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "team": "CHI",
+   "player": "Kyle Monangai",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 79.5,
+   "side": "Under",
+   "p_model": 0.946,
+   "p_market": 0.5,
+   "p_blend": 0.807,
+   "rank_score": 0.777,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "MIA",
+   "player": "Greg Dulcich",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.606,
+   "p_market": 0.583,
+   "p_blend": 0.594,
+   "rank_score": 0.594,
+   "model_shift_removed": -0.053,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Sam Roush",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.632,
+   "p_market": 0.49,
+   "p_blend": 0.562,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.053,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "CHI",
+   "player": "Stephen Carlson",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.624,
+   "p_market": 0.495,
+   "p_blend": 0.561,
+   "rank_score": 0.561,
+   "model_shift_removed": -0.053,
+   "books": 8,
+   "flags": []
+  }
+ ]
+}
