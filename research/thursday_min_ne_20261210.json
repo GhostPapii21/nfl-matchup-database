@@ -1,0 +1,25 @@
+{
+  "schema": "thursday-pregame-readiness/1",
+  "matchup": "Minnesota Vikings vs New England Patriots",
+  "date": "2026-12-10",
+  "projection_ready": false,
+  "simulation_100k_ran": false,
+  "simulation_reason": "No local schedule row names this game, numpy and pandas are not installed in this runner, and a 100,000-trial sim was not started. This file does not claim a distribution.",
+  "site": "not in the local schedule file, so home and away are not asserted",
+  "as_of_week": 14,
+  "source": "research/positional_memory_2026.json from official game books",
+  "accepted_adjustment": "Receivers only, last 5 games of yards the defense already allowed. Chosen on earlier weeks and still 1.7 yards closer on 97 holdout player-games. Tight ends and backs are recalled and do not change the number.",
+  "defenses": {
+    "MIN": {"games": 11, "wr_yards": 96.2, "te_yards": 29.4, "rb_rush_yards": 63.2},
+    "NE": {"games": 11, "wr_yards": 126.5, "te_yards": 29.8, "rb_rush_yards": 66.5}
+  },
+  "remembered_players": {
+    "MIN:J.Jefferson": {"position": "WR", "rec_yards_per_game": 62.7, "targets_per_game": 8.6},
+    "MIN:A.Jones": {"position": "RB", "rush_yards_per_game": 53.7, "rec_yards_per_game": 11.5},
+    "NE:R.Stevenson": {"position": "RB", "rush_yards_per_game": 46.5, "rec_yards_per_game": 26.4}
+  },
+  "not_in_books": ["current Thursday injury report", "yards before contact", "coverage assignment", "coach plan"],
+  "lesson_recall": "Required before an enabled sim adjustment. Not attached here because no forecast was issued.",
+  "weather": "not fetched for this kickoff",
+  "market_collection": "not run for this kickoff"
+}

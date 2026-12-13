@@ -517,6 +517,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             require_validated_activation=require_official_kickoff,
         )
         cfg["lesson_draw"] = draw_for(draw_receipts, feats)
+        cfg["shared_intelligence_recall"] = {"lesson_recall": lesson_recall, "forecast_at": forecast_at,
+                                              "kickoff": kickoff}
     calib = load_calib()
     calib_gate=CG.calibration_eligibility(calib,E.ENGINE_VERSION,
         kickoff_utc=kickoff if require_lesson_recall else (board.get("weather") or {}).get("kickoff_utc"))
@@ -719,6 +721,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         meta["lesson_recall"] = lesson_recall
         meta["lesson_draw"] = cfg.get("lesson_draw")
         meta["lesson_draw_recall"] = draw_receipts
+        meta["shared_intelligence"] = run.get("shared_intelligence")
         meta["projection_ready"] = False
     if paired_archive_path is not None:
         meta["paired_archive"] = paired_archive.write(
