@@ -1,6 +1,6 @@
 # Game-day brief: CHI at MIA (2026-12-13 13:00 ET)
 
-Made 2026-12-13T16:51:47+00:00 from the board built 2026-12-13T14:38:44+00:00. Projected score: MIA 11.25, CHI 28.25. Spread (home) 16.5, total 39.5. Research only.
+Made 2026-12-13T17:06:33+00:00 from the board built 2026-12-13T14:38:44+00:00. Projected score: MIA 11.25, CHI 28.25. Spread (home) 16.5, total 39.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 18.0 mph, rain chance up to 24% (forecast 2026-12-13T14:37:10+00:00).
