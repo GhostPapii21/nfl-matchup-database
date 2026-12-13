@@ -1,6 +1,6 @@
 # Week 14 Sunday slate breakdown (2026-12-13)
 
-Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-13T14:42:46+00:00 from data through 2026-12-11T05:45:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -49,47 +49,47 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## CHI @ MIA
 
-**Weather:** NWS forecast; wind 20.0 mph, gust 31.1 mph, temperature low 81 F, precipitation chance 32%. Adjustment eligibility: existing_validated_wind_rule; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 18.0 mph, gust 31.1 mph, temperature low 81 F, precipitation chance 24%. Adjustment eligibility: existing_validated_wind_rule; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: MIA +15.5, total 40.5. Wind: 20.0 mph (NWS forecast).
-- CHI: sim points 17 / 24 / 31 (market implied 28.0), plays 57 / 62 / 66, 3rd-down conv 39%, three-and-out rate 23%.
-  - Wind effect applied to CHI passing: deep x0.87, yards/att x0.92 from 70 team-games.
-- MIA: sim points 10 / 17 / 23 (market implied 12.5), plays 51 / 55 / 59, 3rd-down conv 31%, three-and-out rate 31%.
-  - Wind effect applied to MIA passing: deep x0.87, yards/att x0.92 from 70 team-games.
+- Market: MIA +15.5, total 40.5. Wind: 18.0 mph (NWS forecast).
+- CHI: sim points 20 / 24 / 31 (market implied 28.0), plays 57 / 62 / 66, 3rd-down conv 39%, three-and-out rate 24%.
+  - Wind effect applied to CHI passing: deep x0.94, yards/att x0.93 from 342 team-games.
+- MIA: sim points 12 / 17 / 24 (market implied 12.5), plays 51 / 55 / 60, 3rd-down conv 31%, three-and-out rate 31%.
+  - Wind effect applied to MIA passing: deep x0.94, yards/att x0.93 from 342 team-games.
 
 ### Trench, blitz and QB pressure battle
 
 - CHI offense (C.Williams): MIA is a 4-man front (5+ rushers 22%, 4-man sack/hit 14%, 76.8% zone / 51.5% two-high (Sharp snapshot)); C.Williams (pocket, slow, 3.234s to throw) stalls vs the blitz. Sim: faces 5+ on 22% of dropbacks, sack/hit 13%, sacks 1 / 2 / 3.
-- MIA offense (K.McCord): CHI is a balanced front (5+ rushers 35%, 4-man sack/hit 14%, 69.8% zone / 48.6% two-high (Sharp snapshot)); K.McCord (pocket, average, 2.936s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 35% of dropbacks, sack/hit 19%, sacks 2 / 3 / 5.
+- MIA offense (K.McCord): CHI is a balanced front (5+ rushers 35%, 4-man sack/hit 14%, 69.8% zone / 48.6% two-high (Sharp snapshot)); K.McCord (pocket, average, 2.936s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 34% of dropbacks, sack/hit 19%, sacks 2 / 3 / 5.
 
 ### Spatial and route matchup edges
 
 - CHI target zones in sim: R_SHORT 20%, L_SHORT 13%, M_SHORT 12%, R_INT 10%. Short/behind-LOS share of throws under stress 60%.
-- MIA target zones in sim: L_SHORT 20%, R_SHORT 20%, L_INT 9%, R_DEEP 9%. Short/behind-LOS share of throws under stress 61%.
+- MIA target zones in sim: L_SHORT 20%, R_SHORT 19%, R_DEEP 9%, L_INT 9%. Short/behind-LOS share of throws under stress 60%.
 
 ### Player projections and takeaways
 
 | Player | Pos | Line (P25 / P50 / P75) | Season avg | FanDuel line -> blend | Tags | Why |
 |---|---|---|---|---|---|---|
-| C.Williams (CHI) | QB | pass 222 / 263 / 305; rush 0 / 0 / 3 | 256.222 |  | WEATHER_CAPPED (unproven) | forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70). |
-| D.Swift (CHI) | RB | rush 18 / 30 / 45; rec 7 / 17 / 29 | 60.583 |  | BREAKOUT_SPOT (unproven) | CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
-| K.Monangai (CHI) | RB | rush 24 / 39 / 59; rec 0 / 4 / 14 | 58.857 |  | BREAKOUT_SPOT (unproven) | CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
-| L.Burden (CHI) | WR | rec yds 24 / 42 / 64; catches 3 / 4 / 5 | 61.083 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| R.Odunze (CHI) | WR | rec yds 21 / 39 / 63; catches 2 / 3 / 4 | 65.75 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| C.Loveland (CHI) | TE | rec yds 17 / 32 / 52; catches 2 / 3 / 4 | 36.091 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| R.Johnson (CHI) | RB | rush 7 / 16 / 26; rec 0 / 9 / 21 | 20.6 |  |  | Usage-driven: no matchup edge fired. |
-| K.Raymond (CHI) | WR | rec yds 12 / 24 / 41; catches 1 / 3 / 4 | 27.667 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| S.Carlson (CHI) | TE | rec yds 5 / 15 / 30; catches 1 / 2 / 3 | 20.0 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| C.Williams (CHI) | QB | pass 226 / 270 / 312; rush 0 / 0 / 3 | 256.222 |  | WEATHER_CAPPED (unproven) | forecast wind 18 mph; historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342). |
+| K.Monangai (CHI) | RB | rush 23 / 39 / 58; rec 0 / 5 / 14 | 58.857 |  | BREAKOUT_SPOT (unproven) | CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
+| D.Swift (CHI) | RB | rush 17 / 29 / 44; rec 6 / 16 / 28 | 60.583 |  | BREAKOUT_SPOT (unproven) | CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
+| L.Burden (CHI) | WR | rec yds 24 / 41 / 64; catches 2 / 4 / 5 | 61.083 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| R.Odunze (CHI) | WR | rec yds 22 / 42 / 65; catches 2 / 3 / 4 | 65.75 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| C.Loveland (CHI) | TE | rec yds 16 / 33 / 52; catches 2 / 3 / 4 | 36.091 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| R.Johnson (CHI) | RB | rush 7 / 15 / 26; rec 0 / 10 / 22 | 20.6 |  |  | Usage-driven: no matchup edge fired. |
+| K.Raymond (CHI) | WR | rec yds 13 / 26 / 44; catches 2 / 3 / 4 | 27.667 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| S.Carlson (CHI) | TE | rec yds 5 / 16 / 30; catches 1 / 2 / 3 | 20.0 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
 | S.Ahmed (CHI) | RB | rush 4 / 11 / 20; rec 0 / 0 / 0 | 36.0 |  |  | Usage-driven: no matchup edge fired. |
-| K.McCord (MIA) | QB | pass 170 / 210 / 251; rush 0 / 0 / 6 | 172.75 |  | WEATHER_CAPPED (unproven) | forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70). |
-| O.Gordon (MIA) | RB | rush 34 / 52 / 76; rec 6 / 15 / 26 | 64.091 |  | SCRIPT_LIMITED (unproven) | MIA is a +15.5 underdog; trailing scripts cut early-down rushing; carries move to passes. |
-| C.Douglas (MIA) | WR | rec yds 26 / 47 / 70; catches 2 / 3 / 5 | 57.333 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| G.Dulcich (MIA) | TE | rec yds 12 / 25 / 42; catches 2 / 3 / 4 | 31.818 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| C.Bell (MIA) | WR | rec yds 7 / 21 / 42; catches 1 / 2 / 3 | 19.364 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| K.Coleman (MIA) | WR | rec yds 9 / 21 / 41; catches 1 / 2 / 3 | 9.727 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
-| J.Wright (MIA) | RB | rush 5 / 12 / 22; rec 0 / 9 / 18 | 5.0 |  |  | Usage-driven: no matchup edge fired. |
+| K.McCord (MIA) | QB | pass 178 / 217 / 256; rush 0 / 0 / 7 | 172.75 |  | WEATHER_CAPPED (unproven) | forecast wind 18 mph; historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342). |
+| O.Gordon (MIA) | RB | rush 34 / 52 / 77; rec 6 / 14 / 27 | 64.091 |  | SCRIPT_LIMITED (unproven) | MIA is a +15.5 underdog; trailing scripts cut early-down rushing; carries move to passes. |
+| C.Douglas (MIA) | WR | rec yds 27 / 49 / 73; catches 2 / 3 / 5 | 57.333 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| K.Coleman (MIA) | WR | rec yds 10 / 23 / 42; catches 1 / 2 / 3 | 9.727 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| C.Bell (MIA) | WR | rec yds 7 / 22 / 43; catches 1 / 2 / 3 | 19.364 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| G.Dulcich (MIA) | TE | rec yds 13 / 26 / 43; catches 2 / 3 / 4 | 31.818 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| J.Wright (MIA) | RB | rush 4 / 11 / 21; rec 0 / 9 / 19 | 5.0 |  |  | Usage-driven: no matchup edge fired. |
 
 ## DEN @ NYJ
 
@@ -178,7 +178,7 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## IND @ PHI
 
-**Weather:** NWS forecast; wind 10.0 mph, gust 17.3 mph, temperature low 55 F, precipitation chance 2%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 10.0 mph, gust 18.4 mph, temperature low 54 F, precipitation chance 2%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
@@ -217,11 +217,11 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## KC @ CIN
 
-**Weather:** NWS forecast; wind 3.0 mph, gust 10.4 mph, temperature low 48 F, precipitation chance 88%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 2.0 mph, gust 8.1 mph, temperature low 49 F, precipitation chance 96%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: CIN +2.5, total 47.5. Wind: 3.0 mph (NWS forecast).
+- Market: CIN +2.5, total 47.5. Wind: 2.0 mph (NWS forecast).
 - KC: sim points 20 / 24 / 31 (market implied 25.0), plays 55 / 59 / 64, 3rd-down conv 37%, three-and-out rate 24%.
 - CIN: sim points 17 / 23 / 28 (market implied 22.5), plays 56 / 60 / 65, 3rd-down conv 37%, three-and-out rate 25%.
 
@@ -257,7 +257,7 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## NO @ CAR
 
-**Weather:** NWS forecast; wind 5.0 mph, gust 9.2 mph, temperature low 58 F, precipitation chance 25%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 5.0 mph, gust 10.4 mph, temperature low 58 F, precipitation chance 32%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
@@ -423,7 +423,7 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## LA @ SF
 
-**Weather:** NWS forecast; wind 7.0 mph, gust 11.5 mph, temperature low 57 F, precipitation chance 0%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 7.0 mph, gust 11.5 mph, temperature low 57 F, precipitation chance 1%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
@@ -462,7 +462,7 @@ Built 2026-12-13T06:02:30+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## NYG @ SEA
 
-**Weather:** NWS forecast; wind 5.0 mph, gust 9.2 mph, temperature low 46 F, precipitation chance 84%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 5.0 mph, gust 9.2 mph, temperature low 47 F, precipitation chance 83%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
