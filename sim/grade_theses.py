@@ -60,6 +60,46 @@ def observed_mechanisms(plays_g: pd.DataFrame, team: str, points: float | None) 
             "plays": float(len(o)), "points": points}
 
 
+def _grade_weather_observation(weather_evidence: dict, observed: dict, kickoff=None) -> list[dict]:
+    rows = []
+    retrieved = weather_evidence.get("retrieved_at")
+    if not weather_evidence.get("point_in_time_validated") or not retrieved or kickoff is None:
+        return rows
+    retrieved_ts, kickoff_ts = pd.Timestamp(retrieved), pd.Timestamp(kickoff)
+    retrieved_ts = retrieved_ts.tz_localize("UTC") if retrieved_ts.tzinfo is None else retrieved_ts
+    kickoff_ts = kickoff_ts.tz_localize("UTC") if kickoff_ts.tzinfo is None else kickoff_ts
+    if not retrieved_ts < kickoff_ts:
+        return rows
+    if weather_evidence.get("indoor") is False:
+        predicted, actual = weather_evidence.get("wind_mph_max"), observed.get("wind_mph")
+        if predicted is not None and actual is not None:
+            p_hi, o_hi = float(predicted) >= 15, float(actual) >= 15
+            rows.append({"metric": "wind_15_mph_threshold", "predicted": p_hi, "observed": o_hi,
+                         "hit": p_hi == o_hi, "error": abs(float(predicted) - float(actual))})
+    chance, precip = weather_evidence.get("precipitation_chance_pct_max"), observed.get("precipitation")
+    if chance is not None and precip is not None:
+        probability = max(0.0, min(1.0, float(chance) / 100.0))
+        outcome = bool(precip)
+        rows.append({"metric": "precipitation_brier", "predicted_probability": probability,
+                     "observed": outcome, "brier_score": (probability - float(outcome)) ** 2})
+    return rows
+
+
+def observed_weather(plays_g: pd.DataFrame) -> dict:
+    """Return available game-level observed weather; never replace missing values with zero."""
+    out = {}
+    for col, key in (("wx_wind", "wind_mph"), ("wx_temp", "temperature_f"), ("wx_precip", "precipitation")):
+        if col not in plays_g:
+            continue
+        values = plays_g[col].dropna()
+        if len(values):
+            value = values.iloc[0]
+            out[key] = bool(value) if key == "precipitation" else float(value)
+    if "indoor" in plays_g and plays_g.indoor.notna().any():
+        out["indoor"] = bool(plays_g.indoor.dropna().iloc[0])
+    return out
+
+
 def _graded_keys(ledger: str) -> set:
     if not os.path.exists(ledger):
         return set()
@@ -91,6 +131,19 @@ def grade_week(week: int, *, root: str = THESES, ledger: str = LEDGER_FILE, now=
                  D.TEAM_ALIAS.get(g.away_team, g.away_team): g.away_score}
         base = {"thesis": os.path.basename(f), "game_id": gid, "graded_at": now.isoformat(), "source": "live",
                 "thesis_created_at": th["created_at"], "kickoff_ts": th["kickoff_ts"]}
+        weather_forecast = th.get("weather") or {}
+        actual_weather = observed_weather(pg)
+        for wx in _grade_weather_observation(weather_forecast, actual_weather, th["kickoff_ts"]):
+            key = f"{base['thesis']}|weather|{wx['metric']}"
+            if key in done:
+                continue
+            row = {**base, "key": key, "kind": f"weather:{wx['metric']}", "domain": "weather",
+                   "subject": gid, **wx, "forecast_retrieved_at": weather_forecast.get("retrieved_at"),
+                   "forecast_source": weather_forecast.get("source"),
+                   "forecast_source_url": weather_forecast.get("source_url"),
+                   "actual_weather_source": "nflverse PBP weather fields",
+                   "actual_data_available_at": str(pg.avail_ts.max()), "source": "live"}
+            new.append(row)
         for team, T in th["teams"].items():
             obs = observed_mechanisms(pg, team, None if pd.isna(score.get(team)) else float(score[team]))
             for mech, val in obs.items():
@@ -146,7 +199,9 @@ def grade_week(week: int, *, root: str = THESES, ledger: str = LEDGER_FILE, now=
 
 def domain_grades(ledger: str = LEDGER_FILE, out: str = DOMAIN_FILE) -> dict:
     rows = [json.loads(l) for l in open(ledger)] if os.path.exists(ledger) else []
-    agg = defaultdict(lambda: {"band_n": 0, "band_hits": 0, "edge_n": 0, "edge_hits": 0})
+    agg = defaultdict(lambda: {"band_n": 0, "band_hits": 0, "edge_n": 0, "edge_hits": 0,
+                               "weather_brier_n": 0, "weather_brier_sum": 0.0,
+                               "weather_threshold_n": 0, "weather_threshold_hits": 0})
     for r in rows:
         if r.get("source") != "live":
             continue
@@ -157,11 +212,21 @@ def domain_grades(ledger: str = LEDGER_FILE, out: str = DOMAIN_FILE) -> dict:
         if r.get("hit") is not None:
             a["edge_n"] += 1
             a["edge_hits"] += int(r["hit"])
+        if r.get("brier_score") is not None:
+            a["weather_brier_n"] += 1
+            a["weather_brier_sum"] += float(r["brier_score"])
+        if r.get("metric") == "wind_15_mph_threshold" and r.get("hit") is not None:
+            a["weather_threshold_n"] += 1
+            a["weather_threshold_hits"] += int(bool(r["hit"]))
     res = {"schema": "domain-intelligence/1", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "note": "band rate should sit near 0.50 (P25-P75); edge rate must beat its backtest control to count",
            "domains": {}}
     for d, a in sorted(agg.items()):
-        res["domains"][d] = {**a, "band_rate": round(a["band_hits"] / a["band_n"], 3) if a["band_n"] else None,
+        res["domains"][d] = {**a, "weather_brier": round(a["weather_brier_sum"] / a["weather_brier_n"], 4)
+                             if a["weather_brier_n"] else None,
+                             "weather_threshold_accuracy": round(a["weather_threshold_hits"] / a["weather_threshold_n"], 3)
+                             if a["weather_threshold_n"] else None,
+                             "band_rate": round(a["band_hits"] / a["band_n"], 3) if a["band_n"] else None,
                              "edge_rate": round(a["edge_hits"] / a["edge_n"], 3) if a["edge_n"] else None,
                              "verdict": ("too_small" if a["band_n"] + a["edge_n"] < 30 else
                                          "bands_too_narrow" if a["band_n"] and a["band_hits"] / a["band_n"] < 0.4 else
