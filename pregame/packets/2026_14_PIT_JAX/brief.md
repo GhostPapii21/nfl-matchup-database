@@ -4,89 +4,89 @@
 
 Market (schedule consensus, not a timestamped quote): JAX -6.5, total 37.5.
 
-Generated 2026-12-13T05:57:36+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-13T14:38:02+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-13T05:57:33+00:00 UTC. At kickoff: 68 F, wind 10 mph SW, 99% chance of precipitation, Showers And Thunderstorms. During the game: low 64 F, wind up to 10 mph, precipitation chance up to 99%. Roof: outdoors. Flags: PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-13T14:37:59+00:00 UTC. At kickoff: 68 F, wind 10 mph SW, 99% chance of precipitation, Showers And Thunderstorms. During the game: low 64 F, wind up to 10 mph, precipitation chance up to 99%. Roof: outdoors. Flags: PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-13T05:50:55Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-13T14:31:17Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | JAX -6.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-13T05:50:55+00:00 |
-| spread | pinnacle | JAX -6.5 | -109 | -103 | 50.7% | 49.3% | 2.9% | 2026-12-13T05:50:55+00:00 |
-| spread | consensus | JAX -6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| spread | draftkings | JAX -6.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-13T05:50:55+00:00 |
-| spread | betrivers | JAX -6.5 | -108 | -113 | 49.5% | 50.5% | 5.0% | 2026-12-13T05:50:55+00:00 |
-| spread | betmgm | JAX -6.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-13T05:50:55+00:00 |
-| spread | bet365 | JAX -6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| spread | williamhill_us | JAX -6.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-13T05:50:55+00:00 |
-| spread | open | JAX -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| total | fanduel | Over 37.5 | -111 | -115 | 49.6% | 50.4% | 6.1% | 2026-12-13T05:50:55+00:00 |
-| total | pinnacle | Over 38 | -107 | -109 | 49.8% | 50.2% | 3.8% | 2026-12-13T05:50:55+00:00 |
-| total | consensus | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| total | draftkings | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-13T05:50:55+00:00 |
-| total | betrivers | Over 37.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-13T05:50:55+00:00 |
-| total | betmgm | Over 37.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-13T05:50:55+00:00 |
-| total | bet365 | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| total | williamhill_us | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-13T05:50:55+00:00 |
-| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
-| moneyline | fanduel | JAX | -320 | +260 | 73.3% | 26.7% | 4.0% | 2026-12-13T05:50:55+00:00 |
-| moneyline | pinnacle | JAX | -285 | +240 | 71.6% | 28.4% | 3.4% | 2026-12-13T05:50:55+00:00 |
-| moneyline | consensus | JAX | -300 | +247 | 72.2% | 27.8% | 3.8% | 2026-12-13T05:50:55+00:00 |
-| moneyline | draftkings | JAX | -302 | +246 | 72.2% | 27.8% | 4.0% | 2026-12-13T05:50:55+00:00 |
-| moneyline | betrivers | JAX | -275 | +215 | 69.8% | 30.2% | 5.1% | 2026-12-13T05:50:55+00:00 |
-| moneyline | betmgm | JAX | -300 | +250 | 72.4% | 27.6% | 3.6% | 2026-12-13T05:50:55+00:00 |
-| moneyline | bet365 | JAX | -300 | +240 | 71.8% | 28.2% | 4.4% | 2026-12-13T05:50:55+00:00 |
-| moneyline | williamhill_us | JAX | -310 | +240 | 72.0% | 28.0% | 5.0% | 2026-12-13T05:50:55+00:00 |
+| spread | fanduel | JAX -6.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-13T14:31:17+00:00 |
+| spread | pinnacle | JAX -6.5 | -109 | -103 | 50.7% | 49.3% | 2.9% | 2026-12-13T14:31:17+00:00 |
+| spread | consensus | JAX -6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| spread | draftkings | JAX -6.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-13T14:31:17+00:00 |
+| spread | betrivers | JAX -6.5 | -108 | -113 | 49.5% | 50.5% | 5.0% | 2026-12-13T14:31:17+00:00 |
+| spread | betmgm | JAX -6.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-13T14:31:17+00:00 |
+| spread | bet365 | JAX -6.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| spread | williamhill_us | JAX -6.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-13T14:31:17+00:00 |
+| spread | open | JAX -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| total | fanduel | Over 37.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-13T14:31:17+00:00 |
+| total | pinnacle | Over 38 | -105 | -111 | 49.3% | 50.7% | 3.8% | 2026-12-13T14:31:17+00:00 |
+| total | consensus | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| total | draftkings | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-13T14:31:17+00:00 |
+| total | betrivers | Over 37.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-13T14:31:17+00:00 |
+| total | betmgm | Over 37.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-13T14:31:17+00:00 |
+| total | bet365 | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| total | williamhill_us | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-13T14:31:17+00:00 |
+| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T14:31:17+00:00 |
+| moneyline | fanduel | JAX | -320 | +260 | 73.3% | 26.7% | 4.0% | 2026-12-13T14:31:17+00:00 |
+| moneyline | pinnacle | JAX | -286 | +240 | 71.6% | 28.4% | 3.5% | 2026-12-13T14:31:17+00:00 |
+| moneyline | consensus | JAX | -300 | +240 | 71.8% | 28.2% | 4.4% | 2026-12-13T14:31:17+00:00 |
+| moneyline | draftkings | JAX | -299 | +244 | 72.0% | 28.0% | 4.0% | 2026-12-13T14:31:17+00:00 |
+| moneyline | betrivers | JAX | -275 | +215 | 69.8% | 30.2% | 5.1% | 2026-12-13T14:31:17+00:00 |
+| moneyline | betmgm | JAX | -300 | +240 | 71.8% | 28.2% | 4.4% | 2026-12-13T14:31:17+00:00 |
+| moneyline | bet365 | JAX | -300 | +240 | 71.8% | 28.2% | 4.4% | 2026-12-13T14:31:17+00:00 |
+| moneyline | williamhill_us | JAX | -310 | +240 | 72.0% | 28.0% | 5.0% | 2026-12-13T14:31:17+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Germie Bernard | receiving yards | fanduel | 19.5 | -114 / -114 | 50.0% | n/a | 37.6 | 35.3 | 8 | 18.1 |
-| Germie Bernard | receiving yards | williamhill_us | 19.5 | -114 / -114 | 50.0% | n/a | 37.6 | 35.3 | 8 | 18.1 |
-| Germie Bernard | receiving yards | betrivers | 19.5 | -114 / -115 | 49.9% | n/a | 37.6 | 35.3 | 8 | 18.1 |
-| Germie Bernard | receiving yards | betmgm | 19.5 | -115 / -115 | 50.0% | n/a | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | fanduel | 19.5 | -114 / -114 | 50.0% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | draftkings | 19.5 | -115 / -109 | 50.6% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | williamhill_us | 19.5 | -114 / -114 | 50.0% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | betonlineag | 19.5 | -115 / -112 | 50.3% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | betrivers | 19.5 | -114 / -117 | 49.7% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | betmgm | 19.5 | -115 / -115 | 50.0% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
+| Germie Bernard | receiving yards | bovada | 19.5 | -120 / -110 | 51.0% | 50.0% | 37.6 | 35.3 | 8 | 18.1 |
 | Darnell Washington | receiving yards | betrivers | 10.5 | -118 / -113 | 50.5% | n/a | 27.9 | 18.7 | 7 | 17.4 |
-| Germie Bernard | receiving yards | draftkings | 20.5 | -109 / -115 | 49.4% | n/a | 37.6 | 35.3 | 8 | 17.1 |
-| Germie Bernard | receiving yards | betonlineag | 20.5 | -110 / -118 | 49.2% | n/a | 37.6 | 35.3 | 8 | 17.1 |
-| Germie Bernard | receiving yards | bovada | 20.5 | -110 / -120 | 49.0% | n/a | 37.6 | 35.3 | 8 | 17.1 |
 | Darnell Washington | receiving yards | fanduel | 12.5 | -114 / -114 | 50.0% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
 | Darnell Washington | receiving yards | draftkings | 12.5 | -112 / -112 | 50.0% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
 | Darnell Washington | receiving yards | williamhill_us | 12.5 | -110 / -118 | 49.2% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
-| Darnell Washington | receiving yards | betonlineag | 12.5 | -112 / -115 | 49.7% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
+| Darnell Washington | receiving yards | betonlineag | 12.5 | -114 / -114 | 50.0% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
 | Darnell Washington | receiving yards | betmgm | 12.5 | -115 / -115 | 50.0% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
 | Darnell Washington | receiving yards | bovada | 12.5 | -115 / -115 | 50.0% | 50.0% | 27.9 | 18.7 | 7 | 15.4 |
-| DK Metcalf | receiving yards | bovada | 51.5 | +145 / -190 | 38.4% | n/a | 39.5 | 45.4 | 8 | -12.0 |
+| DK Metcalf | receiving yards | bovada | 50.5 | +140 / -185 | 39.1% | n/a | 39.5 | 45.4 | 8 | -11.0 |
 | Rico Dowdle | rushing yards | bovada | 40.5 | +175 / -240 | 34.0% | n/a | 31.1 | 36.6 | 7 | -9.4 |
-| Jakobi Meyers | receiving yards | fanduel | 52.5 | -114 / -114 | 50.0% | n/a | 61.8 | 63.3 | 8 | 9.3 |
-| Jakobi Meyers | receiving yards | draftkings | 52.5 | -112 / -112 | 50.0% | n/a | 61.8 | 63.3 | 8 | 9.3 |
-| Jakobi Meyers | receiving yards | williamhill_us | 52.5 | -115 / -113 | 50.2% | n/a | 61.8 | 63.3 | 8 | 9.3 |
-| Jakobi Meyers | receiving yards | betonlineag | 52.5 | -114 / -114 | 50.0% | n/a | 61.8 | 63.3 | 8 | 9.3 |
+| Jakobi Meyers | receiving yards | fanduel | 53.5 | -114 / -114 | 50.0% | n/a | 61.8 | 63.3 | 8 | 8.3 |
+| Jakobi Meyers | receiving yards | draftkings | 53.5 | -110 / -114 | 49.6% | n/a | 61.8 | 63.3 | 8 | 8.3 |
+| Jakobi Meyers | receiving yards | williamhill_us | 53.5 | -115 / -113 | 50.2% | n/a | 61.8 | 63.3 | 8 | 8.3 |
+| Jakobi Meyers | receiving yards | betonlineag | 53.5 | -114 / -114 | 50.0% | n/a | 61.8 | 63.3 | 8 | 8.3 |
 | Jakobi Meyers | receiving yards | betmgm | 53.5 | -115 / -115 | 50.0% | n/a | 61.8 | 63.3 | 8 | 8.3 |
 | Jaylen Warren | rushing yards | bovada | 67.5 | +150 / -200 | 37.5% | n/a | 59.2 | 51.8 | 8 | -8.3 |
-| Jakobi Meyers | receiving yards | betrivers | 55.5 | -113 / -118 | 49.5% | n/a | 61.8 | 63.3 | 8 | 6.3 |
+| Jakobi Meyers | receiving yards | betrivers | 55.5 | -115 / -115 | 50.0% | n/a | 61.8 | 63.3 | 8 | 6.3 |
 | Brenton Strange | receiving yards | draftkings | 32.5 | -114 / -110 | 50.4% | n/a | 36.7 | 43.9 | 7 | 4.2 |
+| Josh Cameron | receiving yards | betrivers | 38.5 | -113 / -118 | 49.5% | n/a | 34.8 | 43.6 | 7 | -3.7 |
 | Jaylen Warren | rushing yards | betonlineag | 55.5 | -110 / -118 | 49.2% | n/a | 59.2 | 51.8 | 8 | 3.7 |
-| Jaylen Warren | rushing yards | betrivers | 55.5 | -117 / -114 | 50.3% | n/a | 59.2 | 51.8 | 8 | 3.7 |
-| Rico Dowdle | rushing yards | betrivers | 27.5 | -120 / -112 | 50.8% | n/a | 31.1 | 36.6 | 7 | 3.6 |
-| Brenton Strange | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | n/a | 36.7 | 43.9 | 7 | 3.2 |
-| Brenton Strange | receiving yards | williamhill_us | 33.5 | -113 / -115 | 49.8% | n/a | 36.7 | 43.9 | 7 | 3.2 |
-| Brenton Strange | receiving yards | betonlineag | 33.5 | -114 / -114 | 50.0% | n/a | 36.7 | 43.9 | 7 | 3.2 |
-| Brenton Strange | receiving yards | betrivers | 33.5 | -113 / -118 | 49.5% | n/a | 36.7 | 43.9 | 7 | 3.2 |
-| Brenton Strange | receiving yards | betmgm | 33.5 | -115 / -115 | 50.0% | n/a | 36.7 | 43.9 | 7 | 3.2 |
+| Jaylen Warren | rushing yards | betrivers | 55.5 | -113 / -118 | 49.5% | n/a | 59.2 | 51.8 | 8 | 3.7 |
+| Pat Freiermuth | receiving yards | betrivers | 18.5 | -120 / -112 | 50.8% | n/a | 22.1 | 26.8 | 8 | 3.6 |
+| Brenton Strange | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | 50.0% | 36.7 | 43.9 | 7 | 3.2 |
+| Brenton Strange | receiving yards | williamhill_us | 33.5 | -113 / -115 | 49.8% | 50.0% | 36.7 | 43.9 | 7 | 3.2 |
+| Brenton Strange | receiving yards | betonlineag | 33.5 | -114 / -114 | 50.0% | 50.0% | 36.7 | 43.9 | 7 | 3.2 |
+| Brenton Strange | receiving yards | betrivers | 33.5 | -114 / -117 | 49.7% | 50.0% | 36.7 | 43.9 | 7 | 3.2 |
+| Brenton Strange | receiving yards | betmgm | 33.5 | -115 / -115 | 50.0% | 50.0% | 36.7 | 43.9 | 7 | 3.2 |
 | DK Metcalf | receiving yards | betonlineag | 42.5 | -114 / -114 | 50.0% | n/a | 39.5 | 45.4 | 8 | -3.0 |
 | DK Metcalf | receiving yards | betrivers | 42.5 | -117 / -114 | 50.3% | n/a | 39.5 | 45.4 | 8 | -3.0 |
 | DK Metcalf | receiving yards | circasports | 42.5 | -110 / -110 | 50.0% | n/a | 39.5 | 45.4 | 8 | -3.0 |
-| Josh Cameron | receiving yards | betrivers | 37.5 | -118 / -113 | 50.5% | n/a | 34.8 | 43.6 | 7 | -2.7 |
-| Pat Freiermuth | receiving yards | betrivers | 19.5 | -110 / -121 | 48.9% | n/a | 22.1 | 26.8 | 8 | 2.6 |
+| Rico Dowdle | rushing yards | betrivers | 28.5 | -118 / -113 | 50.5% | n/a | 31.1 | 36.6 | 7 | 2.6 |
 | DK Metcalf | receiving yards | fanduel | 41.5 | -114 / -114 | 50.0% | 50.0% | 39.5 | 45.4 | 8 | -2.0 |
-| DK Metcalf | receiving yards | draftkings | 41.5 | -114 / -110 | 50.4% | 50.0% | 39.5 | 45.4 | 8 | -2.0 |
 | DK Metcalf | receiving yards | williamhill_us | 41.5 | -127 / -105 | 52.2% | 50.0% | 39.5 | 45.4 | 8 | -2.0 |
+| Josh Cameron | receiving yards | betmgm | 36.5 | -115 / -115 | 50.0% | n/a | 34.8 | 43.6 | 7 | -1.7 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -414,7 +414,7 @@ Neutral-situation pass rate 54.8%; 58.9 plays per game; target share WR 55% / TE
 | defense allows | Deep middle | 10 | 3% | 30% | 8.9 | 2 |
 | defense allows | Deep right | 13 | 4% | 54% | 18.69 | 7 |
 
-### PIT lines (depth chart as of 2026-12-12T17:01:02Z)
+### PIT lines (depth chart as of 2026-12-13T07:01:19Z)
 
 Offensive line: LT Troy Fautanu, LG Spencer Anderson, C Zach Frazier, RG Brock Hoffman, RT Max Iheanachor.  
 Defensive front: LDE Yahya Black, NT Keeanu Benton, RDE Cameron Heyward, WLB T.J. Watt, SLB Alex Highsmith.
@@ -423,14 +423,14 @@ Defensive front: LDE Yahya Black, NT Keeanu Benton, RDE Cameron Heyward, WLB T.J
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| Jalen Ramsey | CB | yes | none listed | Limited Participation in Practice |  |
-| Cameron Heyward | DT | yes | none listed | Did Not Participate In Practice |  |
-| T.J. Watt | LB | yes | none listed | Did Not Participate In Practice |  |
-| Brandin Echols | CB |  | none listed | Did Not Participate In Practice |  |
-| Donte Kent | CB |  | none listed | Full Participation in Practice |  |
-| Jack Sawyer | LB |  | none listed | Did Not Participate In Practice |  |
-| Rico Dowdle | RB |  | none listed | Full Participation in Practice |  |
-| Robert Tonyan | TE |  | none listed | Limited Participation in Practice |  |
+| Jalen Ramsey | CB | yes | none listed | Full Participation in Practice |  |
+| Cameron Heyward | DT | yes | none listed | Full Participation in Practice |  |
+| T.J. Watt | LB | yes | none listed | Full Participation in Practice |  |
+| Brandin Echols | CB |  | Out | Did Not Participate In Practice | Quadricep |
+| Donte Kent | CB |  | Out | Full Participation in Practice | Knee |
+| Jack Sawyer | LB |  | Out | Did Not Participate In Practice | Knee |
+| Rico Dowdle | RB |  | Questionable | Did Not Participate In Practice | Concussion |
+| Robert Tonyan | TE |  | none listed | Full Participation in Practice |  |
 | Darnell Washington | TE |  | none listed | Full Participation in Practice |  |
 
 ESPN live list (designations only): DeShon Elliott (S) Injured Reserve; Mason McCormick (G) Injured Reserve; Rico Dowdle (RB) Questionable; Brandin Echols (CB) Out; Jack Sawyer (LB) Out; Donte Kent (CB) Out.
@@ -638,7 +638,7 @@ Neutral-situation pass rate 52.5%; 62.5 plays per game; target share WR 68% / TE
 | defense allows | Deep middle | 12 | 4% | 25% | 7.25 | 1 |
 | defense allows | Deep right | 16 | 6% | 44% | 17.75 | 7 |
 
-### JAX lines (depth chart as of 2026-12-12T17:01:02Z)
+### JAX lines (depth chart as of 2026-12-13T07:01:19Z)
 
 Offensive line: LT Cole Van Lanen, LG Emmanuel Pregnon, C Robert Hainsey, RG Ezra Cleveland, RT Wyatt Milum.  
 Defensive front: LDE Travon Walker, LDT Arik Armstead, RDT Jordan Davis, RDE Josh Hines-Allen, WLB Foyesade Oluokun, SLB Dennis Gardeck.
@@ -648,18 +648,18 @@ Defensive front: LDE Travon Walker, LDT Arik Armstead, RDT Jordan Davis, RDE Jos
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
 | Wyatt Milum | G | yes | none listed | Full Participation in Practice |  |
-| Foyesade Oluokun | LB | yes | none listed | Did Not Participate In Practice |  |
+| Foyesade Oluokun | LB | yes | none listed | Full Participation in Practice |  |
 | Dennis Gardeck | LB | yes | none listed | Limited Participation in Practice |  |
-| Bhayshul Tuten | RB | yes | none listed | Limited Participation in Practice |  |
+| Bhayshul Tuten | RB | yes | Questionable | Limited Participation in Practice | Ankle |
 | Antonio Johnson | S | yes | none listed | Limited Participation in Practice |  |
-| Cole Van Lanen | T | yes | none listed | Limited Participation in Practice |  |
+| Cole Van Lanen | T | yes | none listed | Full Participation in Practice |  |
 | Brenton Strange | TE | yes | none listed | Full Participation in Practice |  |
-| Parker Washington | WR | yes | none listed | Limited Participation in Practice |  |
+| Parker Washington | WR | yes | Out | Limited Participation in Practice | Shoulder |
 | Jalen McLeod | LB |  | none listed | Full Participation in Practice |  |
 | Kaevon Merriweather | S |  | none listed | Full Participation in Practice |  |
 | Caleb Ransaw | S |  | none listed | Full Participation in Practice |  |
-| Quintin Morris | TE |  | none listed | Limited Participation in Practice |  |
-| Jakobi Meyers | WR |  | none listed | Limited Participation in Practice |  |
+| Quintin Morris | TE |  | none listed | Full Participation in Practice |  |
+| Jakobi Meyers | WR |  | none listed | Full Participation in Practice |  |
 
 ESPN live list (designations only): Matt Dickerson (DE) Injured Reserve; Parker Washington (WR) Out; Bhayshul Tuten (RB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
@@ -705,20 +705,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-13T05:56:35+00:00 | 2c8ae9c0d071 |
-| pbp | OK | 2026-12-13T05:56:35+00:00 | c368df0bf69c |
-| rosters | OK | 2026-12-13T05:56:35+00:00 | 7e97c759f1e0 |
-| injuries | OK | 2026-12-13T05:56:36+00:00 | 71e89e30c422 |
-| depth_charts | OK | 2026-12-13T05:56:36+00:00 | a1f59504b6cc |
-| snap_counts | OK | 2026-12-13T05:56:36+00:00 | 905c82ac435e |
-| ftn | OK | 2026-12-13T05:56:36+00:00 | cbb97f301bbb |
-| pfr_def | OK | 2026-12-13T05:56:36+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-13T05:56:36+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-13T05:56:36+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-13T05:56:36+00:00 | 11510b3b254a |
-| ngs_rushing | OK | 2026-12-13T05:56:36+00:00 | 49861b126a5d |
-| ngs_passing | OK | 2026-12-13T05:56:37+00:00 | 20c664e125e3 |
-| espn_injuries | OK | 2026-12-13T05:56:37+00:00 |  |
+| games | OK | 2026-12-13T14:37:02+00:00 | 37f5e2770164 |
+| pbp | OK | 2026-12-13T14:37:02+00:00 | 783ba0e8c8bf |
+| rosters | OK | 2026-12-13T14:37:02+00:00 | 4cc6a43d384c |
+| injuries | OK | 2026-12-13T14:37:02+00:00 | c7972980861b |
+| depth_charts | OK | 2026-12-13T14:37:03+00:00 | 99b9b0366704 |
+| snap_counts | OK | 2026-12-13T14:37:03+00:00 | 905c82ac435e |
+| ftn | OK | 2026-12-13T14:37:03+00:00 | cbb97f301bbb |
+| pfr_def | OK | 2026-12-13T14:37:03+00:00 | 1225020eb145 |
+| pfr_rec | OK | 2026-12-13T14:37:03+00:00 | 38401dd2ac21 |
+| pfr_rush | OK | 2026-12-13T14:37:03+00:00 | 630f5327035f |
+| ngs_receiving | OK | 2026-12-13T14:37:03+00:00 | 6b778ca0d0e5 |
+| ngs_rushing | OK | 2026-12-13T14:37:04+00:00 | f3868563db9e |
+| ngs_passing | OK | 2026-12-13T14:37:04+00:00 | b6ea1283d37a |
+| espn_injuries | OK | 2026-12-13T14:37:05+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

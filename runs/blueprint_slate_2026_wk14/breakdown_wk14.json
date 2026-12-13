@@ -2,12 +2,12 @@
  "schema": "sunday-breakdown/1",
  "week": 14,
  "slate_date": "2026-12-13",
- "created_at": "2026-12-13T06:02:30+00:00",
- "as_of": "2026-12-13T06:02:09.481299+00:00",
+ "created_at": "2026-12-13T14:42:46+00:00",
+ "as_of": "2026-12-13T14:42:25.675047+00:00",
  "max_data_ts": "2026-12-11T05:45:00+00:00",
  "n_sims": 2000,
  "roster_pull": "roster_weekly_2026_pulled_20261211T2112Z.parquet",
- "weather_retrieved_utc": "2026-12-13T06:02:04+00:00",
+ "weather_retrieved_utc": "2026-12-13T14:42:20+00:00",
  "blueprint_sources": {
   "season": 2026,
   "plays_season": 33773,
@@ -60,7 +60,7 @@
    "wind_mph": 12.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -970,10 +970,10 @@
     "CHI": -15.5
    },
    "total": 40.5,
-   "wind_mph": 20.0,
+   "wind_mph": 18.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -981,48 +981,48 @@
     "indoor": false,
     "roof_status": "outdoors",
     "surface": "grass",
-    "wind_mph_max": 20.0,
+    "wind_mph_max": 18.0,
     "gust_mph_max": 31.1,
-    "grid_sustained_wind_mph_max": 19.6,
+    "grid_sustained_wind_mph_max": 18.4,
     "temperature_f_min": 81,
-    "precipitation_chance_pct_max": 32,
-    "qpf_mm_total": 0.76,
+    "precipitation_chance_pct_max": 24,
+    "qpf_mm_total": 0.51,
     "humidity_pct_max": 77,
-    "empirical_wind_bucket": "wind_20_plus",
+    "empirical_wind_bucket": "wind_15_plus",
     "empirical_wind_curves": {
      "deep_share": {
-      "n": 70,
-      "ratio": 0.869,
+      "n": 342,
+      "ratio": 0.945,
       "ci90": [
-       0.777,
-       0.968
+       0.89,
+       1.002
       ],
-      "holds": true
+      "holds": false
      },
      "checkdown_share": {
-      "n": 70,
-      "ratio": 1.007,
+      "n": 342,
+      "ratio": 0.991,
       "ci90": [
-       0.955,
-       1.061
+       0.965,
+       1.016
       ],
       "holds": false
      },
      "pass_rate": {
-      "n": 70,
-      "ratio": 0.929,
+      "n": 342,
+      "ratio": 0.976,
       "ci90": [
-       0.889,
-       0.966
+       0.962,
+       0.994
       ],
       "holds": true
      },
      "ypa": {
-      "n": 70,
-      "ratio": 0.916,
+      "n": 342,
+      "ratio": 0.931,
       "ci90": [
-       0.865,
-       0.967
+       0.907,
+       0.952
       ],
       "holds": true
      }
@@ -1058,22 +1058,22 @@
     "CHI": "MIA is a 4-man front (5+ rushers 22%, 4-man sack/hit 14%, 76.8% zone / 51.5% two-high (Sharp snapshot)); C.Williams (pocket, slow, 3.234s to throw) stalls vs the blitz."
    },
    "wind_effect": {
-    "MIA": "deep x0.87, yards/att x0.92 from 70 team-games",
-    "CHI": "deep x0.87, yards/att x0.92 from 70 team-games"
+    "MIA": "deep x0.94, yards/att x0.93 from 342 team-games",
+    "CHI": "deep x0.94, yards/att x0.93 from 342 team-games"
    },
    "teams": {
     "MIA": {
      "points": {
-      "p25": 10.0,
+      "p25": 12.0,
       "p50": 17.0,
-      "p75": 23.0,
-      "mean": 16.87
+      "p75": 24.0,
+      "mean": 17.7
      },
      "plays": {
       "p25": 51.0,
       "p50": 55.0,
-      "p75": 59.0,
-      "mean": 55.07
+      "p75": 60.0,
+      "mean": 55.26
      },
      "implied_total_market": 12.5,
      "mechanisms": {
@@ -1081,7 +1081,7 @@
        "p25": 0.3,
        "p50": 0.3,
        "p75": 0.4,
-       "mean": 0.35
+       "mean": 0.34
       },
       "pressure_rate": {
        "p25": 0.1,
@@ -1093,13 +1093,13 @@
        "p25": 2.0,
        "p50": 3.0,
        "p75": 5.0,
-       "mean": 3.53
+       "mean": 3.52
       },
       "short_share_under_stress": {
        "p25": 0.5,
        "p50": 0.6,
        "p75": 0.7,
-       "mean": 0.61
+       "mean": 0.6
       },
       "third_down_conv": {
        "p25": 0.2,
@@ -1117,34 +1117,34 @@
      "top_zones": [
       [
        "L_SHORT",
-       0.203
+       0.2
       ],
       [
        "R_SHORT",
-       0.196
-      ],
-      [
-       "L_INT",
-       0.093
+       0.193
       ],
       [
        "R_DEEP",
-       0.086
+       0.091
+      ],
+      [
+       "L_INT",
+       0.09
       ]
      ]
     },
     "CHI": {
      "points": {
-      "p25": 17.0,
+      "p25": 19.8,
       "p50": 24.0,
       "p75": 31.0,
-      "mean": 24.4
+      "mean": 24.68
      },
      "plays": {
       "p25": 57.0,
       "p50": 62.0,
       "p75": 66.0,
-      "mean": 61.59
+      "mean": 61.75
      },
      "implied_total_market": 28.0,
      "mechanisms": {
@@ -1164,7 +1164,7 @@
        "p25": 1.0,
        "p50": 2.0,
        "p75": 3.0,
-       "mean": 1.91
+       "mean": 1.93
       },
       "short_share_under_stress": {
        "p25": 0.5,
@@ -1182,17 +1182,17 @@
        "p25": 0.2,
        "p50": 0.2,
        "p75": 0.3,
-       "mean": 0.23
+       "mean": 0.24
       }
      },
      "top_zones": [
       [
        "R_SHORT",
-       0.2
+       0.198
       ],
       [
        "L_SHORT",
-       0.13
+       0.131
       ],
       [
        "M_SHORT",
@@ -1231,21 +1231,21 @@
       "p25": 3.0,
       "p50": 5.0,
       "p75": 6.0,
-      "mean": 5.01
+      "mean": 4.99
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.93
+      "mean": 2.92
      },
      "rec_yds": {
-      "p25": 12.0,
-      "p50": 25.0,
-      "p75": 42.0,
-      "mean": 29.8
+      "p25": 13.0,
+      "p50": 26.0,
+      "p75": 43.0,
+      "mean": 30.36
      },
-     "td_any": 0.147,
+     "td_any": 0.16,
      "season_mean": {
       "targets": 4.636,
       "receptions": 3.182,
@@ -1263,16 +1263,16 @@
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 4.8,
-      "p50": 12.0,
-      "p75": 22.0,
-      "mean": 15.6
+      "p25": 4.0,
+      "p50": 11.0,
+      "p75": 21.0,
+      "mean": 15.0
      },
      "carries": {
       "p25": 2.0,
       "p50": 3.0,
-      "p75": 5.0,
-      "mean": 3.24
+      "p75": 4.0,
+      "mean": 3.14
      },
      "targets": {
       "p25": 1.0,
@@ -1281,18 +1281,18 @@
       "mean": 2.26
      },
      "receptions": {
-      "p25": 1.0,
+      "p25": 0.8,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.41
+      "mean": 1.39
      },
      "rec_yds": {
       "p25": 0.0,
       "p50": 9.0,
-      "p75": 18.0,
-      "mean": 12.54
+      "p75": 19.0,
+      "mean": 13.31
      },
-     "td_any": 0.149,
+     "td_any": 0.158,
      "season_mean": {
       "targets": 0.8,
       "receptions": 0.5,
@@ -1316,8 +1316,8 @@
      "rush_yds": {
       "p25": 34.0,
       "p50": 52.0,
-      "p75": 76.0,
-      "mean": 57.92
+      "p75": 77.0,
+      "mean": 58.04
      },
      "carries": {
       "p25": 9.0,
@@ -1329,21 +1329,21 @@
       "p25": 2.0,
       "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.46
+      "mean": 3.41
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.26
+      "mean": 2.21
      },
      "rec_yds": {
       "p25": 6.0,
-      "p50": 15.0,
-      "p75": 26.0,
-      "mean": 18.41
+      "p50": 14.0,
+      "p75": 27.0,
+      "mean": 18.22
      },
-     "td_any": 0.354,
+     "td_any": 0.376,
      "season_mean": {
       "targets": 2.455,
       "receptions": 2.0,
@@ -1378,21 +1378,21 @@
       "p25": 5.0,
       "p50": 7.0,
       "p75": 9.0,
-      "mean": 6.95
+      "mean": 7.02
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.63
+      "mean": 3.6
      },
      "rec_yds": {
-      "p25": 26.0,
-      "p50": 47.0,
-      "p75": 70.0,
-      "mean": 51.36
+      "p25": 27.0,
+      "p50": 49.0,
+      "p75": 73.0,
+      "mean": 53.18
      },
-     "td_any": 0.281,
+     "td_any": 0.283,
      "season_mean": {
       "targets": 6.667,
       "receptions": 3.444,
@@ -1415,7 +1415,7 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 2.0,
-      "mean": 2.15
+      "mean": 2.2
      },
      "carries": {
       "p25": 0.0,
@@ -1427,21 +1427,21 @@
       "p25": 2.0,
       "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.43
+      "mean": 3.45
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.86
+      "mean": 1.87
      },
      "rec_yds": {
       "p25": 7.0,
-      "p50": 21.0,
-      "p75": 42.0,
-      "mean": 27.41
+      "p50": 22.0,
+      "p75": 43.0,
+      "mean": 28.29
      },
-     "td_any": 0.169,
+     "td_any": 0.191,
      "season_mean": {
       "targets": 3.364,
       "receptions": 1.545,
@@ -1464,33 +1464,33 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 2.0,
-      "mean": 2.08
+      "mean": 2.34
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.43
+      "mean": 0.47
      },
      "targets": {
-      "p25": 2.0,
+      "p25": 3.0,
       "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.75
+      "mean": 3.89
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.01
+      "mean": 2.07
      },
      "rec_yds": {
-      "p25": 9.0,
-      "p50": 21.0,
-      "p75": 41.0,
-      "mean": 27.23
+      "p25": 10.0,
+      "p50": 23.0,
+      "p75": 42.0,
+      "mean": 28.94
      },
-     "td_any": 0.15,
+     "td_any": 0.18,
      "season_mean": {
       "targets": 3.182,
       "receptions": 1.091,
@@ -1509,43 +1509,43 @@
       "WEATHER_CAPPED (unproven)"
      ],
      "why": [
-      "forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70)."
+      "forecast wind 18 mph; historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342)."
      ],
      "pass_yds": {
-      "p25": 170.0,
-      "p50": 210.0,
-      "p75": 251.0,
-      "mean": 212.01
+      "p25": 178.0,
+      "p50": 217.0,
+      "p75": 256.0,
+      "mean": 218.53
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.25
+      "mean": 1.35
      },
      "int": {
       "p25": 0.0,
-      "p50": 0.0,
+      "p50": 1.0,
       "p75": 1.0,
-      "mean": 0.68
+      "mean": 0.7
      },
      "sacks": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.53
+      "mean": 3.52
      },
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
-      "p75": 6.0,
-      "mean": 4.37
+      "p75": 7.0,
+      "mean": 4.62
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.6
+      "mean": 0.63
      },
      "targets": {
       "p25": 0.0,
@@ -1565,7 +1565,7 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.024,
+     "td_any": 0.025,
      "season_mean": {
       "targets": 0.0,
       "receptions": 0.0,
@@ -1597,24 +1597,24 @@
       "mean": 0.0
      },
      "targets": {
-      "p25": 2.0,
+      "p25": 3.0,
       "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.94
+      "mean": 4.07
      },
      "receptions": {
-      "p25": 1.0,
+      "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.69
+      "mean": 2.81
      },
      "rec_yds": {
-      "p25": 12.0,
-      "p50": 24.5,
-      "p75": 41.0,
-      "mean": 28.96
+      "p25": 13.0,
+      "p50": 26.0,
+      "p75": 44.0,
+      "mean": 30.84
      },
-     "td_any": 0.183,
+     "td_any": 0.197,
      "season_mean": {
       "targets": 4.5,
       "receptions": 3.167,
@@ -1647,23 +1647,23 @@
      },
      "targets": {
       "p25": 2.0,
-      "p50": 2.5,
+      "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.65
+      "mean": 2.74
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.79
+      "mean": 1.84
      },
      "rec_yds": {
       "p25": 5.0,
-      "p50": 15.0,
-      "p75": 30.0,
-      "mean": 20.18
+      "p50": 16.0,
+      "p75": 30.2,
+      "mean": 20.45
      },
-     "td_any": 0.131,
+     "td_any": 0.145,
      "season_mean": {
       "targets": 4.0,
       "receptions": 2.0,
@@ -1685,36 +1685,36 @@
       "CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries."
      ],
      "rush_yds": {
-      "p25": 18.0,
-      "p50": 29.5,
-      "p75": 45.0,
-      "mean": 33.4
+      "p25": 17.0,
+      "p50": 29.0,
+      "p75": 44.0,
+      "mean": 33.09
      },
      "carries": {
       "p25": 5.0,
       "p50": 7.0,
       "p75": 9.0,
-      "mean": 7.16
+      "mean": 7.14
      },
      "targets": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.06
+      "mean": 3.0
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.28
+      "mean": 2.2
      },
      "rec_yds": {
-      "p25": 7.0,
-      "p50": 17.0,
-      "p75": 29.0,
-      "mean": 19.93
+      "p25": 6.0,
+      "p50": 16.0,
+      "p75": 28.0,
+      "mean": 19.11
      },
-     "td_any": 0.337,
+     "td_any": 0.325,
      "season_mean": {
       "targets": 3.333,
       "receptions": 2.75,
@@ -1733,35 +1733,35 @@
      "why": [],
      "rush_yds": {
       "p25": 7.0,
-      "p50": 16.0,
+      "p50": 15.0,
       "p75": 26.0,
-      "mean": 18.97
+      "mean": 18.56
      },
      "carries": {
       "p25": 2.0,
       "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.97
+      "mean": 3.86
      },
      "targets": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.91
+      "mean": 1.94
      },
      "receptions": {
-      "p25": 0.0,
+      "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.35
+      "mean": 1.38
      },
      "rec_yds": {
       "p25": 0.0,
-      "p50": 9.0,
-      "p75": 21.0,
-      "mean": 13.71
+      "p50": 10.0,
+      "p75": 22.0,
+      "mean": 14.69
      },
-     "td_any": 0.223,
+     "td_any": 0.208,
      "season_mean": {
       "targets": 2.2,
       "receptions": 1.8,
@@ -1796,21 +1796,21 @@
       "p25": 3.0,
       "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.74
+      "mean": 4.85
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.76
+      "mean": 2.85
      },
      "rec_yds": {
-      "p25": 21.0,
-      "p50": 39.0,
-      "p75": 63.0,
-      "mean": 45.03
+      "p25": 22.0,
+      "p50": 42.0,
+      "p75": 65.0,
+      "mean": 47.1
      },
-     "td_any": 0.317,
+     "td_any": 0.329,
      "season_mean": {
       "targets": 5.917,
       "receptions": 3.917,
@@ -1843,23 +1843,23 @@
      },
      "targets": {
       "p25": 3.0,
-      "p50": 4.0,
+      "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.68
+      "mean": 4.67
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.2
+      "mean": 3.19
      },
      "rec_yds": {
-      "p25": 17.0,
-      "p50": 32.0,
+      "p25": 16.0,
+      "p50": 33.0,
       "p75": 52.0,
-      "mean": 36.66
+      "mean": 36.96
      },
-     "td_any": 0.24,
+     "td_any": 0.242,
      "season_mean": {
       "targets": 5.545,
       "receptions": 3.727,
@@ -1881,36 +1881,36 @@
       "CHI is a -15.5 favourite; leading scripts add 4th-quarter clock-killing carries."
      ],
      "rush_yds": {
-      "p25": 24.0,
+      "p25": 23.0,
       "p50": 39.0,
-      "p75": 59.2,
-      "mean": 43.45
+      "p75": 58.0,
+      "mean": 42.82
      },
      "carries": {
       "p25": 6.0,
       "p50": 9.0,
       "p75": 11.0,
-      "mean": 9.02
+      "mean": 8.98
      },
      "targets": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.35
+      "mean": 1.33
      },
      "receptions": {
       "p25": 0.0,
       "p50": 1.0,
-      "p75": 2.0,
-      "mean": 0.94
+      "p75": 1.0,
+      "mean": 0.9
      },
      "rec_yds": {
       "p25": 0.0,
-      "p50": 4.0,
+      "p50": 5.0,
       "p75": 14.0,
-      "mean": 9.6
+      "mean": 9.56
      },
-     "td_any": 0.319,
+     "td_any": 0.326,
      "season_mean": {
       "targets": 1.286,
       "receptions": 1.0,
@@ -1933,7 +1933,7 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 1.45
+      "mean": 1.52
      },
      "carries": {
       "p25": 0.0,
@@ -1945,21 +1945,21 @@
       "p25": 4.0,
       "p50": 6.0,
       "p75": 7.0,
-      "mean": 5.89
+      "mean": 5.83
      },
      "receptions": {
-      "p25": 3.0,
+      "p25": 2.0,
       "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.98
+      "mean": 3.85
      },
      "rec_yds": {
       "p25": 24.0,
-      "p50": 42.0,
+      "p50": 41.0,
       "p75": 64.0,
-      "mean": 46.64
+      "mean": 46.41
      },
-     "td_any": 0.297,
+     "td_any": 0.299,
      "season_mean": {
       "targets": 6.75,
       "receptions": 4.917,
@@ -1980,13 +1980,13 @@
       "p25": 4.0,
       "p50": 11.0,
       "p75": 20.0,
-      "mean": 13.92
+      "mean": 13.78
      },
      "carries": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.94
+      "mean": 2.97
      },
      "targets": {
       "p25": 0.0,
@@ -2006,7 +2006,7 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.093,
+     "td_any": 0.099,
      "season_mean": {
       "targets": 0.667,
       "receptions": 0.667,
@@ -2025,43 +2025,43 @@
       "WEATHER_CAPPED (unproven)"
      ],
      "why": [
-      "forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70)."
+      "forecast wind 18 mph; historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342)."
      ],
      "pass_yds": {
-      "p25": 222.0,
-      "p50": 263.0,
-      "p75": 305.0,
-      "mean": 264.24
+      "p25": 226.0,
+      "p50": 269.5,
+      "p75": 312.0,
+      "mean": 271.08
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.95
+      "mean": 2.01
      },
      "int": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.58
+      "mean": 0.59
      },
      "sacks": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.91
+      "mean": 1.93
      },
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 3.0,
-      "mean": 2.61
+      "mean": 2.74
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.39
+      "mean": 0.41
      },
      "targets": {
       "p25": 0.0,
@@ -2081,7 +2081,7 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.013,
+     "td_any": 0.018,
      "season_mean": {
       "targets": 0.0,
       "receptions": 0.0,
@@ -2099,12 +2099,12 @@
      "subject": "00-0040014",
      "subject_name": "K.McCord",
      "team": "MIA",
-     "cause": "forecast wind 20 mph",
-     "mechanism": "historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70)",
+     "cause": "forecast wind 18 mph",
+     "mechanism": "historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342)",
      "effect_stat": "pass_yds",
      "direction": -1,
-     "strength": 0.8,
-     "n": 70,
+     "strength": 0.6,
+     "n": 342,
      "p_hit": 0.682,
      "rel_n": 42,
      "held_out": "too_small",
@@ -2141,12 +2141,12 @@
      "subject": "00-0039918",
      "subject_name": "C.Williams",
      "team": "CHI",
-     "cause": "forecast wind 20 mph",
-     "mechanism": "historical team-games in this wind: yards/attempt x0.916, deep share x0.869 (n=70)",
+     "cause": "forecast wind 18 mph",
+     "mechanism": "historical team-games in this wind: yards/attempt x0.931, deep share x0.945 (n=342)",
      "effect_stat": "pass_yds",
      "direction": -1,
-     "strength": 0.8,
-     "n": 70,
+     "strength": 0.6,
+     "n": 342,
      "p_hit": 0.682,
      "rel_n": 42,
      "held_out": "too_small",
@@ -2213,7 +2213,7 @@
    "wind_mph": 9.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -3271,7 +3271,7 @@
    "wind_mph": 9.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -4383,7 +4383,7 @@
    "wind_mph": 10.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -4392,12 +4392,12 @@
     "roof_status": "outdoors",
     "surface": "grass",
     "wind_mph_max": 10.0,
-    "gust_mph_max": 17.3,
-    "grid_sustained_wind_mph_max": 8.1,
-    "temperature_f_min": 55,
+    "gust_mph_max": 18.4,
+    "grid_sustained_wind_mph_max": 9.2,
+    "temperature_f_min": 54,
     "precipitation_chance_pct_max": 2,
     "qpf_mm_total": 0,
-    "humidity_pct_max": 53,
+    "humidity_pct_max": 54,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -5276,10 +5276,10 @@
     "KC": -2.5
    },
    "total": 47.5,
-   "wind_mph": 3.0,
+   "wind_mph": 2.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -5287,13 +5287,13 @@
     "indoor": false,
     "roof_status": "outdoors",
     "surface": "fieldturf",
-    "wind_mph_max": 3.0,
-    "gust_mph_max": 10.4,
-    "grid_sustained_wind_mph_max": 4.6,
-    "temperature_f_min": 48,
-    "precipitation_chance_pct_max": 88,
-    "qpf_mm_total": 12.7,
-    "humidity_pct_max": 97,
+    "wind_mph_max": 2.0,
+    "gust_mph_max": 8.1,
+    "grid_sustained_wind_mph_max": 3.5,
+    "temperature_f_min": 49,
+    "precipitation_chance_pct_max": 96,
+    "qpf_mm_total": 9.14,
+    "humidity_pct_max": 92,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -6242,7 +6242,7 @@
    "wind_mph": 5.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -6251,12 +6251,12 @@
     "roof_status": "outdoors",
     "surface": "grass",
     "wind_mph_max": 5.0,
-    "gust_mph_max": 9.2,
+    "gust_mph_max": 10.4,
     "grid_sustained_wind_mph_max": 4.6,
     "temperature_f_min": 58,
-    "precipitation_chance_pct_max": 25,
-    "qpf_mm_total": 3.56,
-    "humidity_pct_max": 78,
+    "precipitation_chance_pct_max": 32,
+    "qpf_mm_total": 1.78,
+    "humidity_pct_max": 77,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -7328,7 +7328,7 @@
    "wind_mph": 9.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -8268,7 +8268,7 @@
    "wind_mph": 0.0,
    "weather_note": "indoor",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "weather_file",
     "source_url": null,
     "forecast_status": "INDOOR",
@@ -9277,7 +9277,7 @@
    "wind_mph": 0.0,
    "weather_note": "indoor",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "weather_file",
     "source_url": null,
     "forecast_status": "INDOOR",
@@ -10378,7 +10378,7 @@
    "wind_mph": 7.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -10390,9 +10390,9 @@
     "gust_mph_max": 11.5,
     "grid_sustained_wind_mph_max": 6.9,
     "temperature_f_min": 57,
-    "precipitation_chance_pct_max": 0,
+    "precipitation_chance_pct_max": 1,
     "qpf_mm_total": 0,
-    "humidity_pct_max": 42,
+    "humidity_pct_max": 41,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -11373,7 +11373,7 @@
    "wind_mph": 5.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -11383,11 +11383,11 @@
     "surface": "fieldturf",
     "wind_mph_max": 5.0,
     "gust_mph_max": 9.2,
-    "grid_sustained_wind_mph_max": 5.8,
-    "temperature_f_min": 46,
-    "precipitation_chance_pct_max": 84,
-    "qpf_mm_total": 4.83,
-    "humidity_pct_max": 99,
+    "grid_sustained_wind_mph_max": 4.6,
+    "temperature_f_min": 47,
+    "precipitation_chance_pct_max": 83,
+    "qpf_mm_total": 3.3,
+    "humidity_pct_max": 96,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -12487,7 +12487,7 @@
    "wind_mph": 3.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T06:02:04+00:00",
+    "retrieved_at": "2026-12-13T14:42:20+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -12501,7 +12501,7 @@
     "temperature_f_min": 27,
     "precipitation_chance_pct_max": 0,
     "qpf_mm_total": 0,
-    "humidity_pct_max": 66,
+    "humidity_pct_max": 68,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
