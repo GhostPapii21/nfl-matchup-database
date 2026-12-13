@@ -208,13 +208,13 @@ def _receiver_edges(bp, ctx, off, de, qb_id, out):
         if s >= 1.12:
             out.append(CausalEdge(
                 "spatial_breakout", ctx["game_id"], rid, r["name"], off,
-                f"{de} leaks in {z}", f"{r['name']}'s targets and the QB's throws both lean into those zones "
+                f"{de} leaks in {z}", f"{r['name']}'s observed target locations and the QB's throws both lean into those zones "
                 f"(overlap score {s:.2f}, 1.00 = league-neutral)", "rec_yds", +1, _clip01((s - 1.12) / 0.25 + 0.3),
                 r["targets"], confounders=conf, tag="BREAKOUT_SPOT"))
         elif s <= 0.9:
             out.append(CausalEdge(
                 "spatial_fade", ctx["game_id"], rid, r["name"], off,
-                f"{de} is tight in {z}", f"overlap score {s:.2f}: his zones are where this defense is strongest",
+                f"{de} is tight in {z}", f"overlap score {s:.2f}: his historical target locations are where this defense is strongest",
                 "rec_yds", -1, _clip01((0.9 - s) / 0.2 + 0.3), r["targets"], confounders=conf, tag="SPATIAL_FADE"))
 
 
