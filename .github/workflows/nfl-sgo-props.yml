@@ -1,0 +1,42 @@
+name: NFL DraftKings/BetMGM props via SportsGameOdds
+
+# Licensed SportsGameOdds API (free key: 2,500 objects/month, 10 req/min). Saves DraftKings, BetMGM, FanDuel and
+# Caesars player props, alt ladders and TD prices to pregame/direct_lines/sgo/. Does nothing until the
+# SPORTSGAMEODDS_API_KEY secret exists. Kept to ~3 pulls a day so ~16 events/pull stays inside the free monthly quota.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 14,23 * * 1-6"            # ~9-10 AM and ~6-7 PM ET Mon-Sat (open -> mid-week)
+    - cron: "20 3 * * 2-6"                # ~10-11 PM ET Mon-Fri
+    - cron: "20 15,16,19 * * 0"           # Sunday morning and before 1 PM / 4 PM kickoffs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-sgo-props
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull SportsGameOdds props
+        run: python -m pregame.sgo_props | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pregame/direct_lines/sgo pregame/direct_lines/first_seen.csv 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "sgo props $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --no-rebase --no-edit -X ours origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done
+          exit 1
