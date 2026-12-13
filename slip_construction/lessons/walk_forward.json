@@ -1,0 +1,141 @@
+{
+ "namespace": "slip_construction",
+ "generated_et": "2026-12-11 01:37 PM ET",
+ "dates": [
+  "2026-09-25",
+  "2026-09-27",
+  "2026-10-01",
+  "2026-10-02",
+  "2026-10-04",
+  "2026-10-05",
+  "2026-10-26",
+  "2026-10-29",
+  "2026-11-02",
+  "2026-11-13",
+  "2026-11-30",
+  "2026-12-06",
+  "2026-12-10"
+ ],
+ "rows": [
+  {
+   "test_date": "2026-09-27",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.0,
+   "train_n": 1,
+   "test_hit": 0,
+   "test_n": 5,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-10-01",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.0,
+   "train_n": 6,
+   "test_hit": 3,
+   "test_n": 11,
+   "test_rate": 0.273
+  },
+  {
+   "test_date": "2026-10-02",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.176,
+   "train_n": 17,
+   "test_hit": 0,
+   "test_n": 3,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-10-04",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.15,
+   "train_n": 20,
+   "test_hit": 0,
+   "test_n": 2,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-10-05",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.136,
+   "train_n": 22,
+   "test_hit": 2,
+   "test_n": 4,
+   "test_rate": 0.5
+  },
+  {
+   "test_date": "2026-10-26",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.192,
+   "train_n": 26,
+   "test_hit": 0,
+   "test_n": 2,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-10-29",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.179,
+   "train_n": 28,
+   "test_hit": 0,
+   "test_n": 1,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-11-13",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.172,
+   "train_n": 29,
+   "test_hit": 1,
+   "test_n": 4,
+   "test_rate": 0.25
+  },
+  {
+   "test_date": "2026-11-30",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.182,
+   "train_n": 33,
+   "test_hit": 2,
+   "test_n": 6,
+   "test_rate": 0.333
+  },
+  {
+   "test_date": "2026-12-06",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.205,
+   "train_n": 39,
+   "test_hit": 0,
+   "test_n": 4,
+   "test_rate": 0.0
+  },
+  {
+   "test_date": "2026-12-10",
+   "key": "leg_count_win_rate:5+",
+   "train_rate": 0.186,
+   "train_n": 43,
+   "test_hit": 0,
+   "test_n": 6,
+   "test_rate": 0.0
+  }
+ ],
+ "summary": {
+  "leg_count_win_rate:5+": {
+   "test_dates": 11,
+   "hit": 8,
+   "n": 48,
+   "rate": 0.167,
+   "wilson95": [
+    0.087,
+    0.296
+   ],
+   "eligible_for_promotion_review": true
+  }
+ },
+ "promotion_rule": {
+  "min_walk_forward_test_slips": 30,
+  "min_test_dates": 4,
+  "direction_must_hold_on_share_of_dates": 0.75,
+  "requires": "Rico's explicit OK; promotion only changes slip-builder rules, never projection weights",
+  "auto_promote": false
+ },
+ "status": "shadow; nothing promoted"
+}
