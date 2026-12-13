@@ -40,5 +40,8 @@ run .                                   market_scanner/tests
 run .                                   wf_backtest/tests
 run .                                   model_v1/tests
 run .                                   sweetspot/tests
+# The native SIM V7 tests contain data-backed draw-sensitivity checks for
+# defensive profiles and the RB_V3 allocation flag. Keep them in CI.
+run .                                   engines/sim_v7/tests
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"
