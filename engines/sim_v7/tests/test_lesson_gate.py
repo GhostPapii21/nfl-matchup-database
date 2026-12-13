@@ -108,7 +108,11 @@ def test_real_week14_capture_resolves_indoor_board_without_weather():
 
     repo = Path(__file__).resolve().parents[3]
     game = "2026_14_TEN_DET"
-    board = json.loads((repo / "dashboard" / "data" / f"{game}.json").read_text())
+    # Pinned copy of the 06:03Z packet refresh (board generated 05:57:15Z). The live
+    # dashboard board is rebuilt by every pregame run, so reading it made this test
+    # fail whenever a refresh landed after the 06:05Z forecast used below.
+    fixture = Path(__file__).resolve().parent / "fixtures" / f"{game}_board_20261213T0557Z.json"
+    board = json.loads(fixture.read_text())
     board["weather"] = {"status": "INDOOR"}
     # Use the captured board after its build timestamp but still before kickoff.
     receipt, when, kick = receipt_for_board(game, board, "2026-12-13T06:05:00Z", repo=repo)
