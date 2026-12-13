@@ -1,6 +1,6 @@
 # Game-day brief: LA at SF (2026-12-13 16:25 ET)
 
-Made 2026-12-13T20:06:30+00:00 from the board built 2026-12-13T19:38:43+00:00. Projected score: SF 25.75, LA 20.75. Spread (home) -4.5, total 46.5. Research only.
+Made 2026-12-13T20:21:58+00:00 from the board built 2026-12-13T19:38:43+00:00. Projected score: SF 25.75, LA 20.75. Spread (home) -4.5, total 46.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 6.0 mph, rain chance up to 0% (forecast 2026-12-13T19:36:46+00:00).
@@ -11,7 +11,7 @@ Made 2026-12-13T20:06:30+00:00 from the board built 2026-12-13T19:38:43+00:00. P
 ## 2. Who is out / in doubt
 - **QUESTIONABLE** Mike Evans (SF): Questionable (Achilles): confirm he is active
 - **QUESTIONABLE** Deebo Samuel Sr. (SF): Questionable (Shoulder): confirm he is active
-- Official inactives not pulled yet: re-run after T-90.
+- **INACTIVE** Brandin Cooks (SF): on the game-day inactive list: projection void
 
 ## 3. Each defense now
 | Defense | Man / zone / two-high | Blitz | Pressure rank | Pass yds rank | vs WR / TE / RB-rush rank | Separation vs norm | Allows the most |
