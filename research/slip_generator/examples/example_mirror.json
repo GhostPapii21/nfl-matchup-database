@@ -73,6 +73,16 @@
  "status": "OK",
  "book_A": "draftkings",
  "book_B": "fanduel",
+ "rules_annotations_A": {
+  "flags": [],
+  "correlation_tax_ratio": "unknown (no SGP price / straight prices supplied; payout is the product of best single-leg prices)",
+  "note": "reference only: annotations do not change probabilities, stakes or exclusions"
+ },
+ "rules_annotations_B": {
+  "flags": [],
+  "correlation_tax_ratio": "unknown (no SGP price / straight prices supplied; payout is the product of best single-leg prices)",
+  "note": "reference only: annotations do not change probabilities, stakes or exclusions"
+ },
  "slip_A": {
   "slip_id": "mirror-A-draftkings",
   "book": "draftkings",
@@ -142,7 +152,7 @@
    }
   ],
   "decimal": 8.0,
-  "stake": 7.76,
+  "stake": 1.0,
   "p_win": 0.22513
  },
  "slip_B": {
@@ -215,19 +225,19 @@
    }
   ],
   "decimal": 6.9579,
-  "stake": 2.24,
+  "stake": 1.0,
   "p_win": 0.17205
  },
- "total_stake": 10.0,
- "stake_basis": "quarter Kelly per slip (separately), total hard-capped at 10.0",
+ "total_stake": 2.0,
+ "stake_basis": "1 unit each (no stakes or bankroll given)",
  "outcomes": {
-  "if_A_wins": 52.04,
-  "if_B_wins": 5.62,
-  "if_both_lose": -10.0
+  "if_A_wins": 6.0,
+  "if_B_wins": 4.96,
+  "if_both_lose": -2.0
  },
- "best_case": 52.04,
- "worst_case": -10.0,
- "expected_value": 6.6544,
+ "best_case": 6.0,
+ "worst_case": -2.0,
+ "expected_value": 0.9985,
  "risk_warnings": [
   "RESEARCH ONLY: no NFL cash until NFL-49 and NFL-56 pass. Stakes below are hypothetical sizing for comparison.",
   "Full Kelly is extremely volatile: expect drawdowns of 50%+ of bankroll even with a true edge.",

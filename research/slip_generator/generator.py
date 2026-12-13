@@ -30,6 +30,7 @@ from slip_construction.generator import p_from_quantiles
 from . import BANNER, board, clv
 from .correlation import pair_info
 from .odds import american_from_decimal, implied, to_decimal
+from .rules_panel import annotate, md_panel, terminal_box
 from .rules import CFG, RISK_WARNINGS, exclusion_reasons, kelly, script_conflicts, select_rung, weather_flags
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -202,7 +203,8 @@ def generate(slate, quotes, n_legs, *, top=3, pool=14, mode="auto", bankroll=Non
                 "ev_independent": round(pi * dec - 1, 4), "ev_correlated": round(pc * dec - 1, 4),
                 "ev_correlated_conservative": round(max(0.0, pc - se) * dec - 1, 4),
                 "script_check": "pass: one compatible script per game", "lessons_context": lesson_context(n_legs, as_of, store_path),
-                "pre_mortem": " ".join(pre), "label": "SHADOW"}
+                "pre_mortem": " ".join(pre), "label": "SHADOW",
+                "rules_annotations": annotate(ls, sgp_price=None, straight_prices=None)}
         if bankroll:
             slip["stake"] = kelly(pc, am, bankroll, kelly_mode, kelly_fraction, cap_pct, cap_abs)
         slips.append(slip)
@@ -226,7 +228,7 @@ def market_report(quotes, files):
 
 
 def market_md(r):
-    L = ["# Market report (free direct_lines board)", "", f"**{r['banner']}**", f"Generated {r['generated_et']}", "",
+    L = [md_panel(), "# Market report (free direct_lines board)", "", f"**{r['banner']}**", f"Generated {r['generated_et']}", "",
          "Files: " + ", ".join(f"{f['path']} (pulled {f['retrieved_utc']} UTC)" for f in r["files"]), "",
          f"No-vig fair odds computed for {r['two_way_markets']} two-way book markets (both sides; multiplicative + power), full table in the JSON. "
          f"{r['one_sided_markets']} one-sided quotes: fair unknown.", "", f"## Arbitrage flags ({len(r['arbitrage'])}), detection only", "",
@@ -246,7 +248,7 @@ def market_md(r):
 
 
 def slips_md(o):
-    L = [f"# Slip generator - {o['slate']} - {o['legs_requested']} legs", "", f"**{o['banner']}**", "",
+    L = [md_panel(), f"# Slip generator - {o['slate']} - {o['legs_requested']} legs", "", f"**{o['banner']}**", "",
          f"Generated {o['generated_et']} | as_of {o['as_of']} | inputs pulled {o['inputs_pulled_et']}" + (" | **EXAMPLE DATA (fixture), not real**" if o["example_data"] else ""), ""]
     if not o["slips"]:
         L.append(f"**No slip:** {o['no_slip_reason']}")
@@ -264,6 +266,10 @@ def slips_md(o):
         if s.get("stake"):
             st = s["stake"]
             L.append(f"\nStake ({st['mode']} Kelly, bankroll {st['bankroll']}): raw {st['raw_stake']}, cap {st['hard_cap']}, stake {st['stake']}{' (CAPPED)' if st['capped'] else ''}. {st['label']}")
+        if s.get("rules_annotations"):
+            ra = s["rules_annotations"]
+            L.append(f"Correlated Leg Rules check (reference only): correlation tax ratio {ra['correlation_tax_ratio']}"
+                     + ("".join(f"; {f}" for f in ra["flags"])))
         L += ["", f"Pre-mortem: {s['pre_mortem']}", ""]
     L += ["## Risk warnings", ""] + [f"- {w}" for w in o["risk_warnings"]]
     L += ["", f"## Excluded ({len(o['excluded'])})", "", "| leg | reasons |", "|---|---|"] + [f"| {e['label']} | {'; '.join(e['reasons'])} |" for e in o["excluded"]]
@@ -272,6 +278,7 @@ def slips_md(o):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--rules", action="store_true", help="print the Correlated Leg Rules panel and exit")
     ap.add_argument("--slate")
     ap.add_argument("--week", type=int)
     ap.add_argument("--board", nargs="+", help="direct_lines-format files instead of --week")
@@ -288,6 +295,9 @@ def main(argv=None):
     ap.add_argument("--out", default=str(REPORTS))
     ap.add_argument("--stem")
     a = ap.parse_args(argv)
+    print(terminal_box())
+    if a.rules:
+        return 0
     b = board.load_direct_lines(a.week, paths=a.board)
     out = guard(Path(a.out))
     out.mkdir(parents=True, exist_ok=True)

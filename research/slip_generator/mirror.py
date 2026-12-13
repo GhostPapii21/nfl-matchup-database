@@ -24,6 +24,7 @@ from research.sgp_correlation.correlation import nearest_psd_corr
 from . import BANNER, board, clv
 from .correlation import pair_info
 from .odds import to_decimal
+from .rules_panel import annotate, md_panel, terminal_box
 from .rules import RISK_WARNINGS, exclusion_reasons, kelly
 
 LABEL = "PARTIAL HEDGE / VARIANCE REDUCER - NOT ARBITRAGE"
@@ -181,6 +182,7 @@ def build(slip: dict, quotes: list, flip="auto", book_a=None, stake_a=None, stak
     money = settle_money(stake_a, da, stake_b, db)
     ev = jp["p_A"] * money["if_A_wins"] + jp["p_B"] * money["if_B_wins"] + jp["p_both_lose"] * money["if_both_lose"]
     out.update(status="OK", book_A=a, book_B=b,
+               rules_annotations_A=annotate(legs), rules_annotations_B=annotate(legs_b),
                slip_A={"slip_id": f"mirror-A-{a}", "book": a, "legs": [dict(l, best_book=a, best_american=x) for l, x in zip(legs, full_a[a])],
                        "decimal": round(da, 4), "stake": round(stake_a, 2), "p_win": round(jp["p_A"], 5)},
                slip_B={"slip_id": f"mirror-B-{b}", "book": b, "legs": [dict(l, best_book=b, best_american=x) for l, x in zip(legs_b, full_b[b])],
@@ -192,7 +194,7 @@ def build(slip: dict, quotes: list, flip="auto", book_a=None, stake_a=None, stak
 
 
 def to_md(o: dict) -> str:
-    L = [f"# Mirror slip with one flip: **{o['label']}**", "", f"**{o['banner']}**", "", f"Condition: {o['condition']}", "", f"{o['push_void']}", ""]
+    L = [md_panel(), f"# Mirror slip with one flip: **{o['label']}**", "", f"**{o['banner']}**", "", f"Condition: {o['condition']}", "", f"{o['push_void']}", ""]
     if o.get("example_data"):
         L.append("**EXAMPLE DATA (fixture), not real**\n")
     if o["status"] == "EXCLUDED":
@@ -209,6 +211,11 @@ def to_md(o: dict) -> str:
         L.append("")
     L += ["## No-vig (every leg, incl. flipped side)", "", "| leg | fair p | pinnacle fair | books |", "|---|---|---|---|"]
     L += [f"| {x['label']} | {x['fair_p']} | {x['pinnacle_fair_p']} | {x['books']} |" for x in o["no_vig_every_leg"]]
+    for k, nm in (("rules_annotations_A", "slip A"), ("rules_annotations_B", "slip B")):
+        if o.get(k):
+            ra = o[k]
+            L.append(f"Correlated Leg Rules check, {nm} (reference only): correlation tax ratio {ra['correlation_tax_ratio']}"
+                     + "".join(f"; {f}" for f in ra["flags"]))
     L += ["", f"P(shared all hit) {p['p_shared_all_hit']:.4f}; P(A) {p['p_A']:.4f}; P(B) {p['p_B']:.4f}; P(both lose) {p['p_both_lose']:.4f} (copula, {p['draws']} draws)",
           f"Total stake {o['total_stake']} ({o['stake_basis']}). Best case {o['best_case']}, worst case {o['worst_case']}, EV {o['expected_value']}.", "",
           "## Risk warnings"] + [f"- {w}" for w in o["risk_warnings"]]
@@ -217,7 +224,8 @@ def to_md(o: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--slip", required=True)
+    ap.add_argument("--rules", action="store_true", help="print the Correlated Leg Rules panel and exit")
+    ap.add_argument("--slip")
     ap.add_argument("--week", type=int)
     ap.add_argument("--board", nargs="+")
     ap.add_argument("--flip", default="auto", help="auto | leg index | leg label/player")
@@ -232,6 +240,11 @@ def main(argv=None):
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "reports"))
     ap.add_argument("--stem", default="mirror")
     a = ap.parse_args(argv)
+    print(terminal_box())
+    if a.rules:
+        return 0
+    if not a.slip:
+        ap.error("--slip is required")
     from .generator import guard, now_et
     q = board.load_direct_lines(a.week, paths=a.board)["quotes"]
     o = build(json.loads(Path(a.slip).read_text()), q, a.flip, a.book_a, a.stake_a, a.stake_b, a.bankroll, a.kelly,

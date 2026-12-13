@@ -1,3 +1,5 @@
+**[Correlated Leg Rules](CORRELATED_LEG_RULES.md)**: reference panel, always shown at the top of every markdown report (collapsible, open) and terminal output; print it with the --rules flag of either CLI.
+
 # research/slip_generator: Sportsbook Slip Generator (SHADOW, refs NFL-106)
 
 **SHADOW / RESEARCH ONLY.** Generator rules are NOT adopted. `projection_ready` stays false. No NFL cash until NFL-49
@@ -12,6 +14,7 @@ Odds API call, no new books, REQUIRED_BOOKS untouched. Outputs are guarded to `r
 | correlation.py | Pair correlation from slip_construction-lane SGP lessons (walk-forward via learning.lessons_loader), lift -> latent rho -> Gaussian copula; negative pairs and same-player stacks excluded; unknown pairs independent + flagged |
 | clv.py | CLV log (JSONL) and grading: price CLV and no-vig CLV; "unknown" (never zero) when no closing price; closing snapshot from git history of direct_lines |
 | mirror.py | Mirror slip with one flip: PARTIAL HEDGE / VARIANCE REDUCER - NOT ARBITRAGE. Same slip at a second, different book with one leg flipped (manual or auto = lowest model p / flip_candidate flag); prices both slips, no-vig for every leg incl. the flipped side, copula P(A)/P(B)/P(both lose), best/worst/EV, Kelly or user stakes with total hard cap, push/void note, CLV logging of both slips; unavailable legs reported, never priced |
+| rules_panel.py | Renders CORRELATED_LEG_RULES.md (single source of truth) as the markdown <details open> panel and the terminal box; reference-only per-slip annotations (SGP groups > 3 legs in one game, correlation tax ratio or unknown, known negative pairs) |
 | generator.py | CLI: `--legs {4,5,6,8}`, market report, slips with independent vs correlation-adjusted hit rate, EV, Kelly stake, lesson context, pre-mortem |
 | tests/ | pytest (fixtures are EXAMPLE DATA) |
 | examples/ | example board/slate (EXAMPLE DATA) and example outputs |
