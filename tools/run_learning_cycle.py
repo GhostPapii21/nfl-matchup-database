@@ -7,6 +7,7 @@ before and after and must be unchanged.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -19,6 +20,7 @@ from engines.learning_memory import (
     closed_loop,
     constraint_checklist,
     current_lessons,
+    duplicate_report,
     execution_target,
     file_sha256,
     load,
@@ -82,8 +84,17 @@ def _forecast(row, receipt):
 
 
 def run(ledger_path, stats_path=None, url=PUBLIC_URL):
+    """One cycle at a time per ledger: a second runner waits, then reloads what the first saved."""
     ledger_path = Path(ledger_path)
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    with ledger_path.with_suffix(ledger_path.suffix + ".cycle-lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _run_locked(ledger_path, stats_path, url)
+
+
+def _run_locked(ledger_path, stats_path, url):
     doc = load(ledger_path)
+    before = {key: len(doc.get(key, [])) for key in ("lessons", "grades", "diagnoses", "recalls")}
     calibration_before = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     if stats_path is None:
         stats_path = ledger_path.parent / "cache" / "stats_player_week_2026.csv"
@@ -110,6 +121,7 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
     doc["source_url"] = PUBLIC_URL
     silent = 0
     graded_n = 0
+    already_graded = 0
     for signal_id, rows in by_signal.items():
         for row in rows:
             receipt = recall(
@@ -121,13 +133,15 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
                 forecast_at=row["forecast_at"],
                 kickoff=row["kickoff"],
                 features=row["features"],
+                reuse_graded=True,
             )
             if receipt["silent_bypass"] is not False:
                 silent += 1
             forecast = _forecast(row, receipt)
             result = {"observed_at": _after(row["kickoff"]), "outcome": row["y"], "forecast_hash": ""}
-            closed_loop(doc, forecast, result)
+            out = closed_loop(doc, forecast, result)
             graded_n += 1
+            already_graded += int(bool(out.get("already_graded")))
     if GAMEBOOK_ROOT.exists():
         gamebooks = learn_gamebooks(doc, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
     else:
@@ -147,8 +161,9 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         }
     calibration_after = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
     leakage = 0
+    by_recall_id = {item["recall_id"]: item for item in doc["recalls"]}
     for row in doc["grades"]:
-        receipt = next(item for item in doc["recalls"] if item["recall_id"] == row["recall_id"])
+        receipt = by_recall_id[row["recall_id"]]
         for lesson in receipt["lessons"]:
             if lesson["disposition"] == "applied" and lesson["evidence_as_of"] > receipt["forecast_at"]:
                 leakage += 1
@@ -207,6 +222,20 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
         "projection_ready": False,
         "ran_at": now_iso(),
         "ledger_hash": digest({"lessons": sorted(row["lesson_id"] for row in doc["lessons"]), "grades": len(doc["grades"])}),
+        "persistence": {
+            "identity": "learning-identity/1",
+            "already_graded": already_graded,
+            "added": {key: len(doc.get(key, [])) - n for key, n in before.items()},
+            "totals": {key: len(doc.get(key, [])) for key in before},
+            "logical_duplicates": duplicate_report(doc),
+        },
+        # Gaps stay explicit. This cycle never records a market lock: the public
+        # player file has no book prices or alternate ladders.
+        "data_gaps": {
+            "book_prices": "absent_from_public_player_file",
+            "alternate_ladders": "absent_from_public_player_file",
+            "market_lock_recorded": False,
+        },
     }
     save(ledger_path, doc)
     print(json.dumps(receipt, sort_keys=True))

@@ -433,8 +433,143 @@ def activation_refusal(lesson, forecast_at):
     return None
 
 
+IDENTITY_SCHEMA = "learning-identity/1"
+
+
+def forecast_identity(*, engine, subject_role, subject_id, situation, forecast_at, kickoff):
+    """Stable identity of one pregame forecast.
+
+    It names WHAT was forecast and WHEN it was locked. It leaves out the lesson
+    memory, the recall receipt and the research probability, because those
+    change whenever another lesson is written. Hashing them (the old
+    ``forecast_hash``) gave the same forecast a new identity after every memory
+    change, and a restarted cycle graded it again (PR #280: 7,116 duplicate
+    grades, diagnoses and recalls).
+    """
+    return digest({
+        "identity": IDENTITY_SCHEMA,
+        "engine": engine,
+        "subject_role": subject_role,
+        "subject_id": subject_id,
+        "situation": situation,
+        "forecast_at": forecast_at,
+        "kickoff": kickoff,
+    })
+
+
+def recall_identity(row):
+    return forecast_identity(
+        engine=row["engine"], subject_role=row["subject_role"], subject_id=row["subject_id"],
+        situation=row["situation"], forecast_at=row["forecast_at"], kickoff=row["kickoff"],
+    )
+
+
+def lesson_identity(row):
+    """A lesson's identity is its evidence. Same evidence, same lesson.
+
+    append_lesson already returns the stored row for a repeated evidence_hash,
+    and its lesson_id is derived from that evidence, so a restart cannot copy it.
+    """
+    return row["evidence_hash"]
+
+
+def lesson_claim(row):
+    """One claim about one subject as of one date (informational, not an identity)."""
+    return (row["signal_id"], row["engine"], row["subject_role"], row["subject_id"],
+            row["evidence_as_of"], row.get("supersedes"))
+
+
+# Graded-forecast index per in-memory ledger. Rows are append-only, so the
+# index only has to read rows added since the last call. Keyed by id(doc) with
+# an identity check on the stored object.
+_GRADED_INDEX = {}
+
+
+def _graded_index(doc):
+    grades = doc.setdefault("grades", [])
+    recalls = doc.setdefault("recalls", [])
+    diagnoses = doc.setdefault("diagnoses", [])
+    entry = _GRADED_INDEX.get(id(doc))
+    if entry is None or entry["doc"] is not doc or entry["grades_n"] > len(grades):
+        if len(_GRADED_INDEX) > 16:
+            _GRADED_INDEX.clear()
+        entry = {"doc": doc, "grades_n": 0, "recalls_n": 0, "diagnoses_n": 0,
+                 "recalls": {}, "diagnoses": {}, "by_identity": {}}
+        _GRADED_INDEX[id(doc)] = entry
+    for row in recalls[entry["recalls_n"]:]:
+        entry["recalls"].setdefault(row["recall_id"], row)
+    entry["recalls_n"] = len(recalls)
+    for row in diagnoses[entry["diagnoses_n"]:]:
+        entry["diagnoses"].setdefault(row["forecast_hash"], row)
+    entry["diagnoses_n"] = len(diagnoses)
+    for row in grades[entry["grades_n"]:]:
+        rec = entry["recalls"].get(row.get("recall_id"))
+        if rec is None:
+            continue
+        entry["by_identity"].setdefault(recall_identity(rec), row)
+    entry["grades_n"] = len(grades)
+    return entry
+
+
+def graded_forecast(doc, identity):
+    """Return (grade, diagnosis, recall) already stored for this forecast identity, or None."""
+    entry = _graded_index(doc)
+    row = entry["by_identity"].get(identity)
+    if row is None:
+        return None
+    return row, entry["diagnoses"].get(row["forecast_hash"]), entry["recalls"].get(row["recall_id"])
+
+
+def duplicate_report(doc):
+    """Count logical duplicates: the same forecast, lesson or recall stored more than once."""
+    def extra(keys):
+        seen, dup = set(), 0
+        for key in keys:
+            dup += key in seen
+            seen.add(key)
+        return dup
+    recalls = {row["recall_id"]: row for row in doc.get("recalls", [])}
+    graded_ids = [recall_identity(recalls[g["recall_id"]]) for g in doc.get("grades", []) if g.get("recall_id") in recalls]
+    report = {
+        "grades": extra(graded_ids),
+        "grades_without_recall": sum(1 for g in doc.get("grades", []) if g.get("recall_id") not in recalls),
+        "diagnoses": extra(row["forecast_hash"] for row in doc.get("diagnoses", [])),
+        "diagnoses_without_grade": len({row["forecast_hash"] for row in doc.get("diagnoses", [])}
+                                       - {row["forecast_hash"] for row in doc.get("grades", [])}),
+        "graded_recalls": extra(recall_identity(recalls[g["recall_id"]]) for g in doc.get("grades", []) if g.get("recall_id") in recalls),
+        "orphan_recalls_for_graded_forecasts": 0,
+        "lessons": extra(lesson_identity(row) for row in doc.get("lessons", [])),
+        "lesson_ids": extra(row["lesson_id"] for row in doc.get("lessons", [])),
+    }
+    linked = {g["recall_id"] for g in doc.get("grades", [])}
+    graded = set(graded_ids)
+    report["orphan_recalls_for_graded_forecasts"] = sum(
+        1 for rid, row in recalls.items() if rid not in linked and recall_identity(row) in graded)
+    report["total"] = sum(report.values())
+    # Not counted in total: two current lessons making the same claim as of the
+    # same date from different evidence (different samples). Both are kept as
+    # history; neither is a copy of the other.
+    current = current_lessons(doc) if doc.get("lessons") else []
+    report["same_claim_different_evidence"] = extra(lesson_claim(row) for row in current)
+    return report
+
+
 def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kickoff, features,
-           require_validated_activation=False):
+           require_validated_activation=False, reuse_graded=False):
+    """Pregame lesson recall.
+
+    reuse_graded=True is for replays of already-settled forecasts (the learning
+    cycle). If this exact forecast identity is already graded, the recall that
+    was frozen with that grade is returned and nothing new is written, so a
+    later memory snapshot cannot re-open a settled forecast. Live pregame
+    callers keep the default and always see the current memory.
+    """
+    if reuse_graded:
+        found = graded_forecast(doc, forecast_identity(
+            engine=engine, subject_role=subject_role, subject_id=subject_id,
+            situation=situation, forecast_at=forecast_at, kickoff=kickoff))
+        if found is not None and found[2] is not None:
+            return found[2]
     if engine not in ENGINES:
         raise ValueError("unknown engine")
     if stamp(forecast_at) >= stamp(kickoff):
@@ -550,6 +685,31 @@ def diagnose(graded):
 def closed_loop(doc, forecast, result):
     from engines.autonomous_learning import freeze
     rec = require_recall(forecast)
+    identity = forecast_identity(
+        engine=forecast["engine"], subject_role=rec.get("subject_role", forecast.get("subject_role")),
+        subject_id=rec.get("subject_id", forecast["subject_id"]), situation=rec.get("situation"),
+        forecast_at=forecast["forecast_at"], kickoff=forecast["kickoff"],
+    )
+    found = graded_forecast(doc, identity)
+    if found is not None:
+        # Already settled under an earlier memory snapshot. Idempotent: no new
+        # grade, diagnosis or recall. A different outcome is a data conflict.
+        existing, diagnosis, _ = found
+        if existing["outcome"] != result["outcome"]:
+            raise ValueError("immutable grade mutation")
+        # A caller that recalled without reuse_graded just appended a fresh
+        # receipt for this settled forecast. It is unsaved and unlinked, so
+        # drop it instead of leaving a duplicate recall behind.
+        recalls = doc.get("recalls", [])
+        if (recalls and recalls[-1] is rec and rec["recall_id"] != existing["recall_id"]
+                and not any(g["recall_id"] == rec["recall_id"] for g in doc.get("grades", []))):
+            recalls.pop()
+            entry = _GRADED_INDEX.get(id(doc))
+            if entry is not None and entry["doc"] is doc and entry["recalls_n"] > len(recalls):
+                entry["recalls_n"] = len(recalls)
+                entry["recalls"].pop(rec["recall_id"], None)
+        return {"grade": existing, "diagnosis": diagnosis, "shift": existing.get("shift", 0.0),
+                "projection_ready": False, "already_graded": True}
     if rec["memory_hash"] != memory_hash(doc):
         raise ValueError("recall is not bound to the current lesson memory")
     features = forecast["features"][0]

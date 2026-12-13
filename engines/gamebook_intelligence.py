@@ -635,6 +635,7 @@ def grade_learned_rows(doc, scored):
                 forecast_at=row["forecast_at"],
                 kickoff=row["kickoff"],
                 features=row["features"],
+                reuse_graded=True,
             )
             if receipt["silent_bypass"] is not False:
                 raise ValueError("silent lesson bypass")
