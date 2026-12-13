@@ -65,3 +65,19 @@ def test_shrink():
 def test_parse_weather():
     assert D.parse_weather("Cloudy Temp: 46° F, Humidity: 75%, Wind: NW 15 mph") == (15.0, 46.0, False)
     assert D.parse_weather("Rain Temp: 40° F, Wind: 9 mph")[2] is True
+
+
+def test_spatial_intersection_never_labels_targets_as_routes():
+    from analytics.learning_blueprint import intersection
+
+    spatial = {
+        "qbs": {"qb": {"zones": {z: {"share_shrunk": 1 / len(ZONES)} for z in ZONES}}},
+        "receivers": {"wr": {"zones": {z: 1 / len(ZONES) for z in ZONES}}},
+        "defenses": {"DEF": {z: {"vuln_index": 1.2} for z in ZONES}},
+    }
+    result = intersection(spatial, "qb", "wr", "DEF")
+    assert result["score"] == 1.2
+    assert result["zones"]
+    assert all("route_share" not in row for row in result["zones"])
+    assert all(row["share_basis"] == "observed_targets_not_routes" for row in result["zones"])
+    assert all("receiver_target_zone_share" in row for row in result["zones"])
