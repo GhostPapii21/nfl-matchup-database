@@ -1,0 +1,146 @@
+{
+  "baseline_counts": {
+    "diagnoses": 7584,
+    "forecasts": 7584,
+    "grades": 7584,
+    "lessons": 79,
+    "recalls": 7584
+  },
+  "baseline_duplicates": {
+    "diagnoses": 0,
+    "diagnoses_without_grade": 0,
+    "graded_recalls": 0,
+    "grades": 0,
+    "grades_without_recall": 0,
+    "lesson_ids": 0,
+    "lessons": 0,
+    "orphan_recalls_for_graded_forecasts": 0,
+    "same_claim_different_evidence": 0,
+    "total": 0
+  },
+  "changed_snapshot": {
+    "memory_hash_changed": true,
+    "restart_added": {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    "second_restart_added": {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    }
+  },
+  "checks": {
+    "1_original_cycle_ran": true,
+    "2_identities_recorded_unique": true,
+    "3_ten_identical_repeats_add_nothing": true,
+    "4_changed_snapshot_restart_no_duplicates": true,
+    "5_interrupt_and_resume": true,
+    "6_concurrent_execution": true,
+    "8_lessons_recalled_in_later_simulation": true
+  },
+  "concurrent": {
+    "counts": {
+      "diagnoses": 7584,
+      "forecasts": 7584,
+      "grades": 7584,
+      "lessons": 79,
+      "recalls": 7584
+    },
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "finished": "2026-12-13T13:12:45Z",
+  "interrupt": {
+    "first_kill_left_ledger": "absent_nothing_half_written",
+    "second_kill_ledger_byte_identical": true
+  },
+  "not_checked": {
+    "7_github_to_render_continuity": "needs the hosted Render cron; see PR notes"
+  },
+  "passed": true,
+  "recall": {
+    "applied": 0,
+    "game": "2026_15_KC_DEN",
+    "recall_ids": {
+      "DEN": "0fcec7e3f74490986ffd788b96be592ae7c5e9b94f3cc9bb880587144f8434b6",
+      "KC": "145eb1b388ca63af8572c1d5eab7b5787b8592b9a13026763a51afbef2feccb6"
+    },
+    "recalled_lessons": 58,
+    "teams": [
+      "DEN",
+      "KC"
+    ]
+  },
+  "repeat_added": [
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    },
+    {
+      "diagnoses": 0,
+      "grades": 0,
+      "lessons": 0,
+      "recalls": 0
+    }
+  ],
+  "started": "2026-12-13T13:11:14Z",
+  "stats_sha256": "074b8c51a49e7abfb930522115833f127a3f9dec0e7cc950b55d3b7cdb07272d"
+}
