@@ -4,90 +4,90 @@
 
 Market (schedule consensus, not a timestamped quote): PHI -3, total 42.5.
 
-Generated 2026-12-12T15:07:15+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-13T05:56:58+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-12T15:07:13+00:00 UTC. At kickoff: 56 F, wind 10 mph S, 0% chance of precipitation, Mostly Sunny. During the game: low 54 F, wind up to 10 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-13T05:56:55+00:00 UTC. At kickoff: 55 F, wind 10 mph S, 2% chance of precipitation, Mostly Sunny. During the game: low 55 F, wind up to 10 mph, precipitation chance up to 2%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-12T15:01:14Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-13T05:50:55Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | PHI -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-12T15:01:14+00:00 |
-| spread | pinnacle | PHI -3 | +102 | -114 | 48.2% | 51.8% | 2.8% | 2026-12-12T15:01:14+00:00 |
-| spread | draftkings | PHI -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-12T15:01:14+00:00 |
-| spread | betmgm | PHI -3 | +100 | -118 | 48.0% | 52.0% | 4.1% | 2026-12-12T15:01:14+00:00 |
-| spread | williamhill_us | PHI -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-12T15:01:14+00:00 |
-| spread | open | PHI -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| spread | consensus | PHI -2.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| spread | betrivers | PHI -2.5 | -122 | +100 | 52.4% | 47.6% | 5.0% | 2026-12-12T15:01:14+00:00 |
-| spread | bet365 | PHI -2.5 | -124 | +104 | 53.0% | 47.0% | 4.4% | 2026-12-12T15:01:14+00:00 |
-| total | fanduel | Over 42.5 | -108 | -118 | 49.0% | 51.0% | 6.0% | 2026-12-12T15:01:14+00:00 |
-| total | pinnacle | Over 42 | -111 | -105 | 50.7% | 49.3% | 3.8% | 2026-12-12T15:01:14+00:00 |
-| total | consensus | Over 42.5 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| total | draftkings | Over 42.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| total | betrivers | Over 42.5 | -108 | -113 | 49.5% | 50.5% | 5.0% | 2026-12-12T15:01:14+00:00 |
-| total | bet365 | Over 42.5 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| total | williamhill_us | Over 42.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-12-12T15:01:14+00:00 |
-| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| total | betmgm | Over 42 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| moneyline | fanduel | PHI | -152 | +128 | 57.9% | 42.1% | 4.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | pinnacle | PHI | -154 | +136 | 58.9% | 41.1% | 3.0% | 2026-12-12T15:01:14+00:00 |
-| moneyline | consensus | PHI | -153 | +128 | 58.0% | 42.0% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| moneyline | open | PHI | -250 | +205 | 68.5% | 31.5% | 4.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | draftkings | PHI | -151 | +128 | 57.8% | 42.2% | 4.0% | 2026-12-12T15:01:14+00:00 |
-| moneyline | betrivers | PHI | -152 | +123 | 57.4% | 42.6% | 5.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | betmgm | PHI | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| moneyline | bet365 | PHI | -153 | +128 | 58.0% | 42.0% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| moneyline | williamhill_us | PHI | -157 | +132 | 58.6% | 41.4% | 4.2% | 2026-12-12T15:01:14+00:00 |
+| spread | fanduel | PHI -2.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-13T05:50:55+00:00 |
+| spread | pinnacle | PHI -3 | +104 | -117 | 47.6% | 52.4% | 2.9% | 2026-12-13T05:50:55+00:00 |
+| spread | consensus | PHI -2.5 | -118 | -103 | 51.6% | 48.4% | 4.9% | 2026-12-13T05:50:55+00:00 |
+| spread | betrivers | PHI -2.5 | -121 | -103 | 51.9% | 48.1% | 5.5% | 2026-12-13T05:50:55+00:00 |
+| spread | betmgm | PHI -2.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-13T05:50:55+00:00 |
+| spread | bet365 | PHI -2.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-13T05:50:55+00:00 |
+| spread | open | PHI -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| spread | draftkings | PHI -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-13T05:50:55+00:00 |
+| spread | williamhill_us | PHI -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-13T05:50:55+00:00 |
+| total | fanduel | Over 41.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-13T05:50:55+00:00 |
+| total | pinnacle | Over 42 | -111 | -105 | 50.7% | 49.3% | 3.8% | 2026-12-13T05:50:55+00:00 |
+| total | consensus | Over 42.5 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| total | draftkings | Over 42.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-12-13T05:50:55+00:00 |
+| total | betrivers | Over 42.5 | -109 | -113 | 49.6% | 50.4% | 5.2% | 2026-12-13T05:50:55+00:00 |
+| total | betmgm | Over 42.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-13T05:50:55+00:00 |
+| total | bet365 | Over 42.5 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| total | williamhill_us | Over 42.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-12-13T05:50:55+00:00 |
+| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| moneyline | fanduel | PHI | -144 | +122 | 56.7% | 43.3% | 4.1% | 2026-12-13T05:50:55+00:00 |
+| moneyline | pinnacle | PHI | -151 | +134 | 58.5% | 41.5% | 2.9% | 2026-12-13T05:50:55+00:00 |
+| moneyline | consensus | PHI | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-13T05:50:55+00:00 |
+| moneyline | open | PHI | -250 | +205 | 68.5% | 31.5% | 4.2% | 2026-12-13T05:50:55+00:00 |
+| moneyline | draftkings | PHI | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-13T05:50:55+00:00 |
+| moneyline | betrivers | PHI | -150 | +123 | 57.2% | 42.8% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| moneyline | betmgm | PHI | -145 | +125 | 57.1% | 42.9% | 3.6% | 2026-12-13T05:50:55+00:00 |
+| moneyline | bet365 | PHI | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-13T05:50:55+00:00 |
+| moneyline | williamhill_us | PHI | -157 | +132 | 58.6% | 41.4% | 4.2% | 2026-12-13T05:50:55+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DeVonta Smith | receiving yards | betrivers | 68.5 | -122 / -118 | 50.4% | n/a | 95.3 | 66.2 | 4 | 26.8 |
-| DeVonta Smith | receiving yards | fanduel | 70.5 | -114 / -114 | 50.0% | 50.0% | 95.3 | 66.2 | 4 | 24.8 |
-| DeVonta Smith | receiving yards | draftkings | 70.5 | -110 / -114 | 49.6% | 50.0% | 95.3 | 66.2 | 4 | 24.8 |
-| DeVonta Smith | receiving yards | williamhill_us | 70.5 | -120 / -112 | 50.8% | 50.0% | 95.3 | 66.2 | 4 | 24.8 |
-| DeVonta Smith | receiving yards | betonlineag | 70.5 | -114 / -114 | 50.0% | 50.0% | 95.3 | 66.2 | 4 | 24.8 |
-| DeVonta Smith | receiving yards | circasports | 70.5 | -110 / -110 | 50.0% | 50.0% | 95.3 | 66.2 | 4 | 24.8 |
-| Jonathan Taylor | rushing yards | bovada | 99.5 | +210 / -290 | 30.3% | n/a | 75.1 | 70.3 | 8 | -24.4 |
-| DeVonta Smith | receiving yards | betmgm | 73.5 | +100 / -135 | 46.5% | n/a | 95.3 | 66.2 | 4 | 21.8 |
-| Tyler Warren | receiving yards | bovada | 52.5 | +145 / -190 | 38.4% | n/a | 35.3 | 31.4 | 6 | -17.2 |
-| Will Shipley | rushing yards | fanduel | 12.5 | -114 / -114 | 50.0% | n/a | 28.9 | 22.1 | 4 | 16.4 |
-| Will Shipley | rushing yards | williamhill_us | 12.5 | -120 / -109 | 51.1% | n/a | 28.9 | 22.1 | 4 | 16.4 |
-| Will Shipley | rushing yards | draftkings | 13.5 | -114 / -110 | 50.4% | n/a | 28.9 | 22.1 | 4 | 15.4 |
-| Will Shipley | rushing yards | betonlineag | 13.5 | -115 / -112 | 50.3% | n/a | 28.9 | 22.1 | 4 | 15.4 |
-| Will Shipley | rushing yards | bovada | 13.5 | -115 / -115 | 50.0% | n/a | 28.9 | 22.1 | 4 | 15.4 |
-| DeVonta Smith | receiving yards | bovada | 80.5 | +130 / -170 | 40.8% | n/a | 95.3 | 66.2 | 4 | 14.8 |
-| Saquon Barkley | rushing yards | bovada | 67.5 | +155 / -210 | 36.7% | n/a | 56.7 | 50.9 | 6 | -10.8 |
-| Makai Lemon | receiving yards | bovada | 46.5 | +150 / -200 | 37.5% | n/a | 38.4 | 46.1 | 8 | -8.1 |
-| Tyler Warren | receiving yards | draftkings | 42.5 | -110 / -114 | 49.6% | n/a | 35.3 | 31.4 | 6 | -7.2 |
-| Tyler Warren | receiving yards | betonlineag | 42.5 | -114 / -114 | 50.0% | n/a | 35.3 | 31.4 | 6 | -7.2 |
-| Laquon Treadwell | receiving yards | betrivers | 23.5 | -118 / -122 | 49.6% | n/a | 16.6 | 21.3 | 8 | -6.9 |
-| Jonathan Taylor | rushing yards | betrivers | 80.5 | -114 / -127 | 48.8% | n/a | 75.1 | 70.3 | 8 | -5.4 |
+| DeVonta Smith | receiving yards | betrivers | 67.5 | -117 / -124 | 49.3% | n/a | 95.3 | 66.2 | 4 | 27.8 |
+| DeVonta Smith | receiving yards | draftkings | 68.5 | -113 / -111 | 50.2% | n/a | 95.3 | 66.2 | 4 | 26.8 |
+| DeVonta Smith | receiving yards | fanduel | 69.5 | -113 / -113 | 50.0% | n/a | 95.3 | 66.2 | 4 | 25.8 |
+| DeVonta Smith | receiving yards | williamhill_us | 69.5 | -120 / -112 | 50.8% | n/a | 95.3 | 66.2 | 4 | 25.8 |
+| DeVonta Smith | receiving yards | betonlineag | 70.5 | -114 / -114 | 50.0% | 50.4% | 95.3 | 66.2 | 4 | 24.8 |
+| DeVonta Smith | receiving yards | circasports | 70.5 | -110 / -110 | 50.0% | 50.4% | 95.3 | 66.2 | 4 | 24.8 |
+| Jonathan Taylor | rushing yards | bovada | 98.5 | +210 / -290 | 30.3% | n/a | 75.1 | 70.3 | 8 | -23.4 |
+| DeVonta Smith | receiving yards | betmgm | 72.5 | +100 / -135 | 46.5% | n/a | 95.3 | 66.2 | 4 | 22.8 |
+| DeVonta Smith | receiving yards | bovada | 78.5 | +130 / -170 | 40.8% | n/a | 95.3 | 66.2 | 4 | 16.8 |
+| Will Shipley | rushing yards | pinnacle | 12.5 | +117 / -148 | 43.6% | 43.6% | 28.9 | 22.1 | 4 | 16.4 |
+| Tyler Warren | receiving yards | bovada | 50.5 | +145 / -190 | 38.4% | n/a | 35.3 | 31.4 | 6 | -15.2 |
+| Saquon Barkley | rushing yards | bovada | 66.5 | +150 / -200 | 37.5% | n/a | 56.7 | 50.9 | 6 | -9.8 |
+| Makai Lemon | receiving yards | bovada | 47.5 | +150 / -200 | 37.5% | n/a | 38.4 | 46.1 | 8 | -9.1 |
 | Jonathan Taylor | rushing yards | circasports | 80.5 | -110 / -110 | 50.0% | n/a | 75.1 | 70.3 | 8 | -5.4 |
-| Tyler Warren | receiving yards | williamhill_us | 40.5 | -112 / -117 | 49.5% | n/a | 35.3 | 31.4 | 6 | -5.2 |
-| Tyler Warren | receiving yards | betrivers | 40.5 | -122 / -118 | 50.4% | n/a | 35.3 | 31.4 | 6 | -5.2 |
-| Laquon Treadwell | receiving yards | draftkings | 21.5 | -113 / -111 | 50.2% | n/a | 16.6 | 21.3 | 8 | -4.9 |
-| Laquon Treadwell | receiving yards | betonlineag | 21.5 | -119 / -109 | 51.0% | n/a | 16.6 | 21.3 | 8 | -4.9 |
-| Laquon Treadwell | receiving yards | bovada | 21.5 | -115 / -115 | 50.0% | n/a | 16.6 | 21.3 | 8 | -4.9 |
-| Jonathan Taylor | rushing yards | draftkings | 79.5 | -113 / -111 | 50.2% | n/a | 75.1 | 70.3 | 8 | -4.4 |
-| Jonathan Taylor | rushing yards | betonlineag | 79.5 | -116 / -111 | 50.5% | n/a | 75.1 | 70.3 | 8 | -4.4 |
-| Tyler Warren | receiving yards | betmgm | 39.5 | -120 / -111 | 50.9% | n/a | 35.3 | 31.4 | 6 | -4.2 |
+| Tyler Warren | receiving yards | draftkings | 40.5 | -114 / -110 | 50.4% | n/a | 35.3 | 31.4 | 6 | -5.2 |
+| Tyler Warren | receiving yards | betonlineag | 40.5 | -114 / -114 | 50.0% | n/a | 35.3 | 31.4 | 6 | -5.2 |
+| Tyler Warren | receiving yards | betrivers | 40.5 | -121 / -120 | 50.1% | n/a | 35.3 | 31.4 | 6 | -5.2 |
+| Tyler Warren | receiving yards | betmgm | 40.5 | -115 / -115 | 50.0% | n/a | 35.3 | 31.4 | 6 | -5.2 |
+| Laquon Treadwell | receiving yards | betrivers | 21.5 | -122 / -118 | 50.4% | n/a | 16.6 | 21.3 | 8 | -4.9 |
+| Jonathan Taylor | rushing yards | betmgm | 79.5 | -115 / -115 | 50.0% | n/a | 75.1 | 70.3 | 8 | -4.4 |
+| Tyler Warren | receiving yards | williamhill_us | 39.5 | -117 / -112 | 50.5% | n/a | 35.3 | 31.4 | 6 | -4.2 |
+| Laquon Treadwell | receiving yards | draftkings | 20.5 | -114 / -110 | 50.4% | n/a | 16.6 | 21.3 | 8 | -3.9 |
 | Laquon Treadwell | receiving yards | betmgm | 20.5 | -105 / -125 | 48.0% | n/a | 16.6 | 21.3 | 8 | -3.9 |
-| Laquon Treadwell | receiving yards | fanatics | 20.5 | -105 / -125 | 48.0% | n/a | 16.6 | 21.3 | 8 | -3.9 |
-| Darius Cooper | receiving yards | betrivers | 25.5 | -148 / +102 | 54.7% | n/a | 29.2 | 21.6 | 8 | 3.7 |
-| Jonathan Taylor | rushing yards | williamhill_us | 78.5 | -122 / -110 | 51.2% | n/a | 75.1 | 70.3 | 8 | -3.4 |
-| Tyler Warren | receiving yards | fanduel | 38.5 | -114 / -114 | 50.0% | 50.0% | 35.3 | 31.4 | 6 | -3.2 |
-| Tyler Warren | receiving yards | circasports | 38.5 | -110 / -110 | 50.0% | 50.0% | 35.3 | 31.4 | 6 | -3.2 |
-| Makai Lemon | receiving yards | fanduel | 35.5 | -114 / -114 | 50.0% | 50.2% | 38.4 | 46.1 | 8 | 2.9 |
-| Makai Lemon | receiving yards | williamhill_us | 35.5 | -114 / -114 | 50.0% | 50.2% | 38.4 | 46.1 | 8 | 2.9 |
-| Makai Lemon | receiving yards | betonlineag | 35.5 | -114 / -114 | 50.0% | 50.2% | 38.4 | 46.1 | 8 | 2.9 |
-| Makai Lemon | receiving yards | betrivers | 35.5 | -124 / -117 | 50.7% | 50.2% | 38.4 | 46.1 | 8 | 2.9 |
+| Laquon Treadwell | receiving yards | fanatics | 20.5 | +100 / -135 | 46.5% | n/a | 16.6 | 21.3 | 8 | -3.9 |
+| Laquon Treadwell | receiving yards | bovada | 20.5 | -115 / -115 | 50.0% | n/a | 16.6 | 21.3 | 8 | -3.9 |
+| Jonathan Taylor | rushing yards | draftkings | 78.5 | -114 / -110 | 50.4% | n/a | 75.1 | 70.3 | 8 | -3.4 |
+| Jonathan Taylor | rushing yards | williamhill_us | 78.5 | -128 / -105 | 52.3% | n/a | 75.1 | 70.3 | 8 | -3.4 |
+| Jonathan Taylor | rushing yards | betonlineag | 78.5 | -114 / -114 | 50.0% | n/a | 75.1 | 70.3 | 8 | -3.4 |
+| Jonathan Taylor | rushing yards | betrivers | 78.5 | -121 / -118 | 50.3% | n/a | 75.1 | 70.3 | 8 | -3.4 |
+| Tyler Warren | receiving yards | fanduel | 38.5 | -113 / -113 | 50.0% | 50.8% | 35.3 | 31.4 | 6 | -3.2 |
+| Tyler Warren | receiving yards | circasports | 38.5 | -110 / -110 | 50.0% | 50.8% | 35.3 | 31.4 | 6 | -3.2 |
+| Makai Lemon | receiving yards | fanduel | 35.5 | -113 / -113 | 50.0% | 49.4% | 38.4 | 46.1 | 8 | 2.9 |
+| Makai Lemon | receiving yards | betonlineag | 35.5 | -112 / -115 | 49.7% | 49.4% | 38.4 | 46.1 | 8 | 2.9 |
+| Makai Lemon | receiving yards | betmgm | 35.5 | -115 / -115 | 50.0% | 49.4% | 38.4 | 46.1 | 8 | 2.9 |
+| Makai Lemon | receiving yards | circasports | 35.5 | -110 / -110 | 50.0% | 49.4% | 38.4 | 46.1 | 8 | 2.9 |
+| Laquon Treadwell | receiving yards | williamhill_us | 19.5 | -107 / -125 | 48.2% | n/a | 16.6 | 21.3 | 8 | -2.9 |
+| Laquon Treadwell | receiving yards | betonlineag | 19.5 | -114 / -114 | 50.0% | n/a | 16.6 | 21.3 | 8 | -2.9 |
+| Jonathan Taylor | rushing yards | fanduel | 77.5 | -113 / -113 | 50.0% | 53.5% | 75.1 | 70.3 | 8 | -2.4 |
+| Makai Lemon | receiving yards | williamhill_us | 36.5 | -114 / -114 | 50.0% | n/a | 38.4 | 46.1 | 8 | 1.9 |
+| Makai Lemon | receiving yards | betrivers | 36.5 | -124 / -117 | 50.7% | n/a | 38.4 | 46.1 | 8 | 1.9 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -172,49 +172,49 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 0% chance of rain at kickoff, wind up to 10 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 2% chance of rain at kickoff, wind up to 10 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### IND passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 30.9 | 29.5 | 30.9 |
-| Team completion rate | 55.5% | 52.1% | 55.5% |
+| Team pass attempts | 30.9 | 29.5 | 30.8 |
+| Team completion rate | 55.5% | 52.1% | 55.4% |
 | Team completions | 17.1 | 15.4 | 17.1 |
-| Team pass yards | 178.2 | 152.3 | 178.2 |
-| A.Richardson completion rate (29 attempts, small sample) | 55.2% | 51.8% | 55.2% |
-| A.Richardson yards per attempt | 7.1 | 6.25 | 7.1 |
+| Team pass yards | 178.2 | 152.3 | 177.7 |
+| A.Richardson completion rate (29 attempts, small sample) | 55.2% | 51.8% | 55.1% |
+| A.Richardson yards per attempt | 7.1 | 6.25 | 7.09 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| T.Warren | TE | 6 | 18% | 7.2 / 4.0 / 38.5 | 6.9 / 3.6 / 32.6 | 7.2 / 4.0 / 38.5 |
-| K.Allen | WR | 5 | 16% | 7.6 / 5.4 / 50.2 | 7.3 / 4.8 / 42.6 | 7.6 / 5.4 / 50.2 |
-| J.Taylor | RB | 8 | 14% | 4.2 / 3.1 / 27.9 | 4.1 / 2.9 / 23.2 | 4.2 / 3.1 / 27.9 |
-| J.Downs | WR | 5 | 12% | 5.8 / 3.2 / 30.4 | 5.5 / 2.9 / 25.8 | 5.8 / 3.2 / 30.4 |
-| L.Treadwell | WR | 8 | 11% | 3.1 / 1.4 / 16.0 | 3.0 / 1.2 / 13.6 | 3.1 / 1.4 / 16.0 |
-| D.Burks | WR | 8 | 6% | 1.6 / 0.8 / 8.9 | 1.6 / 0.7 / 7.5 | 1.6 / 0.8 / 8.9 |
-| A.Gould | WR | 4 | 4% | 2.5 / 1.5 / 38.2 | 2.4 / 1.3 / 32.5 | 2.5 / 1.5 / 38.2 |
-| A.Dulin | WR | 4 | 4% | 2.2 / 1.0 / 28.8 | 2.2 / 0.9 / 24.4 | 2.2 / 1.0 / 28.8 |
+| T.Warren | TE | 6 | 18% | 7.2 / 4.0 / 38.5 | 6.9 / 3.6 / 32.6 | 7.2 / 4.0 / 38.4 |
+| K.Allen | WR | 5 | 16% | 7.6 / 5.4 / 50.2 | 7.3 / 4.8 / 42.6 | 7.6 / 5.4 / 50.0 |
+| J.Taylor | RB | 8 | 14% | 4.2 / 3.1 / 27.9 | 4.1 / 2.9 / 23.2 | 4.2 / 3.1 / 27.8 |
+| J.Downs | WR | 5 | 12% | 5.8 / 3.2 / 30.4 | 5.5 / 2.9 / 25.8 | 5.8 / 3.2 / 30.3 |
+| L.Treadwell | WR | 8 | 11% | 3.1 / 1.4 / 16.0 | 3.0 / 1.2 / 13.6 | 3.1 / 1.4 / 15.9 |
+| D.Burks | WR | 8 | 6% | 1.6 / 0.8 / 8.9 | 1.6 / 0.7 / 7.5 | 1.6 / 0.7 / 8.8 |
+| A.Gould | WR | 4 | 4% | 2.5 / 1.5 / 38.2 | 2.4 / 1.3 / 32.5 | 2.5 / 1.5 / 38.1 |
+| A.Dulin | WR | 4 | 4% | 2.2 / 1.0 / 28.8 | 2.2 / 0.9 / 24.4 | 2.2 / 1.0 / 28.7 |
 
 ### PHI passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 33.4 | 31.9 | 33.4 |
-| Team completion rate | 59.2% | 55.6% | 59.2% |
-| Team completions | 19.8 | 17.8 | 19.8 |
-| Team pass yards | 206.8 | 176.6 | 206.8 |
+| Team pass attempts | 33.4 | 31.9 | 33.3 |
+| Team completion rate | 59.2% | 55.6% | 59.1% |
+| Team completions | 19.8 | 17.8 | 19.7 |
+| Team pass yards | 206.8 | 176.6 | 206.1 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| M.Lemon | WR | 8 | 20% | 6.5 / 4.5 / 40.2 | 6.2 / 4.0 / 34.1 | 6.5 / 4.5 / 40.2 |
-| D.Smith | WR | 4 | 19% | 12.0 / 6.8 / 94.0 | 11.5 / 6.0 / 79.8 | 12.0 / 6.8 / 94.0 |
-| D.Goedert | TE | 7 | 14% | 5.3 / 4.0 / 39.1 | 5.1 / 3.6 / 33.1 | 5.3 / 4.0 / 39.1 |
-| D.Cooper | WR | 8 | 13% | 4.2 / 1.9 / 30.5 | 4.1 / 1.7 / 25.9 | 4.2 / 1.9 / 30.5 |
+| M.Lemon | WR | 8 | 20% | 6.5 / 4.5 / 40.2 | 6.2 / 4.0 / 34.1 | 6.5 / 4.5 / 40.1 |
+| D.Smith | WR | 4 | 19% | 12.0 / 6.8 / 94.0 | 11.5 / 6.0 / 79.8 | 12.0 / 6.7 / 93.7 |
+| D.Goedert | TE | 7 | 14% | 5.3 / 4.0 / 39.1 | 5.1 / 3.6 / 33.1 | 5.3 / 4.0 / 39.0 |
+| D.Cooper | WR | 8 | 13% | 4.2 / 1.9 / 30.5 | 4.1 / 1.7 / 25.9 | 4.2 / 1.9 / 30.4 |
 | E.Mitchell | RB | 3 | 5% | 4.7 / 3.3 / 15.3 | 4.5 / 3.1 / 12.8 | 4.7 / 3.3 / 15.3 |
-| E.Moore | WR | 4 | 4% | 2.8 / 1.8 / 18.5 | 2.6 / 1.6 / 15.7 | 2.8 / 1.8 / 18.5 |
+| E.Moore | WR | 4 | 4% | 2.8 / 1.8 / 18.5 | 2.6 / 1.6 / 15.7 | 2.7 / 1.7 / 18.4 |
 | D.Pierce | RB | 3 | 4% | 3.7 / 2.3 / 4.7 | 3.5 / 2.1 / 3.9 | 3.7 / 2.3 / 4.7 |
-| E.Stowers | TE | 4 | 4% | 2.2 / 1.5 / 17.5 | 2.2 / 1.3 / 14.8 | 2.2 / 1.5 / 17.5 |
+| E.Stowers | TE | 4 | 4% | 2.2 / 1.5 / 17.5 | 2.2 / 1.3 / 14.8 | 2.2 / 1.5 / 17.4 |
 
 ## IND (last 8 games: weeks 5, 6, 7, 8, 9, 10, 11, 12)
 
@@ -411,7 +411,7 @@ Neutral-situation pass rate 46.2%; 60.6 plays per game; target share WR 56% / TE
 | defense allows | Deep middle | 6 | 3% | 83% | 18.67 | 4 |
 | defense allows | Deep right | 27 | 13% | 44% | 14.7 | 11 |
 
-### IND lines (depth chart as of 2026-12-12T07:01:03Z)
+### IND lines (depth chart as of 2026-12-12T17:01:02Z)
 
 Offensive line: LT Bernhard Raimann, LG Jalen Farmer, C Tanor Bortolini, RG Matt Goncalves, RT Jalen Travis.  
 Defensive front: LDE Arden Key, LDT Grover Stewart, RDT Adetomiwa Adebawore, RDE Laiatu Latu, WLB Austin Ajiake, SLB Bryce Boettcher.
@@ -430,7 +430,7 @@ Defensive front: LDE Arden Key, LDT Grover Stewart, RDT Adetomiwa Adebawore, RDE
 | Andrew Ogletree | TE |  | Questionable | Did Not Participate In Practice | Knee |
 | Will Mallory | TE |  | Out | Did Not Participate In Practice | Hamstring |
 
-ESPN live list (designations only): Caden Curry (LB) Injured Reserve; Alec Pierce (WR) Injured Reserve; Micheal Clemons (DE) Injured Reserve; Will Mallory (TE) Out; Arden Key (DE) Out; Seth McGowan (RB) Questionable; Drew Ogletree (TE) Questionable.
+ESPN live list (designations only): Caden Curry (LB) Injured Reserve; Alec Pierce (WR) Injured Reserve; Will Mallory (TE) Out; Arden Key (DE) Out; Drew Ogletree (TE) Questionable; Seth McGowan (RB) Out; Micheal Clemons (DE) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -635,7 +635,7 @@ Neutral-situation pass rate 54.6%; 58.5 plays per game; target share WR 65% / TE
 | defense allows | Deep middle | 7 | 3% | 43% | 9.71 | 2 |
 | defense allows | Deep right | 29 | 11% | 48% | 13.38 | 12 |
 
-### PHI lines (depth chart as of 2026-12-12T07:01:03Z)
+### PHI lines (depth chart as of 2026-12-12T17:01:02Z)
 
 Offensive line: LT Jordan Mailata, LG Landon Dickerson, C Drew Kendall, RG Tyler Steen, RT Markel Bell.  
 Defensive front: LDE Jalen Carter, NT Byron Young, RDE Moro Ojomo, WLB Nolan Smith Jr., SLB Jonathan Greenard.
@@ -674,7 +674,7 @@ Defensive front: LDE Jalen Carter, NT Byron Young, RDE Moro Ojomo, WLB Nolan Smi
 | Elijah Moore | WR |  | none listed | Full Participation in Practice |  |
 | Makai Lemon | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Jalen Hurts (QB) Injured Reserve; Kenny Moore II (CB) Questionable; Dallas Goedert (TE) Out; Tank Bigsby (RB) Injured Reserve; Riq Woolen (CB) Out; Jeremiah Trotter Jr. (LB) Out; Jonathan Jones (CB) Out; Kelee Ringo (CB) Out.
+ESPN live list (designations only): Jalen Hurts (QB) Injured Reserve; Kenny Moore II (CB) Questionable; Dallas Goedert (TE) Out; Riq Woolen (CB) Out; Jeremiah Trotter Jr. (LB) Out; Jonathan Jones (CB) Out; Kelee Ringo (CB) Out; Tank Bigsby (RB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -718,20 +718,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-12T15:06:59+00:00 | 2ec61326eafd |
-| pbp | OK | 2026-12-12T15:06:59+00:00 | 1c9466bfbf93 |
-| rosters | OK | 2026-12-12T15:06:59+00:00 | 7194f920576b |
-| injuries | OK | 2026-12-12T15:06:59+00:00 | a0e85899e0e9 |
-| depth_charts | OK | 2026-12-12T15:06:59+00:00 | 31383d7f9d2d |
-| snap_counts | OK | 2026-12-12T15:06:59+00:00 | 905c82ac435e |
-| ftn | OK | 2026-12-12T15:06:59+00:00 | cbb97f301bbb |
-| pfr_def | OK | 2026-12-12T15:07:00+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-12T15:07:00+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-12T15:07:00+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-12T15:07:00+00:00 | 11510b3b254a |
-| ngs_rushing | OK | 2026-12-12T15:07:00+00:00 | 49861b126a5d |
-| ngs_passing | OK | 2026-12-12T15:07:00+00:00 | 20c664e125e3 |
-| espn_injuries | OK | 2026-12-12T15:07:01+00:00 |  |
+| games | OK | 2026-12-13T05:56:35+00:00 | 2c8ae9c0d071 |
+| pbp | OK | 2026-12-13T05:56:35+00:00 | c368df0bf69c |
+| rosters | OK | 2026-12-13T05:56:35+00:00 | 7e97c759f1e0 |
+| injuries | OK | 2026-12-13T05:56:36+00:00 | 71e89e30c422 |
+| depth_charts | OK | 2026-12-13T05:56:36+00:00 | a1f59504b6cc |
+| snap_counts | OK | 2026-12-13T05:56:36+00:00 | 905c82ac435e |
+| ftn | OK | 2026-12-13T05:56:36+00:00 | cbb97f301bbb |
+| pfr_def | OK | 2026-12-13T05:56:36+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-13T05:56:36+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-13T05:56:36+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-13T05:56:36+00:00 | 11510b3b254a |
+| ngs_rushing | OK | 2026-12-13T05:56:36+00:00 | 49861b126a5d |
+| ngs_passing | OK | 2026-12-13T05:56:37+00:00 | 20c664e125e3 |
+| espn_injuries | OK | 2026-12-13T05:56:37+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

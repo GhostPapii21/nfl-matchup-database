@@ -1,0 +1,559 @@
+{
+ "retrieved_utc": "2026-12-13T06:02:04+00:00",
+ "source": "api.weather.gov (US National Weather Service), hourly forecast + gridpoint raw layers",
+ "games": {
+  "2026_14_MIN_NE": {
+   "stadium": "Gillette Stadium",
+   "stadium_id": "BOS00",
+   "surface": "fieldturf",
+   "kickoff_et": "2026-12-10 20:15",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "KICKOFF_BEYOND_HOURLY_FORECAST: the hourly forecast covers about 6.5 days",
+    "kickoff_utc": "2026-12-11T01:15:00+00:00"
+   }
+  },
+  "2026_14_TB_BAL": {
+   "stadium": "M&T Bank Stadium",
+   "stadium_id": "BAL00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/LWX/109,90/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:04+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 56,
+     "wind_mph": 9.0,
+     "wind_dir": "S",
+     "precip_chance_pct": 2,
+     "summary": "Partly Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 55,
+     "wind_mph_max": 9.0,
+     "precip_chance_pct_max": 2
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/LWX/109,90",
+    "sustained_wind_mph_max": 9.2,
+    "gust_mph_max": 18.4,
+    "wind_dir_deg": [
+     190,
+     180,
+     170,
+     160
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 53
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_NO_CAR": {
+   "stadium": "Bank of America Stadium",
+   "stadium_id": "CAR00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/GSP/118,65/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:04+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 58,
+     "wind_mph": 2.0,
+     "wind_dir": "ENE",
+     "precip_chance_pct": 10,
+     "summary": "Cloudy"
+    },
+    "during_game": {
+     "temp_f_min": 58,
+     "wind_mph_max": 5.0,
+     "precip_chance_pct_max": 25
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/GSP/118,65",
+    "sustained_wind_mph_max": 4.6,
+    "gust_mph_max": 9.2,
+    "wind_dir_deg": [
+     50,
+     70,
+     100,
+     80
+    ],
+    "qpf_mm_total": 3.56,
+    "humidity_pct_max": 78
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_ATL_CLE": {
+   "stadium": "Huntington Bank Field",
+   "stadium_id": "CLE00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/CLE/83,65/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:05+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 50,
+     "wind_mph": 12.0,
+     "wind_dir": "SW",
+     "precip_chance_pct": 68,
+     "summary": "Light Rain Likely"
+    },
+    "during_game": {
+     "temp_f_min": 49,
+     "wind_mph_max": 12.0,
+     "precip_chance_pct_max": 79
+    },
+    "flags": [
+     "PRECIP_50_PLUS"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/CLE/83,65",
+    "sustained_wind_mph_max": 11.5,
+    "gust_mph_max": 23.0,
+    "wind_dir_deg": [
+     210
+    ],
+    "qpf_mm_total": 2.03,
+    "humidity_pct_max": 83
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_TEN_DET": {
+   "stadium": "Ford Field",
+   "stadium_id": "DET00",
+   "surface": "fieldturf",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "dome",
+   "roof_status": "fixed dome",
+   "forecast": {
+    "status": "INDOOR",
+    "roof": "dome"
+   }
+  },
+  "2026_14_CHI_MIA": {
+   "stadium": "Hard Rock Stadium",
+   "stadium_id": "MIA00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/MFL/107,58/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:05+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 82,
+     "wind_mph": 20.0,
+     "wind_dir": "E",
+     "precip_chance_pct": 13,
+     "summary": "Partly Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 81,
+     "wind_mph_max": 20.0,
+     "precip_chance_pct_max": 32
+    },
+    "flags": [
+     "WIND_15_PLUS"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/MFL/107,58",
+    "sustained_wind_mph_max": 19.6,
+    "gust_mph_max": 31.1,
+    "wind_dir_deg": [
+     110,
+     120
+    ],
+    "qpf_mm_total": 0.76,
+    "humidity_pct_max": 77
+   },
+   "applied_adjustment": "existing validated wind>=15 mph rule applies (team rec yds -17, catch rate -1.8 pt)"
+  },
+  "2026_14_DEN_NYJ": {
+   "stadium": "MetLife Stadium",
+   "stadium_id": "NYC01",
+   "surface": "fieldturf",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/OKX/30,46/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:05+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 54,
+     "wind_mph": 9.0,
+     "wind_dir": "S",
+     "precip_chance_pct": 2,
+     "summary": "Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 54,
+     "wind_mph_max": 9.0,
+     "precip_chance_pct_max": 2
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/OKX/30,46",
+    "sustained_wind_mph_max": 9.2,
+    "gust_mph_max": 16.1,
+    "wind_dir_deg": [
+     190,
+     180
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 52
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_IND_PHI": {
+   "stadium": "Lincoln Financial Field",
+   "stadium_id": "PHI00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/PHI/50,76/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:06+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 55,
+     "wind_mph": 10.0,
+     "wind_dir": "S",
+     "precip_chance_pct": 2,
+     "summary": "Mostly Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 55,
+     "wind_mph_max": 10.0,
+     "precip_chance_pct_max": 2
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/PHI/50,76",
+    "sustained_wind_mph_max": 8.1,
+    "gust_mph_max": 17.3,
+    "wind_dir_deg": [
+     190,
+     180,
+     170
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 53
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_HOU_WAS": {
+   "stadium": "Northwest Stadium",
+   "stadium_id": "WAS00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 13:00",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/LWX/102,73/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:06+00:00",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 55,
+     "wind_mph": 9.0,
+     "wind_dir": "S",
+     "precip_chance_pct": 2,
+     "summary": "Partly Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 55,
+     "wind_mph_max": 9.0,
+     "precip_chance_pct_max": 2
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/LWX/102,73",
+    "sustained_wind_mph_max": 9.2,
+    "gust_mph_max": 20.7,
+    "wind_dir_deg": [
+     190,
+     180,
+     170
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 49
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_LAC_LV": {
+   "stadium": "Allegiant Stadium",
+   "stadium_id": "VEG00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 16:05",
+   "roof_listed": "dome",
+   "roof_status": "fixed dome",
+   "forecast": {
+    "status": "INDOOR",
+    "roof": "dome"
+   }
+  },
+  "2026_14_KC_CIN": {
+   "stadium": "Paycor Stadium",
+   "stadium_id": "CIN00",
+   "surface": "fieldturf",
+   "kickoff_et": "2026-12-13 16:25",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/ILN/35,38/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:06+00:00",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 48,
+     "wind_mph": 3.0,
+     "wind_dir": "SW",
+     "precip_chance_pct": 78,
+     "summary": "Light Rain"
+    },
+    "during_game": {
+     "temp_f_min": 48,
+     "wind_mph_max": 3.0,
+     "precip_chance_pct_max": 88
+    },
+    "flags": [
+     "PRECIP_50_PLUS"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/ILN/35,38",
+    "sustained_wind_mph_max": 4.6,
+    "gust_mph_max": 10.4,
+    "wind_dir_deg": [
+     200,
+     210,
+     150,
+     140
+    ],
+    "qpf_mm_total": 12.7,
+    "humidity_pct_max": 97
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_NYG_SEA": {
+   "stadium": "Lumen Field",
+   "stadium_id": "SEA00",
+   "surface": "fieldturf",
+   "kickoff_et": "2026-12-13 16:25",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/SEW/125,67/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:07+00:00",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 46,
+     "wind_mph": 5.0,
+     "wind_dir": "SE",
+     "precip_chance_pct": 84,
+     "summary": "Light Rain"
+    },
+    "during_game": {
+     "temp_f_min": 46,
+     "wind_mph_max": 5.0,
+     "precip_chance_pct_max": 84
+    },
+    "flags": [
+     "PRECIP_50_PLUS"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/SEW/125,67",
+    "sustained_wind_mph_max": 5.8,
+    "gust_mph_max": 9.2,
+    "wind_dir_deg": [
+     150,
+     130,
+     110,
+     130
+    ],
+    "qpf_mm_total": 4.83,
+    "humidity_pct_max": 99
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_LA_SF": {
+   "stadium": "Levi's Stadium",
+   "stadium_id": "SFO01",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 16:25",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/MTR/97,86/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:07+00:00",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 57,
+     "wind_mph": 6.0,
+     "wind_dir": "NW",
+     "precip_chance_pct": 0,
+     "summary": "Sunny"
+    },
+    "during_game": {
+     "temp_f_min": 57,
+     "wind_mph_max": 7.0,
+     "precip_chance_pct_max": 0
+    },
+    "flags": []
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/MTR/97,86",
+    "sustained_wind_mph_max": 6.9,
+    "gust_mph_max": 11.5,
+    "wind_dir_deg": [
+     320,
+     310,
+     320
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 42
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_BUF_GB": {
+   "stadium": "Lambeau Field",
+   "stadium_id": "GNB00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-13 20:20",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/GRB/78,31/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:08+00:00",
+    "kickoff_utc": "2026-12-14T01:20:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 29,
+     "wind_mph": 3.0,
+     "wind_dir": "WSW",
+     "precip_chance_pct": 0,
+     "summary": "Partly Cloudy"
+    },
+    "during_game": {
+     "temp_f_min": 27,
+     "wind_mph_max": 3.0,
+     "precip_chance_pct_max": 0
+    },
+    "flags": [
+     "FREEZING"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/GRB/78,31",
+    "sustained_wind_mph_max": 4.6,
+    "gust_mph_max": 10.4,
+    "wind_dir_deg": [
+     240,
+     230,
+     220
+    ],
+    "qpf_mm_total": 0,
+    "humidity_pct_max": 66
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  },
+  "2026_14_PIT_JAX": {
+   "stadium": "EverBank Stadium",
+   "stadium_id": "JAX00",
+   "surface": "grass",
+   "kickoff_et": "2026-12-14 20:15",
+   "roof_listed": "outdoors",
+   "roof_status": "outdoors",
+   "forecast": {
+    "status": "OK",
+    "source": "US National Weather Service hourly forecast",
+    "url": "https://api.weather.gov/gridpoints/JAX/66,64/forecast/hourly",
+    "retrieved_utc": "2026-12-13T06:02:08+00:00",
+    "kickoff_utc": "2026-12-15T01:15:00+00:00",
+    "roof": "outdoors",
+    "at_kickoff": {
+     "temp_f": 68,
+     "wind_mph": 10.0,
+     "wind_dir": "SW",
+     "precip_chance_pct": 99,
+     "summary": "Showers And Thunderstorms"
+    },
+    "during_game": {
+     "temp_f_min": 64,
+     "wind_mph_max": 10.0,
+     "precip_chance_pct_max": 99
+    },
+    "flags": [
+     "PRECIP_50_PLUS"
+    ]
+   },
+   "gridpoint": {
+    "url": "https://api.weather.gov/gridpoints/JAX/66,64",
+    "sustained_wind_mph_max": 10.4,
+    "gust_mph_max": 16.1,
+    "wind_dir_deg": [
+     220,
+     240,
+     220,
+     190
+    ],
+    "qpf_mm_total": 14.73,
+    "humidity_pct_max": 100
+   },
+   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+  }
+ }
+}

@@ -2,92 +2,92 @@
 
 **Sunday 2026-12-13, 13:00 ET.** Site: Home; roof: outdoors; surface: fieldturf. Rest: DEN 7 days, NYJ 14 days. Listed QBs: Bo Nix (DEN), Geno Smith (NYJ).
 
-Market (schedule consensus, not a timestamped quote): NYJ +3, total 42.5.
+Market (schedule consensus, not a timestamped quote): NYJ +3, total 43.5.
 
-Generated 2026-12-12T15:07:09+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-13T05:56:49+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-12T15:07:08+00:00 UTC. At kickoff: 54 F, wind 8 mph S, 0% chance of precipitation, Mostly Sunny. During the game: low 54 F, wind up to 8 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-13T05:56:46+00:00 UTC. At kickoff: 54 F, wind 9 mph S, 2% chance of precipitation, Sunny. During the game: low 54 F, wind up to 9 mph, precipitation chance up to 2%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-12T15:01:14Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-13T05:50:55Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | NYJ +2.5 | +104 | -132 | 46.3% | 53.7% | 5.9% | 2026-12-12T15:01:14+00:00 |
-| spread | pinnacle | NYJ +3 | -112 | -101 | 51.2% | 48.8% | 3.1% | 2026-12-12T15:01:14+00:00 |
-| spread | bet365 | NYJ +2.5 | +102 | -122 | 47.4% | 52.6% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| spread | williamhill_us | NYJ +2.5 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| spread | betrivers | NYJ +3.5 | -127 | +102 | 53.0% | 46.9% | 5.5% | 2026-12-12T15:01:14+00:00 |
-| spread | open | NYJ +5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| spread | consensus | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| spread | draftkings | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| spread | betmgm | NYJ +3 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-12T15:01:14+00:00 |
-| total | fanduel | Over 43.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-12T15:01:14+00:00 |
-| total | pinnacle | Over 43 | -108 | -108 | 50.0% | 50.0% | 3.9% | 2026-12-12T15:01:14+00:00 |
-| total | bet365 | Over 43.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-12T15:01:14+00:00 |
-| total | open | Over 39.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-12T15:01:14+00:00 |
-| total | consensus | Over 42.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-12T15:01:14+00:00 |
-| total | draftkings | Over 42.5 | -116 | -103 | 51.4% | 48.6% | 4.4% | 2026-12-12T15:01:14+00:00 |
-| total | betrivers | Over 42.5 | -117 | -106 | 51.2% | 48.8% | 5.4% | 2026-12-12T15:01:14+00:00 |
-| total | betmgm | Over 43 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-12T15:01:14+00:00 |
-| total | williamhill_us | Over 43 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| moneyline | fanduel | NYJ | +132 | -156 | 41.4% | 58.6% | 4.0% | 2026-12-12T15:01:14+00:00 |
-| moneyline | pinnacle | NYJ | +141 | -160 | 40.3% | 59.7% | 3.0% | 2026-12-12T15:01:14+00:00 |
-| moneyline | consensus | NYJ | +133 | -160 | 41.1% | 58.9% | 4.5% | 2026-12-12T15:01:14+00:00 |
-| moneyline | open | NYJ | +190 | -230 | 33.1% | 66.9% | 4.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | draftkings | NYJ | +133 | -158 | 41.2% | 58.8% | 4.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | betrivers | NYJ | +128 | -159 | 41.7% | 58.3% | 5.2% | 2026-12-12T15:01:14+00:00 |
-| moneyline | betmgm | NYJ | +135 | -160 | 40.9% | 59.1% | 4.1% | 2026-12-12T15:01:14+00:00 |
-| moneyline | bet365 | NYJ | +137 | -162 | 40.6% | 59.4% | 4.0% | 2026-12-12T15:01:14+00:00 |
-| moneyline | williamhill_us | NYJ | +130 | -154 | 41.8% | 58.2% | 4.1% | 2026-12-12T15:01:14+00:00 |
+| spread | fanduel | NYJ +2.5 | +104 | -132 | 46.3% | 53.7% | 5.9% | 2026-12-13T05:50:55+00:00 |
+| spread | pinnacle | NYJ +3 | -108 | -104 | 50.5% | 49.5% | 2.9% | 2026-12-13T05:50:55+00:00 |
+| spread | consensus | NYJ +2.5 | +102 | -120 | 47.6% | 52.4% | 4.0% | 2026-12-13T05:50:55+00:00 |
+| spread | betrivers | NYJ +2.5 | +102 | -127 | 46.9% | 53.0% | 5.5% | 2026-12-13T05:50:55+00:00 |
+| spread | bet365 | NYJ +2.5 | +102 | -122 | 47.4% | 52.6% | 4.5% | 2026-12-13T05:50:55+00:00 |
+| spread | open | NYJ +5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| spread | draftkings | NYJ +3 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-13T05:50:55+00:00 |
+| spread | betmgm | NYJ +3 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| spread | williamhill_us | NYJ +3 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-13T05:50:55+00:00 |
+| total | fanduel | Over 43.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-13T05:50:55+00:00 |
+| total | pinnacle | Over 43 | -111 | -105 | 50.7% | 49.3% | 3.8% | 2026-12-13T05:50:55+00:00 |
+| total | bet365 | Over 43.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-13T05:50:55+00:00 |
+| total | open | Over 39.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T05:50:55+00:00 |
+| total | consensus | Over 42.5 | -120 | -105 | 51.6% | 48.4% | 5.8% | 2026-12-13T05:50:55+00:00 |
+| total | draftkings | Over 42.5 | -119 | +100 | 52.1% | 47.9% | 4.3% | 2026-12-13T05:50:55+00:00 |
+| total | betrivers | Over 42.5 | -117 | -105 | 51.3% | 48.7% | 5.1% | 2026-12-13T05:50:55+00:00 |
+| total | betmgm | Over 43 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-13T05:50:55+00:00 |
+| total | williamhill_us | Over 43 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-13T05:50:55+00:00 |
+| moneyline | fanduel | NYJ | +134 | -158 | 41.1% | 58.9% | 4.0% | 2026-12-13T05:50:55+00:00 |
+| moneyline | pinnacle | NYJ | +145 | -165 | 39.6% | 60.4% | 3.1% | 2026-12-13T05:50:55+00:00 |
+| moneyline | consensus | NYJ | +134 | -160 | 41.0% | 59.0% | 4.3% | 2026-12-13T05:50:55+00:00 |
+| moneyline | open | NYJ | +190 | -230 | 33.1% | 66.9% | 4.2% | 2026-12-13T05:50:55+00:00 |
+| moneyline | draftkings | NYJ | +134 | -158 | 41.1% | 58.9% | 4.0% | 2026-12-13T05:50:55+00:00 |
+| moneyline | betrivers | NYJ | +128 | -157 | 41.8% | 58.2% | 5.0% | 2026-12-13T05:50:55+00:00 |
+| moneyline | betmgm | NYJ | +135 | -160 | 40.9% | 59.1% | 4.1% | 2026-12-13T05:50:55+00:00 |
+| moneyline | bet365 | NYJ | +139 | -164 | 40.2% | 59.8% | 4.0% | 2026-12-13T05:50:55+00:00 |
+| moneyline | williamhill_us | NYJ | +134 | -159 | 41.0% | 59.0% | 4.1% | 2026-12-13T05:50:55+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Braelon Allen | rushing yards | fanduel | 41.5 | -114 / -114 | 50.0% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
+| Braelon Allen | rushing yards | fanduel | 41.5 | -113 / -113 | 50.0% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
+| Braelon Allen | rushing yards | williamhill_us | 41.5 | -113 / -115 | 49.8% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
+| Braelon Allen | rushing yards | betmgm | 41.5 | -120 / -111 | 50.9% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
 | Braelon Allen | rushing yards | circasports | 41.5 | -110 / -110 | 50.0% | 50.0% | 74.9 | 75.0 | 8 | 33.4 |
-| Braelon Allen | rushing yards | draftkings | 42.5 | -113 / -111 | 50.2% | n/a | 74.9 | 75.0 | 8 | 32.4 |
-| Braelon Allen | rushing yards | williamhill_us | 42.5 | -113 / -115 | 49.8% | n/a | 74.9 | 75.0 | 8 | 32.4 |
-| Braelon Allen | rushing yards | betonlineag | 42.5 | -114 / -114 | 50.0% | n/a | 74.9 | 75.0 | 8 | 32.4 |
-| Braelon Allen | rushing yards | betmgm | 42.5 | -111 / -120 | 49.1% | n/a | 74.9 | 75.0 | 8 | 32.4 |
-| Braelon Allen | rushing yards | betrivers | 44.5 | -118 / -112 | 50.6% | n/a | 74.9 | 75.0 | 8 | 30.4 |
-| Pat Bryant | receiving yards | betrivers | 32.5 | -127 / -105 | 52.2% | n/a | 57.8 | 42.6 | 4 | 25.3 |
-| Pat Bryant | receiving yards | betmgm | 32.5 | -135 / +100 | 53.5% | n/a | 57.8 | 42.6 | 4 | 25.3 |
-| Pat Bryant | receiving yards | fanduel | 33.5 | -114 / -114 | 50.0% | 55.0% | 57.8 | 42.6 | 4 | 24.3 |
-| Pat Bryant | receiving yards | circasports | 34.5 | -110 / -110 | 50.0% | n/a | 57.8 | 42.6 | 4 | 23.3 |
-| Braelon Allen | rushing yards | bovada | 52.5 | +160 / -215 | 36.0% | n/a | 74.9 | 75.0 | 8 | 22.4 |
-| Pat Bryant | receiving yards | draftkings | 35.5 | -113 / -111 | 50.2% | n/a | 57.8 | 42.6 | 4 | 22.3 |
-| Pat Bryant | receiving yards | williamhill_us | 35.5 | -125 / -108 | 51.7% | n/a | 57.8 | 42.6 | 4 | 22.3 |
-| Pat Bryant | receiving yards | betonlineag | 35.5 | -115 / -112 | 50.3% | n/a | 57.8 | 42.6 | 4 | 22.3 |
-| Adonai Mitchell | receiving yards | betrivers | 25.5 | -120 / -112 | 50.8% | n/a | 47.4 | 42.3 | 6 | 21.9 |
-| Garrett Wilson | receiving yards | betrivers | 47.5 | -114 / -115 | 49.9% | n/a | 67.9 | 78.8 | 7 | 20.4 |
-| Adonai Mitchell | receiving yards | fanduel | 28.5 | -114 / -114 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
-| Adonai Mitchell | receiving yards | williamhill_us | 28.5 | -117 / -112 | 50.5% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
-| Adonai Mitchell | receiving yards | betmgm | 28.5 | -115 / -115 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Braelon Allen | rushing yards | draftkings | 42.5 | -109 / -115 | 49.4% | n/a | 74.9 | 75.0 | 8 | 32.4 |
+| Braelon Allen | rushing yards | betonlineag | 42.5 | -111 / -116 | 49.5% | n/a | 74.9 | 75.0 | 8 | 32.4 |
+| Braelon Allen | rushing yards | betrivers | 42.5 | -114 / -117 | 49.7% | n/a | 74.9 | 75.0 | 8 | 32.4 |
+| Pat Bryant | receiving yards | fanduel | 34.5 | -113 / -113 | 50.0% | n/a | 57.8 | 42.6 | 4 | 23.3 |
+| Pat Bryant | receiving yards | betrivers | 34.5 | -124 / -107 | 51.7% | n/a | 57.8 | 42.6 | 4 | 23.3 |
+| Braelon Allen | rushing yards | bovada | 52.5 | +165 / -220 | 35.4% | n/a | 74.9 | 75.0 | 8 | 22.4 |
+| Pat Bryant | receiving yards | betonlineag | 35.5 | -114 / -114 | 50.0% | n/a | 57.8 | 42.6 | 4 | 22.3 |
+| Pat Bryant | receiving yards | betmgm | 35.5 | -125 / -105 | 52.0% | n/a | 57.8 | 42.6 | 4 | 22.3 |
+| Pat Bryant | receiving yards | williamhill_us | 36.5 | -125 / -108 | 51.7% | n/a | 57.8 | 42.6 | 4 | 21.3 |
+| Pat Bryant | receiving yards | circasports | 36.5 | -110 / -110 | 50.0% | n/a | 57.8 | 42.6 | 4 | 21.3 |
+| Adonai Mitchell | receiving yards | betrivers | 26.5 | -121 / -109 | 51.2% | n/a | 47.4 | 42.3 | 6 | 20.9 |
+| Adonai Mitchell | receiving yards | betmgm | 26.5 | -115 / -115 | 50.0% | n/a | 47.4 | 42.3 | 6 | 20.9 |
+| Pat Bryant | receiving yards | draftkings | 38.5 | -109 / -115 | 49.4% | n/a | 57.8 | 42.6 | 4 | 19.3 |
+| Jonah Coleman | rushing yards | bovada | 90.5 | +220 / -300 | 29.4% | n/a | 71.5 | 60.8 | 6 | -19.0 |
+| Adonai Mitchell | receiving yards | fanduel | 28.5 | -113 / -113 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Adonai Mitchell | receiving yards | draftkings | 28.5 | -113 / -111 | 50.2% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Adonai Mitchell | receiving yards | williamhill_us | 28.5 | -113 / -117 | 49.6% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Adonai Mitchell | receiving yards | betonlineag | 28.5 | -114 / -114 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
+| Adonai Mitchell | receiving yards | bovada | 28.5 | -115 / -115 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
 | Adonai Mitchell | receiving yards | circasports | 28.5 | -110 / -110 | 50.0% | 50.0% | 47.4 | 42.3 | 6 | 18.9 |
-| Adonai Mitchell | receiving yards | draftkings | 29.5 | -115 / -109 | 50.6% | n/a | 47.4 | 42.3 | 6 | 17.9 |
-| Adonai Mitchell | receiving yards | betonlineag | 29.5 | -118 / -110 | 50.8% | n/a | 47.4 | 42.3 | 6 | 17.9 |
-| Adonai Mitchell | receiving yards | bovada | 29.5 | -120 / -110 | 51.0% | n/a | 47.4 | 42.3 | 6 | 17.9 |
-| Jonah Coleman | rushing yards | bovada | 88.5 | +220 / -300 | 29.4% | n/a | 71.5 | 60.8 | 6 | -17.0 |
-| Mason Taylor | receiving yards | betrivers | 15.5 | -124 / -107 | 51.7% | n/a | 31.8 | 25.5 | 8 | 16.3 |
-| Jaylen Waddle | receiving yards | bovada | 50.5 | +145 / -190 | 38.4% | n/a | 35.5 | 36.1 | 8 | -15.0 |
-| Garrett Wilson | receiving yards | fanduel | 53.5 | -114 / -114 | 50.0% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
-| Garrett Wilson | receiving yards | draftkings | 53.5 | -111 / -113 | 49.8% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
+| Garrett Wilson | receiving yards | betrivers | 51.5 | -113 / -118 | 49.5% | n/a | 67.9 | 78.8 | 7 | 16.4 |
+| Mason Taylor | receiving yards | betrivers | 16.5 | -124 / -108 | 51.6% | n/a | 31.8 | 25.5 | 8 | 15.3 |
+| Garrett Wilson | receiving yards | fanduel | 53.5 | -113 / -113 | 50.0% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
 | Garrett Wilson | receiving yards | williamhill_us | 53.5 | -115 / -113 | 50.2% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
 | Garrett Wilson | receiving yards | betonlineag | 53.5 | -115 / -112 | 50.3% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
+| Garrett Wilson | receiving yards | betmgm | 53.5 | -120 / -111 | 50.9% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
 | Garrett Wilson | receiving yards | circasports | 53.5 | -110 / -110 | 50.0% | 50.0% | 67.9 | 78.8 | 7 | 14.4 |
-| Mason Taylor | receiving yards | fanduel | 17.5 | -114 / -114 | 50.0% | 52.3% | 31.8 | 25.5 | 8 | 14.3 |
+| Mason Taylor | receiving yards | fanduel | 17.5 | -113 / -113 | 50.0% | 52.4% | 31.8 | 25.5 | 8 | 14.3 |
+| Garrett Wilson | receiving yards | draftkings | 54.5 | -112 / -112 | 50.0% | n/a | 67.9 | 78.8 | 7 | 13.4 |
 | Mason Taylor | receiving yards | williamhill_us | 18.5 | -110 / -118 | 49.2% | n/a | 31.8 | 25.5 | 8 | 13.3 |
-| Garrett Wilson | receiving yards | betmgm | 55.5 | -115 / -115 | 50.0% | n/a | 67.9 | 78.8 | 7 | 12.4 |
-| Mason Taylor | receiving yards | draftkings | 19.5 | -110 / -114 | 49.6% | n/a | 31.8 | 25.5 | 8 | 12.3 |
-| Mason Taylor | receiving yards | betonlineag | 19.5 | -115 / -112 | 50.3% | n/a | 31.8 | 25.5 | 8 | 12.3 |
-| Mason Taylor | receiving yards | betmgm | 19.5 | -115 / -115 | 50.0% | n/a | 31.8 | 25.5 | 8 | 12.3 |
+| Mason Taylor | receiving yards | draftkings | 19.5 | -109 / -115 | 49.4% | n/a | 31.8 | 25.5 | 8 | 12.3 |
+| Mason Taylor | receiving yards | betonlineag | 19.5 | -112 / -115 | 49.7% | n/a | 31.8 | 25.5 | 8 | 12.3 |
+| Mason Taylor | receiving yards | betmgm | 19.5 | -111 / -118 | 49.3% | n/a | 31.8 | 25.5 | 8 | 12.3 |
 | Mason Taylor | receiving yards | bovada | 19.5 | -115 / -115 | 50.0% | n/a | 31.8 | 25.5 | 8 | 12.3 |
-| Pat Bryant | receiving yards | bovada | 45.5 | +150 / -200 | 37.5% | n/a | 57.8 | 42.6 | 4 | 12.3 |
+| Evan Engram | receiving yards | betmgm | 16.5 | -120 / -111 | 50.9% | n/a | 28.6 | 14.8 | 7 | 12.1 |
+| Jaylen Waddle | receiving yards | bovada | 46.5 | +150 / -200 | 37.5% | n/a | 35.5 | 36.1 | 8 | -11.0 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -124,8 +124,8 @@ baseline_minus_line is the research baseline against the book line. It is NOT an
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | DEN 25.5 - NYJ 19.1 | 44.6 | -6.4 | 25.2% | 37.3% | 54.2% | DEN 12.6 - NYJ 8.9 |
-| independent | DEN 23.4 - NYJ 19.0 | 42.3 | -4.4 | 37.1% | 45.3% | 48.1% | DEN 10.5 - NYJ 8.4 |
+| matchup_pair | DEN 25.5 - NYJ 19.1 | 44.6 | -6.4 | 25.2% | 37.3% | 48.2% | DEN 12.6 - NYJ 8.9 |
+| independent | DEN 23.4 - NYJ 19.0 | 42.3 | -4.4 | 37.1% | 45.3% | 44.8% | DEN 10.5 - NYJ 8.4 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -171,52 +171,52 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 
 ## Rain-adjusted passing (measured)
 
-Forecast: 0% chance of rain at kickoff, wind up to 8 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
+Forecast: 2% chance of rain at kickoff, wind up to 9 mph. Basis: 211 team-games in rain since 2018, each compared with the same team's dry games that season. One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.
 
 ### DEN passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
 | Team pass attempts | 32.0 | 30.6 | 32.0 |
-| Team completion rate | 61.7% | 58.0% | 61.7% |
-| Team completions | 19.8 | 17.8 | 19.8 |
-| Team pass yards | 197.1 | 168.4 | 197.1 |
-| B.Nix completion rate (254 attempts) | 61.8% | 58.1% | 61.8% |
-| B.Nix yards per attempt | 6.15 | 5.41 | 6.15 |
+| Team completion rate | 61.7% | 58.0% | 61.6% |
+| Team completions | 19.8 | 17.8 | 19.7 |
+| Team pass yards | 197.1 | 168.4 | 196.6 |
+| B.Nix completion rate (254 attempts) | 61.8% | 58.1% | 61.7% |
+| B.Nix yards per attempt | 6.15 | 5.41 | 6.14 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| J.Waddle | WR | 8 | 19% | 5.6 / 3.4 / 38.8 | 5.4 / 3.0 / 32.9 | 5.6 / 3.4 / 38.8 |
-| C.Sutton | WR | 7 | 15% | 4.9 / 2.4 / 26.3 | 4.6 / 2.2 / 22.3 | 4.9 / 2.4 / 26.3 |
-| E.Engram | TE | 7 | 12% | 3.9 / 2.4 / 25.3 | 3.7 / 2.2 / 21.4 | 3.9 / 2.4 / 25.3 |
-| J.Coleman | RB | 6 | 12% | 4.5 / 3.8 / 29.3 | 4.3 / 3.5 / 24.4 | 4.5 / 3.8 / 29.3 |
-| P.Bryant | WR | 4 | 10% | 6.0 / 4.8 / 61.2 | 5.7 / 4.2 / 52.0 | 6.0 / 4.8 / 61.2 |
-| M.Mims | WR | 7 | 8% | 2.6 / 1.9 / 22.7 | 2.5 / 1.7 / 19.3 | 2.6 / 1.9 / 22.7 |
-| T.Franklin | WR | 8 | 7% | 2.1 / 1.1 / 8.4 | 2.0 / 1.0 / 7.1 | 2.1 / 1.1 / 8.4 |
-| R.Harvey | RB | 4 | 5% | 3.0 / 2.5 / 33.5 | 2.9 / 2.3 / 27.9 | 3.0 / 2.5 / 33.5 |
+| J.Waddle | WR | 8 | 19% | 5.6 / 3.4 / 38.8 | 5.4 / 3.0 / 32.9 | 5.6 / 3.4 / 38.6 |
+| C.Sutton | WR | 7 | 15% | 4.9 / 2.4 / 26.3 | 4.6 / 2.2 / 22.3 | 4.9 / 2.4 / 26.2 |
+| E.Engram | TE | 7 | 12% | 3.9 / 2.4 / 25.3 | 3.7 / 2.2 / 21.4 | 3.9 / 2.4 / 25.2 |
+| J.Coleman | RB | 6 | 12% | 4.5 / 3.8 / 29.3 | 4.3 / 3.5 / 24.4 | 4.5 / 3.8 / 29.2 |
+| P.Bryant | WR | 4 | 10% | 6.0 / 4.8 / 61.2 | 5.7 / 4.2 / 52.0 | 6.0 / 4.7 / 61.1 |
+| M.Mims | WR | 7 | 8% | 2.6 / 1.9 / 22.7 | 2.5 / 1.7 / 19.3 | 2.6 / 1.9 / 22.6 |
+| T.Franklin | WR | 8 | 7% | 2.1 / 1.1 / 8.4 | 2.0 / 1.0 / 7.1 | 2.1 / 1.1 / 8.3 |
+| R.Harvey | RB | 4 | 5% | 3.0 / 2.5 / 33.5 | 2.9 / 2.3 / 27.9 | 3.0 / 2.5 / 33.4 |
 | A.Trautman | TE | 6 | 4% | 1.7 / 1.2 / 10.5 | 1.6 / 1.0 / 8.9 | 1.7 / 1.2 / 10.5 |
 
 ### NYJ passing
 
 | Line | Dry | Rain | At the forecast |
 |---|---|---|---|
-| Team pass attempts | 29.8 | 28.5 | 29.8 |
-| Team completion rate | 64.3% | 60.4% | 64.3% |
+| Team pass attempts | 29.8 | 28.5 | 29.7 |
+| Team completion rate | 64.3% | 60.4% | 64.2% |
 | Team completions | 19.1 | 17.2 | 19.1 |
-| Team pass yards | 235.0 | 200.8 | 235.0 |
+| Team pass yards | 235.0 | 200.8 | 234.3 |
 | G.Smith completion rate (218 attempts) | 65.1% | 61.2% | 65.1% |
-| G.Smith yards per attempt | 8.0 | 7.03 | 8.0 |
+| G.Smith yards per attempt | 8.0 | 7.03 | 7.98 |
 
 | Receiver | Pos | G | Share | Dry: tgt / rec / yds | Rain: tgt / rec / yds | Forecast: tgt / rec / yds |
 |---|---|---|---|---|---|---|
-| G.Wilson | WR | 7 | 25% | 8.0 / 4.7 / 70.9 | 7.7 / 4.2 / 60.1 | 8.0 / 4.7 / 70.9 |
-| A.Mitchell | WR | 6 | 15% | 5.7 / 2.5 / 49.3 | 5.4 / 2.2 / 41.9 | 5.7 / 2.5 / 49.3 |
-| M.Taylor | TE | 8 | 14% | 3.9 / 3.1 / 30.5 | 3.7 / 2.8 / 25.8 | 3.9 / 3.1 / 30.5 |
-| O.Cooper | WR | 3 | 10% | 7.7 / 6.3 / 92.0 | 7.3 / 5.7 / 78.1 | 7.7 / 6.3 / 92.0 |
+| G.Wilson | WR | 7 | 25% | 8.0 / 4.7 / 70.9 | 7.7 / 4.2 / 60.1 | 8.0 / 4.7 / 70.6 |
+| A.Mitchell | WR | 6 | 15% | 5.7 / 2.5 / 49.3 | 5.4 / 2.2 / 41.9 | 5.7 / 2.5 / 49.2 |
+| M.Taylor | TE | 8 | 14% | 3.9 / 3.1 / 30.5 | 3.7 / 2.8 / 25.8 | 3.9 / 3.1 / 30.4 |
+| O.Cooper | WR | 3 | 10% | 7.7 / 6.3 / 92.0 | 7.3 / 5.7 / 78.1 | 7.7 / 6.3 / 91.7 |
 | B.Allen | RB | 8 | 9% | 2.6 / 2.0 / 14.7 | 2.5 / 1.8 / 12.3 | 2.6 / 2.0 / 14.7 |
-| K.Sadiq | TE | 8 | 9% | 2.5 / 1.9 / 16.8 | 2.4 / 1.7 / 14.2 | 2.5 / 1.9 / 16.8 |
+| K.Sadiq | TE | 8 | 9% | 2.5 / 1.9 / 16.8 | 2.4 / 1.7 / 14.2 | 2.5 / 1.9 / 16.7 |
 | B.Hall | RB | 4 | 6% | 3.2 / 2.5 / 26.7 | 3.1 / 2.3 / 22.3 | 3.2 / 2.5 / 26.7 |
-| I.Williams | WR | 4 | 5% | 3.0 / 1.8 / 15.8 | 2.9 / 1.6 / 13.4 | 3.0 / 1.8 / 15.8 |
+| I.Williams | WR | 4 | 5% | 3.0 / 1.8 / 15.8 | 2.9 / 1.6 / 13.4 | 3.0 / 1.7 / 15.7 |
 | T.Patrick | WR | 3 | 3% | 2.3 / 1.3 / 15.3 | 2.2 / 1.2 / 13.0 | 2.3 / 1.3 / 15.3 |
 
 ## DEN (last 8 games: weeks 5, 6, 7, 8, 9, 11, 12, 13)
@@ -414,7 +414,7 @@ Neutral-situation pass rate 53.5%; 61.2 plays per game; target share WR 61% / TE
 | defense allows | Deep middle | 7 | 2% | 14% | 4.57 | 1 |
 | defense allows | Deep right | 20 | 7% | 25% | 9.1 | 4 |
 
-### DEN lines (depth chart as of 2026-12-12T07:01:03Z)
+### DEN lines (depth chart as of 2026-12-12T17:01:02Z)
 
 Offensive line: LT Garett Bolles, LG Ben Powers, C Luke Wattenberg, RG Quinn Meinerz, RT Mike McGlinchey.  
 Defensive front: LDE Zach Allen, NT D.J. Jones, RDE Tyler Onyedim, WLB Jonathon Cooper, SLB Nik Bonitto.
@@ -427,7 +427,7 @@ Defensive front: LDE Zach Allen, NT D.J. Jones, RDE Tyler Onyedim, WLB Jonathon 
 | Eyioma Uwazurike | DE |  | Questionable | Full Participation in Practice | Shoulder |
 | Nate Adkins | TE |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Caleb Lohner (TE) Injured Reserve; Taylor Rapp (S) Questionable; Eyioma Uwazurike (DE) Injured Reserve.
+ESPN live list (designations only): Caleb Lohner (TE) Injured Reserve; Taylor Rapp (S) Questionable; Eyioma Uwazurike (DE) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -632,7 +632,7 @@ Neutral-situation pass rate 45.3%; 59.5 plays per game; target share WR 59% / TE
 | defense allows | Deep middle | 6 | 3% | 50% | 18.33 | 3 |
 | defense allows | Deep right | 18 | 8% | 44% | 14.44 | 7 |
 
-### NYJ lines (depth chart as of 2026-12-12T07:01:03Z)
+### NYJ lines (depth chart as of 2026-12-12T17:01:02Z)
 
 Offensive line: LT Olu Fashanu, LG Dylan Parham, C Josh Myers, RG Joe Tippmann, RT Armand Membou.  
 Defensive front: LDE David Bailey, LDT T'Vondre Sweat, RDT David Onyemata, RDE Kingsley Enagbare, WLB Demario Davis, SLB Trevin Wallace.
@@ -649,7 +649,7 @@ Defensive front: LDE David Bailey, LDT T'Vondre Sweat, RDT David Onyemata, RDE K
 | Blake Freeland | T |  | Out | Did Not Participate In Practice | Back |
 | Omar Cooper Jr. | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Anez Cooper (G) Injured Reserve; Jamien Sherwood (LB) Questionable; Malachi Moore (S) Questionable; Blake Freeland (OL) Out.
+ESPN live list (designations only): Jamien Sherwood (LB) Questionable; Malachi Moore (S) Questionable; Blake Freeland (OL) Out; Anez Cooper (G) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -693,20 +693,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-12T15:06:59+00:00 | 2ec61326eafd |
-| pbp | OK | 2026-12-12T15:06:59+00:00 | 1c9466bfbf93 |
-| rosters | OK | 2026-12-12T15:06:59+00:00 | 7194f920576b |
-| injuries | OK | 2026-12-12T15:06:59+00:00 | a0e85899e0e9 |
-| depth_charts | OK | 2026-12-12T15:06:59+00:00 | 31383d7f9d2d |
-| snap_counts | OK | 2026-12-12T15:06:59+00:00 | 905c82ac435e |
-| ftn | OK | 2026-12-12T15:06:59+00:00 | cbb97f301bbb |
-| pfr_def | OK | 2026-12-12T15:07:00+00:00 | fd0c85ba55f3 |
-| pfr_rec | OK | 2026-12-12T15:07:00+00:00 | 70f47f286bb5 |
-| pfr_rush | OK | 2026-12-12T15:07:00+00:00 | 81c2a9f8035a |
-| ngs_receiving | OK | 2026-12-12T15:07:00+00:00 | 11510b3b254a |
-| ngs_rushing | OK | 2026-12-12T15:07:00+00:00 | 49861b126a5d |
-| ngs_passing | OK | 2026-12-12T15:07:00+00:00 | 20c664e125e3 |
-| espn_injuries | OK | 2026-12-12T15:07:01+00:00 |  |
+| games | OK | 2026-12-13T05:56:35+00:00 | 2c8ae9c0d071 |
+| pbp | OK | 2026-12-13T05:56:35+00:00 | c368df0bf69c |
+| rosters | OK | 2026-12-13T05:56:35+00:00 | 7e97c759f1e0 |
+| injuries | OK | 2026-12-13T05:56:36+00:00 | 71e89e30c422 |
+| depth_charts | OK | 2026-12-13T05:56:36+00:00 | a1f59504b6cc |
+| snap_counts | OK | 2026-12-13T05:56:36+00:00 | 905c82ac435e |
+| ftn | OK | 2026-12-13T05:56:36+00:00 | cbb97f301bbb |
+| pfr_def | OK | 2026-12-13T05:56:36+00:00 | fd0c85ba55f3 |
+| pfr_rec | OK | 2026-12-13T05:56:36+00:00 | 70f47f286bb5 |
+| pfr_rush | OK | 2026-12-13T05:56:36+00:00 | 81c2a9f8035a |
+| ngs_receiving | OK | 2026-12-13T05:56:36+00:00 | 11510b3b254a |
+| ngs_rushing | OK | 2026-12-13T05:56:36+00:00 | 49861b126a5d |
+| ngs_passing | OK | 2026-12-13T05:56:37+00:00 | 20c664e125e3 |
+| espn_injuries | OK | 2026-12-13T05:56:37+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
