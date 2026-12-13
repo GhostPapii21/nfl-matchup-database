@@ -110,7 +110,8 @@ def test_real_week14_capture_resolves_indoor_board_without_weather():
     game = "2026_14_TEN_DET"
     board = json.loads((repo / "dashboard" / "data" / f"{game}.json").read_text())
     board["weather"] = {"status": "INDOOR"}
-    # Use the captured board after its build timestamp but still before kickoff.\n    receipt, when, kick = receipt_for_board(game, board, "2026-12-13T06:05:00Z", repo=repo)
+    # Use the captured board after its build timestamp but still before kickoff.
+    receipt, when, kick = receipt_for_board(game, board, "2026-12-13T06:05:00Z", repo=repo)
     assert kick == "2026-12-13T18:00:00+00:00"
     assert receipt["subject_id"] == game
     validate_operational_board(board, repo=repo, game_id=game, forecast_at=when,
