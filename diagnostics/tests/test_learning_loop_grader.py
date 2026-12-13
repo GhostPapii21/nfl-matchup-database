@@ -27,7 +27,7 @@ class LearningLoopGraderTests(unittest.TestCase):
 
     def test_domain_formula_and_missingness(self):
         scored = domain_score("games_players", {
-            "active_valid_lessons": 2, "eligible_valid_lessons": 4,
+            "active_wired_valid_lessons": 2, "eligible_valid_lessons": 4,
             "delta_skill": 0.5, "bias_certification": 1,
         }, tau=1.0)
         self.assertEqual(scored["score_percent"], 65.0)
