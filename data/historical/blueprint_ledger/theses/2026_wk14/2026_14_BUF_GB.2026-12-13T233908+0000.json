@@ -1,0 +1,819 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_14_BUF_GB",
+ "kickoff_ts": "2026-12-14 01:20:00+00:00",
+ "created_at": "2026-12-13T23:39:08+00:00",
+ "as_of": "2026-12-13T23:38:55.911681+00:00",
+ "max_data_ts": "2026-12-11T05:45:00+00:00",
+ "teams": {
+  "GB": {
+   "points": {
+    "p25": 16.0,
+    "p50": 21.0,
+    "p75": 27.0,
+    "mean": 22.0
+   },
+   "plays": {
+    "p25": 54.0,
+    "p50": 59.0,
+    "p75": 63.0,
+    "mean": 58.61
+   },
+   "implied_total_market": 24.0,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.4,
+     "mean": 0.36
+    },
+    "pressure_rate": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.2
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 3.0,
+     "mean": 2.31
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.58
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.32
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.3
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.171
+    ],
+    [
+     "L_SHORT",
+     0.143
+    ],
+    [
+     "M_SHORT",
+     0.124
+    ],
+    [
+     "R_BLOS",
+     0.096
+    ]
+   ]
+  },
+  "BUF": {
+   "points": {
+    "p25": 16.0,
+    "p50": 21.0,
+    "p75": 28.0,
+    "mean": 22.21
+   },
+   "plays": {
+    "p25": 55.0,
+    "p50": 59.0,
+    "p75": 64.0,
+    "mean": 59.18
+   },
+   "implied_total_market": 26.5,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.4,
+     "mean": 0.37
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.1,
+     "p75": 0.2,
+     "mean": 0.14
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 3.0,
+     "mean": 2.42
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.59
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.35
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.25
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.19
+    ],
+    [
+     "L_SHORT",
+     0.158
+    ],
+    [
+     "M_SHORT",
+     0.1
+    ],
+    [
+     "R_BLOS",
+     0.097
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "checkdown_volume",
+   "game_id": "2026_14_BUF_GB",
+   "subject": "00-0038996",
+   "subject_name": "T.Kraft",
+   "team": "GB",
+   "cause": "BUF creates stress (5+ rush or 4-man sack/hit) on 47% of dropbacks vs league 41%",
+   "mechanism": "T.Kraft (TE) takes 28% of J.Love's checkdowns under stress",
+   "effect_stat": "receptions",
+   "direction": 1,
+   "strength": 0.9344999999999999,
+   "n": 33,
+   "p_hit": 0.492,
+   "rel_n": 118,
+   "held_out": "fails",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "CHECKDOWN_VOLUME",
+   "status": "NOT_PROVEN",
+   "baseline": 3.5
+  },
+  {
+   "kind": "blitz_struggler",
+   "game_id": "2026_14_BUF_GB",
+   "subject": "00-0034857",
+   "subject_name": "J.Allen",
+   "team": "BUF",
+   "cause": "GB sends 5+ on 36% of dropbacks (league 31%)",
+   "mechanism": "J.Allen drops -0.19 EPA/dropback vs 5+ (shrunk, n=136)",
+   "effect_stat": "epa_db",
+   "direction": -1,
+   "strength": 1.0,
+   "n": 136,
+   "p_hit": 0.429,
+   "rel_n": 33,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "PRESSURE_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": 0.1
+  },
+  {
+   "kind": "checkdown_volume",
+   "game_id": "2026_14_BUF_GB",
+   "subject": "00-0037261",
+   "subject_name": "K.Shakir",
+   "team": "BUF",
+   "cause": "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%",
+   "mechanism": "K.Shakir (WR) takes 20% of J.Allen's checkdowns under stress",
+   "effect_stat": "receptions",
+   "direction": 1,
+   "strength": 0.567,
+   "n": 25,
+   "p_hit": 0.492,
+   "rel_n": 118,
+   "held_out": "fails",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "CHECKDOWN_VOLUME",
+   "status": "NOT_PROVEN",
+   "baseline": 3.833
+  },
+  {
+   "kind": "checkdown_volume",
+   "game_id": "2026_14_BUF_GB",
+   "subject": "00-0037248",
+   "subject_name": "J.Cook",
+   "team": "BUF",
+   "cause": "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%",
+   "mechanism": "J.Cook (RB) takes 19% of J.Allen's checkdowns under stress",
+   "effect_stat": "receptions",
+   "direction": 1,
+   "strength": 0.4820000000000001,
+   "n": 11,
+   "p_hit": 0.492,
+   "rel_n": 118,
+   "held_out": "fails",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "CHECKDOWN_VOLUME",
+   "status": "NOT_PROVEN",
+   "baseline": 1.417
+  }
+ ],
+ "clash": {
+  "GB": "BUF is a blitz-heavy front (5+ rushers 36%, 4-man sack/hit 18%, 73.6% zone / 48.9% two-high (Sharp snapshot)); J.Love (pocket, quick, 2.622s to throw) is about the same vs 4 or 5+.",
+  "BUF": "GB is a blitz-heavy front (5+ rushers 37%, 4-man sack/hit 12%, 78.4% zone / 60.2% two-high (Sharp snapshot)); J.Allen (pocket, average, 2.889s to throw) stalls vs the blitz."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-13T23:38:52+00:00",
+  "source": "US National Weather Service hourly forecast",
+  "source_url": null,
+  "forecast_status": "OK",
+  "point_in_time_validated": true,
+  "indoor": false,
+  "roof_status": "outdoors",
+  "surface": "grass",
+  "wind_mph_max": 6.0,
+  "gust_mph_max": 12.7,
+  "grid_sustained_wind_mph_max": 5.8,
+  "temperature_f_min": 28,
+  "precipitation_chance_pct_max": 0,
+  "qpf_mm_total": 0,
+  "humidity_pct_max": 68,
+  "empirical_wind_bucket": null,
+  "empirical_wind_curves": {},
+  "production_adjustment": "none",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "NWS forecast"
+ },
+ "players": [
+  {
+   "gsis": "00-0035700",
+   "name": "J.Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 18.8,
+    "p50": 31.0,
+    "p75": 46.0,
+    "mean": 34.53
+   },
+   "rec_yds": {
+    "p25": 7.0,
+    "p50": 17.0,
+    "p75": 32.0,
+    "mean": 22.52
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.14
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.39
+   }
+  },
+  {
+   "gsis": "00-0038124",
+   "name": "C.Watson",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 25.0,
+    "p50": 45.0,
+    "p75": 72.0,
+    "mean": 50.76
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.16
+   },
+   "targets": {
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 8.0,
+    "mean": 6.0
+   }
+  },
+  {
+   "gsis": "00-0038685",
+   "name": "C.Brooks",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 3.0,
+    "p75": 9.0,
+    "mean": 6.03
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 13.0,
+    "mean": 8.44
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 1.0,
+    "mean": 0.78
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.26
+   }
+  },
+  {
+   "gsis": "00-0038996",
+   "name": "T.Kraft",
+   "team": "GB",
+   "pos": "TE",
+   "tags": [
+    "CHECKDOWN_VOLUME (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 1.27
+   },
+   "rec_yds": {
+    "p25": 13.0,
+    "p50": 26.0,
+    "p75": 44.0,
+    "mean": 31.34
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.86
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.71
+   }
+  },
+  {
+   "gsis": "00-0039811",
+   "name": "M.Lloyd",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 1.0,
+    "p50": 6.0,
+    "p75": 13.0,
+    "mean": 9.2
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 5.0,
+    "p75": 14.0,
+    "mean": 9.43
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.03
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.61
+   }
+  },
+  {
+   "gsis": "00-0040009",
+   "name": "S.Williams",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 6.0,
+    "mean": 3.85
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 8.0,
+    "p75": 25.0,
+    "mean": 15.89
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.07
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.92
+   }
+  },
+  {
+   "gsis": "00-0040667",
+   "name": "M.Golden",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 32.0,
+    "p50": 59.0,
+    "p75": 88.0,
+    "mean": 63.52
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.89
+   },
+   "targets": {
+    "p25": 6.0,
+    "p50": 8.0,
+    "p75": 9.0,
+    "mean": 7.67
+   }
+  },
+  {
+   "gsis": "00-0040142",
+   "name": "K.Johnson",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 11.0,
+    "p50": 20.0,
+    "p75": 33.0,
+    "mean": 24.14
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0036264",
+   "name": "J.Love",
+   "team": "GB",
+   "pos": "QB",
+   "tags": [],
+   "pass_yds": {
+    "p25": 217.0,
+    "p50": 263.0,
+    "p75": 312.0,
+    "mean": 265.25
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 2.32
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0034827",
+   "name": "D.Moore",
+   "team": "BUF",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 1.07
+   },
+   "rec_yds": {
+    "p25": 29.0,
+    "p50": 52.0,
+    "p75": 80.0,
+    "mean": 57.29
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.37
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 6.0,
+    "p75": 8.0,
+    "mean": 6.38
+   }
+  },
+  {
+   "gsis": "00-0035537",
+   "name": "T.Johnson",
+   "team": "BUF",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 4.0,
+    "mean": 2.97
+   },
+   "rec_yds": {
+    "p25": 5.0,
+    "p50": 16.0,
+    "p75": 31.0,
+    "mean": 21.14
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.05
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.11
+   }
+  },
+  {
+   "gsis": "00-0035689",
+   "name": "D.Knox",
+   "team": "BUF",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 1.0,
+    "p50": 12.0,
+    "p75": 27.0,
+    "mean": 17.9
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.53
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 4.0,
+    "mean": 2.5
+   }
+  },
+  {
+   "gsis": "00-0037248",
+   "name": "J.Cook",
+   "team": "BUF",
+   "pos": "RB",
+   "tags": [
+    "CHECKDOWN_VOLUME (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 60.0,
+    "p50": 85.0,
+    "p75": 114.0,
+    "mean": 89.16
+   },
+   "rec_yds": {
+    "p25": 3.0,
+    "p50": 11.0,
+    "p75": 23.0,
+    "mean": 15.31
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.63
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.44
+   }
+  },
+  {
+   "gsis": "00-0037261",
+   "name": "K.Shakir",
+   "team": "BUF",
+   "pos": "WR",
+   "tags": [
+    "CHECKDOWN_VOLUME (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 2.0,
+    "p75": 7.0,
+    "mean": 5.29
+   },
+   "rec_yds": {
+    "p25": 23.0,
+    "p50": 41.0,
+    "p75": 64.0,
+    "mean": 45.83
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.76
+   },
+   "targets": {
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 8.0,
+    "mean": 5.94
+   }
+  },
+  {
+   "gsis": "00-0038933",
+   "name": "D.Kincaid",
+   "team": "BUF",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 18.0,
+    "p50": 37.0,
+    "p75": 62.0,
+    "mean": 42.48
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.93
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.95
+   }
+  },
+  {
+   "gsis": "00-0039901",
+   "name": "K.Coleman",
+   "team": "BUF",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 10.0,
+    "p50": 28.0,
+    "p75": 51.0,
+    "mean": 34.19
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.92
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.67
+   }
+  },
+  {
+   "gsis": "00-0034857",
+   "name": "J.Allen",
+   "team": "BUF",
+   "pos": "QB",
+   "tags": [
+    "PRESSURE_LIMITED (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 211.0,
+    "p50": 253.0,
+    "p75": 297.0,
+    "mean": 255.21
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 2.0,
+    "mean": 2.3
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

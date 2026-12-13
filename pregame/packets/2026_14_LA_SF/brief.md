@@ -4,89 +4,59 @@
 
 Market (schedule consensus, not a timestamped quote): SF -4.5, total 46.5.
 
-Generated 2026-12-13T20:52:47+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-13T23:37:43+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-13T20:52:46+00:00 UTC. At kickoff: 58 F, wind 6 mph NW, 0% chance of precipitation, Sunny. During the game: low 58 F, wind up to 6 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-13T23:37:41+00:00 UTC. At kickoff: 59 F, wind 6 mph NW, 0% chance of precipitation, Sunny. During the game: low 58 F, wind up to 6 mph, precipitation chance up to 0%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-13T20:47:26Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-13T23:31:19Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: fanduel.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | SF -5.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-13T20:47:26+00:00 |
-| spread | pinnacle | SF -5 | -107 | -104 | 50.3% | 49.6% | 2.7% | 2026-12-13T20:47:26+00:00 |
-| spread | consensus | SF -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T20:47:26+00:00 |
-| spread | betrivers | SF -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T20:47:26+00:00 |
-| spread | bet365 | SF -5.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-13T20:47:26+00:00 |
-| spread | williamhill_us | SF -5.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-13T20:47:26+00:00 |
-| spread | draftkings | SF -4.5 | -113 | -106 | 50.8% | 49.2% | 4.5% | 2026-12-13T20:47:26+00:00 |
-| spread | open | SF +1.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-13T20:47:26+00:00 |
-| spread | betmgm | SF -5 | -105 | -105 | 50.0% | 50.0% | 2.4% | 2026-12-13T20:47:26+00:00 |
-| total | fanduel | Over 46.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-13T20:47:26+00:00 |
-| total | pinnacle | Over 46.5 | -104 | -108 | 49.5% | 50.5% | 2.9% | 2026-12-13T20:47:26+00:00 |
-| total | consensus | Over 46.5 | -107 | -111 | 49.6% | 50.4% | 4.3% | 2026-12-13T20:47:26+00:00 |
-| total | draftkings | Over 46.5 | -106 | -113 | 49.2% | 50.8% | 4.5% | 2026-12-13T20:47:26+00:00 |
-| total | betrivers | Over 46.5 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-13T20:47:26+00:00 |
-| total | bet365 | Over 46.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-13T20:47:26+00:00 |
-| total | williamhill_us | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T20:47:26+00:00 |
-| total | open | Over 49.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-13T20:47:26+00:00 |
-| total | betmgm | Over 46 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-13T20:47:26+00:00 |
-| moneyline | fanduel | SF | -245 | +200 | 68.1% | 31.9% | 4.3% | 2026-12-13T20:47:26+00:00 |
-| moneyline | pinnacle | SF | -238 | +209 | 68.5% | 31.5% | 2.8% | 2026-12-13T20:47:26+00:00 |
-| moneyline | consensus | SF | -239 | +195 | 67.5% | 32.5% | 4.4% | 2026-12-13T20:47:26+00:00 |
-| moneyline | draftkings | SF | -239 | +198 | 67.8% | 32.2% | 4.1% | 2026-12-13T20:47:26+00:00 |
-| moneyline | betrivers | SF | -250 | +200 | 68.2% | 31.8% | 4.8% | 2026-12-13T20:47:26+00:00 |
-| moneyline | betmgm | SF | -235 | +195 | 67.4% | 32.6% | 4.0% | 2026-12-13T20:47:26+00:00 |
-| moneyline | bet365 | SF | -235 | +190 | 67.0% | 33.0% | 4.6% | 2026-12-13T20:47:26+00:00 |
-| moneyline | williamhill_us | SF | -245 | +200 | 68.1% | 31.9% | 4.3% | 2026-12-13T20:47:26+00:00 |
+| spread | fanduel | SF -17.5 | -118 | -112 | 50.6% | 49.4% | 7.0% | 2026-12-13T23:31:19+00:00 |
+| spread | pinnacle | SF -15.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-13T23:31:19+00:00 |
+| total | fanduel | Over 46.5 | -114 | -114 | 50.0% | 50.0% | 6.5% | 2026-12-13T23:31:19+00:00 |
+| total | pinnacle | Over 47 | -103 | -117 | 48.5% | 51.5% | 4.7% | 2026-12-13T23:31:19+00:00 |
+| moneyline | fanduel | SF | -50000 | +3000 | 96.9% | 3.1% | 3.0% | 2026-12-13T23:31:19+00:00 |
+| moneyline | pinnacle | SF | -4424 | +2424 | 96.1% | 3.9% | 1.8% | 2026-12-13T23:31:19+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Konata Mumpfield | receiving yards | bovada | 61.5 | +135 / -180 | 39.8% | n/a | 39.2 | 21.1 | 7 | -22.3 |
-| Keenan Allen | receiving yards | draftkings | 30.5 | -110 / -114 | 49.6% | n/a | 51.5 | 46.2 | 4 | 21.0 |
-| Keenan Allen | receiving yards | betrivers | 30.5 | -118 / -113 | 50.5% | n/a | 51.5 | 46.2 | 4 | 21.0 |
-| Keenan Allen | receiving yards | fanduel | 31.5 | -113 / -113 | 50.0% | 50.0% | 51.5 | 46.2 | 4 | 20.0 |
-| Keenan Allen | receiving yards | williamhill_us | 31.5 | -112 / -117 | 49.5% | 50.0% | 51.5 | 46.2 | 4 | 20.0 |
-| Keenan Allen | receiving yards | betonlineag | 31.5 | -114 / -114 | 50.0% | 50.0% | 51.5 | 46.2 | 4 | 20.0 |
-| Keenan Allen | receiving yards | circasports | 31.5 | -110 / -110 | 50.0% | 50.0% | 51.5 | 46.2 | 4 | 20.0 |
-| Blake Corum | rushing yards | bovada | 98.5 | +210 / -290 | 30.3% | n/a | 78.6 | 70.5 | 8 | -19.9 |
-| Keenan Allen | receiving yards | betmgm | 32.5 | -115 / -115 | 50.0% | n/a | 51.5 | 46.2 | 4 | 19.0 |
-| Kyren Williams | rushing yards | circasports | 21.5 | -110 / -110 | 50.0% | n/a | 38.0 | 40.4 | 8 | 16.5 |
-| Mike Evans | receiving yards | draftkings | 54.5 | -113 / -111 | 50.2% | n/a | 70.9 | 87.7 | 5 | 16.4 |
-| Kyren Williams | rushing yards | fanduel | 22.5 | -113 / -113 | 50.0% | 49.6% | 38.0 | 40.4 | 8 | 15.5 |
-| Mike Evans | receiving yards | fanduel | 55.5 | -113 / -113 | 50.0% | 49.8% | 70.9 | 87.7 | 5 | 15.4 |
-| Mike Evans | receiving yards | williamhill_us | 55.5 | -105 / -127 | 47.8% | 49.8% | 70.9 | 87.7 | 5 | 15.4 |
-| Mike Evans | receiving yards | betonlineag | 55.5 | -114 / -114 | 50.0% | 49.8% | 70.9 | 87.7 | 5 | 15.4 |
-| Mike Evans | receiving yards | circasports | 55.5 | -110 / -110 | 50.0% | 49.8% | 70.9 | 87.7 | 5 | 15.4 |
-| Kyren Williams | rushing yards | draftkings | 23.5 | -115 / -109 | 50.6% | n/a | 38.0 | 40.4 | 8 | 14.5 |
-| Kyren Williams | rushing yards | williamhill_us | 23.5 | -105 / -127 | 47.8% | n/a | 38.0 | 40.4 | 8 | 14.5 |
-| Kyren Williams | rushing yards | betonlineag | 23.5 | -114 / -114 | 50.0% | n/a | 38.0 | 40.4 | 8 | 14.5 |
-| Kyren Williams | rushing yards | betrivers | 23.5 | -112 / -120 | 49.2% | n/a | 38.0 | 40.4 | 8 | 14.5 |
-| Kyren Williams | rushing yards | bovada | 23.5 | -120 / -110 | 51.0% | n/a | 38.0 | 40.4 | 8 | 14.5 |
-| Mike Evans | receiving yards | betrivers | 56.5 | -115 / -115 | 50.0% | n/a | 70.9 | 87.7 | 5 | 14.4 |
-| Kyren Williams | rushing yards | betmgm | 24.5 | -105 / -125 | 48.0% | n/a | 38.0 | 40.4 | 8 | 13.5 |
-| Mike Evans | receiving yards | betmgm | 57.5 | +105 / -140 | 45.5% | n/a | 70.9 | 87.7 | 5 | 13.4 |
-| Konata Mumpfield | receiving yards | fanduel | 51.5 | -113 / -113 | 50.0% | n/a | 39.2 | 21.1 | 7 | -12.3 |
-| Konata Mumpfield | receiving yards | draftkings | 51.5 | -110 / -114 | 49.6% | n/a | 39.2 | 21.1 | 7 | -12.3 |
-| Konata Mumpfield | receiving yards | williamhill_us | 51.5 | -115 / -113 | 50.2% | n/a | 39.2 | 21.1 | 7 | -12.3 |
-| Konata Mumpfield | receiving yards | betonlineag | 51.5 | -114 / -114 | 50.0% | n/a | 39.2 | 21.1 | 7 | -12.3 |
-| Konata Mumpfield | receiving yards | betrivers | 51.5 | -118 / -113 | 50.5% | n/a | 39.2 | 21.1 | 7 | -12.3 |
-| Christian McCaffrey | rushing yards | bovada | 65.5 | +155 / -210 | 36.7% | n/a | 54.0 | 53.5 | 8 | -11.5 |
-| Konata Mumpfield | receiving yards | fanatics | 50.5 | -115 / -115 | 50.0% | n/a | 39.2 | 21.1 | 7 | -11.3 |
-| Keenan Allen | receiving yards | bovada | 40.5 | +155 / -210 | 36.7% | n/a | 51.5 | 46.2 | 4 | 11.0 |
-| Konata Mumpfield | receiving yards | circasports | 49.5 | -110 / -110 | 50.0% | n/a | 39.2 | 21.1 | 7 | -10.3 |
-| George Kittle | receiving yards | fanduel | 49.5 | -113 / -113 | 50.0% | n/a | 59.3 | 59.7 | 8 | 9.8 |
-| George Kittle | receiving yards | draftkings | 49.5 | -111 / -113 | 49.8% | n/a | 59.3 | 59.7 | 8 | 9.8 |
-| George Kittle | receiving yards | williamhill_us | 49.5 | -117 / -112 | 50.5% | n/a | 59.3 | 59.7 | 8 | 9.8 |
-| Konata Mumpfield | receiving yards | betmgm | 48.5 | -115 / -115 | 50.0% | n/a | 39.2 | 21.1 | 7 | -9.3 |
-| George Kittle | receiving yards | betonlineag | 50.5 | -114 / -114 | 50.0% | 49.8% | 59.3 | 59.7 | 8 | 8.8 |
-| George Kittle | receiving yards | betrivers | 50.5 | -115 / -114 | 50.1% | 49.8% | 59.3 | 59.7 | 8 | 8.8 |
-| George Kittle | receiving yards | betmgm | 50.5 | -115 / -115 | 50.0% | 49.8% | 59.3 | 59.7 | 8 | 8.8 |
+| Mike Evans | receiving yards | fanduel | 18.5 | -106 / -125 | 48.1% | n/a | 70.9 | 87.7 | 5 | 52.4 |
+| George Kittle | receiving yards | fanduel | 20.5 | -112 / -118 | 49.4% | n/a | 59.3 | 59.7 | 8 | 38.8 |
+| Kaelon Black | rushing yards | fanduel | 56.5 | -112 / -118 | 49.4% | n/a | 27.9 | 25.1 | 8 | -28.6 |
+| Keenan Allen | receiving yards | fanduel | 25.5 | +142 / -192 | 38.6% | n/a | 51.5 | 46.2 | 4 | 26.0 |
+| Blake Corum | rushing yards | fanduel | 98.5 | -114 / -114 | 50.0% | n/a | 78.6 | 70.5 | 8 | -19.9 |
+| Konata Mumpfield | receiving yards | fanduel | 21.5 | -118 / -112 | 50.6% | n/a | 39.2 | 21.1 | 7 | 17.7 |
+| Christian McCaffrey | rushing yards | fanduel | 62.5 | -112 / -118 | 49.4% | n/a | 54.0 | 53.5 | 8 | -8.5 |
+| Colby Parkinson | receiving yards | fanduel | 12.5 | -110 / -120 | 49.0% | n/a | 19.8 | 13.7 | 7 | 7.3 |
+| Tyler Higbee | receiving yards | fanduel | 32.5 | -108 / -122 | 48.6% | n/a | 25.3 | 16.3 | 8 | -7.2 |
+| Kyren Williams | rushing yards | fanduel | 35.5 | -112 / -118 | 49.4% | n/a | 38.0 | 40.4 | 8 | 2.5 |
+| Mike Evans | receptions | fanduel | 1.5 | -108 / -122 | 48.6% | n/a | 3.9 | 3.7 | 5 | 2.4 |
+| Colby Parkinson | receptions | fanduel | 1.5 | -200 / +148 | 62.3% | n/a | 3.7 | 4.5 | 7 | 2.2 |
+| George Kittle | receptions | fanduel | 2.5 | -130 / -102 | 52.8% | n/a | 4.7 | 5.0 | 8 | 2.2 |
+| Keenan Allen | receptions | fanduel | 2.5 | +134 / -180 | 39.9% | n/a | 4.1 | 3.7 | 4 | 1.6 |
+| Blake Corum | receiving yards | fanduel | 20.5 | -114 / -114 | 50.0% | n/a | n/a | n/a | n/a | n/a |
+| Tyler Higbee | receptions | fanduel | 2.5 | -210 / +154 | 63.2% | n/a | 2.5 | 2.3 | 8 | 0.0 |
+| Xavier Smith | receiving yards | fanduel | 5.5 | +148 / -200 | 37.7% | n/a | n/a | n/a | n/a | n/a |
+| Kyren Williams | receptions | fanduel | 1.5 | +152 / -205 | 37.1% | n/a | n/a | n/a | n/a | n/a |
+| Christian McCaffrey | receptions | fanduel | 3.5 | -118 / -112 | 50.6% | n/a | n/a | n/a | n/a | n/a |
+| Tutu Atwell | receptions | fanduel | 2.5 | +110 / -146 | 44.5% | n/a | n/a | n/a | n/a | n/a |
+| Blake Corum | receptions | fanduel | 1.5 | -162 / +122 | 57.9% | n/a | n/a | n/a | n/a | n/a |
+| Max Klare | receptions | fanduel | 1.5 | +154 / -210 | 36.8% | n/a | n/a | n/a | n/a | n/a |
+| Xavier Smith | receptions | fanduel | 1.5 | +142 / -192 | 38.6% | n/a | n/a | n/a | n/a | n/a |
+| Deebo Samuel | receptions | fanduel | 4.5 | +116 / -154 | 43.3% | n/a | n/a | n/a | n/a | n/a |
+| Konata Mumpfield | receptions | fanduel | 2.5 | +162 / -220 | 35.7% | n/a | 2.5 | 2.2 | 7 | 0.0 |
+| Kyren Williams | receiving yards | fanduel | 5.5 | -122 / -108 | 51.4% | n/a | n/a | n/a | n/a | n/a |
+| Tutu Atwell | receiving yards | fanduel | 37.5 | +112 / -148 | 44.1% | n/a | n/a | n/a | n/a | n/a |
+| Max Klare | receiving yards | fanduel | 11.5 | +158 / -215 | 36.2% | n/a | n/a | n/a | n/a | n/a |
+| Deebo Samuel | receiving yards | fanduel | 71.5 | +128 / -172 | 40.9% | n/a | n/a | n/a | n/a | n/a |
+| Christian McCaffrey | receiving yards | fanduel | 37.5 | -108 / -122 | 48.6% | n/a | n/a | n/a | n/a | n/a |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -670,7 +640,7 @@ Left for another team: Brandon Aiyuk (WR) to WAS; Jack Stoll (TE) to LA; Tatum B
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
 | NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | access check only; not used in the packet |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
@@ -698,20 +668,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-13T20:52:42+00:00 | 9b5caea41b15 |
-| pbp | OK | 2026-12-13T20:52:42+00:00 | 783ba0e8c8bf |
-| rosters | OK | 2026-12-13T20:52:43+00:00 | 91f8292da5db |
-| injuries | OK | 2026-12-13T20:52:43+00:00 | e0aa6877cf9e |
-| depth_charts | OK | 2026-12-13T20:52:43+00:00 | 164d5e9f4748 |
-| snap_counts | OK | 2026-12-13T20:52:43+00:00 | 905c82ac435e |
-| ftn | OK | 2026-12-13T20:52:44+00:00 | cbb97f301bbb |
-| pfr_def | OK | 2026-12-13T20:52:44+00:00 | 1225020eb145 |
-| pfr_rec | OK | 2026-12-13T20:52:44+00:00 | 38401dd2ac21 |
-| pfr_rush | OK | 2026-12-13T20:52:44+00:00 | 630f5327035f |
-| ngs_receiving | OK | 2026-12-13T20:52:44+00:00 | 6b778ca0d0e5 |
-| ngs_rushing | OK | 2026-12-13T20:52:45+00:00 | f3868563db9e |
-| ngs_passing | OK | 2026-12-13T20:52:45+00:00 | b6ea1283d37a |
-| espn_injuries | OK | 2026-12-13T20:52:45+00:00 |  |
+| games | OK | 2026-12-13T23:37:35+00:00 | d04f1a979260 |
+| pbp | OK | 2026-12-13T23:37:35+00:00 | 4d475dc36ea8 |
+| rosters | OK | 2026-12-13T23:37:35+00:00 | 91f8292da5db |
+| injuries | OK | 2026-12-13T23:37:36+00:00 | e0aa6877cf9e |
+| depth_charts | OK | 2026-12-13T23:37:36+00:00 | 164d5e9f4748 |
+| snap_counts | OK | 2026-12-13T23:37:36+00:00 | 905c82ac435e |
+| ftn | OK | 2026-12-13T23:37:36+00:00 | cbb97f301bbb |
+| pfr_def | OK | 2026-12-13T23:37:36+00:00 | 1225020eb145 |
+| pfr_rec | OK | 2026-12-13T23:37:37+00:00 | 38401dd2ac21 |
+| pfr_rush | OK | 2026-12-13T23:37:37+00:00 | 630f5327035f |
+| ngs_receiving | OK | 2026-12-13T23:37:37+00:00 | 6b778ca0d0e5 |
+| ngs_rushing | OK | 2026-12-13T23:37:37+00:00 | f3868563db9e |
+| ngs_passing | OK | 2026-12-13T23:37:38+00:00 | b6ea1283d37a |
+| espn_injuries | OK | 2026-12-13T23:37:39+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
