@@ -362,11 +362,13 @@ def spatial_layer(p: pd.DataFrame, roster_pos: dict) -> dict:
 
 
 def intersection(bp_spatial: dict, qb: str, rec: str, defense: str) -> dict:
-    """QB_zone_share * receiver_route_zone_share * defense_zone_vuln, per zone and summed.
+    """QB throw-zone share * receiver observed target-zone share * defensive vulnerability.
 
-    A score of 1.0 means "league-neutral": the receiver's zones are thrown to at
-    the QB's normal rate into a league-average defense (score is normalised by the
-    same product with vuln_index=1)."""
+    Receiver zones are based on *targets*, not routes.  Current-season route
+    participation and route destinations are unavailable, so this function never
+    labels target locations as route participation. A score of 1.0 is league
+    neutral after normalising by the same product with vuln_index=1.
+    """
     q = bp_spatial["qbs"].get(qb)
     r = bp_spatial["receivers"].get(rec)
     dv = bp_spatial["defenses"].get(defense, {})
@@ -379,7 +381,9 @@ def intersection(bp_spatial: dict, qb: str, rec: str, defense: str) -> dict:
         v = (dv.get(z) or {}).get("vuln_index") or 1.0
         num += qs * rs * v
         den += qs * rs
-        rows.append({"zone": z, "qb_share": qs, "route_share": rs, "vuln": v, "product": _r(qs * rs * v, 5)})
+        rows.append({"zone": z, "qb_throw_share": qs, "receiver_target_zone_share": rs,
+                     "share_basis": "observed_targets_not_routes", "vuln": v,
+                     "product": _r(qs * rs * v, 5)})
     rows.sort(key=lambda x: -(x["product"] or 0))
     return {"score": _r(num / den, 3) if den else None, "raw": _r(num, 5), "zones": rows[:3]}
 
