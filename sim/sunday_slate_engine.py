@@ -66,6 +66,64 @@ def _weather_for(weather: dict | None, game_id: str, kickoff: pd.Timestamp):
     return float(f["during_game"]["wind_mph_max"]), f, "NWS forecast"
 
 
+
+
+def _weather_evidence(weather: dict | None, game_id: str, forecast: dict | None, note: str,
+                      blueprint_weather: dict | None = None, kickoff=None) -> dict:
+    """Return timestamped weather evidence without activating unvalidated effects."""
+    retrieved = (weather or {}).get("retrieved_utc")
+    valid_ts = False
+    if retrieved and kickoff is not None:
+        stamp = pd.Timestamp(retrieved)
+        ko = pd.Timestamp(kickoff)
+        stamp = stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp
+        ko = ko.tz_localize("UTC") if ko.tzinfo is None else ko
+        valid_ts = bool(stamp < ko)
+    # A late or unstamped file cannot contribute any condition, including roof or
+    # gridpoint values. Keep only the refusal note for auditability.
+    record = (((weather or {}).get("games") or {}).get(game_id) or {}) if valid_ts else {}
+    forecast = (forecast or {}) if valid_ts else {}
+    at = forecast.get("at_kickoff") or {}
+    during = forecast.get("during_game") or {}
+    grid = record.get("gridpoint") or {}
+    indoor = note == "indoor" and valid_ts
+    wind = 0.0 if indoor else during.get("wind_mph_max")
+    if wind is None and not indoor:
+        wind = at.get("wind_mph")
+    precip_pct = during.get("precip_chance_pct_max")
+    if precip_pct is None:
+        precip_pct = at.get("precip_chance_pct")
+    wind_bucket = "wind_20_plus" if wind is not None and wind >= 20 else (
+        "wind_15_plus" if wind is not None and wind >= 15 else None)
+    curves = (blueprint_weather or {}).get("curves") or {}
+    empirical = curves.get(wind_bucket, {}) if wind_bucket else {}
+    return {
+        "retrieved_at": retrieved,
+        "source": record.get("source") or forecast.get("source") or "weather_file",
+        "source_url": record.get("source_url") or forecast.get("source_url"),
+        "forecast_status": forecast.get("status"),
+        "point_in_time_validated": valid_ts,
+        "indoor": bool(indoor),
+        "roof_status": record.get("roof_status") or forecast.get("roof_status"),
+        "surface": record.get("surface") or forecast.get("surface"),
+        "wind_mph_max": float(wind) if wind is not None else None,
+        "gust_mph_max": grid.get("gust_mph_max"),
+        "grid_sustained_wind_mph_max": grid.get("sustained_wind_mph_max"),
+        "temperature_f_min": during.get("temp_f_min"),
+        "precipitation_chance_pct_max": precip_pct,
+        "qpf_mm_total": grid.get("qpf_mm_total"),
+        "humidity_pct_max": grid.get("humidity_pct_max"),
+        "empirical_wind_bucket": wind_bucket,
+        "empirical_wind_curves": empirical,
+        "production_adjustment": (
+            "existing_validated_wind_rule" if not indoor and wind is not None and wind >= 15
+            else "none"
+        ),
+        "context_only_fields": ["precipitation", "temperature", "gusts", "surface", "roof"],
+        "note": note,
+    }
+
+
 def _simulate(bp, ctx, edges, pools, n, seed, features=(), efficiency=None):
     gs = GameSim(bp, ctx, [e for e in edges if e.weight > 0], pools, efficiency=efficiency, features=features)
     rng = random.Random(seed)
@@ -153,7 +211,7 @@ def _player_rows(bp, gs, box, ctx, edges):
     return rows
 
 
-def _game_report(bp, row, ctx, edges, gs, box, team, wx_note):
+def _game_report(bp, row, ctx, edges, gs, box, team, wx_note, weather_evidence=None):
     h, a = ctx["home"], ctx["away"]
     spread = ctx["spread_for"]
     total = ctx.get("total")
@@ -174,7 +232,7 @@ def _game_report(bp, row, ctx, edges, gs, box, team, wx_note):
                                          if z.startswith("zone_")), key=lambda x: -x[1])[:4]}
     return {"game_id": ctx["game_id"], "home": h, "away": a, "kickoff_ts": str(ctx["kickoff_ts"]),
             "spread_for": spread, "total": total, "wind_mph": ctx.get("wind_mph"), "weather_note": wx_note,
-            "indoor": ctx.get("indoor"), "absent": sorted(ctx.get("absent") or []),
+            "weather": weather_evidence or {}, "indoor": ctx.get("indoor"), "absent": sorted(ctx.get("absent") or []),
             "qbs": {t: gs.sides[t].name_qb for t in (h, a)},
             "clash": {t: clash_of_styles(bp, t, a if t == h else h, ctx["qb_ids"].get(t)) for t in (h, a)},
             "wind_effect": {t: gs.sides[t].wind_note for t in (h, a)},
@@ -203,6 +261,13 @@ def render_markdown(rep: dict) -> str:
     for g in rep["games"]:
         h, a = g["home"], g["away"]
         L += [f"## {a} @ {h}", ""]
+        wx = g.get("weather") or {}
+        if wx:
+            L.append(f"**Weather:** {wx.get('note')}; wind {wx.get('wind_mph_max')} mph, gust {wx.get('gust_mph_max')} mph, "
+                     f"temperature low {wx.get('temperature_f_min')} F, precipitation chance {wx.get('precipitation_chance_pct_max')}%. "
+                     f"Adjustment eligibility: {wx.get('production_adjustment')}; point-in-time check: "
+                     f"{wx.get('point_in_time_validated')}. Other weather fields are context only.")
+            L.append("")
         sp = g["spread_for"]
         line = f"{h} {sp.get(h, 0):+.1f}, total {g['total']}" if sp else "no market line stored"
         L += ["### Game script and drive sustainability", ""]
@@ -313,6 +378,8 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
         bp.check_before(row["kickoff_ts"])
         ctx = game_ctx(row, bp)
         wind, f, note = _weather_for(weather, row["game_id"], row["kickoff_ts"])
+        weather_evidence = _weather_evidence(weather, row["game_id"], f, note, bp.recall("weather"),
+                                             kickoff=row["kickoff_ts"])
         if wind is not None:
             ctx["wind_mph"], ctx["indoor"] = wind, note == "indoor"
         else:
@@ -326,7 +393,7 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
         for e in edges:
             e.baseline = _baseline(bp, e.subject, e.effect_stat)
         gs, box, team = _simulate(bp, ctx, edges, pools, n_sims, seed + i)
-        rep = _game_report(bp, row, ctx, edges, gs, box, team, note)
+        rep = _game_report(bp, row, ctx, edges, gs, box, team, note, weather_evidence)
         for p in rep["players"]:
             for stat in ("pass_yds", "rush_yds", "rec_yds"):
                 line = fdmap.get((row["game_id"], p["gsis"], mk[stat]))
@@ -359,11 +426,15 @@ def store_theses(rep: dict, root: str = THESES) -> list[str]:
         k = pd.Timestamp(g["kickoff_ts"])
         if not (pd.Timestamp(rep["max_data_ts"]) < k and created < k):
             continue                                   # retro runs are never stored as pre-game theses
+        wx = g.get("weather") or {}
+        if wx.get("retrieved_at") and not (pd.Timestamp(wx["retrieved_at"]) < k):
+            continue                                   # do not preserve a post-kickoff forecast as pregame evidence
         d = os.path.join(root, f"2026_wk{rep['week']:02d}")
         os.makedirs(d, exist_ok=True)
         thesis = {"schema": "blueprint-thesis/1", "game_id": g["game_id"], "kickoff_ts": g["kickoff_ts"],
                   "created_at": rep["created_at"], "as_of": rep["as_of"], "max_data_ts": rep["max_data_ts"],
                   "teams": g["teams"], "edges": g["edges"], "clash": g["clash"],
+                  "weather": g.get("weather", {}),
                   "players": [{k: p[k] for k in ("gsis", "name", "team", "pos", "tags", "pass_yds", "rush_yds",
                                                  "rec_yds", "receptions", "targets") if k in p}
                               for p in g["players"]]}
