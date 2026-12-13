@@ -1,0 +1,757 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_14_NYG_SEA",
+ "kickoff_ts": "2026-12-13 21:25:00+00:00",
+ "created_at": "2026-12-13T19:39:33+00:00",
+ "as_of": "2026-12-13T19:39:23.624091+00:00",
+ "max_data_ts": "2026-12-11T05:45:00+00:00",
+ "teams": {
+  "SEA": {
+   "points": {
+    "p25": 14.0,
+    "p50": 20.0,
+    "p75": 27.0,
+    "mean": 20.08
+   },
+   "plays": {
+    "p25": 54.0,
+    "p50": 58.0,
+    "p75": 63.0,
+    "mean": 58.29
+   },
+   "implied_total_market": 24.5,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.4,
+     "mean": 0.36
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.17
+    },
+    "sacks": {
+     "p25": 2.0,
+     "p50": 3.0,
+     "p75": 4.0,
+     "mean": 2.76
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.64
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.34
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.27
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.19
+    ],
+    [
+     "L_SHORT",
+     0.171
+    ],
+    [
+     "R_BLOS",
+     0.116
+    ],
+    [
+     "M_INT",
+     0.097
+    ]
+   ]
+  },
+  "NYG": {
+   "points": {
+    "p25": 14.0,
+    "p50": 20.0,
+    "p75": 27.0,
+    "mean": 20.81
+   },
+   "plays": {
+    "p25": 53.0,
+    "p50": 57.0,
+    "p75": 62.0,
+    "mean": 57.06
+   },
+   "implied_total_market": 15.0,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.25
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.19
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 3.0,
+     "mean": 2.35
+    },
+    "short_share_under_stress": {
+     "p25": 0.4,
+     "p50": 0.5,
+     "p75": 0.6,
+     "mean": 0.51
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.33
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.29
+    }
+   },
+   "top_zones": [
+    [
+     "M_SHORT",
+     0.152
+    ],
+    [
+     "R_SHORT",
+     0.145
+    ],
+    [
+     "L_SHORT",
+     0.113
+    ],
+    [
+     "L_INT",
+     0.097
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "blitz_beater",
+   "game_id": "2026_14_NYG_SEA",
+   "subject": "00-0034869",
+   "subject_name": "S.Darnold",
+   "team": "SEA",
+   "cause": "NYG sends 5+ on 36% of dropbacks (league 31%)",
+   "mechanism": "S.Darnold is +0.08 EPA/dropback better vs 5+ than vs 4 (shrunk, n=101)",
+   "effect_stat": "epa_db",
+   "direction": 1,
+   "strength": 0.4766666666666666,
+   "n": 101,
+   "p_hit": 0.343,
+   "rel_n": 33,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BLITZ_BEATER",
+   "status": "NOT_PROVEN",
+   "baseline": -0.075
+  },
+  {
+   "kind": "script_boost_rb",
+   "game_id": "2026_14_NYG_SEA",
+   "subject": "00-0038797",
+   "subject_name": "E.Wilson",
+   "team": "SEA",
+   "cause": "SEA is a -9.5 favourite",
+   "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+   "effect_stat": "rush_yds",
+   "direction": 1,
+   "strength": 0.6571428571428571,
+   "n": 8,
+   "p_hit": 0.544,
+   "rel_n": 112,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BREAKOUT_SPOT",
+   "status": "NOT_PROVEN",
+   "baseline": 61.25
+  },
+  {
+   "kind": "script_boost_rb",
+   "game_id": "2026_14_NYG_SEA",
+   "subject": "00-0039165",
+   "subject_name": "Z.Charbonnet",
+   "team": "SEA",
+   "cause": "SEA is a -9.5 favourite",
+   "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+   "effect_stat": "rush_yds",
+   "direction": 1,
+   "strength": 0.6571428571428571,
+   "n": 5,
+   "p_hit": 0.544,
+   "rel_n": 112,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BREAKOUT_SPOT",
+   "status": "NOT_PROVEN",
+   "baseline": 72.6
+  },
+  {
+   "kind": "script_limited_rb",
+   "game_id": "2026_14_NYG_SEA",
+   "subject": "00-0040715",
+   "subject_name": "C.Skattebo",
+   "team": "NYG",
+   "cause": "NYG is a +9.5 underdog",
+   "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
+   "effect_stat": "rush_yds",
+   "direction": -1,
+   "strength": 0.6571428571428571,
+   "n": 9,
+   "p_hit": 0.5,
+   "rel_n": 94,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "SCRIPT_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": 64.778
+  }
+ ],
+ "clash": {
+  "SEA": "NYG is a blitz-heavy front (5+ rushers 37%, 4-man sack/hit 12%, 71.0% zone / 49.9% two-high (Sharp snapshot)); S.Darnold (pocket, average, 2.95s to throw) shreds the blitz.",
+  "NYG": "SEA is a 4-man front (5+ rushers 25%, 4-man sack/hit 18%, 85.8% zone / 57.9% two-high (Sharp snapshot)); J.McCarthy (pocket, average, 2.809s to throw) is about the same vs 4 or 5+."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-13T19:39:16+00:00",
+  "source": "US National Weather Service hourly forecast",
+  "source_url": null,
+  "forecast_status": "OK",
+  "point_in_time_validated": true,
+  "indoor": false,
+  "roof_status": "outdoors",
+  "surface": "fieldturf",
+  "wind_mph_max": 5.0,
+  "gust_mph_max": 9.2,
+  "grid_sustained_wind_mph_max": 4.6,
+  "temperature_f_min": 47,
+  "precipitation_chance_pct_max": 83,
+  "qpf_mm_total": 3.3,
+  "humidity_pct_max": 96,
+  "empirical_wind_bucket": null,
+  "empirical_wind_curves": {},
+  "production_adjustment": "none",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "NWS forecast"
+ },
+ "players": [
+  {
+   "gsis": "00-0033908",
+   "name": "C.Kupp",
+   "team": "SEA",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 10.0,
+    "p50": 23.0,
+    "p75": 40.0,
+    "mean": 27.76
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.2
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.68
+   }
+  },
+  {
+   "gsis": "00-0037545",
+   "name": "R.Shaheed",
+   "team": "SEA",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 6.0,
+    "p50": 22.0,
+    "p75": 42.0,
+    "mean": 27.76
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.0
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.43
+   }
+  },
+  {
+   "gsis": "00-0038543",
+   "name": "J.Smith-Njigba",
+   "team": "SEA",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 53.0,
+    "p50": 80.0,
+    "p75": 111.0,
+    "mean": 84.59
+   },
+   "receptions": {
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 7.0,
+    "mean": 5.85
+   },
+   "targets": {
+    "p25": 8.0,
+    "p50": 10.0,
+    "p75": 12.0,
+    "mean": 10.21
+   }
+  },
+  {
+   "gsis": "00-0038797",
+   "name": "E.Wilson",
+   "team": "SEA",
+   "pos": "RB",
+   "tags": [
+    "BREAKOUT_SPOT (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 25.0,
+    "p50": 41.0,
+    "p75": 60.0,
+    "mean": 44.47
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 7.0,
+    "p75": 17.0,
+    "mean": 11.62
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.14
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.8
+   }
+  },
+  {
+   "gsis": "00-0039165",
+   "name": "Z.Charbonnet",
+   "team": "SEA",
+   "pos": "RB",
+   "tags": [
+    "BREAKOUT_SPOT (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 25.0,
+    "p50": 41.0,
+    "p75": 60.0,
+    "mean": 44.77
+   },
+   "rec_yds": {
+    "p25": 3.0,
+    "p50": 13.0,
+    "p75": 27.0,
+    "mean": 18.32
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.8
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.7
+   }
+  },
+  {
+   "gsis": "00-0039793",
+   "name": "A.Barner",
+   "team": "SEA",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 5.2,
+    "mean": 3.66
+   },
+   "rec_yds": {
+    "p25": 14.0,
+    "p50": 27.0,
+    "p75": 44.0,
+    "mean": 31.89
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.2
+   },
+   "targets": {
+    "p25": 4.0,
+    "p50": 5.0,
+    "p75": 7.0,
+    "mean": 5.18
+   }
+  },
+  {
+   "gsis": "00-0034869",
+   "name": "S.Darnold",
+   "team": "SEA",
+   "pos": "QB",
+   "tags": [
+    "BLITZ_BEATER (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 197.0,
+    "p50": 239.0,
+    "p75": 282.0,
+    "mean": 240.94
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 4.0,
+    "mean": 3.07
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0035250",
+   "name": "D.Singletary",
+   "team": "NYG",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 3.0,
+    "p50": 9.0,
+    "p75": 17.0,
+    "mean": 11.48
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 8.0,
+    "p75": 17.0,
+    "mean": 12.06
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.32
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.98
+   }
+  },
+  {
+   "gsis": "00-0036309",
+   "name": "D.Mooney",
+   "team": "NYG",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.67
+   },
+   "rec_yds": {
+    "p25": 7.0,
+    "p50": 22.0,
+    "p75": 45.0,
+    "mean": 29.89
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.78
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.52
+   }
+  },
+  {
+   "gsis": "00-0037838",
+   "name": "I.Likely",
+   "team": "NYG",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 28.0,
+    "p50": 48.0,
+    "p75": 73.0,
+    "mean": 52.78
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.23
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 7.0,
+    "p75": 9.0,
+    "mean": 7.06
+   }
+  },
+  {
+   "gsis": "00-0039337",
+   "name": "M.Nabers",
+   "team": "NYG",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 34.0,
+    "p50": 58.0,
+    "p75": 88.0,
+    "mean": 63.91
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.32
+   },
+   "targets": {
+    "p25": 6.0,
+    "p50": 8.0,
+    "p75": 10.0,
+    "mean": 7.9
+   }
+  },
+  {
+   "gsis": "00-0040715",
+   "name": "C.Skattebo",
+   "team": "NYG",
+   "pos": "RB",
+   "tags": [
+    "SCRIPT_LIMITED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 22.0,
+    "p50": 35.0,
+    "p75": 52.0,
+    "mean": 38.75
+   },
+   "rec_yds": {
+    "p25": 5.0,
+    "p50": 15.0,
+    "p75": 29.0,
+    "mean": 19.59
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.96
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.02
+   }
+  },
+  {
+   "gsis": "00-0041042",
+   "name": "M.Fields",
+   "team": "NYG",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 17.0,
+    "p50": 36.0,
+    "p75": 60.2,
+    "mean": 42.3
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.27
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.55
+   }
+  },
+  {
+   "gsis": "00-0036893",
+   "name": "N.Harris",
+   "team": "NYG",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 7.0,
+    "p50": 14.0,
+    "p75": 25.0,
+    "mean": 17.67
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0039923",
+   "name": "J.McCarthy",
+   "team": "NYG",
+   "pos": "QB",
+   "tags": [],
+   "pass_yds": {
+    "p25": 205.0,
+    "p50": 248.0,
+    "p75": 298.0,
+    "mean": 251.03
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 6.0,
+    "mean": 3.89
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-13T14:42:20+00:00",
+ "retrieved_utc": "2026-12-13T19:39:16+00:00",
  "source": "api.weather.gov (US National Weather Service), hourly forecast + gridpoint raw layers",
  "games": {
   "2026_14_MIN_NE": {
@@ -25,11 +25,11 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/LWX/109,90/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:20+00:00",
+    "retrieved_utc": "2026-12-13T19:39:17+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 56,
+     "temp_f": 55,
      "wind_mph": 9.0,
      "wind_dir": "S",
      "precip_chance_pct": 2,
@@ -45,7 +45,7 @@
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/LWX/109,90",
     "sustained_wind_mph_max": 9.2,
-    "gust_mph_max": 18.4,
+    "gust_mph_max": 19.6,
     "wind_dir_deg": [
      190,
      180,
@@ -68,34 +68,34 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/GSP/118,65/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:20+00:00",
+    "retrieved_utc": "2026-12-13T19:39:17+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 58,
+     "temp_f": 57,
      "wind_mph": 3.0,
      "wind_dir": "E",
-     "precip_chance_pct": 9,
-     "summary": "Mostly Cloudy"
+     "precip_chance_pct": 22,
+     "summary": "Slight Chance Light Rain"
     },
     "during_game": {
-     "temp_f_min": 58,
+     "temp_f_min": 57,
      "wind_mph_max": 5.0,
-     "precip_chance_pct_max": 32
+     "precip_chance_pct_max": 48
     },
     "flags": []
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/GSP/118,65",
     "sustained_wind_mph_max": 4.6,
-    "gust_mph_max": 10.4,
+    "gust_mph_max": 11.5,
     "wind_dir_deg": [
-     70,
-     80,
+     90,
+     100,
      70
     ],
-    "qpf_mm_total": 1.78,
-    "humidity_pct_max": 77
+    "qpf_mm_total": 1.02,
+    "humidity_pct_max": 80
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   },
@@ -110,20 +110,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/CLE/83,65/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:21+00:00",
+    "retrieved_utc": "2026-12-13T19:39:17+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 50,
-     "wind_mph": 12.0,
+     "wind_mph": 10.0,
      "wind_dir": "SW",
-     "precip_chance_pct": 68,
-     "summary": "Light Rain Likely"
+     "precip_chance_pct": 40,
+     "summary": "Chance Light Rain"
     },
     "during_game": {
-     "temp_f_min": 49,
-     "wind_mph_max": 12.0,
-     "precip_chance_pct_max": 79
+     "temp_f_min": 48,
+     "wind_mph_max": 10.0,
+     "precip_chance_pct_max": 85
     },
     "flags": [
      "PRECIP_50_PLUS"
@@ -132,12 +132,14 @@
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/CLE/83,65",
     "sustained_wind_mph_max": 11.5,
-    "gust_mph_max": 23.0,
+    "gust_mph_max": 19.6,
     "wind_dir_deg": [
+     210,
+     220,
      210
     ],
-    "qpf_mm_total": 2.03,
-    "humidity_pct_max": 83
+    "qpf_mm_total": 3.05,
+    "humidity_pct_max": 89
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   },
@@ -164,20 +166,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/MFL/107,58/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:21+00:00",
+    "retrieved_utc": "2026-12-13T19:39:18+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 82,
+     "temp_f": 81,
      "wind_mph": 18.0,
      "wind_dir": "E",
-     "precip_chance_pct": 16,
-     "summary": "Slight Chance Rain Showers"
+     "precip_chance_pct": 12,
+     "summary": "Partly Sunny"
     },
     "during_game": {
      "temp_f_min": 81,
      "wind_mph_max": 18.0,
-     "precip_chance_pct_max": 24
+     "precip_chance_pct_max": 31
     },
     "flags": [
      "WIND_15_PLUS"
@@ -185,7 +187,7 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/MFL/107,58",
-    "sustained_wind_mph_max": 18.4,
+    "sustained_wind_mph_max": 19.6,
     "gust_mph_max": 31.1,
     "wind_dir_deg": [
      110
@@ -206,20 +208,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/OKX/30,46/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:21+00:00",
+    "retrieved_utc": "2026-12-13T19:39:19+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 54,
+     "temp_f": 55,
      "wind_mph": 9.0,
      "wind_dir": "S",
-     "precip_chance_pct": 2,
-     "summary": "Sunny"
+     "precip_chance_pct": 0,
+     "summary": "Mostly Sunny"
     },
     "during_game": {
      "temp_f_min": 54,
      "wind_mph_max": 9.0,
-     "precip_chance_pct_max": 2
+     "precip_chance_pct_max": 0
     },
     "flags": []
    },
@@ -233,7 +235,7 @@
      170
     ],
     "qpf_mm_total": 0,
-    "humidity_pct_max": 52
+    "humidity_pct_max": 57
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   },
@@ -248,15 +250,15 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/PHI/50,76/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:22+00:00",
+    "retrieved_utc": "2026-12-13T19:39:19+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 56,
      "wind_mph": 10.0,
      "wind_dir": "S",
-     "precip_chance_pct": 1,
-     "summary": "Sunny"
+     "precip_chance_pct": 2,
+     "summary": "Mostly Sunny"
     },
     "during_game": {
      "temp_f_min": 54,
@@ -290,18 +292,18 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/LWX/102,73/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:22+00:00",
+    "retrieved_utc": "2026-12-13T19:39:20+00:00",
     "kickoff_utc": "2026-12-13T18:00:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 55,
+     "temp_f": 56,
      "wind_mph": 9.0,
      "wind_dir": "S",
      "precip_chance_pct": 2,
      "summary": "Mostly Cloudy"
     },
     "during_game": {
-     "temp_f_min": 55,
+     "temp_f_min": 56,
      "wind_mph_max": 9.0,
      "precip_chance_pct_max": 2
     },
@@ -344,20 +346,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/ILN/35,38/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:23+00:00",
+    "retrieved_utc": "2026-12-13T19:39:20+00:00",
     "kickoff_utc": "2026-12-13T21:25:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 50,
      "wind_mph": 2.0,
      "wind_dir": "S",
-     "precip_chance_pct": 96,
-     "summary": "Light Rain"
+     "precip_chance_pct": 69,
+     "summary": "Light Rain Likely"
     },
     "during_game": {
      "temp_f_min": 49,
      "wind_mph_max": 2.0,
-     "precip_chance_pct_max": 96
+     "precip_chance_pct_max": 98
     },
     "flags": [
      "PRECIP_50_PLUS"
@@ -366,12 +368,12 @@
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/ILN/35,38",
     "sustained_wind_mph_max": 3.5,
-    "gust_mph_max": 8.1,
+    "gust_mph_max": 9.2,
     "wind_dir_deg": [
-     190,
-     180,
+     200,
+     170,
      140,
-     100
+     90
     ],
     "qpf_mm_total": 9.14,
     "humidity_pct_max": 92
@@ -389,7 +391,7 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/SEW/125,67/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:23+00:00",
+    "retrieved_utc": "2026-12-13T19:39:21+00:00",
     "kickoff_utc": "2026-12-13T21:25:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
@@ -434,34 +436,32 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/MTR/97,86/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:23+00:00",
+    "retrieved_utc": "2026-12-13T19:39:21+00:00",
     "kickoff_utc": "2026-12-13T21:25:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 57,
+     "temp_f": 58,
      "wind_mph": 6.0,
      "wind_dir": "NW",
      "precip_chance_pct": 0,
      "summary": "Sunny"
     },
     "during_game": {
-     "temp_f_min": 57,
-     "wind_mph_max": 7.0,
-     "precip_chance_pct_max": 1
+     "temp_f_min": 58,
+     "wind_mph_max": 6.0,
+     "precip_chance_pct_max": 0
     },
     "flags": []
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/MTR/97,86",
-    "sustained_wind_mph_max": 6.9,
-    "gust_mph_max": 11.5,
+    "sustained_wind_mph_max": 5.8,
+    "gust_mph_max": 10.4,
     "wind_dir_deg": [
-     320,
-     310,
      320
     ],
     "qpf_mm_total": 0,
-    "humidity_pct_max": 41
+    "humidity_pct_max": 43
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   },
@@ -476,19 +476,19 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/GRB/78,31/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:24+00:00",
+    "retrieved_utc": "2026-12-13T19:39:22+00:00",
     "kickoff_utc": "2026-12-14T01:20:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 30,
-     "wind_mph": 3.0,
-     "wind_dir": "WSW",
+     "temp_f": 31,
+     "wind_mph": 6.0,
+     "wind_dir": "SW",
      "precip_chance_pct": 0,
-     "summary": "Partly Cloudy"
+     "summary": "Mostly Clear"
     },
     "during_game": {
-     "temp_f_min": 27,
-     "wind_mph_max": 3.0,
+     "temp_f_min": 28,
+     "wind_mph_max": 6.0,
      "precip_chance_pct_max": 0
     },
     "flags": [
@@ -497,8 +497,8 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/GRB/78,31",
-    "sustained_wind_mph_max": 4.6,
-    "gust_mph_max": 10.4,
+    "sustained_wind_mph_max": 5.8,
+    "gust_mph_max": 12.7,
     "wind_dir_deg": [
      240,
      230,
@@ -520,20 +520,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/JAX/66,64/forecast/hourly",
-    "retrieved_utc": "2026-12-13T14:42:24+00:00",
+    "retrieved_utc": "2026-12-13T19:39:22+00:00",
     "kickoff_utc": "2026-12-15T01:15:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 68,
      "wind_mph": 10.0,
-     "wind_dir": "SW",
-     "precip_chance_pct": 99,
-     "summary": "Showers And Thunderstorms"
+     "wind_dir": "S",
+     "precip_chance_pct": 73,
+     "summary": "Showers And Thunderstorms Likely"
     },
     "during_game": {
-     "temp_f_min": 64,
+     "temp_f_min": 66,
      "wind_mph_max": 10.0,
-     "precip_chance_pct_max": 99
+     "precip_chance_pct_max": 80
     },
     "flags": [
      "PRECIP_50_PLUS"
@@ -541,15 +541,15 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/JAX/66,64",
-    "sustained_wind_mph_max": 10.4,
-    "gust_mph_max": 16.1,
+    "sustained_wind_mph_max": 11.5,
+    "gust_mph_max": 18.4,
     "wind_dir_deg": [
-     220,
-     240,
-     220,
-     190
+     250,
+     200,
+     230,
+     220
     ],
-    "qpf_mm_total": 14.73,
+    "qpf_mm_total": 11.43,
     "humidity_pct_max": 100
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
