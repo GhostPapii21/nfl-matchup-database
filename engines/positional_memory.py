@@ -508,6 +508,7 @@ def recall_player(snapshot, team, player, defense=None, window="season"):
         "position": card["position"],
         "profile": card["profile"],
         "past_games": card["past_games"],
+        "charted": card.get("charted"),
         "opponent_environment": opponent,
         "research_yards": research_yards,
         "forecast_use": "research_adjustment" if research_yards is not None else "recall_only",
@@ -553,6 +554,98 @@ def _public_game(row, defense_history):
     }
 
 
+PFR_WEEKS = Path("data/historical/postgame_lessons")
+NGS_RECEIVING = Path("data/historical/nflverse/charting")
+CHARTED_STILL_MISSING = (
+    "route participation",
+    "slot versus perimeter alignment",
+    "coverage assignment on the play",
+    "box count and defensive front",
+)
+
+
+def _short(name):
+    parts = str(name or "").replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").split()
+    if len(parts) < 2:
+        return None
+    return f"{parts[0][0]}.{parts[-1]}"
+
+
+def charted_profiles(as_of_week, pfr_dir=PFR_WEEKS, ngs_dir=NGS_RECEIVING):
+    """Public charted stats per (team, short name), weeks before ``as_of_week`` only.
+
+    PFR advanced stats (nflverse pfr_advstats, stored per week by the play-by-play
+    job) give yards before and after contact, broken tackles, and drops. NGS
+    receiving gives separation, cushion, intended air yards (aDOT), and YAC over
+    expected. These are recalled with the player. They are not a forecast weight:
+    an earlier held-out test found none of them improved the sim.
+    """
+    import glob
+    out = defaultdict(lambda: {"pfr_weeks": [], "ngs_weeks": []})
+    sums = defaultdict(lambda: defaultdict(float))
+    for path in sorted(glob.glob(str(Path(pfr_dir) / "2026_wk*_pfr.csv"))):
+        for row in _rows_csv(path):
+            if row.get("side") != "offense":
+                continue
+            week = int(float(row.get("week") or 0))
+            if not week or week >= as_of_week:
+                continue
+            key = (canon(row.get("team")), _short(row.get("pfr_player_name")))
+            if not key[1]:
+                continue
+            acc = sums[key]
+            for field in ("carries", "ybc", "yaco", "rush_brk", "rec_brk", "drops"):
+                acc[field] += _num(row.get(field))
+            out[key]["pfr_weeks"].append(week)
+    ngs = sorted(glob.glob(str(Path(ngs_dir) / "ngs_receiving_pulled_*.parquet")))
+    if ngs:
+        import pandas as pd
+        frame = pd.read_parquet(ngs[-1])
+        frame = frame[(frame.season == 2026) & (frame.week > 0) & (frame.week < as_of_week)]
+        for row in frame.itertuples(index=False):
+            key = (canon(row.team_abbr), row.player_short_name)
+            acc = sums[key]
+            t = float(row.targets or 0)
+            if t <= 0:
+                continue
+            acc["ngs_targets"] += t
+            for field in ("avg_separation", "avg_cushion", "avg_intended_air_yards", "avg_yac_above_expectation"):
+                value = getattr(row, field)
+                if value is not None and value == value:
+                    acc[f"w_{field}"] += float(value) * t
+                    acc[f"n_{field}"] += t
+            out[key]["ngs_weeks"].append(int(row.week))
+    profiles = {}
+    for key, acc in sums.items():
+        card = {"pfr_weeks": sorted(set(out[key]["pfr_weeks"])), "ngs_weeks": sorted(set(out[key]["ngs_weeks"]))}
+        if acc.get("carries"):
+            card["yards_before_contact_per_carry"] = round(acc["ybc"] / acc["carries"], 2)
+            card["yards_after_contact_per_carry"] = round(acc["yaco"] / acc["carries"], 2)
+            card["carries_charted"] = int(acc["carries"])
+        card["broken_tackles_rush"] = int(acc.get("rush_brk", 0))
+        card["broken_tackles_rec"] = int(acc.get("rec_brk", 0))
+        card["drops"] = int(acc.get("drops", 0))
+        for field in ("avg_separation", "avg_cushion", "avg_intended_air_yards", "avg_yac_above_expectation"):
+            if acc.get(f"n_{field}"):
+                card[field] = round(acc[f"w_{field}"] / acc[f"n_{field}"], 2)
+        if acc.get("ngs_targets"):
+            card["ngs_targets"] = int(acc["ngs_targets"])
+        profiles[key] = card
+    return profiles
+
+
+def _rows_csv(path):
+    with Path(path).open(newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _num(value):
+    try:
+        return float(value or 0)
+    except ValueError:
+        return 0.0
+
+
 def build(root=COMBINED):
     appearances, sacks = build_appearances(load_books(root))
     defense_rows = _defense_game_rows(appearances, sacks)
@@ -568,6 +661,7 @@ def build(root=COMBINED):
         defenses[team] = {"as_of_week": as_of}
         for window in list(WINDOWS) + ["season"]:
             defenses[team][str(window) if window != "season" else "season"] = environment(history, as_of, window)
+    charted = charted_profiles(as_of)
     players = {}
     for (team, player), games in by_player.items():
         kept = [row for row in games if row["position"] in ("WR", "TE", "RB")]
@@ -580,6 +674,7 @@ def build(root=COMBINED):
             "position": kept[-1]["position"],
             "profile": profile,
             "past_games": [_public_game(row, by_defense[row["opponent"]]) for row in kept[-5:]],
+            "charted": charted.get((team, player)),
         }
     ablation = ablate(appearances, defense_rows)
     chosen = choose_features(ablation)
@@ -613,6 +708,15 @@ def build(root=COMBINED):
         "source": "official game books, weeks 1 through the last book in the file",
         "interface": "recall(team, player, defense) and defensive_environment(snapshot, defense, window) read one shared defense. Receivers, tight ends, and backs do not keep separate copies. A recalled game uses only what was already known before that kickoff.",
         "missing_not_zero": list(MISSING),
+        "charted_public": {
+            "sources": ["nflverse pfr_advstats weekly (data/historical/postgame_lessons/2026_wk*_pfr.csv)",
+                        "nflverse NGS receiving (data/historical/nflverse/charting/ngs_receiving_pulled_*.parquet)"],
+            "fills": ["yards before contact", "yards after contact", "broken tackles", "drops",
+                      "separation", "cushion", "intended air yards (aDOT)", "YAC over expected"],
+            "still_missing": list(CHARTED_STILL_MISSING),
+            "forecast_use": "recall_only",
+            "players_with_charted": sum(1 for card in players.values() if card.get("charted")),
+        },
         "what_is_remembered": "Each recalled game keeps the opponent, the roof, the printed weather of that game, and what that defense had already allowed over its previous five games. The repeated lane mix is the play mix already on file, not a coach's stated plan. Printed weather describes the game that already happened. It is not a forecast input. A back who is missing from the lineup is still remembered from the rushing table. A quarterback is not labeled a back.",
         "ablation_rule": "A window is chosen only if the earlier weeks already miss by at least half a yard less, on 40 or more player-games, and weeks 11 and later confirm that gain on 40 or more. The later weeks do not pick the window. Nearby windows that also pass are not stacked. A window that misses worse is recall only.",
         "charted_rush_share": _rate(rb_charted, rb_attempts),
@@ -643,6 +747,7 @@ def engrain(doc, root="data/gamebooks/2026"):
         "league": report["league"],
         "ablation": report["ablation"],
         "missing_not_zero": report["missing_not_zero"],
+        "charted_public": report.get("charted_public"),
         "what_is_remembered": report["what_is_remembered"],
         "interface": report["interface"],
         "players_remembered": report["players_remembered"],

@@ -690,6 +690,14 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                     "completion", "yards_per_completion", "attempts") if k in adj
             })
             defenses[t] = adj
+    shared_summary = None
+    si_recall = game.get("shared_intelligence_recall")
+    if si_recall:
+        from .shared_intelligence import build_for_game
+        shared_by_team, shared_summary = build_for_game(ctxs, game["game_id"], **si_recall)
+        for t, plan in plans.items():
+            if shared_by_team.get(t):
+                plan["shared_intelligence"] = shared_by_team[t]
     from .lesson_draw import points_factor
     draw = game.get("lesson_draw") or {}
     for t, plan in plans.items():
@@ -772,7 +780,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                primary_scenarios=list(scenarios),
                                residual_scenario=RESIDUAL_SCENARIO if include_residual else None)
         log(f"  {game['game_id']} {method}: raw={raw} accepted={have} freq={scenario_frequency} in {results[method]['seconds']}s")
-    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog)
+    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog, shared_intelligence=shared_summary)
 
 
 def summarize(x: np.ndarray) -> dict:

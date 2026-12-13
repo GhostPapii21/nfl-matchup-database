@@ -63,3 +63,56 @@ def test_each_player_gets_his_own_feature_on_the_same_team():
     assert f1 == pytest.approx(1.08)
     assert f2 == pytest.approx(0.92)
     assert used == {("WR1", "rec_yards"), ("WR2", "rec_yards")}
+
+
+class _Players:
+    def __init__(self, rows):
+        self.gsis = [r[0] for r in rows]
+        self.name = [r[1] for r in rows]
+        self.pos = [r[2] for r in rows]
+
+
+class _Ctx:
+    def __init__(self, rows):
+        self.players = _Players(rows)
+
+
+def _snapshot(as_of_week, chosen=True):
+    return {
+        "as_of_week": as_of_week,
+        "chosen_features": [{"position": "WR", "window": 5, "chosen": True}] if chosen else [],
+        "league": {"wr_yards": 100.0},
+        "defenses": {"CLE": {"5": {"games": 5, "wr_yards": 120.0}}},
+        "players": {"ATL:D.London": {"position": "WR", "past_games": [],
+                                     "profile": {"rec_yards_per_game": 70.0}}},
+    }
+
+
+def test_build_for_game_recalls_every_skill_player_and_logs_unmatched():
+    from engines.sim_v7.shared_intelligence import build_for_game
+    ctxs = {"ATL": _Ctx([("g1", "Drake London", "WR"), ("g2", "Nobody Here", "TE"), ("q", "Kirk Cousins", "QB")]),
+            "CLE": _Ctx([])}
+    shared, summary = build_for_game(ctxs, "2026_14_ATL_CLE", lesson_recall={"recall_id": "r"},
+                                     forecast_at="t", kickoff="k", snapshot=_snapshot(14, chosen=False))
+    assert summary["enabled"] and summary["recalled"] == 1
+    assert summary["unmatched"] == ["ATL:Nobody Here"]
+    assert shared["ATL"]["players"]["g1"]["forecast_use"] == "recall_only"
+    assert summary["adjusted"] == []
+
+
+def test_build_for_game_refuses_a_snapshot_built_after_the_game_week():
+    from engines.sim_v7.shared_intelligence import build_for_game
+    ctxs = {"ATL": _Ctx([("g1", "Drake London", "WR")]), "CLE": _Ctx([])}
+    shared, summary = build_for_game(ctxs, "2026_12_ATL_CLE", lesson_recall={}, forecast_at="t", kickoff="k",
+                                     snapshot=_snapshot(14))
+    assert shared == {} and not summary["enabled"] and "refused" in summary
+
+
+def test_build_for_game_adjusts_only_with_a_gated_feature():
+    from engines.sim_v7.shared_intelligence import build_for_game
+    ctxs = {"ATL": _Ctx([("g1", "Drake London", "WR")]), "CLE": _Ctx([])}
+    shared, summary = build_for_game(ctxs, "2026_14_ATL_CLE", lesson_recall={}, forecast_at="t", kickoff="k",
+                                     snapshot=_snapshot(14))
+    player = shared["ATL"]["players"]["g1"]
+    assert player["forecast_use"] == "research_adjustment"
+    assert summary["adjusted"] == ["ATL:Drake London"]

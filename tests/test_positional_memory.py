@@ -53,3 +53,15 @@ def test_recall_uses_the_defense_already_on_file_and_does_not_invent_a_second_on
     before_week_two = environment(history, 2, "season")
     assert before_week_two["wr_yards"] == 100
     assert environment(history, 2, 5)["games"] == 1
+
+
+def test_charted_profiles_use_only_weeks_before_the_lock(tmp_path):
+    from engines.positional_memory import charted_profiles
+    header = "game_id,season,week,team,opp,pfr_player_name,carries,ybc,yaco,rush_brk,rec_brk,drops,side\n"
+    (tmp_path / "2026_wk12_pfr.csv").write_text(header + "g,2026,12,LA,SF,Kyren Williams,10,30,20,2,0,0,offense\n")
+    (tmp_path / "2026_wk13_pfr.csv").write_text(header + "g,2026,13,LA,SF,Kyren Williams,10,90,90,9,0,0,offense\n")
+    cards = charted_profiles(13, pfr_dir=tmp_path, ngs_dir=tmp_path)
+    card = cards[("LAR", "K.Williams")]
+    assert card["pfr_weeks"] == [12]
+    assert card["yards_before_contact_per_carry"] == 3.0
+    assert card["broken_tackles_rush"] == 2
