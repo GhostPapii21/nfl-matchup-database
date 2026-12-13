@@ -1,0 +1,71 @@
+{
+ "_note": "Public-research claims, read from secondary web pages on Dec 11, 2026 ~1:35-1:50 PM ET. I did NOT open the primary regulator files; each row names the primary the page says it used. Nothing here is from our own data.",
+ "pulled_et": "2026-12-11 13:35-13:50 ET",
+ "hold": [
+  {
+   "claim": "NJ parlays: 32.2% of handle ($3.94B), sportsbook win $755.3M, hold 19.2%; football 5.2%, basketball 3.8%, baseball 4.3%; all bets 9.5% (events completed in 2025)",
+   "primary_cited_by_page": "NJ Division of Gaming Enforcement, Dec 2025 report 'Industry Completed Events Win and Handle Statistics'",
+   "url": "https://gamblingcore.com/betting-education/how-much-sportsbooks-keep/",
+   "page_date": "published 2026-10-29, updated 2026-11-04"
+  },
+  {
+   "claim": "Maryland FY Jul 2025-Jun 2026: parlays and combinations 38.6% of handle ($2.67B), win $539.6M, hold 20.2%; all other bets 6.0%",
+   "primary_cited_by_page": "Maryland Lottery and Gaming, June 2026 sports wagering data",
+   "url": "https://gamblingcore.com/betting-education/how-much-sportsbooks-keep/",
+   "page_date": "2026-11-04"
+  },
+  {
+   "claim": "Maryland, 12 months to Sep 2026: books kept 19.0% of parlay money vs 6.3% of other bets; monthly parlay hold 14.9%-23.x%; parlays 29-38% of money bet and 50-65% of hold in four states measured; Illinois FY2025 parlay hold 17.0%",
+   "primary_cited_by_page": "state regulator files (page computed)",
+   "url": "https://gamblingrelatedharm.org/explainers/same-game-parlays/",
+   "page_date": "v1 2026-10-14"
+  },
+  {
+   "claim": "Flutter (FanDuel parent) told the SEC US structural revenue margin rose to 14.2% in 2025, driven partly by 'increase in Same Game parlay penetration'",
+   "primary_cited_by_page": "Flutter SEC filing",
+   "url": "https://gamblingrelatedharm.org/explainers/same-game-parlays/",
+   "page_date": "2026-10-14"
+  },
+  {
+   "claim": "Nevada parlays 30.97% win rate vs 5.6% other sports bets, since 1984 (UNLV study Feb 2022); Mississippi parlay cards 27.3% vs 9.6% football (Jul 2025-Jun 2026); Illinois FanDuel full-year parlay hold 21% (2022)",
+   "primary_cited_by_page": "UNLV Center for Gaming Research via Covers; Mississippi Gaming Commission monthly reports via Community News; Covers",
+   "url": "https://www.deucescracked.com/blog/parlay-math-hold-by-leg-count-state-data",
+   "page_date": "2026-10-12"
+  },
+  {
+   "claim": "Hold by leg count is NOT published by these regulators; per-leg-count hold at -110 is arithmetic only (1-(1.909^n)/2^n)",
+   "primary_cited_by_page": "n/a (math, recomputed in slip_history.py arithmetic_hold_at_minus110)",
+   "url": "",
+   "page_date": ""
+  }
+ ],
+ "sgp_pricing": [
+  {
+   "claim": "Fanatics house rules filed with the Massachusetts Gaming Commission state SGP prices can differ from fully multiplied odds because outcomes in one event may be related",
+   "url": "https://thewagertheorem.com/how-sportsbooks-price-same-game-parlays/",
+   "page_date": "updated 2026-11-25"
+  },
+  {
+   "claim": "Public frameworks for SGP joint probability: empirical joint frequencies, game simulation, conditional models, copula-style dependence, trader overlays/limits; operators can reprice, reject or cap negatively correlated combos; margin is applied after the correlation adjustment; pairwise factors cannot be chained for 3+ legs",
+   "url": "https://thewagertheorem.com/how-sportsbooks-price-same-game-parlays/",
+   "page_date": "updated 2026-11-25"
+  },
+  {
+   "claim": "Illustrative: three -110 legs multiply to about +596 independent; the same three legs in an SGP often quote +350 to +400 (ET Parlays; not a regulator figure, no sample size given); effective SGP hold 'commonly 15 to 25%' (ET claim, unsourced)",
+   "url": "https://www.etparlays.com/learn/sgp-tax-explained",
+   "page_date": "updated 2026-07"
+  },
+  {
+   "claim": "Priced 20,000 two-leg NFL parlays at DK/FD/MGM/Caesars/Hard Rock, wk7-9 2026 (every leg from a different game): best book paid median 7.8% more than middle book and 18.0% more than worst; at 4 legs 27.5% more than worst; one book had the best price on every leg of a 4-leg slip only 5.1% of the time",
+   "url": "https://www.etparlays.com/learn/same-parlay-different-payout-sportsbooks",
+   "page_date": "updated 2026-11"
+  }
+ ],
+ "correlation_cross_check": [
+  {
+   "claim": "ET Parlays NFL prop correlation index, 22,256 player-weeks, 1,087 games, 2022-2025, each player vs own SEASON median (includes the game scored): QB pass yds x WR1 rec yds 1.352 [1.298,1.414] n=1,683; QB pass yds x RB1 rush yds 0.921 [0.868,0.977]; WR1 x WR2 rec yds 0.997; RB1 x opp RB1 rush 0.855 [0.805,0.909]; RB1 TD x WR1 TD 0.994; QB 2+ pass TD x WR1 TD 1.522; RB1 TD x team win 1.281; QB x opp QB flips sign between seasons; high totals (48+) weaken, not strengthen, QB x WR1 lift (1.255 vs 1.329 at totals under 42); different-game placebo pairs 0.975-1.023",
+   "url": "https://www.etparlays.com/nfl-prop-correlation-index",
+   "page_date": "measured 2026-08-20"
+  }
+ ]
+}
