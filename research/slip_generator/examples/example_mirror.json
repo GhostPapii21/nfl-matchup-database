@@ -1,0 +1,238 @@
+{
+ "label": "PARTIAL HEDGE / VARIANCE REDUCER - NOT ARBITRAGE",
+ "banner": "SHADOW / RESEARCH ONLY - generator rules NOT adopted; projection_ready=false; no NFL cash until NFL-49 and NFL-56 pass; not a bet recommendation",
+ "projection_ready": false,
+ "nfl_cash": false,
+ "condition": "At most one slip can win, and only if ALL shared (non-flipped) legs hit. If any shared leg misses, BOTH slips lose. Slip A wins if the flip leg hits as originally written; slip B wins if it misses.",
+ "push_void": "Push/void: book rules vary. A pushed/void SHARED leg is usually removed and both slips are re-priced at fewer legs (some books void a whole SGP). A pushed/void FLIP leg is usually removed from both slips, which then become the same shorter slip at two books: both can win or both lose. Check each book's rules.",
+ "example_data": true,
+ "flip_index": 2,
+ "flip_rule": "auto: lowest model p (or flip_candidate flag)",
+ "original_leg": "Example WR A3 receiving_yards over 50.5",
+ "flipped_leg": "Example WR A3 receiving_yards under 50.5",
+ "shared_legs": [
+  "Example WR A1 receiving_yards over 50.5",
+  "Example WR A2 receiving_yards over 50.5"
+ ],
+ "no_vig_every_leg": [
+  {
+   "label": "Example WR A1 receiving_yards over 50.5",
+   "fair_p": 0.5,
+   "pinnacle_fair_p": "unknown",
+   "books": {
+    "fanduel": -110,
+    "draftkings": 100,
+    "betmgm": -115
+   }
+  },
+  {
+   "label": "Example WR A2 receiving_yards over 50.5",
+   "fair_p": 0.5,
+   "pinnacle_fair_p": "unknown",
+   "books": {
+    "fanduel": -110,
+    "draftkings": 100,
+    "betmgm": -115
+   }
+  },
+  {
+   "label": "Example WR A3 receiving_yards over 50.5",
+   "fair_p": 0.5,
+   "pinnacle_fair_p": "unknown",
+   "books": {
+    "fanduel": -110,
+    "draftkings": 100,
+    "betmgm": -115
+   }
+  },
+  {
+   "label": "Example WR A3 receiving_yards under 50.5",
+   "fair_p": 0.5,
+   "pinnacle_fair_p": "unknown",
+   "books": {
+    "fanduel": -110,
+    "draftkings": -120,
+    "betmgm": -105
+   }
+  }
+ ],
+ "probabilities": {
+  "p_shared_all_hit": 0.397175,
+  "p_A": 0.22513,
+  "p_B": 0.172045,
+  "p_both_lose": 0.6028249999999999,
+  "p_A_independent": 0.22617599999999996,
+  "p_B_independent": 0.17062400000000003,
+  "correlation_notes": [],
+  "draws": 200000
+ },
+ "unavailable": {
+  "slip_A": {},
+  "slip_B": {}
+ },
+ "status": "OK",
+ "book_A": "draftkings",
+ "book_B": "fanduel",
+ "slip_A": {
+  "slip_id": "mirror-A-draftkings",
+  "book": "draftkings",
+  "legs": [
+   {
+    "game_id": "EX_1_A1_B1",
+    "kind": "prop",
+    "player": "Example WR A1",
+    "team": "A1",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "over",
+    "line": 50.5,
+    "p": 0.62,
+    "p_hit": 0.62,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A1 receiving_yards over 50.5",
+    "best_book": "draftkings",
+    "best_american": 100
+   },
+   {
+    "game_id": "EX_2_A2_B2",
+    "kind": "prop",
+    "player": "Example WR A2",
+    "team": "A2",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "over",
+    "line": 50.5,
+    "p": 0.64,
+    "p_hit": 0.64,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A2 receiving_yards over 50.5",
+    "best_book": "draftkings",
+    "best_american": 100
+   },
+   {
+    "game_id": "EX_3_A3_B3",
+    "kind": "prop",
+    "player": "Example WR A3",
+    "team": "A3",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "over",
+    "line": 50.5,
+    "p": 0.57,
+    "p_hit": 0.57,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A3 receiving_yards over 50.5",
+    "best_book": "draftkings",
+    "best_american": 100
+   }
+  ],
+  "decimal": 8.0,
+  "stake": 7.76,
+  "p_win": 0.22513
+ },
+ "slip_B": {
+  "slip_id": "mirror-B-fanduel",
+  "book": "fanduel",
+  "legs": [
+   {
+    "game_id": "EX_1_A1_B1",
+    "kind": "prop",
+    "player": "Example WR A1",
+    "team": "A1",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "over",
+    "line": 50.5,
+    "p": 0.62,
+    "p_hit": 0.62,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A1 receiving_yards over 50.5",
+    "best_book": "fanduel",
+    "best_american": -110
+   },
+   {
+    "game_id": "EX_2_A2_B2",
+    "kind": "prop",
+    "player": "Example WR A2",
+    "team": "A2",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "over",
+    "line": 50.5,
+    "p": 0.64,
+    "p_hit": 0.64,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A2 receiving_yards over 50.5",
+    "best_book": "fanduel",
+    "best_american": -110
+   },
+   {
+    "game_id": "EX_3_A3_B3",
+    "kind": "prop",
+    "player": "Example WR A3",
+    "team": "A3",
+    "position": "WR",
+    "role": "R1",
+    "market": "receiving_yards",
+    "side": "under",
+    "line": 50.5,
+    "p": 0.43,
+    "p_hit": 0.57,
+    "median": 55.0,
+    "gates": {
+     "three_of_four": true,
+     "current_qb": true
+    },
+    "label": "Example WR A3 receiving_yards under 50.5",
+    "flipped": true,
+    "best_book": "fanduel",
+    "best_american": -110
+   }
+  ],
+  "decimal": 6.9579,
+  "stake": 2.24,
+  "p_win": 0.17205
+ },
+ "total_stake": 10.0,
+ "stake_basis": "quarter Kelly per slip (separately), total hard-capped at 10.0",
+ "outcomes": {
+  "if_A_wins": 52.04,
+  "if_B_wins": 5.62,
+  "if_both_lose": -10.0
+ },
+ "best_case": 52.04,
+ "worst_case": -10.0,
+ "expected_value": 6.6544,
+ "risk_warnings": [
+  "RESEARCH ONLY: no NFL cash until NFL-49 and NFL-56 pass. Stakes below are hypothetical sizing for comparison.",
+  "Full Kelly is extremely volatile: expect drawdowns of 50%+ of bankroll even with a true edge.",
+  "Kelly is very sensitive to model error: overstating p by a few points turns a positive stake into a losing bet. Fractional Kelly (quarter or less) is the safer research default.",
+  "Parlay payouts here are the product of best single-leg prices; books price SGPs lower, so real EV is lower.",
+  "Hard stake cap applies after Kelly; correlation inputs are quarantined (not adopted) lessons."
+ ]
+}
