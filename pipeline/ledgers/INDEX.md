@@ -1,12 +1,11 @@
 # NFL-56 slate ledger
 
-Checked 2026-12-11 01:18 UTC. Research only; `projection_ready` is false.
+Checked 2026-12-13 18:36 UTC. Research only; `projection_ready` is false.
 
-**100k ran for 1 of 15 games; 0 refused.**
+**100k ran for 0 of 14 games; 1 refused.**
 
 | Game | Kickoff (ET) | Phase 15 inactives (source, pull time) | Phases | 100k entry point (checked) | First refusal reason |
 | --- | --- | --- | --- | --- | --- |
-| [2026_14_MIN_NE](2026_14_MIN_NE.md) | 2026-12-10 20:15 | AUTO; MIN https://www.vikings.com/news/inactives-patriots-week-14-2026, NE https://www.patriots.com/news/week-14-inactives-vikings-at-patriots; pulled 2026-12-10 07:02 PM ET | AUTO 2, MISSING 10, PARTIAL 1, PARTIAL_RESEARCH_ONLY 1, STALE 1 | RAN_RESEARCH_ONLY (2026-12-11 00:38 UTC) | - |
 | 2026_14_ATL_CLE | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_CHI_MIA | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_DEN_NYJ | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
@@ -14,7 +13,7 @@ Checked 2026-12-11 01:18 UTC. Research only; `projection_ready` is false.
 | 2026_14_IND_PHI | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_KC_CIN | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_NO_CAR | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
-| 2026_14_TB_BAL | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| [2026_14_TB_BAL](2026_14_TB_BAL.md) | 2026-12-13 13:00 | AUTO; TB https://www.buccaneers.com/news/bucs-ravens-inactives-chris-godwin-jr-sidelined-sundays-game, BAL https://www.baltimoreravens.com/news/inactives-ravens-buccaneers-vega-ioane-rashod-bateman-week-13-2026; pulled 2026-12-13 11:51 AM ET | AUTO 2, MISSING 10, NOT_YET 1, PARTIAL 2 | REFUSED (2026-12-13 17:22 UTC) | G4: play_by_play MISSING: 'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded |
 | 2026_14_TEN_DET | 2026-12-13 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_LAC_LV | 2026-12-13 16:05 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_14_LA_SF | 2026-12-13 16:25 | - | no ledger yet | NOT_CHECKED | - |
