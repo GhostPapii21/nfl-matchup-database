@@ -62,3 +62,63 @@ def test_thesis_store_and_grade_roundtrip(rep, tmp_path):
     assert grade_week(13, root=str(tmp_path / "theses"), ledger=led, now="2026-12-12T00:00:00Z") == []
     d = domain_grades(led, str(tmp_path / "domain.json"))
     assert "trench_blitz" in d["domains"]
+
+
+def test_weather_evidence_keeps_sources_and_only_validated_wind_adjustment():
+    from sim.sunday_slate_engine import _weather_evidence
+
+    kickoff = pd.Timestamp("2026-12-13T18:00:00Z")
+    weather = {
+        "retrieved_utc": "2026-12-13T12:00:00Z",
+        "games": {"game": {"roof_status": "open", "surface": "grass",
+                           "gridpoint": {"gust_mph_max": 22, "qpf_mm_total": 3.5}}},
+    }
+    forecast = {"status": "OK", "during_game": {"wind_mph_max": 16, "temp_f_min": 34,
+                                                   "precip_chance_pct_max": 60}}
+    result = _weather_evidence(weather, "game", forecast, "NWS forecast",
+                               {"curves": {"wind_15_plus": {"ypa": {"n": 18, "ratio": .92}}}},
+                               kickoff=kickoff)
+    assert result["point_in_time_validated"] is True
+    assert result["wind_mph_max"] == 16
+    assert result["gust_mph_max"] == 22
+    assert result["temperature_f_min"] == 34
+    assert result["precipitation_chance_pct_max"] == 60
+    assert result["production_adjustment"] == "existing_validated_wind_rule"
+    assert result["empirical_wind_curves"]["ypa"]["n"] == 18
+    assert "precipitation" in result["context_only_fields"]
+
+
+def test_weather_evidence_does_not_claim_future_retrieval_is_valid():
+    from sim.sunday_slate_engine import _weather_evidence
+
+    result = _weather_evidence({"retrieved_utc": "2026-12-13T19:00:00Z",
+                                "games": {"game": {}}}, "game",
+                               {"status": "OK", "during_game": {"wind_mph_max": 22}},
+                               "NWS forecast", kickoff=pd.Timestamp("2026-12-13T18:00:00Z"))
+    assert result["point_in_time_validated"] is False
+    assert result["wind_mph_max"] is None
+    assert result["gust_mph_max"] is None
+    assert result["production_adjustment"] == "none"
+
+
+def test_weather_grading_preserves_missing_observations():
+    from sim.grade_theses import _grade_weather_observation
+
+    rows = _grade_weather_observation({"indoor": False, "wind_mph_max": 17, "retrieved_at": "2026-12-13T12:00:00Z",
+                                       "point_in_time_validated": True, "precipitation_chance_pct_max": 60},
+                                      {}, "2026-12-13T18:00:00Z")
+    assert rows == []
+    rows = _grade_weather_observation({"indoor": False, "wind_mph_max": 17, "retrieved_at": "2026-12-13T12:00:00Z",
+                                       "point_in_time_validated": True, "precipitation_chance_pct_max": 60},
+                                      {"wind_mph": 18, "precipitation": True}, "2026-12-13T18:00:00Z")
+    assert rows[0]["metric"] == "wind_15_mph_threshold" and rows[0]["hit"] is True
+    assert rows[1]["metric"] == "precipitation_brier" and abs(rows[1]["brier_score"] - 0.16) < 1e-9
+
+
+def test_weather_grade_refuses_future_source_timestamp():
+    from sim.grade_theses import _grade_weather_observation
+
+    forecast = {"indoor": False, "wind_mph_max": 22, "retrieved_at": "2026-12-13T19:00:00Z",
+                "point_in_time_validated": True}
+    assert _grade_weather_observation(forecast, {"wind_mph": 24},
+                                     "2026-12-13T18:00:00Z") == []
