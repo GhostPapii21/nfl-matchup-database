@@ -275,9 +275,10 @@ def learning_status(gid, store=None) -> dict:
         "playByPlayAvailable": pbp.exists(), "gamebookParsed": book.exists(),
         "forecastsGraded": graded_native > 0, "nativeGrades": graded_native,
         "gamebookGraderResults": gb_results.exists(),
-        "filmAnalyzed": film is not None and film.get("status") not in (None, "NO_EXTERNAL_NOTES"),
+        "filmAnalyzed": bool(film and film.get("visual_input_processed_by_ghost6") is True),
+        "externalFilmAnalysisAvailable": bool(film and film.get("status") == "EXTERNAL_ANALYST_VERIFIED"),
         "filmSource": (film or {}).get("film_source"),
-        "comprehensionVerified": bool(film and film.get("status") == "EXTERNAL_ANALYST_VERIFIED"),
+        "comprehensionVerified": bool(film and film.get("status") == "EXTERNAL_ANALYST_VERIFIED" and (film.get("exam") or {}).get("passed") is True),
         "lessonsPersisted": lessons_from_game > 0, "lessonsCitingGame": lessons_from_game,
         "recallVerified": bool(pre), "pregameRecallReceipts": len(pre),
     }

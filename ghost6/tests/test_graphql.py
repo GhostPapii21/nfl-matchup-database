@@ -140,6 +140,9 @@ def test_learning_status_contract(store):
         comprehensionVerified lessonsPersisted recallVerified outstandingBlockers } }'''
     r = run(store, q)["data"]["learningStatus"]
     assert r["outstandingBlockers"] and r["filmAnalyzed"] is False
+    # External analyst notes can support comprehension, but do not mean Ghost6 processed visual frames.
+    if r.get("externalFilmAnalysisAvailable"):
+        assert r["comprehensionVerified"] is True
 
 
 def test_recall_preflight_does_not_persist(store):
