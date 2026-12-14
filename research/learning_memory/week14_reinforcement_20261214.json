@@ -1,0 +1,160 @@
+{
+  "schema": "research_intake_not_native_ledger",
+  "week": 14,
+  "season": 2026,
+  "status": "provisional_quarantined",
+  "numeric_weight": 0,
+  "mandatory_research_requested": true,
+  "saints": {
+    "window": "W9-W14",
+    "rb_rush_per_game": 107.8,
+    "rb_rec_per_game": 36.8,
+    "rb_combined_per_game": 144.7,
+    "te_top3_games": 5,
+    "games": 6,
+    "source_status": "prior conversational audit; reconcile official gamebooks",
+    "tertiary_examples": [
+      [
+        "CLE",
+        "Fannin",
+        42
+      ],
+      [
+        "CAR W10",
+        "Tremble",
+        48
+      ],
+      [
+        "CHI",
+        "Thomas",
+        56
+      ],
+      [
+        "CIN",
+        "Iosivas",
+        51
+      ],
+      [
+        "CIN",
+        "Endries",
+        45
+      ],
+      [
+        "GB",
+        "Brooks",
+        29
+      ],
+      [
+        "CAR W14",
+        "Tremble",
+        87
+      ]
+    ],
+    "counterexamples": "GB primary WRs dominated; CAR accounts for ~65% RB receiving yards; Tremble 58-yard deflection",
+    "required": "Recall every remaining NO matchup; classify actual pregame WR3 depth chart separately from TE and tertiary target rank; calculate receptions targets yards per role and opponent-adjusted RB rushing/receiving; verify alignments routes and coverage; no numeric activation without heldout validation"
+  },
+  "verified_grades": [
+    {
+      "player": "Carnell Tate",
+      "forecast_rec_yards": 91,
+      "actual_rec_yards": 112,
+      "targets": 11,
+      "receptions": 6,
+      "td": 1
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "forecast_rec_yards": 98,
+      "actual_rec_yards": 92,
+      "targets": 13,
+      "receptions": 10,
+      "td": 1
+    },
+    {
+      "player": "Jameson Williams",
+      "forecast_rec_yards": 75,
+      "actual_rec_yards": 132,
+      "targets": 10,
+      "receptions": 6,
+      "total_td": 2
+    },
+    {
+      "player": "Gunnar Helm",
+      "forecast_rec_yards": 24,
+      "actual_rec_yards": 63,
+      "targets": 10,
+      "receptions": 8
+    },
+    {
+      "player": "Tony Pollard",
+      "forecast_combined": 100,
+      "actual_combined": 78,
+      "rush": 62,
+      "rec": 16,
+      "carries": 18,
+      "receptions": 5,
+      "total_td": 2
+    },
+    {
+      "player": "Nico Collins",
+      "forecast_receptions": 5.9,
+      "actual_receptions": 7,
+      "targets": 9,
+      "rec_yards": 83
+    },
+    {
+      "player": "Xavier Hutchinson",
+      "forecast": null,
+      "targets": 10,
+      "receptions": 6,
+      "rec_yards": 47,
+      "td": 1
+    },
+    {
+      "player": "Jaxon Smith-Njigba",
+      "td": 3,
+      "scoring_reception_yards": [
+        11,
+        18,
+        89
+      ],
+      "final_yards": null
+    }
+  ],
+  "prior_review_reinforce": [
+    "Flowers",
+    "Hubbard",
+    "Cook",
+    "Golden",
+    "Love",
+    "Otton",
+    "Odunze"
+  ],
+  "investigate": [
+    "Egbuka late recovery user reports 39 yards",
+    "DeVonta Smith user reports zero catches; Joe Milton delivery and pressure",
+    "Henry vs Hill",
+    "Bijan extreme run abandonment",
+    "Moore vs Shakir",
+    "Helm target allocation",
+    "Hutchinson target allocation"
+  ],
+  "incentives": {
+    "status": "reported conflicting terms; no causal inference",
+    "pollard_rush_td_needed": 1,
+    "pollard_reported_usd": 200000,
+    "pollard_achieved": true,
+    "likely_rec_needed": 6,
+    "likely_yards_needed": 53,
+    "likely_final_pending": true,
+    "required": "archive pregame contract sources, reconcile exact thresholds, compare role and usage before/after, heldout test against non-incentive controls"
+  },
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/tennessee-titans-vs-detroit-lions-2026121304",
+    "https://static.www.nfl.com/image/upload/v1797196485/gamecenter/ac4122e2-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.footballdb.com/games/boxscore/new-york-giants-vs-seattle-seahawks-2026121311",
+    "https://www.footballguys.com/article/2026-nfl-fantasy-fix-week14",
+    "https://www.actionnetwork.com/nfl/2026-nfl-contract-incentives-milestones-tracker/embed"
+  ],
+  "integration_requirements": "Link PR290; reconcile official PBP, preserve frozen forecasts, separate native and conversational grades, dedup stable identities, test mandatory recall, no backdating or weight changes."
+}

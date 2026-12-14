@@ -38,6 +38,7 @@ run .                                   data_ingest/odds_history/tests
 run .                                   data_ingest/odds_backfill/tests
 run .                                   market_scanner/tests
 run .                                   wf_backtest/tests
+run .                                   tests/test_postgame_learning_loop.py
 run .                                   model_v1/tests
 run .                                   sweetspot/tests
 # The native SIM V7 tests contain data-backed draw-sensitivity checks for
