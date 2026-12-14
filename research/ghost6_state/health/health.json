@@ -1,7 +1,7 @@
 {
  "blockers": [
-  "GitHub<->Render continuity unverified: no marker from GitHub Actions has been merged into this memory; no marker from Render has been merged into this memory (Render has never persisted state)",
-  "ODDS_API_KEY placeholder in this environment",
+  "GitHub<->Render continuity unverified: no marker from Render has been merged into this memory (Render has never persisted state)",
+  "ODDS_API_KEY not_configured in this environment",
   "YOUTUBE_API_KEY not_configured in this environment",
   "GEMINI_API_KEY not_configured in this environment",
   "LEARNING_STATE_TOKEN not_configured in this environment",
@@ -17,43 +17,37 @@
  ],
  "continuity": {
   "detail": [
-   "no marker from GitHub Actions has been merged into this memory",
    "no marker from Render has been merged into this memory (Render has never persisted state)"
   ],
-  "environments": {},
+  "environments": {
+   "github_actions": {
+    "lesson_digest": "ba7d304e72a3353eb154de16e0c2d79828243191791945c544739eadda60feb4",
+    "run_id": "49400463505",
+    "writer": "github_actions",
+    "written_at": "2026-12-14T21:45:47Z"
+   }
+  },
   "simulated_markers": 0,
   "state_branch": "data/learning-state",
-  "state_branch_exists": false,
+  "state_branch_exists": true,
   "verdict": "UNVERIFIED"
  },
  "deployment": {
-  "executionTarget": "local",
+  "executionTarget": "github_actions",
   "ghost6": "0.1.0",
-  "gitHead": "11657d39f1ee797eaa1f1fb0d8964f93a2e77083",
+  "gitHead": "3f8449cf3fbf93ce3c915f0e8f4fdfe1de6517b3",
   "graphqlSchema": "ghost6-graphql/v1",
   "graphqlSdlHash": "016472fc3329c4cbafdbe795d117593427045187f00b81b31f4fd14d71556dfe",
   "memorySchema": "ghost6-memory/1",
-  "python": "3.13.18",
-  "writer": "claude-cloud"
+  "python": "3.12.16",
+  "writer": "github_actions"
  },
  "games": {
   "awaiting_film": [
-   "2026_13_DET_ATL",
-   "2026_13_JAX_CHI",
-   "2026_13_CIN_CLE",
-   "2026_13_GB_NO",
-   "2026_13_SF_NYG",
-   "2026_13_LAC_TB",
-   "2026_13_WAS_TEN",
-   "2026_13_PHI_ARI",
-   "2026_13_MIA_DEN",
-   "2026_13_CAR_MIN",
-   "2026_13_BUF_NE",
    "2026_13_HOU_PIT",
    "2026_13_DAL_SEA",
    "2026_14_MIN_NE",
    "2026_14_TB_BAL",
-   "2026_14_NO_CAR",
    "2026_14_ATL_CLE",
    "2026_14_TEN_DET",
    "2026_14_CHI_MIA",
@@ -121,26 +115,26 @@
   ],
   "complete": []
  },
- "generatedAt": "2026-12-14T16:58:06Z",
+ "generatedAt": "2026-12-14T21:45:47Z",
  "graphql": {
   "game": {
    "error": null,
-   "ms": 1.2,
+   "ms": 1.7,
    "ok": true
   },
   "learningStatus": {
    "error": null,
-   "ms": 89.3,
+   "ms": 99.7,
    "ok": true
   },
   "relevantLessons": {
    "error": null,
-   "ms": 218.8,
+   "ms": 243.3,
    "ok": true
   },
   "schemaVersion": {
    "error": null,
-   "ms": 1.0,
+   "ms": 1.1,
    "ok": true
   }
  },
@@ -172,12 +166,13 @@
  },
  "memory": {
   "evidence": "research/ghost6_state",
-  "journalDigest": "af24249098b9a35b27b7b2f168a2e51fae679202ddd8125faeecfe342a7670d9",
+  "journalDigest": "f2ce39677ab880bd181f3cd75e19dcf739c0d4ebbed0001d077eff60b741d3b6",
   "ok": true,
   "problems": 0,
   "records": {
+   "continuity_marker": 1,
    "external_evidence": 3,
-   "external_lesson": 8,
+   "external_lesson": 9,
    "lesson_version": 54
   },
   "tornSidecars": []
@@ -190,35 +185,35 @@
  "providers": {
   "stale_data": [
    {
-    "age_hours": 26.3,
+    "age_hours": 31.1,
     "artifact": "research/learning_memory/ledger.json",
     "last_committed_at": "2026-12-13T14:37:40Z",
     "max_age_hours": 168,
     "stale": false
    },
    {
-    "age_hours": 26.2,
+    "age_hours": 31.0,
     "artifact": "research/positional_memory_2026.json",
     "last_committed_at": "2026-12-13T14:45:08Z",
     "max_age_hours": 168,
     "stale": false
    },
    {
-    "age_hours": 2.0,
+    "age_hours": 0.3,
     "artifact": "data/historical/pbp_log/coverage.json",
-    "last_committed_at": "2026-12-14T14:57:47Z",
+    "last_committed_at": "2026-12-14T21:25:05Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 1.8,
+    "age_hours": 6.6,
     "artifact": "dashboard/data",
     "last_committed_at": "2026-12-14T15:08:27Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 45.9,
+    "age_hours": 50.7,
     "artifact": "data/odds_history",
     "last_committed_at": "2026-12-12T19:01:50Z",
     "max_age_hours": 168,
@@ -230,7 +225,7 @@
   "credentials": {
    "GEMINI_API_KEY": "not_configured",
    "LEARNING_STATE_TOKEN": "not_configured",
-   "ODDS_API_KEY": "placeholder",
+   "ODDS_API_KEY": "not_configured",
    "XAI_API_KEY": "not_configured",
    "YOUTUBE_API_KEY": "not_configured"
   },
