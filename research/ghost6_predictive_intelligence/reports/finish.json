@@ -1,0 +1,587 @@
+{
+ "schema": "ghost6-finish/1",
+ "holdout_week": 12,
+ "sealed_weeks": [
+  13,
+  14
+ ],
+ "forecast_rows": 303,
+ "challengers": [
+  {
+   "id": "qb_dependent_receiver_allocation",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 184,
+   "holdout_rows": 70,
+   "holdout_point_mae": 13.1814,
+   "holdout_alt_mae": 12.6043,
+   "holdout_line_mae": 11.6429,
+   "recommendation": "reject",
+   "rejection_reason": "market baseline missing or not beaten",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "dynamic_player_role",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 219,
+   "holdout_rows": 83,
+   "holdout_point_mae": 18.6361,
+   "holdout_alt_mae": 19.4458,
+   "holdout_line_mae": 17.3313,
+   "recommendation": "reject",
+   "rejection_reason": "does not beat the frozen baseline",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "opponent_adjusted_efficiency",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 219,
+   "holdout_rows": 83,
+   "holdout_point_mae": 18.6361,
+   "holdout_alt_mae": 18.1043,
+   "holdout_line_mae": 17.3313,
+   "recommendation": "reject",
+   "rejection_reason": "market baseline missing or not beaten",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "extreme_game_script",
+   "executed": false,
+   "recommendation": "reject",
+   "rejection_reason": "train or holdout rows with the pregame feature were empty",
+   "holdout_week": 12,
+   "holdout_rows": 0,
+   "train_rows": 21
+  },
+  {
+   "id": "explosive_tail",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 54,
+   "holdout_rows": 14,
+   "holdout_point_mae": 11.6643,
+   "holdout_alt_mae": 18.0357,
+   "holdout_line_mae": 11.2857,
+   "recommendation": "reject",
+   "rejection_reason": "does not beat the frozen baseline",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "joint_receiving_allocation",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 92,
+   "holdout_rows": 35,
+   "holdout_point_mae": 24.4914,
+   "holdout_alt_mae": 23.1,
+   "holdout_line_mae": 21.5571,
+   "recommendation": "reject",
+   "rejection_reason": "market baseline missing or not beaten",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "conditional_rb_receiving_retention",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 12,
+   "holdout_rows": 3,
+   "holdout_point_mae": 30.1667,
+   "holdout_alt_mae": 31.0667,
+   "holdout_line_mae": 30.1667,
+   "recommendation": "reject",
+   "rejection_reason": "does not beat the frozen baseline",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "injury_return_workload",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 45,
+   "holdout_rows": 14,
+   "holdout_point_mae": 17.5857,
+   "holdout_alt_mae": 14.4143,
+   "holdout_line_mae": 17.0,
+   "recommendation": "promote",
+   "rejection_reason": null,
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "situational_trust",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 92,
+   "holdout_rows": 35,
+   "holdout_point_mae": 1.8714,
+   "holdout_alt_mae": 1.8609,
+   "holdout_line_mae": 1.7286,
+   "recommendation": "reject",
+   "rejection_reason": "market baseline missing or not beaten",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  },
+  {
+   "id": "market_specific_calibration",
+   "executed": true,
+   "holdout_week": 12,
+   "train_rows": 220,
+   "holdout_rows": 83,
+   "holdout_point_mae": 18.6361,
+   "holdout_alt_mae": 18.3058,
+   "holdout_line_mae": 17.3313,
+   "recommendation": "reject",
+   "rejection_reason": "market baseline missing or not beaten",
+   "note": "One evaluation on week 12. Week 13 and Week 14 were not used. A promote flag is not applied: engines are unchanged and memory is not written. The learning cap is 0.03, and this desk does not activate a lesson from a 14-row holdout."
+  }
+ ],
+ "conditions": {
+  "route_participation": "unmeasured. The FTN charting file has no route-runner column.",
+  "coverage": "unmeasured. The charting file has no defender or coverage label on the play.",
+  "explosive_definition": "A touch of 20 or more yards in the play-by-play.",
+  "pressure_definition": "Share of a receiver's targets that came on a quarterback hit or sack. Not a charted pressure and not a coverage label.",
+  "script": "Pregame spread is used in the extreme-script challenger. In-game score was not used as a forecast.",
+  "splits": {
+   "third_down_target_share": {
+    "status": "descriptive",
+    "n": 92,
+    "low_mae": 24.046,
+    "high_mae": 22.248,
+    "note": "Train weeks 10 and 11 only. This does not change a class and does not blacklist a player."
+   },
+   "fourth_quarter_yard_share": {
+    "status": "descriptive",
+    "n": 92,
+    "low_mae": 21.978,
+    "high_mae": 24.315,
+    "note": "Train weeks 10 and 11 only. This does not change a class and does not blacklist a player."
+   },
+   "explosive_touch_rate": {
+    "status": "descriptive",
+    "n": 92,
+    "low_mae": 18.528,
+    "high_mae": 27.765,
+    "note": "Train weeks 10 and 11 only. This does not change a class and does not blacklist a player."
+   },
+   "pressure_rate": {
+    "status": "descriptive",
+    "n": 92,
+    "low_mae": 23.052,
+    "high_mae": 23.241,
+    "note": "Train weeks 10 and 11 only. This does not change a class and does not blacklist a player."
+   }
+  },
+  "injury_return": "A return week is the first played week after a gap of two or more weeks in the snap file, through week 13."
+ },
+ "monday": {
+  "game_id": "2026_14_PIT_JAX",
+  "retrieved_utc": "2026-12-14T15:01:29Z",
+  "as_of": "2026-12-14T21:08:00Z",
+  "kickoff_utc": "2026-12-15T01:15:00+00:00",
+  "pregame_at_retrieval": true,
+  "stale_for_a_30_minute_window": true,
+  "ev_computed": false,
+  "slip": "no_action",
+  "text": "No action. Prices were read and no probability was available, so expected value was not computed.",
+  "players": [
+   {
+    "player": "J.Meyers",
+    "quotes": [
+     {
+      "market": "receiving_yards",
+      "line": 53.5,
+      "no_vig_over": 0.502,
+      "label": "Jakobi Meyers"
+     },
+     {
+      "market": "receptions",
+      "line": 4.5,
+      "no_vig_over": 0.5298,
+      "label": "Jakobi Meyers"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "P.Washington",
+    "quotes": [],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "C.Rodriguez",
+    "quotes": [],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "B.Strange",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 3.5,
+      "no_vig_over": 0.4249,
+      "label": "Brenton Strange"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 32.5,
+      "no_vig_over": 0.5007,
+      "label": "Brenton Strange"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "Bri.Thomas",
+    "quotes": [],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "B.Tuten",
+    "quotes": [
+     {
+      "market": "rushing_yards",
+      "line": 48.5,
+      "no_vig_over": 0.498,
+      "label": "Bhayshul Tuten"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "J.Cameron",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 3.5,
+      "no_vig_over": 0.4149,
+      "label": "Josh Cameron"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 37.5,
+      "no_vig_over": 0.5005,
+      "label": "Josh Cameron"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "A.Abdullah",
+    "quotes": [],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "T.Lawrence",
+    "quotes": [
+     {
+      "market": "rushing_yards",
+      "line": 9.5,
+      "no_vig_over": 0.5146,
+      "label": "Trevor Lawrence"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "D.Metcalf",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 3.5,
+      "no_vig_over": 0.4596,
+      "label": "DK Metcalf"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 40.5,
+      "no_vig_over": 0.5014,
+      "label": "DK Metcalf"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "R.Dowdle",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 1.5,
+      "no_vig_over": 0.5114,
+      "label": "Rico Dowdle"
+     },
+     {
+      "market": "rush_rec_yards",
+      "line": 41.5,
+      "no_vig_over": 0.5,
+      "label": "Rico Dowdle"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 7.5,
+      "no_vig_over": 0.4974,
+      "label": "Rico Dowdle"
+     },
+     {
+      "market": "rushing_yards",
+      "line": 30.5,
+      "no_vig_over": 0.504,
+      "label": "Rico Dowdle"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "P.Freiermuth",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 2.5,
+      "no_vig_over": 0.457,
+      "label": "Pat Freiermuth"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 20.5,
+      "no_vig_over": 0.5007,
+      "label": "Pat Freiermuth"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "J.Warren",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 2.5,
+      "no_vig_over": 0.5053,
+      "label": "Jaylen Warren"
+     },
+     {
+      "market": "rush_rec_yards",
+      "line": 76.5,
+      "no_vig_over": 0.5,
+      "label": "Jaylen Warren"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 17.5,
+      "no_vig_over": 0.506,
+      "label": "Jaylen Warren"
+     },
+     {
+      "market": "rushing_yards",
+      "line": 54.5,
+      "no_vig_over": 0.4947,
+      "label": "Jaylen Warren"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "R.Wilson",
+    "quotes": [],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "M.Hurleman",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 0.5,
+      "no_vig_over": 0.667,
+      "label": "Max Hurleman"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 8.5,
+      "no_vig_over": 0.5,
+      "label": "Max Hurleman"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "G.Bernard",
+    "quotes": [
+     {
+      "market": "receptions",
+      "line": 2.5,
+      "no_vig_over": 0.4472,
+      "label": "Germie Bernard"
+     },
+     {
+      "market": "receiving_yards",
+      "line": 19.5,
+      "no_vig_over": 0.5005,
+      "label": "Germie Bernard"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   },
+   {
+    "player": "M.Rudolph",
+    "quotes": [
+     {
+      "market": "rushing_yards",
+      "line": 4.5,
+      "no_vig_over": 0.5,
+      "label": "Mason Rudolph"
+     }
+    ],
+    "ambiguous_line": false,
+    "ev": null,
+    "reason": "The thesis has no probability band. A line and a no-vig price are not an expected value."
+   }
+  ],
+  "note": "baseline_minus_line on this board is not an edge. The board says the baseline has not beaten the market."
+ },
+ "adapter_sample": [
+  {
+   "player": "J.Meyers",
+   "quarterback": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "dropbacks",
+     "attempts",
+     "completion_rate",
+     "sack_rate",
+     "scramble_rate",
+     "designed_rush_rate"
+    ],
+    "note": "A required quarterback input is missing. No season average was substituted."
+   },
+   "back": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "team_rush_opportunities",
+     "carry_share",
+     "yards_per_carry",
+     "route_participation",
+     "targets_per_route",
+     "yards_per_target"
+    ],
+    "note": "A required back input is missing. No season average was substituted."
+   },
+   "published_means_kept": {
+    "rush_mean": 0.66,
+    "rec_mean": 51.3,
+    "receptions_mean": 3.49
+   },
+   "note": "Published thesis means are not a substitute for the missing component inputs."
+  },
+  {
+   "player": "P.Washington",
+   "quarterback": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "dropbacks",
+     "attempts",
+     "completion_rate",
+     "sack_rate",
+     "scramble_rate",
+     "designed_rush_rate"
+    ],
+    "note": "A required quarterback input is missing. No season average was substituted."
+   },
+   "back": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "team_rush_opportunities",
+     "carry_share",
+     "yards_per_carry",
+     "route_participation",
+     "targets_per_route",
+     "yards_per_target"
+    ],
+    "note": "A required back input is missing. No season average was substituted."
+   },
+   "published_means_kept": {
+    "rush_mean": 0.64,
+    "rec_mean": 64.7,
+    "receptions_mean": 4.1
+   },
+   "note": "Published thesis means are not a substitute for the missing component inputs."
+  },
+  {
+   "player": "C.Rodriguez",
+   "quarterback": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "dropbacks",
+     "attempts",
+     "completion_rate",
+     "sack_rate",
+     "scramble_rate",
+     "designed_rush_rate"
+    ],
+    "note": "A required quarterback input is missing. No season average was substituted."
+   },
+   "back": {
+    "status": "incomplete",
+    "mean": null,
+    "missing": [
+     "team_rush_opportunities",
+     "carry_share",
+     "yards_per_carry",
+     "route_participation",
+     "targets_per_route",
+     "yards_per_target"
+    ],
+    "note": "A required back input is missing. No season average was substituted."
+   },
+   "published_means_kept": {
+    "rush_mean": 17.8,
+    "rec_mean": 5.4,
+    "receptions_mean": 0.47
+   },
+   "note": "Published thesis means are not a substitute for the missing component inputs."
+  }
+ ],
+ "lesson": {
+  "persisted": false,
+  "ledger_hash_unchanged": true,
+  "candidate_accepted_in_memory_only": true,
+  "candidate_lesson_id": "ghost6-candidate-not-activated",
+  "candidate_error": null,
+  "active_status_refused": "active lesson failed sample gate",
+  "reason": "append_lesson was allowed to touch an in-memory copy only. save() was not called. An in-memory id is not a stored lesson."
+ },
+ "production_ready": false
+}

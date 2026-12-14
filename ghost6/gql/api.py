@@ -201,6 +201,7 @@ def _receipt_node(r):
                         "detail": {k: v for k, v in c.items() if k not in ("source", "status", "mandatory")}}
                        for c in r.get("checks", [])],
             "nativeLessonCount": len(r.get("native_lessons", [])), "externalLessons": r.get("external_lessons", []),
+            "postgameExperiences": r.get("postgame_experiences", []),
             "silentBypass": r.get("silent_bypass", False)}
 
 
