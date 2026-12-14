@@ -925,6 +925,12 @@ def main(argv=None):
     if not games:
         print('No games selected', file=sys.stderr)
         return 2
+    # Mandatory Ghost6 recall: a receipt per game in <out>/ghost6_recall/; BLOCKED games are not simulated.
+    from ghost6.recall import allowed, guard
+    games = allowed(guard("sim_v7.cli.run", games, a.as_of, out_dir=a.out))
+    if not games:
+        print('Every selected game is BLOCKED by mandatory recall (see ghost6_recall receipts)', file=sys.stderr)
+        return 3
     failed = False
     for gid in games:
         t0 = time.time()

@@ -170,6 +170,13 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     before = datetime.fromisoformat(a.before).replace(tzinfo=timezone.utc) if a.before else None
+    # Mandatory Ghost6 recall: receipts in <out>/ghost6_recall/; the reads dir must be newer than the
+    # previous week's finals (stale reads -> RESEARCH_ONLY); BLOCKED games get no slips.
+    from ghost6.recall import allowed, guard
+    a.games = allowed(guard("rico_slips.generate", a.games, before, inputs={"reads_dir": a.reads_dir}, out_dir=out))
+    if not a.games:
+        print("No slips: every requested game is BLOCKED by mandatory recall (see ghost6_recall receipts).")
+        return 3
     inactive = {norm_name(x) for x in a.inactive}
     allc, metas, md = [], [], [f"# Slips in Rico's style ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", ""]
     sgps = {}
@@ -213,4 +220,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

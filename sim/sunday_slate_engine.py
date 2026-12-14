@@ -454,6 +454,13 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-store", action="store_true")
     a = ap.parse_args(argv)
+    # Mandatory Ghost6 recall for every game on this date (receipts in <out>/ghost6_recall/).
+    from ghost6 import schedule as _sched
+    from ghost6.recall import guard
+    _season = int(a.date[:4]) if int(a.date[5:7]) >= 3 else int(a.date[:4]) - 1
+    _day = [g.game_id for g in _sched.season_games(_season, a.week) if g.kickoff_utc
+            and _sched.parse_ts(g.kickoff_utc).astimezone(_sched.ET).date().isoformat() == a.date]
+    guard("sim.sunday_slate_engine", _day, a.as_of, out_dir=a.out)
     rep = generate_sunday_breakdown(a.week, a.date, n_sims=a.n, as_of=a.as_of, weather_path=a.weather,
                                     out_dir=a.out, store=not a.no_store)
     print(f"{len(rep['games'])} games -> {a.out}/BREAKDOWN_WK{a.week}.md")
