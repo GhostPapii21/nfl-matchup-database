@@ -383,7 +383,7 @@ def advance_week(season, week, gids, games, refreshed, runner=None):
             st = g["steps"].setdefault(name, {"attempts": 0})
             st.update(attempts=st["attempts"] + 1, last_at=iso(now()), tail=tail)
             r = receipt(gid, g)
-            have = {"OFFICIAL_RESULTS_INGESTED": r["play_by_play_ingested"], "PROJECTIONS_GRADED": r["projection_review_complete"],
+            have = {"OFFICIAL_RESULTS_INGESTED": r["play_by_play_ingested"], "PROJECTIONS_GRADED": r.get("projection_review_complete", r.get("projections_graded", False)),
                     "BREAKDOWN_WRITTEN": r["breakdown_written"], "MEMORY_UPDATED": r["defense_role_cards_updated"] and r["usage_reliance_updated"]}[name]
             if ok and have:
                 st["ok"] = True
