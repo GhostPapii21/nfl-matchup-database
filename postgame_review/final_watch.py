@@ -509,6 +509,9 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
                 _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "LEARNING_CYCLE_COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
                 if g["state"] != "DEAD_LETTER":
                     g.pop("next_retry_at", None)
+                    # A prior failed attempt is no longer the current status once the
+                    # statistical review has recovered and reached this terminal stage.
+                    g.pop("last_error", None)
             g.pop("lease", None)
             done[gid] = {"state": g["state"], "film": g.get("film", {}).get("status")}
             if g["state"] == "DEAD_LETTER" and gid not in [d["game_id"] for d in doc["dead_letter"]]:
