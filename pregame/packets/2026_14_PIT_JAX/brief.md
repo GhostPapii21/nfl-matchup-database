@@ -4,45 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): JAX -6, total 37.5.
 
-Generated 2026-12-14T08:46:31+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-14T11:03:01+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-14T08:46:28+00:00 UTC. At kickoff: 68 F, wind 10 mph SW, 100% chance of precipitation, Showers And Thunderstorms. During the game: low 66 F, wind up to 10 mph, precipitation chance up to 100%. Roof: outdoors. Flags: PRECIP_50_PLUS.
+National Weather Service, retrieved 2026-12-14T11:02:59+00:00 UTC. At kickoff: 68 F, wind 10 mph SW, 100% chance of precipitation, Showers And Thunderstorms. During the game: low 66 F, wind up to 10 mph, precipitation chance up to 100%. Roof: outdoors. Flags: PRECIP_50_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-14T08:40:45Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-14T10:57:07Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | JAX -6.5 | -104 | -120 | 48.3% | 51.7% | 5.5% | 2026-12-14T08:40:45+00:00 |
-| spread | pinnacle | JAX -6 | -109 | -104 | 50.6% | 49.4% | 3.1% | 2026-12-14T08:40:45+00:00 |
-| spread | betrivers | JAX -6.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| spread | bet365 | JAX -6.5 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-14T08:40:45+00:00 |
-| spread | consensus | JAX -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| spread | draftkings | JAX -6 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-14T08:40:45+00:00 |
-| spread | betmgm | JAX -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| spread | williamhill_us | JAX -6 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-12-14T08:40:45+00:00 |
-| spread | open | JAX -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T08:40:45+00:00 |
-| total | fanduel | Over 37.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-14T08:40:45+00:00 |
-| total | pinnacle | Over 37.5 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| total | consensus | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T08:40:45+00:00 |
-| total | draftkings | Over 37.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-14T08:40:45+00:00 |
-| total | betrivers | Over 37.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-14T08:40:45+00:00 |
-| total | betmgm | Over 37.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| total | bet365 | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T08:40:45+00:00 |
-| total | williamhill_us | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-14T08:40:45+00:00 |
-| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T08:40:45+00:00 |
-| moneyline | fanduel | JAX | -290 | +235 | 71.4% | 28.6% | 4.2% | 2026-12-14T08:40:45+00:00 |
-| moneyline | pinnacle | JAX | -259 | +220 | 69.8% | 30.2% | 3.4% | 2026-12-14T08:40:45+00:00 |
-| moneyline | consensus | JAX | -285 | +230 | 71.0% | 29.0% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| moneyline | open | JAX | -162 | +136 | 59.3% | 40.7% | 4.2% | 2026-12-14T08:40:45+00:00 |
-| moneyline | draftkings | JAX | -280 | +229 | 70.8% | 29.2% | 4.1% | 2026-12-14T08:40:45+00:00 |
-| moneyline | betrivers | JAX | -278 | +220 | 70.2% | 29.8% | 4.8% | 2026-12-14T08:40:45+00:00 |
-| moneyline | betmgm | JAX | -285 | +230 | 71.0% | 29.0% | 4.3% | 2026-12-14T08:40:45+00:00 |
-| moneyline | bet365 | JAX | -275 | +225 | 70.4% | 29.6% | 4.1% | 2026-12-14T08:40:45+00:00 |
-| moneyline | williamhill_us | JAX | -290 | +230 | 71.0% | 28.9% | 4.7% | 2026-12-14T08:40:45+00:00 |
+| spread | fanduel | JAX -6.5 | -104 | -120 | 48.3% | 51.7% | 5.5% | 2026-12-14T10:57:07+00:00 |
+| spread | pinnacle | JAX -6 | -110 | -104 | 50.7% | 49.3% | 3.4% | 2026-12-14T10:57:07+00:00 |
+| spread | betrivers | JAX -6.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| spread | bet365 | JAX -6.5 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-14T10:57:07+00:00 |
+| spread | consensus | JAX -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| spread | draftkings | JAX -6 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-14T10:57:07+00:00 |
+| spread | betmgm | JAX -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| spread | williamhill_us | JAX -6 | -113 | -107 | 50.6% | 49.4% | 4.7% | 2026-12-14T10:57:07+00:00 |
+| spread | open | JAX -3 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T10:57:07+00:00 |
+| total | fanduel | Over 37.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-14T10:57:07+00:00 |
+| total | pinnacle | Over 37.5 | -112 | -106 | 50.7% | 49.3% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| total | consensus | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T10:57:07+00:00 |
+| total | draftkings | Over 37.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-14T10:57:07+00:00 |
+| total | betrivers | Over 37.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-14T10:57:07+00:00 |
+| total | betmgm | Over 37.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| total | bet365 | Over 37.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T10:57:07+00:00 |
+| total | williamhill_us | Over 37.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-14T10:57:07+00:00 |
+| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-14T10:57:07+00:00 |
+| moneyline | fanduel | JAX | -290 | +235 | 71.4% | 28.6% | 4.2% | 2026-12-14T10:57:07+00:00 |
+| moneyline | pinnacle | JAX | -260 | +221 | 69.9% | 30.1% | 3.4% | 2026-12-14T10:57:07+00:00 |
+| moneyline | consensus | JAX | -285 | +230 | 71.0% | 29.0% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| moneyline | open | JAX | -162 | +136 | 59.3% | 40.7% | 4.2% | 2026-12-14T10:57:07+00:00 |
+| moneyline | draftkings | JAX | -280 | +229 | 70.8% | 29.2% | 4.1% | 2026-12-14T10:57:07+00:00 |
+| moneyline | betrivers | JAX | -278 | +220 | 70.2% | 29.8% | 4.8% | 2026-12-14T10:57:07+00:00 |
+| moneyline | betmgm | JAX | -285 | +230 | 71.0% | 29.0% | 4.3% | 2026-12-14T10:57:07+00:00 |
+| moneyline | bet365 | JAX | -275 | +225 | 70.4% | 29.6% | 4.1% | 2026-12-14T10:57:07+00:00 |
+| moneyline | williamhill_us | JAX | -290 | +230 | 71.0% | 28.9% | 4.7% | 2026-12-14T10:57:07+00:00 |
 
 ### Player props beside the research baseline
 
@@ -706,20 +706,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-14T08:46:25+00:00 | 4fc1b98bd207 |
-| pbp | OK | 2026-12-14T08:46:25+00:00 | 5a63f9648877 |
-| rosters | OK | 2026-12-14T08:46:25+00:00 | fd1bde3c8b10 |
-| injuries | OK | 2026-12-14T08:46:25+00:00 | 058a8e3015b3 |
-| depth_charts | OK | 2026-12-14T08:46:25+00:00 | cabf776f2cf7 |
-| snap_counts | OK | 2026-12-14T08:46:25+00:00 | 905c82ac435e |
-| ftn | OK | 2026-12-14T08:46:25+00:00 | cbb97f301bbb |
-| pfr_def | OK | 2026-12-14T08:46:26+00:00 | 1225020eb145 |
-| pfr_rec | OK | 2026-12-14T08:46:26+00:00 | 38401dd2ac21 |
-| pfr_rush | OK | 2026-12-14T08:46:26+00:00 | 630f5327035f |
-| ngs_receiving | OK | 2026-12-14T08:46:26+00:00 | 99f101ee18f3 |
-| ngs_rushing | OK | 2026-12-14T08:46:26+00:00 | 22d61cb23375 |
-| ngs_passing | OK | 2026-12-14T08:46:26+00:00 | 955d87c116e4 |
-| espn_injuries | OK | 2026-12-14T08:46:27+00:00 |  |
+| games | OK | 2026-12-14T11:02:55+00:00 | 5d97e4bc41cd |
+| pbp | OK | 2026-12-14T11:02:55+00:00 | a378b411b362 |
+| rosters | OK | 2026-12-14T11:02:55+00:00 | fd1bde3c8b10 |
+| injuries | OK | 2026-12-14T11:02:55+00:00 | 058a8e3015b3 |
+| depth_charts | OK | 2026-12-14T11:02:55+00:00 | cabf776f2cf7 |
+| snap_counts | OK | 2026-12-14T11:02:55+00:00 | 905c82ac435e |
+| ftn | OK | 2026-12-14T11:02:56+00:00 | cbb97f301bbb |
+| pfr_def | OK | 2026-12-14T11:02:56+00:00 | 1225020eb145 |
+| pfr_rec | OK | 2026-12-14T11:02:56+00:00 | 38401dd2ac21 |
+| pfr_rush | OK | 2026-12-14T11:02:56+00:00 | 630f5327035f |
+| ngs_receiving | OK | 2026-12-14T11:02:56+00:00 | 99f101ee18f3 |
+| ngs_rushing | OK | 2026-12-14T11:02:57+00:00 | 22d61cb23375 |
+| ngs_passing | OK | 2026-12-14T11:02:57+00:00 | 955d87c116e4 |
+| espn_injuries | OK | 2026-12-14T11:02:57+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
