@@ -59,10 +59,18 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # optional: without it packets carry no book prices
           NFL_BDL_API_KEY: ${{ secrets.NFL_BDL_API_KEY }}         # optional: second-source slate check
           NFL_API_SPORTS_KEY: ${{ secrets.NFL_API_SPORTS_KEY }}   # optional: access check only
+          WEEK_INPUT: ${{ inputs.week }}
+          WEEKDAYS_INPUT: ${{ inputs.weekdays }}
         run: |
           args=()
-          if [ -n "${{ inputs.week }}" ]; then args+=(--week "${{ inputs.week }}"); fi
-          if [ -n "${{ inputs.weekdays }}" ]; then args+=(--weekdays "${{ inputs.weekdays }}"); fi
+          if [ -n "$WEEK_INPUT" ]; then
+            case "$WEEK_INPUT" in *[!0-9]*) echo "::error::week must contain digits only"; exit 2;; esac
+            args+=(--week "$WEEK_INPUT")
+          fi
+          if [ -n "$WEEKDAYS_INPUT" ]; then
+            case "$WEEKDAYS_INPUT" in *[!A-Za-z,]*) echo "::error::weekdays must be a comma-separated weekday list"; exit 2;; esac
+            args+=(--weekdays "$WEEKDAYS_INPUT")
+          fi
           python -m pregame.build_packets "${args[@]}"
       - name: Restore cached player photos
         uses: actions/cache@v4
