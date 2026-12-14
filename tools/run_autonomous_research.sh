@@ -10,6 +10,9 @@ python -m tools.verify_durable_store stalled
 python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json || exit 6
 python -m learning.build_lessons_store --repo-only || echo "LESSON_STORE_BUILD_FAILED"
 python -m tools.verify_durable_store mark --env render
+# Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID); saved to data/learning-state with the journal.
+python -m ghost6 continuity-marker || echo "GHOST6_MARKER_FAILED"
+python -m ghost6 health >/dev/null 2>&1 || echo "GHOST6_HEALTH_FAILED"
 bash tools/persist_learning_state.sh save
 python -m pytest -q engines/sim_v7/tests || exit 2
 python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4
