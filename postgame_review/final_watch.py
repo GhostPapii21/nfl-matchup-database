@@ -198,17 +198,33 @@ def _exists(rel):
 
 def _persist_ghost6_experience(gid, g, receipt_doc):
     """Append a factual postgame episode into Ghost6 memory; never promote it to a lesson."""
-    from ghost6.core import content_hash
+    from ghost6.core import content_hash, file_sha256
     from ghost6.memory import MemoryStore
 
     detected = g.get("final_detected_at")
     if not detected:
         raise ValueError("final detection timestamp missing; refusing undated memory")
     parts = gid.split("_")
+    season, week = parts[0], int(parts[1])
     teams = [parts[2], parts[3]] if len(parts) >= 4 else []
+    wk = f"{season}_wk{week:02d}"
+    artifact_candidates = [
+        *glob.glob(str(ROOT / "data/historical/pbp_log" / season / f"wk{week:02d}" / f"{gid}.*.parquet")),
+        str(ROOT / "data/historical/pbp_log" / season / f"wk{week:02d}" / f"wk{week:02d}.nflverse.parquet"),
+        str(ROOT / "research/game_reviews" / wk / f"{gid}.md"),
+        str(ROOT / "research/game_reviews" / wk / f"{gid}.breakdown.md"),
+    ]
+    book_dir = ROOT / "data/gamebooks" / season / f"wk{week:02d}" / gid
+    if book_dir.exists():
+        artifact_candidates.extend(str(p) for p in book_dir.rglob("*") if p.is_file())
+    artifact_hashes = {}
+    for candidate in sorted(set(artifact_candidates)):
+        path = Path(candidate)
+        if path.is_file():
+            artifact_hashes[path.relative_to(ROOT).as_posix()] = file_sha256(path)
     stable_receipt = {k: v for k, v in receipt_doc.items()
                       if k not in {"written_at", "ghost6_memory", "durable_store_detail"}}
-    evidence_hash = content_hash(stable_receipt)
+    evidence_hash = content_hash({"receipt": stable_receipt, "artifact_hashes": artifact_hashes})
     body = {
         "game_id": gid,
         "teams": teams,
@@ -223,6 +239,7 @@ def _persist_ghost6_experience(gid, g, receipt_doc):
         "film_status": receipt_doc.get("film_status"),
         "evidence_gaps": receipt_doc.get("outstanding_evidence_gaps", []),
         "evidence_hash": evidence_hash,
+        "artifact_hashes": artifact_hashes,
         "activation_status": "episodic_recall_only",
         "numerical_weight": 0,
     }
