@@ -42,7 +42,7 @@ case "$MODE" in
       if [ -d "$d" ]; then
         mkdir -p "$WORK/state/$d"
         cp -R "$d/." "$WORK/state/$d/"
-        find "$WORK/state/$d" -type f \\( -name "*.lock" -o -name "*.tmp" -o -name "index.sqlite*" \\) -delete
+        find "$WORK/state/$d" -type f \( -name "*.lock" -o -name "*.tmp" -o -name "index.sqlite*" \) -delete
       fi
     done
     # SQLite is rebuildable; share only the append-only journal and health receipt.
