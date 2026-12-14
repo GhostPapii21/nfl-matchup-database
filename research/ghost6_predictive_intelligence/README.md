@@ -70,7 +70,22 @@ The ledger replay counts are in `reports/historical_replay.json`.
 
 ```bash
 cd research/ghost6_predictive_intelligence
-python3 -m unittest test_decision.py test_adapters.py test_week14.py
+python3 -m unittest test_decision.py test_adapters.py test_week14.py test_finish.py
 python3 replay.py
+python3 finish.py
 python3 advance.py
-```
+```## What the follow-up closed
+
+`finish.py` uses the play-by-play through week 13, the snap file through week 13, and the Monday board. It does not rescore week 13. It does not use Week 14 as a holdout. It does not write `ledger.json`.
+
+The nine remaining challengers, plus a market-calibration check, were scored once on week 12. Eight were rejected. Opponent-adjusted prior means beat the stored point (MAE 18.10 versus 18.64) and still lost to the book line (17.33). The same was true of the market-bias adjustment (18.31 versus the line at 17.33). Extreme game script had 21 train rows and no week-12 row that met the pregame spread rule, so it was not scored. The injury-return rule, a 15 percent shrink after a snap gap of two or more weeks, beat the stored point (14.41 versus 17.59) and the line (17.00) on 14 holdout rows. The protocol's flag is promote. It was not applied. The learning weight cap is 0.03, the engines were not changed, and no lesson was saved.
+
+Third-down target share, fourth-quarter yard share, explosive-touch rate (20 or more yards), and target-under-pressure rate were measured on train weeks 10 and 11. High explosive-touch receivers had receiving MAE 27.8 against 18.5 for the low group. Pressure did not separate (23.05 versus 23.24). Nobody was blacklisted. Route participation and coverage are still unmeasured: the FTN charting pull has neither a route runner nor a coverage label.
+
+Monday Pittsburgh at Jacksonville prices from the 15:01Z board were joined for 12 of 17 thesis names. They are pregame at retrieval and stale against a 30-minute window at 21:08Z. Expected value was not computed because the thesis has no probability. The slip stays no action. A mean above the line is not an edge. The board already says that baseline gap has not beaten the market.
+
+Quarterback and back adapters were run on the thesis rows. Every required component was missing, so both stayed incomplete. Published means were not copied into those components.
+
+`append_lesson` refused an active lesson (`active lesson failed sample gate`). A candidate existed only in memory. `save()` was not called. The ledger hash did not change. There is still no stored lesson id.
+
+Production readiness remains false. Counts are in `reports/finish.json`.
