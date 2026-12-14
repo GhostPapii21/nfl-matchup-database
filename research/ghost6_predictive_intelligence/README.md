@@ -46,23 +46,31 @@ Engines on those rows: `baseline_weighted_mean` (277) and `player_projection_pac
 
 43 possession-sim locks, each with `projection_ready: false` and 100,000 accepted trials, were scored separately. Team total MAE 13.3229 (n=43). Team margin MAE 9.2518 (n=43). Home-win Brier 0.2116 (n=43). Trial count is not predictive validity.
 
+Week 14 grades use the latest blueprint thesis whose `created_at` is before kickoff, joined to a `STATUS_FINAL` ESPN box. 16 of the 17 queued names matched one player on the thesis team. Josh Downs did not: the final line is on Kansas City, and the Indianapolis thesis row was not given that line. Every matched name is `insufficient_evidence`. Injury clearance was not refreshed and the thesis has no measured mechanism or opportunity gate. The class was not retuned on these games. A hit is not sound reasoning, and a miss is not proof a mechanism failed. Counts are in `reports/week14_grades.json`.
+
+One challenger, packet p50 against the stored point, was scored once. Holdout week 13. Train rows 280. Holdout rows 34. Holdout point MAE 16.5706. Holdout p50 MAE 16.9559. Holdout line MAE 15.8235. Recommendation: reject. It does not beat the frozen baseline. It was not scored again. The other nine hypotheses were not executed.
+
+Reliability uses the same pregame forecast rows. A player, team, and market with two or three games is pooled toward that market's mean absolute error with k=8. 147 profiles. 144 one-game rows stay unprofiled. Blacklist is false. Offense snap share, target share, and carry share were measured from the snap file and official books through week 13, not from week 14. 147 profiles have a snap coefficient of variation, 127 a target-share coefficient, 78 a carry-share coefficient. On receiving yards, the high snap-variation half has pooled MAE 23.122 and the low half 22.545. The high target-share-variation half has pooled MAE 22.334 and the low half 23.262. Those gaps do not change a class. Receiving-yard error was 25.523 on 26 games with a different earlier passer and 23.196 on 138 games with the usual passer. Route participation, pressure, coverage, game script, injury return, explosive rate, third down, and fourth quarter were not measured. The rows are in `reports/reliability.json`.
+
+Recall ran in memory through `engines.learning_memory.recall` for the 16 graded players. Applied lessons: 0. `ledger.json` was not rewritten. No lesson id was issued. Pittsburgh at Jacksonville, thesis `2026-12-14T15:08:23+00:00` before the `2026-12-15T01:15:00+00:00` kickoff, classified 17 players as insufficient evidence. The slip is no action. Board prices were not treated as current, and no expected value was computed.
+
 ## What was not completed
 
-- No `grading/results/2026_14*` file exists. All 17 Week 14 names stay ungraded. Some names appear in earlier weeks. Those appearances are not Week 14 grades and were not turned into mechanism judgments. Nico Collins and Bijan Robinson have no exact player-field hit in the ledger.
-- `classify()` was not run on the ledger. The rows do not carry mechanism, memory-recall, or distinct-simulation gates. No strong-read class was assigned and no confidence percent was emitted.
-- The ten challenger hypotheses are registered as `not_executed`. No holdout was scored, so none can be reused later as if it had been.
-- Quarterback and back adapters return `incomplete` when a required input is missing. They were not filled from season averages, and they were not run on a live engine packet.
-- Reliability profiles were not fit. One bad game does not create a blacklist.
-- `append_lesson` was not called. Submitted lessons: 0. Lesson ids: none.
-- No upcoming-game decision was executed. The Codex scheduler was not replaced.
+- Strong-read classes were not separated on Week 14. The missing gates are real, so every matched player stays insufficient evidence. No confidence percent was emitted.
+- Nine challenger hypotheses still lack the feature series they need. Nothing was promoted from Week 14 or from the week 13 holdout.
+- Quarterback and back adapters return `incomplete` when a required input is missing. They were not filled from season averages. Week 14 uses the published thesis means. It does not recompute the simulation.
+- Route, pressure, coverage, script, injury-return, explosive, third-down, and fourth-quarter variability remain unmeasured. No blacklist was created to stand in for them.
+- `append_lesson` was not called. Future recall is not stored in `ledger.json`.
+- The Codex scheduler was not replaced. This pass does not place a bet.
 - Production readiness is false.
 
-The full counts are in `reports/historical_replay.json`.
+The ledger replay counts are in `reports/historical_replay.json`.
 
 ## Run
 
 ```bash
 cd research/ghost6_predictive_intelligence
-python3 -m unittest test_decision.py test_adapters.py
+python3 -m unittest test_decision.py test_adapters.py test_week14.py
 python3 replay.py
+python3 advance.py
 ```
