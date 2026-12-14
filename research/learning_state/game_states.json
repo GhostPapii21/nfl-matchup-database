@@ -1,0 +1,2963 @@
+{
+ "dead_letter": [],
+ "games": {
+  "2026_13_BUF_NE": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_CAR_MIN": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_CIN_CLE": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_DAL_SEA": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_DET_ATL": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_GB_NO": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_HOU_PIT": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_JAX_CHI": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_KC_LA": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_LAC_TB": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_MIA_DEN": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_PHI_ARI": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_SF_NYG": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_13_WAS_TEN": {
+   "film": {
+    "checked_at": "2026-12-14T11:55:22Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:55:22Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:53:36Z",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "history": [
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_SCHEDULED",
+     "note": "recovered from nflverse result",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:53:36Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:54:07Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:54:57Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:55:22Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:57Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 4 ceiling/breakout games, QB shut down: none",
+      "2026_13_SF_NYG: 3 ceiling/breakout games, QB shut down: none",
+      "2026_13_WAS_TEN: 4 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:55:22Z",
+     "ok": true,
+     "tail": [
+      "  TB WR2 +55.5",
+      "  TEN RB1 +13.3",
+      "  TEN WR1 +35.1",
+      "  DEN P.Bryant 2 TD (0 rush, 2 rec) vs MIA",
+      "  ARI R.Virgil 2 TD (0 rush, 2 rec) vs PHI",
+      "  PHI S.Barkley 2 TD (2 rush, 0 rec) vs ARI"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:36Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:54:07Z",
+     "ok": true,
+     "tail": [
+      "2026_13_PHI_ARI: 33 props graded, right side 68%",
+      "2026_13_SF_NYG: 41 props graded, right side 56%",
+      "2026_13_WAS_TEN: 35 props graded, right side 57%"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:55:22Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_ATL_CLE": {
+   "espn_id": "401873110",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_BUF_GB": {
+   "espn_id": "401873122",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-14T01:20Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_CHI_MIA": {
+   "espn_id": "401873111",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_DEN_NYJ": {
+   "espn_id": "401873112",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_HOU_WAS": {
+   "espn_id": "401873113",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final/OT",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_IND_PHI": {
+   "espn_id": "401873114",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_KC_CIN": {
+   "espn_id": "401873119",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_LAC_LV": {
+   "espn_id": "401873118",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T21:05Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_LA_SF": {
+   "espn_id": "401873120",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T21:25Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_MIN_NE": {
+   "espn_id": "401873109",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-11T01:15Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_NO_CAR": {
+   "espn_id": "401873115",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T12:01:11Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T18:01:11Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T12:01:11Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_NYG_SEA": {
+   "espn_id": "401873121",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T21:25Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_PIT_JAX": {
+   "espn_id": "401873123",
+   "espn_status": "STATUS_SCHEDULED",
+   "film": {
+    "status": "NOT_STARTED"
+   },
+   "history": [],
+   "kickoff": "2026-12-15T01:15Z",
+   "state": "GAME_SCHEDULED",
+   "steps": {}
+  },
+  "2026_14_TB_BAL": {
+   "espn_id": "401873116",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  },
+  "2026_14_TEN_DET": {
+   "espn_id": "401873117",
+   "espn_status": "STATUS_FINAL",
+   "film": {
+    "checked_at": "2026-12-14T11:53:33Z",
+    "missing": [
+     "YOUTUBE_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-14T17:53:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-14T11:51:46Z",
+   "final_source": "espn_scoreboard",
+   "history": [
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-14T11:51:46Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T11:52:16Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T11:53:07Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T11:53:33Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
+    }
+   ],
+   "kickoff": "2026-12-13T18:00Z",
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:07Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:53:33Z",
+     "ok": true,
+     "tail": [
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:51:46Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T11:52:16Z",
+     "ok": true,
+     "tail": [
+      "2026_14_NYG_SEA: no live reads",
+      "2026_14_TB_BAL: no live reads",
+      "2026_14_TEN_DET: no live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T11:53:33Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-14T11:51:46Z",
+   "espn": true,
+   "new_final": [
+    "2026_14_MIN_NE",
+    "2026_14_KC_CIN",
+    "2026_14_ATL_CLE",
+    "2026_14_TEN_DET",
+    "2026_14_CHI_MIA",
+    "2026_14_DEN_NYJ",
+    "2026_14_IND_PHI",
+    "2026_14_HOU_WAS",
+    "2026_14_NO_CAR",
+    "2026_14_TB_BAL",
+    "2026_14_LAC_LV",
+    "2026_14_LA_SF",
+    "2026_14_NYG_SEA",
+    "2026_14_BUF_GB"
+   ],
+   "owner": "local:vm:4528",
+   "todo": [
+    "2026_14_ATL_CLE",
+    "2026_14_BUF_GB",
+    "2026_14_CHI_MIA",
+    "2026_14_DEN_NYJ",
+    "2026_14_HOU_WAS",
+    "2026_14_IND_PHI",
+    "2026_14_KC_CIN",
+    "2026_14_LAC_LV",
+    "2026_14_LA_SF",
+    "2026_14_MIN_NE",
+    "2026_14_NO_CAR",
+    "2026_14_NYG_SEA",
+    "2026_14_TB_BAL",
+    "2026_14_TEN_DET"
+   ],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T11:53:36Z",
+   "espn": true,
+   "new_final": [
+    "2026_13_KC_LA",
+    "2026_13_DET_ATL",
+    "2026_13_JAX_CHI",
+    "2026_13_CIN_CLE",
+    "2026_13_GB_NO",
+    "2026_13_SF_NYG",
+    "2026_13_LAC_TB",
+    "2026_13_WAS_TEN",
+    "2026_13_PHI_ARI",
+    "2026_13_MIA_DEN",
+    "2026_13_CAR_MIN",
+    "2026_13_BUF_NE",
+    "2026_13_HOU_PIT",
+    "2026_13_DAL_SEA"
+   ],
+   "owner": "local:vm:4716",
+   "todo": [
+    "2026_13_BUF_NE",
+    "2026_13_CAR_MIN",
+    "2026_13_CIN_CLE",
+    "2026_13_DAL_SEA",
+    "2026_13_DET_ATL",
+    "2026_13_GB_NO",
+    "2026_13_HOU_PIT",
+    "2026_13_JAX_CHI",
+    "2026_13_KC_LA",
+    "2026_13_LAC_TB",
+    "2026_13_MIA_DEN",
+    "2026_13_PHI_ARI",
+    "2026_13_SF_NYG",
+    "2026_13_WAS_TEN"
+   ],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T11:55:23Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:4813",
+   "todo": [],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T11:55:23Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:4814",
+   "todo": [],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T12:01:11Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:5380",
+   "todo": [
+    "2026_14_NO_CAR"
+   ],
+   "week": 14
+  }
+ ],
+ "schema": "game_states_v1"
+}

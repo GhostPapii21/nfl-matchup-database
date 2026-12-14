@@ -97,11 +97,22 @@ jobs:
             w=(); [ -s "$out/weather.json" ] && w=(--weather "$out/weather.json")
             python -m sim.sunday_slate_engine --week "$wk" --date "$day" --n 2000 "${w[@]}" --out "$out" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Mandatory pregame recall (defense role cards, Q4/red-zone reliance, TDs, QB continuity, research notes)
+        run: |
+          wk=$(python - <<'PY'
+          import pandas as pd
+          from datetime import datetime, timezone
+          from analytics import pit_data as D
+          g = D.games(); g = g[(g.season == 2026) & (g.kickoff_ts > pd.Timestamp(datetime.now(timezone.utc)))]
+          print(int(g.sort_values("kickoff_ts").iloc[0].week) if len(g) else "")
+          PY
+          )
+          if [ -n "$wk" ]; then python -m engines.matchup_recall --week "$wk" | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit refreshed packets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pregame/packets pregame/line_history dashboard/data pregame/direct_lines pregame/price_freezes data/coverage data/historical/blueprint_ledger $(ls -d runs/blueprint_slate_2026_wk* 2>/dev/null)
+          git add pregame/packets pregame/line_history dashboard/data pregame/direct_lines pregame/price_freezes data/coverage data/historical/blueprint_ledger research/pregame_recall $(ls -d runs/blueprint_slate_2026_wk* 2>/dev/null)
           if git diff --cached --quiet; then
             echo "No packet changes."
           else
