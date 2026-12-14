@@ -51,8 +51,14 @@ case "$MODE" in
     if git -C "$WORK/state" diff --cached --quiet; then echo "LEARNING_PERSIST=UNCHANGED"; exit 0; fi
     git -C "$WORK/state" -c user.name="nfl-learning-cron" -c user.email="nfl-learning-cron@users.noreply.github.com" \
       commit -q -m "learning state $(date -u +%FT%TZ) (shadow only, refs NFL-98)"
-    if git -C "$WORK/state" push -q origin "HEAD:refs/heads/$BRANCH" 2>&1 | redact; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+    PUSH_LOG=$(git -C "$WORK/state" push -q origin "HEAD:refs/heads/$BRANCH" 2>&1); PUSH_RC=$?
+    printf '%s\n' "$PUSH_LOG" | redact
+    if [ "$PUSH_RC" -eq 0 ]; then
       echo "LEARNING_PERSIST=PUSHED branch=$BRANCH"
+    elif printf '%s' "$PUSH_LOG" | grep -qiE "authentication failed|permission|403|denied|invalid username or token"; then
+      # The repo is public, so restore (clone) works without a valid token; only the push proves write access.
+      echo "LEARNING_PERSIST=AUTH_FAILED branch=$BRANCH (LEARNING_STATE_TOKEN cannot write: needs a fine-grained token for this repo with Contents read and write)"
+      exit 4
     else
       echo "LEARNING_PERSIST=PUSH_REJECTED branch=$BRANCH (another environment saved first; the next run restores and saves again)"
       exit 3
