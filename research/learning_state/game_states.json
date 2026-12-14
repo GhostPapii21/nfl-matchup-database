@@ -1447,7 +1447,14 @@
    "espn_id": "401873110",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:20Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:20Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=cQYWD4QweFY",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1468,13 +1475,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:19Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:19Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:07Z",
@@ -1484,14 +1574,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:20Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1499,7 +1607,14 @@
    "espn_id": "401873122",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:20Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:20Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=sQO1lJJYIYc",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1520,13 +1635,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:19Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-14T01:20Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:19Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:07Z",
@@ -1536,14 +1734,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:20Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1551,7 +1767,14 @@
    "espn_id": "401873111",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:20Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:20Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=zYtbvkhUhps",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1572,13 +1795,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:19Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:07Z",
@@ -1588,14 +1894,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:20Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1603,7 +1927,14 @@
    "espn_id": "401873112",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:20Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:20Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=jQQeI2wZGxA",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1624,13 +1955,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:07Z",
@@ -1640,14 +2054,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1655,7 +2087,14 @@
    "espn_id": "401873113",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=VXcRodg7YOE",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1676,13 +2115,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1692,14 +2214,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1707,7 +2247,14 @@
    "espn_id": "401873114",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=G7zDEdu1aeo",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1728,13 +2275,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1744,14 +2374,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1759,7 +2407,14 @@
    "espn_id": "401873119",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=iV5xpvlL5TA",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1780,13 +2435,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1796,14 +2534,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1811,7 +2567,14 @@
    "espn_id": "401873118",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=nE0Zjrwqof4",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1832,13 +2595,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T21:05Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1848,14 +2694,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1863,7 +2727,14 @@
    "espn_id": "401873120",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=zxG1F_ojnfU",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1884,13 +2755,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T21:25Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1900,14 +2854,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1915,7 +2887,13 @@
    "espn_id": "401873109",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:21Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:21Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1936,13 +2914,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:21Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-11T01:15Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -1952,14 +3013,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:21Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -1967,7 +3046,30 @@
    "espn_id": "401873115",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:23Z",
+    "external": {
+     "analysts": [
+      {
+       "job_id": "f6b0bfea-9724-46fa-9b09-047453e009d1",
+       "model": "Higgsfield video_analysis (mode=deep, model not disclosed by provider)",
+       "name": "higgsfield_video_analysis",
+       "note": "Third-party video model given the public YouTube URL. Ghost6 did not process frames itself; the provider does not report video tokens, so frame processing is the provider's claim.",
+       "operator": "Claude (Ghost6 thread) via Rico's Higgsfield connector",
+       "watched_at": "2026-12-14T15:06:22Z"
+      }
+     ],
+     "checked_at": "2026-12-14T22:07:23Z",
+     "intake_hash": "d1cc78f6712f952a",
+     "match_rate": 0.96,
+     "status": "EXTERNAL_ANALYST_VERIFIED"
+    },
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:23Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=VaFE-c6bhEA",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -1988,13 +3090,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:23Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -2004,14 +3189,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:23Z",
+     "learning_status": "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST",
+     "ok": true
     }
    }
   },
@@ -2019,7 +3222,14 @@
    "espn_id": "401873121",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:23Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:23Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=KFD5SqnV2Aw",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -2040,13 +3250,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:23Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T21:25Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -2056,14 +3349,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:23Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -2082,7 +3393,14 @@
    "espn_id": "401873116",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:23Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:23Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=AMUhLubvI1o",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -2103,13 +3421,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:23Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -2119,14 +3520,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:23Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -2134,7 +3553,14 @@
    "espn_id": "401873117",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-14T22:07:23Z",
+    "missing": [
+     "GEMINI_API_KEY"
+    ],
+    "next_retry_at": "2026-12-15T04:07:23Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=RgB7X4e9k64",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T21:22:29Z",
    "final_source": "espn_scoreboard",
@@ -2155,13 +3581,96 @@
      "from": "GAME_FINAL_DETECTED",
      "note": "",
      "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-14T22:06:14Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-14T22:07:00Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-14T22:07:20Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-14T22:07:23Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-13T18:00Z",
    "last_error": "PROJECTIONS_GRADED: AttributeError: 'DataFrame' object has no attribute 'game_id'",
-   "next_retry_at": "2026-12-14T21:34:09Z",
-   "state": "OFFICIAL_RESULTS_INGESTED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:00Z",
+     "ok": true,
+     "tail": [
+      "2026_14_ATL_CLE: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_BUF_GB: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_CHI_MIA: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_DEN_NYJ: 0 ceiling/breakout games, QB shut down: ['G.Smith']",
+      "2026_14_HOU_WAS: 2 ceiling/breakout games, QB shut down: ['J.Daniels']",
+      "2026_14_IND_PHI: 2 ceiling/breakout games, QB shut down: ['J.Milton']",
+      "2026_14_KC_CIN: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_LAC_LV: 2 ceiling/breakout games, QB shut down: none",
+      "2026_14_LA_SF: 3 ceiling/breakout games, QB shut down: none",
+      "2026_14_MIN_NE: 1 ceiling/breakout games, QB shut down: ['T.DeVito']",
+      "2026_14_NO_CAR: 7 ceiling/breakout games, QB shut down: none",
+      "2026_14_NYG_SEA: 1 ceiling/breakout games, QB shut down: none",
+      "2026_14_TB_BAL: 5 ceiling/breakout games, QB shut down: none",
+      "2026_14_TEN_DET: 5 ceiling/breakout games, QB shut down: none"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-14T22:07:20Z",
+     "ok": true,
+     "tail": [
+      "  CAR WR1 +42.9",
+      "  CHI RB2 +26.5",
+      "  CIN TE1 +15.9",
+      "  CLE WR1 +26.1",
+      "  DAL RB2 +25.9",
+      "  IND WR2 +22.8",
+      "  LV WR1 +19.3",
+      "  LV WR2 +32.8",
+      "  MIA WR1 +16.8",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +18.1",
+      "  NYJ RB1 +15.8",
+      "  NYJ WR3 +16.2",
+      "  PHI RB1 +18.1",
+      "  PHI WR3 +20.2",
+      "  SF WR2 +20.8",
+      "  SF WR3 +24.8",
+      "  TB WR2 +53.4",
+      "  TEN WR1 +24.9",
+      "usage reliance as of week 14: 32 teams; multi-TD games this week:",
+      "  CAR C.Hubbard 3 TD (3 rush, 0 rec) vs NO",
+      "  SEA J.Smith-Njigba 3 TD (0 rush, 3 rec) vs NYG",
+      "  CLE R.Sanders 2 TD (2 rush, 0 rec) vs ATL",
+      "  BUF J.Cook 2 TD (1 rush, 1 rec) vs GB",
+      "  GB M.Golden 2 TD (0 rush, 2 rec) vs BUF",
+      "  CAR T.Tremble 2 TD (0 rush, 2 rec) vs NO",
+      "  NO S.Rattler 2 TD (2 rush, 0 rec) vs CAR",
+      "  BAL J.Cuevas 2 TD (0 rush, 2 rec) vs TB",
+      "  TB T.Hurst 2 TD (0 rush, 2 rec) vs BAL",
+      "  DET J.Williams 2 TD (1 rush, 1 rec) vs TEN",
+      "  TEN T.Pollard 2 TD (1 rush, 1 rec) vs DET"
+     ]
+    },
     "OFFICIAL_RESULTS_INGESTED": {
      "attempts": 1,
      "last_at": "2026-12-14T21:24:08Z",
@@ -2171,14 +3680,32 @@
      ]
     },
     "PROJECTIONS_GRADED": {
-     "attempts": 1,
-     "last_at": "2026-12-14T21:24:09Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-14T22:06:14Z",
+     "ok": true,
      "tail": [
-      "    return object.__getattribute__(self, name)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "AttributeError: 'DataFrame' object has no attribute 'game_id'"
+      "pre-game reads: {'card_flags': 'data/historical/pregame_reads/2026_wk14/card_flags__combined-card-2026-12-13-w14__flags_2026-12-12_1622ET.csv'}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj'])",
+      "2026_14_ATL_CLE: no eligible live reads",
+      "2026_14_BUF_GB: no eligible live reads",
+      "2026_14_CHI_MIA: no eligible live reads",
+      "2026_14_DEN_NYJ: no eligible live reads",
+      "2026_14_HOU_WAS: no eligible live reads",
+      "2026_14_IND_PHI: no eligible live reads",
+      "2026_14_KC_CIN: no eligible live reads",
+      "2026_14_LAC_LV: no eligible live reads",
+      "2026_14_LA_SF: no eligible live reads",
+      "2026_14_MIN_NE: no eligible live reads",
+      "2026_14_NO_CAR: no eligible live reads",
+      "2026_14_NYG_SEA: no eligible live reads",
+      "2026_14_TB_BAL: no eligible live reads",
+      "2026_14_TEN_DET: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-14T22:07:23Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   }
@@ -2233,6 +3760,29 @@
     "2026_13_PHI_ARI",
     "2026_13_SF_NYG",
     "2026_13_WAS_TEN",
+    "2026_14_ATL_CLE",
+    "2026_14_BUF_GB",
+    "2026_14_CHI_MIA",
+    "2026_14_DEN_NYJ",
+    "2026_14_HOU_WAS",
+    "2026_14_IND_PHI",
+    "2026_14_KC_CIN",
+    "2026_14_LAC_LV",
+    "2026_14_LA_SF",
+    "2026_14_MIN_NE",
+    "2026_14_NO_CAR",
+    "2026_14_NYG_SEA",
+    "2026_14_TB_BAL",
+    "2026_14_TEN_DET"
+   ],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T22:05:51Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "github:49404367661:2433",
+   "todo": [
     "2026_14_ATL_CLE",
     "2026_14_BUF_GB",
     "2026_14_CHI_MIA",
