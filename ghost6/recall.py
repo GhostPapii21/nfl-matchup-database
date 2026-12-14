@@ -223,12 +223,17 @@ def mandatory_recall(game_id: str, as_of=None, *, entrypoint: str, store=None, i
             blockers.append(f"native ledger unreadable: {type(exc).__name__}: {exc}")
         try:
             receipt["external_lessons"] = _external(store, g, as_of)
-            receipt["postgame_experiences"] = _postgame_experiences(store, g, as_of)
             mand = [e for e in receipt["external_lessons"] if e["mandatory"]]
             checks.append(_check("external_lessons", "ok", mandatory=False, count=len(receipt["external_lessons"]),
                                  mandatory_included=[e["lesson_key"] for e in mand]))
         except Exception as exc:  # noqa: BLE001
             blockers.append(f"external lessons unreadable: {type(exc).__name__}: {exc}")
+        try:
+            receipt["postgame_experiences"] = _postgame_experiences(store, g, as_of)
+            checks.append(_check("postgame_experiences", "ok", mandatory=False,
+                                 count=len(receipt["postgame_experiences"])))
+        except Exception as exc:  # noqa: BLE001
+            blockers.append(f"postgame experiences unreadable: {type(exc).__name__}: {exc}")
         checks.append(_positional(g, as_of))
         checks.append(_learning_freshness(g, as_of))
         checks.extend(_inputs(g, as_of, inputs))
