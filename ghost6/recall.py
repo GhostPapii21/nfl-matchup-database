@@ -91,10 +91,27 @@ def _external(store, game, as_of):
     return out
 
 
-def _positional(game, as_of):
+def _positional_doc(as_of):
+    """The positional snapshot as it stood at ``as_of``: the newest committed version before the
+    cutoff when the file is tracked in git (the working copy is rebuilt in place every week, so a
+    replay must not judge it by today's file), else the working copy."""
+    from ghost6 import pit
+    try:
+        rel = POSITIONAL_MEMORY.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        rel = None
+    if rel and pit._history(rel):
+        doc, prov = pit.pit_json(rel, as_of, time_fields=())
+        return doc, prov
     if not POSITIONAL_MEMORY.exists():
-        return _check("positional_memory", "missing")
-    doc = json.loads(POSITIONAL_MEMORY.read_text())
+        return None, {"reason": "file missing"}
+    return json.loads(POSITIONAL_MEMORY.read_text()), {"path": str(POSITIONAL_MEMORY), "time_basis": "working copy (untracked)"}
+
+
+def _positional(game, as_of):
+    doc, prov = _positional_doc(as_of)
+    if doc is None:
+        return _check("positional_memory", "missing", detail=prov.get("reason"))
     wk = doc.get("as_of_week")
     if wk is None:
         return _check("positional_memory", "missing", detail="no as_of_week")
@@ -102,7 +119,7 @@ def _positional(game, as_of):
         return _check("positional_memory", "leakage_refused", as_of_week=wk, game_week=game.week)
     status = "ok" if game.season != 2026 or wk >= game.week - 1 else "stale"
     defenses = doc.get("defenses") or {}
-    return _check("positional_memory", status, as_of_week=wk, game_week=game.week,
+    return _check("positional_memory", status, as_of_week=wk, game_week=game.week, provenance=prov,
                   defenses_present=[t for t in game.teams if t in defenses], forecast_use=doc.get("forecast_use"))
 
 

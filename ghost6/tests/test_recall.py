@@ -133,3 +133,20 @@ def test_missing_native_ledger_degrades_not_silently(store, tmp_path, monkeypatc
     monkeypatch.setattr(L, "NATIVE_LEDGER", tmp_path / "missing.json")
     r = recall.mandatory_recall("2026_15_NO_TB", "2026-12-20T12:00:00Z", entrypoint="sim_v7.cli.run", store=store)
     assert r["state"] == "RESEARCH_ONLY" and "positional_memory" in r["degraded"]
+
+
+def test_positional_memory_is_judged_as_it_stood_at_the_cutoff(store):
+    """A Week 13 replay must not be blocked by the Week 14 snapshot committed later (12-13);
+    at 12-06 no snapshot existed yet, so the check is 'missing' (research-only), never leakage."""
+    from ghost6 import recall
+    from ghost6.pit import _history
+    rel = recall.POSITIONAL_MEMORY.relative_to(recall.ROOT).as_posix()
+    if not _history(rel):
+        import pytest
+        pytest.skip("positional memory history not in this checkout")
+    r = recall.mandatory_recall("2026_13_GB_NO", "2026-12-06T16:00:00Z", entrypoint="sim.sunday_slate_engine",
+                                store=store, persist=False)
+    pos = next(c for c in r["checks"] if c["source"] == "positional_memory")
+    assert pos["status"] == "missing"
+    assert r["state"] == "RESEARCH_ONLY"
+    assert not any("positional_memory" in b for b in r["blockers"])
