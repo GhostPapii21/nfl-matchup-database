@@ -103,7 +103,7 @@ class JobStore:
         if row is None:
             return None
         expires = _iso(now + timedelta(seconds=lease_seconds))
-        self.conn.execute(
+        cur = self.conn.execute(
             """
             UPDATE jobs
                SET status = 'leased', lease_owner = ?, lease_expires = ?, attempts = attempts + 1
@@ -112,6 +112,10 @@ class JobStore:
             (owner, expires, row["idempotency_key"]),
         )
         self.conn.commit()
+        if cur.rowcount != 1:
+            # Another worker claimed it between our SELECT and UPDATE. Returning the row here used to
+            # hand the same job to two workers (the second one ran a job leased to the first).
+            return self.claim(owner, now, lease_seconds)
         return self._one(row["idempotency_key"])
 
     def heartbeat(self, key: str, owner: str, now: datetime, lease_seconds: int = 60) -> dict:

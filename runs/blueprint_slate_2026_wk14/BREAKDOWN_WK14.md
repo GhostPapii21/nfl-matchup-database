@@ -1,6 +1,6 @@
 # Week 14 Sunday slate breakdown (2026-12-14)
 
-Built 2026-12-14T11:03:44+00:00 from data through 2026-12-14T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-14T15:08:23+00:00 from data through 2026-12-14T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 

@@ -196,6 +196,70 @@ def _exists(rel):
     return (ROOT / rel).exists()
 
 
+def _persist_ghost6_experience(gid, g, receipt_doc):
+    """Append a factual postgame episode into Ghost6 memory; never promote it to a lesson."""
+    from ghost6.core import content_hash, file_sha256
+    from ghost6.memory import MemoryStore
+
+    detected = g.get("final_detected_at")
+    if not detected:
+        raise ValueError("final detection timestamp missing; refusing undated memory")
+    parts = gid.split("_")
+    season, week = parts[0], int(parts[1])
+    teams = [parts[2], parts[3]] if len(parts) >= 4 else []
+    wk = f"{season}_wk{week:02d}"
+    artifact_candidates = [
+        *glob.glob(str(ROOT / "data/historical/pbp_log" / season / f"wk{week:02d}" / f"{gid}.*.parquet")),
+        str(ROOT / "data/historical/pbp_log" / season / f"wk{week:02d}" / f"wk{week:02d}.nflverse.parquet"),
+        str(ROOT / "research/game_reviews" / wk / f"{gid}.md"),
+        str(ROOT / "research/game_reviews" / wk / f"{gid}.breakdown.md"),
+    ]
+    book_dir = ROOT / "data/gamebooks" / season / f"wk{week:02d}" / gid
+    if book_dir.exists():
+        artifact_candidates.extend(str(p) for p in book_dir.rglob("*") if p.is_file())
+    artifact_hashes = {}
+    for candidate in sorted(set(artifact_candidates)):
+        path = Path(candidate)
+        if path.is_file():
+            artifact_hashes[path.relative_to(ROOT).as_posix()] = file_sha256(path)
+    stable_receipt = {k: v for k, v in receipt_doc.items()
+                      if k not in {"written_at", "ghost6_memory", "durable_store_detail"}}
+    evidence_hash = content_hash({"receipt": stable_receipt, "artifact_hashes": artifact_hashes})
+    body = {
+        "game_id": gid,
+        "teams": teams,
+        "final_source": g.get("final_source"),
+        "final_detected_at": detected,
+        "learning_status": receipt_doc.get("learning_status"),
+        "official_final_verified": receipt_doc.get("official_final_verified"),
+        "play_by_play_ingested": receipt_doc.get("play_by_play_ingested"),
+        "gamebook_ingested": receipt_doc.get("gamebook_ingested"),
+        "projections_graded": receipt_doc.get("projections_graded"),
+        "breakdown_written": receipt_doc.get("breakdown_written"),
+        "film_status": receipt_doc.get("film_status"),
+        "evidence_gaps": receipt_doc.get("outstanding_evidence_gaps", []),
+        "evidence_hash": evidence_hash,
+        "artifact_hashes": artifact_hashes,
+        "activation_status": "episodic_recall_only",
+        "numerical_weight": 0,
+    }
+    store = MemoryStore()
+    try:
+        writes = [store.put("postgame_experience", team, body, available_at=detected) for team in teams]
+        by_team = {team: store.query("postgame_experience", key=team) for team in teams}
+        readback = all(any(row["rid"] == write["rid"] for row in by_team[team])
+                       for team, write in zip(teams, writes))
+        integrity = store.verify()
+        if not readback or not integrity.get("ok"):
+            raise RuntimeError("Ghost6 episode write/readback or journal integrity check failed")
+        return {"status": "PERSISTED_AND_READ_BACK", "record_ids": [w["rid"] for w in writes],
+                "evidence_hash": evidence_hash, "journal_digest": integrity.get("journal_digest"),
+                "available_at": detected, "activation_status": "episodic_recall_only",
+                "numerical_weight": 0}
+    finally:
+        store.close()
+
+
 def receipt(gid, g):
     s, w = gid.split("_")[0], int(gid.split("_")[1])
     wk = f"{s}_wk{w:02d}"
@@ -225,12 +289,29 @@ def receipt(gid, g):
     gate = VDS.last_gate()
     r["durable_store_continuity"] = gate.get("continuity_gate", "FAIL")
     r["durable_store_detail"] = {k: v for k, v in gate.items() if k != "continuity_gate"}
-    r["production_ready"] = r["durable_store_continuity"] == "PASS"
+    # Memory continuity alone does not certify projections or production readiness.
+    r["projection_ready"] = False
+    r["production_ready"] = False
+    r["production_readiness_gate"] = {"status": "NOT_CERTIFIED",
+        "reasons": ["projection acceptance, calibration, deployment, and holdout gates are separate"]}
     stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projections_graded", "breakdown_written"))
-    r["learning_status"] = ("COMPLETE" if stats_ok and r["film_comprehension_verified"] and r["production_ready"] else
-                            "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
-                            "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
-                            "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
+    r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
+    try:
+        r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
+        r["ghost6_memory_persisted"] = True
+        r["memory_readback_verified"] = True
+    except Exception as exc:  # grading remains available; memory failure stays visible and retryable
+        r["ghost6_memory"] = {"status": "PERSIST_FAILED", "error": f"{type(exc).__name__}: {exc}",
+                              "activation_status": "none", "numerical_weight": 0}
+        r["ghost6_memory_persisted"] = False
+        r["memory_readback_verified"] = False
+    r["learning_status"] = (
+        "LEARNING_CYCLE_COMPLETE" if stats_ok and r["film_comprehension_verified"]
+        and r["ghost6_memory_persisted"] and r["durable_store_continuity"] == "PASS" else
+        "STATS_COMPLETE_MEMORY_PERSIST_FAILED_FILM_PENDING" if stats_ok and not r["ghost6_memory_persisted"] else
+        "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
+        "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
+        "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     (RECEIPTS / f"{gid}.json").write_text(json.dumps(r, indent=1) + "\n")
@@ -395,7 +476,7 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
                 film_step(gid, g, plays_loader)
                 r = receipt(gid, g)
                 g["steps"]["RECEIPT_WRITTEN"] = {"ok": True, "last_at": iso(now()), "learning_status": r["learning_status"]}
-                _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
+                _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "LEARNING_CYCLE_COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
                 if g["state"] != "DEAD_LETTER":
                     g.pop("next_retry_at", None)
             g.pop("lease", None)

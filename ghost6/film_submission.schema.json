@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GhostPapii21/nfl-matchup-database/ghost6/film_submission.schema.json",
+  "title": "Ghost6 external film submission (v1)",
+  "description": "Structured observations from an outside analyst (e.g. Gemini). Untrusted data: every observation is reconciled against official play-by-play and quarantined if it does not match.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gameId", "videoId", "officialSourceUrl", "analystName", "modelVersion", "watchedAt", "observations"],
+  "properties": {
+    "gameId": {"type": "string", "pattern": "^[0-9]{4}_[0-9]{2}_[A-Z]{2,3}_[A-Z]{2,3}$"},
+    "videoId": {"type": "string", "minLength": 3, "maxLength": 64},
+    "officialSourceUrl": {"type": "string", "pattern": "^https://(www\\.)?(youtube\\.com|youtu\\.be|nfl\\.com)/"},
+    "analystName": {"type": "string", "minLength": 1, "maxLength": 64},
+    "modelVersion": {"type": "string", "minLength": 1, "maxLength": 128},
+    "watchedAt": {"type": "string", "format": "date-time"},
+    "observations": {
+      "type": "array", "minItems": 1, "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["quarter", "gameClock", "videoStartS", "videoEndS", "player", "observation", "confidence", "visibilityLimitations", "supportingEvidence"],
+        "properties": {
+          "quarter": {"type": "integer", "minimum": 1, "maximum": 5},
+          "gameClock": {"type": "string", "pattern": "^[0-9]{1,2}:[0-5][0-9]$"},
+          "videoStartS": {"type": "number", "minimum": 0},
+          "videoEndS": {"type": "number", "minimum": 0},
+          "playId": {"type": ["string", "null"]},
+          "player": {"type": "string", "minLength": 2, "maxLength": 64},
+          "offense": {"type": ["string", "null"], "pattern": "^[A-Z]{2,3}$"},
+          "observation": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "yards": {"type": ["number", "null"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "visibilityLimitations": {"type": "string", "maxLength": 500},
+          "supportingEvidence": {"type": "array", "items": {"type": "string", "maxLength": 500}, "maxItems": 20}
+        }
+      }
+    }
+  }
+}

@@ -10,3 +10,7 @@ research/teammate_out_2026-11-16/rows_*.parquet
 research/simulation_archive/quantiles.sqlite
 research/simulation_archive/quantiles.sqlite-*
 research/learning_memory/cache/
+# Ghost6: derived index and local lease/lock files (the journal is the durable state)
+research/ghost6_state/index.sqlite*
+research/ghost6_state/leases/
+research/ghost6_state/journal/.lock

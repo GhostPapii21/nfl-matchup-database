@@ -1,0 +1,172 @@
+# Ghost6 intelligence GraphQL schema, version ghost6-graphql/v1.
+# Rules every resolver follows:
+#  * Historical fields take asOf and return ONLY evidence available strictly before it.
+#    A final guard rejects any payload carrying an availableAt >= asOf (POINT_IN_TIME_LEAKAGE).
+#  * Missing evidence is null plus an Unavailable entry explaining why. Nothing is back-filled.
+#  * Every section carries provenance (path / commit / source ref) and a content hash.
+#  * There are no production mutations. The only mutation accepts external film notes as
+#    untrusted, quarantined data from a token with the "analyst" role.
+
+scalar DateTime
+scalar JSON
+
+type Query {
+  schemaVersion: String!
+  game(gameId: ID!): Game
+  games(season: Int!, week: Int, first: Int = 50, after: String): GameConnection!
+
+  "Football intelligence for one game, as known strictly before asOf."
+  gameIntelligence(gameId: ID!, asOf: DateTime!): GameIntelligence
+
+  "Native + external lessons that apply to this game's teams, as known strictly before asOf."
+  relevantLessons(gameId: ID!, asOf: DateTime!, first: Int = 100, after: String): LessonConnection!
+  lessons(asOf: DateTime!, status: String, includeSuperseded: Boolean = false, first: Int = 100, after: String): NativeLessonConnection!
+  lessonVerification(first: Int = 100, after: String): LessonVerificationConnection!
+
+  "Postgame learning pipeline state for a game (current state, not point-in-time)."
+  learningStatus(gameId: ID!): LearningStatus!
+  frozenForecasts(gameId: ID!, asOf: DateTime!): [FrozenForecast!]!
+  forecastGrades(gameId: ID!, asOf: DateTime!, first: Int = 200, after: String): GradeConnection!
+  simulationRuns(gameId: ID!, asOf: DateTime!): [SimulationRun!]!
+  marketPrices(gameId: ID!, asOf: DateTime!): MarketSnapshot
+  modelCalibration: [CalibrationArtifact!]!
+
+  "Compute (without persisting) the mandatory recall receipt a protected run would get."
+  recallPreflight(gameId: ID!, asOf: DateTime!): RecallReceipt!
+  recallHistory(gameId: ID!, first: Int = 50, after: String): RecallReceiptConnection!
+
+  operationalStatus: OperationalStatus!
+  intelligenceManifest(first: Int = 200, after: String): ArtifactConnection!
+}
+
+type Mutation {
+  "Submit external (e.g. Gemini) film observations. Stored as untrusted, quarantined evidence and reconciled against official play-by-play. Requires role analyst."
+  submitFilmObservations(input: FilmSubmissionInput!): FilmSubmissionResult!
+}
+
+type PageInfo { hasNextPage: Boolean!, endCursor: String }
+type Unavailable { field: String!, reason: String! }
+type Provenance { field: String, source: String, path: String, commit: String, committedAt: DateTime, sourceRef: String, rid: String, contentHash: String, timeBasis: String }
+type Freshness { asOf: DateTime!, newestEvidenceAt: DateTime, servedAt: DateTime!, stale: Boolean!, staleReason: String }
+
+type Game {
+  gameId: ID!, season: Int!, week: Int!, gameType: String!, away: String!, home: String!
+  kickoffUtc: DateTime, slot: String!, isPlayoff: Boolean!, location: String, stadium: String
+  resultAvailableAt: DateTime, isFinal: Boolean!
+}
+type GameEdge { cursor: String!, node: Game! }
+type GameConnection { edges: [GameEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+type QuarterbackProfile { team: String!, starter: JSON, quarterbacks: JSON, backupContext: JSON }
+type OffensiveIdentity { team: String!, produced: JSON, rank: JSON, passZones: JSON, rushingLanes: JSON, byGame: JSON }
+type DefensiveIdentity {
+  team: String!, allowed: JSON, rank: JSON, rushingLanesAllowed: JSON, topLinesAllowed: JSON
+  passZonesAllowed: JSON, coverage: JSON, defenders: JSON, restDays: String
+}
+type MatchupCompatibility { offense: String, defense: String, edges: JSON }
+type InjuryContext { team: String!, offense: JSON, defense: JSON, returning: JSON, defenseReturning: JSON, unitsHurt: JSON, officialInactives: JSON }
+type ReceiverRoles { team: String!, receivers: JSON }
+type PersonnelChanges { team: String!, rosterMoves: JSON, depthChart: JSON }
+type EvidenceCompleteness { present: [String!]!, missing: [String!]!, score: Float!, lessonsRecalled: Int! }
+
+type GameIntelligence {
+  game: Game!
+  asOf: DateTime!
+  quarterbackProfiles: [QuarterbackProfile!]
+  offensiveIdentity: [OffensiveIdentity!]
+  defensiveIdentity: [DefensiveIdentity!]
+  matchupCompatibility: [MatchupCompatibility!]
+  injuryContext: [InjuryContext!]
+  receiverRoleHierarchy: [ReceiverRoles!]
+  personnelChanges: [PersonnelChanges!]
+  weather: JSON
+  applicableLessons: [Lesson!]!
+  externalLessons: [ExternalLesson!]!
+  evidenceCompleteness: EvidenceCompleteness!
+  unavailable: [Unavailable!]!
+  provenance: [Provenance!]!
+  freshness: Freshness!
+  contentHash: String!
+}
+
+type LessonVerificationSummary { passed: Int!, of: Int!, missing: [String!]!, notes: [String!]! }
+type Lesson {
+  lessonId: ID!, nativeLessonId: String!, mechanism: String, signalId: String, engine: String
+  supportingEvidence: JSON, counterexamples: JSON, applicability: JSON, confidence: Float
+  validationStatus: String!, activationStatus: String!, version: Int!, versions: Int!
+  availableAt: DateTime!, verification: LessonVerificationSummary!, provenance: Provenance!
+}
+type ExternalLesson {
+  lessonId: ID!, mechanism: String, supportingEvidence: JSON, counterexamples: JSON, applicability: JSON
+  confidence: Float, confidenceLabel: String, validationStatus: String!, activationStatus: String!, mandatory: Boolean!
+  correctedDistinction: JSON, numericWeight: Float!, availableAt: DateTime!, provenance: Provenance!
+}
+union AnyLesson = Lesson | ExternalLesson
+type LessonEdge { cursor: String!, node: AnyLesson! }
+type LessonConnection { edges: [LessonEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+type NativeLesson {
+  lessonKey: ID!, nativeLessonId: String!, claim: String, signalId: String, engine: String, subjectId: String
+  status: String!, weight: Float, superseded: Boolean!, version: Int!, versions: Int!, availableAt: DateTime!
+}
+type NativeLessonEdge { cursor: String!, node: NativeLesson! }
+type NativeLessonConnection { edges: [NativeLessonEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+type LessonVerification { lessonId: String!, lessonKey: String!, status: String, passed: Int!, of: Int!, missing: [String!]!, notes: [String!]!, recall: JSON }
+type LessonVerificationEdge { cursor: String!, node: LessonVerification! }
+type LessonVerificationConnection { edges: [LessonVerificationEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+type LearningStatus {
+  gameId: ID!, isFinal: Boolean!
+  playByPlayReconciled: Boolean!, playByPlayAvailable: Boolean!, gamebookParsed: Boolean!
+  forecastsGraded: Boolean!, nativeGrades: Int!, gamebookGraderResults: Boolean!
+  filmAnalyzed: Boolean!, filmSource: String, comprehensionVerified: Boolean!
+  lessonsPersisted: Boolean!, lessonsCitingGame: Int!, recallVerified: Boolean!, pregameRecallReceipts: Int!
+  outstandingBlockers: [String!]!
+}
+
+type FrozenForecast { forecastId: ID!, engine: String!, createdAt: DateTime!, availableAt: DateTime!, maxDataTs: String, kickoff: DateTime, teams: JSON, edges: JSON, players: JSON, provenance: JSON }
+type Grade { forecastHash: String!, engine: String!, subjectId: String!, p: Float, baselineP: Float, outcome: Int, brierDelta: Float, logLossDelta: Float, recallId: String, availableAt: DateTime! }
+type GradeEdge { cursor: String!, node: Grade! }
+type GradeConnection { edges: [GradeEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+type SimulationRun { path: String!, createdAt: DateTime!, availableAt: DateTime!, engine: String, trials: Int, records: Int, contentHash: String! }
+type MarketSnapshot { gameId: ID!, retrievedAt: String, status: String, source: String, markets: JSON, consensus: JSON, provenance: JSON }
+type CalibrationArtifact { path: String!, contentHash: String!, document: JSON }
+
+type RecallCheck { source: String!, status: String!, mandatory: Boolean!, detail: JSON }
+type RecallReceipt {
+  receiptId: String, gameId: ID!, asOf: DateTime, entrypoint: String!, trigger: String, slot: String, kickoff: DateTime
+  state: String!, blockers: [String!]!, degraded: [String!]!, checks: [RecallCheck!]!
+  nativeLessonCount: Int!, externalLessons: JSON, silentBypass: Boolean!
+}
+type RecallReceiptEdge { cursor: String!, node: RecallReceipt! }
+type RecallReceiptConnection { edges: [RecallReceiptEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+type JobSummary { key: String!, kind: String, gameId: String, status: String!, attempts: Int!, lastError: String }
+type OperationalStatus {
+  generatedAt: DateTime!, deployment: JSON!, memory: JSON!, jobs: [JobSummary!]!
+  readiness: JSON!, providers: JSON, continuity: JSON!
+}
+
+type Artifact {
+  artifactId: ID!, path: String!, exists: Boolean!, parsed: Boolean, validated: Boolean, inNativeMemory: Boolean!
+  serviceAccessible: Boolean!, graphql: Boolean!, autoRecalled: Boolean!, reasoningConsumer: Boolean!
+  simulationConsumer: Boolean!, numericValidated: Boolean!, orphaned: Boolean!, owner: String, notes: String
+}
+type ArtifactEdge { cursor: String!, node: Artifact! }
+type ArtifactConnection { edges: [ArtifactEdge!]!, pageInfo: PageInfo!, totalCount: Int! }
+
+input FilmObservationInput {
+  quarter: Int!, gameClock: String!, videoStartS: Float!, videoEndS: Float!, playId: String
+  player: String!, offense: String, observation: String!, yards: Float, confidence: Float!
+  visibilityLimitations: String!, supportingEvidence: [String!]!
+}
+input FilmSubmissionInput {
+  gameId: ID!, videoId: String!, officialSourceUrl: String!, analystName: String!, modelVersion: String!
+  watchedAt: DateTime!, observations: [FilmObservationInput!]!
+}
+type FilmObservationResult { index: Int!, status: String!, reason: String, matchedPlay: JSON }
+type FilmSubmissionResult {
+  submissionId: ID!, gameId: ID!, accepted: Int!, quarantined: Int!, status: String!, source: String!
+  injectionFlags: [String!]!, results: [FilmObservationResult!]!
+}
