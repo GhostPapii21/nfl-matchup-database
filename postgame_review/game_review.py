@@ -128,11 +128,21 @@ def _side_hit(side, line, actual):
 
 def graded_reads(season, week, games, files) -> pd.DataFrame:
     rows = []
-    live = pd.read_csv(files["live_reads"]).assign(src_kind="learning_loop_live_reads") if "live_reads" in files else pd.DataFrame(columns=["game_id"])
+    live = pd.DataFrame(columns=["game_id"])
+    if "live_reads" in files:
+        candidate = pd.read_csv(files["live_reads"])
+        if "game_id" in candidate.columns:
+            live = candidate.assign(src_kind="learning_loop_live_reads")
+        else:
+            print(f"PROJECTION_INPUT_REJECTED path={files['live_reads']} reason=missing_game_id columns={list(candidate.columns)}")
+
     # games the pre-game run did not cover (no engine feed before kickoff): engines re-run after the game from
     # pre-game inputs only (POSTGAME_ASOF hides that day's plays). Labeled retro everywhere.
     for f in files.get("retro_reads", []):
         rr = pd.read_csv(f)
+        if "game_id" not in rr.columns:
+            print(f"PROJECTION_INPUT_REJECTED path={f} reason=missing_game_id columns={list(rr.columns)}")
+            continue
         rr = rr[~rr.game_id.isin(set(live.game_id))]
         live = pd.concat([live, rr.assign(src_kind="retro_reads_pregame_inputs")], ignore_index=True)
     if len(live):
@@ -146,7 +156,11 @@ def graded_reads(season, week, games, files) -> pd.DataFrame:
                              lean=r.lean_if_not_validated if isinstance(r.lean_if_not_validated, str) else ""))
     if "card_flags" in files:
         cf = pd.read_csv(files["card_flags"])
-        cf = cf[cf.game_id.isin(games)]
+        if "game_id" not in cf.columns:
+            print(f"PROJECTION_INPUT_REJECTED path={files['card_flags']} reason=missing_game_id columns={list(cf.columns)}")
+            cf = cf.iloc[0:0].copy()
+        else:
+            cf = cf[cf.game_id.isin(games)]
         for r in cf.itertuples():
             mk = CARD_MK.get(r.market)
             if mk is None:
@@ -156,7 +170,12 @@ def graded_reads(season, week, games, files) -> pd.DataFrame:
                              bet_line=r.line, american=r.best_price, p_model=r.p_model, lean=""))
     G = pd.DataFrame(rows)
     if G.empty:
-        return G
+        return pd.DataFrame(columns=[
+            "source", "game_id", "team", "opp", "player", "market", "line", "proj_med", "engine_med",
+            "action", "side", "bet_line", "american", "p_model", "lean", "season", "week", "nkey",
+            "actual", "played", "err", "over_line", "proj_side", "proj_side_right",
+            "proj_closer_than_line", "read_hit", "pass_was_right", "player_id",
+        ])
     G["season"], G["week"] = season, week
     G["nkey"] = G.player.map(D.norm_name)
     boxes = {g: espn_box(season, week, g) for g in G.game_id.unique()}
@@ -242,6 +261,11 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
     if packet:
         L.append(f"Packet grade (grading/results/{gid}.md): {packet.get('line', '')}")
     L.append(f"Small sample: one game is {len(gp)} props. It shows what happened, not whether the model has an edge.")
+    if E.empty:
+        L += ["", "## Forecast review", "",
+              "No eligible pregame forecast rows were available in the archived inputs. "
+              "The game result can still support statistical and mechanism research, but this is not a projection grade."]
+        return "\\n".join(L) + "\\n"
 
     def tbl(x, title):
         if x.empty:
@@ -335,9 +359,19 @@ def main(argv=None) -> int:
         pk = run_packet_grader(gid)
         gm = sched[sched.game_id == gid].iloc[0]
         gm = gm if pd.notna(gm.home_score) else None
-        (od / f"{gid}.md").write_text(game_md(gid, E[E.game_id == gid], pk, gm))
-        x = E[(E.game_id == gid) & E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & E.played]
-        print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no live reads")
+        game_rows = E[E.game_id == gid]
+        (od / f"{gid}.md").write_text(game_md(gid, game_rows, pk, gm))
+        eligible = int(len(game_rows))
+        graded = int(game_rows.actual.notna().sum()) if eligible else 0
+        grade_status = "NO_FORECAST_ROWS" if eligible == 0 else ("GRADED" if graded == eligible else "PARTIALLY_GRADED")
+        (od / f"{gid}.grade.json").write_text(json.dumps({
+            "schema": "postgame-projection-grade/1", "game_id": gid,
+            "status": grade_status, "forecast_records": eligible, "graded_records": graded,
+            "written_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "sources": sorted(game_rows.source.dropna().astype(str).unique().tolist()) if eligible else [],
+        }, indent=2, sort_keys=True) + "\\n")
+        x = game_rows[game_rows.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & game_rows.played]
+        print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no eligible live reads")
     # week index
     idx = ["# Week reviews", "", "| game | props graded | right side of line | closer than line | step-ups hit | grade |", "|---|---|---|---|---|---|"]
     allE = pd.read_csv(lf)
