@@ -92,6 +92,37 @@ def _external(store, game, as_of):
     return out
 
 
+
+def _postgame_experiences(store, game, as_of):
+    """Recall factual prior-game episodes as context, never as lessons or numeric adjustments.
+
+    Both availability and record time must precede the forecast cutoff so a later backfill
+    cannot masquerade as information Ghost6 had before kickoff.
+    """
+    out = []
+    seen = set()
+    for team in game.teams:
+        rows = store.query("postgame_experience", key=team, as_of=as_of, known_by=as_of)
+        for rec in rows[-5:]:
+            body = rec["body"]
+            if body.get("game_id") == game.game_id or rec["rid"] in seen:
+                continue
+            seen.add(rec["rid"])
+            out.append({
+                "record_id": rec["rid"],
+                "game_id": body.get("game_id"),
+                "team": team,
+                "available_at": rec["available_at"],
+                "recorded_at": rec["recorded_at"],
+                "evidence_hash": body.get("evidence_hash"),
+                "learning_status": body.get("learning_status"),
+                "final_source": body.get("final_source"),
+                "evidence_gaps": body.get("evidence_gaps", []),
+                "activation_status": "episodic_recall_only",
+                "numerical_weight": 0,
+            })
+    return out
+
 def _positional_doc(as_of):
     """The positional snapshot as it stood at ``as_of``: the newest committed version before the
     cutoff when the file is tracked in git (the working copy is rebuilt in place every week, so a
@@ -176,7 +207,7 @@ def mandatory_recall(game_id: str, as_of=None, *, entrypoint: str, store=None, i
     checks, blockers = [], []
     g = schedule.game(game_id)
     receipt = {"schema": "ghost6-recall-receipt/1", "game_id": game_id, "as_of": as_of, "entrypoint": entrypoint,
-               "trigger": trigger_kind(), "native_lessons": [], "external_lessons": []}
+               "trigger": trigger_kind(), "native_lessons": [], "external_lessons": [], "postgame_experiences": []}
     if g is None or not g.kickoff_utc:
         blockers.append("game not in the official schedule (no kickoff)")
     else:
@@ -192,6 +223,7 @@ def mandatory_recall(game_id: str, as_of=None, *, entrypoint: str, store=None, i
             blockers.append(f"native ledger unreadable: {type(exc).__name__}: {exc}")
         try:
             receipt["external_lessons"] = _external(store, g, as_of)
+undefined
             mand = [e for e in receipt["external_lessons"] if e["mandatory"]]
             checks.append(_check("external_lessons", "ok", mandatory=False, count=len(receipt["external_lessons"]),
                                  mandatory_included=[e["lesson_key"] for e in mand]))
