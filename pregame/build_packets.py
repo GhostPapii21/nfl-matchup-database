@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build pregame research packets for upcoming NFL games.
 
-    python3 -m pregame.build_packets                      # next slate: every game not yet played this week (Wed-Mon)
+    python3 -m pregame.build_packets                      # next slate: every game not yet played this week
     python3 -m pregame.build_packets --week 10            # every unplayed game of week 10
     python3 -m pregame.build_packets --game 2026_10_LAC_BAL
-    python3 -m pregame.build_packets --weekdays all       # include Saturday / Friday / holiday games
+    python3 -m pregame.build_packets --weekdays all       # include every scheduled weekday, including rescheduled games
 
 Writes pregame/packets/<game_id>/packet.json and brief.md, plus pregame/packets/INDEX.md and latest.json.
 Research only: nothing here places, prices or recommends a bet, and projection_ready stays false.
@@ -25,8 +25,10 @@ if str(ROOT) not in sys.path:
 from pregame import connectors as C, metrics as M, odds as O, packet as PK, render as R, sources as S, weather as W  # noqa: E402
 
 OUT = ROOT / "pregame" / "packets"
-# Every game day: holiday Wednesday / Friday and late-season Saturday games were silently skipped (Nov 25, 2026: GB@LAR).
-DEFAULT_DAYS = ("Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Monday")
+# NFL games can be rescheduled to any day and postseason dates are not limited to
+# the regular-season windows. Keep Tuesday in the default set as well.
+DEFAULT_DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+SUPPORTED_GAME_TYPES = frozenset({"REG", "WC", "DIV", "CON", "SB"})
 
 
 def season_for(day: date) -> int:
@@ -34,7 +36,10 @@ def season_for(day: date) -> int:
 
 
 def pick_games(games, *, season, today, week=None, game=None, weekdays=DEFAULT_DAYS, horizon_days=8):
-    g = games[(games.season == season) & (games.game_type == "REG")].copy()
+    # Include recognized regular-season and postseason games. The old REG-only
+    # filter silently made the existing packet builder unavailable in the
+    # playoffs. Unknown game types stay excluded rather than being guessed.
+    g = games[(games.season == season) & games.game_type.isin(SUPPORTED_GAME_TYPES)].copy()
     if game:
         return g[g.game_id == game]
     g = g[g.home_score.isna() & (g.gameday >= str(today))]
