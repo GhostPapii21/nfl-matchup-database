@@ -1,6 +1,6 @@
 # Week 14 Sunday slate breakdown (2026-12-14)
 
-Built 2026-12-14T05:18:12+00:00 from data through 2026-12-11T05:45:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-14T08:47:32+00:00 from data through 2026-12-14T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -10,13 +10,13 @@ Built 2026-12-14T05:18:12+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ## PIT @ JAX
 
-**Weather:** NWS forecast; wind 10.0 mph, gust 16.1 mph, temperature low 66 F, precipitation chance 96%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 10.0 mph, gust 16.1 mph, temperature low 66 F, precipitation chance 100%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: JAX -6.5, total 38.5. Wind: 10.0 mph (NWS forecast).
-- PIT: sim points 17 / 21 / 28 (market implied 16.0), plays 51 / 55 / 60, 3rd-down conv 36%, three-and-out rate 25%.
-- JAX: sim points 17 / 23 / 28 (market implied 22.5), plays 52 / 56 / 61, 3rd-down conv 37%, three-and-out rate 24%.
+- Market: JAX -6.0, total 37.5. Wind: 10.0 mph (NWS forecast).
+- PIT: sim points 17 / 21 / 28 (market implied 15.8), plays 51 / 55 / 60, 3rd-down conv 37%, three-and-out rate 25%.
+- JAX: sim points 17 / 23 / 28 (market implied 21.8), plays 52 / 57 / 61, 3rd-down conv 37%, three-and-out rate 24%.
 
 ### Trench, blitz and QB pressure battle
 
@@ -25,30 +25,30 @@ Built 2026-12-14T05:18:12+00:00 from data through 2026-12-11T05:45:00+00:00 (eve
 
 ### Spatial and route matchup edges
 
-- PIT target zones in sim: R_SHORT 22%, L_SHORT 16%, L_BLOS 10%, R_BLOS 9%. Short/behind-LOS share of throws under stress 63%.
+- PIT target zones in sim: R_SHORT 22%, L_SHORT 16%, L_BLOS 10%, R_BLOS 9%. Short/behind-LOS share of throws under stress 62%.
 - JAX target zones in sim: R_SHORT 17%, L_SHORT 16%, L_INT 14%, M_INT 10%. Short/behind-LOS share of throws under stress 53%.
 
 ### Player projections and takeaways
 
 | Player | Pos | Line (P25 / P50 / P75) | Season avg | FanDuel line -> blend | Tags | Why |
 |---|---|---|---|---|---|---|
-| T.Lawrence (JAX) | QB | pass 223 / 267 / 310; rush 0 / 0 / 1 | 249.333 |  |  | Usage-driven: no matchup edge fired. |
-| P.Washington (JAX) | WR | rec yds 37 / 62 / 89; catches 3 / 4 / 5 | 74.8 |  |  | Usage-driven: no matchup edge fired. |
-| B.Tuten (JAX) | RB | rush 25 / 41 / 58; rec 1 / 12 / 24 | 64.2 |  |  | Usage-driven: no matchup edge fired. |
-| J.Meyers (JAX) | WR | rec yds 26 / 45 / 68; catches 2 / 3 / 5 | 53.0 |  |  | Usage-driven: no matchup edge fired. |
-| B.Strange (JAX) | TE | rec yds 12 / 27 / 45; catches 1 / 2 / 3 | 39.909 |  |  | Usage-driven: no matchup edge fired. |
-| J.Cameron (JAX) | WR | rec yds 11 / 24 / 43; catches 1 / 2 / 3 | 30.7 |  |  | Usage-driven: no matchup edge fired. |
-| C.Rodriguez (JAX) | RB | rush 6 / 14 / 26; rec 0 / 0 / 7 | 26.333 |  |  | Usage-driven: no matchup edge fired. |
+| T.Lawrence (JAX) | QB | pass 226 / 269 / 309; rush 0 / 0 / 1 | 249.333 |  |  | Usage-driven: no matchup edge fired. |
+| P.Washington (JAX) | WR | rec yds 36 / 61 / 87; catches 3 / 4 / 5 | 74.8 |  |  | Usage-driven: no matchup edge fired. |
+| B.Tuten (JAX) | RB | rush 25 / 39 / 57; rec 3 / 12 / 25 | 64.2 |  |  | Usage-driven: no matchup edge fired. |
+| J.Meyers (JAX) | WR | rec yds 27 / 46 / 71; catches 2 / 3 / 5 | 53.0 |  |  | Usage-driven: no matchup edge fired. |
+| B.Strange (JAX) | TE | rec yds 12 / 26 / 45; catches 1 / 2 / 3 | 39.909 |  |  | Usage-driven: no matchup edge fired. |
+| J.Cameron (JAX) | WR | rec yds 11 / 25 / 43; catches 1 / 2 / 3 | 30.7 |  |  | Usage-driven: no matchup edge fired. |
+| C.Rodriguez (JAX) | RB | rush 7 / 14 / 26; rec 0 / 0 / 7 | 26.333 |  |  | Usage-driven: no matchup edge fired. |
 | Bri.Thomas (JAX) | WR | rec yds 0 / 17 / 35; catches 0 / 1 / 2 | 15.545 |  |  | Usage-driven: no matchup edge fired. |
-| A.Abdullah (JAX) | RB | rush 9 / 18 / 31; rec 0 / 0 / 0 | 26.0 |  |  | Usage-driven: no matchup edge fired. |
-| M.Rudolph (PIT) | QB | pass 207 / 247 / 294; rush 0 / 3 / 10 | 107.5 |  |  | Usage-driven: no matchup edge fired. |
-| J.Warren (PIT) | RB | rush 28 / 43 / 65; rec 8 / 16 / 29 | 71.333 |  |  | Usage-driven: no matchup edge fired. |
-| D.Metcalf (PIT) | WR | rec yds 21 / 43 / 69; catches 2 / 3 / 4 | 44.083 |  |  | Usage-driven: no matchup edge fired. |
-| G.Bernard (PIT) | WR | rec yds 13 / 27 / 48; catches 2 / 2 / 4 | 35.364 |  |  | Usage-driven: no matchup edge fired. |
-| R.Dowdle (PIT) | RB | rush 8 / 17 / 28; rec 0 / 8 / 18 | 31.778 |  |  | Usage-driven: no matchup edge fired. |
+| A.Abdullah (JAX) | RB | rush 9 / 18 / 30; rec 0 / 0 / 0 | 26.0 |  |  | Usage-driven: no matchup edge fired. |
+| M.Rudolph (PIT) | QB | pass 210 / 252 / 295; rush 0 / 3 / 10 | 107.5 |  |  | Usage-driven: no matchup edge fired. |
+| J.Warren (PIT) | RB | rush 28 / 43 / 64; rec 7 / 16 / 29 | 71.333 |  |  | Usage-driven: no matchup edge fired. |
+| D.Metcalf (PIT) | WR | rec yds 22 / 42 / 67; catches 2 / 3 / 4 | 44.083 |  |  | Usage-driven: no matchup edge fired. |
+| G.Bernard (PIT) | WR | rec yds 12 / 27 / 47; catches 1 / 2 / 4 | 35.364 |  |  | Usage-driven: no matchup edge fired. |
+| R.Dowdle (PIT) | RB | rush 8 / 16 / 28; rec 0 / 8 / 19 | 31.778 |  |  | Usage-driven: no matchup edge fired. |
 | M.Hurleman (PIT) | WR | rec yds 8 / 23 / 45; catches 1 / 2 / 3 | 58.5 |  |  | Usage-driven: no matchup edge fired. |
-| P.Freiermuth (PIT) | TE | rec yds 9 / 21 / 38; catches 1 / 2 / 3 | 28.167 |  |  | Usage-driven: no matchup edge fired. |
-| R.Wilson (PIT) | WR | rec yds 3 / 20 / 42; catches 1 / 1 / 2 | 37.375 |  |  | Usage-driven: no matchup edge fired. |
+| P.Freiermuth (PIT) | TE | rec yds 9 / 22 / 40; catches 1 / 2 / 3 | 28.167 |  |  | Usage-driven: no matchup edge fired. |
+| R.Wilson (PIT) | WR | rec yds 4 / 21 / 42; catches 1 / 1 / 2 | 37.375 |  |  | Usage-driven: no matchup edge fired. |
 
 ## What this system cannot see
 
