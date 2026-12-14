@@ -33,6 +33,13 @@ readiness #288, film watcher, Render cron). Nothing here changes a projection we
 - QBs shut down: Milton (PHI, -0.60 EPA/db, 3 sacks + 5 hits, 6 of 10 drives without a first down, backup), Daniels (WAS), G. Smith (NYJ), DeVito (NE).
 - Multi-TD games: Hubbard 3, Smith-Njigba 3, R. Sanders, Cook, Golden, Tremble, Rattler, Cuevas, Hurst, J. Williams, Pollard 2.
 
+## Film workaround: notes from another AI (added 12-14 on Rico's idea)
+Until Ghost6 has its own video keys, another AI (e.g. Rico's ChatGPT) can watch the official highlight and save JSON notes to
+`research/film_intake/<season>_wkNN/<game_id>.<analyst>.json` (prompt + schema: `research/film_intake/TEMPLATE.md`).
+`engines/film_intake.py` checks every note against the official play-by-play (quarter + clock within 30 s, that player on that play,
+yards within 3), quarantines the rest, and grades the same 4-question exam. A push of a note triggers the final-status workflow.
+The receipt then says `STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST`; `visual_video_processing_completed` stays false because Ghost6 did not watch it.
+
 ## What stays blocked (needs Rico)
 - Film: `YOUTUBE_API_KEY`, `GEMINI_API_KEY` (and optional `GEMINI_VIDEO_MODEL`) as GitHub Actions secrets. Without them no video is found or watched, and no game is marked film-complete.
 - Render: `LEARNING_STATE_TOKEN` on the Render cron (see learning/README.md). GitHub->Render continuity is unproven until Render runs with it.

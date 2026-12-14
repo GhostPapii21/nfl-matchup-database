@@ -164,3 +164,33 @@ def test_durable_store_reports_unproven_without_token(tmp_path, monkeypatch):
     VDS.mark("render")
     out = VDS.check("github", token_present=True)
     assert out["render_to_github"].startswith("PASS")
+
+
+def test_external_analyst_notes_are_checked_not_trusted(tmp_path):
+    """One real play (matches the official log), one invented player, one wrong yardage."""
+    from engines import film_intake as FI
+    from postgame_review.pbp_log import load_season
+    p = load_season(2026)
+    g = p[p.game_id == "2026_14_NO_CAR"]
+    td = g[g.desc.fillna("").str.contains("Tremble for 58 yards")].iloc[0]
+    real = {"video_url": "https://www.youtube.com/watch?v=x", "quarter": int(td.qtr), "game_clock": td.time,
+            "offense": "CAR", "ball_carrier_or_target": "T.Tremble", "result": "TD", "yards": 58}
+    fake = {**real, "ball_carrier_or_target": "Z.Nobody"}
+    wrong = {**real, "yards": 20}
+    key = FP.comprehension_exam(g)
+    doc = {"game_id": "2026_14_NO_CAR", "analyst": {"name": "chatgpt", "model": "test"},
+           "videos": [{"url": "https://www.youtube.com/watch?v=x"}], "observations": [real, fake, wrong], "answers": key}
+    f = tmp_path / "2026_14_NO_CAR.chatgpt.json"
+    f.write_text(json.dumps(doc))
+    out = FI.ingest("2026_14_NO_CAR", g, files=[f])
+    n = out["notes"][0]
+    assert n["matched"] == 1 and n["quarantined"] == 2
+    assert n["visual_input_processed_by_ghost6"] is False
+    assert n["status"] == "EXTERNAL_ANALYST_UNVERIFIED"  # 1 of 3 matched is under the 60% bar even with a perfect exam
+    assert n["exam"]["passed"]
+
+
+def test_external_notes_need_an_official_link_and_a_named_analyst():
+    from engines import film_intake as FI
+    errs = FI.validate({"game_id": "g", "analyst": {"name": "x"}, "videos": [{"url": "https://pirate.example/v"}], "observations": [{}]}, "g")
+    assert any("official" in e for e in errs) and any("model" in e for e in errs)

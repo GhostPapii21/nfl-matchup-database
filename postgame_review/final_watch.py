@@ -153,7 +153,8 @@ def due_games(doc, at=None):
     out = []
     for gid, g in doc["games"].items():
         if g["state"] in ("GAME_SCHEDULED", "GAME_IN_PROGRESS", "STATS_LEARNING_COMPLETE", "LEARNING_CYCLE_COMPLETE", "DEAD_LETTER"):
-            film_due = g["state"] == "STATS_LEARNING_COMPLETE" and g["film"].get("next_retry_at", "") <= iso(at) and not g["film"].get("complete")
+            film_due = g["state"] == "STATS_LEARNING_COMPLETE" and not g["film"].get("complete") and (
+                g["film"].get("next_retry_at", "") <= iso(at) or _new_intake(gid, g))
             if film_due:
                 out.append(gid)
             continue
@@ -164,6 +165,21 @@ def due_games(doc, at=None):
             continue
         out.append(gid)
     return sorted(out)
+
+
+def _intake_hash(gid):
+    import hashlib
+    from engines import film_intake as FI
+    h = hashlib.sha256()
+    for f in FI.files_for(gid):
+        h.update(f.name.encode() + f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def _new_intake(gid, g):
+    """An analyst note added or changed since the last film check makes the game due again right away."""
+    from engines import film_intake as FI
+    return bool(FI.files_for(gid)) and (g["film"].get("external") or {}).get("intake_hash") != _intake_hash(gid)
 
 
 def backoff(attempts):
@@ -200,11 +216,14 @@ def receipt(gid, g):
         "visual_video_processing_completed": bool(film.get("visual_input_processed")),
         "film_comprehension_verified": film.get("status") == "WATCHED_VERIFIED",
         "film_status": film.get("status"), "film_missing_credentials": film.get("missing"),
+        "external_analyst_film": (film.get("external") or {}).get("status"),
+        "external_analyst_film_verified": (film.get("external") or {}).get("status") == "EXTERNAL_ANALYST_VERIFIED",
         "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
         "numeric_adaptations_promoted": False,
     }
     stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projections_graded", "breakdown_written"))
     r["learning_status"] = ("COMPLETE" if stats_ok and r["film_comprehension_verified"] else
+                            "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
                             "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     RECEIPTS.mkdir(parents=True, exist_ok=True)
@@ -283,7 +302,20 @@ def gamebooks(season, week, gids, games, runner=None):
 
 def film_step(gid, g, plays_loader=None):
     from engines import film_providers as FP
+    from engines import film_intake as FI
     f = g.setdefault("film", {})
+    _s0 = gid.split("_")[0]
+    if FI.files_for(gid) and not f.get("complete"):
+        # outside analyst's notes (e.g. ChatGPT watched the highlight): checked against the official log,
+        # recorded as external evidence, never as Ghost6's own visual processing
+        if plays_loader is None:
+            from postgame_review.pbp_log import load_season
+            plays_loader = lambda: load_season(int(_s0))  # noqa: E731
+        allp = plays_loader()
+        ext = FI.ingest(gid, allp[allp.game_id == gid])
+        f["external"] = {"status": ext["status"], "checked_at": ext["checked_at"], "intake_hash": _intake_hash(gid),
+                         "analysts": [n.get("analyst") for n in ext["notes"]],
+                         "match_rate": max((n.get("match_rate") or 0 for n in ext["notes"]), default=None)}
     cfg = FP.configured()
     if not cfg["discovery"]["ready"] and not cfg["gemini"]["ready"]:
         f.update(status="PENDING_NO_CREDENTIAL", missing=cfg["discovery"]["missing"] + cfg["gemini"]["missing"],

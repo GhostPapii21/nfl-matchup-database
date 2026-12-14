@@ -195,18 +195,21 @@ def _clock_s(clock):
         return None
 
 
+def _last(name):
+    return str(name or "").replace(".", " ").split()[-1].lower() if str(name or "").strip() else ""
+
+
 def verify_observations(obs, plays, duration_s=None):
-    """Match each observation to a real play; quarantine what cannot be matched."""
-    names = set()
-    for c in ("receiver_player_name", "rusher_player_name", "passer_player_name"):
-        if c in plays:
-            names |= {str(n).split(".")[-1].lower() for n in plays[c].dropna()}
+    """Match each observation to a real play; quarantine what cannot be matched.
+    A match needs the quarter, the clock within 30 s, and the named player on THAT play."""
+    cols = [c for c in ("receiver_player_name", "rusher_player_name", "passer_player_name") if c in plays]
+    names = {_last(n) for c in cols for n in plays[c].dropna()}
     matched, quarantined = [], []
     for o in obs:
         reason = None
         if duration_s and (o.get("video_end_s") or 0) > duration_s + 1:
             reason = "timestamp past the end of the video"
-        who = str(o.get("ball_carrier_or_target") or "").split(" ")[-1].lower()
+        who = _last(o.get("ball_carrier_or_target"))
         if not reason and who and who not in names:
             reason = f"player '{o.get('ball_carrier_or_target')}' did not touch the ball in the play-by-play"
         play_id = None
@@ -214,11 +217,14 @@ def verify_observations(obs, plays, duration_s=None):
             cs = _clock_s(o["game_clock"])
             q = plays[plays.qtr == int(o["quarter"])]
             if cs is not None and "time" in q:
-                q = q.assign(_d=(q.time.map(_clock_s) - cs).abs()).sort_values("_d")
-                if len(q) and q._d.iloc[0] <= 30:
-                    play_id = int(q.play_id.iloc[0])
+                q = q.assign(_d=(q.time.map(_clock_s) - cs).abs())
+                q = q[q._d <= 30]
+                if who:
+                    q = q[q[cols].apply(lambda r: who in {_last(v) for v in r if isinstance(v, str)}, axis=1)] if len(q) else q
+                if len(q):
+                    play_id = int(q.sort_values("_d").play_id.iloc[0])
         if reason is None and play_id is None:
-            reason = "no play matched on quarter + clock within 30 s"
+            reason = "no play with that player matched on quarter + clock within 30 s"
         (quarantined if reason else matched).append({**o, "play_id": play_id, **({"quarantine_reason": reason} if reason else {})})
     return {"matched": matched, "quarantined": quarantined,
             "match_rate": round(len(matched) / len(obs), 2) if obs else None}
@@ -243,7 +249,7 @@ def comprehension_exam(plays):
 def grade_exam(answers, key):
     """Last-name match against the official key. A list answer must name every scorer and no one else."""
     def norm(x):
-        return {str(v).split(".")[-1].split(" ")[-1].lower() for v in (x if isinstance(x, list) else [x]) if v}
+        return {_last(v) for v in (x if isinstance(x, list) else [x]) if v}
     rows = []
     for q, truth in key.items():
         got = answers.get(q)

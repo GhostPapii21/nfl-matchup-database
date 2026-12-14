@@ -13,6 +13,9 @@ on:
       game:
         description: "Replay one game id (e.g. 2026_14_NO_CAR) as if its final event just arrived"
         required: false
+  push:
+    branches: [main]
+    paths: ["research/film_intake/**/*.json"]   # an outside analyst's film notes were added: verify them now
   schedule:
     - cron: "*/20 13-23 * * *"   # 9 AM - 7 PM ET every day (international, Saturday, holiday, playoff windows)
     - cron: "*/20 0-5 * * *"     # 8 PM - 1 AM ET every night (TNF, SNF, MNF, overtime)
@@ -44,7 +47,7 @@ jobs:
       - name: Any game newly final or any retry due?
         id: due
         run: |
-          if [ -n "${{ inputs.game }}" ] || [ "${{ github.event.schedule }}" = "17 11 * * *" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "${{ inputs.game }}" ] || [ "${{ github.event.schedule }}" = "17 11 * * *" ] || [ "${{ github.event_name }}" = "push" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           python -m postgame_review.final_watch due
       - if: steps.due.outputs.due == 'true'
         run: sudo apt-get install -y -qq poppler-utils >/dev/null && python -m pip install --disable-pip-version-check -q -r requirements-test.txt
@@ -68,7 +71,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/historical/pbp_log data/historical/nflverse data/historical/postgame_lessons data/historical/pregame_reads \
                   research/game_reviews research/defense_role_cards research/usage_reliance research/learning_state \
-                  research/film_learning data/gamebooks grading/results 2>/dev/null || true
+                  research/film_learning research/film_intake data/gamebooks grading/results 2>/dev/null || true
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "final watch: postgame learning $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done
