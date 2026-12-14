@@ -476,7 +476,7 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
                 film_step(gid, g, plays_loader)
                 r = receipt(gid, g)
                 g["steps"]["RECEIPT_WRITTEN"] = {"ok": True, "last_at": iso(now()), "learning_status": r["learning_status"]}
-                _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
+                _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "LEARNING_CYCLE_COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
                 if g["state"] != "DEAD_LETTER":
                     g.pop("next_retry_at", None)
             g.pop("lease", None)
