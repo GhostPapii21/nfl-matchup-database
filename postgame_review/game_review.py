@@ -265,7 +265,7 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
         L += ["", "## Forecast review", "",
               "No eligible pregame forecast rows were available in the archived inputs. "
               "The game result can still support statistical and mechanism research, but this is not a projection grade."]
-        return "\\n".join(L) + "\\n"
+        return "\n".join(L) + "\n"
 
     def tbl(x, title):
         if x.empty:
@@ -369,7 +369,7 @@ def main(argv=None) -> int:
             "status": grade_status, "forecast_records": eligible, "graded_records": graded,
             "written_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "sources": sorted(game_rows.source.dropna().astype(str).unique().tolist()) if eligible else [],
-        }, indent=2, sort_keys=True) + "\\n")
+        }, indent=2, sort_keys=True) + "\n")
         x = game_rows[game_rows.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & game_rows.played]
         print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no eligible live reads")
     # week index
