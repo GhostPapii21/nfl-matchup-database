@@ -1,13 +1,13 @@
 {
  "schema": "sunday-breakdown/1",
  "week": 14,
- "slate_date": "2026-12-13",
- "created_at": "2026-12-13T23:39:08+00:00",
- "as_of": "2026-12-13T23:38:55.911681+00:00",
+ "slate_date": "2026-12-14",
+ "created_at": "2026-12-14T05:18:12+00:00",
+ "as_of": "2026-12-14T05:18:00.133665+00:00",
  "max_data_ts": "2026-12-11T05:45:00+00:00",
  "n_sims": 2000,
  "roster_pull": "roster_weekly_2026_pulled_20261211T2112Z.parquet",
- "weather_retrieved_utc": "2026-12-13T23:38:52+00:00",
+ "weather_retrieved_utc": "2026-12-14T05:17:57+00:00",
  "blueprint_sources": {
   "season": 2026,
   "plays_season": 33773,
@@ -48,19 +48,19 @@
  },
  "games": [
   {
-   "game_id": "2026_14_BUF_GB",
-   "home": "GB",
-   "away": "BUF",
-   "kickoff_ts": "2026-12-14 01:20:00+00:00",
+   "game_id": "2026_14_PIT_JAX",
+   "home": "JAX",
+   "away": "PIT",
+   "kickoff_ts": "2026-12-15 01:15:00+00:00",
    "spread_for": {
-    "GB": 2.5,
-    "BUF": -2.5
+    "JAX": -6.5,
+    "PIT": 6.5
    },
-   "total": 50.5,
-   "wind_mph": 6.0,
+   "total": 38.5,
+   "wind_mph": 10.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-13T23:38:52+00:00",
+    "retrieved_at": "2026-12-14T05:17:57+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -68,13 +68,13 @@
     "indoor": false,
     "roof_status": "outdoors",
     "surface": "grass",
-    "wind_mph_max": 6.0,
-    "gust_mph_max": 12.7,
-    "grid_sustained_wind_mph_max": 5.8,
-    "temperature_f_min": 28,
-    "precipitation_chance_pct_max": 0,
-    "qpf_mm_total": 0,
-    "humidity_pct_max": 68,
+    "wind_mph_max": 10.0,
+    "gust_mph_max": 16.1,
+    "grid_sustained_wind_mph_max": 10.4,
+    "temperature_f_min": 66,
+    "precipitation_chance_pct_max": 96,
+    "qpf_mm_total": 21.08,
+    "humidity_pct_max": 97,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -89,139 +89,138 @@
    },
    "indoor": false,
    "absent": [
-    "00-0036988",
-    "00-0038098",
-    "00-0039146",
-    "00-0039471"
+    "00-0036775",
+    "00-0036862",
+    "00-0037382"
    ],
    "qbs": {
-    "GB": "J.Love",
-    "BUF": "J.Allen"
+    "JAX": "T.Lawrence",
+    "PIT": "M.Rudolph"
    },
    "clash": {
-    "GB": "BUF is a blitz-heavy front (5+ rushers 36%, 4-man sack/hit 18%, 73.6% zone / 48.9% two-high (Sharp snapshot)); J.Love (pocket, quick, 2.622s to throw) is about the same vs 4 or 5+.",
-    "BUF": "GB is a blitz-heavy front (5+ rushers 37%, 4-man sack/hit 12%, 78.4% zone / 60.2% two-high (Sharp snapshot)); J.Allen (pocket, average, 2.889s to throw) stalls vs the blitz."
+    "JAX": "PIT is a balanced front (5+ rushers 31%, 4-man sack/hit 14%, 79.7% zone / 50.7% two-high (Sharp snapshot)); T.Lawrence (pocket, average, 2.875s to throw) stalls vs the blitz.",
+    "PIT": "JAX is a balanced front (5+ rushers 34%, 4-man sack/hit 11%, 76.6% zone / 53.4% two-high (Sharp snapshot)); M.Rudolph (pocket, average, 2.793s to throw) is about the same vs 4 or 5+."
    },
    "wind_effect": {
-    "GB": null,
-    "BUF": null
+    "JAX": null,
+    "PIT": null
    },
    "teams": {
-    "GB": {
+    "JAX": {
      "points": {
-      "p25": 16.0,
-      "p50": 21.0,
-      "p75": 27.0,
-      "mean": 22.0
-     },
-     "plays": {
-      "p25": 54.0,
-      "p50": 59.0,
-      "p75": 63.0,
-      "mean": 58.61
-     },
-     "implied_total_market": 24.0,
-     "mechanisms": {
-      "blitz_rate_faced": {
-       "p25": 0.3,
-       "p50": 0.4,
-       "p75": 0.4,
-       "mean": 0.36
-      },
-      "pressure_rate": {
-       "p25": 0.2,
-       "p50": 0.2,
-       "p75": 0.2,
-       "mean": 0.2
-      },
-      "sacks": {
-       "p25": 1.0,
-       "p50": 2.0,
-       "p75": 3.0,
-       "mean": 2.31
-      },
-      "short_share_under_stress": {
-       "p25": 0.5,
-       "p50": 0.6,
-       "p75": 0.7,
-       "mean": 0.58
-      },
-      "third_down_conv": {
-       "p25": 0.2,
-       "p50": 0.3,
-       "p75": 0.4,
-       "mean": 0.32
-      },
-      "three_and_out_rate": {
-       "p25": 0.2,
-       "p50": 0.3,
-       "p75": 0.4,
-       "mean": 0.3
-      }
-     },
-     "top_zones": [
-      [
-       "R_SHORT",
-       0.171
-      ],
-      [
-       "L_SHORT",
-       0.143
-      ],
-      [
-       "M_SHORT",
-       0.124
-      ],
-      [
-       "R_BLOS",
-       0.096
-      ]
-     ]
-    },
-    "BUF": {
-     "points": {
-      "p25": 16.0,
-      "p50": 21.0,
+      "p25": 17.0,
+      "p50": 23.0,
       "p75": 28.0,
-      "mean": 22.21
+      "mean": 22.77
      },
      "plays": {
-      "p25": 55.0,
-      "p50": 59.0,
-      "p75": 64.0,
-      "mean": 59.18
+      "p25": 52.0,
+      "p50": 56.0,
+      "p75": 61.0,
+      "mean": 56.56
      },
-     "implied_total_market": 26.5,
+     "implied_total_market": 22.5,
      "mechanisms": {
       "blitz_rate_faced": {
-       "p25": 0.3,
-       "p50": 0.4,
+       "p25": 0.2,
+       "p50": 0.3,
        "p75": 0.4,
-       "mean": 0.37
+       "mean": 0.31
       },
       "pressure_rate": {
        "p25": 0.1,
        "p50": 0.1,
        "p75": 0.2,
-       "mean": 0.14
+       "mean": 0.15
       },
       "sacks": {
        "p25": 1.0,
        "p50": 2.0,
        "p75": 3.0,
-       "mean": 2.42
+       "mean": 2.25
+      },
+      "short_share_under_stress": {
+       "p25": 0.4,
+       "p50": 0.5,
+       "p75": 0.6,
+       "mean": 0.53
+      },
+      "third_down_conv": {
+       "p25": 0.3,
+       "p50": 0.4,
+       "p75": 0.5,
+       "mean": 0.37
+      },
+      "three_and_out_rate": {
+       "p25": 0.2,
+       "p50": 0.2,
+       "p75": 0.3,
+       "mean": 0.24
+      }
+     },
+     "top_zones": [
+      [
+       "R_SHORT",
+       0.169
+      ],
+      [
+       "L_SHORT",
+       0.164
+      ],
+      [
+       "L_INT",
+       0.135
+      ],
+      [
+       "M_INT",
+       0.102
+      ]
+     ]
+    },
+    "PIT": {
+     "points": {
+      "p25": 17.0,
+      "p50": 21.0,
+      "p75": 28.0,
+      "mean": 22.01
+     },
+     "plays": {
+      "p25": 51.0,
+      "p50": 55.0,
+      "p75": 60.0,
+      "mean": 55.38
+     },
+     "implied_total_market": 16.0,
+     "mechanisms": {
+      "blitz_rate_faced": {
+       "p25": 0.3,
+       "p50": 0.3,
+       "p75": 0.4,
+       "mean": 0.33
+      },
+      "pressure_rate": {
+       "p25": 0.1,
+       "p50": 0.1,
+       "p75": 0.2,
+       "mean": 0.13
+      },
+      "sacks": {
+       "p25": 1.0,
+       "p50": 1.0,
+       "p75": 2.0,
+       "mean": 1.54
       },
       "short_share_under_stress": {
        "p25": 0.5,
        "p50": 0.6,
        "p75": 0.7,
-       "mean": 0.59
+       "mean": 0.63
       },
       "third_down_conv": {
        "p25": 0.2,
-       "p50": 0.3,
-       "p75": 0.4,
-       "mean": 0.35
+       "p50": 0.4,
+       "p75": 0.5,
+       "mean": 0.36
       },
       "three_and_out_rate": {
        "p25": 0.2,
@@ -233,75 +232,28 @@
      "top_zones": [
       [
        "R_SHORT",
-       0.19
+       0.22
       ],
       [
        "L_SHORT",
        0.158
       ],
       [
-       "M_SHORT",
-       0.1
+       "L_BLOS",
+       0.097
       ],
       [
        "R_BLOS",
-       0.097
+       0.093
       ]
      ]
     }
    },
    "players": [
     {
-     "gsis": "00-0035700",
-     "name": "J.Jacobs",
-     "team": "GB",
-     "pos": "RB",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 18.8,
-      "p50": 31.0,
-      "p75": 46.0,
-      "mean": 34.53
-     },
-     "carries": {
-      "p25": 6.0,
-      "p50": 8.0,
-      "p75": 11.0,
-      "mean": 8.58
-     },
-     "targets": {
-      "p25": 2.0,
-      "p50": 3.0,
-      "p75": 5.0,
-      "mean": 3.39
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 2.14
-     },
-     "rec_yds": {
-      "p25": 7.0,
-      "p50": 17.0,
-      "p75": 32.0,
-      "mean": 22.52
-     },
-     "td_any": 0.324,
-     "season_mean": {
-      "targets": 4.25,
-      "receptions": 3.5,
-      "rec_yds": 19.0,
-      "carries": 13.5,
-      "rush_yds": 37.25,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0038124",
-     "name": "C.Watson",
-     "team": "GB",
+     "gsis": "00-0034960",
+     "name": "J.Meyers",
+     "team": "JAX",
      "pos": "WR",
      "tags": [],
      "why": [],
@@ -309,6 +261,147 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
+      "mean": 0.74
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.16
+     },
+     "targets": {
+      "p25": 4.0,
+      "p50": 6.0,
+      "p75": 7.0,
+      "mean": 5.73
+     },
+     "receptions": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 5.0,
+      "mean": 3.43
+     },
+     "rec_yds": {
+      "p25": 26.0,
+      "p50": 45.0,
+      "p75": 68.0,
+      "mean": 49.75
+     },
+     "td_any": 0.326,
+     "season_mean": {
+      "targets": 6.333,
+      "receptions": 4.0,
+      "rec_yds": 53.0,
+      "carries": 0.167,
+      "rush_yds": 0.167,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038606",
+     "name": "P.Washington",
+     "team": "JAX",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.73
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.17
+     },
+     "targets": {
+      "p25": 5.0,
+      "p50": 7.0,
+      "p75": 9.0,
+      "mean": 7.24
+     },
+     "receptions": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "mean": 4.17
+     },
+     "rec_yds": {
+      "p25": 37.0,
+      "p50": 62.0,
+      "p75": 89.0,
+      "mean": 65.92
+     },
+     "td_any": 0.402,
+     "season_mean": {
+      "targets": 8.1,
+      "receptions": 4.4,
+      "rec_yds": 74.8,
+      "carries": 0.2,
+      "rush_yds": 1.3,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038611",
+     "name": "C.Rodriguez",
+     "team": "JAX",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 6.0,
+      "p50": 14.0,
+      "p75": 26.0,
+      "mean": 17.98
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.34
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "mean": 0.75
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "mean": 0.46
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 7.0,
+      "mean": 5.43
+     },
+     "td_any": 0.169,
+     "season_mean": {
+      "targets": 0.667,
+      "receptions": 0.5,
+      "rec_yds": 4.5,
+      "carries": 6.833,
+      "rush_yds": 26.333,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038935",
+     "name": "B.Strange",
+     "team": "JAX",
+     "pos": "TE",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
       "mean": 0.0
      },
      "carries": {
@@ -318,290 +411,192 @@
       "mean": 0.0
      },
      "targets": {
-      "p25": 4.0,
-      "p50": 6.0,
-      "p75": 8.0,
-      "mean": 6.0
+      "p25": 2.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "mean": 3.87
      },
      "receptions": {
-      "p25": 2.0,
-      "p50": 3.0,
-      "p75": 4.0,
-      "mean": 3.16
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.43
      },
      "rec_yds": {
-      "p25": 25.0,
-      "p50": 45.0,
-      "p75": 72.0,
-      "mean": 50.76
+      "p25": 12.0,
+      "p50": 27.0,
+      "p75": 45.0,
+      "mean": 31.17
      },
-     "td_any": 0.318,
+     "td_any": 0.196,
      "season_mean": {
-      "targets": 7.5,
-      "receptions": 5.0,
-      "rec_yds": 90.333,
+      "targets": 4.364,
+      "receptions": 3.636,
+      "rec_yds": 39.909,
       "carries": 0.0,
       "rush_yds": 0.0,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0038685",
-     "name": "C.Brooks",
-     "team": "GB",
-     "pos": "RB",
+     "gsis": "00-0039893",
+     "name": "Bri.Thomas",
+     "team": "JAX",
+     "pos": "WR",
      "tags": [],
      "why": [],
      "rush_yds": {
       "p25": 0.0,
-      "p50": 3.0,
-      "p75": 9.0,
-      "mean": 6.03
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
      },
      "carries": {
       "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.41
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
      },
      "targets": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.26
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.52
      },
      "receptions": {
       "p25": 0.0,
       "p50": 1.0,
-      "p75": 1.0,
-      "mean": 0.78
+      "p75": 2.0,
+      "mean": 1.39
      },
      "rec_yds": {
       "p25": 0.0,
-      "p50": 1.0,
-      "p75": 13.0,
-      "mean": 8.44
+      "p50": 17.0,
+      "p75": 35.0,
+      "mean": 23.31
      },
-     "td_any": 0.101,
+     "td_any": 0.16,
      "season_mean": {
-      "targets": 1.857,
-      "receptions": 1.286,
-      "rec_yds": 11.0,
-      "carries": 2.857,
-      "rush_yds": 11.714,
+      "targets": 3.0,
+      "receptions": 1.364,
+      "rec_yds": 15.545,
+      "carries": 0.0,
+      "rush_yds": 0.0,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0038996",
-     "name": "T.Kraft",
-     "team": "GB",
-     "pos": "TE",
-     "tags": [
-      "CHECKDOWN_VOLUME (unproven)"
-     ],
-     "why": [
-      "BUF creates stress (5+ rush or 4-man sack/hit) on 47% of dropbacks vs league 41%; T.Kraft (TE) takes 28% of J.Love's checkdowns under stress."
-     ],
+     "gsis": "00-0040719",
+     "name": "B.Tuten",
+     "team": "JAX",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 25.0,
+      "p50": 41.0,
+      "p75": 58.0,
+      "mean": 43.21
+     },
+     "carries": {
+      "p25": 8.0,
+      "p50": 10.0,
+      "p75": 13.0,
+      "mean": 10.16
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.48
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 1.7
+     },
+     "rec_yds": {
+      "p25": 1.0,
+      "p50": 12.0,
+      "p75": 24.0,
+      "mean": 15.95
+     },
+     "td_any": 0.354,
+     "season_mean": {
+      "targets": 2.3,
+      "receptions": 2.1,
+      "rec_yds": 22.6,
+      "carries": 15.8,
+      "rush_yds": 64.2,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0041100",
+     "name": "J.Cameron",
+     "team": "JAX",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 1.27
+      "mean": 0.0
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
-      "p75": 1.0,
-      "mean": 0.33
+      "p75": 0.0,
+      "mean": 0.0
      },
      "targets": {
-      "p25": 3.0,
-      "p50": 5.0,
-      "p75": 6.0,
-      "mean": 4.71
-     },
-     "receptions": {
       "p25": 2.0,
       "p50": 3.0,
-      "p75": 4.0,
-      "mean": 2.86
-     },
-     "rec_yds": {
-      "p25": 13.0,
-      "p50": 26.0,
-      "p75": 44.0,
-      "mean": 31.34
-     },
-     "td_any": 0.2,
-     "season_mean": {
-      "targets": 5.25,
-      "receptions": 3.5,
-      "rec_yds": 34.25,
-      "carries": 0.333,
-      "rush_yds": 1.083,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0039811",
-     "name": "M.Lloyd",
-     "team": "GB",
-     "pos": "RB",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 1.0,
-      "p50": 6.0,
-      "p75": 13.0,
-      "mean": 9.2
-     },
-     "carries": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 2.22
-     },
-     "targets": {
-      "p25": 1.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.61
-     },
-     "receptions": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.03
-     },
-     "rec_yds": {
-      "p25": 0.0,
-      "p50": 5.0,
-      "p75": 14.0,
-      "mean": 9.43
-     },
-     "td_any": 0.117,
-     "season_mean": {
-      "targets": 2.1,
-      "receptions": 1.7,
-      "rec_yds": 10.6,
-      "carries": 6.2,
-      "rush_yds": 17.2,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0040009",
-     "name": "S.Williams",
-     "team": "GB",
-     "pos": "WR",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 6.0,
-      "mean": 3.85
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 1.0,
-      "mean": 0.94
-     },
-     "targets": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 1.92
-     },
-     "receptions": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.07
-     },
-     "rec_yds": {
-      "p25": 0.0,
-      "p50": 8.0,
-      "p75": 25.0,
-      "mean": 15.89
-     },
-     "td_any": 0.129,
-     "season_mean": {
-      "targets": 2.714,
-      "receptions": 2.143,
-      "rec_yds": 22.571,
-      "carries": 1.571,
-      "rush_yds": 9.143,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0040667",
-     "name": "M.Golden",
-     "team": "GB",
-     "pos": "WR",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "targets": {
-      "p25": 6.0,
-      "p50": 8.0,
-      "p75": 9.0,
-      "mean": 7.67
-     },
-     "receptions": {
-      "p25": 3.0,
-      "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.89
+      "mean": 3.57
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.16
      },
      "rec_yds": {
-      "p25": 32.0,
-      "p50": 59.0,
-      "p75": 88.0,
-      "mean": 63.52
+      "p25": 11.0,
+      "p50": 24.0,
+      "p75": 43.0,
+      "mean": 29.14
      },
-     "td_any": 0.411,
+     "td_any": 0.203,
      "season_mean": {
-      "targets": 9.583,
-      "receptions": 5.417,
-      "rec_yds": 85.667,
-      "carries": 0.083,
-      "rush_yds": 0.5,
+      "targets": 3.6,
+      "receptions": 2.2,
+      "rec_yds": 30.7,
+      "carries": 0.0,
+      "rush_yds": 0.0,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0040142",
-     "name": "K.Johnson",
-     "team": "GB",
+     "gsis": "00-0032104",
+     "name": "A.Abdullah",
+     "team": "JAX",
      "pos": "RB",
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 11.0,
-      "p50": 20.0,
-      "p75": 33.0,
-      "mean": 24.14
+      "p25": 9.0,
+      "p50": 18.0,
+      "p75": 31.0,
+      "mean": 21.96
      },
      "carries": {
-      "p25": 4.0,
-      "p50": 6.0,
+      "p25": 3.0,
+      "p50": 5.0,
       "p75": 7.0,
-      "mean": 5.84
+      "mean": 5.26
      },
      "targets": {
       "p25": 0.0,
@@ -621,52 +616,52 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.14,
+     "td_any": 0.143,
      "season_mean": {
-      "targets": 0.556,
-      "receptions": 0.222,
-      "rec_yds": 3.222,
-      "carries": 7.222,
-      "rush_yds": 26.556,
+      "targets": 1.0,
+      "receptions": 0.857,
+      "rec_yds": 6.0,
+      "carries": 6.143,
+      "rush_yds": 26.0,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0036264",
-     "name": "J.Love",
-     "team": "GB",
+     "gsis": "00-0036971",
+     "name": "T.Lawrence",
+     "team": "JAX",
      "pos": "QB",
      "tags": [],
      "why": [],
      "pass_yds": {
-      "p25": 217.0,
-      "p50": 263.0,
-      "p75": 312.0,
-      "mean": 265.25
+      "p25": 223.0,
+      "p50": 267.0,
+      "p75": 310.2,
+      "mean": 267.6
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.92
+      "mean": 1.98
      },
      "int": {
       "p25": 0.0,
-      "p50": 0.0,
+      "p50": 1.0,
       "p75": 1.0,
-      "mean": 0.56
+      "mean": 0.73
      },
      "sacks": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.31
+      "mean": 2.25
      },
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 2.32
+      "mean": 2.29
      },
      "carries": {
       "p25": 0.0,
@@ -692,20 +687,20 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.013,
+     "td_any": 0.015,
      "season_mean": {
       "targets": 0.0,
       "receptions": 0.0,
       "rec_yds": 0.0,
-      "carries": 0.583,
-      "rush_yds": 1.5,
-      "pass_yds": 281.667
+      "carries": 1.083,
+      "rush_yds": 4.25,
+      "pass_yds": 249.333
      }
     },
     {
-     "gsis": "00-0034827",
-     "name": "D.Moore",
-     "team": "BUF",
+     "gsis": "00-0035640",
+     "name": "D.Metcalf",
+     "team": "PIT",
      "pos": "WR",
      "tags": [],
      "why": [],
@@ -713,378 +708,366 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 1.07
+      "mean": 0.0
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 0.22
+      "mean": 0.0
      },
      "targets": {
-      "p25": 5.0,
-      "p50": 6.0,
-      "p75": 8.0,
-      "mean": 6.38
+      "p25": 4.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.54
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.37
+      "mean": 3.2
      },
      "rec_yds": {
-      "p25": 29.0,
-      "p50": 52.0,
-      "p75": 80.0,
-      "mean": 57.29
+      "p25": 21.0,
+      "p50": 43.0,
+      "p75": 69.0,
+      "mean": 47.95
      },
-     "td_any": 0.364,
+     "td_any": 0.313,
      "season_mean": {
-      "targets": 5.9,
-      "receptions": 3.7,
-      "rec_yds": 51.6,
-      "carries": 0.5,
-      "rush_yds": 2.4,
+      "targets": 7.083,
+      "receptions": 3.583,
+      "rec_yds": 44.083,
+      "carries": 0.083,
+      "rush_yds": 0.917,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0035537",
-     "name": "T.Johnson",
-     "team": "BUF",
+     "gsis": "00-0036139",
+     "name": "R.Dowdle",
+     "team": "PIT",
      "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 8.0,
+      "p50": 17.0,
+      "p75": 28.0,
+      "mean": 20.43
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.43
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 1.97
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.39
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 8.0,
+      "p75": 18.0,
+      "mean": 11.6
+     },
+     "td_any": 0.213,
+     "season_mean": {
+      "targets": 2.889,
+      "receptions": 2.333,
+      "rec_yds": 11.667,
+      "carries": 7.667,
+      "rush_yds": 31.778,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0036894",
+     "name": "P.Freiermuth",
+     "team": "PIT",
+     "pos": "TE",
      "tags": [],
      "why": [],
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.86
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.18
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 5.0,
+      "mean": 3.66
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.28
+     },
+     "rec_yds": {
+      "p25": 9.0,
+      "p50": 21.0,
+      "p75": 38.0,
+      "mean": 26.77
+     },
+     "td_any": 0.184,
+     "season_mean": {
+      "targets": 4.167,
+      "receptions": 3.083,
+      "rec_yds": 28.167,
+      "carries": 0.417,
+      "rush_yds": 0.5,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0037228",
+     "name": "J.Warren",
+     "team": "PIT",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 28.0,
+      "p50": 43.0,
+      "p75": 65.0,
+      "mean": 48.58
+     },
+     "carries": {
+      "p25": 8.0,
+      "p50": 10.0,
+      "p75": 13.0,
+      "mean": 10.44
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "mean": 3.63
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.48
+     },
+     "rec_yds": {
+      "p25": 7.8,
+      "p50": 16.0,
+      "p75": 29.0,
+      "mean": 20.12
+     },
+     "td_any": 0.405,
+     "season_mean": {
+      "targets": 4.167,
+      "receptions": 3.0,
+      "rec_yds": 28.75,
+      "carries": 14.417,
+      "rush_yds": 71.333,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0039739",
+     "name": "R.Wilson",
+     "team": "PIT",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.97
+      "mean": 2.88
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.59
+     },
+     "rec_yds": {
+      "p25": 3.0,
+      "p50": 20.0,
+      "p75": 42.0,
+      "mean": 27.34
+     },
+     "td_any": 0.196,
+     "season_mean": {
+      "targets": 4.125,
+      "receptions": 2.375,
+      "rec_yds": 37.375,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0040618",
+     "name": "M.Hurleman",
+     "team": "PIT",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 3.24
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 1.8
+     },
+     "rec_yds": {
+      "p25": 8.0,
+      "p50": 23.0,
+      "p75": 45.0,
+      "mean": 29.94
+     },
+     "td_any": 0.208,
+     "season_mean": {
+      "targets": 5.0,
+      "receptions": 4.0,
+      "rec_yds": 58.5,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0041489",
+     "name": "G.Bernard",
+     "team": "PIT",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "mean": 1.66
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.63
+      "mean": 0.38
      },
      "targets": {
-      "p25": 2.0,
-      "p50": 3.0,
-      "p75": 4.0,
-      "mean": 3.11
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 2.05
-     },
-     "rec_yds": {
-      "p25": 5.0,
-      "p50": 16.0,
-      "p75": 31.0,
-      "mean": 21.14
-     },
-     "td_any": 0.152,
-     "season_mean": {
-      "targets": 3.0,
-      "receptions": 2.8,
-      "rec_yds": 29.2,
-      "carries": 1.0,
-      "rush_yds": 1.9,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0035689",
-     "name": "D.Knox",
-     "team": "BUF",
-     "pos": "TE",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "targets": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 4.0,
-      "mean": 2.5
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.53
-     },
-     "rec_yds": {
-      "p25": 1.0,
-      "p50": 12.0,
-      "p75": 27.0,
-      "mean": 17.9
-     },
-     "td_any": 0.118,
-     "season_mean": {
-      "targets": 2.25,
-      "receptions": 1.417,
-      "rec_yds": 11.417,
-      "carries": 0.083,
-      "rush_yds": 0.0,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0037248",
-     "name": "J.Cook",
-     "team": "BUF",
-     "pos": "RB",
-     "tags": [
-      "CHECKDOWN_VOLUME (unproven)"
-     ],
-     "why": [
-      "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%; J.Cook (RB) takes 19% of J.Allen's checkdowns under stress."
-     ],
-     "rush_yds": {
-      "p25": 60.0,
-      "p50": 85.0,
-      "p75": 114.0,
-      "mean": 89.16
-     },
-     "carries": {
-      "p25": 14.0,
-      "p50": 18.0,
-      "p75": 22.0,
-      "mean": 18.09
-     },
-     "targets": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 2.44
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.63
-     },
-     "rec_yds": {
       "p25": 3.0,
-      "p50": 11.0,
-      "p75": 23.0,
-      "mean": 15.31
-     },
-     "td_any": 0.505,
-     "season_mean": {
-      "targets": 2.0,
-      "receptions": 1.417,
-      "rec_yds": 10.917,
-      "carries": 21.333,
-      "rush_yds": 102.5,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0037261",
-     "name": "K.Shakir",
-     "team": "BUF",
-     "pos": "WR",
-     "tags": [
-      "CHECKDOWN_VOLUME (unproven)"
-     ],
-     "why": [
-      "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%; K.Shakir (WR) takes 20% of J.Allen's checkdowns under stress."
-     ],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 2.0,
-      "p75": 7.0,
-      "mean": 5.29
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.02
-     },
-     "targets": {
-      "p25": 4.0,
-      "p50": 6.0,
-      "p75": 8.0,
-      "mean": 5.94
-     },
-     "receptions": {
-      "p25": 2.0,
       "p50": 4.0,
-      "p75": 5.0,
-      "mean": 3.76
-     },
-     "rec_yds": {
-      "p25": 23.0,
-      "p50": 41.0,
-      "p75": 64.0,
-      "mean": 45.83
-     },
-     "td_any": 0.294,
-     "season_mean": {
-      "targets": 5.583,
-      "receptions": 3.833,
-      "rec_yds": 53.917,
-      "carries": 0.417,
-      "rush_yds": 2.583,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0038933",
-     "name": "D.Kincaid",
-     "team": "BUF",
-     "pos": "TE",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "targets": {
-      "p25": 3.0,
-      "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.95
+      "mean": 4.23
      },
      "receptions": {
       "p25": 2.0,
-      "p50": 3.0,
+      "p50": 2.0,
       "p75": 4.0,
-      "mean": 2.93
+      "mean": 2.68
      },
      "rec_yds": {
-      "p25": 18.0,
-      "p50": 37.0,
-      "p75": 62.0,
-      "mean": 42.48
+      "p25": 13.0,
+      "p50": 27.0,
+      "p75": 48.0,
+      "mean": 32.97
      },
-     "td_any": 0.268,
+     "td_any": 0.22,
      "season_mean": {
-      "targets": 4.545,
-      "receptions": 3.455,
-      "rec_yds": 49.182,
-      "carries": 0.0,
-      "rush_yds": 0.0,
+      "targets": 5.364,
+      "receptions": 3.636,
+      "rec_yds": 35.364,
+      "carries": 0.273,
+      "rush_yds": 0.909,
       "pass_yds": 0.0
      }
     },
     {
-     "gsis": "00-0039901",
-     "name": "K.Coleman",
-     "team": "BUF",
-     "pos": "WR",
+     "gsis": "00-0034771",
+     "name": "M.Rudolph",
+     "team": "PIT",
+     "pos": "QB",
      "tags": [],
      "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "targets": {
-      "p25": 2.0,
-      "p50": 4.0,
-      "p75": 5.0,
-      "mean": 3.67
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 1.92
-     },
-     "rec_yds": {
-      "p25": 10.0,
-      "p50": 28.0,
-      "p75": 51.0,
-      "mean": 34.19
-     },
-     "td_any": 0.224,
-     "season_mean": {
-      "targets": 3.727,
-      "receptions": 2.364,
-      "rec_yds": 30.182,
-      "carries": 0.0,
-      "rush_yds": 0.0,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0034857",
-     "name": "J.Allen",
-     "team": "BUF",
-     "pos": "QB",
-     "tags": [
-      "PRESSURE_LIMITED (unproven)"
-     ],
-     "why": [
-      "GB sends 5+ on 36% of dropbacks (league 31%); J.Allen drops -0.19 EPA/dropback vs 5+ (shrunk, n=136)."
-     ],
      "pass_yds": {
-      "p25": 211.0,
-      "p50": 253.0,
-      "p75": 297.0,
-      "mean": 255.21
+      "p25": 207.0,
+      "p50": 247.0,
+      "p75": 294.0,
+      "mean": 250.81
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.81
+      "mean": 1.84
      },
      "int": {
       "p25": 0.0,
       "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.32
+      "p75": 1.0,
+      "mean": 0.88
      },
      "sacks": {
       "p25": 1.0,
-      "p50": 2.0,
-      "p75": 3.0,
-      "mean": 2.42
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.54
      },
      "rush_yds": {
       "p25": 0.0,
-      "p50": 0.0,
-      "p75": 2.0,
-      "mean": 2.3
+      "p50": 3.0,
+      "p75": 10.0,
+      "mean": 6.91
      },
      "carries": {
       "p25": 0.0,
-      "p50": 0.0,
+      "p50": 1.0,
       "p75": 1.0,
-      "mean": 0.34
+      "mean": 0.95
      },
      "targets": {
       "p25": 0.0,
@@ -1104,103 +1087,18 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.012,
+     "td_any": 0.049,
      "season_mean": {
-      "targets": 0.083,
-      "receptions": 0.083,
-      "rec_yds": 0.083,
-      "carries": 3.583,
-      "rush_yds": 9.5,
-      "pass_yds": 235.417
+      "targets": 0.0,
+      "receptions": 0.0,
+      "rec_yds": 0.0,
+      "carries": 0.5,
+      "rush_yds": 1.25,
+      "pass_yds": 107.5
      }
     }
    ],
-   "edges": [
-    {
-     "kind": "checkdown_volume",
-     "game_id": "2026_14_BUF_GB",
-     "subject": "00-0038996",
-     "subject_name": "T.Kraft",
-     "team": "GB",
-     "cause": "BUF creates stress (5+ rush or 4-man sack/hit) on 47% of dropbacks vs league 41%",
-     "mechanism": "T.Kraft (TE) takes 28% of J.Love's checkdowns under stress",
-     "effect_stat": "receptions",
-     "direction": 1,
-     "strength": 0.9344999999999999,
-     "n": 33,
-     "p_hit": 0.492,
-     "rel_n": 118,
-     "held_out": "fails",
-     "confounders": [],
-     "weight": 0.0,
-     "tag": "CHECKDOWN_VOLUME",
-     "status": "NOT_PROVEN",
-     "baseline": 3.5
-    },
-    {
-     "kind": "blitz_struggler",
-     "game_id": "2026_14_BUF_GB",
-     "subject": "00-0034857",
-     "subject_name": "J.Allen",
-     "team": "BUF",
-     "cause": "GB sends 5+ on 36% of dropbacks (league 31%)",
-     "mechanism": "J.Allen drops -0.19 EPA/dropback vs 5+ (shrunk, n=136)",
-     "effect_stat": "epa_db",
-     "direction": -1,
-     "strength": 1.0,
-     "n": 136,
-     "p_hit": 0.429,
-     "rel_n": 33,
-     "held_out": "too_small",
-     "confounders": [],
-     "weight": 0.0,
-     "tag": "PRESSURE_LIMITED",
-     "status": "NOT_PROVEN",
-     "baseline": 0.1
-    },
-    {
-     "kind": "checkdown_volume",
-     "game_id": "2026_14_BUF_GB",
-     "subject": "00-0037261",
-     "subject_name": "K.Shakir",
-     "team": "BUF",
-     "cause": "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%",
-     "mechanism": "K.Shakir (WR) takes 20% of J.Allen's checkdowns under stress",
-     "effect_stat": "receptions",
-     "direction": 1,
-     "strength": 0.567,
-     "n": 25,
-     "p_hit": 0.492,
-     "rel_n": 118,
-     "held_out": "fails",
-     "confounders": [],
-     "weight": 0.0,
-     "tag": "CHECKDOWN_VOLUME",
-     "status": "NOT_PROVEN",
-     "baseline": 3.833
-    },
-    {
-     "kind": "checkdown_volume",
-     "game_id": "2026_14_BUF_GB",
-     "subject": "00-0037248",
-     "subject_name": "J.Cook",
-     "team": "BUF",
-     "cause": "GB creates stress (5+ rush or 4-man sack/hit) on 44% of dropbacks vs league 41%",
-     "mechanism": "J.Cook (RB) takes 19% of J.Allen's checkdowns under stress",
-     "effect_stat": "receptions",
-     "direction": 1,
-     "strength": 0.4820000000000001,
-     "n": 11,
-     "p_hit": 0.492,
-     "rel_n": 118,
-     "held_out": "fails",
-     "confounders": [],
-     "weight": 0.0,
-     "tag": "CHECKDOWN_VOLUME",
-     "status": "NOT_PROVEN",
-     "baseline": 1.417
-    }
-   ]
+   "edges": []
   }
  ]
 }

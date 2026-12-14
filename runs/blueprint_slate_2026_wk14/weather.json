@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-13T23:38:52+00:00",
+ "retrieved_utc": "2026-12-14T05:17:57+00:00",
  "source": "api.weather.gov (US National Weather Service), hourly forecast + gridpoint raw layers",
  "games": {
   "2026_14_MIN_NE": {
@@ -130,42 +130,9 @@
    "roof_listed": "outdoors",
    "roof_status": "outdoors",
    "forecast": {
-    "status": "OK",
-    "source": "US National Weather Service hourly forecast",
-    "url": "https://api.weather.gov/gridpoints/ILN/35,38/forecast/hourly",
-    "retrieved_utc": "2026-12-13T23:38:54+00:00",
-    "kickoff_utc": "2026-12-13T21:25:00+00:00",
-    "roof": "outdoors",
-    "at_kickoff": {
-     "temp_f": 46,
-     "wind_mph": 2.0,
-     "wind_dir": "E",
-     "precip_chance_pct": 58,
-     "summary": "Light Rain Likely"
-    },
-    "during_game": {
-     "temp_f_min": 46,
-     "wind_mph_max": 2.0,
-     "precip_chance_pct_max": 58
-    },
-    "flags": [
-     "PRECIP_50_PLUS"
-    ]
-   },
-   "gridpoint": {
-    "url": "https://api.weather.gov/gridpoints/ILN/35,38",
-    "sustained_wind_mph_max": 3.5,
-    "gust_mph_max": 9.2,
-    "wind_dir_deg": [
-     200,
-     170,
-     140,
-     90
-    ],
-    "qpf_mm_total": 10.67,
-    "humidity_pct_max": 98
-   },
-   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+    "status": "KICKOFF_BEYOND_HOURLY_FORECAST: the hourly forecast covers about 6.5 days",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00"
+   }
   },
   "2026_14_NYG_SEA": {
    "stadium": "Lumen Field",
@@ -175,42 +142,9 @@
    "roof_listed": "outdoors",
    "roof_status": "outdoors",
    "forecast": {
-    "status": "OK",
-    "source": "US National Weather Service hourly forecast",
-    "url": "https://api.weather.gov/gridpoints/SEW/125,67/forecast/hourly",
-    "retrieved_utc": "2026-12-13T23:38:54+00:00",
-    "kickoff_utc": "2026-12-13T21:25:00+00:00",
-    "roof": "outdoors",
-    "at_kickoff": {
-     "temp_f": 48,
-     "wind_mph": 3.0,
-     "wind_dir": "S",
-     "precip_chance_pct": 81,
-     "summary": "Light Rain"
-    },
-    "during_game": {
-     "temp_f_min": 47,
-     "wind_mph_max": 3.0,
-     "precip_chance_pct_max": 81
-    },
-    "flags": [
-     "PRECIP_50_PLUS"
-    ]
-   },
-   "gridpoint": {
-    "url": "https://api.weather.gov/gridpoints/SEW/125,67",
-    "sustained_wind_mph_max": 4.6,
-    "gust_mph_max": 9.2,
-    "wind_dir_deg": [
-     200,
-     190,
-     180,
-     170
-    ],
-    "qpf_mm_total": 3.3,
-    "humidity_pct_max": 96
-   },
-   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+    "status": "KICKOFF_BEYOND_HOURLY_FORECAST: the hourly forecast covers about 6.5 days",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00"
+   }
   },
   "2026_14_LA_SF": {
    "stadium": "Levi's Stadium",
@@ -220,37 +154,9 @@
    "roof_listed": "outdoors",
    "roof_status": "outdoors",
    "forecast": {
-    "status": "OK",
-    "source": "US National Weather Service hourly forecast",
-    "url": "https://api.weather.gov/gridpoints/MTR/97,86/forecast/hourly",
-    "retrieved_utc": "2026-12-13T23:38:54+00:00",
-    "kickoff_utc": "2026-12-13T21:25:00+00:00",
-    "roof": "outdoors",
-    "at_kickoff": {
-     "temp_f": 59,
-     "wind_mph": 6.0,
-     "wind_dir": "NW",
-     "precip_chance_pct": 0,
-     "summary": "Sunny"
-    },
-    "during_game": {
-     "temp_f_min": 58,
-     "wind_mph_max": 6.0,
-     "precip_chance_pct_max": 0
-    },
-    "flags": []
-   },
-   "gridpoint": {
-    "url": "https://api.weather.gov/gridpoints/MTR/97,86",
-    "sustained_wind_mph_max": 5.8,
-    "gust_mph_max": 10.4,
-    "wind_dir_deg": [
-     320
-    ],
-    "qpf_mm_total": 0,
-    "humidity_pct_max": 43
-   },
-   "applied_adjustment": "none (no validated effect below 15 mph sustained)"
+    "status": "KICKOFF_BEYOND_HOURLY_FORECAST: the hourly forecast covers about 6.5 days",
+    "kickoff_utc": "2026-12-13T21:25:00+00:00"
+   }
   },
   "2026_14_BUF_GB": {
    "stadium": "Lambeau Field",
@@ -263,19 +169,19 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/GRB/78,31/forecast/hourly",
-    "retrieved_utc": "2026-12-13T23:38:54+00:00",
+    "retrieved_utc": "2026-12-14T05:17:59+00:00",
     "kickoff_utc": "2026-12-14T01:20:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
-     "temp_f": 33,
-     "wind_mph": 3.0,
-     "wind_dir": "SW",
+     "temp_f": 31,
+     "wind_mph": 5.0,
+     "wind_dir": "WSW",
      "precip_chance_pct": 0,
      "summary": "Mostly Clear"
     },
     "during_game": {
-     "temp_f_min": 28,
-     "wind_mph_max": 6.0,
+     "temp_f_min": 31,
+     "wind_mph_max": 5.0,
      "precip_chance_pct_max": 0
     },
     "flags": [
@@ -284,15 +190,16 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/GRB/78,31",
-    "sustained_wind_mph_max": 5.8,
+    "sustained_wind_mph_max": 4.6,
     "gust_mph_max": 12.7,
     "wind_dir_deg": [
-     240,
-     230,
-     220
+     200,
+     210,
+     220,
+     210
     ],
     "qpf_mm_total": 0,
-    "humidity_pct_max": 68
+    "humidity_pct_max": 69
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   },
@@ -307,20 +214,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/JAX/66,64/forecast/hourly",
-    "retrieved_utc": "2026-12-13T23:38:55+00:00",
+    "retrieved_utc": "2026-12-14T05:17:59+00:00",
     "kickoff_utc": "2026-12-15T01:15:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 68,
      "wind_mph": 10.0,
      "wind_dir": "S",
-     "precip_chance_pct": 73,
+     "precip_chance_pct": 96,
      "summary": "Showers And Thunderstorms Likely"
     },
     "during_game": {
      "temp_f_min": 66,
      "wind_mph_max": 10.0,
-     "precip_chance_pct_max": 80
+     "precip_chance_pct_max": 96
     },
     "flags": [
      "PRECIP_50_PLUS"
@@ -328,16 +235,16 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/JAX/66,64",
-    "sustained_wind_mph_max": 11.5,
-    "gust_mph_max": 18.4,
+    "sustained_wind_mph_max": 10.4,
+    "gust_mph_max": 16.1,
     "wind_dir_deg": [
-     250,
-     200,
+     220,
      230,
+     250,
      220
     ],
-    "qpf_mm_total": 11.43,
-    "humidity_pct_max": 100
+    "qpf_mm_total": 21.08,
+    "humidity_pct_max": 97
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   }
