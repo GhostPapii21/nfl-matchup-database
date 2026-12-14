@@ -478,7 +478,21 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   as_of: str | None = None, qb_scenario_file: str | None = None,
                   lesson_recall: dict | None = None, require_lesson_recall: bool = False,
                   forecast_at: str | None = None, kickoff: str | None = None,
-                  require_official_kickoff: bool = False, paired_archive_path=None, personnel: dict | None = None) -> dict:
+                  require_official_kickoff: bool = False, paired_archive_path=None, personnel: dict | None = None,
+                  ghost6_recall_mode: str | None = None, ghost6_recall_receipt: dict | None = None,
+                  ghost6_recall_out_dir: str | None = None) -> dict:
+    # Enforce Ghost6 recall at the shared callable boundary, not only in the CLI wrapper.
+    from ghost6.core import BlockedError
+    from ghost6.recall import allowed as ghost6_allowed, default_mode as ghost6_default_mode, guard as ghost6_guard
+    recall_mode = ghost6_recall_mode or ghost6_default_mode()
+    if ghost6_recall_receipt is None:
+        receipts = ghost6_guard("sim_v7.cli.simulate_game", [game_id], as_of,
+                                out_dir=ghost6_recall_out_dir, mode=recall_mode)
+        ghost6_recall_receipt = receipts[0]
+    if ghost6_recall_receipt.get("game_id") != game_id:
+        raise BlockedError("Ghost6 recall receipt game_id does not match requested simulation")
+    if game_id not in ghost6_allowed([ghost6_recall_receipt], mode=recall_mode):
+        raise BlockedError(f"Ghost6 mandatory recall blocked {game_id}: {ghost6_recall_receipt.get('blockers', [])}")
     config_options = {}
     archive_cells = []
     if paired_archive_path is not None:
@@ -681,7 +695,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                       "residual": "exhaustive complement of the three primary scripts",
                                       "unconditional": "mixture weighted by actual scenario frequencies"},
                 scenario_frequency_by_method={m: run["results"][m].get("scenario_frequency")
-                                              for m in methods if "cells" in run["results"][m]})
+                                              for m in methods if "cells" in run["results"][m]},
+                ghost6_recall=ghost6_recall_receipt,
+                execution_class=("AUDIT_ONLY" if recall_mode == "audit" else "RESEARCH_ONLY"),
+                production_eligible=False)
     MI.attach_sim_projections(matchup_report, unconditional_records, ctxs)
     advanced={}
     for team,ctx in ctxs.items():
@@ -906,8 +923,10 @@ def main(argv=None):
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
     if a.cmd == "smoke":
-        d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
-        d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None)
+        d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
+                           ghost6_recall_mode="audit")
+        d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
+                           ghost6_recall_mode="audit")
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1
@@ -925,6 +944,12 @@ def main(argv=None):
     if not games:
         print('No games selected', file=sys.stderr)
         return 2
+    # Mandatory Ghost6 recall: a receipt per game in <out>/ghost6_recall/; BLOCKED games are not simulated.
+    from ghost6.recall import allowed, guard
+    games = allowed(guard("sim_v7.cli.run", games, a.as_of, out_dir=a.out))
+    if not games:
+        print('Every selected game is BLOCKED by mandatory recall (see ghost6_recall receipts)', file=sys.stderr)
+        return 3
     failed = False
     for gid in games:
         t0 = time.time()
@@ -938,8 +963,11 @@ def main(argv=None):
                 board = json.load(board_file)
             receipt, forecast_at, kickoff = receipt_for_board(
                 gid, board, a.as_of, repo=D.REPO)
+            ghost6_receipts = guard("sim_v7.cli.run", [gid], a.as_of, out_dir=a.out)
+            ghost6_receipt = ghost6_receipts[0]
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
                                 as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
+                                ghost6_recall_receipt=ghost6_receipt, ghost6_recall_out_dir=a.out,
                                 lesson_recall=receipt, require_lesson_recall=True,
                                 forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True,
                                 paired_archive_path=(os.path.join(a.out, f"{gid}.paired-draws.parquet")
