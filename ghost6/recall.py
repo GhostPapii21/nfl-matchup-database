@@ -34,6 +34,7 @@ from ghost6.core import ROOT, BlockedError, content_hash, git_last_commit_time, 
 
 PROTECTED_ENTRYPOINTS = {
     "sim_v7.cli.run": "engines/sim_v7/cli.py (protected 100k sim)",
+    "sim_v7.cli.simulate_game": "engines/sim_v7/cli.py:simulate_game (shared protected callable)",
     "sim.sunday_slate_engine": "sim/sunday_slate_engine.py (blueprint slate + theses)",
     "rico_slips.generate": "rico_slips/generate.py (slip generator)",
     "tools.sunday_sim_orchestrator": "tools/sunday_sim_orchestrator.py",
