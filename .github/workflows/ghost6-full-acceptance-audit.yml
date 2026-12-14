@@ -1,0 +1,35 @@
+name: Ghost6 full acceptance audit
+on:
+  push:
+    branches: [verification/ghost6-full-suite-20261214]
+permissions:
+  contents: read
+jobs:
+  full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [offline, full-pytest, predictive]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-test.txt
+      - name: Execute suite
+        shell: bash
+        run: |
+          set -o pipefail
+          case "${{ matrix.suite }}" in
+            offline) bash scripts/test_offline.sh ;;
+            full-pytest) python -m pytest -q -rs --junitxml=full-results.xml ;;
+            predictive) cd research/ghost6_predictive_intelligence && python -m unittest test_decision.py test_adapters.py test_week14.py test_finish.py ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.suite }}
+          path: full-results.xml
+          if-no-files-found: ignore
