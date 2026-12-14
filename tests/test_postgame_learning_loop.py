@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import urllib.error
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -225,3 +226,11 @@ def test_verified_film_and_memory_can_reach_terminal_cycle_state(fw, monkeypatch
     r = FW.cmd_run(2026, fetch=lambda u: board(), state=fw,
                    runner=lambda cmd: (True, ["verified"]))
     assert r["advanced"]["2026_14_PIT_JAX"]["state"] == "LEARNING_CYCLE_COMPLETE"
+
+
+def test_review_written_when_no_pregame_reads_were_saved():
+    """Week 14 on main had no saved learning-loop reads; every game failed at PROJECTIONS_GRADED."""
+    from postgame_review import game_review as GR
+    E = pd.DataFrame().assign(**{c: np.nan for c in GR.EMPTY_GRADED_COLS})
+    md = GR.game_md("2026_14_NO_CAR", E[E.game_id == "2026_14_NO_CAR"], None, None)
+    assert "No pre-game reads were saved" in md

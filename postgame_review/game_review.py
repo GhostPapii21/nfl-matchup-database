@@ -176,6 +176,10 @@ def graded_reads(season, week, games, files) -> pd.DataFrame:
     return G
 
 
+EMPTY_GRADED_COLS = ["game_id", "source", "player_id", "player", "team", "opp", "market", "line", "proj", "actual",
+                     "played", "side", "read_hit", "proj_side_right", "proj_closer_than_line", "provisional"]
+
+
 def explain(G: pd.DataFrame) -> pd.DataFrame:
     """Attach the play-by-play "why" (attribute.attribute) to every graded read with a player id."""
     if G.empty:
@@ -227,7 +231,7 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
         L.append("**Retro reads:** no engine run was saved before kickoff for this game (its QB was unresolved), so the engines "
                  "and the learned reads were run after the game using only pre-game inputs (play-by-play through the day before, "
                  "saved pre-game FanDuel lines, the QB who was announced as the starter). Treat as a check, not as a read we posted.")
-    gp = lr[lr.played]
+    gp = lr[lr.played.fillna(False).astype(bool)]  # explicit bool mask: an empty float column would select columns
     dirn = gp.proj_side_right.mean() if len(gp) else np.nan
     closer = gp.proj_closer_than_line.mean() if len(gp) else np.nan
     su = lr[lr.side.notna()]
@@ -242,6 +246,10 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
     if packet:
         L.append(f"Packet grade (grading/results/{gid}.md): {packet.get('line', '')}")
     L.append(f"Small sample: one game is {len(gp)} props. It shows what happened, not whether the model has an edge.")
+    if gp.empty and su.empty and cf.empty:
+        L += ["", "No pre-game reads were saved for this game, so there are no props to grade. "
+                  "See the game breakdown (<game>.breakdown.md) for what happened on the field."]
+        return "\n".join(L) + "\n"
 
     def tbl(x, title):
         if x.empty:
@@ -325,6 +333,12 @@ def main(argv=None) -> int:
             raw.write_bytes(gzip.compress(PL._get(PL.ESPN_SUMMARY.format(eid=int(r.espn)), timeout=60)))
     G = graded_reads(s, w, todo, files)
     E = explain(G)
+    missing = [c for c in EMPTY_GRADED_COLS if c not in E.columns]
+    if missing:
+        # no learning-loop reads were saved for these games (only card flags, or nothing): still write the
+        # reviews and say so, instead of failing every game at PROJECTIONS_GRADED
+        print(f"no learning-loop reads for these games; writing reviews without graded props (missing {missing})")
+        E = E.assign(**{c: np.nan for c in missing})
     LESSONS.mkdir(parents=True, exist_ok=True)
     lf = LESSONS / f"{s}_wk{w:02d}_graded.csv"
     old = pd.read_csv(lf) if lf.exists() else pd.DataFrame()
@@ -336,7 +350,7 @@ def main(argv=None) -> int:
         gm = sched[sched.game_id == gid].iloc[0]
         gm = gm if pd.notna(gm.home_score) else None
         (od / f"{gid}.md").write_text(game_md(gid, E[E.game_id == gid], pk, gm))
-        x = E[(E.game_id == gid) & E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & E.played]
+        x = E[(E.game_id == gid) & E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & E.played.fillna(False).astype(bool)]
         print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no live reads")
     # week index
     idx = ["# Week reviews", "", "| game | props graded | right side of line | closer than line | step-ups hit | grade |", "|---|---|---|---|---|---|"]
