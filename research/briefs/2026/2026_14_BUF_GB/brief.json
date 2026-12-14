@@ -1,0 +1,591 @@
+{
+ "game_id": "2026_14_BUF_GB",
+ "made_utc": "2026-12-14T00:06:44+00:00",
+ "board_built_utc": "2026-12-13T23:38:38+00:00",
+ "game": {
+  "game_id": "2026_14_BUF_GB",
+  "season": 2026,
+  "week": 14,
+  "away": "BUF",
+  "home": "GB",
+  "date": "2026-12-13",
+  "weekday": "Sunday",
+  "kickoff_et": "20:20",
+  "slot": "Sunday Night Football",
+  "site": "Home",
+  "stadium_id": "GNB00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 7,
+  "division_game": false,
+  "listed_qbs": {
+   "BUF": "Josh Allen",
+   "GB": "Jordan Love"
+  },
+  "coaches": {
+   "BUF": "Joe Brady",
+   "GB": "Matt LaFleur"
+  }
+ },
+ "implied_points": {
+  "GB": 24.5,
+  "BUF": 27.0
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 2.5,
+  "total": 51.5,
+  "moneyline": {
+   "BUF": -151.0,
+   "GB": 127.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 6.0,
+   "precip_pct_max": 0,
+   "retrieved_utc": "2026-12-13T23:37:46+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 6.0,
+   "precip_pct_max": 0,
+   "summary": "Mostly Clear"
+  },
+  "observed_now": {
+   "station": "KGRB",
+   "at": "2026-12-13T22:53:00+00:00",
+   "text": "",
+   "wind_mph": 3.4
+  }
+ },
+ "inactives_used": {
+  "BUF": [
+   "Skyler Bell",
+   "Greg Rousseau",
+   "Jalon Kilgore",
+   "Jude Bowry",
+   "Landon Jackson"
+  ],
+  "GB": [
+   "Benjamin St-Juste",
+   "Skyy Moore",
+   "MarShawn Lloyd",
+   "Jager Burton",
+   "Aaron Banks",
+   "Donovan Jennings",
+   "Anthony Campbell"
+  ]
+ },
+ "availability": [
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "flag": "QUESTIONABLE",
+   "note": "Questionable (Finger): confirm he is active"
+  },
+  {
+   "team": "GB",
+   "player": "MarShawn Lloyd",
+   "flag": "INACTIVE",
+   "note": "on the game-day inactive list: projection void"
+  }
+ ],
+ "defenses": [
+  {
+   "defense": "GB",
+   "man_rate": 0.135,
+   "zone_rate": 0.784,
+   "two_high_rate": 0.602,
+   "coverage_season": 2026,
+   "blitz_rate": 0.358,
+   "blitz_rank": 10,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 4,
+    "by_week": [
+     0.3,
+     0.33,
+     0.24,
+     0.47,
+     0.17,
+     0.36,
+     0.3,
+     0.33,
+     0.43,
+     0.42
+    ],
+    "low": 0.17,
+    "high": 0.472,
+    "man_rate": 0.152,
+    "pressure_rate": 0.255,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 18,
+   "pass_yards_rank": 10,
+   "wr_rank": 17,
+   "te_rank": 4,
+   "rb_rush_rank": 30,
+   "separation": {
+    "vs_norm_yards": -0.06,
+    "rank": 14,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Keisean Nixon",
+     "pos": "CB",
+     "yards": 244,
+     "targets": 45,
+     "grade": "avoid"
+    },
+    {
+     "player": "Evan Williams",
+     "pos": "S",
+     "yards": 218,
+     "targets": 26,
+     "grade": "target"
+    },
+    {
+     "player": "Brandon Cisse",
+     "pos": "CB",
+     "yards": 194,
+     "targets": 33,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "BUF",
+   "man_rate": 0.194,
+   "zone_rate": 0.736,
+   "two_high_rate": 0.489,
+   "coverage_season": 2026,
+   "blitz_rate": 0.373,
+   "blitz_rank": 6,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 2,
+    "by_week": [
+     0.26,
+     0.18,
+     0.26,
+     0.38,
+     0.25,
+     0.34,
+     0.61,
+     0.12,
+     0.27
+    ],
+    "low": 0.121,
+    "high": 0.613,
+    "man_rate": 0.198,
+    "pressure_rate": 0.327,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 3,
+   "pass_yards_rank": 11,
+   "wr_rank": 4,
+   "te_rank": 30,
+   "rb_rush_rank": 6,
+   "separation": {
+    "vs_norm_yards": -0.23,
+    "rank": 6,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Cole Bishop",
+     "pos": "S",
+     "yards": 263,
+     "targets": 33,
+     "grade": "neutral"
+    },
+    {
+     "player": "Christian Benford",
+     "pos": "CB",
+     "yards": 184,
+     "targets": 37,
+     "grade": "avoid"
+    },
+    {
+     "player": "Davison Igbinosun",
+     "pos": "CB",
+     "yards": 158,
+     "targets": 38,
+     "grade": "avoid"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 55.5,
+   "side": "Under",
+   "p_model": 0.807,
+   "p_market": 0.502,
+   "p_blend": 0.673,
+   "rank_score": 0.643,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Khalil Shakir",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Over",
+   "p_model": 0.646,
+   "p_market": 0.5,
+   "p_blend": 0.575,
+   "rank_score": 0.575,
+   "model_shift_removed": -0.384,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Under",
+   "p_model": 0.648,
+   "p_market": 0.556,
+   "p_blend": 0.603,
+   "rank_score": 0.573,
+   "model_shift_removed": -0.451,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Khalil Shakir",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Over",
+   "p_model": 0.575,
+   "p_market": 0.553,
+   "p_blend": 0.564,
+   "rank_score": 0.564,
+   "model_shift_removed": -0.451,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Tucker Kraft",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.646,
+   "p_market": 0.54,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": -0.451,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "DJ Moore",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.594,
+   "p_market": 0.589,
+   "p_blend": 0.592,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.451,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Christian Watson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.653,
+   "p_market": 0.499,
+   "p_blend": 0.578,
+   "rank_score": 0.548,
+   "model_shift_removed": -0.451,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "James Cook",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.567,
+   "p_market": 0.587,
+   "p_blend": 0.577,
+   "rank_score": 0.547,
+   "model_shift_removed": -0.451,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Keon Coleman",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.599,
+   "p_market": 0.467,
+   "p_blend": 0.534,
+   "rank_score": 0.534,
+   "model_shift_removed": -0.451,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Dalton Kincaid",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.528,
+   "p_market": 0.583,
+   "p_blend": 0.556,
+   "rank_score": 0.526,
+   "model_shift_removed": -0.451,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Christian Watson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 73.5,
+   "side": "Under",
+   "p_model": 0.596,
+   "p_market": 0.504,
+   "p_blend": 0.55,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.384,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 73.5,
+   "side": "Over",
+   "p_model": 0.503,
+   "p_market": 0.503,
+   "p_blend": 0.503,
+   "rank_score": 0.503,
+   "model_shift_removed": -0.384,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.474,
+   "p_market": 0.58,
+   "p_blend": 0.527,
+   "rank_score": 0.497,
+   "model_shift_removed": -0.451,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Tucker Kraft",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 32.5,
+   "side": "Under",
+   "p_model": 0.54,
+   "p_market": 0.498,
+   "p_blend": 0.519,
+   "rank_score": 0.489,
+   "model_shift_removed": -0.384,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Dawson Knox",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.477,
+   "p_market": 0.559,
+   "p_blend": 0.518,
+   "rank_score": 0.488,
+   "model_shift_removed": -0.451,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "James Cook",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 93.5,
+   "side": "Under",
+   "p_model": 0.521,
+   "p_market": 0.5,
+   "p_blend": 0.51,
+   "rank_score": 0.48,
+   "model_shift_removed": 0.0,
+   "books": 9,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Dalton Kincaid",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 36.5,
+   "side": "Under",
+   "p_model": 0.514,
+   "p_market": 0.504,
+   "p_blend": 0.509,
+   "rank_score": 0.479,
+   "model_shift_removed": -0.384,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Savion Williams",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.532,
+   "p_market": 0.481,
+   "p_blend": 0.507,
+   "rank_score": 0.477,
+   "model_shift_removed": -0.451,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "DJ Moore",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 50.5,
+   "side": "Under",
+   "p_model": 0.506,
+   "p_market": 0.5,
+   "p_blend": 0.503,
+   "rank_score": 0.473,
+   "model_shift_removed": -0.384,
+   "books": 9,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 55.5,
+   "side": "Under",
+   "p_model": 0.807,
+   "p_market": 0.502,
+   "p_blend": 0.673,
+   "rank_score": 0.643,
+   "model_shift_removed": 0.0,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "Khalil Shakir",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 41.5,
+   "side": "Over",
+   "p_model": 0.646,
+   "p_market": 0.5,
+   "p_blend": 0.575,
+   "rank_score": 0.575,
+   "model_shift_removed": -0.384,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Under",
+   "p_model": 0.648,
+   "p_market": 0.556,
+   "p_blend": 0.603,
+   "rank_score": 0.573,
+   "model_shift_removed": -0.451,
+   "books": 8,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Tucker Kraft",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.646,
+   "p_market": 0.54,
+   "p_blend": 0.594,
+   "rank_score": 0.564,
+   "model_shift_removed": -0.451,
+   "books": 7,
+   "flags": []
+  },
+  {
+   "team": "BUF",
+   "player": "DJ Moore",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.594,
+   "p_market": 0.589,
+   "p_blend": 0.592,
+   "rank_score": 0.562,
+   "model_shift_removed": -0.451,
+   "books": 6,
+   "flags": []
+  }
+ ]
+}
