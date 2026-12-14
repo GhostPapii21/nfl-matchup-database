@@ -355,6 +355,17 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
     as_of = as_of.tz_localize("UTC") if as_of.tzinfo is None else as_of
     if not as_of < first:
         raise ValueError(f"as_of {as_of} is not before the first kickoff {first}")
+    # Enforce recall inside the callable itself, so direct Python callers cannot bypass the CLI gate.
+    from ghost6.recall import allowed as recall_allowed, guard as recall_guard
+    recall_receipts = recall_guard("sim.sunday_slate_engine", list(games.game_id), as_of, out_dir=out_dir)
+    eligible_ids = recall_allowed(recall_receipts, mode="research_only")  # audit mode never admits blocked games here
+    games = games[games.game_id.isin(eligible_ids)]
+    blocked_ids = [r["game_id"] for r in recall_receipts if r["state"] == "BLOCKED"]
+    if games.empty:
+        raise ValueError(f"mandatory pregame recall blocked every selected game: {blocked_ids}")
+    first = games.kickoff_ts.min()
+    if not as_of < first:
+        raise ValueError(f"as_of {as_of} is not before the first eligible kickoff {first}")
     bp = Blueprint.build(as_of)
     pools = Pools(bp.as_of)
     weather = json.load(open(weather_path)) if weather_path else None
@@ -403,6 +414,12 @@ def generate_sunday_breakdown(week: int, slate_date: str, *, n_sims: int = 2000,
         reports.append(rep)
     out = {"schema": "sunday-breakdown/1", "week": week, "slate_date": slate_date, "created_at": created,
            "as_of": bp.as_of, "max_data_ts": bp.max_data_ts, "n_sims": n_sims,
+           "execution_class": "research_only", "projection_ready": False,
+           "learning_recall": {"receipts": [{"game_id": r["game_id"], "receipt_id": r.get("receipt_id"),
+                                                "state": r["state"], "blockers": r.get("blockers", [])}
+                                               for r in recall_receipts],
+                                "blocked_games": blocked_ids,
+                                "all_selected_games_eligible": not blocked_ids},
            "roster_pull": roster["pulled"].iloc[0] if len(roster) else None,
            "weather_retrieved_utc": (weather or {}).get("retrieved_utc"),
            "blueprint_sources": bp.sources, "reliability_line": _reliability_line(rel_json),
@@ -454,17 +471,10 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-store", action="store_true")
     a = ap.parse_args(argv)
-    # Mandatory Ghost6 recall for every game on this date (receipts in <out>/ghost6_recall/).
-    from ghost6 import schedule as _sched
-    from ghost6.recall import guard
-    _season = int(a.date[:4]) if int(a.date[5:7]) >= 3 else int(a.date[:4]) - 1
-    _day = [g.game_id for g in _sched.season_games(_season, a.week) if g.kickoff_utc
-            and _sched.parse_ts(g.kickoff_utc).astimezone(_sched.ET).date().isoformat() == a.date]
-    guard("sim.sunday_slate_engine", _day, a.as_of, out_dir=a.out)
     rep = generate_sunday_breakdown(a.week, a.date, n_sims=a.n, as_of=a.as_of, weather_path=a.weather,
                                     out_dir=a.out, store=not a.no_store)
     print(f"{len(rep['games'])} games -> {a.out}/BREAKDOWN_WK{a.week}.md")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
