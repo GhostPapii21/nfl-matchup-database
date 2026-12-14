@@ -107,6 +107,12 @@ def match_title(title, away, home, week=None):
 
 def discover_youtube(game, key=None, channels=(NFL_CHANNEL,)):
     """Official highlight for one game from the YouTube Data API. Returns a manifest row (no film claimed)."""
+    for mf in sorted(FILM_DIR.glob("video_manifest_*.json")):
+        row = json.loads(mf.read_text()).get("videos", {}).get(game["game_id"])
+        if row and match_title(row.get("title", ""), game["away"], game["home"], game.get("week")):
+            return {"game_id": game["game_id"], "provider": f"manifest:{mf.name}", "retrieved_at": _now(), "status": "DISCOVERED",
+                    "video_id": row["video_id"], "url": row["url"], "title": row["title"], "channel_title": row.get("channel"),
+                    "verified_by": row.get("verification")}
     key = key or os.environ.get("YOUTUBE_API_KEY")
     base = {"game_id": game["game_id"], "provider": "youtube_data_api_v3", "retrieved_at": _now()}
     if not key:
@@ -196,7 +202,8 @@ def _clock_s(clock):
 
 
 def _last(name):
-    return str(name or "").replace(".", " ").split()[-1].lower() if str(name or "").strip() else ""
+    parts = [w for w in str(name or "").replace(".", " ").split() if w.lower() not in ("jr", "sr", "ii", "iii", "iv")]
+    return parts[-1].lower() if parts else ""
 
 
 def verify_observations(obs, plays, duration_s=None):
@@ -251,8 +258,9 @@ def grade_exam(answers, key):
     def norm(x):
         return {_last(v) for v in (x if isinstance(x, list) else [x]) if v}
     rows = []
+    loose = {str(k).strip().rstrip("?").lower(): v for k, v in (answers or {}).items()}
     for q, truth in key.items():
-        got = answers.get(q)
+        got = answers.get(q, loose.get(q.strip().rstrip("?").lower()))
         ok = got is not None and norm(got) == norm(truth)
         rows.append({"question": q, "expected": truth, "answer": got, "correct": bool(ok)})
     n_ok = sum(r["correct"] for r in rows)

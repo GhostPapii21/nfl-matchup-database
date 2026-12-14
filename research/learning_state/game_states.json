@@ -2435,13 +2435,30 @@
    "espn_id": "401873115",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-14T12:01:11Z",
+    "checked_at": "2026-12-14T15:09:46Z",
+    "external": {
+     "analysts": [
+      {
+       "job_id": "f6b0bfea-9724-46fa-9b09-047453e009d1",
+       "model": "Higgsfield video_analysis (mode=deep, model not disclosed by provider)",
+       "name": "higgsfield_video_analysis",
+       "note": "Third-party video model given the public YouTube URL. Ghost6 did not process frames itself; the provider does not report video tokens, so frame processing is the provider's claim.",
+       "operator": "Claude (Ghost6 thread) via Rico's Higgsfield connector",
+       "watched_at": "2026-12-14T15:06:22Z"
+      }
+     ],
+     "checked_at": "2026-12-14T15:09:46Z",
+     "intake_hash": "d1cc78f6712f952a",
+     "match_rate": 0.96,
+     "status": "EXTERNAL_ANALYST_VERIFIED"
+    },
     "missing": [
-     "YOUTUBE_API_KEY",
      "GEMINI_API_KEY"
     ],
-    "next_retry_at": "2026-12-14T18:01:11Z",
-    "status": "PENDING_NO_CREDENTIAL"
+    "next_retry_at": "2026-12-14T21:09:46Z",
+    "status": "PENDING_NO_CREDENTIAL",
+    "video": "https://www.youtube.com/watch?v=VaFE-c6bhEA",
+    "video_source": "manifest:video_manifest_2026_wk14.json"
    },
    "final_detected_at": "2026-12-14T11:51:46Z",
    "final_source": "espn_scoreboard",
@@ -2528,8 +2545,8 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-14T12:01:11Z",
-     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "last_at": "2026-12-14T15:09:46Z",
+     "learning_status": "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST",
      "ok": true
     }
    }
@@ -2953,6 +2970,16 @@
    "espn": true,
    "new_final": [],
    "owner": "local:vm:5380",
+   "todo": [
+    "2026_14_NO_CAR"
+   ],
+   "week": 14
+  },
+  {
+   "at": "2026-12-14T15:09:43Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:593",
    "todo": [
     "2026_14_NO_CAR"
    ],

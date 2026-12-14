@@ -212,7 +212,7 @@ def receipt(gid, g):
         "breakdown_written": _exists(f"research/game_reviews/{wk}/{gid}.breakdown.md") and in_bd,
         "defense_role_cards_updated": _exists(f"research/defense_role_cards/cards_{s}_wk{w:02d}.json"),
         "usage_reliance_updated": _exists(f"research/usage_reliance/reliance_{s}_wk{w:02d}.json"),
-        "official_video_discovered": film.get("status") not in (None, "NOT_STARTED", "PENDING_NO_CREDENTIAL", "PENDING_NO_VIDEO"),
+        "official_video_discovered": bool(film.get("video")),
         "visual_video_processing_completed": bool(film.get("visual_input_processed")),
         "film_comprehension_verified": film.get("status") == "WATCHED_VERIFIED",
         "film_status": film.get("status"), "film_missing_credentials": film.get("missing"),
@@ -317,8 +317,12 @@ def film_step(gid, g, plays_loader=None):
                          "analysts": [n.get("analyst") for n in ext["notes"]],
                          "match_rate": max((n.get("match_rate") or 0 for n in ext["notes"]), default=None)}
     cfg = FP.configured()
-    if not cfg["discovery"]["ready"] and not cfg["gemini"]["ready"]:
-        f.update(status="PENDING_NO_CREDENTIAL", missing=cfg["discovery"]["missing"] + cfg["gemini"]["missing"],
+    known = FP.discover_youtube({"game_id": gid, "away": gid.split("_")[2], "home": gid.split("_")[3], "week": int(gid.split("_")[1]), "kickoff": ""}, key="") \
+        if not cfg["discovery"]["ready"] else {}
+    if known.get("status") == "DISCOVERED":
+        f.update(video=known["url"], video_source=known["provider"])
+    if not cfg["gemini"]["ready"] and (not cfg["discovery"]["ready"] or known.get("status") == "DISCOVERED"):
+        f.update(status="PENDING_NO_CREDENTIAL", missing=cfg["gemini"]["missing"] + ([] if known.get("status") == "DISCOVERED" else cfg["discovery"]["missing"]),
                  checked_at=iso(now()), next_retry_at=iso(now() + timedelta(hours=6)))
         return f
     _s, w, away, home = gid.split("_")

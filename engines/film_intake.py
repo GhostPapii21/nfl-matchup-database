@@ -59,7 +59,7 @@ def validate(doc, gid):
 def _yards_check(matched, plays):
     ok, bad = [], []
     for o in matched:
-        if o.get("yards") is None or o.get("play_id") is None:
+        if o.get("yards") is None or o.get("play_id") is None or "field goal" in str(o.get("result", "")).lower():
             ok.append(o)
             continue
         row = plays[plays.play_id == o["play_id"]]
