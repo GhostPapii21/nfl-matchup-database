@@ -188,12 +188,31 @@ def backoff(attempts):
 
 def _run(cmd):
     p = subprocess.run([sys.executable, "-m", *cmd], cwd=ROOT, capture_output=True, text=True, timeout=1800)
-    tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
+    tail = (p.stdout + p.stderr).strip().splitlines()[-20:]
     return p.returncode == 0, tail
 
 
 def _exists(rel):
     return (ROOT / rel).exists()
+
+
+def _projection_grade_manifest(gid, season, week):
+    path = ROOT / "research" / "game_reviews" / f"{season}_wk{week:02d}" / f"{gid}.grade.json"
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text())
+        if doc.get("game_id") != gid or doc.get("status") not in {"GRADED", "PARTIALLY_GRADED", "NO_FORECAST_ROWS"}:
+            return None
+        forecast_count = doc.get("forecast_records")
+        graded_count = doc.get("graded_records")
+        if not isinstance(forecast_count, int) or not isinstance(graded_count, int):
+            return None
+        if forecast_count < 0 or graded_count < 0 or graded_count > forecast_count:
+            return None
+        return doc
+    except (OSError, ValueError, TypeError):
+        return None
 
 
 def _persist_ghost6_experience(gid, g, receipt_doc):
@@ -272,7 +291,10 @@ def receipt(gid, g):
         "final_source": g.get("final_source"),
         "play_by_play_ingested": bool(glob.glob(str(ROOT / "data/historical/pbp_log" / s / f"wk{w:02d}" / f"{gid}.*.parquet"))) or _exists(f"data/historical/pbp_log/{s}/wk{w:02d}/wk{w:02d}.nflverse.parquet"),
         "gamebook_ingested": (ROOT / "data/gamebooks" / s / f"wk{w:02d}" / gid).exists(),
-        "projections_graded": _exists(f"research/game_reviews/{wk}/{gid}.md"),
+        "projections_graded": False,
+        "projection_review_complete": False,
+        "forecast_records_available": 0,
+        "forecast_records_graded": 0,
         "breakdown_written": _exists(f"research/game_reviews/{wk}/{gid}.breakdown.md") and in_bd,
         "defense_role_cards_updated": _exists(f"research/defense_role_cards/cards_{s}_wk{w:02d}.json"),
         "usage_reliance_updated": _exists(f"research/usage_reliance/reliance_{s}_wk{w:02d}.json"),
@@ -285,6 +307,12 @@ def receipt(gid, g):
         "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
         "numeric_adaptations_promoted": False,
     }
+    grade = _projection_grade_manifest(gid, s, w)
+    if grade is not None:
+        r["forecast_records_available"] = grade["forecast_records"]
+        r["forecast_records_graded"] = grade["graded_records"]
+        r["projections_graded"] = grade["status"] == "GRADED" and grade["forecast_records"] > 0 and grade["graded_records"] == grade["forecast_records"]
+        r["projection_review_complete"] = grade["status"] in {"GRADED", "NO_FORECAST_ROWS"} and (grade["status"] == "NO_FORECAST_ROWS" or grade["forecast_records"] == grade["graded_records"])
     from tools import verify_durable_store as VDS
     gate = VDS.last_gate()
     r["durable_store_continuity"] = gate.get("continuity_gate", "FAIL")
@@ -294,7 +322,7 @@ def receipt(gid, g):
     r["production_ready"] = False
     r["production_readiness_gate"] = {"status": "NOT_CERTIFIED",
         "reasons": ["projection acceptance, calibration, deployment, and holdout gates are separate"]}
-    stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projections_graded", "breakdown_written"))
+    stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projection_review_complete", "breakdown_written"))
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     try:
         r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
@@ -355,7 +383,7 @@ def advance_week(season, week, gids, games, refreshed, runner=None):
             st = g["steps"].setdefault(name, {"attempts": 0})
             st.update(attempts=st["attempts"] + 1, last_at=iso(now()), tail=tail)
             r = receipt(gid, g)
-            have = {"OFFICIAL_RESULTS_INGESTED": r["play_by_play_ingested"], "PROJECTIONS_GRADED": r["projections_graded"],
+            have = {"OFFICIAL_RESULTS_INGESTED": r["play_by_play_ingested"], "PROJECTIONS_GRADED": r["projection_review_complete"],
                     "BREAKDOWN_WRITTEN": r["breakdown_written"], "MEMORY_UPDATED": r["defense_role_cards_updated"] and r["usage_reliance_updated"]}[name]
             if ok and have:
                 st["ok"] = True
