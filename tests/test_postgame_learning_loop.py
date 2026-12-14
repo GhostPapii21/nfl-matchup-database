@@ -209,3 +209,19 @@ def test_external_notes_need_an_official_link_and_a_named_analyst():
     from engines import film_intake as FI
     errs = FI.validate({"game_id": "g", "analyst": {"name": "x"}, "videos": [{"url": "https://pirate.example/v"}], "observations": [{}]}, "g")
     assert any("official" in e for e in errs) and any("model" in e for e in errs)
+
+
+def test_verified_film_and_memory_can_reach_terminal_cycle_state(fw, monkeypatch):
+    complete = {
+        "official_final_verified": True, "play_by_play_ingested": True,
+        "projections_graded": True, "breakdown_written": True,
+        "defense_role_cards_updated": True, "usage_reliance_updated": True,
+        "film_comprehension_verified": True, "ghost6_memory_persisted": True,
+        "durable_store_continuity": "PASS", "learning_status": "LEARNING_CYCLE_COMPLETE",
+    }
+    monkeypatch.setattr(FW, "receipt", lambda gid, g: complete)
+    monkeypatch.setattr(FW, "film_step", lambda gid, g, loader=None: g["film"].update(
+        status="WATCHED_VERIFIED", complete=True, visual_input_processed=True))
+    r = FW.cmd_run(2026, fetch=lambda u: board(), state=fw,
+                   runner=lambda cmd: (True, ["verified"]))
+    assert r["advanced"]["2026_14_PIT_JAX"]["state"] == "LEARNING_CYCLE_COMPLETE"
