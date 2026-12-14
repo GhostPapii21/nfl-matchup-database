@@ -150,3 +150,37 @@ def test_positional_memory_is_judged_as_it_stood_at_the_cutoff(store):
     assert pos["status"] == "missing"
     assert r["state"] == "RESEARCH_ONLY"
     assert not any("positional_memory" in b for b in r["blockers"])
+
+
+def test_prior_game_experience_recall_is_point_in_time_and_non_numeric(store):
+    store.put("postgame_experience", "NO", {
+        "game_id": "2026_14_NO_CAR",
+        "evidence_hash": "sha256:official-evidence",
+        "learning_status": "STATS_COMPLETE_FILM_PENDING",
+        "activation_status": "episodic_recall_only",
+        "numerical_weight": 0,
+    }, available_at="2026-12-14T20:00:00Z", recorded_at="2026-12-14T20:00:00Z")
+    # Backfilled with an earlier event time, but not actually recorded until after this cutoff.
+    store.put("postgame_experience", "NO", {
+        "game_id": "2026_13_NO_XXX",
+        "evidence_hash": "sha256:late-backfill",
+        "activation_status": "episodic_recall_only",
+        "numerical_weight": 0,
+    }, available_at="2026-12-15T20:00:00Z", recorded_at="2026-12-21T00:00:00Z")
+
+    future = recall.mandatory_recall(
+        "2026_15_NO_TB", "2026-12-20T12:00:00Z",
+        entrypoint="sim_v7.cli.run", store=store,
+    )
+    assert len(future["postgame_experiences"]) == 1
+    episode = future["postgame_experiences"][0]
+    assert episode["game_id"] == "2026_14_NO_CAR"
+    assert episode["evidence_hash"] == "sha256:official-evidence"
+    assert episode["activation_status"] == "episodic_recall_only"
+    assert episode["numerical_weight"] == 0
+
+    at_boundary = recall.mandatory_recall(
+        "2026_15_NO_TB", "2026-12-14T20:00:00Z",
+        entrypoint="sim_v7.cli.run", store=store,
+    )
+    assert at_boundary["postgame_experiences"] == []
