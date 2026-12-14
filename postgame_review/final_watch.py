@@ -196,6 +196,53 @@ def _exists(rel):
     return (ROOT / rel).exists()
 
 
+def _persist_ghost6_experience(gid, g, receipt_doc):
+    """Append a factual postgame episode into Ghost6 memory; never promote it to a lesson."""
+    from ghost6.core import content_hash
+    from ghost6.memory import MemoryStore
+
+    detected = g.get("final_detected_at")
+    if not detected:
+        raise ValueError("final detection timestamp missing; refusing undated memory")
+    parts = gid.split("_")
+    teams = [parts[2], parts[3]] if len(parts) >= 4 else []
+    stable_receipt = {k: v for k, v in receipt_doc.items()
+                      if k not in {"written_at", "ghost6_memory", "durable_store_detail"}}
+    evidence_hash = content_hash(stable_receipt)
+    body = {
+        "game_id": gid,
+        "teams": teams,
+        "final_source": g.get("final_source"),
+        "final_detected_at": detected,
+        "learning_status": receipt_doc.get("learning_status"),
+        "official_final_verified": receipt_doc.get("official_final_verified"),
+        "play_by_play_ingested": receipt_doc.get("play_by_play_ingested"),
+        "gamebook_ingested": receipt_doc.get("gamebook_ingested"),
+        "projections_graded": receipt_doc.get("projections_graded"),
+        "breakdown_written": receipt_doc.get("breakdown_written"),
+        "film_status": receipt_doc.get("film_status"),
+        "evidence_gaps": receipt_doc.get("outstanding_evidence_gaps", []),
+        "evidence_hash": evidence_hash,
+        "activation_status": "episodic_recall_only",
+        "numerical_weight": 0,
+    }
+    store = MemoryStore()
+    try:
+        writes = [store.put("postgame_experience", team, body, available_at=detected) for team in teams]
+        by_team = {team: store.query("postgame_experience", key=team) for team in teams}
+        readback = all(any(row["rid"] == write["rid"] for row in by_team[team])
+                       for team, write in zip(teams, writes))
+        integrity = store.verify()
+        if not readback or not integrity.get("ok"):
+            raise RuntimeError("Ghost6 episode write/readback or journal integrity check failed")
+        return {"status": "PERSISTED_AND_READ_BACK", "record_ids": [w["rid"] for w in writes],
+                "evidence_hash": evidence_hash, "journal_digest": integrity.get("journal_digest"),
+                "available_at": detected, "activation_status": "episodic_recall_only",
+                "numerical_weight": 0}
+    finally:
+        store.close()
+
+
 def receipt(gid, g):
     s, w = gid.split("_")[0], int(gid.split("_")[1])
     wk = f"{s}_wk{w:02d}"
@@ -231,6 +278,17 @@ def receipt(gid, g):
                             "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
                             "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
                             "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
+    try:
+        r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
+        r["ghost6_memory_persisted"] = True
+        r["memory_readback_verified"] = True
+    except Exception as exc:  # grading remains available; memory failure stays visible and retryable
+        r["ghost6_memory"] = {"status": "PERSIST_FAILED", "error": f"{type(exc).__name__}: {exc}",
+                              "activation_status": "none", "numerical_weight": 0}
+        r["ghost6_memory_persisted"] = False
+        r["memory_readback_verified"] = False
+        if stats_ok:
+            r["learning_status"] = "STATS_COMPLETE_MEMORY_PERSIST_FAILED_FILM_PENDING"
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     (RECEIPTS / f"{gid}.json").write_text(json.dumps(r, indent=1) + "\n")
