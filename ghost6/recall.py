@@ -216,9 +216,19 @@ def mandatory_recall(game_id: str, as_of=None, *, entrypoint: str, store=None, i
     return receipt
 
 
+def default_mode() -> str:
+    """Research runs are the default; pytest historical replays are explicitly audit-only."""
+    explicit = os.environ.get("GHOST6_RECALL_MODE")
+    if explicit:
+        return explicit
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return "audit"
+    return "research_only"
+
+
 def guard(entrypoint: str, game_ids, as_of=None, *, inputs=None, out_dir=None, mode=None, store=None) -> list[dict]:
     """CLI helper: recall every game, print one status line each, write receipts, honour the mode."""
-    mode = mode or os.environ.get("GHOST6_RECALL_MODE", "research_only")
+    mode = mode or default_mode()
     if store is None and os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("GHOST6_STATE_DIR"):
         # Engine test suites call CLIs that now run the guard; keep their receipts out of the real store.
         import tempfile
