@@ -84,6 +84,21 @@ def test_failed_step_retries_with_backoff_then_dead_letters(fw):
     assert FW.backoff(1).total_seconds() == 600 and FW.backoff(20).total_seconds() == 720 * 60
 
 
+
+
+def test_successful_retry_clears_stale_error(fw):
+    # A failed first attempt is retained until all statistical artifacts succeed.
+    FW.cmd_run(2026, fetch=lambda u: board(), state=fw, runner=lambda cmd: (False, ["temporary failure"]))
+    doc = json.loads(fw.read_text())
+    assert "last_error" in doc["games"]["2026_14_PIT_JAX"]
+    doc["games"]["2026_14_PIT_JAX"].pop("next_retry_at", None)  # retry is due
+    fw.write_text(json.dumps(doc))
+
+    result = FW.cmd_run(2026, fetch=lambda u: board(), state=fw, runner=lambda cmd: (True, ["recovered"]))
+    recovered = json.loads(fw.read_text())["games"]["2026_14_PIT_JAX"]
+    assert result["advanced"]["2026_14_PIT_JAX"]["state"] == "STATS_LEARNING_COMPLETE"
+    assert "last_error" not in recovered
+
 def test_lease_held_by_other_environment_blocks_double_grading(fw):
     FW.cmd_run(2026, fetch=lambda u: board("STATUS_IN_PROGRESS", False), state=fw, runner=lambda cmd: (True, []))
     doc = json.loads(fw.read_text())
