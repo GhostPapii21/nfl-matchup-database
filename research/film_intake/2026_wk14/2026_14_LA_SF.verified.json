@@ -1,0 +1,359 @@
+{
+ "game_id": "2026_14_LA_SF",
+ "checked_at": "2026-12-14T22:49:12Z",
+ "status": "EXTERNAL_ANALYST_UNVERIFIED",
+ "film_source": "external_analyst",
+ "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_LA_SF.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "title": "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=zxG1F_ojnfU"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 11,
+   "matched": 10,
+   "quarantined": 1,
+   "match_rate": 0.91,
+   "quarantine_reasons": [
+    "no play with that player matched on quarter + clock within 30 s"
+   ],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was LA's most targeted receiver?",
+      "expected": "T.Higbee",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was SF's most targeted receiver?",
+      "expected": "D.Samuel",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "D.Samuel",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "G.Kittle",
+       "K.Black",
+       "K.Juszczyk"
+      ],
+      "answer": [],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 50.5,
+     "video_end_s": 58.0,
+     "quarter": 1,
+     "game_clock": "7:39",
+     "down_distance": null,
+     "offense": "LA",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'27 YD ATTEMPT' 4th & GOAL at 7:39 Q1, K #19 BRANDON MCMANUS graphic",
+      "LA 0 -> 3 at 7:35"
+     ],
+     "inferred": [
+      "red-zone drive stalled at the goal line"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 421
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 85.0,
+     "video_end_s": 89.5,
+     "quarter": 1,
+     "game_clock": "4:21",
+     "down_distance": "3RD&2",
+     "offense": "SF",
+     "ball_carrier_or_target": "George Kittle",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown catch in the corner",
+     "yards": null,
+     "visible": [
+      "SF 3rd & 2 at 4:19 Q1 (B. PURDY 5/6 80 yds)",
+      "SF receiver catching in the end-zone corner with an LA defender on him at 4:16",
+      "SF #85 (KITTLE nameplate) and #23 (MCCAFFREY nameplate) celebrating at 4:15",
+      "SF 0 -> 7 by 2:50; Purdy graphic later shows 1 TD"
+     ],
+     "inferred": [
+      "3rd-down TD pass, catcher most likely #85 Kittle (celebrating first), not certain from the stills",
+      "SF #85 identified as George Kittle from jersey nameplate"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 646
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 110.5,
+     "video_end_s": 122.5,
+     "quarter": 1,
+     "game_clock": "2:47",
+     "down_distance": "3RD&8",
+     "offense": "LA",
+     "ball_carrier_or_target": "Tyler Higbee",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "3rd & 8 converted",
+     "yards": null,
+     "visible": [
+      "LA 3rd & 8 at 2:43 Q1 (M. STAFFORD 2/4 11 yds)",
+      "LA #89 (HIGBEE nameplate) signaling first down at 2:37 on 1st & 10"
+     ],
+     "inferred": [
+      "catch by Higbee for the conversion",
+      "LA #89 identified as Tyler Higbee from jersey nameplate"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 764
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 134.5,
+     "video_end_s": 137.5,
+     "quarter": 2,
+     "game_clock": "15:00",
+     "down_distance": "4TH&9",
+     "offense": "LA",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'29 YD ATTEMPT' at 15:00 Q2",
+      "LA 3 -> 6 at 14:56"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 919
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 163.0,
+     "video_end_s": 163.0,
+     "quarter": 2,
+     "game_clock": "7:04",
+     "down_distance": null,
+     "offense": "SF",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "SF 2nd & GOAL at 7:07 Q2 (PURDY 8/9 116 yds 1 TD)",
+      "SF 7 -> 14 by 5:36; Purdy graphic 9/10 121 yds 2 TD by 1:58"
+     ],
+     "inferred": [
+      "short TD pass, catcher not identifiable in the frames"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 1285
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 206.5,
+     "video_end_s": 208.0,
+     "quarter": 2,
+     "game_clock": "1:15",
+     "down_distance": "1ST&10",
+     "offense": "SF",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "sideline catch",
+     "yards": null,
+     "visible": [
+      "SF 1st & 10 at 1:19 Q2 (PURDY 10/11 139 yds 2 TD)",
+      "SF receiver tackled out of bounds on the SF sideline at 1:15"
+     ],
+     "inferred": [
+      "completion; 'MIKE EVANS 40 catches 640 yds 4 TD' graphic shown at 1:23, catcher not readable"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.35,
+     "play_id": 1626
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 241.0,
+     "video_end_s": 241.0,
+     "quarter": 3,
+     "game_clock": "12:41",
+     "down_distance": "1ST&10",
+     "offense": "SF",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "run stopped",
+     "yards": null,
+     "visible": [
+      "SF 2nd & 5 at 12:47 Q3 (PURDY 14/18 191 yds 2 TD)",
+      "LA #90 and #5 on the ball carrier at 12:43, SF back to 1st & 10 at 12:41"
+     ],
+     "inferred": [
+      "run gains the first down or close to it"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.3,
+     "play_id": 1935
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 275.5,
+     "video_end_s": 275.5,
+     "quarter": 3,
+     "game_clock": "4:21",
+     "down_distance": "4TH&18",
+     "offense": "LA",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'49 YD ATTEMPT' 4th & 18 at 4:21 Q3 (McManus 2/2 graphic)",
+      "LA 6 -> 9 at 4:13"
+     ],
+     "inferred": [
+      "drive stalled after losing yards"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 2486
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 296.5,
+     "video_end_s": 298.0,
+     "quarter": 4,
+     "game_clock": "10:14",
+     "down_distance": "4TH&16",
+     "offense": "SF",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'42 YD ATTEMPT' 4th & 16 at 10:14 Q4",
+      "SF 24 -> 27 at 10:07"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 2872
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+     "video_start_s": 322.0,
+     "video_end_s": 323.5,
+     "quarter": 4,
+     "game_clock": "2:24",
+     "down_distance": null,
+     "offense": "LA",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'33 YD ATTEMPT' 4th & GOAL at 2:24 Q4",
+      "LA 9 -> 12 ('+3') at 2:20"
+     ],
+     "inferred": [
+      "second LA red-zone trip ending in a field goal"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 3399
+    }
+   ]
+  }
+ ],
+ "exam_questions": [
+  "Who was LA's most targeted receiver?",
+  "Who was SF's most targeted receiver?",
+  "Which player made the longest play from scrimmage?",
+  "Which players scored touchdowns?"
+ ]
+}
