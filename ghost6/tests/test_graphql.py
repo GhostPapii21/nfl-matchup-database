@@ -151,6 +151,16 @@ def test_recall_preflight_does_not_persist(store):
     assert store.query("recall_receipt") == []
 
 
+def test_recall_preflight_exposes_prior_game_episodes(store):
+    store.put("postgame_experience", "NO", {"game_id": "2026_14_NO_CAR", "evidence_hash": "sha256:x",
+                                            "activation_status": "episodic_recall_only", "numerical_weight": 0},
+              available_at="2026-12-14T20:00:00Z", recorded_at="2026-12-14T20:00:00Z")
+    r = run(store, '{ recallPreflight(gameId: "2026_15_NO_TB", asOf: "2026-12-20T12:00:00Z") { postgameExperiences } }')
+    eps = r["data"]["recallPreflight"]["postgameExperiences"]
+    assert [e["game_id"] for e in eps] == ["2026_14_NO_CAR"]
+    assert eps[0]["activation_status"] == "episodic_recall_only" and eps[0]["numerical_weight"] == 0
+
+
 def test_manifest_lists_orphans(store):
     r = run(store, "{ intelligenceManifest(first: 100) { totalCount edges { node { artifactId exists orphaned } } } }")
     nodes = {e["node"]["artifactId"]: e["node"] for e in r["data"]["intelligenceManifest"]["edges"]}
