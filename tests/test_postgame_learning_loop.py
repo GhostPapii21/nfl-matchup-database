@@ -225,3 +225,37 @@ def test_verified_film_and_memory_can_reach_terminal_cycle_state(fw, monkeypatch
     r = FW.cmd_run(2026, fetch=lambda u: board(), state=fw,
                    runner=lambda cmd: (True, ["verified"]))
     assert r["advanced"]["2026_14_PIT_JAX"]["state"] == "LEARNING_CYCLE_COMPLETE"
+
+
+def test_empty_or_malformed_forecast_inputs_do_not_crash_game_grading(tmp_path, capsys):
+    from postgame_review import game_review as GR
+
+    empty = GR.graded_reads(2026, 14, ["2026_14_PIT_JAX"], {})
+    assert empty.empty and "game_id" in empty.columns
+    assert GR.explain(empty).empty
+
+    malformed = tmp_path / "bad-live-reads.csv"
+    malformed.write_text("player,market,line\\nExample,receiving_yards,40\\n")
+    skipped = GR.graded_reads(2026, 14, ["2026_14_PIT_JAX"], {"live_reads": malformed})
+    assert skipped.empty and "game_id" in skipped.columns
+    assert "PROJECTION_INPUT_REJECTED" in capsys.readouterr().out
+
+
+def test_postgame_grade_manifest_distinguishes_no_forecast_rows(tmp_path, monkeypatch):
+    manifest = tmp_path / "research" / "game_reviews" / "2026_wk14" / "2026_14_PIT_JAX.grade.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({
+        "schema": "postgame-projection-grade/1",
+        "game_id": "2026_14_PIT_JAX",
+        "status": "NO_FORECAST_ROWS",
+        "forecast_records": 0,
+        "graded_records": 0,
+    }))
+    monkeypatch.setattr(FW, "ROOT", tmp_path)
+    result = FW._projection_grade_manifest("2026_14_PIT_JAX", 2026, 14)
+    assert result["status"] == "NO_FORECAST_ROWS"
+    assert result["forecast_records"] == result["graded_records"] == 0
+
+    manifest.write_text(json.dumps({"game_id": "2026_14_OTHER", "status": "GRADED",
+                                    "forecast_records": 1, "graded_records": 1}))
+    assert FW._projection_grade_manifest("2026_14_PIT_JAX", 2026, 14) is None
