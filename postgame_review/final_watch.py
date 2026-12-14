@@ -221,8 +221,14 @@ def receipt(gid, g):
         "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
         "numeric_adaptations_promoted": False,
     }
+    from tools import verify_durable_store as VDS
+    gate = VDS.last_gate()
+    r["durable_store_continuity"] = gate.get("continuity_gate", "FAIL")
+    r["durable_store_detail"] = {k: v for k, v in gate.items() if k != "continuity_gate"}
+    r["production_ready"] = r["durable_store_continuity"] == "PASS"
     stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projections_graded", "breakdown_written"))
-    r["learning_status"] = ("COMPLETE" if stats_ok and r["film_comprehension_verified"] else
+    r["learning_status"] = ("COMPLETE" if stats_ok and r["film_comprehension_verified"] and r["production_ready"] else
+                            "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
                             "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
                             "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]

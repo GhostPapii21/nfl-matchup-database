@@ -164,6 +164,21 @@ def test_durable_store_reports_unproven_without_token(tmp_path, monkeypatch):
     VDS.mark("render")
     out = VDS.check("github", token_present=True)
     assert out["render_to_github"].startswith("PASS")
+    # cross-provider alone is not enough: own restart persistence is still unproven -> gate FAILs
+    assert out["continuity_gate"] == "FAIL" and out["production_ready"] is False
+    assert VDS.main(["check", "--env", "github", "--strict"]) == 1
+    VDS.mark("github")
+    out = VDS.check("github", token_present=True, record=True)
+    assert out["continuity_gate"] == "PASS" and VDS.last_gate()["continuity_gate"] == "PASS"
+
+
+def test_receipt_never_claims_complete_while_continuity_unproven(tmp_path, monkeypatch):
+    monkeypatch.setattr(VDS, "CONT", tmp_path / "c.json")
+    monkeypatch.setattr(FW, "RECEIPTS", tmp_path / "receipts")
+    g = {"final_source": "espn", "film": {"status": "WATCHED_VERIFIED", "visual_input_processed": True}}
+    r = FW.receipt("2026_14_NO_CAR", g)
+    assert r["durable_store_continuity"] == "FAIL" and r["production_ready"] is False
+    assert r["learning_status"] != "COMPLETE"
 
 
 def test_external_analyst_notes_are_checked_not_trusted(tmp_path):
