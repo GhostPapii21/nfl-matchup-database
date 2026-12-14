@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-14T15:07:59+00:00",
+ "retrieved_utc": "2026-12-14T22:37:30+00:00",
  "source": "api.weather.gov (US National Weather Service), hourly forecast + gridpoint raw layers",
  "games": {
   "2026_14_MIN_NE": {
@@ -181,20 +181,20 @@
     "status": "OK",
     "source": "US National Weather Service hourly forecast",
     "url": "https://api.weather.gov/gridpoints/JAX/66,64/forecast/hourly",
-    "retrieved_utc": "2026-12-14T15:08:03+00:00",
+    "retrieved_utc": "2026-12-14T22:37:35+00:00",
     "kickoff_utc": "2026-12-15T01:15:00+00:00",
     "roof": "outdoors",
     "at_kickoff": {
      "temp_f": 68,
-     "wind_mph": 10.0,
-     "wind_dir": "SW",
-     "precip_chance_pct": 100,
-     "summary": "Showers And Thunderstorms"
+     "wind_mph": 12.0,
+     "wind_dir": "S",
+     "precip_chance_pct": 59,
+     "summary": "Showers And Thunderstorms Likely"
     },
     "during_game": {
-     "temp_f_min": 66,
-     "wind_mph_max": 10.0,
-     "precip_chance_pct_max": 100
+     "temp_f_min": 67,
+     "wind_mph_max": 12.0,
+     "precip_chance_pct_max": 71
     },
     "flags": [
      "PRECIP_50_PLUS"
@@ -202,16 +202,16 @@
    },
    "gridpoint": {
     "url": "https://api.weather.gov/gridpoints/JAX/66,64",
-    "sustained_wind_mph_max": 10.4,
-    "gust_mph_max": 16.1,
+    "sustained_wind_mph_max": 12.7,
+    "gust_mph_max": 17.3,
     "wind_dir_deg": [
+     210,
+     200,
      220,
-     230,
-     250,
-     220
+     210
     ],
-    "qpf_mm_total": 21.08,
-    "humidity_pct_max": 97
+    "qpf_mm_total": 15.24,
+    "humidity_pct_max": 100
    },
    "applied_adjustment": "none (no validated effect below 15 mph sustained)"
   }

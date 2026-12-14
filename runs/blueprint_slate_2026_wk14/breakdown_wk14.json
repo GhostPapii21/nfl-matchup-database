@@ -2,12 +2,26 @@
  "schema": "sunday-breakdown/1",
  "week": 14,
  "slate_date": "2026-12-14",
- "created_at": "2026-12-14T15:08:23+00:00",
- "as_of": "2026-12-14T15:08:05.086114+00:00",
+ "created_at": "2026-12-14T22:37:51+00:00",
+ "as_of": "2026-12-14T22:37:35.972686+00:00",
  "max_data_ts": "2026-12-14T05:50:00+00:00",
  "n_sims": 2000,
- "roster_pull": "roster_weekly_2026_pulled_20261214T0940Z.parquet",
- "weather_retrieved_utc": "2026-12-14T15:07:59+00:00",
+ "execution_class": "research_only",
+ "projection_ready": false,
+ "learning_recall": {
+  "receipts": [
+   {
+    "game_id": "2026_14_PIT_JAX",
+    "receipt_id": "4bfafec7a9e7ebff5f8b54609ba08bc31f51813ff664b41ec03b56ecefbdf2b4",
+    "state": "READY",
+    "blockers": []
+   }
+  ],
+  "blocked_games": [],
+  "all_selected_games_eligible": true
+ },
+ "roster_pull": "roster_weekly_2026_pulled_20261214T2122Z.parquet",
+ "weather_retrieved_utc": "2026-12-14T22:37:30+00:00",
  "blueprint_sources": {
   "season": 2026,
   "plays_season": 36071,
@@ -53,14 +67,14 @@
    "away": "PIT",
    "kickoff_ts": "2026-12-15 01:15:00+00:00",
    "spread_for": {
-    "JAX": -6.0,
-    "PIT": 6.0
+    "JAX": -5.5,
+    "PIT": 5.5
    },
    "total": 37.5,
-   "wind_mph": 10.0,
+   "wind_mph": 12.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-14T15:07:59+00:00",
+    "retrieved_at": "2026-12-14T22:37:30+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -68,13 +82,13 @@
     "indoor": false,
     "roof_status": "outdoors",
     "surface": "grass",
-    "wind_mph_max": 10.0,
-    "gust_mph_max": 16.1,
-    "grid_sustained_wind_mph_max": 10.4,
-    "temperature_f_min": 66,
-    "precipitation_chance_pct_max": 100,
-    "qpf_mm_total": 21.08,
-    "humidity_pct_max": 97,
+    "wind_mph_max": 12.0,
+    "gust_mph_max": 17.3,
+    "grid_sustained_wind_mph_max": 12.7,
+    "temperature_f_min": 67,
+    "precipitation_chance_pct_max": 71,
+    "qpf_mm_total": 15.24,
+    "humidity_pct_max": 100,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -119,7 +133,7 @@
       "p75": 61.0,
       "mean": 56.38
      },
-     "implied_total_market": 21.8,
+     "implied_total_market": 21.5,
      "mechanisms": {
       "blitz_rate_faced": {
        "p25": 0.3,
@@ -190,7 +204,7 @@
       "p75": 60.0,
       "mean": 55.49
      },
-     "implied_total_market": 15.8,
+     "implied_total_market": 16.0,
      "mechanisms": {
       "blitz_rate_faced": {
        "p25": 0.3,

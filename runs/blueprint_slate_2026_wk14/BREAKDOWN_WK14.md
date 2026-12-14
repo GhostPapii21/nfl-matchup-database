@@ -1,6 +1,6 @@
 # Week 14 Sunday slate breakdown (2026-12-14)
 
-Built 2026-12-14T15:08:23+00:00 from data through 2026-12-14T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-14T22:37:51+00:00 from data through 2026-12-14T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -10,13 +10,13 @@ Built 2026-12-14T15:08:23+00:00 from data through 2026-12-14T05:50:00+00:00 (eve
 
 ## PIT @ JAX
 
-**Weather:** NWS forecast; wind 10.0 mph, gust 16.1 mph, temperature low 66 F, precipitation chance 100%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 12.0 mph, gust 17.3 mph, temperature low 67 F, precipitation chance 71%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: JAX -6.0, total 37.5. Wind: 10.0 mph (NWS forecast).
-- PIT: sim points 17 / 21 / 28 (market implied 15.8), plays 51 / 55 / 60, 3rd-down conv 37%, three-and-out rate 25%.
-- JAX: sim points 17 / 23 / 28 (market implied 21.8), plays 52 / 57 / 61, 3rd-down conv 37%, three-and-out rate 24%.
+- Market: JAX -5.5, total 37.5. Wind: 12.0 mph (NWS forecast).
+- PIT: sim points 17 / 21 / 28 (market implied 16.0), plays 51 / 55 / 60, 3rd-down conv 37%, three-and-out rate 25%.
+- JAX: sim points 17 / 23 / 28 (market implied 21.5), plays 52 / 57 / 61, 3rd-down conv 37%, three-and-out rate 24%.
 
 ### Trench, blitz and QB pressure battle
 
