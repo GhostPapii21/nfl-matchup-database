@@ -1,0 +1,966 @@
+{
+ "game_id": "2026_14_KC_CIN",
+ "week": 14,
+ "sides": [
+  {
+   "offense": "KC",
+   "defense": "CIN",
+   "defense_role_recall": {
+    "defense": "CIN",
+    "offense": "KC",
+    "week": 14,
+    "card_as_of_week": 13,
+    "recalled": [],
+    "rejected": [],
+    "tertiary_option": {
+     "rule": "best of WR3/TE1/TE2 vs own norm per game (the third read, whoever it was)",
+     "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "best_vs_norm": [
+      1.5,
+      5.6,
+      28.4,
+      -5.4,
+      6.8
+     ],
+     "games_over_norm": 4,
+     "leak": false
+    },
+    "rb_room_last5": {
+     "games": 5,
+     "rush_yards_pg": 66.2,
+     "rec_yards_pg": 34.8,
+     "combined_pg": 101.0,
+     "note": "RB1+RB2 by pregame role only; other backs are not counted"
+    },
+    "use": "recall only; no projection weight"
+   },
+   "defense_top2_vs_rest": {
+    "games_share_shifted_to_rest": 0,
+    "games_top2_squeezed_40": 0,
+    "share_shift_pattern": false,
+    "of": 5
+   },
+   "offense_role_holders": [
+    {
+     "role": "WR1",
+     "name": "Xavier Worthy",
+     "prior_target_share": 0.158,
+     "prior_rec_avg": 30.9,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR2",
+     "name": "Rashee Rice",
+     "prior_target_share": 0.145,
+     "prior_rec_avg": 55.3,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR3",
+     "name": "Josh Downs",
+     "prior_target_share": 0.062,
+     "prior_rec_avg": 52.8,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR4",
+     "name": "Cyrus Allen",
+     "prior_target_share": 0.06,
+     "prior_rec_avg": 18.4,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR5",
+     "name": "Andrew Armstrong",
+     "prior_target_share": 0.016,
+     "prior_rec_avg": 14.8,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE1",
+     "name": "Travis Kelce",
+     "prior_target_share": 0.184,
+     "prior_rec_avg": 55.9,
+     "prior_rush_avg": 0.1,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE2",
+     "name": "Noah Gray",
+     "prior_target_share": 0.081,
+     "prior_rec_avg": 21.2,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE3",
+     "name": "Jake Briningstool",
+     "prior_target_share": 0.018,
+     "prior_rec_avg": 7.6,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE4",
+     "name": "John FitzPatrick",
+     "prior_target_share": 0.0,
+     "prior_rec_avg": NaN,
+     "prior_rush_avg": NaN,
+     "new": true,
+     "roster_week": 14
+    },
+    {
+     "role": "RB1",
+     "name": "Kenneth Walker III",
+     "prior_target_share": 0.101,
+     "prior_rec_avg": 23.6,
+     "prior_rush_avg": 103.6,
+     "new": false,
+     "roster_week": 14
+    }
+   ],
+   "offense_reliance": {
+    "q4_targets": [
+     {
+      "player": "R.Rice",
+      "n": 5,
+      "share": 0.147,
+      "caught": 4,
+      "yards": 81
+     },
+     {
+      "player": "X.Worthy",
+      "n": 5,
+      "share": 0.147,
+      "caught": 2,
+      "yards": 27
+     },
+     {
+      "player": "C.Allen",
+      "n": 5,
+      "share": 0.147,
+      "caught": 3,
+      "yards": 33
+     },
+     {
+      "player": "T.Kelce",
+      "n": 4,
+      "share": 0.118,
+      "caught": 2,
+      "yards": 13
+     },
+     {
+      "player": "E.Johnson",
+      "n": 4,
+      "share": 0.118,
+      "caught": 4,
+      "yards": 31
+     }
+    ],
+    "q4_carries": [
+     {
+      "player": "E.Johnson",
+      "n": 21,
+      "share": 0.477,
+      "caught": 0,
+      "yards": 115
+     },
+     {
+      "player": "K.Walker",
+      "n": 10,
+      "share": 0.227,
+      "caught": 0,
+      "yards": 40
+     },
+     {
+      "player": "J.Ott",
+      "n": 7,
+      "share": 0.159,
+      "caught": 0,
+      "yards": 28
+     },
+     {
+      "player": "P.Mahomes",
+      "n": 3,
+      "share": 0.068,
+      "caught": 0,
+      "yards": 20
+     },
+     {
+      "player": "N.Carter",
+      "n": 3,
+      "share": 0.068,
+      "caught": 0,
+      "yards": 9
+     }
+    ],
+    "q4_by_score_state": {
+     "trail_9plus": [
+      {
+       "player": "T.Kelce",
+       "kind": "target",
+       "n": 3,
+       "share": 0.33
+      },
+      {
+       "player": "K.Walker",
+       "kind": "carry",
+       "n": 2,
+       "share": 0.5
+      },
+      {
+       "player": "P.Mahomes",
+       "kind": "carry",
+       "n": 2,
+       "share": 0.5
+      },
+      {
+       "player": "E.Johnson",
+       "kind": "target",
+       "n": 2,
+       "share": 0.22
+      }
+     ],
+     "trail_1_8": [
+      {
+       "player": "K.Walker",
+       "kind": "carry",
+       "n": 10,
+       "share": 1.0
+      },
+      {
+       "player": "C.Allen",
+       "kind": "target",
+       "n": 2,
+       "share": 0.22
+      },
+      {
+       "player": "T.Kelce",
+       "kind": "target",
+       "n": 2,
+       "share": 0.22
+      },
+      {
+       "player": "K.Walker",
+       "kind": "target",
+       "n": 2,
+       "share": 0.22
+      }
+     ],
+     "tied": [
+      {
+       "player": "K.Walker",
+       "kind": "carry",
+       "n": 10,
+       "share": 0.59
+      },
+      {
+       "player": "T.Kelce",
+       "kind": "target",
+       "n": 5,
+       "share": 0.25
+      },
+      {
+       "player": "E.Johnson",
+       "kind": "carry",
+       "n": 4,
+       "share": 0.24
+      },
+      {
+       "player": "K.Walker",
+       "kind": "target",
+       "n": 4,
+       "share": 0.2
+      }
+     ],
+     "lead_1_8": [
+      {
+       "player": "K.Walker",
+       "kind": "carry",
+       "n": 16,
+       "share": 0.89
+      },
+      {
+       "player": "R.Rice",
+       "kind": "target",
+       "n": 5,
+       "share": 0.33
+      },
+      {
+       "player": "N.Gray",
+       "kind": "target",
+       "n": 2,
+       "share": 0.13
+      },
+      {
+       "player": "P.Mahomes",
+       "kind": "carry",
+       "n": 2,
+       "share": 0.11
+      }
+     ],
+     "lead_9plus": [
+      {
+       "player": "E.Johnson",
+       "kind": "carry",
+       "n": 26,
+       "share": 0.53
+      },
+      {
+       "player": "K.Walker",
+       "kind": "carry",
+       "n": 11,
+       "share": 0.22
+      },
+      {
+       "player": "J.Ott",
+       "kind": "carry",
+       "n": 7,
+       "share": 0.14
+      },
+      {
+       "player": "E.Johnson",
+       "kind": "target",
+       "n": 6,
+       "share": 0.18
+      }
+     ]
+    },
+    "red_zone_targets": [
+     {
+      "player": "K.Walker",
+      "rz": 9,
+      "inside5": 2,
+      "tds": 3
+     },
+     {
+      "player": "R.Rice",
+      "rz": 9,
+      "inside5": 1,
+      "tds": 2
+     },
+     {
+      "player": "X.Worthy",
+      "rz": 9,
+      "inside5": 2,
+      "tds": 2
+     },
+     {
+      "player": "T.Kelce",
+      "rz": 6,
+      "inside5": 0,
+      "tds": 3
+     },
+     {
+      "player": "J.Downs",
+      "rz": 4,
+      "inside5": 0,
+      "tds": 1
+     }
+    ],
+    "red_zone_carries": [
+     {
+      "player": "K.Walker",
+      "rz": 35,
+      "inside5": 16,
+      "tds": 5
+     },
+     {
+      "player": "E.Johnson",
+      "rz": 13,
+      "inside5": 2,
+      "tds": 3
+     },
+     {
+      "player": "P.Mahomes",
+      "rz": 3,
+      "inside5": 1,
+      "tds": 1
+     },
+     {
+      "player": "T.Kelce",
+      "rz": 1,
+      "inside5": 1,
+      "tds": 1
+     },
+     {
+      "player": "J.Fields",
+      "rz": 1,
+      "inside5": 0,
+      "tds": 0
+     }
+    ],
+    "touchdowns": [
+     {
+      "player": "K.Walker",
+      "tds": 12,
+      "games_with_td": 6,
+      "td_rate_per_game": 0.5,
+      "multi_td_games": 5,
+      "from_inside5": 6
+     },
+     {
+      "player": "E.Johnson",
+      "tds": 6,
+      "games_with_td": 5,
+      "td_rate_per_game": 0.42,
+      "multi_td_games": 1,
+      "from_inside5": 2
+     },
+     {
+      "player": "T.Kelce",
+      "tds": 5,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.33,
+      "multi_td_games": 1,
+      "from_inside5": 1
+     },
+     {
+      "player": "T.Thornton",
+      "tds": 2,
+      "games_with_td": 1,
+      "td_rate_per_game": 0.08,
+      "multi_td_games": 1,
+      "from_inside5": 1
+     },
+     {
+      "player": "X.Worthy",
+      "tds": 2,
+      "games_with_td": 2,
+      "td_rate_per_game": 0.17,
+      "multi_td_games": 0,
+      "from_inside5": 1
+     },
+     {
+      "player": "R.Rice",
+      "tds": 2,
+      "games_with_td": 2,
+      "td_rate_per_game": 0.17,
+      "multi_td_games": 0,
+      "from_inside5": 0
+     }
+    ]
+   },
+   "defense_late_and_end_zone": {
+    "defense": "CIN",
+    "weeks": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "tds_allowed": 9,
+    "rush_tds": 3,
+    "rec_tds": 6,
+    "multi_td_players": [],
+    "q4_yards_allowed_per_game": 109.4
+   },
+   "qb_continuity": {
+    "recent_starters": [
+     "P.Mahomes",
+     "P.Mahomes",
+     "P.Mahomes"
+    ],
+    "changed_in_last_3": false,
+    "note": "starter for this week comes from inactives / the pregame packet; this is the recent history"
+   }
+  },
+  {
+   "offense": "CIN",
+   "defense": "KC",
+   "defense_role_recall": {
+    "defense": "KC",
+    "offense": "CIN",
+    "week": 14,
+    "card_as_of_week": 13,
+    "recalled": [],
+    "rejected": [],
+    "tertiary_option": {
+     "rule": "best of WR3/TE1/TE2 vs own norm per game (the third read, whoever it was)",
+     "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "best_vs_norm": [
+      25.8,
+      25.6,
+      -9.5,
+      -11.7,
+      15.0
+     ],
+     "games_over_norm": 3,
+     "leak": false
+    },
+    "rb_room_last5": {
+     "games": 5,
+     "rush_yards_pg": 92.2,
+     "rec_yards_pg": 18.8,
+     "combined_pg": 111.0,
+     "note": "RB1+RB2 by pregame role only; other backs are not counted"
+    },
+    "use": "recall only; no projection weight"
+   },
+   "defense_top2_vs_rest": {
+    "games_share_shifted_to_rest": 2,
+    "games_top2_squeezed_40": 2,
+    "share_shift_pattern": false,
+    "of": 5
+   },
+   "offense_role_holders": [
+    {
+     "role": "WR1",
+     "name": "Ja'Marr Chase",
+     "prior_target_share": 0.285,
+     "prior_rec_avg": 91.3,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR2",
+     "name": "Tee Higgins",
+     "prior_target_share": 0.175,
+     "prior_rec_avg": 86.7,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR3",
+     "name": "Dohnte Meyers",
+     "prior_target_share": 0.076,
+     "prior_rec_avg": 22.6,
+     "prior_rush_avg": 2.2,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR4",
+     "name": "Andrei Iosivas",
+     "prior_target_share": 0.03,
+     "prior_rec_avg": 28.8,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "WR5",
+     "name": "Colbie Young",
+     "prior_target_share": 0.018,
+     "prior_rec_avg": 7.4,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE1",
+     "name": "Mike Gesicki",
+     "prior_target_share": 0.085,
+     "prior_rec_avg": 32.8,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE2",
+     "name": "Drew Sample",
+     "prior_target_share": 0.037,
+     "prior_rec_avg": 12.0,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE3",
+     "name": "Jack Endries",
+     "prior_target_share": 0.03,
+     "prior_rec_avg": 15.2,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 14
+    },
+    {
+     "role": "TE4",
+     "name": "Cam Grandy",
+     "prior_target_share": 0.0,
+     "prior_rec_avg": NaN,
+     "prior_rush_avg": NaN,
+     "new": true,
+     "roster_week": 14
+    },
+    {
+     "role": "RB1",
+     "name": "Chase Brown",
+     "prior_target_share": 0.159,
+     "prior_rec_avg": 26.3,
+     "prior_rush_avg": 41.7,
+     "new": false,
+     "roster_week": 14
+    }
+   ],
+   "offense_reliance": {
+    "q4_targets": [
+     {
+      "player": "J.Chase",
+      "n": 11,
+      "share": 0.423,
+      "caught": 7,
+      "yards": 87
+     },
+     {
+      "player": "C.Brown",
+      "n": 5,
+      "share": 0.192,
+      "caught": 2,
+      "yards": 6
+     },
+     {
+      "player": "C.Young",
+      "n": 3,
+      "share": 0.115,
+      "caught": 2,
+      "yards": 24
+     },
+     {
+      "player": "D.Meyers",
+      "n": 3,
+      "share": 0.115,
+      "caught": 2,
+      "yards": 27
+     },
+     {
+      "player": "M.Gesicki",
+      "n": 1,
+      "share": 0.038,
+      "caught": 1,
+      "yards": 32
+     }
+    ],
+    "q4_carries": [
+     {
+      "player": "S.Perine",
+      "n": 13,
+      "share": 0.419,
+      "caught": 0,
+      "yards": 58
+     },
+     {
+      "player": "C.Brown",
+      "n": 8,
+      "share": 0.258,
+      "caught": 0,
+      "yards": 14
+     },
+     {
+      "player": "T.Brooks",
+      "n": 8,
+      "share": 0.258,
+      "caught": 0,
+      "yards": 30
+     },
+     {
+      "player": "J.Burrow",
+      "n": 2,
+      "share": 0.065,
+      "caught": 0,
+      "yards": 15
+     }
+    ],
+    "q4_by_score_state": {
+     "trail_9plus": [
+      {
+       "player": "T.Brooks",
+       "kind": "carry",
+       "n": 5,
+       "share": 0.71
+      },
+      {
+       "player": "J.Chase",
+       "kind": "target",
+       "n": 4,
+       "share": 0.24
+      },
+      {
+       "player": "C.Young",
+       "kind": "target",
+       "n": 2,
+       "share": 0.12
+      },
+      {
+       "player": "C.Brown",
+       "kind": "target",
+       "n": 2,
+       "share": 0.12
+      }
+     ],
+     "trail_1_8": [
+      {
+       "player": "M.Gesicki",
+       "kind": "target",
+       "n": 8,
+       "share": 0.24
+      },
+      {
+       "player": "J.Chase",
+       "kind": "target",
+       "n": 7,
+       "share": 0.21
+      },
+      {
+       "player": "T.Higgins",
+       "kind": "target",
+       "n": 7,
+       "share": 0.21
+      },
+      {
+       "player": "C.Brown",
+       "kind": "target",
+       "n": 4,
+       "share": 0.12
+      }
+     ],
+     "tied": [
+      {
+       "player": "J.Chase",
+       "kind": "target",
+       "n": 4,
+       "share": 0.5
+      },
+      {
+       "player": "T.Higgins",
+       "kind": "target",
+       "n": 2,
+       "share": 0.25
+      },
+      {
+       "player": "S.Perine",
+       "kind": "target",
+       "n": 2,
+       "share": 0.25
+      },
+      {
+       "player": "C.Brown",
+       "kind": "carry",
+       "n": 1,
+       "share": 0.5
+      }
+     ],
+     "lead_1_8": [
+      {
+       "player": "C.Brown",
+       "kind": "carry",
+       "n": 8,
+       "share": 0.73
+      },
+      {
+       "player": "J.Chase",
+       "kind": "target",
+       "n": 4,
+       "share": 0.25
+      },
+      {
+       "player": "T.Higgins",
+       "kind": "target",
+       "n": 4,
+       "share": 0.25
+      },
+      {
+       "player": "D.Meyers",
+       "kind": "target",
+       "n": 3,
+       "share": 0.19
+      }
+     ],
+     "lead_9plus": [
+      {
+       "player": "S.Perine",
+       "kind": "carry",
+       "n": 22,
+       "share": 0.44
+      },
+      {
+       "player": "C.Brown",
+       "kind": "carry",
+       "n": 20,
+       "share": 0.4
+      },
+      {
+       "player": "J.Chase",
+       "kind": "target",
+       "n": 6,
+       "share": 0.29
+      },
+      {
+       "player": "T.Brooks",
+       "kind": "carry",
+       "n": 6,
+       "share": 0.12
+      }
+     ]
+    },
+    "red_zone_targets": [
+     {
+      "player": "J.Chase",
+      "rz": 17,
+      "inside5": 5,
+      "tds": 3
+     },
+     {
+      "player": "T.Higgins",
+      "rz": 8,
+      "inside5": 1,
+      "tds": 5
+     },
+     {
+      "player": "M.Gesicki",
+      "rz": 8,
+      "inside5": 3,
+      "tds": 4
+     },
+     {
+      "player": "C.Brown",
+      "rz": 6,
+      "inside5": 2,
+      "tds": 2
+     },
+     {
+      "player": "J.Endries",
+      "rz": 5,
+      "inside5": 1,
+      "tds": 1
+     }
+    ],
+    "red_zone_carries": [
+     {
+      "player": "S.Perine",
+      "rz": 20,
+      "inside5": 5,
+      "tds": 3
+     },
+     {
+      "player": "C.Brown",
+      "rz": 17,
+      "inside5": 6,
+      "tds": 1
+     },
+     {
+      "player": "J.Burrow",
+      "rz": 13,
+      "inside5": 5,
+      "tds": 4
+     }
+    ],
+    "touchdowns": [
+     {
+      "player": "T.Higgins",
+      "tds": 7,
+      "games_with_td": 5,
+      "td_rate_per_game": 0.42,
+      "multi_td_games": 2,
+      "from_inside5": 1
+     },
+     {
+      "player": "J.Chase",
+      "tds": 7,
+      "games_with_td": 6,
+      "td_rate_per_game": 0.5,
+      "multi_td_games": 1,
+      "from_inside5": 2
+     },
+     {
+      "player": "M.Gesicki",
+      "tds": 6,
+      "games_with_td": 6,
+      "td_rate_per_game": 0.5,
+      "multi_td_games": 0,
+      "from_inside5": 2
+     },
+     {
+      "player": "J.Burrow",
+      "tds": 4,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.33,
+      "multi_td_games": 0,
+      "from_inside5": 3
+     },
+     {
+      "player": "S.Perine",
+      "tds": 4,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.33,
+      "multi_td_games": 0,
+      "from_inside5": 3
+     },
+     {
+      "player": "C.Brown",
+      "tds": 3,
+      "games_with_td": 2,
+      "td_rate_per_game": 0.17,
+      "multi_td_games": 1,
+      "from_inside5": 3
+     }
+    ]
+   },
+   "defense_late_and_end_zone": {
+    "defense": "KC",
+    "weeks": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "tds_allowed": 4,
+    "rush_tds": 2,
+    "rec_tds": 2,
+    "multi_td_players": [],
+    "q4_yards_allowed_per_game": 88.4
+   },
+   "qb_continuity": {
+    "recent_starters": [
+     "J.Burrow",
+     "J.Burrow",
+     "J.Burrow"
+    ],
+    "changed_in_last_3": false,
+    "note": "starter for this week comes from inactives / the pregame packet; this is the recent history"
+   }
+  }
+ ],
+ "research_intake": [],
+ "receipt": {
+  "status": "RECALLED",
+  "recalled_at": "2026-12-14T22:38:11Z",
+  "memory_snapshot_id": "521a74827243ca21",
+  "cards_as_of_week": 13,
+  "reliance_as_of_week": 13,
+  "evidence_cutoff": "games before week 14",
+  "lessons_recalled": 0,
+  "lessons_rejected": 0,
+  "intake_notes": 0,
+  "numeric_adjustments_applied": 0
+ }
+}

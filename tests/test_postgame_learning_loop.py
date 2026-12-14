@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import urllib.error
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -29,7 +30,7 @@ def fw(tmp_path, monkeypatch):
     monkeypatch.setattr(FW, "schedule", lambda season: [{"season": "2026", "week": "14", "game_id": "2026_14_PIT_JAX", "gameday": "2026-12-14", "result": ""}])
     monkeypatch.setattr(FW, "current_week", lambda rows, today=None: 14)
     monkeypatch.setattr(FW, "RECEIPTS", tmp_path / "receipts")
-    ok = {"official_final_verified": True, "play_by_play_ingested": True, "projections_graded": True, "breakdown_written": True,
+    ok = {"official_final_verified": True, "play_by_play_ingested": True, "projections_graded": True, "projection_review_complete": True, "breakdown_written": True,
           "defense_role_cards_updated": True, "usage_reliance_updated": True, "learning_status": "STATS_COMPLETE_FILM_PENDING"}
     monkeypatch.setattr(FW, "receipt", lambda gid, g: ok)
     monkeypatch.setattr(FW, "gamebooks", lambda *a, **k: None)
@@ -82,6 +83,21 @@ def test_failed_step_retries_with_backoff_then_dead_letters(fw):
     assert doc["dead_letter"][0]["game_id"] == "2026_14_PIT_JAX"
     assert FW.backoff(1).total_seconds() == 600 and FW.backoff(20).total_seconds() == 720 * 60
 
+
+
+
+def test_successful_retry_clears_stale_error(fw):
+    # A failed first attempt is retained until all statistical artifacts succeed.
+    FW.cmd_run(2026, fetch=lambda u: board(), state=fw, runner=lambda cmd: (False, ["temporary failure"]))
+    doc = json.loads(fw.read_text())
+    assert "last_error" in doc["games"]["2026_14_PIT_JAX"]
+    doc["games"]["2026_14_PIT_JAX"].pop("next_retry_at", None)  # retry is due
+    fw.write_text(json.dumps(doc))
+
+    result = FW.cmd_run(2026, fetch=lambda u: board(), state=fw, runner=lambda cmd: (True, ["recovered"]))
+    recovered = json.loads(fw.read_text())["games"]["2026_14_PIT_JAX"]
+    assert result["advanced"]["2026_14_PIT_JAX"]["state"] == "STATS_LEARNING_COMPLETE"
+    assert "last_error" not in recovered
 
 def test_lease_held_by_other_environment_blocks_double_grading(fw):
     FW.cmd_run(2026, fetch=lambda u: board("STATUS_IN_PROGRESS", False), state=fw, runner=lambda cmd: (True, []))
@@ -214,7 +230,7 @@ def test_external_notes_need_an_official_link_and_a_named_analyst():
 def test_verified_film_and_memory_can_reach_terminal_cycle_state(fw, monkeypatch):
     complete = {
         "official_final_verified": True, "play_by_play_ingested": True,
-        "projections_graded": True, "breakdown_written": True,
+        "projections_graded": True, "projection_review_complete": True, "breakdown_written": True,
         "defense_role_cards_updated": True, "usage_reliance_updated": True,
         "film_comprehension_verified": True, "ghost6_memory_persisted": True,
         "durable_store_continuity": "PASS", "learning_status": "LEARNING_CYCLE_COMPLETE",
@@ -259,3 +275,11 @@ def test_postgame_grade_manifest_distinguishes_no_forecast_rows(tmp_path, monkey
     manifest.write_text(json.dumps({"game_id": "2026_14_OTHER", "status": "GRADED",
                                     "forecast_records": 1, "graded_records": 1}))
     assert FW._projection_grade_manifest("2026_14_PIT_JAX", 2026, 14) is None
+
+
+def test_review_written_when_no_pregame_reads_were_saved():
+    """Week 14 on main had no saved learning-loop reads; every game failed at PROJECTIONS_GRADED."""
+    from postgame_review import game_review as GR
+    E = pd.DataFrame().assign(**{c: np.nan for c in GR.EMPTY_GRADED_COLS})
+    md = GR.game_md("2026_14_NO_CAR", E[E.game_id == "2026_14_NO_CAR"], None, None)
+    assert "No pre-game reads were saved" in md

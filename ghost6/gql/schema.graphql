@@ -138,6 +138,8 @@ type RecallReceipt {
   receiptId: String, gameId: ID!, asOf: DateTime, entrypoint: String!, trigger: String, slot: String, kickoff: DateTime
   state: String!, blockers: [String!]!, degraded: [String!]!, checks: [RecallCheck!]!
   nativeLessonCount: Int!, externalLessons: JSON, silentBypass: Boolean!
+  "Prior factual postgame episodes for both teams (episodic_recall_only, numerical weight 0)."
+  postgameExperiences: JSON
 }
 type RecallReceiptEdge { cursor: String!, node: RecallReceipt! }
 type RecallReceiptConnection { edges: [RecallReceiptEdge!]!, pageInfo: PageInfo!, totalCount: Int! }

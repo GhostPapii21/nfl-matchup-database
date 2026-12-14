@@ -249,7 +249,7 @@ def _persist_ghost6_experience(gid, g, receipt_doc):
         "teams": teams,
         "final_source": g.get("final_source"),
         "final_detected_at": detected,
-        "learning_status": receipt_doc.get("learning_status"),
+        "learning_status": receipt_doc.get("learning_status") or receipt_doc.get("statistical_learning_status"),
         "official_final_verified": receipt_doc.get("official_final_verified"),
         "play_by_play_ingested": receipt_doc.get("play_by_play_ingested"),
         "gamebook_ingested": receipt_doc.get("gamebook_ingested"),
@@ -324,6 +324,8 @@ def receipt(gid, g):
         "reasons": ["projection acceptance, calibration, deployment, and holdout gates are separate"]}
     stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projection_review_complete", "breakdown_written"))
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
+    # learning_status depends on the memory write below, so the episode records the statistical status
+    r["statistical_learning_status"] = "STATS_COMPLETE" if stats_ok else "PARTIAL"
     try:
         r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
         r["ghost6_memory_persisted"] = True
@@ -507,6 +509,9 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
                 _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "LEARNING_CYCLE_COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
                 if g["state"] != "DEAD_LETTER":
                     g.pop("next_retry_at", None)
+                    # A prior failed attempt is no longer the current status once the
+                    # statistical review has recovered and reached this terminal stage.
+                    g.pop("last_error", None)
             g.pop("lease", None)
             done[gid] = {"state": g["state"], "film": g.get("film", {}).get("status")}
             if g["state"] == "DEAD_LETTER" and gid not in [d["game_id"] for d in doc["dead_letter"]]:
