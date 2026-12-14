@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import urllib.error
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -259,3 +260,11 @@ def test_postgame_grade_manifest_distinguishes_no_forecast_rows(tmp_path, monkey
     manifest.write_text(json.dumps({"game_id": "2026_14_OTHER", "status": "GRADED",
                                     "forecast_records": 1, "graded_records": 1}))
     assert FW._projection_grade_manifest("2026_14_PIT_JAX", 2026, 14) is None
+
+
+def test_review_written_when_no_pregame_reads_were_saved():
+    """Week 14 on main had no saved learning-loop reads; every game failed at PROJECTIONS_GRADED."""
+    from postgame_review import game_review as GR
+    E = pd.DataFrame().assign(**{c: np.nan for c in GR.EMPTY_GRADED_COLS})
+    md = GR.game_md("2026_14_NO_CAR", E[E.game_id == "2026_14_NO_CAR"], None, None)
+    assert "No pre-game reads were saved" in md
