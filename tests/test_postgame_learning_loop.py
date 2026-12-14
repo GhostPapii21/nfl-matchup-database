@@ -30,7 +30,7 @@ def fw(tmp_path, monkeypatch):
     monkeypatch.setattr(FW, "schedule", lambda season: [{"season": "2026", "week": "14", "game_id": "2026_14_PIT_JAX", "gameday": "2026-12-14", "result": ""}])
     monkeypatch.setattr(FW, "current_week", lambda rows, today=None: 14)
     monkeypatch.setattr(FW, "RECEIPTS", tmp_path / "receipts")
-    ok = {"official_final_verified": True, "play_by_play_ingested": True, "projections_graded": True, "breakdown_written": True,
+    ok = {"official_final_verified": True, "play_by_play_ingested": True, "projections_graded": True, "projection_review_complete": True, "breakdown_written": True,
           "defense_role_cards_updated": True, "usage_reliance_updated": True, "learning_status": "STATS_COMPLETE_FILM_PENDING"}
     monkeypatch.setattr(FW, "receipt", lambda gid, g: ok)
     monkeypatch.setattr(FW, "gamebooks", lambda *a, **k: None)
@@ -215,7 +215,7 @@ def test_external_notes_need_an_official_link_and_a_named_analyst():
 def test_verified_film_and_memory_can_reach_terminal_cycle_state(fw, monkeypatch):
     complete = {
         "official_final_verified": True, "play_by_play_ingested": True,
-        "projections_graded": True, "breakdown_written": True,
+        "projections_graded": True, "projection_review_complete": True, "breakdown_written": True,
         "defense_role_cards_updated": True, "usage_reliance_updated": True,
         "film_comprehension_verified": True, "ghost6_memory_persisted": True,
         "durable_store_continuity": "PASS", "learning_status": "LEARNING_CYCLE_COMPLETE",
