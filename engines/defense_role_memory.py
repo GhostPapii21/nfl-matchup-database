@@ -378,7 +378,9 @@ def main(argv=None):
     (out / f"cards_{a.season}_wk{wk:02d}.json").write_text(json.dumps(doc, indent=1, default=str) + "\n")
     lines.to_csv(out / f"role_lines_{a.season}.csv", index=False)
     roles.to_csv(out / f"pregame_roles_{a.season}.csv", index=False)
-    (out / "latest.json").write_text(json.dumps({"file": f"cards_{a.season}_wk{wk:02d}.json", "as_of_week": wk}) + "\n")
+    prev = json.loads((out / "latest.json").read_text()).get("as_of_week", 0) if (out / "latest.json").exists() else 0
+    if wk >= prev:  # a re-run of an older week never moves "latest" backwards
+        (out / "latest.json").write_text(json.dumps({"file": f"cards_{a.season}_wk{wk:02d}.json", "as_of_week": wk}) + "\n")
     md = out / f"md_wk{wk:02d}"
     md.mkdir(exist_ok=True)
     for team, card in doc["cards"].items():

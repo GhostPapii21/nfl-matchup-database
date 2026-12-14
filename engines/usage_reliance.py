@@ -170,7 +170,9 @@ def main(argv=None):
     out = Path(a.out)
     (out / f"md_wk{doc['as_of_week']:02d}").mkdir(parents=True, exist_ok=True)
     (out / f"reliance_{a.season}_wk{doc['as_of_week']:02d}.json").write_text(json.dumps(doc, indent=1, default=str) + "\n")
-    (out / "latest.json").write_text(json.dumps({"file": f"reliance_{a.season}_wk{doc['as_of_week']:02d}.json", "as_of_week": doc["as_of_week"]}) + "\n")
+    prev = json.loads((out / "latest.json").read_text()).get("as_of_week", 0) if (out / "latest.json").exists() else 0
+    if doc["as_of_week"] >= prev:  # a re-run of an older week never moves "latest" backwards
+        (out / "latest.json").write_text(json.dumps({"file": f"reliance_{a.season}_wk{doc['as_of_week']:02d}.json", "as_of_week": doc["as_of_week"]}) + "\n")
     for t, prof in doc["teams"].items():
         (out / f"md_wk{doc['as_of_week']:02d}" / f"{t}.md").write_text(team_markdown(t, prof))
     print(f"usage reliance as of week {doc['as_of_week']}: {len(doc['teams'])} teams; multi-TD games this week:")
