@@ -1,0 +1,131 @@
+{
+ "schema": "ghost6-completion-report/1",
+ "generated_at": "2026-12-14T22:20:00Z",
+ "final_main_commit": "58dc2c08 (final-watch bot commit on top of 8da84de9 = PR #303)",
+ "architecture_complete": true,
+ "operational_ready": false,
+ "predictive_validated": false,
+ "projection_ready": false,
+ "merged_prs": {
+  "300": "by Rico 21:46Z (74732534); carried again in #303 with per-game episode dedupe",
+  "302": "by Rico 21:48Z (7a113f20)",
+  "303": "8da84de9: #301 + #299 + fixes"
+ },
+ "superseded_prs": {
+  "301": "content in main via #303 (combined with #302); closed",
+  "299": "content in main via #303 unchanged; closed",
+  "296": "stays closed; wk13/14 outputs regenerated on main by final-watch run 49404367661"
+ },
+ "outstanding_prs": {
+  "290": "draft; its two intake files were ingested into the Ghost6 journal (external_lesson/external_evidence, with source refs and hashes); left open, not merged",
+  "291": "draft; Saints lesson ingested as quarantined external lesson, weight 0; left open",
+  "293": "draft; its 13 official highlight links already on main in research/film_learning/video_manifest_2026_wk14.json, labeled highlights, never watched film; left open"
+ },
+ "full_suite": {
+  "command": "python -m pytest -q -p no:cacheprovider --continue-on-collection-errors",
+  "branch": "integration a5938473",
+  "passed": 2603,
+  "failed": [
+   "data/historical/period_w1_8 x2 (missing data/raw/manifest.json)",
+   "data/historical/playlogs wk8 x1 (missing audits/pff_reference_2026-11-01/espn_sb_wk8.json)",
+   "sunday/tests x8 (stale fixtures vs corrected schedule; removed include_script_models param; DEN-PIT replay BLOCKED vs PARTIAL)"
+  ],
+  "skipped": 50,
+  "collection_errors": 0,
+  "failed_tests_are_baseline_on_main": true,
+  "operational_impact": "none of the 11 is on a scheduled workflow path; sunday/ is the pre-sim_v7 Sunday stack"
+ },
+ "github_actions_runs": {
+  "pr303_ci": {
+   "rocket": 49401668308,
+   "ghost6-tests": 49401668250,
+   "offline-tests": 49401668227,
+   "test-optional-connectors": 49401668255
+  },
+  "nfl-final-watch": [
+   49395810051,
+   49404367661
+  ],
+  "ghost6-reliability": [
+   49400463505
+  ]
+ },
+ "real_postgame_execution": {
+  "run": 49404367661,
+  "commit": "58dc2c08",
+  "result": "all 14 final Week 14 games STATS_LEARNING_COMPLETE (were stuck at OFFICIAL_RESULTS_INGESTED); grade manifests: 4 GRADED from the saved pre-kickoff card flags (ATL_CLE, BUF_GB, DEN_NYJ, LA_SF; 5 rows), 10 NO_FORECAST_ROWS; film PENDING_NO_CREDENTIAL (GEMINI_API_KEY) with NO_CAR external analyst verified 0.96",
+  "journal": "research/ghost6_state/journal/github_actions_final_watch/2026-12.jsonl (112 postgame_experience records) on main; data/learning-state 7f839017"
+ },
+ "future_recall_receipt": {
+  "game": "2026_15_NO_TB",
+  "state": "RESEARCH_ONLY",
+  "degraded": [
+   "learning_freshness"
+  ],
+  "postgame_experiences": [
+   [
+    "2026_14_NO_CAR",
+    "NO",
+    "episodic_recall_only",
+    0
+   ],
+   [
+    "2026_14_TB_BAL",
+    "TB",
+    "episodic_recall_only",
+    0
+   ]
+  ],
+  "mandatory_external": [
+   "team:NO:defense:receiving_redistribution"
+  ]
+ },
+ "cross_environment": {
+  "github_actions_to_cloud": "PASS (marker rid 6338a572..., run 49400463505, read here)",
+  "cloud_to_github_actions": "PASS (claude-cloud journal records counted by the Actions health run)",
+  "deduplication": "PASS (re-ingest 54 -> 54)",
+  "evidence_integrity": "PASS (verify ok, backup sha256 948f3bc2..., restore verify ok)",
+  "concurrent_writer_safety": "PASS in tests (ghost6/tests/test_memory.py threads+processes); per-workflow writer ids",
+  "github_to_render": "NOT RUN: no Render access from this environment",
+  "render_to_github": "NOT RUN",
+  "restart_persistence_render": "NOT RUN",
+  "verdict": "UNVERIFIED (needs a Render marker)",
+  "receipt": "docs/ghost6/receipts_xenv_2026-12-14.json"
+ },
+ "render": {
+  "status": "BLOCKED",
+  "known": "cron nfl-autonomous-learning-research (learning/README.md); earlier diagnosis says it runs a research branch far behind main (learning/PROPOSED_GATE_CHANGE.md, not re-verified)",
+  "required": [
+   "point the cron at main",
+   "LEARNING_STATE_TOKEN = fine-grained token, this repo only, Contents read/write",
+   "GHOST6_WRITER_ID=render",
+   "after tools/persist_learning_state.sh save, run python -m ghost6 continuity-marker"
+  ]
+ },
+ "graphql": {
+  "verified_real_data": [
+   "game",
+   "relevantLessons (50 for NO_TB)",
+   "learningStatus",
+   "forecastGrades",
+   "recallPreflight incl. postgameExperiences",
+   "UNAUTHENTICATED without token"
+  ],
+  "returns_null_with_reason": [
+   "gameIntelligence for wk15 (no wk15 board yet)",
+   "simulationRuns (no committed sim runs for NO_CAR)"
+  ],
+  "consumers": "engines consume the same data in-process through ghost6.recall receipts (sim_v7 run + simulate_game, Sunday slate engine, slip generator); no repo code calls the HTTP GraphQL endpoint yet, and the Grok MCP bridge does not either"
+ },
+ "credential_blockers": {
+  "LEARNING_STATE_TOKEN": "Render cron env (GitHub Actions uses its own token and works)",
+  "GEMINI_API_KEY": "GitHub Actions secret; film stays PENDING_NO_CREDENTIAL",
+  "YOUTUBE_API_KEY": "GitHub Actions secret; only MIN_NE lacks a manifest video",
+  "ODDS_API_KEY": "placeholder in the cloud env only; real key is an Actions secret"
+ },
+ "not_done": [
+  "Render deploy and live Render persistence test",
+  "joint end-to-end with Codex on an upcoming game: PIT@JAX (MNF tonight) has its pregame thesis from 15:08Z and will be graded by the scheduled final-watch; not yet observed",
+  "PR 292 per-item verification beyond its 20 tests and this real run"
+ ]
+}
