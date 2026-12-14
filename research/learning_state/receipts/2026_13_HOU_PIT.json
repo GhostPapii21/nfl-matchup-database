@@ -1,0 +1,64 @@
+{
+ "game_id": "2026_13_HOU_PIT",
+ "written_at": "2026-12-14T21:25:00Z",
+ "official_final_verified": true,
+ "final_source": "nflverse_schedule_result (recovery)",
+ "play_by_play_ingested": true,
+ "gamebook_ingested": true,
+ "projections_graded": true,
+ "breakdown_written": true,
+ "defense_role_cards_updated": true,
+ "usage_reliance_updated": true,
+ "official_video_discovered": false,
+ "visual_video_processing_completed": false,
+ "film_comprehension_verified": false,
+ "film_status": "PENDING_NO_CREDENTIAL",
+ "film_missing_credentials": [
+  "GEMINI_API_KEY",
+  "YOUTUBE_API_KEY"
+ ],
+ "external_analyst_film": null,
+ "external_analyst_film_verified": false,
+ "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
+ "numeric_adaptations_promoted": false,
+ "durable_store_continuity": "FAIL",
+ "durable_store_detail": {
+  "env": "github",
+  "at": "2026-12-14T21:21:48Z",
+  "token_present": true,
+  "restart_persistence": "UNPROVEN: no earlier save from this environment yet",
+  "render_to_github": "UNPROVEN: no save from render has reached this environment"
+ },
+ "projection_ready": false,
+ "production_ready": false,
+ "production_readiness_gate": {
+  "status": "NOT_CERTIFIED",
+  "reasons": [
+   "projection acceptance, calibration, deployment, and holdout gates are separate"
+  ]
+ },
+ "outstanding_evidence_gaps": [
+  "official_video_discovered",
+  "visual_video_processing_completed",
+  "film_comprehension_verified",
+  "external_analyst_film_verified",
+  "numeric_adaptations_promoted",
+  "projection_ready",
+  "production_ready"
+ ],
+ "ghost6_memory": {
+  "status": "PERSISTED_AND_READ_BACK",
+  "record_ids": [
+   "f39dd85759e0d8be9609c686111b34211fa000f2bf07eb6cbda079bec3cdb5ec",
+   "56aa73b9fcc37101af68032669c39340a8f47758258f08e835317a37f80bb07a"
+  ],
+  "evidence_hash": "b1d816748d03613c5e2b1d7710e533b6014d857444a19ef7fa9fb9e492d1c073",
+  "journal_digest": "35100e6b46cfb6cd762510ec5804b44ee8a641c1deef1299dddaa1cd86e90ae9",
+  "available_at": "2026-12-14T21:22:29Z",
+  "activation_status": "episodic_recall_only",
+  "numerical_weight": 0
+ },
+ "ghost6_memory_persisted": true,
+ "memory_readback_verified": true,
+ "learning_status": "STATS_COMPLETE_FILM_PENDING"
+}
