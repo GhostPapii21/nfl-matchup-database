@@ -1,0 +1,567 @@
+{
+ "schema": "ghost6-historical-replay/1",
+ "mode": "historical_replay",
+ "authenticated_current_research": false,
+ "fixture_rows_scored": 0,
+ "grading_files": 20,
+ "rows_rejected": 2202,
+ "rejection_reasons": {
+  "market_not_in_decision_contract": 601,
+  "forecast_timestamp_missing": 120,
+  "point_missing": 1569,
+  "actual_missing": 302,
+  "ambiguous_player": 213
+ },
+ "duplicate_forecasts_withheld": 1340,
+ "rows_scored": 725,
+ "engines": {
+  "player_projection_packet_baseline": 448,
+  "baseline_weighted_mean": 277
+ },
+ "decision_contract_score": {
+  "kept": 725,
+  "rejected_post_kickoff": [],
+  "by_market": {
+   "passing_yards": {
+    "n": 35,
+    "mae": 64.8086,
+    "signed_bias": 2.3457,
+    "brier": null
+   },
+   "rushing_yards": {
+    "n": 120,
+    "mae": 31.5367,
+    "signed_bias": -1.9483,
+    "brier": null
+   },
+   "receiving_yards": {
+    "n": 285,
+    "mae": 24.0463,
+    "signed_bias": 3.3305,
+    "brier": null
+   },
+   "receptions": {
+    "n": 285,
+    "mae": 1.7305,
+    "signed_bias": 0.3516,
+    "brier": null
+   },
+   "rushing_plus_receiving": {
+    "n": 0,
+    "mae": null,
+    "signed_bias": null,
+    "brier": null
+   },
+   "anytime_touchdown": {
+    "n": 0,
+    "mae": null,
+    "signed_bias": null,
+    "brier": null
+   },
+   "multiple_touchdowns": {
+    "n": 0,
+    "mae": null,
+    "signed_bias": null,
+    "brier": null
+   },
+   "other": {
+    "n": 0,
+    "mae": null,
+    "signed_bias": null,
+    "brier": null
+   }
+  }
+ },
+ "player_points": {
+  "by_market": {
+   "passing_yards": {
+    "n": 35,
+    "engines": [
+     "baseline_weighted_mean",
+     "player_projection_packet_baseline"
+    ],
+    "mae": 64.8086,
+    "rmse": 79.8924,
+    "signed_bias": 2.3457,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 33,
+    "baseline_p50_mae": 59.2909,
+    "samples": "absent",
+    "market_relative": null
+   },
+   "receiving_yards": {
+    "n": 285,
+    "engines": [
+     "baseline_weighted_mean",
+     "player_projection_packet_baseline"
+    ],
+    "mae": 24.0463,
+    "rmse": 31.4931,
+    "signed_bias": 3.3305,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 174,
+    "baseline_p50_mae": 22.7971,
+    "samples": "absent",
+    "market_relative": null
+   },
+   "receptions": {
+    "n": 285,
+    "engines": [
+     "baseline_weighted_mean",
+     "player_projection_packet_baseline"
+    ],
+    "mae": 1.7305,
+    "rmse": 2.163,
+    "signed_bias": 0.3516,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 174,
+    "baseline_p50_mae": 1.7103,
+    "samples": "absent",
+    "market_relative": null
+   },
+   "rushing_yards": {
+    "n": 120,
+    "engines": [
+     "baseline_weighted_mean",
+     "player_projection_packet_baseline"
+    ],
+    "mae": 31.5367,
+    "rmse": 40.6963,
+    "signed_bias": -1.9483,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 67,
+    "baseline_p50_mae": 30.4881,
+    "samples": "absent",
+    "market_relative": null
+   }
+  },
+  "brier_n": 0,
+  "brier": null,
+  "log_loss": null,
+  "calibration": null,
+  "note": "CRPS is null because paired trial samples are not in the grading ledger. Log loss is null because player probabilities are the string unknown. No price was invented."
+ },
+ "snapshot_locks": {
+  "by_market": {
+   "team_margin": {
+    "n": 43,
+    "engines": [
+     "snapshot_lock_possession"
+    ],
+    "mae": 9.2518,
+    "rmse": 10.6888,
+    "signed_bias": -4.4046,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 0,
+    "baseline_p50_mae": null,
+    "samples": "absent",
+    "market_relative": null
+   },
+   "team_total": {
+    "n": 43,
+    "engines": [
+     "snapshot_lock_possession"
+    ],
+    "mae": 13.3229,
+    "rmse": 16.522,
+    "signed_bias": -1.8282,
+    "crps": null,
+    "interval_coverage": null,
+    "baseline_p50_n": 0,
+    "baseline_p50_mae": null,
+    "samples": "absent",
+    "market_relative": null
+   }
+  },
+  "brier_n": 43,
+  "brier": 0.2116,
+  "log_loss": null,
+  "calibration": "not_fit",
+  "note": "CRPS is null because paired trial samples are not in the grading ledger. Log loss is null because player probabilities are the string unknown. No price was invented."
+ },
+ "snapshot_rows": 129,
+ "snapshot_note": "Accepted trial count does not certify predictive validity. projection_ready on these locks is false.",
+ "week14": [
+  {
+   "player": "Carnell Tate",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_TEN_DAL.jsonl",
+     "week14": false,
+     "player_field": "Carnell Tate",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Amon-Ra St. Brown",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_10_NE_DET.jsonl",
+     "week14": false,
+     "player_field": "A.St. Brown",
+     "player_match": "2 roster matches for 'A.St. Brown' on DET"
+    },
+    {
+     "file": "2026_11_TB_DET.jsonl",
+     "week14": false,
+     "player_field": "Amon-Ra St. Brown",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_12_CHI_DET.jsonl",
+     "week14": false,
+     "player_field": "Amon-Ra St. Brown",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Jameson Williams",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_TB_DET.jsonl",
+     "week14": false,
+     "player_field": "Jameson Williams",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_12_CHI_DET.jsonl",
+     "week14": false,
+     "player_field": "Jameson Williams",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Zay Flowers",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_10_LAC_BAL.jsonl",
+     "week14": false,
+     "player_field": "Z.Flowers",
+     "player_match": "short name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_11_BAL_CAR.jsonl",
+     "week14": false,
+     "player_field": "Zay Flowers",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Nico Collins",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Chuba Hubbard",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_BAL_CAR.jsonl",
+     "week14": false,
+     "player_field": "Chuba Hubbard",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_12_CAR_TB.jsonl",
+     "week14": false,
+     "player_field": "Chuba Hubbard",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "James Cook",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_MIA_BUF.jsonl",
+     "week14": false,
+     "player_field": "James Cook",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Matthew Golden",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_12_GB_LA.jsonl",
+     "week14": false,
+     "player_field": "Matthew Golden",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Jaxon Smith-Njigba",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_13_DAL_SEA.jsonl",
+     "week14": false,
+     "player_field": "Jaxon Smith-Njigba",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Cade Otton",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_TB_DET.jsonl",
+     "week14": false,
+     "player_field": "Cade Otton",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_12_CAR_TB.jsonl",
+     "week14": false,
+     "player_field": "Cade Otton",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "DeVonta Smith",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_PIT_PHI.jsonl",
+     "week14": false,
+     "player_field": "DeVonta Smith",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Josh Downs",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_ARI_KC.jsonl",
+     "week14": false,
+     "player_field": "Josh Downs",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_13_KC_LA.jsonl",
+     "week14": false,
+     "player_field": "Josh Downs",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Emeka Egbuka",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_11_TB_DET.jsonl",
+     "week14": false,
+     "player_field": "Emeka Egbuka",
+     "player_match": "full name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_12_CAR_TB.jsonl",
+     "week14": false,
+     "player_field": "Emeka Egbuka",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Bijan Robinson",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Derrick Henry",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_10_LAC_BAL.jsonl",
+     "week14": false,
+     "player_field": "D.Henry",
+     "player_match": "short name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_11_BAL_CAR.jsonl",
+     "week14": false,
+     "player_field": "Derrick Henry",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Khalil Shakir",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_10_BUF_NYJ.jsonl",
+     "week14": false,
+     "player_field": "K.Shakir",
+     "player_match": "short name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_11_MIA_BUF.jsonl",
+     "week14": false,
+     "player_field": "Khalil Shakir",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "player": "Mark Andrews",
+   "graded": false,
+   "week14_rows": 0,
+   "other_weeks": [
+    {
+     "file": "2026_10_LAC_BAL.jsonl",
+     "week14": false,
+     "player_field": "M.Andrews",
+     "player_match": "short name + team (nflverse roster)"
+    },
+    {
+     "file": "2026_11_BAL_CAR.jsonl",
+     "week14": false,
+     "player_field": "Mark Andrews",
+     "player_match": "full name + team (nflverse roster)"
+    }
+   ],
+   "reason": "No 2026_14 grading file contains an authenticated forecast and result for this player."
+  },
+  {
+   "week14_grading_files": [],
+   "mechanism_grades": 0
+  }
+ ],
+ "strong_read_validation": {
+  "ran": false,
+  "reason": "Grading rows do not carry mechanism, opportunity, memory-recall, or simulation-family gates. classify() was not run, and no class was assigned."
+ },
+ "challengers": [
+  {
+   "id": "qb_dependent_receiver_allocation",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "dynamic_player_role",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "opponent_adjusted_efficiency",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "extreme_game_script",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "explosive_tail",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "joint_receiving_allocation",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "conditional_rb_receiving_retention",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "injury_return_workload",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "situational_trust",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  },
+  {
+   "id": "market_specific_calibration",
+   "evaluated": false,
+   "recommendation": null,
+   "rejection_reason": "not_executed",
+   "reason": "The grading ledger has point baselines and team locks. It does not have the pregame feature series this hypothesis needs, so the holdout was not scored and cannot be reused later as if it had been."
+  }
+ ],
+ "learning": {
+  "submitted": 0,
+  "lesson_ids": [],
+  "reason": "append_lesson was not called. No native acknowledgment exists."
+ },
+ "production_ready": false
+}
