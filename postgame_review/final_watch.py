@@ -289,12 +289,13 @@ def receipt(gid, g):
     gate = VDS.last_gate()
     r["durable_store_continuity"] = gate.get("continuity_gate", "FAIL")
     r["durable_store_detail"] = {k: v for k, v in gate.items() if k != "continuity_gate"}
-    r["production_ready"] = r["durable_store_continuity"] == "PASS"
+    # Memory continuity alone does not certify projections or production readiness.
+    r["projection_ready"] = False
+    r["production_ready"] = False
+    r["production_readiness_gate"] = {"status": "NOT_CERTIFIED",
+        "reasons": ["projection acceptance, calibration, deployment, and holdout gates are separate"]}
     stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projections_graded", "breakdown_written"))
-    r["learning_status"] = ("COMPLETE" if stats_ok and r["film_comprehension_verified"] and r["production_ready"] else
-                            "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
-                            "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
-                            "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
+    r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     try:
         r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
         r["ghost6_memory_persisted"] = True
@@ -304,8 +305,13 @@ def receipt(gid, g):
                               "activation_status": "none", "numerical_weight": 0}
         r["ghost6_memory_persisted"] = False
         r["memory_readback_verified"] = False
-        if stats_ok:
-            r["learning_status"] = "STATS_COMPLETE_MEMORY_PERSIST_FAILED_FILM_PENDING"
+    r["learning_status"] = (
+        "LEARNING_CYCLE_COMPLETE" if stats_ok and r["film_comprehension_verified"]
+        and r["ghost6_memory_persisted"] and r["durable_store_continuity"] == "PASS" else
+        "STATS_COMPLETE_MEMORY_PERSIST_FAILED_FILM_PENDING" if stats_ok and not r["ghost6_memory_persisted"] else
+        "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
+        "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
+        "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     (RECEIPTS / f"{gid}.json").write_text(json.dumps(r, indent=1) + "\n")
