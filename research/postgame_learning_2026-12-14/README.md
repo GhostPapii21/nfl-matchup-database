@@ -25,7 +25,21 @@ readiness #288, film watcher, Render cron). Nothing here changes a projection we
 - `tools/reconcile_research_intake.py`: PR 290/291 claims checked against the official play-by-play (`research/learning_memory/research_intake/week14_2026.json`).
 - `tools/verify_durable_store.py`: GitHub<->Render continuity markers and stalled-game alert.
 
-## Week 14 results
+## What this PR contains (review split, 12-14)
+Runtime, workflows, tests and small curated inputs only. The generated Week 13/14 backfill (gamebooks,
+reviews, breakdowns, role cards, reliance, receipts, game states, wk15 recall) is in a separate stacked PR
+(branch `claude/postgame-backfill-wk13-14`). If that PR is not merged, the first final-watch run on main
+regenerates the same outputs from scratch, which is also the post-merge execution check.
+
+## Durable store acceptance gate
+`python -m tools.verify_durable_store check --env github|render [--strict]` reports `continuity_gate`
+PASS only when the environment restored its own earlier save AND read the other environment's save.
+Until then it is FAIL, the workflow shows a failed "continuity gate" step and an error annotation, and
+every receipt carries `durable_store_continuity: FAIL`, `production_ready: false`, and never
+`learning_status: COMPLETE`. Statistical grading still runs. Passing offline CI does not prove Render
+continuity, visual film processing, or post-merge execution on main.
+
+## Week 14 results (from the backfill run)
 - 14/14 finals detected, graded, broken down, gamebooks ingested; MNF PIT@JAX waits for its final. Film: PENDING_NO_CREDENTIAL on every game.
 - PR 290/291: 9/9 scores and 8/8 player lines match the official play-by-play. Saints RB 107.8 rush + 36.8 rec = 144.7 per game (W9-14) matches; Carolina made 65% of the RB receiving.
 - Saints WR3 read, tested by pregame role: NO's WR3s were under their own average in 5 of 5 recent games. What does hold: NO squeezed the opponent's top-2 WRs 40+ yds under norm and pushed receiving share to TEs/RBs in 3 of 5 (wk10-12); it broke vs GB and CAR in wk13-14. Recall says "check the TE1/RB1", not "bet the WR3".
