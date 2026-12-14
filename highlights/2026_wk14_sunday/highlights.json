@@ -1,0 +1,5571 @@
+{
+ "title": "NFL 2026 Week 14 Sunday game highlights (links + key plays)",
+ "label": "Research only. Not validated. Not betting advice.",
+ "generated_et": "2026-12-14 09:54 AM ET",
+ "sources": {
+  "play_by_play": {
+   "source": "nflverse play-by-play (nflfastR), 2026 release, stored in this repo under data/historical/pbp_log/2026/wk14/<game_id>.nflverse.parquet",
+   "release_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+   "repo_pull_et": "2026-12-14 06:48 AM ET",
+   "release_sha256": "a378b411b36236bf78aed6ada563609c43ed9a9774336d341563b1d1efcc9eae"
+  },
+  "final_scores_crosscheck": [
+   "data/historical/nflverse/games_2026_pulled_20261214T1148Z.csv (nflverse games.csv)",
+   "ESPN game summary API (site.api.espn.com/apis/site/v2/sports/football/nfl/summary), scoring plays and recap headlines"
+  ],
+  "highlight_links": "NFL official YouTube channel (youtube.com/@NFL) videos list; verified via YouTube oEmbed (author = NFL) and HTTP 200 on the watch page",
+  "nfl_com": "NFL.com game center pages and the NFL.com highlights video linked on each game page; HTTP 200"
+ },
+ "notes": [
+  "Links only; no video files are stored in the repo.",
+  "Explosive plays: completed passes of 20+ yards and rushes of 15+ yards (nflverse yards_gained, excludes plays nullified by penalty).",
+  "Turnovers: interceptions and fumbles lost to the opponent. Fumbles recovered by the fumbling team are listed separately as not lost.",
+  "Team-channel recap links were not collected; NFL.com game center + ESPN written recap are given instead."
+ ],
+ "games": [
+  {
+   "game_id": "2026_14_TB_BAL",
+   "matchup": "Tampa Bay Buccaneers at Baltimore Ravens",
+   "away": "TB",
+   "home": "BAL",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 33,
+    "home": 32,
+    "text": "TB 33, BAL 32",
+    "winner": "TB",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      0,
+      9
+     ],
+     "Q2": [
+      14,
+      16
+     ],
+     "Q3": [
+      21,
+      16
+     ],
+     "Q4": [
+      33,
+      32
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=AMUhLubvI1o",
+    "channel": "NFL (official YouTube)",
+    "title": "Tampa Bay Buccaneers vs. Baltimore Ravens Game Highlights | NFL 2026 Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/buccaneers-at-ravens-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873116",
+    "source": "ESPN/AP game recap",
+    "headline": "Mayfield's TD pass to Otton on final play gives Bucs 33-32 win, hands Ravens 8th straight loss",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:42",
+     "team": "BAL",
+     "type": "TD",
+     "score_after": "TB 0, BAL 6",
+     "try": "PAT missed",
+     "description": "11-J.Brissett pass short right to 85-J.Cuevas for 4 yards, TOUCHDOWN. TB-45-J.Trotter was injured during the play."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:03",
+     "team": "BAL",
+     "type": "FG",
+     "score_after": "TB 0, BAL 9",
+     "try": null,
+     "description": "35-R.Patterson 23 yard field goal is GOOD, Center-46-N.Moore, Holder-30-R.Eckley."
+    },
+    {
+     "quarter": "Q2",
+     "time": "12:12",
+     "team": "TB",
+     "type": "TD",
+     "score_after": "TB 7, BAL 9",
+     "try": "PAT good",
+     "description": "(Shotgun) 6-B.Mayfield pass short left to 17-T.Hurst for 7 yards, TOUCHDOWN [0-R.Smith]."
+    },
+    {
+     "quarter": "Q2",
+     "time": "02:00",
+     "team": "BAL",
+     "type": "TD",
+     "score_after": "TB 7, BAL 16",
+     "try": "PAT good",
+     "description": "22-D.Henry right guard for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:20",
+     "team": "TB",
+     "type": "TD",
+     "score_after": "TB 14, BAL 16",
+     "try": "PAT good",
+     "description": "(Shotgun) 6-B.Mayfield pass short left to 11-J.McMillan for 13 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:59",
+     "team": "TB",
+     "type": "TD",
+     "score_after": "TB 21, BAL 16",
+     "try": "PAT good",
+     "description": "(Shotgun) 11-J.Brissett pass short right to 89-M.Andrews to TB 34 for 7 yards (5-I.Melifonwu). FUMBLES (5-I.Melifonwu), RECOVERED by TB-27-Z.McCollum at TB 33. 27-Z.McCollum for 67 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:19",
+     "team": "BAL",
+     "type": "TD",
+     "score_after": "TB 21, BAL 23",
+     "try": "PAT good",
+     "description": "(Shotgun) 11-J.Brissett pass short left to 4-Z.Flowers for 47 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:04",
+     "team": "BAL",
+     "type": "TD",
+     "score_after": "TB 21, BAL 30",
+     "try": "PAT good",
+     "description": "11-J.Brissett pass short right to 85-J.Cuevas for 6 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:35",
+     "team": "TB",
+     "type": "TD",
+     "score_after": "TB 27, BAL 32",
+     "try": "PAT blocked; blocked, returned for defensive 2-pt",
+     "description": "(Shotgun) 6-B.Mayfield pass short left to 17-T.Hurst for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:31",
+     "team": "BAL",
+     "type": "Defensive 2-pt",
+     "score_after": "TB 27, BAL 32",
+     "try": null,
+     "description": "4-C.McLaughlin extra point is Blocked (97-E.Burke), Center-86-E.Deckers, Holder-9-R.Dixon. DEFENSIVE TWO-POINT ATTEMPT. 97-E.Burke recovered the blocked kick. ATTEMPT SUCCEEDS. Recovered by C.Awuzie. Lateral to E.Burke."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:07",
+     "team": "TB",
+     "type": "TD",
+     "score_after": "TB 33, BAL 32",
+     "try": null,
+     "description": "(Shotgun) 6-B.Mayfield pass short left to 88-C.Otton for 10 yards, TOUCHDOWN. The Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling on the field stands."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "09:29",
+     "team": "BAL",
+     "type": "pass",
+     "yards": 39,
+     "passer": "Jacoby Brissett",
+     "receiver": "Matthew Hibner",
+     "touchdown": false,
+     "description": "(No Huddle, Shotgun) 11-J.Brissett pass deep left to 88-M.Hibner to TB 4 for 39 yards (23-T.Smith)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "15:00",
+     "team": "TB",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Baker Mayfield",
+     "receiver": "Bauer Sharp",
+     "touchdown": false,
+     "description": "6-B.Mayfield pass short left to 84-B.Sharp to BAL 17 for 21 yards (44-M.Humphrey)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "10:01",
+     "team": "BAL",
+     "type": "pass",
+     "yards": 33,
+     "passer": "Jacoby Brissett",
+     "receiver": "Zay Flowers",
+     "touchdown": false,
+     "description": "(Shotgun) 11-J.Brissett pass deep left to 4-Z.Flowers to TB 24 for 33 yards (23-T.Smith). FUMBLES (23-T.Smith), RECOVERED by TB-45-J.Trotter at TB 24. 45-J.Trotter to TB 24 for no gain (74-J.Simpson). The Replay Official reviewed the ball was inbounds ruling, and the play was Upheld. The ruling on the field stands."
+    },
+    {
+     "quarter": "Q2",
+     "time": "03:22",
+     "team": "BAL",
+     "type": "rush",
+     "yards": 59,
+     "rusher": "Justice Hill",
+     "touchdown": false,
+     "description": "(Shotgun) 43-J.Hill right guard to TB 5 for 59 yards (27-Z.McCollum)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:55",
+     "team": "TB",
+     "type": "pass",
+     "yards": 32,
+     "passer": "Baker Mayfield",
+     "receiver": "Ted Hurst III",
+     "touchdown": false,
+     "description": "(Shotgun) 6-B.Mayfield pass short left to 17-T.Hurst to BAL 33 for 32 yards (3-C.Awuzie)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:33",
+     "team": "BAL",
+     "type": "rush",
+     "yards": 24,
+     "rusher": "Justice Hill",
+     "touchdown": false,
+     "description": "(Shotgun) 43-J.Hill right tackle to TB 45 for 24 yards (34-A.Anzalone)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:19",
+     "team": "BAL",
+     "type": "pass",
+     "yards": 47,
+     "passer": "Jacoby Brissett",
+     "receiver": "Zay Flowers",
+     "touchdown": true,
+     "description": "(Shotgun) 11-J.Brissett pass short left to 4-Z.Flowers for 47 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "11:40",
+     "team": "BAL",
+     "type": "pass",
+     "yards": 45,
+     "passer": "Jacoby Brissett",
+     "receiver": "Ja'Kobi Lane",
+     "touchdown": false,
+     "description": "11-J.Brissett pass deep right to 6-J.Lane to TB 32 for 45 yards (5-I.Melifonwu). PENALTY on TB-45-J.Trotter, Roughing the Passer, 15 yards, enforced at TB 32."
+    },
+    {
+     "quarter": "Q4",
+     "time": "07:50",
+     "team": "TB",
+     "type": "pass",
+     "yards": 29,
+     "passer": "Baker Mayfield",
+     "receiver": "Josh Williams",
+     "touchdown": false,
+     "description": "6-B.Mayfield pass short right to 18-J.Williams pushed ob at BAL 14 for 29 yards (24-M.Starks)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:33",
+     "team": "BAL",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Jacoby Brissett",
+     "receiver": "Ja'Kobi Lane",
+     "touchdown": false,
+     "description": "(Shotgun) 11-J.Brissett pass deep left to 6-J.Lane to TB 43 for 20 yards (25-J.Parrish) [0-Y.Diaby]."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q1",
+     "time": "05:36",
+     "type": "Fumble lost",
+     "lost_by": "TB",
+     "fumbler": "Tez Johnson",
+     "forced_by": "Rasheen Ali",
+     "recovered_by": "T.J. Tampa",
+     "recovered_by_team": "BAL",
+     "description": "30-R.Eckley punts 65 yards to TB 6, Center-46-N.Moore. 15-T.Johnson to TB 13 for 7 yards (26-R.Ali). FUMBLES (26-R.Ali), RECOVERED by BAL-27-T.Tampa at TB 10."
+    },
+    {
+     "quarter": "Q2",
+     "time": "10:01",
+     "type": "Fumble lost",
+     "lost_by": "BAL",
+     "fumbler": "Zay Flowers",
+     "forced_by": "Tykee Smith",
+     "recovered_by": "Josiah Trotter",
+     "recovered_by_team": "TB",
+     "description": "(Shotgun) 11-J.Brissett pass deep left to 4-Z.Flowers to TB 24 for 33 yards (23-T.Smith). FUMBLES (23-T.Smith), RECOVERED by TB-45-J.Trotter at TB 24. 45-J.Trotter to TB 24 for no gain (74-J.Simpson). The Replay Official reviewed the ball was inbounds ruling, and the play was Upheld. The ruling on the field stands."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:59",
+     "type": "Fumble lost",
+     "lost_by": "BAL",
+     "fumbler": "Mark Andrews",
+     "forced_by": "Ifeatu Melifonwu",
+     "recovered_by": "Zyon McCollum",
+     "recovered_by_team": "TB",
+     "description": "(Shotgun) 11-J.Brissett pass short right to 89-M.Andrews to TB 34 for 7 yards (5-I.Melifonwu). FUMBLES (5-I.Melifonwu), RECOVERED by TB-27-Z.McCollum at TB 33. 27-Z.McCollum for 67 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:04",
+     "type": "Interception",
+     "lost_by": "BAL",
+     "passer": "Jacoby Brissett",
+     "intercepted_by": "Al-Quadin Muhammad",
+     "description": "11-J.Brissett pass short right intended for 88-M.Hibner INTERCEPTED by 97-A.Muhammad at TB 44. 97-A.Muhammad to TB 44 for no gain (13-E.Sarratt)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q2",
+     "time": "04:05",
+     "fumbler": "Zay Flowers",
+     "team": "BAL",
+     "description": "(Shotgun) 4-Z.Flowers left end to BAL 35 for 4 yards. FUMBLES, recovered by BAL-81-D.Walker at BAL 36."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:19",
+     "fumbler": "Gage Larvadain",
+     "team": "BAL",
+     "description": "9-R.Dixon punts 39 yards to BAL 23, Center-86-E.Deckers. 82-G.Larvadain MUFFS catch, recovered by BAL-38-K.Martin at BAL 31."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "11:28",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Nnamdi Madubuike"
+     ],
+     "description": "(Shotgun) 6-B.Mayfield sacked at TB 22 for -9 yards (92-N.Madubuike)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:39",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Calais Campbell"
+     ],
+     "description": "(No Huddle, Shotgun) 6-B.Mayfield sacked at BAL 47 for -4 yards (93-C.Campbell). BAL-93-C.Campbell was injured during the play."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:57",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Nnamdi Madubuike"
+     ],
+     "description": "(Shotgun) 6-B.Mayfield sacked at TB 38 for -3 yards (92-N.Madubuike)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "04:55",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Trenton Simpson"
+     ],
+     "description": "(Shotgun) 6-B.Mayfield sacked at TB 49 for -8 yards (32-T.Simpson)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:25",
+     "defense": "TB",
+     "offense": "BAL",
+     "qb_sacked": "Jacoby Brissett",
+     "by": [
+      "Josiah Trotter",
+      "A'Shawn Robinson"
+     ],
+     "description": "(Shotgun) 11-J.Brissett sacked at BAL 44 for -5 yards (sack split by 45-J.Trotter and 91-A.Robinson). Penalty on BAL-74-J.Simpson, Offensive Holding, declined."
+    },
+    {
+     "quarter": "Q4",
+     "time": "13:59",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Zion Young"
+     ],
+     "description": "(Shotgun) 6-B.Mayfield sacked at TB 25 for -6 yards (9-Z.Young)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "13:12",
+     "defense": "BAL",
+     "offense": "TB",
+     "qb_sacked": "Baker Mayfield",
+     "by": [
+      "Trenton Simpson"
+     ],
+     "description": "(Shotgun) 6-B.Mayfield sacked at TB 17 for -8 yards (32-T.Simpson)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 11,
+    "espn_scoring_plays": 10,
+    "td_fg_safety": 10,
+    "explosive": 10,
+    "turnovers": 4,
+    "sacks": 7
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "8:38",
+     "team": "BAL",
+     "type": "Passing Touchdown",
+     "text": "Josh Cuevas 4 Yd pass from Jacoby Brissett (Riley Patterson PAT Failed)",
+     "away_score": 0,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q1",
+     "clock": "4:00",
+     "team": "BAL",
+     "type": "Field Goal Good",
+     "text": "Riley Patterson 23 Yd Field Goal",
+     "away_score": 0,
+     "home_score": 9
+    },
+    {
+     "quarter": "Q2",
+     "clock": "12:05",
+     "team": "TB",
+     "type": "Passing Touchdown",
+     "text": "Ted Hurst III 7 Yd pass from Baker Mayfield (Chase McLaughlin Kick)",
+     "away_score": 7,
+     "home_score": 9
+    },
+    {
+     "quarter": "Q2",
+     "clock": "1:55",
+     "team": "BAL",
+     "type": "Rushing Touchdown",
+     "text": "Derrick Henry 4 Yd Rush (Riley Patterson Kick)",
+     "away_score": 7,
+     "home_score": 16
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:13",
+     "team": "TB",
+     "type": "Passing Touchdown",
+     "text": "Jalen McMillan 13 Yd pass from Baker Mayfield (Chase McLaughlin Kick)",
+     "away_score": 14,
+     "home_score": 16
+    },
+    {
+     "quarter": "Q3",
+     "clock": "1:46",
+     "team": "TB",
+     "type": "Fumble Return Touchdown",
+     "text": "Zyon McCollum 67 Yd Fumble Return (Chase McLaughlin Kick)",
+     "away_score": 21,
+     "home_score": 16
+    },
+    {
+     "quarter": "Q4",
+     "clock": "14:07",
+     "team": "BAL",
+     "type": "Passing Touchdown",
+     "text": "Zay Flowers 47 Yd pass from Jacoby Brissett (Riley Patterson Kick)",
+     "away_score": 21,
+     "home_score": 23
+    },
+    {
+     "quarter": "Q4",
+     "clock": "10:00",
+     "team": "BAL",
+     "type": "Passing Touchdown",
+     "text": "Josh Cuevas 6 Yd pass from Jacoby Brissett (Riley Patterson Kick)",
+     "away_score": 21,
+     "home_score": 30
+    },
+    {
+     "quarter": "Q4",
+     "clock": "4:31",
+     "team": "TB",
+     "type": "Passing Touchdown",
+     "text": "Ted Hurst III 5 Yd pass from Baker Mayfield PAT Attempt Blocked. Recovered by C. Awuzie. Lateral to E.Burke for Defensive Two Point conversion.",
+     "away_score": 27,
+     "home_score": 32
+    },
+    {
+     "quarter": "Q4",
+     "clock": "0:00",
+     "team": "TB",
+     "type": "Passing Touchdown",
+     "text": "Cade Otton 10 Yd pass from Baker Mayfield",
+     "away_score": 33,
+     "home_score": 32
+    }
+   ],
+   "file": "TB_at_BAL.md",
+   "recap": "Tampa Bay won 33-32 on the final play, when Baker Mayfield threw a 10-yard touchdown to Cade Otton that stood after a replay review. Baltimore had taken a 32-27 lead when Tampa Bay's extra point after Ted Hurst III's fourth-quarter touchdown was blocked and returned for a defensive two-point conversion, but Al-Quadin Muhammad intercepted Jacoby Brissett with 2:04 left. Zyon McCollum also returned a Mark Andrews fumble 67 yards for a Tampa Bay touchdown in the third quarter."
+  },
+  {
+   "game_id": "2026_14_NO_CAR",
+   "matchup": "New Orleans Saints at Carolina Panthers",
+   "away": "NO",
+   "home": "CAR",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 35,
+    "home": 52,
+    "text": "NO 35, CAR 52",
+    "winner": "CAR",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      7,
+      14
+     ],
+     "Q2": [
+      21,
+      28
+     ],
+     "Q3": [
+      28,
+      42
+     ],
+     "Q4": [
+      35,
+      52
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=VaFE-c6bhEA",
+    "channel": "NFL (official YouTube)",
+    "title": "New Orleans Saints vs. Carolina Panthers Game Highlights | NFL 2026 Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873115",
+    "source": "ESPN/AP game recap",
+    "headline": "Bryce Young and Chuba Hubbard combine for 7 TDs as Panthers defeat Saints 52-35",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "11:00",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 0, CAR 7",
+     "try": "PAT good",
+     "description": "9-B.Young pass deep left to 82-T.Tremble for 16 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "07:58",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 0, CAR 14",
+     "try": "PAT good",
+     "description": "73-S.Forsythe reported in as eligible. 30-C.Hubbard right guard for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:27",
+     "team": "NO",
+     "type": "TD",
+     "score_after": "NO 7, CAR 14",
+     "try": "PAT good",
+     "description": "(Shotgun) 2-S.Rattler left end for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:50",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 7, CAR 21",
+     "try": "PAT good",
+     "description": "73-S.Forsythe reported in as eligible. 30-C.Hubbard left guard for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "11:33",
+     "team": "NO",
+     "type": "TD",
+     "score_after": "NO 14, CAR 21",
+     "try": "PAT good",
+     "description": "(Shotgun) 2-S.Rattler left end for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:49",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 14, CAR 28",
+     "try": "PAT good",
+     "description": "(Shotgun) 9-B.Young pass short right to 82-T.Tremble for 58 yards, TOUCHDOWN [55-K.Elliss]."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:17",
+     "team": "NO",
+     "type": "TD",
+     "score_after": "NO 21, CAR 28",
+     "try": "PAT good",
+     "description": "(Shotgun) 2-S.Rattler pass short middle to 0-J.Tyson for 13 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:54",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 21, CAR 35",
+     "try": "PAT good",
+     "description": "9-B.Young pass short left to 4-T.McMillan for 12 yards, TOUCHDOWN [50-C.Wooden]."
+    },
+    {
+     "quarter": "Q3",
+     "time": "06:04",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 21, CAR 42",
+     "try": "PAT good",
+     "description": "(Shotgun) 9-B.Young pass short left to 25-J.Brooks for 12 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "02:32",
+     "team": "NO",
+     "type": "TD",
+     "score_after": "NO 28, CAR 42",
+     "try": "PAT good",
+     "description": "(Shotgun) 2-S.Rattler pass deep right to 12-C.Olave for 33 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "12:29",
+     "team": "NO",
+     "type": "TD",
+     "score_after": "NO 35, CAR 42",
+     "try": "PAT good",
+     "description": "(Shotgun) Direct snap to 3-T.Etienne. 3-T.Etienne right end for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:13",
+     "team": "CAR",
+     "type": "FG",
+     "score_after": "NO 35, CAR 45",
+     "try": null,
+     "description": "10-R.Fitzgerald 42 yard field goal is GOOD, Center-44-J.Jansen, Holder-6-S.Martin."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:15",
+     "team": "CAR",
+     "type": "TD",
+     "score_after": "NO 35, CAR 52",
+     "try": "PAT good",
+     "description": "73-S.Forsythe reported in as eligible. 30-C.Hubbard right tackle for 2 yards, TOUCHDOWN. The touchdown was assisted by replay."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "11:26",
+     "team": "CAR",
+     "type": "pass",
+     "yards": 25,
+     "passer": "Bryce Young",
+     "receiver": "Tetairoa McMillan",
+     "touchdown": false,
+     "description": "9-B.Young pass short left to 4-T.McMillan pushed ob at NO 16 for 25 yards (25-D.Richardson). Penalty on NO-25-D.Richardson, Defensive Holding, declined."
+    },
+    {
+     "quarter": "Q1",
+     "time": "06:37",
+     "team": "NO",
+     "type": "pass",
+     "yards": 25,
+     "passer": "Spencer Rattler",
+     "receiver": "Juwan Johnson",
+     "touchdown": false,
+     "description": "(Shotgun) 2-S.Rattler pass short left to 83-J.Johnson ran ob at CAR 49 for 25 yards (2-M.Jackson)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "06:04",
+     "team": "NO",
+     "type": "pass",
+     "yards": 28,
+     "passer": "Spencer Rattler",
+     "receiver": "Juwan Johnson",
+     "touchdown": false,
+     "description": "(No Huddle, Shotgun) 2-S.Rattler pass short left to 83-J.Johnson pushed ob at CAR 21 for 28 yards (24-W.Lee)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:52",
+     "team": "CAR",
+     "type": "rush",
+     "yards": 15,
+     "rusher": "Chuba Hubbard",
+     "touchdown": false,
+     "description": "(No Huddle) 30-C.Hubbard right end pushed ob at NO 43 for 15 yards (31-J.Howden)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "00:37",
+     "team": "CAR",
+     "type": "pass",
+     "yards": 22,
+     "passer": "Bryce Young",
+     "receiver": "Jonathon Brooks",
+     "touchdown": false,
+     "description": "(Shotgun) 9-B.Young pass deep left to 25-J.Brooks to NO 27 for 22 yards (55-K.Elliss)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "14:18",
+     "team": "CAR",
+     "type": "rush",
+     "yards": 15,
+     "rusher": "Chuba Hubbard",
+     "touchdown": false,
+     "description": "30-C.Hubbard left end pushed ob at NO 1 for 15 yards (31-J.Howden; 1-K.McKinstry). Penalty on NO-96-C.Granderson, Defensive Offside, declined."
+    },
+    {
+     "quarter": "Q2",
+     "time": "11:57",
+     "team": "NO",
+     "type": "pass",
+     "yards": 33,
+     "passer": "Spencer Rattler",
+     "receiver": "Chris Olave",
+     "touchdown": false,
+     "description": "(No Huddle, Shotgun) 2-S.Rattler pass deep right to 12-C.Olave to CAR 4 for 33 yards (24-W.Lee). Penalty on CAR-24-W.Lee, Defensive Holding, declined."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:49",
+     "team": "CAR",
+     "type": "pass",
+     "yards": 58,
+     "passer": "Bryce Young",
+     "receiver": "Tommy Tremble",
+     "touchdown": true,
+     "description": "(Shotgun) 9-B.Young pass short right to 82-T.Tremble for 58 yards, TOUCHDOWN [55-K.Elliss]."
+    },
+    {
+     "quarter": "Q3",
+     "time": "14:30",
+     "team": "CAR",
+     "type": "rush",
+     "yards": 18,
+     "rusher": "Chuba Hubbard",
+     "touchdown": false,
+     "description": "(No Huddle) 30-C.Hubbard right guard to CAR 45 for 18 yards (1-K.McKinstry; 31-J.Howden)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "12:57",
+     "team": "CAR",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Chuba Hubbard",
+     "touchdown": false,
+     "description": "(Shotgun) 30-C.Hubbard up the middle to NO 18 for 16 yards (7-J.Sanker)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "06:43",
+     "team": "CAR",
+     "type": "pass",
+     "yards": 34,
+     "passer": "Bryce Young",
+     "receiver": "Jalen Coker",
+     "touchdown": false,
+     "description": "(Shotgun) 9-B.Young pass short left to 18-J.Coker pushed ob at NO 12 for 34 yards (29-Q.Riley)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "04:36",
+     "team": "NO",
+     "type": "pass",
+     "yards": 25,
+     "passer": "Spencer Rattler",
+     "receiver": "Chris Olave",
+     "touchdown": false,
+     "description": "(Shotgun) 2-S.Rattler pass short middle to 12-C.Olave pushed ob at CAR 39 for 25 yards (24-W.Lee)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "02:32",
+     "team": "NO",
+     "type": "pass",
+     "yards": 33,
+     "passer": "Spencer Rattler",
+     "receiver": "Chris Olave",
+     "touchdown": true,
+     "description": "(Shotgun) 2-S.Rattler pass deep right to 12-C.Olave for 33 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:12",
+     "team": "NO",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Spencer Rattler",
+     "receiver": "Chris Olave",
+     "touchdown": false,
+     "description": "66-W.Sherman reported in as eligible. 2-S.Rattler pass short right to 12-C.Olave to CAR 20 for 21 yards (20-Z.Wheatley)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q1",
+     "time": "10:13",
+     "type": "Interception",
+     "lost_by": "NO",
+     "passer": "Spencer Rattler",
+     "intercepted_by": "Chau Smith-Wade",
+     "description": "(Shotgun) 2-S.Rattler pass short left intended for 0-J.Tyson INTERCEPTED by 26-C.Smith-Wade at NO 36. 26-C.Smith-Wade to NO 14 for 22 yards (30-A.Estime)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:06",
+     "type": "Interception",
+     "lost_by": "NO",
+     "passer": "Spencer Rattler",
+     "intercepted_by": "Michael Jackson",
+     "description": "(Shotgun) 2-S.Rattler pass short right intended for 0-J.Tyson INTERCEPTED by 2-M.Jackson at CAR 49. 2-M.Jackson ran ob at NO 49 for 2 yards (0-J.Tyson)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q2",
+     "time": "07:38",
+     "fumbler": "Jalen Cropper",
+     "team": "NO",
+     "description": "10-R.Fitzgerald kicks 62 yards from CAR 35 to NO 3. 85-J.Moreno-Cropper to NO 31 for 28 yards (36-M.DeWalt, 48-T.Incoom). FUMBLES (48-T.Incoom), ball out of bounds at NO 31. NO-85-J.Moreno-Cropper was injured during the play."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q2",
+     "time": "10:09",
+     "defense": "CAR",
+     "offense": "NO",
+     "qb_sacked": "Spencer Rattler",
+     "by": [
+      "Princely Umanmielen"
+     ],
+     "description": "(Shotgun) 2-S.Rattler sacked at NO 20 for -1 yards (3-P.Umanmielen)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "09:29",
+     "defense": "CAR",
+     "offense": "NO",
+     "qb_sacked": "Spencer Rattler",
+     "by": [
+      "Derrick Brown"
+     ],
+     "description": "(No Huddle, Shotgun) 2-S.Rattler sacked at NO 15 for -5 yards (95-D.Brown). CAR-55-D.Lloyd was injured during the play."
+    },
+    {
+     "quarter": "Q2",
+     "time": "06:15",
+     "defense": "CAR",
+     "offense": "NO",
+     "qb_sacked": "Spencer Rattler",
+     "by": [
+      "Tershawn Wharton"
+     ],
+     "description": "(Shotgun) 2-S.Rattler sacked at NO 24 for -11 yards (98-T.Wharton)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "03:38",
+     "defense": "NO",
+     "offense": "CAR",
+     "qb_sacked": "Bryce Young",
+     "by": [
+      "Kaden Elliss"
+     ],
+     "description": "9-B.Young sacked at CAR 23 for -10 yards (55-K.Elliss)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:41",
+     "defense": "NO",
+     "offense": "CAR",
+     "qb_sacked": "Bryce Young",
+     "by": [
+      "Tyree Wilson"
+     ],
+     "description": "(Shotgun) 9-B.Young sacked at CAR 17 for -9 yards (98-T.Wilson)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 13,
+    "espn_scoring_plays": 13,
+    "td_fg_safety": 13,
+    "explosive": 14,
+    "turnovers": 2,
+    "sacks": 5
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "10:54",
+     "team": "CAR",
+     "type": "Passing Touchdown",
+     "text": "Tommy Tremble 16 Yd pass from Bryce Young (Ryan Fitzgerald Kick)",
+     "away_score": 0,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q1",
+     "clock": "7:54",
+     "team": "CAR",
+     "type": "Rushing Touchdown",
+     "text": "Chuba Hubbard 1 Yd Rush (Ryan Fitzgerald Kick)",
+     "away_score": 0,
+     "home_score": 14
+    },
+    {
+     "quarter": "Q1",
+     "clock": "4:21",
+     "team": "NO",
+     "type": "Rushing Touchdown",
+     "text": "Spencer Rattler 5 Yd Rush (Charlie Smyth Kick)",
+     "away_score": 7,
+     "home_score": 14
+    },
+    {
+     "quarter": "Q2",
+     "clock": "13:45",
+     "team": "CAR",
+     "type": "Rushing Touchdown",
+     "text": "Chuba Hubbard 1 Yd Rush (Ryan Fitzgerald Kick)",
+     "away_score": 7,
+     "home_score": 21
+    },
+    {
+     "quarter": "Q2",
+     "clock": "11:28",
+     "team": "NO",
+     "type": "Rushing Touchdown",
+     "text": "Spencer Rattler 4 Yd Rush (Charlie Smyth Kick)",
+     "away_score": 14,
+     "home_score": 21
+    },
+    {
+     "quarter": "Q2",
+     "clock": "7:38",
+     "team": "CAR",
+     "type": "Passing Touchdown",
+     "text": "Tommy Tremble 58 Yd pass from Bryce Young (Ryan Fitzgerald Kick)",
+     "away_score": 14,
+     "home_score": 28
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:13",
+     "team": "NO",
+     "type": "Passing Touchdown",
+     "text": "Jordyn Tyson 13 Yd pass from Spencer Rattler (Charlie Smyth Kick)",
+     "away_score": 21,
+     "home_score": 28
+    },
+    {
+     "quarter": "Q3",
+     "clock": "11:48",
+     "team": "CAR",
+     "type": "Passing Touchdown",
+     "text": "Tetairoa McMillan 12 Yd pass from Bryce Young (Ryan Fitzgerald Kick)",
+     "away_score": 21,
+     "home_score": 35
+    },
+    {
+     "quarter": "Q3",
+     "clock": "5:57",
+     "team": "CAR",
+     "type": "Passing Touchdown",
+     "text": "Jonathon Brooks 12 Yd pass from Bryce Young (Ryan Fitzgerald Kick)",
+     "away_score": 21,
+     "home_score": 42
+    },
+    {
+     "quarter": "Q3",
+     "clock": "2:25",
+     "team": "NO",
+     "type": "Passing Touchdown",
+     "text": "Chris Olave 33 Yd pass from Spencer Rattler (Charlie Smyth Kick)",
+     "away_score": 28,
+     "home_score": 42
+    },
+    {
+     "quarter": "Q4",
+     "clock": "12:22",
+     "team": "NO",
+     "type": "Rushing Touchdown",
+     "text": "Travis Etienne Jr. 5 Yd Rush (Charlie Smyth Kick)",
+     "away_score": 35,
+     "home_score": 42
+    },
+    {
+     "quarter": "Q4",
+     "clock": "8:09",
+     "team": "CAR",
+     "type": "Field Goal Good",
+     "text": "Ryan Fitzgerald 42 Yd Field Goal ",
+     "away_score": 35,
+     "home_score": 45
+    },
+    {
+     "quarter": "Q4",
+     "clock": "4:12",
+     "team": "CAR",
+     "type": "Rushing Touchdown",
+     "text": "Chuba Hubbard 2 Yd Rush (Ryan Fitzgerald Kick)",
+     "away_score": 35,
+     "home_score": 52
+    }
+   ],
+   "file": "NO_at_CAR.md",
+   "recap": "Carolina beat New Orleans 52-35. Bryce Young threw four touchdown passes, two of them to Tommy Tremble (16 and 58 yards), and Chuba Hubbard ran for three touchdowns. Both turnovers were Spencer Rattler interceptions, by Chau Smith-Wade in the first quarter and Michael Jackson in the fourth."
+  },
+  {
+   "game_id": "2026_14_KC_CIN",
+   "matchup": "Kansas City Chiefs at Cincinnati Bengals",
+   "away": "KC",
+   "home": "CIN",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 20,
+    "home": 30,
+    "text": "KC 20, CIN 30",
+    "winner": "CIN",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      3,
+      3
+     ],
+     "Q2": [
+      6,
+      13
+     ],
+     "Q3": [
+      20,
+      20
+     ],
+     "Q4": [
+      20,
+      30
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=iV5xpvlL5TA",
+    "channel": "NFL (official YouTube)",
+    "title": "Kansas City Chiefs vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/chiefs-at-bengals-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873119",
+    "source": "ESPN/AP game recap",
+    "headline": "Burrow, Bengals hold off Mahomes, Chiefs 30-20",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "10:27",
+     "team": "CIN",
+     "type": "FG",
+     "score_after": "KC 0, CIN 3",
+     "try": null,
+     "description": "2-E.McPherson 56 yard field goal is GOOD, Center-46-W.Wagner, Holder-8-R.Rehkow."
+    },
+    {
+     "quarter": "Q1",
+     "time": "06:23",
+     "team": "KC",
+     "type": "FG",
+     "score_after": "KC 3, CIN 3",
+     "try": null,
+     "description": "25-J.Tucker 41 yard field goal is GOOD, Center-41-J.Winchester, Holder-14-M.Araiza."
+    },
+    {
+     "quarter": "Q2",
+     "time": "10:09",
+     "team": "CIN",
+     "type": "TD",
+     "score_after": "KC 3, CIN 10",
+     "try": "PAT good",
+     "description": "9-J.Burrow up the middle for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:57",
+     "team": "CIN",
+     "type": "FG",
+     "score_after": "KC 3, CIN 13",
+     "try": null,
+     "description": "2-E.McPherson 46 yard field goal is GOOD, Center-46-W.Wagner, Holder-8-R.Rehkow."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:07",
+     "team": "KC",
+     "type": "FG",
+     "score_after": "KC 6, CIN 13",
+     "try": null,
+     "description": "25-J.Tucker 32 yard field goal is GOOD, Center-41-J.Winchester, Holder-14-M.Araiza."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:41",
+     "team": "KC",
+     "type": "TD",
+     "score_after": "KC 13, CIN 13",
+     "try": "PAT good",
+     "description": "(Shotgun) 15-P.Mahomes pass short right to 87-T.Kelce for 21 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "02:29",
+     "team": "CIN",
+     "type": "TD",
+     "score_after": "KC 13, CIN 20",
+     "try": "PAT good",
+     "description": "30-C.Brown up the middle for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:21",
+     "team": "KC",
+     "type": "TD",
+     "score_after": "KC 20, CIN 20",
+     "try": "PAT good",
+     "description": "(Shotgun) 15-P.Mahomes pass deep right to 13-C.Allen for 38 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:48",
+     "team": "CIN",
+     "type": "FG",
+     "score_after": "KC 20, CIN 23",
+     "try": null,
+     "description": "2-E.McPherson 48 yard field goal is GOOD, Center-46-W.Wagner, Holder-8-R.Rehkow."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:11",
+     "team": "CIN",
+     "type": "TD",
+     "score_after": "KC 20, CIN 30",
+     "try": "PAT good",
+     "description": "(Shotgun) 15-P.Mahomes sacked at KC -2 for -7 yards (97-D.Lawrence). FUMBLES (97-D.Lawrence) [97-D.Lawrence], RECOVERED by CIN-97-D.Lawrence at KC -5. TOUCHDOWN."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "13:33",
+     "team": "CIN",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Joe Burrow",
+     "receiver": "Tee Higgins",
+     "touchdown": false,
+     "description": "(Shotgun) 9-J.Burrow pass deep right to 5-T.Higgins to KC 43 for 20 yards (20-N.Williams)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:51",
+     "team": "CIN",
+     "type": "pass",
+     "yards": 22,
+     "passer": "Joe Burrow",
+     "receiver": "Mike Gesicki",
+     "touchdown": false,
+     "description": "(Shotgun) 9-J.Burrow pass short middle to 88-M.Gesicki to KC 26 for 22 yards (27-C.Conner)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "11:38",
+     "team": "CIN",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Joe Burrow",
+     "receiver": "Ja'Marr Chase",
+     "touchdown": false,
+     "description": "(Shotgun) 9-J.Burrow pass short right to 1-J.Chase pushed ob at KC 16 for 21 yards (8-K.Fulton)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:24",
+     "team": "CIN",
+     "type": "rush",
+     "yards": 19,
+     "rusher": "Chase Brown",
+     "touchdown": false,
+     "description": "30-C.Brown left tackle to KC 42 for 19 yards (17-A.Gilman; 32-N.Bolton)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "13:38",
+     "team": "KC",
+     "type": "pass",
+     "yards": 22,
+     "passer": "Patrick Mahomes",
+     "receiver": "Travis Kelce",
+     "touchdown": false,
+     "description": "(Shotgun) 15-P.Mahomes pass short left to 87-T.Kelce to CIN 49 for 22 yards (53-B.Mafe)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:41",
+     "team": "KC",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Patrick Mahomes",
+     "receiver": "Travis Kelce",
+     "touchdown": true,
+     "description": "(Shotgun) 15-P.Mahomes pass short right to 87-T.Kelce for 21 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:21",
+     "team": "KC",
+     "type": "pass",
+     "yards": 38,
+     "passer": "Patrick Mahomes",
+     "receiver": "Cyrus Allen",
+     "touchdown": true,
+     "description": "(Shotgun) 15-P.Mahomes pass deep right to 13-C.Allen for 38 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:29",
+     "team": "KC",
+     "type": "pass",
+     "yards": 25,
+     "passer": "Patrick Mahomes",
+     "receiver": "Noah Gray",
+     "touchdown": false,
+     "description": "(Shotgun) 15-P.Mahomes pass deep middle to 83-N.Gray to CIN 38 for 25 yards (49-B.Carter)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q2",
+     "time": "07:39",
+     "type": "Interception",
+     "lost_by": "KC",
+     "passer": "Patrick Mahomes",
+     "intercepted_by": "Jordan Battle",
+     "description": "(Shotgun) 15-P.Mahomes pass deep middle intended for 12-J.Downs INTERCEPTED by 27-J.Battle [92-B.Hill] at CIN 38. 27-J.Battle to CIN 35 for -3 yards (12-J.Downs; 88-J.Briningstool)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "06:31",
+     "type": "Fumble lost",
+     "lost_by": "CIN",
+     "fumbler": "Joe Burrow",
+     "forced_by": null,
+     "recovered_by": "George Karlaftis",
+     "recovered_by_team": "KC",
+     "description": "(Shotgun) 9-J.Burrow sacked at KC 43 for -6 yards. FUMBLES, RECOVERED by KC-56-G.Karlaftis at KC 47."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:59",
+     "type": "Interception",
+     "lost_by": "KC",
+     "passer": "Patrick Mahomes",
+     "intercepted_by": "Bryan Cook",
+     "description": "(Shotgun) 15-P.Mahomes pass short middle intended for 87-T.Kelce INTERCEPTED by 6-B.Cook at CIN -9. Touchback."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:11",
+     "type": "Fumble lost",
+     "lost_by": "KC",
+     "fumbler": "Patrick Mahomes",
+     "forced_by": "Dexter Lawrence",
+     "recovered_by": "Dexter Lawrence",
+     "recovered_by_team": "CIN",
+     "description": "(Shotgun) 15-P.Mahomes sacked at KC -2 for -7 yards (97-D.Lawrence). FUMBLES (97-D.Lawrence) [97-D.Lawrence], RECOVERED by CIN-97-D.Lawrence at KC -5. TOUCHDOWN."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q4",
+     "time": "09:28",
+     "fumbler": "Patrick Mahomes",
+     "team": "KC",
+     "description": "15-P.Mahomes FUMBLES (Aborted) at KC 47, and recovers at KC 47."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q2",
+     "time": "06:31",
+     "defense": "KC",
+     "offense": "CIN",
+     "qb_sacked": "Joe Burrow",
+     "by": null,
+     "description": "(Shotgun) 9-J.Burrow sacked at KC 43 for -6 yards. FUMBLES, RECOVERED by KC-56-G.Karlaftis at KC 47."
+    },
+    {
+     "quarter": "Q3",
+     "time": "14:22",
+     "defense": "CIN",
+     "offense": "KC",
+     "qb_sacked": "Patrick Mahomes",
+     "by": [
+      "Boye Mafe"
+     ],
+     "description": "(Shotgun) 15-P.Mahomes sacked at KC 29 for -4 yards (53-B.Mafe)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "11:38",
+     "defense": "KC",
+     "offense": "CIN",
+     "qb_sacked": "Joe Burrow",
+     "by": [
+      "Ashton Gillotte",
+      "George Karlaftis"
+     ],
+     "description": "(Shotgun) 9-J.Burrow sacked at KC 30 for -7 yards (sack split by 97-A.Gillotte and 56-G.Karlaftis)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:11",
+     "defense": "CIN",
+     "offense": "KC",
+     "qb_sacked": "Patrick Mahomes",
+     "by": [
+      "Dexter Lawrence"
+     ],
+     "description": "(Shotgun) 15-P.Mahomes sacked at KC -2 for -7 yards (97-D.Lawrence). FUMBLES (97-D.Lawrence) [97-D.Lawrence], RECOVERED by CIN-97-D.Lawrence at KC -5. TOUCHDOWN."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 10,
+    "espn_scoring_plays": 10,
+    "td_fg_safety": 10,
+    "explosive": 8,
+    "turnovers": 4,
+    "sacks": 4
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "10:21",
+     "team": "CIN",
+     "type": "Field Goal Good",
+     "text": "Evan McPherson 56 Yd Field Goal",
+     "away_score": 0,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q1",
+     "clock": "6:19",
+     "team": "KC",
+     "type": "Field Goal Good",
+     "text": "Justin Tucker 41 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "10:06",
+     "team": "CIN",
+     "type": "Rushing Touchdown",
+     "text": "Joe Burrow 1 Yd Rush (Evan McPherson Kick)",
+     "away_score": 3,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "1:53",
+     "team": "CIN",
+     "type": "Field Goal Good",
+     "text": "Evan McPherson 46 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:03",
+     "team": "KC",
+     "type": "Field Goal Good",
+     "text": "Justin Tucker 32 Yd Field Goal",
+     "away_score": 6,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q3",
+     "clock": "10:33",
+     "team": "KC",
+     "type": "Passing Touchdown",
+     "text": "Travis Kelce 21 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+     "away_score": 13,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q3",
+     "clock": "2:22",
+     "team": "CIN",
+     "type": "Rushing Touchdown",
+     "text": "Chase Brown 1 Yd Rush (Evan McPherson Kick)",
+     "away_score": 13,
+     "home_score": 20
+    },
+    {
+     "quarter": "Q3",
+     "clock": "0:14",
+     "team": "KC",
+     "type": "Passing Touchdown",
+     "text": "Cyrus Allen 38 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+     "away_score": 20,
+     "home_score": 20
+    },
+    {
+     "quarter": "Q4",
+     "clock": "10:43",
+     "team": "CIN",
+     "type": "Field Goal Good",
+     "text": "Evan McPherson 48 Yd Field Goal",
+     "away_score": 20,
+     "home_score": 23
+    },
+    {
+     "quarter": "Q4",
+     "clock": "0:02",
+     "team": "CIN",
+     "type": "Sack Opp Fumble Recovery",
+     "text": "Dexter Lawrence II Fumble Recovery in End Zone (Evan McPherson Kick)",
+     "away_score": 20,
+     "home_score": 30
+    }
+   ],
+   "file": "KC_at_CIN.md",
+   "recap": "Cincinnati beat Kansas City 30-20. The Chiefs tied it 20-20 on a 38-yard Patrick Mahomes touchdown pass to Cyrus Allen late in the third quarter, and Evan McPherson's 48-yard field goal put the Bengals ahead in the fourth. With 11 seconds left, Dexter Lawrence sacked Mahomes, forced a fumble and recovered it in the end zone for a touchdown. Mahomes threw two interceptions, to Jordan Battle and Bryan Cook."
+  },
+  {
+   "game_id": "2026_14_ATL_CLE",
+   "matchup": "Atlanta Falcons at Cleveland Browns",
+   "away": "ATL",
+   "home": "CLE",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 13,
+    "home": 27,
+    "text": "ATL 13, CLE 27",
+    "winner": "CLE",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      0,
+      7
+     ],
+     "Q2": [
+      6,
+      17
+     ],
+     "Q3": [
+      6,
+      24
+     ],
+     "Q4": [
+      13,
+      27
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=cQYWD4QweFY",
+    "channel": "NFL (official YouTube)",
+    "title": "Atlanta Falcons vs. Cleveland Browns Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/falcons-at-browns-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873110",
+    "source": "ESPN/AP game recap",
+    "headline": "Shedeur Sanders shines as Browns spoil Stefanski's return to Cleveland with 27-13 win over Falcons",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:48",
+     "team": "CLE",
+     "type": "TD",
+     "score_after": "ATL 0, CLE 7",
+     "try": "PAT good",
+     "description": "23-R.Sanders left end for 33 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:38",
+     "team": "CLE",
+     "type": "FG",
+     "score_after": "ATL 0, CLE 10",
+     "try": null,
+     "description": "25-A.Szmyt 32 yard field goal is GOOD, Center-50-R.Sunahara, Holder-13-C.Bojorquez."
+    },
+    {
+     "quarter": "Q2",
+     "time": "02:48",
+     "team": "CLE",
+     "type": "TD",
+     "score_after": "ATL 0, CLE 17",
+     "try": "PAT good",
+     "description": "23-R.Sanders left guard for 3 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:24",
+     "team": "ATL",
+     "type": "TD",
+     "score_after": "ATL 6, CLE 17",
+     "try": "PAT blocked",
+     "description": "(Shotgun) 13-A.Dalton pass deep left to 5-D.London for 16 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "09:35",
+     "team": "CLE",
+     "type": "TD",
+     "score_after": "ATL 6, CLE 24",
+     "try": "PAT good",
+     "description": "2-S.Sanders pass short left to 44-H.Fannin for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:29",
+     "team": "CLE",
+     "type": "FG",
+     "score_after": "ATL 6, CLE 27",
+     "try": null,
+     "description": "25-A.Szmyt 50 yard field goal is GOOD, Center-50-R.Sunahara, Holder-13-C.Bojorquez."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:00",
+     "team": "ATL",
+     "type": "TD",
+     "score_after": "ATL 13, CLE 27",
+     "try": "PAT good",
+     "description": "(Shotgun) 13-A.Dalton pass short right to 7-B.Robinson for 1 yard, TOUCHDOWN."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:48",
+     "team": "CLE",
+     "type": "rush",
+     "yards": 33,
+     "rusher": "Raheim Sanders",
+     "touchdown": true,
+     "description": "23-R.Sanders left end for 33 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:10",
+     "team": "CLE",
+     "type": "rush",
+     "yards": 18,
+     "rusher": "Shedeur Sanders",
+     "touchdown": false,
+     "description": "(Shotgun) 2-S.Sanders scrambles up the middle to ATL 42 for 18 yards (34-J.Robinson)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:17",
+     "team": "CLE",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Raheim Sanders",
+     "touchdown": false,
+     "description": "23-R.Sanders right guard to ATL 4 for 16 yards (26-C.Henderson)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "13:24",
+     "team": "ATL",
+     "type": "pass",
+     "yards": 27,
+     "passer": "Andy Dalton",
+     "receiver": "Drake London",
+     "touchdown": false,
+     "description": "13-A.Dalton pass short left to 5-D.London to CLE 25 for 27 yards (26-M.Harden)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:16",
+     "team": "ATL",
+     "type": "pass",
+     "yards": 24,
+     "passer": "Andy Dalton",
+     "receiver": "Drake London",
+     "touchdown": false,
+     "description": "(Shotgun) 13-A.Dalton pass deep left to 5-D.London to CLE 33 for 24 yards (42-E.Mascarenas-Arnold)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:02",
+     "team": "ATL",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Andy Dalton",
+     "receiver": "Khalil Herbert",
+     "touchdown": false,
+     "description": "(Shotgun) 13-A.Dalton pass short right to 25-K.Herbert to CLE 24 for 23 yards (28-E.McNeil-Warren)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q4",
+     "time": "13:32",
+     "type": "Fumble lost",
+     "lost_by": "CLE",
+     "fumbler": "Jerry Jeudy",
+     "forced_by": "C.J. Henderson",
+     "recovered_by": "Harold Perkins Jr.",
+     "recovered_by_team": "ATL",
+     "description": "(Shotgun) 2-S.Sanders pass short left to 3-J.Jeudy to ATL 33 for 4 yards (26-C.Henderson) [54-B.Dorlus]. FUMBLES (26-C.Henderson), RECOVERED by ATL-56-H.Perkins at ATL 41. 56-H.Perkins for 59 yards, TOUCHDOWN. The Replay Official reviewed the runner was not down by contact ruling, and the play was REVERSED. (Shotgun) 2-S.Sanders pass short left to 3-J.Jeudy to ATL 33 for 4 yards (26-C.Henderson) [54-B.Dorlus]. FUMBLES (26-C.Henderson), RECOVERED by ATL-56-H.Perkins at ATL 41. 56-H.Perkins to ATL 48 for 7 yards (3-J.Jeudy)."
+    }
+   ],
+   "fumbles_not_lost": [],
+   "sacks": [
+    {
+     "quarter": "Q2",
+     "time": "12:17",
+     "defense": "CLE",
+     "offense": "ATL",
+     "qb_sacked": "Andy Dalton",
+     "by": [
+      "Easton Mascarenas-Arnold"
+     ],
+     "description": "(Shotgun) 13-A.Dalton sacked at ATL 21 for -10 yards (42-E.Mascarenas-Arnold)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:34",
+     "defense": "ATL",
+     "offense": "CLE",
+     "qb_sacked": "Shedeur Sanders",
+     "by": [
+      "Maason Smith",
+      "James Pearce Jr."
+     ],
+     "description": "2-S.Sanders sacked at CLE 29 for -9 yards (sack split by 92-M.Smith and 27-J.Pearce)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 7,
+    "espn_scoring_plays": 7,
+    "td_fg_safety": 7,
+    "explosive": 6,
+    "turnovers": 1,
+    "sacks": 2
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "8:41",
+     "team": "CLE",
+     "type": "Rushing Touchdown",
+     "text": "Raheim Sanders 33 Yd Rush (Andre Szmyt Kick)",
+     "away_score": 0,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q2",
+     "clock": "13:34",
+     "team": "CLE",
+     "type": "Field Goal Good",
+     "text": "Andre Szmyt 32 Yd Field Goal ",
+     "away_score": 0,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "2:45",
+     "team": "CLE",
+     "type": "Rushing Touchdown",
+     "text": "Raheim Sanders 3 Yd Rush (Andre Szmyt Kick)",
+     "away_score": 0,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:19",
+     "team": "ATL",
+     "type": "Passing Touchdown",
+     "text": "Drake London 16 Yd pass from Andy Dalton (Jake Moody PAT blocked)",
+     "away_score": 6,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q3",
+     "clock": "9:31",
+     "team": "CLE",
+     "type": "Passing Touchdown",
+     "text": "Harold Fannin Jr. 4 Yd pass from Shedeur Sanders (Andre Szmyt Kick)",
+     "away_score": 6,
+     "home_score": 24
+    },
+    {
+     "quarter": "Q4",
+     "clock": "4:25",
+     "team": "CLE",
+     "type": "Field Goal Good",
+     "text": "Andre Szmyt 50 Yd Field Goal ",
+     "away_score": 6,
+     "home_score": 27
+    },
+    {
+     "quarter": "Q4",
+     "clock": "1:57",
+     "team": "ATL",
+     "type": "Passing Touchdown",
+     "text": "Bijan Robinson 1 Yd pass from Andy Dalton (Jake Moody Kick)",
+     "away_score": 13,
+     "home_score": 27
+    }
+   ],
+   "file": "ATL_at_CLE.md",
+   "recap": "Cleveland beat Atlanta 27-13. Raheim Sanders scored on a 33-yard run in the first quarter and a 3-yard run in the second, and Shedeur Sanders threw a 4-yard touchdown to Harold Fannin in the third. Andy Dalton threw Atlanta's two touchdowns, to Drake London and Bijan Robinson; the extra point after London's score was blocked."
+  },
+  {
+   "game_id": "2026_14_TEN_DET",
+   "matchup": "Tennessee Titans at Detroit Lions",
+   "away": "TEN",
+   "home": "DET",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 24,
+    "home": 31,
+    "text": "TEN 24, DET 31",
+    "winner": "DET",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      0,
+      7
+     ],
+     "Q2": [
+      10,
+      17
+     ],
+     "Q3": [
+      10,
+      31
+     ],
+     "Q4": [
+      24,
+      31
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=RgB7X4e9k64",
+    "channel": "NFL (official YouTube)",
+    "title": "Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/titans-vs-lions-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/titans-at-lions-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873117",
+    "source": "ESPN/AP game recap",
+    "headline": "Lions top Titans 31-24, pull into 2nd-place tie with Vikings before next week's matchup in Minnesota",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "03:32",
+     "team": "DET",
+     "type": "TD",
+     "score_after": "TEN 0, DET 7",
+     "try": "PAT good",
+     "description": "16-J.Goff up the middle for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:39",
+     "team": "DET",
+     "type": "TD",
+     "score_after": "TEN 0, DET 14",
+     "try": "PAT good",
+     "description": "16-J.Goff pass short right to 14-A.St. Brown for 3 yards, TOUCHDOWN. The Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling on the field stands."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:51",
+     "team": "TEN",
+     "type": "TD",
+     "score_after": "TEN 7, DET 14",
+     "try": "PAT good",
+     "description": "(Shotgun) 1-C.Ward pass short left to 14-C.Tate for 3 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:02",
+     "team": "DET",
+     "type": "FG",
+     "score_after": "TEN 7, DET 17",
+     "try": null,
+     "description": "39-J.Bates 58 yard field goal is GOOD, Center-49-H.Hatten, Holder-3-J.Fox."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:04",
+     "team": "TEN",
+     "type": "FG",
+     "score_after": "TEN 10, DET 17",
+     "try": null,
+     "description": "6-J.Slye 31 yard field goal is GOOD, Center-46-M.Cox, Holder-13-T.Morstead."
+    },
+    {
+     "quarter": "Q3",
+     "time": "09:41",
+     "team": "DET",
+     "type": "TD",
+     "score_after": "TEN 10, DET 24",
+     "try": "PAT good",
+     "description": "(Shotgun) 16-J.Goff pass short left to 1-J.Williams for 8 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "04:22",
+     "team": "DET",
+     "type": "TD",
+     "score_after": "TEN 10, DET 31",
+     "try": "PAT good",
+     "description": "1-J.Williams right end for 3 yards, TOUCHDOWN. ** Injury Update: TEN-29-T.Adams has returned to the game."
+    },
+    {
+     "quarter": "Q4",
+     "time": "09:36",
+     "team": "TEN",
+     "type": "TD",
+     "score_after": "TEN 17, DET 31",
+     "try": "PAT good",
+     "description": "20-T.Pollard right tackle for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:00",
+     "team": "TEN",
+     "type": "TD",
+     "score_after": "TEN 24, DET 31",
+     "try": "PAT good",
+     "description": "(Shotgun) 1-C.Ward pass short right to 20-T.Pollard for 4 yards, TOUCHDOWN."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "03:58",
+     "team": "DET",
+     "type": "pass",
+     "yards": 50,
+     "passer": "Jared Goff",
+     "receiver": "Jameson Williams",
+     "touchdown": false,
+     "description": "(No Huddle) 16-J.Goff pass deep middle to 1-J.Williams for 51 yards, TOUCHDOWN. Penalty on TEN-23-K.Winston, Defensive Pass Interference, declined. The Replay Official reviewed the runner broke the plane ruling, and the play was REVERSED. (No Huddle) 16-J.Goff pass deep middle to 1-J.Williams to TEN 1 for 50 yards (23-K.Winston). Penalty on TEN-23-K.Winston, Defensive Pass Interference, declined."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:13",
+     "team": "DET",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Jared Goff",
+     "receiver": "Isiah Pacheco",
+     "touchdown": false,
+     "description": "16-J.Goff pass short middle to 10-I.Pacheco to TEN 34 for 20 yards (23-K.Winston)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "08:00",
+     "team": "DET",
+     "type": "pass",
+     "yards": 33,
+     "passer": "Jared Goff",
+     "receiver": "Jameson Williams",
+     "touchdown": false,
+     "description": "16-J.Goff pass deep left to 1-J.Williams pushed ob at TEN 45 for 33 yards (28-I.Oliver)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:58",
+     "team": "TEN",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Cam Ward",
+     "receiver": "Carnell Tate",
+     "touchdown": false,
+     "description": "(Shotgun) 1-C.Ward pass short middle to 14-C.Tate to DET 25 for 20 yards (31-K.Joseph; 55-D.Barnes)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "06:27",
+     "team": "DET",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Jared Goff",
+     "receiver": "Jameson Williams",
+     "touchdown": false,
+     "description": "(Shotgun) 16-J.Goff pass short middle to 1-J.Williams to TEN 23 for 23 yards (29-T.Adams). PENALTY on TEN, Unsportsmanlike Conduct, 12 yards, enforced at TEN 23."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:34",
+     "team": "TEN",
+     "type": "pass",
+     "yards": 58,
+     "passer": "Cam Ward",
+     "receiver": "Carnell Tate",
+     "touchdown": false,
+     "description": "(Shotgun) 1-C.Ward pass deep left to 14-C.Tate to DET 22 for 58 yards (31-K.Joseph). PENALTY on DET-31-K.Joseph, Horse Collar Tackle, 11 yards, enforced at DET 22."
+    }
+   ],
+   "turnovers": [],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q3",
+     "time": "08:53",
+     "fumbler": "Cam Ward",
+     "team": "TEN",
+     "description": "(Shotgun) 1-C.Ward to TEN 34 for -5 yards. FUMBLES, and recovers at TEN 34. 1-C.Ward pass short right to 87-X.Restrepo to TEN 39 for no gain (98-D.Wonnum)."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "06:44",
+     "defense": "DET",
+     "offense": "TEN",
+     "qb_sacked": "Cam Ward",
+     "by": [
+      "Kerby Joseph"
+     ],
+     "description": "(Shotgun) 1-C.Ward sacked at TEN 32 for -14 yards (31-K.Joseph)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:36",
+     "defense": "DET",
+     "offense": "TEN",
+     "qb_sacked": "Cam Ward",
+     "by": [
+      "Derrick Moore"
+     ],
+     "description": "(Shotgun) 1-C.Ward sacked at TEN 18 for -6 yards (8-D.Moore). Penalty on TEN, Illegal Formation, declined."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:09",
+     "defense": "TEN",
+     "offense": "DET",
+     "qb_sacked": "Jared Goff",
+     "by": [
+      "Anthony Hill Jr."
+     ],
+     "description": "16-J.Goff sacked at DET 29 for -9 yards (53-A.Hill)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:55",
+     "defense": "DET",
+     "offense": "TEN",
+     "qb_sacked": "Cam Ward",
+     "by": [
+      "DJ Wonnum"
+     ],
+     "description": "(Shotgun) 1-C.Ward sacked at TEN 37 for -9 yards (98-D.Wonnum)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "12:17",
+     "defense": "DET",
+     "offense": "TEN",
+     "qb_sacked": "Cam Ward",
+     "by": [
+      "DJ Wonnum"
+     ],
+     "description": "(No Huddle, Shotgun) 1-C.Ward sacked at 50 for 0 yards (98-D.Wonnum)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 9,
+    "espn_scoring_plays": 9,
+    "td_fg_safety": 9,
+    "explosive": 6,
+    "turnovers": 0,
+    "sacks": 5
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "3:29",
+     "team": "DET",
+     "type": "Rushing Touchdown",
+     "text": "Jared Goff 1 Yd Rush (Jake Bates Kick)",
+     "away_score": 0,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q2",
+     "clock": "13:35",
+     "team": "DET",
+     "type": "Passing Touchdown",
+     "text": "Amon-Ra St. Brown 3 Yd pass from Jared Goff (Jake Bates Kick)",
+     "away_score": 0,
+     "home_score": 14
+    },
+    {
+     "quarter": "Q2",
+     "clock": "5:48",
+     "team": "TEN",
+     "type": "Passing Touchdown",
+     "text": "Carnell Tate 3 Yd pass from Cam Ward (Joey Slye Kick)",
+     "away_score": 7,
+     "home_score": 14
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:57",
+     "team": "DET",
+     "type": "Field Goal Good",
+     "text": "Jake Bates 58 Yd Field Goal ",
+     "away_score": 7,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:00",
+     "team": "TEN",
+     "type": "Field Goal Good",
+     "text": "Joey Slye 31 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q3",
+     "clock": "9:37",
+     "team": "DET",
+     "type": "Passing Touchdown",
+     "text": "Jameson Williams 8 Yd pass from Jared Goff (Jake Bates Kick)",
+     "away_score": 10,
+     "home_score": 24
+    },
+    {
+     "quarter": "Q3",
+     "clock": "4:17",
+     "team": "DET",
+     "type": "Rushing Touchdown",
+     "text": "Jameson Williams 3 Yd Rush (Jake Bates Kick)",
+     "away_score": 10,
+     "home_score": 31
+    },
+    {
+     "quarter": "Q4",
+     "clock": "9:33",
+     "team": "TEN",
+     "type": "Rushing Touchdown",
+     "text": "Tony Pollard 4 Yd Rush (Joey Slye Kick)",
+     "away_score": 17,
+     "home_score": 31
+    },
+    {
+     "quarter": "Q4",
+     "clock": "1:56",
+     "team": "TEN",
+     "type": "Passing Touchdown",
+     "text": "Tony Pollard 4 Yd pass from Cam Ward (Joey Slye Kick)",
+     "away_score": 24,
+     "home_score": 31
+    }
+   ],
+   "file": "TEN_at_DET.md",
+   "recap": "Detroit beat Tennessee 31-24. Jared Goff ran for one touchdown and threw two, and Jameson Williams caught one touchdown and ran for another. Tony Pollard scored twice for Tennessee in the fourth quarter, on a 4-yard run and a 4-yard catch, to close the gap to 31-24. Neither team lost a turnover."
+  },
+  {
+   "game_id": "2026_14_CHI_MIA",
+   "matchup": "Chicago Bears at Miami Dolphins",
+   "away": "CHI",
+   "home": "MIA",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 29,
+    "home": 23,
+    "text": "CHI 29, MIA 23",
+    "winner": "CHI",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      10,
+      3
+     ],
+     "Q2": [
+      19,
+      13
+     ],
+     "Q3": [
+      26,
+      20
+     ],
+     "Q4": [
+      29,
+      23
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=zYtbvkhUhps",
+    "channel": "NFL (official YouTube)",
+    "title": "Chicago Bears vs. Miami Dolphins Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/bears-vs-dolphins-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/bears-at-dolphins-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873111",
+    "source": "ESPN/AP game recap",
+    "headline": "Williams' highlight-reel TD pass helps Bears hold off Dolphins 29-23 and extend win streak to 8",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "12:11",
+     "team": "CHI",
+     "type": "FG",
+     "score_after": "CHI 3, MIA 0",
+     "try": null,
+     "description": "8-C.Santos 41 yard field goal is GOOD, Center-46-S.Daly, Holder-19-T.Taylor."
+    },
+    {
+     "quarter": "Q1",
+     "time": "07:20",
+     "team": "MIA",
+     "type": "FG",
+     "score_after": "CHI 3, MIA 3",
+     "try": null,
+     "description": "38-D.Carlson 26 yard field goal is GOOD, Center-46-T.Addington, Holder-31-J.Browning."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:45",
+     "team": "CHI",
+     "type": "TD",
+     "score_after": "CHI 10, MIA 3",
+     "try": "PAT good",
+     "description": "18-C.Williams pass deep right to 14-K.Raymond for 30 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "12:34",
+     "team": "CHI",
+     "type": "TD",
+     "score_after": "CHI 16, MIA 3",
+     "try": "PAT missed",
+     "description": "25-K.Monangai left guard for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "03:50",
+     "team": "MIA",
+     "type": "TD",
+     "score_after": "CHI 16, MIA 10",
+     "try": "PAT good",
+     "description": "(Shotgun) 5-J.Wright left end for 6 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:18",
+     "team": "CHI",
+     "type": "FG",
+     "score_after": "CHI 19, MIA 10",
+     "try": null,
+     "description": "8-C.Santos 43 yard field goal is GOOD, Center-46-S.Daly, Holder-19-T.Taylor."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:04",
+     "team": "MIA",
+     "type": "FG",
+     "score_after": "CHI 19, MIA 13",
+     "try": null,
+     "description": "38-D.Carlson 52 yard field goal is GOOD, Center-46-T.Addington, Holder-31-J.Browning."
+    },
+    {
+     "quarter": "Q3",
+     "time": "12:52",
+     "team": "CHI",
+     "type": "TD",
+     "score_after": "CHI 26, MIA 13",
+     "try": "PAT good",
+     "description": "(Shotgun) 18-C.Williams pass short left to 10-L.Burden for 58 yards, TOUCHDOWN [16-M.Taaffe]."
+    },
+    {
+     "quarter": "Q3",
+     "time": "08:54",
+     "team": "MIA",
+     "type": "TD",
+     "score_after": "CHI 26, MIA 20",
+     "try": "PAT good",
+     "description": "(Shotgun) 14-K.McCord pass deep left to 7-C.Douglas for 17 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:24",
+     "team": "CHI",
+     "type": "FG",
+     "score_after": "CHI 29, MIA 20",
+     "try": null,
+     "description": "8-C.Santos 40 yard field goal is GOOD, Center-46-S.Daly, Holder-19-T.Taylor."
+    },
+    {
+     "quarter": "Q4",
+     "time": "01:16",
+     "team": "MIA",
+     "type": "FG",
+     "score_after": "CHI 29, MIA 23",
+     "try": null,
+     "description": "38-D.Carlson 26 yard field goal is GOOD, Center-46-T.Addington, Holder-31-J.Browning. ** Injury Update: MIA-89-W.Kacmarek has returned to the game."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "09:06",
+     "team": "MIA",
+     "type": "pass",
+     "yards": 38,
+     "passer": "Kyle McCord",
+     "receiver": "Jalen Tolbert",
+     "touchdown": false,
+     "description": "(Shotgun) 14-K.McCord pass deep right to 1-J.Tolbert to CHI 11 for 38 yards (31-D.Thieneman)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "06:42",
+     "team": "CHI",
+     "type": "pass",
+     "yards": 28,
+     "passer": "Caleb Williams",
+     "receiver": "Sam Roush",
+     "touchdown": false,
+     "description": "(Shotgun) 18-C.Williams pass deep middle to 87-S.Roush to MIA 41 for 28 yards (11-D.Trader)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:45",
+     "team": "CHI",
+     "type": "pass",
+     "yards": 30,
+     "passer": "Caleb Williams",
+     "receiver": "Kalif Raymond",
+     "touchdown": true,
+     "description": "18-C.Williams pass deep right to 14-K.Raymond for 30 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:01",
+     "team": "MIA",
+     "type": "pass",
+     "yards": 28,
+     "passer": "Kyle McCord",
+     "receiver": "Jaylen Wright",
+     "touchdown": false,
+     "description": "(Shotgun) 14-K.McCord pass short left to 5-J.Wright to CHI 41 for 28 yards (22-E.Hicks)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "12:52",
+     "team": "CHI",
+     "type": "pass",
+     "yards": 58,
+     "passer": "Caleb Williams",
+     "receiver": "Luther Burden III",
+     "touchdown": true,
+     "description": "(Shotgun) 18-C.Williams pass short left to 10-L.Burden for 58 yards, TOUCHDOWN [16-M.Taaffe]."
+    },
+    {
+     "quarter": "Q3",
+     "time": "05:40",
+     "team": "CHI",
+     "type": "pass",
+     "yards": 30,
+     "passer": "Caleb Williams",
+     "receiver": "Rome Odunze",
+     "touchdown": false,
+     "description": "18-C.Williams pass deep left to 15-R.Odunze to MIA 47 for 30 yards (20-J.Brooks)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "09:30",
+     "team": "MIA",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Kyle McCord",
+     "receiver": "Jalen Tolbert",
+     "touchdown": false,
+     "description": "14-K.McCord pass deep left to 1-J.Tolbert pushed ob at 50 for 23 yards (24-M.Muhammad). MIA-89-W.Kacmarek was injured during the play."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:06",
+     "team": "MIA",
+     "type": "pass",
+     "yards": 43,
+     "passer": "Kyle McCord",
+     "receiver": "Kevin Coleman Jr.",
+     "touchdown": false,
+     "description": "(Shotgun) 14-K.McCord pass deep right to 21-K.Coleman to CHI 30 for 43 yards (6-K.Gordon)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q3",
+     "time": "08:42",
+     "type": "Interception",
+     "lost_by": "CHI",
+     "passer": "Caleb Williams",
+     "intercepted_by": "Jacob Rodriguez",
+     "description": "(Shotgun) 18-C.Williams pass short middle intended for 15-R.Odunze INTERCEPTED by 10-J.Rodriguez [44-C.Robinson] at CHI 39. 10-J.Rodriguez to CHI 39 for no gain (15-R.Odunze)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q3",
+     "time": "08:01",
+     "fumbler": "Kyle McCord",
+     "team": "MIA",
+     "description": "(Shotgun) 14-K.McCord FUMBLES (Aborted) at CHI 41, touched at CHI 49, and recovers at MIA 45."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:08",
+     "fumbler": "Kyle McCord",
+     "team": "MIA",
+     "description": "(Shotgun) 14-K.McCord sacked at MIA 28 for -7 yards (31-D.Thieneman). FUMBLES (31-D.Thieneman) [31-D.Thieneman], recovered by MIA-55-A.Brewer at MIA 30."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "04:36",
+     "defense": "CHI",
+     "offense": "MIA",
+     "qb_sacked": "Kyle McCord",
+     "by": [
+      "Noah Sewell"
+     ],
+     "description": "14-K.McCord sacked at MIA 18 for -2 yards (44-N.Sewell)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "11:30",
+     "defense": "MIA",
+     "offense": "CHI",
+     "qb_sacked": "Caleb Williams",
+     "by": [
+      "Chop Robinson"
+     ],
+     "description": "(Shotgun) 18-C.Williams sacked at CHI 41 for -12 yards (44-C.Robinson)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:08",
+     "defense": "CHI",
+     "offense": "MIA",
+     "qb_sacked": "Kyle McCord",
+     "by": [
+      "Dillon Thieneman"
+     ],
+     "description": "(Shotgun) 14-K.McCord sacked at MIA 28 for -7 yards (31-D.Thieneman). FUMBLES (31-D.Thieneman) [31-D.Thieneman], recovered by MIA-55-A.Brewer at MIA 30."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 11,
+    "espn_scoring_plays": 11,
+    "td_fg_safety": 11,
+    "explosive": 8,
+    "turnovers": 1,
+    "sacks": 3
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "12:07",
+     "team": "CHI",
+     "type": "Field Goal Good",
+     "text": "Cairo Santos 41 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q1",
+     "clock": "7:17",
+     "team": "MIA",
+     "type": "Field Goal Good",
+     "text": "Daniel Carlson 26 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q1",
+     "clock": "4:36",
+     "team": "CHI",
+     "type": "Passing Touchdown",
+     "text": "Kalif Raymond 30 Yd pass from Caleb Williams (Cairo Santos Kick)",
+     "away_score": 10,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "12:30",
+     "team": "CHI",
+     "type": "Rushing Touchdown",
+     "text": "Kyle Monangai 1 Yd Rush (Cairo Santos PAT Failed)",
+     "away_score": 16,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "3:43",
+     "team": "MIA",
+     "type": "Rushing Touchdown",
+     "text": "Jaylen Wright 6 Yd Rush (Daniel Carlson Kick)",
+     "away_score": 16,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "1:14",
+     "team": "CHI",
+     "type": "Field Goal Good",
+     "text": "Cairo Santos 43 Yd Field Goal",
+     "away_score": 19,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:00",
+     "team": "MIA",
+     "type": "Field Goal Good",
+     "text": "Daniel Carlson 52 Yd Field Goal",
+     "away_score": 19,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q3",
+     "clock": "12:37",
+     "team": "CHI",
+     "type": "Passing Touchdown",
+     "text": "Luther Burden III 58 Yd pass from Caleb Williams (Cairo Santos Kick)",
+     "away_score": 26,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q3",
+     "clock": "8:46",
+     "team": "MIA",
+     "type": "Passing Touchdown",
+     "text": "Caleb Douglas 17 Yd pass from Kyle McCord (Daniel Carlson Kick)",
+     "away_score": 26,
+     "home_score": 20
+    },
+    {
+     "quarter": "Q4",
+     "clock": "3:20",
+     "team": "CHI",
+     "type": "Field Goal Good",
+     "text": "Cairo Santos 40 Yd Field Goal ",
+     "away_score": 29,
+     "home_score": 20
+    },
+    {
+     "quarter": "Q4",
+     "clock": "1:13",
+     "team": "MIA",
+     "type": "Field Goal Good",
+     "text": "Daniel Carlson 26 Yd Field Goal",
+     "away_score": 29,
+     "home_score": 23
+    }
+   ],
+   "file": "CHI_at_MIA.md",
+   "recap": "Chicago beat Miami 29-23. Caleb Williams threw touchdown passes of 30 yards to Kalif Raymond and 58 yards to Luther Burden III, and Kyle Monangai added a 1-yard touchdown run. Miami's Kyle McCord threw a 17-yard touchdown to Caleb Douglas, and Daniel Carlson kicked four field goals, but the Dolphins trailed 29-20 after Cairo Santos's 40-yard field goal with 3:24 left."
+  },
+  {
+   "game_id": "2026_14_DEN_NYJ",
+   "matchup": "Denver Broncos at New York Jets",
+   "away": "DEN",
+   "home": "NYJ",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 24,
+    "home": 22,
+    "text": "DEN 24, NYJ 22",
+    "winner": "DEN",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      7,
+      3
+     ],
+     "Q2": [
+      10,
+      9
+     ],
+     "Q3": [
+      10,
+      15
+     ],
+     "Q4": [
+      24,
+      22
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=jQQeI2wZGxA",
+    "channel": "NFL (official YouTube)",
+    "title": "Denver Broncos vs New York Jets Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873112",
+    "source": "ESPN/AP game recap",
+    "headline": "Bo Nix sparks a frantic late rally as Broncos stun Jets 24-22 on last-second kick by Wil Lutz",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "05:28",
+     "team": "NYJ",
+     "type": "FG",
+     "score_after": "DEN 0, NYJ 3",
+     "try": null,
+     "description": "19-J.Sanders 46 yard field goal is GOOD, Center-42-T.Hennessy, Holder-14-A.McNamara."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:20",
+     "team": "DEN",
+     "type": "TD",
+     "score_after": "DEN 7, NYJ 3",
+     "try": "PAT good",
+     "description": "(Shotgun) 10-B.Nix pass deep left to 13-P.Bryant for 20 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "14:53",
+     "team": "NYJ",
+     "type": "FG",
+     "score_after": "DEN 7, NYJ 6",
+     "try": null,
+     "description": "19-J.Sanders 36 yard field goal is GOOD, Center-42-T.Hennessy, Holder-14-A.McNamara."
+    },
+    {
+     "quarter": "Q2",
+     "time": "08:35",
+     "team": "NYJ",
+     "type": "FG",
+     "score_after": "DEN 7, NYJ 9",
+     "try": null,
+     "description": "19-J.Sanders 55 yard field goal is GOOD, Center-42-T.Hennessy, Holder-14-A.McNamara."
+    },
+    {
+     "quarter": "Q2",
+     "time": "04:36",
+     "team": "DEN",
+     "type": "FG",
+     "score_after": "DEN 10, NYJ 9",
+     "try": null,
+     "description": "3-W.Lutz 36 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw."
+    },
+    {
+     "quarter": "Q3",
+     "time": "08:52",
+     "team": "NYJ",
+     "type": "FG",
+     "score_after": "DEN 10, NYJ 12",
+     "try": null,
+     "description": "19-J.Sanders 34 yard field goal is GOOD, Center-42-T.Hennessy, Holder-14-A.McNamara."
+    },
+    {
+     "quarter": "Q3",
+     "time": "02:51",
+     "team": "NYJ",
+     "type": "FG",
+     "score_after": "DEN 10, NYJ 15",
+     "try": null,
+     "description": "19-J.Sanders 25 yard field goal is GOOD, Center-42-T.Hennessy, Holder-14-A.McNamara."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:18",
+     "team": "DEN",
+     "type": "FG",
+     "score_after": "DEN 13, NYJ 15",
+     "try": null,
+     "description": "3-W.Lutz 38 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:00",
+     "team": "DEN",
+     "type": "TD",
+     "score_after": "DEN 21, NYJ 15",
+     "try": "2-pt good",
+     "description": "20-J.Coleman up the middle for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "01:55",
+     "team": "DEN",
+     "type": "2-pt conversion",
+     "score_after": "DEN 21, NYJ 15",
+     "try": null,
+     "description": "TWO-POINT CONVERSION ATTEMPT. 10-B.Nix pass to 14-C.Sutton is complete. ATTEMPT SUCCEEDS."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:42",
+     "team": "NYJ",
+     "type": "TD",
+     "score_after": "DEN 21, NYJ 22",
+     "try": "PAT good",
+     "description": "(Shotgun) 7-G.Smith pass short right to 15-A.Mitchell for 1 yard, TOUCHDOWN [51-Q.Robinson]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:03",
+     "team": "DEN",
+     "type": "FG",
+     "score_after": "DEN 24, NYJ 22",
+     "try": null,
+     "description": "3-W.Lutz 39 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "02:20",
+     "team": "DEN",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Bo Nix",
+     "receiver": "Pat Bryant",
+     "touchdown": true,
+     "description": "(Shotgun) 10-B.Nix pass deep left to 13-P.Bryant for 20 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "01:22",
+     "team": "NYJ",
+     "type": "pass",
+     "yards": 32,
+     "passer": "Geno Smith",
+     "receiver": "Mason Taylor",
+     "touchdown": false,
+     "description": "(Shotgun) 7-G.Smith pass short left to 85-M.Taylor pushed ob at DEN 24 for 32 yards (49-A.Singleton)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "08:20",
+     "team": "DEN",
+     "type": "pass",
+     "yards": 27,
+     "passer": "Bo Nix",
+     "receiver": "Evan Engram",
+     "touchdown": false,
+     "description": "10-B.Nix pass deep middle to 1-E.Engram to NYJ 47 for 27 yards (21-B.Stephens)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "02:00",
+     "team": "NYJ",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Geno Smith",
+     "receiver": "Garrett Wilson",
+     "touchdown": false,
+     "description": "(Shotgun) 7-G.Smith pass short right to 5-G.Wilson ran ob at NYJ 41 for 20 yards (22-B.Jones)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "07:17",
+     "team": "NYJ",
+     "type": "rush",
+     "yards": 15,
+     "rusher": "Braelon Allen",
+     "touchdown": false,
+     "description": "0-B.Allen up the middle to NYJ 36 for 15 yards (22-B.Jones; 21-R.Moss)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:13",
+     "team": "DEN",
+     "type": "pass",
+     "yards": 33,
+     "passer": "Bo Nix",
+     "receiver": "Pat Bryant",
+     "touchdown": false,
+     "description": "(Shotgun) 10-B.Nix pass deep right to 13-P.Bryant to NYJ 24 for 33 yards (6-D.Belton)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:50",
+     "team": "DEN",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Bo Nix",
+     "receiver": "Jaylen Waddle",
+     "touchdown": false,
+     "description": "(Shotgun) 10-B.Nix pass deep right to 17-J.Waddle to DEN 39 for 21 yards (6-D.Belton; 21-B.Stephens). PENALTY on NYJ-52-K.Enagbare, Roughing the Passer, 15 yards, enforced at DEN 39."
+    },
+    {
+     "quarter": "Q4",
+     "time": "01:45",
+     "team": "NYJ",
+     "type": "rush",
+     "yards": 21,
+     "rusher": "Geno Smith",
+     "touchdown": false,
+     "description": "(Shotgun) 7-G.Smith scrambles left end ran ob at DEN 43 for 21 yards (9-T.Hufanga)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:24",
+     "team": "DEN",
+     "type": "pass",
+     "yards": 37,
+     "passer": "Bo Nix",
+     "receiver": "Troy Franklin",
+     "touchdown": false,
+     "description": "(Shotgun) 10-B.Nix pass deep right to 11-T.Franklin to NYJ 20 for 37 yards (21-B.Stephens) [9-W.McDonald]."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q3",
+     "time": "09:54",
+     "type": "Interception",
+     "lost_by": "DEN",
+     "passer": "Bo Nix",
+     "intercepted_by": "Azareye'h Thomas",
+     "description": "10-B.Nix pass short right intended for 13-P.Bryant INTERCEPTED by 1-A.Thomas [52-K.Enagbare] at DEN 36. 1-A.Thomas to DEN 24 for 12 yards (13-P.Bryant)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q2",
+     "time": "13:20",
+     "fumbler": "Isaiah Williams",
+     "team": "NYJ",
+     "description": "16-J.Crawshaw punts 40 yards to NYJ 33, Center-48-M.Fraboni. 18-I.Williams MUFFS catch, touched at NYJ 35, recovered by NYJ-37-Q.Stiggers at NYJ 33. 37-Q.Stiggers to NYJ 29 for -4 yards (92-D.Tillman)."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "10:58",
+     "defense": "DEN",
+     "offense": "NYJ",
+     "qb_sacked": "Geno Smith",
+     "by": [
+      "Zach Allen",
+      "Jonathon Cooper"
+     ],
+     "description": "(Shotgun) 7-G.Smith sacked at DEN 49 for -1 yards (sack split by 99-Z.Allen and 0-J.Cooper)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:57",
+     "defense": "NYJ",
+     "offense": "DEN",
+     "qb_sacked": "Bo Nix",
+     "by": [
+      "Kingsley Enagbare"
+     ],
+     "description": "(Shotgun) 10-B.Nix sacked at DEN 27 for -7 yards (52-K.Enagbare)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "03:29",
+     "defense": "NYJ",
+     "offense": "DEN",
+     "qb_sacked": "Bo Nix",
+     "by": [
+      "Jowon Briggs"
+     ],
+     "description": "(Shotgun) 10-B.Nix sacked at DEN 25 for -2 yards (91-J.Briggs)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "11:38",
+     "defense": "NYJ",
+     "offense": "DEN",
+     "qb_sacked": "Bo Nix",
+     "by": [
+      "David Bailey"
+     ],
+     "description": "(Shotgun) 10-B.Nix sacked at DEN 31 for -10 yards (31-D.Bailey)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 12,
+    "espn_scoring_plays": 11,
+    "td_fg_safety": 11,
+    "explosive": 9,
+    "turnovers": 1,
+    "sacks": 4
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "5:23",
+     "team": "NYJ",
+     "type": "Field Goal Good",
+     "text": "Jason Sanders 46 Yd Field Goal",
+     "away_score": 0,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q1",
+     "clock": "2:13",
+     "team": "DEN",
+     "type": "Passing Touchdown",
+     "text": "Pat Bryant 20 Yd pass from Bo Nix (Wil Lutz Kick)",
+     "away_score": 7,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "14:50",
+     "team": "NYJ",
+     "type": "Field Goal Good",
+     "text": "Jason Sanders 36 Yd Field Goal",
+     "away_score": 7,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q2",
+     "clock": "8:30",
+     "team": "NYJ",
+     "type": "Field Goal Good",
+     "text": "Jason Sanders 55 Yd Field Goal",
+     "away_score": 7,
+     "home_score": 9
+    },
+    {
+     "quarter": "Q2",
+     "clock": "4:32",
+     "team": "DEN",
+     "type": "Field Goal Good",
+     "text": "Wil Lutz 36 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 9
+    },
+    {
+     "quarter": "Q3",
+     "clock": "8:48",
+     "team": "NYJ",
+     "type": "Field Goal Good",
+     "text": "Jason Sanders 34 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 12
+    },
+    {
+     "quarter": "Q3",
+     "clock": "2:48",
+     "team": "NYJ",
+     "type": "Field Goal Good",
+     "text": "Jason Sanders 25 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 15
+    },
+    {
+     "quarter": "Q4",
+     "clock": "14:14",
+     "team": "DEN",
+     "type": "Field Goal Good",
+     "text": "Wil Lutz 38 Yd Field Goal",
+     "away_score": 13,
+     "home_score": 15
+    },
+    {
+     "quarter": "Q4",
+     "clock": "1:55",
+     "team": "DEN",
+     "type": "Rushing Touchdown",
+     "text": "Jonah Coleman 4 Yd Rush (Bo Nix Pass to Courtland Sutton for Two-Point Conversion)",
+     "away_score": 21,
+     "home_score": 15
+    },
+    {
+     "quarter": "Q4",
+     "clock": "0:37",
+     "team": "NYJ",
+     "type": "Passing Touchdown",
+     "text": "Adonai Mitchell 1 Yd pass from Geno Smith (Jason Sanders Kick)",
+     "away_score": 21,
+     "home_score": 22
+    },
+    {
+     "quarter": "Q4",
+     "clock": "0:00",
+     "team": "DEN",
+     "type": "Field Goal Good",
+     "text": "Wil Lutz 39 Yd Field Goal",
+     "away_score": 24,
+     "home_score": 22
+    }
+   ],
+   "file": "DEN_at_NYJ.md",
+   "recap": "Denver beat the Jets 24-22. New York led 15-13 after three quarters, with all 15 of its points from five Jason Sanders field goals. Jonah Coleman scored on a 4-yard run with 2:00 left and Bo Nix's two-point pass to Courtland Sutton made it 21-15; Geno Smith then threw a 1-yard touchdown to Adonai Mitchell with 42 seconds left. Bo Nix's 37-yard completion to Troy Franklin set up Wil Lutz's 39-yard field goal with 3 seconds left."
+  },
+  {
+   "game_id": "2026_14_IND_PHI",
+   "matchup": "Indianapolis Colts at Philadelphia Eagles",
+   "away": "IND",
+   "home": "PHI",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 27,
+    "home": 0,
+    "text": "IND 27, PHI 0",
+    "winner": "IND",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      3,
+      0
+     ],
+     "Q2": [
+      17,
+      0
+     ],
+     "Q3": [
+      24,
+      0
+     ],
+     "Q4": [
+      27,
+      0
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=G7zDEdu1aeo",
+    "channel": "NFL (official YouTube)",
+    "title": "Indianapolis Colts vs Philadephia Eagles Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/colts-vs-eagles-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/colts-at-eagles-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873114",
+    "source": "ESPN/AP game recap",
+    "headline": "Anthony Richardson throws 3 TD passes and Colts hand Eagles their first shutout in 9 years, 27-0",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "02:08",
+     "team": "IND",
+     "type": "FG",
+     "score_after": "IND 3, PHI 0",
+     "try": null,
+     "description": "3-S.Shrader 36 yard field goal is GOOD, Center-46-L.Rhodes, Holder-8-R.Sanchez."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:36",
+     "team": "IND",
+     "type": "TD",
+     "score_after": "IND 10, PHI 0",
+     "try": "PAT good",
+     "description": "67-L.Tenuta reported in as eligible. 5-A.Richardson pass deep right to 9-Q.Watkins for 41 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:54",
+     "team": "IND",
+     "type": "TD",
+     "score_after": "IND 17, PHI 0",
+     "try": "PAT good",
+     "description": "(Shotgun) 5-A.Richardson pass short left to 6-A.Gould for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "09:18",
+     "team": "IND",
+     "type": "TD",
+     "score_after": "IND 24, PHI 0",
+     "try": "PAT good",
+     "description": "(Shotgun) Direct snap to 84-T.Warren. 5-A.Richardson pass short right to 28-J.Taylor for 2 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "09:20",
+     "team": "IND",
+     "type": "FG",
+     "score_after": "IND 27, PHI 0",
+     "try": null,
+     "description": "3-S.Shrader 23 yard field goal is GOOD, Center-46-L.Rhodes, Holder-8-R.Sanchez."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "02:04",
+     "team": "PHI",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Joe Milton III",
+     "receiver": "Makai Lemon",
+     "touchdown": false,
+     "description": "(Shotgun) 14-J.Milton pass short left to 9-M.Lemon to IND 42 for 23 yards (7-C.Ward)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:44",
+     "team": "PHI",
+     "type": "rush",
+     "yards": 21,
+     "rusher": "Saquon Barkley",
+     "touchdown": false,
+     "description": "(Shotgun) 26-S.Barkley left end to PHI 29 for 21 yards (53-C.Allen)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:05",
+     "team": "PHI",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Elijah Moore",
+     "touchdown": false,
+     "description": "19-E.Moore left end to PHI 45 for 16 yards (50-B.Boettcher; 0-C.Bynum). FUMBLES (50-B.Boettcher), RECOVERED by IND-1-A.Gardner at 50."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:36",
+     "team": "IND",
+     "type": "pass",
+     "yards": 41,
+     "passer": "Anthony Richardson",
+     "receiver": "Quez Watkins",
+     "touchdown": true,
+     "description": "67-L.Tenuta reported in as eligible. 5-A.Richardson pass deep right to 9-Q.Watkins for 41 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:51",
+     "team": "IND",
+     "type": "rush",
+     "yards": 19,
+     "rusher": "Ashton Dulin",
+     "touchdown": false,
+     "description": "16-A.Dulin right end to PHI 5 for 19 yards (29-M.Epps)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q2",
+     "time": "12:12",
+     "type": "Fumble lost",
+     "lost_by": "IND",
+     "fumbler": "Deion Burks",
+     "forced_by": "Marcus Epps",
+     "recovered_by": "Quinyon Mitchell",
+     "recovered_by_team": "PHI",
+     "description": "(No Huddle, Shotgun) 5-A.Richardson pass short middle to 80-D.Burks to PHI 38 for 13 yards (29-M.Epps). Philadelphia challenged the runner was down by contact ruling, and the play was REVERSED. (No Huddle, Shotgun) 5-A.Richardson pass short middle to 80-D.Burks to PHI 38 for 13 yards (29-M.Epps). FUMBLES (29-M.Epps), RECOVERED by PHI-27-Q.Mitchell at PHI 37."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:05",
+     "type": "Fumble lost",
+     "lost_by": "PHI",
+     "fumbler": "Elijah Moore",
+     "forced_by": "Bryce Boettcher",
+     "recovered_by": "Sauce Gardner",
+     "recovered_by_team": "IND",
+     "description": "19-E.Moore left end to PHI 45 for 16 yards (50-B.Boettcher; 0-C.Bynum). FUMBLES (50-B.Boettcher), RECOVERED by IND-1-A.Gardner at 50."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:40",
+     "type": "Interception",
+     "lost_by": "PHI",
+     "passer": "Joe Milton III",
+     "intercepted_by": "A.J. Haulcy",
+     "description": "(Shotgun) 14-J.Milton pass deep left intended for 87-E.Stowers INTERCEPTED by 25-A.Haulcy [91-J.Tuimoloau] at IND 36. 25-A.Haulcy to IND 41 for 5 yards (28-W.Shipley)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q1",
+     "time": "12:10",
+     "fumbler": "Anthony Richardson",
+     "team": "IND",
+     "description": "5-A.Richardson sacked at IND 26 for -5 yards (98-J.Carter). FUMBLES (98-J.Carter) [98-J.Carter], recovered by IND-60-T.Bortolini at IND 30."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:19",
+     "fumbler": "Anthony Richardson",
+     "team": "IND",
+     "description": "(Shotgun) 5-A.Richardson to IND 30 for -5 yards. FUMBLES, and recovers at IND 30. 5-A.Richardson to IND 49 for 19 yards (33-C.DeJean)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "03:04",
+     "fumbler": "Jonathan Taylor",
+     "team": "IND",
+     "description": "(Shotgun) 28-J.Taylor left tackle to PHI 32 for 6 yards (27-Q.Mitchell, 52-J.Greenard). FUMBLES (52-J.Greenard), and recovers at PHI 32."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "12:10",
+     "defense": "PHI",
+     "offense": "IND",
+     "qb_sacked": "Anthony Richardson",
+     "by": [
+      "Jalen Carter"
+     ],
+     "description": "5-A.Richardson sacked at IND 26 for -5 yards (98-J.Carter). FUMBLES (98-J.Carter) [98-J.Carter], recovered by IND-60-T.Bortolini at IND 30."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:50",
+     "defense": "PHI",
+     "offense": "IND",
+     "qb_sacked": "Anthony Richardson",
+     "by": [
+      "Jalen Carter"
+     ],
+     "description": "(Shotgun) 5-A.Richardson sacked at PHI 18 for -12 yards (98-J.Carter)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "04:43",
+     "defense": "IND",
+     "offense": "PHI",
+     "qb_sacked": "Joe Milton III",
+     "by": [
+      "CJ Allen"
+     ],
+     "description": "(Shotgun) 14-J.Milton sacked at PHI 36 for -1 yards (53-C.Allen)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "09:12",
+     "defense": "IND",
+     "offense": "PHI",
+     "qb_sacked": "Joe Milton III",
+     "by": [
+      "Adetomiwa Adebawore"
+     ],
+     "description": "(Shotgun) 14-J.Milton sacked at PHI 13 for -8 yards (95-A.Adebawore)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:49",
+     "defense": "IND",
+     "offense": "PHI",
+     "qb_sacked": "Joe Milton III",
+     "by": [
+      "Laiatu Latu"
+     ],
+     "description": "(No Huddle, Shotgun) 14-J.Milton sacked at PHI 3 for -10 yards (97-L.Latu)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:01",
+     "defense": "IND",
+     "offense": "PHI",
+     "qb_sacked": "Tanner McKee",
+     "by": [
+      "George Gumbs Jr."
+     ],
+     "description": "(No Huddle, Shotgun) 16-T.McKee sacked at IND 8 for -5 yards (52-G.Gumbs)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 5,
+    "espn_scoring_plays": 5,
+    "td_fg_safety": 5,
+    "explosive": 5,
+    "turnovers": 3,
+    "sacks": 6
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "2:04",
+     "team": "IND",
+     "type": "Field Goal Good",
+     "text": "Spencer Shrader 36 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q2",
+     "clock": "5:27",
+     "team": "IND",
+     "type": "Passing Touchdown",
+     "text": "Quez Watkins 41 Yd pass from Anthony Richardson Sr. (Spencer Shrader Kick)",
+     "away_score": 10,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:47",
+     "team": "IND",
+     "type": "Passing Touchdown",
+     "text": "Anthony Gould 5 Yd pass from Anthony Richardson Sr. (Spencer Shrader Kick)",
+     "away_score": 17,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q3",
+     "clock": "9:13",
+     "team": "IND",
+     "type": "Passing Touchdown",
+     "text": "Jonathan Taylor 2 Yd pass from Anthony Richardson Sr. (Spencer Shrader Kick)",
+     "away_score": 24,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q4",
+     "clock": "9:17",
+     "team": "IND",
+     "type": "Field Goal Good",
+     "text": "Spencer Shrader 23 Yd Field Goal",
+     "away_score": 27,
+     "home_score": 0
+    }
+   ],
+   "file": "IND_at_PHI.md",
+   "recap": "Indianapolis shut out Philadelphia 27-0. Anthony Richardson threw three touchdown passes: 41 yards to Quez Watkins, 5 yards to Anthony Gould and 2 yards to Jonathan Taylor, and Spencer Shrader added field goals of 36 and 23 yards. The game had three turnovers: Deion Burks lost a fumble for Indianapolis, and Philadelphia lost an Elijah Moore fumble (recovered by Sauce Gardner) and a Joe Milton III interception (A.J. Haulcy)."
+  },
+  {
+   "game_id": "2026_14_HOU_WAS",
+   "matchup": "Houston Texans at Washington Commanders",
+   "away": "HOU",
+   "home": "WAS",
+   "kickoff_et": "Sun Dec 13, 2026 1:00 PM ET",
+   "overtime": true,
+   "final": {
+    "away": 19,
+    "home": 22,
+    "text": "HOU 19, WAS 22 (OT)",
+    "winner": "WAS",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      7,
+      3
+     ],
+     "Q2": [
+      13,
+      6
+     ],
+     "Q3": [
+      16,
+      13
+     ],
+     "Q4": [
+      19,
+      19
+     ],
+     "OT": [
+      19,
+      22
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=VXcRodg7YOE",
+    "channel": "NFL (official YouTube)",
+    "title": "Houston Texans vs Washington Commanders Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/texans-vs-commanders-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/texans-at-commanders-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873113",
+    "source": "ESPN/AP game recap",
+    "headline": "Jayden Daniels and the Commanders lean on rushing attack to beat the Texans 22-19 in overtime",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:45",
+     "team": "HOU",
+     "type": "TD",
+     "score_after": "HOU 7, WAS 0",
+     "try": "PAT good",
+     "description": "(Shotgun) 7-C.Stroud pass short right to 19-X.Hutchinson for 6 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "01:12",
+     "team": "WAS",
+     "type": "FG",
+     "score_after": "HOU 7, WAS 3",
+     "try": null,
+     "description": "19-D.Stevens 28 yard field goal is GOOD, Center-69-T.Ott, Holder-10-T.Way."
+    },
+    {
+     "quarter": "Q2",
+     "time": "12:55",
+     "team": "HOU",
+     "type": "FG",
+     "score_after": "HOU 10, WAS 3",
+     "try": null,
+     "description": "15-K.Fairbairn 55 yard field goal is GOOD, Center-40-A.Brinkman, Holder-38-K.Kroeger."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:05",
+     "team": "WAS",
+     "type": "FG",
+     "score_after": "HOU 10, WAS 6",
+     "try": null,
+     "description": "19-D.Stevens 24 yard field goal is GOOD, Center-69-T.Ott, Holder-10-T.Way."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:03",
+     "team": "HOU",
+     "type": "FG",
+     "score_after": "HOU 13, WAS 6",
+     "try": null,
+     "description": "15-K.Fairbairn 37 yard field goal is GOOD, Center-40-A.Brinkman, Holder-38-K.Kroeger."
+    },
+    {
+     "quarter": "Q3",
+     "time": "13:27",
+     "team": "WAS",
+     "type": "TD",
+     "score_after": "HOU 13, WAS 13",
+     "try": "PAT good",
+     "description": "(Shotgun) 30-A.Ekeler right tackle for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "03:46",
+     "team": "HOU",
+     "type": "FG",
+     "score_after": "HOU 16, WAS 13",
+     "try": null,
+     "description": "15-K.Fairbairn 21 yard field goal is GOOD, Center-40-A.Brinkman, Holder-38-K.Kroeger."
+    },
+    {
+     "quarter": "Q4",
+     "time": "09:41",
+     "team": "HOU",
+     "type": "FG",
+     "score_after": "HOU 19, WAS 13",
+     "try": null,
+     "description": "15-K.Fairbairn 27 yard field goal is GOOD, Center-40-A.Brinkman, Holder-38-K.Kroeger. ** Injury Update: WAS-18-T.Owens has returned to the game."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:35",
+     "team": "WAS",
+     "type": "TD",
+     "score_after": "HOU 19, WAS 19",
+     "try": "PAT blocked",
+     "description": "(Shotgun) 5-J.Daniels pass short left to 87-J.Bates for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "OT",
+     "time": "02:36",
+     "team": "WAS",
+     "type": "FG",
+     "score_after": "HOU 19, WAS 22",
+     "try": null,
+     "description": "19-D.Stevens 35 yard field goal is GOOD, Center-69-T.Ott, Holder-10-T.Way."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "14:19",
+     "team": "HOU",
+     "type": "pass",
+     "yards": 38,
+     "passer": "C.J. Stroud",
+     "receiver": "Nico Collins",
+     "touchdown": false,
+     "description": "(Shotgun) 7-C.Stroud pass deep left to 12-N.Collins to WAS 44 for 38 yards (23-T.Amos)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "03:30",
+     "team": "WAS",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Jayden Daniels",
+     "touchdown": false,
+     "description": "(Shotgun) 5-J.Daniels scrambles right end ran ob at HOU 5 for 16 yards (2-C.Bullock; 5-J.Pitre)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "12:01",
+     "team": "WAS",
+     "type": "pass",
+     "yards": 24,
+     "passer": "Jayden Daniels",
+     "receiver": "Stefon Diggs",
+     "touchdown": false,
+     "description": "(Shotgun) 5-J.Daniels pass deep middle to 3-S.Diggs to HOU 45 for 24 yards (24-D.Stingley)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "14:14",
+     "team": "WAS",
+     "type": "rush",
+     "yards": 56,
+     "rusher": "Jacory Croskey-Merritt",
+     "touchdown": false,
+     "description": "22-J.Croskey-Merritt up the middle to HOU 4 for 56 yards (2-C.Bullock)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:37",
+     "team": "HOU",
+     "type": "pass",
+     "yards": 24,
+     "passer": "C.J. Stroud",
+     "receiver": "Tank Dell",
+     "touchdown": false,
+     "description": "(Shotgun) 7-C.Stroud pass deep right to 1-T.Dell ran ob at WAS 47 for 24 yards [4-F.Luvu]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:07",
+     "team": "HOU",
+     "type": "pass",
+     "yards": 27,
+     "passer": "C.J. Stroud",
+     "receiver": "Xavier Hutchinson",
+     "touchdown": false,
+     "description": "(Shotgun) 7-C.Stroud pass deep middle to 19-X.Hutchinson to WAS 45 for 27 yards (23-T.Amos)."
+    },
+    {
+     "quarter": "OT",
+     "time": "07:44",
+     "team": "WAS",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Jacory Croskey-Merritt",
+     "touchdown": false,
+     "description": "71-A.Wylie reported in as eligible. 22-J.Croskey-Merritt up the middle to WAS 30 for 16 yards (6-R.Blankenship)."
+    },
+    {
+     "quarter": "OT",
+     "time": "04:39",
+     "team": "WAS",
+     "type": "rush",
+     "yards": 29,
+     "rusher": "Jayden Daniels",
+     "touchdown": false,
+     "description": "(Shotgun) 5-J.Daniels left end to HOU 18 for 29 yards (24-D.Stingley)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q4",
+     "time": "04:24",
+     "type": "Interception",
+     "lost_by": "HOU",
+     "passer": "C.J. Stroud",
+     "intercepted_by": "Sonny Styles",
+     "description": "(Shotgun) 7-C.Stroud pass short middle intended for 12-N.Collins INTERCEPTED by 52-S.Styles at HOU 44. 52-S.Styles pushed ob at HOU 11 for 33 yards (7-C.Stroud)."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q1",
+     "time": "02:17",
+     "fumbler": "Lucas Patrick",
+     "team": "WAS",
+     "description": "(Shotgun) 5-J.Daniels Aborted. 63-L.Patrick FUMBLES at HOU 21, recovered by WAS-5-J.Daniels at HOU 20. WAS-76-S.Cosmi was injured during the play."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q2",
+     "time": "05:26",
+     "defense": "HOU",
+     "offense": "WAS",
+     "qb_sacked": "Jayden Daniels",
+     "by": [
+      "Jalen Pitre",
+      "Henry To'oTo'o"
+     ],
+     "description": "(Shotgun) 5-J.Daniels sacked at HOU 6 for -3 yards (sack split by 5-J.Pitre and 39-H.To'oTo'o). Penalty on WAS-72-J.Conerly, Offensive Holding, declined."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:24",
+     "defense": "WAS",
+     "offense": "HOU",
+     "qb_sacked": "C.J. Stroud",
+     "by": [
+      "Jer'Zhan Newton"
+     ],
+     "description": "(Shotgun) 7-C.Stroud sacked at WAS 19 for -11 yards (95-J.Newton)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "02:28",
+     "defense": "HOU",
+     "offense": "WAS",
+     "qb_sacked": "Jayden Daniels",
+     "by": [
+      "Danielle Hunter"
+     ],
+     "description": "(Shotgun) 5-J.Daniels sacked at WAS 27 for -4 yards (55-D.Hunter)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:11",
+     "defense": "HOU",
+     "offense": "WAS",
+     "qb_sacked": "Jayden Daniels",
+     "by": [
+      "Naquan Jones"
+     ],
+     "description": "(Shotgun) 5-J.Daniels sacked at WAS 38 for -7 yards (91-N.Jones)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 10,
+    "espn_scoring_plays": 10,
+    "td_fg_safety": 10,
+    "explosive": 8,
+    "turnovers": 1,
+    "sacks": 4
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "8:40",
+     "team": "HOU",
+     "type": "Passing Touchdown",
+     "text": "Xavier Hutchinson 6 Yd pass from C.J. Stroud (Ka'imi Fairbairn Kick)",
+     "away_score": 7,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q1",
+     "clock": "1:07",
+     "team": "WSH",
+     "type": "Field Goal Good",
+     "text": "Drew Stevens 28 Yd Field Goal",
+     "away_score": 7,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "12:50",
+     "team": "HOU",
+     "type": "Field Goal Good",
+     "text": "Ka'imi Fairbairn 55 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "5:02",
+     "team": "WSH",
+     "type": "Field Goal Good",
+     "text": "Drew Stevens 24 Yd Field Goal",
+     "away_score": 10,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:00",
+     "team": "HOU",
+     "type": "Field Goal Good",
+     "text": "Ka'imi Fairbairn 37 Yd Field Goal",
+     "away_score": 13,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q3",
+     "clock": "13:22",
+     "team": "WSH",
+     "type": "Rushing Touchdown",
+     "text": "Austin Ekeler 4 Yd Rush (Drew Stevens Kick)",
+     "away_score": 13,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q3",
+     "clock": "3:43",
+     "team": "HOU",
+     "type": "Field Goal Good",
+     "text": "Ka'imi Fairbairn 21 Yd Field Goal",
+     "away_score": 16,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q4",
+     "clock": "9:38",
+     "team": "HOU",
+     "type": "Field Goal Good",
+     "text": "Ka'imi Fairbairn 27 Yd Field Goal",
+     "away_score": 19,
+     "home_score": 13
+    },
+    {
+     "quarter": "Q4",
+     "clock": "3:31",
+     "team": "WSH",
+     "type": "Passing Touchdown",
+     "text": "John Bates 5 Yd pass from Jayden Daniels (Drew Stevens PAT blocked)",
+     "away_score": 19,
+     "home_score": 19
+    },
+    {
+     "quarter": "OT",
+     "clock": "2:32",
+     "team": "WSH",
+     "type": "Field Goal Good",
+     "text": "Drew Stevens 35 Yd Field Goal",
+     "away_score": 19,
+     "home_score": 22
+    }
+   ],
+   "file": "HOU_at_WAS.md",
+   "recap": "Washington beat Houston 22-19 in overtime. Houston led 19-13 in the fourth quarter before Sonny Styles intercepted C.J. Stroud and returned it 33 yards, and Jayden Daniels threw a 5-yard touchdown to John Bates with 3:35 left; the extra point was blocked, leaving it 19-19. Drew Stevens kicked the winning 35-yard field goal with 2:36 left in overtime."
+  },
+  {
+   "game_id": "2026_14_LAC_LV",
+   "matchup": "Los Angeles Chargers at Las Vegas Raiders",
+   "away": "LAC",
+   "home": "LV",
+   "kickoff_et": "Sun Dec 13, 2026 4:05 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 41,
+    "home": 18,
+    "text": "LAC 41, LV 18",
+    "winner": "LAC",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      14,
+      3
+     ],
+     "Q2": [
+      21,
+      6
+     ],
+     "Q3": [
+      21,
+      12
+     ],
+     "Q4": [
+      41,
+      18
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=nE0Zjrwqof4",
+    "channel": "NFL (official YouTube)",
+    "title": "Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/chargers-vs-raiders-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873118",
+    "source": "ESPN/AP game recap",
+    "headline": "Justin Herbert accounts for 4 TDs as Chargers beat Raiders 41-18 in Shane Day's play-calling debut",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:50",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 7, LV 0",
+     "try": "PAT good",
+     "description": "(Shotgun) 10-J.Herbert pass deep left to 15-L.McConkey for 19 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "03:34",
+     "team": "LV",
+     "type": "FG",
+     "score_after": "LAC 7, LV 3",
+     "try": null,
+     "description": "14-M.Gay 38 yard field goal is GOOD, Center-47-A.Ward, Holder-6-A.Cole."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:45",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 14, LV 3",
+     "try": "PAT good",
+     "description": "(Shotgun) 10-J.Herbert pass deep left to 1-Q.Johnston for 70 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "13:11",
+     "team": "LV",
+     "type": "FG",
+     "score_after": "LAC 14, LV 6",
+     "try": null,
+     "description": "14-M.Gay 37 yard field goal is GOOD, Center-47-A.Ward, Holder-6-A.Cole."
+    },
+    {
+     "quarter": "Q2",
+     "time": "08:23",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 21, LV 6",
+     "try": "PAT good",
+     "description": "10-J.Herbert up the middle for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:18",
+     "team": "LV",
+     "type": "FG",
+     "score_after": "LAC 21, LV 9",
+     "try": null,
+     "description": "14-M.Gay 34 yard field goal is GOOD, Center-47-A.Ward, Holder-6-A.Cole."
+    },
+    {
+     "quarter": "Q3",
+     "time": "03:59",
+     "team": "LV",
+     "type": "FG",
+     "score_after": "LAC 21, LV 12",
+     "try": null,
+     "description": "14-M.Gay 54 yard field goal is GOOD, Center-47-A.Ward, Holder-6-A.Cole."
+    },
+    {
+     "quarter": "Q4",
+     "time": "15:00",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 27, LV 12",
+     "try": "2-pt failed",
+     "description": "(Shotgun) 10-J.Herbert pass short left to 86-O.Gadsden for 17 yards, TOUCHDOWN [7-Q.Walker]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "05:36",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 34, LV 12",
+     "try": "PAT good",
+     "description": "8-O.Hampton up the middle for 4 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:39",
+     "team": "LV",
+     "type": "TD",
+     "score_after": "LAC 34, LV 18",
+     "try": "2-pt failed",
+     "description": "(No Huddle, Shotgun) 12-A.O'Connell pass deep right to 1-T.Tucker for 34 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:32",
+     "team": "LAC",
+     "type": "TD",
+     "score_after": "LAC 41, LV 18",
+     "try": "PAT good",
+     "description": "44-T.Eichenberg kicks onside 3 yards from LV 35 to LV 38. 43-T.Dye for 38 yards, TOUCHDOWN."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "02:45",
+     "team": "LAC",
+     "type": "pass",
+     "yards": 70,
+     "passer": "Justin Herbert",
+     "receiver": "Quentin Johnston",
+     "touchdown": true,
+     "description": "(Shotgun) 10-J.Herbert pass deep left to 1-Q.Johnston for 70 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "11:17",
+     "team": "LAC",
+     "type": "rush",
+     "yards": 20,
+     "rusher": "Justin Herbert",
+     "touchdown": false,
+     "description": "10-J.Herbert scrambles right end pushed ob at LV 28 for 20 yards (31-T.Stukes)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:49",
+     "team": "LAC",
+     "type": "pass",
+     "yards": 36,
+     "passer": "Justin Herbert",
+     "receiver": "Quentin Johnston",
+     "touchdown": false,
+     "description": "(Shotgun) 10-J.Herbert pass deep right to 1-Q.Johnston to LV 30 for 36 yards (3-T.Johnson)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "13:17",
+     "team": "LV",
+     "type": "pass",
+     "yards": 34,
+     "passer": "Fernando Mendoza",
+     "receiver": "Brock Bowers",
+     "touchdown": false,
+     "description": "(Shotgun) 15-F.Mendoza pass deep middle to 89-B.Bowers pushed ob at LAC 16 for 34 yards (2-E.Molden)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "03:02",
+     "team": "LAC",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Justin Herbert",
+     "receiver": "Ladd McConkey",
+     "touchdown": false,
+     "description": "(Shotgun) 10-J.Herbert pass short right to 15-L.McConkey to LV 42 for 23 yards (3-T.Johnson)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:10",
+     "team": "LV",
+     "type": "pass",
+     "yards": 43,
+     "passer": "Fernando Mendoza",
+     "receiver": "Jack Bech",
+     "touchdown": false,
+     "description": "(Shotgun) 15-F.Mendoza pass deep middle to 18-J.Bech to LAC 27 for 43 yards (27-R.Mickens). LV-18-J.Bech was injured during the play."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:39",
+     "team": "LV",
+     "type": "pass",
+     "yards": 34,
+     "passer": "Aidan O'Connell",
+     "receiver": "Tre Tucker",
+     "touchdown": true,
+     "description": "(No Huddle, Shotgun) 12-A.O'Connell pass deep right to 1-T.Tucker for 34 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "01:57",
+     "team": "LV",
+     "type": "rush",
+     "yards": 21,
+     "rusher": "Mike Washington Jr.",
+     "touchdown": false,
+     "description": "(Shotgun) 4-M.Washington up the middle to LAC 27 for 21 yards (22-G.Smith)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q2",
+     "time": "00:23",
+     "type": "Interception",
+     "lost_by": "LAC",
+     "passer": "Justin Herbert",
+     "intercepted_by": "Jermod McCoy",
+     "description": "(No Huddle, Shotgun) 10-J.Herbert pass deep left intended for 15-L.McConkey INTERCEPTED by 28-J.McCoy at LV -2. Touchback."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q3",
+     "time": "04:49",
+     "fumbler": "Fernando Mendoza",
+     "team": "LV",
+     "description": "(Shotgun) 15-F.Mendoza sacked at LAC 38 for -3 yards (52-K.Mack). FUMBLES (52-K.Mack) [52-K.Mack], touched at LAC 37, and recovers at LAC 36."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "06:30",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Fernando Mendoza",
+     "by": [
+      "Jamaree Caldwell",
+      "Tony Jefferson"
+     ],
+     "description": "(Shotgun) 15-F.Mendoza sacked at LAC 47 for -3 yards (sack split by 99-J.Caldwell and 23-T.Jefferson)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:37",
+     "defense": "LV",
+     "offense": "LAC",
+     "qb_sacked": "Justin Herbert",
+     "by": [
+      "Tonka Hemingway",
+      "Quay Walker"
+     ],
+     "description": "(Shotgun) 10-J.Herbert sacked at LAC 33 for -6 yards (sack split by 97-T.Hemingway and 7-Q.Walker)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "04:49",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Fernando Mendoza",
+     "by": [
+      "Khalil Mack"
+     ],
+     "description": "(Shotgun) 15-F.Mendoza sacked at LAC 38 for -3 yards (52-K.Mack). FUMBLES (52-K.Mack) [52-K.Mack], touched at LAC 37, and recovers at LAC 36."
+    },
+    {
+     "quarter": "Q4",
+     "time": "14:47",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Fernando Mendoza",
+     "by": [
+      "Khalil Mack"
+     ],
+     "description": "(Shotgun) 15-F.Mendoza sacked at LV 30 for -8 yards (52-K.Mack)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "13:13",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Fernando Mendoza",
+     "by": [
+      "Elijah Molden",
+      "Caleb Murphy"
+     ],
+     "description": "(Shotgun) 15-F.Mendoza sacked at LAC 31 for -4 yards (sack split by 2-E.Molden and 50-C.Murphy)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:27",
+     "defense": "LV",
+     "offense": "LAC",
+     "qb_sacked": "Justin Herbert",
+     "by": [
+      "Eric Stokes"
+     ],
+     "description": "10-J.Herbert sacked at LV 36 for -1 yards (5-E.Stokes)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "07:40",
+     "defense": "LV",
+     "offense": "LAC",
+     "qb_sacked": "Justin Herbert",
+     "by": [
+      "Kwity Paye"
+     ],
+     "description": "(Shotgun) 10-J.Herbert sacked at LV 42 for -6 yards (95-K.Paye)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "06:16",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Fernando Mendoza",
+     "by": [
+      "Teair Tart"
+     ],
+     "description": "(Shotgun) 15-F.Mendoza sacked at LV 4 for -10 yards (93-T.Tart)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "04:32",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Aidan O'Connell",
+     "by": [
+      "Tuli Tuipulotu"
+     ],
+     "description": "(Shotgun) 12-A.O'Connell sacked at LV 48 for -8 yards (45-T.Tuipulotu)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:30",
+     "defense": "LAC",
+     "offense": "LV",
+     "qb_sacked": "Aidan O'Connell",
+     "by": [
+      "Del'Shawn Phillips"
+     ],
+     "description": "(Shotgun) 12-A.O'Connell sacked at LAC 48 for -7 yards (53-D.Phillips)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 11,
+    "espn_scoring_plays": 11,
+    "td_fg_safety": 11,
+    "explosive": 8,
+    "turnovers": 1,
+    "sacks": 10
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "8:45",
+     "team": "LAC",
+     "type": "Passing Touchdown",
+     "text": "Ladd McConkey 19 Yd pass from Justin Herbert (Cameron Dicker Kick)",
+     "away_score": 7,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q1",
+     "clock": "3:30",
+     "team": "LV",
+     "type": "Field Goal Good",
+     "text": "Matt Gay 38 Yd Field Goal",
+     "away_score": 7,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q1",
+     "clock": "2:34",
+     "team": "LAC",
+     "type": "Passing Touchdown",
+     "text": "Quentin Johnston 70 Yd pass from Justin Herbert (Cameron Dicker Kick)",
+     "away_score": 14,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "13:07",
+     "team": "LV",
+     "type": "Field Goal Good",
+     "text": "Matt Gay 37 Yd Field Goal",
+     "away_score": 14,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q2",
+     "clock": "8:19",
+     "team": "LAC",
+     "type": "Rushing Touchdown",
+     "text": "Justin Herbert 1 Yd Rush (Cameron Dicker Kick)",
+     "away_score": 21,
+     "home_score": 6
+    },
+    {
+     "quarter": "Q3",
+     "clock": "11:14",
+     "team": "LV",
+     "type": "Field Goal Good",
+     "text": "Matt Gay 34 Yd Field Goal",
+     "away_score": 21,
+     "home_score": 9
+    },
+    {
+     "quarter": "Q3",
+     "clock": "3:53",
+     "team": "LV",
+     "type": "Field Goal Good",
+     "text": "Matt Gay 54 Yd Field Goal",
+     "away_score": 21,
+     "home_score": 12
+    },
+    {
+     "quarter": "Q4",
+     "clock": "14:55",
+     "team": "LAC",
+     "type": "Passing Touchdown",
+     "text": "Oronde Gadsden 17 Yd pass from Justin Herbert (Two-Point Pass Conversion Failed)",
+     "away_score": 27,
+     "home_score": 12
+    },
+    {
+     "quarter": "Q4",
+     "clock": "5:33",
+     "team": "LAC",
+     "type": "Rushing Touchdown",
+     "text": "Omarion Hampton 4 Yd Rush (Cameron Dicker Kick)",
+     "away_score": 34,
+     "home_score": 12
+    },
+    {
+     "quarter": "Q4",
+     "clock": "3:32",
+     "team": "LV",
+     "type": "Passing Touchdown",
+     "text": "Tre Tucker 34 Yd pass from Aidan O'Connell (Two-Point Pass Conversion Failed)",
+     "away_score": 34,
+     "home_score": 18
+    },
+    {
+     "quarter": "Q4",
+     "clock": "3:27",
+     "team": "LAC",
+     "type": "Kickoff Return Touchdown",
+     "text": "Troy Dye 38 Yd Kickoff Return (Cameron Dicker Kick)",
+     "away_score": 41,
+     "home_score": 18
+    }
+   ],
+   "file": "LAC_at_LV.md",
+   "recap": "The Chargers beat Las Vegas 41-18. Justin Herbert threw touchdown passes to Ladd McConkey, Quentin Johnston (70 yards) and Oronde Gadsden and ran for another score. Las Vegas scored 12 points on four Matt Gay field goals before Aidan O'Connell's 34-yard touchdown to Tre Tucker, and Troy Dye returned the onside kick 38 yards for a Chargers touchdown."
+  },
+  {
+   "game_id": "2026_14_NYG_SEA",
+   "matchup": "New York Giants at Seattle Seahawks",
+   "away": "NYG",
+   "home": "SEA",
+   "kickoff_et": "Sun Dec 13, 2026 4:25 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 10,
+    "home": 38,
+    "text": "NYG 10, SEA 38",
+    "winner": "SEA",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      7,
+      7
+     ],
+     "Q2": [
+      10,
+      17
+     ],
+     "Q3": [
+      10,
+      31
+     ],
+     "Q4": [
+      10,
+      38
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=KFD5SqnV2Aw",
+    "channel": "NFL (official YouTube)",
+    "title": "New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873121",
+    "source": "ESPN/AP game recap",
+    "headline": "Jaxon Smith-Njigba catches 3 of Sam Darnold's 5 TD passes as Seahawks rout Giants 38-10",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "08:17",
+     "team": "SEA",
+     "type": "TD",
+     "score_after": "NYG 0, SEA 7",
+     "try": "PAT good",
+     "description": "14-S.Darnold pass short middle to 26-Z.Charbonnet for 6 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q1",
+     "time": "01:45",
+     "team": "NYG",
+     "type": "TD",
+     "score_after": "NYG 7, SEA 7",
+     "try": "PAT good",
+     "description": "(Shotgun) 18-J.McCarthy pass deep left to 9-I.Likely for 19 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "12:58",
+     "team": "SEA",
+     "type": "FG",
+     "score_after": "NYG 7, SEA 10",
+     "try": null,
+     "description": "5-J.Myers 30 yard field goal is GOOD, Center-46-J.Bobenmoyer, Holder-4-M.Dickson."
+    },
+    {
+     "quarter": "Q2",
+     "time": "01:07",
+     "team": "SEA",
+     "type": "TD",
+     "score_after": "NYG 7, SEA 17",
+     "try": "PAT good",
+     "description": "(Shotgun) 14-S.Darnold pass short right to 10-C.Kupp to NYG 1 for 1 yard (21-P.Adebo). The Replay Official reviewed the short of the goal line ruling, and the play was REVERSED. (Shotgun) 14-S.Darnold pass short right to 10-C.Kupp for 2 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:05",
+     "team": "NYG",
+     "type": "FG",
+     "score_after": "NYG 10, SEA 17",
+     "try": null,
+     "description": "34-D.Zvada 25 yard field goal is GOOD, Center-58-B.Mann, Holder-15-J.Stout."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:05",
+     "team": "SEA",
+     "type": "TD",
+     "score_after": "NYG 10, SEA 24",
+     "try": "PAT good",
+     "description": "(Shotgun) 14-S.Darnold pass short right to 11-J.Smith-Njigba for 11 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:54",
+     "team": "SEA",
+     "type": "TD",
+     "score_after": "NYG 10, SEA 31",
+     "try": "PAT good",
+     "description": "(Shotgun) 14-S.Darnold pass short left to 11-J.Smith-Njigba for 18 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "12:56",
+     "team": "SEA",
+     "type": "TD",
+     "score_after": "NYG 10, SEA 38",
+     "try": "PAT good",
+     "description": "14-S.Darnold pass deep left to 11-J.Smith-Njigba for 89 yards, TOUCHDOWN."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q2",
+     "time": "12:05",
+     "team": "NYG",
+     "type": "pass",
+     "yards": 20,
+     "passer": "J.J. McCarthy",
+     "receiver": "Xavier Gipson",
+     "touchdown": false,
+     "description": "(Shotgun) 18-J.McCarthy pass short middle to 80-X.Gipson to SEA 49 for 20 yards (39-T.Okada) [99-L.Williams]."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:51",
+     "team": "NYG",
+     "type": "rush",
+     "yards": 28,
+     "rusher": "J.J. McCarthy",
+     "touchdown": false,
+     "description": "(Shotgun) 18-J.McCarthy scrambles right end to SEA 39 for 28 yards (20-J.Love)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:31",
+     "team": "NYG",
+     "type": "pass",
+     "yards": 32,
+     "passer": "J.J. McCarthy",
+     "receiver": "Malik Nabers",
+     "touchdown": false,
+     "description": "(Shotgun) 18-J.McCarthy pass deep middle to 1-M.Nabers to SEA 7 for 32 yards (16-T.Diggs; 29-J.Jobe) [99-L.Williams]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "12:56",
+     "team": "SEA",
+     "type": "pass",
+     "yards": 89,
+     "passer": "Sam Darnold",
+     "receiver": "Jaxon Smith-Njigba",
+     "touchdown": true,
+     "description": "14-S.Darnold pass deep left to 11-J.Smith-Njigba for 89 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "06:47",
+     "team": "SEA",
+     "type": "rush",
+     "yards": 47,
+     "rusher": "Emanuel Wilson",
+     "touchdown": false,
+     "description": "(Shotgun) 23-E.Wilson up the middle to NYG 32 for 47 yards (21-P.Adebo)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q4",
+     "time": "13:03",
+     "type": "Interception",
+     "lost_by": "NYG",
+     "passer": "J.J. McCarthy",
+     "intercepted_by": "Rodney Thomas",
+     "description": "(Shotgun) 18-J.McCarthy pass deep right intended for 9-I.Likely INTERCEPTED by 24-R.Thomas at SEA 11. 24-R.Thomas to SEA 11 for no gain (9-I.Likely)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:22",
+     "type": "Interception",
+     "lost_by": "NYG",
+     "passer": "Jameis Winston",
+     "intercepted_by": "Ernest Jones",
+     "description": "61-J.Schmitz reported in as eligible. 19-J.Winston to SEA 5 for -4 yards. FUMBLES, and recovers at SEA 9. 19-J.Winston pass intended for 9-I.Likely INTERCEPTED by 13-E.Jones at SEA -3. Touchback."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q3",
+     "time": "10:00",
+     "fumbler": "Colton Hood",
+     "team": "NYG",
+     "description": "5-J.Myers kicks 63 yards from SEA 35 to NYG 2. 12-C.Hood to NYG 26 for 24 yards (33-V.Jones; 57-C.O'Toole). FUMBLES (33-V.Jones), recovered by NYG-31-N.Jones at NYG 26."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:42",
+     "fumbler": "J.J. McCarthy",
+     "team": "NYG",
+     "description": "(Shotgun) 18-J.McCarthy sacked at NYG 22 for -8 yards (98-R.Mills). FUMBLES (98-R.Mills), touched at NYG 22, recovered by NYG-60-B.Hudson at NYG 25."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:22",
+     "fumbler": "Jameis Winston",
+     "team": "NYG",
+     "description": "61-J.Schmitz reported in as eligible. 19-J.Winston to SEA 5 for -4 yards. FUMBLES, and recovers at SEA 9. 19-J.Winston pass intended for 9-I.Likely INTERCEPTED by 13-E.Jones at SEA -3. Touchback."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "11:44",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Devon Witherspoon"
+     ],
+     "description": "(Shotgun) 18-J.McCarthy sacked at NYG 47 for -9 yards (21-D.Witherspoon)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:02",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Julian Love"
+     ],
+     "description": "(Shotgun) 18-J.McCarthy sacked at SEA 29 for -7 yards (20-J.Love). NYG-72-J.Eluemunor was injured during the play."
+    },
+    {
+     "quarter": "Q3",
+     "time": "09:08",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Leonard Williams"
+     ],
+     "description": "(Shotgun) 18-J.McCarthy sacked at NYG 18 for -7 yards (99-L.Williams)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "07:28",
+     "defense": "NYG",
+     "offense": "SEA",
+     "qb_sacked": "Sam Darnold",
+     "by": [
+      "Kayvon Thibodeaux"
+     ],
+     "description": "(Shotgun) 14-S.Darnold sacked at SEA 36 for -10 yards (5-K.Thibodeaux)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "06:33",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Byron Murphy II"
+     ],
+     "description": "18-J.McCarthy sacked at NYG 15 for -10 yards (91-B.Murphy)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "05:31",
+     "defense": "NYG",
+     "offense": "SEA",
+     "qb_sacked": "Sam Darnold",
+     "by": [
+      "Micah McFadden"
+     ],
+     "description": "14-S.Darnold sacked at SEA 49 for -2 yards (41-M.McFadden)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "00:42",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Rylie Mills"
+     ],
+     "description": "(Shotgun) 18-J.McCarthy sacked at NYG 22 for -8 yards (98-R.Mills). FUMBLES (98-R.Mills), touched at NYG 22, recovered by NYG-60-B.Hudson at NYG 25."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:00",
+     "defense": "SEA",
+     "offense": "NYG",
+     "qb_sacked": "J.J. McCarthy",
+     "by": [
+      "Dante Fowler Jr."
+     ],
+     "description": "(No Huddle, Shotgun) 18-J.McCarthy sacked at SEA 40 for -6 yards (56-D.Fowler)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 8,
+    "espn_scoring_plays": 8,
+    "td_fg_safety": 8,
+    "explosive": 5,
+    "turnovers": 2,
+    "sacks": 8
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "8:12",
+     "team": "SEA",
+     "type": "Passing Touchdown",
+     "text": "Zach Charbonnet 6 Yd pass from Sam Darnold (Jason Myers Kick)",
+     "away_score": 0,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q1",
+     "clock": "1:36",
+     "team": "NYG",
+     "type": "Passing Touchdown",
+     "text": "Isaiah Likely 19 Yd pass from J.J. McCarthy (Dominic Zvada Kick)",
+     "away_score": 7,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q2",
+     "clock": "12:55",
+     "team": "SEA",
+     "type": "Field Goal Good",
+     "text": "Jason Myers 30 Yd Field Goal",
+     "away_score": 7,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "1:04",
+     "team": "SEA",
+     "type": "Passing Touchdown",
+     "text": "Cooper Kupp 2 Yd pass from Sam Darnold (Jason Myers Kick)",
+     "away_score": 7,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:00",
+     "team": "NYG",
+     "type": "Field Goal Good",
+     "text": "Dominic Zvada 25 Yd Field Goal ",
+     "away_score": 10,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q3",
+     "clock": "10:00",
+     "team": "SEA",
+     "type": "Passing Touchdown",
+     "text": "Jaxon Smith-Njigba 11 Yd pass from Sam Darnold (Jason Myers Kick)",
+     "away_score": 10,
+     "home_score": 24
+    },
+    {
+     "quarter": "Q3",
+     "clock": "0:47",
+     "team": "SEA",
+     "type": "Passing Touchdown",
+     "text": "Jaxon Smith-Njigba 18 Yd pass from Sam Darnold (Jason Myers Kick)",
+     "away_score": 10,
+     "home_score": 31
+    },
+    {
+     "quarter": "Q4",
+     "clock": "12:45",
+     "team": "SEA",
+     "type": "Passing Touchdown",
+     "text": "Jaxon Smith-Njigba 89 Yd pass from Sam Darnold (Jason Myers Kick)",
+     "away_score": 10,
+     "home_score": 38
+    }
+   ],
+   "file": "NYG_at_SEA.md",
+   "recap": "Seattle beat the Giants 38-10. Sam Darnold threw five touchdown passes, three of them to Jaxon Smith-Njigba (11, 18 and 89 yards). New York's points came on a J.J. McCarthy touchdown pass to Isaiah Likely and a Dominic Zvada field goal, and the Giants threw two fourth-quarter interceptions, by J.J. McCarthy and Jameis Winston."
+  },
+  {
+   "game_id": "2026_14_LA_SF",
+   "matchup": "Los Angeles Rams at San Francisco 49ers",
+   "away": "LA",
+   "home": "SF",
+   "kickoff_et": "Sun Dec 13, 2026 4:25 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 12,
+    "home": 27,
+    "text": "LA 12, SF 27",
+    "winner": "SF",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      3,
+      7
+     ],
+     "Q2": [
+      6,
+      17
+     ],
+     "Q3": [
+      9,
+      24
+     ],
+     "Q4": [
+      12,
+      27
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=zxG1F_ojnfU",
+    "channel": "NFL (official YouTube)",
+    "title": "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/rams-vs-49ers-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/rams-at-49ers-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873120",
+    "source": "ESPN/AP game recap",
+    "headline": "The 49ers clinch the NFC West with a 27-12 victory over the Rams",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": {
+    "url": "https://www.youtube.com/watch?v=Gq3NoZ6Wfd4",
+    "title": "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 14",
+    "verified": true
+   },
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "07:39",
+     "team": "LA",
+     "type": "FG",
+     "score_after": "LA 3, SF 0",
+     "try": null,
+     "description": "19-B.McManus 27 yard field goal is GOOD, Center-49-J.Cardona, Holder-38-B.Baringer."
+    },
+    {
+     "quarter": "Q1",
+     "time": "04:21",
+     "team": "SF",
+     "type": "TD",
+     "score_after": "LA 3, SF 7",
+     "try": "PAT good",
+     "description": "(Shotgun) 13-B.Purdy pass short left to 85-G.Kittle for 13 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "15:00",
+     "team": "LA",
+     "type": "FG",
+     "score_after": "LA 6, SF 7",
+     "try": null,
+     "description": "19-B.McManus 29 yard field goal is GOOD, Center-49-J.Cardona, Holder-38-B.Baringer."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:08",
+     "team": "SF",
+     "type": "TD",
+     "score_after": "LA 6, SF 14",
+     "try": "PAT good",
+     "description": "(Shotgun) 13-B.Purdy pass short middle to 44-K.Juszczyk for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:21",
+     "team": "SF",
+     "type": "FG",
+     "score_after": "LA 6, SF 17",
+     "try": null,
+     "description": "18-E.Pineiro 51 yard field goal is GOOD, Center-46-J.Weeks, Holder-15-C.Waitman."
+    },
+    {
+     "quarter": "Q3",
+     "time": "12:06",
+     "team": "SF",
+     "type": "TD",
+     "score_after": "LA 6, SF 24",
+     "try": "PAT good",
+     "description": "26-K.Black right end for 24 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "04:19",
+     "team": "LA",
+     "type": "FG",
+     "score_after": "LA 9, SF 24",
+     "try": null,
+     "description": "19-B.McManus 49 yard field goal is GOOD, Center-49-J.Cardona, Holder-38-B.Baringer."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:12",
+     "team": "SF",
+     "type": "FG",
+     "score_after": "LA 9, SF 27",
+     "try": null,
+     "description": "18-E.Pineiro 42 yard field goal is GOOD, Center-46-J.Weeks, Holder-15-C.Waitman."
+    },
+    {
+     "quarter": "Q4",
+     "time": "02:25",
+     "team": "LA",
+     "type": "FG",
+     "score_after": "LA 12, SF 27",
+     "try": null,
+     "description": "19-B.McManus 33 yard field goal is GOOD, Center-49-J.Cardona, Holder-38-B.Baringer."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "11:17",
+     "team": "LA",
+     "type": "rush",
+     "yards": 47,
+     "rusher": "Blake Corum",
+     "touchdown": false,
+     "description": "24-B.Corum up the middle pushed ob at SF 33 for 47 yards (0-R.Green)."
+    },
+    {
+     "quarter": "Q1",
+     "time": "06:45",
+     "team": "SF",
+     "type": "pass",
+     "yards": 52,
+     "passer": "Brock Purdy",
+     "receiver": "Deebo Samuel Sr.",
+     "touchdown": false,
+     "description": "(Shotgun) 13-B.Purdy pass deep left to 19-D.Samuel to LA 33 for 52 yards (3-K.Curl). Penalty on LA-99-A.Donald, Defensive Offside, declined."
+    },
+    {
+     "quarter": "Q1",
+     "time": "02:48",
+     "team": "LA",
+     "type": "pass",
+     "yards": 25,
+     "passer": "Matthew Stafford",
+     "receiver": "Tyler Higbee",
+     "touchdown": false,
+     "description": "(Shotgun) 9-M.Stafford pass short left to 89-T.Higbee to SF 45 for 25 yards (20-U.Stout; 27-J.Brown). PENALTY on SF-97-N.Bosa, Roughing the Passer, 15 yards, enforced at SF 45."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:06",
+     "team": "LA",
+     "type": "rush",
+     "yards": 18,
+     "rusher": "Kyren Williams",
+     "touchdown": false,
+     "description": "(Shotgun) 23-K.Williams up the middle to 50 for 18 yards (36-M.Sigle; 20-U.Stout)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "14:13",
+     "team": "SF",
+     "type": "pass",
+     "yards": 30,
+     "passer": "Brock Purdy",
+     "receiver": "Christian McCaffrey",
+     "touchdown": false,
+     "description": "(Shotgun) 13-B.Purdy pass short middle to 23-C.McCaffrey to LA 43 for 30 yards (22-T.McDuffie)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "12:06",
+     "team": "SF",
+     "type": "rush",
+     "yards": 24,
+     "rusher": "Kaelon Black",
+     "touchdown": true,
+     "description": "26-K.Black right end for 24 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:07",
+     "team": "LA",
+     "type": "pass",
+     "yards": 21,
+     "passer": "Matthew Stafford",
+     "receiver": "Tutu Atwell",
+     "touchdown": false,
+     "description": "(Shotgun) 9-M.Stafford pass deep right to 8-T.Atwell to LA 40 for 21 yards (0-R.Green)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:38",
+     "team": "LA",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Matthew Stafford",
+     "receiver": "CJ Daniels",
+     "touchdown": false,
+     "description": "(Shotgun) 9-M.Stafford pass short middle to 6-C.Daniels to SF 36 for 20 yards (27-J.Brown)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q4",
+     "time": "09:46",
+     "type": "Interception",
+     "lost_by": "LA",
+     "passer": "Matthew Stafford",
+     "intercepted_by": "Upton Stout",
+     "description": "(Shotgun) 9-M.Stafford pass short middle intended for 84-C.Parkinson INTERCEPTED by 20-U.Stout at SF 45. 20-U.Stout ran ob at LA 41 for 14 yards (77-A.Jackson)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:19",
+     "type": "Interception",
+     "lost_by": "LA",
+     "passer": "Matthew Stafford",
+     "intercepted_by": "Ji'Ayir Brown",
+     "description": "(Shotgun) 9-M.Stafford pass deep right intended for 8-T.Atwell INTERCEPTED by 27-J.Brown at SF -4. Touchback."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q3",
+     "time": "03:31",
+     "fumbler": "Kaelon Black",
+     "team": "SF",
+     "description": "(Shotgun) 13-B.Purdy pass short left to 26-K.Black to SF 43 for 6 yards (53-N.Landman; 1-E.Forbes). FUMBLES (53-N.Landman), and recovers at SF 43."
+    }
+   ],
+   "sacks": [
+    {
+     "quarter": "Q1",
+     "time": "14:13",
+     "defense": "SF",
+     "offense": "LA",
+     "qb_sacked": "Matthew Stafford",
+     "by": [
+      "Osa Odighizuwa"
+     ],
+     "description": "9-M.Stafford sacked at LA 25 for -9 yards (92-O.Odighizuwa)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "05:42",
+     "defense": "SF",
+     "offense": "LA",
+     "qb_sacked": "Matthew Stafford",
+     "by": [
+      "Upton Stout",
+      "Sebastian Valdez"
+     ],
+     "description": "9-M.Stafford sacked at LA 20 for -8 yards (sack split by 20-U.Stout and 55-S.Valdez)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:51",
+     "defense": "SF",
+     "offense": "LA",
+     "qb_sacked": "Matthew Stafford",
+     "by": [
+      "Marques Sigle"
+     ],
+     "description": "9-M.Stafford sacked at LA 19 for -9 yards (36-M.Sigle)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:51",
+     "defense": "LA",
+     "offense": "SF",
+     "qb_sacked": "Brock Purdy",
+     "by": [
+      "Quentin Lake"
+     ],
+     "description": "(Shotgun) 13-B.Purdy sacked at LA 24 for -8 yards (37-Q.Lake)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "03:05",
+     "defense": "SF",
+     "offense": "LA",
+     "qb_sacked": "Matthew Stafford",
+     "by": [
+      "Nick Bosa"
+     ],
+     "description": "(Shotgun) 9-M.Stafford sacked at SF 15 for -11 yards (97-N.Bosa)."
+    }
+   ],
+   "counts": {
+    "scoring_events_listed": 9,
+    "espn_scoring_plays": 9,
+    "td_fg_safety": 9,
+    "explosive": 8,
+    "turnovers": 2,
+    "sacks": 5
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "7:35",
+     "team": "LAR",
+     "type": "Field Goal Good",
+     "text": "Brandon McManus 27 Yd Field Goal",
+     "away_score": 3,
+     "home_score": 0
+    },
+    {
+     "quarter": "Q1",
+     "clock": "4:15",
+     "team": "SF",
+     "type": "Passing Touchdown",
+     "text": "George Kittle 13 Yd pass from Brock Purdy (Eddy Pineiro Kick)",
+     "away_score": 3,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q2",
+     "clock": "14:56",
+     "team": "LAR",
+     "type": "Field Goal Good",
+     "text": "Brandon McManus 29 Yd Field Goal",
+     "away_score": 6,
+     "home_score": 7
+    },
+    {
+     "quarter": "Q2",
+     "clock": "7:04",
+     "team": "SF",
+     "type": "Passing Touchdown",
+     "text": "Kyle Juszczyk 5 Yd pass from Brock Purdy (Eddy Pineiro Kick)",
+     "away_score": 6,
+     "home_score": 14
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:16",
+     "team": "SF",
+     "type": "Field Goal Good",
+     "text": "Eddy Pineiro 51 Yd Field Goal ",
+     "away_score": 6,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q3",
+     "clock": "11:57",
+     "team": "SF",
+     "type": "Rushing Touchdown",
+     "text": "Kaelon Black 24 Yd Rush (Eddy Pineiro Kick)",
+     "away_score": 6,
+     "home_score": 24
+    },
+    {
+     "quarter": "Q3",
+     "clock": "4:13",
+     "team": "LAR",
+     "type": "Field Goal Good",
+     "text": "Brandon McManus 49 Yd Field Goal",
+     "away_score": 9,
+     "home_score": 24
+    },
+    {
+     "quarter": "Q4",
+     "clock": "10:07",
+     "team": "SF",
+     "type": "Field Goal Good",
+     "text": "Eddy Pineiro 42 Yd Field Goal",
+     "away_score": 9,
+     "home_score": 27
+    },
+    {
+     "quarter": "Q4",
+     "clock": "2:20",
+     "team": "LAR",
+     "type": "Field Goal Good",
+     "text": "Brandon McManus 33 Yd Field Goal",
+     "away_score": 12,
+     "home_score": 27
+    }
+   ],
+   "file": "LA_at_SF.md",
+   "recap": "San Francisco beat the Rams 27-12, and ESPN's recap headline says the win clinched the NFC West. Brock Purdy threw touchdown passes to George Kittle and Kyle Juszczyk, and Kaelon Black ran 24 yards for a touchdown. The Rams scored only on four Brandon McManus field goals, and Matthew Stafford threw two fourth-quarter interceptions, to Upton Stout and Ji'Ayir Brown."
+  },
+  {
+   "game_id": "2026_14_BUF_GB",
+   "matchup": "Buffalo Bills at Green Bay Packers",
+   "away": "BUF",
+   "home": "GB",
+   "kickoff_et": "Sun Dec 13, 2026 8:20 PM ET",
+   "overtime": false,
+   "final": {
+    "away": 40,
+    "home": 37,
+    "text": "BUF 40, GB 37",
+    "winner": "BUF",
+    "score_by_quarter_cumulative": {
+     "Q1": [
+      7,
+      3
+     ],
+     "Q2": [
+      13,
+      23
+     ],
+     "Q3": [
+      27,
+      30
+     ],
+     "Q4": [
+      40,
+      37
+     ]
+    },
+    "crosscheck": "nflverse pbp = nflverse games.csv = ESPN summary"
+   },
+   "highlight_video": {
+    "url": "https://www.youtube.com/watch?v=sQO1lJJYIYc",
+    "channel": "NFL (official YouTube)",
+    "title": "Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14",
+    "verified": true,
+    "verification": "YouTube oEmbed author=NFL; watch page HTTP 200"
+   },
+   "nfl_com_highlight_video": {
+    "url": "https://www.nfl.com/videos/bills-vs-packers-highlights-week-14",
+    "verified": true
+   },
+   "nfl_com_game_center": {
+    "url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
+    "verified": true
+   },
+   "written_recap": {
+    "url": "https://www.espn.com/nfl/recap?gameId=401873122",
+    "source": "ESPN/AP game recap",
+    "headline": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37",
+    "verified": true
+   },
+   "nfl_youtube_afternoon_recap_compilation": null,
+   "team_channel_recap": null,
+   "scoring_plays": [
+    {
+     "quarter": "Q1",
+     "time": "12:54",
+     "team": "GB",
+     "type": "FG",
+     "score_after": "BUF 0, GB 3",
+     "try": null,
+     "description": "28-T.Smack 33 yard field goal is GOOD, Center-42-M.Orzech, Holder-19-D.Whelan."
+    },
+    {
+     "quarter": "Q1",
+     "time": "10:22",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 7, GB 3",
+     "try": "PAT good",
+     "description": "(Shotgun) 17-J.Allen pass short left to 4-J.Cook for 13 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "15:00",
+     "team": "GB",
+     "type": "TD",
+     "score_after": "BUF 7, GB 10",
+     "try": "PAT good",
+     "description": "(Shotgun) 8-J.Jacobs up the middle for 3 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:13",
+     "team": "GB",
+     "type": "TD",
+     "score_after": "BUF 7, GB 17",
+     "try": "PAT good",
+     "description": "10-J.Love right guard for 1 yard, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "02:57",
+     "team": "GB",
+     "type": "TD",
+     "score_after": "BUF 7, GB 23",
+     "try": "PAT missed",
+     "description": "(Shotgun) 10-J.Love pass short middle to 0-M.Golden for 38 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q2",
+     "time": "00:14",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 13, GB 23",
+     "try": "PAT missed",
+     "description": "(Shotgun) 17-J.Allen pass short left to 10-K.Shakir for 5 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "10:27",
+     "team": "GB",
+     "type": "TD",
+     "score_after": "BUF 13, GB 30",
+     "try": "PAT good",
+     "description": "(Shotgun) 10-J.Love pass short middle to 9-C.Watson for 9 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "06:19",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 20, GB 30",
+     "try": "PAT good",
+     "description": "(Shotgun) 17-J.Allen pass short right to 2-D.Moore for 9 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:34",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 27, GB 30",
+     "try": "PAT good",
+     "description": "4-J.Cook right end for 34 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:06",
+     "team": "GB",
+     "type": "TD",
+     "score_after": "BUF 27, GB 37",
+     "try": "PAT good",
+     "description": "(Shotgun) 10-J.Love pass deep right to 0-M.Golden for 30 yards, TOUCHDOWN [99-T.Parker]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "07:00",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 34, GB 37",
+     "try": "PAT good",
+     "description": "(Shotgun) 17-J.Allen pass short right to 14-T.Shavers for 10 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:24",
+     "team": "BUF",
+     "type": "TD",
+     "score_after": "BUF 40, GB 37",
+     "try": "PAT missed",
+     "description": "17-J.Allen left guard for 1 yard, TOUCHDOWN. Penalty on GB-55-C.McClellan, Defensive Offside, declined."
+    }
+   ],
+   "explosive_plays": [
+    {
+     "quarter": "Q1",
+     "time": "04:01",
+     "team": "GB",
+     "type": "rush",
+     "yards": 17,
+     "rusher": "Josh Jacobs",
+     "touchdown": false,
+     "description": "8-J.Jacobs up the middle to BUF 35 for 17 yards (24-C.Bishop; 22-A.Hooker)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "14:21",
+     "team": "BUF",
+     "type": "rush",
+     "yards": 15,
+     "rusher": "James Cook",
+     "touchdown": false,
+     "description": "4-J.Cook up the middle to BUF 49 for 15 yards (7-J.Bullard)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "11:42",
+     "team": "GB",
+     "type": "pass",
+     "yards": 20,
+     "passer": "Jordan Love",
+     "receiver": "Matthew Golden",
+     "touchdown": false,
+     "description": "(Shotgun) 10-J.Love pass short left to 0-M.Golden to GB 35 for 20 yards (22-A.Hooker)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "07:51",
+     "team": "GB",
+     "type": "rush",
+     "yards": 24,
+     "rusher": "Savion Williams",
+     "touchdown": false,
+     "description": "83-S.Williams left end pushed ob at BUF 1 for 24 yards (47-C.Benford)."
+    },
+    {
+     "quarter": "Q2",
+     "time": "02:57",
+     "team": "GB",
+     "type": "pass",
+     "yards": 38,
+     "passer": "Jordan Love",
+     "receiver": "Matthew Golden",
+     "touchdown": true,
+     "description": "(Shotgun) 10-J.Love pass short middle to 0-M.Golden for 38 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q3",
+     "time": "11:11",
+     "team": "GB",
+     "type": "rush",
+     "yards": 25,
+     "rusher": "Bo Melton",
+     "touchdown": false,
+     "description": "(Shotgun) 16-B.Melton right end to BUF 9 for 25 yards (37-J.Hancock)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "08:18",
+     "team": "BUF",
+     "type": "pass",
+     "yards": 26,
+     "passer": "Josh Allen",
+     "receiver": "Khalil Shakir",
+     "touchdown": false,
+     "description": "(Shotgun) 17-J.Allen pass short right to 10-K.Shakir to GB 13 for 26 yards (33-E.Williams; 59-T.Hopper)."
+    },
+    {
+     "quarter": "Q3",
+     "time": "01:34",
+     "team": "BUF",
+     "type": "rush",
+     "yards": 34,
+     "rusher": "James Cook",
+     "touchdown": true,
+     "description": "4-J.Cook right end for 34 yards, TOUCHDOWN."
+    },
+    {
+     "quarter": "Q4",
+     "time": "10:06",
+     "team": "GB",
+     "type": "pass",
+     "yards": 30,
+     "passer": "Jordan Love",
+     "receiver": "Matthew Golden",
+     "touchdown": true,
+     "description": "(Shotgun) 10-J.Love pass deep right to 0-M.Golden for 30 yards, TOUCHDOWN [99-T.Parker]."
+    },
+    {
+     "quarter": "Q4",
+     "time": "08:07",
+     "team": "BUF",
+     "type": "rush",
+     "yards": 16,
+     "rusher": "Josh Allen",
+     "touchdown": false,
+     "description": "(Shotgun) 17-J.Allen scrambles up the middle to GB 16 for 16 yards (57-B.Cox)."
+    },
+    {
+     "quarter": "Q4",
+     "time": "00:09",
+     "team": "GB",
+     "type": "pass",
+     "yards": 23,
+     "passer": "Jordan Love",
+     "receiver": "Coleman Owen",
+     "touchdown": false,
+     "description": "(Shotgun) 10-J.Love pass deep left to 13-C.Owen to GB 43 for 23 yards (37-J.Hancock)."
+    }
+   ],
+   "turnovers": [
+    {
+     "quarter": "Q1",
+     "time": "14:55",
+     "type": "Fumble lost",
+     "lost_by": "BUF",
+     "fumbler": "DJ Moore",
+     "forced_by": "Brandon Cisse",
+     "recovered_by": "Micah Parsons",
+     "recovered_by_team": "GB",
+     "description": "(Shotgun) 2-D.Moore left end to BUF 43 for -4 yards (2-B.Cisse). FUMBLES (2-B.Cisse), RECOVERED by GB-1-M.Parsons at BUF 39. GB-2-B.Cisse was injured during the play. The fumble was assisted by replay."
+    },
+    {
+     "quarter": "Q2",
+     "time": "04:40",
+     "type": "Interception",
+     "lost_by": "BUF",
+     "passer": "Josh Allen",
+     "intercepted_by": "Xavier McKinney",
+     "description": "(Shotgun) 17-J.Allen pass deep middle intended for 86-D.Kincaid INTERCEPTED by 29-X.McKinney [1-M.Parsons] at GB 28. 29-X.McKinney to BUF 49 for 23 yards (10-K.Shakir). BUF-66-C.McGovern was injured during the play."
+    }
+   ],
+   "fumbles_not_lost": [
+    {
+     "quarter": "Q4",
+     "time": "01:54",
+     "fumbler": "Josh Allen",
+     "team": "BUF",
+     "description": "(Shotgun) 17-J.Allen FUMBLES (Aborted) at GB 13, and recovers at GB 14. 17-J.Allen to GB 11 for 3 yards (1-M.Parsons)."
+    }
+   ],
+   "sacks": [],
+   "counts": {
+    "scoring_events_listed": 12,
+    "espn_scoring_plays": 12,
+    "td_fg_safety": 12,
+    "explosive": 11,
+    "turnovers": 2,
+    "sacks": 0
+   },
+   "espn_scoring_plays": [
+    {
+     "quarter": "Q1",
+     "clock": "12:51",
+     "team": "GB",
+     "type": "Field Goal Good",
+     "text": "Trey Smack 33 Yd Field Goal ",
+     "away_score": 0,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q1",
+     "clock": "10:17",
+     "team": "BUF",
+     "type": "Passing Touchdown",
+     "text": "James Cook III 13 Yd pass from Josh Allen (Tyler Bass Kick)",
+     "away_score": 7,
+     "home_score": 3
+    },
+    {
+     "quarter": "Q2",
+     "clock": "14:57",
+     "team": "GB",
+     "type": "Rushing Touchdown",
+     "text": "Josh Jacobs 3 Yd Rush (Trey Smack Kick)",
+     "away_score": 7,
+     "home_score": 10
+    },
+    {
+     "quarter": "Q2",
+     "clock": "7:12",
+     "team": "GB",
+     "type": "Rushing Touchdown",
+     "text": "Jordan Love 1 Yd Rush (Trey Smack Kick)",
+     "away_score": 7,
+     "home_score": 17
+    },
+    {
+     "quarter": "Q2",
+     "clock": "2:49",
+     "team": "GB",
+     "type": "Passing Touchdown",
+     "text": "Matthew Golden 38 Yd pass from Jordan Love (Trey Smack PAT Failed)",
+     "away_score": 7,
+     "home_score": 23
+    },
+    {
+     "quarter": "Q2",
+     "clock": "0:08",
+     "team": "BUF",
+     "type": "Passing Touchdown",
+     "text": "Khalil Shakir 5 Yd pass from Josh Allen (Tyler Bass PAT Failed)",
+     "away_score": 13,
+     "home_score": 23
+    },
+    {
+     "quarter": "Q3",
+     "clock": "10:23",
+     "team": "GB",
+     "type": "Passing Touchdown",
+     "text": "Christian Watson 9 Yd pass from Jordan Love (Trey Smack Kick)",
+     "away_score": 13,
+     "home_score": 30
+    },
+    {
+     "quarter": "Q3",
+     "clock": "6:13",
+     "team": "BUF",
+     "type": "Passing Touchdown",
+     "text": "DJ Moore 9 Yd pass from Josh Allen (Tyler Bass Kick)",
+     "away_score": 20,
+     "home_score": 30
+    },
+    {
+     "quarter": "Q3",
+     "clock": "1:25",
+     "team": "BUF",
+     "type": "Rushing Touchdown",
+     "text": "James Cook III 34 Yd Rush (Tyler Bass Kick)",
+     "away_score": 27,
+     "home_score": 30
+    },
+    {
+     "quarter": "Q4",
+     "clock": "9:59",
+     "team": "GB",
+     "type": "Passing Touchdown",
+     "text": "Matthew Golden 30 Yd pass from Jordan Love (Trey Smack Kick)",
+     "away_score": 27,
+     "home_score": 37
+    },
+    {
+     "quarter": "Q4",
+     "clock": "6:54",
+     "team": "BUF",
+     "type": "Passing Touchdown",
+     "text": "Tyrell Shavers 10 Yd pass from Josh Allen (Tyler Bass Kick)",
+     "away_score": 34,
+     "home_score": 37
+    },
+    {
+     "quarter": "Q4",
+     "clock": "0:21",
+     "team": "BUF",
+     "type": "Rushing Touchdown",
+     "text": "Josh Allen 1 Yd Rush (Tyler Bass PAT Failed)",
+     "away_score": 40,
+     "home_score": 37
+    }
+   ],
+   "file": "BUF_at_GB.md",
+   "recap": "Buffalo beat Green Bay 40-37 on Sunday night. Green Bay led 30-13 in the third quarter, and 37-34 after Matthew Golden's second touchdown catch. Josh Allen threw four touchdown passes and scored the winning touchdown on a 1-yard run with 24 seconds left, though the extra point was missed."
+  }
+ ],
+ "link_check_et": "2026-12-14 09:53 AM ET"
+}
