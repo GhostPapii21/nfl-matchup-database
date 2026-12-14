@@ -184,3 +184,18 @@ def test_prior_game_experience_recall_is_point_in_time_and_non_numeric(store):
         entrypoint="sim_v7.cli.run", store=store,
     )
     assert at_boundary["postgame_experiences"] == []
+
+
+def test_prior_game_experience_versions_collapse_to_one_episode(store):
+    """A postgame rerun that appends a new evidence version must not show the same game twice."""
+    for status, rec_at in (("STATS_COMPLETE_FILM_PENDING", "2026-12-14T20:00:00Z"),
+                           ("STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST", "2026-12-14T21:00:00Z")):
+        store.put("postgame_experience", "NO", {
+            "game_id": "2026_14_NO_CAR", "evidence_hash": f"sha256:{status}", "learning_status": status,
+            "activation_status": "episodic_recall_only", "numerical_weight": 0,
+        }, available_at="2026-12-14T20:00:00Z", recorded_at=rec_at)
+    r = recall.mandatory_recall("2026_15_NO_TB", "2026-12-20T12:00:00Z", entrypoint="sim_v7.cli.run",
+                                store=store, persist=False)
+    eps = [e for e in r["postgame_experiences"] if e["game_id"] == "2026_14_NO_CAR"]
+    assert len(eps) == 1
+    assert eps[0]["evidence_hash"] == "sha256:STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST"

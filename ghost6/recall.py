@@ -100,14 +100,19 @@ def _postgame_experiences(store, game, as_of):
     cannot masquerade as information Ghost6 had before kickoff.
     """
     out = []
-    seen = set()
     for team in game.teams:
         rows = store.query("postgame_experience", key=team, as_of=as_of, known_by=as_of)
-        for rec in rows[-5:]:
+        # A rerun of the postgame cycle appends a new version when the evidence changes; recall the
+        # newest version per prior game (one episode per game), for the team's five most recent games.
+        latest = {}
+        for rec in rows:
+            gid = rec["body"].get("game_id")
+            if gid and gid != game.game_id:
+                prev = latest.get(gid)
+                if prev is None or (rec["recorded_at"], rec["available_at"]) >= (prev["recorded_at"], prev["available_at"]):
+                    latest[gid] = rec
+        for rec in sorted(latest.values(), key=lambda r: r["available_at"])[-5:]:
             body = rec["body"]
-            if body.get("game_id") == game.game_id or rec["rid"] in seen:
-                continue
-            seen.add(rec["rid"])
             out.append({
                 "record_id": rec["rid"],
                 "game_id": body.get("game_id"),
