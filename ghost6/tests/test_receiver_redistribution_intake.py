@@ -61,3 +61,17 @@ def test_not_recalled_for_unrelated_game(store):
     ingest_local_intakes(store)
     r = recall.mandatory_recall("2026_15_NO_TB", "2026-12-20T12:00:00Z", entrypoint="sim_v7.cli.run", store=store, persist=False)
     assert not _ours(r)
+
+
+ZONES_FILE = LOCAL_INTAKE_DIR / "receiver_zones_2026-12-15.json"
+
+
+def test_zone_lessons_weight_zero_and_mandatory_after_available_at(store):
+    doc = json.loads(ZONES_FILE.read_text())
+    assert doc["numeric_weight"] == 0 and len(doc["lessons"]) == 3
+    ingest_local_intakes(store)
+    r = recall.mandatory_recall(GAME, BEFORE_KO, entrypoint="sim_v7.cli.run", store=store, persist=False)
+    got = [e for e in r["external_lessons"] if e["lesson_key"].startswith("intake:RZ-2026-12-15-")]
+    assert len(got) == 3 and all(e["numeric_weight"] == 0 and e["mandatory"] for e in got)
+    early = recall.mandatory_recall(GAME, "2026-12-15T20:00:00Z", entrypoint="sim_v7.cli.run", store=store, persist=False)
+    assert not [e for e in early["external_lessons"] if e["lesson_key"].startswith("intake:RZ-2026-12-15-")]

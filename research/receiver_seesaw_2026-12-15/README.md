@@ -32,6 +32,12 @@ Built 2026-12-15 for Rico's Ghost6 research mission. Game: **SF @ LAC, Thu 2026-
 descriptive read, not a validated edge: the matchup layer failed held-out. **Between Evans and Samuel the evidence is not
 enough to pick one**, and with both carrying injuries on a 4-day week, Thursday's inactives matter more than any matchup.
 
+**Update after the zone method (see "Zone method").** By throw zone, LAC leaks deep (3rd most deep-vulnerable,
+deep middle and deep right worst) and is solid short middle. Evans is the only SF receiver with a real deep mix (35%),
+so he is the best zone fit, ahead of Kittle. The vertical-threat effect is in the right direction in both test windows
+(+1.5 yds dev, +5.9 held-out) but not significant, and zone-match picks are a coin flip league-wide. So: Evans is the
+lean on the zone read, weight 0, and the pick still depends on Thursday's inactives.
+
 ## Phase 1: games verified
 
 All box scores reconcile: 44/44 receiver rows vs official gamebooks and 37/37 vs Rico's five ESPN screenshots
@@ -193,6 +199,66 @@ League data (174 team-games) says tracked teammates absorb about 33%, and team t
 over-feeds Allen/Kittle when someone is inactive, and GR is closer to the league rate. Spatial and DOOE inherit the frozen
 sim_v7 mc opportunity and barely move total volume.
 
+## Zone method (Rico, 12-15 afternoon)
+
+Rico's method: Purdy's throw zones over his last 7 starts, who got the targets in each zone, NGS
+on top, then the Chargers' zones weeks 1-14. A zone is where the ball was thrown (nflverse
+`pass_length` short/deep x `pass_location` left/middle/right), not where the receiver lined up.
+Script: `zones.py`, outputs in `out/zones/`.
+
+**Purdy, wk 6, 7, 9, 10, 11, 13, 14 (204 targets).** Short left 35% (7.6 YPT), short right 32%
+(8.9), short middle 17% (8.0), deep left 7% (13.5), deep middle 6% (19.2), deep right 3% (19.3).
+84% short vs league 81%; deep right 2.9% vs 7.6% league.
+
+**Who got them (targets in those games).** Kittle 46 (39 short, 7 deep), McCaffrey 39 (all but 1
+short), Evans 21 in 4 games (8 deep, the most deep of anyone with Watkins), Allen 21 in 4 games
+(3 deep; short right 10), Samuel 14 in 3 games (12 short). Season zone mix: Evans 35% deep,
+Kittle 18%, Allen 13%, Samuel 7%, McCaffrey 1%.
+
+**NGS (weekly, through wk13; per-route data isn't public).** Purdy-start weeks, target-weighted:
+Evans aDOT 13.8, separation 2.6; Allen aDOT 11.2, separation 4.0; Kittle aDOT 8.5, separation 3.3.
+Samuel only reaches the NGS qualifying cut in wk1, 4 and 12 (aDOT 1.3-3.3, separation 3.6-4.7).
+NGS publishes no routes-run counts per player, so routes can't be correlated play by play.
+
+**Chargers defense, wk1-14 (380 targets), opponent-adjusted YPT vs expectation, rank of 32 (1 = worst).**
+
+| Zone | Tgts | YPT | League | Adj | Rank | Last 5 YPT (tgts) |
+|---|---|---|---|---|---|---|
+| deep middle | 14 | 19.2 | 14.3 | +1.86 | 4 | 22.9 (8) |
+| deep right | 32 | 15.2 | 12.1 | +1.64 | 7 | 11.4 (16) |
+| deep left | 17 | 13.2 | 11.7 | +0.55 | 12 | 7.0 (5) |
+| short left | 110 | 6.8 | 6.1 | +0.51 | 8 | 7.6 (43) |
+| short right | 117 | 6.3 | 6.1 | +0.01 | 14 | 6.1 (38) |
+| short middle | 90 | 6.9 | 7.4 | -0.43 | 22 | 6.4 (45) |
+
+Deep zones combined: LAC is the 3rd most deep-vulnerable defense (after BAL, MIA). By position:
+WRs deep middle 19.9 YPT (lg 14.2) and deep right 15.1 (12.3); TEs short middle 9.6 (7.4) and deep
+right 17.9 on 7; RBs short middle 2.1 (5.8), a strength.
+
+**Fit for SF.** Zone-match (receiver's zone mix x LAC adjusted YPT): Evans +0.55 YPT, Kittle +0.30,
+Allen +0.22, Samuel +0.21, McCaffrey +0.11. Evans is the best zone fit because he's the only one
+who gets deep targets, and LAC leaks deep. The catch: the deepest leak (deep right) is the zone
+Purdy throws to least.
+
+**Does the method work? Walk-forward, priors only.**
+- Zone-match vs yards over the receiver's own baseline: dev 2024-25 corr 0.022 (CI -0.013..0.063,
+  n=3,420); held-out 2026 corr 0.046 (CI -0.018..0.111, n=1,136). Not significant.
+- Picking the best-match receiver among a team's top 3: 48.4% (dev, n=865) and 48.5% (2026,
+  n=301) beat the others. Coin flip.
+- Rico's vertical-threat version: deep-heavy receivers (30%+ deep) vs the most deep-vulnerable
+  third of defenses gained +1.5 yds (dev, CI -2.9..5.8) and +5.9 yds (2026, CI -2.3..14.4) over
+  the rest. Same direction both times, neither proven.
+- SF 2026: the best-match receiver led SF in yards in 6 of 8 multi-receiver games (wk 4, 5, 6, 12,
+  13, 14; missed wk10 DAL and wk11 MIN). Evans' yards over baseline tracked opponent deep
+  vulnerability at corr 0.80 over 7 games; his three worst (wk12 SEA, wk13 NYG, wk14 LA) were vs his
+  three most deep-strong opponents, though wk12 was Mac Jones and Samuel was back.
+
+**Slot vs outside.** Still not testable: throw side isn't alignment, and no free 2026 source has
+slot/outside per play. Middle-of-field throws are the nearest proxy (LAC is good there).
+
+Lessons RZ-2026-12-15-01..03 in `research/learning_memory/research_intake/receiver_zones_2026-12-15.json`
+(available_at 20:10Z, weight 0, mandatory for SF/LAC).
+
 ## Ghost6 learning integration
 
 * Audit first: existing receiving modules reused, nothing duplicated. Projections stay in sim_v7 (`--personnel`),
@@ -219,6 +285,9 @@ sim_v7 mc opportunity and barely move total volume.
 * Thursday final injury designations and inactives: not out yet.
 
 ## Re-run
+
+Zone method: `python research/receiver_seesaw_2026-12-15/zones.py` (~25 s).
+
 
 ```
 python research/receiver_seesaw_2026-12-15/run.py                 # ~7 min (league panel); --from-panel reuses it
