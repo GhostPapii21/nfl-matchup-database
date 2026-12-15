@@ -91,7 +91,7 @@ The existing `analytics/learning_blueprint.py` can construct aggregate QB/defens
 
 ## Learning-loop disposition
 
-Two research-only notes are added to `research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json`. They preserve (1) the multi-cause, uncertainty-aware paired-game finding and (2) the limited LAC TE-allowance signal with counterexamples and applicability caveats. They carry no production numerical weight. The existing `engines/matchup_recall.py` selects research intake notes for a matchup when the note teams include both teams; thus the SF/LAC note is discoverable by the existing research recall consumer. This is recall availability, not proof that native simulation consumed it or changed a forecast. Promotion requires complete player-level evidence and independent chronological validation.
+Two research-only notes are added to `research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json`. They preserve (1) the multi-cause, uncertainty-aware paired-game finding and (2) the limited LAC TE-allowance signal with counterexamples and applicability caveats. They carry no production numerical weight. The existing `engines/matchup_recall.py` selects research intake notes when a note's team list intersects the matchup teams; thus this SF/LAC note is discoverable for the SF–LAC matchup (and may also be recalled for a future matchup involving either team). This is recall availability, not proof that native simulation consumed it or changed a forecast. Promotion requires complete player-level evidence and independent chronological validation.
 
 ## Execution and acceptance
 
