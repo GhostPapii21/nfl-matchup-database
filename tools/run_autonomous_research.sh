@@ -20,6 +20,19 @@ SLATE=$(TZ=America/New_York date +%F)
 python -m tools.refresh_fanduel_draftkings --slate "$SLATE" --out "$OUT/refresh.json" --fetch --fetch-timeout 420
 refresh=$?
 echo "REFRESH_EXIT=$refresh"
+# Exit 3 = no dashboard board for today's slate. On a day with no NFL game (most Tuesdays/Wednesdays)
+# that is expected, not a failure; on a game day it stays a failure.
+if [ "$refresh" -eq 3 ]; then
+  SLATE_GAMES=$(python - "$SLATE" <<'PY'
+import sys
+from ghost6.core import parse_ts
+from ghost6.schedule import ET, catalog
+print(sum(1 for g in catalog().values()
+          if g.kickoff_utc and parse_ts(g.kickoff_utc).astimezone(ET).date().isoformat() == sys.argv[1]))
+PY
+  ) || SLATE_GAMES=unknown
+  if [ "$SLATE_GAMES" = "0" ]; then echo "REFRESH_NO_GAMES_TODAY slate=$SLATE"; refresh=0; fi
+fi
 if test -f "$OUT/refresh.json"; then cat "$OUT/refresh.json"; fi
 mkdir -p "$OUT/sim"
 python -m tools.autonomous_engine_adapters --slate "$SLATE" --sim-dir "$OUT/sim" --out "$OUT/audit.json" || exit 3
