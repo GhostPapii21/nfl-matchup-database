@@ -1,12 +1,16 @@
 """Run the research learning cycle. Same command on GitHub Actions and Render.
 
 Downloads the public nflverse weekly player file when --stats is omitted.
-A changed file hash does not promote lessons. Production calibration is hashed
-before and after and must be unchanged.
+A changed file hash is accepted only when nflverse added rows: every forecast this
+cycle already graded must still be in the new file with the same outcome. If any
+graded row was revised or removed, the cycle stops with SOURCE_DRIFT_NO_PROMOTION
+and learns nothing (Rico, Dec 15 2026: "learn new weeks, keep the guard").
+Production calibration is hashed before and after and must be unchanged.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import json
 import os
@@ -20,6 +24,9 @@ from engines.learning_memory import (
     closed_loop,
     constraint_checklist,
     current_lessons,
+    forecast_identity,
+    graded_forecast,
+    graded_index,
     duplicate_report,
     execution_target,
     file_sha256,
@@ -65,6 +72,36 @@ def download(url, dest: Path):
     return dest
 
 
+def source_revision(doc, by_signal):
+    """Compare a new nflverse file with what this ledger already graded from the old one.
+
+    unchanged: graded forecasts whose outcome is the same in the new file.
+    revised:   graded forecasts whose outcome changed (nflverse corrected a stat).
+    removed:   graded forecasts (QB signals of this cycle) that the new file no longer produces.
+    new:       forecasts never graded (games added since the pinned file).
+    """
+    seen, unchanged, new, revised = set(), 0, 0, []
+    for signal_id, rows in by_signal.items():
+        for row in rows:
+            identity = forecast_identity(engine=row["engine"], subject_role="quarterback", subject_id=row["player_id"],
+                                         situation=signal_id, forecast_at=row["forecast_at"], kickoff=row["kickoff"])
+            seen.add(identity)
+            found = graded_forecast(doc, identity)
+            if found is None:
+                new += 1
+            elif found[0]["outcome"] == row["y"]:
+                unchanged += 1
+            else:
+                revised.append({"game_id": row["game_id"], "subject_id": row["player_id"], "signal": signal_id,
+                                "graded": found[0]["outcome"], "now": row["y"]})
+    index = graded_index(doc)
+    removed = [row["game_id"] for identity, row in index["by_identity"].items()
+               if identity not in seen
+               and index["recalls"].get(row.get("recall_id"), {}).get("situation") in by_signal]
+    return {"unchanged": unchanged, "new": new, "revised": len(revised), "removed": len(removed),
+            "examples": {"revised": revised[:5], "removed": removed[:5]}}
+
+
 def _forecast(row, receipt):
     return {
         "game_id": row["game_id"],
@@ -102,20 +139,27 @@ def _run_locked(ledger_path, stats_path, url):
     stats_path = Path(stats_path)
     source_sha = file_sha256(stats_path)
     pinned = doc.get("source_sha256")
-    if pinned and pinned != source_sha:
-        receipt = {
-            "status": "SOURCE_DRIFT_NO_PROMOTION",
-            "executor": execution_target(),
-            "source_sha256": source_sha,
-            "pinned_sha256": pinned,
-            "projection_ready": False,
-            "ran_at": now_iso(),
-        }
-        print(json.dumps(receipt, sort_keys=True))
-        return receipt
     games = load_public_qb_rows(stats_path)
-    lessons, _scored = build_lessons(games, source_sha, per_player=True)
     by_signal = {signal_id: score_games(games, signal_id)[0] for signal_id in QB_SIGNALS}
+    if pinned and pinned != source_sha:
+        revision = source_revision(doc, by_signal)
+        if revision["revised"] or revision["removed"]:
+            receipt = {
+                "status": "SOURCE_DRIFT_NO_PROMOTION",
+                "executor": execution_target(),
+                "source_sha256": source_sha,
+                "pinned_sha256": pinned,
+                "revision": revision,
+                "projection_ready": False,
+                "ran_at": now_iso(),
+            }
+            print(json.dumps(receipt, sort_keys=True))
+            return receipt
+        doc.setdefault("source_history", []).append({
+            "from_sha256": pinned, "to_sha256": source_sha, "accepted_at": now_iso(),
+            "rule": "append_only_new_rows", **{k: revision[k] for k in ("unchanged", "new")},
+        })
+    lessons, _scored = build_lessons(games, source_sha, per_player=True)
     store_lessons(doc, lessons)
     doc["source_sha256"] = source_sha
     doc["source_url"] = PUBLIC_URL
@@ -143,7 +187,24 @@ def _run_locked(ledger_path, stats_path, url):
             graded_n += 1
             already_graded += int(bool(out.get("already_graded")))
     if GAMEBOOK_ROOT.exists():
-        gamebooks = learn_gamebooks(doc, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
+        # Same guard as the nflverse file: books re-parsed or backfilled after grading can change the
+        # outcome of a forecast already graded. Learn on a copy; if any graded outcome would change,
+        # keep the ledger as it was for game books and say so (QB learning above still counts).
+        trial = copy.deepcopy(doc)
+        try:
+            gamebooks = learn_gamebooks(trial, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
+        except ValueError as exc:
+            if "immutable grade mutation" not in str(exc):
+                raise
+            gamebooks = {
+                "status": "GAMEBOOK_SOURCE_REVISED_NO_PROMOTION",
+                "reason": "a game book changed after its forecasts were graded; game-book learning skipped",
+                "projection_ready": False,
+                "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
+            }
+        else:
+            doc.clear()
+            doc.update(trial)
     else:
         gamebooks = {
             "status": "GAMEBOOKS_ABSENT",
