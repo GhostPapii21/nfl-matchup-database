@@ -2,9 +2,9 @@
  "schema": "sunday-breakdown/1",
  "week": 15,
  "slate_date": "2026-12-17",
- "created_at": "2026-12-15T12:09:20+00:00",
- "as_of": "2026-12-15T12:08:57.562166+00:00",
- "max_data_ts": "2026-12-14T05:50:00+00:00",
+ "created_at": "2026-12-15T16:19:08+00:00",
+ "as_of": "2026-12-15T16:18:50.048999+00:00",
+ "max_data_ts": "2026-12-15T05:45:00+00:00",
  "n_sims": 2000,
  "execution_class": "research_only",
  "projection_ready": false,
@@ -12,7 +12,7 @@
   "receipts": [
    {
     "game_id": "2026_15_SF_LAC",
-    "receipt_id": "96d0127e84585776293cbf4f2d8c2f185ac154f05a88b0cf457ab6970c2f645b",
+    "receipt_id": "08ac2b81f4192ae1038d778f5d7b7581ff9d096916eb4d894c09b455e884cbb5",
     "state": "RESEARCH_ONLY",
     "blockers": []
    }
@@ -21,11 +21,11 @@
   "all_selected_games_eligible": true
  },
  "roster_pull": null,
- "weather_retrieved_utc": "2026-12-15T12:08:50+00:00",
+ "weather_retrieved_utc": "2026-12-15T16:18:46+00:00",
  "blueprint_sources": {
   "season": 2026,
-  "plays_season": 36071,
-  "games_season": 207,
+  "plays_season": 36228,
+  "games_season": 208,
   "weeks": [
    1,
    2,
@@ -74,7 +74,7 @@
    "wind_mph": 0.0,
    "weather_note": "indoor",
    "weather": {
-    "retrieved_at": "2026-12-15T12:08:50+00:00",
+    "retrieved_at": "2026-12-15T16:18:46+00:00",
     "source": "weather_file",
     "source_url": null,
     "forecast_status": "INDOOR",
@@ -109,7 +109,7 @@
    },
    "clash": {
     "LAC": "SF is a balanced front (5+ rushers 30%, 4-man sack/hit 15%, 83.5% zone / 42.9% two-high (Sharp snapshot)); J.Herbert (pocket, average, 2.877s to throw) shreds the blitz.",
-    "SF": "LAC is a 4-man front (5+ rushers 25%, 4-man sack/hit 15%, 74.9% zone / 49.9% two-high (Sharp snapshot)); B.Purdy (pocket, slow, 3.032s to throw) shreds the blitz."
+    "SF": "LAC is a 4-man front (5+ rushers 25%, 4-man sack/hit 14%, 74.9% zone / 49.9% two-high (Sharp snapshot)); B.Purdy (pocket, slow, 3.032s to throw) shreds the blitz."
    },
    "wind_effect": {
     "LAC": null,
@@ -119,15 +119,15 @@
     "LAC": {
      "points": {
       "p25": 10.0,
-      "p50": 17.0,
+      "p50": 14.0,
       "p75": 21.0,
-      "mean": 16.59
+      "mean": 15.78
      },
      "plays": {
       "p25": 48.0,
-      "p50": 53.0,
+      "p50": 52.0,
       "p75": 57.0,
-      "mean": 52.84
+      "mean": 52.08
      },
      "implied_total_market": 19.0,
      "mechanisms": {
@@ -140,20 +140,20 @@
       "pressure_rate": {
        "p25": 0.2,
        "p50": 0.2,
-       "p75": 0.2,
+       "p75": 0.3,
        "mean": 0.21
       },
       "sacks": {
        "p25": 2.0,
        "p50": 3.0,
-       "p75": 4.0,
-       "mean": 3.3
+       "p75": 5.0,
+       "mean": 3.44
       },
       "short_share_under_stress": {
        "p25": 0.5,
        "p50": 0.6,
        "p75": 0.7,
-       "mean": 0.57
+       "mean": 0.58
       },
       "third_down_conv": {
        "p25": 0.2,
@@ -165,7 +165,7 @@
        "p25": 0.2,
        "p50": 0.3,
        "p75": 0.4,
-       "mean": 0.28
+       "mean": 0.29
       }
      },
      "top_zones": [
@@ -175,15 +175,15 @@
       ],
       [
        "L_SHORT",
-       0.128
+       0.13
       ],
       [
        "R_INT",
-       0.119
+       0.117
       ],
       [
        "L_INT",
-       0.095
+       0.099
       ]
      ]
     },
@@ -192,13 +192,13 @@
       "p25": 21.0,
       "p50": 27.0,
       "p75": 34.0,
-      "mean": 27.71
+      "mean": 27.6
      },
      "plays": {
       "p25": 56.0,
       "p50": 60.0,
-      "p75": 64.0,
-      "mean": 59.8
+      "p75": 65.0,
+      "mean": 60.29
      },
      "implied_total_market": 30.5,
      "mechanisms": {
@@ -206,7 +206,7 @@
        "p25": 0.2,
        "p50": 0.2,
        "p75": 0.3,
-       "mean": 0.24
+       "mean": 0.25
       },
       "pressure_rate": {
        "p25": 0.1,
@@ -218,7 +218,7 @@
        "p25": 1.0,
        "p50": 1.0,
        "p75": 2.0,
-       "mean": 1.44
+       "mean": 1.58
       },
       "short_share_under_stress": {
        "p25": 0.5,
@@ -246,15 +246,15 @@
       ],
       [
        "R_SHORT",
-       0.148
+       0.151
       ],
       [
        "L_INT",
-       0.137
+       0.135
       ],
       [
        "M_SHORT",
-       0.122
+       0.121
       ]
      ]
     }
@@ -280,24 +280,24 @@
       "mean": 0.0
      },
      "targets": {
-      "p25": 2.0,
-      "p50": 3.0,
+      "p25": 1.0,
+      "p50": 2.0,
       "p75": 4.0,
-      "mean": 2.71
+      "mean": 2.65
      },
      "receptions": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.61
+      "mean": 1.63
      },
      "rec_yds": {
       "p25": 3.0,
-      "p50": 14.0,
-      "p75": 30.0,
-      "mean": 19.6
+      "p50": 15.0,
+      "p75": 29.0,
+      "mean": 19.21
      },
-     "td_any": 0.1,
+     "td_any": 0.104,
      "season_mean": {
       "targets": 3.667,
       "receptions": 2.5,
@@ -318,33 +318,33 @@
       "p25": 0.0,
       "p50": 2.0,
       "p75": 8.0,
-      "mean": 5.34
+      "mean": 5.09
      },
      "carries": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.2
+      "mean": 1.19
      },
      "targets": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.21
+      "mean": 2.15
      },
      "receptions": {
-      "p25": 1.0,
+      "p25": 0.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.42
+      "mean": 1.39
      },
      "rec_yds": {
       "p25": 0.0,
-      "p50": 9.0,
-      "p75": 20.0,
-      "mean": 13.57
+      "p50": 8.0,
+      "p75": 19.0,
+      "mean": 12.92
      },
-     "td_any": 0.104,
+     "td_any": 0.109,
      "season_mean": {
       "targets": 2.333,
       "receptions": 1.667,
@@ -365,33 +365,33 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 0.72
+      "mean": 0.62
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 0.18
+      "mean": 0.17
      },
      "targets": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.89
+      "mean": 2.86
      },
      "receptions": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.52
+      "mean": 1.5
      },
      "rec_yds": {
       "p25": 4.0,
-      "p50": 18.0,
+      "p50": 19.0,
       "p75": 39.0,
-      "mean": 25.19
+      "mean": 25.66
      },
-     "td_any": 0.157,
+     "td_any": 0.16,
      "season_mean": {
       "targets": 4.0,
       "receptions": 1.917,
@@ -411,34 +411,34 @@
      "rush_yds": {
       "p25": 5.0,
       "p50": 12.0,
-      "p75": 22.0,
-      "mean": 15.4
+      "p75": 21.0,
+      "mean": 14.66
      },
      "carries": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.57
+      "mean": 3.5
      },
      "targets": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.3
+      "mean": 2.16
      },
      "receptions": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.57
+      "mean": 1.48
      },
      "rec_yds": {
-      "p25": 1.0,
+      "p25": 0.0,
       "p50": 9.0,
-      "p75": 20.0,
-      "mean": 14.04
+      "p75": 19.0,
+      "mean": 13.09
      },
-     "td_any": 0.151,
+     "td_any": 0.157,
      "season_mean": {
       "targets": 2.778,
       "receptions": 1.889,
@@ -471,21 +471,21 @@
       "p25": 3.0,
       "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.96
+      "mean": 4.14
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.13
+      "mean": 2.3
      },
      "rec_yds": {
-      "p25": 12.0,
-      "p50": 27.0,
-      "p75": 47.0,
-      "mean": 32.62
+      "p25": 13.0,
+      "p50": 28.0,
+      "p75": 50.0,
+      "mean": 34.37
      },
-     "td_any": 0.19,
+     "td_any": 0.188,
      "season_mean": {
       "targets": 5.4,
       "receptions": 3.6,
@@ -518,74 +518,27 @@
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.82
+      "mean": 2.77
      },
      "receptions": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.52
+      "mean": 1.5
      },
      "rec_yds": {
-      "p25": 4.0,
-      "p50": 18.0,
-      "p75": 36.0,
-      "mean": 23.31
+      "p25": 0.0,
+      "p50": 17.0,
+      "p75": 35.0,
+      "mean": 22.58
      },
-     "td_any": 0.148,
+     "td_any": 0.14,
      "season_mean": {
       "targets": 4.25,
       "receptions": 1.75,
       "rec_yds": 26.5,
       "carries": 0.0,
       "rush_yds": 0.0,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0040189",
-     "name": "O.Gadsden",
-     "team": "LAC",
-     "pos": "TE",
-     "tags": [],
-     "why": [],
-     "rush_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "carries": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 0.0,
-      "mean": 0.0
-     },
-     "targets": {
-      "p25": 1.0,
-      "p50": 2.0,
-      "p75": 4.0,
-      "mean": 2.57
-     },
-     "receptions": {
-      "p25": 1.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 1.61
-     },
-     "rec_yds": {
-      "p25": 4.0,
-      "p50": 13.0,
-      "p75": 27.0,
-      "mean": 18.16
-     },
-     "td_any": 0.104,
-     "season_mean": {
-      "targets": 2.833,
-      "receptions": 1.833,
-      "rec_yds": 16.833,
-      "carries": 0.083,
-      "rush_yds": 0.167,
       "pass_yds": 0.0
      }
     },
@@ -601,36 +554,36 @@
       "LAC is a +11.5 underdog; trailing scripts cut early-down rushing; carries move to passes."
      ],
      "rush_yds": {
-      "p25": 31.0,
-      "p50": 47.0,
-      "p75": 66.0,
-      "mean": 50.64
+      "p25": 30.0,
+      "p50": 45.0,
+      "p75": 63.0,
+      "mean": 48.94
      },
      "carries": {
       "p25": 9.0,
       "p50": 11.0,
       "p75": 14.0,
-      "mean": 11.79
+      "mean": 11.54
      },
      "targets": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.6
+      "mean": 1.54
      },
      "receptions": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.12
+      "mean": 1.07
      },
      "rec_yds": {
       "p25": 0.0,
       "p50": 6.0,
-      "p75": 15.0,
-      "mean": 10.15
+      "p75": 14.0,
+      "mean": 9.77
      },
-     "td_any": 0.314,
+     "td_any": 0.294,
      "season_mean": {
       "targets": 1.462,
       "receptions": 1.231,
@@ -661,23 +614,23 @@
      },
      "targets": {
       "p25": 2.0,
-      "p50": 4.0,
+      "p50": 3.0,
       "p75": 5.0,
-      "mean": 3.87
+      "mean": 3.6
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.19
+      "mean": 2.05
      },
      "rec_yds": {
       "p25": 9.0,
-      "p50": 26.0,
-      "p75": 46.0,
-      "mean": 30.93
+      "p50": 22.0,
+      "p75": 43.0,
+      "mean": 28.41
      },
-     "td_any": 0.188,
+     "td_any": 0.161,
      "season_mean": {
       "targets": 4.818,
       "receptions": 3.273,
@@ -695,34 +648,34 @@
      "tags": [],
      "why": [],
      "pass_yds": {
-      "p25": 174.0,
-      "p50": 214.0,
-      "p75": 259.0,
-      "mean": 217.52
+      "p25": 171.0,
+      "p50": 211.0,
+      "p75": 254.0,
+      "mean": 213.27
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.34
+      "mean": 1.3
      },
      "int": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.34
+      "mean": 1.49
      },
      "sacks": {
       "p25": 2.0,
       "p50": 3.0,
-      "p75": 4.0,
-      "mean": 3.3
+      "p75": 5.0,
+      "mean": 3.44
      },
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 2.0,
-      "mean": 2.56
+      "mean": 2.47
      },
      "carries": {
       "p25": 0.0,
@@ -781,21 +734,21 @@
       "p25": 3.0,
       "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.91
+      "mean": 4.84
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.94
+      "mean": 2.87
      },
      "rec_yds": {
-      "p25": 23.0,
-      "p50": 44.0,
-      "p75": 70.0,
-      "mean": 49.47
+      "p25": 24.0,
+      "p50": 43.0,
+      "p75": 68.0,
+      "mean": 48.85
      },
-     "td_any": 0.343,
+     "td_any": 0.349,
      "season_mean": {
       "targets": 6.3,
       "receptions": 4.0,
@@ -819,34 +772,34 @@
      "rush_yds": {
       "p25": 41.0,
       "p50": 59.0,
-      "p75": 80.0,
-      "mean": 62.45
+      "p75": 81.0,
+      "mean": 62.78
      },
      "carries": {
       "p25": 10.0,
       "p50": 12.0,
       "p75": 15.0,
-      "mean": 12.49
+      "mean": 12.66
      },
      "targets": {
       "p25": 3.0,
       "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.68
+      "mean": 4.69
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
-      "p75": 4.0,
-      "mean": 3.35
+      "p75": 4.2,
+      "mean": 3.36
      },
      "rec_yds": {
       "p25": 17.0,
       "p50": 30.0,
-      "p75": 48.0,
-      "mean": 34.27
+      "p75": 46.0,
+      "mean": 33.78
      },
-     "td_any": 0.547,
+     "td_any": 0.567,
      "season_mean": {
       "targets": 5.385,
       "receptions": 4.231,
@@ -879,21 +832,21 @@
       "p25": 3.0,
       "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.97
+      "mean": 4.92
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.24
+      "mean": 3.22
      },
      "rec_yds": {
       "p25": 20.0,
       "p50": 37.0,
       "p75": 58.0,
-      "mean": 42.34
+      "mean": 41.63
      },
-     "td_any": 0.31,
+     "td_any": 0.3,
      "season_mean": {
       "targets": 6.308,
       "receptions": 4.231,
@@ -913,34 +866,34 @@
      "rush_yds": {
       "p25": 3.0,
       "p50": 8.0,
-      "p75": 17.0,
-      "mean": 11.78
+      "p75": 17.2,
+      "mean": 11.87
      },
      "carries": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.46
+      "mean": 2.43
      },
      "targets": {
       "p25": 3.0,
       "p50": 4.0,
-      "p75": 5.0,
-      "mean": 4.16
+      "p75": 6.0,
+      "mean": 4.27
      },
      "receptions": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.96
+      "mean": 3.05
      },
      "rec_yds": {
       "p25": 12.0,
-      "p50": 26.0,
-      "p75": 45.0,
-      "mean": 30.62
+      "p50": 27.0,
+      "p75": 43.0,
+      "mean": 30.72
      },
-     "td_any": 0.318,
+     "td_any": 0.28,
      "season_mean": {
       "targets": 4.778,
       "receptions": 3.778,
@@ -958,36 +911,36 @@
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 10.0,
-      "p50": 19.0,
+      "p25": 11.0,
+      "p50": 20.0,
       "p75": 33.0,
-      "mean": 22.87
+      "mean": 23.55
      },
      "carries": {
       "p25": 3.0,
-      "p50": 4.0,
+      "p50": 5.0,
       "p75": 6.0,
-      "mean": 4.67
+      "mean": 4.75
      },
      "targets": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 1.0,
-      "mean": 0.92
+      "mean": 0.91
      },
      "receptions": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.65
+      "mean": 0.66
      },
      "rec_yds": {
       "p25": 0.0,
       "p50": 0.0,
-      "p75": 10.0,
-      "mean": 7.0
+      "p75": 11.0,
+      "mean": 7.02
      },
-     "td_any": 0.218,
+     "td_any": 0.235,
      "season_mean": {
       "targets": 0.846,
       "receptions": 0.615,
@@ -1005,40 +958,40 @@
      "tags": [],
      "why": [],
      "pass_yds": {
-      "p25": 229.0,
-      "p50": 271.0,
-      "p75": 313.0,
-      "mean": 272.05
+      "p25": 229.8,
+      "p50": 268.0,
+      "p75": 312.0,
+      "mean": 271.38
      },
      "pass_td": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.28
+      "mean": 2.26
      },
      "int": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.59
+      "mean": 0.51
      },
      "sacks": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.44
+      "mean": 1.58
      },
      "rush_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 2.39
+      "mean": 2.33
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 1.0,
-      "mean": 0.33
+      "mean": 0.32
      },
      "targets": {
       "p25": 0.0,
@@ -1122,7 +1075,7 @@
      "mechanism": "longer drives = more offensive plays for every skill player",
      "effect_stat": "plays",
      "direction": 1,
-     "strength": 0.6378750000000004,
+     "strength": 0.6406250000000002,
      "n": 123,
      "p_hit": 0.45,
      "rel_n": 58,

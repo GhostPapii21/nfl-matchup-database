@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-15T12:02:13+00:00",
+ "generated_utc": "2026-12-15T16:13:41+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -34,8 +34,8 @@
   "home_spread": -2.5,
   "total": 38.5,
   "moneyline": {
-   "BAL": 121.0,
-   "PIT": -143.0
+   "BAL": 119.0,
+   "PIT": -140.0
   }
  },
  "data_freshness": {
@@ -55,17 +55,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-15T11:55:43Z",
+  "retrieved_utc": "2026-12-15T16:07:30Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-15T11:55:43Z",
-   "betmgm": "2026-12-15T11:55:43Z",
-   "betrivers": "2026-12-15T11:55:43Z",
-   "consensus": "2026-12-15T11:55:43Z",
-   "draftkings": "2026-12-15T11:55:43Z",
-   "fanduel": "2026-12-15T11:55:43Z",
-   "open": "2026-12-15T11:55:43Z",
-   "pinnacle": "2026-12-15T11:55:43Z",
-   "williamhill_us": "2026-12-15T11:55:43Z"
+   "bet365": "2026-12-15T16:07:30Z",
+   "betmgm": "2026-12-15T16:07:30Z",
+   "betrivers": "2026-12-15T16:07:30Z",
+   "consensus": "2026-12-15T16:07:30Z",
+   "draftkings": "2026-12-15T16:07:30Z",
+   "fanduel": "2026-12-15T16:07:30Z",
+   "open": "2026-12-15T16:07:30Z",
+   "pinnacle": "2026-12-15T16:07:30Z",
+   "williamhill_us": "2026-12-15T16:07:30Z"
   },
   "markets": {
    "total": {
@@ -75,73 +75,45 @@
     ],
     "books": {
      "fanduel": {
-      "line": 39.5,
+      "line": 38.5,
       "prices": {
-       "Over": -111.0,
-       "Under": -115.0
+       "Over": -113.0,
+       "Under": -113.0
       },
       "no_vig": {
-       "Over": 0.4958,
-       "Under": 0.5042
+       "Over": 0.5,
+       "Under": 0.5
       },
       "hold": 0.061,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": 39.0,
       "prices": {
-       "Over": -107.0,
-       "Under": -109.0
+       "Over": -106.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.4978,
-       "Under": 0.5022
+       "Over": 0.4955,
+       "Under": 0.5045
       },
       "hold": 0.0384,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
-     "betrivers": {
-      "line": 39.5,
+     "consensus": {
+      "line": 38.5,
       "prices": {
-       "Over": -109.0,
-       "Under": -114.0
+       "Over": -116.0,
+       "Under": -107.0
       },
       "no_vig": {
-       "Over": 0.4947,
-       "Under": 0.5053
+       "Over": 0.5095,
+       "Under": 0.4905
       },
-      "hold": 0.0542,
-      "last_update": "2026-12-15T11:55:43+00:00",
-      "source": "direct"
-     },
-     "bet365": {
-      "line": 39.5,
-      "prices": {
-       "Over": -108.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.4957,
-       "Under": 0.5043
-      },
-      "hold": 0.0475,
-      "last_update": "2026-12-15T11:55:43+00:00",
-      "source": "direct"
-     },
-     "williamhill_us": {
-      "line": 39.5,
-      "prices": {
-       "Over": -104.0,
-       "Under": -117.0
-      },
-      "no_vig": {
-       "Over": 0.486,
-       "Under": 0.514
-      },
-      "hold": 0.049,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0539,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -155,7 +127,35 @@
        "Under": 0.4858
       },
       "hold": 0.0444,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 38.5,
+      "prices": {
+       "Over": -117.0,
+       "Under": -106.0
+      },
+      "no_vig": {
+       "Over": 0.5117,
+       "Under": 0.4883
+      },
+      "hold": 0.0537,
+      "last_update": "2026-12-15T16:07:30+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 38.5,
+      "prices": {
+       "Over": -113.0,
+       "Under": -107.0
+      },
+      "no_vig": {
+       "Over": 0.5065,
+       "Under": 0.4935
+      },
+      "hold": 0.0474,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "open": {
@@ -169,35 +169,35 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-15T11:55:43+00:00",
-      "source": "direct"
-     },
-     "consensus": {
-      "line": 39.0,
-      "prices": {
-       "Over": -110.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5022,
-       "Under": 0.4978
-      },
-      "hold": 0.043,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": 39.0,
       "prices": {
-       "Over": -110.0,
-       "Under": -108.0
+       "Over": -108.0,
+       "Under": -110.0
       },
       "no_vig": {
-       "Over": 0.5022,
-       "Under": 0.4978
+       "Over": 0.4978,
+       "Under": 0.5022
       },
       "hold": 0.043,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 39.0,
+      "prices": {
+       "Over": -109.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.4989,
+       "Under": 0.5011
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      }
     },
@@ -205,25 +205,25 @@
      "book": "pinnacle",
      "line": 39.0,
      "no_vig": {
-      "Over": 0.4978,
-      "Under": 0.5022
+      "Over": 0.4955,
+      "Under": 0.5045
      }
     },
     "books_agree_on_line": false,
     "consensus": {
-     "line": 39.5,
+     "line": 38.5,
      "n_books_at_line": 4,
      "no_vig": {
-      "Over": 0.493,
-      "Under": 0.507
+      "Over": 0.5081,
+      "Under": 0.4919
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "williamhill_us",
-      "price": -104.0,
-      "line": 39.5,
-      "break_even": 0.5098
+      "book": "betmgm",
+      "price": -108.0,
+      "line": 39.0,
+      "break_even": 0.5192
      },
      "Under": {
       "book": "draftkings",
@@ -242,43 +242,43 @@
      "fanduel": {
       "line": -2.5,
       "prices": {
-       "PIT": -115.0,
-       "BAL": -111.0
+       "PIT": -118.0,
+       "BAL": -108.0
       },
       "no_vig": {
-       "PIT": 0.5042,
-       "BAL": 0.4958
+       "PIT": 0.5104,
+       "BAL": 0.4896
       },
-      "hold": 0.061,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0605,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": -2.5,
       "prices": {
-       "PIT": -112.0,
+       "PIT": -111.0,
        "BAL": -101.0
       },
       "no_vig": {
-       "PIT": 0.5125,
-       "BAL": 0.4875
+       "PIT": 0.5115,
+       "BAL": 0.4885
       },
-      "hold": 0.0308,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0286,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": -2.5,
       "prices": {
-       "PIT": -113.0,
+       "PIT": -115.0,
        "BAL": -105.0
       },
       "no_vig": {
-       "PIT": 0.5088,
-       "BAL": 0.4912
+       "PIT": 0.5108,
+       "BAL": 0.4892
       },
-      "hold": 0.0427,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0471,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -292,35 +292,35 @@
        "BAL": 0.488
       },
       "hold": 0.0447,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": -2.5,
       "prices": {
-       "PIT": -118.0,
-       "BAL": -105.0
+       "PIT": -121.0,
+       "BAL": -103.0
       },
       "no_vig": {
-       "PIT": 0.5138,
-       "BAL": 0.4862
+       "PIT": 0.519,
+       "BAL": 0.481
       },
-      "hold": 0.0535,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0549,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": -2.5,
       "prices": {
-       "PIT": -112.0,
-       "BAL": -105.0
+       "PIT": -110.0,
+       "BAL": -108.0
       },
       "no_vig": {
-       "PIT": 0.5077,
-       "BAL": 0.4923
+       "PIT": 0.5022,
+       "BAL": 0.4978
       },
-      "hold": 0.0405,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.043,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -334,7 +334,7 @@
        "BAL": 0.4935
       },
       "hold": 0.0474,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -348,7 +348,7 @@
        "BAL": 0.4838
       },
       "hold": 0.0487,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "open": {
@@ -362,7 +362,7 @@
        "BAL": 0.5217
       },
       "hold": 0.0455,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      }
     },
@@ -370,8 +370,8 @@
      "book": "pinnacle",
      "line": -2.5,
      "no_vig": {
-      "PIT": 0.5125,
-      "BAL": 0.4875
+      "PIT": 0.5115,
+      "BAL": 0.4885
      }
     },
     "books_agree_on_line": true,
@@ -379,19 +379,19 @@
      "line": -2.5,
      "n_books_at_line": 6,
      "no_vig": {
-      "PIT": 0.5101,
-      "BAL": 0.4899
+      "PIT": 0.5111,
+      "BAL": 0.4889
      }
     },
     "best_retail_price": {
      "PIT": {
       "book": "betmgm",
-      "price": -112.0,
+      "price": -110.0,
       "line": -2.5,
-      "break_even": 0.5283
+      "break_even": 0.5238
      },
      "BAL": {
-      "book": "williamhill_us",
+      "book": "betrivers",
       "price": -103.0,
       "line": -2.5,
       "break_even": 0.5074
@@ -415,7 +415,7 @@
        "BAL": 0.4365
       },
       "hold": 0.0413,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -429,7 +429,7 @@
        "BAL": 0.4281
       },
       "hold": 0.029,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "consensus": {
@@ -443,35 +443,35 @@
        "BAL": 0.4344
       },
       "hold": 0.0464,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "PIT": -143.0,
-       "BAL": 121.0
+       "PIT": -140.0,
+       "BAL": 119.0
       },
       "no_vig": {
-       "PIT": 0.5653,
-       "BAL": 0.4347
+       "PIT": 0.5609,
+       "BAL": 0.4391
       },
-      "hold": 0.041,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.04,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": null,
       "prices": {
-       "PIT": -148.0,
-       "BAL": 118.0
+       "PIT": -152.0,
+       "BAL": 123.0
       },
       "no_vig": {
-       "PIT": 0.5654,
-       "BAL": 0.4346
+       "PIT": 0.5736,
+       "BAL": 0.4264
       },
-      "hold": 0.0555,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0516,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -485,21 +485,21 @@
        "BAL": 0.4344
       },
       "hold": 0.0464,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": null,
       "prices": {
-       "PIT": -144.0,
-       "BAL": 122.0
+       "PIT": -142.0,
+       "BAL": 121.0
       },
       "no_vig": {
-       "PIT": 0.5671,
-       "BAL": 0.4329
+       "PIT": 0.5646,
+       "BAL": 0.4354
       },
-      "hold": 0.0406,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "hold": 0.0393,
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -513,7 +513,7 @@
        "BAL": 0.4279
       },
       "hold": 0.0432,
-      "last_update": "2026-12-15T11:55:43+00:00",
+      "last_update": "2026-12-15T16:07:30+00:00",
       "source": "direct"
      }
     },
@@ -530,16 +530,16 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "PIT": 0.5665,
-      "BAL": 0.4335
+      "PIT": 0.5667,
+      "BAL": 0.4333
      }
     },
     "best_retail_price": {
      "PIT": {
-      "book": "fanduel",
-      "price": -142.0,
+      "book": "draftkings",
+      "price": -140.0,
       "line": null,
-      "break_even": 0.5868
+      "break_even": 0.5833
      },
      "BAL": {
       "book": "williamhill_us",
@@ -555,15 +555,15 @@
     "label": "moneyline",
     "line": null,
     "book": "open",
-    "reason": "no-vig 0.428 vs median 0.566 of other books"
+    "reason": "no-vig 0.428 vs median 0.565 of other books"
    }
   ],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-15T11:55:43Z",
+   "pulled_utc": "2026-12-15T16:07:30Z",
    "files": [
-    "pregame/price_freezes/2026-12-20_BAL@PIT/freeze_20261215T120214Z.json"
+    "pregame/price_freezes/2026-12-20_BAL@PIT/freeze_20261215T161342Z.json"
    ]
   }
  },
@@ -571,7 +571,7 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/PBZ/77,66/forecast/hourly",
-  "retrieved_utc": "2026-12-15T12:02:10+00:00",
+  "retrieved_utc": "2026-12-15T16:13:39+00:00",
   "kickoff_utc": "2026-12-20T18:00:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
@@ -3147,14 +3147,6 @@
       "team": "BAL"
      },
      {
-      "player": "Olaivavega Ioane",
-      "position": "G",
-      "status": "Out",
-      "date": "2026-12-13T17:55Z",
-      "comment": "Ioane (hand) is inactive for Sunday's game against the Buccaneers.",
-      "team": "BAL"
-     },
-     {
       "player": "Devontez Walker",
       "position": "WR",
       "status": "Questionable",
@@ -3179,14 +3171,6 @@
       "team": "BAL"
      },
      {
-      "player": "Rashod Bateman",
-      "position": "WR",
-      "status": "Out",
-      "date": "2026-12-14T22:02Z",
-      "comment": "Head coach Jesse Minter said that Bateman (illness) returned to the Ravens' facility Monday and is expected to play in Week 15 versus the Steelers, Jamison Hensley of ESPN.com reports.",
-      "team": "BAL"
-     },
-     {
       "player": "Nate Wiggins",
       "position": "CB",
       "status": "Questionable",
@@ -3195,11 +3179,27 @@
       "team": "BAL"
      },
      {
+      "player": "Olaivavega Ioane",
+      "position": "G",
+      "status": "Questionable",
+      "date": "2026-12-15T12:03Z",
+      "comment": "questionable",
+      "team": "BAL"
+     },
+     {
       "player": "Trey Hendrickson",
       "position": "LB",
-      "status": "Out",
-      "date": "2026-12-15T00:23Z",
-      "comment": "Hendrickson (elbow) is uncertain to practice Wednesday, Jamison Hensley of ESPN.com reports.",
+      "status": "Questionable",
+      "date": "2026-12-15T12:03Z",
+      "comment": "questionable",
+      "team": "BAL"
+     },
+     {
+      "player": "Rashod Bateman",
+      "position": "WR",
+      "status": "Questionable",
+      "date": "2026-12-15T12:03Z",
+      "comment": "questionable",
       "team": "BAL"
      },
      {
@@ -5460,23 +5460,23 @@
      "Troy Fautanu": 1.0,
      "Zach Frazier": 1.0,
      "Aaron Rodgers": 0.954,
-     "Germie Bernard": 0.869,
-     "DK Metcalf": 0.849,
+     "Germie Bernard": 0.871,
+     "DK Metcalf": 0.861,
      "Mason McCormick": 0.835,
-     "Spencer Anderson": 0.69,
-     "Jaylen Warren": 0.639,
-     "Darnell Washington": 0.629,
-     "Pat Freiermuth": 0.629,
-     "Mason Rudolph": 0.557,
+     "Spencer Anderson": 0.734,
+     "Pat Freiermuth": 0.649,
+     "Mason Rudolph": 0.646,
+     "Jaylen Warren": 0.626,
+     "Darnell Washington": 0.618,
      "Brandon Smith": 0.525,
-     "Rico Dowdle": 0.354,
-     "Michael Pittman": 0.32,
-     "Roman Wilson": 0.287,
-     "Max Hurleman": 0.245,
+     "Michael Pittman": 0.383,
+     "Rico Dowdle": 0.367,
+     "Roman Wilson": 0.225,
+     "Max Hurleman": 0.21,
      "Ben Skowronek": 0.2,
-     "Robert Tonyan": 0.135,
+     "Robert Tonyan": 0.126,
      "Brandon Johnson": 0.11,
-     "Riley Nowakowski": 0.103
+     "Riley Nowakowski": 0.099
     }
    },
    "formation_zone_splits": {
@@ -5894,54 +5894,6 @@
       "team": "PIT"
      },
      {
-      "player": "Gabriel Rubio",
-      "position": "DE",
-      "status": "Out",
-      "date": "2026-12-14T23:55Z",
-      "comment": "inactive",
-      "team": "PIT"
-     },
-     {
-      "player": "Jack Sawyer",
-      "position": "LB",
-      "status": "Out",
-      "date": "2026-12-14T23:55Z",
-      "comment": "inactive",
-      "team": "PIT"
-     },
-     {
-      "player": "Kaden Wetjen",
-      "position": "WR",
-      "status": "Out",
-      "date": "2026-12-14T23:55Z",
-      "comment": "inactive",
-      "team": "PIT"
-     },
-     {
-      "player": "Brandin Echols",
-      "position": "CB",
-      "status": "Out",
-      "date": "2026-12-14T23:55Z",
-      "comment": "inactive",
-      "team": "PIT"
-     },
-     {
-      "player": "Eli Heidenreich",
-      "position": "RB",
-      "status": "Out",
-      "date": "2026-12-14T23:55Z",
-      "comment": "inactive",
-      "team": "PIT"
-     },
-     {
-      "player": "Drew Allar",
-      "position": "QB",
-      "status": "Out",
-      "date": "2026-12-15T00:04Z",
-      "comment": "Allar (coach's decision) is inactive but will operate as the Steelers' emergency third quarterback against the Jaguars on Monday.",
-      "team": "PIT"
-     },
-     {
       "player": "Travis Homer",
       "position": "RB",
       "status": "Questionable",
@@ -5958,11 +5910,19 @@
       "team": "PIT"
      },
      {
-      "player": "Esezi Otomewo",
-      "position": "DT",
-      "status": "Active",
-      "date": "2026-12-07T16:44Z",
-      "comment": "",
+      "player": "Jack Sawyer",
+      "position": "LB",
+      "status": "Questionable",
+      "date": "2026-12-15T12:03Z",
+      "comment": "questionable",
+      "team": "PIT"
+     },
+     {
+      "player": "Brandin Echols",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-15T12:03Z",
+      "comment": "questionable",
       "team": "PIT"
      },
      {
@@ -6038,6 +5998,14 @@
       "team": "PIT"
      },
      {
+      "player": "Drew Allar",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-15T00:04Z",
+      "comment": "Allar (coach's decision) is inactive but will operate as the Steelers' emergency third quarterback against the Jaguars on Monday.",
+      "team": "PIT"
+     },
+     {
       "player": "Jaylen Warren",
       "position": "RB",
       "status": "Active",
@@ -6075,6 +6043,38 @@
       "status": "Active",
       "date": "2026-12-15T05:33Z",
       "comment": "Freiermuth brought in all four targets for 52 yards in the Steelers' 27-9 loss to the Jaguars on Monday night.",
+      "team": "PIT"
+     },
+     {
+      "player": "Gabriel Rubio",
+      "position": "DE",
+      "status": "Active",
+      "date": "2026-12-15T12:02Z",
+      "comment": "",
+      "team": "PIT"
+     },
+     {
+      "player": "Eli Heidenreich",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-15T12:02Z",
+      "comment": "",
+      "team": "PIT"
+     },
+     {
+      "player": "Kaden Wetjen",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-15T12:02Z",
+      "comment": "",
+      "team": "PIT"
+     },
+     {
+      "player": "Michael Pittman Jr.",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-15T15:01Z",
+      "comment": "Pittman hauled in his lone target for a seven-yard reception in Monday's 27-9 loss to the Jaguars.",
       "team": "PIT"
      }
     ],
@@ -7564,98 +7564,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:36+00:00",
-   "sha256": "859da70d731067a2f0fe104136ed758e833d689fddc637194bd6b454b14640ef",
+   "retrieved_utc": "2026-12-15T16:13:07+00:00",
+   "sha256": "960bb65eaf4d4a452365ff3e64d61e3855b235ed5515dba2630ab33e89f840db",
    "bytes": 525226
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:36+00:00",
+   "retrieved_utc": "2026-12-15T16:13:07+00:00",
    "sha256": "4db752372354ecec936b32361c8850706dcaea69cfc552058ea731b6a7696798",
    "bytes": 16534673
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:36+00:00",
+   "retrieved_utc": "2026-12-15T16:13:09+00:00",
    "sha256": "bc732441c7e3b0607d398108e1cbbe63733a768698a2b346d79bc2e34f8745f3",
    "bytes": 855084
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:37+00:00",
+   "retrieved_utc": "2026-12-15T16:13:11+00:00",
    "sha256": "576df517c7f1207eb9529d8b374786fd32be6f82e6db64f1cf1b34a211cf6359",
    "bytes": 81360
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:37+00:00",
+   "retrieved_utc": "2026-12-15T16:13:11+00:00",
    "sha256": "904687398f29f9ab48c5487aa57e16e48f78520b5feed98a5ea309cb49cd1d07",
    "bytes": 3951137
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:37+00:00",
-   "sha256": "d391d264caa862898c011dac1d0fdadd9d58658fe9d90afc87e7e07811d9edfe",
-   "bytes": 186506
+   "retrieved_utc": "2026-12-15T16:13:13+00:00",
+   "sha256": "63556cb5a364005d23554b79c0e39b67e9297dc30bf7056bb406c7fe9987b554",
+   "bytes": 187170
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:40+00:00",
+   "retrieved_utc": "2026-12-15T16:13:14+00:00",
    "sha256": "97b920630ee3004ab9e0fadb5d5aa8f53681d358e8b58aca2457aafe2452675d",
    "bytes": 420003
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:43+00:00",
+   "retrieved_utc": "2026-12-15T16:13:15+00:00",
    "sha256": "1225020eb14561eb3b2acc8fc215fcefc4fee4fca4f086b981a0e298c909d67f",
    "bytes": 118742
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:43+00:00",
+   "retrieved_utc": "2026-12-15T16:13:17+00:00",
    "sha256": "38401dd2ac213770e3ea2d2d5e556248e06a9ccd5d83d18b906696c06f15a0b1",
    "bytes": 40996
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:43+00:00",
+   "retrieved_utc": "2026-12-15T16:13:19+00:00",
    "sha256": "630f5327035f39e551f5bda75961a458a196e65e83f673a8a1279fdc1193291f",
    "bytes": 33470
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:45+00:00",
+   "retrieved_utc": "2026-12-15T16:13:20+00:00",
    "sha256": "14dace5933a26e48141bad85d6779f1b4a5840f6c68ede17a969a0453c6629e4",
    "bytes": 1195621
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:48+00:00",
+   "retrieved_utc": "2026-12-15T16:13:21+00:00",
    "sha256": "08f6b8343586e96ad6fb21033da75ed8bc81989745e7bc2b65fb5533be3a17c0",
    "bytes": 412277
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-15T12:01:51+00:00",
+   "retrieved_utc": "2026-12-15T16:13:23+00:00",
    "sha256": "ec83b4d925ec50851e8787131f0ea423efcf76b4fcd57b0fd6d2ef999bcd3a55",
    "bytes": 777795
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-15T12:01:52+00:00"
+   "retrieved_utc": "2026-12-15T16:13:24+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7760,7 +7760,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-15T12:01:52+00:00",
+  "checked_utc": "2026-12-15T16:13:24+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
