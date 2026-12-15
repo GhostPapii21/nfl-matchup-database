@@ -1,0 +1,549 @@
+{
+ "S0_engine_default": {
+  "personnel_scenario": {
+   "label": "S0 engine default (no override)",
+   "exclude_add": [],
+   "workload": {},
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": null,
+  "cutoff": "2026-12-15"
+ },
+ "S1_both_normal": {
+  "personnel_scenario": {
+   "label": "S1 Evans + Samuel both active, normal workloads",
+   "exclude_add": [],
+   "workload": {
+    "00-0031408": {
+     "target_share": 0.198
+    },
+    "00-0035719": {
+     "target_share": 0.198
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0031408": {
+    "target_share": 0.198
+   },
+   "00-0035719": {
+    "target_share": 0.198
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S2_evans_reduced": {
+  "personnel_scenario": {
+   "label": "S2 Evans active, reduced (0.65x)",
+   "exclude_add": [],
+   "workload": {
+    "00-0031408": {
+     "target_share": 0.1287
+    },
+    "00-0035719": {
+     "target_share": 0.198
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0031408": {
+    "target_share": 0.1287
+   },
+   "00-0035719": {
+    "target_share": 0.198
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S3_evans_inactive": {
+  "personnel_scenario": {
+   "label": "S3 Evans inactive",
+   "exclude_add": [
+    "00-0031408"
+   ],
+   "workload": {
+    "00-0035719": {
+     "target_share": 0.198
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0031408",
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0035719": {
+    "target_share": 0.198
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S4_samuel_reduced": {
+  "personnel_scenario": {
+   "label": "S4 Samuel active, reduced (0.65x)",
+   "exclude_add": [],
+   "workload": {
+    "00-0031408": {
+     "target_share": 0.198
+    },
+    "00-0035719": {
+     "target_share": 0.1287
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0031408": {
+    "target_share": 0.198
+   },
+   "00-0035719": {
+    "target_share": 0.1287
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S5_samuel_inactive": {
+  "personnel_scenario": {
+   "label": "S5 Samuel inactive",
+   "exclude_add": [
+    "00-0035719"
+   ],
+   "workload": {
+    "00-0031408": {
+     "target_share": 0.198
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0035719",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0031408": {
+    "target_share": 0.198
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S6_both_limited": {
+  "personnel_scenario": {
+   "label": "S6 both limited (0.65x each)",
+   "exclude_add": [],
+   "workload": {
+    "00-0031408": {
+     "target_share": 0.1287
+    },
+    "00-0035719": {
+     "target_share": 0.1287
+    }
+   },
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": {
+   "00-0031408": {
+    "target_share": 0.1287
+   },
+   "00-0035719": {
+    "target_share": 0.1287
+   }
+  },
+  "cutoff": "2026-12-15"
+ },
+ "S7_both_inactive": {
+  "personnel_scenario": {
+   "label": "S7 Evans + Samuel inactive",
+   "exclude_add": [
+    "00-0031408",
+    "00-0035719"
+   ],
+   "workload": {},
+   "starter_qbs": {},
+   "evidence": [
+    "SF@LAC Thursday 2026-12-17 8:15 PM ET (kickoff 2026-12-18T01:15Z, data/schedule/nfl_official_schedule_2026_15.json from nfl.com, retrieved 2026-12-15T17:05Z)",
+    "Practice estimate Mon 12/14 (no practice held): Evans (Achilles) DNP, Samuel (shoulder) limited - NBC Sports / RotoWire / RotoBaller, retrieved 2026-12-15T17:10Z. Final designations not out yet.",
+    "Normal share = target share in games each was active since Allen joined (wk10-14 nflverse pbp): Evans 24/121 = 0.198 (wk11-14), Samuel 23/116 = 0.198 (wk10,11,12,14). Engine default dilutes Samuel (missed wk6,7,9,13) to ~3.8 targets.",
+    "Reduced = 0.65 x normal: an ASSUMED stress level from snap shares in first games back (Evans wk11 43% vs ~67%; Samuel wk14 45% vs ~62%). Not a measured target effect: both kept or raised target share in those games, and league-wide returning players kept 0.905 of prior share (n=89)."
+   ]
+  },
+  "exclude": [
+   "00-0031408",
+   "00-0032103",
+   "00-0034775",
+   "00-0034790",
+   "00-0035125",
+   "00-0035719",
+   "00-0036256",
+   "00-0036376",
+   "00-0036638",
+   "00-0037009",
+   "00-0037012",
+   "00-0037112",
+   "00-0037241",
+   "00-0037320",
+   "00-0037602",
+   "00-0037831",
+   "00-0038865",
+   "00-0039360",
+   "00-0039363",
+   "00-0039391",
+   "00-0039916",
+   "00-0040135",
+   "00-0040212",
+   "00-0040711",
+   "00-0040721",
+   "00-0041035",
+   "00-0041360",
+   "00-0041381",
+   "00-0041387",
+   "00-0041550",
+   "00-0041557"
+  ],
+  "returning": [
+   "00-0036341",
+   "00-0036355",
+   "00-0037834",
+   "00-0038454",
+   "00-0038553",
+   "00-0039366",
+   "00-0040065",
+   "00-0041068",
+   "00-0041090"
+  ],
+  "workload": null,
+  "cutoff": "2026-12-15"
+ }
+}

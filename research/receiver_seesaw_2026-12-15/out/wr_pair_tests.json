@@ -1,0 +1,46 @@
+{
+ "pair_tgt": {
+  "n_dev": 684,
+  "n_eval": 245,
+  "slope_dev": 0.1186,
+  "corr_dev": 0.0237,
+  "corr_eval": 0.011,
+  "mae_base_eval": 0.1238,
+  "mae_model_eval": 0.124,
+  "delta_ci95": [
+   -0.0005,
+   0.0008
+  ],
+  "improves_held_out": false,
+  "sd_outcome_minus_prior": 0.1698
+ },
+ "pair_yds": {
+  "n_dev": 682,
+  "n_eval": 245,
+  "slope_dev": -0.1139,
+  "corr_dev": -0.0154,
+  "corr_eval": 0.0522,
+  "mae_base_eval": 0.2007,
+  "mae_model_eval": 0.2009,
+  "delta_ci95": [
+   -0.0008,
+   0.0011
+  ],
+  "improves_held_out": false,
+  "sd_outcome_minus_prior": 0.2537
+ },
+ "ypt_gap": {
+  "n": 747,
+  "corr_all": 0.0075,
+  "corr_dev": -0.0128,
+  "corr_eval": 0.0585
+ },
+ "h7_yardage_leader_flip_rate": {
+  "n_transitions": 714,
+  "flip_rate": 0.4272
+ },
+ "h7_flip_rate_when_prior_shares_within_10pts": {
+  "n_transitions": 436,
+  "flip_rate": 0.4381
+ }
+}
