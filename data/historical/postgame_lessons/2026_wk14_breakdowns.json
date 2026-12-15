@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 14,
- "ftn_file": "ftn_charting_2026_pulled_20261214T2122Z.parquet",
+ "ftn_file": "ftn_charting_2026_pulled_20261215T1217Z.parquet",
  "games": [
   {
    "game_id": "2026_14_ATL_CLE",
@@ -3203,6 +3203,200 @@
      "tds": 1,
      "rush": 0,
      "rec": 1,
+     "from_inside5": 1
+    }
+   ]
+  },
+  {
+   "game_id": "2026_14_PIT_JAX",
+   "week": 14,
+   "home": "JAX",
+   "away": "PIT",
+   "final": "PIT 9 at JAX 27",
+   "ftn_charting": false,
+   "film": "pending (no video analysis in this breakdown)",
+   "teams": {
+    "JAX": {
+     "plays": 62,
+     "yards": 305,
+     "epa_per_play": -0.0,
+     "success_rate": 0.45,
+     "third_down": "8/14",
+     "explosives": 4,
+     "red_zone_trips": 5,
+     "first_half_epa": 0.12,
+     "second_half_epa": -0.17,
+     "firing": false
+    },
+    "PIT": {
+     "plays": 53,
+     "yards": 270,
+     "epa_per_play": -0.3,
+     "success_rate": 0.36,
+     "third_down": "5/13",
+     "explosives": 5,
+     "red_zone_trips": 2,
+     "first_half_epa": -0.03,
+     "second_half_epa": -0.53,
+     "firing": false
+    }
+   },
+   "quarterbacks": [
+    {
+     "team": "JAX",
+     "qb": "T.Lawrence",
+     "dropbacks": 28,
+     "cmp_att": "17/28",
+     "pass_yards": 175,
+     "epa_per_dropback": 0.07,
+     "sacks": 0,
+     "qb_hits": 1,
+     "ints": 1,
+     "prior_team_starts": 12,
+     "prior_team_games": 12,
+     "backup_or_new": false,
+     "third_down": "7/12",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 10,
+     "sustained_drives": 4,
+     "three_and_out_or_less": 3,
+     "shut_down": false
+    },
+    {
+     "team": "PIT",
+     "qb": "M.Rudolph",
+     "dropbacks": 32,
+     "cmp_att": "19/29",
+     "pass_yards": 231,
+     "epa_per_dropback": -0.27,
+     "sacks": 3,
+     "qb_hits": 6,
+     "ints": 1,
+     "prior_team_starts": 2,
+     "prior_team_games": 12,
+     "backup_or_new": true,
+     "third_down": "5/12",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 10,
+     "sustained_drives": 1,
+     "three_and_out_or_less": 3,
+     "shut_down": true,
+     "why_shut_down": [
+      "under heat: 3 sacks + 6 hits on 32 dropbacks",
+      "1 INT",
+      "not the usual starter (2 of 12 prior team starts)"
+     ]
+    }
+   ],
+   "standouts": [
+    {
+     "player": "D.Metcalf",
+     "team": "PIT",
+     "vs": "JAX",
+     "pregame_role": "WR1",
+     "targets": 6,
+     "receptions": 3,
+     "rec_yards": 91,
+     "carries": 0,
+     "rush_yards": 0,
+     "tds": 0,
+     "own_avg_combined": 45.0,
+     "vs_norm": 46.0,
+     "breakout": true,
+     "how": [
+      "efficiency: 15.2 yds per opportunity vs 6.3 usual",
+      "one big play: longest 54 = 59% of his yards",
+      "Q4: 3 touches/targets for 21 yds",
+      "targets by side {'left': 3, 'right': 3}, 4 deep (15+ air yds), YAC 33"
+     ]
+    },
+    {
+     "player": "J.Meyers",
+     "team": "JAX",
+     "vs": "PIT",
+     "pregame_role": "WR1",
+     "targets": 12,
+     "receptions": 9,
+     "rec_yards": 88,
+     "carries": 0,
+     "rush_yards": 0,
+     "tds": 1,
+     "own_avg_combined": 53.2,
+     "vs_norm": 34.8,
+     "breakout": false,
+     "how": [
+      "more opportunity: 12 targets+carries vs 6.5 usual",
+      "Q4: 2 touches/targets for 5 yds",
+      "red zone: 3 opportunities, 1 TD",
+      "targets by side {'left': 7, 'middle': 4, 'right': 1}, 1 deep (15+ air yds), YAC 16"
+     ]
+    }
+   ],
+   "defense": [
+    {
+     "defense": "JAX",
+     "gave_most_vs_norm": [
+      "WR1 DK Metcalf +47",
+      "TE1 Pat Freiermuth +24"
+     ],
+     "held_best": [
+      "RB1 Jaylen Warren -36"
+     ],
+     "top2_wr_vs_norm": 37.5,
+     "everyone_else_vs_norm": -108.9
+    },
+    {
+     "defense": "PIT",
+     "gave_most_vs_norm": [
+      "WR1 Jakobi Meyers +35",
+      "WR2 Josh Cameron +18"
+     ],
+     "held_best": [
+      "TE1 Brenton Strange -40"
+     ],
+     "top2_wr_vs_norm": 53.3,
+     "everyone_else_vs_norm": -94.5
+    }
+   ],
+   "fourth_quarter_lean": {
+    "JAX": [
+     "B.Tuten 5 carrys (0 caught, 24 yds) when lead_9plus",
+     "J.Meyers 2 targets (1 caught, 5 yds) when lead_9plus",
+     "J.Cameron 2 targets (1 caught, 4 yds) when lead_9plus",
+     "J.Dobbins 1 carrys (0 caught, 2 yds) when lead_9plus",
+     "Bri.Thomas 1 targets (0 caught, 0 yds) when lead_9plus"
+    ],
+    "PIT": [
+     "G.Bernard 4 targets (3 caught, 26 yds) when trail_9plus",
+     "D.Metcalf 3 targets (1 caught, 21 yds) when trail_9plus",
+     "J.Warren 3 carrys (0 caught, 6 yds) when trail_9plus",
+     "R.Dowdle 3 carrys (0 caught, 4 yds) when trail_9plus",
+     "J.Warren 2 targets (1 caught, 1 yds) when trail_9plus"
+    ]
+   },
+   "touchdowns": [
+    {
+     "player": "J.Meyers",
+     "team": "JAX",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 1
+    },
+    {
+     "player": "J.Dobbins",
+     "team": "JAX",
+     "tds": 1,
+     "rush": 1,
+     "rec": 0,
+     "from_inside5": 0
+    },
+    {
+     "player": "B.Tuten",
+     "team": "JAX",
+     "tds": 1,
+     "rush": 1,
+     "rec": 0,
      "from_inside5": 1
     }
    ]

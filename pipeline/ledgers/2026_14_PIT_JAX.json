@@ -1,0 +1,2495 @@
+{
+ "schema": "nfl56-phase-ledger/1",
+ "game_id": "2026_14_PIT_JAX",
+ "checked_utc": "2026-12-15T00:33:59+00:00",
+ "packet_generated_utc": "2026-12-15T00:33:57+00:00",
+ "projection_ready": false,
+ "research_only": true,
+ "phase15": {
+  "status": "AUTO",
+  "source": "club official site 'Inactives' article (phase15/official_inactives.py); ESPN/wire not used",
+  "source_urls": {
+   "PIT": "https://www.steelers.com/news/steelers-inactives-for-week-14-at-jacksonville",
+   "JAX": "https://www.jaguars.com/news/in-and-out-2026-week-14-tuten-active-washington-inactive-for-jaguars-vs-steelers"
+  },
+  "pull_utc": "2026-12-15T00:01:54+00:00",
+  "pull_et": "2026-12-14 07:01 PM ET",
+  "published_utc": {
+   "PIT": "2026-12-14T23:47:23.606000+00:00",
+   "JAX": "2026-12-14T23:45:37.735000+00:00"
+  },
+  "file": "phase15/inactives/2026_14_PIT_JAX/inactives_20261215T000154Z.json",
+  "kickoff_utc": "2026-12-15T01:15:00+00:00",
+  "posts_utc": "2026-12-14T23:45:00+00:00",
+  "checked_utc": "2026-12-15T00:33:59+00:00",
+  "inactives": {
+   "PIT": [
+    "Jacoby Windmon",
+    "Brandin Echols",
+    "Jack Sawyer",
+    "Drew Allar",
+    "Eli Heidenreich",
+    "Kaden Wetjen"
+   ],
+   "JAX": [
+    "Parker Washington",
+    "Bhayshul Tuten",
+    "Albert Regis",
+    "Brian Thomas Jr.",
+    "Bryan Thomas Jr.",
+    "C.J. Williams",
+    "Chris Rodriguez Jr.",
+    "Jalen Huskey",
+    "Kaevon Merriweather",
+    "Brenton Strange",
+    "Robert Hainsey",
+    "Jessie Bates",
+    "Jordan Davis",
+    "Antonio Johnson",
+    "Montaric Brown",
+    "Ross Matiscik",
+    "Eric Murray",
+    "Quinn Ewers"
+   ]
+  },
+  "reason": "Both clubs' official Inactives articles pulled after T-90."
+ },
+ "freshness": [
+  {
+   "source": "schedule",
+   "status": "FRESH",
+   "reason": "as-of 2026-12-15T00:33:53+00:00 (live_pull (live endpoint; pull time is the quote time)) is 0 min old; limit 1440 min.",
+   "retrieved_utc": "2026-12-15T00:33:53+00:00",
+   "as_of_utc": "2026-12-15T00:33:53+00:00",
+   "as_of_basis": "live_pull (live endpoint; pull time is the quote time)",
+   "as_of_evidence": null,
+   "age_minutes": 0.1,
+   "max_age_minutes": 1440,
+   "cadence": "live_window"
+  },
+  {
+   "source": "play_by_play",
+   "status": "MISSING",
+   "reason": "'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:53+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "rosters",
+   "status": "MISSING",
+   "reason": "'sources.rosters': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "depth_charts",
+   "status": "MISSING",
+   "reason": "'sources.depth_charts': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "snap_counts",
+   "status": "MISSING",
+   "reason": "'sources.snap_counts': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "ftn_charting",
+   "status": "MISSING",
+   "reason": "'sources.ftn': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "pfr_defense",
+   "status": "MISSING",
+   "reason": "'sources.pfr_def': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "official_injuries",
+   "status": "MISSING",
+   "reason": "'sources.injuries': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:54+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "news_injuries",
+   "status": "FRESH",
+   "reason": "as-of 2026-12-15T00:33:56+00:00 (live_pull (live endpoint; pull time is the quote time)) is 0 min old; limit 45 min.",
+   "retrieved_utc": "2026-12-15T00:33:56+00:00",
+   "as_of_utc": "2026-12-15T00:33:56+00:00",
+   "as_of_basis": "live_pull (live endpoint; pull time is the quote time)",
+   "as_of_evidence": null,
+   "age_minutes": 0.1,
+   "max_age_minutes": 45,
+   "cadence": "live_window"
+  },
+  {
+   "source": "weather",
+   "status": "MISSING",
+   "reason": "'weather': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:56+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "nws_live_grid"
+  },
+  {
+   "source": "odds",
+   "status": "FRESH",
+   "reason": "as-of 2026-12-15T00:28:22+00:00 (live_pull (live endpoint; pull time is the quote time)) is 6 min old; limit 20 min.",
+   "retrieved_utc": "2026-12-15T00:28:22Z",
+   "as_of_utc": "2026-12-15T00:28:22+00:00",
+   "as_of_basis": "live_pull (live endpoint; pull time is the quote time)",
+   "as_of_evidence": null,
+   "age_minutes": 5.6,
+   "max_age_minutes": 20,
+   "cadence": "live_window"
+  },
+  {
+   "source": "ngs_passing",
+   "status": "MISSING",
+   "reason": "'sources.ngs_passing': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:55+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "ngs_receiving",
+   "status": "MISSING",
+   "reason": "'sources.ngs_receiving': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:55+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "ngs_rushing",
+   "status": "MISSING",
+   "reason": "'sources.ngs_rushing': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+   "retrieved_utc": "2026-12-15T00:33:55+00:00",
+   "as_of_utc": null,
+   "as_of_basis": "UNKNOWN_NO_SOURCE_TIMESTAMP",
+   "as_of_evidence": null,
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  },
+  {
+   "source": "official_inactives",
+   "status": "FRESH",
+   "reason": "Official inactives pulled after T-90 at 2026-12-15T00:01:54+00:00.",
+   "retrieved_utc": "2026-12-15T00:01:54+00:00",
+   "as_of_utc": "2026-12-15T00:01:54+00:00",
+   "as_of_basis": "t90",
+   "as_of_evidence": null,
+   "age_minutes": 32.1,
+   "max_age_minutes": null,
+   "cadence": "t90"
+  },
+  {
+   "source": "four_book_prices",
+   "status": "FRESH",
+   "reason": "6 min old; limit 20 min.",
+   "retrieved_utc": "2026-12-15T00:28:22Z",
+   "as_of_utc": null,
+   "as_of_basis": null,
+   "as_of_evidence": null,
+   "age_minutes": 5.6,
+   "max_age_minutes": 20,
+   "cadence": "live_window"
+  },
+  {
+   "source": "ngs_defender_matchup",
+   "status": "FRESH",
+   "reason": "Public NGS weekly files: FRESH. Main-defender fields: receiver_routes=MISSING; rb_routes=MISSING; target_location=MISSING; qb_pass_location=MISSING; qb_success_vs_defense=MISSING; likely_defenders=MISSING. MISSING = no source carries it (unknown, never zero); PFF_PROJECTED = candidate only, not verified.",
+   "retrieved_utc": null,
+   "as_of_utc": null,
+   "as_of_basis": null,
+   "as_of_evidence": {
+    "status": "FRESH",
+    "reason": "Public NGS weekly files are present. Wanted main-defender fields are MISSING/unknown, not zero: receiver_routes, rb_routes, target_location, qb_pass_location, qb_success_vs_defense, likely_defenders. Available public columns (cushion, separation, CPOE, RYOE, etc.) are listed in evidence.",
+    "teams": [
+     "PIT",
+     "JAX"
+    ],
+    "week": 14,
+    "fields": {
+     "available": [
+      {
+       "source": "ngs_passing",
+       "field": "avg_time_to_throw",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "avg_completed_air_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "avg_intended_air_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "avg_air_yards_differential",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "aggressiveness",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "max_completed_air_distance",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "avg_air_yards_to_sticks",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "attempts",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "completions",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "completion_percentage",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "expected_completion_percentage",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "completion_percentage_above_expectation",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "pass_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "pass_touchdowns",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "interceptions",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "passer_rating",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "week",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "team_abbr",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "player_display_name",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "player_gsis_id",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_passing",
+       "field": "player_position",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "avg_cushion",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "avg_separation",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "percent_share_of_intended_air_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "targets",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "receptions",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "catch_percentage",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "rec_touchdowns",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "avg_yac",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "avg_expected_yac",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "avg_yac_above_expectation",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "week",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "team_abbr",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "player_display_name",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "player_gsis_id",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "player_position",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "efficiency",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "percent_attempts_gte_eight_defenders",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "avg_time_to_los",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_attempts",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "expected_rush_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_yards_over_expected",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "avg_rush_yards",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_yards_over_expected_per_att",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_pct_over_expected",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "rush_touchdowns",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "week",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "team_abbr",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "player_display_name",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "player_gsis_id",
+       "status": "available",
+       "in_file": true
+      },
+      {
+       "source": "ngs_rushing",
+       "field": "player_position",
+       "status": "available",
+       "in_file": true
+      }
+     ],
+     "missing": [
+      {
+       "source": "ngs_receiving",
+       "field": "avg_air_distance",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "listed in the NGS dictionary but not in this file"
+      },
+      {
+       "source": "ngs_receiving",
+       "field": "max_air_distance",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "listed in the NGS dictionary but not in this file"
+      },
+      {
+       "source": "public_ngs",
+       "field": "receiver_routes",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "Route type / routes run / route participation for WRs, TEs, RBs \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      },
+      {
+       "source": "public_ngs",
+       "field": "rb_routes",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "Running-back routes (split out from WR/TE routes) \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      },
+      {
+       "source": "public_ngs",
+       "field": "target_location",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "Target location splits (side and depth: left/middle/right, short/deep) \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      },
+      {
+       "source": "public_ngs",
+       "field": "qb_pass_location",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "Where the QB throws (location splits) \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      },
+      {
+       "source": "public_ngs",
+       "field": "qb_success_vs_defense",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "QB success by throw location against this defense \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      },
+      {
+       "source": "public_ngs",
+       "field": "likely_defenders",
+       "status": "MISSING",
+       "value": "unknown",
+       "reason": "Likely defender faced on a route or target location \u2014 not in the public weekly NGS releases (nflverse dictionary, 2026-11-22)."
+      }
+     ],
+     "notes": [
+      "ngs_passing: extra columns in file (not used as route/location splits): avg_air_distance, max_air_distance",
+      "ngs_receiving: extra columns in file (not used as route/location splits): avg_intended_air_yards"
+     ],
+     "wanted": {
+      "receiver_routes": "Route type / routes run / route participation for WRs, TEs, RBs",
+      "rb_routes": "Running-back routes (split out from WR/TE routes)",
+      "target_location": "Target location splits (side and depth: left/middle/right, short/deep)",
+      "qb_pass_location": "Where the QB throws (location splits)",
+      "qb_success_vs_defense": "QB success by throw location against this defense",
+      "likely_defenders": "Likely defender faced on a route or target location"
+     },
+     "dictionary": "https://nflreadr.nflverse.com/articles/dictionary_nextgen_stats.html"
+    },
+    "team_coverage": {
+     "ngs_passing": {
+      "teams_in_week": [
+       "ARI",
+       "ATL",
+       "BAL",
+       "BUF",
+       "CAR",
+       "CHI",
+       "CIN",
+       "CLE",
+       "DAL",
+       "DEN",
+       "DET",
+       "GB",
+       "HOU",
+       "IND",
+       "JAX",
+       "KC",
+       "LAC",
+       "LAR",
+       "LV",
+       "MIA",
+       "MIN",
+       "NE",
+       "NO",
+       "NYG",
+       "NYJ",
+       "PHI",
+       "PIT",
+       "SEA",
+       "SF",
+       "TB",
+       "TEN",
+       "WAS"
+      ],
+      "both_teams": true
+     },
+     "ngs_receiving": {
+      "teams_in_week": [
+       "ARI",
+       "ATL",
+       "BAL",
+       "BUF",
+       "CAR",
+       "CHI",
+       "CIN",
+       "CLE",
+       "DAL",
+       "DEN",
+       "DET",
+       "GB",
+       "HOU",
+       "IND",
+       "JAX",
+       "KC",
+       "LAC",
+       "LAR",
+       "LV",
+       "MIA",
+       "MIN",
+       "NE",
+       "NO",
+       "NYG",
+       "NYJ",
+       "PHI",
+       "PIT",
+       "SEA",
+       "SF",
+       "TB",
+       "TEN",
+       "WAS"
+      ],
+      "both_teams": true
+     },
+     "ngs_rushing": {
+      "teams_in_week": [
+       "ARI",
+       "ATL",
+       "BAL",
+       "BUF",
+       "CAR",
+       "CHI",
+       "CIN",
+       "CLE",
+       "DAL",
+       "DEN",
+       "DET",
+       "GB",
+       "HOU",
+       "IND",
+       "JAX",
+       "KC",
+       "LAC",
+       "LAR",
+       "LV",
+       "MIA",
+       "MIN",
+       "NE",
+       "NO",
+       "NYG",
+       "NYJ",
+       "PHI",
+       "PIT",
+       "SEA",
+       "SF",
+       "TB",
+       "TEN",
+       "WAS"
+      ],
+      "both_teams": true
+     }
+    },
+    "files": {
+     "ngs_passing": "/home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/ngs_passing.parquet",
+     "ngs_receiving": "/home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/ngs_receiving.parquet",
+     "ngs_rushing": "/home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/ngs_rushing.parquet"
+    },
+    "matchup_fields": {
+     "receiver_routes": {
+      "field": "receiver_routes",
+      "status": "MISSING",
+      "source": "nflverse pbp_participation 2026",
+      "reason": "No nflverse pbp_participation 2026 file. nflverse had not published the 2026 participation release (releases/download/pbp_participation/pbp_participation_2026.parquet returned 404 on 2026-11-22).",
+      "as_of": null,
+      "value": "unknown"
+     },
+     "rb_routes": {
+      "field": "rb_routes",
+      "status": "MISSING",
+      "source": "nflverse pbp_participation 2026",
+      "reason": "No nflverse pbp_participation 2026 file. nflverse had not published the 2026 participation release (releases/download/pbp_participation/pbp_participation_2026.parquet returned 404 on 2026-11-22).",
+      "as_of": null,
+      "value": "unknown"
+     },
+     "target_location": {
+      "field": "target_location",
+      "status": "MISSING",
+      "source": "nflverse play-by-play 2026 (weeks 1-13, REG); /home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/play_by_play_2026.parquet",
+      "reason": "Receiver targets by pass_length x pass_location. Play-by-play freshness is MISSING, so this field is not current.",
+      "as_of": null,
+      "value": {
+       "PIT": {
+        "R.Tonyan (00-0033757)": {
+         "short_left": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.214
+         },
+         "short_right": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.354
+         }
+        },
+        "D.Metcalf (00-0035640)": {
+         "deep_left": {
+          "att": 14,
+          "cmp": 5,
+          "success_rate": 0.357,
+          "epa_per_att": 0.566
+         },
+         "deep_middle": {
+          "att": 7,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.938
+         },
+         "deep_right": {
+          "att": 9,
+          "cmp": 2,
+          "success_rate": 0.333,
+          "epa_per_att": 0.067
+         },
+         "short_left": {
+          "att": 23,
+          "cmp": 12,
+          "success_rate": 0.304,
+          "epa_per_att": -0.32
+         },
+         "short_middle": {
+          "att": 8,
+          "cmp": 6,
+          "success_rate": 0.625,
+          "epa_per_att": 0.386
+         },
+         "short_right": {
+          "att": 24,
+          "cmp": 18,
+          "success_rate": 0.542,
+          "epa_per_att": 0.242
+         }
+        },
+        "R.Dowdle (00-0036139)": {
+         "short_left": {
+          "att": 9,
+          "cmp": 8,
+          "success_rate": 0.667,
+          "epa_per_att": 0.162
+         },
+         "short_middle": {
+          "att": 4,
+          "cmp": 3,
+          "success_rate": 0.5,
+          "epa_per_att": 0.04
+         },
+         "short_right": {
+          "att": 13,
+          "cmp": 10,
+          "success_rate": 0.154,
+          "epa_per_att": -0.347
+         }
+        },
+        "M.Pittman (00-0036252)": {
+         "deep_left": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 1.385
+         },
+         "deep_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 1.884
+         },
+         "deep_right": {
+          "att": 2,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -1.641
+         },
+         "short_left": {
+          "att": 5,
+          "cmp": 3,
+          "success_rate": 0.6,
+          "epa_per_att": 0.352
+         },
+         "short_middle": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.333,
+          "epa_per_att": 0.164
+         },
+         "short_right": {
+          "att": 4,
+          "cmp": 3,
+          "success_rate": 0.75,
+          "epa_per_att": 0.866
+         }
+        },
+        "B.Smith (00-0036775)": {
+         "short_left": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 0.451
+         },
+         "short_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 2.079
+         },
+         "short_right": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.0,
+          "epa_per_att": -0.218
+         }
+        },
+        "B.Skowronek (00-0036862)": {
+         "deep_right": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 2.335
+         },
+         "short_left": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": -0.084
+         },
+         "short_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.384
+         },
+         "short_right": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.894
+         }
+        },
+        "P.Freiermuth (00-0036894)": {
+         "deep_left": {
+          "att": 4,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.764
+         },
+         "deep_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 1.703
+         },
+         "deep_right": {
+          "att": 5,
+          "cmp": 2,
+          "success_rate": 0.4,
+          "epa_per_att": 0.464
+         },
+         "short_left": {
+          "att": 17,
+          "cmp": 14,
+          "success_rate": 0.471,
+          "epa_per_att": -0.026
+         },
+         "short_middle": {
+          "att": 12,
+          "cmp": 10,
+          "success_rate": 0.75,
+          "epa_per_att": 0.587
+         },
+         "short_right": {
+          "att": 11,
+          "cmp": 10,
+          "success_rate": 0.818,
+          "epa_per_att": 0.637
+         }
+        },
+        "J.Warren (00-0037228)": {
+         "short_left": {
+          "att": 16,
+          "cmp": 10,
+          "success_rate": 0.25,
+          "epa_per_att": -0.256
+         },
+         "short_middle": {
+          "att": 9,
+          "cmp": 7,
+          "success_rate": 0.556,
+          "epa_per_att": 0.403
+         },
+         "short_right": {
+          "att": 25,
+          "cmp": 19,
+          "success_rate": 0.52,
+          "epa_per_att": 0.141
+         }
+        },
+        "B.Johnson (00-0037382)": {
+         "short_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 0.431
+         }
+        },
+        "L.Nichols (00-0038409)": {
+         "short_right": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -3.373
+         }
+        },
+        "D.Washington (00-0038558)": {
+         "deep_left": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 0.783
+         },
+         "deep_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 2.351
+         },
+         "short_left": {
+          "att": 11,
+          "cmp": 7,
+          "success_rate": 0.545,
+          "epa_per_att": 0.285
+         },
+         "short_middle": {
+          "att": 10,
+          "cmp": 8,
+          "success_rate": 0.7,
+          "epa_per_att": 0.145
+         },
+         "short_right": {
+          "att": 12,
+          "cmp": 7,
+          "success_rate": 0.25,
+          "epa_per_att": -0.271
+         }
+        },
+        "R.Wilson (00-0039739)": {
+         "deep_left": {
+          "att": 5,
+          "cmp": 3,
+          "success_rate": 0.6,
+          "epa_per_att": 1.34
+         },
+         "deep_middle": {
+          "att": 3,
+          "cmp": 3,
+          "success_rate": 1.0,
+          "epa_per_att": 2.072
+         },
+         "deep_right": {
+          "att": 7,
+          "cmp": 1,
+          "success_rate": 0.143,
+          "epa_per_att": -0.097
+         },
+         "short_left": {
+          "att": 7,
+          "cmp": 5,
+          "success_rate": 0.429,
+          "epa_per_att": -0.159
+         },
+         "short_middle": {
+          "att": 3,
+          "cmp": 1,
+          "success_rate": 0.333,
+          "epa_per_att": -0.122
+         },
+         "short_right": {
+          "att": 8,
+          "cmp": 6,
+          "success_rate": 0.5,
+          "epa_per_att": -0.115
+         }
+        },
+        "M.Hurleman (00-0040618)": {
+         "deep_left": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 2.665
+         },
+         "deep_right": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.376
+         },
+         "short_left": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.333,
+          "epa_per_att": -0.089
+         },
+         "short_middle": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 0.966
+         },
+         "short_right": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 0.896
+         }
+        },
+        "R.Nowakowski (00-0041398)": {
+         "short_right": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -1.237
+         }
+        },
+        "G.Bernard (00-0041489)": {
+         "deep_left": {
+          "att": 4,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.826
+         },
+         "deep_middle": {
+          "att": 2,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.785
+         },
+         "deep_right": {
+          "att": 5,
+          "cmp": 1,
+          "success_rate": 0.2,
+          "epa_per_att": -0.364
+         },
+         "short_left": {
+          "att": 17,
+          "cmp": 14,
+          "success_rate": 0.353,
+          "epa_per_att": -0.069
+         },
+         "short_middle": {
+          "att": 12,
+          "cmp": 9,
+          "success_rate": 0.5,
+          "epa_per_att": 0.181
+         },
+         "short_right": {
+          "att": 19,
+          "cmp": 16,
+          "success_rate": 0.579,
+          "epa_per_att": 0.166
+         }
+        }
+       },
+       "JAX": {
+        "A.Abdullah (00-0032104)": {
+         "short_left": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.0,
+          "epa_per_att": -0.375
+         },
+         "short_right": {
+          "att": 4,
+          "cmp": 4,
+          "success_rate": 0.75,
+          "epa_per_att": 0.396
+         }
+        },
+        "J.Meyers (00-0034960)": {
+         "deep_left": {
+          "att": 3,
+          "cmp": 3,
+          "success_rate": 1.0,
+          "epa_per_att": 2.491
+         },
+         "deep_middle": {
+          "att": 5,
+          "cmp": 4,
+          "success_rate": 0.8,
+          "epa_per_att": 0.993
+         },
+         "deep_right": {
+          "att": 3,
+          "cmp": 0,
+          "success_rate": 0.333,
+          "epa_per_att": -0.194
+         },
+         "short_left": {
+          "att": 29,
+          "cmp": 16,
+          "success_rate": 0.483,
+          "epa_per_att": -0.354
+         },
+         "short_middle": {
+          "att": 19,
+          "cmp": 13,
+          "success_rate": 0.632,
+          "epa_per_att": 0.232
+         },
+         "short_right": {
+          "att": 17,
+          "cmp": 12,
+          "success_rate": 0.471,
+          "epa_per_att": 0.074
+         }
+        },
+        "Q.Morris (00-0036590)": {
+         "short_right": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 0.001
+         }
+        },
+        "P.Washington (00-0038606)": {
+         "deep_left": {
+          "att": 18,
+          "cmp": 9,
+          "success_rate": 0.5,
+          "epa_per_att": 0.624
+         },
+         "deep_middle": {
+          "att": 6,
+          "cmp": 2,
+          "success_rate": 0.333,
+          "epa_per_att": 0.393
+         },
+         "deep_right": {
+          "att": 5,
+          "cmp": 3,
+          "success_rate": 0.6,
+          "epa_per_att": 1.939
+         },
+         "short_left": {
+          "att": 29,
+          "cmp": 17,
+          "success_rate": 0.483,
+          "epa_per_att": -0.152
+         },
+         "short_middle": {
+          "att": 10,
+          "cmp": 7,
+          "success_rate": 0.7,
+          "epa_per_att": 0.827
+         },
+         "short_right": {
+          "att": 13,
+          "cmp": 6,
+          "success_rate": 0.308,
+          "epa_per_att": 0.065
+         }
+        },
+        "C.Rodriguez (00-0038611)": {
+         "short_left": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.253
+         },
+         "short_middle": {
+          "att": 3,
+          "cmp": 3,
+          "success_rate": 0.667,
+          "epa_per_att": 0.602
+         },
+         "short_right": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.667,
+          "epa_per_att": 0.601
+         }
+        },
+        "B.Strange (00-0038935)": {
+         "deep_left": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 1.719
+         },
+         "deep_right": {
+          "att": 4,
+          "cmp": 2,
+          "success_rate": 0.5,
+          "epa_per_att": 0.766
+         },
+         "short_left": {
+          "att": 15,
+          "cmp": 14,
+          "success_rate": 0.467,
+          "epa_per_att": 0.264
+         },
+         "short_middle": {
+          "att": 13,
+          "cmp": 8,
+          "success_rate": 0.538,
+          "epa_per_att": 0.251
+         },
+         "short_right": {
+          "att": 14,
+          "cmp": 14,
+          "success_rate": 0.786,
+          "epa_per_att": 0.445
+         }
+        },
+        "Bri.Thomas (00-0039893)": {
+         "deep_left": {
+          "att": 7,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.537
+         },
+         "deep_middle": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 3.398
+         },
+         "deep_right": {
+          "att": 4,
+          "cmp": 2,
+          "success_rate": 0.5,
+          "epa_per_att": -0.122
+         },
+         "short_left": {
+          "att": 11,
+          "cmp": 8,
+          "success_rate": 0.727,
+          "epa_per_att": 0.425
+         },
+         "short_middle": {
+          "att": 3,
+          "cmp": 1,
+          "success_rate": 0.333,
+          "epa_per_att": 0.6
+         },
+         "short_right": {
+          "att": 7,
+          "cmp": 3,
+          "success_rate": 0.429,
+          "epa_per_att": -0.087
+         }
+        },
+        "L.Allen (00-0040238)": {
+         "short_left": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.543
+         },
+         "short_middle": {
+          "att": 4,
+          "cmp": 1,
+          "success_rate": 0.0,
+          "epa_per_att": -0.898
+         },
+         "short_right": {
+          "att": 5,
+          "cmp": 3,
+          "success_rate": 0.0,
+          "epa_per_att": -0.713
+         }
+        },
+        "T.Hunter (00-0040718)": {
+         "deep_left": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 0.651
+         },
+         "deep_right": {
+          "att": 2,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -1.181
+         },
+         "short_left": {
+          "att": 7,
+          "cmp": 7,
+          "success_rate": 0.857,
+          "epa_per_att": -0.028
+         },
+         "short_middle": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.667,
+          "epa_per_att": 0.447
+         },
+         "short_right": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 0.0,
+          "epa_per_att": -0.235
+         }
+        },
+        "B.Tuten (00-0040719)": {
+         "short_left": {
+          "att": 12,
+          "cmp": 11,
+          "success_rate": 0.75,
+          "epa_per_att": 0.42
+         },
+         "short_middle": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 0.5,
+          "epa_per_att": -0.032
+         },
+         "short_right": {
+          "att": 9,
+          "cmp": 8,
+          "success_rate": 0.667,
+          "epa_per_att": 0.849
+         }
+        },
+        "T.Koziol (00-0041084)": {
+         "deep_middle": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.505
+         },
+         "short_middle": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 0.632
+         },
+         "short_right": {
+          "att": 4,
+          "cmp": 4,
+          "success_rate": 0.75,
+          "epa_per_att": 0.428
+         }
+        },
+        "J.Cameron (00-0041100)": {
+         "deep_left": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.579
+         },
+         "deep_right": {
+          "att": 3,
+          "cmp": 2,
+          "success_rate": 0.667,
+          "epa_per_att": 1.489
+         },
+         "short_left": {
+          "att": 9,
+          "cmp": 3,
+          "success_rate": 0.222,
+          "epa_per_att": -0.134
+         },
+         "short_middle": {
+          "att": 9,
+          "cmp": 7,
+          "success_rate": 0.667,
+          "epa_per_att": 0.56
+         },
+         "short_right": {
+          "att": 14,
+          "cmp": 10,
+          "success_rate": 0.643,
+          "epa_per_att": 0.084
+         }
+        },
+        "C.Williams (00-0041106)": {
+         "short_right": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 0.187
+         }
+        },
+        "N.Boerkircher (00-0041503)": {
+         "deep_left": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 2.743
+         },
+         "deep_right": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 1.252
+         },
+         "short_left": {
+          "att": 7,
+          "cmp": 5,
+          "success_rate": 0.571,
+          "epa_per_att": -0.032
+         },
+         "short_middle": {
+          "att": 2,
+          "cmp": 2,
+          "success_rate": 1.0,
+          "epa_per_att": 0.854
+         },
+         "short_right": {
+          "att": 6,
+          "cmp": 4,
+          "success_rate": 0.5,
+          "epa_per_att": 0.162
+         }
+        }
+       }
+      }
+     },
+     "qb_pass_location": {
+      "field": "qb_pass_location",
+      "status": "MISSING",
+      "source": "nflverse play-by-play 2026 (weeks 1-13, REG); /home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/play_by_play_2026.parquet",
+      "reason": "Passer attempts, completions, nflverse success and EPA by zone. Play-by-play freshness is MISSING, so this field is not current.",
+      "as_of": null,
+      "value": {
+       "PIT": {
+        "A.Rodgers (00-0023459)": {
+         "deep_left": {
+          "att": 27,
+          "cmp": 8,
+          "success_rate": 0.296,
+          "epa_per_att": 0.257
+         },
+         "deep_middle": {
+          "att": 13,
+          "cmp": 5,
+          "success_rate": 0.385,
+          "epa_per_att": 0.236
+         },
+         "deep_right": {
+          "att": 30,
+          "cmp": 6,
+          "success_rate": 0.233,
+          "epa_per_att": -0.137
+         },
+         "short_left": {
+          "att": 101,
+          "cmp": 68,
+          "success_rate": 0.386,
+          "epa_per_att": -0.104
+         },
+         "short_middle": {
+          "att": 64,
+          "cmp": 50,
+          "success_rate": 0.609,
+          "epa_per_att": 0.37
+         },
+         "short_right": {
+          "att": 122,
+          "cmp": 83,
+          "success_rate": 0.451,
+          "epa_per_att": 0.01
+         }
+        },
+        "C.Johnston (00-0033729)": {
+         "short_left": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -1.67
+         }
+        },
+        "M.Rudolph (00-0034771)": {
+         "deep_left": {
+          "att": 5,
+          "cmp": 4,
+          "success_rate": 0.8,
+          "epa_per_att": 1.922
+         },
+         "deep_middle": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 0.473
+         },
+         "deep_right": {
+          "att": 2,
+          "cmp": 1,
+          "success_rate": 0.5,
+          "epa_per_att": 1.066
+         },
+         "short_left": {
+          "att": 15,
+          "cmp": 10,
+          "success_rate": 0.467,
+          "epa_per_att": -0.123
+         },
+         "short_middle": {
+          "att": 4,
+          "cmp": 1,
+          "success_rate": 0.25,
+          "epa_per_att": -0.602
+         },
+         "short_right": {
+          "att": 20,
+          "cmp": 13,
+          "success_rate": 0.3,
+          "epa_per_att": 0.03
+         }
+        }
+       },
+       "JAX": {
+        "T.Lawrence (00-0036971)": {
+         "deep_left": {
+          "att": 34,
+          "cmp": 16,
+          "success_rate": 0.471,
+          "epa_per_att": 0.642
+         },
+         "deep_middle": {
+          "att": 13,
+          "cmp": 7,
+          "success_rate": 0.538,
+          "epa_per_att": 0.786
+         },
+         "deep_right": {
+          "att": 23,
+          "cmp": 10,
+          "success_rate": 0.478,
+          "epa_per_att": 0.709
+         },
+         "short_left": {
+          "att": 128,
+          "cmp": 85,
+          "success_rate": 0.5,
+          "epa_per_att": -0.05
+         },
+         "short_middle": {
+          "att": 70,
+          "cmp": 48,
+          "success_rate": 0.6,
+          "epa_per_att": 0.36
+         },
+         "short_right": {
+          "att": 105,
+          "cmp": 73,
+          "success_rate": 0.505,
+          "epa_per_att": 0.163
+         }
+        },
+        "Q.Ewers (00-0040234)": {
+         "deep_left": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.579
+         },
+         "short_middle": {
+          "att": 1,
+          "cmp": 0,
+          "success_rate": 0.0,
+          "epa_per_att": -0.977
+         },
+         "short_right": {
+          "att": 1,
+          "cmp": 1,
+          "success_rate": 1.0,
+          "epa_per_att": 0.394
+         }
+        }
+       }
+      }
+     },
+     "qb_success_vs_defense": {
+      "field": "qb_success_vs_defense",
+      "status": "MISSING",
+      "source": "nflverse play-by-play 2026 (weeks 1-13, REG); /home/runner/work/nfl-matchup-database/nfl-matchup-database/pregame/.cache/play_by_play_2026.parquet",
+      "reason": "QB success by zone next to the opponent defense's allowed success by zone. Play-by-play freshness is MISSING, so this field is not current.",
+      "as_of": null,
+      "value": {
+       "PIT": {
+        "opponent_defense": "JAX",
+        "defense_allowed_by_zone": {
+         "deep_left": {
+          "att": 25,
+          "cmp": 10,
+          "success_rate": 0.4,
+          "epa_per_att": 0.029
+         },
+         "deep_middle": {
+          "att": 16,
+          "cmp": 6,
+          "success_rate": 0.375,
+          "epa_per_att": 0.57
+         },
+         "deep_right": {
+          "att": 33,
+          "cmp": 16,
+          "success_rate": 0.485,
+          "epa_per_att": 0.804
+         },
+         "short_left": {
+          "att": 139,
+          "cmp": 96,
+          "success_rate": 0.396,
+          "epa_per_att": -0.211
+         },
+         "short_middle": {
+          "att": 63,
+          "cmp": 43,
+          "success_rate": 0.46,
+          "epa_per_att": 0.019
+         },
+         "short_right": {
+          "att": 133,
+          "cmp": 91,
+          "success_rate": 0.429,
+          "epa_per_att": -0.095
+         }
+        },
+        "qbs": {
+         "A.Rodgers (00-0023459)": {
+          "deep_left": {
+           "qb": {
+            "att": 27,
+            "cmp": 8,
+            "success_rate": 0.296,
+            "epa_per_att": 0.257
+           },
+           "defense_allowed": {
+            "att": 25,
+            "cmp": 10,
+            "success_rate": 0.4,
+            "epa_per_att": 0.029
+           }
+          },
+          "deep_middle": {
+           "qb": {
+            "att": 13,
+            "cmp": 5,
+            "success_rate": 0.385,
+            "epa_per_att": 0.236
+           },
+           "defense_allowed": {
+            "att": 16,
+            "cmp": 6,
+            "success_rate": 0.375,
+            "epa_per_att": 0.57
+           }
+          },
+          "deep_right": {
+           "qb": {
+            "att": 30,
+            "cmp": 6,
+            "success_rate": 0.233,
+            "epa_per_att": -0.137
+           },
+           "defense_allowed": {
+            "att": 33,
+            "cmp": 16,
+            "success_rate": 0.485,
+            "epa_per_att": 0.804
+           }
+          },
+          "short_left": {
+           "qb": {
+            "att": 101,
+            "cmp": 68,
+            "success_rate": 0.386,
+            "epa_per_att": -0.104
+           },
+           "defense_allowed": {
+            "att": 139,
+            "cmp": 96,
+            "success_rate": 0.396,
+            "epa_per_att": -0.211
+           }
+          },
+          "short_middle": {
+           "qb": {
+            "att": 64,
+            "cmp": 50,
+            "success_rate": 0.609,
+            "epa_per_att": 0.37
+           },
+           "defense_allowed": {
+            "att": 63,
+            "cmp": 43,
+            "success_rate": 0.46,
+            "epa_per_att": 0.019
+           }
+          },
+          "short_right": {
+           "qb": {
+            "att": 122,
+            "cmp": 83,
+            "success_rate": 0.451,
+            "epa_per_att": 0.01
+           },
+           "defense_allowed": {
+            "att": 133,
+            "cmp": 91,
+            "success_rate": 0.429,
+            "epa_per_att": -0.095
+           }
+          }
+         },
+         "C.Johnston (00-0033729)": {
+          "short_left": {
+           "qb": {
+            "att": 1,
+            "cmp": 0,
+            "success_rate": 0.0,
+            "epa_per_att": -1.67
+           },
+           "defense_allowed": {
+            "att": 139,
+            "cmp": 96,
+            "success_rate": 0.396,
+            "epa_per_att": -0.211
+           }
+          }
+         },
+         "M.Rudolph (00-0034771)": {
+          "deep_left": {
+           "qb": {
+            "att": 5,
+            "cmp": 4,
+            "success_rate": 0.8,
+            "epa_per_att": 1.922
+           },
+           "defense_allowed": {
+            "att": 25,
+            "cmp": 10,
+            "success_rate": 0.4,
+            "epa_per_att": 0.029
+           }
+          },
+          "deep_middle": {
+           "qb": {
+            "att": 2,
+            "cmp": 1,
+            "success_rate": 0.5,
+            "epa_per_att": 0.473
+           },
+           "defense_allowed": {
+            "att": 16,
+            "cmp": 6,
+            "success_rate": 0.375,
+            "epa_per_att": 0.57
+           }
+          },
+          "deep_right": {
+           "qb": {
+            "att": 2,
+            "cmp": 1,
+            "success_rate": 0.5,
+            "epa_per_att": 1.066
+           },
+           "defense_allowed": {
+            "att": 33,
+            "cmp": 16,
+            "success_rate": 0.485,
+            "epa_per_att": 0.804
+           }
+          },
+          "short_left": {
+           "qb": {
+            "att": 15,
+            "cmp": 10,
+            "success_rate": 0.467,
+            "epa_per_att": -0.123
+           },
+           "defense_allowed": {
+            "att": 139,
+            "cmp": 96,
+            "success_rate": 0.396,
+            "epa_per_att": -0.211
+           }
+          },
+          "short_middle": {
+           "qb": {
+            "att": 4,
+            "cmp": 1,
+            "success_rate": 0.25,
+            "epa_per_att": -0.602
+           },
+           "defense_allowed": {
+            "att": 63,
+            "cmp": 43,
+            "success_rate": 0.46,
+            "epa_per_att": 0.019
+           }
+          },
+          "short_right": {
+           "qb": {
+            "att": 20,
+            "cmp": 13,
+            "success_rate": 0.3,
+            "epa_per_att": 0.03
+           },
+           "defense_allowed": {
+            "att": 133,
+            "cmp": 91,
+            "success_rate": 0.429,
+            "epa_per_att": -0.095
+           }
+          }
+         }
+        },
+        "note": "Side by side only (QB's own rate | this defense's allowed rate, same zone). No blend."
+       },
+       "JAX": {
+        "opponent_defense": "PIT",
+        "defense_allowed_by_zone": {
+         "deep_left": {
+          "att": 32,
+          "cmp": 14,
+          "success_rate": 0.438,
+          "epa_per_att": 0.222
+         },
+         "deep_middle": {
+          "att": 14,
+          "cmp": 5,
+          "success_rate": 0.357,
+          "epa_per_att": 0.064
+         },
+         "deep_right": {
+          "att": 21,
+          "cmp": 11,
+          "success_rate": 0.524,
+          "epa_per_att": 1.09
+         },
+         "short_left": {
+          "att": 156,
+          "cmp": 118,
+          "success_rate": 0.5,
+          "epa_per_att": 0.056
+         },
+         "short_middle": {
+          "att": 75,
+          "cmp": 49,
+          "success_rate": 0.533,
+          "epa_per_att": 0.118
+         },
+         "short_right": {
+          "att": 124,
+          "cmp": 79,
+          "success_rate": 0.427,
+          "epa_per_att": -0.176
+         }
+        },
+        "qbs": {
+         "T.Lawrence (00-0036971)": {
+          "deep_left": {
+           "qb": {
+            "att": 34,
+            "cmp": 16,
+            "success_rate": 0.471,
+            "epa_per_att": 0.642
+           },
+           "defense_allowed": {
+            "att": 32,
+            "cmp": 14,
+            "success_rate": 0.438,
+            "epa_per_att": 0.222
+           }
+          },
+          "deep_middle": {
+           "qb": {
+            "att": 13,
+            "cmp": 7,
+            "success_rate": 0.538,
+            "epa_per_att": 0.786
+           },
+           "defense_allowed": {
+            "att": 14,
+            "cmp": 5,
+            "success_rate": 0.357,
+            "epa_per_att": 0.064
+           }
+          },
+          "deep_right": {
+           "qb": {
+            "att": 23,
+            "cmp": 10,
+            "success_rate": 0.478,
+            "epa_per_att": 0.709
+           },
+           "defense_allowed": {
+            "att": 21,
+            "cmp": 11,
+            "success_rate": 0.524,
+            "epa_per_att": 1.09
+           }
+          },
+          "short_left": {
+           "qb": {
+            "att": 128,
+            "cmp": 85,
+            "success_rate": 0.5,
+            "epa_per_att": -0.05
+           },
+           "defense_allowed": {
+            "att": 156,
+            "cmp": 118,
+            "success_rate": 0.5,
+            "epa_per_att": 0.056
+           }
+          },
+          "short_middle": {
+           "qb": {
+            "att": 70,
+            "cmp": 48,
+            "success_rate": 0.6,
+            "epa_per_att": 0.36
+           },
+           "defense_allowed": {
+            "att": 75,
+            "cmp": 49,
+            "success_rate": 0.533,
+            "epa_per_att": 0.118
+           }
+          },
+          "short_right": {
+           "qb": {
+            "att": 105,
+            "cmp": 73,
+            "success_rate": 0.505,
+            "epa_per_att": 0.163
+           },
+           "defense_allowed": {
+            "att": 124,
+            "cmp": 79,
+            "success_rate": 0.427,
+            "epa_per_att": -0.176
+           }
+          }
+         },
+         "Q.Ewers (00-0040234)": {
+          "deep_left": {
+           "qb": {
+            "att": 1,
+            "cmp": 0,
+            "success_rate": 0.0,
+            "epa_per_att": -0.579
+           },
+           "defense_allowed": {
+            "att": 32,
+            "cmp": 14,
+            "success_rate": 0.438,
+            "epa_per_att": 0.222
+           }
+          },
+          "short_middle": {
+           "qb": {
+            "att": 1,
+            "cmp": 0,
+            "success_rate": 0.0,
+            "epa_per_att": -0.977
+           },
+           "defense_allowed": {
+            "att": 75,
+            "cmp": 49,
+            "success_rate": 0.533,
+            "epa_per_att": 0.118
+           }
+          },
+          "short_right": {
+           "qb": {
+            "att": 1,
+            "cmp": 1,
+            "success_rate": 1.0,
+            "epa_per_att": 0.394
+           },
+           "defense_allowed": {
+            "att": 124,
+            "cmp": 79,
+            "success_rate": 0.427,
+            "epa_per_att": -0.176
+           }
+          }
+         }
+        },
+        "note": "Side by side only (QB's own rate | this defense's allowed rate, same zone). No blend."
+       }
+      }
+     },
+     "likely_defenders": {
+      "field": "likely_defenders",
+      "status": "MISSING",
+      "source": "https://www.pff.com/tools/matchups",
+      "reason": "No PFF matchups capture at /workspace/nfl-database/pff_matchups/2026_w14/receiver_matchups.csv. Needs a signed-in browser pass on https://www.pff.com/tools/matchups (Rico's PFF tier) for week 14, saved with the columns in pipeline/matchup_sources.py.",
+      "as_of": null,
+      "value": "unknown"
+     }
+    }
+   },
+   "age_minutes": null,
+   "max_age_minutes": null,
+   "cadence": "latest_release"
+  }
+ ],
+ "phases": [
+  {
+   "phase": 1,
+   "name": "Slate, schedule, venue",
+   "status": "AUTO",
+   "packet_status": "AUTO",
+   "filled": [
+    "game.kickoff_et",
+    "game.date",
+    "game.site",
+    "game.roof",
+    "game.listed_qbs",
+    "schedule: FRESH"
+   ],
+   "missing": [],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Schedule, kickoff, site, roof, surface, rest days, listed QBs.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 1"
+  },
+  {
+   "phase": 2,
+   "name": "Player identity and position",
+   "status": "MISSING",
+   "packet_status": "AUTO",
+   "filled": [
+    "teams.PIT.offense.players",
+    "teams.JAX.offense.players"
+   ],
+   "missing": [
+    "rosters: 'sources.rosters': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Positions from weekly rosters (GSIS IDs). Name-only joins are used for snap counts and PFR defenders.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 2"
+  },
+  {
+   "phase": 3,
+   "name": "Verified player game history",
+   "status": "MISSING",
+   "packet_status": "AUTO",
+   "filled": [
+    "teams.PIT.offense.players",
+    "teams.JAX.offense.players",
+    "teams.PIT.offense.by_game",
+    "teams.JAX.offense.by_game"
+   ],
+   "missing": [
+    "play_by_play: 'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Per-game logs for QBs, receivers and rushers over the window, from play-by-play.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 3"
+  },
+  {
+   "phase": 4,
+   "name": "Role, snaps, routes, opportunity",
+   "status": "MISSING",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "teams.PIT.offense.players",
+    "teams.JAX.offense.players",
+    "teams.PIT.offense.offense_snap_share",
+    "teams.JAX.offense.offense_snap_share"
+   ],
+   "missing": [
+    "snap_counts: 'sources.snap_counts': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ngs_receiving: 'sources.ngs_receiving': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ngs_rushing: 'sources.ngs_rushing': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "routes run / route participation (public NGS weekly files do not carry them; listed MISSING/unknown, not zero)"
+   ],
+   "packet_detail": "Target share, air-yards share, carry share, red-zone looks, snap share. Routes run and route participation are NOT available.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 4"
+  },
+  {
+   "phase": 5,
+   "name": "Team offense/defense baselines",
+   "status": "MISSING",
+   "packet_status": "AUTO",
+   "filled": [
+    "teams.PIT.defense.allowed",
+    "teams.JAX.defense.allowed",
+    "teams.PIT.offense.produced",
+    "teams.JAX.offense.produced",
+    "teams.PIT.defense.rank",
+    "teams.JAX.defense.rank"
+   ],
+   "missing": [
+    "play_by_play: 'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Allowed and produced tables with league ranks and game-by-game trends.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 5"
+  },
+  {
+   "phase": 6,
+   "name": "Opponent context and game script",
+   "status": "PARTIAL",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "market.home_spread",
+    "market.total",
+    "schedule: FRESH"
+   ],
+   "missing": [],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "the script call itself (analyst)"
+   ],
+   "packet_detail": "Market spread/total, neutral pass rate, pace. The script call itself is the analyst's.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 6"
+  },
+  {
+   "phase": 7,
+   "name": "Coverage structure and shell",
+   "status": "MISSING",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "teams.PIT.defense.allowed.dropbacks_charted",
+    "teams.JAX.defense.allowed.dropbacks_charted"
+   ],
+   "missing": [
+    "ftn_charting: 'sources.ftn': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "man/zone and shell (no free source)"
+   ],
+   "packet_detail": "Blitz and play-action rates from FTN charting. Man/zone and shell are NOT in any free source here.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 7"
+  },
+  {
+   "phase": 8,
+   "name": "Defender assignment and explosive allowance",
+   "status": "MISSING",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "teams.PIT.defense.defenders",
+    "teams.JAX.defense.defenders",
+    "ngs_defender_matchup: FRESH"
+   ],
+   "missing": [
+    "pfr_defense: 'sources.pfr_def': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ngs_passing: 'sources.ngs_passing': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ngs_receiving: 'sources.ngs_receiving': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ngs_rushing: 'sources.ngs_rushing': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "who covers whom (no confirmed assignment); public NGS has no route/location/defender splits (listed MISSING/unknown, not zero)"
+   ],
+   "packet_detail": "Per-defender targets/yards allowed (PFR) and explosive plays allowed. Who covers whom is NOT known.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 8"
+  },
+  {
+   "phase": 9,
+   "name": "QB pressure, blitz, scramble",
+   "status": "MISSING",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "teams.PIT.defense.allowed",
+    "teams.JAX.defense.allowed"
+   ],
+   "missing": [
+    "play_by_play: 'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "ftn_charting: 'sources.ftn': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "true pressure rate (sacks + hits is a floor)"
+   ],
+   "packet_detail": "Sack rate, sacks + QB hits rate (a floor on pressure), blitz rate, scrambles.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 9"
+  },
+  {
+   "phase": 10,
+   "name": "Offensive line, pass rush, coaching",
+   "status": "MISSING",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "teams.PIT.depth_chart",
+    "teams.JAX.depth_chart",
+    "game.coaches"
+   ],
+   "missing": [
+    "depth_charts: 'sources.depth_charts': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "line grades (paid source)"
+   ],
+   "packet_detail": "Depth-chart line, pressure allowed, run yards by direction, pass-rush leaders. No line grades.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 10"
+  },
+  {
+   "phase": 11,
+   "name": "Injury and depth chart",
+   "status": "MISSING",
+   "packet_status": "AUTO",
+   "filled": [
+    "teams.PIT.injuries.official_report",
+    "teams.JAX.injuries.official_report",
+    "teams.PIT.injuries.espn_live",
+    "teams.JAX.injuries.espn_live",
+    "teams.PIT.depth_chart",
+    "teams.JAX.depth_chart",
+    "news_injuries: FRESH"
+   ],
+   "missing": [
+    "official_injuries: 'sources.injuries': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current.",
+    "depth_charts: 'sources.depth_charts': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 11"
+  },
+  {
+   "phase": 12,
+   "name": "Weather, roof, travel",
+   "status": "MISSING",
+   "packet_status": "AUTO",
+   "filled": [
+    "game.roof",
+    "weather.status"
+   ],
+   "missing": [
+    "weather: 'weather': UNKNOWN_NO_SOURCE_TIMESTAMP: no publisher as-of stamp for this copy; our fetch time alone does not show the data is current."
+   ],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Roof, surface, rest days, site; National Weather Service kickoff forecast: OK.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 12"
+  },
+  {
+   "phase": 13,
+   "name": "Timestamped book prices",
+   "status": "PARTIAL",
+   "packet_status": "PARTIAL",
+   "filled": [
+    "books.markets",
+    "odds: FRESH",
+    "four_book_prices: FRESH"
+   ],
+   "missing": [],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [
+    "true opening line"
+   ],
+   "packet_detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, player props. No FTN model, no true opening line.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 13"
+  },
+  {
+   "phase": 14,
+   "name": "Projection and simulation (100k)",
+   "status": "NOT_YET",
+   "packet_status": "PARTIAL_RESEARCH_ONLY",
+   "filled": [
+    "team_projection"
+   ],
+   "missing": [],
+   "stale": [],
+   "gap": [],
+   "not_yet": [
+    "100k entry point refused: G4: play_by_play MISSING: 'sources.pbp': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: rosters MISSING: 'sources.rosters': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: depth_charts MISSING: 'sources.depth_charts': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: snap_counts MISSING: 'sources.snap_counts': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: ftn_charting MISSING: 'sources.ftn': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: pfr_defense MISSING: 'sources.pfr_def': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: official_injuries MISSING: 'sources.injuries': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: ngs_passing MISSING: 'sources.ngs_passing': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: ngs_receiving MISSING: 'sources.ngs_receiving': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G4: ngs_rushing MISSING: 'sources.ngs_rushing': UNKNOWN_NO_SOURCE_TIMESTAMP: release lookup failed: HTTPError: HTTP Error 403: rate limit exceeded; G5: phase 2 (Player identity and position) is MISSING; G5: phase 3 (Verified player game history) is MISSING; G5: phase 4 (Role, snaps, routes, opportunity) is MISSING; G5: phase 5 (Team offense/defense baselines) is MISSING; G5: phase 7 (Coverage structure and shell) is MISSING; G5: phase 8 (Defender assignment and explosive allowance) is MISSING; G5: phase 9 (QB pressure, blitz, scramble) is MISSING; G5: phase 10 (Offensive line, pass rush, coaching) is MISSING; G5: phase 11 (Injury and depth chart) is MISSING"
+   ],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Period-engine team scores; player baselines. Not the three-model consensus; not validated.",
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 14"
+  },
+  {
+   "phase": 15,
+   "name": "Final inactive pregame freeze",
+   "status": "AUTO",
+   "packet_status": "PENDING",
+   "filled": [
+    "official_inactives: Both clubs' official Inactives articles pulled after T-90. (source: {'PIT': 'https://www.steelers.com/news/steelers-inactives-for-week-14-at-jacksonville', 'JAX': 'https://www.jaguars.com/news/in-and-out-2026-week-14-tuten-active-washington-inactive-for-jaguars-vs-steelers'}; pulled 2026-12-15T00:01:54+00:00)"
+   ],
+   "missing": [],
+   "stale": [],
+   "gap": [],
+   "not_yet": [],
+   "not_available_from_free_sources": [],
+   "packet_detail": "Inactives post about 90 minutes before kickoff. Re-run or check them by hand before any final call.",
+   "phase15": {
+    "status": "AUTO",
+    "source": "club official site 'Inactives' article (phase15/official_inactives.py); ESPN/wire not used",
+    "source_urls": {
+     "PIT": "https://www.steelers.com/news/steelers-inactives-for-week-14-at-jacksonville",
+     "JAX": "https://www.jaguars.com/news/in-and-out-2026-week-14-tuten-active-washington-inactive-for-jaguars-vs-steelers"
+    },
+    "pull_utc": "2026-12-15T00:01:54+00:00",
+    "pull_et": "2026-12-14 07:01 PM ET",
+    "published_utc": {
+     "PIT": "2026-12-14T23:47:23.606000+00:00",
+     "JAX": "2026-12-14T23:45:37.735000+00:00"
+    },
+    "file": "phase15/inactives/2026_14_PIT_JAX/inactives_20261215T000154Z.json",
+    "kickoff_utc": "2026-12-15T01:15:00+00:00",
+    "posts_utc": "2026-12-14T23:45:00+00:00",
+    "checked_utc": "2026-12-15T00:33:59+00:00",
+    "inactives": {
+     "PIT": [
+      "Jacoby Windmon",
+      "Brandin Echols",
+      "Jack Sawyer",
+      "Drew Allar",
+      "Eli Heidenreich",
+      "Kaden Wetjen"
+     ],
+     "JAX": [
+      "Parker Washington",
+      "Bhayshul Tuten",
+      "Albert Regis",
+      "Brian Thomas Jr.",
+      "Bryan Thomas Jr.",
+      "C.J. Williams",
+      "Chris Rodriguez Jr.",
+      "Jalen Huskey",
+      "Kaevon Merriweather",
+      "Brenton Strange",
+      "Robert Hainsey",
+      "Jessie Bates",
+      "Jordan Davis",
+      "Antonio Johnson",
+      "Montaric Brown",
+      "Ross Matiscik",
+      "Eric Murray",
+      "Quinn Ewers"
+     ]
+    },
+    "reason": "Both clubs' official Inactives articles pulled after T-90."
+   },
+   "command": "python -m pipeline.phases --game 2026_14_PIT_JAX --phase 15"
+  }
+ ],
+ "summary": {
+  "AUTO": 2,
+  "MISSING": 10,
+  "NOT_YET": 1,
+  "PARTIAL": 2
+ }
+}

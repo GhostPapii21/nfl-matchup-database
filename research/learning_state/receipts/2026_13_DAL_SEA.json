@@ -1,11 +1,14 @@
 {
  "game_id": "2026_13_DAL_SEA",
- "written_at": "2026-12-14T21:25:00Z",
+ "written_at": "2026-12-15T12:18:37Z",
  "official_final_verified": true,
  "final_source": "nflverse_schedule_result (recovery)",
  "play_by_play_ingested": true,
  "gamebook_ingested": true,
- "projections_graded": true,
+ "projections_graded": false,
+ "projection_review_complete": false,
+ "forecast_records_available": 0,
+ "forecast_records_graded": 0,
  "breakdown_written": true,
  "defense_role_cards_updated": true,
  "usage_reliance_updated": true,
@@ -21,13 +24,13 @@
  "external_analyst_film_verified": false,
  "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
  "numeric_adaptations_promoted": false,
- "durable_store_continuity": "FAIL",
+ "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-14T21:21:48Z",
+  "at": "2026-12-15T12:16:43Z",
   "token_present": true,
-  "restart_persistence": "UNPROVEN: no earlier save from this environment yet",
-  "render_to_github": "UNPROVEN: no save from render has reached this environment"
+  "restart_persistence": "PASS: my last save 2026-12-14T22:07:23Z had 54 lessons / 29 games; restored 54 / 29",
+  "render_to_github": "PASS: read render's save from 2026-12-15T12:01:04Z (54 lessons, 29 games)"
  },
  "projection_ready": false,
  "production_ready": false,
@@ -38,6 +41,8 @@
   ]
  },
  "outstanding_evidence_gaps": [
+  "projections_graded",
+  "projection_review_complete",
   "official_video_discovered",
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -46,19 +51,20 @@
   "projection_ready",
   "production_ready"
  ],
+ "statistical_learning_status": "PARTIAL",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "d12b3dde83f269b682025279380b6a3ef79f581e2765764f6b5e6244d435bfa3",
-   "7d079e42272237b2abe932ce6e8a09890a4c33fc1f114560332d369b8415a242"
+   "328e31b4a02e26a9ac64aa33e452c4bf321d55a98fb87ecabbdea0fe4f97ef53",
+   "4109351d76314df577ae3fc6cc07e21930576b54f2a94de551ae5f3a2f0af39c"
   ],
-  "evidence_hash": "aa051ff8000182fc78a481f8d20df7b4d354f1fb154389a7bd3688f02e17c773",
-  "journal_digest": "41d2f0046b932329c5d91991fef5b48e6a1c8c7a2669b41295d77c6569003e57",
+  "evidence_hash": "e74eb86d6557fbcdb0d46074abac2a043f78652e5b3ae7630f7a805d774c4104",
+  "journal_digest": "60a831fe8d5c87ceacc7cb9d6518b75d7cbc816206eeb46e74d1c19bd2786976",
   "available_at": "2026-12-14T21:22:29Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "STATS_COMPLETE_FILM_PENDING"
+ "learning_status": "PARTIAL"
 }
