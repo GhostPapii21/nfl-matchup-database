@@ -95,7 +95,7 @@ Two research-only notes are added to `research/learning_memory/research_intake/s
 
 ## Execution and acceptance
 
-- Native bundled workflow was attempted with an explicit pregame as-of (2026-12-15 12:00 ET) and 100,000 trials. It stopped before simulation with `ValueError: Unreviewed code/spec/config inventory change` from `workflow_control.contract.verify_lock()`. The locked inventory was not bypassed or modified.
+- The current workspace's bundled `outputs/nfl.py` workflow was attempted with an explicit pregame as-of (2026-12-15 12:00 ET) and 100,000 trials. It stopped before simulation with `ValueError: Unreviewed code/spec/config inventory change` from `workflow_control.contract.verify_lock()`. This is a separate local workflow checkout, not a run against this GitHub branch; the lock was not bypassed or modified.
 - No MC/GR/third independent family execution receipt was produced for this study. Bias is not counted as an independent family. No simulation, market probability or outcome is fabricated.
 - The research artifacts are data-only; repository CI is the required validation. Production readiness remains false.
 - Branch: `research/sf-lac-receiver-redistribution-20261215`, based on main `6bf87f974937edd9b826236a67d94270413ef8cf`.
