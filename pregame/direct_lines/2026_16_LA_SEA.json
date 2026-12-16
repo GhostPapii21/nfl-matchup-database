@@ -1,6 +1,6 @@
 {
  "game_id": "2026_16_LA_SEA",
- "retrieved_utc": "2026-12-15T19:53:36+00:00",
+ "retrieved_utc": "2026-12-16T06:48:00+00:00",
  "source": "book websites' public JSON (unofficial)",
  "rows": [
   {
@@ -29,8 +29,8 @@
    "player": null,
    "side": "Los Angeles Rams",
    "line": 0.0,
-   "american": 168,
-   "break_even": 0.3731,
+   "american": 176,
+   "break_even": 0.3623,
    "mname": "Moneyline"
   },
   {
@@ -39,8 +39,8 @@
    "player": null,
    "side": "Seattle Seahawks",
    "line": 0.0,
-   "american": -200,
-   "break_even": 0.6667,
+   "american": -210,
+   "break_even": 0.6774,
    "mname": "Moneyline"
   },
   {
@@ -49,8 +49,8 @@
    "player": null,
    "side": "Los Angeles Rams",
    "line": 4.5,
-   "american": -115,
-   "break_even": 0.5349,
+   "american": -110,
+   "break_even": 0.5238,
    "mname": "Spread"
   },
   {
@@ -59,8 +59,8 @@
    "player": null,
    "side": "Seattle Seahawks",
    "line": -4.5,
-   "american": -105,
-   "break_even": 0.5122,
+   "american": -110,
+   "break_even": 0.5238,
    "mname": "Spread"
   },
   {
@@ -68,9 +68,9 @@
    "market": "spread",
    "player": null,
    "side": "LA",
-   "line": 1.5,
-   "american": -120,
-   "break_even": 0.5455,
+   "line": 4.5,
+   "american": -110,
+   "break_even": 0.5238,
    "reference_only": true,
    "public": {
     "tickets_pct": 43,
@@ -79,226 +79,310 @@
   },
   {
    "book": "consensus",
+   "market": "spread",
+   "player": null,
+   "side": "SEA",
+   "line": -4.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 57,
+    "money_pct": 65
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 40.5,
+   "american": -114,
+   "break_even": 0.5327,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 67
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 40.5,
+   "american": -114,
+   "break_even": 0.5327,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 33
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "moneyline",
+   "player": null,
+   "side": "SEA",
+   "line": null,
+   "american": -215,
+   "break_even": 0.6825,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 51,
+    "money_pct": 45
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "moneyline",
+   "player": null,
+   "side": "LA",
+   "line": null,
+   "american": 178,
+   "break_even": 0.3597,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 49,
+    "money_pct": 55
+   }
+  },
+  {
+   "book": "open",
+   "market": "spread",
+   "player": null,
+   "side": "SEA",
+   "line": -1.5,
+   "american": -105,
+   "break_even": 0.5122,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "spread",
+   "player": null,
+   "side": "LA",
+   "line": 1.5,
+   "american": -115,
+   "break_even": 0.5349,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 46.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 46.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "moneyline",
+   "player": null,
+   "side": "SEA",
+   "line": null,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "moneyline",
+   "player": null,
+   "side": "LA",
+   "line": null,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "draftkings",
+   "market": "spread",
+   "player": null,
+   "side": "SEA",
+   "line": -4.5,
+   "american": -108,
+   "break_even": 0.5192,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 57,
+    "money_pct": 65
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "spread",
+   "player": null,
+   "side": "LA",
+   "line": 4.5,
+   "american": -111,
+   "break_even": 0.5261,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 43,
+    "money_pct": 35
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 40.5,
+   "american": -117,
+   "break_even": 0.5392,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 33
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 40.5,
+   "american": -102,
+   "break_even": 0.505,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 67
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "moneyline",
+   "player": null,
+   "side": "SEA",
+   "line": null,
+   "american": -232,
+   "break_even": 0.6988,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 51,
+    "money_pct": 45
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "moneyline",
+   "player": null,
+   "side": "LA",
+   "line": null,
+   "american": 192,
+   "break_even": 0.3425,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 49,
+    "money_pct": 55
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "spread",
+   "player": null,
+   "side": "LA",
+   "line": 4.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 43,
+    "money_pct": 35
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "spread",
+   "player": null,
+   "side": "SEA",
+   "line": -4.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 57,
+    "money_pct": 65
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 40.5,
+   "american": -114,
+   "break_even": 0.5327,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 67
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 40.5,
+   "american": -107,
+   "break_even": 0.5169,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 33
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "moneyline",
+   "player": null,
+   "side": "LA",
+   "line": null,
+   "american": 185,
+   "break_even": 0.3509,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 49,
+    "money_pct": 55
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "moneyline",
+   "player": null,
+   "side": "SEA",
+   "line": null,
+   "american": -230,
+   "break_even": 0.697,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 51,
+    "money_pct": 45
+   }
+  },
+  {
+   "book": "betmgm",
    "market": "spread",
    "player": null,
    "side": "SEA",
    "line": -1.5,
    "american": 100,
    "break_even": 0.5,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 57,
-    "money_pct": 65
-   }
-  },
-  {
-   "book": "consensus",
-   "market": "total",
-   "player": null,
-   "side": "Under",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 68,
-    "money_pct": 67
-   }
-  },
-  {
-   "book": "consensus",
-   "market": "total",
-   "player": null,
-   "side": "Over",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 32,
-    "money_pct": 33
-   }
-  },
-  {
-   "book": "consensus",
-   "market": "moneyline",
-   "player": null,
-   "side": "SEA",
-   "line": null,
-   "american": -115,
-   "break_even": 0.5349,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 51,
-    "money_pct": 45
-   }
-  },
-  {
-   "book": "consensus",
-   "market": "moneyline",
-   "player": null,
-   "side": "LA",
-   "line": null,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 49,
-    "money_pct": 55
-   }
-  },
-  {
-   "book": "open",
-   "market": "spread",
-   "player": null,
-   "side": "SEA",
-   "line": -1.5,
-   "american": -105,
-   "break_even": 0.5122,
-   "reference_only": true
-  },
-  {
-   "book": "open",
-   "market": "spread",
-   "player": null,
-   "side": "LA",
-   "line": 1.5,
-   "american": -115,
-   "break_even": 0.5349,
-   "reference_only": true
-  },
-  {
-   "book": "open",
-   "market": "total",
-   "player": null,
-   "side": "Under",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
-  },
-  {
-   "book": "open",
-   "market": "total",
-   "player": null,
-   "side": "Over",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
-  },
-  {
-   "book": "open",
-   "market": "moneyline",
-   "player": null,
-   "side": "SEA",
-   "line": null,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
-  },
-  {
-   "book": "open",
-   "market": "moneyline",
-   "player": null,
-   "side": "LA",
-   "line": null,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
-  },
-  {
-   "book": "draftkings",
-   "market": "spread",
-   "player": null,
-   "side": "SEA",
-   "line": -1.5,
-   "american": -115,
-   "break_even": 0.5349,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 57,
-    "money_pct": 65
-   }
-  },
-  {
-   "book": "draftkings",
-   "market": "spread",
-   "player": null,
-   "side": "LA",
-   "line": 1.5,
-   "american": -105,
-   "break_even": 0.5122,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 43,
-    "money_pct": 35
-   }
-  },
-  {
-   "book": "draftkings",
-   "market": "total",
-   "player": null,
-   "side": "Over",
-   "line": 47.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 32,
-    "money_pct": 33
-   }
-  },
-  {
-   "book": "draftkings",
-   "market": "total",
-   "player": null,
-   "side": "Under",
-   "line": 47.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 68,
-    "money_pct": 67
-   }
-  },
-  {
-   "book": "draftkings",
-   "market": "moneyline",
-   "player": null,
-   "side": "SEA",
-   "line": null,
-   "american": -130,
-   "break_even": 0.5652,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 51,
-    "money_pct": 45
-   }
-  },
-  {
-   "book": "draftkings",
-   "market": "moneyline",
-   "player": null,
-   "side": "LA",
-   "line": null,
-   "american": 110,
-   "break_even": 0.4762,
-   "reference_only": false,
-   "public": {
-    "tickets_pct": 49,
-    "money_pct": 55
-   }
-  },
-  {
-   "book": "betmgm",
-   "market": "spread",
-   "player": null,
-   "side": "SEA",
-   "line": -1.5,
-   "american": 100,
-   "break_even": 0.5,
    "reference_only": false,
    "public": {
     "tickets_pct": 57,
@@ -380,9 +464,9 @@
    "market": "spread",
    "player": null,
    "side": "SEA",
-   "line": -1.5,
-   "american": -105,
-   "break_even": 0.5122,
+   "line": -4.5,
+   "american": -110,
+   "break_even": 0.5238,
    "reference_only": false,
    "public": {
     "tickets_pct": 57,
@@ -394,9 +478,9 @@
    "market": "spread",
    "player": null,
    "side": "LA",
-   "line": 1.5,
-   "american": -115,
-   "break_even": 0.5349,
+   "line": 4.5,
+   "american": -110,
+   "break_even": 0.5238,
    "reference_only": false,
    "public": {
     "tickets_pct": 43,
@@ -408,9 +492,9 @@
    "market": "total",
    "player": null,
    "side": "Over",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 40.5,
+   "american": -111,
+   "break_even": 0.5261,
    "reference_only": false,
    "public": {
     "tickets_pct": 32,
@@ -422,9 +506,9 @@
    "market": "total",
    "player": null,
    "side": "Under",
-   "line": 46.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 40.5,
+   "american": -109,
+   "break_even": 0.5215,
    "reference_only": false,
    "public": {
     "tickets_pct": 68,
@@ -437,8 +521,8 @@
    "player": null,
    "side": "LA",
    "line": null,
-   "american": -105,
-   "break_even": 0.5122,
+   "american": 180,
+   "break_even": 0.3571,
    "reference_only": false,
    "public": {
     "tickets_pct": 49,
@@ -451,8 +535,8 @@
    "player": null,
    "side": "SEA",
    "line": null,
-   "american": -115,
-   "break_even": 0.5349,
+   "american": -220,
+   "break_even": 0.6875,
    "reference_only": false,
    "public": {
     "tickets_pct": 51,
