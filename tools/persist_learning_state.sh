@@ -23,11 +23,11 @@ merge_journal() {  # merge_journal SRC_DIR DEST_DIR
   [ -d "$src" ] || return 0
   while IFS= read -r -d '' f; do
     rel="${f#"$src"/}"
-    mkdir -p "$dest/$(dirname "$rel")"
+    mkdir -p "$dest/$(dirname "$rel")" || return 3
     if [ -f "$dest/$rel" ]; then
-      awk 'NF && !seen[$0]++' "$dest/$rel" "$f" > "$dest/$rel.merge" && mv "$dest/$rel.merge" "$dest/$rel"
+      awk 'NF && !seen[$0]++' "$dest/$rel" "$f" > "$dest/$rel.merge" && mv "$dest/$rel.merge" "$dest/$rel" || return 3
     else
-      cp "$f" "$dest/$rel"
+      cp "$f" "$dest/$rel" || return 3
     fi
   done < <(find "$src" -type f -name '*.jsonl' -not -path '*/leases/*' -print0)
 }
@@ -40,17 +40,56 @@ URL="${LEARNING_STATE_URL:-https://x-access-token:${LEARNING_STATE_TOKEN}@github
 redact() { sed -e "s#${LEARNING_STATE_TOKEN}#***#g" -e 's#x-access-token:[^@]*@#x-access-token:***@#g'; }
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-git clone -q --depth 1 --branch "$BRANCH" "$URL" "$WORK/state" 2>&1 | redact
+# Keep the observed state commit across the separate restore/save processes.
+# A clone at save time alone is not a guard: it can accept a stale local file
+# as a new fast-forward commit after a different writer has updated the branch.
+BASE_FILE=.learning-state-restored-base
+if [ "$MODE" = restore ]; then rm -f "$BASE_FILE" || exit 3; fi
+if git clone -q --depth 1 --branch "$BRANCH" "$URL" "$WORK/state" 2>&1 | redact; then
+  OBSERVED=$(git -C "$WORK/state" rev-parse HEAD) || exit 3
+else
+  # Never confuse authentication/transient clone failures with a missing ref.
+  git ls-remote --exit-code "$URL" "refs/heads/$BRANCH" 2>&1 | redact >/dev/null
+  remote_rc=${PIPESTATUS[0]}
+  if [ "$remote_rc" -ne 2 ]; then
+    echo "LEARNING_PERSIST=STATE_READ_FAILED mode=$MODE branch=$BRANCH"
+    exit 3
+  fi
+  OBSERVED=absent
+fi
 case "$MODE" in
   restore)
     if [ -d "$WORK/state/.git" ]; then
-      for f in "${FILES[@]}"; do [ -f "$WORK/state/$f" ] && mkdir -p "$(dirname "$f")" && cp "$WORK/state/$f" "$f" && echo "LEARNING_RESTORED $f"; done
-      for d in "${DIRS[@]}"; do [ -d "$WORK/state/$d" ] && mkdir -p "$d" && cp -R "$WORK/state/$d/." "$d/" && echo "LEARNING_RESTORED $d/"; done
-      [ -d "$WORK/state/$JOURNAL" ] && merge_journal "$WORK/state/$JOURNAL" "$JOURNAL" && echo "LEARNING_RESTORED $JOURNAL/ (merged)"
+      for f in "${FILES[@]}"; do
+        if [ -f "$WORK/state/$f" ]; then
+          mkdir -p "$(dirname "$f")" && cp "$WORK/state/$f" "$f" || exit 3
+          echo "LEARNING_RESTORED $f"
+        fi
+      done
+      for d in "${DIRS[@]}"; do
+        if [ -d "$WORK/state/$d" ]; then
+          mkdir -p "$d" && cp -R "$WORK/state/$d/." "$d/" || exit 3
+          echo "LEARNING_RESTORED $d/"
+        fi
+      done
+      if [ -d "$WORK/state/$JOURNAL" ]; then
+        merge_journal "$WORK/state/$JOURNAL" "$JOURNAL" || exit 3
+        echo "LEARNING_RESTORED $JOURNAL/ (merged)"
+      fi
     else
       echo "LEARNING_RESTORE=NO_STATE_BRANCH_YET ($BRANCH)"
-    fi ;;
+    fi
+    printf "%s %s %s\n" "$REPO_SLUG" "$BRANCH" "$OBSERVED" > "$BASE_FILE" || exit 3 ;;
   save)
+    if ! read -r RESTORED_REPO RESTORED_BRANCH RESTORED_SHA < "$BASE_FILE" ||
+        [ "$RESTORED_REPO" != "$REPO_SLUG" ] || [ "$RESTORED_BRANCH" != "$BRANCH" ]; then
+      echo "LEARNING_PERSIST=RESTORE_REQUIRED branch=$BRANCH"
+      exit 3
+    fi
+    if [ "$RESTORED_SHA" != "$OBSERVED" ]; then
+      echo "LEARNING_PERSIST=STALE_RESTORE branch=$BRANCH restored=$RESTORED_SHA observed=$OBSERVED"
+      exit 3
+    fi
     if [ ! -d "$WORK/state/.git" ]; then
       mkdir -p "$WORK/state" && git -C "$WORK/state" init -q && git -C "$WORK/state" checkout -q -b "$BRANCH"
       git -C "$WORK/state" remote add origin "$URL"
@@ -64,7 +103,7 @@ case "$MODE" in
       fi
     done
     # SQLite and leases are rebuildable/local; share only the append-only journal records.
-    merge_journal "$JOURNAL" "$WORK/state/$JOURNAL"
+    merge_journal "$JOURNAL" "$WORK/state/$JOURNAL" || exit 3
     find "$WORK/state/$JOURNAL" -type d -name leases -prune -exec rm -rf {} + 2>/dev/null || true
     git -C "$WORK/state" add -A
     if git -C "$WORK/state" diff --cached --quiet; then echo "LEARNING_PERSIST=UNCHANGED"; exit 0; fi
@@ -74,6 +113,8 @@ case "$MODE" in
     printf '%s\n' "$PUSH_LOG" | redact
     if [ "$PUSH_RC" -eq 0 ]; then
       echo "LEARNING_PERSIST=PUSHED branch=$BRANCH"
+      # No second save may reuse the pre-save baseline.
+      rm -f "$BASE_FILE"
     elif printf '%s' "$PUSH_LOG" | grep -qiE "authentication failed|permission|403|denied|invalid username or token"; then
       # The repo is public, so restore (clone) works without a valid token; only the push proves write access.
       echo "LEARNING_PERSIST=AUTH_FAILED branch=$BRANCH (LEARNING_STATE_TOKEN cannot write: needs a fine-grained token for this repo with Contents read and write)"

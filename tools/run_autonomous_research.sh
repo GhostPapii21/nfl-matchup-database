@@ -4,7 +4,7 @@ export PYTHONPATH="$PWD"
 python -m tools.phase1_film_gamebook_learning || exit 5
 OUT=$(mktemp -d)
 python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py tests/test_positional_memory.py || exit 1
-bash tools/persist_learning_state.sh restore
+bash tools/persist_learning_state.sh restore || exit 7
 python -m tools.verify_durable_store check --env render
 python -m tools.verify_durable_store stalled
 python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json || exit 6
@@ -13,7 +13,7 @@ python -m tools.verify_durable_store mark --env render
 # Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID); saved to data/learning-state with the journal.
 python -m ghost6 continuity-marker || echo "GHOST6_MARKER_FAILED"
 python -m ghost6 health >/dev/null 2>&1 || echo "GHOST6_HEALTH_FAILED"
-bash tools/persist_learning_state.sh save
+bash tools/persist_learning_state.sh save || exit 7
 python -m pytest -q engines/sim_v7/tests || exit 2
 python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4
 SLATE=$(TZ=America/New_York date +%F)
