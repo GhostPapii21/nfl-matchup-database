@@ -9,6 +9,7 @@ film text never enters a forecast.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -183,6 +184,16 @@ def _pass_tackles(pbp_rows, visitor, home, positions):
             elif yards <= 9:
                 bucket["short"] += 1
     return counts, {"band_20_40": band, "named_tackler_20_40": named, "by_receiver_position": explosive_by_position}
+
+
+def gamebook_source_digest(root):
+    """Bind new research receipts to the parsed gamebook inventory."""
+    root = Path(root)
+    files = sorted(root.glob("wk*/2026_*/parsed/*.csv"))
+    if not files:
+        raise ValueError("no parsed gamebook sources")
+    return digest([[p.relative_to(root).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()]
+                   for p in files])
 
 
 def load_gamebooks(root):
@@ -367,6 +378,8 @@ def score_signal(rows, signal_id):
                         "split": "holdout" if week in hold_weeks else "train",
                         "applicable": signal > 0,
                         "y": y,
+                        # Outcome-only audit evidence, not passed into any forecast feature.
+                        "revision_outcomes": {r["game_id"]: r["stat"] for r in [*prior, game]},
                         "baseline_p": 0.5,
                         "shift": shift,
                         "brier_baseline": (0.5 - y) ** 2,
@@ -625,8 +638,16 @@ def load_source_revisions(path):
     document = json.loads(path.read_text())
     if document.get("schema") != "gamebook-source-revision/1" or document.get("historical_grades_mutated") is not False:
         raise ValueError(f"unrecognised source revision registry: {path}")
-    return {entry["forecast_identity"]: dict(entry, revision_id=document["revision_id"])
-            for entry in document["entries"] if entry.get("verdict") == "corrected_outcome_confirmed"}
+    entries = {}
+    seen = set()
+    for entry in document["entries"]:
+        identity = entry["forecast_identity"]
+        if identity in seen:
+            raise ValueError("duplicate source revision identity: " + identity)
+        seen.add(identity)
+        if entry.get("verdict") == "corrected_outcome_confirmed":
+            entries[identity] = dict(entry, revision_id=document["revision_id"])
+    return entries
 
 
 def _preserved_conflict(doc, row, signal_id, revisions):
@@ -646,7 +667,21 @@ def _preserved_conflict(doc, row, signal_id, revisions):
     entry = revisions.get(identity)
     if entry is None:
         return False
-    if entry["historical_outcome"] != found[0]["outcome"] or entry["corrected_outcome"] != row["y"]:
+    grade, diagnosis, receipt = found
+    values = entry.get("values") or []
+    evidence = {v["game_id"]: v["book_final"] for v in values}
+    if (entry.get("historical_outcome") != grade["outcome"]
+            or entry.get("corrected_outcome") != row["y"]
+            or entry.get("independent_outcome_nflverse") != row["y"]
+            or entry.get("historical_outcome_reproduced_by_legacy_parser") is not True
+            or entry.get("game_id") != row["game_id"]
+            or entry.get("recall_id") != grade["recall_id"]
+            or not receipt or receipt.get("recall_id") != grade["recall_id"]
+            or entry.get("historical_forecast_hash") != grade["forecast_hash"]
+            or not diagnosis or diagnosis.get("forecast_hash") != grade["forecast_hash"]
+            or len(values) < 2 or len(values) != len(evidence)
+            or not all(v["book_final"] == v["nflverse"] for v in values)
+            or evidence != row.get("revision_outcomes")):
         raise ValueError("source revision does not match the ledger or the rebuilt book: " + identity)
     return True
 

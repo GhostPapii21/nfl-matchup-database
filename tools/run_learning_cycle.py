@@ -36,7 +36,7 @@ from engines.learning_memory import (
     recurring,
     save,
 )
-from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks, load_source_revisions
+from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, gamebook_source_digest, learn_gamebooks, load_source_revisions
 from engines.film_archive import learning_access
 from engines.film_analyze import analysis_summary
 from engines.film_watch import watch_pending, watch_status
@@ -195,7 +195,7 @@ def _run_locked(ledger_path, stats_path, url):
         trial = copy.deepcopy(doc)
         revisions = load_source_revisions(SOURCE_REVISIONS)
         try:
-            gamebooks = learn_gamebooks(trial, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12",
+            gamebooks = learn_gamebooks(trial, GAMEBOOK_ROOT, FILM_PATH, source_sha=gamebook_source_digest(GAMEBOOK_ROOT),
                                         revisions=revisions)
         except ValueError as exc:
             if "immutable grade mutation" not in str(exc):

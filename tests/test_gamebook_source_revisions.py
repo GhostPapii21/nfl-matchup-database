@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from engines.gamebook_intelligence import grade_learned_rows, load_source_revisions
+from engines.gamebook_intelligence import gamebook_source_digest, grade_learned_rows, load_source_revisions
 from engines.learning_memory import forecast_identity, load
 
 REGISTRY = Path(__file__).resolve().parents[1] / "data/gamebooks/source_revisions/2026_gamebook_scope_v2.json"
@@ -22,7 +22,7 @@ def _row(game_id, kickoff, y, player="ATL:Bi.Robinson"):
     forecast_at = kickoff.replace("T17:", "T15:")
     return {
         "player_id": player, "week": int(game_id.split("_")[1]), "game_id": game_id, "split": "train",
-        "applicable": True, "y": y, "baseline_p": 0.5, "shift": 0.0,
+        "applicable": True, "y": y, "revision_outcomes": {"2026_01_ATL_PIT": 83, game_id: 72}, "baseline_p": 0.5, "shift": 0.0,
         "features": {"signal_id": SIGNAL, "prior_n": 1, "prior_rate": 4.0, "league_rate": 4.2,
                      "observed_at": kickoff.replace("T17:", "T15:"), "source_hash": "x", "same_game_film": False},
         "forecast_at": forecast_at, "kickoff": kickoff, "engine": "rushing_yards", "subject_role": "rusher",
@@ -56,12 +56,25 @@ def test_unverified_conflict_still_raises(graded):
         grade_learned_rows(doc, {SIGNAL: [dict(old, y=0)]})
 
 
-def test_verified_revision_keeps_the_historical_grade_and_grades_new_games(graded, tmp_path):
+@pytest.mark.parametrize("tampered", [None, "recall_id", "historical_forecast_hash", "independent_outcome_nflverse", "values"])
+def test_verified_revision_keeps_the_historical_grade_and_grades_new_games(graded, tmp_path, tampered):
     doc, old = graded
     before = json.dumps(doc["grades"], sort_keys=True)
     revisions = load_source_revisions(_registry(tmp_path, [{
         "forecast_identity": _identity(old), "historical_outcome": 1, "corrected_outcome": 0,
+        "historical_forecast_hash": doc["grades"][0]["forecast_hash"], "recall_id": doc["grades"][0]["recall_id"],
+        "game_id": old["game_id"], "independent_outcome_nflverse": 0,
+        "historical_outcome_reproduced_by_legacy_parser": True,
+        "values": [{"game_id": gid, "book_final": y, "nflverse": y} for gid, y in old["revision_outcomes"].items()],
         "verdict": "corrected_outcome_confirmed"}]))
+    if tampered:
+        entry = revisions[_identity(old)]
+        entry[tampered] = {"recall_id": "bad", "historical_forecast_hash": "bad",
+                           "independent_outcome_nflverse": 1, "values": []}[tampered]
+        with pytest.raises(ValueError, match="source revision does not match"):
+            grade_learned_rows(doc, {SIGNAL: [dict(old, y=0)]}, revisions)
+        assert json.dumps(doc["grades"], sort_keys=True) == before
+        return
     new_game = _row("2026_14_TB_BAL", "2026-12-13T17:00:00Z", 1, player="BLT:D.Henry")
     out = grade_learned_rows(doc, {SIGNAL: [dict(old, y=0), new_game]}, revisions)
     assert out["historical_grades_preserved_after_verified_revision"] == 1
@@ -107,3 +120,19 @@ def test_committed_registry_evidence_is_complete():
         assert e["historical_outcome"] != e["corrected_outcome"] == e["independent_outcome_nflverse"]
         assert all(v["book_final"] == v["nflverse"] for v in e["values"])
         assert e["values"][-1]["game_id"] == e["game_id"] and len(e["values"]) >= 2
+
+
+def test_duplicate_identity_fails_closed(tmp_path):
+    row = {"forecast_identity": "dup", "verdict": "corrected_outcome_confirmed"}
+    with pytest.raises(ValueError, match="duplicate source revision identity"):
+        load_source_revisions(_registry(tmp_path, [row, row]))
+
+
+def test_new_book_scope_digest_tracks_input_bytes(tmp_path):
+    parsed = tmp_path / "wk14" / "2026_14_MIN_NE" / "parsed"
+    parsed.mkdir(parents=True)
+    source = parsed / "rushing.csv"
+    source.write_text("original")
+    before = gamebook_source_digest(tmp_path)
+    source.write_text("corrected")
+    assert gamebook_source_digest(tmp_path) != before
