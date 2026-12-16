@@ -154,6 +154,7 @@ def saints_lesson(doc291: dict, *, available_at: str, source_ref: str) -> dict:
 
 
 RECONCILED_INTAKES = [
+    "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
     "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
 ]
 
