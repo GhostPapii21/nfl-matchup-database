@@ -73,7 +73,7 @@ The same packet’s aggregate zone ledger reports short-left 70 attempts at 6.27
 | Keenan Allen | Not estimated | Not estimated | Not estimated | Not estimated | Unavailable | Not established | Refresh required | Slot/possession role hypothesis; target redistribution is conditional |
 | Christian McCaffrey | Not estimated | Not estimated | Not estimated | Not estimated | Backfield role is known; route data unavailable | LAC RB receiving allowance is lower in packet | Refresh required | Receiving back outlet; shared opportunity with rushing must be modeled jointly |
 
-No numeric target/yardage forecasts are asserted because the currently available packet is not an authenticated player-level simulation receipt, final injury/inactive status is not yet known, and this research branch does not establish paired MC/GR distributions. Monday injury estimates in the packet are not final official designations. Indoor venue means outdoor precipitation/wind is not an on-field modifier for this game.
+The initial qualitative board below remains conditional. Native MC/GR research distributions were subsequently generated and are summarized in the execution supplement. Final injury/inactive status is not yet known. Monday injury estimates in the packet are not final official designations. Indoor venue means outdoor precipitation/wind is not an on-field modifier for this game.
 
 ### Personnel scenarios
 
@@ -91,14 +91,15 @@ The existing `analytics/learning_blueprint.py` can construct aggregate QB/defens
 
 ## Learning-loop disposition
 
-Two research-only notes are added to `research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json`. They preserve (1) the multi-cause, uncertainty-aware paired-game finding and (2) the limited LAC TE-allowance signal with counterexamples and applicability caveats. They carry no production numerical weight. The existing `engines/matchup_recall.py` selects research intake notes when a note's team list intersects the matchup teams; thus this SF/LAC note is discoverable for the SF–LAC matchup (and may also be recalled for a future matchup involving either team). This is recall availability, not proof that native simulation consumed it or changed a forecast. Promotion requires complete player-level evidence and independent chronological validation.
+Twelve sourced research notes are ingested through the native Ghost6 memory interface as quarantined, zero-weight records. Repeated ingestion deduplicates. The protected SIM V7 entry point retrieves the notes subject to both availability and record-time cutoffs. The final explanatory-consumer check writes applicable current-opponent context and historical counterexamples into the native matchup report. These notes are not validated numerical adaptations. The detailed evidence and limitations remain attached to each note.
 
 ## Execution and acceptance
 
-- The current workspace's bundled `outputs/nfl.py` workflow was attempted with an explicit pregame as-of (2026-12-15 12:00 ET) and 100,000 trials. It stopped before simulation with `ValueError: Unreviewed code/spec/config inventory change` from `workflow_control.contract.verify_lock()`. This is a separate local workflow checkout, not a run against this GitHub branch; the lock was not bypassed or modified.
-- No MC/GR/third independent family execution receipt was produced for this study. Bias is not counted as an independent family. No simulation, market probability or outcome is fabricated.
-- The research artifacts are data-only; repository CI is the required validation. Production readiness remains false.
-- Branch: `research/sf-lac-receiver-redistribution-20261215`, based on main `6bf87f974937edd9b826236a67d94270413ef8cf`.
+The native research runs used the protected SIM V7 CLI with frozen board inputs, seed 20261129, and a pre-kickoff cutoff. The official NFL schedule capture confirms the kickoff at 2026-12-18 01:15 UTC. Seven personnel configurations ran at commit 7481c836cef4298023daa56c9b9468c2d2ae1cd8, followed by a baseline run at 2be1fae0759ab300d770ae066f60d87e9a4e4eb8 to verify explanatory consumption. Each run retained 100,000 draws per primary script for MC and GR, plus 100,000 per method in the separately reported residual bucket. The three primary scripts are favorite_controls, competitive and underdog_chases. Across the seven distinct configurations this is 2.1 million primary accepted trials per method, plus 700,000 residual draws per method. The extra explanatory baseline adds 300,000 primary and 100,000 residual per method.
+
+Bias refused calibration eligibility. It is a recalibration layer, not an independent simulation family. Its missing exact-engine chronological calibration evidence remains a blocker. The source board is research-only and not a refreshed injury clearance. No production promotion is made. Raw minus retained draws includes nonmatching and surplus draws; the engine does not separately report invalid-draw counts.
+
+The [native run audit](native_run_audit.json) contains per-cell counts, seeds, hashes, player distributions, scenario inputs, recall IDs and refusal reasons. Compressed original native JSON files are under `native_runs/`. The latest baseline contains the actual recalled-research reasoning in `meta.matchup_intelligence.recalled_research_context`. Code and targeted tests cover this consumer and the GR inactive-opportunity redistribution repair. No validated numerical effect of these research notes is asserted.
 
 ## Source manifest
 
@@ -109,38 +110,54 @@ Two research-only notes are added to `research/learning_memory/research_intake/s
 - Week 15 matchup release: [Chargers](https://static.clubs.nfl.com/image/upload/chargers/o34ausog4iya8v64jdc5).
 
 
-## Correction: defense-first receiver-role matchup review
+## Defense-first comparison: full available Weeks 1–14
 
-This section addresses the missing comparison directly: first characterize what each defense had allowed **before the 49ers played it**, then compare that with the 49ers' pregame role labels and the official result. It does not use the defense's later Week 13/14 profile to pretend those later results were known earlier.
+The table distinguishes the **pregame** sample (strictly before the relevant SF game) from the **retrospective** W1–14 sample. Role ranks are prior usage proxies, not verified depth-chart assignments or alignment. YPT is receiving yards per target. The source CSV lacks a complete player-by-alignment/route/coverage join. Separate Sharp team-level slot/outside snapshots stop at W8 and cannot establish specific player alignments. See [the full role audit](defense_role_audit_w1_14.json) for counts, direction splits, league comparisons and source hash.
 
-**Role definitions:** the archived weekly role ledger ranks active roster receivers by prior season-to-date target share. It is a usage proxy, not a verified weekly depth chart. The separate team snapshots group receivers by aDOT buckets. Those labels do not prove slot/outside alignment. Slot/outside rates below are separate team-level Sharp Football snapshots; they are not player-to-alignment joins. The defense-role card is [here](https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/defense_role_cards/cards_2026_wk13.json), its pregame role inputs are [here](https://github.com/GhostPapii21/nfl-matchup-database/blob/main/research/defense_role_cards/pregame_roles_2026.csv), and the archived Weeks 1-8 team snapshots are [DAL](https://github.com/GhostPapii21/nfl-matchup-database/blob/main/data/redistributable/teams/DAL.json), [SEA](https://github.com/GhostPapii21/nfl-matchup-database/blob/main/data/redistributable/teams/SEA.json), and [MIN](https://github.com/GhostPapii21/nfl-matchup-database/blob/main/data/redistributable/teams/MIN.json).
+| Defense | Pregame games | Pregame WR1 / WR2 / WR3 / TE1 YPT | W1–14 games | W1–14 WR1 / WR2 / WR3 / TE1 YPT | Interpretation |
+|---|---:|---|---:|---|---|
+| DAL | 9 | 7.29 / 7.87 / 9.95 / 6.32 | 13 | 7.88 / 9.92 / 9.48 / 6.84 | Secondary roles productive; Allen and CMC contributed, Evans inactive. |
+| MIN | 9 | 8.08 / 6.69 / 8.19 / 6.73 | 13 | 9.44 / 5.26 / 8.17 / 7.0 | Evans led despite the WR2 role signal; counterexample. |
+| SEA | 10 | 7.1 / 7.06 / 4.06 / 5.79 | 13 | 7.33 / 6.91 / 4.41 / 5.95 | Equal targets for Evans and Samuel; Samuel converted more. QB and health changed. |
+| LA | 12 | 7.57 / 7.2 / 8.38 / 5.57 | 13 | 7.49 / 7.54 / 8.47 / 5.54 | WR3 efficiency high; Samuel was WR2, with 52 of 80 yards on one catch. |
+| LAC | 13 | 8.23 / 8.45 / 12.56 / 9.62 | 13 | 8.23 / 8.45 / 12.56 / 9.62 | TE and WR3 allowed high YPT; Kittle is a role-level candidate, not a proven edge. |
 
-### Pregame defensive profile versus the 49ers result
+### What is and is not proven
 
-| Opponent / cutoff used | What the defense profile said before SF | SF player role / actual result | Matchup read |
-|---|---|---|---|
-| **Dallas, W10** — archived DAL team snapshot covers W1-8 only (the snapshot ends before the Dallas game; W9 is missing) | Strongest signal was **secondary WR roles and slot/intermediate production**: WR2 allowed 10.77 yards/target (31 targets; +2.57 vs league); WR3+ 8.79 (47; +1.12). Sharp snapshot: slot 11.8 YPT vs outside 7.4. Intermediate 8-13 aDOT: 9.06 YPT (+1.10); deep: 8.19 (-0.75). | Evans was inactive. Pregame role ledger has Samuel as WR1 for W10 after his missed games, and Allen as WR5/newly added. Official result: Samuel 3-31 on 3 targets; Allen 5-61 on 7; Kittle 6-74 on 9; McCaffrey 4-161 receiving on 4 targets, including a 74-yard catch. | The **unit-level weakness did not identify the leading SF beneficiary**. The slot/secondary-WR signal did not establish that Samuel or Allen would benefit. Samuel received three targets and Allen seven; their exact alignments are unverified. McCaffrey's 161 is a separate receiving-back result and is dominated by one 74-yard play. No Evans comparison is possible. Because W9 is not in the frozen snapshot and exact game-specific SF alignment is unavailable, confidence is limited. |
-| **Minnesota, W11** — archived MIN snapshot covers W1-8 only (W9-10 are missing) | Best receiver allowance was **WR2**, 10.06 YPT (34 targets; +1.86 vs league), while WR1 was 7.18 (-0.98) and WR3+ 4.87 (-2.80). Deep aDOT bucket was 9.49 YPT (+0.55); deep-middle was 20.64 on only 11 targets (+5.74), while intermediate and short/YAC were below league. | Pregame role ledger: Evans WR1; Samuel WR2. Result: Evans 6-109 on 7 targets; Samuel 3-20 on 4. | This is a **counterexample to a simple role-based prediction**: the stronger pregame role allowance was WR2, but WR1 Evans produced the clear breakout. The small deep-middle sample could be a tactical route hypothesis only if route/direction evidence confirms Evans attacked that lane; it does not. Defense-wide weakness alone did not explain who won the matchup. |
-| **Seattle, W12** — archived SEA snapshot covers W1-8 and therefore includes the earlier W5 SF-Seattle meeting, but lacks W9-11 | Seattle played zone on 90% in the Sharp snapshot; slot allowed 3.8 YPT vs outside 7.5. By pregame role: WR1 5.68 YPT (-2.48 vs league), WR2 8.21 (about league), WR3+ 5.53 (-2.14), TE1 5.41 (-1.98), RB 5.08 (-0.53). By aDOT archetype, deep was 9.24 (+0.30); intermediate 4.57 (-3.39); short/YAC 5.35 (-1.12). **Direct W5 matchup evidence available before W12:** Evans 6-113 on 7; Samuel 2-21 on 3; Kittle 5-24 on 6. | Pregame role ledger: Evans WR1; Samuel WR2; Kittle TE1. W12 result: Evans 2-39 on 8, Samuel 6-87 on 8, Kittle 2-55 on 8. Mac Jones started with Purdy out; Evans was listed questionable with Achilles symptoms. | This was **not a target-share seesaw**: Evans and Samuel had equal target counts. It was a result/efficiency reversal against both Seattle's W1-8 profile and the prior direct meeting, which had favored Evans. Kittle's 55 on 8 also ran against the earlier TE suppression profile. Possible explanations include target quality, quarterback change, health and tactical adjustment. The available evidence does not isolate which. W12 was a counterexample, not confirmation of a Seattle slot weakness. |
-| **LA Rams, W14** — use the as-of-W13 role card (12 games, W1-13 before SF; the W14 card is postgame and is excluded from this pregame profile) | Full pregame role-card season: WR1 39.1 receiving YPG on 5.17 targets, -14.4 yards/game versus those players' own pregame norms; WR2 35.4 on 4.92, -2.3; WR3 29.3 on 3.5, +16.0; TE1 30.2 on 5.42, -18.7; RB1/RB2 were +6.1/+7.2 vs own norms. Last five retained the pattern: WR1 -8.6, WR2 -2.9, WR3 +17.7; TE1 -6.5. | Pregame role ledger: Evans WR1, Samuel WR2, Allen WR3, Kittle TE1. Result: Evans 1-18 on 3; Samuel 6-80 on 8, including a 52-yard catch; Allen 3-29 on 3; Kittle 3-20 on 4; CMC 3-37 on 4. | The Rams' pregame profile said **do not assume production flows to the opponent's WR1 or TE1; WR3 and backs had the better relative production pattern**. It did not specifically predict a WR2 Deebo breakout: the 80 yards were +47 vs Samuel's pregame 33-yard norm, and 52 yards (65%) came on one reception. This was a real opportunity shift (8 targets vs Evans' 3) plus a highly explosive conversion. The defense profile correctly warned against a simple WR1/TE1 assumption, but did not identify Samuel as the beneficiary. |
+Dallas's older Sharp snapshot showed slot 11.8 versus outside 7.4 YPT; Seattle showed slot 3.8 versus outside 7.5; the Rams snapshot showed 7.7 versus 6.2. These are historical team-level splits through W8, not current player-specific tracking. The full role ledger above extends the sample without pretending that role rank equals slot/outside deployment. The Chargers' pregame role ledger has WR3 12.56 YPT on 36 targets and TE1 9.62 on 52, compared with WR1 8.23 on 78. These are unadjusted descriptive rates, not projected target shares.
 
-### What this says about the Evans–Samuel seesaw
+**Conclusion.** Defensive vulnerabilities are useful for identifying plausible receiving roles, but the evidence does not establish that SF intentionally selected a specific receiver to exploit them. Minnesota and Seattle are counterexamples to a simple defense-first selection rule. Seattle had equal targets, while the Rams had an opportunity shift plus one long reception. Personnel, quarterback continuity, injuries and conversion variance remain competing explanations. No current measured coverage assignment or exact route alignment is available to isolate the cause. Kittle's TE role is the clearest role-level LAC hypothesis; receiver-specific certainty is unavailable.
 
-The evidence now supports a more specific conclusion than the earlier box-score-only summary:
+## Native simulation supplement
 
-1. **Dallas:** pregame weakness leaned slot/secondary WR roles; Evans was out; the role signal did not by itself identify Allen over Samuel, and CMC's spike was one long catch.
-2. **Minnesota:** pregame profile leaned WR2, but WR1 Evans was the explosive winner. That is a direct counterexample to “defense vulnerability picks the receiver.”
-3. **Seattle:** pregame data and the previous head-to-head both favored Evans' outcome profile, but W12 had equal targets and Samuel converted far better. This is the clearest production-efficiency reversal; quarterback and Evans health changed.
-4. **Rams:** the W1-13 card warned that WR1/TE1 production was running below player norms while WR3 and backs were outperforming their own norms. W14 shifted targets to Samuel (then WR2), and his total depended heavily on the 52-yard play. The pregame card identified a *role redistribution risk*, not the exact winning player.
+Competitive-script means and receiving-yard P25 / median / P75 from the final explanatory baseline. These are conditional distributions, not betting probabilities or guarantees. The raw archives also contain other scripts and unconditional outputs.
 
-So the seesaw is **partly matchup-related at the defense/role level, but not reliably explained by it at the individual receiver level**. Target allocation and conversion are different mechanisms. The strongest defense-first evidence is Dallas's slot/WR2-3 profile and the Rams' recurring WR3/secondary-role allowance; Seattle's W12 result differs from the prior head-to-head and cannot be attributed to a measured alignment advantage; Minnesota contradicts its WR2 role signal. Injury/availability and quarterback continuity explain important context, but exact causality remains unproven.
+| Player | MC targets | MC receiving yards mean (P25 / P50 / P75) | GR targets | GR receiving yards mean (P25 / P50 / P75) |
+|---|---:|---|---:|---|
+| Mike Evans | 4.10 | 40.7 (13.9 / 33.0 / 59.2) | 4.33 | 53.3 (22.9 / 46.9 / 76.8) |
+| Deebo Samuel Sr. | 2.96 | 23.2 (4.8 / 17.2 / 34.6) | 2.25 | 14.2 (7.0 / 13.0 / 20.9) |
+| Keenan Allen | 3.32 | 28.1 (5.4 / 20.7 / 41.8) | 0.97 | 10.0 (0.0 / 0.0 / 17.0) |
+| George Kittle | 5.26 | 45.6 (19.9 / 39.1 / 64.0) | 6.82 | 60.9 (36.9 / 55.8 / 79.8) |
+| Christian McCaffrey | 3.66 | 25.8 (3.3 / 16.4 / 38.1) | 4.70 | 41.6 (16.0 / 27.9 / 65.8) |
 
-### Alignment and causal limits
+### Personnel sensitivity
 
-The requested slot-versus-outside player correlation remains unverified in the available records. Sharp's Dallas/Seattle values are defense-level splits, not “Mike Evans aligned outside against corner X” joins. The role cards' archetypes use aDOT bands; aDOT is not route type or formation alignment. Official gamebooks establish target/reception/yardage totals, not snap alignment, route family, first read, separation, coverage assignment, bracket rate or catchability. The Rams role card is a prior-usage ranking, with weekly active-roster filtering, not formation alignment. We therefore do **not** relabel Deebo as slot-only or Evans as outside-only for these exact games without tracked alignment data.
+Competitive mean targets. Inactive players are excluded from simulation and displayed as zero workload. Limited means half of the board target weight, a hypothetical scenario. Remaining opportunities are reallocated within the team; it is not a medical forecast.
 
-The historical pregame archive is also uneven: Dallas, Seattle and Minnesota frozen team snapshots stop at Week 8; Weeks 9-11 were not available in those files. Using the later Week13/14 aggregates to fill that gap would leak postgame information into the earlier matchup. For the W14 Rams analysis, the as-of-W13 card legitimately includes W1-13. No W14 Rams results were used to construct its pregame profile.
+| Scenario | Evans MC / GR | Samuel MC / GR |
+|---|---:|---:|
+| board_baseline | 4.10 / 4.33 | 2.96 / 2.25 |
+| evans_limited | 2.06 / 2.07 | 3.25 / 2.00 |
+| evans_inactive | 0.00 / 0.00 | 3.32 / 2.17 |
+| samuel_limited | 4.37 / 4.27 | 1.49 / 0.92 |
+| samuel_inactive | 4.38 / 4.43 | 0.00 / 0.00 |
+| both_limited | 2.08 / 2.07 | 1.50 / 0.92 |
+| both_inactive | 0.00 / 0.00 | 0.00 / 0.00 |
 
-### Learning disposition
+The GR research-only inactive redistribution path was repaired after a diagnostic showed excluded-player opportunities were not being reassigned. Its conservation regression test passes. This does not establish that the numerical models predict the correct beneficiary.
 
-This defense-first audit is retained as a **research-only counterexample bundle**, with zero numerical weight. It should teach the recall layer to retrieve defense role allowances and their counterexamples separately from receiver opportunity and efficiency. It does not license a Rams, Seattle, Dallas or Minnesota adjustment for a different opponent, and it does not validate a slot/outside effect. Production use requires a frozen pregame role/alignment join, sufficient games and chronological out-of-sample lift.
+### Verification and reproduction
+
+The targeted suite passed 17 tests covering role audits, native reasoning recall, chronology, personnel workloads and GR redistribution. The native CLI ran at the two revisions recorded in the audit. The archive files contain native distribution summaries and execution receipts, not every individual trial. No live market price or player-specific coverage assignment was certified.
+
+Use the bundled repository environment and the protected entry point `python -m engines.sim_v7.cli run --game 2026_15_SF_LAC --n 100000 --seed 20261129 --as-of <pre-kickoff-UTC> --out <new-output-directory>`. For a replay of the archived recall, initialize an isolated `GHOST6_STATE_DIR` and ingest the reconciled research through `ghost6.intake.ingest_reconciled_intakes` before the cutoff. The memory record-time guard intentionally excludes later backfills from earlier forecasts. Personnel JSON is embedded in the audit; pass it with `--personnel` for scenario runs. Reproducing the historical receipt IDs requires the original memory snapshot and timestamp.
