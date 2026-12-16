@@ -1,0 +1,73 @@
+{
+ "research_only": true,
+ "projection_ready": false,
+ "written_to_shared_ledger": false,
+ "input_ledger": {
+  "branch": "data/learning-state",
+  "commit": "6449d1f5ccdb5f8f84e092d4d335791bd10f1ee2",
+  "sha256": "284a30c695870147375d6ebe24d3b7d083190d56512f305e02e06904aba87bd4"
+ },
+ "nflverse_file_sha256": "fda65d33948b2503cd624e13507337b75c7ba9889b30020f6c98696fa5eb4195",
+ "output_ledger_sha256": "5ac74b43065018d4a39c92d13d3db5f26d903433226a8a307237d81b07833e2c",
+ "run1": {
+  "status": "RESEARCH_ONLY",
+  "gamebooks_status": "RESEARCH_ONLY",
+  "gamebooks_grading": {
+   "applied_shifts": 437,
+   "film_used_as_pregame_feature": false,
+   "graded_pregame_rows": 7487,
+   "historical_grades_preserved_after_verified_revision": 202,
+   "projection_ready": false,
+   "weather_rows_not_forecast": 384
+  },
+  "source_revision": {
+   "historical_grades_mutated": false,
+   "registry": "data/gamebooks/source_revisions/2026_gamebook_scope_v2.json",
+   "registry_sha256": "bc6df147e12f5b2a1027c51b2d0e09f906fe077585dfb80d88a185b79a86e4ee",
+   "verified_revisions": 202
+  },
+  "added": {
+   "diagnoses": 1424,
+   "grades": 1424,
+   "lessons": 74,
+   "recalls": 1424
+  },
+  "logical_duplicates": 0,
+  "checklist": {
+   "deduplicated": true,
+   "holdout_gate": true,
+   "immutable_linkage": true,
+   "passed": true,
+   "pre_kickoff_only": true,
+   "pre_registered_signals_only": true,
+   "production_weights_locked": true,
+   "projection_ready": false,
+   "recall_not_silent": true,
+   "registered_roles_only": true,
+   "sample_gate": true,
+   "shift_capped": true,
+   "shrinkage_applied": true,
+   "walk_forward_only": true
+  }
+ },
+ "run2_idempotent": {
+  "status": "RESEARCH_ONLY",
+  "added": {
+   "diagnoses": 0,
+   "grades": 0,
+   "lessons": 0,
+   "recalls": 0
+  }
+ },
+ "historical_records_prefix_identical": {
+  "grades": true,
+  "diagnoses": true,
+  "recalls": true,
+  "lessons": true
+ },
+ "new_grades_by_week": {
+  "13": 644,
+  "14": 735,
+  "2-12 (rows first produced by the final-scope parser)": 45
+ }
+}
