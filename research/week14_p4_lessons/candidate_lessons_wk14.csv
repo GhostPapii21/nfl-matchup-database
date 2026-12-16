@@ -1,0 +1,15 @@
+id,type,statement,evidence,production_weight,validated,ghost6_review_required,write_to_permanent_memory
+V1,verified_observation,"In the film-matched clips, the vision-model read agreed with pbp shotgun/under-center on 158/198 plays (79.8%). It called 40 of 57 under-center snaps shotgun, so model tactical reads are not reliable without human review.",all 15 (film_qa_wk14.json),0.0,False,True,False
+V2,verified_observation,"No Week 14 footage available without login was continuous all-22 or full-game. All 15 sources are official NFL.com highlight reels (197-389 s), so coverage assignments could not be determined from any of them.",footage_manifest_wk14.csv,0.0,False,True,False
+V3,verified_observation,"QB-change games produced the largest passing-yard misses in both directions: McCord +136 vs proj, Richardson +115, Rudolph +67, McKee -158.","CHI_MIA, IND_PHI, PIT_JAX",0.0,False,True,False
+V4,verified_observation,"Sacks taken were far above the offense's Wk1-13 rate in LV (7 vs 2.33/g), NYG (6 vs 2.83/g) and TB (6 vs 3.08/g).","LAC_LV, NYG_SEA, TB_BAL",0.0,False,True,False
+V5,verified_observation,"Seven lead RBs across 5 games were overprojected when their offense passed its way to points or trailed: Stevenson, Etienne, Estime, Irving, Henry, Hampton, J.Coleman.","MIN_NE, NO_CAR, TB_BAL, LAC_LV, DEN_NYJ",0.0,False,True,False
+V6,verified_observation,"Deep-role WRs vs defenses allowing many explosive passes beat their projections by large margins: J.Williams +66 vs TEN (4.25 explosive passes allowed/g), Q.Johnston +107 vs LV, JSN +66 vs NYG.","TEN_DET, LAC_LV, NYG_SEA",0.0,False,True,False
+V7,verified_observation,"6 of 15 game totals missed by 15+ points (77, 87, 59, 65, 19, 27 actual).","BUF_GB, NO_CAR, LAC_LV, TB_BAL, MIN_NE, IND_PHI",0.0,False,True,False
+H1,hypothesis,"Run a QB-identity/status gate at packet time and re-project when it changes. On a change, widen QB/WR intervals rather than shifting the mean.",V3,0.0,False,True,False
+H2,hypothesis,Model the opponent defense's explosive passes allowed x WR deep-target share as an interaction feature for WR yard ceilings.,V6,0.0,False,True,False
+H3,hypothesis,"Model sacks as an OL pass-pro vs DL pass-rush matchup, not a team constant.",V4,0.0,False,True,False
+H4,hypothesis,Make RB yards conditional on the opponent's run-D vs pass-D EPA split and on win probability/script.,V5,0.0,False,True,False
+H5,hypothesis,Game-total distributions are too narrow; check the calibration of total tails in the sims.,V7,0.0,False,True,False
+H6,hypothesis,A short week (TNF) suppresses scoring (MIN_NE 19 total). Single game; needs a multi-season test.,MIN_NE,0.0,False,True,False
+H7,hypothesis,"A backup QB concentrates targets in deep shots to the WR1 (Metcalf 91 on Rudolph), raising WR1 yards while team points fall.",PIT_JAX,0.0,False,True,False
