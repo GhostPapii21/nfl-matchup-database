@@ -1,0 +1,81 @@
+{
+ "title": "Week 14 P0 Phase 5 frozen shadow challengers for 2026 Weeks 15-18 (BNRN-28)",
+ "research_only": true,
+ "validated": false,
+ "projection_ready": false,
+ "production_weight": 0,
+ "not_betting_advice": true,
+ "frozen_at_local": "2026-12-16 (America/New_York), before Week 15 kickoff",
+ "primary": {
+  "id": "P0_candidate_31_dedup",
+  "features": "usage BASE + champion V.VOL + V.EFF + dib_secondary, dib_front, dib_lb_checkdown (lab.CAND)",
+  "model": "ridge-1.0 logistic, walk-forward refit on 2026 weeks < w, dedup prop-join rows (stage2 lab.dedup)",
+  "selection": "top 10 per week league-wide over all WR/TE/RB rows",
+  "breakout_definition": "engines/matchup12/usage.py BREAKOUT unchanged (WR/TE rec yds>110 or PPR>22; RB scrimmage>130 with 1+ TD or PPR>22)"
+ },
+ "challengers": [
+  {
+   "id": "S1_H2_deep_x_opp_explosive",
+   "source_lesson": "V6/H2",
+   "features_added": [
+    "h2_deep_x_expl = 1[WR] * deep_share_l7 * (opp_expl_rel - 1)",
+    "opp_expl_rel = opponent 20+ yd completions allowed per dropback, weeks < w, shrunk k=150 toward league rate, / league rate"
+   ],
+   "rule": "none (top 10 by refit P)",
+   "in_sample_note": "2026 Wk9-14 32/60 (+1, in-sample); 2025 Wk9-18 30/100 (+1, mechanism check). Out-of-formation lift weak (2026 Wk4-13 Spearman 0.049; 2025 0.000)."
+  },
+  {
+   "id": "S2_RULE_V5_skip_trailing_RB",
+   "source_lesson": "V5/H4",
+   "features_added": [],
+   "rule": "rank by primary P; skip any RB with pregame wp_pre < 0.40 (threshold fixed a priori, not tuned); fill to 10 with next-highest non-skipped rows; skipped RBs stay listed on the board with reason",
+   "in_sample_note": "2026 Wk9-14 31/60 (0, in-sample); 2025 Wk9-18 32/100 (+3, mechanism check). Skipped picks 2/7 hit vs 2/7 for swap-ins in 2026."
+  },
+  {
+   "id": "S3_COV_shell_compat_monitor",
+   "source_lesson": "coverage priority (softened defender check)",
+   "features_added": [
+    "cov_shell_compat = shrunk(man_edge_ypt)*(opp man% - lg)/100 + shrunk(one_high_edge_ypt)*(opp MOFC% - lg)/100; WR/TE only; player splits from analysis/receiver_breakdown/history_route_coverage_2023_25.csv (shrink n/(n+40)); team shell from newest Sharp public snapshot in analysis/receiver_breakdown/coverage_snapshots.csv dated before the week's first kickoff (currently 2026-11-17)"
+   ],
+   "rule": "none",
+   "in_sample_note": "2026 Wk9-14 30/60 (-1, in-sample). 2025 not testable. Single-source (Sharp public table) -> caution flag per standing rule. Registered as a monitor: expectation is no gain."
+  }
+ ],
+ "carried_over_stage2_challengers": [
+  "(a) candidate + L2 prop features, scored only with FanDuel props captured after inactives",
+  "(b) candidate + P8",
+  "(c) candidate + P7 unit injuries",
+  "(d) candidate with 2025 rows weighted personnel x scheme x recency",
+  "(e) candidate with x0.75 prior-week-breakout penalty"
+ ],
+ "not_registered": {
+  "H7_qbchange_x_wr1_deep": "2026 -3 / 2025 -1 in-sample; ~50-76 nonzero rows per season",
+  "all_lessons_stack(H2,H4,H7)": "2026 -1 / 2025 +2; stacking overfits per stage2",
+  "H4_feature_form": "pass-vs-run EPA split moved RB breakout rate in the OPPOSITE direction to the lesson out-of-formation; trailing part already in wp_pre",
+  "H1,H3,H5,H6": "not ranking features (QB status interval widening, sack matchup, total-tail calibration, TNF n=1)",
+  "routes/pre-snap alignment": "no 2026 route-participation or receiver alignment source; film 0/292 coverage assignments"
+ },
+ "scoring_protocol": {
+  "weeks": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "pre_registration": "write each week's 10 picks per config to a file and hash it before that week's first kickoff; no edits after kickoff",
+  "metric": "breakout hits out of 10 per week, same definition",
+  "acceptance": "a challenger must beat the primary by >= 4 hits over the 40 Weeks 15-18 picks and then pass independent review; anything smaller is inconclusive (60-pick binomial SD is about 3.9 hits; 40 picks has very low power)",
+  "board_rule": "all primary picks, all challenger swap-ins and every skipped player stay visible with reasons"
+ },
+ "code_and_inputs_sha256": {
+  "research/week14_p5_breakout_integration/scripts/phase5_eval.py": "b32ecf24becbc948d87d0dfc8eafd30647cc703a0b2b28dc370128b3bd5eb0b4",
+  "lab.py (stage2, copied as scripts/lab_stage2_copy.py)": "401ce29dccc46e734810df2e4746fc94ee6e00d9fb3028957281607090a4d153",
+  "/tmp/b3160/d26x.parquet (not committed)": "523f23867ced0641cc29e318332be9c058c636d3b044b1faedda23665b0295e8",
+  "/tmp/b3160/d25x.parquet (not committed)": "9f98ccf319b1e15bdce814939d74de49b3fea714c2a96a12e17462c10e4f886a",
+  "analysis/receiver_breakdown/coverage_snapshots.csv": "591d9250ac30e7799e656adf7cd25745e22f51bbe49df7a6b3fa115416ed5cc2",
+  "analysis/receiver_breakdown/history_route_coverage_2023_25.csv": "5fbf2e809550d1e026a3b529c1aef83d98bdd6c72ab30546a1cf82635c3fc89d",
+  "breakout_3160_program/selections_3160_all60.csv (workspace)": "04dba3d19218432701218b29c5402198b670add53009f57dd5bed19a1f0f7cb4"
+ },
+ "freeze_hash_sha256": "90bbd73dc87707ce689a4439cb02e2988e34f47e1f1228f75eb311bdf104a24f",
+ "freeze_hash_method": "sha256 of json.dumps(spec without freeze_hash_* keys, sort_keys=True, separators=(',',':'))"
+}
