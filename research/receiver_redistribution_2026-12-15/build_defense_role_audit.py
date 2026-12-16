@@ -8,7 +8,7 @@ from pathlib import Path
 
 BUCKETS = ("WR1", "WR2", "WR3", "WR4+", "TE1", "TE2", "TE3+", "RB1", "RB2", "RB3+")
 METRICS = ("targets", "receptions", "rec_yards", "explosive_rec", "third_down_targets", "left", "middle", "right")
-GAMES = {"DAL": 10, "MIN": 11, "SEA": 12, "LA": 14, "LAC": 15}
+GAMES = {"WAS": 6, "DAL": 10, "MIN": 11, "SEA": 12, "NYG": 13, "LA": 14, "LAC": 15}
 
 
 def bucket(role):

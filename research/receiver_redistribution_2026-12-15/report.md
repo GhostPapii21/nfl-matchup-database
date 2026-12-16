@@ -116,6 +116,8 @@ The table distinguishes the **pregame** sample (strictly before the relevant SF 
 
 | Defense | Pregame games | Pregame WR1 / WR2 / WR3 / TE1 YPT | W1–14 games | W1–14 WR1 / WR2 / WR3 / TE1 YPT | Interpretation |
 |---|---:|---|---:|---|---|
+| WAS | 5 | 8.89 / 6.76 / 4.67 / 7.97 | 13 | 9.33 / 7.34 / 4.73 / 8.06 | Evans 3–94; Samuel inactive. Availability limits comparison. |
+| NYG | 11 | 8.05 / 6.07 / 6.31 / 5.33 | 13 | 8.99 / 6.21 / 8.0 / 5.8 | Allen 7–99 while Samuel was inactive; role inheritance remains uncertain. |
 | DAL | 9 | 7.29 / 7.87 / 9.95 / 6.32 | 13 | 7.88 / 9.92 / 9.48 / 6.84 | Secondary roles productive; Allen and CMC contributed, Evans inactive. |
 | MIN | 9 | 8.08 / 6.69 / 8.19 / 6.73 | 13 | 9.44 / 5.26 / 8.17 / 7.0 | Evans led despite the WR2 role signal; counterexample. |
 | SEA | 10 | 7.1 / 7.06 / 4.06 / 5.79 | 13 | 7.33 / 6.91 / 4.41 / 5.95 | Equal targets for Evans and Samuel; Samuel converted more. QB and health changed. |
