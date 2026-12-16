@@ -27,7 +27,7 @@ The repository contains official NFL gamebook PDFs, text extractions, parsed rec
 | 11 Minnesota | Purdy; Evans and Samuel active | 6-109-1, 7 targets, long 34 | 3-20, 4 targets, long 18 | 3-38, 4 targets | 3-34, 3 targets | 2-13, 3 targets |
 | 12 Seattle | Mac Jones started; Purdy out after ankle injury; Evans questionable with Achilles issue | 2-39, 8 targets, long 30 | 6-87, 8 targets, long 29 | 2-13, 3 targets | 2-55, 8 targets | 5-26, 6 targets |
 | 13 NY Giants | Purdy returned; Samuel out with shoulder injury | 4-54, 6 targets | OUT | 7-99-1, 7 targets, long 26 | 3-58-1, 5 targets | 5-43-1, 8 targets |
-| 14 Rams | Purdy; Samuel returned; Evans had Achilles limitations in the preceding reports | 1-18, 3 targets | 6-80-1, 8 targets, long 52 | 3-29, 3 targets | 3-20-1, 4 targets | 3-37, 4 targets |
+| 14 Rams | Purdy; Samuel returned; Evans had Achilles limitations in the preceding reports | 1-18, 3 targets | 6-80, 8 targets, long 52 | 3-29, 3 targets | 3-20-1, 4 targets | 3-37, 4 targets |
 
 Notation: receptions–yards–touchdowns; target counts are shown separately. A dash means the player was not in the relevant SF role/record, not zero production.
 
