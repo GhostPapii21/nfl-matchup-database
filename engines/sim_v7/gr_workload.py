@@ -66,7 +66,7 @@ def empirical_sum(count, samples, rng):
         out[mask]+=rng.choice(samples,size=int(mask.sum()))
     return out
 
-def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
+def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0, removed=None):
     """Redistribute independently replayed counts, retaining QB and team TD totals.
 
     The residual slot represents unmodeled players; do not assign its output to
@@ -74,6 +74,7 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
     without replacement. Efficiency samples come from this team's historical
     player context, never from MC. This is an opt-in research candidate.
     """
+    removed = removed or {}
     qb=str(ctx.players.loc[ctx.players.role=="QB","gsis"].iloc[0])
     skill=[str(p) for p,r in zip(ctx.players.gsis,ctx.players.role) if r!="QB"]
     def run(kind, ids, total, counts, success=None, td=None):
@@ -86,7 +87,10 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
         denominator=float(ctx.games[teamcol].sum())
         if kind=="carry":
             denominator-=float(ctx.pgame.loc[ctx.pgame.gsis==qb,"car"].sum())
-        base=np.r_[hist,max(0.,denominator-hist.sum())]
+        # Removed historical opportunities are excluded from the residual mass,
+        # allowing the remaining active players and genuine residual to share them.
+        residual = denominator - hist.sum() - float(removed.get(kind, 0))
+        base=np.r_[hist,max(0.,residual)]
         if base.sum()<=0:
             raise ValueError("no historical workload support")
         probs=shares(base,ids+[None],workload,kind)
@@ -117,9 +121,9 @@ def reallocate_replay(out, ctx, replay_ra, workload, rng, yard_factor=1.0):
             out[prefix+"other_receiving_td"]=d[:,-1].astype(np.float32)
         else:
             out[prefix+"other_rush_td"]=d[:,-1].astype(np.float32)
-    if any("target" in workload.get(p,{}) or "target_share" in workload.get(p,{}) for p in skill):
+    if removed.get("target", 0) or any("target" in workload.get(p,{}) or "target_share" in workload.get(p,{}) for p in skill):
         run("target",skill,out[qb+"|att"],"tgt",out[qb+"|cmp"],out[qb+"|passtd"])
-    if any("carry" in workload.get(p,{}) or "carry_share" in workload.get(p,{}) for p in skill):
+    if removed.get("carry", 0) or any("carry" in workload.get(p,{}) or "carry_share" in workload.get(p,{}) for p in skill):
         total=np.asarray(replay_ra)-out[qb+"|car"].astype(int)
         # Only observed modeled rushing TDs are available in the drive matrix.
         # Keep their total; do not invent TDs for residual historical players.

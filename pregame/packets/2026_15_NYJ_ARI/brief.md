@@ -4,44 +4,44 @@
 
 Market (schedule consensus, not a timestamped quote): ARI +3.5, total 43.5.
 
-Generated 2026-12-15T12:02:43+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-15T16:14:05+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-15T12:02:40+00:00 UTC. At kickoff: 73 F, wind 0 mph , 0% chance of precipitation, Sunny. During the game: low 71 F, wind up to 0 mph, precipitation chance up to 0%. Roof: not listed (may be retractable: confirm open or closed). Flags: none.
+National Weather Service, retrieved 2026-12-15T16:14:03+00:00 UTC. At kickoff: 73 F, wind 0 mph , 0% chance of precipitation, Sunny. During the game: low 71 F, wind up to 0 mph, precipitation chance up to 0%. Roof: not listed (may be retractable: confirm open or closed). Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-15T11:55:43Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-15T16:07:30Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | ARI +3.5 | -130 | +102 | 53.3% | 46.7% | 6.0% | 2026-12-15T11:55:43+00:00 |
-| spread | pinnacle | ARI +3.5 | -114 | +101 | 51.7% | 48.3% | 3.0% | 2026-12-15T11:55:43+00:00 |
-| spread | consensus | ARI +3.5 | -118 | -103 | 51.6% | 48.4% | 4.9% | 2026-12-15T11:55:43+00:00 |
-| spread | draftkings | ARI +3.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-15T11:55:43+00:00 |
-| spread | betrivers | ARI +3.5 | -118 | -105 | 51.4% | 48.6% | 5.3% | 2026-12-15T11:55:43+00:00 |
-| spread | betmgm | ARI +3.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-15T11:55:43+00:00 |
-| spread | bet365 | ARI +3.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-15T11:55:43+00:00 |
-| spread | williamhill_us | ARI +3.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-15T11:55:43+00:00 |
-| spread | open | ARI -1.5 | +105 | -125 | 46.8% | 53.2% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| total | fanduel | Over 43.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-15T11:55:43+00:00 |
-| total | pinnacle | Over 44 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| total | betrivers | Over 44.5 | -106 | -117 | 48.8% | 51.2% | 5.4% | 2026-12-15T11:55:43+00:00 |
-| total | open | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| total | draftkings | Over 43.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-15T11:55:43+00:00 |
-| total | bet365 | Over 43.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| total | williamhill_us | Over 43.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-15T11:55:43+00:00 |
-| total | consensus | Over 44 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-15T11:55:43+00:00 |
-| total | betmgm | Over 44 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-15T11:55:43+00:00 |
-| moneyline | fanduel | ARI | +150 | -178 | 38.5% | 61.6% | 4.0% | 2026-12-15T11:55:43+00:00 |
-| moneyline | pinnacle | ARI | +157 | -179 | 37.8% | 62.3% | 3.1% | 2026-12-15T11:55:43+00:00 |
-| moneyline | consensus | ARI | +154 | -185 | 37.8% | 62.3% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| moneyline | draftkings | ARI | +157 | -187 | 37.4% | 62.6% | 4.1% | 2026-12-15T11:55:43+00:00 |
-| moneyline | betrivers | ARI | +155 | -190 | 37.4% | 62.6% | 4.7% | 2026-12-15T11:55:43+00:00 |
-| moneyline | betmgm | ARI | +150 | -185 | 38.1% | 61.9% | 4.9% | 2026-12-15T11:55:43+00:00 |
-| moneyline | bet365 | ARI | +154 | -184 | 37.8% | 62.2% | 4.2% | 2026-12-15T11:55:43+00:00 |
-| moneyline | williamhill_us | ARI | +155 | -190 | 37.4% | 62.6% | 4.7% | 2026-12-15T11:55:43+00:00 |
+| spread | fanduel | ARI +3.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-15T16:07:30+00:00 |
+| spread | pinnacle | ARI +3.5 | -114 | +101 | 51.7% | 48.3% | 3.0% | 2026-12-15T16:07:30+00:00 |
+| spread | consensus | ARI +3.5 | -116 | -105 | 51.2% | 48.8% | 4.9% | 2026-12-15T16:07:30+00:00 |
+| spread | draftkings | ARI +3.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| spread | betrivers | ARI +3.5 | -122 | -103 | 52.0% | 48.0% | 5.7% | 2026-12-15T16:07:30+00:00 |
+| spread | betmgm | ARI +3.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-15T16:07:30+00:00 |
+| spread | bet365 | ARI +3.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| spread | williamhill_us | ARI +3.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-15T16:07:30+00:00 |
+| spread | open | ARI -1.5 | +105 | -125 | 46.8% | 53.2% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| total | fanduel | Over 44.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-15T16:07:30+00:00 |
+| total | pinnacle | Over 44 | -106 | -112 | 49.3% | 50.7% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| total | consensus | Over 43.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| total | draftkings | Over 43.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-15T16:07:30+00:00 |
+| total | betrivers | Over 43.5 | -113 | -109 | 50.4% | 49.6% | 5.2% | 2026-12-15T16:07:30+00:00 |
+| total | betmgm | Over 43.5 | -112 | -105 | 50.8% | 49.2% | 4.0% | 2026-12-15T16:07:30+00:00 |
+| total | bet365 | Over 43.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| total | williamhill_us | Over 43.5 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-15T16:07:30+00:00 |
+| total | open | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| moneyline | fanduel | ARI | +156 | -188 | 37.4% | 62.6% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| moneyline | pinnacle | ARI | +157 | -179 | 37.8% | 62.3% | 3.1% | 2026-12-15T16:07:30+00:00 |
+| moneyline | consensus | ARI | +156 | -188 | 37.4% | 62.6% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| moneyline | draftkings | ARI | +158 | -188 | 37.3% | 62.7% | 4.0% | 2026-12-15T16:07:30+00:00 |
+| moneyline | betrivers | ARI | +148 | -186 | 38.3% | 61.7% | 5.4% | 2026-12-15T16:07:30+00:00 |
+| moneyline | betmgm | ARI | +155 | -190 | 37.4% | 62.6% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| moneyline | bet365 | ARI | +156 | -186 | 37.5% | 62.5% | 4.1% | 2026-12-15T16:07:30+00:00 |
+| moneyline | williamhill_us | ARI | +155 | -190 | 37.4% | 62.6% | 4.7% | 2026-12-15T16:07:30+00:00 |
 
 Player props: OK.
 
@@ -374,7 +374,7 @@ Defensive front: LDE David Bailey, LDT T'Vondre Sweat, RDT David Onyemata, RDE K
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Anez Cooper (G) Injured Reserve; Blake Freeland (OL) Out.
+ESPN live list (designations only): Anez Cooper (G) Injured Reserve; Blake Freeland (OL) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -588,7 +588,7 @@ Defensive front: LDE Josh Sweat, LDT Roy Lopez, RDT Walter Nolen III, RDE Dante 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Bam Knight (RB) Out; Jeremiyah Love (RB) Injured Reserve; Eku Leota (LB) Out; Max Melton (CB) Out; Cody Simon (LB) Out; Jon Gaines II (G) Out; Carson Beck (QB) Out.
+ESPN live list (designations only): Jeremiyah Love (RB) Injured Reserve; Cody Simon (LB) Questionable; Bam Knight (RB) Questionable; Eku Leota (LB) Questionable; Max Melton (CB) Questionable; Jon Gaines II (G) Questionable; Carson Beck (QB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -632,20 +632,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-15T12:01:36+00:00 | 859da70d7310 |
-| pbp | OK | 2026-12-15T12:01:36+00:00 | 4db752372354 |
-| rosters | OK | 2026-12-15T12:01:36+00:00 | bc732441c7e3 |
-| injuries | OK | 2026-12-15T12:01:37+00:00 | 576df517c7f1 |
-| depth_charts | OK | 2026-12-15T12:01:37+00:00 | 904687398f29 |
-| snap_counts | OK | 2026-12-15T12:01:37+00:00 | d391d264caa8 |
-| ftn | OK | 2026-12-15T12:01:40+00:00 | 97b920630ee3 |
-| pfr_def | OK | 2026-12-15T12:01:43+00:00 | 1225020eb145 |
-| pfr_rec | OK | 2026-12-15T12:01:43+00:00 | 38401dd2ac21 |
-| pfr_rush | OK | 2026-12-15T12:01:43+00:00 | 630f5327035f |
-| ngs_receiving | OK | 2026-12-15T12:01:45+00:00 | 14dace5933a2 |
-| ngs_rushing | OK | 2026-12-15T12:01:48+00:00 | 08f6b8343586 |
-| ngs_passing | OK | 2026-12-15T12:01:51+00:00 | ec83b4d925ec |
-| espn_injuries | OK | 2026-12-15T12:01:52+00:00 |  |
+| games | OK | 2026-12-15T16:13:07+00:00 | 960bb65eaf4d |
+| pbp | OK | 2026-12-15T16:13:07+00:00 | 4db752372354 |
+| rosters | OK | 2026-12-15T16:13:09+00:00 | bc732441c7e3 |
+| injuries | OK | 2026-12-15T16:13:11+00:00 | 576df517c7f1 |
+| depth_charts | OK | 2026-12-15T16:13:11+00:00 | 904687398f29 |
+| snap_counts | OK | 2026-12-15T16:13:13+00:00 | 63556cb5a364 |
+| ftn | OK | 2026-12-15T16:13:14+00:00 | 97b920630ee3 |
+| pfr_def | OK | 2026-12-15T16:13:15+00:00 | 1225020eb145 |
+| pfr_rec | OK | 2026-12-15T16:13:17+00:00 | 38401dd2ac21 |
+| pfr_rush | OK | 2026-12-15T16:13:19+00:00 | 630f5327035f |
+| ngs_receiving | OK | 2026-12-15T16:13:20+00:00 | 14dace5933a2 |
+| ngs_rushing | OK | 2026-12-15T16:13:21+00:00 | 08f6b8343586 |
+| ngs_passing | OK | 2026-12-15T16:13:23+00:00 | ec83b4d925ec |
+| espn_injuries | OK | 2026-12-15T16:13:24+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

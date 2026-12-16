@@ -511,6 +511,11 @@ def _graded_index(doc):
     return entry
 
 
+def graded_index(doc):
+    """Read-only view of the graded-forecast index (by_identity, recalls)."""
+    return _graded_index(doc)
+
+
 def graded_forecast(doc, identity):
     """Return (grade, diagnosis, recall) already stored for this forecast identity, or None."""
     entry = _graded_index(doc)

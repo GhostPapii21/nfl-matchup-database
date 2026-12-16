@@ -2,9 +2,9 @@
 
 **Sunday 2026-12-20, 16:25 ET.** Site: Home; roof: dome; surface: grass. Rest: DEN 7 days, LV 7 days. Listed QBs: Bo Nix (DEN), Fernando Mendoza (LV).
 
-Market (schedule consensus, not a timestamped quote): LV +6.5, total 45.5.
+Market (schedule consensus, not a timestamped quote): LV +6.5, total 44.5.
 
-Generated 2026-12-15T12:02:51+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-15T16:14:12+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,37 +12,37 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-15T11:55:43Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-15T16:07:30Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | LV +6.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-15T11:55:43+00:00 |
-| spread | pinnacle | LV +6.5 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-15T11:55:43+00:00 |
-| spread | consensus | LV +6.5 | -110 | -107 | 50.3% | 49.7% | 4.1% | 2026-12-15T11:55:43+00:00 |
-| spread | draftkings | LV +6.5 | -113 | -106 | 50.8% | 49.2% | 4.5% | 2026-12-15T11:55:43+00:00 |
-| spread | betmgm | LV +6.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| spread | bet365 | LV +6.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| spread | williamhill_us | LV +6.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-15T11:55:43+00:00 |
-| spread | open | LV +4.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| spread | betrivers | LV +5.5 | -105 | -118 | 48.6% | 51.4% | 5.3% | 2026-12-15T11:55:43+00:00 |
-| total | fanduel | Over 44.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-15T11:55:43+00:00 |
-| total | pinnacle | Over 45 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| total | bet365 | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| total | open | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| total | betrivers | Over 43.5 | -120 | -104 | 51.7% | 48.3% | 5.5% | 2026-12-15T11:55:43+00:00 |
-| total | draftkings | Over 45.5 | -103 | -116 | 48.6% | 51.4% | 4.4% | 2026-12-15T11:55:43+00:00 |
-| total | consensus | Over 45 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| total | betmgm | Over 45 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-15T11:55:43+00:00 |
-| total | williamhill_us | Over 45 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-15T11:55:43+00:00 |
-| moneyline | fanduel | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T11:55:43+00:00 |
-| moneyline | pinnacle | LV | +244 | -290 | 28.1% | 71.9% | 3.4% | 2026-12-15T11:55:43+00:00 |
-| moneyline | consensus | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T11:55:43+00:00 |
-| moneyline | open | LV | +170 | -205 | 35.5% | 64.5% | 4.2% | 2026-12-15T11:55:43+00:00 |
-| moneyline | draftkings | LV | +249 | -306 | 27.6% | 72.5% | 4.0% | 2026-12-15T11:55:43+00:00 |
-| moneyline | betrivers | LV | +200 | -265 | 31.5% | 68.5% | 5.9% | 2026-12-15T11:55:43+00:00 |
-| moneyline | betmgm | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T11:55:43+00:00 |
-| moneyline | bet365 | LV | +240 | -300 | 28.2% | 71.8% | 4.4% | 2026-12-15T11:55:43+00:00 |
-| moneyline | williamhill_us | LV | +235 | -295 | 28.6% | 71.4% | 4.5% | 2026-12-15T11:55:43+00:00 |
+| spread | fanduel | LV +6.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-15T16:07:30+00:00 |
+| spread | pinnacle | LV +6.5 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-15T16:07:30+00:00 |
+| spread | consensus | LV +6.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| spread | draftkings | LV +6.5 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-15T16:07:30+00:00 |
+| spread | betrivers | LV +6.5 | -120 | -103 | 51.8% | 48.2% | 5.3% | 2026-12-15T16:07:30+00:00 |
+| spread | betmgm | LV +6.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| spread | bet365 | LV +6.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| spread | williamhill_us | LV +6.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| spread | open | LV +4.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| total | fanduel | Over 44.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-15T16:07:30+00:00 |
+| total | pinnacle | Over 45 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| total | consensus | Over 44.5 | -116 | -108 | 50.8% | 49.2% | 5.6% | 2026-12-15T16:07:30+00:00 |
+| total | draftkings | Over 44.5 | -116 | -104 | 51.3% | 48.7% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| total | betrivers | Over 44.5 | -104 | -117 | 48.6% | 51.4% | 4.9% | 2026-12-15T16:07:30+00:00 |
+| total | bet365 | Over 44.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-15T16:07:30+00:00 |
+| total | open | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| total | betmgm | Over 45 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-15T16:07:30+00:00 |
+| total | williamhill_us | Over 45 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-15T16:07:30+00:00 |
+| moneyline | fanduel | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T16:07:30+00:00 |
+| moneyline | pinnacle | LV | +244 | -290 | 28.1% | 71.9% | 3.4% | 2026-12-15T16:07:30+00:00 |
+| moneyline | consensus | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T16:07:30+00:00 |
+| moneyline | open | LV | +170 | -205 | 35.5% | 64.5% | 4.2% | 2026-12-15T16:07:30+00:00 |
+| moneyline | draftkings | LV | +252 | -310 | 27.3% | 72.7% | 4.0% | 2026-12-15T16:07:30+00:00 |
+| moneyline | betrivers | LV | +200 | -265 | 31.5% | 68.5% | 5.9% | 2026-12-15T16:07:30+00:00 |
+| moneyline | betmgm | LV | +240 | -295 | 28.2% | 71.8% | 4.1% | 2026-12-15T16:07:30+00:00 |
+| moneyline | bet365 | LV | +240 | -300 | 28.2% | 71.8% | 4.4% | 2026-12-15T16:07:30+00:00 |
+| moneyline | williamhill_us | LV | +235 | -295 | 28.6% | 71.4% | 4.5% | 2026-12-15T16:07:30+00:00 |
 
 Player props: OK.
 
@@ -80,8 +80,8 @@ Player props: OK.
 
 | Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
 |---|---|---|---|---|---|---|---|
-| matchup_pair | DEN 25.3 - LV 18.8 | 44.1 | -6.5 | 25.9% | 54.5% | 44.6% | DEN 12.2 - LV 8.8 |
-| independent | DEN 23.3 - LV 18.4 | 41.7 | -4.9 | 35.6% | 56.5% | 36.5% | DEN 10.5 - LV 8.0 |
+| matchup_pair | DEN 25.3 - LV 18.8 | 44.1 | -6.5 | 25.9% | 54.5% | 46.3% | DEN 12.2 - LV 8.8 |
+| independent | DEN 23.3 - LV 18.4 | 41.7 | -4.9 | 35.6% | 56.5% | 39.3% | DEN 10.5 - LV 8.0 |
 
 Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
 
@@ -331,7 +331,7 @@ Defensive front: LDE Zach Allen, NT D.J. Jones, RDE Tyler Onyedim, WLB Jonathon 
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Caleb Lohner (TE) Injured Reserve; Jonathon Cooper (LB) Questionable; Taylor Rapp (S) Out.
+ESPN live list (designations only): Caleb Lohner (TE) Injured Reserve; Jonathon Cooper (LB) Questionable; Taylor Rapp (S) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -545,7 +545,7 @@ Defensive front: LDE Folorunso Fatukasi, NT Adam Butler, RDE Tonka Hemingway, WL
 
 Official report not posted yet for this week.
 
-ESPN live list (designations only): Jack Bech (WR) Questionable; JJ Pegues (DT) Out; Darrell Luter Jr. (CB) Out; Spencer Burford (G) Questionable.
+ESPN live list (designations only): Jack Bech (WR) Questionable; Spencer Burford (G) Questionable; JJ Pegues (DT) Questionable; Darrell Luter Jr. (CB) Questionable.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -589,20 +589,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-15T12:01:36+00:00 | 859da70d7310 |
-| pbp | OK | 2026-12-15T12:01:36+00:00 | 4db752372354 |
-| rosters | OK | 2026-12-15T12:01:36+00:00 | bc732441c7e3 |
-| injuries | OK | 2026-12-15T12:01:37+00:00 | 576df517c7f1 |
-| depth_charts | OK | 2026-12-15T12:01:37+00:00 | 904687398f29 |
-| snap_counts | OK | 2026-12-15T12:01:37+00:00 | d391d264caa8 |
-| ftn | OK | 2026-12-15T12:01:40+00:00 | 97b920630ee3 |
-| pfr_def | OK | 2026-12-15T12:01:43+00:00 | 1225020eb145 |
-| pfr_rec | OK | 2026-12-15T12:01:43+00:00 | 38401dd2ac21 |
-| pfr_rush | OK | 2026-12-15T12:01:43+00:00 | 630f5327035f |
-| ngs_receiving | OK | 2026-12-15T12:01:45+00:00 | 14dace5933a2 |
-| ngs_rushing | OK | 2026-12-15T12:01:48+00:00 | 08f6b8343586 |
-| ngs_passing | OK | 2026-12-15T12:01:51+00:00 | ec83b4d925ec |
-| espn_injuries | OK | 2026-12-15T12:01:52+00:00 |  |
+| games | OK | 2026-12-15T16:13:07+00:00 | 960bb65eaf4d |
+| pbp | OK | 2026-12-15T16:13:07+00:00 | 4db752372354 |
+| rosters | OK | 2026-12-15T16:13:09+00:00 | bc732441c7e3 |
+| injuries | OK | 2026-12-15T16:13:11+00:00 | 576df517c7f1 |
+| depth_charts | OK | 2026-12-15T16:13:11+00:00 | 904687398f29 |
+| snap_counts | OK | 2026-12-15T16:13:13+00:00 | 63556cb5a364 |
+| ftn | OK | 2026-12-15T16:13:14+00:00 | 97b920630ee3 |
+| pfr_def | OK | 2026-12-15T16:13:15+00:00 | 1225020eb145 |
+| pfr_rec | OK | 2026-12-15T16:13:17+00:00 | 38401dd2ac21 |
+| pfr_rush | OK | 2026-12-15T16:13:19+00:00 | 630f5327035f |
+| ngs_receiving | OK | 2026-12-15T16:13:20+00:00 | 14dace5933a2 |
+| ngs_rushing | OK | 2026-12-15T16:13:21+00:00 | 08f6b8343586 |
+| ngs_passing | OK | 2026-12-15T16:13:23+00:00 | ec83b4d925ec |
+| espn_injuries | OK | 2026-12-15T16:13:24+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
