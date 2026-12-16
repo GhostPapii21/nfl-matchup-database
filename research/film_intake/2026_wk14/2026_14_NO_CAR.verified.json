@@ -1,9 +1,362 @@
 {
  "game_id": "2026_14_NO_CAR",
- "checked_at": "2026-12-16T05:04:00Z",
+ "checked_at": "2026-12-16T05:05:41Z",
  "status": "EXTERNAL_ANALYST_VERIFIED",
  "film_source": "external_analyst",
  "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_NO_CAR.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "title": "New Orleans Saints vs. Carolina Panthers Game Highlights | NFL 2026 Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=VaFE-c6bhEA"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 10,
+   "matched": 10,
+   "quarantined": 0,
+   "match_rate": 1.0,
+   "quarantine_reasons": [],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was CAR's most targeted receiver?",
+      "expected": "J.Coker",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was NO's most targeted receiver?",
+      "expected": "C.Olave",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "T.Tremble",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "C.Hubbard",
+       "C.Olave",
+       "J.Brooks",
+       "J.Tyson",
+       "S.Rattler",
+       "T.Etienne",
+       "T.McMillan",
+       "T.Tremble"
+      ],
+      "answer": [
+       "Chuba Hubbard",
+       "Jonathon Brooks"
+      ],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 5.5,
+     "video_end_s": 13.0,
+     "quarter": 1,
+     "game_clock": "11:00",
+     "down_distance": "1ST&10",
+     "offense": "CAR",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown (long play)",
+     "yards": null,
+     "visible": [
+      "CAR 1st & 10 at 11:03 Q1 at their own 20s",
+      "CAR ball carrier running down the NO sideline at 10:57; players celebrating at the sideline at 10:54",
+      "CAR 0 -> 7 by 10:15"
+     ],
+     "inferred": [
+      "long CAR scoring play, scorer not readable"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 331
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 17.5,
+     "video_end_s": 28.0,
+     "quarter": 1,
+     "game_clock": "10:12",
+     "down_distance": "2ND&9",
+     "offense": "NO",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "interception by CAR",
+     "yards": null,
+     "visible": [
+      "NO 2nd & 9 at 10:15 Q1 (S. Rattler under center)",
+      "CAR defenders running back with the ball at 10:09; pile with CAR #5 and #58 at 10:03"
+     ],
+     "inferred": [
+      "Rattler pass intercepted and returned"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.55,
+     "play_id": 426
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 32.5,
+     "video_end_s": 35.5,
+     "quarter": 1,
+     "game_clock": "7:57",
+     "down_distance": "3RD&GOAL",
+     "offense": "CAR",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CAR 3rd & GOAL at 7:59 Q1",
+      "goal-line pile at 7:54",
+      "CAR 7 -> 14 by 4:30"
+     ],
+     "inferred": [
+      "goal-line run TD, scorer not visible"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 577
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 49.0,
+     "video_end_s": 56.5,
+     "quarter": 2,
+     "game_clock": "13:50",
+     "down_distance": "1ST&GOAL",
+     "offense": "CAR",
+     "ball_carrier_or_target": "Chuba Hubbard",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CAR 1st & GOAL at 13:47 Q2",
+      "CAR #30 celebrating in the back of the end zone at 13:45",
+      "CAR 14 -> 21 by 11:58"
+     ],
+     "inferred": [
+      "TD by #30",
+      "CAR #30 identified as Chuba Hubbard from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 1193
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 74.5,
+     "video_end_s": 82.0,
+     "quarter": 2,
+     "game_clock": "11:32",
+     "down_distance": "1ST&GOAL",
+     "offense": "NO",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "NO 1st & GOAL at 11:37 Q2 (C. OLAVE 2 rec 40 yds graphic)",
+      "NO players with arms up in the end zone at 11:28",
+      "'TOUCHDOWN' / 'QB SPENCER RATTLER' graphic and NO 7 -> 14 at 7:52"
+     ],
+     "inferred": [
+      "NO goal-line TD"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 1379
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 125.5,
+     "video_end_s": 131.5,
+     "quarter": 3,
+     "game_clock": "6:04",
+     "down_distance": "1ST&10",
+     "offense": "CAR",
+     "ball_carrier_or_target": "Jonathon Brooks",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CAR 1st & 10 at 6:07 Q3 at the NO 20 area, 35-21",
+      "CAR #25 in the end zone celebrating with a teammate at 5:58, official signals TD at 5:57",
+      "CAR 35 -> 42 by 2:35"
+     ],
+     "inferred": [
+      "TD catch/run by #25",
+      "CAR #25 identified as Jonathon Brooks from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.55,
+     "play_id": 2970
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 137.5,
+     "video_end_s": 148.0,
+     "quarter": 3,
+     "game_clock": "2:32",
+     "down_distance": "3RD&4",
+     "offense": "NO",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "NO 3rd & 4 at 2:29 Q3",
+      "NO receiver in the end zone with CAR #20 trailing at 2:25, official arms up",
+      "NO 21 -> 28 by Q4 12:31"
+     ],
+     "inferred": [
+      "NO 3rd-down TD pass"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 3163
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 160.0,
+     "video_end_s": 173.5,
+     "quarter": 4,
+     "game_clock": "4:15",
+     "down_distance": "4TH&1",
+     "offense": "CAR",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "4th & 1 converted",
+     "yards": null,
+     "visible": [
+      "CAR 4th & 1 at 4:15 Q4 ('13/24 on 4th down this season' graphic), 45-35",
+      "pile past the line at 4:10"
+     ],
+     "inferred": [
+      "sneak/run converts"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 4165
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 185.5,
+     "video_end_s": 193.0,
+     "quarter": 4,
+     "game_clock": "0:46",
+     "down_distance": "2ND&11",
+     "offense": "CAR",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "kneel",
+     "yards": null,
+     "visible": [
+      "CAR 2nd & 11 at 0:43 Q4 in victory formation, 52-35"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 4499
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/saints-vs-panthers-highlights-week-14",
+     "video_start_s": 194.5,
+     "video_end_s": 196.0,
+     "quarter": 4,
+     "game_clock": "0:37",
+     "down_distance": "2ND&11",
+     "offense": "CAR",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "kneel",
+     "yards": null,
+     "visible": [
+      "CAR 2nd & 11 at 0:37 Q4, victory formation"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 4499
+    }
+   ]
+  },
   {
    "file": "research/film_intake/2026_wk14/2026_14_NO_CAR.higgsfield.json",
    "analyst": {

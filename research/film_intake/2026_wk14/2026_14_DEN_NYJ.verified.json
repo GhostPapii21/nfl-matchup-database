@@ -1,0 +1,507 @@
+{
+ "game_id": "2026_14_DEN_NYJ",
+ "checked_at": "2026-12-16T05:05:40Z",
+ "status": "EXTERNAL_ANALYST_UNVERIFIED",
+ "film_source": "external_analyst",
+ "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_DEN_NYJ.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "title": "Denver Broncos vs New York Jets Game Highlights | 2026 NFL Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=jQQeI2wZGxA"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 16,
+   "matched": 16,
+   "quarantined": 0,
+   "match_rate": 1.0,
+   "quarantine_reasons": [],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was DEN's most targeted receiver?",
+      "expected": "R.Harvey",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was NYJ's most targeted receiver?",
+      "expected": "G.Wilson",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "T.Franklin",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "A.Mitchell",
+       "J.Coleman",
+       "P.Bryant"
+      ],
+      "answer": [],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 10.0,
+     "video_end_s": 16.0,
+     "quarter": 1,
+     "game_clock": "10:54",
+     "down_distance": "3RD&9",
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "loose ball on 3rd & 9, NYJ forced to 4th down",
+     "yards": null,
+     "visible": [
+      "ball on the turf between NYJ #64 and DEN #22/#99 at 10:48",
+      "scorebug '4TH DOWN', 'SCORE ALERT' bug"
+     ],
+     "inferred": [
+      "fumble or strip, possession unclear from frames"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 328
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 17.5,
+     "video_end_s": 20.5,
+     "quarter": 1,
+     "game_clock": "5:28",
+     "down_distance": "4TH&10",
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'46-YD ATTEMPT' 4th & 10 at 5:28",
+      "scorebug NYJ 0 -> 3"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.85,
+     "play_id": 631
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 55.0,
+     "video_end_s": 61.0,
+     "quarter": 1,
+     "game_clock": "2:17",
+     "down_distance": "1ST&10",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "1st & 10 at 2:15, DEN receiver at the pylon at 2:13 with the ball loose beside him",
+      "scorebug DEN 0 -> 7 by 1:17"
+     ],
+     "inferred": [
+      "receiving TD at the front pylon"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 791
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 85.0,
+     "video_end_s": 88.0,
+     "quarter": 1,
+     "game_clock": "1:15",
+     "down_distance": "1ST&10",
+     "offense": "NYJ",
+     "ball_carrier_or_target": "Mason Taylor",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "big gain",
+     "yards": null,
+     "visible": [
+      "NYJ #85 TAYLOR celebrating at 1:15 after a 1st & 20 snap at 1:17"
+     ],
+     "inferred": [
+      "catch by #85 Taylor",
+      "NYJ #85 identified as Mason Taylor from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 919
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 89.5,
+     "video_end_s": 95.5,
+     "quarter": 2,
+     "game_clock": "14:53",
+     "down_distance": "4TH&4",
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'36-YD ATTEMPT' 4th & 4 at 14:53",
+      "referee signals good, scorebug NYJ 3 -> 6"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.9,
+     "play_id": 1041
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 101.5,
+     "video_end_s": 109.0,
+     "quarter": 2,
+     "game_clock": "8:35",
+     "down_distance": "4TH&9",
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'55-YD ATTEMPT' 4th & 9 at 8:34",
+      "referee signals good, NYJ 6 -> 9; NYJ #19 and #42 shown"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.85,
+     "play_id": 1437
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 112.0,
+     "video_end_s": 116.5,
+     "quarter": 2,
+     "game_clock": "4:36",
+     "down_distance": "4TH&4",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'36-YD ATTEMPT' 4th & 4 at 4:36",
+      "'DEN +3' graphic, DEN 7 -> 10"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.9,
+     "play_id": 1670
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 136.0,
+     "video_end_s": 145.0,
+     "quarter": 3,
+     "game_clock": "9:45",
+     "down_distance": "1ST&10",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "turnover returned toward the end zone",
+     "yards": null,
+     "visible": [
+      "'B. NIX 10: 11/16 131 yds 1 TD' graphic at 9:56",
+      "at 9:45 NYJ defenders (#56) running and celebrating in the end zone, score unchanged"
+     ],
+     "inferred": [
+      "NYJ interception or fumble return of a Nix play, not ruled a TD"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 2577
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 151.0,
+     "video_end_s": 157.0,
+     "quarter": 3,
+     "game_clock": "8:52",
+     "down_distance": "4TH&2",
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'34-YD ATTEMPT' 4th & 2 at 8:51",
+      "'+3 NYJ', 9 -> 12"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.9,
+     "play_id": 2655
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 175.0,
+     "video_end_s": 175.0,
+     "quarter": 3,
+     "game_clock": "2:48",
+     "down_distance": null,
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'25-YD ATTEMPT' 4th & 4 at 2:51",
+      "'+3 NYJ', 12 -> 15"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.85,
+     "play_id": 3076
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 191.5,
+     "video_end_s": 191.5,
+     "quarter": 4,
+     "game_clock": "14:19",
+     "down_distance": "4TH&6",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'38-YD ATTEMPT' 4th & 6 at 14:19",
+      "DEN 10 -> 13"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.85,
+     "play_id": 3306
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 211.0,
+     "video_end_s": 215.5,
+     "quarter": 4,
+     "game_clock": "3:40",
+     "down_distance": "1ST&10",
+     "offense": "DEN",
+     "ball_carrier_or_target": "Bo Nix",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "flag on 1st & 10",
+     "yards": null,
+     "visible": [
+      "Nix #10 being helped up at 3:40, 'FLAG' on scorebug; #72 BOLLES and #82 TRAUTMAN with him"
+     ],
+     "inferred": [
+      "roughing/hit on the QB",
+      "DEN #10 identified as Bo Nix from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 4010
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 217.0,
+     "video_end_s": 227.5,
+     "quarter": 4,
+     "game_clock": "2:00",
+     "down_distance": "1ST&GOAL",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "goal-line touchdown",
+     "yards": null,
+     "visible": [
+      "1st & GOAL at 2:00, goal-line pile at 1:55",
+      "scorebug DEN 13 -> 19, then '2-PT ATTEMPT' and 21"
+     ],
+     "inferred": [
+      "successful two-point try"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.65,
+     "play_id": 4118
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 301.0,
+     "video_end_s": 311.5,
+     "quarter": 4,
+     "game_clock": "0:37",
+     "down_distance": null,
+     "offense": "NYJ",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "NYJ 1st & GOAL at 0:38",
+      "scorebug NYJ 15 -> 22 by 0:37 (kickoff follows)"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 4434
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 322.0,
+     "video_end_s": 326.5,
+     "quarter": 4,
+     "game_clock": "0:28",
+     "down_distance": "1ST&10",
+     "offense": "DEN",
+     "ball_carrier_or_target": "Courtland Sutton",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "sideline catch to set up the kick",
+     "yards": null,
+     "visible": [
+      "DEN #14 at 0:28 after a 1st & 10 snap, DEN sideline celebrating"
+     ],
+     "inferred": [
+      "catch by #14 near the DEN sideline",
+      "DEN #14 identified as Courtland Sutton from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 4487
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/broncos-vs-jets-highlights-week-14",
+     "video_start_s": 341.5,
+     "video_end_s": 349.0,
+     "quarter": 4,
+     "game_clock": "0:03",
+     "down_distance": "3RD&11",
+     "offense": "DEN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "game-winning field goal",
+     "yards": null,
+     "visible": [
+      "FG attempt 3rd & 11 at 0:01",
+      "'DEN +3' at 0:00, final DEN 24 NYJ 22, DEN #54 FORSYTH hugging the kicker"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.85,
+     "play_id": 4605
+    }
+   ]
+  }
+ ],
+ "exam_questions": [
+  "Who was DEN's most targeted receiver?",
+  "Who was NYJ's most targeted receiver?",
+  "Which player made the longest play from scrimmage?",
+  "Which players scored touchdowns?"
+ ]
+}

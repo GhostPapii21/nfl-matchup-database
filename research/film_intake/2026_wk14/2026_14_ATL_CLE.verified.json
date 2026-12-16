@@ -1,0 +1,337 @@
+{
+ "game_id": "2026_14_ATL_CLE",
+ "checked_at": "2026-12-16T05:05:39Z",
+ "status": "EXTERNAL_ANALYST_UNVERIFIED",
+ "film_source": "external_analyst",
+ "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_ATL_CLE.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "title": "Atlanta Falcons vs. Cleveland Browns Game Highlights | 2026 NFL Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=cQYWD4QweFY"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 10,
+   "matched": 9,
+   "quarantined": 1,
+   "match_rate": 0.9,
+   "quarantine_reasons": [
+    "no play with that player matched on quarter + clock within 30 s"
+   ],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was ATL's most targeted receiver?",
+      "expected": "D.London",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was CLE's most targeted receiver?",
+      "expected": "K.Concepcion",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "R.Sanders",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "B.Robinson",
+       "D.London",
+       "H.Fannin",
+       "R.Sanders"
+      ],
+      "answer": [
+       "Bijan Robinson",
+       "Harold Fannin Jr.",
+       "Raheim Sanders",
+       "Zachariah Branch"
+      ],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 16.0,
+     "video_end_s": 25.0,
+     "quarter": 1,
+     "game_clock": "8:48",
+     "down_distance": "1ST&10",
+     "offense": "CLE",
+     "ball_carrier_or_target": "Raheim Sanders",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CLE #23 in the end zone after the play, CLE #16 (WALLACE nameplate) celebrating with him",
+      "scorebug CLE 0 -> 7 after this sequence"
+     ],
+     "inferred": [
+      "rushing or receiving TD by #23; play type not visible in sampled frames",
+      "CLE #23 identified as Raheim Sanders from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.7,
+     "play_id": 317
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 40.0,
+     "video_end_s": 43.0,
+     "quarter": 2,
+     "game_clock": "13:34",
+     "down_distance": "4TH&1",
+     "offense": "CLE",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'32-YD ATTEMPT' graphic, 4th & 1, field goal formation",
+      "scorebug CLE 7 -> 10"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.9,
+     "play_id": 914
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 44.5,
+     "video_end_s": 56.5,
+     "quarter": 2,
+     "game_clock": "12:17",
+     "down_distance": "2ND&15",
+     "offense": "ATL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "stopped short on 2nd & 15",
+     "yards": null,
+     "visible": [
+      "ATL ball carrier down near the CLE 20",
+      "CLE #42 celebrating, scorebug then shows '3RD DOWN'"
+     ],
+     "inferred": [
+      "CLE #42 made the stop; could be a sack"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 1013
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 59.5,
+     "video_end_s": 64.0,
+     "quarter": 2,
+     "game_clock": "2:47",
+     "down_distance": "3RD&1",
+     "offense": "CLE",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "3rd & 1 snap near CLE own 10 (CLEVELAND end zone behind offense)",
+      "CLE player celebrating in crowd",
+      "scorebug CLE 10 -> 17 by 2:35"
+     ],
+     "inferred": [
+      "long scoring play from deep in own territory"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 1507
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 112.0,
+     "video_end_s": 130.0,
+     "quarter": 2,
+     "game_clock": "0:19",
+     "down_distance": null,
+     "offense": "ATL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "extra point no good",
+     "yards": null,
+     "visible": [
+      "PAT formation at 0:19",
+      "CLE players celebrating along the line, score stays ATL 6"
+     ],
+     "inferred": [
+      "kick blocked or missed"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 1889
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 175.0,
+     "video_end_s": 181.0,
+     "quarter": 3,
+     "game_clock": "9:34",
+     "down_distance": "1ST&GOAL",
+     "offense": "CLE",
+     "ball_carrier_or_target": "Harold Fannin Jr.",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "1st & GOAL at 9:33",
+      "CLE #44 FANNIN JR and #2 celebrating at 9:31",
+      "scorebug CLE 17 -> 23 -> 24"
+     ],
+     "inferred": [
+      "TD involving #44 Fannin Jr. or #2",
+      "CLE #44 identified as Harold Fannin Jr. from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.55,
+     "play_id": 2292
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 242.5,
+     "video_end_s": 248.5,
+     "quarter": 4,
+     "game_clock": "4:29",
+     "down_distance": "4TH&2",
+     "offense": "CLE",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'50-YD ATTEMPT' graphic, 4th & 2 at 4:29",
+      "scorebug CLE 24 -> 27"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.9,
+     "play_id": 3389
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 286.0,
+     "video_end_s": 293.5,
+     "quarter": 4,
+     "game_clock": "2:00",
+     "down_distance": "1ST&GOAL",
+     "offense": "ATL",
+     "ball_carrier_or_target": "Bijan Robinson",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown drive finish",
+     "yards": null,
+     "visible": [
+      "1st & GOAL at 1:59",
+      "ATL #7 (ROBINSON nameplate) shown at 1:57",
+      "scorebug ATL 6 -> 13 by 0:34"
+     ],
+     "inferred": [
+      "#7 Robinson involved in the goal-line score",
+      "ATL #7 identified as Bijan Robinson from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 3639
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/falcons-vs-browns-highlights-week-14",
+     "video_start_s": 314.5,
+     "video_end_s": 316.0,
+     "quarter": 4,
+     "game_clock": "0:29",
+     "down_distance": null,
+     "offense": "ATL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "4th down at 0:29, game effectively over",
+     "yards": null,
+     "visible": [
+      "'4TH DOWN' on scorebug, ATL #27 PEARCE JR and a CLE player at the end of the play",
+      "final shown ATL 13 CLE 27"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 4016
+    }
+   ]
+  }
+ ],
+ "exam_questions": [
+  "Who was ATL's most targeted receiver?",
+  "Who was CLE's most targeted receiver?",
+  "Which player made the longest play from scrimmage?",
+  "Which players scored touchdowns?"
+ ]
+}
