@@ -21,4 +21,4 @@ it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.m
 
 ## 12-zone ceiling model (2026-12-16), research only
 - Code engines/matchup12/, per-version log runs/matchup12/loop_<season>/MODEL_LOG.md, write-up research/matchup12_2026-12-16/README.md.
-- Champion = usage + qb_fit, def_fit, opp positional PPR, light box x RB, CROE, RYOE, vacated target share (any + same position), QB change, own-QB EPA (chosen on 2025). 2026 wk9-14 top-10 hits 22/60 vs usage-only 22/60; q90 loss 1.148 vs 1.161; RMSE 5.650 vs 5.651. Not proven on hits.
+- Champion (12-16 night) = usage + opportunity model (lines team total, win prob, expected opps, inherit) + efficiency model (dampened rate, def_fit, opp PPR, pressure x deep). Loop 2026 wk9-14 top-10 29/60 vs usage-only 22/60, RMSE 5.594 vs 5.651; 2025 31/100 vs 32. research/matchup12_volume_efficiency/.

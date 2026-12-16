@@ -132,3 +132,15 @@ def test_vacated_share_goes_to_same_position():
     assert v["inherit_tgt"] == pytest.approx(0.25)          # only WR left inherits the whole WR share
     v_te = context.vacated(sh, present={"wr2", "te1", "rb1"}, pos="TE", pid="te1")
     assert v_te["vac_tgt_same"] == 0 and v_te["inherit_tgt"] == 0
+
+
+def test_dampened_efficiency_caps_long_plays_and_td_luck():
+    from engines.matchup12 import volume_efficiency as V
+    plays = pd.DataFrame({"week": [1, 1, 1, 2], "pid": ["a"] * 4, "kind": ["tgt"] * 4,
+                          "yds": [80.0, 5.0, 5.0, 5.0], "td": [1, 0, 0, 0], "catch": [1, 1, 1, 1],
+                          "yardline_100": [80, 50, 50, 50], "wp": [0.5, 0.5, 0.99, 0.5], "band": [5, 5, 5, 5]})
+    e = V.damp_eff_asof(plays, week=3).loc["a"]
+    assert e.raw_eff == pytest.approx((1 + 8 + 6 + 3 * 1.5) / 4)
+    damp = e.damp_w / e.w
+    assert damp < e.raw_eff                          # 80-yd TD counts as 25 yds and the league TD rate (1/4 here)
+    assert e.w == pytest.approx(3.3)                 # garbage-time play weighted 0.3

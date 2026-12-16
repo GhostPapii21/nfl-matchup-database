@@ -80,7 +80,11 @@ class Loop:
             new = F.build_range(self.season, need, self.p)
             self._feat = new if self._feat is None else pd.concat([self._feat, new], ignore_index=True)
             self._feat.to_parquet(cache)
-        return self._feat[self._feat.week.isin(list(weeks))].copy()
+        out = self._feat[self._feat.week.isin(list(weeks))].copy()
+        if self.p.get("volume_efficiency", True) and len(out):
+            from . import volume_efficiency as V
+            out = V.attach(out, self.season)
+        return out
 
     def snapshot(self, params: dict, tag: str):
         n = len(os.listdir(self._path("snapshots"))) + 1

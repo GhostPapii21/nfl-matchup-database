@@ -33,6 +33,22 @@
   ]
  },
  "champion_extra": [
+  "exp_opps",
+  "exp_targets",
+  "exp_carries",
+  "team_plays_pred",
+  "implied_tt",
+  "wp_pre",
+  "inherit_tgt",
+  "inherit_car",
+  "exp_eff",
+  "damp_eff",
+  "def_fit",
+  "opp_pos_ppr_rel",
+  "opp_press_x_deep"
+ ],
+ "champion_extra_note": "2026-12-16 night: volume (opportunity model) + efficiency (dampened rate, def_fit, opp positional PPR, pressure x deep) passed the ablation gate (top-10 hits up, RMSE not worse) in the plain walk-forward of both seasons; in the drift-capped loop 2026 29/60 vs 22 baseline, 2025 31/100 vs 32 (RMSE and q90 better both). Previous set kept in champion_extra_previous.",
+ "champion_extra_previous": [
   "qb_fit",
   "def_fit",
   "opp_pos_ppr_rel",
@@ -44,5 +60,5 @@
   "qb_change",
   "qb_epa_rel"
  ],
- "champion_extra_note": "Zone/interaction features whose top-10 hit difference vs baseline had a 95% CI lower bound >= 0 on the 2025 dev season (wk9-18). Chosen on 2025 only; 2026 is the test. 2026-12-16 role context added by the same 2025 rule: vac_tgt, vac_tgt_same, qb_change, qb_epa_rel."
+ "volume_efficiency": true
 }

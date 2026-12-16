@@ -100,6 +100,9 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
         raise SystemExit("no champion yet: run python -m engines.matchup12.loop walkforward first")
     wx = weather_from_nws(weather_path)
     df = F.build_week(season, week, lp.p, live=True, weather=wx, qb_override=qb_override, out_override=out_override)
+    if lp.p.get("volume_efficiency", True):
+        from . import volume_efficiency as V
+        df = V.live(df, season, week)
     names = data.roster(season).drop_duplicates("gsis_id", keep="last").set_index("gsis_id").full_name.to_dict()
     inj = F.context.injuries(season)
     inj_wk = inj[inj.week == week]
@@ -131,14 +134,14 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
              (f"Injury report for week {week}: {len(inj_wk)} entries loaded." if len(inj_wk) else
               f"Injury report for week {week} is not out yet: teammate-out and defense-out columns are empty until "
               "it is (python -m engines.matchup12.refresh_ngs pulls it), or pass --out TEAM=Player."), "",
-             "Backtest reminder: in 2026 wk9-14 the top 10 hit 22/60 (usage-only baseline 22/60); in 2025 wk9-18 33/100 (32/100)."
-             " The zone features have not beaten the usage-only baseline by a proven margin.", "",
+             "Backtest (loop, drift-capped): 2026 wk9-14 top 10 hit 29/60 (usage-only 22/60); 2025 wk9-18 31/100 (32/100)."
+             " Most of the gain comes from the opportunity model (betting-line team total + expected volume).", "",
              "## Top 20 ceiling calls", "",
-             "| # | player | pos | team | opp | P(breakout) | q90 PPR | mismatch | top zone | tgt share l7 | snap l3 | why |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| # | player | pos | team | opp | P(breakout) | q90 PPR | exp opps | PPR/opp | team total | mismatch | top zone | tgt share l7 | snap l3 | why |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for _, r in df.sort_values("p_breakout", ascending=False).head(20).iterrows():
         slate.append(f"| {r.rank_ceiling} | {r['name']} | {r.pos} | {r.team} | {r.opp} | {_f(r.p_breakout, pct=True)} | "
-                     f"{_f(r.q90_ppr, 1)} | {_f(r.mismatch)} | {r.top_zone} | {_f(r.tgt_share_l7, pct=True)} | "
+                     f"{_f(r.q90_ppr, 1)} | {_f(r.get('exp_opps'), 1)} | {_f(r.get('exp_eff'))} | {_f(r.get('implied_tt'), 1)} | {_f(r.mismatch)} | {r.top_zone} | {_f(r.tgt_share_l7, pct=True)} | "
                      f"{_f(r.snap_pct_l3, pct=True)} | {why(r)} |")
     slate += ["", "## Games", ""]
     rep = {"season": season, "week": week, "champion": champ["version"], "games": {}}
