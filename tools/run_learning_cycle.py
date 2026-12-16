@@ -132,6 +132,15 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
 
 
 def _run_locked(ledger_path, stats_path, url):
+    original_grade_base = None
+    if os.environ.get("WEEK14_ORIGINAL_GRADES") == "1":
+        from research.week14_p2_native_grading.reconcile_ledger import verify_canonical_restore
+
+        original_grade_base = verify_canonical_restore(
+            ledger_path,
+            os.environ.get("LEARNING_STATE_REPO", "GhostPapii21/nfl-matchup-database"),
+            os.environ.get("LEARNING_STATE_BRANCH", "data/learning-state"),
+        )
     doc = load(ledger_path)
     before = {key: len(doc.get(key, [])) for key in ("lessons", "grades", "diagnoses", "recalls")}
     calibration_before = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
@@ -315,6 +324,13 @@ def _run_locked(ledger_path, stats_path, url):
             "market_lock_recorded": False,
         },
     }
+    if original_grade_base is not None:
+        from research.week14_p2_native_grading.reconcile_ledger import append_original_forecast_grades
+
+        receipt["original_forecast_grades"] = {
+            **append_original_forecast_grades(doc),
+            "restored_state_commit": original_grade_base,
+        }
     save(ledger_path, doc)
     print(json.dumps(receipt, sort_keys=True))
     return receipt

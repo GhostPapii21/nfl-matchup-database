@@ -54,13 +54,13 @@ def validate_merge(existing, incoming):
     for row in incoming:
         key = row["grade_id"]
         if key in seen:
-            if seen[key] != row:
+            if h(seen[key]) != h(row):
                 raise ValueError("conflicting duplicate incoming original forecast grade: " + key)
             duplicates += 1
             continue
         seen[key] = row
         if key in have:
-            if have[key] != row:
+            if h(have[key]) != h(row):
                 raise ValueError("immutable original-forecast grade mutation: " + key)
             already += 1
         else:
@@ -106,19 +106,22 @@ def records():
     for game in games.values():
         require_pregame(game["packet_generated_utc"], game["push_utc"], game["kickoff_utc"])
     out = []
+    input_hashes = {}
 
     def rec(gid, source_class, kind, market_key, forecast, forecast_at, forecast_source, actual, result, extra, results_file):
         g = games[gid]
         ident = {"schema": SCHEMA, "game_id": gid, "kind": kind, "market_key": market_key, "packet_git_blob": g["packet_git_blob"],
                  **{k: extra.get(k) for k in ("book", "side", "line")}}
         content = {"forecast": forecast, "actual": actual, "result": result}
+        if results_file and results_file not in input_hashes:
+            input_hashes[results_file] = fsha(ROOT / results_file)
         out.append({"grade_id": h(ident), "game_id": gid, "kind": kind, "market_key": market_key, "source_class": source_class,
                     "forecast": forecast, "forecast_at": forecast_at, "forecast_source": forecast_source,
                     "kickoff_utc": g["kickoff_utc"], "actual": actual, "result": result, **extra,
                     "content_hash": h(content),
                     "evidence": {"packet_commit": g["packet_commit"], "packet_push_utc": g["push_utc"], "packet_git_blob": g["packet_git_blob"],
                                  "packet_sha256": g["packet_sha256"], "espn_box_sha256": g["espn_box_sha256"],
-                                 "results_file": results_file, "results_file_sha256": fsha(ROOT / results_file) if results_file else None},
+                                 "results_file": results_file, "results_file_sha256": input_hashes.get(results_file)},
                     "projection_ready": False, "production_weight": 0.0, "validated": False})
 
     for f in sorted(glob.glob(str(ROOT / "grading/results/2026_14_*.jsonl"))):
@@ -180,6 +183,50 @@ def records():
             {"brier_model": r["brier_model"], "brier_book": r["brier_book"]},
             {"book": r["book"], "side": r["side"], "line": r["line"], "p_book_novig": r["p_book_novig"], "sim_publication": official}, sup_rel)
     return out
+
+
+def verify_canonical_restore(ledger_path, repo, branch):
+    """Require byte-identical input restored by the guarded persistence wrapper."""
+    canonical = ROOT / "research/learning_memory/ledger.json"
+    if Path(ledger_path).resolve() != canonical.resolve():
+        raise ValueError("hosted original grades require the authoritative restored ledger")
+    baseline = (ROOT / ".learning-state-restored-base").read_text().split()
+    stamp = (ROOT / ".learning-state-restored-ledger").read_text().split()
+    if (len(baseline) != 3 or len(stamp) != 2 or baseline[:2] != [repo, branch]
+            or baseline[2] == "absent" or stamp[0] != baseline[2]
+            or stamp[1] != fsha(canonical)):
+        raise ValueError("hosted original grades require matching restored commit and ledger checksum")
+    return baseline[2]
+
+
+def append_original_forecast_grades(doc):
+    """Append the exact reviewed Week 14 inventory; never include blueprints or lessons."""
+    folder = ROOT / "research/week14_p2_native_grading"
+    evidence = json.loads((folder / "packet_push_evidence.json").read_text())["records"]
+    games = json.loads((folder / "supplement.json").read_text())["games"]
+    proof = {row["game_id"]: row for row in evidence}
+    if len(games) != 15 or len(proof) != 15 or len(evidence) != 15:
+        raise ValueError("hosted Week 14 intake requires 15 original packet publication proofs")
+    for game in games:
+        p = proof[game["game_id"]]
+        if (not isinstance(p["github_activity_id"], int) or p["activity_type"] != "push"
+                or p["ref"] != "refs/heads/main"
+                or (p["after"], p["timestamp"], p["kickoff"], p["packet_git_blob"]) !=
+                (game["push_after_sha"], game["push_utc"], game["kickoff_utc"], game["packet_git_blob"])):
+            raise ValueError("packet publication proof mismatch: " + game["game_id"])
+        require_pregame(game["packet_generated_utc"], p["timestamp"], p["kickoff"])
+    rows = records()
+    receipt = json.loads((folder / "independent_review_receipt.json").read_text())
+    canonical_hash = h(sorted(rows, key=lambda row: row["grade_id"]))
+    if len(rows) != receipt["new_records"] or canonical_hash != receipt["canonical_records_hash"]:
+        raise ValueError("hosted original grades differ from independently reviewed canonical payload")
+    new, duplicates, already = validate_merge(doc.get(KEY, []), rows)
+    if duplicates:
+        raise ValueError("unexpected duplicate in hosted original grade inventory")
+    if new:
+        doc[KEY] = [*doc.get(KEY, []), *new]
+    return {"added": len(new), "already_present": already, "reviewed_records_hash": canonical_hash,
+            "research_only": True, "production_weight": 0.0, "projection_ready": False}
 
 
 def main(argv=None):
