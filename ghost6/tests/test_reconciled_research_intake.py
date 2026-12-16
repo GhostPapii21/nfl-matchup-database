@@ -39,6 +39,8 @@ class ReconciledIntakeTests(unittest.TestCase):
         store = MemoryStore(self.state)
         self.assertEqual(intake.ingest_reconciled_intakes(store)["records_created"], 1)
         self.assertEqual(intake.ingest_reconciled_intakes(store)["records_created"], 0)
+        with patch.object(intake, "git_last_commit_time", return_value="2026-12-16T01:00:00Z"):
+            self.assertEqual(intake.ingest_reconciled_intakes(store)["records_created"], 0)
         store.close()
         store = MemoryStore(self.state)
         try:

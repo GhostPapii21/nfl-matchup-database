@@ -14,7 +14,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from ghost6.core import ROOT, Ghost6Error, content_hash, iso, later, git_last_commit_time, parse_ts
+from ghost6.core import ROOT, Ghost6Error, content_hash, iso, later, git_last_commit_time
 
 TEAM = r"(ARI|ATL|BAL|BUF|CAR|CHI|CIN|CLE|DAL|DEN|DET|GB|HOU|IND|JAX|KC|LA|LAC|LV|MIA|MIN|NE|NO|NYG|NYJ|PHI|PIT|SEA|SF|TB|TEN|WAS)"
 INTAKE_SCHEMA = "research_intake_not_native_ledger"
@@ -198,12 +198,20 @@ def ingest_reconciled_intakes(store) -> dict:
                     "validation_status": "unvalidated_recall_only", "activation_status": "quarantined",
                     "numeric_weight": 0, "mandatory_recall": False, "source_ref": path,
                     "content_hash": content_hash(note)}
-            items.append(("external_lesson", f"intake:{ident}", body, available))
+            key = f"intake:{ident}"
+            # A shallow checkout can report a newer commit for an unchanged file.
+            # Keep the first recorded availability and avoid re-ingesting identical evidence.
+            existing = store.query("external_lesson", key=key)
+            if any(row["body"].get("source_ref") == path
+                   and row["body"].get("content_hash") == body["content_hash"] for row in existing):
+                report["records_known"] += 1
+                continue
+            items.append(("external_lesson", key, body, available))
         written = store.put_many(items)
         created = sum(row["created"] for row in written)
         report["records_created"] += created
         report["records_known"] += len(written) - created
-        report["files"].append({"path": path, "status": "ingested", "items": len(written)})
+        report["files"].append({"path": path, "status": "ingested", "items": len(notes)})
     return report
 
 
