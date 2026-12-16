@@ -525,13 +525,16 @@ def _weighted_choice(rng, pool_idx, weights, k):
 
 
 def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
-             lesson_points: dict | None = None, workload: dict | None = None) -> dict:
+             lesson_points: dict | None = None, workload: dict | None = None,
+             removed_by_team: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
-    active_workload = [bool(workload and any(pid in workload for pid in ctxs[t].players.gsis)) for t in teams]
+    removed_by_team = removed_by_team or {}
+    active_workload = [bool((workload and any(pid in workload for pid in ctxs[t].players.gsis))
+                            or any(removed_by_team.get(t, {}).values())) for t in teams]
     replay_ra = [np.zeros(n, dtype=np.int64) for _ in teams]
     elapsed = np.zeros(n)
     first = rng.integers(0, 2, n)
@@ -587,7 +590,8 @@ def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None 
             out[f"{g}|{s}"] = acc[ti][:, j]
         if active_workload[ti]:
             from .gr_workload import reallocate_replay
-            reallocate_replay(out, ctxs[t], replay_ra[ti], workload, rng, pools[ti].def_factor_yards)
+            reallocate_replay(out, ctxs[t], replay_ra[ti], workload or {}, rng, pools[ti].def_factor_yards,
+                              removed=removed_by_team.get(t, {}))
         out[f"{t}|pts"] = score[:, ti]
         for q in range(4):
             out[f"{t}|q{q+1}"] = qpts[:, ti, q]
@@ -671,6 +675,22 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                starter_qb_id=(game.get("starter_qb_ids") or {}).get(t),
                                returning=set(game.get("returning", ())))
             for t in (home, away)}
+    # Explicit research inactivity scenarios require GR to redistribute the removed
+    # player's historical opportunity, rather than silently dropping their share.
+    # The normal production path has no personnel_scenario and remains unchanged.
+    removed_by_team = {}
+    removed_ids = set((game.get("personnel_scenario") or {}).get("exclude_add") or ())
+    if removed_ids:
+        for t in ctxs:
+            reference = D.team_context(
+                t, game["cutoff"], exclude=set(game.get("exclude", ())) - removed_ids,
+                starter_qb=(game.get("starter_qbs") or {}).get(t),
+                starter_qb_id=(game.get("starter_qb_ids") or {}).get(t),
+                returning=set(game.get("returning", ())) | removed_ids)
+            removed = reference.pgame[reference.pgame.gsis.isin(removed_ids)]
+            counts = {"target": int(removed.tgt.sum()), "carry": int(removed.car.sum())}
+            if any(counts.values()):
+                removed_by_team[t] = counts
     fav = game["fav"]
     dog = away if fav == home else home
     imp = game.get("implied") or {}
@@ -728,7 +748,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             else:
                 b = gr_batch(ctxs, batch, rng, defenses=defenses,
                              lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans},
-                             workload=game.get("workload"))
+                             workload=game.get("workload"), removed_by_team=removed_by_team)
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]

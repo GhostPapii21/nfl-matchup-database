@@ -1,0 +1,4948 @@
+{
+  "schema": "defense-role-audit/1",
+  "source": "research/defense_role_cards/role_lines_2026.csv",
+  "definitions": {
+    "roles": "Earlier games in the same season target-share ranks among active weekly roster; RB ranks use carries plus targets. Proxies, not verified depth-chart or alignment.",
+    "direction": "left/middle/right are target directions, not receiver alignments.",
+    "limitations": "Unadjusted role allowances; source snapshot may include later corrections. No route, coverage or slot/outside assignment is established.",
+    "retrospective": "Weeks 1\u201314 inclusive, descriptive only.",
+    "pregame": "Weeks strictly before the SF matchup, excluding that game and later weeks."
+  },
+  "defenses": {
+    "WAS": {
+      "pregame": {
+        "through_week": 5,
+        "games": 5,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "roles": {
+          "WR1": {
+            "games": 5,
+            "totals": {
+              "targets": 47.0,
+              "receptions": 32.0,
+              "rec_yards": 418.0,
+              "explosive_rec": 8.0,
+              "third_down_targets": 9.0,
+              "left": 13.0,
+              "middle": 13.0,
+              "right": 21.0
+            },
+            "yards_per_game": 83.6,
+            "yards_per_target": 8.894,
+            "catch_rate": 0.681,
+            "yards_per_target_vs_league": 0.456
+          },
+          "WR2": {
+            "games": 5,
+            "totals": {
+              "targets": 25.0,
+              "receptions": 18.0,
+              "rec_yards": 169.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 11.0,
+              "left": 10.0,
+              "middle": 4.0,
+              "right": 11.0
+            },
+            "yards_per_game": 33.8,
+            "yards_per_target": 6.76,
+            "catch_rate": 0.72,
+            "yards_per_target_vs_league": -1.163
+          },
+          "WR3": {
+            "games": 5,
+            "totals": {
+              "targets": 24.0,
+              "receptions": 14.0,
+              "rec_yards": 112.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 10.0,
+              "left": 10.0,
+              "middle": 2.0,
+              "right": 12.0
+            },
+            "yards_per_game": 22.4,
+            "yards_per_target": 4.667,
+            "catch_rate": 0.583,
+            "yards_per_target_vs_league": -4.211
+          },
+          "WR4+": {
+            "games": 5,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 9.0,
+              "rec_yards": 122.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 4.0,
+              "left": 6.0,
+              "middle": 3.0,
+              "right": 4.0
+            },
+            "yards_per_game": 24.4,
+            "yards_per_target": 9.385,
+            "catch_rate": 0.692,
+            "yards_per_target_vs_league": 2.083
+          },
+          "TE1": {
+            "games": 5,
+            "totals": {
+              "targets": 31.0,
+              "receptions": 25.0,
+              "rec_yards": 247.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 5.0,
+              "left": 5.0,
+              "middle": 11.0,
+              "right": 15.0
+            },
+            "yards_per_game": 49.4,
+            "yards_per_target": 7.968,
+            "catch_rate": 0.806,
+            "yards_per_target_vs_league": 0.897
+          },
+          "TE2": {
+            "games": 5,
+            "totals": {
+              "targets": 10.0,
+              "receptions": 7.0,
+              "rec_yards": 125.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 4.0,
+              "left": 5.0,
+              "middle": 2.0,
+              "right": 3.0
+            },
+            "yards_per_game": 25.0,
+            "yards_per_target": 12.5,
+            "catch_rate": 0.7,
+            "yards_per_target_vs_league": 5.189
+          },
+          "TE3+": {
+            "games": 5,
+            "totals": {
+              "targets": 0.0,
+              "receptions": 0.0,
+              "rec_yards": 0.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 0.0,
+              "middle": 0.0,
+              "right": 0.0
+            },
+            "yards_per_game": 0.0,
+            "yards_per_target": null,
+            "catch_rate": null,
+            "yards_per_target_vs_league": null
+          },
+          "RB1": {
+            "games": 5,
+            "totals": {
+              "targets": 16.0,
+              "receptions": 8.0,
+              "rec_yards": 38.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 9.0,
+              "middle": 0.0,
+              "right": 7.0
+            },
+            "yards_per_game": 7.6,
+            "yards_per_target": 2.375,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -2.917
+          },
+          "RB2": {
+            "games": 5,
+            "totals": {
+              "targets": 3.0,
+              "receptions": 2.0,
+              "rec_yards": 12.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 1.0,
+              "middle": 1.0,
+              "right": 1.0
+            },
+            "yards_per_game": 2.4,
+            "yards_per_target": 4.0,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -1.152
+          },
+          "RB3+": {
+            "games": 4,
+            "totals": {
+              "targets": 10.0,
+              "receptions": 9.0,
+              "rec_yards": 101.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 2.0,
+              "left": 4.0,
+              "middle": 3.0,
+              "right": 3.0
+            },
+            "yards_per_game": 25.25,
+            "yards_per_target": 10.1,
+            "catch_rate": 0.9,
+            "yards_per_target_vs_league": 4.031
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 79,
+            "totals": {
+              "targets": 998.0,
+              "receptions": 663.0,
+              "rec_yards": 8421.0,
+              "explosive_rec": 117.0,
+              "third_down_targets": 305.0,
+              "left": 401.0,
+              "middle": 205.0,
+              "right": 392.0
+            },
+            "yards_per_game": 106.595,
+            "yards_per_target": 8.438,
+            "catch_rate": 0.664
+          },
+          "WR2": {
+            "games": 79,
+            "totals": {
+              "targets": 801.0,
+              "receptions": 486.0,
+              "rec_yards": 6346.0,
+              "explosive_rec": 93.0,
+              "third_down_targets": 256.0,
+              "left": 308.0,
+              "middle": 157.0,
+              "right": 336.0
+            },
+            "yards_per_game": 80.329,
+            "yards_per_target": 7.923,
+            "catch_rate": 0.607
+          },
+          "WR3": {
+            "games": 79,
+            "totals": {
+              "targets": 588.0,
+              "receptions": 363.0,
+              "rec_yards": 5220.0,
+              "explosive_rec": 86.0,
+              "third_down_targets": 190.0,
+              "left": 220.0,
+              "middle": 130.0,
+              "right": 238.0
+            },
+            "yards_per_game": 66.076,
+            "yards_per_target": 8.878,
+            "catch_rate": 0.617
+          },
+          "WR4+": {
+            "games": 79,
+            "totals": {
+              "targets": 496.0,
+              "receptions": 291.0,
+              "rec_yards": 3622.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 205.0,
+              "middle": 104.0,
+              "right": 187.0
+            },
+            "yards_per_game": 45.848,
+            "yards_per_target": 7.302,
+            "catch_rate": 0.587
+          },
+          "TE1": {
+            "games": 79,
+            "totals": {
+              "targets": 694.0,
+              "receptions": 502.0,
+              "rec_yards": 4907.0,
+              "explosive_rec": 45.0,
+              "third_down_targets": 169.0,
+              "left": 226.0,
+              "middle": 180.0,
+              "right": 288.0
+            },
+            "yards_per_game": 62.114,
+            "yards_per_target": 7.071,
+            "catch_rate": 0.723
+          },
+          "TE2": {
+            "games": 79,
+            "totals": {
+              "targets": 305.0,
+              "receptions": 214.0,
+              "rec_yards": 2230.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 69.0,
+              "left": 103.0,
+              "middle": 69.0,
+              "right": 133.0
+            },
+            "yards_per_game": 28.228,
+            "yards_per_target": 7.311,
+            "catch_rate": 0.702
+          },
+          "TE3+": {
+            "games": 79,
+            "totals": {
+              "targets": 187.0,
+              "receptions": 140.0,
+              "rec_yards": 1267.0,
+              "explosive_rec": 10.0,
+              "third_down_targets": 29.0,
+              "left": 64.0,
+              "middle": 37.0,
+              "right": 86.0
+            },
+            "yards_per_game": 16.038,
+            "yards_per_target": 6.775,
+            "catch_rate": 0.749
+          },
+          "RB1": {
+            "games": 79,
+            "totals": {
+              "targets": 483.0,
+              "receptions": 368.0,
+              "rec_yards": 2556.0,
+              "explosive_rec": 17.0,
+              "third_down_targets": 75.0,
+              "left": 199.0,
+              "middle": 91.0,
+              "right": 193.0
+            },
+            "yards_per_game": 32.354,
+            "yards_per_target": 5.292,
+            "catch_rate": 0.762
+          },
+          "RB2": {
+            "games": 79,
+            "totals": {
+              "targets": 277.0,
+              "receptions": 228.0,
+              "rec_yards": 1427.0,
+              "explosive_rec": 8.0,
+              "third_down_targets": 80.0,
+              "left": 123.0,
+              "middle": 38.0,
+              "right": 116.0
+            },
+            "yards_per_game": 18.063,
+            "yards_per_target": 5.152,
+            "catch_rate": 0.823
+          },
+          "RB3+": {
+            "games": 79,
+            "totals": {
+              "targets": 144.0,
+              "receptions": 106.0,
+              "rec_yards": 874.0,
+              "explosive_rec": 11.0,
+              "third_down_targets": 27.0,
+              "left": 62.0,
+              "middle": 24.0,
+              "right": 58.0
+            },
+            "yards_per_game": 11.063,
+            "yards_per_target": 6.069,
+            "catch_rate": 0.736
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 114.0,
+              "receptions": 78.0,
+              "rec_yards": 1064.0,
+              "explosive_rec": 17.0,
+              "third_down_targets": 29.0,
+              "left": 37.0,
+              "middle": 29.0,
+              "right": 48.0
+            },
+            "yards_per_game": 81.846,
+            "yards_per_target": 9.333,
+            "catch_rate": 0.684,
+            "yards_per_target_vs_league": 0.797
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 59.0,
+              "receptions": 39.0,
+              "rec_yards": 433.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 25.0,
+              "left": 27.0,
+              "middle": 11.0,
+              "right": 21.0
+            },
+            "yards_per_game": 33.308,
+            "yards_per_target": 7.339,
+            "catch_rate": 0.661,
+            "yards_per_target_vs_league": -0.757
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 48.0,
+              "receptions": 28.0,
+              "rec_yards": 227.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 17.0,
+              "left": 21.0,
+              "middle": 8.0,
+              "right": 19.0
+            },
+            "yards_per_game": 17.462,
+            "yards_per_target": 4.729,
+            "catch_rate": 0.583,
+            "yards_per_target_vs_league": -3.336
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 33.0,
+              "receptions": 24.0,
+              "rec_yards": 241.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 16.0,
+              "middle": 5.0,
+              "right": 12.0
+            },
+            "yards_per_game": 18.538,
+            "yards_per_target": 7.303,
+            "catch_rate": 0.727,
+            "yards_per_target_vs_league": -0.344
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 82.0,
+              "receptions": 58.0,
+              "rec_yards": 661.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 21.0,
+              "left": 20.0,
+              "middle": 30.0,
+              "right": 32.0
+            },
+            "yards_per_game": 50.846,
+            "yards_per_target": 8.061,
+            "catch_rate": 0.707,
+            "yards_per_target_vs_league": 0.753
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 25.0,
+              "receptions": 16.0,
+              "rec_yards": 178.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 7.0,
+              "left": 12.0,
+              "middle": 4.0,
+              "right": 9.0
+            },
+            "yards_per_game": 13.692,
+            "yards_per_target": 7.12,
+            "catch_rate": 0.64,
+            "yards_per_target_vs_league": -0.04
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 11.0,
+              "receptions": 9.0,
+              "rec_yards": 89.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 2.0,
+              "left": 8.0,
+              "middle": 0.0,
+              "right": 3.0
+            },
+            "yards_per_game": 6.846,
+            "yards_per_target": 8.091,
+            "catch_rate": 0.818,
+            "yards_per_target_vs_league": 1.228
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 51.0,
+              "receptions": 34.0,
+              "rec_yards": 235.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 28.0,
+              "middle": 7.0,
+              "right": 16.0
+            },
+            "yards_per_game": 18.077,
+            "yards_per_target": 4.608,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -1.225
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 16.0,
+              "receptions": 11.0,
+              "rec_yards": 89.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 6.0,
+              "left": 5.0,
+              "middle": 4.0,
+              "right": 7.0
+            },
+            "yards_per_game": 6.846,
+            "yards_per_target": 5.562,
+            "catch_rate": 0.688,
+            "yards_per_target_vs_league": -0.001
+          },
+          "RB3+": {
+            "games": 12,
+            "totals": {
+              "targets": 16.0,
+              "receptions": 14.0,
+              "rec_yards": 127.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 4.0,
+              "left": 5.0,
+              "middle": 6.0,
+              "right": 5.0
+            },
+            "yards_per_game": 10.583,
+            "yards_per_target": 7.938,
+            "catch_rate": 0.875,
+            "yards_per_target_vs_league": 2.035
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "DAL": {
+      "pregame": {
+        "through_week": 9,
+        "games": 9,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "roles": {
+          "WR1": {
+            "games": 9,
+            "totals": {
+              "targets": 65.0,
+              "receptions": 40.0,
+              "rec_yards": 474.0,
+              "explosive_rec": 11.0,
+              "third_down_targets": 24.0,
+              "left": 29.0,
+              "middle": 9.0,
+              "right": 27.0
+            },
+            "yards_per_game": 52.667,
+            "yards_per_target": 7.292,
+            "catch_rate": 0.615,
+            "yards_per_target_vs_league": -0.866
+          },
+          "WR2": {
+            "games": 9,
+            "totals": {
+              "targets": 39.0,
+              "receptions": 19.0,
+              "rec_yards": 307.0,
+              "explosive_rec": 7.0,
+              "third_down_targets": 8.0,
+              "left": 11.0,
+              "middle": 14.0,
+              "right": 14.0
+            },
+            "yards_per_game": 34.111,
+            "yards_per_target": 7.872,
+            "catch_rate": 0.487,
+            "yards_per_target_vs_league": -0.096
+          },
+          "WR3": {
+            "games": 9,
+            "totals": {
+              "targets": 19.0,
+              "receptions": 15.0,
+              "rec_yards": 189.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 4.0,
+              "left": 3.0,
+              "middle": 4.0,
+              "right": 12.0
+            },
+            "yards_per_game": 21.0,
+            "yards_per_target": 9.947,
+            "catch_rate": 0.789,
+            "yards_per_target_vs_league": 1.513
+          },
+          "WR4+": {
+            "games": 9,
+            "totals": {
+              "targets": 45.0,
+              "receptions": 31.0,
+              "rec_yards": 464.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 7.0,
+              "left": 25.0,
+              "middle": 7.0,
+              "right": 13.0
+            },
+            "yards_per_game": 51.556,
+            "yards_per_target": 10.311,
+            "catch_rate": 0.689,
+            "yards_per_target_vs_league": 2.693
+          },
+          "TE1": {
+            "games": 9,
+            "totals": {
+              "targets": 41.0,
+              "receptions": 29.0,
+              "rec_yards": 259.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 13.0,
+              "left": 9.0,
+              "middle": 10.0,
+              "right": 22.0
+            },
+            "yards_per_game": 28.778,
+            "yards_per_target": 6.317,
+            "catch_rate": 0.707,
+            "yards_per_target_vs_league": -0.985
+          },
+          "TE2": {
+            "games": 9,
+            "totals": {
+              "targets": 15.0,
+              "receptions": 13.0,
+              "rec_yards": 108.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 5.0,
+              "left": 3.0,
+              "middle": 4.0,
+              "right": 8.0
+            },
+            "yards_per_game": 12.0,
+            "yards_per_target": 7.2,
+            "catch_rate": 0.867,
+            "yards_per_target_vs_league": -0.258
+          },
+          "TE3+": {
+            "games": 9,
+            "totals": {
+              "targets": 8.0,
+              "receptions": 7.0,
+              "rec_yards": 85.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 2.0,
+              "left": 4.0,
+              "middle": 1.0,
+              "right": 3.0
+            },
+            "yards_per_game": 9.444,
+            "yards_per_target": 10.625,
+            "catch_rate": 0.875,
+            "yards_per_target_vs_league": 4.107
+          },
+          "RB1": {
+            "games": 9,
+            "totals": {
+              "targets": 14.0,
+              "receptions": 11.0,
+              "rec_yards": 42.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 1.0,
+              "left": 4.0,
+              "middle": 1.0,
+              "right": 9.0
+            },
+            "yards_per_game": 4.667,
+            "yards_per_target": 3.0,
+            "catch_rate": 0.786,
+            "yards_per_target_vs_league": -2.47
+          },
+          "RB2": {
+            "games": 9,
+            "totals": {
+              "targets": 22.0,
+              "receptions": 20.0,
+              "rec_yards": 114.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 11.0,
+              "left": 12.0,
+              "middle": 2.0,
+              "right": 8.0
+            },
+            "yards_per_game": 12.667,
+            "yards_per_target": 5.182,
+            "catch_rate": 0.909,
+            "yards_per_target_vs_league": -0.501
+          },
+          "RB3+": {
+            "games": 9,
+            "totals": {
+              "targets": 12.0,
+              "receptions": 9.0,
+              "rec_yards": 72.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 5.0,
+              "left": 6.0,
+              "middle": 3.0,
+              "right": 3.0
+            },
+            "yards_per_game": 8.0,
+            "yards_per_target": 6.0,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": 0.053
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 136,
+            "totals": {
+              "targets": 1877.0,
+              "receptions": 1221.0,
+              "rec_yards": 15313.0,
+              "explosive_rec": 212.0,
+              "third_down_targets": 549.0,
+              "left": 727.0,
+              "middle": 396.0,
+              "right": 753.0
+            },
+            "yards_per_game": 112.596,
+            "yards_per_target": 8.158,
+            "catch_rate": 0.651
+          },
+          "WR2": {
+            "games": 136,
+            "totals": {
+              "targets": 1399.0,
+              "receptions": 853.0,
+              "rec_yards": 11147.0,
+              "explosive_rec": 161.0,
+              "third_down_targets": 434.0,
+              "left": 558.0,
+              "middle": 295.0,
+              "right": 546.0
+            },
+            "yards_per_game": 81.963,
+            "yards_per_target": 7.968,
+            "catch_rate": 0.61
+          },
+          "WR3": {
+            "games": 136,
+            "totals": {
+              "targets": 900.0,
+              "receptions": 553.0,
+              "rec_yards": 7591.0,
+              "explosive_rec": 116.0,
+              "third_down_targets": 279.0,
+              "left": 326.0,
+              "middle": 212.0,
+              "right": 362.0
+            },
+            "yards_per_game": 55.816,
+            "yards_per_target": 8.434,
+            "catch_rate": 0.614
+          },
+          "WR4+": {
+            "games": 136,
+            "totals": {
+              "targets": 769.0,
+              "receptions": 457.0,
+              "rec_yards": 5858.0,
+              "explosive_rec": 76.0,
+              "third_down_targets": 219.0,
+              "left": 302.0,
+              "middle": 169.0,
+              "right": 298.0
+            },
+            "yards_per_game": 43.074,
+            "yards_per_target": 7.618,
+            "catch_rate": 0.594
+          },
+          "TE1": {
+            "games": 136,
+            "totals": {
+              "targets": 1266.0,
+              "receptions": 899.0,
+              "rec_yards": 9244.0,
+              "explosive_rec": 95.0,
+              "third_down_targets": 330.0,
+              "left": 413.0,
+              "middle": 319.0,
+              "right": 534.0
+            },
+            "yards_per_game": 67.971,
+            "yards_per_target": 7.302,
+            "catch_rate": 0.71
+          },
+          "TE2": {
+            "games": 136,
+            "totals": {
+              "targets": 518.0,
+              "receptions": 369.0,
+              "rec_yards": 3863.0,
+              "explosive_rec": 39.0,
+              "third_down_targets": 98.0,
+              "left": 173.0,
+              "middle": 117.0,
+              "right": 228.0
+            },
+            "yards_per_game": 28.404,
+            "yards_per_target": 7.458,
+            "catch_rate": 0.712
+          },
+          "TE3+": {
+            "games": 136,
+            "totals": {
+              "targets": 272.0,
+              "receptions": 202.0,
+              "rec_yards": 1773.0,
+              "explosive_rec": 16.0,
+              "third_down_targets": 36.0,
+              "left": 94.0,
+              "middle": 50.0,
+              "right": 128.0
+            },
+            "yards_per_game": 13.037,
+            "yards_per_target": 6.518,
+            "catch_rate": 0.743
+          },
+          "RB1": {
+            "games": 136,
+            "totals": {
+              "targets": 819.0,
+              "receptions": 630.0,
+              "rec_yards": 4480.0,
+              "explosive_rec": 35.0,
+              "third_down_targets": 142.0,
+              "left": 334.0,
+              "middle": 152.0,
+              "right": 333.0
+            },
+            "yards_per_game": 32.941,
+            "yards_per_target": 5.47,
+            "catch_rate": 0.769
+          },
+          "RB2": {
+            "games": 136,
+            "totals": {
+              "targets": 463.0,
+              "receptions": 371.0,
+              "rec_yards": 2631.0,
+              "explosive_rec": 15.0,
+              "third_down_targets": 135.0,
+              "left": 193.0,
+              "middle": 70.0,
+              "right": 200.0
+            },
+            "yards_per_game": 19.346,
+            "yards_per_target": 5.683,
+            "catch_rate": 0.801
+          },
+          "RB3+": {
+            "games": 136,
+            "totals": {
+              "targets": 245.0,
+              "receptions": 181.0,
+              "rec_yards": 1457.0,
+              "explosive_rec": 14.0,
+              "third_down_targets": 63.0,
+              "left": 96.0,
+              "middle": 52.0,
+              "right": 97.0
+            },
+            "yards_per_game": 10.713,
+            "yards_per_target": 5.947,
+            "catch_rate": 0.739
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 82.0,
+              "receptions": 52.0,
+              "rec_yards": 646.0,
+              "explosive_rec": 15.0,
+              "third_down_targets": 29.0,
+              "left": 35.0,
+              "middle": 13.0,
+              "right": 34.0
+            },
+            "yards_per_game": 49.692,
+            "yards_per_target": 7.878,
+            "catch_rate": 0.634,
+            "yards_per_target_vs_league": -0.658
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 60.0,
+              "receptions": 36.0,
+              "rec_yards": 595.0,
+              "explosive_rec": 13.0,
+              "third_down_targets": 13.0,
+              "left": 21.0,
+              "middle": 15.0,
+              "right": 24.0
+            },
+            "yards_per_game": 45.769,
+            "yards_per_target": 9.917,
+            "catch_rate": 0.6,
+            "yards_per_target_vs_league": 1.821
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 31.0,
+              "receptions": 24.0,
+              "rec_yards": 294.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 6.0,
+              "left": 7.0,
+              "middle": 5.0,
+              "right": 19.0
+            },
+            "yards_per_game": 22.615,
+            "yards_per_target": 9.484,
+            "catch_rate": 0.774,
+            "yards_per_target_vs_league": 1.419
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 64.0,
+              "receptions": 45.0,
+              "rec_yards": 655.0,
+              "explosive_rec": 9.0,
+              "third_down_targets": 12.0,
+              "left": 32.0,
+              "middle": 11.0,
+              "right": 21.0
+            },
+            "yards_per_game": 50.385,
+            "yards_per_target": 10.234,
+            "catch_rate": 0.703,
+            "yards_per_target_vs_league": 2.587
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 57.0,
+              "receptions": 39.0,
+              "rec_yards": 390.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 16.0,
+              "left": 18.0,
+              "middle": 14.0,
+              "right": 25.0
+            },
+            "yards_per_game": 30.0,
+            "yards_per_target": 6.842,
+            "catch_rate": 0.684,
+            "yards_per_target_vs_league": -0.466
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 16.0,
+              "receptions": 14.0,
+              "rec_yards": 113.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 5.0,
+              "left": 3.0,
+              "middle": 4.0,
+              "right": 9.0
+            },
+            "yards_per_game": 8.692,
+            "yards_per_target": 7.062,
+            "catch_rate": 0.875,
+            "yards_per_target_vs_league": -0.098
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 8.0,
+              "receptions": 7.0,
+              "rec_yards": 85.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 2.0,
+              "left": 4.0,
+              "middle": 1.0,
+              "right": 3.0
+            },
+            "yards_per_game": 6.538,
+            "yards_per_target": 10.625,
+            "catch_rate": 0.875,
+            "yards_per_target_vs_league": 3.762
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 20.0,
+              "receptions": 16.0,
+              "rec_yards": 218.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 4.0,
+              "left": 5.0,
+              "middle": 2.0,
+              "right": 13.0
+            },
+            "yards_per_game": 16.769,
+            "yards_per_target": 10.9,
+            "catch_rate": 0.8,
+            "yards_per_target_vs_league": 5.067
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 28.0,
+              "receptions": 25.0,
+              "rec_yards": 143.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 13.0,
+              "left": 13.0,
+              "middle": 2.0,
+              "right": 13.0
+            },
+            "yards_per_game": 11.0,
+            "yards_per_target": 5.107,
+            "catch_rate": 0.893,
+            "yards_per_target_vs_league": -0.456
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 10.0,
+              "rec_yards": 80.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 5.0,
+              "left": 7.0,
+              "middle": 3.0,
+              "right": 3.0
+            },
+            "yards_per_game": 6.154,
+            "yards_per_target": 6.154,
+            "catch_rate": 0.769,
+            "yards_per_target_vs_league": 0.251
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "MIN": {
+      "pregame": {
+        "through_week": 10,
+        "games": 9,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10
+        ],
+        "roles": {
+          "WR1": {
+            "games": 9,
+            "totals": {
+              "targets": 51.0,
+              "receptions": 38.0,
+              "rec_yards": 412.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 16.0,
+              "left": 18.0,
+              "middle": 14.0,
+              "right": 19.0
+            },
+            "yards_per_game": 45.778,
+            "yards_per_target": 8.078,
+            "catch_rate": 0.745,
+            "yards_per_target_vs_league": -0.224
+          },
+          "WR2": {
+            "games": 9,
+            "totals": {
+              "targets": 39.0,
+              "receptions": 21.0,
+              "rec_yards": 261.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 17.0,
+              "left": 20.0,
+              "middle": 11.0,
+              "right": 8.0
+            },
+            "yards_per_game": 29.0,
+            "yards_per_target": 6.692,
+            "catch_rate": 0.538,
+            "yards_per_target_vs_league": -1.298
+          },
+          "WR3": {
+            "games": 9,
+            "totals": {
+              "targets": 31.0,
+              "receptions": 18.0,
+              "rec_yards": 254.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 9.0,
+              "left": 11.0,
+              "middle": 7.0,
+              "right": 13.0
+            },
+            "yards_per_game": 28.222,
+            "yards_per_target": 8.194,
+            "catch_rate": 0.581,
+            "yards_per_target_vs_league": -0.156
+          },
+          "WR4+": {
+            "games": 9,
+            "totals": {
+              "targets": 30.0,
+              "receptions": 15.0,
+              "rec_yards": 198.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 14.0,
+              "left": 9.0,
+              "middle": 8.0,
+              "right": 13.0
+            },
+            "yards_per_game": 22.0,
+            "yards_per_target": 6.6,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -0.983
+          },
+          "TE1": {
+            "games": 9,
+            "totals": {
+              "targets": 30.0,
+              "receptions": 16.0,
+              "rec_yards": 202.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 10.0,
+              "left": 4.0,
+              "middle": 10.0,
+              "right": 16.0
+            },
+            "yards_per_game": 22.444,
+            "yards_per_target": 6.733,
+            "catch_rate": 0.533,
+            "yards_per_target_vs_league": -0.604
+          },
+          "TE2": {
+            "games": 9,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 7.0,
+              "rec_yards": 62.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 2.0,
+              "left": 2.0,
+              "middle": 3.0,
+              "right": 8.0
+            },
+            "yards_per_game": 6.889,
+            "yards_per_target": 4.769,
+            "catch_rate": 0.538,
+            "yards_per_target_vs_league": -2.466
+          },
+          "TE3+": {
+            "games": 9,
+            "totals": {
+              "targets": 16.0,
+              "receptions": 10.0,
+              "rec_yards": 131.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 0.0,
+              "left": 4.0,
+              "middle": 6.0,
+              "right": 6.0
+            },
+            "yards_per_game": 14.556,
+            "yards_per_target": 8.188,
+            "catch_rate": 0.625,
+            "yards_per_target_vs_league": 1.622
+          },
+          "RB1": {
+            "games": 9,
+            "totals": {
+              "targets": 25.0,
+              "receptions": 18.0,
+              "rec_yards": 116.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 3.0,
+              "left": 13.0,
+              "middle": 2.0,
+              "right": 10.0
+            },
+            "yards_per_game": 12.889,
+            "yards_per_target": 4.64,
+            "catch_rate": 0.72,
+            "yards_per_target_vs_league": -1.116
+          },
+          "RB2": {
+            "games": 9,
+            "totals": {
+              "targets": 12.0,
+              "receptions": 8.0,
+              "rec_yards": 68.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 3.0,
+              "left": 5.0,
+              "middle": 1.0,
+              "right": 6.0
+            },
+            "yards_per_game": 7.556,
+            "yards_per_target": 5.667,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": 0.008
+          },
+          "RB3+": {
+            "games": 9,
+            "totals": {
+              "targets": 3.0,
+              "receptions": 2.0,
+              "rec_yards": 9.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 0.0,
+              "middle": 1.0,
+              "right": 2.0
+            },
+            "yards_per_game": 1.0,
+            "yards_per_target": 3.0,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -2.854
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 150,
+            "totals": {
+              "targets": 2061.0,
+              "receptions": 1339.0,
+              "rec_yards": 17111.0,
+              "explosive_rec": 245.0,
+              "third_down_targets": 595.0,
+              "left": 797.0,
+              "middle": 436.0,
+              "right": 827.0
+            },
+            "yards_per_game": 114.073,
+            "yards_per_target": 8.302,
+            "catch_rate": 0.65
+          },
+          "WR2": {
+            "games": 150,
+            "totals": {
+              "targets": 1552.0,
+              "receptions": 939.0,
+              "rec_yards": 12400.0,
+              "explosive_rec": 183.0,
+              "third_down_targets": 478.0,
+              "left": 623.0,
+              "middle": 326.0,
+              "right": 603.0
+            },
+            "yards_per_game": 82.667,
+            "yards_per_target": 7.99,
+            "catch_rate": 0.605
+          },
+          "WR3": {
+            "games": 150,
+            "totals": {
+              "targets": 975.0,
+              "receptions": 592.0,
+              "rec_yards": 8141.0,
+              "explosive_rec": 127.0,
+              "third_down_targets": 298.0,
+              "left": 352.0,
+              "middle": 236.0,
+              "right": 387.0
+            },
+            "yards_per_game": 54.273,
+            "yards_per_target": 8.35,
+            "catch_rate": 0.607
+          },
+          "WR4+": {
+            "games": 150,
+            "totals": {
+              "targets": 873.0,
+              "receptions": 520.0,
+              "rec_yards": 6620.0,
+              "explosive_rec": 91.0,
+              "third_down_targets": 248.0,
+              "left": 344.0,
+              "middle": 190.0,
+              "right": 339.0
+            },
+            "yards_per_game": 44.133,
+            "yards_per_target": 7.583,
+            "catch_rate": 0.596
+          },
+          "TE1": {
+            "games": 150,
+            "totals": {
+              "targets": 1382.0,
+              "receptions": 980.0,
+              "rec_yards": 10140.0,
+              "explosive_rec": 105.0,
+              "third_down_targets": 360.0,
+              "left": 444.0,
+              "middle": 355.0,
+              "right": 583.0
+            },
+            "yards_per_game": 67.6,
+            "yards_per_target": 7.337,
+            "catch_rate": 0.709
+          },
+          "TE2": {
+            "games": 150,
+            "totals": {
+              "targets": 570.0,
+              "receptions": 404.0,
+              "rec_yards": 4124.0,
+              "explosive_rec": 40.0,
+              "third_down_targets": 107.0,
+              "left": 186.0,
+              "middle": 133.0,
+              "right": 251.0
+            },
+            "yards_per_game": 27.493,
+            "yards_per_target": 7.235,
+            "catch_rate": 0.709
+          },
+          "TE3+": {
+            "games": 150,
+            "totals": {
+              "targets": 288.0,
+              "receptions": 213.0,
+              "rec_yards": 1891.0,
+              "explosive_rec": 18.0,
+              "third_down_targets": 38.0,
+              "left": 97.0,
+              "middle": 56.0,
+              "right": 135.0
+            },
+            "yards_per_game": 12.607,
+            "yards_per_target": 6.566,
+            "catch_rate": 0.74
+          },
+          "RB1": {
+            "games": 150,
+            "totals": {
+              "targets": 927.0,
+              "receptions": 717.0,
+              "rec_yards": 5336.0,
+              "explosive_rec": 46.0,
+              "third_down_targets": 166.0,
+              "left": 383.0,
+              "middle": 169.0,
+              "right": 375.0
+            },
+            "yards_per_game": 35.573,
+            "yards_per_target": 5.756,
+            "catch_rate": 0.773
+          },
+          "RB2": {
+            "games": 150,
+            "totals": {
+              "targets": 519.0,
+              "receptions": 414.0,
+              "rec_yards": 2937.0,
+              "explosive_rec": 17.0,
+              "third_down_targets": 149.0,
+              "left": 216.0,
+              "middle": 82.0,
+              "right": 221.0
+            },
+            "yards_per_game": 19.58,
+            "yards_per_target": 5.659,
+            "catch_rate": 0.798
+          },
+          "RB3+": {
+            "games": 149,
+            "totals": {
+              "targets": 261.0,
+              "receptions": 195.0,
+              "rec_yards": 1528.0,
+              "explosive_rec": 14.0,
+              "third_down_targets": 66.0,
+              "left": 102.0,
+              "middle": 53.0,
+              "right": 106.0
+            },
+            "yards_per_game": 10.255,
+            "yards_per_target": 5.854,
+            "catch_rate": 0.747
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 82.0,
+              "receptions": 58.0,
+              "rec_yards": 774.0,
+              "explosive_rec": 9.0,
+              "third_down_targets": 25.0,
+              "left": 33.0,
+              "middle": 20.0,
+              "right": 29.0
+            },
+            "yards_per_game": 59.538,
+            "yards_per_target": 9.439,
+            "catch_rate": 0.707,
+            "yards_per_target_vs_league": 0.903
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 58.0,
+              "receptions": 27.0,
+              "rec_yards": 305.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 22.0,
+              "left": 28.0,
+              "middle": 17.0,
+              "right": 13.0
+            },
+            "yards_per_game": 23.462,
+            "yards_per_target": 5.259,
+            "catch_rate": 0.466,
+            "yards_per_target_vs_league": -2.837
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 41.0,
+              "receptions": 25.0,
+              "rec_yards": 335.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 14.0,
+              "left": 15.0,
+              "middle": 8.0,
+              "right": 18.0
+            },
+            "yards_per_game": 25.769,
+            "yards_per_target": 8.171,
+            "catch_rate": 0.61,
+            "yards_per_target_vs_league": 0.106
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 37.0,
+              "receptions": 19.0,
+              "rec_yards": 242.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 17.0,
+              "left": 12.0,
+              "middle": 8.0,
+              "right": 17.0
+            },
+            "yards_per_game": 18.615,
+            "yards_per_target": 6.541,
+            "catch_rate": 0.514,
+            "yards_per_target_vs_league": -1.106
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 47.0,
+              "receptions": 28.0,
+              "rec_yards": 329.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 13.0,
+              "left": 8.0,
+              "middle": 16.0,
+              "right": 23.0
+            },
+            "yards_per_game": 25.308,
+            "yards_per_target": 7.0,
+            "catch_rate": 0.596,
+            "yards_per_target_vs_league": -0.308
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 19.0,
+              "receptions": 12.0,
+              "rec_yards": 109.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 2.0,
+              "left": 3.0,
+              "middle": 4.0,
+              "right": 12.0
+            },
+            "yards_per_game": 8.385,
+            "yards_per_target": 5.737,
+            "catch_rate": 0.632,
+            "yards_per_target_vs_league": -1.423
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 20.0,
+              "receptions": 14.0,
+              "rec_yards": 168.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 0.0,
+              "left": 7.0,
+              "middle": 7.0,
+              "right": 6.0
+            },
+            "yards_per_game": 12.923,
+            "yards_per_target": 8.4,
+            "catch_rate": 0.7,
+            "yards_per_target_vs_league": 1.537
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 41.0,
+              "receptions": 30.0,
+              "rec_yards": 203.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 6.0,
+              "left": 20.0,
+              "middle": 3.0,
+              "right": 18.0
+            },
+            "yards_per_game": 15.615,
+            "yards_per_target": 4.951,
+            "catch_rate": 0.732,
+            "yards_per_target_vs_league": -0.882
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 9.0,
+              "rec_yards": 75.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 4.0,
+              "left": 5.0,
+              "middle": 2.0,
+              "right": 6.0
+            },
+            "yards_per_game": 5.769,
+            "yards_per_target": 5.769,
+            "catch_rate": 0.692,
+            "yards_per_target_vs_league": 0.206
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 7.0,
+              "receptions": 6.0,
+              "rec_yards": 26.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 1.0,
+              "left": 1.0,
+              "middle": 2.0,
+              "right": 4.0
+            },
+            "yards_per_game": 2.0,
+            "yards_per_target": 3.714,
+            "catch_rate": 0.857,
+            "yards_per_target_vs_league": -2.189
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "SEA": {
+      "pregame": {
+        "through_week": 11,
+        "games": 10,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "roles": {
+          "WR1": {
+            "games": 10,
+            "totals": {
+              "targets": 58.0,
+              "receptions": 39.0,
+              "rec_yards": 412.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 16.0,
+              "left": 17.0,
+              "middle": 11.0,
+              "right": 30.0
+            },
+            "yards_per_game": 41.2,
+            "yards_per_target": 7.103,
+            "catch_rate": 0.672,
+            "yards_per_target_vs_league": -1.137
+          },
+          "WR2": {
+            "games": 10,
+            "totals": {
+              "targets": 47.0,
+              "receptions": 24.0,
+              "rec_yards": 332.0,
+              "explosive_rec": 7.0,
+              "third_down_targets": 18.0,
+              "left": 21.0,
+              "middle": 11.0,
+              "right": 15.0
+            },
+            "yards_per_game": 33.2,
+            "yards_per_target": 7.064,
+            "catch_rate": 0.511,
+            "yards_per_target_vs_league": -0.912
+          },
+          "WR3": {
+            "games": 10,
+            "totals": {
+              "targets": 18.0,
+              "receptions": 8.0,
+              "rec_yards": 73.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 6.0,
+              "left": 9.0,
+              "middle": 4.0,
+              "right": 5.0
+            },
+            "yards_per_game": 7.3,
+            "yards_per_target": 4.056,
+            "catch_rate": 0.444,
+            "yards_per_target_vs_league": -4.056
+          },
+          "WR4+": {
+            "games": 10,
+            "totals": {
+              "targets": 36.0,
+              "receptions": 19.0,
+              "rec_yards": 119.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 12.0,
+              "left": 14.0,
+              "middle": 7.0,
+              "right": 15.0
+            },
+            "yards_per_game": 11.9,
+            "yards_per_target": 3.306,
+            "catch_rate": 0.528,
+            "yards_per_target_vs_league": -4.341
+          },
+          "TE1": {
+            "games": 10,
+            "totals": {
+              "targets": 57.0,
+              "receptions": 44.0,
+              "rec_yards": 330.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 20.0,
+              "left": 12.0,
+              "middle": 15.0,
+              "right": 30.0
+            },
+            "yards_per_game": 33.0,
+            "yards_per_target": 5.789,
+            "catch_rate": 0.772,
+            "yards_per_target_vs_league": -1.579
+          },
+          "TE2": {
+            "games": 10,
+            "totals": {
+              "targets": 11.0,
+              "receptions": 8.0,
+              "rec_yards": 73.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 1.0,
+              "left": 2.0,
+              "middle": 3.0,
+              "right": 6.0
+            },
+            "yards_per_game": 7.3,
+            "yards_per_target": 6.636,
+            "catch_rate": 0.727,
+            "yards_per_target_vs_league": -0.612
+          },
+          "TE3+": {
+            "games": 10,
+            "totals": {
+              "targets": 4.0,
+              "receptions": 3.0,
+              "rec_yards": 23.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 2.0,
+              "middle": 1.0,
+              "right": 1.0
+            },
+            "yards_per_game": 2.3,
+            "yards_per_target": 5.75,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": -0.938
+          },
+          "RB1": {
+            "games": 10,
+            "totals": {
+              "targets": 26.0,
+              "receptions": 23.0,
+              "rec_yards": 121.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 4.0,
+              "left": 9.0,
+              "middle": 5.0,
+              "right": 12.0
+            },
+            "yards_per_game": 12.1,
+            "yards_per_target": 4.654,
+            "catch_rate": 0.885,
+            "yards_per_target_vs_league": -1.029
+          },
+          "RB2": {
+            "games": 10,
+            "totals": {
+              "targets": 25.0,
+              "receptions": 21.0,
+              "rec_yards": 153.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 6.0,
+              "left": 10.0,
+              "middle": 4.0,
+              "right": 11.0
+            },
+            "yards_per_game": 15.3,
+            "yards_per_target": 6.12,
+            "catch_rate": 0.84,
+            "yards_per_target_vs_league": 0.411
+          },
+          "RB3+": {
+            "games": 10,
+            "totals": {
+              "targets": 8.0,
+              "receptions": 6.0,
+              "rec_yards": 26.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 2.0,
+              "middle": 1.0,
+              "right": 5.0
+            },
+            "yards_per_game": 2.6,
+            "yards_per_target": 3.25,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": -2.528
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 163,
+            "totals": {
+              "targets": 2242.0,
+              "receptions": 1446.0,
+              "rec_yards": 18475.0,
+              "explosive_rec": 267.0,
+              "third_down_targets": 652.0,
+              "left": 873.0,
+              "middle": 476.0,
+              "right": 892.0
+            },
+            "yards_per_game": 113.344,
+            "yards_per_target": 8.24,
+            "catch_rate": 0.645
+          },
+          "WR2": {
+            "games": 163,
+            "totals": {
+              "targets": 1698.0,
+              "receptions": 1030.0,
+              "rec_yards": 13544.0,
+              "explosive_rec": 199.0,
+              "third_down_targets": 519.0,
+              "left": 694.0,
+              "middle": 363.0,
+              "right": 641.0
+            },
+            "yards_per_game": 83.092,
+            "yards_per_target": 7.976,
+            "catch_rate": 0.607
+          },
+          "WR3": {
+            "games": 163,
+            "totals": {
+              "targets": 1067.0,
+              "receptions": 638.0,
+              "rec_yards": 8656.0,
+              "explosive_rec": 133.0,
+              "third_down_targets": 331.0,
+              "left": 378.0,
+              "middle": 260.0,
+              "right": 429.0
+            },
+            "yards_per_game": 53.104,
+            "yards_per_target": 8.112,
+            "catch_rate": 0.598
+          },
+          "WR4+": {
+            "games": 163,
+            "totals": {
+              "targets": 974.0,
+              "receptions": 583.0,
+              "rec_yards": 7448.0,
+              "explosive_rec": 101.0,
+              "third_down_targets": 284.0,
+              "left": 381.0,
+              "middle": 212.0,
+              "right": 381.0
+            },
+            "yards_per_game": 45.693,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.599
+          },
+          "TE1": {
+            "games": 163,
+            "totals": {
+              "targets": 1491.0,
+              "receptions": 1055.0,
+              "rec_yards": 10986.0,
+              "explosive_rec": 116.0,
+              "third_down_targets": 390.0,
+              "left": 479.0,
+              "middle": 389.0,
+              "right": 623.0
+            },
+            "yards_per_game": 67.399,
+            "yards_per_target": 7.368,
+            "catch_rate": 0.708
+          },
+          "TE2": {
+            "games": 163,
+            "totals": {
+              "targets": 605.0,
+              "receptions": 430.0,
+              "rec_yards": 4385.0,
+              "explosive_rec": 41.0,
+              "third_down_targets": 116.0,
+              "left": 194.0,
+              "middle": 142.0,
+              "right": 269.0
+            },
+            "yards_per_game": 26.902,
+            "yards_per_target": 7.248,
+            "catch_rate": 0.711
+          },
+          "TE3+": {
+            "games": 163,
+            "totals": {
+              "targets": 321.0,
+              "receptions": 238.0,
+              "rec_yards": 2147.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 40.0,
+              "left": 109.0,
+              "middle": 65.0,
+              "right": 147.0
+            },
+            "yards_per_game": 13.172,
+            "yards_per_target": 6.688,
+            "catch_rate": 0.741
+          },
+          "RB1": {
+            "games": 163,
+            "totals": {
+              "targets": 1002.0,
+              "receptions": 772.0,
+              "rec_yards": 5694.0,
+              "explosive_rec": 47.0,
+              "third_down_targets": 179.0,
+              "left": 411.0,
+              "middle": 186.0,
+              "right": 405.0
+            },
+            "yards_per_game": 34.933,
+            "yards_per_target": 5.683,
+            "catch_rate": 0.77
+          },
+          "RB2": {
+            "games": 163,
+            "totals": {
+              "targets": 571.0,
+              "receptions": 458.0,
+              "rec_yards": 3260.0,
+              "explosive_rec": 18.0,
+              "third_down_targets": 163.0,
+              "left": 232.0,
+              "middle": 93.0,
+              "right": 246.0
+            },
+            "yards_per_game": 20.0,
+            "yards_per_target": 5.709,
+            "catch_rate": 0.802
+          },
+          "RB3+": {
+            "games": 162,
+            "totals": {
+              "targets": 279.0,
+              "receptions": 211.0,
+              "rec_yards": 1612.0,
+              "explosive_rec": 14.0,
+              "third_down_targets": 67.0,
+              "left": 106.0,
+              "middle": 59.0,
+              "right": 114.0
+            },
+            "yards_per_game": 9.951,
+            "yards_per_target": 5.778,
+            "catch_rate": 0.756
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 84.0,
+              "receptions": 53.0,
+              "rec_yards": 616.0,
+              "explosive_rec": 10.0,
+              "third_down_targets": 23.0,
+              "left": 29.0,
+              "middle": 15.0,
+              "right": 40.0
+            },
+            "yards_per_game": 47.385,
+            "yards_per_target": 7.333,
+            "catch_rate": 0.631,
+            "yards_per_target_vs_league": -1.203
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 64.0,
+              "receptions": 33.0,
+              "rec_yards": 442.0,
+              "explosive_rec": 9.0,
+              "third_down_targets": 20.0,
+              "left": 27.0,
+              "middle": 17.0,
+              "right": 20.0
+            },
+            "yards_per_game": 34.0,
+            "yards_per_target": 6.906,
+            "catch_rate": 0.516,
+            "yards_per_target_vs_league": -1.19
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 27.0,
+              "receptions": 14.0,
+              "rec_yards": 119.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 9.0,
+              "left": 14.0,
+              "middle": 6.0,
+              "right": 7.0
+            },
+            "yards_per_game": 9.154,
+            "yards_per_target": 4.407,
+            "catch_rate": 0.519,
+            "yards_per_target_vs_league": -3.658
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 38.0,
+              "receptions": 20.0,
+              "rec_yards": 139.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 13.0,
+              "left": 15.0,
+              "middle": 8.0,
+              "right": 15.0
+            },
+            "yards_per_game": 10.692,
+            "yards_per_target": 3.658,
+            "catch_rate": 0.526,
+            "yards_per_target_vs_league": -3.989
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 80.0,
+              "receptions": 55.0,
+              "rec_yards": 476.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 29.0,
+              "left": 15.0,
+              "middle": 24.0,
+              "right": 40.0
+            },
+            "yards_per_game": 36.615,
+            "yards_per_target": 5.95,
+            "catch_rate": 0.688,
+            "yards_per_target_vs_league": -1.358
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 15.0,
+              "receptions": 10.0,
+              "rec_yards": 97.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 3.0,
+              "left": 3.0,
+              "middle": 3.0,
+              "right": 9.0
+            },
+            "yards_per_game": 7.462,
+            "yards_per_target": 6.467,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -0.693
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 4.0,
+              "receptions": 3.0,
+              "rec_yards": 23.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 2.0,
+              "middle": 1.0,
+              "right": 1.0
+            },
+            "yards_per_game": 1.769,
+            "yards_per_target": 5.75,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": -1.113
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 36.0,
+              "receptions": 32.0,
+              "rec_yards": 168.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 6.0,
+              "left": 13.0,
+              "middle": 8.0,
+              "right": 15.0
+            },
+            "yards_per_game": 12.923,
+            "yards_per_target": 4.667,
+            "catch_rate": 0.889,
+            "yards_per_target_vs_league": -1.166
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 25.0,
+              "receptions": 21.0,
+              "rec_yards": 153.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 6.0,
+              "left": 10.0,
+              "middle": 4.0,
+              "right": 11.0
+            },
+            "yards_per_game": 11.769,
+            "yards_per_target": 6.12,
+            "catch_rate": 0.84,
+            "yards_per_target_vs_league": 0.557
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 9.0,
+              "receptions": 7.0,
+              "rec_yards": 33.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 3.0,
+              "middle": 1.0,
+              "right": 5.0
+            },
+            "yards_per_game": 2.538,
+            "yards_per_target": 3.667,
+            "catch_rate": 0.778,
+            "yards_per_target_vs_league": -2.236
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "NYG": {
+      "pregame": {
+        "through_week": 12,
+        "games": 11,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        "roles": {
+          "WR1": {
+            "games": 11,
+            "totals": {
+              "targets": 96.0,
+              "receptions": 58.0,
+              "rec_yards": 773.0,
+              "explosive_rec": 12.0,
+              "third_down_targets": 29.0,
+              "left": 46.0,
+              "middle": 17.0,
+              "right": 33.0
+            },
+            "yards_per_game": 70.273,
+            "yards_per_target": 8.052,
+            "catch_rate": 0.604,
+            "yards_per_target_vs_league": -0.337
+          },
+          "WR2": {
+            "games": 11,
+            "totals": {
+              "targets": 54.0,
+              "receptions": 27.0,
+              "rec_yards": 328.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 20.0,
+              "left": 23.0,
+              "middle": 10.0,
+              "right": 21.0
+            },
+            "yards_per_game": 29.818,
+            "yards_per_target": 6.074,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -1.985
+          },
+          "WR3": {
+            "games": 11,
+            "totals": {
+              "targets": 26.0,
+              "receptions": 13.0,
+              "rec_yards": 164.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 6.0,
+              "left": 14.0,
+              "middle": 7.0,
+              "right": 5.0
+            },
+            "yards_per_game": 14.909,
+            "yards_per_target": 6.308,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -1.675
+          },
+          "WR4+": {
+            "games": 11,
+            "totals": {
+              "targets": 35.0,
+              "receptions": 17.0,
+              "rec_yards": 217.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 10.0,
+              "left": 15.0,
+              "middle": 11.0,
+              "right": 9.0
+            },
+            "yards_per_game": 19.727,
+            "yards_per_target": 6.2,
+            "catch_rate": 0.486,
+            "yards_per_target_vs_league": -1.495
+          },
+          "TE1": {
+            "games": 11,
+            "totals": {
+              "targets": 58.0,
+              "receptions": 38.0,
+              "rec_yards": 309.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 12.0,
+              "left": 20.0,
+              "middle": 10.0,
+              "right": 28.0
+            },
+            "yards_per_game": 28.091,
+            "yards_per_target": 5.328,
+            "catch_rate": 0.655,
+            "yards_per_target_vs_league": -2.001
+          },
+          "TE2": {
+            "games": 11,
+            "totals": {
+              "targets": 10.0,
+              "receptions": 8.0,
+              "rec_yards": 63.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 2.0,
+              "left": 5.0,
+              "middle": 1.0,
+              "right": 4.0
+            },
+            "yards_per_game": 5.727,
+            "yards_per_target": 6.3,
+            "catch_rate": 0.8,
+            "yards_per_target_vs_league": -0.884
+          },
+          "TE3+": {
+            "games": 11,
+            "totals": {
+              "targets": 22.0,
+              "receptions": 17.0,
+              "rec_yards": 136.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 3.0,
+              "left": 7.0,
+              "middle": 6.0,
+              "right": 9.0
+            },
+            "yards_per_game": 12.364,
+            "yards_per_target": 6.182,
+            "catch_rate": 0.773,
+            "yards_per_target_vs_league": -0.642
+          },
+          "RB1": {
+            "games": 11,
+            "totals": {
+              "targets": 27.0,
+              "receptions": 22.0,
+              "rec_yards": 178.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 6.0,
+              "left": 12.0,
+              "middle": 5.0,
+              "right": 10.0
+            },
+            "yards_per_game": 16.182,
+            "yards_per_target": 6.593,
+            "catch_rate": 0.815,
+            "yards_per_target_vs_league": 0.815
+          },
+          "RB2": {
+            "games": 11,
+            "totals": {
+              "targets": 15.0,
+              "receptions": 14.0,
+              "rec_yards": 81.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 4.0,
+              "left": 9.0,
+              "middle": 3.0,
+              "right": 3.0
+            },
+            "yards_per_game": 7.364,
+            "yards_per_target": 5.4,
+            "catch_rate": 0.933,
+            "yards_per_target_vs_league": -0.213
+          },
+          "RB3+": {
+            "games": 10,
+            "totals": {
+              "targets": 4.0,
+              "receptions": 3.0,
+              "rec_yards": 21.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 0.0,
+              "middle": 1.0,
+              "right": 3.0
+            },
+            "yards_per_game": 2.1,
+            "yards_per_target": 5.25,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": -0.473
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 179,
+            "totals": {
+              "targets": 2452.0,
+              "receptions": 1585.0,
+              "rec_yards": 20570.0,
+              "explosive_rec": 302.0,
+              "third_down_targets": 710.0,
+              "left": 959.0,
+              "middle": 515.0,
+              "right": 977.0
+            },
+            "yards_per_game": 114.916,
+            "yards_per_target": 8.389,
+            "catch_rate": 0.646
+          },
+          "WR2": {
+            "games": 179,
+            "totals": {
+              "targets": 1860.0,
+              "receptions": 1124.0,
+              "rec_yards": 14989.0,
+              "explosive_rec": 225.0,
+              "third_down_targets": 562.0,
+              "left": 760.0,
+              "middle": 400.0,
+              "right": 700.0
+            },
+            "yards_per_game": 83.737,
+            "yards_per_target": 8.059,
+            "catch_rate": 0.604
+          },
+          "WR3": {
+            "games": 179,
+            "totals": {
+              "targets": 1145.0,
+              "receptions": 684.0,
+              "rec_yards": 9140.0,
+              "explosive_rec": 138.0,
+              "third_down_targets": 359.0,
+              "left": 413.0,
+              "middle": 275.0,
+              "right": 457.0
+            },
+            "yards_per_game": 51.061,
+            "yards_per_target": 7.983,
+            "catch_rate": 0.597
+          },
+          "WR4+": {
+            "games": 179,
+            "totals": {
+              "targets": 1045.0,
+              "receptions": 621.0,
+              "rec_yards": 8041.0,
+              "explosive_rec": 113.0,
+              "third_down_targets": 308.0,
+              "left": 411.0,
+              "middle": 223.0,
+              "right": 411.0
+            },
+            "yards_per_game": 44.922,
+            "yards_per_target": 7.695,
+            "catch_rate": 0.594
+          },
+          "TE1": {
+            "games": 179,
+            "totals": {
+              "targets": 1634.0,
+              "receptions": 1150.0,
+              "rec_yards": 11976.0,
+              "explosive_rec": 127.0,
+              "third_down_targets": 423.0,
+              "left": 525.0,
+              "middle": 425.0,
+              "right": 684.0
+            },
+            "yards_per_game": 66.905,
+            "yards_per_target": 7.329,
+            "catch_rate": 0.704
+          },
+          "TE2": {
+            "games": 179,
+            "totals": {
+              "targets": 641.0,
+              "receptions": 454.0,
+              "rec_yards": 4605.0,
+              "explosive_rec": 43.0,
+              "third_down_targets": 119.0,
+              "left": 209.0,
+              "middle": 145.0,
+              "right": 287.0
+            },
+            "yards_per_game": 25.726,
+            "yards_per_target": 7.184,
+            "catch_rate": 0.708
+          },
+          "TE3+": {
+            "games": 179,
+            "totals": {
+              "targets": 352.0,
+              "receptions": 260.0,
+              "rec_yards": 2402.0,
+              "explosive_rec": 24.0,
+              "third_down_targets": 43.0,
+              "left": 122.0,
+              "middle": 72.0,
+              "right": 158.0
+            },
+            "yards_per_game": 13.419,
+            "yards_per_target": 6.824,
+            "catch_rate": 0.739
+          },
+          "RB1": {
+            "games": 179,
+            "totals": {
+              "targets": 1111.0,
+              "receptions": 861.0,
+              "rec_yards": 6419.0,
+              "explosive_rec": 54.0,
+              "third_down_targets": 206.0,
+              "left": 453.0,
+              "middle": 209.0,
+              "right": 449.0
+            },
+            "yards_per_game": 35.86,
+            "yards_per_target": 5.778,
+            "catch_rate": 0.775
+          },
+          "RB2": {
+            "games": 179,
+            "totals": {
+              "targets": 623.0,
+              "receptions": 495.0,
+              "rec_yards": 3497.0,
+              "explosive_rec": 18.0,
+              "third_down_targets": 175.0,
+              "left": 253.0,
+              "middle": 102.0,
+              "right": 268.0
+            },
+            "yards_per_game": 19.536,
+            "yards_per_target": 5.613,
+            "catch_rate": 0.795
+          },
+          "RB3+": {
+            "games": 178,
+            "totals": {
+              "targets": 300.0,
+              "receptions": 227.0,
+              "rec_yards": 1717.0,
+              "explosive_rec": 14.0,
+              "third_down_targets": 73.0,
+              "left": 113.0,
+              "middle": 65.0,
+              "right": 122.0
+            },
+            "yards_per_game": 9.646,
+            "yards_per_target": 5.723,
+            "catch_rate": 0.757
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 111.0,
+              "receptions": 69.0,
+              "rec_yards": 998.0,
+              "explosive_rec": 13.0,
+              "third_down_targets": 34.0,
+              "left": 54.0,
+              "middle": 19.0,
+              "right": 38.0
+            },
+            "yards_per_game": 76.769,
+            "yards_per_target": 8.991,
+            "catch_rate": 0.622,
+            "yards_per_target_vs_league": 0.455
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 58.0,
+              "receptions": 31.0,
+              "rec_yards": 360.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 21.0,
+              "left": 23.0,
+              "middle": 11.0,
+              "right": 24.0
+            },
+            "yards_per_game": 27.692,
+            "yards_per_target": 6.207,
+            "catch_rate": 0.534,
+            "yards_per_target_vs_league": -1.889
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 35.0,
+              "receptions": 22.0,
+              "rec_yards": 280.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 7.0,
+              "left": 19.0,
+              "middle": 8.0,
+              "right": 8.0
+            },
+            "yards_per_game": 21.538,
+            "yards_per_target": 8.0,
+            "catch_rate": 0.629,
+            "yards_per_target_vs_league": -0.065
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 35.0,
+              "receptions": 17.0,
+              "rec_yards": 217.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 10.0,
+              "left": 15.0,
+              "middle": 11.0,
+              "right": 9.0
+            },
+            "yards_per_game": 16.692,
+            "yards_per_target": 6.2,
+            "catch_rate": 0.486,
+            "yards_per_target_vs_league": -1.447
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 65.0,
+              "receptions": 42.0,
+              "rec_yards": 377.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 14.0,
+              "left": 23.0,
+              "middle": 11.0,
+              "right": 31.0
+            },
+            "yards_per_game": 29.0,
+            "yards_per_target": 5.8,
+            "catch_rate": 0.646,
+            "yards_per_target_vs_league": -1.508
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 11.0,
+              "rec_yards": 91.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 4.0,
+              "left": 5.0,
+              "middle": 1.0,
+              "right": 7.0
+            },
+            "yards_per_game": 7.0,
+            "yards_per_target": 7.0,
+            "catch_rate": 0.846,
+            "yards_per_target_vs_league": -0.16
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 23.0,
+              "receptions": 17.0,
+              "rec_yards": 136.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 3.0,
+              "left": 7.0,
+              "middle": 6.0,
+              "right": 10.0
+            },
+            "yards_per_game": 10.462,
+            "yards_per_target": 5.913,
+            "catch_rate": 0.739,
+            "yards_per_target_vs_league": -0.95
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 36.0,
+              "receptions": 27.0,
+              "rec_yards": 221.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 8.0,
+              "left": 17.0,
+              "middle": 8.0,
+              "right": 11.0
+            },
+            "yards_per_game": 17.0,
+            "yards_per_target": 6.139,
+            "catch_rate": 0.75,
+            "yards_per_target_vs_league": 0.306
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 18.0,
+              "receptions": 17.0,
+              "rec_yards": 111.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 4.0,
+              "left": 9.0,
+              "middle": 5.0,
+              "right": 4.0
+            },
+            "yards_per_game": 8.538,
+            "yards_per_target": 6.167,
+            "catch_rate": 0.944,
+            "yards_per_target_vs_league": 0.604
+          },
+          "RB3+": {
+            "games": 12,
+            "totals": {
+              "targets": 5.0,
+              "receptions": 3.0,
+              "rec_yards": 21.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 1.0,
+              "middle": 1.0,
+              "right": 3.0
+            },
+            "yards_per_game": 1.75,
+            "yards_per_target": 4.2,
+            "catch_rate": 0.6,
+            "yards_per_target_vs_league": -1.703
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "LA": {
+      "pregame": {
+        "through_week": 13,
+        "games": 12,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "roles": {
+          "WR1": {
+            "games": 12,
+            "totals": {
+              "targets": 62.0,
+              "receptions": 34.0,
+              "rec_yards": 469.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 21.0,
+              "left": 22.0,
+              "middle": 15.0,
+              "right": 25.0
+            },
+            "yards_per_game": 39.083,
+            "yards_per_target": 7.565,
+            "catch_rate": 0.548,
+            "yards_per_target_vs_league": -0.889
+          },
+          "WR2": {
+            "games": 12,
+            "totals": {
+              "targets": 59.0,
+              "receptions": 34.0,
+              "rec_yards": 425.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 17.0,
+              "left": 28.0,
+              "middle": 14.0,
+              "right": 17.0
+            },
+            "yards_per_game": 35.417,
+            "yards_per_target": 7.203,
+            "catch_rate": 0.576,
+            "yards_per_target_vs_league": -0.933
+          },
+          "WR3": {
+            "games": 12,
+            "totals": {
+              "targets": 42.0,
+              "receptions": 24.0,
+              "rec_yards": 352.0,
+              "explosive_rec": 7.0,
+              "third_down_targets": 15.0,
+              "left": 14.0,
+              "middle": 14.0,
+              "right": 14.0
+            },
+            "yards_per_game": 29.333,
+            "yards_per_target": 8.381,
+            "catch_rate": 0.571,
+            "yards_per_target_vs_league": 0.27
+          },
+          "WR4+": {
+            "games": 12,
+            "totals": {
+              "targets": 29.0,
+              "receptions": 20.0,
+              "rec_yards": 202.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 11.0,
+              "middle": 7.0,
+              "right": 11.0
+            },
+            "yards_per_game": 16.833,
+            "yards_per_target": 6.966,
+            "catch_rate": 0.69,
+            "yards_per_target_vs_league": -0.692
+          },
+          "TE1": {
+            "games": 12,
+            "totals": {
+              "targets": 65.0,
+              "receptions": 43.0,
+              "rec_yards": 362.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 20.0,
+              "left": 20.0,
+              "middle": 18.0,
+              "right": 27.0
+            },
+            "yards_per_game": 30.167,
+            "yards_per_target": 5.569,
+            "catch_rate": 0.662,
+            "yards_per_target_vs_league": -1.75
+          },
+          "TE2": {
+            "games": 12,
+            "totals": {
+              "targets": 26.0,
+              "receptions": 14.0,
+              "rec_yards": 139.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 5.0,
+              "left": 12.0,
+              "middle": 3.0,
+              "right": 11.0
+            },
+            "yards_per_game": 11.583,
+            "yards_per_target": 5.346,
+            "catch_rate": 0.538,
+            "yards_per_target_vs_league": -1.884
+          },
+          "TE3+": {
+            "games": 12,
+            "totals": {
+              "targets": 6.0,
+              "receptions": 4.0,
+              "rec_yards": 29.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 1.0,
+              "middle": 1.0,
+              "right": 4.0
+            },
+            "yards_per_game": 2.417,
+            "yards_per_target": 4.833,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -2.021
+          },
+          "RB1": {
+            "games": 12,
+            "totals": {
+              "targets": 29.0,
+              "receptions": 24.0,
+              "rec_yards": 197.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 3.0,
+              "left": 11.0,
+              "middle": 6.0,
+              "right": 12.0
+            },
+            "yards_per_game": 16.417,
+            "yards_per_target": 6.793,
+            "catch_rate": 0.828,
+            "yards_per_target_vs_league": 0.925
+          },
+          "RB2": {
+            "games": 12,
+            "totals": {
+              "targets": 37.0,
+              "receptions": 26.0,
+              "rec_yards": 237.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 7.0,
+              "left": 15.0,
+              "middle": 8.0,
+              "right": 14.0
+            },
+            "yards_per_game": 19.75,
+            "yards_per_target": 6.405,
+            "catch_rate": 0.703,
+            "yards_per_target_vs_league": 0.858
+          },
+          "RB3+": {
+            "games": 12,
+            "totals": {
+              "targets": 12.0,
+              "receptions": 10.0,
+              "rec_yards": 90.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 4.0,
+              "left": 7.0,
+              "middle": 2.0,
+              "right": 3.0
+            },
+            "yards_per_game": 7.5,
+            "yards_per_target": 7.5,
+            "catch_rate": 0.833,
+            "yards_per_target_vs_league": 1.716
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 193,
+            "totals": {
+              "targets": 2668.0,
+              "receptions": 1719.0,
+              "rec_yards": 22554.0,
+              "explosive_rec": 328.0,
+              "third_down_targets": 774.0,
+              "left": 1038.0,
+              "middle": 557.0,
+              "right": 1072.0
+            },
+            "yards_per_game": 116.86,
+            "yards_per_target": 8.454,
+            "catch_rate": 0.644
+          },
+          "WR2": {
+            "games": 193,
+            "totals": {
+              "targets": 1976.0,
+              "receptions": 1200.0,
+              "rec_yards": 16076.0,
+              "explosive_rec": 237.0,
+              "third_down_targets": 597.0,
+              "left": 805.0,
+              "middle": 422.0,
+              "right": 749.0
+            },
+            "yards_per_game": 83.295,
+            "yards_per_target": 8.136,
+            "catch_rate": 0.607
+          },
+          "WR3": {
+            "games": 193,
+            "totals": {
+              "targets": 1236.0,
+              "receptions": 743.0,
+              "rec_yards": 10025.0,
+              "explosive_rec": 152.0,
+              "third_down_targets": 385.0,
+              "left": 452.0,
+              "middle": 289.0,
+              "right": 495.0
+            },
+            "yards_per_game": 51.943,
+            "yards_per_target": 8.111,
+            "catch_rate": 0.601
+          },
+          "WR4+": {
+            "games": 193,
+            "totals": {
+              "targets": 1125.0,
+              "receptions": 665.0,
+              "rec_yards": 8615.0,
+              "explosive_rec": 122.0,
+              "third_down_targets": 330.0,
+              "left": 443.0,
+              "middle": 239.0,
+              "right": 443.0
+            },
+            "yards_per_game": 44.637,
+            "yards_per_target": 7.658,
+            "catch_rate": 0.591
+          },
+          "TE1": {
+            "games": 193,
+            "totals": {
+              "targets": 1739.0,
+              "receptions": 1214.0,
+              "rec_yards": 12727.0,
+              "explosive_rec": 138.0,
+              "third_down_targets": 450.0,
+              "left": 557.0,
+              "middle": 455.0,
+              "right": 727.0
+            },
+            "yards_per_game": 65.943,
+            "yards_per_target": 7.319,
+            "catch_rate": 0.698
+          },
+          "TE2": {
+            "games": 193,
+            "totals": {
+              "targets": 690.0,
+              "receptions": 488.0,
+              "rec_yards": 4989.0,
+              "explosive_rec": 46.0,
+              "third_down_targets": 126.0,
+              "left": 227.0,
+              "middle": 157.0,
+              "right": 306.0
+            },
+            "yards_per_game": 25.85,
+            "yards_per_target": 7.23,
+            "catch_rate": 0.707
+          },
+          "TE3+": {
+            "games": 193,
+            "totals": {
+              "targets": 376.0,
+              "receptions": 280.0,
+              "rec_yards": 2577.0,
+              "explosive_rec": 25.0,
+              "third_down_targets": 48.0,
+              "left": 131.0,
+              "middle": 77.0,
+              "right": 168.0
+            },
+            "yards_per_game": 13.352,
+            "yards_per_target": 6.854,
+            "catch_rate": 0.745
+          },
+          "RB1": {
+            "games": 193,
+            "totals": {
+              "targets": 1191.0,
+              "receptions": 922.0,
+              "rec_yards": 6989.0,
+              "explosive_rec": 61.0,
+              "third_down_targets": 230.0,
+              "left": 484.0,
+              "middle": 225.0,
+              "right": 482.0
+            },
+            "yards_per_game": 36.212,
+            "yards_per_target": 5.868,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 193,
+            "totals": {
+              "targets": 667.0,
+              "receptions": 527.0,
+              "rec_yards": 3700.0,
+              "explosive_rec": 20.0,
+              "third_down_targets": 186.0,
+              "left": 278.0,
+              "middle": 106.0,
+              "right": 283.0
+            },
+            "yards_per_game": 19.171,
+            "yards_per_target": 5.547,
+            "catch_rate": 0.79
+          },
+          "RB3+": {
+            "games": 192,
+            "totals": {
+              "targets": 315.0,
+              "receptions": 238.0,
+              "rec_yards": 1822.0,
+              "explosive_rec": 16.0,
+              "third_down_targets": 76.0,
+              "left": 122.0,
+              "middle": 66.0,
+              "right": 127.0
+            },
+            "yards_per_game": 9.49,
+            "yards_per_target": 5.784,
+            "catch_rate": 0.756
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 65.0,
+              "receptions": 35.0,
+              "rec_yards": 487.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 22.0,
+              "left": 23.0,
+              "middle": 15.0,
+              "right": 27.0
+            },
+            "yards_per_game": 37.462,
+            "yards_per_target": 7.492,
+            "catch_rate": 0.538,
+            "yards_per_target_vs_league": -1.044
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 67.0,
+              "receptions": 40.0,
+              "rec_yards": 505.0,
+              "explosive_rec": 7.0,
+              "third_down_targets": 20.0,
+              "left": 32.0,
+              "middle": 15.0,
+              "right": 20.0
+            },
+            "yards_per_game": 38.846,
+            "yards_per_target": 7.537,
+            "catch_rate": 0.597,
+            "yards_per_target_vs_league": -0.559
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 45.0,
+              "receptions": 27.0,
+              "rec_yards": 381.0,
+              "explosive_rec": 7.0,
+              "third_down_targets": 16.0,
+              "left": 14.0,
+              "middle": 15.0,
+              "right": 16.0
+            },
+            "yards_per_game": 29.308,
+            "yards_per_target": 8.467,
+            "catch_rate": 0.6,
+            "yards_per_target_vs_league": 0.402
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 30.0,
+              "receptions": 21.0,
+              "rec_yards": 218.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 12.0,
+              "middle": 7.0,
+              "right": 11.0
+            },
+            "yards_per_game": 16.769,
+            "yards_per_target": 7.267,
+            "catch_rate": 0.7,
+            "yards_per_target_vs_league": -0.38
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 69.0,
+              "receptions": 46.0,
+              "rec_yards": 382.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 23.0,
+              "left": 21.0,
+              "middle": 18.0,
+              "right": 30.0
+            },
+            "yards_per_game": 29.385,
+            "yards_per_target": 5.536,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -1.772
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 26.0,
+              "receptions": 14.0,
+              "rec_yards": 139.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 5.0,
+              "left": 12.0,
+              "middle": 3.0,
+              "right": 11.0
+            },
+            "yards_per_game": 10.692,
+            "yards_per_target": 5.346,
+            "catch_rate": 0.538,
+            "yards_per_target_vs_league": -1.814
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 6.0,
+              "receptions": 4.0,
+              "rec_yards": 29.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 1.0,
+              "middle": 1.0,
+              "right": 4.0
+            },
+            "yards_per_game": 2.231,
+            "yards_per_target": 4.833,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -2.03
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 33.0,
+              "receptions": 27.0,
+              "rec_yards": 234.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 5.0,
+              "left": 11.0,
+              "middle": 8.0,
+              "right": 14.0
+            },
+            "yards_per_game": 18.0,
+            "yards_per_target": 7.091,
+            "catch_rate": 0.818,
+            "yards_per_target_vs_league": 1.258
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 38.0,
+              "receptions": 27.0,
+              "rec_yards": 243.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 7.0,
+              "left": 16.0,
+              "middle": 8.0,
+              "right": 14.0
+            },
+            "yards_per_game": 18.692,
+            "yards_per_target": 6.395,
+            "catch_rate": 0.711,
+            "yards_per_target_vs_league": 0.832
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 15.0,
+              "receptions": 12.0,
+              "rec_yards": 101.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 4.0,
+              "left": 9.0,
+              "middle": 3.0,
+              "right": 3.0
+            },
+            "yards_per_game": 7.769,
+            "yards_per_target": 6.733,
+            "catch_rate": 0.8,
+            "yards_per_target_vs_league": 0.83
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    },
+    "LAC": {
+      "pregame": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 78.0,
+              "receptions": 59.0,
+              "rec_yards": 642.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 25.0,
+              "left": 32.0,
+              "middle": 19.0,
+              "right": 27.0
+            },
+            "yards_per_game": 49.385,
+            "yards_per_target": 8.231,
+            "catch_rate": 0.756,
+            "yards_per_target_vs_league": -0.305
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 53.0,
+              "receptions": 33.0,
+              "rec_yards": 448.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 22.0,
+              "left": 18.0,
+              "middle": 12.0,
+              "right": 23.0
+            },
+            "yards_per_game": 34.462,
+            "yards_per_target": 8.453,
+            "catch_rate": 0.623,
+            "yards_per_target_vs_league": 0.357
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 36.0,
+              "receptions": 22.0,
+              "rec_yards": 452.0,
+              "explosive_rec": 10.0,
+              "third_down_targets": 8.0,
+              "left": 8.0,
+              "middle": 12.0,
+              "right": 16.0
+            },
+            "yards_per_game": 34.769,
+            "yards_per_target": 12.556,
+            "catch_rate": 0.611,
+            "yards_per_target_vs_league": 4.491
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 43.0,
+              "receptions": 24.0,
+              "rec_yards": 345.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 14.0,
+              "left": 13.0,
+              "middle": 8.0,
+              "right": 22.0
+            },
+            "yards_per_game": 26.538,
+            "yards_per_target": 8.023,
+            "catch_rate": 0.558,
+            "yards_per_target_vs_league": 0.376
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 52.0,
+              "receptions": 40.0,
+              "rec_yards": 500.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 14.0,
+              "left": 11.0,
+              "middle": 20.0,
+              "right": 21.0
+            },
+            "yards_per_game": 38.462,
+            "yards_per_target": 9.615,
+            "catch_rate": 0.769,
+            "yards_per_target_vs_league": 2.307
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 35.0,
+              "receptions": 28.0,
+              "rec_yards": 345.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 8.0,
+              "left": 9.0,
+              "middle": 12.0,
+              "right": 14.0
+            },
+            "yards_per_game": 26.538,
+            "yards_per_target": 9.857,
+            "catch_rate": 0.8,
+            "yards_per_target_vs_league": 2.697
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 4.0,
+              "receptions": 2.0,
+              "rec_yards": 13.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 2.0,
+              "middle": 2.0,
+              "right": 0.0
+            },
+            "yards_per_game": 1.0,
+            "yards_per_target": 3.25,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -3.613
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 45.0,
+              "receptions": 30.0,
+              "rec_yards": 190.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 25.0,
+              "middle": 12.0,
+              "right": 8.0
+            },
+            "yards_per_game": 14.615,
+            "yards_per_target": 4.222,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -1.611
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 20.0,
+              "receptions": 14.0,
+              "rec_yards": 80.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 5.0,
+              "left": 5.0,
+              "middle": 4.0,
+              "right": 11.0
+            },
+            "yards_per_game": 6.154,
+            "yards_per_target": 4.0,
+            "catch_rate": 0.7,
+            "yards_per_target_vs_league": -1.563
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 10.0,
+              "rec_yards": 75.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 3.0,
+              "left": 4.0,
+              "middle": 2.0,
+              "right": 7.0
+            },
+            "yards_per_game": 5.769,
+            "yards_per_target": 5.769,
+            "catch_rate": 0.769,
+            "yards_per_target_vs_league": -0.134
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      },
+      "week1_14_retrospective": {
+        "through_week": 14,
+        "games": 13,
+        "weeks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "roles": {
+          "WR1": {
+            "games": 13,
+            "totals": {
+              "targets": 78.0,
+              "receptions": 59.0,
+              "rec_yards": 642.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 25.0,
+              "left": 32.0,
+              "middle": 19.0,
+              "right": 27.0
+            },
+            "yards_per_game": 49.385,
+            "yards_per_target": 8.231,
+            "catch_rate": 0.756,
+            "yards_per_target_vs_league": -0.305
+          },
+          "WR2": {
+            "games": 13,
+            "totals": {
+              "targets": 53.0,
+              "receptions": 33.0,
+              "rec_yards": 448.0,
+              "explosive_rec": 5.0,
+              "third_down_targets": 22.0,
+              "left": 18.0,
+              "middle": 12.0,
+              "right": 23.0
+            },
+            "yards_per_game": 34.462,
+            "yards_per_target": 8.453,
+            "catch_rate": 0.623,
+            "yards_per_target_vs_league": 0.357
+          },
+          "WR3": {
+            "games": 13,
+            "totals": {
+              "targets": 36.0,
+              "receptions": 22.0,
+              "rec_yards": 452.0,
+              "explosive_rec": 10.0,
+              "third_down_targets": 8.0,
+              "left": 8.0,
+              "middle": 12.0,
+              "right": 16.0
+            },
+            "yards_per_game": 34.769,
+            "yards_per_target": 12.556,
+            "catch_rate": 0.611,
+            "yards_per_target_vs_league": 4.491
+          },
+          "WR4+": {
+            "games": 13,
+            "totals": {
+              "targets": 43.0,
+              "receptions": 24.0,
+              "rec_yards": 345.0,
+              "explosive_rec": 4.0,
+              "third_down_targets": 14.0,
+              "left": 13.0,
+              "middle": 8.0,
+              "right": 22.0
+            },
+            "yards_per_game": 26.538,
+            "yards_per_target": 8.023,
+            "catch_rate": 0.558,
+            "yards_per_target_vs_league": 0.376
+          },
+          "TE1": {
+            "games": 13,
+            "totals": {
+              "targets": 52.0,
+              "receptions": 40.0,
+              "rec_yards": 500.0,
+              "explosive_rec": 6.0,
+              "third_down_targets": 14.0,
+              "left": 11.0,
+              "middle": 20.0,
+              "right": 21.0
+            },
+            "yards_per_game": 38.462,
+            "yards_per_target": 9.615,
+            "catch_rate": 0.769,
+            "yards_per_target_vs_league": 2.307
+          },
+          "TE2": {
+            "games": 13,
+            "totals": {
+              "targets": 35.0,
+              "receptions": 28.0,
+              "rec_yards": 345.0,
+              "explosive_rec": 3.0,
+              "third_down_targets": 8.0,
+              "left": 9.0,
+              "middle": 12.0,
+              "right": 14.0
+            },
+            "yards_per_game": 26.538,
+            "yards_per_target": 9.857,
+            "catch_rate": 0.8,
+            "yards_per_target_vs_league": 2.697
+          },
+          "TE3+": {
+            "games": 13,
+            "totals": {
+              "targets": 4.0,
+              "receptions": 2.0,
+              "rec_yards": 13.0,
+              "explosive_rec": 0.0,
+              "third_down_targets": 0.0,
+              "left": 2.0,
+              "middle": 2.0,
+              "right": 0.0
+            },
+            "yards_per_game": 1.0,
+            "yards_per_target": 3.25,
+            "catch_rate": 0.5,
+            "yards_per_target_vs_league": -3.613
+          },
+          "RB1": {
+            "games": 13,
+            "totals": {
+              "targets": 45.0,
+              "receptions": 30.0,
+              "rec_yards": 190.0,
+              "explosive_rec": 2.0,
+              "third_down_targets": 8.0,
+              "left": 25.0,
+              "middle": 12.0,
+              "right": 8.0
+            },
+            "yards_per_game": 14.615,
+            "yards_per_target": 4.222,
+            "catch_rate": 0.667,
+            "yards_per_target_vs_league": -1.611
+          },
+          "RB2": {
+            "games": 13,
+            "totals": {
+              "targets": 20.0,
+              "receptions": 14.0,
+              "rec_yards": 80.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 5.0,
+              "left": 5.0,
+              "middle": 4.0,
+              "right": 11.0
+            },
+            "yards_per_game": 6.154,
+            "yards_per_target": 4.0,
+            "catch_rate": 0.7,
+            "yards_per_target_vs_league": -1.563
+          },
+          "RB3+": {
+            "games": 13,
+            "totals": {
+              "targets": 13.0,
+              "receptions": 10.0,
+              "rec_yards": 75.0,
+              "explosive_rec": 1.0,
+              "third_down_targets": 3.0,
+              "left": 4.0,
+              "middle": 2.0,
+              "right": 7.0
+            },
+            "yards_per_game": 5.769,
+            "yards_per_target": 5.769,
+            "catch_rate": 0.769,
+            "yards_per_target_vs_league": -0.134
+          }
+        },
+        "league_roles": {
+          "WR1": {
+            "games": 208,
+            "totals": {
+              "targets": 2895.0,
+              "receptions": 1876.0,
+              "rec_yards": 24712.0,
+              "explosive_rec": 358.0,
+              "third_down_targets": 830.0,
+              "left": 1132.0,
+              "middle": 598.0,
+              "right": 1164.0
+            },
+            "yards_per_game": 118.808,
+            "yards_per_target": 8.536,
+            "catch_rate": 0.648
+          },
+          "WR2": {
+            "games": 208,
+            "totals": {
+              "targets": 2149.0,
+              "receptions": 1303.0,
+              "rec_yards": 17398.0,
+              "explosive_rec": 255.0,
+              "third_down_targets": 651.0,
+              "left": 865.0,
+              "middle": 465.0,
+              "right": 819.0
+            },
+            "yards_per_game": 83.644,
+            "yards_per_target": 8.096,
+            "catch_rate": 0.606
+          },
+          "WR3": {
+            "games": 208,
+            "totals": {
+              "targets": 1315.0,
+              "receptions": 792.0,
+              "rec_yards": 10606.0,
+              "explosive_rec": 160.0,
+              "third_down_targets": 409.0,
+              "left": 486.0,
+              "middle": 304.0,
+              "right": 525.0
+            },
+            "yards_per_game": 50.99,
+            "yards_per_target": 8.065,
+            "catch_rate": 0.602
+          },
+          "WR4+": {
+            "games": 208,
+            "totals": {
+              "targets": 1194.0,
+              "receptions": 710.0,
+              "rec_yards": 9130.0,
+              "explosive_rec": 130.0,
+              "third_down_targets": 352.0,
+              "left": 469.0,
+              "middle": 251.0,
+              "right": 474.0
+            },
+            "yards_per_game": 43.894,
+            "yards_per_target": 7.647,
+            "catch_rate": 0.595
+          },
+          "TE1": {
+            "games": 208,
+            "totals": {
+              "targets": 1902.0,
+              "receptions": 1322.0,
+              "rec_yards": 13900.0,
+              "explosive_rec": 151.0,
+              "third_down_targets": 499.0,
+              "left": 611.0,
+              "middle": 490.0,
+              "right": 800.0
+            },
+            "yards_per_game": 66.827,
+            "yards_per_target": 7.308,
+            "catch_rate": 0.695
+          },
+          "TE2": {
+            "games": 208,
+            "totals": {
+              "targets": 745.0,
+              "receptions": 525.0,
+              "rec_yards": 5334.0,
+              "explosive_rec": 49.0,
+              "third_down_targets": 136.0,
+              "left": 239.0,
+              "middle": 173.0,
+              "right": 333.0
+            },
+            "yards_per_game": 25.644,
+            "yards_per_target": 7.16,
+            "catch_rate": 0.705
+          },
+          "TE3+": {
+            "games": 208,
+            "totals": {
+              "targets": 409.0,
+              "receptions": 305.0,
+              "rec_yards": 2807.0,
+              "explosive_rec": 26.0,
+              "third_down_targets": 53.0,
+              "left": 147.0,
+              "middle": 86.0,
+              "right": 176.0
+            },
+            "yards_per_game": 13.495,
+            "yards_per_target": 6.863,
+            "catch_rate": 0.746
+          },
+          "RB1": {
+            "games": 208,
+            "totals": {
+              "targets": 1284.0,
+              "receptions": 994.0,
+              "rec_yards": 7490.0,
+              "explosive_rec": 63.0,
+              "third_down_targets": 251.0,
+              "left": 522.0,
+              "middle": 241.0,
+              "right": 521.0
+            },
+            "yards_per_game": 36.01,
+            "yards_per_target": 5.833,
+            "catch_rate": 0.774
+          },
+          "RB2": {
+            "games": 208,
+            "totals": {
+              "targets": 705.0,
+              "receptions": 559.0,
+              "rec_yards": 3922.0,
+              "explosive_rec": 21.0,
+              "third_down_targets": 190.0,
+              "left": 294.0,
+              "middle": 114.0,
+              "right": 297.0
+            },
+            "yards_per_game": 18.856,
+            "yards_per_target": 5.563,
+            "catch_rate": 0.793
+          },
+          "RB3+": {
+            "games": 207,
+            "totals": {
+              "targets": 340.0,
+              "receptions": 260.0,
+              "rec_yards": 2007.0,
+              "explosive_rec": 19.0,
+              "third_down_targets": 89.0,
+              "left": 132.0,
+              "middle": 69.0,
+              "right": 139.0
+            },
+            "yards_per_game": 9.696,
+            "yards_per_target": 5.903,
+            "catch_rate": 0.765
+          }
+        }
+      }
+    }
+  },
+  "source_sha256": "e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa"
+}
