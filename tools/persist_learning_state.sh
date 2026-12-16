@@ -44,7 +44,8 @@ trap 'rm -rf "$WORK"' EXIT
 # A clone at save time alone is not a guard: it can accept a stale local file
 # as a new fast-forward commit after a different writer has updated the branch.
 BASE_FILE=.learning-state-restored-base
-if [ "$MODE" = restore ]; then rm -f "$BASE_FILE" || exit 3; fi
+LEDGER_STAMP=.learning-state-restored-ledger
+if [ "$MODE" = restore ]; then rm -f "$BASE_FILE" "$LEDGER_STAMP" || exit 3; fi
 if git clone -q --depth 1 --branch "$BRANCH" "$URL" "$WORK/state" 2>&1 | redact; then
   OBSERVED=$(git -C "$WORK/state" rev-parse HEAD) || exit 3
 else
@@ -63,6 +64,10 @@ case "$MODE" in
       for f in "${FILES[@]}"; do
         if [ -f "$WORK/state/$f" ]; then
           mkdir -p "$(dirname "$f")" && cp "$WORK/state/$f" "$f" || exit 3
+          if [ "$f" = "research/learning_memory/ledger.json" ]; then
+            CHECKSUM=$(sha256sum "$f") || exit 3
+            printf "%s %s\n" "$OBSERVED" "${CHECKSUM%% *}" > "$LEDGER_STAMP" || exit 3
+          fi
           echo "LEARNING_RESTORED $f"
         fi
       done
@@ -114,7 +119,7 @@ case "$MODE" in
     if [ "$PUSH_RC" -eq 0 ]; then
       echo "LEARNING_PERSIST=PUSHED branch=$BRANCH"
       # No second save may reuse the pre-save baseline.
-      rm -f "$BASE_FILE"
+      rm -f "$BASE_FILE" "$LEDGER_STAMP"
     elif printf '%s' "$PUSH_LOG" | grep -qiE "authentication failed|permission|403|denied|invalid username or token"; then
       # The repo is public, so restore (clone) works without a valid token; only the push proves write access.
       echo "LEARNING_PERSIST=AUTH_FAILED branch=$BRANCH (LEARNING_STATE_TOKEN cannot write: needs a fine-grained token for this repo with Contents read and write)"
