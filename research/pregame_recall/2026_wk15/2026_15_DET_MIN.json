@@ -1010,20 +1010,228 @@
    "verified_finding": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 774/82 (9.439 YPT), WR2 305/58 (5.259 YPT), WR3 335/41 (8.171 YPT), TE1 329/47 (7.0 YPT), TE2 109/19 (5.737 YPT), RB1 203/41 (4.951 YPT). Before SF matchup, 9 games: WR1 412/51 (8.078 YPT), WR2 261/39 (6.692 YPT), WR3 254/31 (8.194 YPT), TE1 202/30 (6.733 YPT), TE2 62/13 (4.769 YPT), RB1 116/25 (4.64 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
    "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
    "source_file": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json"
+  },
+  {
+   "id": "w14-postgame-min-ne",
+   "teams": [
+    "MIN",
+    "NE"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_MIN_NE: MIN 10, NE 9. MIN J.Jefferson caught 7 of 14 targets for 83 receiving yards; MIN J.Mason rushed for 38 on 12 carries (long 12); MIN third down 3-13-23.1%; NE R.Doubs caught 4 of 7 targets for 54 receiving yards; NE R.Stevenson rushed for 34 on 13 carries (long 5); NE third down 5-15-33.3%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_MIN_NE",
+    "scores": {
+     "NE": 9,
+     "MIN": 10
+    },
+    "teams": {
+     "MIN": {
+      "receiving": {
+       "tar": 14,
+       "rec": 7,
+       "yds": 83,
+       "lg": 27,
+       "player": "J.Jefferson"
+      },
+      "rushing": {
+       "att": 12,
+       "yds": 38,
+       "lg": 12,
+       "player": "J.Mason"
+      },
+      "passing": {
+       "att": 38,
+       "cmp": 24,
+       "yds": 266,
+       "int": 2,
+       "player": "K.Cousins"
+      },
+      "third_down": "3-13-23.1%",
+      "net_yards": "323",
+      "offensive_plays": "65"
+     },
+     "NE": {
+      "receiving": {
+       "tar": 7,
+       "rec": 4,
+       "yds": 54,
+       "lg": 21,
+       "player": "R.Doubs"
+      },
+      "rushing": {
+       "att": 13,
+       "yds": 34,
+       "lg": 5,
+       "player": "R.Stevenson"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 16,
+       "yds": 163,
+       "int": 2,
+       "player": "T.DeVito"
+      },
+      "third_down": "5-15-33.3%",
+      "net_yards": "193",
+      "offensive_plays": "59"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_MIN_NE.espn.json.gz",
+      "sha256": "248da950e7a70b78432ec87f01bedf11fa100f90c67cedee0561bde9858bf015",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/game_meta.csv",
+      "sha256": "38fd2983e4d8cd2cef02b6c1d278e44edc515d5bf3cf306244163b1b6beef09b",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/team_stats.csv",
+      "sha256": "c322495989d082173321b687d61d1e5ae618f7b426df5adec92981da484a8e49",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/receiving.csv",
+      "sha256": "fc276a99e9ccb21d566162070724eb04c8e56a2d460429f15185dd22f81c0c6e",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/rushing.csv",
+      "sha256": "2d433df4c31cd0a9fd61ea2f730ed28fdecbfef79632cbd51eaabffa69345094",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/passing.csv",
+      "sha256": "22430b503030432d83795327c9d9258a0f32d4c5c9900c3233449fb09546fcfa",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-ten-det",
+   "teams": [
+    "TEN",
+    "DET"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_TEN_DET: TEN 24, DET 31. TEN C.Tate caught 6 of 11 targets for 112 receiving yards; TEN T.Pollard rushed for 62 on 18 carries (long 11); TEN third down 9-16-56.3%; DET J.Williams caught 6 of 10 targets for 132 receiving yards; DET I.Pacheco rushed for 57 on 15 carries (long 10); DET third down 6-12-50.0%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_TEN_DET",
+    "scores": {
+     "DET": 31,
+     "TEN": 24
+    },
+    "teams": {
+     "TEN": {
+      "receiving": {
+       "tar": 11,
+       "rec": 6,
+       "yds": 112,
+       "lg": 58,
+       "player": "C.Tate"
+      },
+      "rushing": {
+       "att": 18,
+       "yds": 62,
+       "lg": 11,
+       "player": "T.Pollard"
+      },
+      "passing": {
+       "att": 40,
+       "cmp": 29,
+       "yds": 256,
+       "int": 0,
+       "player": "C.Ward"
+      },
+      "third_down": "9-16-56.3%",
+      "net_yards": "323",
+      "offensive_plays": "68"
+     },
+     "DET": {
+      "receiving": {
+       "tar": 10,
+       "rec": 6,
+       "yds": 132,
+       "lg": 50,
+       "player": "J.Williams"
+      },
+      "rushing": {
+       "att": 15,
+       "yds": 57,
+       "lg": 10,
+       "player": "I.Pacheco"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 24,
+       "yds": 286,
+       "int": 0,
+       "player": "J.Goff"
+      },
+      "third_down": "6-12-50.0%",
+      "net_yards": "388",
+      "offensive_plays": "65"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_TEN_DET.espn.json.gz",
+      "sha256": "e39ff27417ab2eab6115ace2296c770e20e0823b5f51633001157784438a30c9",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/game_meta.csv",
+      "sha256": "43ccfcfcacede49561253c0436727e487e160ac03293fc8f73ba2f53391d083c",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/team_stats.csv",
+      "sha256": "70ec468345e4a591161df40dbe8b80f73275e4f44e6568a4090bb8fc7e73b145",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/receiving.csv",
+      "sha256": "4849c8dfa8836084a2fec1bb9d4d880432772c17006db00971458712cd88d480",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/rushing.csv",
+      "sha256": "f1b4c6d5265f074a1ac717880d905c40a52c536edddbaf1ca065ffa600f57667",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/passing.csv",
+      "sha256": "a30f7cbadbe5e43eff0848db52027155eb67fdddd6c1e4e272d3725ff2d43d50",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
   }
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "f7a1684b0fdc5d38",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "2da963f927005b4c",
   "kickoff_utc": "2026-12-21T01:20:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.255374+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:44.301090+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 3,
+  "intake_notes": 5,
   "numeric_adjustments_applied": 0
  }
 }

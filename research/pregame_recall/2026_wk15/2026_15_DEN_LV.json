@@ -1007,19 +1007,228 @@
    }
   }
  ],
- "research_intake": [],
+ "research_intake": [
+  {
+   "id": "w14-postgame-den-nyj",
+   "teams": [
+    "DEN",
+    "NYJ"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_DEN_NYJ: DEN 24, NYJ 22. DEN P.Bryant caught 4 of 6 targets for 79 receiving yards; DEN J.Coleman rushed for 39 on 14 carries (long 7); DEN third down 2-11-18.2%; NYJ M.Taylor caught 4 of 5 targets for 54 receiving yards; NYJ B.Allen rushed for 62 on 16 carries (long 15); NYJ third down 3-15-20.0%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_DEN_NYJ",
+    "scores": {
+     "NYJ": 22,
+     "DEN": 24
+    },
+    "teams": {
+     "DEN": {
+      "receiving": {
+       "tar": 6,
+       "rec": 4,
+       "yds": 79,
+       "lg": 33,
+       "player": "P.Bryant"
+      },
+      "rushing": {
+       "att": 14,
+       "yds": 39,
+       "lg": 7,
+       "player": "J.Coleman"
+      },
+      "passing": {
+       "att": 37,
+       "cmp": 24,
+       "yds": 314,
+       "int": 1,
+       "player": "B.Nix"
+      },
+      "third_down": "2-11-18.2%",
+      "net_yards": "355",
+      "offensive_plays": "61"
+     },
+     "NYJ": {
+      "receiving": {
+       "tar": 5,
+       "rec": 4,
+       "yds": 54,
+       "lg": 32,
+       "player": "M.Taylor"
+      },
+      "rushing": {
+       "att": 16,
+       "yds": 62,
+       "lg": 15,
+       "player": "B.Allen"
+      },
+      "passing": {
+       "att": 39,
+       "cmp": 20,
+       "yds": 171,
+       "int": 0,
+       "player": "G.Smith"
+      },
+      "third_down": "3-15-20.0%",
+      "net_yards": "299",
+      "offensive_plays": "70"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_DEN_NYJ.espn.json.gz",
+      "sha256": "50463d2e88aaafa2ec4d8d67e9bed31f558d6bf50448d07e8e008a42e61b76bf",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_DEN_NYJ/parsed/game_meta.csv",
+      "sha256": "21c797246ed7cd1d0d6b892e1ad7755f8bb5b4cc2e52f1a1abfce409df4ccac2",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_DEN_NYJ/parsed/team_stats.csv",
+      "sha256": "555af858e375a00e6339eb7e23afb1c3f611774639c711e1e9dca8d2ffcf4f09",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_DEN_NYJ/parsed/receiving.csv",
+      "sha256": "b1c676f6fd7476aa5f23883133035406d16587c6059d8ea410fc3f99c3d7ae42",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_DEN_NYJ/parsed/rushing.csv",
+      "sha256": "9a5e36be2ab747c2569fb777af7e8887fe1bccb3acb0acd8c7ca9db75bf2ecc9",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_DEN_NYJ/parsed/passing.csv",
+      "sha256": "1b0d375384239cae1c18d1ee3fc381d6c85e25ddace0231822a48fd65a2c63cd",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-lac-lv",
+   "teams": [
+    "LAC",
+    "LV"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_LAC_LV: LAC 41, LV 18. LAC Q.Johnston caught 5 of 8 targets for 136 receiving yards; LAC J.Herbert rushed for 57 on 9 carries (long 20); LAC third down 10-13-76.9%; LV T.Tucker caught 5 of 7 targets for 87 receiving yards; LV M.Washington rushed for 58 on 8 carries (long 21); LV third down 8-19-42.1%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_LAC_LV",
+    "scores": {
+     "LV": 18,
+     "LAC": 41
+    },
+    "teams": {
+     "LAC": {
+      "receiving": {
+       "tar": 8,
+       "rec": 5,
+       "yds": 136,
+       "lg": 70,
+       "player": "Q.Johnston"
+      },
+      "rushing": {
+       "att": 9,
+       "yds": 57,
+       "lg": 20,
+       "player": "J.Herbert"
+      },
+      "passing": {
+       "att": 26,
+       "cmp": 18,
+       "yds": 272,
+       "int": 1,
+       "player": "J.Herbert"
+      },
+      "third_down": "10-13-76.9%",
+      "net_yards": "368",
+      "offensive_plays": "55"
+     },
+     "LV": {
+      "receiving": {
+       "tar": 7,
+       "rec": 5,
+       "yds": 87,
+       "lg": 34,
+       "player": "T.Tucker"
+      },
+      "rushing": {
+       "att": 8,
+       "yds": 58,
+       "lg": 21,
+       "player": "M.Washington"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 17,
+       "yds": 211,
+       "int": 0,
+       "player": "F.Mendoza"
+      },
+      "third_down": "8-19-42.1%",
+      "net_yards": "400",
+      "offensive_plays": "80"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_LAC_LV.espn.json.gz",
+      "sha256": "651c7c1aaabb4c8ebbdef9cf152b92c644d0a32e106edd632087ebb7044af493",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LAC_LV/parsed/game_meta.csv",
+      "sha256": "e0dfda92c7ae8c00a2774dc655c776e7b21df11d394017828797f1beaee87f9e",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LAC_LV/parsed/team_stats.csv",
+      "sha256": "08dcfa146f6d010cb3bb4fe6633d8c2fbfa8fab0e49f5b4c9e5698124d457077",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LAC_LV/parsed/receiving.csv",
+      "sha256": "3813a039ef1c3f311c499eaa1f7e30566f8331b88dd69c314bd195388ccaa009",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LAC_LV/parsed/rushing.csv",
+      "sha256": "2affd41ff944587b4a58b1db16cd8d9e650d1a664a7170b3d200d86f5daedd2a",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LAC_LV/parsed/passing.csv",
+      "sha256": "56787293cdba7432492e2f4d113955a2078fd896284ff619fb35685b1b89554e",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  }
+ ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "df5f71f9d74e5e9f",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "b4a9f7f1d9a6be79",
   "kickoff_utc": "2026-12-20T21:25:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.231627+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:44.256563+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 2,
   "lessons_rejected": 0,
-  "intake_notes": 0,
+  "intake_notes": 2,
   "numeric_adjustments_applied": 0
  }
 }

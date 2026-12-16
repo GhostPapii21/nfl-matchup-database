@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16T07:01:01Z",
+ "as_of": "2026-12-16T22:40:48Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 0,
+   "count": 14,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 15,
    "mandatory": true,
    "provenance": {
-    "commit": "43ff8ccc19b74c6082df1c0ebf8bf0c8f8b42d35",
-    "committed_at": "2026-12-14T06:52:18Z",
+    "commit": "818d4290070a2e87e772a15774fb538af33ebd62",
+    "committed_at": "2026-12-14T17:24:29-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -54,7 +54,291 @@
   "learning_freshness"
  ],
  "entrypoint": "sim.sunday_slate_engine",
- "external_lessons": [],
+ "external_lessons": [
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "No exact player alignment or route data in the gamebook. Defense-level slot rates are not player-to-alignment joins. Role finding is not validated production edge; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "dal-receiver-role-w10-2026",
+   "lesson_key": "intake:dal-receiver-role-w10-2026",
+   "mandatory": false,
+   "mechanism": "Retrieve the opponent's pregame receiver-role vulnerability profile separately from the target offense's individual player projection; do not assume a defense-level slot/secondary-WR weakness identifies the individual beneficiary.",
+   "numeric_weight": 0,
+   "rid": "f476810b60b8aa6ad955d69a7fef1abdf9485e766714d562787348442627c6a8",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Before SF Week 10, the archived Dallas W1-8 card showed WR2 10.77 YPT (+2.57 vs league), WR3+ 8.79 (+1.12), and Sharp slot YPT 11.8 vs outside 7.4. In SF Week 10, Mike Evans was inactive; Deebo Samuel was pregame role WR1 and had 3-31 on 3 targets, while newly acquired Keenan Allen had 5-61 on 7. Christian McCaffrey had 4-161 receiving, including a 74-yard play. The frozen card omitted W9.",
+   "teams": [
+    "SF",
+    "DAL"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "dal-role-ledger-w1-14-2026",
+   "lesson_key": "intake:dal-role-ledger-w1-14-2026",
+   "mandatory": false,
+   "mechanism": "DAL defensive role allowances should be assessed by opportunity and pregame role before mapping to an individual receiver.",
+   "numeric_weight": 0,
+   "rid": "ff38eb305d53bfd0fdbd91f4691f12049413204db4c8886c0a16a8e223ded676",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 646/82 (7.878 YPT), WR2 595/60 (9.917 YPT), WR3 294/31 (9.484 YPT), TE1 390/57 (6.842 YPT), TE2 113/16 (7.062 YPT), RB1 218/20 (10.9 YPT). Before SF matchup, 9 games: WR1 474/65 (7.292 YPT), WR2 307/39 (7.872 YPT), WR3 189/19 (9.947 YPT), TE1 259/41 (6.317 YPT), TE2 108/15 (7.2 YPT), RB1 42/14 (3.0 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
+   "teams": [
+    "DAL",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Role-card delta is relative to players' own norms, not opponent-adjusted efficiency or alignment. The 52-yard play creates substantial explosive dependence; exact route/coverage mechanism unverified. Use W13 snapshot only; exclude W14 result from pregame features. Zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "la-receiver-role-w14-2026",
+   "lesson_key": "intake:la-receiver-role-w14-2026",
+   "mandatory": false,
+   "mechanism": "Before SF Week 14, the Rams had a persistent role-card pattern of WR3 and RB production exceeding players' own norms while WR1 and TE1 trailed; that cautions against defaulting production to WR1/TE1 but does not select Deebo Samuel.",
+   "numeric_weight": 0,
+   "rid": "fce81f572e9919d0bfda55ee5e6432e3a12c455950516b13387262ad548441e1",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "The as-of-W13 Rams card (12 games through W13) showed WR1 39.1 yards/game and -14.4 vs own norm; WR2 35.4 and -2.3; WR3 29.3 and +16.0; TE1 30.2 and -18.7; RB1/RB2 +6.1/+7.2. Last-five deltas kept WR3 +17.7, WR1 -8.6, TE1 -6.5. In W14, pregame WR2 Samuel had 6-80/8 targets including a 52-yard catch (65% of his total); Evans WR1 1-18/3, Kittle TE1 3-20/4.",
+   "teams": [
+    "SF",
+    "LA"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "la-role-ledger-w1-14-2026",
+   "lesson_key": "intake:la-role-ledger-w1-14-2026",
+   "mandatory": false,
+   "mechanism": "LA defensive role allowances should be assessed by opportunity and pregame role before mapping to an individual receiver.",
+   "numeric_weight": 0,
+   "rid": "312e9027ff3521e9ea2bd64e21cd2dae91b4fd7820ac1e7d073c68df85ae3728",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 487/65 (7.492 YPT), WR2 505/67 (7.537 YPT), WR3 381/45 (8.467 YPT), TE1 382/69 (5.536 YPT), TE2 139/26 (5.346 YPT), RB1 234/33 (7.091 YPT). Before SF matchup, 12 games: WR1 469/62 (7.565 YPT), WR2 425/59 (7.203 YPT), WR3 352/42 (8.381 YPT), TE1 362/65 (5.569 YPT), TE2 139/26 (5.346 YPT), RB1 197/29 (6.793 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
+   "teams": [
+    "LA",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "lac-role-ledger-w1-14-2026",
+   "lesson_key": "intake:lac-role-ledger-w1-14-2026",
+   "mandatory": false,
+   "mechanism": "LAC defensive role allowances should be assessed by opportunity and pregame role before mapping to an individual receiver.",
+   "numeric_weight": 0,
+   "rid": "e97969ced172dd18f0a0dcc8df53176e9c8094bcf3187064dadeb91464f6b1a5",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 642/78 (8.231 YPT), WR2 448/53 (8.453 YPT), WR3 452/36 (12.556 YPT), TE1 500/52 (9.615 YPT), TE2 345/35 (9.857 YPT), RB1 190/45 (4.222 YPT). Before SF matchup, 13 games: WR1 642/78 (8.231 YPT), WR2 448/53 (8.453 YPT), WR3 452/36 (12.556 YPT), TE1 500/52 (9.615 YPT), TE2 345/35 (9.857 YPT), RB1 190/45 (4.222 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
+   "teams": [
+    "LAC",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Raw small-sample team-position aggregates; not opponent-adjusted and not independently validated. Recheck current injuries, routes, role and defensive personnel pregame. No projection or numerical adjustment authorized; numerical_weight=0.",
+   "corrected_distinction": null,
+   "intake_id": "lac-te-role-allowance-2026",
+   "lesson_key": "intake:lac-te-role-allowance-2026",
+   "mandatory": false,
+   "mechanism": "Recent Chargers tight-end receiving allowance is a role-level signal for further review of George Kittle, not proof of an individual edge.",
+   "numeric_weight": 0,
+   "rid": "aaa56e4aac6745fff65fdb1d8124fc42f799caade319faec2e6a6becc826d63c",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "The existing Week 15 SF-LAC packet reports 77.4 TE receiving yards per game and 10.15 yards per target in its recent eight-game sample, rising to 89.8 yards per game over the last five and 91.7 over the last three. The packet's aggregate zone data cannot map these allowances to Kittle or any route.",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "The deep-middle sample is small and there is no verified route/direction join proving Evans used it. Retain as a counterexample, not a numerical adjustment.",
+   "corrected_distinction": null,
+   "intake_id": "min-receiver-role-w11-2026",
+   "lesson_key": "intake:min-receiver-role-w11-2026",
+   "mandatory": false,
+   "mechanism": "A defensive role weakness is a matchup prior, not a reliable individual receiver selector; preserve contradictory receiver outcomes.",
+   "numeric_weight": 0,
+   "rid": "9711f14f1a2ba00b3e2e493733b55a61b4c397a15c92ccbc7ce102cc762fae9b",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Before SF Week 11, the archived Minnesota W1-8 profile showed WR2 10.06 YPT (+1.86 vs league), versus WR1 7.18 (-0.98) and WR3+ 4.87 (-2.80); deep-middle had 11 targets for 20.64 YPT (+5.74). In the matchup Evans (pregame WR1) had 6-109 on 7 targets and Samuel (WR2) 3-20 on 4. The archived snapshot omitted W9-10.",
+   "teams": [
+    "SF",
+    "MIN"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "min-role-ledger-w1-14-2026",
+   "lesson_key": "intake:min-role-ledger-w1-14-2026",
+   "mandatory": false,
+   "mechanism": "MIN defensive role allowances should be assessed by opportunity and pregame role before mapping to an individual receiver.",
+   "numeric_weight": 0,
+   "rid": "fedcd18a60d0c66df433bf2a23e67198c89ad5ed5931f7040cbbb34e886e2501",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 774/82 (9.439 YPT), WR2 305/58 (5.259 YPT), WR3 335/41 (8.171 YPT), TE1 329/47 (7.0 YPT), TE2 109/19 (5.737 YPT), RB1 203/41 (4.951 YPT). Before SF matchup, 9 games: WR1 412/51 (8.078 YPT), WR2 261/39 (6.692 YPT), WR3 254/31 (8.194 YPT), TE1 202/30 (6.733 YPT), TE2 62/13 (4.769 YPT), RB1 116/25 (4.64 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
+   "teams": [
+    "MIN",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Historic frozen pregame cards are incomplete for DAL, MIN and SEA after W8. Do not fill their W9-W11 gaps from later aggregates. No measured player alignment join, no independently validated causal coefficient, zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "receiver-role-evidence-limits-2026",
+   "lesson_key": "intake:receiver-role-evidence-limits-2026",
+   "mandatory": false,
+   "mechanism": "When comparing an opponent's receiver vulnerabilities to a team's receiver room, keep separate prior target-share rank, actual slot/outside alignment, route-depth archetype, opportunity, and outcome conversion. The role ledger uses prior target share among weekly active-roster players, not a verified depth chart.",
+   "numeric_weight": 0,
+   "rid": "9902f5bd626105ab3b9646c48c7505ff3fead167deb2876fe16a4585552a8f66",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Week 10 Dallas, Week 11 Minnesota, Week 12 Seattle and Week 14 Rams comparisons include defensive role-card counterexamples: Minnesota's WR2 allowance but WR1 Evans breakout; Seattle's prior outside/WR1 success but equal W12 targets with Samuel converting more; Rams WR3/RB norm advantage but Samuel WR2 as the W14 leading receiver; Dallas secondary/slot allowance without Deebo receiving the biggest WR volume.",
+   "teams": [
+    "SF",
+    "DAL",
+    "MIN",
+    "SEA",
+    "LA"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Observed W12 reversal does not prove cause; route, coverage and catchability are not resolved. Slot/outside is team-level evidence, not player alignment. Zero numerical weight. The WR1 allowance was below league average and cannot be characterized as a WR1 weakness.",
+   "corrected_distinction": null,
+   "intake_id": "sea-receiver-role-w12-2026",
+   "lesson_key": "intake:sea-receiver-role-w12-2026",
+   "mandatory": false,
+   "mechanism": "Seattle's earlier SF meeting favored Evans, but the W12 result reversed on equal target volume. The defense profile alone does not establish an Evans alignment advantage.",
+   "numeric_weight": 0,
+   "rid": "bac38087b9b75dcb4c1e8375f757541a4dddad97a987d9a7079316aec532345d",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "SEA W1-8 snapshot: Sharp zone rate 90%, slot 3.8 YPT vs outside 7.5; role-card WR1 5.68 YPT (-2.48), WR2 8.21 (~league), WR3+ 5.53 (-2.14), TE1 5.41 (-1.98); deep aDOT 9.24 (+0.30), short/YAC 5.35 (-1.12). In W5 SF-Seattle, Evans had 6-113/7 targets, Samuel 2-21/3, Kittle 5-24/6. In W12, Evans and Samuel each had 8 targets; Samuel 6-87, Evans 2-39, Kittle 2-55. W12 QB was Mac Jones and Evans was managing an Achilles issue. Snapshot omitted W9-11.",
+   "teams": [
+    "SF",
+    "SEA"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
+   "corrected_distinction": null,
+   "intake_id": "sea-role-ledger-w1-14-2026",
+   "lesson_key": "intake:sea-role-ledger-w1-14-2026",
+   "mandatory": false,
+   "mechanism": "SEA defensive role allowances should be assessed by opportunity and pregame role before mapping to an individual receiver.",
+   "numeric_weight": 0,
+   "rid": "6c3976ecbc0b92c8bd3aa637b1cf761550dd7786f44c4d0678592c541a9937d4",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 616/84 (7.333 YPT), WR2 442/64 (6.906 YPT), WR3 119/27 (4.407 YPT), TE1 476/80 (5.95 YPT), TE2 97/15 (6.467 YPT), RB1 168/36 (4.667 YPT). Before SF matchup, 10 games: WR1 412/58 (7.103 YPT), WR2 332/47 (7.064 YPT), WR3 73/18 (4.056 YPT), TE1 330/57 (5.789 YPT), TE2 73/11 (6.636 YPT), RB1 121/26 (4.654 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
+   "teams": [
+    "SEA",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T02:29:40Z",
+   "caveats": "Gamebook totals are authoritative but do not provide player-level routes, alignment, first reads, catchable targets, coverage assignment, bracket rates, or route concepts. Keep numerical_weight=0. Do not treat as validated production lesson.",
+   "corrected_distinction": null,
+   "intake_id": "sf-receiver-paired-outcomes-2026",
+   "lesson_key": "intake:sf-receiver-paired-outcomes-2026",
+   "mandatory": false,
+   "mechanism": "The Week 11, Week 12, and Week 14 paired Evans-Samuel production differences reflect a mixture of opportunity allocation, health/availability, quarterback continuity, and explosive-play variance; the small sample does not establish a defensive alignment or route-causality effect.",
+   "numeric_weight": 0,
+   "rid": "35d794994c9fe38c4cd0abf317d8461ab51400154b9b1c6989d31deb63f86070",
+   "source_ref": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "Across the three shared appearances Evans recorded 18 targets, 9 receptions, 166 yards; Samuel recorded 20 targets, 15 receptions, 187 yards. Week 12 target volume was tied at eight each despite different receiving output. Removing each player's longest catch in each paired game yields 84 Evans yards and 88 Samuel yards; descriptive only. Evans missed Week 10 with Achilles status, Samuel was absent Weeks 6 and 13, and Mac Jones started Week 12 while Purdy was out.",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T11:03:00Z",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "corrected_distinction": null,
+   "intake_id": "w14-postgame-la-sf",
+   "lesson_key": "intake:w14-postgame-la-sf",
+   "mandatory": false,
+   "mechanism": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "numeric_weight": 0,
+   "rid": "cc8340b0f21d6d735170ac7840a6615d64919420e921b5e1eec1ea7e29017849",
+   "source_ref": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "2026_14_LA_SF: LA 12, SF 27. LA T.Atwell caught 3 of 5 targets for 48 receiving yards; LA B.Corum rushed for 93 on 11 carries (long 47); LA third down 1-8-12.5%; SF D.Samuel caught 6 of 8 targets for 80 receiving yards; SF C.McCaffrey rushed for 69 on 16 carries (long 11); SF third down 7-13-53.8%.",
+   "teams": [
+    "LA",
+    "SF"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-16T11:03:00Z",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "corrected_distinction": null,
+   "intake_id": "w14-postgame-lac-lv",
+   "lesson_key": "intake:w14-postgame-lac-lv",
+   "mandatory": false,
+   "mechanism": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "numeric_weight": 0,
+   "rid": "6a68a4684a7b23487e4e565e4f9abf79bd56eb67b3ce38d57226f152907ff663",
+   "source_ref": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "2026_14_LAC_LV: LAC 41, LV 18. LAC Q.Johnston caught 5 of 8 targets for 136 receiving yards; LAC J.Herbert rushed for 57 on 9 carries (long 20); LAC third down 10-13-76.9%; LV T.Tucker caught 5 of 7 targets for 87 receiving yards; LV M.Washington rushed for 58 on 8 carries (long 21); LV third down 8-19-42.1%.",
+   "teams": [
+    "LAC",
+    "LV"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  }
+ ],
  "game_id": "2026_15_SF_LAC",
  "is_playoff": false,
  "kickoff": "2026-12-18T01:15:00Z",
@@ -63,11 +347,11 @@
    "activation": "recall_only",
    "available_at": "2026-11-16T21:00:00Z",
    "engine": "touchdowns",
-   "lesson_id": "fd0bf597cb508cca3ddb978c6180dbf6896794683f092ae35d8a16d3f8a02520",
+   "lesson_id": "fc8f2c9aa8c91494c53bbe2363e2d4489f892505c9b5707257316b83c23cd120",
    "lesson_key": "02a99994eb215c318b8d05438b73469cc1ae9236f166d9b6b4d859785688ba79",
    "signal_id": "prior_td_rate_above_league",
    "status": "quarantined",
-   "version": 2,
+   "version": 3,
    "weight": 0.005879
   },
   {
@@ -844,11 +1128,11 @@
    "activation": "recall_only",
    "available_at": "2026-11-16T21:00:00Z",
    "engine": "passing_yards",
-   "lesson_id": "ea5cc1173dc61c045740253cdf96f7cabf348d2e2f2cc5a38622cb463e16d078",
+   "lesson_id": "7d7d0af9fb6495e5db869455a053123d8ff7fda9fe2e6e2ec682452619662e92",
    "lesson_key": "e6396edcf6fc607d662238bfcb4189037d973d876a4aae671bbf8ded3743bd11",
    "signal_id": "prior_sack_rate_above_league",
    "status": "quarantined",
-   "version": 2,
+   "version": 3,
    "weight": -0.006893
   },
   {
@@ -952,13 +1236,13 @@
     "projection_ready",
     "production_ready"
    ],
-   "evidence_hash": "2545287452db478668dff9f71da8de7608964879aad0a36ba0fb19c92c026e07",
+   "evidence_hash": "d434089a83fcbb4d3389d28a85ed60a80fd33f1273355c6d5202f74aa757b338",
    "final_source": "espn_scoreboard",
    "game_id": "2026_14_LA_SF",
    "learning_status": "STATS_COMPLETE",
    "numerical_weight": 0,
-   "record_id": "ea53974281130f2763733b599ed6b11155204f2502cafac8b7e464179b206240",
-   "recorded_at": "2026-12-15T12:18:39Z",
+   "record_id": "87f4e6f09f98ff297c75056b941256749aa2b3678d172e9db634e358b8444278",
+   "recorded_at": "2026-12-16T13:57:03Z",
    "team": "SF"
   },
   {
@@ -996,13 +1280,13 @@
     "projection_ready",
     "production_ready"
    ],
-   "evidence_hash": "44fe09435fba5a31d6ab2f2328dffb4d8458752eaa483f0b277c65e048735236",
+   "evidence_hash": "433e96ecc1110b6742ce5459add8c0e3c447a306325544df2765e2124e9f1ff9",
    "final_source": "espn_scoreboard",
    "game_id": "2026_14_LAC_LV",
    "learning_status": "STATS_COMPLETE",
    "numerical_weight": 0,
-   "record_id": "14ba780abb7322109c0bc6ac4970670722189e8b720c472054fad5be48898e1a",
-   "recorded_at": "2026-12-15T12:18:38Z",
+   "record_id": "1ac5b2adc91ba2e0202510cf86114a9aebd7a1c4472373cadaec492e63a7d035",
+   "recorded_at": "2026-12-16T13:57:02Z",
    "team": "LAC"
   },
   {
@@ -1030,7 +1314,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "e122eb1e65591cad052e9834043d26a27e7ec5bf687a080a3875d8945fd77763",
+ "receipt_id": "f77b57b54fdbe338feefc5adb6f8cb0a7c984b2c25d094ce62b9fc79fb8a92a8",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "thursday_night",

@@ -1008,19 +1008,228 @@
    }
   }
  ],
- "research_intake": [],
+ "research_intake": [
+  {
+   "id": "w14-postgame-atl-cle",
+   "teams": [
+    "ATL",
+    "CLE"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_ATL_CLE: ATL 13, CLE 27. ATL D.London caught 8 of 12 targets for 126 receiving yards; ATL B.Robinson rushed for 31 on 8 carries (long 14); ATL third down 2-10-20.0%; CLE K.Concepcion caught 9 of 10 targets for 79 receiving yards; CLE R.Sanders rushed for 107 on 24 carries (long 33); CLE third down 10-16-62.5%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_ATL_CLE",
+    "scores": {
+     "CLE": 27,
+     "ATL": 13
+    },
+    "teams": {
+     "ATL": {
+      "receiving": {
+       "tar": 12,
+       "rec": 8,
+       "yds": 126,
+       "lg": 27,
+       "player": "D.London"
+      },
+      "rushing": {
+       "att": 8,
+       "yds": 31,
+       "lg": 14,
+       "player": "B.Robinson"
+      },
+      "passing": {
+       "att": 41,
+       "cmp": 23,
+       "yds": 250,
+       "int": 0,
+       "player": "A.Dalton"
+      },
+      "third_down": "2-10-20.0%",
+      "net_yards": "271",
+      "offensive_plays": "50"
+     },
+     "CLE": {
+      "receiving": {
+       "tar": 10,
+       "rec": 9,
+       "yds": 79,
+       "lg": 19,
+       "player": "K.Concepcion"
+      },
+      "rushing": {
+       "att": 24,
+       "yds": 107,
+       "lg": 33,
+       "player": "R.Sanders"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 30,
+       "yds": 235,
+       "int": 0,
+       "player": "S.Sanders"
+      },
+      "third_down": "10-16-62.5%",
+      "net_yards": "401",
+      "offensive_plays": "72"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_ATL_CLE.espn.json.gz",
+      "sha256": "b214e3f423be19d7111799464f546b5f9ada4220e7a007eb992129704963ff1c",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_ATL_CLE/parsed/game_meta.csv",
+      "sha256": "18e174cc9892489914178cd844b66ca74a1f356470607e3b222ed4f791afebb0",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_ATL_CLE/parsed/team_stats.csv",
+      "sha256": "9581159b8690cd9ff378c510a10f705c364fafa026d152de643cdf44a262e174",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_ATL_CLE/parsed/receiving.csv",
+      "sha256": "b4e762ab57b22365169e65f41e4c6c34044eeb713bd10e24074921fbbe0ebee4",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_ATL_CLE/parsed/rushing.csv",
+      "sha256": "7a554c98948b1d8775dc531593c350f413626e537d04c2a37e42ada206860bba",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_ATL_CLE/parsed/passing.csv",
+      "sha256": "5aa9668302bfa074ad3157f27e8eba083f89991ead8e589400c843a7c6d0a80f",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-nyg-sea",
+   "teams": [
+    "NYG",
+    "SEA"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_NYG_SEA: NYG 10, SEA 38. NYG M.Nabers caught 7 of 9 targets for 66 receiving yards; NYG C.Skattebo rushed for 45 on 11 carries (long 12); NYG third down 4-13-30.8%; SEA J.Smith-Njigba caught 7 of 9 targets for 171 receiving yards; SEA E.Wilson rushed for 72 on 10 carries (long 47); SEA third down 7-11-63.6%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_NYG_SEA",
+    "scores": {
+     "SEA": 38,
+     "NYG": 10
+    },
+    "teams": {
+     "NYG": {
+      "receiving": {
+       "tar": 9,
+       "rec": 7,
+       "yds": 66,
+       "lg": 32,
+       "player": "M.Nabers"
+      },
+      "rushing": {
+       "att": 11,
+       "yds": 45,
+       "lg": 12,
+       "player": "C.Skattebo"
+      },
+      "passing": {
+       "att": 30,
+       "cmp": 17,
+       "yds": 166,
+       "int": 1,
+       "player": "J.McCarthy"
+      },
+      "third_down": "4-13-30.8%",
+      "net_yards": "219",
+      "offensive_plays": "61"
+     },
+     "SEA": {
+      "receiving": {
+       "tar": 9,
+       "rec": 7,
+       "yds": 171,
+       "lg": 89,
+       "player": "J.Smith-Njigba"
+      },
+      "rushing": {
+       "att": 10,
+       "yds": 72,
+       "lg": 47,
+       "player": "E.Wilson"
+      },
+      "passing": {
+       "att": 18,
+       "cmp": 14,
+       "yds": 234,
+       "int": 0,
+       "player": "S.Darnold"
+      },
+      "third_down": "7-11-63.6%",
+      "net_yards": "358",
+      "offensive_plays": "51"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_NYG_SEA.espn.json.gz",
+      "sha256": "dbd4b708c26395f8d559485e544d3de25e60f59449daa2290dd196e52ea11a29",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/game_meta.csv",
+      "sha256": "952ee14ada8eaa2c5dbfe6aea735c65333b3738c5b6dc5a907e6cd4176404a89",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/team_stats.csv",
+      "sha256": "4bce51e46cf63567957c367bf7ba39b10ea34ae00d69d9386889166b0e561e76",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/receiving.csv",
+      "sha256": "92ba88b1673be6c64866a4ae38b50b390b3f5f948bfec9164c1f3f0f0f5d1ccd",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/rushing.csv",
+      "sha256": "64668245169c78a271ff7297f67002d9c65a804f0ec9185cad5acfa502317761",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/passing.csv",
+      "sha256": "3903416634bb4006da47e0570b59d2fbe9dec36c05f57aa299a33720a6f31060",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  }
+ ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "df5f71f9d74e5e9f",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "d38cb0688c64fbb8",
   "kickoff_utc": "2026-12-20T18:00:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.062164+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:43.961865+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 2,
   "lessons_rejected": 0,
-  "intake_notes": 0,
+  "intake_notes": 2,
   "numeric_adjustments_applied": 0
  }
 }

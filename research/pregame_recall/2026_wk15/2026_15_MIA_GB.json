@@ -932,19 +932,228 @@
    }
   }
  ],
- "research_intake": [],
+ "research_intake": [
+  {
+   "id": "w14-postgame-buf-gb",
+   "teams": [
+    "BUF",
+    "GB"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_BUF_GB: BUF 40, GB 37. BUF D.Moore caught 7 of 8 targets for 98 receiving yards; BUF J.Cook rushed for 96 on 14 carries (long 34); BUF third down 6-9-66.7%; GB M.Golden caught 4 of 6 targets for 94 receiving yards; GB J.Jacobs rushed for 76 on 19 carries (long 17); GB third down 6-11-54.5%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_BUF_GB",
+    "scores": {
+     "GB": 37,
+     "BUF": 40
+    },
+    "teams": {
+     "BUF": {
+      "receiving": {
+       "tar": 8,
+       "rec": 7,
+       "yds": 98,
+       "lg": 18,
+       "player": "D.Moore"
+      },
+      "rushing": {
+       "att": 14,
+       "yds": 96,
+       "lg": 34,
+       "player": "J.Cook"
+      },
+      "passing": {
+       "att": 34,
+       "cmp": 28,
+       "yds": 256,
+       "int": 1,
+       "player": "J.Allen"
+      },
+      "third_down": "6-9-66.7%",
+      "net_yards": "395",
+      "offensive_plays": "62"
+     },
+     "GB": {
+      "receiving": {
+       "tar": 6,
+       "rec": 4,
+       "yds": 94,
+       "lg": 38,
+       "player": "M.Golden"
+      },
+      "rushing": {
+       "att": 19,
+       "yds": 76,
+       "lg": 17,
+       "player": "J.Jacobs"
+      },
+      "passing": {
+       "att": 35,
+       "cmp": 25,
+       "yds": 282,
+       "int": 0,
+       "player": "J.Love"
+      },
+      "third_down": "6-11-54.5%",
+      "net_yards": "420",
+      "offensive_plays": "61"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_BUF_GB.espn.json.gz",
+      "sha256": "3808732ce07e996c22dea7cedc350b7444682cb888af48a2d233122eecae57a6",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_BUF_GB/parsed/game_meta.csv",
+      "sha256": "22083f22e14f61d9938ea87443e7d7246145e2b30aa92e28e91ccdb612d526f9",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_BUF_GB/parsed/team_stats.csv",
+      "sha256": "ad34d0eafaf270dea326b1f64eb5edad3e4bf9650476aa82df4e952de08f35c6",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_BUF_GB/parsed/receiving.csv",
+      "sha256": "86981e9264b207a80d1bf677c45b14ef53030c8a5f1f243b038e0e66702b59e1",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_BUF_GB/parsed/rushing.csv",
+      "sha256": "68b491f6f6b43f3ead2160cdca7ef47d5aff98c236ec035189477a600c6af0c7",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_BUF_GB/parsed/passing.csv",
+      "sha256": "b4bcfcd91b17f3a359ffede0efa16509ad4078ed5ab670eda6cd4fa1596fa380",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-chi-mia",
+   "teams": [
+    "CHI",
+    "MIA"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_CHI_MIA: CHI 29, MIA 23. CHI R.Odunze caught 4 of 6 targets for 63 receiving yards; CHI K.Monangai rushed for 82 on 21 carries (long 13); CHI third down 4-10-40.0%; MIA K.Coleman caught 3 of 4 targets for 70 receiving yards; MIA K.Allen rushed for 55 on 15 carries (long 12); MIA third down 5-17-29.4%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_CHI_MIA",
+    "scores": {
+     "MIA": 23,
+     "CHI": 29
+    },
+    "teams": {
+     "CHI": {
+      "receiving": {
+       "tar": 6,
+       "rec": 4,
+       "yds": 63,
+       "lg": 30,
+       "player": "R.Odunze"
+      },
+      "rushing": {
+       "att": 21,
+       "yds": 82,
+       "lg": 13,
+       "player": "K.Monangai"
+      },
+      "passing": {
+       "att": 25,
+       "cmp": 13,
+       "yds": 222,
+       "int": 1,
+       "player": "C.Williams"
+      },
+      "third_down": "4-10-40.0%",
+      "net_yards": "327",
+      "offensive_plays": "57"
+     },
+     "MIA": {
+      "receiving": {
+       "tar": 4,
+       "rec": 3,
+       "yds": 70,
+       "lg": 43,
+       "player": "K.Coleman"
+      },
+      "rushing": {
+       "att": 15,
+       "yds": 55,
+       "lg": 12,
+       "player": "K.Allen"
+      },
+      "passing": {
+       "att": 44,
+       "cmp": 24,
+       "yds": 315,
+       "int": 0,
+       "player": "K.McCord"
+      },
+      "third_down": "5-17-29.4%",
+      "net_yards": "405",
+      "offensive_plays": "76"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_CHI_MIA.espn.json.gz",
+      "sha256": "0b84b449cf6def43ad2b2995544f9ec84ed12f3b2d83bf842fcdca64a5e18051",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_CHI_MIA/parsed/game_meta.csv",
+      "sha256": "ac0818bb5e2426383b301c2d0164812041e232236e59ee1b26928b3bbdfacf73",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_CHI_MIA/parsed/team_stats.csv",
+      "sha256": "3d6b87145e34fe8212d7203b7d2211c2c6e7ed6b2d65bd7fbf381b6d9b94536d",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_CHI_MIA/parsed/receiving.csv",
+      "sha256": "427ca671455cb86b09a221502cf642413454ab12ed09c54f4bf9b8eb80448519",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_CHI_MIA/parsed/rushing.csv",
+      "sha256": "8cc90fd0843e09fc82518339b6bcf3dd70a11a8e7b8f4edb9f229f81d8af2bdc",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_CHI_MIA/parsed/passing.csv",
+      "sha256": "e2ceb008869532bad3642dc0ed1cc2ecfa437848bdd11e9720e3e17b3de7d055",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  }
+ ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "df5f71f9d74e5e9f",
+  "recalled_at": "2026-12-16T22:41:43Z",
+  "memory_snapshot_id": "18ca6663345474c0",
   "kickoff_utc": "2026-12-20T18:00:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.014115+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:43.877412+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 0,
+  "intake_notes": 2,
   "numeric_adjustments_applied": 0
  }
 }

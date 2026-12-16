@@ -1054,20 +1054,124 @@
    "verified_finding": "Role ledger through Week 14, 13 games, receiving yards/targets: WR1 487/65 (7.492 YPT), WR2 505/67 (7.537 YPT), WR3 381/45 (8.467 YPT), TE1 382/69 (5.536 YPT), TE2 139/26 (5.346 YPT), RB1 234/33 (7.091 YPT). Before SF matchup, 12 games: WR1 469/62 (7.565 YPT), WR2 425/59 (7.203 YPT), WR3 352/42 (8.381 YPT), TE1 362/65 (5.569 YPT), TE2 139/26 (5.346 YPT), RB1 197/29 (6.793 YPT). Source research/defense_role_cards/role_lines_2026.csv SHA256 e0fa11c7e811774b646a5d1632dd89b2c4a7d4543380c5690b4b9e12b7b8e9aa.",
    "caveats": "Prior target-share ranks are role proxies, not measured slot/outside alignments. Full-season values are retrospective; use only as of availability. No individual coverage or causal effect established; zero numerical weight.",
    "source_file": "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json"
+  },
+  {
+   "id": "w14-postgame-la-sf",
+   "teams": [
+    "LA",
+    "SF"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_LA_SF: LA 12, SF 27. LA T.Atwell caught 3 of 5 targets for 48 receiving yards; LA B.Corum rushed for 93 on 11 carries (long 47); LA third down 1-8-12.5%; SF D.Samuel caught 6 of 8 targets for 80 receiving yards; SF C.McCaffrey rushed for 69 on 16 carries (long 11); SF third down 7-13-53.8%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_LA_SF",
+    "scores": {
+     "SF": 27,
+     "LA": 12
+    },
+    "teams": {
+     "LA": {
+      "receiving": {
+       "tar": 5,
+       "rec": 3,
+       "yds": 48,
+       "lg": 21,
+       "player": "T.Atwell"
+      },
+      "rushing": {
+       "att": 11,
+       "yds": 93,
+       "lg": 47,
+       "player": "B.Corum"
+      },
+      "passing": {
+       "att": 34,
+       "cmp": 20,
+       "yds": 236,
+       "int": 2,
+       "player": "M.Stafford"
+      },
+      "third_down": "1-8-12.5%",
+      "net_yards": "323",
+      "offensive_plays": "56"
+     },
+     "SF": {
+      "receiving": {
+       "tar": 8,
+       "rec": 6,
+       "yds": 80,
+       "lg": 52,
+       "player": "D.Samuel"
+      },
+      "rushing": {
+       "att": 16,
+       "yds": 69,
+       "lg": 11,
+       "player": "C.McCaffrey"
+      },
+      "passing": {
+       "att": 28,
+       "cmp": 20,
+       "yds": 217,
+       "int": 0,
+       "player": "B.Purdy"
+      },
+      "third_down": "7-13-53.8%",
+      "net_yards": "362",
+      "offensive_plays": "61"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_LA_SF.espn.json.gz",
+      "sha256": "cf737134501c3cb0f32ac72eb8a8205a608cdc5f400386b7d5349049d5a404c6",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LA_SF/parsed/game_meta.csv",
+      "sha256": "fe772055354ec8f4df56a17428765bff8385e81945666f2b7424f1b9c94060b6",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LA_SF/parsed/team_stats.csv",
+      "sha256": "51c56abf0db9dad585f0f4920505d321a7f5999bb47a4de8536bb3174668c404",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LA_SF/parsed/receiving.csv",
+      "sha256": "fb72dc361442ba10c7dd8f174b834452eafaac844f5bea581aeeca33b2d8b155",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LA_SF/parsed/rushing.csv",
+      "sha256": "e7c2c8cbc5302e41e458a4a7e0a4eeab7ad00fd0704dcd17270b2d7fa4b2e0eb",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_LA_SF/parsed/passing.csv",
+      "sha256": "add13eebe06d23d7b1e9cac8d299bc0736364225c343fc18b37c7f0776ed9f19",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
   }
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "cb9db6b2f0ec0bf1",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "be6b4269339fbbd9",
   "kickoff_utc": "2026-12-20T21:25:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.206261+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:44.214345+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 5,
+  "intake_notes": 6,
   "numeric_adjustments_applied": 0
  }
 }

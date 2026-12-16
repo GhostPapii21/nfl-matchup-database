@@ -989,20 +989,228 @@
    "source": "PR 290",
    "available_at": "2026-12-14T12:04:04Z",
    "source_file": "research/learning_memory/research_intake/week14_2026.json"
+  },
+  {
+   "id": "w14-postgame-pit-jax",
+   "teams": [
+    "PIT",
+    "JAX"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_PIT_JAX: PIT 9, JAX 27. PIT D.Metcalf caught 3 of 6 targets for 91 receiving yards; PIT J.Warren rushed for 42 on 13 carries (long 8); PIT third down 5-14-35.7%; JAX J.Meyers caught 9 of 12 targets for 88 receiving yards; JAX B.Tuten rushed for 79 on 20 carries (long 17); JAX third down 8-15-53.3%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_PIT_JAX",
+    "scores": {
+     "JAX": 27,
+     "PIT": 9
+    },
+    "teams": {
+     "PIT": {
+      "receiving": {
+       "tar": 6,
+       "rec": 3,
+       "yds": 91,
+       "lg": 54,
+       "player": "D.Metcalf"
+      },
+      "rushing": {
+       "att": 13,
+       "yds": 42,
+       "lg": 8,
+       "player": "J.Warren"
+      },
+      "passing": {
+       "att": 30,
+       "cmp": 19,
+       "yds": 231,
+       "int": 1,
+       "player": "M.Rudolph"
+      },
+      "third_down": "5-14-35.7%",
+      "net_yards": "270",
+      "offensive_plays": "54"
+     },
+     "JAX": {
+      "receiving": {
+       "tar": 12,
+       "rec": 9,
+       "yds": 88,
+       "lg": 24,
+       "player": "J.Meyers"
+      },
+      "rushing": {
+       "att": 20,
+       "yds": 79,
+       "lg": 17,
+       "player": "B.Tuten"
+      },
+      "passing": {
+       "att": 28,
+       "cmp": 17,
+       "yds": 175,
+       "int": 1,
+       "player": "T.Lawrence"
+      },
+      "third_down": "8-15-53.3%",
+      "net_yards": "303",
+      "offensive_plays": "64"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_PIT_JAX.espn.json.gz",
+      "sha256": "a2deb6c781fbf375af3db21e6100afe38619ae816ddce090bb7580cadd3de3cd",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_PIT_JAX/parsed/game_meta.csv",
+      "sha256": "ef43337596a08078a7f06f76efe8f28a670c95974410e9d4c751e59866f50bcc",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_PIT_JAX/parsed/team_stats.csv",
+      "sha256": "9d1e8b41c7c7f68686f1dacf0ff112047025bc1f7e6828b637bd15a8d4867685",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_PIT_JAX/parsed/receiving.csv",
+      "sha256": "aa61a32849521426f908d8b248d7887524149bb266de7e5d5466059c13e98119",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_PIT_JAX/parsed/rushing.csv",
+      "sha256": "a3a73814ff77ba39cc0c37aca8e2463daa8e8f25c9da838ac303f974cb8e2b9b",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_PIT_JAX/parsed/passing.csv",
+      "sha256": "b1391ca4393199adb2d6b7055281570b02cd2f25bd165a9e26e36f25a375e855",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-tb-bal",
+   "teams": [
+    "TB",
+    "BAL"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_TB_BAL: TB 33, BAL 32. TB T.Hurst caught 6 of 9 targets for 75 receiving yards; TB B.Irving rushed for 48 on 17 carries (long 10); TB third down 5-14-35.7%; BAL Z.Flowers caught 4 of 9 targets for 104 receiving yards; BAL J.Hill rushed for 84 on 4 carries (long 59); BAL third down 3-8-37.5%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_TB_BAL",
+    "scores": {
+     "BAL": 32,
+     "TB": 33
+    },
+    "teams": {
+     "TB": {
+      "receiving": {
+       "tar": 9,
+       "rec": 6,
+       "yds": 75,
+       "lg": 32,
+       "player": "T.Hurst"
+      },
+      "rushing": {
+       "att": 17,
+       "yds": 48,
+       "lg": 10,
+       "player": "B.Irving"
+      },
+      "passing": {
+       "att": 47,
+       "cmp": 35,
+       "yds": 306,
+       "int": 0,
+       "player": "B.Mayfield"
+      },
+      "third_down": "5-14-35.7%",
+      "net_yards": "340",
+      "offensive_plays": "74"
+     },
+     "BAL": {
+      "receiving": {
+       "tar": 9,
+       "rec": 4,
+       "yds": 104,
+       "lg": 47,
+       "player": "Z.Flowers"
+      },
+      "rushing": {
+       "att": 4,
+       "yds": 84,
+       "lg": 59,
+       "player": "J.Hill"
+      },
+      "passing": {
+       "att": 28,
+       "cmp": 19,
+       "yds": 303,
+       "int": 1,
+       "player": "J.Brissett"
+      },
+      "third_down": "3-8-37.5%",
+      "net_yards": "407",
+      "offensive_plays": "53"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_TB_BAL.espn.json.gz",
+      "sha256": "55efca54ccbfed4bc2b87d6e3292276ee7f3438f1ece34dd4eec2d0d249c4019",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TB_BAL/parsed/game_meta.csv",
+      "sha256": "62bb11cf34b8e7674388624c1f0ccb05291a4aecdad22ee25d068536cad4030b",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TB_BAL/parsed/team_stats.csv",
+      "sha256": "d1a8d627ca345b9d21bed41ac0b6885ad42e97bccd1d1d5ffab3e6c779ef5fc8",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TB_BAL/parsed/receiving.csv",
+      "sha256": "363046da7dad2cf809f5c1b576c9412a683f70f6024b3db654e8039e4088e874",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TB_BAL/parsed/rushing.csv",
+      "sha256": "1c253e26124423f0e96710317664297d57c9aaff6210f04db4a2470c6e2edd99",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TB_BAL/parsed/passing.csv",
+      "sha256": "1d979cb93e5c2fac25ebe3ff24d75d7f0f3b1fc074abfbb2f3dc1d9665d1652c",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
   }
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "1a97fa83556157b7",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "05112b2074499faf",
   "kickoff_utc": "2026-12-20T18:00:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.086430+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:44.003699+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 0,
   "lessons_rejected": 0,
-  "intake_notes": 1,
+  "intake_notes": 3,
   "numeric_adjustments_applied": 0
  }
 }

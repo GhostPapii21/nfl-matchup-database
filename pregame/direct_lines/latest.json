@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-16T18:22:41+00:00",
+ "retrieved_utc": "2026-12-16T22:28:28+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,7 +8,7 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 17679,
+   "rows": 18111,
    "events": 35,
    "state": "nj",
    "market_names": {
@@ -64,6 +64,7 @@
     "1st IND Colts TD Scorer": null,
     "1st JAX Jaguars TD Scorer": null,
     "1st LA Chargers TD Scorer": null,
+    "1st NO Saints TD Scorer": null,
     "1st NY Jets TD Scorer": null,
     "1st PHI Eagles TD Scorer": null,
     "1st PIT Steelers TD Scorer": null,
@@ -76,6 +77,7 @@
     "1st Quarter Winner (3-Way)": null,
     "1st SEA Seahawks TD Scorer": null,
     "1st SF 49ers TD Scorer": null,
+    "1st TB Buccaneers TD Scorer": null,
     "1st TEN Titans TD Scorer": null,
     "1st Touchdown Scorer": null,
     "2000+ Regular Season Rushing Yards 2026-27": null,
@@ -275,7 +277,7 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 3534,
+   "rows": 3750,
    "events": 16,
    "prop_types": [
     "RB:anytime_td",
@@ -299,18 +301,18 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "f055cdd5096176e3be3714c29cda1186572e403596c45445330b0e5b67444607",
-     "bytes": 637043,
-     "fetched_utc": "2026-12-16T18:29:11+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261216T182911Z_f055cdd50961.json.gz"
+     "sha256": "f6a163c9a85b9c47913b33af9d95c72444a7437427f5589b191745f49266fe2e",
+     "bytes": 637049,
+     "fetched_utc": "2026-12-16T22:34:06+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261216T223406Z_f6a163c9a85b.json.gz"
     },
     {
      "source": "actionnetwork_next",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
-     "sha256": "4b15584ec1d500dc652cd797b22c46e6d96fcfc6a110bddf0df0181d1e8a67fd",
-     "bytes": 366232,
-     "fetched_utc": "2026-12-16T18:29:11+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_next_20261216T182911Z_4b15584ec1d5.json.gz"
+     "sha256": "222b03d600422ffd18b8f0f4b668e24b3687685e1091dcd96747a9ccd8cc0777",
+     "bytes": 366236,
+     "fetched_utc": "2026-12-16T22:34:06+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261216T223406Z_222b03d60042.json.gz"
     }
    ]
   }
@@ -326,9 +328,9 @@
   },
   "2026_15_NYJ_ARI": {
    "draftkings": 32,
-   "fanduel": 819,
+   "fanduel": 827,
    "pinnacle": 106,
-   "caesars": 36,
+   "caesars": 42,
    "startwho": 0,
    "actionnetwork": 0
   },
@@ -342,7 +344,7 @@
   },
   "2026_15_CIN_CAR": {
    "draftkings": 54,
-   "fanduel": 822,
+   "fanduel": 825,
    "pinnacle": 106,
    "caesars": 48,
    "startwho": 0,
@@ -358,23 +360,23 @@
   },
   "2026_15_IND_TEN": {
    "draftkings": 38,
-   "fanduel": 751,
+   "fanduel": 762,
    "pinnacle": 106,
    "caesars": 32,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_15_SEA_PHI": {
-   "draftkings": 36,
-   "fanduel": 811,
+   "draftkings": 54,
+   "fanduel": 807,
    "pinnacle": 144,
-   "caesars": 30,
+   "caesars": 48,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_15_SF_LAC": {
    "draftkings": 54,
-   "fanduel": 868,
+   "fanduel": 850,
    "pinnacle": 162,
    "caesars": 48,
    "startwho": 0,
@@ -398,15 +400,15 @@
   },
   "2026_15_DAL_LA": {
    "draftkings": 48,
-   "fanduel": 76,
+   "fanduel": 80,
    "pinnacle": 106,
-   "caesars": 42,
+   "caesars": 46,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_15_CHI_BUF": {
    "draftkings": 72,
-   "fanduel": 943,
+   "fanduel": 945,
    "pinnacle": 176,
    "caesars": 66,
    "startwho": 0,
@@ -414,7 +416,7 @@
   },
   "2026_15_JAX_HOU": {
    "draftkings": 36,
-   "fanduel": 572,
+   "fanduel": 577,
    "pinnacle": 106,
    "caesars": 34,
    "startwho": 0,
@@ -422,25 +424,25 @@
   },
   "2026_15_BAL_PIT": {
    "draftkings": 36,
-   "fanduel": 720,
+   "fanduel": 715,
    "pinnacle": 106,
    "caesars": 30,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_15_ATL_WAS": {
-   "draftkings": 34,
-   "fanduel": 689,
+  "2026_15_NO_TB": {
+   "draftkings": 24,
+   "fanduel": 682,
    "pinnacle": 104,
-   "caesars": 28,
+   "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_15_NO_TB": {
-   "draftkings": 6,
-   "fanduel": 469,
+  "2026_15_ATL_WAS": {
+   "draftkings": 34,
+   "fanduel": 691,
    "pinnacle": 104,
-   "caesars": 0,
+   "caesars": 28,
    "startwho": 0,
    "actionnetwork": 0
   },

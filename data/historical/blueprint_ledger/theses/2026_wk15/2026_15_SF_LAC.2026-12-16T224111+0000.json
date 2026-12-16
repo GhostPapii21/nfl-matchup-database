@@ -1,0 +1,732 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_15_SF_LAC",
+ "kickoff_ts": "2026-12-18 01:15:00+00:00",
+ "created_at": "2026-12-16T22:41:11+00:00",
+ "as_of": "2026-12-16T22:40:48.518380+00:00",
+ "max_data_ts": "2026-12-16T01:20:00+00:00",
+ "teams": {
+  "LAC": {
+   "points": {
+    "p25": 10.0,
+    "p50": 14.0,
+    "p75": 21.0,
+    "mean": 15.79
+   },
+   "plays": {
+    "p25": 48.0,
+    "p50": 52.0,
+    "p75": 57.0,
+    "mean": 52.35
+   },
+   "implied_total_market": 20.0,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.3,
+     "mean": 0.3
+    },
+    "pressure_rate": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.21
+    },
+    "sacks": {
+     "p25": 2.0,
+     "p50": 3.0,
+     "p75": 5.0,
+     "mean": 3.41
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.58
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.32
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.28
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.211
+    ],
+    [
+     "L_SHORT",
+     0.132
+    ],
+    [
+     "R_INT",
+     0.118
+    ],
+    [
+     "L_INT",
+     0.098
+    ]
+   ]
+  },
+  "SF": {
+   "points": {
+    "p25": 21.0,
+    "p50": 27.0,
+    "p75": 34.0,
+    "mean": 27.69
+   },
+   "plays": {
+    "p25": 56.0,
+    "p50": 60.0,
+    "p75": 65.0,
+    "mean": 60.1
+   },
+   "implied_total_market": 30.5,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.25
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.1,
+     "p75": 0.2,
+     "mean": 0.13
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 1.0,
+     "p75": 2.0,
+     "mean": 1.56
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.58
+    },
+    "third_down_conv": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.5,
+     "mean": 0.41
+    },
+    "three_and_out_rate": {
+     "p25": 0.1,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.2
+    }
+   },
+   "top_zones": [
+    [
+     "L_SHORT",
+     0.192
+    ],
+    [
+     "R_SHORT",
+     0.148
+    ],
+    [
+     "L_INT",
+     0.136
+    ],
+    [
+     "M_SHORT",
+     0.123
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "script_limited_rb",
+   "game_id": "2026_15_SF_LAC",
+   "subject": "00-0040666",
+   "subject_name": "O.Hampton",
+   "team": "LAC",
+   "cause": "LAC is a +10.5 underdog",
+   "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
+   "effect_stat": "rush_yds",
+   "direction": -1,
+   "strength": 0.8,
+   "n": 13,
+   "p_hit": 0.51,
+   "rel_n": 96,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "SCRIPT_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": 58.769
+  },
+  {
+   "kind": "script_boost_rb",
+   "game_id": "2026_15_SF_LAC",
+   "subject": "00-0033280",
+   "subject_name": "C.McCaffrey",
+   "team": "SF",
+   "cause": "SF is a -10.5 favourite",
+   "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+   "effect_stat": "rush_yds",
+   "direction": 1,
+   "strength": 0.8,
+   "n": 13,
+   "p_hit": 0.547,
+   "rel_n": 115,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BREAKOUT_SPOT",
+   "status": "NOT_PROVEN",
+   "baseline": 60.538
+  },
+  {
+   "kind": "drive_sustain",
+   "game_id": "2026_15_SF_LAC",
+   "subject": "SF",
+   "subject_name": "SF",
+   "team": "SF",
+   "cause": "SF moves the chains 2.22 first downs/drive; LAC allows 1.83 (league 1.71)",
+   "mechanism": "longer drives = more offensive plays for every skill player",
+   "effect_stat": "plays",
+   "direction": 1,
+   "strength": 0.6406250000000002,
+   "n": 123,
+   "p_hit": 0.45,
+   "rel_n": 58,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": null,
+   "status": "NOT_PROVEN",
+   "baseline": 58.8
+  }
+ ],
+ "clash": {
+  "LAC": "SF is a balanced front (5+ rushers 30%, 4-man sack/hit 15%, 83.5% zone / 42.9% two-high (Sharp snapshot)); J.Herbert (pocket, average, 2.877s to throw) shreds the blitz.",
+  "SF": "LAC is a 4-man front (5+ rushers 25%, 4-man sack/hit 14%, 74.9% zone / 49.9% two-high (Sharp snapshot)); B.Purdy (pocket, slow, 3.032s to throw) shreds the blitz."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-16T22:40:41+00:00",
+  "source": "weather_file",
+  "source_url": null,
+  "forecast_status": "INDOOR",
+  "point_in_time_validated": true,
+  "indoor": true,
+  "roof_status": "fixed dome",
+  "surface": "matrixturf",
+  "wind_mph_max": 0.0,
+  "gust_mph_max": null,
+  "grid_sustained_wind_mph_max": null,
+  "temperature_f_min": null,
+  "precipitation_chance_pct_max": null,
+  "qpf_mm_total": null,
+  "humidity_pct_max": null,
+  "empirical_wind_bucket": null,
+  "empirical_wind_curves": {},
+  "production_adjustment": "none",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "indoor"
+ },
+ "players": [
+  {
+   "gsis": "00-0033885",
+   "name": "D.Njoku",
+   "team": "LAC",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 3.0,
+    "p50": 14.0,
+    "p75": 27.0,
+    "mean": 18.66
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.61
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 4.0,
+    "mean": 2.67
+   }
+  },
+  {
+   "gsis": "00-0038454",
+   "name": "K.Mitchell",
+   "team": "LAC",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 2.0,
+    "p75": 8.0,
+    "mean": 5.18
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 8.0,
+    "p75": 20.0,
+    "mean": 13.32
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.4
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.12
+   }
+  },
+  {
+   "gsis": "00-0038544",
+   "name": "Q.Johnston",
+   "team": "LAC",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.63
+   },
+   "rec_yds": {
+    "p25": 4.0,
+    "p50": 19.0,
+    "p75": 38.0,
+    "mean": 25.31
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.53
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.85
+   }
+  },
+  {
+   "gsis": "00-0039391",
+   "name": "K.Vidal",
+   "team": "LAC",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 5.0,
+    "p50": 12.0,
+    "p75": 21.0,
+    "mean": 14.77
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 9.0,
+    "p75": 19.0,
+    "mean": 12.96
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.51
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.19
+   }
+  },
+  {
+   "gsis": "00-0039915",
+   "name": "L.McConkey",
+   "team": "LAC",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 14.0,
+    "p50": 29.0,
+    "p75": 50.2,
+    "mean": 35.17
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.33
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 4.16
+   }
+  },
+  {
+   "gsis": "00-0040184",
+   "name": "K.Lambert-Smith",
+   "team": "LAC",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 2.0,
+    "p50": 18.0,
+    "p75": 35.0,
+    "mean": 23.15
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.53
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.83
+   }
+  },
+  {
+   "gsis": "00-0040666",
+   "name": "O.Hampton",
+   "team": "LAC",
+   "pos": "RB",
+   "tags": [
+    "SCRIPT_LIMITED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 30.0,
+    "p50": 45.0,
+    "p75": 64.0,
+    "mean": 49.13
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 5.0,
+    "p75": 14.0,
+    "mean": 9.49
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.05
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.54
+   }
+  },
+  {
+   "gsis": "00-0040727",
+   "name": "T.Harris",
+   "team": "LAC",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 9.0,
+    "p50": 23.0,
+    "p75": 42.0,
+    "mean": 28.39
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.04
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.68
+   }
+  },
+  {
+   "gsis": "00-0036355",
+   "name": "J.Herbert",
+   "team": "LAC",
+   "pos": "QB",
+   "tags": [],
+   "pass_yds": {
+    "p25": 170.0,
+    "p50": 211.0,
+    "p75": 257.0,
+    "mean": 214.39
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 2.0,
+    "mean": 2.43
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0031408",
+   "name": "M.Evans",
+   "team": "SF",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 23.0,
+    "p50": 43.0,
+    "p75": 69.0,
+    "mean": 48.58
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.9
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.87
+   }
+  },
+  {
+   "gsis": "00-0033280",
+   "name": "C.McCaffrey",
+   "team": "SF",
+   "pos": "RB",
+   "tags": [
+    "BREAKOUT_SPOT (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 40.0,
+    "p50": 58.5,
+    "p75": 81.0,
+    "mean": 62.58
+   },
+   "rec_yds": {
+    "p25": 17.0,
+    "p50": 30.0,
+    "p75": 46.0,
+    "mean": 33.78
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.32
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.5,
+    "p75": 6.0,
+    "mean": 4.66
+   }
+  },
+  {
+   "gsis": "00-0033288",
+   "name": "G.Kittle",
+   "team": "SF",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 20.0,
+    "p50": 37.0,
+    "p75": 58.0,
+    "mean": 42.48
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.25
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.95
+   }
+  },
+  {
+   "gsis": "00-0035719",
+   "name": "D.Samuel",
+   "team": "SF",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 3.0,
+    "p50": 9.0,
+    "p75": 18.0,
+    "mean": 12.25
+   },
+   "rec_yds": {
+    "p25": 13.0,
+    "p50": 26.0,
+    "p75": 44.0,
+    "mean": 30.6
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.03
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.24
+   }
+  },
+  {
+   "gsis": "00-0041052",
+   "name": "K.Black",
+   "team": "SF",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 10.0,
+    "p50": 20.0,
+    "p75": 33.0,
+    "mean": 23.18
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 11.0,
+    "mean": 6.92
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 0.66
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 1.0,
+    "mean": 0.91
+   }
+  },
+  {
+   "gsis": "00-0037834",
+   "name": "B.Purdy",
+   "team": "SF",
+   "pos": "QB",
+   "tags": [],
+   "pass_yds": {
+    "p25": 229.0,
+    "p50": 269.0,
+    "p75": 310.2,
+    "mean": 270.9
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 2.4
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

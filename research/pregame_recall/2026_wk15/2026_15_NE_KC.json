@@ -969,19 +969,228 @@
    }
   }
  ],
- "research_intake": [],
+ "research_intake": [
+  {
+   "id": "w14-postgame-kc-cin",
+   "teams": [
+    "KC",
+    "CIN"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_KC_CIN: KC 20, CIN 30. KC T.Kelce caught 7 of 10 targets for 100 receiving yards; KC K.Walker rushed for 59 on 19 carries (long 9); KC third down 8-13-61.5%; CIN J.Chase caught 7 of 8 targets for 80 receiving yards; CIN C.Brown rushed for 80 on 17 carries (long 19); CIN third down 5-10-50.0%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_KC_CIN",
+    "scores": {
+     "CIN": 30,
+     "KC": 20
+    },
+    "teams": {
+     "KC": {
+      "receiving": {
+       "tar": 10,
+       "rec": 7,
+       "yds": 100,
+       "lg": 22,
+       "player": "T.Kelce"
+      },
+      "rushing": {
+       "att": 19,
+       "yds": 59,
+       "lg": 9,
+       "player": "K.Walker"
+      },
+      "passing": {
+       "att": 34,
+       "cmp": 19,
+       "yds": 243,
+       "int": 2,
+       "player": "P.Mahomes"
+      },
+      "third_down": "8-13-61.5%",
+      "net_yards": "319",
+      "offensive_plays": "60"
+     },
+     "CIN": {
+      "receiving": {
+       "tar": 8,
+       "rec": 7,
+       "yds": 80,
+       "lg": 21,
+       "player": "J.Chase"
+      },
+      "rushing": {
+       "att": 17,
+       "yds": 80,
+       "lg": 19,
+       "player": "C.Brown"
+      },
+      "passing": {
+       "att": 31,
+       "cmp": 20,
+       "yds": 217,
+       "int": 0,
+       "player": "J.Burrow"
+      },
+      "third_down": "5-10-50.0%",
+      "net_yards": "330",
+      "offensive_plays": "64"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_KC_CIN.espn.json.gz",
+      "sha256": "7052fb3bb6755bf924591d71610310310072fd691632af0b8a24d318281c59a2",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_KC_CIN/parsed/game_meta.csv",
+      "sha256": "1dd584a6d2fd59bf6872dd6f81d09469025ac556ec2db6d238db85558642f7e9",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_KC_CIN/parsed/team_stats.csv",
+      "sha256": "203b1f213fd852c0567060e0deb781eb9a5cb90a951b06370df6c4d74cd73372",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_KC_CIN/parsed/receiving.csv",
+      "sha256": "9e2b432b3c01dcf6c9c605203a9c2bdb922640bbc6e738c0ef048f763f679659",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_KC_CIN/parsed/rushing.csv",
+      "sha256": "f1d12eed8c998d17064629902e3b50a47448f3cb128823e01f05dbeec3674791",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_KC_CIN/parsed/passing.csv",
+      "sha256": "e8c218605c3526b44494edd2fcd8c976c0e29dbc2d50977022257d7389e17d02",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-min-ne",
+   "teams": [
+    "MIN",
+    "NE"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_MIN_NE: MIN 10, NE 9. MIN J.Jefferson caught 7 of 14 targets for 83 receiving yards; MIN J.Mason rushed for 38 on 12 carries (long 12); MIN third down 3-13-23.1%; NE R.Doubs caught 4 of 7 targets for 54 receiving yards; NE R.Stevenson rushed for 34 on 13 carries (long 5); NE third down 5-15-33.3%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_MIN_NE",
+    "scores": {
+     "NE": 9,
+     "MIN": 10
+    },
+    "teams": {
+     "MIN": {
+      "receiving": {
+       "tar": 14,
+       "rec": 7,
+       "yds": 83,
+       "lg": 27,
+       "player": "J.Jefferson"
+      },
+      "rushing": {
+       "att": 12,
+       "yds": 38,
+       "lg": 12,
+       "player": "J.Mason"
+      },
+      "passing": {
+       "att": 38,
+       "cmp": 24,
+       "yds": 266,
+       "int": 2,
+       "player": "K.Cousins"
+      },
+      "third_down": "3-13-23.1%",
+      "net_yards": "323",
+      "offensive_plays": "65"
+     },
+     "NE": {
+      "receiving": {
+       "tar": 7,
+       "rec": 4,
+       "yds": 54,
+       "lg": 21,
+       "player": "R.Doubs"
+      },
+      "rushing": {
+       "att": 13,
+       "yds": 34,
+       "lg": 5,
+       "player": "R.Stevenson"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 16,
+       "yds": 163,
+       "int": 2,
+       "player": "T.DeVito"
+      },
+      "third_down": "5-15-33.3%",
+      "net_yards": "193",
+      "offensive_plays": "59"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_MIN_NE.espn.json.gz",
+      "sha256": "248da950e7a70b78432ec87f01bedf11fa100f90c67cedee0561bde9858bf015",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/game_meta.csv",
+      "sha256": "38fd2983e4d8cd2cef02b6c1d278e44edc515d5bf3cf306244163b1b6beef09b",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/team_stats.csv",
+      "sha256": "c322495989d082173321b687d61d1e5ae618f7b426df5adec92981da484a8e49",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/receiving.csv",
+      "sha256": "fc276a99e9ccb21d566162070724eb04c8e56a2d460429f15185dd22f81c0c6e",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/rushing.csv",
+      "sha256": "2d433df4c31cd0a9fd61ea2f730ed28fdecbfef79632cbd51eaabffa69345094",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_MIN_NE/parsed/passing.csv",
+      "sha256": "22430b503030432d83795327c9d9258a0f32d4c5c9900c3233449fb09546fcfa",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  }
+ ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T07:01:32Z",
-  "memory_snapshot_id": "df5f71f9d74e5e9f",
+  "recalled_at": "2026-12-16T22:41:44Z",
+  "memory_snapshot_id": "262928e2c40e5b90",
   "kickoff_utc": "2026-12-22T01:15:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T07:01:32.279064+00:00",
+  "intake_cutoff_utc": "2026-12-16T22:41:44.343395+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 0,
+  "intake_notes": 2,
   "numeric_adjustments_applied": 0
  }
 }
