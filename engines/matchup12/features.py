@@ -112,6 +112,17 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
     wx = weather if weather is not None else (game_weather_from_pbp(season) if not live else {})
     cov = data.sharp_coverage(season) if live else None
     pers = data.sharp_personnel(season) if live else {}
+    snap = {}
+    if live and season == 2026:
+        from . import sharp_snapshot
+        sch = data.schedule_week(season, week)
+        first = min(f"{d}T{t}" for d, t in zip(sch.gameday, sch.gametime)) if len(sch) else None
+        snap = sharp_snapshot.asof(None if first is None else first + ":00-05:00")   # pulled before first kickoff
+    sv = lambda page, team, col: (float(snap[page].loc[team, col]) if page in snap and team in snap[page].index
+                                  and col in snap[page].columns else np.nan)
+    if snap:
+        cp = snap.get("nfl-coverage-stats-by-position")
+        lg_ypt = {c: float(cp[c].mean()) for c in cp.columns if c.startswith("ypt")} if cp is not None else {}
     lg_ttt = float(np.nanmedian(list(ttt.values()))) if ttt else 2.8
     recency = params.get("recency_boost_late", 1.0) if week >= 15 else 1.0
     lg_prof = prof[[f"p{z}" for z in range(grid.NZ)]].mean().values
@@ -178,7 +189,21 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
                  "qb_ttt": qttt, "box_rush": l_rel * cs * (1 + np.clip(ry, -1.5, 1.5) / 3),
                  "opp_light_box_rate": rates["light"].get(dfn, np.nan), "ryoe_att": ry,
                  "wind": w.get("wind"), "freeze": bool(w.get("freeze")), "n_targets_profile": float(prof.loc[pid, "n_targets"]) if pid in prof.index else 0.0}
-            if cov is not None and dfn in cov.index:
+            if snap:
+                cs_ = "nfl-coverage-schemes"
+                r["ctx_opp_man"] = sv(cs_, dfn, "man_rate") / 100
+                r["ctx_opp_single_high"] = sv(cs_, dfn, "middle_closed_rate") / 100
+                r["ctx_shell_x_deep"] = r["ctx_opp_single_high"] * (u.get("deep_share_l7") or 0.0)
+                col = f"ypt_allowed_{pos.lower()}"
+                r["ctx_opp_ypt_pos_rel"] = sv("nfl-coverage-stats-by-position", dfn, col) / lg_ypt.get(col, np.nan)
+                r["ctx_opp_ypt_slot_rel"] = sv("nfl-coverage-stats-by-position", dfn, "ypt_allowed_slot") / lg_ypt.get("ypt_allowed_slot", np.nan)
+                r["ctx_opp_ypt_outside_rel"] = sv("nfl-coverage-stats-by-position", dfn, "ypt_allowed_outside") / lg_ypt.get("ypt_allowed_outside", np.nan)
+                mid = float(p[[1, 4, 7, 10]].sum())          # share of his targets in the middle lane (slot proxy)
+                r["ctx_mid_lane_share"] = mid
+                r["ctx_slot_outside_fit"] = (mid * r["ctx_opp_ypt_slot_rel"] + (1 - mid) * r["ctx_opp_ypt_outside_rel"]) if pos == "WR" else np.nan
+                r["ctx_opp_pressure"] = sv("nfl-defensive-line-stats", dfn, "pressure_rate") / 100
+                r["ctx_snapshot"] = snap.get("_pulled_utc")
+            elif cov is not None and dfn in cov.index:
                 r["ctx_opp_single_high"] = float(cov.loc[dfn, "mofc_pct"]) / 100
                 r["ctx_opp_man"] = float(cov.loc[dfn, "man_pct"]) / 100
                 r["ctx_shell_x_deep"] = r["ctx_opp_single_high"] * (u.get("deep_share_l7") or 0.0)

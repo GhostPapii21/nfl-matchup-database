@@ -106,6 +106,8 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
     df = df.join(M.predict(champ, df)).join(M.predict(base, df).add_prefix("base_"))
     df["rank_ceiling"] = df.p_breakout.rank(ascending=False, method="first").astype(int)
     allowed = usage.defense_allowed(season, week)
+    from . import sharp_snapshot
+    snap = sharp_snapshot.asof()
     dg = grid.defense_grid(season, week)
     out = out or os.path.join(RUNS, f"pregame_{season}_wk{week:02d}")
     os.makedirs(out, exist_ok=True)
@@ -155,14 +157,21 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
                     lines.append(f"| {pos} | {a[f'{pos}_tgt_pg']:.1f} (#{int(a[f'{pos}_tgt_rank'])}) | {a[f'{pos}_rec_pg']:.1f} (#{int(a[f'{pos}_rec_rank'])}) | "
                                  f"{a[f'{pos}_yds_pg']:.1f} (#{int(a[f'{pos}_yds_rank'])}) | {a[f'{pos}_td_pg']:.2f} (#{int(a[f'{pos}_td_rank'])}) | "
                                  f"{a[f'{pos}_ppr_pg']:.1f} (#{int(a[f'{pos}_ppr_rank'])}) |")
+            if snap and dfn in snap.get("nfl-coverage-schemes", pd.DataFrame()).index:
+                c, cp = snap["nfl-coverage-schemes"].loc[dfn], snap["nfl-coverage-stats-by-position"].loc[dfn]
+                t, dl = snap["nfl-defensive-tendencies"].loc[dfn], snap["nfl-defensive-line-stats"].loc[dfn]
+                lines += ["", f"**{dfn} coverage (Sharp, season to date, pulled {snap['_pulled_utc'][:10]})***: man {c.man_rate:.0f}%, zone {c.zone_rate:.0f}%, "
+                          f"single-high {c.middle_closed_rate:.0f}%, two-high {c.middle_open_rate:.0f}%. Yards per target allowed: WR {cp.ypt_allowed_wr}, "
+                          f"TE {cp.ypt_allowed_te}, RB {cp.ypt_allowed_rb}, outside {cp.ypt_allowed_outside}, slot {cp.ypt_allowed_slot}. "
+                          f"Blitz {t.blitz_rate:.0f}%, light box {t.light_box_rate:.0f}%, heavy box {t.heavy_box_rate:.0f}%, pressure {dl.pressure_rate:.0f}%."]
             lines += ["", f"**{dfn} 12-zone vulnerability box** (weeks 1-{week - 1}, shrunk to league; x = weakness vs league, bold = weak spot x1.15+ on 12+ targets):", ""]
             lines += grid_table(dg[dg.defteam == dfn])
             lines += ["", f"**{off} QB spray, last {len(sp['weeks'])} games** ({'starter only' if sp['source'] == 'qb' else 'whole team: QB change or small sample'}, {sp['n']} targets):", ""]
             lines += spray_table(sp)
             pl = df[(df.game_id == gid) & (df.team == off)].sort_values("p_breakout", ascending=False)
             lines += [""] + role_lines(pl, off, dfn, names)
-            lines += ["", "| player | pos | P(brk) | base P | q90 | mismatch | qb fit | def fit | top zone | tgt% l7/szn | air% | catch / CROE | 20+% | chkdn% | RZ / EZ tgt% | carry% | snap l3 | inherit tgt / car | blitz x quick | box x RB | shell x deep* | 11 x light* |",
-                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            lines += ["", "| player | pos | P(brk) | base P | q90 | mismatch | qb fit | def fit | top zone | tgt% l7/szn | air% | catch / CROE | 20+% | chkdn% | RZ / EZ tgt% | carry% | snap l3 | inherit tgt / car | blitz x quick | box x RB | shell x deep* | slot/outside fit* | YPT to pos* | 11 x light* |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for _, r in pl.iterrows():
                 lines.append(
                     f"| {r['name']} | {r.pos} | {_f(r.p_breakout, pct=True)} | {_f(r.base_p_breakout, pct=True)} | {_f(r.q90_ppr, 1)} | "
@@ -170,11 +179,13 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
                     f"{_f(r.air_share_l7, pct=True)} | {_f(r.catch_rate_l7, pct=True)} / {_f(r.croe_l7, pct=True)} | {_f(r.expl_rate_l7, pct=True)} | "
                     f"{_f(r.checkdown_rate_l7, pct=True)} | {_f(r.rz_tgt_share_l7, pct=True)} / {_f(r.ez_tgt_share_l7, pct=True)} | "
                     f"{_f(r.carry_share_l7, pct=True)} | {_f(r.snap_pct_l3, pct=True)} | {_f(r.inherit_tgt, pct=True)} / {_f(r.inherit_car, pct=True)} | {_f(r.blitz_quick)} | {_f(r.box_rush)} | "
-                    f"{_f(r.get('ctx_shell_x_deep'))} | {_f(r.get('ctx_11_x_lightbox'))} |")
+                    f"{_f(r.get('ctx_shell_x_deep'))} | {_f(r.get('ctx_slot_outside_fit'))} | {_f(r.get('ctx_opp_ypt_pos_rel'))} | {_f(r.get('ctx_11_x_lightbox'))} |")
             lines += ["", f"QB time to throw (NGS, last 7): {_f(pl.qb_ttt.iloc[0] if len(pl) else np.nan)} s. "
                       f"{dfn} blitz rate {_f(pl.opp_blitz_rate.iloc[0] if len(pl) else np.nan, pct=True)}, light box (<=6) rate "
                       f"{_f(pl.opp_light_box_rate.iloc[0] if len(pl) else np.nan, pct=True)} (FTN, weeks 1-{week - 1}).", ""]
-        lines += ["*context only (Sharp season snapshot, not validated walk-forward, not in the model).", "",
+        lines += ["*context only (Sharp season snapshot, not validated walk-forward, not in the model). slot/outside fit = "
+                  "his middle-lane target share x opp slot YPT + the rest x opp outside YPT, vs league (1.00); the middle "
+                  "lane stands in for slot alignment, which no free source has per player.", "",
                   "Not in the data: routes run, route participation / YPRR, pre-snap alignment (wide/slot/inline/backfield), "
                   "2026 per-play coverage and time to throw. Player 'route profile' = where his targets landed."]
         with open(os.path.join(out, f"{gid}.md"), "w") as f:

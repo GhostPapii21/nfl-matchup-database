@@ -95,6 +95,23 @@ walk-forward usage-only model expected for the same players. Above 1 = usage und
   DB starters out. Until a week's injury report posts (Wednesday), those columns are empty: re-run after it and after
   inactives, or pass `--ruled-out TEAM=Player`.
 
+## Sharp Football and Next Gen Stats coverage / route check (2026-12-16)
+
+* Sharp's free pages give TEAM season-to-date tables, updated December 15: coverage (man, zone, single-high,
+  two-high), yards per target allowed to WR / TE / RB and to outside vs slot receivers, blitz / light box / heavy box
+  / sub package rates, pressure rates, and offensive tendencies. `python -m engines.matchup12.sharp_snapshot` stores a
+  dated copy (raw HTML + CSV) in `data/coverage/sharp_snapshots/<date>/`; the weekly job refreshes it. Every week-15
+  game report now shows these numbers, plus each WR's slot / outside fit.
+* Check: Sharp's blitz rate matches our FTN per-play blitz rate almost exactly (r = 0.98), so the blitz features were
+  already right. Light box differs (r = 0.46; Sharp counts it on a different set of plays).
+* Not on Sharp's free pages: anything per player (routes, alignment, coverage faced), anything per week. Without
+  dated history these tables cannot be tested walk-forward yet (the only older copy is the 2026-12-01 coverage table),
+  so they stay context, not model inputs, until enough weekly snapshots pile up.
+* Next Gen Stats: the public site's numbers per player and week (separation, cushion, intended air yards, YAC over
+  expected, time to throw, RYOE) are what nflverse republishes, and those are already in the model through week 14.
+  The route charts are pictures of where routes went, not counts, and the site loads them from a private app API
+  that this project does not scrape. No NGS page publishes routes run, route participation or coverage per player.
+
 ## Data used and what is missing
 
 Used: 2026 play-by-play weeks 1-14 (all games final), FTN charting (blitzers, box count), NGS weekly passing/receiving/

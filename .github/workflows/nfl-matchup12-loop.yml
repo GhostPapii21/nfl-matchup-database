@@ -33,6 +33,9 @@ jobs:
       - name: Refresh Next Gen Stats (new timestamped files, raw never overwritten)
         continue-on-error: true
         run: python -m engines.matchup12.refresh_ngs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Sharp Football free team tables (dated snapshot; 5 pages, once per run)
+        continue-on-error: true
+        run: python -m engines.matchup12.sharp_snapshot | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Forecast for next week
         continue-on-error: true
         run: |
@@ -47,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs/matchup12 data/historical/nflverse/charting data/historical/nflverse/injuries
+          git add runs/matchup12 data/historical/nflverse/charting data/historical/nflverse/injuries data/coverage/sharp_snapshots
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "matchup12 weekly loop $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done
