@@ -18,3 +18,8 @@ targets and catches are separate from yards per target. Where the source
 does not supply league target counts, the chart reports that as unavailable.
 No cells or totals are synthesized from the 12-zone output. The input and
 existing output files are never edited.
+
+Descriptive colors derive from observed relative YPT: green (≤0.85×), yellow
+(>0.85× and <1.15×), orange (1.15× to <1.35×), red (≥1.35×). Cells with fewer
+than 12 targets or missing baseline/ratio are gray. These display categories
+are not model parameters. Static HTML has no team or position dropdown.

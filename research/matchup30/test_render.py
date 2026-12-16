@@ -28,3 +28,13 @@ class TestRender(unittest.TestCase):
         self.doc["cells"][1] = self.doc["cells"][0]
         with self.assertRaisesRegex(ValueError, "unique"):
             render(json.dumps(self.doc).encode(), "Source fixture", 15)
+
+    def test_descriptive_colors_derive_from_ratio_not_input_label(self):
+        for cell, ratio in zip(self.doc["cells"], [0.85, 0.86, 1.15, 1.35]):
+            cell.update(targets=12, completions=8, league_ypt=7,
+                        relative_ypt=ratio, color="trust-me")
+        self.doc["target_count"] += 48
+        out = render(json.dumps(self.doc).encode(), "Source fixture", 15)
+        for color in ("#d1fae5", "#fef9c3", "#ffedd5", "#fee2e2"):
+            self.assertIn(color, out)
+        self.assertNotIn("trust-me", out)

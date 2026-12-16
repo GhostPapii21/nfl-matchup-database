@@ -13,8 +13,8 @@ BANDS = ("<-10", "-10 to <-5", "-5 to <0", "0–4", "5–9", "10–14",
          "15–19", "20–24", "25–29", "30+")
 INTERVALS = ("(-∞, -10)", "[-10, -5)", "[-5, 0)", "[0, 5)", "[5, 10)",
              "[10, 15)", "[15, 20)", "[20, 25)", "[25, 30)", "[30, ∞)")
-COLORS = {"insufficient": "#e5e7eb", "neutral": "#e0f2fe",
-          "strong": "#d1fae5", "vulnerable": "#fee2e2"}
+COLORS = {"insufficient": "#e5e7eb", "neutral": "#fef9c3",
+          "strong": "#d1fae5", "vulnerable": "#ffedd5", "high vulnerability": "#fee2e2"}
 
 
 def count(value):
@@ -54,7 +54,7 @@ def render(raw, provenance, before_week):
             f"<p>Operator-supplied exclusive cutoff: before Week {before_week}. Known destinations: {known}/{total}. "
             f"<strong style='background:#e5e7eb'>Unknown destination: {unknown}/{total}</strong>.</p>",
             "<p>Research only. Zero model weight. N is observed targets in each cell. Gray means insufficient or unavailable; "
-            "no value was imputed. A league denominator not exported by the source remains unavailable.</p>",
+            "no value was imputed. Green ≤0.85×; yellow &gt;0.85× to &lt;1.15×; orange 1.15× to &lt;1.35×; red ≥1.35×. A league denominator not exported by the source remains unavailable.</p>",
             "<table><caption>Air-yard intervals; depth boundaries do not overlap</caption><thead>"
             "<tr><th scope='col'>Air yards</th>" + "".join(f"<th scope='col'>{l.title()}</th>" for l in LANES) + "</tr></thead><tbody>"]
     for band, interval in zip(BANDS, INTERVALS):
@@ -65,9 +65,17 @@ def render(raw, provenance, before_week):
             if completions > n:
                 raise ValueError("cell completions exceed observed targets")
             ratio = metric(c.get("relative_ypt"))
-            shade = c["color"] if n >= 12 and ratio != "Unavailable" else "insufficient"
-            if shade not in COLORS:
-                raise ValueError("invalid cell classification")
+            observed_ratio = c.get("relative_ypt")
+            if n < 12 or c.get("league_ypt") is None or ratio == "Unavailable":
+                shade = "insufficient"
+            elif observed_ratio <= 0.85:
+                shade = "strong"
+            elif observed_ratio < 1.15:
+                shade = "neutral"
+            elif observed_ratio < 1.35:
+                shade = "vulnerable"
+            else:
+                shade = "high vulnerability"
             league = c.get("league_targets")
             league_n = "Unavailable" if league is None else str(count(league))
             text.append(f"<td style='background:{COLORS[shade]}'><strong>{escape(shade.title())}</strong><br>"
