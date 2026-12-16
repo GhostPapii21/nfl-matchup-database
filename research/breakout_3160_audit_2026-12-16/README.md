@@ -69,3 +69,41 @@ Every 2026 result sits in 26-31; the binomial SD on 60 picks is ~3.9 hits. The 2
 - **Frozen scoreboard.** `python -m engines.matchup12.breakout_scoreboard --end N` scores A (31/60 champion), C (champion + props, pooled 2025 training) and E (avg of champion and pooled market model) top-10 per week. SPEC hash `bb040af4b846949f117cacba852af846a8f06f49927690ab303848712ed6f737`; the script refuses to run if the spec changes. Retrospective wk9-14: A 31, C 30, E 29. Weeks 15-18 are the prospective test (40 picks; SD about 3 hits).
 - **Tested and dropped:** position-specific line terms (2025 33/100 vs 42 for E).
 - **Not supported yet:** 34/60. No pre-registered method reaches it on 2026 data, and the 2025-first winner scores 29.
+
+## 7. Explosive play and opportunity brief, Phases 1-2 (2026-12-16 PM)
+
+### Phase 1: what evidence exists (as of 12-16)
+| Source | Seasons / weeks | Kind |
+|---|---|---|
+| nflverse play-by-play | 2018-2025, 2026 wk1-14 | observed |
+| FTN charting (read_thrown: first read / 2nd read / checkdown / designed / scramble drill; catchable, contested, drop, motion, play action, screen, RPO, box, rushers, blitzers) | 2023-2025, 2026 wk1-14 | observed (charted) |
+| nflverse participation (all 22 on field, formation, personnel, targeted receiver's route, man/zone and coverage type ~49% of plays, pressure, time to throw) | 2023-2025 only | observed; **no 2026 release** |
+| NGS weekly passing / receiving / rushing | 2016-2026 wk14 | observed aggregates |
+| Official injury report (nflverse) | 2024, 2026 through wk14 | observed |
+| PFR advanced stats, NFL gamebooks 2026 | per memory notes | observed |
+| Week 14 film | sampled frames, 0 of 292 coverage assignments determined | not usable for coverage/route features |
+| Route participation 2026 | none weekly. Snap % and on-field-on-dropbacks are **proxies** | proxy |
+| Receiver alignment 2026 | none | missing |
+New source found: SumerSports' public WR page lists 2026 season-to-date routes run, targets per route and YPRR. It has season totals only, so it gives no point-in-time history unless a dated snapshot is taken weekly from now on (terms of use not yet checked).
+
+### Phase 2: opportunity elasticity (`scripts/opp1.py`, `scripts/opp2.py`)
+Current error on wk9+: targets MAE 1.5 per player-game (both seasons), RB carries MAE 3.3.
+Shrink each player's target and carry error by a fraction λ (diagnostic only, it uses actual values):
+
+| λ | 0 | 0.25 | 0.5 | 0.75 | 1 |
+|---|---|---|---|---|---|
+| 2026 /60 | 31 | 32 | 37 | 37 | 37 |
+| 2025 /100 | 29 | 49 | 53 | 52 | 51 |
+
+In 2026, cutting opportunity error in half is worth about +6 hits, and after that more volume accuracy adds nothing. Getting from 37 to 40 needs the explosive play itself.
+
+Tested on the candidate (2025 first, then 2026):
+| Addition | 2025 /100 | 2026 /60 |
+|---|---|---|
+| none | 29 | 31 |
+| FTN read-type shares (first read, designed, checkdown, progression, catchable rate; L7 as-of) | 28 | 30 |
+| first read + designed only | 30 | 29 |
+| team-conserved targets/carries | 29 | 30 |
+| within-team expected shares | 32 | 30 |
+| alpha flag | 28 | 30 |
+None adds hits on both seasons, so none is adopted.
