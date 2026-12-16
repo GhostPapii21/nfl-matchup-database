@@ -62,3 +62,10 @@ Every 2026 result sits in 26-31; the binomial SD on 60 picks is ~3.9 hits. The 2
 - 40/60 is not reachable with pre-game information; perfect knowledge of targets and carries tops out near 37.
 - A realistic target is ~30-33/60 (50-55%), and only prospective Weeks 15-18 can show it.
 - The most promising lever is fresh FanDuel props captured after inactives (2025's 12-minute lines moved 28 -> 41/100). 2026's capture was too patchy to test that properly.
+
+## 6. What was put in place for the 34/60 ask (2026-12-16 PM)
+- **Post-inactives prop capture.** On Sunday of Week 14 GitHub silently skipped every scheduled pre-kickoff pull (`nfl-direct-lines` ran at 13:28Z and then not again until Monday), so the newest Week 14 lines were 3.5 h old. New Render cron `nfl-postinactive-prop-capture` (crn-dch8ufjl550s739eu2j0, every 15 min, Virginia) runs `python -m tools.capture_postinactive_props`: it acts only when a game kicks off in 15-95 min, which is after inactives, pulls FanDuel, and appends to branch `data/prop-captures` (never overwrites). Needs `PROP_CAPTURE_TOKEN` (Contents read/write on this repo) set on the cron.
+- **Line history.** `python -m engines.matchup12.line_history --season 2026` merges quotes_props, every git version of pregame/direct_lines, and data/prop-captures, keeping the last quote before kickoff. `edge_layer.attach_props(..., lines=...)` accepts it.
+- **Frozen scoreboard.** `python -m engines.matchup12.breakout_scoreboard --end N` scores A (31/60 champion), C (champion + props, pooled 2025 training) and E (avg of champion and pooled market model) top-10 per week. SPEC hash `bb040af4b846949f117cacba852af846a8f06f49927690ab303848712ed6f737`; the script refuses to run if the spec changes. Retrospective wk9-14: A 31, C 30, E 29. Weeks 15-18 are the prospective test (40 picks; SD about 3 hits).
+- **Tested and dropped:** position-specific line terms (2025 33/100 vs 42 for E).
+- **Not supported yet:** 34/60. No pre-registered method reaches it on 2026 data, and the 2025-first winner scores 29.
