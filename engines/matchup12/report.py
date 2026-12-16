@@ -74,13 +74,35 @@ def spray_table(sp: dict) -> list[str]:
     return L
 
 
-def build(season, week, weather_path=None, qb_override=None, out=None, state=None):
+def role_lines(pl, off, dfn, names) -> list[str]:
+    if pl.empty:
+        return []
+    r = pl.iloc[0]
+    out_ids = set()
+    for x in pl.teammates_out_ids.fillna(""):
+        out_ids |= {i for i in str(x).split(";") if i}
+    tm = ", ".join(names.get(i, i) for i in sorted(out_ids)) or "none flagged"
+    L = [f"**Role changes ({off})**: teammates out: {tm}; target share vacated {_f(pl.vac_tgt.max(), pct=True)}, "
+         f"carry share vacated {_f(pl.vac_car_same.max(), pct=True)}.",
+         f"QB: {r.qb_name or '?'} (EPA/dropback {r.qb_epa_rel:+.3f} vs league{', NEW STARTER in last 3 games' if r.qb_change else ''}). "
+         f"Opposing QB: {r.opp_qb_name or '?'} ({r.opp_qb_epa_rel:+.3f} vs league; blitzed vs not, relative to the league gap {r.opp_qb_blitz_gap:+.3f}, "
+         f"negative = he collapses vs the blitz; {off} blitz rate x{r.own_blitz_rel:.2f} league). {dfn} offense 3-and-out rate {100 * (r.opp_three_out_rel or 0):+.0f} pts vs league.",
+         f"{dfn} defensive starters out: {r.def_out_names or 'none flagged'} (DL {r.def_out_DL}, LB {r.def_out_LB}, DB {r.def_out_DB}).",
+         "Tested walk-forward 2025 + 2026: a teammate out at his position is the one role signal usage under-rates "
+         "(about 1.5x the breakouts usage expects). Defensive injuries, QB change, weak or blitz-weak opposing QB: no proven effect.", ""]
+    return L
+
+
+def build(season, week, weather_path=None, qb_override=None, out=None, state=None, out_override=None):
     lp = Loop(season, state)
     champ, base = lp.load("champion.json"), lp.load("baseline.json")
     if champ is None:
         raise SystemExit("no champion yet: run python -m engines.matchup12.loop walkforward first")
     wx = weather_from_nws(weather_path)
-    df = F.build_week(season, week, lp.p, live=True, weather=wx, qb_override=qb_override)
+    df = F.build_week(season, week, lp.p, live=True, weather=wx, qb_override=qb_override, out_override=out_override)
+    names = data.roster(season).drop_duplicates("gsis_id", keep="last").set_index("gsis_id").full_name.to_dict()
+    inj = F.context.injuries(season)
+    inj_wk = inj[inj.week == week]
     df = df.join(M.predict(champ, df)).join(M.predict(base, df).add_prefix("base_"))
     df["rank_ceiling"] = df.p_breakout.rank(ascending=False, method="first").astype(int)
     allowed = usage.defense_allowed(season, week)
@@ -100,8 +122,11 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
              f"Champion {champ['version']} ({champ['tag']}). Static baseline {base['version']}. "
              "P(breakout) = WR/TE: 110+ rec yds or 22+ PPR; RB: 130+ scrimmage yds and a TD, or 22+ PPR.",
              "Data through week " + str(week - 1) + ". Live rows = players who played in their team's last game; "
-             "re-run after inactives.", "",
-             "Backtest reminder: in 2026 wk9-14 the top 10 hit 23/60 (baseline 22/60); in 2025 wk9-18 32/100 (32/100)."
+             "re-run after inactives.",
+             (f"Injury report for week {week}: {len(inj_wk)} entries loaded." if len(inj_wk) else
+              f"Injury report for week {week} is not out yet: teammate-out and defense-out columns are empty until "
+              "it is (python -m engines.matchup12.refresh_ngs pulls it), or pass --out TEAM=Player."), "",
+             "Backtest reminder: in 2026 wk9-14 the top 10 hit 22/60 (usage-only baseline 22/60); in 2025 wk9-18 33/100 (32/100)."
              " The zone features have not beaten the usage-only baseline by a proven margin.", "",
              "## Top 20 ceiling calls", "",
              "| # | player | pos | team | opp | P(breakout) | q90 PPR | mismatch | top zone | tgt share l7 | snap l3 | why |",
@@ -135,15 +160,16 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
             lines += ["", f"**{off} QB spray, last {len(sp['weeks'])} games** ({'starter only' if sp['source'] == 'qb' else 'whole team: QB change or small sample'}, {sp['n']} targets):", ""]
             lines += spray_table(sp)
             pl = df[(df.game_id == gid) & (df.team == off)].sort_values("p_breakout", ascending=False)
-            lines += ["", "| player | pos | P(brk) | base P | q90 | mismatch | qb fit | def fit | top zone | tgt% l7/szn | air% | catch / CROE | 20+% | chkdn% | RZ / EZ tgt% | carry% | snap l3 | blitz x quick | box x RB | shell x deep* | 11 x light* |",
-                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            lines += [""] + role_lines(pl, off, dfn, names)
+            lines += ["", "| player | pos | P(brk) | base P | q90 | mismatch | qb fit | def fit | top zone | tgt% l7/szn | air% | catch / CROE | 20+% | chkdn% | RZ / EZ tgt% | carry% | snap l3 | inherit tgt / car | blitz x quick | box x RB | shell x deep* | 11 x light* |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for _, r in pl.iterrows():
                 lines.append(
                     f"| {r['name']} | {r.pos} | {_f(r.p_breakout, pct=True)} | {_f(r.base_p_breakout, pct=True)} | {_f(r.q90_ppr, 1)} | "
                     f"{_f(r.mismatch)} | {_f(r.qb_fit)} | {_f(r.def_fit)} | {r.top_zone} | {_f(r.tgt_share_l7, pct=True)} / {_f(r.get('tgt_share_szn'), pct=True)} | "
                     f"{_f(r.air_share_l7, pct=True)} | {_f(r.catch_rate_l7, pct=True)} / {_f(r.croe_l7, pct=True)} | {_f(r.expl_rate_l7, pct=True)} | "
                     f"{_f(r.checkdown_rate_l7, pct=True)} | {_f(r.rz_tgt_share_l7, pct=True)} / {_f(r.ez_tgt_share_l7, pct=True)} | "
-                    f"{_f(r.carry_share_l7, pct=True)} | {_f(r.snap_pct_l3, pct=True)} | {_f(r.blitz_quick)} | {_f(r.box_rush)} | "
+                    f"{_f(r.carry_share_l7, pct=True)} | {_f(r.snap_pct_l3, pct=True)} | {_f(r.inherit_tgt, pct=True)} / {_f(r.inherit_car, pct=True)} | {_f(r.blitz_quick)} | {_f(r.box_rush)} | "
                     f"{_f(r.get('ctx_shell_x_deep'))} | {_f(r.get('ctx_11_x_lightbox'))} |")
             lines += ["", f"QB time to throw (NGS, last 7): {_f(pl.qb_ttt.iloc[0] if len(pl) else np.nan)} s. "
                       f"{dfn} blitz rate {_f(pl.opp_blitz_rate.iloc[0] if len(pl) else np.nan, pct=True)}, light box (<=6) rate "
@@ -186,11 +212,16 @@ def main(argv=None):
     ap.add_argument("--week", type=int, required=True)
     ap.add_argument("--weather")
     ap.add_argument("--qb", action="append", default=[], help="TEAM=gsis_id when the starter changes")
+    ap.add_argument("--ruled-out", action="append", default=[], help="TEAM=Player Name (or gsis id) ruled out")
     ap.add_argument("--out")
     ap.add_argument("--state")
     a = ap.parse_args(argv)
     qb = dict(x.split("=", 1) for x in a.qb)
-    df, out = build(a.season, a.week, a.weather, qb, a.out, a.state)
+    ro = {}
+    for x in a.ruled_out:
+        t, n = x.split("=", 1)
+        ro.setdefault(t, set()).add(n)
+    df, out = build(a.season, a.week, a.weather, qb, a.out, a.state, ro)
     print(out)
     print(df.sort_values("p_breakout", ascending=False).head(15)[["name", "pos", "team", "opp", "p_breakout", "q90_ppr",
                                                                    "mismatch", "top_zone"]].to_string(index=False))

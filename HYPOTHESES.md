@@ -9,3 +9,7 @@ One line each: idea | how tested | result. Only proven ideas move into a model.
 - Light box x RB carry share x RYOE | same | +2 / +1 hits, CIs include 0 (2026-12-16)
 - Wind 15+ mph cuts 20+ yd production | 2021-25 outdoor targets, YPA x share | x0.74 at 20+, x0.955 at 10-19 (n 5,260 windy targets): applied in grid weather factor (2026-12-16)
 - Freezing precip cuts deep production | same | no deep effect (x1.01, n 646); short/intermediate x0.88 (2026-12-16)
+- Teammate out at his position (vacated target/carry share) lifts breakouts beyond usage | `engines/matchup12/role_study.py`, lift vs walk-forward usage model | 1.71 (CI 1.05-2.47) 2025, 1.51 (0.87-2.22) 2026; RB 2.22 / 1.52: HOLDS, in champion (2026-12-16)
+- Opposing defensive starters out (DL / LB / secondary) lift breakouts | same | secondary 1.07 / 1.02, LB 0.96 / 2.09 (n 22-24), DL n<10: NOT PROVEN (2026-12-16)
+- Own QB change opens opportunities | same | 0.82 / 0.91: no (2026-12-16)
+- Weak or blitz-weak opposing QB (short drives) lifts breakouts | same | 0.95-1.27, blitz collapse 1.13 / 0.89, 3-and-out 1.22 / 1.02: NOT PROVEN (2026-12-16)

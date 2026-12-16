@@ -18,7 +18,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from . import data, grid, usage
+from . import context, data, grid, usage
 
 HERE = os.path.dirname(__file__)
 PARAMS = os.path.join(HERE, "params.json")
@@ -27,6 +27,9 @@ BASE = ["tgt_share_l7", "air_share_l7", "carry_share_l7", "rz_tgt_share_l7", "rz
         "snap_pct_l3", "ppr_l7", "ppr_szn", "ppr_max_l7", "tgt_pg_l7", "car_pg_l7", "expl_rate_l7", "is_rb", "is_te"]
 MATCHUP = ["mismatch", "qb_fit", "def_fit", "opp_pos_ppr_rel"]
 INTERACT = ["mismatch_x_vol", "deep_overlap_wx", "blitz_quick", "box_rush", "croe_l7", "ryoe_att"]
+CONTEXT = ["vac_tgt", "vac_tgt_same", "inherit_tgt", "inherit_car", "vac_car_same", "qb_change", "qb_epa_rel",
+           "opp_qb_epa_rel", "opp_blitz_collapse", "opp_three_out_rel", "def_out_DL_pct", "def_out_LB_pct",
+           "def_out_DB_pct"]
 ALL = BASE + MATCHUP + INTERACT
 
 
@@ -92,7 +95,8 @@ def matchups(season: int, week: int) -> list[tuple[str, str, str]]:
 
 
 def build_week(season: int, week: int, params: dict | None = None, live: bool = False, weather: dict | None = None,
-               qb_override: dict | None = None) -> pd.DataFrame:
+               qb_override: dict | None = None, out_override: dict | None = None) -> pd.DataFrame:
+    """out_override (live): {team: set of gsis ids or names ruled out}; default = injury report Out/Doubtful."""
     params = params or load_params()
     pg = usage.player_games(season)
     hist = pg[pg.week < week]
@@ -111,6 +115,7 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
     lg_ttt = float(np.nanmedian(list(ttt.values()))) if ttt else 2.8
     recency = params.get("recency_boost_late", 1.0) if week >= 15 else 1.0
     lg_prof = prof[[f"p{z}" for z in range(grid.NZ)]].mean().values
+    names_map = data.roster(season).drop_duplicates("gsis_id", keep="last").set_index("gsis_id").full_name.to_dict()
 
     if live:
         last = hist.sort_values("week").groupby("player_id").tail(1)
@@ -119,6 +124,13 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
     else:
         cand = pg[(pg.week == week) & (pg.offense_snaps > 0)][["player_id", "team", "game_id"]]
     by_player = {pid: g for pid, g in hist.groupby("player_id")}
+    if live:
+        inj = context.injuries(season)
+        inj = inj[(inj.week == week) & inj.report_status.isin(["Out", "Doubtful"])]
+        live_out = {t: set(g.gsis_id) | set(g.full_name) for t, g in inj.groupby("team")}
+        for t, v in (out_override or {}).items():
+            live_out[t] = live_out.get(t, set()) | set(v)
+    present_wk = pg[(pg.week == week) & (pg.offense_snaps > 0)] if not live else None
     rows = []
     for gid, off, dfn in matchups(season, week):
         qb = (qb_override or {}).get(off) or grid.expected_qb(season, off, week)
@@ -129,6 +141,17 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
         qttt = ttt.get(qb, lg_ttt)
         quick = 1.0 + (lg_ttt - qttt) / 0.3          # +1 per 0.3 s faster than league median
         b_rel = rates["blitz"].get(dfn, rates["lg_blitz"]) / max(rates["lg_blitz"], 1e-6)
+        shares = context.team_shares(season, off, week, hist)
+        if live:
+            outs = live_out.get(off, set())
+            present = set(shares.index) - outs - {pid for pid in shares.index
+                                                   if names_map.get(pid) in outs}
+            dnames = live_out.get(dfn, set())
+            tc = context.team_context(season, off, dfn, week, live=True, live_qb=qb,
+                                      live_opp_qb=(qb_override or {}).get(dfn), live_opp_out=dnames)
+        else:
+            present = set(present_wk[present_wk.team == off].player_id)
+            tc = context.team_context(season, off, dfn, week)
         l_rel = rates["light"].get(dfn, rates["lg_light"]) / max(rates["lg_light"], 1e-6)
         for pid in cand[cand.team == off].player_id.unique():
             h = by_player.get(pid)
@@ -142,7 +165,8 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
             short = float(p[grid.DEPTH_OF <= 1].sum())
             ry = ryoe.get(pid, 0.0) if pos == "RB" else 0.0
             cs = u.get("carry_share_l7") or 0.0
-            r = {"season": season, "week": week, "game_id": gid, "team": off, "opp": dfn, "player_id": pid,
+            vac = context.vacated(shares, present, pos, pid)
+            r = {**tc, **vac, "season": season, "week": week, "game_id": gid, "team": off, "opp": dfn, "player_id": pid,
                  "name": h.player_id.iloc[-1], "pos": pos, "qb_id": qb, "spray_source": spray["source"],
                  "is_rb": int(pos == "RB"), "is_te": int(pos == "TE"), **u,
                  "mismatch": ov["mismatch"], "qb_fit": ov["qb_fit"], "def_fit": ov["def_fit"],

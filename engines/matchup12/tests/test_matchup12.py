@@ -120,3 +120,15 @@ def test_features_use_only_earlier_weeks():
     g9 = grid.defense_grid(2026, 10)
     t = grid.targets(2026)
     assert g9.n.sum() == len(t[t.week < 10])
+
+
+def test_vacated_share_goes_to_same_position():
+    from engines.matchup12 import context
+    sh = pd.DataFrame({"tgt_share": [0.25, 0.20, 0.10, 0.05], "car_share": [0, 0, 0, 0.6],
+                       "air_share": [0.3, 0.2, 0.1, 0.0], "pos": ["WR", "WR", "TE", "RB"],
+                       "regular": [True, True, True, True]}, index=["wr1", "wr2", "te1", "rb1"])
+    v = context.vacated(sh, present={"wr2", "te1", "rb1"}, pos="WR", pid="wr2")
+    assert v["vac_tgt"] == pytest.approx(0.25) and v["vac_tgt_same"] == pytest.approx(0.25)
+    assert v["inherit_tgt"] == pytest.approx(0.25)          # only WR left inherits the whole WR share
+    v_te = context.vacated(sh, present={"wr2", "te1", "rb1"}, pos="TE", pid="te1")
+    assert v_te["vac_tgt_same"] == 0 and v_te["inherit_tgt"] == 0

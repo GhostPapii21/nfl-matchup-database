@@ -17,12 +17,12 @@ snap that week (the "after inactives" run). Top 10 = the 10 highest P(breakout) 
 
 | season | weeks | top-10 hits champion | baseline | q90 PPR loss | baseline | RMSE | baseline |
 |---|---|---|---|---|---|---|---|
-| 2026 | 9-14 | 23 / 60 | 22 / 60 | 1.151 | 1.161 | 5.67 | 5.65 |
-| 2025 | 9-18 | 32 / 100 | 32 / 100 | 1.179 | 1.174 | 5.69 | 5.68 |
+| 2026 | 9-14 | 22 / 60 | 22 / 60 | 1.148 | 1.161 | 5.650 | 5.651 |
+| 2025 | 9-18 | 33 / 100 | 32 / 100 | 1.150 | 1.174 | 5.63 | 5.68 |
 
 The champion's zone features were chosen on 2025 (features whose hit gain had a CI lower bound of 0 or more), so 2025
-is in-sample for that choice and 2026 is the real test. 2026 promotions: refit after weeks 10 and 11 (v003, v004);
-no rollback triggered. Week-by-week table: `runs/matchup12/loop_2026/MODEL_LOG.md`. A plain expanding refit of the same
+is in-sample for that choice and 2026 is the real test. Table = champion with the role-context features (see below);
+without them it was 23/60, q90 1.151, RMSE 5.67. 2026 promotions: refit after weeks 11, 13, 14; no rollback. Week-by-week table: `runs/matchup12/loop_2026/MODEL_LOG.md`. A plain expanding refit of the same
 features (no drift cap) scored 26/60 vs 23/60 for usage-only, but with slightly worse RMSE (5.634 vs 5.630), so the
 promotion rule would not pass it either.
 
@@ -59,6 +59,41 @@ By position (2026 FN): WR 34 volume / 26 efficiency, RB 17 / 25, TE 8 / 7.
 Among receivers with 20%+ target share, the high-mismatch third broke out 22.8% vs 19.0% for the low third
 (n=127 each), a lean, not a finding. For lead RBs (40%+ carries) `def_fit` showed no difference (20.8% vs 20.8%).
 Week 14 misses: `runs/matchup12/loop_2026/weeks/misses_w14.csv`; all weeks: `runs/matchup12/audit_2026/misses.csv`.
+
+## Role changes (added 2026-12-16 evening, Rico's ask)
+
+`engines/matchup12/context.py`, test `python -m engines.matchup12.role_study`. Lift = breakouts seen / breakouts the
+walk-forward usage-only model expected for the same players. Above 1 = usage under-rates the spot.
+
+| signal (pre-game knowable) | 2025 lift (CI) n | 2026 lift (CI) n |
+|---|---|---|
+| WR/TE: teammate at his position out (10%+ targets vacated) | **1.71 (1.05-2.47)** 118 | 1.51 (0.87-2.22) 84 |
+| WR/TE: expected inherited target share 3%+ | **1.57 (1.02-2.20)** 270 | 1.49 (0.91-2.14) 192 |
+| RB: other RB out (25%+ carries vacated) | **2.22 (1.02-3.61)** 140 | 1.52 (0.60-2.71) 133 |
+| WR/TE: 1+ opposing secondary starter out | 1.07 (0.62-1.52) 193 | 1.02 (0.50-1.61) 107 |
+| RB: 1+ opposing LB starter out | 0.96 (0-1.68) 24 | 2.09 (0.66-4.67) 22 |
+| RB: 1+ opposing DL starter out | n 9 | n 5 |
+| own QB change (new starter in last 3 games) | 0.82 (0.53-1.14) 306 | 0.91 (0.59-1.27) 239 |
+| opposing QB weak (EPA/dropback 0.05+ below league) | 1.10 (0.81-1.44) 334 | 0.95 (0.70-1.23) 289 |
+| opposing QB very weak (0.10+ below) | 0.98 (0.55-1.44) 134 | 1.27 (0.75-1.82) 92 |
+| opposing QB collapses vs blitz x our blitz rate (top 20%) | 1.13 (0.84-1.45) 366 | 0.89 (0.61-1.21) 269 |
+| opposing offense 3-and-out rate 5+ pts above league | 1.22 (0.94-1.52) 407 | 1.02 (0.76-1.30) 335 |
+| control (none of the above) | 1.02 | 0.98 |
+
+* A teammate out at the same position is real and usage under-rates it by about 1.5x, the same sign in both
+  seasons (significant in 2025). An earlier test (breakout-triggers, PR 223) found FanDuel already prices it.
+* Defensive starters out (DL / LB / secondary), a QB change, and a weak or blitz-weak opposing QB show no proven
+  effect beyond usage. The secondary and LB samples are small (6-193 spots).
+* Of the volume-driven misses, only 1 in 3 was visible before kickoff (2025: 30 of 87; 2026: 20 of 60, mostly a
+  teammate already out). The other 2 in 3 came from something in the game: an injury to a teammate, or a coaching
+  role change.
+* In the loop, the champion now also uses vacated target share (any and same position), QB change and own-QB EPA
+  (picked by the same 2025 rule). 2026 wk9-14: top-10 hits 22/60 (baseline 22), q90 loss 1.148 vs 1.161, RMSE
+  5.650 vs 5.651. 2025: 33/100 vs 32. The role features sharpen the ceiling number (q90), not the top-10 list.
+* Live reports show, per offense: teammates out and share vacated, each player's expected inherited target / carry
+  share, QB and opposing QB EPA, the opposing QB's blitz split, the opposing 3-and-out rate, and opposing DL / LB /
+  DB starters out. Until a week's injury report posts (Wednesday), those columns are empty: re-run after it and after
+  inactives, or pass `--ruled-out TEAM=Player`.
 
 ## Data used and what is missing
 
