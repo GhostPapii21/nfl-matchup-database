@@ -612,19 +612,66 @@ def reconcile_film(games, film_path):
     }
 
 
-def grade_learned_rows(doc, scored):
-    """Recall and grade book rows. Weather and same-game film never become a forecast."""
+def load_source_revisions(path):
+    """Versioned evidence for book outcomes that changed after grading (see data/gamebooks/source_revisions).
+
+    Only entries whose verdict is corrected_outcome_confirmed count: the legacy parser reproduced the
+    historical grade, the current parser gives the corrected outcome, and an independent source agrees.
+    Returns {forecast identity: entry}. A missing file means no revision is honoured (strict).
+    """
+    path = Path(path)
+    if not path.exists():
+        return {}
+    document = json.loads(path.read_text())
+    if document.get("schema") != "gamebook-source-revision/1" or document.get("historical_grades_mutated") is not False:
+        raise ValueError(f"unrecognised source revision registry: {path}")
+    return {entry["forecast_identity"]: dict(entry, revision_id=document["revision_id"])
+            for entry in document["entries"] if entry.get("verdict") == "corrected_outcome_confirmed"}
+
+
+def _preserved_conflict(doc, row, signal_id, revisions):
+    """True when this row's forecast is already graded the other way and the change is a verified revision.
+
+    The historical grade is left as written. Any conflict without a matching verified revision is
+    returned as False so closed_loop still raises immutable grade mutation.
+    """
+    if not revisions:
+        return False
+    from engines.learning_memory import forecast_identity, graded_forecast
+    identity = forecast_identity(engine=row["engine"], subject_role=row["subject_role"], subject_id=row["player_id"],
+                                 situation=signal_id, forecast_at=row["forecast_at"], kickoff=row["kickoff"])
+    found = graded_forecast(doc, identity)
+    if found is None or found[0]["outcome"] == row["y"]:
+        return False
+    entry = revisions.get(identity)
+    if entry is None:
+        return False
+    if entry["historical_outcome"] != found[0]["outcome"] or entry["corrected_outcome"] != row["y"]:
+        raise ValueError("source revision does not match the ledger or the rebuilt book: " + identity)
+    return True
+
+
+def grade_learned_rows(doc, scored, revisions=None):
+    """Recall and grade book rows. Weather and same-game film never become a forecast.
+
+    revisions: verified source revisions (load_source_revisions). A forecast graded before a verified
+    book correction keeps its historical grade and is not re-graded; everything else grades as before.
+    """
     from engines.learning_memory import closed_loop, recall
 
     graded = 0
     applied = 0
     skipped_weather = 0
+    preserved = []
     for signal_id, rows in scored.items():
         for row in rows:
             if row["features"].get("same_game_film"):
                 raise ValueError("same-game film cannot enter a forecast")
             if not row["pregame_safe"] or signal_id in NOT_PREGAME:
                 skipped_weather += 1
+                continue
+            if _preserved_conflict(doc, row, signal_id, revisions):
+                preserved.append({"game_id": row["game_id"], "subject_id": row["player_id"], "signal_id": signal_id})
                 continue
             receipt = recall(
                 doc,
@@ -662,6 +709,7 @@ def grade_learned_rows(doc, scored):
         "graded_pregame_rows": graded,
         "applied_shifts": applied,
         "weather_rows_not_forecast": skipped_weather,
+        "historical_grades_preserved_after_verified_revision": len(preserved),
         "film_used_as_pregame_feature": False,
         "projection_ready": False,
     }
@@ -722,7 +770,7 @@ def coverage_checks(games, film_path):
     return checks
 
 
-def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
+def learn_gamebooks(doc, root, film_path, source_sha="gamebooks", revisions=None):
     games, players = load_gamebooks(root)
     populations = {
         "prior_rush_ypc_above_league": [row for row in players if row["role"] == "rusher" and row["stat_name"] == "yards"],
@@ -757,7 +805,7 @@ def learn_gamebooks(doc, root, film_path, source_sha="gamebooks"):
     checks = coverage_checks(games, film_path)
     doc["film_summary"] = film
     doc["coverage_checks"] = checks
-    grading = grade_learned_rows(doc, scored)
+    grading = grade_learned_rows(doc, scored, revisions)
     from engines.big_game_study import study_big_games, summary_for_ledger
     big_games = summary_for_ledger(study_big_games(root))
     doc["big_game_study"] = big_games
