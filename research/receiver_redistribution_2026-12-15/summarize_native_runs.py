@@ -6,14 +6,13 @@ from pathlib import Path
 
 PLAYERS = {"Mike Evans", "Deebo Samuel Sr.", "Keenan Allen", "George Kittle", "Christian McCaffrey"}
 MARKETS = {"targets", "receptions", "rec_yds", "rec_td", "rush_yds", "rush_rec_yds"}
-CODE_SHA = "5f01407369f74fc71d59e52f4533bd5031d54b8a"
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def summarize(path, label, scenario_path=None):
+def summarize(path, label, code_sha, scenario_path=None):
     d = json.loads(path.read_text())
     meta = d["meta"]
     cells = {}
@@ -32,7 +31,7 @@ def summarize(path, label, scenario_path=None):
                                                      "market", "trial_count", "distribution")})
     receipt = meta["ghost6_recall"]
     return {
-        "label": label, "native_code_sha": CODE_SHA, "output_sha256": sha(path),
+        "label": label, "native_code_sha": code_sha, "output_sha256": sha(path),
         "personnel_input_sha256": sha(scenario_path) if scenario_path else None,
         "personnel_input": json.loads(scenario_path.read_text()) if scenario_path else None,
         "engine": meta["engine"], "forecast_at": receipt["as_of"],
@@ -53,14 +52,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--baseline", type=Path, required=True)
     p.add_argument("--scenarios", type=Path, required=True)
+    p.add_argument("--scenario-inputs", type=Path, required=True)
+    p.add_argument("--code-sha", required=True)
     p.add_argument("--schedule", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     filename = "2026_15_SF_LAC.sim_v7.json"
-    runs = [summarize(a.baseline / filename, "board_baseline")]
+    runs = [summarize(a.baseline / filename, "board_baseline", a.code_sha)]
     for label in ("evans_limited", "evans_inactive", "samuel_limited", "samuel_inactive",
                   "both_limited", "both_inactive"):
-        runs.append(summarize(a.scenarios / label / filename, label, a.scenarios / (label + ".json")))
+        runs.append(summarize(a.scenarios / label / filename, label, a.code_sha, a.scenario_inputs / (label + ".json")))
     out = {"schema": "ghost6-sf-lac-native-run-audit/1", "schedule_capture_sha256": sha(a.schedule),
            "base_seed": 20261129, "required_trials_per_primary_cell": 100000,
            "scope": "Research only. Limited means hypothetical 0.5 workload multiplier, not medical evidence.",
