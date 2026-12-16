@@ -144,3 +144,24 @@ def test_dampened_efficiency_caps_long_plays_and_td_luck():
     damp = e.damp_w / e.w
     assert damp < e.raw_eff                          # 80-yd TD counts as 25 yds and the league TD rate (1/4 here)
     assert e.w == pytest.approx(3.3)                 # garbage-time play weighted 0.3
+
+
+def test_edge_layer_props_are_pre_kickoff_and_flags_off():
+    from engines.matchup12 import edge_layer as E
+    assert E.FLAGS == {"projection_ready": False, "production_weight": 0.0}
+    pr = E.props(2025)
+    assert len(pr) and {"rec_line", "rush_line"} & set(pr.columns)
+    ko = "2025-10-05T17:00:00Z"
+    q = pd.DataFrame({"game_id": ["g"] * 3, "player": ["p"] * 3, "market": ["m"] * 3, "kickoff_utc": [ko] * 3,
+                      "snapshot_utc": ["2025-10-05T16:48:00Z", "2025-10-05T17:00:00Z", "2025-10-05T19:00:00Z"],
+                      "line": [55.5, 60.5, 70.5]})
+    assert E.last_pre_kickoff(q).line.tolist() == [55.5]      # at / after kickoff never used
+
+
+def test_edge_layer_drive_feats_use_only_earlier_weeks():
+    from engines.matchup12 import edge_layer as E
+    tab = pd.DataFrame({"week": [1, 2, 3, 1, 2, 3], "posteam": ["A"] * 3 + ["B"] * 3,
+                        "conv": [5, 5, 50, 5, 5, 5], "fail": [5, 5, 0, 5, 5, 5], "plays": [60] * 6,
+                        "drives": [10] * 6, "tao": [2, 2, 9, 2, 2, 2]})
+    f = E.drive_feats(tab, "A", 3)
+    assert f["opp_3d_conv_rel"] == pytest.approx(0) and f["opp_three_out_rel"] == pytest.approx(0)

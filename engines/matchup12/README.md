@@ -60,3 +60,10 @@ position; shell x route uses Sharp's season man/zone/MOFC table and personnel x 
 rate. Both Sharp tables are snapshots with no week stamp, so they appear in reports as `ctx_*` context and never in a
 walk-forward fit. Blitz and light-box rates come from FTN per play (weeks before the game). Time to throw and RYOE come
 from NGS weekly rows (weeks before the game). Backtest weather is the observed game weather from play-by-play.
+
+## Edge layer (`edge_layer.py`, 2026-12-16)
+Keeps the mean projections (`base_mean_*`) and adds `breakout_edge_score` from four pre-game components
+(market_edge, drive_starve_lift, def_injury_boost, alignment_match), each tested by a point-in-time ablation against
+the usage baseline. Flags stay `projection_ready=false`, `production_weight=0.0`. Results and verdicts:
+`research/matchup12_edge_layer/README.md`. Run `python -m engines.matchup12.edge_layer` (ablation) or
+`--live-week N --out DIR` (card; re-run after inactives so prop lines are posted).

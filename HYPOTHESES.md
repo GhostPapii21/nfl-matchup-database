@@ -13,3 +13,7 @@ One line each: idea | how tested | result. Only proven ideas move into a model.
 - Opposing defensive starters out (DL / LB / secondary) lift breakouts | same | secondary 1.07 / 1.02, LB 0.96 / 2.09 (n 22-24), DL n<10: NOT PROVEN (2026-12-16)
 - Own QB change opens opportunities | same | 0.82 / 0.91: no (2026-12-16)
 - Weak or blitz-weak opposing QB (short drives) lifts breakouts | same | 0.95-1.27, blitz collapse 1.13 / 0.89, 3-and-out 1.22 / 1.02: NOT PROVEN (2026-12-16)
+- 2026-12-16 market_edge (team total, win prob, pre-KO FanDuel yds line vs L7) adds top-10 breakout hits | edge_layer ablation wk9-end | KEEP vs usage (2025 +13 CI +6..+21, 2026 +7); on top of champion 2025 +11 / 2026 0 = insufficient
+- 2026-12-16 drive_starve_lift (opp 3-and-out, 3rd-down conv, plays/drive) | same | REJECT (+1/0, RMSE worse both)
+- 2026-12-16 def_injury_boost (opp DB / front-7 regulars Out/Doubtful on report) | same | REJECT (+1/+1, RMSE worse both; +3 on champion 2026 only)
+- 2026-12-16 alignment_match (throw lane / run direction vs allowance) | same | INSUFFICIENT (2025 -1, 2026 +3)
