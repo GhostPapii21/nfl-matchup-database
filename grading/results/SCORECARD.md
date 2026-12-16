@@ -1,13 +1,13 @@
 # Season scorecard (rebuilt weekly)
 
-## Player baselines (packet medians): 946 player-markets in 23 games
+## Player baselines (packet medians): 1449 player-markets in 35 games
 
 | Market | n | Mean error (actual - median) | Mean absolute error | Beat the median |
 |---|---|---|---|---|
-| carries | 78 | -1.3 | 4.6 | 37% |
-| pass_attempts | 39 | -0.4 | 8.8 | 49% |
-| passing_yards | 39 | -5.3 | 60.8 | 59% |
-| receiving_yards | 201 | -3.7 | 23.0 | 38% |
-| receptions | 201 | -0.3 | 1.7 | 41% |
-| rushing_yards | 78 | -0.4 | 30.0 | 40% |
-| targets | 201 | -0.5 | 2.1 | 39% |
+| carries | 114 | -1.1 | 4.5 | 36% |
+| pass_attempts | 61 | +0.5 | 9.0 | 52% |
+| passing_yards | 61 | +1.4 | 62.6 | 57% |
+| receiving_yards | 300 | -2.3 | 23.1 | 39% |
+| receptions | 300 | -0.2 | 1.7 | 44% |
+| rushing_yards | 114 | -0.6 | 28.8 | 39% |
+| targets | 300 | -0.3 | 2.1 | 40% |
