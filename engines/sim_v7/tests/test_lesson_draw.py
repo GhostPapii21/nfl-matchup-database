@@ -1,11 +1,10 @@
 """An applied lesson moves the draw. A quarantined lesson does not."""
 from engines.sim_v7.lesson_draw import draw_for, points_factor, recall_defenses
-from engines.sim_v7.lesson_gate import LEDGER
 
 
-def test_two_active_lessons_apply_and_the_quarantine_stays_out():
+def test_two_active_lessons_apply_and_the_quarantine_stays_out(week14_history):
     _doc, receipts, feats = recall_defenses(
-        "2026_14_MIN_NE", "2026-12-09T11:00:00+00:00", "2026-12-11T01:15:00+00:00", LEDGER)
+        "2026_14_MIN_NE", "2026-12-09T11:00:00+00:00", "2026-12-11T01:15:00+00:00", *week14_history)
     draw = draw_for(receipts, feats)
     for team in ("MIN", "NE"):
         assert draw[team]["applied"] == ["inside_receiving_back_strength_persists"]
