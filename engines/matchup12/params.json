@@ -1,0 +1,44 @@
+{
+ "window": 7,
+ "recency_boost_late": 3.0,
+ "k_top": 10,
+ "drift_cap": 0.05,
+ "drift_floor": 0.05,
+ "ridge": 1.0,
+ "promotion_rmse_tolerance": 0.0,
+ "rollback_window": 3,
+ "weather": {
+  "wind_by_depth": [
+   1.042,
+   0.992,
+   0.955,
+   0.741
+  ],
+  "wind_n_targets": 5260,
+  "freeze_by_depth": [
+   1.25,
+   0.878,
+   0.879,
+   1.013
+  ],
+  "freeze_n_targets": 646,
+  "calm_n_targets": 42892,
+  "wind_mph": 15,
+  "seasons": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "champion_extra": [
+  "qb_fit",
+  "def_fit",
+  "opp_pos_ppr_rel",
+  "box_rush",
+  "croe_l7",
+  "ryoe_att"
+ ],
+ "champion_extra_note": "Zone/interaction features whose top-10 hit difference vs baseline had a 95% CI lower bound >= 0 on the 2025 dev season (wk9-18). Chosen on 2025 only; 2026 is the test."
+}

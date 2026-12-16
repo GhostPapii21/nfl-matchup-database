@@ -1,0 +1,54 @@
+name: NFL 12-zone matchup engine weekly loop
+
+# Tuesday after MNF: grade last week's ceiling calls and tag misses. Wednesday: validate challengers walk-forward and
+# promote only if Precision@10 improves without worse RMSE (5% weekly weight cap, auto-rollback vs static baseline).
+# Then write next week's pre-game 12-zone reports. Research only; it never places or changes a bet.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 15 * * 2"    # Tuesday ~10 AM ET (nflverse has usually posted MNF)
+    - cron: "0 15 * * 3"    # Wednesday ~10 AM ET (retry + validation if Tuesday's data was late)
+    - cron: "0 15 * * 6"    # Saturday ~10 AM ET: refresh the Sunday reports with the latest forecast
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-matchup12-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-test.txt
+      - run: python -m pip install --disable-pip-version-check -r requirements-test.txt
+      - name: Refresh Next Gen Stats (new timestamped files, raw never overwritten)
+        continue-on-error: true
+        run: python -m engines.matchup12.refresh_ngs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Forecast for next week
+        continue-on-error: true
+        run: |
+          wk=$(python -c "from engines.matchup12 import data as d;w=(d.last_complete_week(2026) or 0)+1;print(w if w<=18 else '')")
+          if [ -n "$wk" ]; then python -m engines.spatial.weather_week --season 2026 --week "$wk" --out runs/matchup12/weather_next.json; fi
+      - name: Weekly loop (grade, validate, promote/rollback, next week's reports)
+        run: |
+          w=""; [ -f runs/matchup12/weather_next.json ] && w="--weather runs/matchup12/weather_next.json"
+          python -m engines.matchup12.loop weekly --season 2026 $w | tee -a "$GITHUB_STEP_SUMMARY"
+          f=$(ls -d runs/matchup12/pregame_2026_wk* 2>/dev/null | sort | tail -1); [ -n "$f" ] && cat "$f/SLATE.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/matchup12 data/historical/nflverse/charting
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "matchup12 weekly loop $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done
+          exit 1

@@ -18,3 +18,7 @@ it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.m
 - CLV: zero by construction at the close. 2026 open-line test (n=58): lean vs line move r = 0.37. Bets at the open beat
   the close 46% (n=24).
 - Champion remains: the market (no game-side model bets).
+
+## 12-zone ceiling model (2026-12-16), research only
+- Code engines/matchup12/, per-version log runs/matchup12/loop_<season>/MODEL_LOG.md, write-up research/matchup12_2026-12-16/README.md.
+- Champion = usage + qb_fit, def_fit, opp positional PPR, light box x RB, CROE, RYOE (chosen on 2025). 2026 wk9-14 top-10 hits 23/60 vs usage-only 22/60; q90 loss 1.151 vs 1.161; RMSE 5.67 vs 5.65. Not proven.

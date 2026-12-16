@@ -1,0 +1,122 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from engines.matchup12 import grid, model as M, usage
+from engines.matchup12.loop import Loop
+
+
+def test_zone_names_and_depths():
+    assert len(grid.ZONES) == 12
+    assert grid.ZONES[0] == "L0" and grid.ZONES[4] == "M1" and grid.ZONES[11] == "R3"
+    assert list(grid.DEPTH_OF[[0, 3, 6, 9]]) == [0, 1, 2, 3]
+
+
+def test_overlap_neutral_is_one():
+    p = np.full(12, 1 / 12)
+    r = grid.overlap(p, np.ones(12), np.ones(12))
+    assert r["mismatch"] == pytest.approx(1.0)
+    assert r["qb_fit"] == pytest.approx(1.0) and r["def_fit"] == pytest.approx(1.0)
+
+
+def test_overlap_rewards_weak_zone_the_player_runs():
+    p = np.zeros(12); p[9] = 1.0                    # all deep-left targets
+    weak = np.ones(12); weak[9] = 1.5
+    assert grid.overlap(p, np.ones(12), weak)["mismatch"] == pytest.approx(1.5)
+    weak2 = np.ones(12); weak2[2] = 1.5            # weak zone he never runs
+    assert grid.overlap(p, np.ones(12), weak2)["mismatch"] == pytest.approx(1.0)
+
+
+def test_weather_factor_only_when_triggered():
+    params = {"weather": {"wind_mph": 15, "wind_by_depth": [1.04, 0.99, 0.95, 0.74],
+                          "freeze_by_depth": [1.25, 0.88, 0.88, 1.0]}}
+    assert np.allclose(grid.weather_factor(10, False, params), 1.0)
+    f = grid.weather_factor(18, False, params)
+    assert f[9] == pytest.approx(0.74) and f[0] == pytest.approx(1.04)
+    assert np.allclose(grid.weather_factor(None, False, params), 1.0)
+
+
+def test_breakout_thresholds():
+    pos = np.array(["WR", "WR", "TE", "RB", "RB", "RB"])
+    rec = np.array([111, 60, 20, 40, 10, 0])
+    rush = np.array([0, 0, 0, 95, 125, 0])
+    tds = np.array([0, 0, 1, 1, 0, 0])
+    ppr = np.array([15, 23, 12, 20, 13.5, 0])
+    assert list(usage.is_breakout(pos, rec, rush, tds, ppr)) == [1, 1, 0, 1, 0, 0]
+
+
+def _toy(n=400, seed=0):
+    r = np.random.default_rng(seed)
+    x = r.normal(size=n)
+    y = (r.random(n) < 1 / (1 + np.exp(-(x * 2 - 2)))).astype(int)
+    return pd.DataFrame({"a": x, "b": r.normal(size=n), "breakout": y, "ppr": 8 + 4 * x + r.normal(size=n)})
+
+
+def test_fit_predict_learns_signal_and_quantile_covers_90pct():
+    df = _toy()
+    p = M.fit(df, ["a", "b"])
+    assert p["logit"]["w"][0] > 0.5 > abs(p["logit"]["w"][1])
+    pr = M.predict(p, df)
+    assert 0.85 <= (df.ppr <= pr.q90_ppr).mean() <= 0.95
+
+
+def test_drift_cap_limits_every_weight():
+    a, b = _toy(seed=1), _toy(seed=2).assign(a=lambda d: d.a * 3)
+    champ = M.fit(a, ["a", "b"])
+    new = M.fit(b, ["a", "b"])
+    capped = M.capped_update(champ, new, cap=0.05, floor=0.05)
+    wc = np.asarray(champ["logit"]["w"]) * np.asarray(new["sd"]) / np.asarray(champ["sd"])
+    lim = 0.05 * np.maximum(np.abs(wc), 0.05) + 1e-12
+    assert np.all(np.abs(np.asarray(capped["logit"]["w"]) - wc) <= lim)
+
+
+def test_precision_at_k():
+    df = pd.DataFrame({"s": [0.9, 0.8, 0.1, 0.05], "breakout": [1, 0, 1, 0]})
+    assert M.precision_at_k(df, "s", k=2) == 0.5
+
+
+def test_rollback_to_last_valid(tmp_path):
+    lp = Loop(2026, state_dir=str(tmp_path), params={"rollback_window": 2, "k_top": 10, "drift_cap": .05,
+                                                     "drift_floor": .05, "ridge": 1.0})
+    base = {"version": "v002", "features": ["a"], "tag": "base"}
+    good = {"version": "v001", "features": ["a"], "tag": "good"}
+    bad = {"version": "v003", "features": ["a"], "tag": "bad"}
+    for v in (good, base, bad):
+        lp.save(f"snapshots/{v['version']}.json", v)
+    lp.save("baseline.json", base)
+    lp.log({"event": "valid", "week": 9, "version": "v001"})
+    lp.save("champion.json", bad)
+    for w, (ch, bs) in enumerate([(2, 4), (3, 4)], start=10):
+        lp.log({"event": "tuesday_grade", "week": w, "champion": "v003", "champion_score": {"hits": ch},
+                "baseline_score": {"hits": bs}})
+    lp._check_rollback(11)
+    assert lp.load("champion.json")["version"] == "v001"
+    ev = [e for e in lp.ledger() if e["event"] == "rollback"]
+    assert ev and ev[-1]["from"] == "v003" and ev[-1]["to"] == "v001"
+
+
+def test_rollback_falls_back_to_baseline_when_nothing_valid(tmp_path):
+    lp = Loop(2026, state_dir=str(tmp_path), params={"rollback_window": 1, "k_top": 10})
+    base = {"version": "v002", "features": ["a"]}
+    lp.save("baseline.json", base)
+    lp.save("champion.json", {"version": "v001", "features": ["a", "b"]})
+    lp.log({"event": "tuesday_grade", "week": 9, "champion": "v001", "champion_score": {"hits": 1},
+            "baseline_score": {"hits": 3}})
+    lp._check_rollback(9)
+    assert lp.load("champion.json")["version"] == "v002"
+
+
+@pytest.mark.skipif(not pd.io.common.file_exists("data/historical/pbp_log/2026"), reason="needs repo data")
+def test_features_use_only_earlier_weeks():
+    """A player's week-10 usage must equal the same numbers computed from weeks 1-9 rows only."""
+    pg = usage.player_games(2026)
+    pid = pg[(pg.week < 10) & (pg.targets > 0)].player_id.value_counts().index[0]
+    h = pg[pg.player_id == pid]
+    u = usage.rolling_usage(h, 10)
+    u_trunc = usage.rolling_usage(h[h.week < 10], 10)
+    assert u == u_trunc
+    g9 = grid.defense_grid(2026, 10)
+    t = grid.targets(2026)
+    assert g9.n.sum() == len(t[t.week < 10])
