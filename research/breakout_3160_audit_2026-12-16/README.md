@@ -1,5 +1,7 @@
 # Breakout 31/60 audit and path to 40/60 (2026-12-16)
 
+**Official target, set by Rico 2026-12-16 13:54Z: 37/60 (61.7%), the ceiling.** That is what perfect knowledge of targets and carries reaches on 2026 wk9-14 (section 7), so it is also the cap. The model is at 31/60 in-sample. The path to 37 is cutting opportunity error roughly in half. Weeks 15-18 are scored against 37/60 = 61.7% (`breakout_scoreboard.TARGET`; frozen configs and their hash unchanged).
+
 **Research only.** projection_ready=false, production_weight=0. Nothing here changes a live projection.
 
 Breakout definition and top-10-per-week count are unchanged (`engines/matchup12/usage.py`: WR/TE rec yds > 110 or PPR > 22; RB scrimmage > 130 with a TD, or PPR > 22).

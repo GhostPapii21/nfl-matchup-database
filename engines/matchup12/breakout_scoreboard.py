@@ -38,6 +38,9 @@ SPEC = {
                       "version of the champion. A challenger replaces A only if it leads on weeks 15-18 by more "
                       "than the noise (binomial SD ~2.2 hits per 20 picks) AND on 2025.",
 }
+# Rico 2026-12-16: official target and ceiling = 37/60 (the perfect-volume ceiling). Not part of SPEC, so the
+# frozen configs keep their hash. Prospective scoring reports the rate against 37/60 = 61.7%.
+TARGET = {"hits": 37, "of": 60, "rate": 37 / 60, "set_by": "Rico", "set_utc": "2026-12-16T13:54Z"}
 FROZEN_HASH = "bb040af4b846949f117cacba852af846a8f06f49927690ab303848712ed6f737"
 OUT = os.path.join(data.REPO, "research/breakout_3160_audit_2026-12-16/scoreboard")
 
@@ -98,7 +101,7 @@ def main(argv=None):
     piv = res.pivot(index="week", columns="config", values="hits")
     lo, hi = SPEC["prospective_weeks"]
     summ = {"frozen_hash": h, "scored_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "flags": {"projection_ready": False, "production_weight": 0.0},
+            "flags": {"projection_ready": False, "production_weight": 0.0}, "target": TARGET,
             "weekly": {int(w): r.to_dict() for w, r in piv.iterrows()},
             "retrospective_wk9_14": piv.loc[9:14].sum().to_dict(),
             "prospective_wk15_18": piv.loc[lo:hi].sum().to_dict() if piv.index.max() >= lo else {},
@@ -106,7 +109,12 @@ def main(argv=None):
             "has_prop_share": res.groupby("week").has_prop_share.first().round(3).to_dict()}
     json.dump(summ, open(os.path.join(OUT, "scoreboard_2026.json"), "w"), indent=1, default=float)
     picks.to_csv(os.path.join(OUT, "picks_2026.csv"), index=False)
-    print(json.dumps({k: summ[k] for k in ("retrospective_wk9_14", "prospective_wk15_18", "prospective_picks")}, indent=1))
+    if summ["prospective_picks"]:
+        summ["prospective_rate_vs_target"] = {k: round(v / summ["prospective_picks"], 3) for k, v in
+                                              summ["prospective_wk15_18"].items()} | {"target_rate": round(TARGET["rate"], 3)}
+        json.dump(summ, open(os.path.join(OUT, "scoreboard_2026.json"), "w"), indent=1, default=float)
+    print(json.dumps({k: summ.get(k) for k in ("target", "retrospective_wk9_14", "prospective_wk15_18",
+                                               "prospective_picks", "prospective_rate_vs_target")}, indent=1))
     print(piv)
 
 
