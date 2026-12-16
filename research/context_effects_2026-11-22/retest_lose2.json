@@ -1,0 +1,75 @@
+{
+ "rows_train": 10148,
+ "rows_test": 656,
+ "test": "2026 weeks 11-14",
+ "train": "2022 to 2026 week 10",
+ "test_lose2_rows": 179,
+ "test_lose2_team_games": 31,
+ "effects": {
+  "y_yds": {
+   "train_lose2": {
+    "multiplier": 0.953,
+    "ci95": [
+     0.916,
+     0.991
+    ],
+    "z": -2.4
+   },
+   "test_lose2": {
+    "multiplier": 1.143,
+    "ci95": [
+     0.987,
+     1.324
+    ],
+    "z": 1.79,
+    "significant": false,
+    "same_direction": false,
+    "raw_actual_vs_base_projection": 1.111,
+    "raw_actual_vs_base_projection_not_lose2": 0.988
+   },
+   "test_deviance": {
+    "base": 15854.5,
+    "all_context": 15971.3,
+    "lose2_only": 15916.1
+   },
+   "test_mae": {
+    "base": 21.212,
+    "all_context": 21.184,
+    "lose2_only": 21.2
+   }
+  },
+  "y_tgt": {
+   "train_lose2": {
+    "multiplier": 0.962,
+    "ci95": [
+     0.935,
+     0.99
+    ],
+    "z": -2.68
+   },
+   "test_lose2": {
+    "multiplier": 0.995,
+    "ci95": [
+     0.888,
+     1.115
+    ],
+    "z": -0.08,
+    "significant": false,
+    "same_direction": true,
+    "raw_actual_vs_base_projection": 0.974,
+    "raw_actual_vs_base_projection_not_lose2": 0.989
+   },
+   "test_deviance": {
+    "base": 1199.3,
+    "all_context": 1202.6,
+    "lose2_only": 1199.4
+   },
+   "test_mae": {
+    "base": 2.03,
+    "all_context": 2.036,
+    "lose2_only": 2.032
+   }
+  }
+ },
+ "decision": "DID_NOT_HOLD"
+}
