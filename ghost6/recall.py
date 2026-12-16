@@ -90,6 +90,8 @@ def _external(store, game, as_of):
                     "activation_status": b.get("activation_status"), "numeric_weight": b.get("numeric_weight", 0),
                     "corrected_distinction": b.get("corrected_distinction"), "source_ref": b.get("source_ref"),
                     "supporting_evidence": b.get("supporting_evidence"), "caveats": b.get("caveats"),
+                    "source_type": b.get("source_type"), "intake_id": b.get("intake_id"),
+                    "teams": b.get("teams", []),
                     "rid": rec["rid"]})
     return out
 

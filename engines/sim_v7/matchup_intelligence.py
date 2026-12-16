@@ -425,6 +425,49 @@ def markdown(report: dict) -> str:
         lines.extend([f"Gaps: {', '.join(row['gaps']) or 'none among required aggregate categories'}",
                       "Player-versus-CB and deep-safety assignments: UNAVAILABLE without play-level route alignment.",
                       ""])
+    if report.get("recalled_research_context"):
+        lines.extend(["## Recalled research context", "Quarantined context only. No numerical adjustment.", ""])
+        for row in report["recalled_research_context"]:
+            lines.extend([f"- [{row['use']}] {row['reasoning']}",
+                          f"  Evidence: {row.get('evidence')}",
+                          f"  Limitations: {row.get('limitations')}"])
+        lines.append("")
     lines.extend([f"Evidence gate: {report['gate']}",
                   "Research only. This is an auditable matchup explanation, not a wager or a certified projection."])
     return "\n".join(lines) + "\n"
+
+
+def attach_recalled_research(report, receipt, home, away):
+    """Apply quarantined research to explanatory context without changing model inputs."""
+    teams = {home, away}
+    context = []
+    for lesson in (receipt or {}).get("external_lessons", []):
+        if (lesson.get("source_type") != "reconciled_research_intake_v1"
+                or lesson.get("numeric_weight") != 0
+                or lesson.get("activation_status") != "quarantined"
+                or not teams.intersection(lesson.get("teams") or [])):
+            continue
+        ident = lesson.get("intake_id") or ""
+        prefix = ident.split("-")[0].upper()
+        defense_profile = ("role-ledger" in ident or "-receiver-role-w" in ident or ident.endswith("role-w14-2026")
+                           or "te-role-allowance" in ident)
+        if defense_profile and prefix in teams:
+            offense = away if prefix == home else home
+            use = "current_opponent_role_context"
+            reasoning = f"Review {prefix}'s role allowances against {offense}'s current deployment. Individual alignment and coverage require separate evidence."
+        elif defense_profile:
+            offense = None
+            use = "historical_counterexample"
+            reasoning = f"Use the {prefix} profile as a historical comparison only. It does not establish the current opponent's weakness."
+        else:
+            offense = None
+            use = "historical_or_method_context"
+            reasoning = "Separate opportunity, conversion and availability before attributing an individual receiving result."
+        context.append({"lesson_key": lesson["lesson_key"], "rid": lesson["rid"],
+                        "use": use, "offense": offense, "reasoning": reasoning,
+                        "claim": lesson.get("mechanism"),
+                        "evidence": lesson.get("supporting_evidence"),
+                        "limitations": lesson.get("caveats"), "numeric_weight": 0,
+                        "source_ref": lesson.get("source_ref")})
+    report["recalled_research_context"] = context
+    return context
