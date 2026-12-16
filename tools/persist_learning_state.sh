@@ -3,7 +3,7 @@
 # Rico OK Dec 11, 2026 4:41 PM ET. No-cost path: commit-back to branch data/learning-state.
 # GitHub Actions passes its own GITHUB_TOKEN as LEARNING_STATE_TOKEN (workflow needs contents: write).
 # Needs env var LEARNING_STATE_TOKEN on the Render cron (a fine-grained GitHub token, this repo only,
-# Contents: read and write). Without it this script does nothing and says so (exit 0).
+# Contents: read and write). Without it this script fails closed instead of reporting successful persistence.
 # The token is never printed: all git output is passed through a redaction filter.
 #   tools/persist_learning_state.sh restore   # before the learning cycle
 #   tools/persist_learning_state.sh save      # after the learning cycle
@@ -32,8 +32,8 @@ merge_journal() {  # merge_journal SRC_DIR DEST_DIR
   done < <(find "$src" -type f -name '*.jsonl' -not -path '*/leases/*' -print0)
 }
 if [ -z "${LEARNING_STATE_TOKEN:-}" ]; then
-  echo "LEARNING_PERSIST=SKIPPED_NO_TOKEN mode=$MODE (set LEARNING_STATE_TOKEN on the cron to persist)"
-  exit 0
+  echo "LEARNING_PERSIST=MISSING_TOKEN mode=$MODE (set LEARNING_STATE_TOKEN on the cron to persist)"
+  exit 4
 fi
 # LEARNING_STATE_URL is for tests only (a local bare repository); production always uses GitHub.
 URL="${LEARNING_STATE_URL:-https://x-access-token:${LEARNING_STATE_TOKEN}@github.com/${REPO_SLUG}.git}"

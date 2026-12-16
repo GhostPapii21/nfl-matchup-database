@@ -65,3 +65,13 @@ def test_requires_successful_restore(tmp_path):
     assert "LEARNING_PERSIST=STATE_READ_FAILED" in invoke(writer, env, "restore").stdout
     env["LEARNING_STATE_URL"] = remote.as_uri()
     assert "LEARNING_PERSIST=RESTORE_REQUIRED" in invoke(writer, env, "save").stdout
+
+def test_provider_cannot_silently_skip_when_token_is_missing(tmp_path):
+    remote, env = fixture(tmp_path)
+    writer = tmp_path / "writer"
+    writer.mkdir()
+    env.pop("LEARNING_STATE_TOKEN")
+    for mode in ("restore", "save"):
+        refused = invoke(writer, env, mode)
+        assert refused.returncode == 4
+        assert "LEARNING_PERSIST=MISSING_TOKEN" in refused.stdout
