@@ -1,10 +1,10 @@
 # Readiness report (report only)
 
-Evaluated 2026-12-16T20:51:29+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
+Evaluated 2026-12-16T22:45:55+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
 
 ## Evidence boundary (derived live)
 
-- Stamp: `2026-12-16T20:51:29+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
+- Stamp: `2026-12-16T22:45:55+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
 - Pristine holdout cited: **36** scored games, weeks **['10', '11', '12', '13', '14']** (revalidated from current LOCK/SCORE artifacts).
 - Snapshot LOCKs on tree: **36** game ids, weeks **['10', '11', '12', '13', '14']**.
 - Week 12 packets: **16**; with LOCK: **15**; scored: **15**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **1**.
