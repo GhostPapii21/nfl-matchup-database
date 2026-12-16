@@ -1,0 +1,164 @@
+{
+  "head": "908cd0aaf9596e9d640774b628b7dafd2046c785",
+  "git_tree": "0504f0147dafd8c00c4989bc302bf5328827f1f2",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "pandas": "2.2.3",
+  "input_integrity": "exact commit plus committed parquet fallback",
+  "results": {
+    "champion": [
+      {
+        "week": 9,
+        "p_at_k": 0.3,
+        "hits": 3,
+        "q90_loss": 1.0860473827135146,
+        "rmse": 5.303272233937013,
+        "logloss": 0.1255515935741137,
+        "n": 305,
+        "breakouts": 13,
+        "wr_missed_out20": 3,
+        "rb_missed_out20": 1
+      },
+      {
+        "week": 10,
+        "p_at_k": 0.6,
+        "hits": 6,
+        "q90_loss": 1.2777051352096074,
+        "rmse": 6.161309921526697,
+        "logloss": 0.13274432409310818,
+        "n": 298,
+        "breakouts": 16,
+        "wr_missed_out20": 4,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 11,
+        "p_at_k": 0.5,
+        "hits": 5,
+        "q90_loss": 1.1714115807448153,
+        "rmse": 5.435639847002782,
+        "logloss": 0.1648708547712158,
+        "n": 273,
+        "breakouts": 15,
+        "wr_missed_out20": 6,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 12,
+        "p_at_k": 0.8,
+        "hits": 8,
+        "q90_loss": 1.1005261843105907,
+        "rmse": 5.717427906720739,
+        "logloss": 0.12733308494290016,
+        "n": 354,
+        "breakouts": 18,
+        "wr_missed_out20": 4,
+        "rb_missed_out20": 4
+      },
+      {
+        "week": 13,
+        "p_at_k": 0.1,
+        "hits": 1,
+        "q90_loss": 1.0864912985921429,
+        "rmse": 5.406207943774269,
+        "logloss": 0.17304764732799835,
+        "n": 313,
+        "breakouts": 16,
+        "wr_missed_out20": 7,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 14,
+        "p_at_k": 0.5,
+        "hits": 5,
+        "q90_loss": 1.0398072456813934,
+        "rmse": 5.4073576661393945,
+        "logloss": 0.14356165218396186,
+        "n": 314,
+        "breakouts": 17,
+        "wr_missed_out20": 4,
+        "rb_missed_out20": 1
+      }
+    ],
+    "champion+def_injury_boost": [
+      {
+        "week": 9,
+        "p_at_k": 0.4,
+        "hits": 4,
+        "q90_loss": 1.0921671406314533,
+        "rmse": 5.307745019781524,
+        "logloss": 0.12361854074350494,
+        "n": 305,
+        "breakouts": 13,
+        "wr_missed_out20": 3,
+        "rb_missed_out20": 1
+      },
+      {
+        "week": 10,
+        "p_at_k": 0.6,
+        "hits": 6,
+        "q90_loss": 1.273116737815254,
+        "rmse": 6.174897598803779,
+        "logloss": 0.1347261439145785,
+        "n": 298,
+        "breakouts": 16,
+        "wr_missed_out20": 3,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 11,
+        "p_at_k": 0.5,
+        "hits": 5,
+        "q90_loss": 1.1731433623415826,
+        "rmse": 5.444617894360041,
+        "logloss": 0.1680105176635347,
+        "n": 273,
+        "breakouts": 15,
+        "wr_missed_out20": 6,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 12,
+        "p_at_k": 0.8,
+        "hits": 8,
+        "q90_loss": 1.1152693256311335,
+        "rmse": 5.693745050594563,
+        "logloss": 0.12477740488978536,
+        "n": 354,
+        "breakouts": 18,
+        "wr_missed_out20": 4,
+        "rb_missed_out20": 4
+      },
+      {
+        "week": 13,
+        "p_at_k": 0.2,
+        "hits": 2,
+        "q90_loss": 1.0901761248567567,
+        "rmse": 5.425476107228965,
+        "logloss": 0.17534155359503667,
+        "n": 313,
+        "breakouts": 16,
+        "wr_missed_out20": 7,
+        "rb_missed_out20": 3
+      },
+      {
+        "week": 14,
+        "p_at_k": 0.6,
+        "hits": 6,
+        "q90_loss": 1.0388527590163674,
+        "rmse": 5.40622981215693,
+        "logloss": 0.14219642871846275,
+        "n": 314,
+        "breakouts": 17,
+        "wr_missed_out20": 4,
+        "rb_missed_out20": 1
+      }
+    ]
+  },
+  "rows": 1857,
+  "unique_player_game_team": 1826,
+  "distinct_top_calls": 59,
+  "point_in_time_validated": false,
+  "untouched_holdout": false,
+  "projection_ready": false,
+  "production_weight": 0.0
+}
