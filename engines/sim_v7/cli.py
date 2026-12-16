@@ -699,6 +699,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 ghost6_recall=ghost6_recall_receipt,
                 execution_class=("AUDIT_ONLY" if recall_mode == "audit" else "RESEARCH_ONLY"),
                 production_eligible=False)
+    MI.attach_recalled_research(matchup_report, ghost6_recall_receipt, cfg["home"], cfg["away"])
     MI.attach_sim_projections(matchup_report, unconditional_records, ctxs)
     advanced={}
     for team,ctx in ctxs.items():

@@ -14,7 +14,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from ghost6.core import ROOT, Ghost6Error, content_hash, iso
+from ghost6.core import ROOT, Ghost6Error, content_hash, iso, later, git_last_commit_time
 
 TEAM = r"(ARI|ATL|BAL|BUF|CAR|CHI|CIN|CLE|DAL|DEN|DET|GB|HOU|IND|JAX|KC|LA|LAC|LV|MIA|MIN|NE|NO|NYG|NYJ|PHI|PIT|SEA|SF|TB|TEN|WAS)"
 INTAKE_SCHEMA = "research_intake_not_native_ledger"
@@ -206,6 +206,68 @@ def saints_lesson(doc291: dict, *, available_at: str, source_ref: str) -> dict:
     }
 
 
+RECONCILED_INTAKES = [
+    "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+]
+
+
+def ingest_reconciled_intakes(store) -> dict:
+    """Import reconciled research as quarantined context, never as numerical weights."""
+    report = {"files": [], "records_created": 0, "records_known": 0}
+    for path in RECONCILED_INTAKES:
+        file = ROOT / path
+        if not file.exists():
+            report["files"].append({"path": path, "status": "missing"})
+            continue
+        doc = json.loads(file.read_text(encoding="utf-8"))
+        if (doc.get("schema_version") != "research_intake_reconciled_v1"
+                or doc.get("forecast_status") != "research_only"
+                or doc.get("numerical_weight") != 0):
+            raise Ghost6Error(f"{path}: invalid reconciled intake", code="INTAKE_INVALID")
+        commit_time = git_last_commit_time(path)
+        if not commit_time:
+            report["files"].append({"path": path, "status": "commit_time_unavailable"})
+            continue
+        notes = doc.get("notes")
+        if not isinstance(notes, list) or not doc.get("created_at_utc") or not doc.get("source_cutoff_utc"):
+            raise Ghost6Error(f"{path}: missing provenance", code="INTAKE_INVALID")
+        items, seen = [], set()
+        for note in notes:
+            ident = note.get("id")
+            teams = note.get("teams")
+            if (not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9-]+", ident)
+                    or ident in seen or note.get("status") != "research_only"
+                    or not isinstance(teams, list) or not teams
+                    or any(not isinstance(t, str) or not re.fullmatch(TEAM, t) for t in teams)
+                    or not note.get("claim") or not note.get("verified_finding")
+                    or not note.get("caveats") or not note.get("available_at")):
+                raise Ghost6Error(f"{path}: invalid or duplicate note {ident!r}", code="INTAKE_INVALID")
+            seen.add(ident)
+            available = iso(later(doc["created_at_utc"], doc["source_cutoff_utc"],
+                                  doc.get("updated_at_utc"), note["available_at"], commit_time))
+            body = {"intake_id": ident, "source_type": "reconciled_research_intake_v1",
+                    "teams": teams, "mechanism": note["claim"],
+                    "supporting_evidence": note["verified_finding"], "caveats": note["caveats"],
+                    "validation_status": "unvalidated_recall_only", "activation_status": "quarantined",
+                    "numeric_weight": 0, "mandatory_recall": False, "source_ref": path,
+                    "content_hash": content_hash(note)}
+            key = f"intake:{ident}"
+            # A shallow checkout can report a newer commit for an unchanged file.
+            # Keep the first recorded availability and avoid re-ingesting identical evidence.
+            existing = store.query("external_lesson", key=key)
+            if any(row["body"].get("source_ref") == path
+                   and row["body"].get("content_hash") == body["content_hash"] for row in existing):
+                report["records_known"] += 1
+                continue
+            items.append(("external_lesson", key, body, available))
+        written = store.put_many(items)
+        created = sum(row["created"] for row in written)
+        report["records_created"] += created
+        report["records_known"] += len(written) - created
+        report["files"].append({"path": path, "status": "ingested", "items": len(notes)})
+    return report
+
+
 def ingest_known_intakes(store) -> dict:
     """Ingest PR #290/#291 intake from their git branches. Idempotent."""
     report = {"files": [], "records_created": 0, "records_known": 0}
@@ -252,6 +314,10 @@ def ingest_known_intakes(store) -> dict:
     report["files"] += local["files"]
     report["records_created"] += local["records_created"]
     report["records_known"] += local["records_known"]
+    reconciled = ingest_reconciled_intakes(store)
+    report["reconciled"] = reconciled
+    report["records_created"] += reconciled["records_created"]
+    report["records_known"] += reconciled["records_known"]
     return report
 
 
@@ -259,6 +325,13 @@ def external_lessons_for(store, teams, as_of) -> list[dict]:
     out = []
     for key in store.keys("external_lesson", as_of=as_of):
         rec = store.latest("external_lesson", key, as_of=as_of)
+        if rec is None:
+            continue
+        if rec["body"].get("source_type") == "reconciled_research_intake_v1":
+            known = store.query("external_lesson", key=key, as_of=as_of, known_by=as_of)
+            if not known:
+                continue
+            rec = known[-1]
         b = rec["body"]
         scope_team = (b.get("scope") or {}).get("team")
         lesson_teams = set(b.get("teams") or []) | ({scope_team} if scope_team else set())

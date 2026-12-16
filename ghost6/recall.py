@@ -80,7 +80,8 @@ def _native_lessons(store, game, as_of):
 
 
 def _external(store, game, as_of):
-    from ghost6.intake import external_lessons_for
+    from ghost6.intake import external_lessons_for, ingest_reconciled_intakes
+    ingest_reconciled_intakes(store)
     out = []
     for rec in external_lessons_for(store, game.teams, as_of):
         b = rec["body"]
@@ -88,6 +89,9 @@ def _external(store, game, as_of):
                     "mandatory": bool(b.get("mandatory_recall")), "validation_status": b.get("validation_status"),
                     "activation_status": b.get("activation_status"), "numeric_weight": b.get("numeric_weight", 0),
                     "corrected_distinction": b.get("corrected_distinction"), "source_ref": b.get("source_ref"),
+                    "supporting_evidence": b.get("supporting_evidence"), "caveats": b.get("caveats"),
+                    "source_type": b.get("source_type"), "intake_id": b.get("intake_id"),
+                    "teams": b.get("teams", []),
                     "rid": rec["rid"]})
     return out
 

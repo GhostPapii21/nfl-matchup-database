@@ -25,6 +25,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from engines import defense_role_memory as DRM
 from engines import usage_reliance as UR
@@ -39,13 +40,49 @@ def _sched(season):
     return [r for r in csv.DictReader(open(f, newline="")) if r["season"] == str(season)]
 
 
-def intake_notes(teams):
+def _timestamp(value):
+    """Parse an aware timestamp. Missing or naive timestamps cannot prove availability."""
+    try:
+        parsed = value if isinstance(value, datetime) else datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return None
+        return parsed.astimezone(timezone.utc)
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def kickoff_from_schedule(row):
+    """nflverse gameday and gametime are Eastern local schedule values."""
+    if not row:
+        raise ValueError("game missing from schedule")
+    try:
+        local = datetime.fromisoformat(f"{row['gameday']}T{row['gametime']}")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("schedule kickoff unavailable") from exc
+    if local.tzinfo is not None:
+        raise ValueError("schedule kickoff must be Eastern local time")
+    return local.replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
+
+
+def intake_notes(teams, as_of_ts=None):
+    """Recall only notes whose recorded availability and source cutoffs precede the cutoff."""
+    cutoff = _timestamp(as_of_ts)
+    if cutoff is None:
+        return []
     notes = []
+    availability_keys = ("available_at", "created_at_utc", "reconciled_at")
+    time_keys = availability_keys + ("updated_at_utc", "source_cutoff_utc")
     for f in sorted(INTAKE.glob("*.json")):
         d = json.loads(f.read_text())
         for n in d.get("notes", []):
-            if set(n.get("teams", [])) & set(teams):
-                notes.append({**n, "source_file": str(f.relative_to(ROOT))})
+            if not set(n.get("teams", [])) & set(teams):
+                continue
+            if not any(obj.get(k) for obj in (d, n) for k in availability_keys):
+                continue
+            stamps = [_timestamp(obj[k]) for obj in (d, n) for k in time_keys if obj.get(k)]
+            if not stamps or any(t is None or t >= cutoff for t in stamps):
+                continue
+            notes.append({**n, "source_file": str(f.relative_to(ROOT))})
     return notes
 
 
@@ -57,7 +94,7 @@ def qb_continuity(pbp, team, week):
             "note": "starter for this week comes from inactives / the pregame packet; this is the recent history"}
 
 
-def recall_game(gid, season, week, cards, roles, rel, pbp):
+def recall_game(gid, season, week, cards, roles, rel, pbp, as_of_ts=None):
     _s, _w, away, home = gid.split("_")
     sides = []
     for off, de in ((away, home), (home, away)):
@@ -75,7 +112,7 @@ def recall_game(gid, season, week, cards, roles, rel, pbp):
             "defense_late_and_end_zone": rel["defenses"][de],
             "qb_continuity": qb_continuity(pbp, off, week),
         })
-    notes = intake_notes([away, home])
+    notes = intake_notes([away, home], as_of_ts)
     return {"game_id": gid, "week": week, "sides": sides, "research_intake": notes}
 
 
@@ -127,23 +164,30 @@ def main(argv=None):
     from postgame_review.pbp_log import load_season
     pbp = load_season(a.season, columns=sorted(set(DRM.PBP_COLS + UR.COLS + ["qb_dropback", "passer_player_name"])))
     pbp = pbp[pbp.week < a.week]
-    games = a.games or [r["game_id"] for r in _sched(a.season) if r["week"] == str(a.week) and r.get("game_type", "REG") == "REG"]
+    schedule = _sched(a.season)
+    by_id = {row["game_id"]: row for row in schedule}
+    games = a.games or [r["game_id"] for r in schedule if r["week"] == str(a.week) and r.get("game_type", "REG") == "REG"]
     upcoming = [(t, a.week) for g in games for t in g.split("_")[2:]]
     cards, roles, _lines = DRM.build(a.season, a.week - 1, pbp=pbp, upcoming=upcoming)
     rel = UR.build(a.season, a.week - 1, pbp=pbp)
     od = OUT / f"{a.season}_wk{a.week:02d}"
     od.mkdir(parents=True, exist_ok=True)
-    snap = hashlib.sha256(json.dumps([cards, rel], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    base_snap = hashlib.sha256(json.dumps([cards, rel], sort_keys=True, default=str).encode()).hexdigest()
     failed = 0
     for gid in games:
+        kickoff = cutoff = None
         try:
-            r = recall_game(gid, a.season, a.week, cards, roles, rel, pbp)
+            kickoff = kickoff_from_schedule(by_id.get(gid))
+            cutoff = min(datetime.now(timezone.utc), kickoff)
+            r = recall_game(gid, a.season, a.week, cards, roles, rel, pbp, cutoff)
             status = "RECALLED"
         except Exception as e:  # noqa: BLE001 - fail closed with the reason on the receipt
             r, status = {"game_id": gid, "sides": [], "research_intake": [], "error": f"{type(e).__name__}: {e}"}, "RECALL_FAILED"
             failed += 1
         r["receipt"] = {"status": status, "recalled_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        "memory_snapshot_id": snap, "cards_as_of_week": cards["as_of_week"], "reliance_as_of_week": rel["as_of_week"],
+                        "memory_snapshot_id": hashlib.sha256(json.dumps([base_snap, r["research_intake"]], sort_keys=True, default=str).encode()).hexdigest()[:16],
+                        "kickoff_utc": kickoff.isoformat() if kickoff else None,
+                        "intake_cutoff_utc": cutoff.isoformat() if cutoff else None, "cards_as_of_week": cards["as_of_week"], "reliance_as_of_week": rel["as_of_week"],
                         "evidence_cutoff": f"games before week {a.week}", "lessons_recalled": sum(len(s["defense_role_recall"]["recalled"]) for s in r["sides"]),
                         "lessons_rejected": sum(len(s["defense_role_recall"]["rejected"]) for s in r["sides"]),
                         "intake_notes": len(r["research_intake"]), "numeric_adjustments_applied": 0}
