@@ -163,3 +163,7 @@ The GR research-only inactive redistribution path was repaired after a diagnosti
 The targeted suite passed 17 tests covering role audits, native reasoning recall, chronology, personnel workloads and GR redistribution. The native CLI ran at the two revisions recorded in the audit. The archive files contain native distribution summaries and execution receipts, not every individual trial. No live market price or player-specific coverage assignment was certified.
 
 Use the bundled repository environment and the protected entry point `python -m engines.sim_v7.cli run --game 2026_15_SF_LAC --n 100000 --seed 20261129 --as-of <pre-kickoff-UTC> --out <new-output-directory>`. For a replay of the archived recall, initialize an isolated `GHOST6_STATE_DIR` and ingest the reconciled research through `ghost6.intake.ingest_reconciled_intakes` before the cutoff. The memory record-time guard intentionally excludes later backfills from earlier forecasts. Personnel JSON is embedded in the audit; pass it with `--personnel` for scenario runs. Reproducing the historical receipt IDs requires the original memory snapshot and timestamp.
+
+## Additional methods
+
+[Spatial and DOOE execution results](additional_methods_report.md) include native output bundles, invariants and a cross-method comparison.
