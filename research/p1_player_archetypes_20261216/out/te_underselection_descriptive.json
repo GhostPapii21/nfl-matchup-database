@@ -1,0 +1,188 @@
+{
+ "label": "Descriptive only. 2026 wk9-14 is the tuning set (in-sample).",
+ "breakouts_wk9_14_by_pos_relevant_players": {
+  "RB": {
+   "size": 380,
+   "sum": 38,
+   "mean": 0.1
+  },
+  "TE": {
+   "size": 331,
+   "sum": 6,
+   "mean": 0.018
+  },
+  "WR": {
+   "size": 608,
+   "sum": 51,
+   "mean": 0.084
+  }
+ },
+ "breakout_rate_given_prior_tgt_share_ge_20pct": {
+  "TE": {
+   "size": 25,
+   "sum": 2,
+   "mean": 0.08
+  },
+  "WR": {
+   "size": 151,
+   "sum": 33,
+   "mean": 0.219
+  }
+ },
+ "rec_yds_p90_given_prior_tgt_share_ge_20pct": {
+  "TE": 71.2,
+  "WR": 145.0
+ },
+ "games_over_110_rec_yds_wk1_14": {
+  "RB": 2,
+  "TE": 8,
+  "WR": 87
+ },
+ "games_ppr_over_22_wk1_14": {
+  "RB": 87,
+  "TE": 26,
+  "WR": 108
+ },
+ "te_with_prior_tgt_share_ge_20pct_per_week_wk9_14": 4.17,
+ "te_breakouts_wk9_14": [
+  {
+   "week": 9,
+   "player": "Darren Waller",
+   "team": "CAR",
+   "prior_tgt_share": 0.104,
+   "rec_yds": 90.0,
+   "A_primary_volume": 0.53,
+   "A_vertical_seam_dest": 0.617,
+   "A_red_zone": 0.624
+  },
+  {
+   "week": 9,
+   "player": "Brock Bowers",
+   "team": "LV",
+   "prior_tgt_share": 0.252,
+   "rec_yds": 111.0,
+   "A_primary_volume": 0.843,
+   "A_vertical_seam_dest": 0.841,
+   "A_red_zone": 0.803
+  },
+  {
+   "week": 10,
+   "player": "Isaiah Likely",
+   "team": "NYG",
+   "prior_tgt_share": 0.246,
+   "rec_yds": 127.0,
+   "A_primary_volume": 0.833,
+   "A_vertical_seam_dest": 0.73,
+   "A_red_zone": 0.807
+  },
+  {
+   "week": 11,
+   "player": "Travis Kelce",
+   "team": "KC",
+   "prior_tgt_share": 0.171,
+   "rec_yds": 74.0,
+   "A_primary_volume": 0.777,
+   "A_vertical_seam_dest": 0.738,
+   "A_red_zone": 0.404
+  },
+  {
+   "week": 14,
+   "player": "Travis Kelce",
+   "team": "KC",
+   "prior_tgt_share": 0.178,
+   "rec_yds": 100.0,
+   "A_primary_volume": 0.809,
+   "A_vertical_seam_dest": 0.825,
+   "A_red_zone": 0.491
+  },
+  {
+   "week": 14,
+   "player": "Tommy Tremble",
+   "team": "CAR",
+   "prior_tgt_share": 0.107,
+   "rec_yds": 87.0,
+   "A_primary_volume": 0.572,
+   "A_vertical_seam_dest": 0.35,
+   "A_red_zone": 0.552
+  }
+ ],
+ "candidate_3160_precision_recall_by_pos_in_sample": {
+  "WR": {
+   "selected": 28,
+   "hits": 13,
+   "precision": 0.464,
+   "unselected_breakouts": 37,
+   "recall": 0.26
+  },
+  "RB": {
+   "selected": 32,
+   "hits": 18,
+   "precision": 0.562,
+   "unselected_breakouts": 20,
+   "recall": 0.474
+  },
+  "TE": {
+   "selected": 0,
+   "hits": 0,
+   "precision": null,
+   "unselected_breakouts": 6,
+   "recall": 0.0
+  }
+ },
+ "candidate_3160_te_breakout_ranks": [
+  {
+   "week": 9,
+   "team": "LV",
+   "name": "Brock Bowers",
+   "rank": 17.0,
+   "rank_market_edge": 9.0,
+   "ppr": 22.3
+  },
+  {
+   "week": 9,
+   "team": "CAR",
+   "name": "Darren Waller",
+   "rank": 147.0,
+   "rank_market_edge": 107.0,
+   "ppr": 23.0
+  },
+  {
+   "week": 10,
+   "team": "NYG",
+   "name": "Isaiah Likely",
+   "rank": 43.0,
+   "rank_market_edge": 68.0,
+   "ppr": 27.7
+  },
+  {
+   "week": 11,
+   "team": "KC",
+   "name": "Travis Kelce",
+   "rank": 81.0,
+   "rank_market_edge": 62.0,
+   "ppr": 25.4
+  },
+  {
+   "week": 14,
+   "team": "KC",
+   "name": "Travis Kelce",
+   "rank": 49.0,
+   "rank_market_edge": 55.0,
+   "ppr": 23.0
+  },
+  {
+   "week": 14,
+   "team": "CAR",
+   "name": "Tommy Tremble",
+   "rank": 99.0,
+   "rank_market_edge": 143.0,
+   "ppr": 25.7
+  }
+ ],
+ "mechanisms_observed": [
+  "Same breakout bar for TE and WR (110 rec yds or 22 PPR) while TE target volume is lower, so TE base rate is lower and a logistic model with is_te learns a negative TE intercept.",
+  "Few TEs carry a 20%+ prior target share in any week, so few TEs reach the top-10 probability band.",
+  "4 of the 6 TE breakouts in wk9-14 had a pregame vertical_seam_dest score >= 0.73 (see te_breakouts_wk9_14); small n, in-sample.",
+  "Low false positives at TE are an artifact of zero TE selections; TE recall is the relevant measure."
+ ]
+}
