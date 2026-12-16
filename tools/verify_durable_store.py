@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -40,11 +41,44 @@ def _hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16] if Path(path).exists() else None
 
 
+def original_grade_telemetry(ledger):
+    """Fingerprint the original-grade inventory separately from proxy grades.
+
+    Values here are observations only. The historical continuity gate is
+    count-based and does not prove identical grade inventory or durable replay.
+    """
+    key = "original_forecast_grades"
+    result = {key + "_count": None, key + "_sha256": None, key + "_status": "MISSING"}
+    if key not in ledger:
+        return result
+    rows = ledger[key]
+    if not isinstance(rows, list):
+        return result | {key + "_status": "MALFORMED"}
+    seen = set()
+    for row in rows:
+        ident = row.get("grade_id") if isinstance(row, dict) else None
+        if (not isinstance(ident, str) or not re.fullmatch(r"[a-f0-9]{64}", ident)
+                or not isinstance(row.get("content_hash"), str)
+                or not re.fullmatch(r"[a-f0-9]{64}", row["content_hash"])):
+            return result | {key + "_status": "MALFORMED"}
+        if ident in seen:
+            return result | {key + "_status": "DUPLICATE"}
+        seen.add(ident)
+    try:
+        normalized = json.dumps(sorted(rows, key=lambda row: row["grade_id"]),
+                                sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError):
+        return result | {key + "_status": "MALFORMED"}
+    return {key + "_count": len(rows), key + "_sha256": hashlib.sha256(normalized.encode("utf-8")).hexdigest(),
+            key + "_status": "OK" if rows else "EMPTY"}
+
+
 def snapshot():
     led = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
     st = json.loads(STATES.read_text()) if STATES.exists() else {}
     return {"ledger_lessons": len(led.get("lessons", [])), "ledger_grades": len(led.get("grades", [])), "ledger_hash": _hash(LEDGER),
-            "games_tracked": len(st.get("games", {})), "game_states_hash": _hash(STATES)}
+            "games_tracked": len(st.get("games", {})), "game_states_hash": _hash(STATES),
+            **original_grade_telemetry(led)}
 
 
 def load():
