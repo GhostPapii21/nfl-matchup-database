@@ -200,7 +200,7 @@ def build_week(season: int, week: int, params: dict | None = None, live: bool = 
                 r["ctx_opp_ypt_outside_rel"] = sv("nfl-coverage-stats-by-position", dfn, "ypt_allowed_outside") / lg_ypt.get("ypt_allowed_outside", np.nan)
                 mid = float(p[[1, 4, 7, 10]].sum())          # share of his targets in the middle lane (slot proxy)
                 r["ctx_mid_lane_share"] = mid
-                r["ctx_slot_outside_fit"] = (mid * r["ctx_opp_ypt_slot_rel"] + (1 - mid) * r["ctx_opp_ypt_outside_rel"]) if pos == "WR" else np.nan
+                r["ctx_slot_outside_fit"] = np.nan  # pre-snap alignment is unavailable
                 r["ctx_opp_pressure"] = sv("nfl-defensive-line-stats", dfn, "pressure_rate") / 100
                 r["ctx_snapshot"] = snap.get("_pulled_utc")
             elif cov is not None and dfn in cov.index:

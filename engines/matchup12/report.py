@@ -119,6 +119,9 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
     frozen["champion"] = champ["version"]
     frozen.to_csv(os.path.join(lp.dir, "weeks", f"pregame_w{week:02d}.csv"), index=False)
 
+    from .compatibility import packet
+    with open(os.path.join(out, "compatibility.json"), "w") as handle:
+        json.dump(packet(season, week, qb_override), handle, allow_nan=False)
     games = data.schedule_week(season, week)
     slate = [f"# Week {week} pre-game matchup engine ({season})", "",
              f"Champion {champ['version']} ({champ['tag']}). Static baseline {base['version']}. "
@@ -184,8 +187,8 @@ def build(season, week, weather_path=None, qb_override=None, out=None, state=Non
                       f"{dfn} blitz rate {_f(pl.opp_blitz_rate.iloc[0] if len(pl) else np.nan, pct=True)}, light box (<=6) rate "
                       f"{_f(pl.opp_light_box_rate.iloc[0] if len(pl) else np.nan, pct=True)} (FTN, weeks 1-{week - 1}).", ""]
         lines += ["*context only (Sharp season snapshot, not validated walk-forward, not in the model). slot/outside fit = "
-                  "his middle-lane target share x opp slot YPT + the rest x opp outside YPT, vs league (1.00); the middle "
-                  "lane stands in for slot alignment, which no free source has per player.", "",
+                  "unavailable without measured pre-snap alignment. The middle "
+                  "lane describes target destination.", "",
                   "Not in the data: routes run, route participation / YPRR, pre-snap alignment (wide/slot/inline/backfield), "
                   "2026 per-play coverage and time to throw. Player 'route profile' = where his targets landed."]
         with open(os.path.join(out, f"{gid}.md"), "w") as f:
