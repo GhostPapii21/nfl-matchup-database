@@ -36,3 +36,29 @@ def historical_dashboard_board(monkeypatch):
         monkeypatch.setattr(cli, "open", read, raising=False)
         return json.loads(raw)
     return serve
+
+
+FIXTURES = Path(__file__).with_name("fixtures")
+
+@pytest.fixture
+def week14_history(monkeypatch):
+    from engines.sim_v7 import lesson_draw, pregame_packet
+
+    ledger = FIXTURES / "week14_historical_defense_ledger.json"
+    card = FIXTURES / "week14_historical_team_cards.json"
+    cards = {r["team"]: r for r in json.loads(card.read_text())["teams"]}
+    # Minimal synthetic packet contract. This isn't an original forecast.
+    def board(game_id):
+        return {
+            "game": {"game_id": game_id, "listed_qbs": {"MIN": "Kirk Cousins", "NE": "Tommy DeVito"}},
+            "weather": {"kickoff_utc": "2026-12-11T01:15:00+00:00"},
+            "sides": {"MIN_vs_NE": {}, "NE_vs_MIN": {}},
+        }
+
+    def recall_defenses(*args, **kwargs):
+        return lesson_draw.recall_defenses(*args, card_path=card, **kwargs)
+
+    monkeypatch.setattr(pregame_packet, "_board", board)
+    monkeypatch.setattr(pregame_packet, "_cards", lambda: cards)
+    monkeypatch.setattr(pregame_packet, "recall_defenses", recall_defenses)
+    return ledger, card
