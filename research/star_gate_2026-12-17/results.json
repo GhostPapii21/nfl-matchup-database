@@ -1,0 +1,1348 @@
+{
+ "rows": 8873,
+ "seasons": [
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "train": [
+  2022,
+  2023,
+  2024
+ ],
+ "test": [
+  2025,
+  2026
+ ],
+ "base": [
+  "l_tgt",
+  "l_yds",
+  "implied",
+  "team_pass",
+  "l_ex",
+  "g80_pg"
+ ],
+ "bar": ", written before any result was seen (the repo's rule from research/star_review_2026-11-23, plus two guards):\n  A. the candidate's coefficient has |z| >= 2 when fitted on 2022-2024;\n  B. held-out 2025-2026 (weights fitted on 2022-2024 only): log loss AND Brier both improve;\n  C. forward by season (fit on all earlier seasons, test 2023, 2024, 2025, 2026): log loss improves in at least 3 of 4;\n  D. paired bootstrap over game weeks: the 95% interval of the held-out log-loss gain excludes zero.\n  KEEP = A and B and C and D.  PROMISING = A and B and C but not D.  Everything else is dropped.\nWith about 30 candidates, one or two will pass A by chance, which is why C and D are required.",
+ "base_heldout": {
+  "logloss": 0.2638581853148479,
+  "brier": 0.07723399992939094,
+  "auc": 0.8169210461183072
+ },
+ "candidates": [
+  {
+   "candidate": "ngs_air_share",
+   "what": "NGS share of intended air yards",
+   "coverage": 0.794,
+   "rows_test": 2438,
+   "z_train_fit": 2.43,
+   "coef_per_sd": 0.1652,
+   "base": {
+    "logloss": 0.31859,
+    "brier": 0.09445,
+    "auc": 0.77868
+   },
+   "with": {
+    "logloss": 0.31741,
+    "brier": 0.09407,
+    "auc": 0.78059
+   },
+   "logloss_gain": 0.00118,
+   "gain_ci95": [
+    -0.00037,
+    0.00267
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00046,
+    "2024": 0.00113,
+    "2025": 0.00087,
+    "2026": 0.00165
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": true,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "PROMISING"
+  },
+  {
+   "candidate": "opp_pos_ypg",
+   "what": "opponent yards a game to his position",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 2.91,
+   "coef_per_sd": 0.2274,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26279,
+    "brier": 0.0769,
+    "auc": 0.81857
+   },
+   "logloss_gain": 0.00107,
+   "gain_ci95": [
+    -0.0002,
+    0.00225
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00087,
+    "2024": 0.00109,
+    "2025": 0.00083,
+    "2026": 0.00144
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": true,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "PROMISING"
+  },
+  {
+   "candidate": "is_te",
+   "what": "tight end",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -2.1,
+   "coef_per_sd": -0.1512,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.2632,
+    "brier": 0.07709,
+    "auc": 0.81815
+   },
+   "logloss_gain": 0.00066,
+   "gain_ci95": [
+    -0.00028,
+    0.00159
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00033,
+    "2024": 0.0007,
+    "2025": 5e-05,
+    "2026": 0.00148
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": true,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "PROMISING"
+  },
+  {
+   "candidate": "air_share",
+   "what": "share of team air yards",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 1.8,
+   "coef_per_sd": 0.1409,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26296,
+    "brier": 0.07701,
+    "auc": 0.81874
+   },
+   "logloss_gain": 0.0009,
+   "gain_ci95": [
+    5e-05,
+    0.00174
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00041,
+    "2024": 0.00039,
+    "2025": 0.00082,
+    "2026": 0.00118
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": true
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "sep_x_deep",
+   "what": "separation x deep share",
+   "coverage": 0.794,
+   "rows_test": 2438,
+   "z_train_fit": -1.25,
+   "coef_per_sd": -0.0733,
+   "base": {
+    "logloss": 0.31859,
+    "brier": 0.09445,
+    "auc": 0.77868
+   },
+   "with": {
+    "logloss": 0.31787,
+    "brier": 0.0943,
+    "auc": 0.7807
+   },
+   "logloss_gain": 0.00071,
+   "gain_ci95": [
+    -1e-05,
+    0.00137
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00065,
+    "2024": -0.00093,
+    "2025": 0.00016,
+    "2026": 0.00156
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "adot",
+   "what": "average depth of target",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 1.25,
+   "coef_per_sd": 0.0809,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26322,
+    "brier": 0.07711,
+    "auc": 0.81842
+   },
+   "logloss_gain": 0.00063,
+   "gain_ci95": [
+    0.00016,
+    0.00112
+   ],
+   "folds_logloss_gain": {
+    "2023": 3e-05,
+    "2024": 0.00024,
+    "2025": 0.00052,
+    "2026": 0.00102
+   },
+   "folds_won": "4/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": true
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ngs_sep",
+   "what": "NGS average separation",
+   "coverage": 0.794,
+   "rows_test": 2438,
+   "z_train_fit": -1.69,
+   "coef_per_sd": -0.1112,
+   "base": {
+    "logloss": 0.31859,
+    "brier": 0.09445,
+    "auc": 0.77868
+   },
+   "with": {
+    "logloss": 0.3181,
+    "brier": 0.09435,
+    "auc": 0.78045
+   },
+   "logloss_gain": 0.00048,
+   "gain_ci95": [
+    -0.00037,
+    0.00128
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00025,
+    "2024": 0.00047,
+    "2025": -0.00015,
+    "2026": 0.00126
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "cold",
+   "what": "32 F or colder outdoors",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.01,
+   "coef_per_sd": -0.0511,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26367,
+    "brier": 0.07718,
+    "auc": 0.81748
+   },
+   "logloss_gain": 0.00018,
+   "gain_ci95": [
+    -0.00024,
+    0.00069
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00021,
+    "2024": 0.00012,
+    "2025": 0.00034,
+    "2026": -8e-05
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "deep_rate",
+   "what": "share of targets 20+ air yards (deep share)",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 0.9,
+   "coef_per_sd": 0.0557,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26369,
+    "brier": 0.07723,
+    "auc": 0.81732
+   },
+   "logloss_gain": 0.00017,
+   "gain_ci95": [
+    -0.00011,
+    0.00044
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.0001,
+    "2024": -1e-05,
+    "2025": 0.00014,
+    "2026": 0.00024
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ex20_rate",
+   "what": "his rate of 20+ yard catches per target",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.8,
+   "coef_per_sd": -0.0675,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26379,
+    "brier": 0.07717,
+    "auc": 0.81691
+   },
+   "logloss_gain": 7e-05,
+   "gain_ci95": [
+    -0.0003,
+    0.0004
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00188,
+    "2024": 6e-05,
+    "2025": 0.00013,
+    "2026": -6e-05
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "qb_new",
+   "what": "starting QB changed",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.49,
+   "coef_per_sd": -0.0269,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.2638,
+    "brier": 0.07722,
+    "auc": 0.81692
+   },
+   "logloss_gain": 6e-05,
+   "gain_ci95": [
+    -0.00022,
+    0.00035
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00019,
+    "2024": -0.00046,
+    "2025": 4e-05,
+    "2026": 8e-05
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "air_x_opp20",
+   "what": "air share x opponent 20+ allowance",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.34,
+   "coef_per_sd": -0.1133,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26381,
+    "brier": 0.0773,
+    "auc": 0.81746
+   },
+   "logloss_gain": 5e-05,
+   "gain_ci95": [
+    -0.00055,
+    0.00065
+   ],
+   "folds_logloss_gain": {
+    "2023": -4e-05,
+    "2024": 0.00023,
+    "2025": 0.00022,
+    "2026": -0.00028
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ex20_l3",
+   "what": "20+ yard catches, last 3 games",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.73,
+   "coef_per_sd": -0.036,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26381,
+    "brier": 0.07716,
+    "auc": 0.81669
+   },
+   "logloss_gain": 4e-05,
+   "gain_ci95": [
+    -0.00035,
+    0.00041
+   ],
+   "folds_logloss_gain": {
+    "2023": -3e-05,
+    "2024": -0.00037,
+    "2025": 5e-05,
+    "2026": 4e-05
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "opp_ypa",
+   "what": "opponent pass yards per attempt vs league",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.08,
+   "coef_per_sd": -0.078,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26382,
+    "brier": 0.07723,
+    "auc": 0.81686
+   },
+   "logloss_gain": 4e-05,
+   "gain_ci95": [
+    -0.00036,
+    0.00039
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00052,
+    "2024": 1e-05,
+    "2025": 4e-05,
+    "2026": 4e-05
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": true,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "own_pace",
+   "what": "team plays per game",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.04,
+   "coef_per_sd": -0.0019,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26387,
+    "brier": 0.07724,
+    "auc": 0.81691
+   },
+   "logloss_gain": -2e-05,
+   "gain_ci95": [
+    -3e-05,
+    -0.0
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00023,
+    "2024": -0.00094,
+    "2025": -2e-05,
+    "2026": -4e-05
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "deep_x_opp20",
+   "what": "deep share x opponent 20+ allowance",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.6,
+   "coef_per_sd": -0.0538,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26387,
+    "brier": 0.07726,
+    "auc": 0.81707
+   },
+   "logloss_gain": -2e-05,
+   "gain_ci95": [
+    -0.00027,
+    0.00022
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00058,
+    "2024": -0.00012,
+    "2025": -0.0,
+    "2026": -4e-05
+   },
+   "folds_won": "0/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "windy",
+   "what": "wind 15+ mph outdoors",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 0.11,
+   "coef_per_sd": 0.0049,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.2639,
+    "brier": 0.07725,
+    "auc": 0.81686
+   },
+   "logloss_gain": -4e-05,
+   "gain_ci95": [
+    -0.0001,
+    1e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": 2e-05,
+    "2024": -0.00012,
+    "2025": -7e-05,
+    "2026": 1e-05
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "team_db_pg",
+   "what": "team dropbacks per game",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.67,
+   "coef_per_sd": -0.0664,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26393,
+    "brier": 0.0772,
+    "auc": 0.81652
+   },
+   "logloss_gain": -7e-05,
+   "gain_ci95": [
+    -0.00034,
+    0.00023
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.0002,
+    "2024": -0.00014,
+    "2025": -0.00021,
+    "2026": 4e-05
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "yds_l3_ratio",
+   "what": "last-3 yards vs season average (form)",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.0,
+   "coef_per_sd": -0.0547,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26393,
+    "brier": 0.07725,
+    "auc": 0.81672
+   },
+   "logloss_gain": -8e-05,
+   "gain_ci95": [
+    -0.00054,
+    0.00046
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00029,
+    "2024": -0.00032,
+    "2025": -0.00035,
+    "2026": 0.00016
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "hist80",
+   "what": "share of prior games over 100 yards",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.61,
+   "coef_per_sd": -0.0301,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26395,
+    "brier": 0.07726,
+    "auc": 0.81692
+   },
+   "logloss_gain": -9e-05,
+   "gain_ci95": [
+    -0.00029,
+    0.00011
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00073,
+    "2024": -0.0001,
+    "2025": -0.00023,
+    "2026": 0.0
+   },
+   "folds_won": "0/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "team_pass_epa",
+   "what": "team pass EPA per dropback (drive-sustain proxy)",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.51,
+   "coef_per_sd": -0.0344,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26396,
+    "brier": 0.07725,
+    "auc": 0.8167
+   },
+   "logloss_gain": -0.0001,
+   "gain_ci95": [
+    -0.00033,
+    0.00012
+   ],
+   "folds_logloss_gain": {
+    "2023": -2e-05,
+    "2024": -0.00017,
+    "2025": -0.0,
+    "2026": -0.00019
+   },
+   "folds_won": "0/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "opp_pressure",
+   "what": "opponent's rate of sacks+hits per dropback",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 0.73,
+   "coef_per_sd": 0.0342,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26405,
+    "brier": 0.07724,
+    "auc": 0.81643
+   },
+   "logloss_gain": -0.00019,
+   "gain_ci95": [
+    -0.0005,
+    0.00013
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00017,
+    "2024": -0.00029,
+    "2025": -0.00015,
+    "2026": -0.00013
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ex20_x_opp20",
+   "what": "his 20+ rate x opponent 20+ allowance",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 0.63,
+   "coef_per_sd": 0.0594,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26407,
+    "brier": 0.07728,
+    "auc": 0.81642
+   },
+   "logloss_gain": -0.00021,
+   "gain_ci95": [
+    -0.00053,
+    5e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00011,
+    "2024": -0.00014,
+    "2025": -0.00022,
+    "2026": -1e-05
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ex30_rate",
+   "what": "his rate of 30+ yard catches per target",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 1.18,
+   "coef_per_sd": 0.0828,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26411,
+    "brier": 0.07731,
+    "auc": 0.81659
+   },
+   "logloss_gain": -0.00025,
+   "gain_ci95": [
+    -0.00075,
+    0.0002
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00017,
+    "2024": -0.00016,
+    "2025": -0.00021,
+    "2026": -0.00016
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "opp_pace",
+   "what": "opponent plays per game",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.33,
+   "coef_per_sd": -0.0611,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26418,
+    "brier": 0.07733,
+    "auc": 0.81667
+   },
+   "logloss_gain": -0.00032,
+   "gain_ci95": [
+    -0.00077,
+    0.00017
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00022,
+    "2024": 1e-05,
+    "2025": -0.00073,
+    "2026": 0.00016
+   },
+   "folds_won": "3/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": true,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "deep_x_press",
+   "what": "deep share x opponent pressure",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 0.91,
+   "coef_per_sd": 0.0431,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26425,
+    "brier": 0.07726,
+    "auc": 0.81587
+   },
+   "logloss_gain": -0.00039,
+   "gain_ci95": [
+    -0.00074,
+    1e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00041,
+    "2024": -0.00022,
+    "2025": -0.00023,
+    "2026": -0.00029
+   },
+   "folds_won": "0/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "team_fd_rate",
+   "what": "team first-down rate per dropback",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -0.91,
+   "coef_per_sd": -0.0586,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26429,
+    "brier": 0.07734,
+    "auc": 0.81612
+   },
+   "logloss_gain": -0.00043,
+   "gain_ci95": [
+    -0.00081,
+    -5e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00011,
+    "2024": 0.00013,
+    "2025": -0.00033,
+    "2026": -0.00015
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "game_pace",
+   "what": "own + opponent pace",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": -1.01,
+   "coef_per_sd": -0.0494,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26432,
+    "brier": 0.07734,
+    "auc": 0.81636
+   },
+   "logloss_gain": -0.00046,
+   "gain_ci95": [
+    -0.00087,
+    -2e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": -1e-05,
+    "2024": 0.00015,
+    "2025": -0.00085,
+    "2026": -5e-05
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "share_same_qb",
+   "what": "target share with this QB",
+   "coverage": 0.913,
+   "rows_test": 2767,
+   "z_train_fit": -0.76,
+   "coef_per_sd": -0.0939,
+   "base": {
+    "logloss": 0.27197,
+    "brier": 0.08018,
+    "auc": 0.81818
+   },
+   "with": {
+    "logloss": 0.27244,
+    "brier": 0.08031,
+    "auc": 0.81745
+   },
+   "logloss_gain": -0.00047,
+   "gain_ci95": [
+    -0.00074,
+    -0.00016
+   ],
+   "folds_logloss_gain": {
+    "2023": -0.00153,
+    "2024": -0.00019,
+    "2025": -0.00044,
+    "2026": 5e-05
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ngs_yac_ae",
+   "what": "NGS yards after catch over expected",
+   "coverage": 0.791,
+   "rows_test": 2432,
+   "z_train_fit": 1.66,
+   "coef_per_sd": 0.0916,
+   "base": {
+    "logloss": 0.31645,
+    "brier": 0.09385,
+    "auc": 0.78184
+   },
+   "with": {
+    "logloss": 0.31702,
+    "brier": 0.09397,
+    "auc": 0.78065
+   },
+   "logloss_gain": -0.00058,
+   "gain_ci95": [
+    -0.00127,
+    0.00013
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00081,
+    "2024": -0.00076,
+    "2025": -0.00115,
+    "2026": 0.00018
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "opp_blitz",
+   "what": "opponent's blitz rate (FTN)",
+   "coverage": 1.0,
+   "rows_test": 3047,
+   "z_train_fit": 1.87,
+   "coef_per_sd": 0.0855,
+   "base": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "with": {
+    "logloss": 0.26481,
+    "brier": 0.07749,
+    "auc": 0.81595
+   },
+   "logloss_gain": -0.00096,
+   "gain_ci95": [
+    -0.00178,
+    -7e-05
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00026,
+    "2024": 0.00058,
+    "2025": -0.00073,
+    "2026": -0.00051
+   },
+   "folds_won": "2/4",
+   "bar": {
+    "A_z": false,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  },
+  {
+   "candidate": "ngs_cushion",
+   "what": "NGS average cushion",
+   "coverage": 0.794,
+   "rows_test": 2438,
+   "z_train_fit": -2.04,
+   "coef_per_sd": -0.123,
+   "base": {
+    "logloss": 0.31859,
+    "brier": 0.09445,
+    "auc": 0.77868
+   },
+   "with": {
+    "logloss": 0.3201,
+    "brier": 0.0948,
+    "auc": 0.77629
+   },
+   "logloss_gain": -0.00151,
+   "gain_ci95": [
+    -0.00272,
+    -0.00054
+   ],
+   "folds_logloss_gain": {
+    "2023": 0.00088,
+    "2024": -0.00041,
+    "2025": -0.00111,
+    "2026": -0.0011
+   },
+   "folds_won": "1/4",
+   "bar": {
+    "A_z": true,
+    "B_both_metrics": false,
+    "C_3_of_4": false,
+    "D_ci_excludes_0": false
+   },
+   "verdict": "drop"
+  }
+ ],
+ "drop_one": [
+  {
+   "dropped": "l_tgt",
+   "z_in_full_fit": 6.32,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26664,
+   "brier_full": 0.07723,
+   "brier_without": 0.07776,
+   "helps_if_positive": 0.00278,
+   "ci95": [
+    0.00058,
+    0.00512
+   ]
+  },
+  {
+   "dropped": "l_yds",
+   "z_in_full_fit": 5.14,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26671,
+   "brier_full": 0.07723,
+   "brier_without": 0.07814,
+   "helps_if_positive": 0.00286,
+   "ci95": [
+    0.00088,
+    0.00478
+   ]
+  },
+  {
+   "dropped": "implied",
+   "z_in_full_fit": 2.53,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26509,
+   "brier_full": 0.07723,
+   "brier_without": 0.07761,
+   "helps_if_positive": 0.00123,
+   "ci95": [
+    0.00053,
+    0.00202
+   ]
+  },
+  {
+   "dropped": "team_pass",
+   "z_in_full_fit": -2.72,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26412,
+   "brier_full": 0.07723,
+   "brier_without": 0.07739,
+   "helps_if_positive": 0.00026,
+   "ci95": [
+    -0.00088,
+    0.00139
+   ]
+  },
+  {
+   "dropped": "l_ex",
+   "z_in_full_fit": 0.27,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26383,
+   "brier_full": 0.07723,
+   "brier_without": 0.07723,
+   "helps_if_positive": -2e-05,
+   "ci95": [
+    -0.00014,
+    8e-05
+   ]
+  },
+  {
+   "dropped": "g80_pg",
+   "z_in_full_fit": 1.91,
+   "logloss_full": 0.26386,
+   "logloss_without": 0.26434,
+   "brier_full": 0.07723,
+   "brier_without": 0.07731,
+   "helps_if_positive": 0.00048,
+   "ci95": [
+    -0.00041,
+    0.00131
+   ]
+  }
+ ],
+ "kept": [],
+ "promising": [
+  "ngs_air_share",
+  "opp_pos_ypg",
+  "is_te"
+ ],
+ "joint": {
+  "features": [
+   "l_tgt",
+   "l_yds",
+   "implied",
+   "team_pass",
+   "l_ex",
+   "g80_pg"
+  ],
+  "base_record": {
+   "label": "live base",
+   "weeks": 20,
+   "all_80_games": 310,
+   "metrics": {
+    "logloss": 0.26386,
+    "brier": 0.07723,
+    "auc": 0.81692
+   },
+   "ece": 0.0124,
+   "3": {
+    "per_week": 2.6,
+    "predicted": 0.557,
+    "hit80": 0.577
+   },
+   "2": {
+    "per_week": 3.6,
+    "predicted": 0.444,
+    "hit80": 0.458
+   },
+   "1": {
+    "per_week": 8.2,
+    "predicted": 0.345,
+    "hit80": 0.317
+   },
+   "all_stars": {
+    "per_week": 14.4,
+    "hit80": 0.399,
+    "share_of_80_games_caught": 0.371,
+    "hits": 115,
+    "stars": 288
+   }
+  }
+ }
+}

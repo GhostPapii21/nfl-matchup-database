@@ -1,0 +1,123 @@
+{
+ "v2_features": [
+  "l_tgt",
+  "l_yds",
+  "implied",
+  "team_pass",
+  "g80_pg",
+  "opp_pos_ypg",
+  "is_te"
+ ],
+ "coef": {
+  "const": -8.0694,
+  "l_tgt": 1.5899,
+  "l_yds": 1.0,
+  "implied": 0.0345,
+  "team_pass": -0.0337,
+  "g80_pg": -0.1989,
+  "opp_pos_ypg": 0.2883,
+  "is_te": 0.1471
+ },
+ "z": {
+  "const": -12.1,
+  "l_tgt": 6.47,
+  "l_yds": 4.74,
+  "implied": 2.68,
+  "team_pass": -2.79,
+  "g80_pg": -0.79,
+  "opp_pos_ypg": 2.13,
+  "is_te": 0.55
+ },
+ "base": {
+  "logloss": 0.2638581853148479,
+  "brier": 0.07723399992939094,
+  "auc": 0.8169210461183072
+ },
+ "v2": {
+  "logloss": 0.26283304558505916,
+  "brier": 0.07688447491788118,
+  "auc": 0.818472073261282
+ },
+ "logloss_gain": 0.00103,
+ "gain_ci95": [
+  -0.00019,
+  0.00231
+ ],
+ "folds": {
+  "2023": -0.00089,
+  "2024": 0.0005,
+  "2025": 0.00107,
+  "2026": 0.00075
+ },
+ "bar": {
+  "B": true,
+  "C": true,
+  "D": false
+ },
+ "record_base": {
+  "label": "live base",
+  "weeks": 20,
+  "all_80_games": 310,
+  "metrics": {
+   "logloss": 0.26386,
+   "brier": 0.07723,
+   "auc": 0.81692
+  },
+  "ece": 0.0124,
+  "3": {
+   "per_week": 2.6,
+   "predicted": 0.557,
+   "hit80": 0.577
+  },
+  "2": {
+   "per_week": 3.6,
+   "predicted": 0.444,
+   "hit80": 0.458
+  },
+  "1": {
+   "per_week": 8.2,
+   "predicted": 0.345,
+   "hit80": 0.317
+  },
+  "all_stars": {
+   "per_week": 14.4,
+   "hit80": 0.399,
+   "share_of_80_games_caught": 0.371,
+   "hits": 115,
+   "stars": 288
+  }
+ },
+ "record_v2": {
+  "label": "v2",
+  "weeks": 20,
+  "all_80_games": 310,
+  "metrics": {
+   "logloss": 0.26283,
+   "brier": 0.07688,
+   "auc": 0.81847
+  },
+  "ece": 0.0086,
+  "3": {
+   "per_week": 2.4,
+   "predicted": 0.564,
+   "hit80": 0.574
+  },
+  "2": {
+   "per_week": 3.9,
+   "predicted": 0.442,
+   "hit80": 0.442
+  },
+  "1": {
+   "per_week": 8.2,
+   "predicted": 0.34,
+   "hit80": 0.341
+  },
+  "all_stars": {
+   "per_week": 14.4,
+   "hit80": 0.406,
+   "share_of_80_games_caught": 0.377,
+   "hits": 117,
+   "stars": 288
+  }
+ }
+}
