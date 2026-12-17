@@ -102,26 +102,10 @@ def champion_week(train: pd.DataFrame, test: pd.DataFrame, feats: list[str]) -> 
     return test.assign(p_breakout=p, mean_ppr=mean)
 
 
-def position_normalized_score(frame: pd.DataFrame, score_col: str) -> pd.Series:
-    """Within-week percentile rank by position.
-
-    Model A and Model C live on different absolute probability scales with fixed
-    priors. Ranking within WR/TE/RB then merging avoids scale bias without fitting
-    any parameter to W9-14 outcomes.
-    """
-    if "pos" not in frame.columns:
-        return frame[score_col].rank(method="average", pct=True)
-    return frame.groupby("pos", group_keys=False)[score_col].rank(method="average", pct=True)
-
-
-def topk_hits(frame: pd.DataFrame, score_col: str, k: int = TOP_K, *, normalize_by_pos: bool = False) -> dict:
-    scored = frame.copy()
-    use_col = score_col
-    if normalize_by_pos:
-        scored["_norm_score"] = position_normalized_score(scored, score_col)
-        use_col = "_norm_score"
-    top = scored.sort_values(
-        [use_col, "game_id", "team", "player_id"],
+def topk_hits(frame: pd.DataFrame, score_col: str, k: int = TOP_K) -> dict:
+    """Top-k by raw score. No position-normalized merge (that path stuffed TEs)."""
+    top = frame.sort_values(
+        [score_col, "game_id", "team", "player_id"],
         ascending=[False, True, True, True],
     ).head(k)
     cols = KEY + ["pos", "breakout", score_col]
@@ -132,6 +116,9 @@ def topk_hits(frame: pd.DataFrame, score_col: str, k: int = TOP_K, *, normalize_
         "calls": int(len(top)),
         "precision_at_k": float(top.breakout.mean()) if len(top) else float("nan"),
         "picks": top[cols].to_dict("records"),
+        "position_mix": {str(p): int(n) for p, n in top.pos.value_counts().items()}
+        if "pos" in top.columns
+        else {},
     }
 
 
@@ -194,7 +181,7 @@ def evaluate_weeks(
         pred_cont = np.where(miss_m, champ.mean_ppr.to_numpy(float), pred_cont)
         y_cont = np.where(miss_m, te.ppr.to_numpy(float), y_cont)
 
-        cl = topk_hits(te, "challenger_breakout_prob", normalize_by_pos=True)
+        cl = topk_hits(te, "challenger_breakout_prob")
         all_picks_chall.extend(cl["picks"])
 
         bundle_c = metric_bundle(
@@ -221,12 +208,13 @@ def evaluate_weeks(
 
     def _sum_hits(picks):
         if not picks:
-            return {"hits": 0, "calls": 0, "precision_at_k": float("nan")}
+            return {"hits": 0, "calls": 0, "precision_at_k": float("nan"), "position_mix": {}}
         q = pd.DataFrame(picks)
         return {
             "hits": int(q.breakout.sum()),
             "calls": int(len(q)),
             "precision_at_k": float(q.breakout.mean()),
+            "position_mix": {str(p): int(n) for p, n in q.pos.value_counts().items()},
             "by_pos": {
                 str(p): {"hits": int(g.breakout.sum()), "calls": int(len(g))}
                 for p, g in q.groupby("pos")
@@ -298,8 +286,8 @@ def run(cache: Path, out: Path, end: int, n_sims: int) -> dict:
             "historical eligibility uses same-game offensive snaps",
             "charting/route/pressure features gated; missing never imputed as observed 0",
             "RB combined exceedance is joint-sim only (no independent marginal product)",
-            "challenger top-10 uses within-position percentile ranks to merge A/C scales "
-            "(no outcome-fitting on W9-14)",
+            "challenger top-10 ranks by raw Model A/C breakout probability "
+            "(position-normalized merge removed; it forced TE share)",
             "projection_ready remains false; production_weight remains 0.0",
         ],
     }

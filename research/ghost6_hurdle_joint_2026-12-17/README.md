@@ -14,9 +14,8 @@ locks, board, or production weights. The frozen 31/60 champion
 
 ## Model A — receiving yards / breakout exceedance
 
-Two-stage hurdle: Negative-Binomial opportunity (targets → receptions) × explosive-conversion
-logit (20+ catch path) × per-catch lognormal yardage tails. Outputs calibrated-style
-`P(rec_yds > T)` ladders and `P(breakout)` with `breakout = rec_yds > 110 OR ppr > 22`.
+Two-stage hurdle: Negative-Binomial opportunity × explosive-conversion logit × per-catch
+lognormal yardage. Breakout = `rec_yds > 110 OR ppr > 22`.
 
 Charting / route / pressure features are never imputed as observed zeros. Missing rows keep
 explicit missingness flags; columns below the 0.85 coverage gate contribute only a neutral
@@ -24,26 +23,19 @@ centered term.
 
 ## Model C — RB rushing + combined yards
 
-Joint paired simulation with a 3-factor correlation (`z_rush`, `z_rec`, `z_script`) so
-checkdown / game-script dependence is in the draws. Outputs:
+Joint paired simulation with correlated (`z_rush`, `z_rec`, `z_script`) factors. Combined
+yards only from the same draw (no independent marginal percentiles). Explosive-run prior
+~4% (descriptive W1–11), not fitted on W9–14.
 
-- `P(rush_yds > T_rush)`, `P(rec_yds > T_rec)`
-- `P(combined_yds > 130 AND td >= 1)` and `P(ppr > 22)`
-- Combined yards always equal rush + rec on the **same** draw (no independent marginal
-  percentiles).
+## Ranking
 
-Explosive-run prior is ~4% (descriptive W1–11 rate from the Dec-17 review), not fitted on
-W9–14.
+Top-10 by **raw** Model A / Model C breakout probability. The position-normalized merge was
+removed after the split diagnosis showed it forced ~18 TE picks vs the champion’s 0 TE.
 
-## Ranking merge
+See `split_20of60_diagnosis.json`: within-WR and within-RB are near champion parity; the
+broken merge was the miss.
 
-Because A and C sit on different absolute probability scales with fixed priors, the eval
-top-10 uses **within-position percentile ranks** before merging. That equalizes scales
-without fitting any parameter to W9–14 outcomes.
-
-## Retrospective diagnostic (2026 W9–14, not promotion evidence)
-
-Re-run:
+## Retrospective diagnostic (2026 W9–14 — not promotion evidence)
 
 ```bash
 python -m engines.matchup12.hurdle_joint_eval \
@@ -52,20 +44,23 @@ python -m engines.matchup12.hurdle_joint_eval \
   --end 14 --n-sims 800
 ```
 
-This environment lacked DIB injury caches, so the walk-forward champion here is
-`BASE+VOL+EFF` (29/60), not the exact DIB 31/60 parity run. Frozen scoreboard reference
-still records A_champion_31of60 = 31 on W9–14.
+DIB caches absent here → walk-forward champion is `BASE+VOL+EFF` (29/60), not exact DIB
+31/60 parity. Frozen scoreboard still records A_champion_31of60 = 31.
 
-| Metric (mean weekly) | Champion (BASE+VOL+EFF) | Hurdle+Joint challenger |
-|----------------------|-------------------------|-------------------------|
-| Precision@10         | 0.483 (29/60)           | 0.333 (20/60)           |
-| Brier                | 0.039                   | 0.043                   |
-| Log loss             | 0.145                   | 0.169                   |
-| ECE                  | 0.024                   | 0.023                   |
-| MAE / RMSE           | 3.92 / 5.57 (PPR)       | 19.1 / 28.7 (yards*)    |
+| Metric (mean weekly) | Champion (BASE+VOL+EFF) | Hurdle+Joint (raw probs) |
+|----------------------|-------------------------|--------------------------|
+| Precision@10         | 0.483 (29/60)           | 0.367 (22/60)            |
+| Position mix (60)    | 29 WR / 31 RB / 0 TE    | 2 WR / 58 RB / 0 TE      |
+| Brier                | 0.039                   | 0.043                    |
+| Log loss             | 0.145                   | 0.169                    |
+| ECE                  | 0.024                   | 0.023                    |
+| MAE / RMSE           | 3.92 / 5.57 (PPR)       | 19.1 / 28.7 (yards*)     |
 
-\*Challenger continuous error is on position-native yards (rec or rush+rec), not PPR — not
-directly comparable to champion PPR RMSE.
+\*Challenger continuous error is on position-native yards, not PPR.
+
+Within-position (from split diagnosis, unchanged): WR A 20/60 vs champ 21/60; RB C 22/60 vs
+champ 24/60. Raw-prob board is RB-heavy because C’s absolute probs sit above A’s — a scale
+issue for board construction, not a within-RB ranking failure.
 
 Do **not** retune A/C priors on these W9–14 hits.
 
@@ -73,7 +68,7 @@ Do **not** retune A/C priors on these W9–14 hits.
 
 - 10 selections per week after games are final
 - Features from weeks strictly earlier + pre-kick quotes only
-- Same frozen A/C priors and within-position merge rule
+- Same frozen A/C priors; raw-probability top-10 (no position-normalized merge)
 - Promote only if prospective Precision@10 leads the frozen champion by more than binomial
   noise **and** supporting Brier/log-loss/ECE do not degrade
 

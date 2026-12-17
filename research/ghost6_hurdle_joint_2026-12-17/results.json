@@ -46,7 +46,7 @@
     "features_2026.parquet": "05b2dd8dd44b431c5c05197615cce6b03e17e6b7813e8339c8aa905200c16d07",
     "volume_efficiency_2026.parquet": "0c2869d00619ad2f8ac6f95b56d8b7368e2aeeb14d525992bf28fa5911ac5894"
   },
-  "n_sims": 400,
+  "n_sims": 800,
   "prospective_protocol": {
     "weeks": [
       15,
@@ -62,7 +62,7 @@
     "historical eligibility uses same-game offensive snaps",
     "charting/route/pressure features gated; missing never imputed as observed 0",
     "RB combined exceedance is joint-sim only (no independent marginal product)",
-    "challenger top-10 uses within-position percentile ranks to merge A/C scales (no outcome-fitting on W9-14)",
+    "challenger top-10 ranks by raw Model A/C breakout probability (position-normalized merge removed; it forced TE share)",
     "projection_ready remains false; production_weight remains 0.0"
   ],
   "retrospective_wk9_14": {
@@ -109,6 +109,10 @@
       "hits": 29,
       "calls": 60,
       "precision_at_k": 0.48333333333333334,
+      "position_mix": {
+        "RB": 31,
+        "WR": 29
+      },
       "by_pos": {
         "RB": {
           "hits": 16,
@@ -121,21 +125,21 @@
       }
     },
     "challenger_topk": {
-      "hits": 21,
+      "hits": 22,
       "calls": 60,
-      "precision_at_k": 0.35,
+      "precision_at_k": 0.36666666666666664,
+      "position_mix": {
+        "RB": 58,
+        "WR": 2
+      },
       "by_pos": {
         "RB": {
-          "hits": 9,
-          "calls": 18
-        },
-        "TE": {
-          "hits": 1,
-          "calls": 18
+          "hits": 21,
+          "calls": 58
         },
         "WR": {
-          "hits": 11,
-          "calls": 24
+          "hits": 1,
+          "calls": 2
         }
       }
     },
@@ -149,12 +153,12 @@
         "precision_at_k": 0.4833333333333334
       },
       "challenger_hurdle_joint": {
-        "brier": 0.042858858746899896,
-        "logloss": 0.17586233623437206,
-        "calibration_error_ece": 0.022932664113776136,
-        "mae": 19.123252642607508,
-        "rmse": 28.74586734494261,
-        "precision_at_k": 0.35000000000000003
+        "brier": 0.042621705580617515,
+        "logloss": 0.16907535578030652,
+        "calibration_error_ece": 0.022590948224216863,
+        "mae": 19.119817978622745,
+        "rmse": 28.707893290311006,
+        "precision_at_k": 0.36666666666666664
       }
     },
     "weekly": [
@@ -176,11 +180,11 @@
           "hits": 4,
           "calls": 10,
           "precision_at_k": 0.4,
-          "brier": 0.0361708606561705,
-          "logloss": 0.1430100257055973,
-          "calibration_error_ece": 0.007229075409836066,
-          "mae": 17.844017640989446,
-          "rmse": 27.61235824295839,
+          "brier": 0.035557766393855744,
+          "logloss": 0.13570848595704615,
+          "calibration_error_ece": 0.00992581639344262,
+          "mae": 17.95753704960441,
+          "rmse": 27.728791229257972,
           "n": 305,
           "breakouts": 13,
           "models_used": [
@@ -207,11 +211,11 @@
           "hits": 5,
           "calls": 10,
           "precision_at_k": 0.5,
-          "brier": 0.04142581795345637,
-          "logloss": 0.14008998235148484,
-          "calibration_error_ece": 0.02604822147651006,
-          "mae": 20.577558533223065,
-          "rmse": 31.48368300919717,
+          "brier": 0.041457387793996645,
+          "logloss": 0.1388800147988046,
+          "calibration_error_ece": 0.027042412751677854,
+          "mae": 20.566901345124545,
+          "rmse": 31.426446426200958,
           "n": 298,
           "breakouts": 16,
           "models_used": [
@@ -235,14 +239,14 @@
           "breakouts": 14
         },
         "challenger_hurdle_joint": {
-          "hits": 2,
+          "hits": 3,
           "calls": 10,
-          "precision_at_k": 0.2,
-          "brier": 0.04397381903026493,
-          "logloss": 0.23811167878833672,
-          "calibration_error_ece": 0.0270891380597015,
-          "mae": 18.73917891032616,
-          "rmse": 26.342290431242606,
+          "precision_at_k": 0.3,
+          "brier": 0.044569937733578355,
+          "logloss": 0.21057201875742432,
+          "calibration_error_ece": 0.021039742537313437,
+          "mae": 18.762403322012158,
+          "rmse": 26.360278451176427,
           "n": 268,
           "breakouts": 14,
           "models_used": [
@@ -269,11 +273,11 @@
           "hits": 5,
           "calls": 10,
           "precision_at_k": 0.5,
-          "brier": 0.040983529412173536,
-          "logloss": 0.14327204251157902,
-          "calibration_error_ece": 0.01785253235294118,
-          "mae": 20.106199879206425,
-          "rmse": 30.562617157857805,
+          "brier": 0.03995520680184118,
+          "logloss": 0.13781824811101134,
+          "calibration_error_ece": 0.018349635294117646,
+          "mae": 20.005471463189444,
+          "rmse": 30.44160035607575,
           "n": 340,
           "breakouts": 18,
           "models_used": [
@@ -297,14 +301,14 @@
           "breakouts": 16
         },
         "challenger_hurdle_joint": {
-          "hits": 1,
+          "hits": 2,
           "calls": 10,
-          "precision_at_k": 0.1,
-          "brier": 0.0475622026582226,
-          "logloss": 0.20928039449535535,
-          "calibration_error_ece": 0.027856727574750828,
-          "mae": 18.487002497752634,
-          "rmse": 29.137685768679457,
+          "precision_at_k": 0.2,
+          "brier": 0.047585645349232555,
+          "logloss": 0.21269985462087793,
+          "calibration_error_ece": 0.02656106644518273,
+          "mae": 18.481478289877412,
+          "rmse": 29.075157702071984,
           "n": 301,
           "breakouts": 16,
           "models_used": [
@@ -328,14 +332,14 @@
           "breakouts": 17
         },
         "challenger_hurdle_joint": {
-          "hits": 4,
+          "hits": 3,
           "calls": 10,
-          "precision_at_k": 0.4,
-          "brier": 0.04703692277111146,
-          "logloss": 0.18140989355387896,
-          "calibration_error_ece": 0.03152028980891719,
-          "mae": 18.985558394147333,
-          "rmse": 27.336569459720252,
+          "precision_at_k": 0.3,
+          "brier": 0.04660428941120063,
+          "logloss": 0.17877351243667478,
+          "calibration_error_ece": 0.032627015923566885,
+          "mae": 18.945116401928484,
+          "rmse": 27.215085577082938,
           "n": 314,
           "breakouts": 17,
           "models_used": [
