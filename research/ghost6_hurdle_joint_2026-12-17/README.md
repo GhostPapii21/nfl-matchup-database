@@ -9,8 +9,10 @@ locks, board, or production weights. The frozen 31/60 champion
 | File | Role |
 |------|------|
 | `engines/matchup12/hurdle_joint_challengers.py` | Model A (WR/TE hurdle exceedance) + Model C (joint RB rush+rec) |
-| `engines/matchup12/hurdle_joint_eval.py` | Walk-forward eval vs frozen champion family |
+| `engines/matchup12/hurdle_joint_eval.py` | Walk-forward eval vs frozen champion family (+ optional PAVA board compare) |
+| `engines/matchup12/position_calibration_slate.py` | Research-only per-position PAVA + structural caps (board layer) |
 | `engines/matchup12/tests/test_hurdle_joint_challengers.py` | Offline governance / joint / coverage tests |
+| `engines/matchup12/tests/test_position_calibration_slate.py` | Walk-forward isolation, rank preservation, weekly caps |
 
 ## Model A — receiving yards / breakout exceedance
 
@@ -63,6 +65,17 @@ champ 24/60. Raw-prob board is RB-heavy because C’s absolute probs sit above A
 issue for board construction, not a within-RB ranking failure.
 
 Do **not** retune A/C priors on these W9–14 hits.
+
+## Position-calibration board diagnostic (no A/C retune)
+
+See `position_calibration/` for raw vs per-position PAVA (uncapped / structural caps).
+Walk-forward `week < w` fits only; W15–18 labels NaN; ranks preserved within pool.
+
+| Board | P@10 | Mix (WR/RB/TE) | Brier | Log loss | ECE |
+|--|--|--|--|--|--|
+| a_raw | 0.367 (22/60) | 2 / 58 / 0 | 0.0426 | 0.169 | 0.0226 |
+| b_pava_uncapped | 0.467 (28/60) | 16 / 44 / 0 | 0.0422 | 0.170 | 0.0210 |
+| c_pava_capped | 0.417 (25/60) | 24 / 36 / 0 | 0.0422 | 0.170 | 0.0210 |
 
 ## Prospective protocol (Weeks 15–18)
 

@@ -29,6 +29,7 @@ from .hurdle_joint_challengers import (
     map_matchup12_inputs,
     score_slate,
 )
+from . import position_calibration_slate as PCS
 from .opportunity_explosive import KEY, RESEARCH
 from .opportunity_explosive_replay import DIB, load, predict
 
@@ -245,8 +246,190 @@ def evaluate_weeks(
     return summary
 
 
-def run(cache: Path, out: Path, end: int, n_sims: int) -> dict:
-    out.mkdir(parents=True, exist_ok=False)
+def _board_summary(picks: list[dict], weekly_metrics: list[dict]) -> dict:
+    if not picks:
+        return {
+            "hits": 0,
+            "calls": 0,
+            "precision_at_k": float("nan"),
+            "position_mix": {},
+            "brier": float("nan"),
+            "logloss": float("nan"),
+            "calibration_error_ece": float("nan"),
+        }
+    q = pd.DataFrame(picks)
+    return {
+        "hits": int(q.breakout.sum()),
+        "calls": int(len(q)),
+        "precision_at_k": float(q.breakout.mean()),
+        "position_mix": {str(p): int(n) for p, n in q.pos.value_counts().items()},
+        "brier": float(np.mean([m["brier"] for m in weekly_metrics])) if weekly_metrics else float("nan"),
+        "logloss": float(np.mean([m["logloss"] for m in weekly_metrics])) if weekly_metrics else float("nan"),
+        "calibration_error_ece": float(np.mean([m["calibration_error_ece"] for m in weekly_metrics]))
+        if weekly_metrics
+        else float("nan"),
+    }
+
+
+def evaluate_position_calibration_boards(
+    d: pd.DataFrame,
+    weeks: list[int],
+    *,
+    n_sims: int,
+) -> dict:
+    """Compare (a) raw, (b) PAVA uncapped, (c) PAVA structural-capped boards.
+
+    Board-construction only. Does not retune Model A/C equations. Fits calibrators
+    on week < w only; prospective Weeks 15-18 labels are masked to NaN before fit.
+    """
+    variants = {
+        "a_raw": {"score_col": PCS.RAW_SCORE, "caps": None, "calibrate": False},
+        "b_pava_uncapped": {"score_col": PCS.CAL_SCORE, "caps": PCS.CAPS_NONE, "calibrate": True},
+        "c_pava_capped": {"score_col": PCS.CAL_SCORE, "caps": PCS.CAPS_STRUCTURAL, "calibrate": True},
+    }
+    picks_by: dict[str, list] = {k: [] for k in variants}
+    metrics_by: dict[str, list] = {k: [] for k in variants}
+    weekly = []
+    rank_ok_all = True
+
+    # History for calibration carries scored probs + labels; build incrementally
+    # so each week fits only on prior scored rows (week < w). Seed with weeks
+    # before the evaluation slate so the first eval week is not an identity map.
+    scored_history: list[pd.DataFrame] = []
+    seed_weeks = sorted(int(w) for w in d.week.unique() if int(w) < min(weeks))
+    for sw in seed_weeks:
+        seed = d[d.week == sw]
+        if seed.empty:
+            continue
+        scored_seed = score_slate(seed, n_sims=n_sims)
+        se = seed.copy()
+        se["challenger_breakout_prob"] = scored_seed["challenger_breakout_prob"].to_numpy()
+        se = se[se.challenger_breakout_prob.notna()].copy()
+        if not se.empty:
+            scored_history.append(se[KEY + ["pos", "challenger_breakout_prob", "breakout"]].copy())
+
+    for w in weeks:
+        train, test = d[d.week < w], d[d.week == w]
+        if test.empty or len(train) < 100:
+            continue
+
+        scored = score_slate(test, n_sims=n_sims)
+        te = test.copy()
+        te["challenger_breakout_prob"] = scored["challenger_breakout_prob"].to_numpy()
+        te["challenger_model"] = scored["challenger_model"].to_numpy()
+        # Drop unscored positions from board comparison (A/C pool only)
+        te = te[te.challenger_breakout_prob.notna()].copy()
+        if te.empty:
+            continue
+
+        hist = pd.concat(scored_history, ignore_index=True) if scored_history else te.iloc[0:0].copy()
+        # Fit uses week < w only; mask prospective labels inside PCS
+        cals = PCS.fit_position_calibrators(hist, week=w)
+        cal = PCS.apply_position_calibration(te, cals)
+        ranks_ok = PCS.within_pool_ranks_preserved(cal)
+        rank_ok_all = rank_ok_all and ranks_ok
+        if not ranks_ok:
+            raise AssertionError(f"week {w}: calibration changed within-position rank order")
+
+        week_row: dict = {
+            "week": int(w),
+            "calibrator_fit_weeks": list(cals.fit_weeks),
+            "calibrator_fit_counts": cals.fit_counts,
+            "ranks_preserved": ranks_ok,
+            "boards": {},
+        }
+
+        y = te.breakout.to_numpy(float)
+        for name, spec in variants.items():
+            score_col = spec["score_col"]
+            if spec["calibrate"]:
+                frame = cal
+                p = frame[PCS.CAL_SCORE].to_numpy(float)
+            else:
+                frame = te
+                p = frame[PCS.RAW_SCORE].to_numpy(float)
+
+            if spec["caps"] is None:
+                sort_cols = [score_col]
+                ascending = [False]
+                if score_col != PCS.RAW_SCORE and PCS.RAW_SCORE in frame.columns:
+                    sort_cols.append(PCS.RAW_SCORE)
+                    ascending.append(False)
+                sort_cols.extend(["game_id", "team", "player_id"])
+                ascending.extend([True, True, True])
+                top = frame.sort_values(
+                    sort_cols,
+                    ascending=ascending,
+                    kind="mergesort",
+                ).head(TOP_K)
+            else:
+                top = PCS.select_topk_with_caps(frame, score_col=score_col, k=TOP_K, caps=spec["caps"])
+
+            cols = KEY + ["pos", "breakout", score_col]
+            if "name" in top.columns:
+                cols = KEY + ["pos", "name", "breakout", score_col]
+            pick_recs = top[cols].to_dict("records")
+            picks_by[name].extend(pick_recs)
+
+            bundle = {
+                "brier": float(np.mean((y - np.clip(p, 0, 1)) ** 2)),
+                "logloss": float(
+                    np.mean(
+                        -(
+                            y * np.log(np.clip(p, 1e-6, 1 - 1e-6))
+                            + (1 - y) * np.log(1 - np.clip(p, 1e-6, 1 - 1e-6))
+                        )
+                    )
+                ),
+                "calibration_error_ece": calibration_error(y, p),
+            }
+            metrics_by[name].append(bundle)
+            week_row["boards"][name] = {
+                "hits": int(top.breakout.sum()),
+                "calls": int(len(top)),
+                "precision_at_k": float(top.breakout.mean()) if len(top) else float("nan"),
+                "position_mix": PCS.position_mix(top),
+                **bundle,
+            }
+
+        weekly.append(week_row)
+        # Append this week's scored rows for subsequent fits (labels kept; PCS masks W15-18)
+        scored_history.append(te[KEY + ["pos", "challenger_breakout_prob", "breakout"]].copy())
+
+    comparison = {
+        name: {
+            **_board_summary(picks_by[name], metrics_by[name]),
+            "caps": None if variants[name]["caps"] is None else dict(variants[name]["caps"]),
+            "calibrated": variants[name]["calibrate"],
+        }
+        for name in variants
+    }
+    return {
+        "label": "position_calibration_board_comparison",
+        "weeks": weeks,
+        "governance": dict(RESEARCH),
+        "caps_none": dict(PCS.CAPS_NONE),
+        "caps_structural": dict(PCS.CAPS_STRUCTURAL),
+        "within_pool_ranks_preserved": rank_ok_all,
+        "comparison": comparison,
+        "weekly": weekly,
+        "note": (
+            "Diagnostic only. Per-position PAVA fit on week < w; prospective W15-18 labels NaN; "
+            "no A/C equation changes; no W9-14 parameter tuning."
+        ),
+    }
+
+
+def run(
+    cache: Path,
+    out: Path,
+    end: int,
+    n_sims: int,
+    *,
+    calibration_compare: bool = False,
+    calibration_only: bool = False,
+) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
     d, hashes = load(cache, 2026)
     d, dib_meta = try_attach_dib(d, cache)
     champ_feats = CHAMPION_FEATS if dib_meta.get("dib_attached") else CHAMPION_FEATS_NO_DIB
@@ -292,53 +475,89 @@ def run(cache: Path, out: Path, end: int, n_sims: int) -> dict:
         ],
     }
 
-    if retro:
-        report["retrospective_wk9_14"] = evaluate_weeks(
-            d, retro, champion_feats=champ_feats, n_sims=n_sims, label="retrospective_diagnostic"
+    if not calibration_only:
+        if retro:
+            report["retrospective_wk9_14"] = evaluate_weeks(
+                d, retro, champion_feats=champ_feats, n_sims=n_sims, label="retrospective_diagnostic"
+            )
+        if prosp:
+            report["prospective_wk15_18"] = evaluate_weeks(
+                d, prosp, champion_feats=champ_feats, n_sims=n_sims, label="prospective_holdout"
+            )
+        else:
+            report["prospective_wk15_18"] = {
+                "label": "prospective_holdout",
+                "weeks": PROSPECTIVE_WEEKS,
+                "status": "not_yet_scored",
+                "selections_per_week": TOP_K,
+            }
+
+    if (calibration_compare or calibration_only) and retro:
+        report["position_calibration_boards"] = evaluate_position_calibration_boards(
+            d, retro, n_sims=n_sims
         )
-    if prosp:
-        report["prospective_wk15_18"] = evaluate_weeks(
-            d, prosp, champion_feats=champ_feats, n_sims=n_sims, label="prospective_holdout"
-        )
-    else:
-        report["prospective_wk15_18"] = {
-            "label": "prospective_holdout",
-            "weeks": PROSPECTIVE_WEEKS,
-            "status": "not_yet_scored",
-            "selections_per_week": TOP_K,
-        }
 
     # Frozen scoreboard reference if available
     board = Path("research/breakout_3160_audit_2026-12-16/scoreboard/scoreboard_2026.json")
     if board.exists():
         report["frozen_scoreboard_reference"] = json.loads(board.read_text())
 
-    (out / "results.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    # Compact picks for prospective scaffolding
-    if "retrospective_wk9_14" in report:
-        picks = []
-        for row in report["retrospective_wk9_14"]["weekly"]:
-            # re-score once for export is expensive; store precision summary only
-            picks.append({
-                "week": row["week"],
-                "champion_hits": row["champion"]["hits"],
-                "challenger_hits": row["challenger_hurdle_joint"]["hits"],
-            })
-        pd.DataFrame(picks).to_csv(out / "weekly_hits_retrospective.csv", index=False)
+    if not calibration_only:
+        (out / "results.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        # Compact picks for prospective scaffolding
+        if "retrospective_wk9_14" in report:
+            picks = []
+            for row in report["retrospective_wk9_14"]["weekly"]:
+                # re-score once for export is expensive; store precision summary only
+                picks.append({
+                    "week": row["week"],
+                    "champion_hits": row["champion"]["hits"],
+                    "challenger_hits": row["challenger_hurdle_joint"]["hits"],
+                })
+            pd.DataFrame(picks).to_csv(out / "weekly_hits_retrospective.csv", index=False)
 
-    readme = out / "README.md"
-    readme.write_text(
-        "# Ghost6 hurdle + joint RB challengers (research only)\n\n"
-        f"- `research_only={RESEARCH['research_only']}`, "
-        f"`production_weight={RESEARCH['production_weight']}`, "
-        f"`projection_ready={RESEARCH['projection_ready']}`\n"
-        "- Challenger A: two-stage hurdle receiving exceedance (WR/TE)\n"
-        "- Challenger C: joint paired RB rush+rec simulation\n"
-        "- Frozen champion: BASE+VOL+EFF+DIB (31/60) — untouched\n"
-        "- W9-14 metrics are retrospective diagnostics; do not tune to them\n"
-        "- Prospective protocol: Weeks 15-18, 10 selections/week\n"
-        "- See `results.json` for Precision@10, Brier, log loss, ECE, MAE/RMSE, coverage logs\n"
-    )
+    if "position_calibration_boards" in report:
+        cmp = report["position_calibration_boards"]["comparison"]
+        rows = []
+        for key, label in (
+            ("a_raw", "a_raw"),
+            ("b_pava_uncapped", "b_pava_uncapped"),
+            ("c_pava_capped", "c_pava_capped"),
+        ):
+            r = cmp[key]
+            mix = r.get("position_mix", {})
+            rows.append({
+                "board": label,
+                "hits": r["hits"],
+                "calls": r["calls"],
+                "precision_at_10": r["precision_at_k"],
+                "WR": mix.get("WR", 0),
+                "RB": mix.get("RB", 0),
+                "TE": mix.get("TE", 0),
+                "brier": r["brier"],
+                "logloss": r["logloss"],
+                "ece": r["calibration_error_ece"],
+            })
+        pd.DataFrame(rows).to_csv(out / "position_calibration_comparison.csv", index=False)
+        (out / "position_calibration_boards.json").write_text(
+            json.dumps(report["position_calibration_boards"], indent=2, allow_nan=False) + "\n"
+        )
+
+    if not calibration_only:
+        readme = out / "README.md"
+        readme.write_text(
+            "# Ghost6 hurdle + joint RB challengers (research only)\n\n"
+            f"- `research_only={RESEARCH['research_only']}`, "
+            f"`production_weight={RESEARCH['production_weight']}`, "
+            f"`projection_ready={RESEARCH['projection_ready']}`\n"
+            "- Challenger A: two-stage hurdle receiving exceedance (WR/TE)\n"
+            "- Challenger C: joint paired RB rush+rec simulation\n"
+            "- Frozen champion: BASE+VOL+EFF+DIB (31/60) — untouched\n"
+            "- W9-14 metrics are retrospective diagnostics; do not tune to them\n"
+            "- Prospective protocol: Weeks 15-18, 10 selections/week\n"
+            "- See `results.json` for Precision@10, Brier, log loss, ECE, MAE/RMSE, coverage logs\n"
+            "- Optional `--calibration-compare` / `--calibration-only`: raw vs per-position PAVA boards\n"
+        )
     return report
 
 
@@ -348,13 +567,31 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--end", type=int, default=14)
     ap.add_argument("--n-sims", type=int, default=2000, help="sims/player for eval (lower = faster)")
+    ap.add_argument(
+        "--calibration-compare",
+        action="store_true",
+        help="Also run research-only raw vs PAVA uncapped vs PAVA capped board comparison",
+    )
+    ap.add_argument(
+        "--calibration-only",
+        action="store_true",
+        help="Run only the position-calibration board comparison (research diagnostic)",
+    )
     args = ap.parse_args(argv)
-    report = run(args.cache_dir, args.out, args.end, args.n_sims)
+    report = run(
+        args.cache_dir,
+        args.out,
+        args.end,
+        args.n_sims,
+        calibration_compare=args.calibration_compare,
+        calibration_only=args.calibration_only,
+    )
     summary = {
         "retrospective": report.get("retrospective_wk9_14", {}).get("challenger_topk"),
         "champion": report.get("retrospective_wk9_14", {}).get("champion_topk"),
         "prospective": report.get("prospective_wk15_18", {}).get("status")
         or report.get("prospective_wk15_18", {}).get("challenger_topk"),
+        "position_calibration": report.get("position_calibration_boards", {}).get("comparison"),
         **RESEARCH,
     }
     print(json.dumps(summary, indent=2))

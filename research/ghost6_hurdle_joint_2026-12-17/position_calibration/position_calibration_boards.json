@@ -1,0 +1,423 @@
+{
+  "label": "position_calibration_board_comparison",
+  "weeks": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "governance": {
+    "research_only": true,
+    "projection_ready": false,
+    "production_weight": 0.0
+  },
+  "caps_none": {
+    "RB": 10,
+    "WR": 10,
+    "TE": 10
+  },
+  "caps_structural": {
+    "RB": 6,
+    "WR": 6,
+    "TE": 3
+  },
+  "within_pool_ranks_preserved": true,
+  "comparison": {
+    "a_raw": {
+      "hits": 22,
+      "calls": 60,
+      "precision_at_k": 0.36666666666666664,
+      "position_mix": {
+        "RB": 58,
+        "WR": 2
+      },
+      "brier": 0.04262170793143607,
+      "logloss": 0.16907535578030652,
+      "calibration_error_ece": 0.02259120695305478,
+      "caps": null,
+      "calibrated": false
+    },
+    "b_pava_uncapped": {
+      "hits": 28,
+      "calls": 60,
+      "precision_at_k": 0.4666666666666667,
+      "position_mix": {
+        "RB": 44,
+        "WR": 16
+      },
+      "brier": 0.042213562287029244,
+      "logloss": 0.17043015234622105,
+      "calibration_error_ece": 0.02097940015610995,
+      "caps": {
+        "RB": 10,
+        "WR": 10,
+        "TE": 10
+      },
+      "calibrated": true
+    },
+    "c_pava_capped": {
+      "hits": 25,
+      "calls": 60,
+      "precision_at_k": 0.4166666666666667,
+      "position_mix": {
+        "RB": 36,
+        "WR": 24
+      },
+      "brier": 0.042213562287029244,
+      "logloss": 0.17043015234622105,
+      "calibration_error_ece": 0.02097940015610995,
+      "caps": {
+        "RB": 6,
+        "WR": 6,
+        "TE": 3
+      },
+      "calibrated": true
+    }
+  },
+  "weekly": [
+    {
+      "week": 9,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "calibrator_fit_counts": {
+        "RB": 457,
+        "WR": 746,
+        "TE": 534
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 4,
+          "calls": 10,
+          "precision_at_k": 0.4,
+          "position_mix": {
+            "RB": 9,
+            "WR": 1
+          },
+          "brier": 0.03555776639344262,
+          "logloss": 0.13570848595704615,
+          "calibration_error_ece": 0.009926229508196717
+        },
+        "b_pava_uncapped": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "position_mix": {
+            "RB": 7,
+            "WR": 3
+          },
+          "brier": 0.03689049827755785,
+          "logloss": 0.16701119722987,
+          "calibration_error_ece": 0.01845141921617498
+        },
+        "c_pava_capped": {
+          "hits": 4,
+          "calls": 10,
+          "precision_at_k": 0.4,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.03689049827755785,
+          "logloss": 0.16701119722987,
+          "calibration_error_ece": 0.01845141921617498
+        }
+      }
+    },
+    {
+      "week": 10,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "calibrator_fit_counts": {
+        "RB": 534,
+        "WR": 877,
+        "TE": 631
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "position_mix": {
+            "RB": 10
+          },
+          "brier": 0.04145738779362416,
+          "logloss": 0.1388800147988046,
+          "calibration_error_ece": 0.02704278523489933
+        },
+        "b_pava_uncapped": {
+          "hits": 7,
+          "calls": 10,
+          "precision_at_k": 0.7,
+          "position_mix": {
+            "RB": 8,
+            "WR": 2
+          },
+          "brier": 0.040422001217379676,
+          "logloss": 0.1400360792659408,
+          "calibration_error_ece": 0.0167840470743461
+        },
+        "c_pava_capped": {
+          "hits": 6,
+          "calls": 10,
+          "precision_at_k": 0.6,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.040422001217379676,
+          "logloss": 0.1400360792659408,
+          "calibration_error_ece": 0.0167840470743461
+        }
+      }
+    },
+    {
+      "week": 11,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "calibrator_fit_counts": {
+        "RB": 612,
+        "WR": 1006,
+        "TE": 722
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "position_mix": {
+            "RB": 10
+          },
+          "brier": 0.04456994519589552,
+          "logloss": 0.21057201875742432,
+          "calibration_error_ece": 0.021040111940298506
+        },
+        "b_pava_uncapped": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "position_mix": {
+            "RB": 8,
+            "WR": 2
+          },
+          "brier": 0.04747202354800755,
+          "logloss": 0.2462192221166862,
+          "calibration_error_ece": 0.03335339573508779
+        },
+        "c_pava_capped": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.04747202354800755,
+          "logloss": 0.2462192221166862,
+          "calibration_error_ece": 0.03335339573508779
+        }
+      }
+    },
+    {
+      "week": 12,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "calibrator_fit_counts": {
+        "RB": 683,
+        "WR": 1125,
+        "TE": 800
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "position_mix": {
+            "RB": 10
+          },
+          "brier": 0.039955206801470584,
+          "logloss": 0.13781824811101134,
+          "calibration_error_ece": 0.018349264705882353
+        },
+        "b_pava_uncapped": {
+          "hits": 7,
+          "calls": 10,
+          "precision_at_k": 0.7,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.037694273367192055,
+          "logloss": 0.13392431106663372,
+          "calibration_error_ece": 0.02384620652234109
+        },
+        "c_pava_capped": {
+          "hits": 7,
+          "calls": 10,
+          "precision_at_k": 0.7,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.037694273367192055,
+          "logloss": 0.13392431106663372,
+          "calibration_error_ece": 0.02384620652234109
+        }
+      }
+    },
+    {
+      "week": 13,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "calibrator_fit_counts": {
+        "RB": 771,
+        "WR": 1273,
+        "TE": 904
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 2,
+          "calls": 10,
+          "precision_at_k": 0.2,
+          "position_mix": {
+            "RB": 9,
+            "WR": 1
+          },
+          "brier": 0.04758565199335548,
+          "logloss": 0.21269985462087793,
+          "calibration_error_ece": 0.026561461794019938
+        },
+        "b_pava_uncapped": {
+          "hits": 2,
+          "calls": 10,
+          "precision_at_k": 0.2,
+          "position_mix": {
+            "RB": 8,
+            "WR": 2
+          },
+          "brier": 0.04673516681526259,
+          "logloss": 0.17431883828780875,
+          "calibration_error_ece": 0.018772914739013553
+        },
+        "c_pava_capped": {
+          "hits": 1,
+          "calls": 10,
+          "precision_at_k": 0.1,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.04673516681526259,
+          "logloss": 0.17431883828780875,
+          "calibration_error_ece": 0.018772914739013553
+        }
+      }
+    },
+    {
+      "week": 14,
+      "calibrator_fit_weeks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "calibrator_fit_counts": {
+        "RB": 851,
+        "WR": 1403,
+        "TE": 995
+      },
+      "ranks_preserved": true,
+      "boards": {
+        "a_raw": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "position_mix": {
+            "RB": 10
+          },
+          "brier": 0.046604289410828025,
+          "logloss": 0.17877351243667478,
+          "calibration_error_ece": 0.03262738853503185
+        },
+        "b_pava_uncapped": {
+          "hits": 4,
+          "calls": 10,
+          "precision_at_k": 0.4,
+          "position_mix": {
+            "RB": 7,
+            "WR": 3
+          },
+          "brier": 0.044067410496775775,
+          "logloss": 0.1610712661103869,
+          "calibration_error_ece": 0.014668417649696185
+        },
+        "c_pava_capped": {
+          "hits": 4,
+          "calls": 10,
+          "precision_at_k": 0.4,
+          "position_mix": {
+            "RB": 6,
+            "WR": 4
+          },
+          "brier": 0.044067410496775775,
+          "logloss": 0.1610712661103869,
+          "calibration_error_ece": 0.014668417649696185
+        }
+      }
+    }
+  ],
+  "note": "Diagnostic only. Per-position PAVA fit on week < w; prospective W15-18 labels NaN; no A/C equation changes; no W9-14 parameter tuning."
+}
