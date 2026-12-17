@@ -232,6 +232,7 @@ def main(argv=None):
     ap.add_argument("--ruled-out", action="append", default=[], help="TEAM=Player Name (or gsis id) ruled out")
     ap.add_argument("--out")
     ap.add_argument("--state")
+    ap.add_argument("--opportunity-explosive-out", help="optional NEW research CSV; no production adjustment")
     a = ap.parse_args(argv)
     qb = dict(x.split("=", 1) for x in a.qb)
     ro = {}
@@ -239,6 +240,9 @@ def main(argv=None):
         t, n = x.split("=", 1)
         ro.setdefault(t, set()).add(n)
     df, out = build(a.season, a.week, a.weather, qb, a.out, a.state, ro)
+    if a.opportunity_explosive_out:
+        from .opportunity_explosive import export_native
+        export_native(df, a.season, a.opportunity_explosive_out)
     print(out)
     print(df.sort_values("p_breakout", ascending=False).head(15)[["name", "pos", "team", "opp", "p_breakout", "q90_ppr",
                                                                    "mismatch", "top_zone"]].to_string(index=False))
@@ -246,3 +250,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
