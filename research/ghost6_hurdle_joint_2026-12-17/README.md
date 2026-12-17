@@ -68,14 +68,14 @@ Do **not** retune A/C priors on these W9–14 hits.
 
 ## Position-calibration board diagnostic (no A/C retune)
 
-See `position_calibration/` for raw vs per-position PAVA (uncapped / structural caps).
-Walk-forward `week < w` fits only; W15–18 labels NaN; ranks preserved within pool.
+See `position_calibration/` for raw vs pure-NumPy pool PAVA (uncapped / structural caps).
+Walk-forward `week < w` fits only; pools `WR_TE` + `RB`; W15–18 labels NaN; ranks preserved.
 
 | Board | P@10 | Mix (WR/RB/TE) | Brier | Log loss | ECE |
 |--|--|--|--|--|--|
 | a_raw | 0.367 (22/60) | 2 / 58 / 0 | 0.0426 | 0.169 | 0.0226 |
-| b_pava_uncapped | 0.467 (28/60) | 16 / 44 / 0 | 0.0422 | 0.170 | 0.0210 |
-| c_pava_capped | 0.417 (25/60) | 24 / 36 / 0 | 0.0422 | 0.170 | 0.0210 |
+| b_pava_uncapped | 0.433 (26/60) | 15 / 41 / 4 | 0.0427 | 0.166 | 0.0194 |
+| c_pava_capped | 0.400 (24/60) | 21 / 35 / 4 | 0.0427 | 0.166 | 0.0194 |
 
 ## Prospective protocol (Weeks 15–18)
 

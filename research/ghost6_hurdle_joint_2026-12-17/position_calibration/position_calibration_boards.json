@@ -40,16 +40,17 @@
       "calibrated": false
     },
     "b_pava_uncapped": {
-      "hits": 28,
+      "hits": 26,
       "calls": 60,
-      "precision_at_k": 0.4666666666666667,
+      "precision_at_k": 0.43333333333333335,
       "position_mix": {
-        "RB": 44,
-        "WR": 16
+        "RB": 41,
+        "WR": 15,
+        "TE": 4
       },
-      "brier": 0.042213562287029244,
-      "logloss": 0.17043015234622105,
-      "calibration_error_ece": 0.02097940015610995,
+      "brier": 0.04269413604308439,
+      "logloss": 0.16623616276550962,
+      "calibration_error_ece": 0.019405845071742558,
       "caps": {
         "RB": 10,
         "WR": 10,
@@ -58,16 +59,17 @@
       "calibrated": true
     },
     "c_pava_capped": {
-      "hits": 25,
+      "hits": 24,
       "calls": 60,
-      "precision_at_k": 0.4166666666666667,
+      "precision_at_k": 0.4,
       "position_mix": {
-        "RB": 36,
-        "WR": 24
+        "RB": 35,
+        "WR": 21,
+        "TE": 4
       },
-      "brier": 0.042213562287029244,
-      "logloss": 0.17043015234622105,
-      "calibration_error_ece": 0.02097940015610995,
+      "brier": 0.04269413604308439,
+      "logloss": 0.16623616276550962,
+      "calibration_error_ece": 0.019405845071742558,
       "caps": {
         "RB": 6,
         "WR": 6,
@@ -89,6 +91,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 457,
+        "WR_TE": 1280,
         "WR": 746,
         "TE": 534
       },
@@ -107,16 +110,17 @@
           "calibration_error_ece": 0.009926229508196717
         },
         "b_pava_uncapped": {
-          "hits": 5,
+          "hits": 4,
           "calls": 10,
-          "precision_at_k": 0.5,
+          "precision_at_k": 0.4,
           "position_mix": {
-            "RB": 7,
-            "WR": 3
+            "RB": 6,
+            "WR": 3,
+            "TE": 1
           },
-          "brier": 0.03689049827755785,
-          "logloss": 0.16701119722987,
-          "calibration_error_ece": 0.01845141921617498
+          "brier": 0.03705650969182642,
+          "logloss": 0.1679818760886732,
+          "calibration_error_ece": 0.02145978656223113
         },
         "c_pava_capped": {
           "hits": 4,
@@ -124,11 +128,12 @@
           "precision_at_k": 0.4,
           "position_mix": {
             "RB": 6,
-            "WR": 4
+            "WR": 3,
+            "TE": 1
           },
-          "brier": 0.03689049827755785,
-          "logloss": 0.16701119722987,
-          "calibration_error_ece": 0.01845141921617498
+          "brier": 0.03705650969182642,
+          "logloss": 0.1679818760886732,
+          "calibration_error_ece": 0.02145978656223113
         }
       }
     },
@@ -145,6 +150,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 534,
+        "WR_TE": 1508,
         "WR": 877,
         "TE": 631
       },
@@ -166,12 +172,13 @@
           "calls": 10,
           "precision_at_k": 0.7,
           "position_mix": {
-            "RB": 8,
-            "WR": 2
+            "RB": 7,
+            "WR": 2,
+            "TE": 1
           },
-          "brier": 0.040422001217379676,
-          "logloss": 0.1400360792659408,
-          "calibration_error_ece": 0.0167840470743461
+          "brier": 0.04118883702783305,
+          "logloss": 0.14202417642192633,
+          "calibration_error_ece": 0.018889696419738058
         },
         "c_pava_capped": {
           "hits": 6,
@@ -179,11 +186,12 @@
           "precision_at_k": 0.6,
           "position_mix": {
             "RB": 6,
-            "WR": 4
+            "WR": 3,
+            "TE": 1
           },
-          "brier": 0.040422001217379676,
-          "logloss": 0.1400360792659408,
-          "calibration_error_ece": 0.0167840470743461
+          "brier": 0.04118883702783305,
+          "logloss": 0.14202417642192633,
+          "calibration_error_ece": 0.018889696419738058
         }
       }
     },
@@ -201,6 +209,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 612,
+        "WR_TE": 1728,
         "WR": 1006,
         "TE": 722
       },
@@ -222,12 +231,13 @@
           "calls": 10,
           "precision_at_k": 0.3,
           "position_mix": {
-            "RB": 8,
-            "WR": 2
+            "RB": 7,
+            "WR": 2,
+            "TE": 1
           },
-          "brier": 0.04747202354800755,
-          "logloss": 0.2462192221166862,
-          "calibration_error_ece": 0.03335339573508779
+          "brier": 0.04745310555276715,
+          "logloss": 0.21025238807085056,
+          "calibration_error_ece": 0.024874144344466782
         },
         "c_pava_capped": {
           "hits": 3,
@@ -235,11 +245,12 @@
           "precision_at_k": 0.3,
           "position_mix": {
             "RB": 6,
-            "WR": 4
+            "WR": 3,
+            "TE": 1
           },
-          "brier": 0.04747202354800755,
-          "logloss": 0.2462192221166862,
-          "calibration_error_ece": 0.03335339573508779
+          "brier": 0.04745310555276715,
+          "logloss": 0.21025238807085056,
+          "calibration_error_ece": 0.024874144344466782
         }
       }
     },
@@ -258,6 +269,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 683,
+        "WR_TE": 1925,
         "WR": 1125,
         "TE": 800
       },
@@ -275,28 +287,30 @@
           "calibration_error_ece": 0.018349264705882353
         },
         "b_pava_uncapped": {
-          "hits": 7,
+          "hits": 6,
           "calls": 10,
-          "precision_at_k": 0.7,
+          "precision_at_k": 0.6,
           "position_mix": {
-            "RB": 6,
-            "WR": 4
+            "RB": 5,
+            "WR": 4,
+            "TE": 1
           },
-          "brier": 0.037694273367192055,
-          "logloss": 0.13392431106663372,
-          "calibration_error_ece": 0.02384620652234109
+          "brier": 0.0386797569624765,
+          "logloss": 0.13791252730675876,
+          "calibration_error_ece": 0.023307834401713787
         },
         "c_pava_capped": {
-          "hits": 7,
+          "hits": 6,
           "calls": 10,
-          "precision_at_k": 0.7,
+          "precision_at_k": 0.6,
           "position_mix": {
-            "RB": 6,
-            "WR": 4
+            "RB": 5,
+            "WR": 4,
+            "TE": 1
           },
-          "brier": 0.037694273367192055,
-          "logloss": 0.13392431106663372,
-          "calibration_error_ece": 0.02384620652234109
+          "brier": 0.0386797569624765,
+          "logloss": 0.13791252730675876,
+          "calibration_error_ece": 0.023307834401713787
         }
       }
     },
@@ -316,6 +330,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 771,
+        "WR_TE": 2177,
         "WR": 1273,
         "TE": 904
       },
@@ -341,9 +356,9 @@
             "RB": 8,
             "WR": 2
           },
-          "brier": 0.04673516681526259,
-          "logloss": 0.17431883828780875,
-          "calibration_error_ece": 0.018772914739013553
+          "brier": 0.04700769317741006,
+          "logloss": 0.1779676450890481,
+          "calibration_error_ece": 0.019647632907601686
         },
         "c_pava_capped": {
           "hits": 1,
@@ -353,9 +368,9 @@
             "RB": 6,
             "WR": 4
           },
-          "brier": 0.04673516681526259,
-          "logloss": 0.17431883828780875,
-          "calibration_error_ece": 0.018772914739013553
+          "brier": 0.04700769317741006,
+          "logloss": 0.1779676450890481,
+          "calibration_error_ece": 0.019647632907601686
         }
       }
     },
@@ -376,6 +391,7 @@
       ],
       "calibrator_fit_counts": {
         "RB": 851,
+        "WR_TE": 2398,
         "WR": 1403,
         "TE": 995
       },
@@ -397,12 +413,12 @@
           "calls": 10,
           "precision_at_k": 0.4,
           "position_mix": {
-            "RB": 7,
-            "WR": 3
+            "RB": 8,
+            "WR": 2
           },
-          "brier": 0.044067410496775775,
-          "logloss": 0.1610712661103869,
-          "calibration_error_ece": 0.014668417649696185
+          "brier": 0.044778913846193195,
+          "logloss": 0.16127836361580075,
+          "calibration_error_ece": 0.008255975794703913
         },
         "c_pava_capped": {
           "hits": 4,
@@ -412,9 +428,9 @@
             "RB": 6,
             "WR": 4
           },
-          "brier": 0.044067410496775775,
-          "logloss": 0.1610712661103869,
-          "calibration_error_ece": 0.014668417649696185
+          "brier": 0.044778913846193195,
+          "logloss": 0.16127836361580075,
+          "calibration_error_ece": 0.008255975794703913
         }
       }
     }
