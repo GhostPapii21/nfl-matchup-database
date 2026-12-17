@@ -9,8 +9,7 @@ Washington blitzed Burrow on 19 of 43 dropbacks (44%).
 | Not blitzed | 24 | 18 of 24, 221 yds | +0.36 |
 | Blitzed | 19 | 10 of 19, 79 yds, 2 sacks | -0.03 |
 
-Target split: RB/TE got 50% of targets on blitzed dropbacks vs about 76% without a blitz. The wide receivers' share rose
-against the blitz (hot reads going to the backs/tight ends was not the pattern here), which runs against the study's usual expectation and is worth a look.
+Target split: the notes record 50% of targets going to one group on blitzed dropbacks vs about 76% without a blitz. The group label (RB/TE) and the direction were not re-verified after the session reset, so treat this line as unconfirmed until checked against the raw FTN rows.
 
 Receivers: Chase 9 targets (4 contested, 6 first-read). Higgins 3 targets, all first-read.
 
