@@ -1,0 +1,489 @@
+{
+  "schema": "ghost6-personnel-and-slip-construction-observation/1",
+  "game_id": "2026_15_SF_LAC",
+  "provider_game_id": "bcaf53a2-d94e-40bc-b53a-29f06beb13a1",
+  "observed_status": "inprogress",
+  "quarter": 4,
+  "clock": "00:24",
+  "score": {
+    "SF": 31,
+    "LAC": 21
+  },
+  "source": "NFL live game feed; official Chargers unofficial depth chart; archived pregame opportunity output; anonymous aggregate uploaded slip observations",
+  "forecast_commit": "dffceb8e44229b35f7b697678e0af0fe97c9a961",
+  "price_lock_commit": "47b91b61ac25f03a46efea0c9fee1089fef69c28",
+  "personnel": {
+    "listed_base": "21",
+    "listed_te_starter": "Charlie Kolar",
+    "source": "https://www.chargers.com/news/depth-chart-2026-season",
+    "actual_11_12_13_21_rates": null,
+    "simultaneous_te_snaps": null,
+    "coverage_shell": null,
+    "pressure_type": null,
+    "te_targets": 15,
+    "team_targets": 42,
+    "te_receptions": 10,
+    "te_receiving_yards": 107,
+    "team_receiving_yards": 291
+  },
+  "actual_vs_original": [
+    {
+      "player": "David Njoku",
+      "team": "LAC",
+      "actual": {
+        "targets": 6,
+        "receptions": 4,
+        "yards": 48,
+        "touchdowns": 0,
+        "quarters": [
+          29,
+          7,
+          0,
+          12
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 3.4,
+        "receiving_mean": 23,
+        "receiving_median": 18.9,
+        "receiving_p75": 33,
+        "receptions_mean": 2.4
+      },
+      "receiving_upper_quartile_exceeded": true
+    },
+    {
+      "player": "Quentin Johnston",
+      "team": "LAC",
+      "actual": {
+        "targets": 9,
+        "receptions": 6,
+        "yards": 62,
+        "touchdowns": 0,
+        "quarters": [
+          16,
+          6,
+          20,
+          20
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 4.4,
+        "receiving_mean": 41.1,
+        "receiving_median": 32.5,
+        "receiving_p75": 60,
+        "receptions_mean": 2.6
+      },
+      "receiving_upper_quartile_exceeded": true
+    },
+    {
+      "player": "Deebo Samuel Sr.",
+      "team": "SF",
+      "actual": {
+        "targets": 5,
+        "receptions": 4,
+        "yards": 51,
+        "touchdowns": 0,
+        "quarters": [
+          4,
+          29,
+          12,
+          6
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 4.7,
+        "receiving_mean": 42.5,
+        "receiving_median": 35.6,
+        "receiving_p75": 60,
+        "receptions_mean": 3.2
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Mike Evans",
+      "team": "SF",
+      "actual": {
+        "targets": 7,
+        "receptions": 5,
+        "yards": 106,
+        "touchdowns": 0,
+        "quarters": [
+          38,
+          15,
+          53,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 4.4,
+        "receiving_mean": 43.2,
+        "receiving_median": 35.4,
+        "receiving_p75": 62,
+        "receptions_mean": 2.7
+      },
+      "receiving_upper_quartile_exceeded": true
+    },
+    {
+      "player": "Christian McCaffrey",
+      "team": "SF",
+      "actual": {
+        "targets": 7,
+        "receptions": 7,
+        "yards": 113,
+        "touchdowns": 1,
+        "quarters": [
+          64,
+          33,
+          0,
+          16
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 4.4,
+        "receiving_mean": 30,
+        "receiving_median": 24.4,
+        "receiving_p75": 43,
+        "receptions_mean": 3.3
+      },
+      "receiving_upper_quartile_exceeded": true
+    },
+    {
+      "player": "KeAndre Lambert-Smith",
+      "team": "LAC",
+      "actual": {
+        "targets": 2,
+        "receptions": 1,
+        "yards": 20,
+        "touchdowns": 0,
+        "quarters": [
+          20,
+          0,
+          0,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 3.8,
+        "receiving_mean": 27.8,
+        "receiving_median": 19,
+        "receiving_p75": 41,
+        "receptions_mean": 2.1
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Charlie Kolar",
+      "team": "LAC",
+      "actual": {
+        "targets": 6,
+        "receptions": 5,
+        "yards": 52,
+        "touchdowns": 1,
+        "quarters": [
+          18,
+          11,
+          16,
+          7
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 2.1,
+        "receiving_mean": 13.2,
+        "receiving_median": 8.4,
+        "receiving_p75": 20,
+        "receptions_mean": 1.4
+      },
+      "receiving_upper_quartile_exceeded": true
+    },
+    {
+      "player": "George Kittle",
+      "team": "SF",
+      "actual": {
+        "targets": 6,
+        "receptions": 4,
+        "yards": 38,
+        "touchdowns": 1,
+        "quarters": [
+          18,
+          6,
+          2,
+          12
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 4.8,
+        "receiving_mean": 46.1,
+        "receiving_median": 39.5,
+        "receiving_p75": 65,
+        "receptions_mean": 3.4
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Keenan Allen",
+      "team": "SF",
+      "actual": {
+        "targets": 3,
+        "receptions": 2,
+        "yards": 13,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          5,
+          8,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 3.6,
+        "receiving_mean": 33.3,
+        "receiving_median": 26.6,
+        "receiving_p75": 48,
+        "receptions_mean": 2.6
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Oronde Gadsden II",
+      "team": "LAC",
+      "actual": {
+        "targets": 3,
+        "receptions": 1,
+        "yards": 7,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          7,
+          0,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 2,
+        "receiving_mean": 13.6,
+        "receiving_median": 9.3,
+        "receiving_p75": 20,
+        "receptions_mean": 1.4
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Kyle Juszczyk",
+      "team": "SF",
+      "actual": {
+        "targets": 2,
+        "receptions": 2,
+        "yards": 6,
+        "touchdowns": 1,
+        "quarters": [
+          0,
+          0,
+          6,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 1.7,
+        "receiving_mean": 7.9,
+        "receiving_median": 4.3,
+        "receiving_p75": 11,
+        "receptions_mean": 1.2
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Ladd McConkey",
+      "team": "LAC",
+      "actual": {
+        "targets": 4,
+        "receptions": 3,
+        "yards": 33,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          0,
+          32,
+          1
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 6.6,
+        "receiving_mean": 55.8,
+        "receiving_median": 47.8,
+        "receiving_p75": 78,
+        "receptions_mean": 4.1
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Omarion Hampton",
+      "team": "LAC",
+      "actual": {
+        "targets": 5,
+        "receptions": 4,
+        "yards": 22,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          0,
+          15,
+          7
+        ]
+      },
+      "forecast": null,
+      "receiving_upper_quartile_exceeded": null
+    },
+    {
+      "player": "Keaton Mitchell",
+      "team": "LAC",
+      "actual": {
+        "targets": 2,
+        "receptions": 1,
+        "yards": 3,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "forecast": {
+        "team": "LAC",
+        "targets_mean": 2.6,
+        "receiving_mean": 13.7,
+        "receiving_median": 9.8,
+        "receiving_p75": 20,
+        "receptions_mean": 2.1
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Kaelon Black",
+      "team": "SF",
+      "actual": {
+        "targets": 1,
+        "receptions": 0,
+        "yards": 0,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 1.1,
+        "receiving_mean": 4.9,
+        "receiving_median": 0,
+        "receiving_p75": 8,
+        "receptions_mean": 0.8
+      },
+      "receiving_upper_quartile_exceeded": false
+    },
+    {
+      "player": "Derius Davis",
+      "team": "LAC",
+      "actual": {
+        "targets": 5,
+        "receptions": 4,
+        "yards": 44,
+        "touchdowns": 1,
+        "quarters": [
+          0,
+          0,
+          0,
+          44
+        ]
+      },
+      "forecast": null,
+      "receiving_upper_quartile_exceeded": null
+    },
+    {
+      "player": "Jordan Watkins",
+      "team": "SF",
+      "actual": {
+        "targets": 1,
+        "receptions": 0,
+        "yards": 0,
+        "touchdowns": 0,
+        "quarters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "forecast": {
+        "team": "SF",
+        "targets_mean": 2.2,
+        "receiving_mean": 23.6,
+        "receiving_median": 15.3,
+        "receiving_p75": 35,
+        "receptions_mean": 1.5
+      },
+      "receiving_upper_quartile_exceeded": false
+    }
+  ],
+  "breakout_def": "Descriptive receiving yards above original packet p75, not the native breakout class. Players without forecast are unclassified.",
+  "slip_audit": {
+    "screenshot_observation_only": true,
+    "complete_tickets": 5,
+    "partial_tickets": 1,
+    "complete_leg_instances": 37,
+    "complete_stat_thresholds_currently_met": 25,
+    "complete_stat_thresholds_currently_below": 12,
+    "visible_leg_instances": 43,
+    "visible_stat_thresholds_currently_met": 28,
+    "visible_stat_thresholds_currently_below": 15,
+    "repeat_shortfall_counts": {
+      "Kittle:rec_yd": 4,
+      "McConkey:rec": 2,
+      "Samuel:rec_yd": 1,
+      "McCaffrey:rush_yd": 1,
+      "Black:rush_yd": 1,
+      "Allen:rec_yd": 2,
+      "McConkey/Hampton:either_TD": 1,
+      "McConkey:rec_yd": 3
+    },
+    "settlement_verified": false,
+    "injury_review_pending": true,
+    "privacy": "Aggregate only. No ticket IDs, prices, wagers, screenshots, account details, or individual ticket reconstruction published."
+  },
+  "hypotheses": [
+    {
+      "id": "slip_construction_shared_exposure",
+      "status": "advisory",
+      "description": "Repeated correlated outcome thresholds across tickets amplify loss concentration; absence of other supported player candidates cannot be used to waive qualification gates. Separate repeated exposure from player forecast errors. Require paired trial evidence before combination; no forced slip size."
+    },
+    {
+      "id": "charger_target_allocation_and_personnel",
+      "status": "advisory",
+      "description": "Original McConkey volume priority was defensible by input history, but realized target allocation flipped to Johnston and TEs. Actual packages, route share, scheme and pressure must be charted, not inferred from receiving totals. No player receiving the ball should be labeled retrospectively as a reliable pregame read."
+    },
+    {
+      "id": "kittle_market_specific_efficiency",
+      "status": "advisory",
+      "description": "Six targets, four catches and one touchdown vs forecast 4.8 targets, 3.4 catches, 46.1 receiving yards; actual 38 receiving. Not an opportunity failure; lower per-catch efficiency. Validate conditional yardage separate from catches and TDs."
+    }
+  ],
+  "research_only": true,
+  "production_weight": 0,
+  "projection_ready": false,
+  "learning_persisted": false,
+  "final_grade": false
+}
