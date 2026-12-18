@@ -1,4 +1,4 @@
-# Play-by-play log coverage (2026-12-18T06:07:25+00:00)
+# Play-by-play log coverage (2026-12-18T10:20:02+00:00)
 
 Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_review.pbp_log.load_season(season)`.
 
