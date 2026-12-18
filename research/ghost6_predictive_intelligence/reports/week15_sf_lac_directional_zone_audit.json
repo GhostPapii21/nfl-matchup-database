@@ -1,0 +1,2327 @@
+{
+  "schema": "ghost6-postgame-directional-zone-audit/1",
+  "game_id": "2026_15_SF_LAC",
+  "provider_game_id": "bcaf53a2-d94e-40bc-b53a-29f06beb13a1",
+  "kickoff_utc": "2026-12-18T01:15:00+00:00",
+  "provider_status": "complete",
+  "score": {
+    "SF": 31,
+    "LAC": 21
+  },
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight": 0,
+  "learning_persisted": false,
+  "settlement_verified": false,
+  "source_provenance": {
+    "final_feed": {
+      "ref": "a857eba90dc620b8f3a37821905e274757170799",
+      "path": "live-reviews/2026_15/2026_15_SF_LAC/game-complete-31-21.json",
+      "status": "NFL game data feed; complete status, awaiting official gamebook/stat correction and external settlement",
+      "entries": 200
+    },
+    "original_12zone": {
+      "ref": "908cd0aaf9596e9d640774b628b7dafd2046c785",
+      "path": "runs/matchup12/pregame_2026_wk15/2026_15_SF_LAC.md",
+      "window": "2026 weeks 1–14",
+      "weakness_rule": "index >= 1.15 and >= 12 targets"
+    },
+    "original_6zone": {
+      "ref": "fc52eed6feb282a31e9b1c8a4cb78b8903a6b251",
+      "path": "dashboard/data/2026_15_SF_LAC.json",
+      "generated_utc": "2026-12-16T22:34:14+00:00",
+      "window": "trailing 8 games",
+      "comparison": "top two directional categories ranked by raw receiving yards per attempt, not original 12-zone relative weakness"
+    },
+    "original_packet": {
+      "ref": "dffceb8e44229b35f7b697678e0af0fe97c9a961",
+      "as_of": "2026-12-18T01:09:05.298884+00:00"
+    },
+    "original_brief": {
+      "ref": "be3407dc5d7413ac4bfe0624461f7510d81b0cdd",
+      "path": "research/briefs/2026/2026_15_SF_LAC/brief.json",
+      "made_utc": "2026-12-18T00:02:47+00:00",
+      "availability_conflict": true,
+      "qualification": "directional market outcomes only; original brief wrongly marked active players inactive; no production accuracy claim"
+    }
+  },
+  "strict_weakness_cells": {
+    "LAC": [
+      {
+        "depth": "behind_los",
+        "side": "left",
+        "ypa": 5.3,
+        "weakness_index": 1.24,
+        "targets": 36
+      }
+    ],
+    "SF": [
+      {
+        "depth": "0_9",
+        "side": "left",
+        "ypa": 6.9,
+        "weakness_index": 1.38,
+        "targets": 97
+      },
+      {
+        "depth": "10_19",
+        "side": "middle",
+        "ypa": 12.1,
+        "weakness_index": 1.2,
+        "targets": 24
+      }
+    ]
+  },
+  "exact_cell_assignment": {
+    "available": false,
+    "reason": "Feed lacks per-target air depth, catch coordinates, alignment, per-play YAC and coverage. Defender credited with ending play is not necessarily primary coverage. Short/deep labels do not specify 12-grid depth.",
+    "SF_offense_behind_left_possible_catches": {
+      "Evans": {
+        "min": 0,
+        "max": 0,
+        "yards_max": 0
+      },
+      "McCaffrey": {
+        "min": 0,
+        "max": 2,
+        "yards_max": 34
+      },
+      "Allen": {
+        "min": 0,
+        "max": 2,
+        "yards_max": 13
+      }
+    },
+    "LAC_offense_short_left_proxy": {
+      "catches": 4,
+      "yards": 21,
+      "exact_air_depth_unknown": true
+    }
+  },
+  "reconciliation": {
+    "SF": {
+      "parsed": {
+        "pass_attempts": 33,
+        "receiving_targets": 32,
+        "completions": 24,
+        "yards": 327,
+        "unknown_target": [
+          "B.Purdy pass deep left INTERCEPTED at LAC 29 [T.Tart]. Intercepted by C.Hart at LAC 29. Pushed out of bounds by J.Brendel at LAC 36. PENALTY on SF-D.Puni, Offensive Holding, 10 yards, declined."
+        ]
+      },
+      "official_attempts": 33,
+      "official_completions": 24,
+      "official_yards": 327,
+      "excluded_two_point": true,
+      "dir_unknown_attempts": 0
+    },
+    "LAC": {
+      "parsed": {
+        "pass_attempts": 45,
+        "receiving_targets": 42,
+        "completions": 29,
+        "yards": 291,
+        "unknown_target": [
+          "J.Herbert spikes the ball.",
+          "J.Herbert steps back to pass. Pass incomplete short right intended for.",
+          "J.Herbert steps back to pass. Pass incomplete deep left intended for."
+        ]
+      },
+      "official_attempts": 45,
+      "official_completions": 29,
+      "official_yards": 291,
+      "excluded_two_point": true,
+      "dir_unknown_attempts": 1
+    }
+  },
+  "directional_results": {
+    "SF": {
+      "opposing_defense": "LAC",
+      "top_two_raw_ypa_categories": [
+        "Deep middle",
+        "Deep right"
+      ],
+      "zones": [
+        {
+          "zone": "Short left",
+          "attempts": 70,
+          "share": 0.272,
+          "completion_rate": 0.729,
+          "yards_per_attempt": 6.27,
+          "explosive": 2,
+          "actual_attempts": 4,
+          "actual_catches": 4,
+          "actual_yards": 47,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Short middle",
+          "attempts": 64,
+          "share": 0.249,
+          "completion_rate": 0.641,
+          "yards_per_attempt": 6.91,
+          "explosive": 2,
+          "actual_attempts": 10,
+          "actual_catches": 7,
+          "actual_yards": 50,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Short right",
+          "attempts": 77,
+          "share": 0.3,
+          "completion_rate": 0.714,
+          "yards_per_attempt": 6.27,
+          "explosive": 2,
+          "actual_attempts": 11,
+          "actual_catches": 8,
+          "actual_yards": 103,
+          "actual_explosive": 1
+        },
+        {
+          "zone": "Deep left",
+          "attempts": 9,
+          "share": 0.035,
+          "completion_rate": 0.333,
+          "yards_per_attempt": 8.33,
+          "explosive": 1,
+          "actual_attempts": 3,
+          "actual_catches": 2,
+          "actual_yards": 71,
+          "actual_explosive": 2
+        },
+        {
+          "zone": "Deep middle",
+          "attempts": 12,
+          "share": 0.047,
+          "completion_rate": 0.75,
+          "yards_per_attempt": 22.42,
+          "explosive": 6,
+          "actual_attempts": 2,
+          "actual_catches": 1,
+          "actual_yards": 18,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Deep right",
+          "attempts": 25,
+          "share": 0.097,
+          "completion_rate": 0.52,
+          "yards_per_attempt": 14.32,
+          "explosive": 9,
+          "actual_attempts": 3,
+          "actual_catches": 2,
+          "actual_yards": 38,
+          "actual_explosive": 0
+        }
+      ]
+    },
+    "LAC": {
+      "opposing_defense": "SF",
+      "top_two_raw_ypa_categories": [
+        "Deep left",
+        "Deep middle"
+      ],
+      "zones": [
+        {
+          "zone": "Short left",
+          "attempts": 89,
+          "share": 0.306,
+          "completion_rate": 0.854,
+          "yards_per_attempt": 6.52,
+          "explosive": 4,
+          "actual_attempts": 6,
+          "actual_catches": 4,
+          "actual_yards": 21,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Short middle",
+          "attempts": 45,
+          "share": 0.155,
+          "completion_rate": 0.6,
+          "yards_per_attempt": 6.11,
+          "explosive": 3,
+          "actual_attempts": 8,
+          "actual_catches": 6,
+          "actual_yards": 76,
+          "actual_explosive": 1
+        },
+        {
+          "zone": "Short right",
+          "attempts": 92,
+          "share": 0.316,
+          "completion_rate": 0.685,
+          "yards_per_attempt": 5.03,
+          "explosive": 1,
+          "actual_attempts": 24,
+          "actual_catches": 15,
+          "actual_yards": 119,
+          "actual_explosive": 1
+        },
+        {
+          "zone": "Deep left",
+          "attempts": 21,
+          "share": 0.072,
+          "completion_rate": 0.476,
+          "yards_per_attempt": 12.48,
+          "explosive": 6,
+          "actual_attempts": 2,
+          "actual_catches": 1,
+          "actual_yards": 19,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Deep middle",
+          "attempts": 18,
+          "share": 0.062,
+          "completion_rate": 0.5,
+          "yards_per_attempt": 11.56,
+          "explosive": 5,
+          "actual_attempts": 2,
+          "actual_catches": 2,
+          "actual_yards": 36,
+          "actual_explosive": 0
+        },
+        {
+          "zone": "Deep right",
+          "attempts": 26,
+          "share": 0.089,
+          "completion_rate": 0.308,
+          "yards_per_attempt": 8.96,
+          "explosive": 7,
+          "actual_attempts": 2,
+          "actual_catches": 1,
+          "actual_yards": 20,
+          "actual_explosive": 1
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "team": "SF",
+      "player": "Deebo Samuel Sr.",
+      "targets": 5,
+      "receptions": 4,
+      "receiving_yards": 51,
+      "receiving_td": 0,
+      "team_named_target_share": 0.15625,
+      "zone_counts": {
+        "Short right": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 6
+        },
+        "Short middle": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 16
+        },
+        "Deep left": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 29
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 4.7,
+        "receiving_mean": 42.5,
+        "receiving_median": 35.6,
+        "receiving_p75": 60,
+        "receptions_mean": 3.2
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 8,
+          "quarter": 1,
+          "clock": "11:48",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 37",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 32,
+          "quarter": 1,
+          "clock": "3:33",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 4,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 30",
+          "play_end_location": "LAC 26",
+          "named_stopping_defenders": [
+            "D.Phillips"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 49,
+          "quarter": 2,
+          "clock": "11:38",
+          "directional_label": "Deep left",
+          "completion": true,
+          "yards": 29,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 45",
+          "play_end_location": "LAC 26",
+          "named_stopping_defenders": [
+            "D.Jackson"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 127,
+          "quarter": 3,
+          "clock": "5:34",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 12,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 8",
+          "play_end_location": "SF 20",
+          "named_stopping_defenders": [
+            "E.Molden",
+            "D.Jackson"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 157,
+          "quarter": 4,
+          "clock": "11:39",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 6,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 29",
+          "play_end_location": "SF 35",
+          "named_stopping_defenders": [
+            "M.Wax",
+            "E.Molden"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Mike Evans",
+      "targets": 7,
+      "receptions": 5,
+      "receiving_yards": 106,
+      "receiving_td": 0,
+      "team_named_target_share": 0.21875,
+      "zone_counts": {
+        "Deep right": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 38
+        },
+        "Short right": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 15
+        },
+        "Short middle": {
+          "targets": 3,
+          "catches": 1,
+          "yards": 11
+        },
+        "Deep left": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 42
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 2,
+      "top_two_raw_ypa_zone_receptions": 2,
+      "top_two_raw_ypa_zone_yards": 38,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 4.4,
+        "receiving_mean": 43.2,
+        "receiving_median": 35.4,
+        "receiving_p75": 62,
+        "receptions_mean": 2.7
+      },
+      "upper_quartile_exceeded": true,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 9,
+          "quarter": 1,
+          "clock": "11:46",
+          "directional_label": "Deep right",
+          "completion": true,
+          "yards": 19,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 37",
+          "play_end_location": "LAC 44",
+          "named_stopping_defenders": [
+            "T.Still"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 29,
+          "quarter": 1,
+          "clock": "5:03",
+          "directional_label": "Deep right",
+          "completion": true,
+          "yards": 19,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 30",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 46,
+          "quarter": 2,
+          "clock": "13:25",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 15,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 24",
+          "play_end_location": "SF 39",
+          "named_stopping_defenders": [
+            "T.Jefferson"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 101,
+          "quarter": 3,
+          "clock": "14:51",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 11,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 29",
+          "play_end_location": "SF 40",
+          "named_stopping_defenders": [
+            "C.Hart"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 105,
+          "quarter": 3,
+          "clock": "12:24",
+          "directional_label": "Deep left",
+          "completion": true,
+          "yards": 42,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 48",
+          "play_end_location": "LAC 6",
+          "named_stopping_defenders": [
+            "C.Hart"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 126,
+          "quarter": 3,
+          "clock": "5:38",
+          "directional_label": "Short middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 8",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 133,
+          "quarter": 3,
+          "clock": "3:23",
+          "directional_label": "Short middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 40",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Christian McCaffrey",
+      "targets": 7,
+      "receptions": 7,
+      "receiving_yards": 113,
+      "receiving_td": 1,
+      "team_named_target_share": 0.21875,
+      "zone_counts": {
+        "Short right": {
+          "targets": 4,
+          "catches": 4,
+          "yards": 74
+        },
+        "Short left": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 34
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 5
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 4.4,
+        "receiving_mean": 30,
+        "receiving_median": 24.4,
+        "receiving_p75": 43,
+        "receptions_mean": 3.3
+      },
+      "upper_quartile_exceeded": true,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 12,
+          "quarter": 1,
+          "clock": "10:46",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 50,
+          "td": true,
+          "redzone_snap": false,
+          "snap_location": "LAC 50",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 34,
+          "quarter": 1,
+          "clock": "2:27",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 14,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 22",
+          "play_end_location": "LAC 8",
+          "named_stopping_defenders": [
+            "E.Molden"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 50,
+          "quarter": 2,
+          "clock": "11:07",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 18,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 26",
+          "play_end_location": "LAC 8",
+          "named_stopping_defenders": [
+            "D.Phillips"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 61,
+          "quarter": 2,
+          "clock": "8:33",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 9,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 17",
+          "play_end_location": "SF 26",
+          "named_stopping_defenders": [
+            "E.Molden"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 88,
+          "quarter": 2,
+          "clock": "00:46",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 5,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 5",
+          "play_end_location": "SF 10",
+          "named_stopping_defenders": [
+            "D.Phillips"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 90,
+          "quarter": 2,
+          "clock": "00:40",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 1,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 10",
+          "play_end_location": "SF 11",
+          "named_stopping_defenders": [
+            "E.Molden"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 164,
+          "quarter": 4,
+          "clock": "7:14",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 16,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 23",
+          "play_end_location": "LAC 7",
+          "named_stopping_defenders": [
+            "E.Molden"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "George Kittle",
+      "targets": 6,
+      "receptions": 4,
+      "receiving_yards": 38,
+      "receiving_td": 1,
+      "team_named_target_share": 0.1875,
+      "zone_counts": {
+        "Deep middle": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 18
+        },
+        "Short right": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 8
+        },
+        "Short middle": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 12
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 2,
+      "top_two_raw_ypa_zone_receptions": 1,
+      "top_two_raw_ypa_zone_yards": 18,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 4.8,
+        "receiving_mean": 46.1,
+        "receiving_median": 39.5,
+        "receiving_p75": 65,
+        "receptions_mean": 3.4
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 31,
+          "quarter": 1,
+          "clock": "4:01",
+          "directional_label": "Deep middle",
+          "completion": true,
+          "yards": 18,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 48",
+          "play_end_location": "LAC 30",
+          "named_stopping_defenders": [
+            "T.Still"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 52,
+          "quarter": 2,
+          "clock": "9:58",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 6,
+          "td": true,
+          "redzone_snap": true,
+          "snap_location": "LAC 6",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 66,
+          "quarter": 2,
+          "clock": "5:50",
+          "directional_label": "Deep middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 38",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 132,
+          "quarter": 3,
+          "clock": "3:27",
+          "directional_label": "Short middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 40",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 144,
+          "quarter": 3,
+          "clock": "00:13",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 2,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 28",
+          "play_end_location": "LAC 26",
+          "named_stopping_defenders": [
+            "M.Wax"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 158,
+          "quarter": 4,
+          "clock": "11:12",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 12,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 35",
+          "play_end_location": "SF 47",
+          "named_stopping_defenders": [
+            "T.Jefferson"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Keenan Allen",
+      "targets": 3,
+      "receptions": 2,
+      "receiving_yards": 13,
+      "receiving_td": 0,
+      "team_named_target_share": 0.09375,
+      "zone_counts": {
+        "Short left": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 13
+        },
+        "Deep right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 1,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 3.6,
+        "receiving_mean": 33.3,
+        "receiving_median": 26.6,
+        "receiving_p75": 48,
+        "receptions_mean": 2.6
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 45,
+          "quarter": 2,
+          "clock": "14:06",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 5,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 19",
+          "play_end_location": "SF 24",
+          "named_stopping_defenders": [
+            "T.Still"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 100,
+          "quarter": 3,
+          "clock": "14:55",
+          "directional_label": "Deep right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 29",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 112,
+          "quarter": 3,
+          "clock": "10:28",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 8,
+          "td": false,
+          "redzone_snap": true,
+          "snap_location": "LAC 12",
+          "play_end_location": "LAC 4",
+          "named_stopping_defenders": [
+            "C.Hart",
+            "T.Jefferson"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Kyle Juszczyk",
+      "targets": 2,
+      "receptions": 2,
+      "receiving_yards": 6,
+      "receiving_td": 1,
+      "team_named_target_share": 0.0625,
+      "zone_counts": {
+        "Short middle": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 6
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 1.7,
+        "receiving_mean": 7.9,
+        "receiving_median": 4.3,
+        "receiving_p75": 11,
+        "receptions_mean": 1.2
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 74,
+          "quarter": 2,
+          "clock": "3:37",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 48",
+          "play_end_location": "LAC 48",
+          "named_stopping_defenders": [
+            "T.Tuipulotu"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 106,
+          "quarter": 3,
+          "clock": "11:38",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 6,
+          "td": true,
+          "redzone_snap": true,
+          "snap_location": "LAC 6",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Kaelon Black",
+      "targets": 1,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "receiving_td": 0,
+      "team_named_target_share": 0.03125,
+      "zone_counts": {
+        "Short right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 1.1,
+        "receiving_mean": 4.9,
+        "receiving_median": 0,
+        "receiving_p75": 8,
+        "receptions_mean": 0.8
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 129,
+          "quarter": 3,
+          "clock": "4:53",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 25",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "SF",
+      "player": "Jordan Watkins",
+      "targets": 1,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "receiving_td": 0,
+      "team_named_target_share": 0.03125,
+      "zone_counts": {
+        "Short right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "SF",
+        "targets_mean": 2.2,
+        "receiving_mean": 23.6,
+        "receiving_median": 15.3,
+        "receiving_p75": 35,
+        "receptions_mean": 1.5
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 167,
+          "quarter": 4,
+          "clock": "5:03",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": true,
+          "snap_location": "LAC 2",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "David Njoku",
+      "targets": 6,
+      "receptions": 4,
+      "receiving_yards": 48,
+      "receiving_td": 0,
+      "team_named_target_share": 0.14285714285714285,
+      "zone_counts": {
+        "Deep left": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 19
+        },
+        "Short right": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 10
+        },
+        "Short left": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 7
+        },
+        "Short middle": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 12
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 1,
+      "top_two_raw_ypa_zone_receptions": 1,
+      "top_two_raw_ypa_zone_yards": 19,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 3.4,
+        "receiving_mean": 23,
+        "receiving_median": 18.9,
+        "receiving_p75": 33,
+        "receptions_mean": 2.4
+      },
+      "upper_quartile_exceeded": true,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 2,
+          "quarter": 1,
+          "clock": "14:15",
+          "directional_label": "Deep left",
+          "completion": true,
+          "yards": 19,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 22",
+          "play_end_location": "LAC 41",
+          "named_stopping_defenders": [
+            "J.Brown"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 20,
+          "quarter": 1,
+          "clock": "8:23",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 10,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 24",
+          "play_end_location": "SF 14",
+          "named_stopping_defenders": [
+            "J.Brown"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 82,
+          "quarter": 2,
+          "clock": "1:12",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 40",
+          "play_end_location": "LAC 47",
+          "named_stopping_defenders": [
+            "D.Greenlaw"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 142,
+          "quarter": 3,
+          "clock": "1:00",
+          "directional_label": "Short middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 30",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 177,
+          "quarter": 4,
+          "clock": "3:32",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 12,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 47",
+          "play_end_location": "SF 41",
+          "named_stopping_defenders": [
+            "J.Stroman"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 181,
+          "quarter": 4,
+          "clock": "2:15",
+          "directional_label": "Short left",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": true,
+          "snap_location": "SF 15",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Quentin Johnston",
+      "targets": 9,
+      "receptions": 6,
+      "receiving_yards": 62,
+      "receiving_td": 0,
+      "team_named_target_share": 0.21428571428571427,
+      "zone_counts": {
+        "Short right": {
+          "targets": 6,
+          "catches": 4,
+          "yards": 49
+        },
+        "Short left": {
+          "targets": 2,
+          "catches": 2,
+          "yards": 13
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 4.4,
+        "receiving_mean": 41.1,
+        "receiving_median": 32.5,
+        "receiving_p75": 60,
+        "receptions_mean": 2.6
+      },
+      "upper_quartile_exceeded": true,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 5,
+          "quarter": 1,
+          "clock": "12:32",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 45",
+          "play_end_location": "SF 38",
+          "named_stopping_defenders": [
+            "N.Hobbs"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 39,
+          "quarter": 1,
+          "clock": "1:33",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 9,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 21",
+          "play_end_location": "LAC 30",
+          "named_stopping_defenders": [
+            "F.Warner"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 78,
+          "quarter": 2,
+          "clock": "2:42",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 6,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 36",
+          "play_end_location": "LAC 42",
+          "named_stopping_defenders": [
+            "N.Hobbs"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 83,
+          "quarter": 2,
+          "clock": "1:07",
+          "directional_label": "Short middle",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 47",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 137,
+          "quarter": 3,
+          "clock": "2:45",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 20,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 7",
+          "play_end_location": "LAC 27",
+          "named_stopping_defenders": [
+            "U.Stout"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 150,
+          "quarter": 4,
+          "clock": "13:16",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 49",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 173,
+          "quarter": 4,
+          "clock": "4:46",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 4,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 21",
+          "play_end_location": "LAC 25",
+          "named_stopping_defenders": [
+            "S.Neal",
+            "R.Height"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 176,
+          "quarter": 4,
+          "clock": "3:58",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 16,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 31",
+          "play_end_location": "LAC 47",
+          "named_stopping_defenders": [
+            "J.Dugger"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 184,
+          "quarter": 4,
+          "clock": "2:00",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": true,
+          "snap_location": "SF 14",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "KeAndre Lambert-Smith",
+      "targets": 2,
+      "receptions": 1,
+      "receiving_yards": 20,
+      "receiving_td": 0,
+      "team_named_target_share": 0.047619047619047616,
+      "zone_counts": {
+        "Deep right": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 20
+        },
+        "Short right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 3.8,
+        "receiving_mean": 27.8,
+        "receiving_median": 19,
+        "receiving_p75": 41,
+        "receptions_mean": 2.1
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 16,
+          "quarter": 1,
+          "clock": "10:30",
+          "directional_label": "Deep right",
+          "completion": true,
+          "yards": 20,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 30",
+          "play_end_location": "SF 50",
+          "named_stopping_defenders": [
+            "R.Green"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 70,
+          "quarter": 2,
+          "clock": "4:54",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 6",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Charlie Kolar",
+      "targets": 6,
+      "receptions": 5,
+      "receiving_yards": 52,
+      "receiving_td": 1,
+      "team_named_target_share": 0.14285714285714285,
+      "zone_counts": {
+        "Deep middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 17
+        },
+        "Short right": {
+          "targets": 4,
+          "catches": 3,
+          "yards": 19
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 16
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 1,
+      "top_two_raw_ypa_zone_receptions": 1,
+      "top_two_raw_ypa_zone_yards": 17,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 2.1,
+        "receiving_mean": 13.2,
+        "receiving_median": 8.4,
+        "receiving_p75": 20,
+        "receptions_mean": 1.4
+      },
+      "upper_quartile_exceeded": true,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 17,
+          "quarter": 1,
+          "clock": "10:07",
+          "directional_label": "Deep middle",
+          "completion": true,
+          "yards": 17,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 50",
+          "play_end_location": "SF 33",
+          "named_stopping_defenders": [
+            "D.Greenlaw"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 25,
+          "quarter": 1,
+          "clock": "5:14",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 1,
+          "td": true,
+          "redzone_snap": true,
+          "snap_location": "SF 1",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 93,
+          "quarter": 2,
+          "clock": "00:24",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 11,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 46",
+          "play_end_location": "SF 43",
+          "named_stopping_defenders": [
+            "M.Sigle"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 117,
+          "quarter": 3,
+          "clock": "8:45",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 16,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 9",
+          "play_end_location": "LAC 25",
+          "named_stopping_defenders": [
+            "R.Green"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 175,
+          "quarter": 4,
+          "clock": "4:01",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 31",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 179,
+          "quarter": 4,
+          "clock": "2:44",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 38",
+          "play_end_location": "SF 31",
+          "named_stopping_defenders": [
+            "J.Stroman"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Oronde Gadsden II",
+      "targets": 3,
+      "receptions": 1,
+      "receiving_yards": 7,
+      "receiving_td": 0,
+      "team_named_target_share": 0.07142857142857142,
+      "zone_counts": {
+        "Short right": {
+          "targets": 2,
+          "catches": 1,
+          "yards": 7
+        },
+        "Short left": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 2,
+        "receiving_mean": 13.6,
+        "receiving_median": 9.3,
+        "receiving_p75": 20,
+        "receptions_mean": 1.4
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 56,
+          "quarter": 2,
+          "clock": "9:48",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 20",
+          "play_end_location": "LAC 27",
+          "named_stopping_defenders": [
+            "R.Green"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 58,
+          "quarter": 2,
+          "clock": "8:44",
+          "directional_label": "Short left",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 29",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 122,
+          "quarter": 3,
+          "clock": "6:32",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 41",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Ladd McConkey",
+      "targets": 4,
+      "receptions": 3,
+      "receiving_yards": 33,
+      "receiving_td": 0,
+      "team_named_target_share": 0.09523809523809523,
+      "zone_counts": {
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 20
+        },
+        "Short right": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 12
+        },
+        "Deep right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        },
+        "Short left": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 1
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 6.6,
+        "receiving_mean": 55.8,
+        "receiving_median": 47.8,
+        "receiving_p75": 78,
+        "receptions_mean": 4.1
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 110,
+          "quarter": 3,
+          "clock": "11:23",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 20,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 29",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": true
+        },
+        {
+          "feed_index_zero_based": 119,
+          "quarter": 3,
+          "clock": "8:05",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 12,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 25",
+          "play_end_location": "LAC 37",
+          "named_stopping_defenders": [
+            "R.Green"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 154,
+          "quarter": 4,
+          "clock": "11:52",
+          "directional_label": "Deep right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 36",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 182,
+          "quarter": 4,
+          "clock": "2:11",
+          "directional_label": "Short left",
+          "completion": true,
+          "yards": 1,
+          "td": false,
+          "redzone_snap": true,
+          "snap_location": "SF 15",
+          "play_end_location": "SF 14",
+          "named_stopping_defenders": [
+            "A.Davis"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Omarion Hampton",
+      "targets": 5,
+      "receptions": 4,
+      "receiving_yards": 22,
+      "receiving_td": 0,
+      "team_named_target_share": 0.11904761904761904,
+      "zone_counts": {
+        "Short right": {
+          "targets": 4,
+          "catches": 3,
+          "yards": 11
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 11
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": null,
+      "upper_quartile_exceeded": null,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 118,
+          "quarter": 3,
+          "clock": "8:10",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 25",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 120,
+          "quarter": 3,
+          "clock": "7:21",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 4,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 37",
+          "play_end_location": "LAC 41",
+          "named_stopping_defenders": [
+            "U.Stout",
+            "S.Valdez"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 140,
+          "quarter": 3,
+          "clock": "1:36",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 11,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 19",
+          "play_end_location": "LAC 30",
+          "named_stopping_defenders": [
+            "F.Warner"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 148,
+          "quarter": 4,
+          "clock": "14:14",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 42",
+          "play_end_location": "LAC 42",
+          "named_stopping_defenders": [
+            "D.Greenlaw"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 155,
+          "quarter": 4,
+          "clock": "11:46",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 36",
+          "play_end_location": "SF 29",
+          "named_stopping_defenders": [
+            "D.Greenlaw"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Keaton Mitchell",
+      "targets": 2,
+      "receptions": 1,
+      "receiving_yards": 3,
+      "receiving_td": 0,
+      "team_named_target_share": 0.047619047619047616,
+      "zone_counts": {
+        "Short right": {
+          "targets": 1,
+          "catches": 0,
+          "yards": 0
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 3
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 0,
+      "top_two_raw_ypa_zone_receptions": 0,
+      "top_two_raw_ypa_zone_yards": 0,
+      "original_forecast": {
+        "team": "LAC",
+        "targets_mean": 2.6,
+        "receiving_mean": 13.7,
+        "receiving_median": 9.8,
+        "receiving_p75": 20,
+        "receptions_mean": 2.1
+      },
+      "upper_quartile_exceeded": false,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 121,
+          "quarter": 3,
+          "clock": "6:35",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 41",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 178,
+          "quarter": 4,
+          "clock": "3:05",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 3,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 41",
+          "play_end_location": "SF 38",
+          "named_stopping_defenders": [
+            "G.Wallow"
+          ],
+          "fumble": false
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "player": "Derius Davis",
+      "targets": 5,
+      "receptions": 4,
+      "receiving_yards": 44,
+      "receiving_td": 1,
+      "team_named_target_share": 0.11904761904761904,
+      "zone_counts": {
+        "Short right": {
+          "targets": 3,
+          "catches": 2,
+          "yards": 11
+        },
+        "Deep middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 19
+        },
+        "Short middle": {
+          "targets": 1,
+          "catches": 1,
+          "yards": 14
+        }
+      },
+      "top_two_raw_ypa_zone_targets": 1,
+      "top_two_raw_ypa_zone_receptions": 1,
+      "top_two_raw_ypa_zone_yards": 19,
+      "original_forecast": null,
+      "upper_quartile_exceeded": null,
+      "exact_12_zone_catches": null,
+      "catch_chart": [
+        {
+          "feed_index_zero_based": 138,
+          "quarter": 3,
+          "clock": "2:12",
+          "directional_label": "Short right",
+          "completion": false,
+          "yards": 0,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 27",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 149,
+          "quarter": 4,
+          "clock": "13:50",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 7,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 42",
+          "play_end_location": "LAC 49",
+          "named_stopping_defenders": [
+            "R.Green"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 151,
+          "quarter": 4,
+          "clock": "13:13",
+          "directional_label": "Deep middle",
+          "completion": true,
+          "yards": 19,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "LAC 49",
+          "play_end_location": "SF 32",
+          "named_stopping_defenders": [
+            "M.Sigle"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 153,
+          "quarter": 4,
+          "clock": "12:16",
+          "directional_label": "Short right",
+          "completion": true,
+          "yards": 4,
+          "td": false,
+          "redzone_snap": false,
+          "snap_location": "SF 40",
+          "play_end_location": "SF 36",
+          "named_stopping_defenders": [
+            "U.Stout"
+          ],
+          "fumble": false
+        },
+        {
+          "feed_index_zero_based": 185,
+          "quarter": 4,
+          "clock": "1:55",
+          "directional_label": "Short middle",
+          "completion": true,
+          "yards": 14,
+          "td": true,
+          "redzone_snap": true,
+          "snap_location": "SF 14",
+          "play_end_location": null,
+          "named_stopping_defenders": [],
+          "fumble": false
+        }
+      ]
+    }
+  ],
+  "brief_grades": {
+    "grades": [
+      {
+        "team": "SF",
+        "player": "Keenan Allen",
+        "market": "receptions",
+        "line": 2.5,
+        "side": "Over",
+        "actual": 2,
+        "status": "miss",
+        "margin": -0.5
+      },
+      {
+        "team": "LAC",
+        "player": "Tre Harris",
+        "market": "receptions",
+        "line": 2.5,
+        "side": "Over",
+        "actual": null,
+        "status": "excluded_inactive",
+        "margin": null
+      },
+      {
+        "team": "SF",
+        "player": "Christian McCaffrey",
+        "market": "receptions",
+        "line": 3.5,
+        "side": "Over",
+        "actual": 7,
+        "status": "hit",
+        "margin": 3.5
+      },
+      {
+        "team": "LAC",
+        "player": "Omarion Hampton",
+        "market": "rushing_yards",
+        "line": 57.5,
+        "side": "Over",
+        "actual": 44,
+        "status": "miss",
+        "margin": -13.5
+      },
+      {
+        "team": "SF",
+        "player": "Deebo Samuel Sr.",
+        "market": "receiving_yards",
+        "line": 37.5,
+        "side": "Over",
+        "actual": 51,
+        "status": "hit",
+        "margin": 13.5
+      },
+      {
+        "team": "SF",
+        "player": "Deebo Samuel Sr.",
+        "market": "receptions",
+        "line": 3.5,
+        "side": "Over",
+        "actual": 4,
+        "status": "hit",
+        "margin": 0.5
+      },
+      {
+        "team": "SF",
+        "player": "Keenan Allen",
+        "market": "receiving_yards",
+        "line": 29.5,
+        "side": "Over",
+        "actual": 13,
+        "status": "miss",
+        "margin": -16.5
+      },
+      {
+        "team": "SF",
+        "player": "George Kittle",
+        "market": "receptions",
+        "line": 4.5,
+        "side": "Under",
+        "actual": 4,
+        "status": "hit",
+        "margin": 0.5
+      },
+      {
+        "team": "LAC",
+        "player": "Ladd McConkey",
+        "market": "receiving_yards",
+        "line": 63.5,
+        "side": "Under",
+        "actual": 33,
+        "status": "hit",
+        "margin": 30.5
+      },
+      {
+        "team": "LAC",
+        "player": "David Njoku",
+        "market": "receptions",
+        "line": 2.5,
+        "side": "Over",
+        "actual": 4,
+        "status": "hit",
+        "margin": 1.5
+      },
+      {
+        "team": "LAC",
+        "player": "Quentin Johnston",
+        "market": "receiving_yards",
+        "line": 32.5,
+        "side": "Over",
+        "actual": 62,
+        "status": "hit",
+        "margin": 29.5
+      },
+      {
+        "team": "SF",
+        "player": "Mike Evans",
+        "market": "receptions",
+        "line": 3.5,
+        "side": "Over",
+        "actual": 5,
+        "status": "hit",
+        "margin": 1.5
+      },
+      {
+        "team": "SF",
+        "player": "Mike Evans",
+        "market": "receiving_yards",
+        "line": 56.5,
+        "side": "Under",
+        "actual": 106,
+        "status": "miss",
+        "margin": -49.5
+      },
+      {
+        "team": "LAC",
+        "player": "Tre Harris",
+        "market": "receiving_yards",
+        "line": 30.5,
+        "side": "Over",
+        "actual": null,
+        "status": "excluded_inactive",
+        "margin": null
+      },
+      {
+        "team": "SF",
+        "player": "George Kittle",
+        "market": "receiving_yards",
+        "line": 53.5,
+        "side": "Over",
+        "actual": 38,
+        "status": "miss",
+        "margin": -15.5
+      },
+      {
+        "team": "SF",
+        "player": "Christian McCaffrey",
+        "market": "rushing_yards",
+        "line": 63.5,
+        "side": "Under",
+        "actual": 39,
+        "status": "hit",
+        "margin": 24.5
+      },
+      {
+        "team": "LAC",
+        "player": "Quentin Johnston",
+        "market": "receptions",
+        "line": 2.5,
+        "side": "Under",
+        "actual": 6,
+        "status": "miss",
+        "margin": -3.5
+      },
+      {
+        "team": "LAC",
+        "player": "Ladd McConkey",
+        "market": "receptions",
+        "line": 4.5,
+        "side": "Under",
+        "actual": 3,
+        "status": "hit",
+        "margin": 1.5
+      },
+      {
+        "team": "SF",
+        "player": "Christian McCaffrey",
+        "market": "receiving_yards",
+        "line": 32.5,
+        "side": "Under",
+        "actual": 113,
+        "status": "miss",
+        "margin": -80.5
+      },
+      {
+        "team": "LAC",
+        "player": "David Njoku",
+        "market": "receiving_yards",
+        "line": 21.5,
+        "side": "Under",
+        "actual": 48,
+        "status": "miss",
+        "margin": -26.5
+      }
+    ],
+    "counts": {
+      "hit": 10,
+      "miss": 8,
+      "excluded_inactive": 2
+    },
+    "not_verified_production": true
+  },
+  "observations": [
+    {
+      "id": "competitive_allocation",
+      "evidence": "SF McCaffrey and Evans 14/32 named targets, 219/327 receiving yards; Kittle actually exceeded his original target and catch means; his receiving efficiency was lower, so do not claim target suppression for Kittle. Allen had lower opportunity.",
+      "status": "advisory"
+    },
+    {
+      "id": "explosive_short_completion",
+      "evidence": "McCaffrey all seven targets short; 50-yard short-right TD. Evans 3 deep-labelled catches for 80; 42-yard gain deep left. Only three SF gains >=20: 50,42,29. No individual YAC or exact air-depth attribution.",
+      "status": "advisory"
+    },
+    {
+      "id": "herbert_volume_vs_drive_efficiency",
+      "evidence": "29/45 for 291, 4 sacks for 30 lost yards, two turnovers, offense 21 points; do not encode low pass attempts as proof of drive failure. Johnston 9 targets, Kolar and Njoku 6 each, McConkey 4; TE group 15/42 named targets, 10/29 receptions,107/291 yards. Actual formations/coverage unknown.",
+      "status": "advisory"
+    },
+    {
+      "id": "individual_coverage_attribution",
+      "evidence": "Elijah Molden four McCaffrey stops on gains totaling 40, Phillips two totaling 23; Still on Evans 19, Hart on 11+42, Jefferson 15. Defensive coverage assignment unverified.",
+      "status": "advisory"
+    },
+    {
+      "id": "redzone_role_separate_from_yardage",
+      "evidence": "Kittle pregame red-zone target share 26% and end-zone target share 42%; one six-yard TD; 4 catches 38 yards from 6 targets. Separate TD, receiving volume and explosiveness.",
+      "status": "advisory"
+    },
+    {
+      "id": "availability_integrity",
+      "evidence": "00:02Z brief incorrectly labeled several actual active players inactive; later packet explicitly lists only four inactive skill players, including Tre Harris. Do not certify conflicted input.",
+      "status": "advisory"
+    }
+  ],
+  "validation_requirements": [
+    "Recover actual air-depth/catch coordinates and route alignment; chart personnel packages and coverage/pressure from verified film or licensed tracking, not tackle names.",
+    "Preserve timestamps and original forecast identity; do not fit this game and grade on it.",
+    "Use paired team simulation allocation and compare on a new disjoint walk-forward validation set with no reuse of evaluated holdouts.",
+    "Ingest as advisory via durable memory after duplicate/evidence/chronology checks; do not activate weights without sample and holdout gates."
+  ]
+}
