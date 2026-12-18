@@ -1,0 +1,51 @@
+{
+  "schema": "ghost6-live-explosive-receiving/1",
+  "game_id": "2026_15_SF_LAC",
+  "captured_at_utc": "2026-12-18T03:33:39Z",
+  "status": "inprogress",
+  "quarter": 3,
+  "clock": "3:11",
+  "score": {
+    "SF": 28,
+    "LAC": 7
+  },
+  "source": {
+    "provider": "NFL live game data via game feed",
+    "provider_game_id": "bcaf53a2-d94e-40bc-b53a-29f06beb13a1"
+  },
+  "definition": "Completed passes gaining at least 20 total yards, including yards after catch; excludes nullified plays. Direction/depth labels are play-feed descriptions, not measured air yards or coverage shell.",
+  "team": "SF",
+  "completions": 20,
+  "explosive_count": 3,
+  "explosive_yards": 121,
+  "plays": [
+    {
+      "q": 1,
+      "clock": "10:46",
+      "receiver": "C.McCaffrey",
+      "yards": 50,
+      "zone": "short right",
+      "td": true
+    },
+    {
+      "q": 2,
+      "clock": "11:38",
+      "receiver": "D.Samuel",
+      "yards": 29,
+      "zone": "deep left",
+      "td": false
+    },
+    {
+      "q": 3,
+      "clock": "12:24",
+      "receiver": "M.Evans",
+      "yards": 42,
+      "zone": "deep left",
+      "td": false
+    }
+  ],
+  "prior_live_review_commit": "6c38fe5fbb5a5cf8a36da53428c8ae15b320d057",
+  "research_only": true,
+  "final_grade": false,
+  "production_weight": 0
+}
