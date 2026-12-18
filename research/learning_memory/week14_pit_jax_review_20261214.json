@@ -1,0 +1,195 @@
+{
+  "game_id": "2026_14_PIT_JAX",
+  "status": "provisional_late_game_review",
+  "score_snapshot": {
+    "PIT": 9,
+    "JAX": 27,
+    "quarter": 4,
+    "clock": "02:00"
+  },
+  "weight": 0,
+  "projection_ready": false,
+  "source_urls": [
+    "https://www.nbcsports.com/nfl/pittsburgh-steelers-vs-jacksonville-jaguars/000001a0-58a1-db26-a9be-5df37f3f0000",
+    "https://www.fleaflicker.com/nfl/pbp?gameId=8063",
+    "https://redzoneiq.app/games/20261214_PIT%40JAX?gameWeek=Week+14&propGame=20261214_PIT%40JAX&scheduleSeason=2026&section=box-score&week=14"
+  ],
+  "forecast_provenance": "conversation analytical estimates, not native authenticated forecasts; published DK snapshots not executable closing quotes",
+  "receiving_grades": [
+    {
+      "player": "Metcalf",
+      "projection": 55,
+      "line": 40.5,
+      "observed": 91,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Meyers",
+      "projection": 68,
+      "line": 54.5,
+      "observed": 88,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Cameron",
+      "projection": 46,
+      "line": 37.5,
+      "observed": 49,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Freiermuth",
+      "projection": 22,
+      "line": null,
+      "observed": 52,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Bernard",
+      "projection": 19,
+      "line": 20.5,
+      "observed": 26,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Pittman",
+      "projection": 21,
+      "line": 12.5,
+      "observed": 7,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Thomas",
+      "projection": 21,
+      "line": 15.5,
+      "observed": 10,
+      "market": "receiving_yards",
+      "final": false
+    },
+    {
+      "player": "Strange",
+      "projection": 34,
+      "line": 34.5,
+      "observed": 0,
+      "market": "receiving_yards",
+      "final": false
+    }
+  ],
+  "other_observations": {
+    "Strange_receptions": 0,
+    "Pittman_receptions": 1,
+    "Cameron_receptions": 5,
+    "Freiermuth_receptions": 4,
+    "Warren_combined_user_report": 64,
+    "Warren_combined_verified": false
+  },
+  "partial_play_ledger": [
+    {
+      "q": 1,
+      "clock": "14:54",
+      "player": "Tuten",
+      "type": "rush",
+      "yards": 5
+    },
+    {
+      "q": 1,
+      "clock": "14:23",
+      "player": "Thomas",
+      "type": "incomplete",
+      "zone": "deep left"
+    },
+    {
+      "q": 1,
+      "clock": "14:17",
+      "player": "Thomas",
+      "type": "incomplete",
+      "zone": "short right"
+    },
+    {
+      "q": 1,
+      "clock": "14:04",
+      "player": "Warren",
+      "type": "rush",
+      "yards": 6
+    },
+    {
+      "q": 1,
+      "clock": "13:18",
+      "player": "Warren",
+      "type": "rush",
+      "yards": 0
+    },
+    {
+      "q": 1,
+      "clock": "12:37",
+      "player": "Rudolph",
+      "type": "sack",
+      "yards": -2
+    },
+    {
+      "q": 2,
+      "clock": "15:00",
+      "player": "Metcalf",
+      "type": "catch",
+      "zone": "deep left",
+      "yards": 54
+    },
+    {
+      "q": 2,
+      "clock": "14:05",
+      "player": "Pittman",
+      "type": "catch",
+      "zone": "short right",
+      "yards": 7
+    },
+    {
+      "q": 2,
+      "clock": "12:45",
+      "player": "Rudolph",
+      "type": "sack",
+      "yards": -7
+    }
+  ],
+  "lessons": [
+    {
+      "id": "W14-PITJAX-01",
+      "hypothesis": "Pittman low QB-specific opportunity under both Rodgers and Rudolph; user requests exclusion until repeatable production",
+      "validation": "audit both QB splits; no inferred mental state"
+    },
+    {
+      "id": "W14-PITJAX-02",
+      "hypothesis": "Strange injury return and coverage compatibility did not establish opportunity; user requests exclusion until production returns",
+      "validation": "routes, snaps, blocks, targets, injury and score state"
+    },
+    {
+      "id": "W14-PITJAX-03",
+      "hypothesis": "Metcalf, Meyers and Cameron directional reads successful; Freiermuth underestimated",
+      "validation": "verify actual target zones and role, separate explosive gains"
+    },
+    {
+      "id": "W14-PITJAX-04",
+      "hypothesis": "Warren shared offensive sustainability and receiving opportunity risk",
+      "validation": "full drive and QB outlet ledger; distinguish run defense from QB effects"
+    },
+    {
+      "id": "W14-PITJAX-05",
+      "hypothesis": "Bernard 30 threshold exceeded 19 forecast; repeated Strange exposure on three of four slips",
+      "validation": "settled slip reconciliation; no probability claims"
+    }
+  ],
+  "missing": [
+    "official final gamebook",
+    "complete play ledger",
+    "final box score",
+    "authenticated forecast and price joins",
+    "native recall receipt",
+    "settled slips"
+  ],
+  "activation": "research intake only; user exclusions requested but not wired; no numerical changes"
+}
