@@ -1,4 +1,4 @@
-# Play-by-play log coverage (2026-12-18T10:43:29+00:00)
+# Play-by-play log coverage (2026-12-18T16:48:52+00:00)
 
 Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_review.pbp_log.load_season(season)`.
 
@@ -33,7 +33,7 @@ Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_revie
 | 12 | 16 | 16 | 16 | 0 | - | 16 | 16 | 16 |
 | 13 | 14 | 14 | 14 | 0 | - | 14 | 14 | 14 |
 | 14 | 15 | 15 | 15 | 0 | - | 15 | 15 | 15 |
-| 15 | 16 | 1 | 1 | 0 | - | 0 | 0 | 0 |
+| 15 | 16 | 1 | 1 | 0 | - | 0 | 1 | 0 |
 
 ESPN provisional = parsed from ESPN's play log the same night; no EPA, air yards or FTN charting until nflverse posts the game (usually overnight), then the nflverse file replaces it automatically.
 PFR adv = games with Pro Football Reference advanced stats (nflverse `pfr_advstats`: yards after contact, broken tackles, per-defender coverage allowed, missed tackles). Usually posted 1-2 days after the game.
