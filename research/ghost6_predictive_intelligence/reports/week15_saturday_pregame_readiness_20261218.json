@@ -1,0 +1,165 @@
+{
+  "schema": "ghost6-saturday-pregame-research-intake/1",
+  "as_of_date_et": "2026-12-18",
+  "purpose": "Preserve verified pregame context and preregister forecast diagnostics following SF-LAC directional audit; not an executed forecast, price lock or slip recommendation.",
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight": 0,
+  "learning_persisted": false,
+  "simulation_executed": false,
+  "final_inactives_verified": false,
+  "source_pregame_zone_commit": "908cd0aaf9596e9d640774b628b7dafd2046c785",
+  "prior_audit_commit": "9541890a07f471218bbd8d19ad769d4b7bed853b",
+  "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-15",
+  "games": [
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "kickoff_et": "2026-12-19T17:00:00-05:00",
+      "board_blob_sha": "c8597618ded55af640ac442a8807a8949b90aef3",
+      "board_generated_utc": "2026-12-16T22:34:18+00:00",
+      "zone_path": "runs/matchup12/pregame_2026_wk15/2026_15_SEA_PHI.md",
+      "sources": [
+        "https://www.seahawks.com/news/week-15-injury-report-seahawks-at-eagles",
+        "https://www.philadelphiaeagles.com/news/seahawks-vs-eagles-injury-report-2026-week-15"
+      ],
+      "injury_report_date": "2026-12-17",
+      "availability": {
+        "SEA": {
+          "out": [
+            "DeMarcus Lawrence",
+            "Ty Okada",
+            "Nehemiah Pritchett"
+          ],
+          "questionable": [
+            "Jarran Reed",
+            "Zach Charbonnet"
+          ],
+          "no_game_designation_return": "Abraham Lucas"
+        },
+        "PHI": {
+          "out": [
+            "Darius Cooper",
+            "Dallas Goedert",
+            "Kelee Ringo",
+            "Riq Woolen"
+          ],
+          "questionable": [
+            "Jonathan Jones",
+            "Drew Kendall",
+            "Mac McWilliams"
+          ],
+          "cleared_concussion": "Jeremiah Trotter Jr."
+        }
+      },
+      "diagnostics": [
+        {
+          "id": "sea_receiver_allocation",
+          "prior_last7_target_shares": {
+            "Jaxon_Smith_Njigba": 0.38,
+            "Rashid_Shaheed": 0.12,
+            "Cooper_Kupp": 0.11,
+            "AJ_Barner": 0.17
+          },
+          "hypothesis": "PHI WR allowance and updated CB availability warrant refreshed target/depth analysis; measure alternate beneficiaries, no additive yard adjustment."
+        },
+        {
+          "id": "phi_qb_and_role_change",
+          "hypothesis": "Check Joe Milton III drive sustainability versus SEA; Goedert and Cooper are confirmed out, so reassess roles and available receivers without blindly renormalizing."
+        },
+        {
+          "id": "sea_backfield_return",
+          "hypothesis": "Condition carry and receiving allocation on Charbonnet status and actual snap expectations; no fixed workload from Q designation."
+        }
+      ],
+      "weather_snapshot": {
+        "source": "Dec 18 hourly forecast",
+        "kickoff_temp_f_approx": 38,
+        "sky": "intermittent clouds",
+        "wind_current": null,
+        "requires_refresh": true
+      }
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "kickoff_et": "2026-12-19T20:20:00-05:00",
+      "board_blob_sha": "7bcb9b0c524b6fc336840aea4e8442e1b48df0a2",
+      "board_generated_utc": "2026-12-16T22:34:23+00:00",
+      "zone_path": "runs/matchup12/pregame_2026_wk15/2026_15_CHI_BUF.md",
+      "sources": [
+        "https://www.chicagobears.com/team/injury-report/",
+        "https://www.buffalobills.com/news/buffalo-bills-injury-report-vs-bears-week-15"
+      ],
+      "injury_report_date": "2026-12-17",
+      "availability": {
+        "CHI": {
+          "out": [
+            "Colston Loveland",
+            "Ozzy Trapilo",
+            "Cam Lewis",
+            "Clark Phillips III"
+          ],
+          "questionable": [
+            "Austin Booker",
+            "Coby Bryant",
+            "Hayden Large"
+          ],
+          "full_practice_no_game_designation": [
+            "D'Andre Swift"
+          ]
+        },
+        "BUF": {
+          "out": [
+            "Keleki Latu"
+          ],
+          "questionable": [
+            "Greg Rousseau"
+          ],
+          "limited_no_game_designation": [
+            "DJ Moore"
+          ]
+        }
+      },
+      "diagnostics": [
+        {
+          "id": "chi_backfield_te_redistribution",
+          "hypothesis": "Swift full participation and Loveland absence invalidate static carry and route-share assumptions. Reforecast Swift/Monangai and actual TE/WR beneficiaries using confirmed roles."
+        },
+        {
+          "id": "buf_shared_receiver_budget",
+          "prior_last7_target_shares": {
+            "DJ_Moore": 0.22,
+            "Khalil_Shakir": 0.23,
+            "Dalton_Kincaid": 0.17,
+            "James_Cook": 0.07
+          },
+          "hypothesis": "Assess shared receiver/RB/TE budget under all scripts; monitor Moore knee limitation and CHI secondary status, no automatic increase."
+        },
+        {
+          "id": "script_and_pressure",
+          "hypothesis": "Condition pressure/drive expectations on Rousseau and Booker active status plus Trapilo absence; cold is not proof of suppressed passing."
+        }
+      ],
+      "weather_snapshot": {
+        "source": "Dec 18 hourly forecast",
+        "kickoff_temp_f_approx": 31,
+        "sky": "cloudy",
+        "wind_current": null,
+        "requires_refresh": true
+      }
+    }
+  ],
+  "required_before_pregame_lock": [
+    "Reconcile confirmed active identities and designations; reject contradictory availability manifests.",
+    "Refresh weather including stadium wind/gusts.",
+    "Run mandatory chronology-safe memory recall with durable receipt; no active weight change from Thursday audit alone.",
+    "Rerun existing shared game simulation paths, preserve forecast identity, use actual team-level opportunity budget and paired draws when present.",
+    "Evaluate pregame roles, personnel, route/depth mechanisms, red-zone and game state; null missing fields.",
+    "Separate individual outcome errors from repeated exposure; do not force slip size, invent lines, or score any missing prices."
+  ],
+  "postgame_evaluation": [
+    "Archive full final play-by-play and original forecast ids.",
+    "Compare baseline and research challenger on new games without tuning on their results.",
+    "Grade exact target-depth cells only with evidence, otherwise directional proxy.",
+    "Assess opportunity and efficiency separately; no same-game training/evaluation or changes to production readiness."
+  ]
+}
