@@ -1,0 +1,1781 @@
+{
+  "as_of": "2026-12-18T01:09:05.298884+00:00",
+  "research_only": true,
+  "engine": "dashboard/opportunity.py (current committed version)",
+  "trials_per_player": 100000,
+  "input_team_board_through_week": 14,
+  "league_play_pools_through_week": 13,
+  "inactive_skill_players": {
+    "SF": [
+      "Brandin Cooks",
+      "Jacob Cowing"
+    ],
+    "LAC": [
+      "Kimani Vidal",
+      "Tre Harris"
+    ]
+  },
+  "pool_sizes": {
+    "WR": 4327,
+    "TE": 1982,
+    "RB": 1687,
+    "RB carries": 8670
+  },
+  "game": "2026_15_SF_LAC",
+  "data": {
+    "SF": {
+      "team": "SF",
+      "vs": "LAC",
+      "team_pass_attempts": 30.2,
+      "team_rush_attempts": 31.5,
+      "backup_qb": null,
+      "plays": 61.2,
+      "pass_ratio": 0.504,
+      "script_pass_multiplier": 0.98,
+      "weather_attempts_multiplier": 1,
+      "implied_margin": 10.5,
+      "missing_target_share": 0,
+      "missing_carry_share": 0,
+      "receivers": [
+        {
+          "player": "George Kittle",
+          "pos": "TE",
+          "inputs": {
+            "target_share_window": 0.225,
+            "target_share_last3": 0.179,
+            "target_share_used": 0.181,
+            "injury_bump": 0,
+            "catch_rate": 0.708,
+            "yards_per_catch": 13.5,
+            "yards_per_target": 9.54,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.803,
+            "def_yards_per_catch_allowed": 12.6,
+            "league_catch_rate": 0.707,
+            "league_yards_per_catch": 10.2,
+            "position_share": 0.885,
+            "def_allows_position_yards_pg": 77.4,
+            "his_slice_of_that": 68.5
+          },
+          "history": {
+            "50": 6,
+            "70": 2,
+            "80": 1,
+            "100": 0,
+            "games": 8
+          },
+          "player_id": "00-0033288",
+          "sim": {
+            "targets_raw": 5.478,
+            "k": 50,
+            "catch_rate": 0.7077,
+            "ypr": 13.478,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "TE"
+          },
+          "targets_mean": 4.8,
+          "receptions_mean": 3.4,
+          "yards_mean": 46.1,
+          "yards_median": 39.5,
+          "yards_p25_p75": [
+            20,
+            65
+          ],
+          "yards": {
+            "20": 0.745,
+            "30": 0.624,
+            "40": 0.532,
+            "50": 0.422,
+            "60": 0.315,
+            "70": 0.229,
+            "80": 0.17,
+            "90": 0.119,
+            "100": 0.087,
+            "120": 0.037
+          },
+          "receptions": {
+            "2": 0.82,
+            "3": 0.63,
+            "4": 0.434,
+            "5": 0.271,
+            "6": 0.156,
+            "7": 0.083,
+            "8": 0.042
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 7,
+            "70": 8,
+            "80": 9,
+            "100": 11
+          },
+          "targets_needed_chance": {
+            "50": 0.357,
+            "60": 0.239,
+            "70": 0.152,
+            "80": 0.091,
+            "100": 0.028
+          },
+          "receptions_median": 3,
+          "targets_median": 5,
+          "raw_hits": {
+            "25yd": 0.69285,
+            "30yd": 0.62408,
+            "40yd": 0.48977,
+            "50yd": 0.38738,
+            "3rec": 0.63023,
+            "4rec": 0.43361,
+            "5rec": 0.27081
+          }
+        },
+        {
+          "player": "Christian McCaffrey",
+          "pos": "RB",
+          "inputs": {
+            "target_share_window": 0.188,
+            "target_share_last3": 0.189,
+            "target_share_used": 0.165,
+            "injury_bump": 0,
+            "catch_rate": 0.75,
+            "yards_per_catch": 9.1,
+            "yards_per_target": 6.8,
+            "dispersion_k": 34.1,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.7,
+            "def_yards_per_catch_allowed": 6.3,
+            "league_catch_rate": 0.776,
+            "league_yards_per_catch": 7.4,
+            "position_share": 0.682,
+            "def_allows_position_yards_pg": 27.5,
+            "his_slice_of_that": 18.8
+          },
+          "history": {
+            "50": 3,
+            "70": 1,
+            "80": 1,
+            "100": 1,
+            "games": 8
+          },
+          "player_id": "00-0033280",
+          "sim": {
+            "targets_raw": 4.993,
+            "k": 34.07,
+            "catch_rate": 0.7501,
+            "ypr": 9.062,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "RB"
+          },
+          "targets_mean": 4.4,
+          "receptions_mean": 3.3,
+          "yards_mean": 30,
+          "yards_median": 24.4,
+          "yards_p25_p75": [
+            11,
+            43
+          ],
+          "yards": {
+            "20": 0.569,
+            "30": 0.405,
+            "40": 0.316,
+            "50": 0.212,
+            "60": 0.135,
+            "70": 0.088,
+            "80": 0.058,
+            "90": 0.038,
+            "100": 0.024,
+            "120": 0.009
+          },
+          "receptions": {
+            "2": 0.805,
+            "3": 0.612,
+            "4": 0.414,
+            "5": 0.256,
+            "6": 0.146,
+            "7": 0.078,
+            "8": 0.039
+          },
+          "targets_needed": {
+            "50": 8,
+            "60": 9,
+            "70": 11,
+            "80": 12,
+            "100": 15
+          },
+          "targets_needed_chance": {
+            "50": 0.115,
+            "60": 0.066,
+            "70": 0.02,
+            "80": 0.011,
+            "100": 0.001
+          },
+          "receptions_median": 3,
+          "targets_median": 4,
+          "raw_hits": {
+            "25yd": 0.48149,
+            "30yd": 0.40526,
+            "40yd": 0.2793,
+            "50yd": 0.18842,
+            "3rec": 0.61166,
+            "4rec": 0.41447,
+            "5rec": 0.25559
+          }
+        },
+        {
+          "player": "Mike Evans",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.193,
+            "target_share_last3": 0.179,
+            "target_share_used": 0.165,
+            "injury_bump": 0,
+            "catch_rate": 0.606,
+            "yards_per_catch": 16.1,
+            "yards_per_target": 9.79,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.652,
+            "def_yards_per_catch_allowed": 13.9,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.257,
+            "def_allows_position_yards_pg": 153.4,
+            "his_slice_of_that": 39.4
+          },
+          "history": {
+            "50": 3,
+            "70": 2,
+            "80": 2,
+            "100": 1,
+            "games": 5
+          },
+          "player_id": "00-0031408",
+          "sim": {
+            "targets_raw": 4.974,
+            "k": 50,
+            "catch_rate": 0.6063,
+            "ypr": 16.149,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 4.4,
+          "receptions_mean": 2.7,
+          "yards_mean": 43.2,
+          "yards_median": 35.4,
+          "yards_p25_p75": [
+            16,
+            62
+          ],
+          "yards": {
+            "20": 0.684,
+            "30": 0.56,
+            "40": 0.489,
+            "50": 0.386,
+            "60": 0.289,
+            "70": 0.219,
+            "80": 0.163,
+            "90": 0.119,
+            "100": 0.087,
+            "120": 0.042
+          },
+          "receptions": {
+            "2": 0.714,
+            "3": 0.484,
+            "4": 0.286,
+            "5": 0.152,
+            "6": 0.074,
+            "7": 0.034,
+            "8": 0.014
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 7,
+            "70": 8,
+            "80": 9,
+            "100": 11
+          },
+          "targets_needed_chance": {
+            "50": 0.293,
+            "60": 0.185,
+            "70": 0.111,
+            "80": 0.063,
+            "100": 0.018
+          },
+          "receptions_median": 2,
+          "targets_median": 4,
+          "raw_hits": {
+            "25yd": 0.62175,
+            "30yd": 0.5597,
+            "40yd": 0.44698,
+            "50yd": 0.3523,
+            "3rec": 0.48385,
+            "4rec": 0.28569,
+            "5rec": 0.15159
+          }
+        },
+        {
+          "player": "Keenan Allen",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.161,
+            "target_share_last3": 0.137,
+            "target_share_used": 0.133,
+            "injury_bump": 0,
+            "catch_rate": 0.718,
+            "yards_per_catch": 13,
+            "yards_per_target": 9.35,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.652,
+            "def_yards_per_catch_allowed": 13.9,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.212,
+            "def_allows_position_yards_pg": 153.4,
+            "his_slice_of_that": 32.6
+          },
+          "history": {
+            "50": 2,
+            "70": 1,
+            "80": 1,
+            "100": 0,
+            "games": 5
+          },
+          "player_id": "00-0030279",
+          "sim": {
+            "targets_raw": 4.014,
+            "k": 50,
+            "catch_rate": 0.7179,
+            "ypr": 13.026,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 3.6,
+          "receptions_mean": 2.6,
+          "yards_mean": 33.3,
+          "yards_median": 26.6,
+          "yards_p25_p75": [
+            11,
+            48
+          ],
+          "yards": {
+            "20": 0.598,
+            "30": 0.45,
+            "40": 0.368,
+            "50": 0.264,
+            "60": 0.185,
+            "70": 0.122,
+            "80": 0.082,
+            "90": 0.054,
+            "100": 0.036,
+            "120": 0.014
+          },
+          "receptions": {
+            "2": 0.694,
+            "3": 0.454,
+            "4": 0.261,
+            "5": 0.133,
+            "6": 0.062,
+            "7": 0.027,
+            "8": 0.012
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 7,
+            "70": 8,
+            "80": 9,
+            "100": 11
+          },
+          "targets_needed_chance": {
+            "50": 0.173,
+            "60": 0.095,
+            "70": 0.049,
+            "80": 0.024,
+            "100": 0.005
+          },
+          "receptions_median": 2,
+          "targets_median": 3,
+          "raw_hits": {
+            "25yd": 0.52033,
+            "30yd": 0.45001,
+            "40yd": 0.32915,
+            "50yd": 0.237,
+            "3rec": 0.45422,
+            "4rec": 0.26096,
+            "5rec": 0.13336
+          }
+        },
+        {
+          "player": "Deebo Samuel Sr.",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.198,
+            "target_share_last3": 0.227,
+            "target_share_used": 0.174,
+            "injury_bump": 0,
+            "catch_rate": 0.697,
+            "yards_per_catch": 13.1,
+            "yards_per_target": 9.13,
+            "dispersion_k": 28.3,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.652,
+            "def_yards_per_catch_allowed": 13.9,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.204,
+            "def_allows_position_yards_pg": 153.4,
+            "his_slice_of_that": 31.2
+          },
+          "history": {
+            "50": 2,
+            "70": 2,
+            "80": 2,
+            "100": 0,
+            "games": 4
+          },
+          "player_id": "00-0035719",
+          "sim": {
+            "targets_raw": 5.258,
+            "k": 28.34,
+            "catch_rate": 0.6966,
+            "ypr": 13.106,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 4.7,
+          "receptions_mean": 3.2,
+          "yards_mean": 42.5,
+          "yards_median": 35.6,
+          "yards_p25_p75": [
+            17,
+            60
+          ],
+          "yards": {
+            "20": 0.703,
+            "30": 0.566,
+            "40": 0.486,
+            "50": 0.372,
+            "60": 0.28,
+            "70": 0.204,
+            "80": 0.146,
+            "90": 0.103,
+            "100": 0.071,
+            "120": 0.031
+          },
+          "receptions": {
+            "2": 0.792,
+            "3": 0.592,
+            "4": 0.398,
+            "5": 0.243,
+            "6": 0.137,
+            "7": 0.072,
+            "8": 0.036
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 7,
+            "70": 8,
+            "80": 9,
+            "100": 11
+          },
+          "targets_needed_chance": {
+            "50": 0.331,
+            "60": 0.218,
+            "70": 0.138,
+            "80": 0.083,
+            "100": 0.027
+          },
+          "receptions_median": 3,
+          "targets_median": 4,
+          "raw_hits": {
+            "25yd": 0.63209,
+            "30yd": 0.56598,
+            "40yd": 0.44385,
+            "50yd": 0.33967,
+            "3rec": 0.59224,
+            "4rec": 0.39801,
+            "5rec": 0.24299
+          }
+        },
+        {
+          "player": "Jordan Watkins",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.101,
+            "target_share_last3": 0.08,
+            "target_share_used": 0.082,
+            "injury_bump": 0,
+            "catch_rate": 0.686,
+            "yards_per_catch": 15.6,
+            "yards_per_target": 10.7,
+            "dispersion_k": 15,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.652,
+            "def_yards_per_catch_allowed": 13.9,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.159,
+            "def_allows_position_yards_pg": 153.4,
+            "his_slice_of_that": 24.4
+          },
+          "history": {
+            "50": 2,
+            "70": 1,
+            "80": 1,
+            "100": 0,
+            "games": 6
+          },
+          "player_id": "00-0040172",
+          "sim": {
+            "targets_raw": 2.462,
+            "k": 15,
+            "catch_rate": 0.6858,
+            "ypr": 15.609,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 2.2,
+          "receptions_mean": 1.5,
+          "yards_mean": 23.6,
+          "yards_median": 15.3,
+          "yards_p25_p75": [
+            0,
+            35
+          ],
+          "yards": {
+            "20": 0.438,
+            "30": 0.3,
+            "40": 0.244,
+            "50": 0.165,
+            "60": 0.115,
+            "70": 0.076,
+            "80": 0.05,
+            "90": 0.032,
+            "100": 0.021,
+            "120": 0.008
+          },
+          "receptions": {
+            "2": 0.43,
+            "3": 0.201,
+            "4": 0.083,
+            "5": 0.03,
+            "6": 0.011,
+            "7": 0.003,
+            "8": 0.001
+          },
+          "targets_needed": {
+            "50": 5,
+            "60": 6,
+            "70": 7,
+            "80": 8,
+            "100": 10
+          },
+          "targets_needed_chance": {
+            "50": 0.096,
+            "60": 0.044,
+            "70": 0.019,
+            "80": 0.008,
+            "100": 0.001
+          },
+          "receptions_median": 1,
+          "targets_median": 2,
+          "raw_hits": {
+            "25yd": 0.35458,
+            "30yd": 0.29984,
+            "40yd": 0.21313,
+            "50yd": 0.14577,
+            "3rec": 0.20121,
+            "4rec": 0.0832,
+            "5rec": 0.0305
+          }
+        },
+        {
+          "player": "Kyle Juszczyk",
+          "pos": "RB",
+          "inputs": {
+            "target_share_window": 0.071,
+            "target_share_last3": 0.07,
+            "target_share_used": 0.062,
+            "injury_bump": 0,
+            "catch_rate": 0.728,
+            "yards_per_catch": 6.4,
+            "yards_per_target": 4.7,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.7,
+            "def_yards_per_catch_allowed": 6.3,
+            "league_catch_rate": 0.776,
+            "league_yards_per_catch": 7.4,
+            "position_share": 0.167,
+            "def_allows_position_yards_pg": 27.5,
+            "his_slice_of_that": 4.6
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 5
+          },
+          "player_id": "00-0029892",
+          "sim": {
+            "targets_raw": 1.877,
+            "k": 50,
+            "catch_rate": 0.7281,
+            "ypr": 6.45,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "RB"
+          },
+          "targets_mean": 1.7,
+          "receptions_mean": 1.2,
+          "yards_mean": 7.9,
+          "yards_median": 4.3,
+          "yards_p25_p75": [
+            0,
+            11
+          ],
+          "yards": {
+            "20": 0.118,
+            "30": 0.046,
+            "40": 0.025,
+            "50": 0.011,
+            "60": 0.006,
+            "70": 0.002,
+            "80": 0.001,
+            "90": 0.001,
+            "100": 0.001,
+            "120": 0
+          },
+          "receptions": {
+            "2": 0.346,
+            "3": 0.135,
+            "4": 0.044,
+            "5": 0.012,
+            "6": 0.003,
+            "7": 0.001,
+            "8": 0
+          },
+          "targets_needed": {
+            "50": 11,
+            "60": 13,
+            "70": 15,
+            "80": 18,
+            "100": 22
+          },
+          "targets_needed_chance": {
+            "50": 0,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0
+          },
+          "receptions_median": 1,
+          "targets_median": 1,
+          "raw_hits": {
+            "25yd": 0.0736,
+            "30yd": 0.04624,
+            "40yd": 0.02101,
+            "50yd": 0.00912,
+            "3rec": 0.1349,
+            "4rec": 0.04407,
+            "5rec": 0.01219
+          }
+        },
+        {
+          "player": "Kaelon Black",
+          "pos": "RB",
+          "inputs": {
+            "target_share_window": 0.049,
+            "target_share_last3": 0.035,
+            "target_share_used": 0.038,
+            "injury_bump": 0,
+            "catch_rate": 0.738,
+            "yards_per_catch": 6.2,
+            "yards_per_target": 4.61,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.7,
+            "def_yards_per_catch_allowed": 6.3,
+            "league_catch_rate": 0.776,
+            "league_yards_per_catch": 7.4,
+            "position_share": 0.136,
+            "def_allows_position_yards_pg": 27.5,
+            "his_slice_of_that": 3.7
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 6
+          },
+          "player_id": "00-0041052",
+          "sim": {
+            "targets_raw": 1.157,
+            "k": 50,
+            "catch_rate": 0.7384,
+            "ypr": 6.247,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "RB"
+          },
+          "targets_mean": 1.1,
+          "receptions_mean": 0.8,
+          "yards_mean": 4.9,
+          "yards_median": 0,
+          "yards_p25_p75": [
+            0,
+            8
+          ],
+          "yards": {
+            "20": 0.057,
+            "30": 0.021,
+            "40": 0.011,
+            "50": 0.005,
+            "60": 0.002,
+            "70": 0.001,
+            "80": 0.001,
+            "90": 0.001,
+            "100": 0.001,
+            "120": 0
+          },
+          "receptions": {
+            "2": 0.189,
+            "3": 0.05,
+            "4": 0.011,
+            "5": 0.002,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "targets_needed": {
+            "50": 11,
+            "60": 14,
+            "70": 16,
+            "80": 18,
+            "100": 22
+          },
+          "targets_needed_chance": {
+            "50": 0,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0
+          },
+          "receptions_median": 1,
+          "targets_median": 1,
+          "raw_hits": {
+            "25yd": 0.03451,
+            "30yd": 0.02069,
+            "40yd": 0.00882,
+            "50yd": 0.00393,
+            "3rec": 0.0502,
+            "4rec": 0.01148,
+            "5rec": 0.00234
+          }
+        }
+      ],
+      "rushers": [
+        {
+          "player": "Christian McCaffrey",
+          "pos": "RB",
+          "inputs": {
+            "carry_share_window": 0.524,
+            "carry_share_last3": 0.579,
+            "carry_share_used": 0.546,
+            "injury_bump": 0,
+            "yards_per_carry": 4.45,
+            "def_yards_per_carry_allowed": 4.24,
+            "league_yards_per_carry": 4.16,
+            "dispersion_k": 50
+          },
+          "history": {
+            "50": 6,
+            "70": 1,
+            "80": 1,
+            "100": 0,
+            "games": 8
+          },
+          "player_id": "00-0033280",
+          "sim": {
+            "carries_raw": 17.202,
+            "k": 50,
+            "ypc": 4.455
+          },
+          "carries_mean": 14.3,
+          "yards_mean": 63.8,
+          "yards_median": 58.5,
+          "yards_p25_p75": [
+            40,
+            82
+          ],
+          "yards": {
+            "30": 0.865,
+            "40": 0.748,
+            "50": 0.624,
+            "60": 0.498,
+            "70": 0.385,
+            "80": 0.29,
+            "100": 0.136,
+            "120": 0.063
+          },
+          "carries": {
+            "8": 0.906,
+            "10": 0.801,
+            "12": 0.712,
+            "15": 0.476,
+            "18": 0.263,
+            "20": 0.172
+          },
+          "carries_median": 14,
+          "raw_hits": {
+            "40": 0.74785,
+            "50": 0.61318,
+            "60": 0.4804,
+            "70": 0.36445,
+            "80": 0.26834,
+            "100": 0.13627
+          }
+        },
+        {
+          "player": "Kaelon Black",
+          "pos": "RB",
+          "inputs": {
+            "carry_share_window": 0.3,
+            "carry_share_last3": 0.197,
+            "carry_share_used": 0.259,
+            "injury_bump": 0,
+            "yards_per_carry": 4.62,
+            "def_yards_per_carry_allowed": 4.24,
+            "league_yards_per_carry": 4.16,
+            "dispersion_k": 27.6
+          },
+          "history": {
+            "50": 4,
+            "70": 1,
+            "80": 0,
+            "100": 0,
+            "games": 8
+          },
+          "player_id": "00-0041052",
+          "sim": {
+            "carries_raw": 8.16,
+            "k": 27.56,
+            "ypc": 4.615
+          },
+          "carries_mean": 7.1,
+          "yards_mean": 32.8,
+          "yards_median": 28.4,
+          "yards_p25_p75": [
+            17,
+            44
+          ],
+          "yards": {
+            "30": 0.469,
+            "40": 0.303,
+            "50": 0.227,
+            "60": 0.141,
+            "70": 0.088,
+            "80": 0.054,
+            "100": 0.013,
+            "120": 0.004
+          },
+          "carries": {
+            "8": 0.408,
+            "10": 0.224,
+            "12": 0.177,
+            "15": 0.052,
+            "18": 0.009,
+            "20": 0.003
+          },
+          "carries_median": 7,
+          "raw_hits": {
+            "40": 0.30297,
+            "50": 0.18706,
+            "60": 0.11108,
+            "70": 0.06684,
+            "80": 0.03958,
+            "100": 0.01298
+          }
+        }
+      ],
+      "share_scaling": {
+        "targets_sum": 1.139,
+        "targets_scale": 0.878,
+        "carries_sum": 0.805,
+        "rb_share_of_team_carries": 0.852,
+        "carries_scale": 1
+      }
+    },
+    "LAC": {
+      "team": "LAC",
+      "vs": "SF",
+      "team_pass_attempts": 27.9,
+      "team_rush_attempts": 30,
+      "backup_qb": null,
+      "plays": 59.2,
+      "pass_ratio": 0.475,
+      "script_pass_multiplier": 0.992,
+      "weather_attempts_multiplier": 1,
+      "implied_margin": -10.5,
+      "missing_target_share": 0.209,
+      "missing_carry_share": 0.19,
+      "receivers": [
+        {
+          "player": "Ladd McConkey",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.219,
+            "target_share_last3": 0.268,
+            "target_share_used": 0.267,
+            "injury_bump": 0.033,
+            "catch_rate": 0.631,
+            "yards_per_catch": 13.5,
+            "yards_per_target": 8.48,
+            "dispersion_k": 23.8,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.614,
+            "def_yards_per_catch_allowed": 12.4,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.314,
+            "def_allows_position_yards_pg": 162.6,
+            "his_slice_of_that": 51
+          },
+          "history": {
+            "50": 3,
+            "70": 2,
+            "80": 2,
+            "100": 1,
+            "games": 6
+          },
+          "player_id": "00-0039915",
+          "sim": {
+            "targets_raw": 7.438,
+            "k": 23.77,
+            "catch_rate": 0.6307,
+            "ypr": 13.452,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 6.6,
+          "receptions_mean": 4.1,
+          "yards_mean": 55.8,
+          "yards_median": 47.8,
+          "yards_p25_p75": [
+            25,
+            78
+          ],
+          "yards": {
+            "20": 0.811,
+            "30": 0.699,
+            "40": 0.623,
+            "50": 0.512,
+            "60": 0.41,
+            "70": 0.329,
+            "80": 0.254,
+            "90": 0.192,
+            "100": 0.143,
+            "120": 0.074
+          },
+          "receptions": {
+            "2": 0.877,
+            "3": 0.727,
+            "4": 0.554,
+            "5": 0.389,
+            "6": 0.257,
+            "7": 0.16,
+            "8": 0.094
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 8,
+            "70": 9,
+            "80": 10,
+            "100": 12
+          },
+          "targets_needed_chance": {
+            "50": 0.58,
+            "60": 0.344,
+            "70": 0.253,
+            "80": 0.18,
+            "100": 0.082
+          },
+          "receptions_median": 4,
+          "targets_median": 6,
+          "raw_hits": {
+            "25yd": 0.75515,
+            "30yd": 0.69875,
+            "40yd": 0.58356,
+            "50yd": 0.47758,
+            "3rec": 0.72705,
+            "4rec": 0.55364,
+            "5rec": 0.38854
+          }
+        },
+        {
+          "player": "Quentin Johnston",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.135,
+            "target_share_last3": 0.183,
+            "target_share_used": 0.177,
+            "injury_bump": 0.026,
+            "catch_rate": 0.588,
+            "yards_per_catch": 15.9,
+            "yards_per_target": 9.37,
+            "dispersion_k": 20.4,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.614,
+            "def_yards_per_catch_allowed": 12.4,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.246,
+            "def_allows_position_yards_pg": 162.6,
+            "his_slice_of_that": 40
+          },
+          "history": {
+            "50": 3,
+            "70": 1,
+            "80": 1,
+            "100": 1,
+            "games": 8
+          },
+          "player_id": "00-0038544",
+          "sim": {
+            "targets_raw": 4.927,
+            "k": 20.44,
+            "catch_rate": 0.5882,
+            "ypr": 15.935,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 4.4,
+          "receptions_mean": 2.6,
+          "yards_mean": 41.1,
+          "yards_median": 32.5,
+          "yards_p25_p75": [
+            13,
+            60
+          ],
+          "yards": {
+            "20": 0.663,
+            "30": 0.535,
+            "40": 0.455,
+            "50": 0.357,
+            "60": 0.275,
+            "70": 0.201,
+            "80": 0.15,
+            "90": 0.111,
+            "100": 0.078,
+            "120": 0.039
+          },
+          "receptions": {
+            "2": 0.689,
+            "3": 0.456,
+            "4": 0.269,
+            "5": 0.143,
+            "6": 0.07,
+            "7": 0.032,
+            "8": 0.014
+          },
+          "targets_needed": {
+            "50": 6,
+            "60": 7,
+            "70": 8,
+            "80": 9,
+            "100": 11
+          },
+          "targets_needed_chance": {
+            "50": 0.29,
+            "60": 0.188,
+            "70": 0.116,
+            "80": 0.069,
+            "100": 0.022
+          },
+          "receptions_median": 2,
+          "targets_median": 4,
+          "raw_hits": {
+            "25yd": 0.59711,
+            "30yd": 0.53541,
+            "40yd": 0.41321,
+            "50yd": 0.32494,
+            "3rec": 0.4563,
+            "4rec": 0.26901,
+            "5rec": 0.14295
+          }
+        },
+        {
+          "player": "Tre Harris",
+          "pos": "WR",
+          "status": "OUT: no projection"
+        },
+        {
+          "player": "Charlie Kolar",
+          "pos": "TE",
+          "inputs": {
+            "target_share_window": 0.098,
+            "target_share_last3": 0.049,
+            "target_share_used": 0.083,
+            "injury_bump": 0.006,
+            "catch_rate": 0.67,
+            "yards_per_catch": 9.6,
+            "yards_per_target": 6.4,
+            "dispersion_k": 13.8,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.727,
+            "def_yards_per_catch_allowed": 9.6,
+            "league_catch_rate": 0.707,
+            "league_yards_per_catch": 10.2,
+            "position_share": 0.396,
+            "def_allows_position_yards_pg": 67.1,
+            "his_slice_of_that": 26.6
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 8
+          },
+          "player_id": "00-0038046",
+          "sim": {
+            "targets_raw": 2.301,
+            "k": 13.78,
+            "catch_rate": 0.6697,
+            "ypr": 9.551,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "TE"
+          },
+          "targets_mean": 2.1,
+          "receptions_mean": 1.4,
+          "yards_mean": 13.2,
+          "yards_median": 8.4,
+          "yards_p25_p75": [
+            0,
+            20
+          ],
+          "yards": {
+            "20": 0.249,
+            "30": 0.126,
+            "40": 0.08,
+            "50": 0.038,
+            "60": 0.017,
+            "70": 0.008,
+            "80": 0.004,
+            "90": 0.001,
+            "100": 0.001,
+            "120": 0
+          },
+          "receptions": {
+            "2": 0.388,
+            "3": 0.172,
+            "4": 0.066,
+            "5": 0.023,
+            "6": 0.007,
+            "7": 0.003,
+            "8": 0.001
+          },
+          "targets_needed": {
+            "50": 8,
+            "60": 10,
+            "70": 11,
+            "80": 13,
+            "100": 16
+          },
+          "targets_needed_chance": {
+            "50": 0.006,
+            "60": 0.001,
+            "70": 0,
+            "80": 0,
+            "100": 0
+          },
+          "receptions_median": 1,
+          "targets_median": 2,
+          "raw_hits": {
+            "25yd": 0.18412,
+            "30yd": 0.12598,
+            "40yd": 0.06711,
+            "50yd": 0.03261,
+            "3rec": 0.17201,
+            "4rec": 0.06625,
+            "5rec": 0.0231
+          }
+        },
+        {
+          "player": "Oronde Gadsden II",
+          "pos": "TE",
+          "inputs": {
+            "target_share_window": 0.093,
+            "target_share_last3": 0.049,
+            "target_share_used": 0.079,
+            "injury_bump": 0.005,
+            "catch_rate": 0.722,
+            "yards_per_catch": 9.5,
+            "yards_per_target": 6.84,
+            "dispersion_k": 9.3,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.727,
+            "def_yards_per_catch_allowed": 9.6,
+            "league_catch_rate": 0.707,
+            "league_yards_per_catch": 10.2,
+            "position_share": 0.34,
+            "def_allows_position_yards_pg": 67.1,
+            "his_slice_of_that": 22.8
+          },
+          "history": {
+            "50": 1,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 7
+          },
+          "player_id": "00-0040189",
+          "sim": {
+            "targets_raw": 2.198,
+            "k": 9.26,
+            "catch_rate": 0.7219,
+            "ypr": 9.478,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "TE"
+          },
+          "targets_mean": 2,
+          "receptions_mean": 1.4,
+          "yards_mean": 13.6,
+          "yards_median": 9.3,
+          "yards_p25_p75": [
+            0,
+            20
+          ],
+          "yards": {
+            "20": 0.258,
+            "30": 0.134,
+            "40": 0.082,
+            "50": 0.041,
+            "60": 0.021,
+            "70": 0.01,
+            "80": 0.005,
+            "90": 0.002,
+            "100": 0.001,
+            "120": 0
+          },
+          "receptions": {
+            "2": 0.401,
+            "3": 0.186,
+            "4": 0.076,
+            "5": 0.029,
+            "6": 0.011,
+            "7": 0.004,
+            "8": 0.001
+          },
+          "targets_needed": {
+            "50": 8,
+            "60": 9,
+            "70": 11,
+            "80": 12,
+            "100": 15
+          },
+          "targets_needed_chance": {
+            "50": 0.006,
+            "60": 0.003,
+            "70": 0,
+            "80": 0,
+            "100": 0
+          },
+          "receptions_median": 1,
+          "targets_median": 2,
+          "raw_hits": {
+            "25yd": 0.18167,
+            "30yd": 0.13416,
+            "40yd": 0.06885,
+            "50yd": 0.03492,
+            "3rec": 0.18577,
+            "4rec": 0.07613,
+            "5rec": 0.02863
+          }
+        },
+        {
+          "player": "Kimani Vidal",
+          "pos": "RB",
+          "status": "OUT: no projection"
+        },
+        {
+          "player": "KeAndre Lambert-Smith",
+          "pos": "WR",
+          "inputs": {
+            "target_share_window": 0.14,
+            "target_share_last3": 0.094,
+            "target_share_used": 0.153,
+            "injury_bump": 0.015,
+            "catch_rate": 0.555,
+            "yards_per_catch": 13.2,
+            "yards_per_target": 7.33,
+            "dispersion_k": 3,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.614,
+            "def_yards_per_catch_allowed": 12.4,
+            "league_catch_rate": 0.618,
+            "league_yards_per_catch": 13.2,
+            "position_share": 0.144,
+            "def_allows_position_yards_pg": 162.6,
+            "his_slice_of_that": 23.4
+          },
+          "history": {
+            "50": 1,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 4
+          },
+          "player_id": "00-0040184",
+          "sim": {
+            "targets_raw": 4.262,
+            "k": 3,
+            "catch_rate": 0.5546,
+            "ypr": 13.217,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "WR"
+          },
+          "targets_mean": 3.8,
+          "receptions_mean": 2.1,
+          "yards_mean": 27.8,
+          "yards_median": 19,
+          "yards_p25_p75": [
+            4,
+            41
+          ],
+          "yards": {
+            "20": 0.471,
+            "30": 0.349,
+            "40": 0.292,
+            "50": 0.213,
+            "60": 0.152,
+            "70": 0.108,
+            "80": 0.076,
+            "90": 0.052,
+            "100": 0.037,
+            "120": 0.017
+          },
+          "receptions": {
+            "2": 0.532,
+            "3": 0.332,
+            "4": 0.198,
+            "5": 0.114,
+            "6": 0.065,
+            "7": 0.037,
+            "8": 0.02
+          },
+          "targets_needed": {
+            "50": 7,
+            "60": 9,
+            "70": 10,
+            "80": 11,
+            "100": 14
+          },
+          "targets_needed_chance": {
+            "50": 0.166,
+            "60": 0.082,
+            "70": 0.056,
+            "80": 0.039,
+            "100": 0.013
+          },
+          "receptions_median": 2,
+          "targets_median": 3,
+          "raw_hits": {
+            "25yd": 0.40479,
+            "30yd": 0.34904,
+            "40yd": 0.25742,
+            "50yd": 0.18944,
+            "3rec": 0.33165,
+            "4rec": 0.1982,
+            "5rec": 0.1143
+          }
+        },
+        {
+          "player": "David Njoku",
+          "pos": "TE",
+          "inputs": {
+            "target_share_window": 0.136,
+            "target_share_last3": 0.122,
+            "target_share_used": 0.137,
+            "injury_bump": 0.004,
+            "catch_rate": 0.7,
+            "yards_per_catch": 9.7,
+            "yards_per_target": 6.76,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.727,
+            "def_yards_per_catch_allowed": 9.6,
+            "league_catch_rate": 0.707,
+            "league_yards_per_catch": 10.2,
+            "position_share": 0.264,
+            "def_allows_position_yards_pg": 67.1,
+            "his_slice_of_that": 17.7
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 4
+          },
+          "player_id": "00-0033885",
+          "sim": {
+            "targets_raw": 3.831,
+            "k": 50,
+            "catch_rate": 0.7002,
+            "ypr": 9.653,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "TE"
+          },
+          "targets_mean": 3.4,
+          "receptions_mean": 2.4,
+          "yards_mean": 23,
+          "yards_median": 18.9,
+          "yards_p25_p75": [
+            8,
+            33
+          ],
+          "yards": {
+            "20": 0.464,
+            "30": 0.299,
+            "40": 0.204,
+            "50": 0.115,
+            "60": 0.066,
+            "70": 0.035,
+            "80": 0.019,
+            "90": 0.01,
+            "100": 0.004,
+            "120": 0.001
+          },
+          "receptions": {
+            "2": 0.66,
+            "3": 0.415,
+            "4": 0.227,
+            "5": 0.111,
+            "6": 0.049,
+            "7": 0.02,
+            "8": 0.008
+          },
+          "targets_needed": {
+            "50": 8,
+            "60": 9,
+            "70": 11,
+            "80": 12,
+            "100": 15
+          },
+          "targets_needed_chance": {
+            "50": 0.041,
+            "60": 0.02,
+            "70": 0.004,
+            "80": 0.002,
+            "100": 0
+          },
+          "receptions_median": 2,
+          "targets_median": 3,
+          "raw_hits": {
+            "25yd": 0.37623,
+            "30yd": 0.2991,
+            "40yd": 0.17646,
+            "50yd": 0.10072,
+            "3rec": 0.41491,
+            "4rec": 0.22749,
+            "5rec": 0.11134
+          }
+        },
+        {
+          "player": "Keaton Mitchell",
+          "pos": "RB",
+          "inputs": {
+            "target_share_window": 0.087,
+            "target_share_last3": 0.094,
+            "target_share_used": 0.105,
+            "injury_bump": 0.017,
+            "catch_rate": 0.787,
+            "yards_per_catch": 6.6,
+            "yards_per_target": 5.23,
+            "dispersion_k": 50,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "backup_qb_yards": 1,
+            "def_catch_rate_allowed": 0.914,
+            "def_yards_per_catch_allowed": 5.7,
+            "league_catch_rate": 0.776,
+            "league_yards_per_catch": 7.4,
+            "position_share": 0.318,
+            "def_allows_position_yards_pg": 22.9,
+            "his_slice_of_that": 7.3
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 6
+          },
+          "player_id": "00-0038454",
+          "sim": {
+            "targets_raw": 2.922,
+            "k": 50,
+            "catch_rate": 0.7875,
+            "ypr": 6.639,
+            "rain_yards": 1,
+            "rain_catch": 1,
+            "pool": "RB"
+          },
+          "targets_mean": 2.6,
+          "receptions_mean": 2.1,
+          "yards_mean": 13.7,
+          "yards_median": 9.8,
+          "yards_p25_p75": [
+            3,
+            20
+          ],
+          "yards": {
+            "20": 0.246,
+            "30": 0.122,
+            "40": 0.074,
+            "50": 0.036,
+            "60": 0.017,
+            "70": 0.009,
+            "80": 0.005,
+            "90": 0.002,
+            "100": 0.001,
+            "120": 0
+          },
+          "receptions": {
+            "2": 0.587,
+            "3": 0.336,
+            "4": 0.167,
+            "5": 0.073,
+            "6": 0.029,
+            "7": 0.011,
+            "8": 0.003
+          },
+          "targets_needed": {
+            "50": 10,
+            "60": 12,
+            "70": 14,
+            "80": 16,
+            "100": 20
+          },
+          "targets_needed_chance": {
+            "50": 0.002,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0
+          },
+          "receptions_median": 2,
+          "targets_median": 2,
+          "raw_hits": {
+            "25yd": 0.17882,
+            "30yd": 0.12191,
+            "40yd": 0.06209,
+            "50yd": 0.03071,
+            "3rec": 0.33588,
+            "4rec": 0.16726,
+            "5rec": 0.0728
+          }
+        }
+      ],
+      "rushers": [
+        {
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "inputs": {
+            "carry_share_window": 0.63,
+            "carry_share_last3": 0.806,
+            "carry_share_used": 0.779,
+            "injury_bump": 0.08,
+            "yards_per_carry": 4,
+            "def_yards_per_carry_allowed": 3.86,
+            "league_yards_per_carry": 4.16,
+            "dispersion_k": 15.4
+          },
+          "history": {
+            "50": 5,
+            "70": 3,
+            "80": 3,
+            "100": 2,
+            "games": 8
+          },
+          "player_id": "00-0040666",
+          "sim": {
+            "carries_raw": 23.389,
+            "k": 15.37,
+            "ypc": 3.998
+          },
+          "carries_mean": 19.3,
+          "yards_mean": 77.1,
+          "yards_median": 70.2,
+          "yards_p25_p75": [
+            47,
+            100
+          ],
+          "yards": {
+            "30": 0.903,
+            "40": 0.82,
+            "50": 0.718,
+            "60": 0.613,
+            "70": 0.511,
+            "80": 0.42,
+            "100": 0.251,
+            "120": 0.145
+          },
+          "carries": {
+            "8": 0.958,
+            "10": 0.908,
+            "12": 0.85,
+            "15": 0.691,
+            "18": 0.533,
+            "20": 0.433
+          },
+          "carries_median": 18,
+          "raw_hits": {
+            "40": 0.81982,
+            "50": 0.71817,
+            "60": 0.60942,
+            "70": 0.50294,
+            "80": 0.40864,
+            "100": 0.25145
+          }
+        },
+        {
+          "player": "Kimani Vidal",
+          "pos": "RB",
+          "status": "OUT: no projection"
+        },
+        {
+          "player": "Keaton Mitchell",
+          "pos": "RB",
+          "inputs": {
+            "carry_share_window": 0.149,
+            "carry_share_last3": 0.109,
+            "carry_share_used": 0.147,
+            "injury_bump": 0.014,
+            "yards_per_carry": 3.61,
+            "def_yards_per_carry_allowed": 3.86,
+            "league_yards_per_carry": 4.16,
+            "dispersion_k": 11.9
+          },
+          "history": {
+            "50": 0,
+            "70": 0,
+            "80": 0,
+            "100": 0,
+            "games": 6
+          },
+          "player_id": "00-0038454",
+          "sim": {
+            "carries_raw": 4.415,
+            "k": 11.9,
+            "ypc": 3.61
+          },
+          "carries_mean": 4.1,
+          "yards_mean": 14.9,
+          "yards_median": 11.2,
+          "yards_p25_p75": [
+            4,
+            21
+          ],
+          "yards": {
+            "30": 0.131,
+            "40": 0.065,
+            "50": 0.049,
+            "60": 0.027,
+            "70": 0.015,
+            "80": 0.008,
+            "100": 0.001,
+            "120": 0
+          },
+          "carries": {
+            "8": 0.103,
+            "10": 0.036,
+            "12": 0.026,
+            "15": 0.004,
+            "18": 0,
+            "20": 0
+          },
+          "carries_median": 4,
+          "raw_hits": {
+            "40": 0.06462,
+            "50": 0.03244,
+            "60": 0.01707,
+            "70": 0.00892,
+            "80": 0.00493,
+            "100": 0.00112
+          }
+        }
+      ],
+      "share_scaling": {
+        "targets_sum": 1.018,
+        "targets_scale": 0.983,
+        "carries_sum": 0.927,
+        "rb_share_of_team_carries": 0.926,
+        "carries_scale": 0.998
+      }
+    }
+  },
+  "source_provenance": {
+    "board": {
+      "path": "dashboard/data/2026_15_SF_LAC.json",
+      "blob_sha": "f3ad8ca740a347bb25e3f474a9dddd7aafc7d715"
+    },
+    "opportunity_module": {
+      "commit": "fc52eed6feb282a31e9b1c8a4cb78b8903a6b251",
+      "path": "dashboard/opportunity.py",
+      "blob_sha": "df7b7107be1fb51c864b1e38c6a70c12c24f2df8"
+    },
+    "league_pbp": "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+    "roster": "data/historical/nflverse/roster_weekly_2026_pulled_20261208T1126Z.parquet",
+    "price_lock": "47b91b61ac25f03a46efea0c9fee1089fef69c28",
+    "seed": 20261217,
+    "notes": [
+      "Research marginal opportunity simulation only; no full-engine recall claimed; no joint simulation or probability for combined markets, no QB projector or TD simulation in this run.",
+      "Active injury designations not converted into unverified snap caps. Defensive injury changes not numerically applied. Archived team board implied spread used as prior; updated lines preserved separately."
+    ]
+  },
+  "projection_ready": false
+}
