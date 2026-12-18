@@ -69,3 +69,20 @@ class SharedBudgetTests(unittest.TestCase):
     def test_zero_budget(self):
         self.manifest["team_target_budget"]=0
         self.assertEqual(sum(x["ox_budget_targets"] for x in self.run_alloc()),0)
+    def test_native_export_opt_in_and_readiness_unchanged(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from .opportunity_explosive import export_native
+        df = pd.DataFrame(self.rows).assign(name="fixture", pos="WR", exp_carries=0)
+        with TemporaryDirectory() as tmp, patch("engines.matchup12.opportunity_explosive.from_repo", return_value=df.copy()):
+            path=Path(tmp)/"research.csv"
+            x=export_native(df, 2026, path, budget_manifests=[self.manifest])
+            self.assertIn("ox_budget_targets", x)
+            self.assertTrue(x.research_only.all())
+            self.assertFalse(x.projection_ready.any())
+            self.assertTrue(x.production_weight.eq(0).all())
+            with self.assertRaises(FileExistsError):
+                export_native(df, 2026, path, budget_manifests=[self.manifest])
+            baseline=export_native(df, 2026, Path(tmp)/"baseline.csv")
+            self.assertNotIn("ox_budget_targets", baseline)
