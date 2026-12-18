@@ -127,20 +127,31 @@ def main(argv=None):
     ap.add_argument("--native", action="store_true")
     ap.add_argument("--live-card", type=Path)
     ap.add_argument("--reference", type=Path)
+    ap.add_argument("--shared-target-budget-input", type=Path, help="JSON mapping season to complete pregame manifests; retrospective research only")
     a = ap.parse_args(argv)
+    if a.shared_target_budget_input and not a.native:
+        ap.error("--shared-target-budget-input requires --native")
+    budget_inputs = json.loads(a.shared_target_budget_input.read_text()) if a.shared_target_budget_input else None
     a.out.mkdir(parents=True, exist_ok=False)
     report = RESEARCH | {"mode": "native" if a.native else "cached_proxy",
                          "limitations": LIMITS, "promotion": "not_evaluated_on_untouched_holdout"}
-    steps = NATIVE_STEPS if a.native else STEPS
+    steps = dict(NATIVE_STEPS if a.native else STEPS)
+    if budget_inputs is not None:
+        from .shared_target_budget import add_budget_features, BUDGET_FEATURES
+        steps["competitive_target_budget"] = [c for c in steps["plus_qb_and_rush"] if c not in ("ox_expected_20", "ox_expected_30", "ox_qb_explosive_interaction")] + BUDGET_FEATURES
+        report["shared_budget_manifest_sha256"] = fingerprint(a.shared_target_budget_input)
+        report["limitations"] = report["limitations"] + ["manifest timestamps are asserted input evidence; no untouched holdout certified"]
     base = BASE + DIB if a.native else BASE
     report["feature_sets"] = {k: base + v for k, v in steps.items()}
     if a.native:
         from . import edge_layer as E
-        report["limitations"] = [x for x in LIMITS if not x.startswith("not equivalent")] + [
+        report["limitations"] = [x for x in report["limitations"] if not x.startswith("not equivalent")] + [
             "champion-family features reconstructed; verify exact ranking parity before claiming a champion comparison"]
     for s, end in [(2025, 18), (2026, 14)]:
         d, hashes = load(a.cache_dir, s)
         x = from_repo(E.add_components(d, s), s) if a.native else cached_features(d, d)
+        if budget_inputs is not None:
+            x = add_budget_features(x, budget_inputs[str(s)])
         report[str(s)] = {"input_sha256": hashes, "row_count": len(x),
                           "coverage": {c: int(x[c].notna().sum()) for c in steps["plus_qb_and_rush"]},
                           "ablation": evaluate(x, steps, range(9, end + 1), base)}
@@ -152,7 +163,11 @@ def main(argv=None):
                 raise ValueError("live card must be 2026 and strictly after replay end")
             # Attach to a copy, not a forecast lock. No verified inactive receipt/market price assumed.
             live = from_repo(E.add_components(card, s, live_week=int(card.week.iloc[0])), s) if a.native else cached_features(card, d)
-            p, _ = predict(x, live, base + steps["plus_qb_and_rush"])
+            chosen = "plus_qb_and_rush"
+            if budget_inputs is not None:
+                live = add_budget_features(live, budget_inputs["live"])
+                chosen = "competitive_target_budget"
+            p, _ = predict(x, live, base + steps[chosen])
             live["ox_research_rank_score"] = p
             live["research_only"], live["projection_ready"], live["production_weight"] = True, False, 0.0
             cols = KEY + ["name", "pos", "exp_targets", "exp_carries"] + [c for c in live if c.startswith("ox_")] + list(RESEARCH)

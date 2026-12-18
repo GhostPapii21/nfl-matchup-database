@@ -1,0 +1,140 @@
+{
+  "schema": "ghost6-research-mechanism-observation/1",
+  "observation_id": "2026_14_CHI_MIA_burden_deflected_throwaway",
+  "game_id": "2026_14_CHI_MIA",
+  "game_date_et": "2026-12-13",
+  "recorded_date_et": "2026-12-18",
+  "research_only": true,
+  "status": "advisory_candidate",
+  "production_weight": 0,
+  "projection_ready": false,
+  "learning_persisted": false,
+  "source_provenance": [
+    {
+      "type": "official_team_report",
+      "url": "https://www.chicagobears.com/news/give-me-that-how-luther-burden-iii-and-caleb-williams-turned-a-would-be-sack-broken-play-into-a-58-yard-td",
+      "published_et": "2026-12-13 17:41",
+      "evidence": "QB described attempting to discard ball under pressure; deflection and receiver recovery produced touchdown."
+    },
+    {
+      "type": "official_gamebook",
+      "url": "https://static.www.nfl.com/image/upload/v1797196726/gamecenter/ac2091af-4feb-11f1-abca-2c54536568a9.pdf",
+      "page": 3
+    },
+    {
+      "type": "official_player_logs",
+      "url": "https://www.nfl.com/players/rome-odunze/stats/logs/2026/"
+    },
+    {
+      "type": "official_player_logs",
+      "url": "https://amp.nfl.com/players/luther-burden-iii/stats/logs/"
+    },
+    {
+      "type": "target_history",
+      "url": "https://www.statmuse.com/nfl/player/rome-odunze-31078/game-log"
+    },
+    {
+      "type": "target_history",
+      "url": "https://www.statmuse.com/nfl/player/luther-burden-iii-31989/game-log"
+    }
+  ],
+  "observed_play": {
+    "quarter": 3,
+    "down": 3,
+    "distance": 11,
+    "credited_receiver": "Luther Burden III",
+    "qb": "Caleb Williams",
+    "yards": 58,
+    "touchdown": true,
+    "documented_intended_throwaway": true,
+    "deflection": true,
+    "receiver_skill_recovery": true,
+    "designed_target_to_receiver": false,
+    "air_yards": null,
+    "coverage": null
+  },
+  "official_actuals": {
+    "Rome_Odunze": {
+      "targets": 6,
+      "receptions": 4,
+      "yards": 63,
+      "td": 0
+    },
+    "Luther_Burden_III": {
+      "targets": 5,
+      "receptions": 2,
+      "yards": 61,
+      "td": 1
+    }
+  },
+  "diagnostic_only": {
+    "Burden_other_reception_yards": 3,
+    "share_of_receiving_yards_from_broken_play": 0.9508196721311475,
+    "do_not_change_official_actual_or_forecast_grade": true
+  },
+  "last_four": [
+    {
+      "week": 11,
+      "opponent": "NO",
+      "Odunze": {
+        "targets": 4,
+        "receptions": 4,
+        "yards": 45
+      },
+      "Burden": {
+        "targets": 3,
+        "receptions": 2,
+        "yards": 10
+      }
+    },
+    {
+      "week": 12,
+      "opponent": "DET",
+      "Odunze": {
+        "targets": 9,
+        "receptions": 6,
+        "yards": 87
+      },
+      "Burden": {
+        "targets": 7,
+        "receptions": 3,
+        "yards": 44
+      }
+    },
+    {
+      "week": 13,
+      "opponent": "JAX",
+      "Odunze": {
+        "targets": 7,
+        "receptions": 5,
+        "yards": 129
+      },
+      "Burden": {
+        "targets": 6,
+        "receptions": 5,
+        "yards": 35
+      }
+    },
+    {
+      "week": 14,
+      "opponent": "MIA",
+      "Odunze": {
+        "targets": 6,
+        "receptions": 4,
+        "yards": 63
+      },
+      "Burden": {
+        "targets": 5,
+        "receptions": 2,
+        "yards": 61
+      }
+    }
+  ],
+  "hypothesis": "Keep official results for grading. Distinguish intended passing opportunities, ordinary explosive plays, scramble-drill plays, and documented deflection/throwaway recoveries in explanatory features. Do not treat incidental deflected completion as proof of repeatable role, but retain evidence of receiver skill and team scramble-drill behavior.",
+  "future_application": {
+    "game_id": "2026_15_CHI_BUF",
+    "pregame_source_commit": "908cd0aaf9596e9d640774b628b7dafd2046c785",
+    "rule": "Compare ordinary and atypical production, update roles for Loveland absence and Swift return, test against Buffalo not Jacksonville. Maintain native baseline and separate research challenger; no automatic downweight or blacklist.",
+    "validation": "Sample multiple historical games with independently documented play types; evaluate on disjoint chronological future sample. No postgame outcome leakage or duplicate lesson. Engine recall and numerical transfer are not demonstrated by this file."
+  }
+}

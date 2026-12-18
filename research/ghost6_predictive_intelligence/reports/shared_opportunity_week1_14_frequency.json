@@ -1,0 +1,1740 @@
+{
+  "schema": "ghost6-shared-team-opportunity-frequency-research/1",
+  "as_of": "2026-12-17",
+  "season": 2026,
+  "weeks": [
+    1,
+    14
+  ],
+  "status": "research_observation",
+  "production_weight": 0,
+  "projection_ready": false,
+  "learning_persisted": false,
+  "n_games": 208,
+  "n_team_games": 416,
+  "source_files": [
+    {
+      "path": "data/gamebooks/2026/combined/receiving.csv",
+      "blob_sha": "f44dbc57783eddb8e19ee9faaf5ce27d8143c4a9"
+    },
+    {
+      "path": "data/gamebooks/2026/combined/rushing.csv",
+      "blob_sha": "6ed6806ef7500f84bcef188f8874c14efc6ef311"
+    },
+    {
+      "path": "data/gamebooks/2026/combined/passing.csv",
+      "blob_sha": "889eb8825a0f2064a2b6f6769fbcabfa0be45c42"
+    },
+    {
+      "path": "data/gamebooks/2026/combined/participation.csv",
+      "blob_sha": "138415c9a88d3e3b571a5ba2fe98bb9d8825c4f2"
+    },
+    {
+      "path": "data/gamebooks/2026/combined/lineups.csv",
+      "blob_sha": "12193436b29bc7e137328d7337603fb0a42f0835"
+    }
+  ],
+  "method": "Group by game/team, join rush/receive and actual gamebook offensive lineups or substitutions by scoped name. WR/RS mapped to WR. Exclude passers from scrimmage proxy; position thresholds only WR/TE/RB; FB excluded. Count distinct players, denominator team-games, not forecasts. Match 12 unresolved skill rows; one could satisfy a moderate threshold; no strict qualifier unresolved. These are retrospective illustrative thresholds, not native breakout labels, and actual attempts are not known pregame.",
+  "raw_receive": {
+    "three_plus_50_yards": 77,
+    "three_plus_60_yards": 25,
+    "three_plus_75_yards": 3,
+    "three_plus_100_yards": 0,
+    "three_plus_5_receptions": 59,
+    "three_plus_6_receptions": 14,
+    "three_plus_60_yards_or_5_catches": 90,
+    "attempts_bins": [
+      {
+        "min": 0,
+        "max": 24,
+        "n": 56,
+        "threePlusRec60": 1,
+        "threePlusMixed": 1,
+        "threePlusSkill80": 1
+      },
+      {
+        "min": 25,
+        "max": 34,
+        "n": 217,
+        "threePlusRec60": 9,
+        "threePlusMixed": 33,
+        "threePlusSkill80": 12
+      },
+      {
+        "min": 35,
+        "max": 44,
+        "n": 107,
+        "threePlusRec60": 4,
+        "threePlusMixed": 31,
+        "threePlusSkill80": 5
+      },
+      {
+        "min": 45,
+        "max": 100,
+        "n": 36,
+        "threePlusRec60": 11,
+        "threePlusMixed": 25,
+        "threePlusSkill80": 7
+      }
+    ]
+  },
+  "role_thresholds": {
+    "strict": {
+      "WR": "75+ receiving yards",
+      "TE": "50+ receiving yards",
+      "RB": "100+ rush+receive yards"
+    },
+    "moderateYards": {
+      "WR": "60+ receiving yards",
+      "TE": "40+ receiving yards",
+      "RB": "80+ rush+receive yards"
+    },
+    "moderate": {
+      "WR": "60+ receiving yards OR 5+ catches",
+      "TE": "40+ receiving yards OR 4+ catches",
+      "RB": "80+ rush+receive yards OR 4+ catches"
+    },
+    "recOnly": {
+      "WR": "6+ catches",
+      "TE": "4+ catches",
+      "RB": "4+ catches"
+    }
+  },
+  "role_results": {
+    "moderate": {
+      "counts_by_number_qualifying": [
+        12,
+        60,
+        149,
+        128,
+        57,
+        9,
+        1,
+        0,
+        0
+      ],
+      "three_or_more": 195,
+      "two_or_more": 344,
+      "two_te_and_one_rb": 19,
+      "attempts_bins": [
+        {
+          "label": "0–24",
+          "n": 56,
+          "three": 11
+        },
+        {
+          "label": "25–34",
+          "n": 217,
+          "three": 92
+        },
+        {
+          "label": "35–44",
+          "n": 107,
+          "three": 63
+        },
+        {
+          "label": "45+",
+          "n": 36,
+          "three": 29
+        }
+      ],
+      "examples_of_two_te_and_one_rb": [
+        {
+          "game": "2026_01_NO_DET",
+          "team": "NO",
+          "attempts": 56,
+          "qual": [
+            {
+              "name": "C.Olave",
+              "yds": 182,
+              "rec": 10,
+              "tar": 13,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "D.Vele",
+              "yds": 69,
+              "rec": 7,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "T.Etienne",
+              "yds": 32,
+              "rec": 7,
+              "tar": 9,
+              "rushYds": 46,
+              "att": 9,
+              "pos": "RB"
+            },
+            {
+              "name": "N.Fant",
+              "yds": 33,
+              "rec": 4,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "J.Johnson",
+              "yds": 54,
+              "rec": 3,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_03_CAR_CLE",
+          "team": "CAR",
+          "attempts": 48,
+          "qual": [
+            {
+              "name": "D.Waller",
+              "yds": 51,
+              "rec": 5,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Tremayne",
+              "yds": 83,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "C.Hubbard",
+              "yds": 28,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 82,
+              "att": 19,
+              "pos": "RB"
+            },
+            {
+              "name": "T.Tremble",
+              "yds": 41,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_04_KC_LV",
+          "team": "LV",
+          "attempts": 52,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 82,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 86,
+              "rec": 6,
+              "tar": 11,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 68,
+              "rec": 6,
+              "tar": 8,
+              "rushYds": 58,
+              "att": 15,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_05_LV_NE",
+          "team": "NE",
+          "attempts": 34,
+          "qual": [
+            {
+              "name": "E.Chism",
+              "yds": 57,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 2,
+              "att": 1,
+              "pos": "WR"
+            },
+            {
+              "name": "E.Raridon",
+              "yds": 57,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "D.Douglas",
+              "yds": 65,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "K.Williams",
+              "yds": 91,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "H.Henry",
+              "yds": 44,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 21,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 64,
+              "att": 13,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_06_BUF_LV",
+          "team": "LV",
+          "attempts": 41,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 95,
+              "rec": 7,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "T.Tucker",
+              "yds": 97,
+              "rec": 5,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 70,
+              "rec": 4,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 36,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 22,
+              "att": 10,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_06_LAC_KC",
+          "team": "KC",
+          "attempts": 30,
+          "qual": [
+            {
+              "name": "X.Worthy",
+              "yds": 73,
+              "rec": 7,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "T.Kelce",
+              "yds": 53,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "N.Gray",
+              "yds": 53,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "K.Walker",
+              "yds": 11,
+              "rec": 2,
+              "tar": 3,
+              "rushYds": 128,
+              "att": 19,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_07_NE_CHI",
+          "team": "NE",
+          "attempts": 31,
+          "qual": [
+            {
+              "name": "H.Henry",
+              "yds": 71,
+              "rec": 7,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 93,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 22,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "E.Raridon",
+              "yds": 56,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_07_KC_SEA",
+          "team": "KC",
+          "attempts": 33,
+          "qual": [
+            {
+              "name": "T.Kelce",
+              "yds": 44,
+              "rec": 4,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "K.Walker",
+              "yds": 21,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 36,
+              "att": 14,
+              "pos": "RB"
+            },
+            {
+              "name": "N.Gray",
+              "yds": 44,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_07_LA_LV",
+          "team": "LA",
+          "attempts": 29,
+          "qual": [
+            {
+              "name": "P.Nacua",
+              "yds": 68,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 10,
+              "att": 2,
+              "pos": "WR"
+            },
+            {
+              "name": "C.Parkinson",
+              "yds": 48,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "D.Allen",
+              "yds": 20,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "K.Williams",
+              "yds": 22,
+              "rec": 2,
+              "tar": 2,
+              "rushYds": 99,
+              "att": 16,
+              "pos": "RB"
+            },
+            {
+              "name": "B.Corum",
+              "yds": 8,
+              "rec": 1,
+              "tar": 1,
+              "rushYds": 93,
+              "att": 17,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_08_LV_NYJ",
+          "team": "LV",
+          "attempts": 26,
+          "qual": [
+            {
+              "name": "B.Bowers",
+              "yds": 92,
+              "rec": 7,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "M.Mayer",
+              "yds": 53,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "M.Washington",
+              "rec": 0,
+              "yds": 0,
+              "tar": 0,
+              "rushYds": 83,
+              "att": 25,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_08_PHI_WAS",
+          "team": "PHI",
+          "attempts": 34,
+          "qual": [
+            {
+              "name": "M.Lemon",
+              "yds": 57,
+              "rec": 6,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "D.Goedert",
+              "yds": 30,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 2,
+              "att": 1,
+              "pos": "TE"
+            },
+            {
+              "name": "E.Mitchell",
+              "yds": 3,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 34,
+              "att": 11,
+              "pos": "RB"
+            },
+            {
+              "name": "E.Stowers",
+              "yds": 53,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_09_DEN_CAR",
+          "team": "CAR",
+          "attempts": 39,
+          "qual": [
+            {
+              "name": "D.Waller",
+              "yds": 90,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "T.Tremble",
+              "yds": 24,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "C.Hubbard",
+              "yds": 17,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 79,
+              "att": 16,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_10_WAS_NYG",
+          "team": "WAS",
+          "attempts": 33,
+          "qual": [
+            {
+              "name": "S.Diggs",
+              "yds": 83,
+              "rec": 6,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "B.Sinnott",
+              "yds": 42,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Ekeler",
+              "yds": 26,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 26,
+              "att": 9,
+              "pos": "RB"
+            },
+            {
+              "name": "C.Okonkwo",
+              "yds": 24,
+              "rec": 4,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_BAL_CAR",
+          "team": "CAR",
+          "attempts": 30,
+          "qual": [
+            {
+              "name": "T.McMillan",
+              "yds": 71,
+              "rec": 6,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "M.Evans",
+              "yds": 44,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "D.Waller",
+              "yds": 42,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "C.Hubbard",
+              "rec": 0,
+              "yds": 0,
+              "tar": 0,
+              "rushYds": 120,
+              "att": 27,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_TB_DET",
+          "team": "DET",
+          "attempts": 28,
+          "qual": [
+            {
+              "name": "A.St. Brown",
+              "yds": 37,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "J.Williams",
+              "yds": 93,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "J.Gibbs",
+              "yds": 20,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 98,
+              "att": 23,
+              "pos": "RB"
+            },
+            {
+              "name": "S.LaPorta",
+              "yds": 62,
+              "rec": 3,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Wright",
+              "yds": 42,
+              "rec": 2,
+              "tar": 2,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_CIN_WAS",
+          "team": "CIN",
+          "attempts": 40,
+          "qual": [
+            {
+              "name": "M.Gesicki",
+              "yds": 77,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "J.Chase",
+              "yds": 31,
+              "rec": 5,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "C.Brown",
+              "yds": 30,
+              "rec": 5,
+              "tar": 8,
+              "rushYds": 6,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "S.Perine",
+              "yds": 71,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 26,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "J.Endries",
+              "yds": 33,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_12_NE_LAC",
+          "team": "NE",
+          "attempts": 22,
+          "qual": [
+            {
+              "name": "H.Henry",
+              "yds": 38,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 31,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 109,
+              "att": 18,
+              "pos": "RB"
+            },
+            {
+              "name": "E.Raridon",
+              "yds": 69,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_13_HOU_PIT",
+          "team": "PIT",
+          "attempts": 29,
+          "qual": [
+            {
+              "name": "P.Freiermuth",
+              "yds": 28,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "J.Warren",
+              "yds": 24,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 63,
+              "att": 18,
+              "pos": "RB"
+            },
+            {
+              "name": "D.Washington",
+              "yds": 54,
+              "rec": 1,
+              "tar": 2,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_14_TB_BAL",
+          "team": "BLT",
+          "attempts": 29,
+          "qual": [
+            {
+              "name": "Z.Flowers",
+              "yds": 104,
+              "rec": 4,
+              "tar": 9,
+              "rushYds": 4,
+              "att": 1,
+              "pos": "WR"
+            },
+            {
+              "name": "J.Cuevas",
+              "yds": 25,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "J.Lane",
+              "yds": 80,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "J.Hill",
+              "yds": 15,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 84,
+              "att": 4,
+              "pos": "RB"
+            },
+            {
+              "name": "M.Hibner",
+              "yds": 47,
+              "rec": 2,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        }
+      ]
+    },
+    "strict": {
+      "counts_by_number_qualifying": [
+        92,
+        163,
+        125,
+        30,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "three_or_more": 36,
+      "two_or_more": 161,
+      "two_te_and_one_rb": 3,
+      "attempts_bins": [
+        {
+          "label": "0–24",
+          "n": 56,
+          "three": 2
+        },
+        {
+          "label": "25–34",
+          "n": 217,
+          "three": 18
+        },
+        {
+          "label": "35–44",
+          "n": 107,
+          "three": 7
+        },
+        {
+          "label": "45+",
+          "n": 36,
+          "three": 9
+        }
+      ],
+      "examples_of_two_te_and_one_rb": [
+        {
+          "game": "2026_04_KC_LV",
+          "team": "LV",
+          "attempts": 52,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 82,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 86,
+              "rec": 6,
+              "tar": 11,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 68,
+              "rec": 6,
+              "tar": 8,
+              "rushYds": 58,
+              "att": 15,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_06_LAC_KC",
+          "team": "KC",
+          "attempts": 30,
+          "qual": [
+            {
+              "name": "T.Kelce",
+              "yds": 53,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "N.Gray",
+              "yds": 53,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "K.Walker",
+              "yds": 11,
+              "rec": 2,
+              "tar": 3,
+              "rushYds": 128,
+              "att": 19,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_07_NE_CHI",
+          "team": "NE",
+          "attempts": 31,
+          "qual": [
+            {
+              "name": "H.Henry",
+              "yds": 71,
+              "rec": 7,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 93,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 22,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "E.Raridon",
+              "yds": 56,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        }
+      ]
+    },
+    "moderateYards": {
+      "counts_by_number_qualifying": [
+        39,
+        112,
+        148,
+        90,
+        26,
+        1,
+        0,
+        0,
+        0
+      ],
+      "three_or_more": 117,
+      "two_or_more": 265,
+      "two_te_and_one_rb": 8,
+      "attempts_bins": [
+        {
+          "label": "0–24",
+          "n": 56,
+          "three": 7
+        },
+        {
+          "label": "25–34",
+          "n": 217,
+          "three": 57
+        },
+        {
+          "label": "35–44",
+          "n": 107,
+          "three": 35
+        },
+        {
+          "label": "45+",
+          "n": 36,
+          "three": 18
+        }
+      ],
+      "examples_of_two_te_and_one_rb": [
+        {
+          "game": "2026_03_CAR_CLE",
+          "team": "CAR",
+          "attempts": 48,
+          "qual": [
+            {
+              "name": "D.Waller",
+              "yds": 51,
+              "rec": 5,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Tremayne",
+              "yds": 83,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "C.Hubbard",
+              "yds": 28,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 82,
+              "att": 19,
+              "pos": "RB"
+            },
+            {
+              "name": "T.Tremble",
+              "yds": 41,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_04_KC_LV",
+          "team": "LV",
+          "attempts": 52,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 82,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 86,
+              "rec": 6,
+              "tar": 11,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 68,
+              "rec": 6,
+              "tar": 8,
+              "rushYds": 58,
+              "att": 15,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_05_LV_NE",
+          "team": "NE",
+          "attempts": 34,
+          "qual": [
+            {
+              "name": "E.Raridon",
+              "yds": 57,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "D.Douglas",
+              "yds": 65,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "K.Williams",
+              "yds": 91,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "H.Henry",
+              "yds": 44,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 21,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 64,
+              "att": 13,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_06_LAC_KC",
+          "team": "KC",
+          "attempts": 30,
+          "qual": [
+            {
+              "name": "X.Worthy",
+              "yds": 73,
+              "rec": 7,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "T.Kelce",
+              "yds": 53,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "N.Gray",
+              "yds": 53,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "K.Walker",
+              "yds": 11,
+              "rec": 2,
+              "tar": 3,
+              "rushYds": 128,
+              "att": 19,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_07_NE_CHI",
+          "team": "NE",
+          "attempts": 31,
+          "qual": [
+            {
+              "name": "H.Henry",
+              "yds": 71,
+              "rec": 7,
+              "tar": 7,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "R.Stevenson",
+              "yds": 93,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 22,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "E.Raridon",
+              "yds": 56,
+              "rec": 3,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_08_LV_NYJ",
+          "team": "LV",
+          "attempts": 26,
+          "qual": [
+            {
+              "name": "B.Bowers",
+              "yds": 92,
+              "rec": 7,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "M.Mayer",
+              "yds": 53,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "M.Washington",
+              "rec": 0,
+              "yds": 0,
+              "tar": 0,
+              "rushYds": 83,
+              "att": 25,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_BAL_CAR",
+          "team": "CAR",
+          "attempts": 30,
+          "qual": [
+            {
+              "name": "T.McMillan",
+              "yds": 71,
+              "rec": 6,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "M.Evans",
+              "yds": 44,
+              "rec": 5,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "D.Waller",
+              "yds": 42,
+              "rec": 3,
+              "tar": 3,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "C.Hubbard",
+              "rec": 0,
+              "yds": 0,
+              "tar": 0,
+              "rushYds": 120,
+              "att": 27,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_TB_DET",
+          "team": "DET",
+          "attempts": 28,
+          "qual": [
+            {
+              "name": "J.Williams",
+              "yds": 93,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "J.Gibbs",
+              "yds": 20,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 98,
+              "att": 23,
+              "pos": "RB"
+            },
+            {
+              "name": "S.LaPorta",
+              "yds": 62,
+              "rec": 3,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Wright",
+              "yds": 42,
+              "rec": 2,
+              "tar": 2,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        }
+      ]
+    },
+    "recOnly": {
+      "counts_by_number_qualifying": [
+        72,
+        157,
+        120,
+        54,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      "three_or_more": 67,
+      "two_or_more": 187,
+      "two_te_and_one_rb": 5,
+      "attempts_bins": [
+        {
+          "label": "0–24",
+          "n": 56,
+          "three": 0
+        },
+        {
+          "label": "25–34",
+          "n": 217,
+          "three": 20
+        },
+        {
+          "label": "35–44",
+          "n": 107,
+          "three": 28
+        },
+        {
+          "label": "45+",
+          "n": 36,
+          "three": 19
+        }
+      ],
+      "examples_of_two_te_and_one_rb": [
+        {
+          "game": "2026_04_KC_LV",
+          "team": "LV",
+          "attempts": 52,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 82,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 86,
+              "rec": 6,
+              "tar": 11,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 68,
+              "rec": 6,
+              "tar": 8,
+              "rushYds": 58,
+              "att": 15,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_06_BUF_LV",
+          "team": "LV",
+          "attempts": 41,
+          "qual": [
+            {
+              "name": "M.Mayer",
+              "yds": 95,
+              "rec": 7,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "B.Bowers",
+              "yds": 70,
+              "rec": 4,
+              "tar": 9,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Jeanty",
+              "yds": 36,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 22,
+              "att": 10,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_09_DEN_CAR",
+          "team": "CAR",
+          "attempts": 39,
+          "qual": [
+            {
+              "name": "D.Waller",
+              "yds": 90,
+              "rec": 8,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "T.Tremble",
+              "yds": 24,
+              "rec": 4,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "C.Hubbard",
+              "yds": 17,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 79,
+              "att": 16,
+              "pos": "RB"
+            }
+          ]
+        },
+        {
+          "game": "2026_10_WAS_NYG",
+          "team": "WAS",
+          "attempts": 33,
+          "qual": [
+            {
+              "name": "S.Diggs",
+              "yds": 83,
+              "rec": 6,
+              "tar": 10,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "WR"
+            },
+            {
+              "name": "B.Sinnott",
+              "yds": 42,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "A.Ekeler",
+              "yds": 26,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 26,
+              "att": 9,
+              "pos": "RB"
+            },
+            {
+              "name": "C.Okonkwo",
+              "yds": 24,
+              "rec": 4,
+              "tar": 8,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        },
+        {
+          "game": "2026_11_CIN_WAS",
+          "team": "CIN",
+          "attempts": 40,
+          "qual": [
+            {
+              "name": "M.Gesicki",
+              "yds": 77,
+              "rec": 5,
+              "tar": 6,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            },
+            {
+              "name": "C.Brown",
+              "yds": 30,
+              "rec": 5,
+              "tar": 8,
+              "rushYds": 6,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "S.Perine",
+              "yds": 71,
+              "rec": 4,
+              "tar": 4,
+              "rushYds": 26,
+              "att": 6,
+              "pos": "RB"
+            },
+            {
+              "name": "J.Endries",
+              "yds": 33,
+              "rec": 4,
+              "tar": 5,
+              "rushYds": 0,
+              "att": 0,
+              "pos": "TE"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quality": {
+    "strictClean": 35,
+    "patternClean": 3,
+    "den": 413,
+    "flagged_team_games": 3,
+    "flag": "Receiving yards without credited catches can reflect lateral plays or source anomalies; excluding all three is sensitivity only.",
+    "strict_third_count_unfiltered": 36,
+    "strict_two_te_rb_unfiltered": 3
+  },
+  "case_evidence": {
+    "commit": "7f8d2d7277d6531941670cfccea92b38522c51ff",
+    "status": "late_live_not_final",
+    "kittle": {
+      "targets_forecast": 4.8,
+      "targets_observed": 6,
+      "receptions_forecast": 3.4,
+      "receptions_observed": 4,
+      "yards_mean": 46.1,
+      "yards_median": 39.5,
+      "yards_observed": 38,
+      "touchdowns_observed": 1
+    },
+    "lac_player_yards_above_original_packet_p75": [
+      {
+        "name": "Quentin Johnston",
+        "observed": 62,
+        "p75": 60
+      },
+      {
+        "name": "Charlie Kolar",
+        "observed": 52,
+        "p75": 20
+      },
+      {
+        "name": "David Njoku",
+        "observed": 48,
+        "p75": 33
+      }
+    ]
+  },
+  "hypothesis": "Finite team plays/catchable targets create competition, but the number of strong performances depends on total volume and efficiency. No hard two-player cap. Kittle evidence does not prove target suppression; he exceeded projected targets and catches. Model route participation, conditional target allocation, target depth and YAC, runway and game scripts jointly. Test role-based thresholds against native frozen breakout labels and future chronological holdout before promotion; never use actual game passing volume as pregame input. Preserve candidate abstention and paired joint probabilities; no filler or repeated exposure waiver.",
+  "validation": "Descriptive census of archived gamebooks; not held-out predictive improvement or a causal estimate."
+}

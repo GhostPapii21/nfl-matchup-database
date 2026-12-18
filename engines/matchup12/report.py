@@ -233,7 +233,10 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--state")
     ap.add_argument("--opportunity-explosive-out", help="optional NEW research CSV; no production adjustment")
+    ap.add_argument("--shared-target-budget-input", help="JSON array of pregame team target budget manifests; research only")
     a = ap.parse_args(argv)
+    if a.shared_target_budget_input and not a.opportunity_explosive_out:
+        ap.error("--shared-target-budget-input requires --opportunity-explosive-out")
     qb = dict(x.split("=", 1) for x in a.qb)
     ro = {}
     for x in a.ruled_out:
@@ -242,7 +245,11 @@ def main(argv=None):
     df, out = build(a.season, a.week, a.weather, qb, a.out, a.state, ro)
     if a.opportunity_explosive_out:
         from .opportunity_explosive import export_native
-        export_native(df, a.season, a.opportunity_explosive_out)
+        manifests = None
+        if a.shared_target_budget_input:
+            with open(a.shared_target_budget_input, encoding="utf-8") as f:
+                manifests = json.load(f)
+        export_native(df, a.season, a.opportunity_explosive_out, budget_manifests=manifests)
     print(out)
     print(df.sort_values("p_breakout", ascending=False).head(15)[["name", "pos", "team", "opp", "p_breakout", "q90_ppr",
                                                                    "mismatch", "top_zone"]].to_string(index=False))
