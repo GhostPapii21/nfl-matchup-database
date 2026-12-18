@@ -1,0 +1,64 @@
+{
+  "schema": "ghost6-injury-workload-case/1",
+  "game_id": "2026_15_SF_LAC",
+  "player": "Mike Evans",
+  "source_game_id": "bcaf53a2-d94e-40bc-b53a-29f06beb13a1",
+  "game_clock": {
+    "quarter": 4,
+    "clock": "11:29",
+    "score": {
+      "SF": 28,
+      "LAC": 7
+    }
+  },
+  "pregame_verified": {
+    "injury": "Achilles",
+    "practice": {
+      "Monday": "DNP (estimated)",
+      "Tuesday": "LP",
+      "Wednesday": "LP"
+    },
+    "game_designation": "questionable",
+    "active": true,
+    "rest_days": 4,
+    "source_urls": [
+      "https://www.49ers.com/news/lenoir-ruled-out-four-questionable-vs-chargers-practice-report-sfvslac",
+      "https://www.49ers.com/team/injury-report/",
+      "https://myffpc.com/PlayerNews.aspx?ltuid=0ED-7FE407F159F6"
+    ]
+  },
+  "current_stats": {
+    "id": "c48c21d9-0ae5-478c-ad34-30a660cfa9b8",
+    "name": "Mike Evans",
+    "position": "WR",
+    "jersey": "05",
+    "yards": 106,
+    "touchdowns": 0,
+    "interceptions": null,
+    "attempts": null,
+    "completions": null,
+    "receptions": 5,
+    "targets": 7,
+    "longest": 42,
+    "first_downs": 5
+  },
+  "last_observed_target": {
+    "quarter": 3,
+    "clock": "3:23"
+  },
+  "user_report": {
+    "claim": "Evans left game with Achilles injury; user observed broadcast/live game",
+    "verification": "unconfirmed independently at capture; no official exit/return status or cause established"
+  },
+  "alternate_explanation": "SF leads 28-7; protective substitution, ordinary rotation or injury-related exit cannot be distinguished by play-by-play alone",
+  "hypothesis": {
+    "name": "active_injury_workload_survival",
+    "description": "Separate production conditional on active routes from chance of continued participation and exit/reduced workload. Test short rest, practice participation, injury history and recurrence, role, score-state, routes/snaps and target depth. Use pregame known inputs only; label observed exits only with official or corroborated reports; treat unknown reasons as censored, not diagnosed.",
+    "evaluation": "Test on later untouched injury cohorts against frozen baseline with calibrated exit/workload and yardage distributions; compare all injured active players, not only successful or early exits. Include counterexamples and normal rest. Do not infer medical aggravation from production or a missing target."
+  },
+  "prior_case": "a651bc88235f46963ded260224ed3100f647721c",
+  "research_only": true,
+  "final_grade": false,
+  "production_weight": 0,
+  "learning_persisted": false
+}
