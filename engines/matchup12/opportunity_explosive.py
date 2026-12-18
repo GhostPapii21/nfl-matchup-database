@@ -227,9 +227,12 @@ def from_repo(frame, season):
     return native_features(frame, t, context.dropbacks(season), context.drives(season), rush)
 
 
-def export_native(frame, season, path):
+def export_native(frame, season, path, *, budget_manifests=None):
     """Opt-in report integration. Only new research artifact; never overwrite a lock."""
     x = from_repo(frame, season)
+    if budget_manifests is not None:
+        from .shared_target_budget import add_budget_features
+        x = add_budget_features(x, budget_manifests)
     x["research_only"], x["projection_ready"], x["production_weight"] = True, False, 0.0
     cols = KEY + ["name", "pos", "exp_targets", "exp_carries"] + [c for c in x if c.startswith("ox_")] + list(RESEARCH)
     with open(path, "x", encoding="utf-8") as f:
