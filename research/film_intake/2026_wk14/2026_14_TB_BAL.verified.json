@@ -1,0 +1,255 @@
+{
+ "game_id": "2026_14_TB_BAL",
+ "checked_at": "2026-12-19T15:56:04Z",
+ "status": "EXTERNAL_ANALYST_UNVERIFIED",
+ "film_source": "external_analyst",
+ "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_TB_BAL.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "title": "Tampa Bay Buccaneers vs. Baltimore Ravens Game Highlights | NFL 2026 Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=AMUhLubvI1o"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 7,
+   "matched": 6,
+   "quarantined": 1,
+   "match_rate": 0.86,
+   "quarantine_reasons": [
+    "no play with that player matched on quarter + clock within 30 s"
+   ],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was BAL's most targeted receiver?",
+      "expected": "Z.Flowers",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was TB's most targeted receiver?",
+      "expected": "T.Hurst",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "J.Hill",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "C.Otton",
+       "D.Henry",
+       "J.Cuevas",
+       "J.McMillan",
+       "T.Hurst",
+       "Z.Flowers",
+       "Z.McCollum"
+      ],
+      "answer": [],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 4.0,
+     "video_end_s": 5.5,
+     "quarter": 1,
+     "game_clock": "8:41",
+     "down_distance": "1ST&GOAL",
+     "offense": "BAL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "BAL 1st & GOAL at 8:43 Q1",
+      "goal-line pile at 8:40",
+      "BAL 0 -> 6 by 5:37"
+     ],
+     "inferred": [
+      "goal-line TD, scorer not visible; 6 not 7 points so the try failed"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 497
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 20.5,
+     "video_end_s": 29.5,
+     "quarter": 1,
+     "game_clock": "5:36",
+     "down_distance": "4TH&1",
+     "offense": "BAL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "punt",
+     "yards": null,
+     "visible": [
+      "BAL 4th & 1 at 5:37 Q1 in punt formation",
+      "TB returner fielding with BAL #27 and #46 covering at 5:28"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 746
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 116.5,
+     "video_end_s": 119.5,
+     "quarter": 3,
+     "game_clock": "1:46",
+     "down_distance": null,
+     "offense": "BAL",
+     "ball_carrier_or_target": null,
+     "defender_seen": "Zyon McCollum",
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "interception returned for touchdown",
+     "yards": null,
+     "visible": [
+      "BAL 3rd & 10 at 1:56 Q3 (J. BRISSETT 10/19 150 yds 1 TD)",
+      "TB #27 running alone down the field at 1:50, #27 in the BAL end zone with the ball at 1:46",
+      "TB 14 -> 21 by Q4 14:20"
+     ],
+     "inferred": [
+      "Brissett pick-six by TB #27",
+      "TB #27 identified as Zyon McCollum from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 2983
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 146.5,
+     "video_end_s": 146.5,
+     "quarter": 4,
+     "game_clock": "14:07",
+     "down_distance": null,
+     "offense": "BAL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown (long catch-and-run)",
+     "yards": null,
+     "visible": [
+      "BAL 3rd & 7 at 14:20 Q4 (BRISSETT 12/21 169 yds 1 TD), TB up 21-16",
+      "BAL receiver breaking down the sideline at 14:08, BAL #4 and #13 in the end zone at 14:07",
+      "BAL 16 -> 23 and Brissett 2 TD by 11:36"
+     ],
+     "inferred": [
+      "3rd-down TD pass; scorer not readable in the frames"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 3182
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 176.5,
+     "video_end_s": 179.5,
+     "quarter": 4,
+     "game_clock": "10:03",
+     "down_distance": "1ST&GOAL",
+     "offense": "BAL",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "BAL 1st & GOAL at 10:01 Q4 (BRISSETT 16/24 278 yds 2 TD)",
+      "pile in the end zone at 10:00",
+      "BAL 23 -> 30 by 4:34"
+     ],
+     "inferred": [
+      "goal-line run TD"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 3430
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/buccaneers-vs-ravens-highlights-week-14",
+     "video_start_s": 181.0,
+     "video_end_s": 191.5,
+     "quarter": 4,
+     "game_clock": "4:35",
+     "down_distance": "3RD&GOAL",
+     "offense": "TB",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "TB 3rd & GOAL at 4:34 Q4 (MAYFIELD 26/33 245 yds 2 TD)",
+      "TB #7 and #11 in the end zone with the ball on the turf and an official at 4:31",
+      "TB 21 -> 27 at 4:31"
+     ],
+     "inferred": [
+      "TB TD, scorer #7 or #11 (not certain)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 3875
+    }
+   ]
+  }
+ ],
+ "exam_questions": [
+  "Who was TB's most targeted receiver?",
+  "Who was BAL's most targeted receiver?",
+  "Which player made the longest play from scrimmage?",
+  "Which players scored touchdowns?"
+ ]
+}

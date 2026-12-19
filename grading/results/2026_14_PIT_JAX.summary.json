@@ -1,15 +1,33 @@
 {
  "actual_sources": {
-  "espn_summary": {
-   "retrieved_utc": "2026-12-15T12:17:50+00:00",
-   "sha256": "fe292bc108ca3fea88492a61459195165443723e09c101180ecb638c19edf06f",
-   "status": "STATUS_FINAL",
-   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  "games": {
+   "retrieved_utc": "2026-12-16T22:47:26+00:00",
+   "sha256": "1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "pbp": {
+   "retrieved_utc": "2026-12-16T22:47:27+00:00",
+   "sha256": "fdf5a47ab382dc23db7e03ddb9061e7c9275bd4e9ee39c9406fd0d9a347bfa34",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+  },
+  "rosters": {
+   "retrieved_utc": "2026-12-16T22:47:27+00:00",
+   "sha256": "6e74c7ce3b8353261b413b07ba9333a648c1ce347f773b74c7dd4d30a995acb1",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "snap_counts": {
+   "retrieved_utc": "2026-12-16T22:47:27+00:00",
+   "sha256": "63556cb5a364005d23554b79c0e39b67e9297dc30bf7056bb406c7fe9987b554",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
   }
  },
  "counts": {
   "flagged_prop": {
-   "actual_known": 214,
+   "actual_known": 225,
    "closing_known": 243,
    "edges": 0,
    "rows": 243
@@ -36,12 +54,12 @@
  "final_score": {
   "JAX": 27,
   "PIT": 9,
-  "pulled_utc": "2026-12-15T12:17:50+00:00",
-  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123 saved grading/results/sources/espn_summary_2026_14_PIT_JAX_401873123.json sha256_full_response=fe292bc108ca3fea88492a61459195165443723e09c101180ecb638c19edf06f"
+  "pulled_utc": "2026-12-16T22:47:26+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944"
  },
  "freeze_ref": "working tree",
  "game_id": "2026_14_PIT_JAX",
- "graded_utc": "2026-12-15T12:17:50+00:00",
+ "graded_utc": "2026-12-16T22:47:27+00:00",
  "holdout_by_market_type": {
   "moneyline": {
    "beat_close": 0,
@@ -101,7 +119,7 @@
   }
  },
  "kickoff_utc": "2026-12-15T01:15:00+00:00",
- "packet_source": "git:900b8515248acfec91ddd24bcb1d5ce71c49d784:pregame/packets/2026_14_PIT_JAX/packet.json",
+ "packet_source": "git:64a1a19f41baf0c3376beaf371c1302cb275dbb9:pregame/packets/2026_14_PIT_JAX/packet.json",
  "projection_ready": false,
  "research_artifacts": {
   "official_100k": {

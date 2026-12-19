@@ -53,7 +53,7 @@ def engine_medians(reads_dir: Path, game: str) -> dict[tuple[str, str], float]:
     """(norm player, stat) -> engine median. Later files win: Saturday < 1 PM/late post-inactive runs.
     Receptions medians come from the post-game-loop live reads (engine proj_med)."""
     out: dict[tuple[str, str], float] = {}
-    short = game.replace("2026_13_", "")
+    short = "_".join(game.split("_")[2:])  # "2026_15_SEA_PHI" -> "SEA_PHI" (any season/week)
     lr = reads_dir / "live_reads_pre_inactives.csv"
     if lr.exists():
         d = pd.read_csv(lr)

@@ -1,0 +1,475 @@
+{
+ "game_id": "2026_14_KC_CIN",
+ "checked_at": "2026-12-19T15:55:58Z",
+ "status": "EXTERNAL_ANALYST_UNVERIFIED",
+ "film_source": "external_analyst",
+ "notes": [
+  {
+   "file": "research/film_intake/2026_wk14/2026_14_KC_CIN.ghost6_frames.json",
+   "analyst": {
+    "name": "ghost6_frames",
+    "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+    "operator": "Claude, at Rico's request",
+    "watched_at": "2026-12-14",
+    "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+   },
+   "videos": [
+    {
+     "url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "title": "Kansas City Chiefs vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 14",
+     "channel": "NFL.com (official)",
+     "youtube_mirror": "https://www.youtube.com/watch?v=iV5xpvlL5TA"
+    }
+   ],
+   "source": "external_analyst",
+   "visual_input_processed_by_ghost6": false,
+   "status": "EXTERNAL_ANALYST_UNVERIFIED",
+   "observations": 16,
+   "matched": 14,
+   "quarantined": 2,
+   "match_rate": 0.88,
+   "quarantine_reasons": [
+    "player 'Cam Grandy' did not touch the ball in the play-by-play",
+    "no play with that player matched on quarter + clock within 30 s"
+   ],
+   "exam": {
+    "correct": 0,
+    "of": 4,
+    "passed": false,
+    "wrong": [
+     {
+      "question": "Who was CIN's most targeted receiver?",
+      "expected": "J.Chase",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Who was KC's most targeted receiver?",
+      "expected": "T.Kelce",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which player made the longest play from scrimmage?",
+      "expected": "C.Allen",
+      "answer": null,
+      "correct": false
+     },
+     {
+      "question": "Which players scored touchdowns?",
+      "expected": [
+       "C.Allen",
+       "C.Brown",
+       "D.Lawrence",
+       "J.Burrow",
+       "T.Kelce"
+      ],
+      "answer": [],
+      "correct": false
+     }
+    ]
+   },
+   "matched_observations": [
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 22.0,
+     "video_end_s": 22.0,
+     "quarter": 1,
+     "game_clock": "10:28",
+     "down_distance": "4TH&5",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'57 YD ATTEMPT' 4th & 5 at 10:28 Q1, CIN kicking unit at the KC 39",
+      "CIN 0 -> 3 on the next snap shown (7:51)"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.8,
+     "play_id": 261
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 32.5,
+     "video_end_s": 38.5,
+     "quarter": 1,
+     "game_clock": "7:50",
+     "down_distance": "3RD&5",
+     "offense": "KC",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "3rd & 5 stopped short",
+     "yards": null,
+     "visible": [
+      "KC 3rd & 5 at 7:51 (P. MAHOMES 2/2 5 yds)",
+      "KC ball carrier on the ground under CIN #17 at 7:44"
+     ],
+     "inferred": [
+      "tackled short of the sticks"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.35,
+     "play_id": 405
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 40.0,
+     "video_end_s": 49.0,
+     "quarter": 1,
+     "game_clock": "6:11",
+     "down_distance": "1ST&10",
+     "offense": "CIN",
+     "ball_carrier_or_target": "Ja'Marr Chase",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "catch along the KC sideline",
+     "yards": null,
+     "visible": [
+      "CIN 1st & 10 at 6:09 (J. BURROW 2/3 24 yds)",
+      "CIN #1 at the KC sideline after the play at 6:05"
+     ],
+     "inferred": [
+      "sideline completion to #1",
+      "CIN #1 identified as Ja'Marr Chase from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 549
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 67.0,
+     "video_end_s": 79.0,
+     "quarter": 1,
+     "game_clock": "2:24",
+     "down_distance": "4TH&1",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "4th & 1 stopped (turnover on downs)",
+     "yards": null,
+     "visible": [
+      "CIN 4th & 1 at the KC goal line at 2:22 (BURROW 6/11 76 yds)",
+      "KC #17, #23 and others celebrating under the goal post at 2:18",
+      "score still 3-3 at Q2 11:40"
+     ],
+     "inferred": [
+      "KC goal-line stand"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 839
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 92.5,
+     "video_end_s": 98.5,
+     "quarter": 2,
+     "game_clock": "10:09",
+     "down_distance": "2ND&GOAL",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CIN 2nd & GOAL at 10:09 Q2 (BURROW 9/15 106 yds)",
+      "pile at the goal line at 10:06",
+      "CIN 3 -> 10 by 7:40"
+     ],
+     "inferred": [
+      "goal-line run TD, scorer not visible"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.5,
+     "play_id": 1280
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 140.5,
+     "video_end_s": 142.0,
+     "quarter": 2,
+     "game_clock": "6:28",
+     "down_distance": "1ST&10",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": "Chris Jones",
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "sack",
+     "yards": null,
+     "visible": [
+      "CIN 1st & 10 at 6:31 Q2 (BURROW 9/16 106 yds)",
+      "KC #95 and #23 on top of the QB at 6:28; Burrow still 9/16 on next graphic"
+     ],
+     "inferred": [
+      "sack, #95 in on it",
+      "KC #95 identified as Chris Jones from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 1618
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 143.5,
+     "video_end_s": 151.0,
+     "quarter": 2,
+     "game_clock": "1:57",
+     "down_distance": "4TH&3",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'46 YD ATTEMPT' 4th & 3 at 1:56 Q2, CIN possession color",
+      "CIN 10 -> 13 by Q3 13:39"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 1912
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 167.5,
+     "video_end_s": 176.5,
+     "quarter": 3,
+     "game_clock": "13:37",
+     "down_distance": "3RD&13",
+     "offense": "KC",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "3rd & 13 sack",
+     "yards": null,
+     "visible": [
+      "KC 3rd & 13 at 13:39 Q3 (MAHOMES 8/16 60 yds 1 INT)",
+      "CIN #93/#97 rushing at 13:34, QB down under CIN players at 13:30, completions unchanged"
+     ],
+     "inferred": [
+      "sack"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 2346
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 178.0,
+     "video_end_s": 190.0,
+     "quarter": 3,
+     "game_clock": "10:41",
+     "down_distance": "2ND&6",
+     "offense": "KC",
+     "ball_carrier_or_target": "KELCE",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "catch",
+     "yards": null,
+     "visible": [
+      "KC 2nd & 6 at 10:37 Q3 (MAHOMES 11/19 104 yds)",
+      "KC #87 (KELCE nameplate) up after the play at 10:33"
+     ],
+     "inferred": [
+      "completion to Kelce",
+      "KC #87 identified as KELCE from jersey nameplate"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.35,
+     "play_id": 2465
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 224.5,
+     "video_end_s": 241.0,
+     "quarter": 3,
+     "game_clock": "3:44",
+     "down_distance": "3RD&7",
+     "offense": "CIN",
+     "ball_carrier_or_target": "Ja'Marr Chase",
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "3rd & 7 catch",
+     "yards": null,
+     "visible": [
+      "CIN 3rd & 7 at 3:42 Q3 (BURROW 16/25 172 yds)",
+      "CIN #1 being taken down by KC #20 at 3:36"
+     ],
+     "inferred": [
+      "completion to #1",
+      "CIN #1 identified as Ja'Marr Chase from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.35,
+     "play_id": 2835
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 253.0,
+     "video_end_s": 257.5,
+     "quarter": 3,
+     "game_clock": "2:29",
+     "down_distance": "2ND&GOAL",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "touchdown",
+     "yards": null,
+     "visible": [
+      "CIN 2nd & GOAL at 2:27 Q3 (BURROW 17/26 186 yds)",
+      "goal-line pile with CIN arms up at 2:24",
+      "CIN 13 -> 20 by Q4"
+     ],
+     "inferred": [
+      "goal-line run TD, scorer not visible"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.45,
+     "play_id": 2905
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 293.5,
+     "video_end_s": 293.5,
+     "quarter": 4,
+     "game_clock": "10:45",
+     "down_distance": "4TH&16",
+     "offense": "CIN",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "field goal good",
+     "yards": null,
+     "visible": [
+      "'48 YD ATTEMPT' 4th & 16 at 10:45 Q4, 20-20",
+      "CIN 20 -> 23 at 9:56"
+     ],
+     "inferred": [],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.75,
+     "play_id": 3461
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 308.5,
+     "video_end_s": 314.5,
+     "quarter": 4,
+     "game_clock": "4:02",
+     "down_distance": "2ND&GOAL",
+     "offense": "KC",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "incomplete in end zone",
+     "yards": null,
+     "visible": [
+      "KC 2nd & GOAL at 4:02 Q4 (MAHOMES 19/32 244 yds 2 TD 1 INT; drive 14 plays 65 yds)",
+      "KC receiver diving out the back of the end zone at 3:59; next graphic 19/33"
+     ],
+     "inferred": [
+      "incomplete pass"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.6,
+     "play_id": 3984
+    },
+    {
+     "video_url": "https://www.nfl.com/videos/chiefs-vs-bengals-highlights-week-14",
+     "video_start_s": 323.5,
+     "video_end_s": 325.0,
+     "quarter": 4,
+     "game_clock": "3:59",
+     "down_distance": "3RD&GOAL",
+     "offense": "KC",
+     "ball_carrier_or_target": null,
+     "defender_seen": null,
+     "formation": null,
+     "motion": null,
+     "coverage_shell": null,
+     "pressure_source": null,
+     "qb_decision": null,
+     "result": "3rd & goal failed",
+     "yards": null,
+     "visible": [
+      "KC 3rd & GOAL at 3:59 (19/33)",
+      "KC #87 Kelce and teammate standing dejected next to CIN #99 at 3:53"
+     ],
+     "inferred": [
+      "no score on 3rd down"
+     ],
+     "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+     "confidence": 0.4,
+     "play_id": 4007
+    }
+   ]
+  }
+ ],
+ "exam_questions": [
+  "Who was KC's most targeted receiver?",
+  "Who was CIN's most targeted receiver?",
+  "Which player made the longest play from scrimmage?",
+  "Which players scored touchdowns?"
+ ]
+}

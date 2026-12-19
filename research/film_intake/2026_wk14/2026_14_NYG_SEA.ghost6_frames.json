@@ -1,0 +1,222 @@
+{
+ "game_id": "2026_14_NYG_SEA",
+ "analyst": {
+  "name": "ghost6_frames",
+  "model": "claude-opus-5-5 (Claude Code, Ghost6 thread) viewing sampled frames",
+  "operator": "Claude, at Rico's request",
+  "watched_at": "2026-12-14",
+  "method": "Headless browser played the official NFL.com video; one frame every 1.5 s was captured from the video element, the scorebug was read by local OCR (rapidocr) to align frames to plays, and Ghost6 looked at two frames per highlighted play. Not continuous full-motion viewing."
+ },
+ "videos": [
+  {
+   "url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "title": "New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14",
+   "channel": "NFL.com (official)",
+   "youtube_mirror": "https://www.youtube.com/watch?v=KFD5SqnV2Aw"
+  }
+ ],
+ "observations": [
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 22.0,
+   "video_end_s": 28.0,
+   "quarter": 1,
+   "game_clock": "8:17",
+   "down_distance": "2ND&GOAL",
+   "offense": "SEA",
+   "ball_carrier_or_target": null,
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "touchdown",
+   "yards": null,
+   "visible": [
+    "SEA 2nd & GOAL at 8:20 Q1 (S. DARNOLD 1/2 10 yds)",
+    "SEA player celebrating in the end zone near the goal post at 8:12",
+    "SEA 0 -> 7 by 1:47"
+   ],
+   "inferred": [
+    "early SEA TD, scorer not readable"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.5
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 49.0,
+   "video_end_s": 59.5,
+   "quarter": 1,
+   "game_clock": "1:44",
+   "down_distance": "3RD&2",
+   "offense": "NYG",
+   "ball_carrier_or_target": "Malachi Fields",
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "touchdown",
+   "yards": null,
+   "visible": [
+    "NYG 3rd & 2 at 1:47 Q1 (J. MCCARTHY 4/5 26 yds)",
+    "NYG #88 and a kneeling NYG teammate in the end zone with SEA #3 at 1:36",
+    "NYG 0 -> 7 at 1:36"
+   ],
+   "inferred": [
+    "3rd-down TD pass, #88 nearest the catch point",
+    "NYG #88 identified as Malachi Fields from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.45
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 97.0,
+   "video_end_s": 106.0,
+   "quarter": 2,
+   "game_clock": "12:58",
+   "down_distance": "4TH&11",
+   "offense": "SEA",
+   "ball_carrier_or_target": null,
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "field goal good",
+   "yards": null,
+   "visible": [
+    "'30 YD ATTEMPT' 4th & 11 at 12:58 Q2",
+    "SEA 7 -> 10 by 2:55"
+   ],
+   "inferred": [],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.8
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 130.0,
+   "video_end_s": 140.5,
+   "quarter": 2,
+   "game_clock": "1:07",
+   "down_distance": "3RD&GOAL",
+   "offense": "SEA",
+   "ball_carrier_or_target": null,
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "touchdown",
+   "yards": null,
+   "visible": [
+    "SEA 3rd & GOAL at 1:07 Q2 (DARNOLD 5/8 54 yds 1 TD)",
+    "goal-line pile with NYG #41 at 1:02",
+    "SEA 10 -> 16 before the try at 1:04"
+   ],
+   "inferred": [
+    "goal-line TD"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.5
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 179.5,
+   "video_end_s": 188.5,
+   "quarter": 3,
+   "game_clock": "10:04",
+   "down_distance": "3RD&3",
+   "offense": "SEA",
+   "ball_carrier_or_target": "Jaxon Smith-Njigba",
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "touchdown catch",
+   "yards": null,
+   "visible": [
+    "SEA 3rd & 3 at 10:07 Q3 ('3rd down conversions today 2 for 4')",
+    "SEA #11 with the ball in the end zone and an NYG defender on the ground at 10:00",
+    "DARNOLD 9/12 94 yds 2 TD on the 10:00 graphic"
+   ],
+   "inferred": [
+    "3rd-down TD to #11 Smith-Njigba",
+    "SEA #11 identified as Jaxon Smith-Njigba from the nflverse weekly roster (latest week on file, up to 14; jersey number lookup, not the play-by-play)"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.55
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 245.5,
+   "video_end_s": 247.0,
+   "quarter": 4,
+   "game_clock": "13:03",
+   "down_distance": "4TH&2",
+   "offense": "NYG",
+   "ball_carrier_or_target": null,
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "4th & 2 failed (turnover on downs)",
+   "yards": null,
+   "visible": [
+    "NYG 4th & 2 at 13:03 Q4 (MCCARTHY 13/24 136 yds 1 TD), down 10-31",
+    "SEA offense on 1st & 10 at 12:56 (DARNOLD graphic)"
+   ],
+   "inferred": [
+    "NYG went for it and failed"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.5
+  },
+  {
+   "video_url": "https://www.nfl.com/videos/giants-vs-seahawks-highlights-week-14",
+   "video_start_s": 314.5,
+   "video_end_s": 317.5,
+   "quarter": 4,
+   "game_clock": "8:16",
+   "down_distance": null,
+   "offense": "SEA",
+   "ball_carrier_or_target": null,
+   "defender_seen": null,
+   "formation": null,
+   "motion": null,
+   "coverage_shell": null,
+   "pressure_source": null,
+   "qb_decision": null,
+   "result": "touchdown",
+   "yards": null,
+   "visible": [
+    "SEA 1st & GOAL at 8:18 Q4, up 38-10",
+    "goal-line pile at 8:17, SEA #32 and #13 celebrating in the end zone at 8:16"
+   ],
+   "inferred": [
+    "late SEA goal-line TD"
+   ],
+   "visibility_limits": "sampled frames (1 every 1.5 s) from the official NFL.com highlight; clock and down read from the broadcast scorebug by OCR",
+   "confidence": 0.4
+  }
+ ],
+ "answers": {
+  "Who was NYG's most targeted receiver?": null,
+  "Who was SEA's most targeted receiver?": null,
+  "Which player made the longest play from scrimmage?": null,
+  "Which players scored touchdowns?": [
+   "Jaxon Smith-Njigba"
+  ]
+ },
+ "answer_notes": "Highlights do not show every target, so most-targeted and longest-play are left null rather than guessed. TD list = scorers identified on screen with confidence >= 0.5; it misses scorers the frames did not show clearly."
+}

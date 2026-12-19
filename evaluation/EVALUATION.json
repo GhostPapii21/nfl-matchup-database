@@ -1,12 +1,13 @@
 {
  "schema": "evaluation/1",
  "status": "OK",
- "games_scored": 31,
+ "games_scored": 36,
  "weeks_scored": [
   "10",
   "11",
   "12",
-  "13"
+  "13",
+  "14"
  ],
  "min_coverage": {
   "games_scored": 30,
@@ -15,24 +16,24 @@
  "aggregation": {
   "primary": "micro",
   "micro": {
-   "win_logloss": 0.604556413436376,
-   "win_brier": 0.20961849323051812,
-   "margin_crps": 6.355796871751613,
-   "total_crps": 9.671322659274194
+   "win_logloss": 0.6003982217990226,
+   "win_brier": 0.207332749236136,
+   "margin_crps": 6.166424461694444,
+   "total_crps": 10.190806762244444
   },
   "macro": {
-   "win_logloss": 0.6415410748204378,
-   "win_brier": 0.2282166364214373,
-   "margin_crps": 6.889664826695,
-   "total_crps": 8.42898657566
+   "win_logloss": 0.6281563465858364,
+   "win_brier": 0.22120553643134322,
+   "margin_crps": 6.510194965224,
+   "total_crps": 9.425510900659999
   },
   "no_silent_renormalization": true
  },
  "aggregate_primary": {
-  "win_logloss": 0.604556413436376,
-  "win_brier": 0.20961849323051812,
-  "margin_crps": 6.355796871751613,
-  "total_crps": 9.671322659274194
+  "win_logloss": 0.6003982217990226,
+  "win_brier": 0.207332749236136,
+  "margin_crps": 6.166424461694444,
+  "total_crps": 10.190806762244444
  },
  "historical_pristine_claim": false,
  "independently_calibrated": false,
@@ -603,6 +604,86 @@
     "total_pit": 0.03493,
     "brier_model_mean_lines": 0.4257373687177093,
     "brier_book_mean_lines": 0.26315832499999997
+   }
+  },
+  {
+   "game_id": "2026_14_BUF_GB",
+   "lock": "snapshots/2026_14_BUF_GB/20261214T003357Z",
+   "status": "SCORED",
+   "market_comparison": "SCORED_VS_FROZEN_QUOTES",
+   "metrics": {
+    "win_logloss": 0.37530011481819,
+    "win_brier": 0.09791702132563046,
+    "margin_crps": 3.7901140050999995,
+    "total_crps": 17.364635948700002,
+    "margin_pit": 0.621465,
+    "total_pit": 0.961215,
+    "brier_model_mean_lines": 0.15470187994187679,
+    "brier_book_mean_lines": 0.22260552999999994
+   }
+  },
+  {
+   "game_id": "2026_14_LA_SF",
+   "lock": "snapshots/2026_14_LA_SF/20261213T204725Z",
+   "status": "SCORED",
+   "market_comparison": "SCORED_VS_FROZEN_QUOTES",
+   "metrics": {
+    "win_logloss": 0.435553766852117,
+    "win_brier": 0.12467513796723358,
+    "margin_crps": 5.783103562699999,
+    "total_crps": 10.3532367451,
+    "margin_pit": 0.7483200000000001,
+    "total_pit": 0.100495,
+    "brier_model_mean_lines": 0.3102166106224112,
+    "brier_book_mean_lines": 0.20133467444444447
+   }
+  },
+  {
+   "game_id": "2026_14_MIN_NE",
+   "lock": "snapshots/2026_14_MIN_NE/20261211T003216Z",
+   "status": "SCORED",
+   "market_comparison": "SCORED_VS_FROZEN_QUOTES",
+   "metrics": {
+    "win_logloss": 0.7412097632991113,
+    "win_brier": 0.27401343949206697,
+    "margin_crps": 3.4661693029,
+    "total_crps": 18.0452867165,
+    "margin_pit": 0.46170999999999995,
+    "total_pit": 0.01598,
+    "brier_model_mean_lines": 0.26443781519735565,
+    "brier_book_mean_lines": 0.2026702933333333
+   }
+  },
+  {
+   "game_id": "2026_14_PIT_JAX",
+   "lock": "snapshots/2026_14_PIT_JAX/20261215T002821Z",
+   "status": "SCORED",
+   "market_comparison": "SCORED_VS_FROZEN_QUOTES",
+   "metrics": {
+    "win_logloss": 0.45970111106476824,
+    "win_brier": 0.1358126233572878,
+    "margin_crps": 8.1490999203,
+    "total_crps": 5.4479028293,
+    "margin_pit": 0.844855,
+    "total_pit": 0.21811,
+    "brier_model_mean_lines": 0.3005699667672781,
+    "brier_book_mean_lines": 0.1915079923529412
+   }
+  },
+  {
+   "game_id": "2026_14_TB_BAL",
+   "lock": "snapshots/2026_14_TB_BAL/20261213T171645Z",
+   "status": "SCORED",
+   "market_comparison": "SCORED_VS_FROZEN_QUOTES",
+   "metrics": {
+    "win_logloss": 0.86132241220297,
+    "win_brier": 0.333387460212616,
+    "margin_crps": 3.7730908057,
+    "total_crps": 15.846978763700001,
+    "margin_pit": 0.40603,
+    "total_pit": 0.9584849999999999,
+    "brier_model_mean_lines": 0.3012216559486498,
+    "brier_book_mean_lines": 0.26924477833333327
    }
   }
  ]

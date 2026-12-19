@@ -1,0 +1,220 @@
+{
+ "season": 2026,
+ "week": 15,
+ "ftn_file": "ftn_charting_2026_pulled_20261217T1714Z.parquet",
+ "games": [
+  {
+   "game_id": "2026_15_SF_LAC",
+   "week": 15,
+   "home": "LAC",
+   "away": "SF",
+   "final": "SF 31 at LAC 21",
+   "ftn_charting": false,
+   "film": "pending (no video analysis in this breakdown)",
+   "teams": {
+    "LAC": {
+     "plays": 64,
+     "yards": 319,
+     "epa_per_play": -0.19,
+     "success_rate": 0.42,
+     "third_down": "1/13",
+     "explosives": 3,
+     "red_zone_trips": 2,
+     "first_half_epa": -0.14,
+     "second_half_epa": -0.23,
+     "firing": false
+    },
+    "SF": {
+     "plays": 68,
+     "yards": 436,
+     "epa_per_play": 0.12,
+     "success_rate": 0.46,
+     "third_down": "5/12",
+     "explosives": 4,
+     "red_zone_trips": 5,
+     "first_half_epa": 0.34,
+     "second_half_epa": -0.06,
+     "firing": false
+    }
+   },
+   "quarterbacks": [
+    {
+     "team": "LAC",
+     "qb": "J.Herbert",
+     "dropbacks": 48,
+     "cmp_att": "29/44",
+     "pass_yards": 291,
+     "epa_per_dropback": -0.15,
+     "sacks": 4,
+     "qb_hits": 8,
+     "ints": 0,
+     "prior_team_starts": 12,
+     "prior_team_games": 13,
+     "backup_or_new": false,
+     "third_down": "0/10",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 12,
+     "sustained_drives": 4,
+     "three_and_out_or_less": 4,
+     "shut_down": true,
+     "why_shut_down": [
+      "under heat: 4 sacks + 8 hits on 48 dropbacks"
+     ]
+    },
+    {
+     "team": "SF",
+     "qb": "B.Purdy",
+     "dropbacks": 35,
+     "cmp_att": "24/33",
+     "pass_yards": 327,
+     "epa_per_dropback": 0.23,
+     "sacks": 2,
+     "qb_hits": 7,
+     "ints": 1,
+     "prior_team_starts": 12,
+     "prior_team_games": 13,
+     "backup_or_new": false,
+     "third_down": "4/10",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 12,
+     "sustained_drives": 5,
+     "three_and_out_or_less": 3,
+     "shut_down": false
+    }
+   ],
+   "standouts": [
+    {
+     "player": "C.McCaffrey",
+     "team": "SF",
+     "vs": "LAC",
+     "pregame_role": "RB1",
+     "targets": 7,
+     "receptions": 7,
+     "rec_yards": 113,
+     "carries": 15,
+     "rush_yards": 39,
+     "tds": 1,
+     "own_avg_combined": 102.8,
+     "vs_norm": 49.2,
+     "breakout": true,
+     "how": [
+      "Q4: 4 touches/targets for 31 yds",
+      "red zone: 1 opportunities, 1 TD",
+      "targets by side {'right': 4, 'left': 2, 'middle': 1}, 0 deep (15+ air yds), YAC 98"
+     ]
+    },
+    {
+     "player": "M.Evans",
+     "team": "SF",
+     "vs": "LAC",
+     "pregame_role": "WR1",
+     "targets": 7,
+     "receptions": 5,
+     "rec_yards": 106,
+     "carries": 0,
+     "rush_yards": 0,
+     "tds": 0,
+     "own_avg_combined": 64.0,
+     "vs_norm": 42.0,
+     "breakout": true,
+     "how": [
+      "efficiency: 15.1 yds per opportunity vs 10.2 usual",
+      "targets by side {'middle': 3, 'right': 2, 'left': 2}, 3 deep (15+ air yds), YAC 15"
+     ]
+    }
+   ],
+   "defense": [
+    {
+     "defense": "LAC",
+     "gave_most_vs_norm": [
+      "RB1 Christian McCaffrey +49",
+      "WR1 Mike Evans +42"
+     ],
+     "held_best": [
+      "WR3 Keenan Allen -35"
+     ],
+     "top2_wr_vs_norm": 54.8,
+     "everyone_else_vs_norm": -77.1
+    },
+    {
+     "defense": "SF",
+     "gave_most_vs_norm": [
+      "TE2 Charlie Kolar +35",
+      "WR2 Quentin Johnston +24"
+     ],
+     "held_best": [
+      "WR1 Ladd McConkey -20"
+     ],
+     "top2_wr_vs_norm": 4.0,
+     "everyone_else_vs_norm": 89.3
+    }
+   ],
+   "fourth_quarter_lean": {
+    "LAC": [
+     "D.Davis 4 targets (4 caught, 44 yds) when trail_9plus",
+     "Q.Johnston 4 targets (2 caught, 20 yds) when trail_9plus",
+     "D.Njoku 2 targets (1 caught, 12 yds) when trail_9plus",
+     "C.Kolar 2 targets (1 caught, 7 yds) when trail_9plus",
+     "L.McConkey 2 targets (1 caught, 1 yds) when trail_9plus"
+    ],
+    "SF": [
+     "J.James 5 carrys (0 caught, 20 yds) when lead_9plus",
+     "C.McCaffrey 3 carrys (0 caught, 15 yds) when lead_9plus",
+     "C.McCaffrey 1 targets (1 caught, 16 yds) when lead_9plus",
+     "D.Samuel 1 targets (1 caught, 6 yds) when lead_9plus",
+     "G.Kittle 1 targets (1 caught, 12 yds) when lead_9plus"
+    ]
+   },
+   "touchdowns": [
+    {
+     "player": "C.Kolar",
+     "team": "LAC",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 1
+    },
+    {
+     "player": "D.Davis",
+     "team": "LAC",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "K.Juszczyk",
+     "team": "SF",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "C.McCaffrey",
+     "team": "SF",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "G.Kittle",
+     "team": "SF",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "K.Black",
+     "team": "SF",
+     "tds": 1,
+     "rush": 1,
+     "rec": 0,
+     "from_inside5": 0
+    }
+   ]
+  }
+ ]
+}

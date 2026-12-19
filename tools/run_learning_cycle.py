@@ -36,7 +36,7 @@ from engines.learning_memory import (
     recurring,
     save,
 )
-from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, learn_gamebooks
+from engines.gamebook_intelligence import FILM_PATH, GAMEBOOK_ROOT, gamebook_source_digest, learn_gamebooks, load_source_revisions
 from engines.film_archive import learning_access
 from engines.film_analyze import analysis_summary
 from engines.film_watch import watch_pending, watch_status
@@ -47,6 +47,8 @@ from engines.miss_correction import correct_misses
 
 PUBLIC_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
 CALIBRATION = Path("engines/sim_v7/calibration_v7.json")
+# Versioned evidence for book outcomes corrected after grading. Historical grades are never rewritten.
+SOURCE_REVISIONS = Path("data/gamebooks/source_revisions/2026_gamebook_scope_v2.json")
 
 
 FILM_MECHANISMS = Path(__file__).resolve().parents[1] / "research" / "film_mechanisms"
@@ -130,6 +132,15 @@ def run(ledger_path, stats_path=None, url=PUBLIC_URL):
 
 
 def _run_locked(ledger_path, stats_path, url):
+    original_grade_base = None
+    if os.environ.get("WEEK14_ORIGINAL_GRADES") == "1":
+        from research.week14_p2_native_grading.reconcile_ledger import verify_canonical_restore
+
+        original_grade_base = verify_canonical_restore(
+            ledger_path,
+            os.environ.get("LEARNING_STATE_REPO", "GhostPapii21/nfl-matchup-database"),
+            os.environ.get("LEARNING_STATE_BRANCH", "data/learning-state"),
+        )
     doc = load(ledger_path)
     before = {key: len(doc.get(key, [])) for key in ("lessons", "grades", "diagnoses", "recalls")}
     calibration_before = file_sha256(CALIBRATION) if CALIBRATION.exists() else None
@@ -191,8 +202,10 @@ def _run_locked(ledger_path, stats_path, url):
         # outcome of a forecast already graded. Learn on a copy; if any graded outcome would change,
         # keep the ledger as it was for game books and say so (QB learning above still counts).
         trial = copy.deepcopy(doc)
+        revisions = load_source_revisions(SOURCE_REVISIONS)
         try:
-            gamebooks = learn_gamebooks(trial, GAMEBOOK_ROOT, FILM_PATH, source_sha="official-gamebooks-2026-w01-w12")
+            gamebooks = learn_gamebooks(trial, GAMEBOOK_ROOT, FILM_PATH, source_sha=gamebook_source_digest(GAMEBOOK_ROOT),
+                                        revisions=revisions, grading_only=True)
         except ValueError as exc:
             if "immutable grade mutation" not in str(exc):
                 raise
@@ -203,6 +216,19 @@ def _run_locked(ledger_path, stats_path, url):
                 "film": {"same_game_highlights_used_as_forecast_input": False, "broken_tackle_counts_of_3_or_4": 0},
             }
         else:
+            if revisions:
+                gamebooks["source_revision"] = {
+                    "registry": str(SOURCE_REVISIONS),
+                    "registry_sha256": file_sha256(SOURCE_REVISIONS),
+                    "verified_revisions": len(revisions),
+                    "historical_grades_mutated": False,
+                }
+                history = trial.setdefault("source_revisions", [])
+                record = {"registry_sha256": gamebooks["source_revision"]["registry_sha256"],
+                          "revision_ids": sorted({e["revision_id"] for e in revisions.values()}),
+                          "verified_revisions": len(revisions), "historical_grades_mutated": False}
+                if not any(r.get("registry_sha256") == record["registry_sha256"] for r in history):
+                    history.append(dict(record, accepted_at=now_iso()))
             doc.clear()
             doc.update(trial)
     else:
@@ -298,6 +324,13 @@ def _run_locked(ledger_path, stats_path, url):
             "market_lock_recorded": False,
         },
     }
+    if original_grade_base is not None:
+        from research.week14_p2_native_grading.reconcile_ledger import append_original_forecast_grades
+
+        receipt["original_forecast_grades"] = {
+            **append_original_forecast_grades(doc),
+            "restored_state_commit": original_grade_base,
+        }
     save(ledger_path, doc)
     print(json.dumps(receipt, sort_keys=True))
     return receipt

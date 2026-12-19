@@ -1,15 +1,33 @@
 {
  "actual_sources": {
-  "espn_summary": {
-   "retrieved_utc": "2026-12-14T21:22:52+00:00",
-   "sha256": "fd5becdad51353a465cedcda0eafd25c620fafd3165bc9a904fbbb98c941bddb",
-   "status": "STATUS_FINAL",
-   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873108"
+  "games": {
+   "retrieved_utc": "2026-12-16T22:46:59+00:00",
+   "sha256": "1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "pbp": {
+   "retrieved_utc": "2026-12-16T22:46:59+00:00",
+   "sha256": "fdf5a47ab382dc23db7e03ddb9061e7c9275bd4e9ee39c9406fd0d9a347bfa34",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+  },
+  "rosters": {
+   "retrieved_utc": "2026-12-16T22:47:00+00:00",
+   "sha256": "6e74c7ce3b8353261b413b07ba9333a648c1ce347f773b74c7dd4d30a995acb1",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "snap_counts": {
+   "retrieved_utc": "2026-12-16T22:47:00+00:00",
+   "sha256": "63556cb5a364005d23554b79c0e39b67e9297dc30bf7056bb406c7fe9987b554",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
   }
  },
  "counts": {
   "flagged_prop": {
-   "actual_known": 167,
+   "actual_known": 177,
    "closing_known": 186,
    "edges": 0,
    "rows": 186
@@ -36,12 +54,12 @@
  "final_score": {
   "DAL": 10,
   "SEA": 36,
-  "pulled_utc": "2026-12-14T21:22:52+00:00",
-  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873108 saved grading/results/sources/espn_summary_2026_13_DAL_SEA_401873108.json sha256_full_response=fd5becdad51353a465cedcda0eafd25c620fafd3165bc9a904fbbb98c941bddb"
+  "pulled_utc": "2026-12-16T22:46:59+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944"
  },
  "freeze_ref": "working tree",
  "game_id": "2026_13_DAL_SEA",
- "graded_utc": "2026-12-14T21:22:53+00:00",
+ "graded_utc": "2026-12-16T22:47:00+00:00",
  "holdout_by_market_type": {
   "moneyline": {
    "beat_close": 0,
@@ -93,7 +111,7 @@
   }
  },
  "kickoff_utc": "2026-12-08T01:15:00+00:00",
- "packet_source": "git:0eef03cdd477ea37531fe7656a4ae389c891abe4:pregame/packets/2026_13_DAL_SEA/packet.json",
+ "packet_source": "git:64a1a19f41baf0c3376beaf371c1302cb275dbb9:pregame/packets/2026_13_DAL_SEA/packet.json",
  "projection_ready": false,
  "research_artifacts": {},
  "schema": "grading.summary.v1",

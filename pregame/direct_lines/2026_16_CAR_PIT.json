@@ -1,6 +1,6 @@
 {
  "game_id": "2026_16_CAR_PIT",
- "retrieved_utc": "2026-12-15T19:53:36+00:00",
+ "retrieved_utc": "2026-12-19T13:34:19+00:00",
  "source": "book websites' public JSON (unofficial)",
  "rows": [
   {
@@ -9,8 +9,8 @@
    "player": null,
    "side": "Carolina Panthers",
    "line": 2.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "american": -115,
+   "break_even": 0.5349,
    "mname": "Spread"
   },
   {
@@ -19,8 +19,8 @@
    "player": null,
    "side": "Pittsburgh Steelers",
    "line": -2.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "american": -105,
+   "break_even": 0.5122,
    "mname": "Spread"
   },
   {
@@ -29,8 +29,8 @@
    "player": null,
    "side": "Carolina Panthers",
    "line": 0.0,
-   "american": 116,
-   "break_even": 0.463,
+   "american": 110,
+   "break_even": 0.4762,
    "mname": "Moneyline"
   },
   {
@@ -39,8 +39,8 @@
    "player": null,
    "side": "Pittsburgh Steelers",
    "line": 0.0,
-   "american": -136,
-   "break_even": 0.5763,
+   "american": -130,
+   "break_even": 0.5652,
    "mname": "Moneyline"
   },
   {
@@ -68,9 +68,9 @@
    "market": "spread",
    "player": null,
    "side": "CAR",
-   "line": 3.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 2.5,
+   "american": -115,
+   "break_even": 0.5349,
    "reference_only": true,
    "public": {
     "tickets_pct": 0,
@@ -82,9 +82,9 @@
    "market": "spread",
    "player": null,
    "side": "PIT",
-   "line": -3.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": -2.5,
+   "american": -105,
+   "break_even": 0.5122,
    "reference_only": true,
    "public": {
     "tickets_pct": 0,
@@ -96,13 +96,13 @@
    "market": "total",
    "player": null,
    "side": "Over",
-   "line": 42.0,
-   "american": -112,
-   "break_even": 0.5283,
+   "line": 43.5,
+   "american": -105,
+   "break_even": 0.5122,
    "reference_only": true,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 90,
+    "money_pct": 92
    }
   },
   {
@@ -110,111 +110,279 @@
    "market": "total",
    "player": null,
    "side": "Under",
-   "line": 42.0,
+   "line": 43.5,
+   "american": -115,
+   "break_even": 0.5349,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 10,
+    "money_pct": 8
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "moneyline",
+   "player": null,
+   "side": "PIT",
+   "line": null,
+   "american": -131,
+   "break_even": 0.5671,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 36
+   }
+  },
+  {
+   "book": "consensus",
+   "market": "moneyline",
+   "player": null,
+   "side": "CAR",
+   "line": null,
+   "american": 110,
+   "break_even": 0.4762,
+   "reference_only": true,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 64
+   }
+  },
+  {
+   "book": "open",
+   "market": "spread",
+   "player": null,
+   "side": "CAR",
+   "line": 3.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "spread",
+   "player": null,
+   "side": "PIT",
+   "line": -3.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 41.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 41.5,
+   "american": -110,
+   "break_even": 0.5238,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "moneyline",
+   "player": null,
+   "side": "CAR",
+   "line": null,
+   "american": 160,
+   "break_even": 0.3846,
+   "reference_only": true
+  },
+  {
+   "book": "open",
+   "market": "moneyline",
+   "player": null,
+   "side": "PIT",
+   "line": null,
+   "american": -192,
+   "break_even": 0.6575,
+   "reference_only": true
+  },
+  {
+   "book": "draftkings",
+   "market": "spread",
+   "player": null,
+   "side": "PIT",
+   "line": -1.5,
+   "american": -115,
+   "break_even": 0.5349,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 0,
+    "money_pct": 0
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "spread",
+   "player": null,
+   "side": "CAR",
+   "line": 1.5,
+   "american": -104,
+   "break_even": 0.5098,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 0,
+    "money_pct": 0
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "total",
+   "player": null,
+   "side": "Over",
+   "line": 43.5,
+   "american": -105,
+   "break_even": 0.5122,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 90,
+    "money_pct": 92
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "total",
+   "player": null,
+   "side": "Under",
+   "line": 43.5,
+   "american": -114,
+   "break_even": 0.5327,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 10,
+    "money_pct": 8
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "moneyline",
+   "player": null,
+   "side": "PIT",
+   "line": null,
+   "american": -131,
+   "break_even": 0.5671,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 36
+   }
+  },
+  {
+   "book": "draftkings",
+   "market": "moneyline",
+   "player": null,
+   "side": "CAR",
+   "line": null,
+   "american": 111,
+   "break_even": 0.4739,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 64
+   }
+  },
+  {
+   "book": "betrivers",
+   "market": "spread",
+   "player": null,
+   "side": "CAR",
+   "line": 2.5,
    "american": -107,
    "break_even": 0.5169,
-   "reference_only": true,
+   "reference_only": false,
    "public": {
     "tickets_pct": 0,
     "money_pct": 0
    }
   },
   {
-   "book": "consensus",
-   "market": "moneyline",
-   "player": null,
-   "side": "PIT",
-   "line": null,
-   "american": -161,
-   "break_even": 0.6169,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
-   }
-  },
-  {
-   "book": "consensus",
-   "market": "moneyline",
-   "player": null,
-   "side": "CAR",
-   "line": null,
-   "american": 136,
-   "break_even": 0.4237,
-   "reference_only": true,
-   "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
-   }
-  },
-  {
-   "book": "open",
-   "market": "spread",
-   "player": null,
-   "side": "CAR",
-   "line": 3.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
-  },
-  {
-   "book": "open",
+   "book": "betrivers",
    "market": "spread",
    "player": null,
    "side": "PIT",
-   "line": -3.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
+   "line": -2.5,
+   "american": -114,
+   "break_even": 0.5327,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 0,
+    "money_pct": 0
+   }
   },
   {
-   "book": "open",
+   "book": "betrivers",
    "market": "total",
    "player": null,
    "side": "Under",
-   "line": 41.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
+   "line": 43.5,
+   "american": -115,
+   "break_even": 0.5349,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 10,
+    "money_pct": 8
+   }
   },
   {
-   "book": "open",
+   "book": "betrivers",
    "market": "total",
    "player": null,
    "side": "Over",
-   "line": 41.5,
-   "american": -110,
-   "break_even": 0.5238,
-   "reference_only": true
+   "line": 43.5,
+   "american": -104,
+   "break_even": 0.5098,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 90,
+    "money_pct": 92
+   }
   },
   {
-   "book": "open",
-   "market": "moneyline",
-   "player": null,
-   "side": "CAR",
-   "line": null,
-   "american": 160,
-   "break_even": 0.3846,
-   "reference_only": true
-  },
-  {
-   "book": "open",
+   "book": "betrivers",
    "market": "moneyline",
    "player": null,
    "side": "PIT",
    "line": null,
-   "american": -192,
-   "break_even": 0.6575,
-   "reference_only": true
+   "american": -148,
+   "break_even": 0.5968,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 68,
+    "money_pct": 36
+   }
   },
   {
-   "book": "draftkings",
+   "book": "betrivers",
+   "market": "moneyline",
+   "player": null,
+   "side": "CAR",
+   "line": null,
+   "american": 120,
+   "break_even": 0.4545,
+   "reference_only": false,
+   "public": {
+    "tickets_pct": 32,
+    "money_pct": 64
+   }
+  },
+  {
+   "book": "bet365",
    "market": "spread",
    "player": null,
    "side": "PIT",
-   "line": -3.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": -2.5,
+   "american": -105,
+   "break_even": 0.5122,
    "reference_only": false,
    "public": {
     "tickets_pct": 0,
@@ -222,13 +390,13 @@
    }
   },
   {
-   "book": "draftkings",
+   "book": "bet365",
    "market": "spread",
    "player": null,
    "side": "CAR",
-   "line": 3.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 2.5,
+   "american": -115,
+   "break_even": 0.5349,
    "reference_only": false,
    "public": {
     "tickets_pct": 0,
@@ -236,59 +404,59 @@
    }
   },
   {
-   "book": "draftkings",
+   "book": "bet365",
    "market": "total",
    "player": null,
    "side": "Over",
-   "line": 41.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 43.5,
+   "american": -105,
+   "break_even": 0.5122,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 90,
+    "money_pct": 92
    }
   },
   {
-   "book": "draftkings",
+   "book": "bet365",
    "market": "total",
    "player": null,
    "side": "Under",
-   "line": 41.5,
-   "american": -110,
-   "break_even": 0.5238,
+   "line": 43.5,
+   "american": -115,
+   "break_even": 0.5349,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 10,
+    "money_pct": 8
    }
   },
   {
-   "book": "draftkings",
+   "book": "bet365",
    "market": "moneyline",
    "player": null,
    "side": "PIT",
    "line": null,
-   "american": -192,
-   "break_even": 0.6575,
+   "american": -130,
+   "break_even": 0.5652,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 68,
+    "money_pct": 36
    }
   },
   {
-   "book": "draftkings",
+   "book": "bet365",
    "market": "moneyline",
    "player": null,
    "side": "CAR",
    "line": null,
-   "american": 160,
-   "break_even": 0.3846,
+   "american": 110,
+   "break_even": 0.4762,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 32,
+    "money_pct": 64
    }
   },
   {
@@ -329,8 +497,8 @@
    "break_even": 0.5349,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 90,
+    "money_pct": 92
    }
   },
   {
@@ -343,8 +511,8 @@
    "break_even": 0.5349,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 10,
+    "money_pct": 8
    }
   },
   {
@@ -357,8 +525,8 @@
    "break_even": 0.4,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 32,
+    "money_pct": 64
    }
   },
   {
@@ -371,8 +539,8 @@
    "break_even": 0.6564,
    "reference_only": false,
    "public": {
-    "tickets_pct": 0,
-    "money_pct": 0
+    "tickets_pct": 68,
+    "money_pct": 36
    }
   }
  ]

@@ -2,8 +2,8 @@
 from engines.sim_v7.pregame_packet import build_packet, manifest
 
 
-def test_thursday_packet_counts_the_lessons_and_stays_unready():
-    packet = build_packet("2026_14_MIN_NE", "2026-12-09T12:00:00+00:00")
+def test_thursday_packet_counts_the_lessons_and_stays_unready(week14_history):
+    packet = build_packet("2026_14_MIN_NE", "2026-12-09T12:00:00+00:00", ledger_path=week14_history[0])
     assert packet["projection_ready"] is False
     assert packet["college_mixed_in"] is False
     assert packet["listed_qbs"]["MIN"] == "Kirk Cousins"

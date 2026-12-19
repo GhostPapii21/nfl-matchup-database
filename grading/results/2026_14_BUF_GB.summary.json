@@ -1,21 +1,39 @@
 {
  "actual_sources": {
-  "espn_summary": {
-   "retrieved_utc": "2026-12-14T22:06:09+00:00",
-   "sha256": "2a5494ec020d969833b38718682d5cef980d30e3d5389585518adc9e4083aeb8",
-   "status": "STATUS_FINAL",
-   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  "games": {
+   "retrieved_utc": "2026-12-16T22:47:13+00:00",
+   "sha256": "1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "pbp": {
+   "retrieved_utc": "2026-12-16T22:47:13+00:00",
+   "sha256": "fdf5a47ab382dc23db7e03ddb9061e7c9275bd4e9ee39c9406fd0d9a347bfa34",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+  },
+  "rosters": {
+   "retrieved_utc": "2026-12-16T22:47:13+00:00",
+   "sha256": "6e74c7ce3b8353261b413b07ba9333a648c1ce347f773b74c7dd4d30a995acb1",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "snap_counts": {
+   "retrieved_utc": "2026-12-16T22:47:14+00:00",
+   "sha256": "63556cb5a364005d23554b79c0e39b67e9297dc30bf7056bb406c7fe9987b554",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
   }
  },
  "counts": {
   "flagged_prop": {
-   "actual_known": 182,
+   "actual_known": 210,
    "closing_known": 214,
    "edges": 0,
    "rows": 214
   },
   "player_projection": {
-   "actual_known": 35,
+   "actual_known": 37,
    "closing_known": 0,
    "edges": 0,
    "rows": 41
@@ -36,12 +54,12 @@
  "final_score": {
   "BUF": 40,
   "GB": 37,
-  "pulled_utc": "2026-12-14T22:06:09+00:00",
-  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122 saved grading/results/sources/espn_summary_2026_14_BUF_GB_401873122.json sha256_full_response=2a5494ec020d969833b38718682d5cef980d30e3d5389585518adc9e4083aeb8"
+  "pulled_utc": "2026-12-16T22:47:13+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=1ac015bfed465646dcf56e57803aa43dff0fb6764b9ffedba9e62df46d2f5944"
  },
  "freeze_ref": "working tree",
  "game_id": "2026_14_BUF_GB",
- "graded_utc": "2026-12-14T22:06:09+00:00",
+ "graded_utc": "2026-12-16T22:47:14+00:00",
  "holdout_by_market_type": {
   "moneyline": {
    "beat_close": 0,
@@ -101,7 +119,7 @@
   }
  },
  "kickoff_utc": "2026-12-14T01:20:00+00:00",
- "packet_source": "git:8da84de9065d22f3b177b4879f6a9a8d5d58b002:pregame/packets/2026_14_BUF_GB/packet.json",
+ "packet_source": "git:64a1a19f41baf0c3376beaf371c1302cb275dbb9:pregame/packets/2026_14_BUF_GB/packet.json",
  "projection_ready": false,
  "research_artifacts": {
   "official_100k": {
