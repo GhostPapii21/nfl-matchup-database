@@ -236,6 +236,14 @@ def _sh(cmd, log):
         subprocess.run(cmd, check=True, stdout=f, stderr=subprocess.STDOUT, env=dict(os.environ, PYTHONPATH="."))
 
 
+def _forecast_at(sim_json: str) -> str:
+    """The frozen sim's recall timestamp (meta.lesson_recall.forecast_at), which spatial/DOOE must reuse."""
+    fa = ((_load(sim_json).get("meta") or {}).get("lesson_recall") or {}).get("forecast_at")
+    if not fa:
+        raise SystemExit(f"{sim_json}: no meta.lesson_recall.forecast_at; re-run sim_v7")
+    return fa
+
+
 def run(games, cutoff, n, work, out_dir, skip_dooe=False):
     """Runs each engine game by game, so one game's failure (e.g. a starter the board lists as out) never stops the
     slate; finished engine outputs are reused, so a re-run only does what is missing."""
@@ -248,10 +256,12 @@ def run(games, cutoff, n, work, out_dir, skip_dooe=False):
         try:
             if not os.path.exists(os.path.join(sim, f"{g}.sim_v7.json")):
                 _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
+            # spatial and DOOE verify the frozen sim's lesson recall and require its forecast time
+            fa = ["--forecast-at", _forecast_at(os.path.join(sim, f"{g}.sim_v7.json"))]
             if not os.path.exists(os.path.join(sp, f"{g}.sp.json")):
-                _sh([py, "-m", "engines.spatial.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", sp, "--games", g], log)
+                _sh([py, "-m", "engines.spatial.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", sp, "--games", g, *fa], log)
             if not skip_dooe and not os.path.exists(os.path.join(do, f"{g}.dooe.json")):
-                _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", g], log)
+                _sh([py, "-m", "engines.dooe.slate", "--frozen", sim, "--cutoff", cutoff, "--n", str(n), "--out", do, "--games", g, *fa], log)
             wrote.append(build(g, sim, sp, None if skip_dooe else do, out_dir))
         except (subprocess.CalledProcessError, SystemExit) as e:
             failed[g] = str(e)[:300]
