@@ -161,7 +161,7 @@
       "status": "research_only",
       "available_at": "2026-12-19T14:21:54Z",
       "claim": "Treat Buffalo-Chicago high market total as a separate question from winner, and test drive efficiency, red-zone defense, weather, RB combined production and receiver redistribution. Do not conflate Q2 winner with halftime leader.",
-      "verified_finding": "CHI last five 5-0 outright, 2-3 ATS; BUF 4-1 outright, FreeOdds ATS 2-1-2 (other closing line feeds differ); CHI Q2 2-3 and halftime 4-1; BUF Q2 2-3 and halftime 3-2. CHI actual game totals 52,36,74,34,51; BUF 77,50,23,35,43. Market BUF -3 total 56.5. Dec 16 matchup_pair 49.8 total with BUF +2 mean margin; independent 55.6 total, BUF +2.6. Prior Cook breakout and Shakir/Kincaid/Moore, Odunze/Burden redistribution are hypotheses, not validated individual edges.",
+      "verified_finding": "CHI last five 5-0 outright, 2-3 ATS; BUF 4-1 outright, FreeOdds ATS 2-1-2 (other closing line feeds differ); CHI Q2 2-3 and halftime 4-1; BUF Q2 2-3 and halftime 3-2. CHI actual game totals 52,36,74,34,51; BUF 77,50,23,35,43. Market BUF -3 total 56.5. Dec 16 matchup_pair 49.8 total with BUF +2 mean margin; independent 55.6 total, BUF +2.6. Prior Cook breakout and Shakir/Kincaid/Moore, Odunze/Burden redistribution are hypotheses, not validated individual edges. Cross-check: Covers records BUF 4-1 ATS, using -2.5 vs KC and -16.5 vs MIA, whereas FreeOdds lists both pushes; Statsbench records 3-1-1. Exact historical line provenance must be retained.",
       "caveats": "Historical totals are descriptive; opponent adjustment and inactives required. Public snapshots differ by book/time. No native 100k execution receipt here; no numerical weights or forecast changes.",
       "evidence": {
         "last_five": {
@@ -294,7 +294,9 @@
           "https://freeodds.com/nfl/2026-12-19/chicago-at-buffalo/",
           "https://www.sportsbettingterminal.com/odds/nfl/chicago-bears-vs-buffalo-bills-2026-12-19",
           "pregame/packets/2026_15_CHI_BUF/brief.md",
-          "DraftKings official scores feed, retrieved 2026-12-19"
+          "DraftKings official scores feed, retrieved 2026-12-19",
+          "https://www.covers.com/sport/football/nfl/matchup/380119",
+          "https://blog.statsbench.com/bears-vs-bills-prediction-props-2026-12-19/"
         ]
       }
     },
@@ -309,14 +311,15 @@
       "status": "research_only",
       "available_at": "2026-12-19T14:21:54Z",
       "claim": "For future pregame market audits retain timestamped, book-specific exact-line quotes, ±10 and ±15 yard thresholds, integer reception ladders ±1 and ±2, main and alternative spread/total, Q2 winner/spread and first-half winner, distinguishing unquoted thresholds from listed odds.",
-      "verified_finding": "The currently inspected tools/autonomous_engine_adapters.py reads existing SIM receipts from a directory and only audits two-sided book quotes; tools/run_autonomous_research.sh creates an empty sim directory then calls the adapter, and does not itself invoke SIM V7. This can yield a successful learning run without fresh simulations.",
+      "verified_finding": "The currently inspected tools/autonomous_engine_adapters.py reads existing SIM receipts from a directory and only audits two-sided book quotes; tools/run_autonomous_research.sh creates an empty sim directory then calls the adapter, and does not itself invoke SIM V7. This can yield a successful learning run without fresh simulations. Render 2026-12-19 12:00:48–12:08:49 UTC successful run crn-dcao8a2vcj2c73al8ut0-29961360 logged market_games=2, books betmgm/draftkings/fanduel/pinnacle, football status MISSING_SIM for both games, projection_ready=false.",
       "caveats": "Check actual deployed commit and receipt before asserting current execution; no production weight. Preserve chronology and official-inactives gate; do not invent missing prices.",
       "evidence": {
         "paths": [
           "tools/autonomous_engine_adapters.py",
           "tools/run_autonomous_research.sh",
           "engines/matchup_recall.py"
-        ]
+        ],
+        "render_run": "crn-dcao8a2vcj2c73al8ut0-29961360"
       }
     }
   ]
