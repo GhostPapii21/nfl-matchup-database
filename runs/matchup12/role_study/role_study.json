@@ -1,0 +1,621 @@
+{
+ "2025": {
+  "groups": {
+   "WR/TE: teammate at his position out (10%+ target share vacated)": {
+    "n": 118,
+    "breakouts": 19,
+    "expected": 11.1,
+    "lift": 1.71,
+    "ci95": [
+     1.05,
+     2.47
+    ]
+   },
+   "WR/TE: any teammate out (15%+ target share vacated)": {
+    "n": 206,
+    "breakouts": 19,
+    "expected": 17.6,
+    "lift": 1.08,
+    "ci95": [
+     0.66,
+     1.54
+    ]
+   },
+   "WR/TE: expected inherited share 3%+": {
+    "n": 270,
+    "breakouts": 23,
+    "expected": 14.7,
+    "lift": 1.57,
+    "ci95": [
+     1.02,
+     2.2
+    ]
+   },
+   "RB: other RB out (25%+ carry share vacated)": {
+    "n": 140,
+    "breakouts": 11,
+    "expected": 4.9,
+    "lift": 2.22,
+    "ci95": [
+     1.02,
+     3.61
+    ]
+   },
+   "WR/TE: opp 1+ secondary starter out": {
+    "n": 193,
+    "breakouts": 18,
+    "expected": 16.9,
+    "lift": 1.07,
+    "ci95": [
+     0.62,
+     1.52
+    ]
+   },
+   "WR/TE: opp 2+ secondary starters out": {
+    "n": 25,
+    "breakouts": 1,
+    "expected": 2.1,
+    "lift": 0.47,
+    "ci95": [
+     0.0,
+     1.76
+    ]
+   },
+   "RB: opp 1+ DL starter out": {
+    "n": 9
+   },
+   "RB: opp 1+ LB starter out": {
+    "n": 24,
+    "breakouts": 3,
+    "expected": 3.1,
+    "lift": 0.96,
+    "ci95": [
+     0.0,
+     1.68
+    ]
+   },
+   "skill: own QB change (new starter in last 3 games)": {
+    "n": 306,
+    "breakouts": 25,
+    "expected": 30.4,
+    "lift": 0.82,
+    "ci95": [
+     0.53,
+     1.14
+    ]
+   },
+   "skill: own QB weak (EPA/db 0.05+ below league)": {
+    "n": 330,
+    "breakouts": 33,
+    "expected": 32.4,
+    "lift": 1.02,
+    "ci95": [
+     0.71,
+     1.35
+    ]
+   },
+   "skill: opp QB weak (EPA/db 0.05+ below league)": {
+    "n": 334,
+    "breakouts": 39,
+    "expected": 35.4,
+    "lift": 1.1,
+    "ci95": [
+     0.81,
+     1.44
+    ]
+   },
+   "skill: opp QB very weak (0.10+ below)": {
+    "n": 134,
+    "breakouts": 15,
+    "expected": 15.4,
+    "lift": 0.98,
+    "ci95": [
+     0.55,
+     1.44
+    ]
+   },
+   "skill: opp QB collapses vs blitz and we blitz (top 20%)": {
+    "n": 366,
+    "breakouts": 44,
+    "expected": 39.0,
+    "lift": 1.13,
+    "ci95": [
+     0.84,
+     1.45
+    ]
+   },
+   "skill: opp offense 3-and-out rate 5+ pts above league": {
+    "n": 407,
+    "breakouts": 54,
+    "expected": 44.4,
+    "lift": 1.22,
+    "ci95": [
+     0.94,
+     1.52
+    ]
+   },
+   "skill: none of the above (control)": {
+    "n": 405,
+    "breakouts": 48,
+    "expected": 47.2,
+    "lift": 1.02,
+    "ci95": [
+     0.75,
+     1.31
+    ]
+   }
+  },
+  "ablation": {
+   "all role context": {
+    "hits": 32,
+    "base_hits": 28,
+    "d_hits": 4,
+    "ci95": [
+     -2.0,
+     10.0
+    ],
+    "d_q90": -0.0256,
+    "d_logloss": -0.00039
+   },
+   "vac_tgt": {
+    "hits": 32,
+    "base_hits": 28,
+    "d_hits": 4,
+    "ci95": [
+     1.0,
+     7.0
+    ],
+    "d_q90": -0.0134,
+    "d_logloss": 0.00066
+   },
+   "vac_tgt_same": {
+    "hits": 31,
+    "base_hits": 28,
+    "d_hits": 3,
+    "ci95": [
+     0.0,
+     8.0
+    ],
+    "d_q90": -0.03,
+    "d_logloss": 0.00022
+   },
+   "inherit_tgt": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     -4.0,
+     4.0
+    ],
+    "d_q90": -0.0164,
+    "d_logloss": -0.00052
+   },
+   "inherit_car": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     -4.0,
+     4.0
+    ],
+    "d_q90": -0.0083,
+    "d_logloss": -0.00098
+   },
+   "vac_car_same": {
+    "hits": 27,
+    "base_hits": 28,
+    "d_hits": -1,
+    "ci95": [
+     -4.0,
+     2.0
+    ],
+    "d_q90": -0.0063,
+    "d_logloss": -0.00046
+   },
+   "qb_change": {
+    "hits": 30,
+    "base_hits": 28,
+    "d_hits": 2,
+    "ci95": [
+     0.0,
+     5.0
+    ],
+    "d_q90": 0.0001,
+    "d_logloss": 1e-05
+   },
+   "qb_epa_rel": {
+    "hits": 29,
+    "base_hits": 28,
+    "d_hits": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "d_q90": -0.0003,
+    "d_logloss": -0.0011
+   },
+   "opp_qb_epa_rel": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": 0.0024,
+    "d_logloss": 0.00046
+   },
+   "opp_blitz_collapse": {
+    "hits": 30,
+    "base_hits": 28,
+    "d_hits": 2,
+    "ci95": [
+     -2.0,
+     6.0
+    ],
+    "d_q90": 0.0009,
+    "d_logloss": 0.00037
+   },
+   "opp_three_out_rel": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     -3.0,
+     3.0
+    ],
+    "d_q90": -0.0007,
+    "d_logloss": 5e-05
+   },
+   "def_out_DL_pct": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": 0.0025,
+    "d_logloss": 0.00067
+   },
+   "def_out_LB_pct": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0009,
+    "d_logloss": 0.00011
+   },
+   "def_out_DB_pct": {
+    "hits": 28,
+    "base_hits": 28,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": 0.0036,
+    "d_logloss": 7e-05
+   }
+  },
+  "volume_misses": {
+   "fn_total": 162,
+   "volume": 87,
+   "visible_pregame": 30,
+   "in_game_or_coach": 57,
+   "visible_by": {
+    "teammate same position out": 20,
+    "qb change": 11
+   }
+  }
+ },
+ "2026": {
+  "groups": {
+   "WR/TE: teammate at his position out (10%+ target share vacated)": {
+    "n": 84,
+    "breakouts": 14,
+    "expected": 9.3,
+    "lift": 1.51,
+    "ci95": [
+     0.87,
+     2.22
+    ]
+   },
+   "WR/TE: any teammate out (15%+ target share vacated)": {
+    "n": 117,
+    "breakouts": 15,
+    "expected": 11.6,
+    "lift": 1.29,
+    "ci95": [
+     0.75,
+     1.91
+    ]
+   },
+   "WR/TE: expected inherited share 3%+": {
+    "n": 192,
+    "breakouts": 18,
+    "expected": 12.1,
+    "lift": 1.49,
+    "ci95": [
+     0.91,
+     2.14
+    ]
+   },
+   "RB: other RB out (25%+ carry share vacated)": {
+    "n": 133,
+    "breakouts": 8,
+    "expected": 5.3,
+    "lift": 1.52,
+    "ci95": [
+     0.6,
+     2.71
+    ]
+   },
+   "WR/TE: opp 1+ secondary starter out": {
+    "n": 107,
+    "breakouts": 12,
+    "expected": 11.8,
+    "lift": 1.02,
+    "ci95": [
+     0.5,
+     1.61
+    ]
+   },
+   "WR/TE: opp 2+ secondary starters out": {
+    "n": 6
+   },
+   "RB: opp 1+ DL starter out": {
+    "n": 5
+   },
+   "RB: opp 1+ LB starter out": {
+    "n": 22,
+    "breakouts": 6,
+    "expected": 2.9,
+    "lift": 2.09,
+    "ci95": [
+     0.66,
+     4.67
+    ]
+   },
+   "skill: own QB change (new starter in last 3 games)": {
+    "n": 239,
+    "breakouts": 24,
+    "expected": 26.4,
+    "lift": 0.91,
+    "ci95": [
+     0.59,
+     1.27
+    ]
+   },
+   "skill: own QB weak (EPA/db 0.05+ below league)": {
+    "n": 296,
+    "breakouts": 33,
+    "expected": 30.7,
+    "lift": 1.08,
+    "ci95": [
+     0.75,
+     1.41
+    ]
+   },
+   "skill: opp QB weak (EPA/db 0.05+ below league)": {
+    "n": 289,
+    "breakouts": 36,
+    "expected": 37.7,
+    "lift": 0.95,
+    "ci95": [
+     0.7,
+     1.23
+    ]
+   },
+   "skill: opp QB very weak (0.10+ below)": {
+    "n": 92,
+    "breakouts": 16,
+    "expected": 12.6,
+    "lift": 1.27,
+    "ci95": [
+     0.75,
+     1.82
+    ]
+   },
+   "skill: opp QB collapses vs blitz and we blitz (top 20%)": {
+    "n": 269,
+    "breakouts": 28,
+    "expected": 31.3,
+    "lift": 0.89,
+    "ci95": [
+     0.61,
+     1.21
+    ]
+   },
+   "skill: opp offense 3-and-out rate 5+ pts above league": {
+    "n": 335,
+    "breakouts": 47,
+    "expected": 46.1,
+    "lift": 1.02,
+    "ci95": [
+     0.76,
+     1.3
+    ]
+   },
+   "skill: none of the above (control)": {
+    "n": 282,
+    "breakouts": 33,
+    "expected": 33.7,
+    "lift": 0.98,
+    "ci95": [
+     0.7,
+     1.29
+    ]
+   }
+  },
+  "ablation": {
+   "all role context": {
+    "hits": 22,
+    "base_hits": 23,
+    "d_hits": -1,
+    "ci95": [
+     -4.0,
+     2.0
+    ],
+    "d_q90": -0.0087,
+    "d_logloss": 0.00265
+   },
+   "vac_tgt": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0068,
+    "d_logloss": -0.00078
+   },
+   "vac_tgt_same": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0102,
+    "d_logloss": -0.00078
+   },
+   "inherit_tgt": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0063,
+    "d_logloss": -0.0013
+   },
+   "inherit_car": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0044,
+    "d_logloss": -0.00013
+   },
+   "vac_car_same": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.003,
+    "d_logloss": -0.00026
+   },
+   "qb_change": {
+    "hits": 24,
+    "base_hits": 23,
+    "d_hits": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "d_q90": -0.0014,
+    "d_logloss": 0.00046
+   },
+   "qb_epa_rel": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     -4.0,
+     4.0
+    ],
+    "d_q90": 0.0037,
+    "d_logloss": 0.0004
+   },
+   "opp_qb_epa_rel": {
+    "hits": 24,
+    "base_hits": 23,
+    "d_hits": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "d_q90": -0.0009,
+    "d_logloss": 0.00031
+   },
+   "opp_blitz_collapse": {
+    "hits": 24,
+    "base_hits": 23,
+    "d_hits": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "d_q90": 0.0052,
+    "d_logloss": 0.00021
+   },
+   "opp_three_out_rel": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0001,
+    "d_logloss": 0.00014
+   },
+   "def_out_DL_pct": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": 0.0029,
+    "d_logloss": 9e-05
+   },
+   "def_out_LB_pct": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": 0.0004,
+    "d_logloss": 0.00026
+   },
+   "def_out_DB_pct": {
+    "hits": 23,
+    "base_hits": 23,
+    "d_hits": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "d_q90": -0.0036,
+    "d_logloss": 0.00046
+   }
+  },
+  "volume_misses": {
+   "fn_total": 117,
+   "volume": 60,
+   "visible_pregame": 20,
+   "in_game_or_coach": 40,
+   "visible_by": {
+    "teammate same position out": 14,
+    "qb change": 12
+   }
+  }
+ }
+}

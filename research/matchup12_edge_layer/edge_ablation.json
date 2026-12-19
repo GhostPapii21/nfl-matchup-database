@@ -1,0 +1,996 @@
+{
+ "flags": {
+  "projection_ready": false,
+  "production_weight": 0.0
+ },
+ "milestones": {
+  "first": "27/60 (45%)",
+  "target": ">= 38/60 (62%)"
+ },
+ "components": {
+  "market_edge": [
+   "implied_tt",
+   "wp_pre",
+   "prop_yds_line",
+   "prop_vs_base",
+   "has_prop"
+  ],
+  "drive_starve_lift": [
+   "opp_three_out_rel",
+   "opp_3d_conv_rel",
+   "opp_ppd_rel"
+  ],
+  "def_injury_boost": [
+   "dib_secondary",
+   "dib_front",
+   "dib_lb_checkdown"
+  ],
+  "alignment_match": [
+   "align_match"
+  ]
+ },
+ "verdicts": {
+  "market_edge": "keep",
+  "drive_starve_lift": "reject",
+  "def_injury_boost": "reject",
+  "alignment_match": "insufficient_evidence",
+  "all_four": "keep"
+ },
+ "verdicts_on_top_of_champion_no_ci": {
+  "market_edge": "insufficient_evidence",
+  "drive_starve_lift": "reject",
+  "def_injury_boost": "reject",
+  "alignment_match": "insufficient_evidence",
+  "all_four": "insufficient_evidence"
+ },
+ "gate": "keep = more top-10 hits AND PPR RMSE not worse in both seasons AND one season's 95% CI on extra hits >= 0; reject = fewer hits in both or RMSE worse in both; else insufficient_evidence. Champion verdicts use the same rule without the CI test (no paired CI vs champion computed).",
+ "prop_timing": "2025 FanDuel lines are captures ~12 min before kickoff (after inactives); 2026 are 6-37 h before. Only snapshot_utc < kickoff_utc is used.",
+ "seasons": {
+  "2025": {
+   "usage_baseline": {
+    "hits": 28,
+    "calls": 100,
+    "top10_precision": 0.28,
+    "hits_vs_usage": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "wr_missed_outside_top20": 52,
+    "rb_missed_outside_top20": 34,
+    "weekly_ppr_rmse": [
+     5.823,
+     5.737,
+     5.79,
+     5.71,
+     5.314,
+     5.583,
+     6.03,
+     5.485,
+     5.623,
+     5.512
+    ],
+    "ppr_rmse": 5.6607,
+    "weekly_hits": [
+     4,
+     2,
+     2,
+     3,
+     1,
+     2,
+     2,
+     5,
+     4,
+     3
+    ]
+   },
+   "market_edge": {
+    "hits": 41,
+    "calls": 100,
+    "top10_precision": 0.41,
+    "hits_vs_usage": 13,
+    "ci95": [
+     6.0,
+     21.0
+    ],
+    "wr_missed_outside_top20": 45,
+    "rb_missed_outside_top20": 29,
+    "weekly_ppr_rmse": [
+     5.526,
+     5.327,
+     5.628,
+     5.398,
+     5.041,
+     5.277,
+     5.826,
+     5.443,
+     5.44,
+     5.561
+    ],
+    "ppr_rmse": 5.4467,
+    "weekly_hits": [
+     5,
+     3,
+     2,
+     5,
+     3,
+     4,
+     6,
+     6,
+     4,
+     3
+    ]
+   },
+   "drive_starve_lift": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "wr_missed_outside_top20": 50,
+    "rb_missed_outside_top20": 35,
+    "weekly_ppr_rmse": [
+     5.851,
+     5.735,
+     5.793,
+     5.742,
+     5.339,
+     5.563,
+     6.05,
+     5.47,
+     5.643,
+     5.526
+    ],
+    "ppr_rmse": 5.6712,
+    "weekly_hits": [
+     4,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2,
+     5,
+     4,
+     3
+    ]
+   },
+   "def_injury_boost": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     -3.0,
+     6.0
+    ],
+    "wr_missed_outside_top20": 48,
+    "rb_missed_outside_top20": 37,
+    "weekly_ppr_rmse": [
+     5.854,
+     5.752,
+     5.776,
+     5.699,
+     5.312,
+     5.616,
+     6.029,
+     5.492,
+     5.625,
+     5.51
+    ],
+    "ppr_rmse": 5.6666,
+    "weekly_hits": [
+     4,
+     2,
+     2,
+     5,
+     1,
+     1,
+     2,
+     5,
+     4,
+     3
+    ]
+   },
+   "alignment_match": {
+    "hits": 27,
+    "calls": 100,
+    "top10_precision": 0.27,
+    "hits_vs_usage": -1,
+    "ci95": [
+     -3.0,
+     0.0
+    ],
+    "wr_missed_outside_top20": 49,
+    "rb_missed_outside_top20": 34,
+    "weekly_ppr_rmse": [
+     5.809,
+     5.738,
+     5.795,
+     5.71,
+     5.312,
+     5.572,
+     6.029,
+     5.506,
+     5.614,
+     5.488
+    ],
+    "ppr_rmse": 5.6572,
+    "weekly_hits": [
+     3,
+     2,
+     2,
+     3,
+     1,
+     2,
+     2,
+     5,
+     4,
+     3
+    ]
+   },
+   "all_four": {
+    "hits": 42,
+    "calls": 100,
+    "top10_precision": 0.42,
+    "hits_vs_usage": 14,
+    "ci95": [
+     6.0,
+     23.0
+    ],
+    "wr_missed_outside_top20": 44,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.564,
+     5.362,
+     5.614,
+     5.412,
+     5.064,
+     5.285,
+     5.842,
+     5.442,
+     5.446,
+     5.571
+    ],
+    "ppr_rmse": 5.4601,
+    "weekly_hits": [
+     5,
+     3,
+     3,
+     5,
+     4,
+     4,
+     6,
+     6,
+     4,
+     2
+    ]
+   },
+   "market_lines_only": {
+    "hits": 31,
+    "calls": 100,
+    "top10_precision": 0.31,
+    "hits_vs_usage": 3,
+    "ci95": [
+     -1.0,
+     7.0
+    ],
+    "wr_missed_outside_top20": 49,
+    "rb_missed_outside_top20": 34,
+    "weekly_ppr_rmse": [
+     5.769,
+     5.696,
+     5.793,
+     5.714,
+     5.302,
+     5.539,
+     6.019,
+     5.479,
+     5.586,
+     5.502
+    ],
+    "ppr_rmse": 5.6397,
+    "weekly_hits": [
+     3,
+     3,
+     2,
+     4,
+     1,
+     2,
+     3,
+     5,
+     5,
+     3
+    ]
+   },
+   "market_props_only": {
+    "hits": 42,
+    "calls": 100,
+    "top10_precision": 0.42,
+    "hits_vs_usage": 14,
+    "ci95": [
+     6.0,
+     23.0
+    ],
+    "wr_missed_outside_top20": 43,
+    "rb_missed_outside_top20": 29,
+    "weekly_ppr_rmse": [
+     5.545,
+     5.358,
+     5.622,
+     5.383,
+     5.046,
+     5.305,
+     5.821,
+     5.461,
+     5.454,
+     5.564
+    ],
+    "ppr_rmse": 5.456,
+    "weekly_hits": [
+     5,
+     3,
+     3,
+     6,
+     2,
+     5,
+     6,
+     6,
+     4,
+     2
+    ]
+   },
+   "champion": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     -3.0,
+     5.0
+    ],
+    "wr_missed_outside_top20": 50,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.755,
+     5.709,
+     5.718,
+     5.554,
+     5.25,
+     5.446,
+     6.075,
+     5.443,
+     5.612,
+     5.603
+    ],
+    "ppr_rmse": 5.6167,
+    "weekly_hits": [
+     4,
+     2,
+     3,
+     4,
+     1,
+     2,
+     1,
+     6,
+     3,
+     3
+    ]
+   },
+   "champion+market_edge": {
+    "hits": 40,
+    "calls": 100,
+    "top10_precision": 0.4,
+    "hits_vs_usage": 12,
+    "ci95": [
+     2.0,
+     22.0
+    ],
+    "wr_missed_outside_top20": 43,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.577,
+     5.39,
+     5.64,
+     5.37,
+     5.056,
+     5.273,
+     5.88,
+     5.421,
+     5.47,
+     5.589
+    ],
+    "ppr_rmse": 5.4667,
+    "weekly_hits": [
+     5,
+     3,
+     2,
+     6,
+     3,
+     4,
+     6,
+     6,
+     3,
+     2
+    ]
+   },
+   "champion+drive_starve_lift": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     -3.0,
+     5.0
+    ],
+    "wr_missed_outside_top20": 48,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.775,
+     5.714,
+     5.721,
+     5.574,
+     5.275,
+     5.453,
+     6.081,
+     5.435,
+     5.62,
+     5.611
+    ],
+    "ppr_rmse": 5.6258,
+    "weekly_hits": [
+     4,
+     2,
+     3,
+     4,
+     1,
+     2,
+     1,
+     6,
+     3,
+     3
+    ]
+   },
+   "champion+def_injury_boost": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     -4.0,
+     7.0
+    ],
+    "wr_missed_outside_top20": 51,
+    "rb_missed_outside_top20": 31,
+    "weekly_ppr_rmse": [
+     5.761,
+     5.721,
+     5.705,
+     5.545,
+     5.247,
+     5.469,
+     6.078,
+     5.448,
+     5.616,
+     5.601
+    ],
+    "ppr_rmse": 5.6191,
+    "weekly_hits": [
+     4,
+     2,
+     4,
+     4,
+     1,
+     2,
+     1,
+     6,
+     3,
+     2
+    ]
+   },
+   "champion+alignment_match": {
+    "hits": 29,
+    "calls": 100,
+    "top10_precision": 0.29,
+    "hits_vs_usage": 1,
+    "ci95": [
+     -3.0,
+     5.0
+    ],
+    "wr_missed_outside_top20": 50,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.748,
+     5.715,
+     5.719,
+     5.552,
+     5.256,
+     5.445,
+     6.075,
+     5.453,
+     5.612,
+     5.601
+    ],
+    "ppr_rmse": 5.6174,
+    "weekly_hits": [
+     4,
+     2,
+     3,
+     4,
+     1,
+     2,
+     1,
+     6,
+     3,
+     3
+    ]
+   },
+   "champion+all_four": {
+    "hits": 40,
+    "calls": 100,
+    "top10_precision": 0.4,
+    "hits_vs_usage": 12,
+    "ci95": [
+     5.0,
+     19.0
+    ],
+    "wr_missed_outside_top20": 44,
+    "rb_missed_outside_top20": 30,
+    "weekly_ppr_rmse": [
+     5.594,
+     5.414,
+     5.624,
+     5.384,
+     5.078,
+     5.288,
+     5.888,
+     5.423,
+     5.476,
+     5.594
+    ],
+    "ppr_rmse": 5.4763,
+    "weekly_hits": [
+     5,
+     2,
+     3,
+     6,
+     3,
+     4,
+     4,
+     7,
+     4,
+     2
+    ]
+   },
+   "_coverage": {
+    "prop_rows_with_line": 0.5528321318228631,
+    "def_injury_rows_nonzero": 0.192173017507724
+   },
+   "_base_mean_rmse": {
+    "ppr": 5.614,
+    "rec_yds": 22.205,
+    "rush_yds": 14.983
+   }
+  },
+  "2026": {
+   "usage_baseline": {
+    "hits": 22,
+    "calls": 60,
+    "top10_precision": 0.367,
+    "hits_vs_usage": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "wr_missed_outside_top20": 30,
+    "rb_missed_outside_top20": 18,
+    "weekly_ppr_rmse": [
+     5.262,
+     6.287,
+     5.505,
+     5.809,
+     5.463,
+     5.494
+    ],
+    "ppr_rmse": 5.6367,
+    "weekly_hits": [
+     3,
+     4,
+     3,
+     6,
+     1,
+     5
+    ]
+   },
+   "market_edge": {
+    "hits": 29,
+    "calls": 60,
+    "top10_precision": 0.483,
+    "hits_vs_usage": 7,
+    "ci95": [
+     0.0,
+     14.0
+    ],
+    "wr_missed_outside_top20": 28,
+    "rb_missed_outside_top20": 17,
+    "weekly_ppr_rmse": [
+     4.998,
+     6.331,
+     5.216,
+     5.657,
+     5.296,
+     5.478
+    ],
+    "ppr_rmse": 5.4959,
+    "weekly_hits": [
+     6,
+     3,
+     5,
+     6,
+     4,
+     5
+    ]
+   },
+   "drive_starve_lift": {
+    "hits": 22,
+    "calls": 60,
+    "top10_precision": 0.367,
+    "hits_vs_usage": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "wr_missed_outside_top20": 31,
+    "rb_missed_outside_top20": 19,
+    "weekly_ppr_rmse": [
+     5.268,
+     6.291,
+     5.499,
+     5.813,
+     5.46,
+     5.494
+    ],
+    "ppr_rmse": 5.6375,
+    "weekly_hits": [
+     3,
+     4,
+     3,
+     6,
+     1,
+     5
+    ]
+   },
+   "def_injury_boost": {
+    "hits": 23,
+    "calls": 60,
+    "top10_precision": 0.383,
+    "hits_vs_usage": 1,
+    "ci95": [
+     0.0,
+     3.0
+    ],
+    "wr_missed_outside_top20": 32,
+    "rb_missed_outside_top20": 17,
+    "weekly_ppr_rmse": [
+     5.267,
+     6.301,
+     5.516,
+     5.793,
+     5.481,
+     5.493
+    ],
+    "ppr_rmse": 5.6418,
+    "weekly_hits": [
+     4,
+     4,
+     3,
+     6,
+     1,
+     5
+    ]
+   },
+   "alignment_match": {
+    "hits": 25,
+    "calls": 60,
+    "top10_precision": 0.417,
+    "hits_vs_usage": 3,
+    "ci95": [
+     1.0,
+     5.0
+    ],
+    "wr_missed_outside_top20": 29,
+    "rb_missed_outside_top20": 17,
+    "weekly_ppr_rmse": [
+     5.257,
+     6.276,
+     5.5,
+     5.795,
+     5.471,
+     5.469
+    ],
+    "ppr_rmse": 5.6278,
+    "weekly_hits": [
+     3,
+     5,
+     4,
+     6,
+     1,
+     6
+    ]
+   },
+   "all_four": {
+    "hits": 29,
+    "calls": 60,
+    "top10_precision": 0.483,
+    "hits_vs_usage": 7,
+    "ci95": [
+     1.0,
+     13.0
+    ],
+    "wr_missed_outside_top20": 30,
+    "rb_missed_outside_top20": 16,
+    "weekly_ppr_rmse": [
+     5.011,
+     6.353,
+     5.219,
+     5.639,
+     5.319,
+     5.468
+    ],
+    "ppr_rmse": 5.5014,
+    "weekly_hits": [
+     5,
+     3,
+     5,
+     6,
+     4,
+     6
+    ]
+   },
+   "market_lines_only": {
+    "hits": 27,
+    "calls": 60,
+    "top10_precision": 0.45,
+    "hits_vs_usage": 5,
+    "ci95": [
+     1.0,
+     9.0
+    ],
+    "wr_missed_outside_top20": 29,
+    "rb_missed_outside_top20": 14,
+    "weekly_ppr_rmse": [
+     5.256,
+     6.239,
+     5.424,
+     5.764,
+     5.446,
+     5.479
+    ],
+    "ppr_rmse": 5.6014,
+    "weekly_hits": [
+     3,
+     6,
+     5,
+     7,
+     1,
+     5
+    ]
+   },
+   "market_props_only": {
+    "hits": 25,
+    "calls": 60,
+    "top10_precision": 0.417,
+    "hits_vs_usage": 3,
+    "ci95": [
+     -3.0,
+     9.0
+    ],
+    "wr_missed_outside_top20": 28,
+    "rb_missed_outside_top20": 16,
+    "weekly_ppr_rmse": [
+     4.998,
+     6.361,
+     5.259,
+     5.665,
+     5.301,
+     5.493
+    ],
+    "ppr_rmse": 5.5128,
+    "weekly_hits": [
+     5,
+     3,
+     4,
+     5,
+     3,
+     5
+    ]
+   },
+   "champion": {
+    "hits": 28,
+    "calls": 60,
+    "top10_precision": 0.467,
+    "hits_vs_usage": 6,
+    "ci95": [
+     2.0,
+     10.0
+    ],
+    "wr_missed_outside_top20": 28,
+    "rb_missed_outside_top20": 15,
+    "weekly_ppr_rmse": [
+     5.303,
+     6.161,
+     5.436,
+     5.717,
+     5.406,
+     5.407
+    ],
+    "ppr_rmse": 5.5719,
+    "weekly_hits": [
+     3,
+     6,
+     5,
+     8,
+     1,
+     5
+    ]
+   },
+   "champion+market_edge": {
+    "hits": 28,
+    "calls": 60,
+    "top10_precision": 0.467,
+    "hits_vs_usage": 6,
+    "ci95": [
+     0.0,
+     12.0
+    ],
+    "wr_missed_outside_top20": 27,
+    "rb_missed_outside_top20": 18,
+    "weekly_ppr_rmse": [
+     5.035,
+     6.309,
+     5.268,
+     5.657,
+     5.323,
+     5.45
+    ],
+    "ppr_rmse": 5.5069,
+    "weekly_hits": [
+     4,
+     3,
+     5,
+     6,
+     4,
+     6
+    ]
+   },
+   "champion+drive_starve_lift": {
+    "hits": 29,
+    "calls": 60,
+    "top10_precision": 0.483,
+    "hits_vs_usage": 7,
+    "ci95": [
+     4.0,
+     10.0
+    ],
+    "wr_missed_outside_top20": 27,
+    "rb_missed_outside_top20": 15,
+    "weekly_ppr_rmse": [
+     5.306,
+     6.169,
+     5.437,
+     5.715,
+     5.408,
+     5.405
+    ],
+    "ppr_rmse": 5.5733,
+    "weekly_hits": [
+     3,
+     5,
+     5,
+     8,
+     2,
+     6
+    ]
+   },
+   "champion+def_injury_boost": {
+    "hits": 31,
+    "calls": 60,
+    "top10_precision": 0.517,
+    "hits_vs_usage": 9,
+    "ci95": [
+     7.0,
+     11.0
+    ],
+    "wr_missed_outside_top20": 27,
+    "rb_missed_outside_top20": 15,
+    "weekly_ppr_rmse": [
+     5.308,
+     6.175,
+     5.445,
+     5.694,
+     5.425,
+     5.406
+    ],
+    "ppr_rmse": 5.5755,
+    "weekly_hits": [
+     4,
+     6,
+     5,
+     8,
+     2,
+     6
+    ]
+   },
+   "champion+alignment_match": {
+    "hits": 29,
+    "calls": 60,
+    "top10_precision": 0.483,
+    "hits_vs_usage": 7,
+    "ci95": [
+     4.0,
+     10.0
+    ],
+    "wr_missed_outside_top20": 28,
+    "rb_missed_outside_top20": 14,
+    "weekly_ppr_rmse": [
+     5.303,
+     6.16,
+     5.438,
+     5.711,
+     5.408,
+     5.4
+    ],
+    "ppr_rmse": 5.57,
+    "weekly_hits": [
+     4,
+     6,
+     5,
+     7,
+     2,
+     5
+    ]
+   },
+   "champion+all_four": {
+    "hits": 27,
+    "calls": 60,
+    "top10_precision": 0.45,
+    "hits_vs_usage": 5,
+    "ci95": [
+     -1.0,
+     10.0
+    ],
+    "wr_missed_outside_top20": 30,
+    "rb_missed_outside_top20": 17,
+    "weekly_ppr_rmse": [
+     5.05,
+     6.329,
+     5.272,
+     5.634,
+     5.348,
+     5.443
+    ],
+    "ppr_rmse": 5.5127,
+    "weekly_hits": [
+     5,
+     3,
+     5,
+     6,
+     3,
+     5
+    ]
+   },
+   "_coverage": {
+    "prop_rows_with_line": 0.5511964385086255,
+    "def_injury_rows_nonzero": 0.17223149693934334
+   },
+   "_base_mean_rmse": {
+    "ppr": 5.582,
+    "rec_yds": 23.012,
+    "rush_yds": 14.414
+   }
+  }
+ }
+}
