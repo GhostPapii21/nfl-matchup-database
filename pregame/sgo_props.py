@@ -22,7 +22,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,12 +30,14 @@ OUT = ROOT / "pregame" / "direct_lines" / "sgo"
 BASE = "https://api.sportsgameodds.com/v2/events"
 BOOKS = {"draftkings", "betmgm", "fanduel", "caesars", "williamhill"}
 # SportsGameOdds statID -> our market name (the names odds_history already uses)
-STAT = {"receiving_yards": "receiving_yards", "rushing_yards": "rushing_yards", "receptions": "receptions",
+STAT = {"receiving_yards": "receiving_yards", "rushing_yards": "rushing_yards",
+        "receiving_receptions": "receptions", "rushing+receiving_yards": "rush_rec_yards",
         "passing_yards": "passing_yards", "receiving_rushing_yards": "rush_rec_yards",
         "rushing_receiving_yards": "rush_rec_yards", "touchdowns": "anytime_td",
         "receiving_touchdowns": "receiving_tds", "rushing_touchdowns": "rushing_tds"}
 TEAM_FIX = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
 MAX_PAGES = 6
+WINDOW_DAYS = 9      # only games starting within 9 days: keeps the free plan's 2,500 objects a month in budget
 PAUSE = 7.0          # free plan: 10 requests a minute
 
 
@@ -84,7 +86,7 @@ def parse_event(ev: dict) -> list[dict]:
         if not market or o.get("periodID") != "game" or ent in ("home", "away", "all"):
             continue
         bet, side = o.get("betTypeID"), o.get("sideID")
-        if bet not in ("ou", "yn"):
+        if bet not in ("ou", "yn") or (bet == "yn" and stat != "touchdowns"):
             continue
         pname = (players.get(ent) or {}).get("name") or ent
         for book, b in (o.get("byBookmaker") or {}).items():
@@ -139,7 +141,8 @@ def main() -> int:
     stamp = now.replace(":", "").replace("-", "")[:15] + "Z"
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     params = {"leagueID": "NFL", "oddsAvailable": "true", "includeAltLines": "true", "includeOpenCloseOdds": "true",
-              "bookmakerID": ",".join(sorted(BOOKS)), "limit": "10"}
+              "bookmakerID": ",".join(sorted(BOOKS)), "limit": "10",
+              "startsBefore": (datetime.now(timezone.utc) + timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")}
     events, fetch, cursor, quota = [], [], None, {}
     for page in range(MAX_PAGES):
         q = dict(params, **({"cursor": cursor} if cursor else {}))
