@@ -1,0 +1,101 @@
+{
+  "schema": "research_intake_not_native_ledger",
+  "intake_version": 1,
+  "created_at": "2026-12-15T20:10:00Z",
+  "available_at": "2026-12-15T20:10:00Z",
+  "source": "research/receiver_seesaw_2026-12-15/zones.py (Rico's field-zone method, 2026-12-15 19:32Z).",
+  "status": "research_only",
+  "numeric_weight": 0,
+  "policy": "Recall-only, weight 0. Zone = throw location from play-by-play, not receiver alignment. Nothing here passed a held-out test at 95%.",
+  "lessons": [
+    {
+      "id": "RZ-2026-12-15-01",
+      "category": "zone_match_receiver_selection",
+      "mechanism": "A receiver whose prior throw-zone mix (short/deep x left/middle/right) overlaps the zones the opponent leaks (opponent-adjusted YPT, prior weeks) gains yards over his own baseline.",
+      "evidence": "Walk-forward, priors only. Dev 2024-25 n=3,420 receiver-games: corr 0.022 (CI -0.013..0.063); pick test (best-match of team's top 3 vs others) +-0.2 yds, wins 48.4% (n=865). Held-out 2026 n=1,136: corr 0.046 (CI -0.018..0.111); pick +0.6 yds, wins 48.5% (n=301). SF 2026: best-match receiver led SF in yards in 6 of 8 multi-receiver games (small n).",
+      "applicability": "WR/TE with >=15 prior targets in >=3 games.",
+      "supporting_cases": [
+        "2026_12_SEA_SF Samuel",
+        "2026_13_NYG_SF Allen",
+        "2026_14_LA_SF Samuel"
+      ],
+      "contradicting_cases": [
+        "2026_10_DAL_SF (Samuel top match, 3rd in yards)",
+        "2026_11_MIN_SF (Samuel top match, 4th; Evans 109)",
+        "league pick test ~coin flip in dev and held-out"
+      ],
+      "validation_status": "not_supported_held_out",
+      "recall": "Zone-match does not pick the best receiver out of sample (about 48% vs a coin flip). Use it as a description, not a pick.",
+      "version": 1,
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "evidence_sources": [
+        "research/receiver_seesaw_2026-12-15/out/zones/zones.json",
+        "research/receiver_seesaw_2026-12-15/out/zones/sf_match_vs_outcome_2026.csv",
+        "research/receiver_seesaw_2026-12-15/out/zones/lac_defense_zones_wk1_14.csv"
+      ]
+    },
+    {
+      "id": "RZ-2026-12-15-02",
+      "category": "vertical_threat_vs_deep_vulnerable_defense",
+      "mechanism": "Deep-heavy receivers (>=30% of prior targets deep) beat their baseline more against the most deep-vulnerable third of defenses (opponent-adjusted deep YPT, prior weeks).",
+      "evidence": "Dev 2024-25: +1.5 yds vs other defenses (CI -2.9..5.8, n=315 vs 593). Held-out 2026: +5.9 yds (CI -2.3..14.4, n=112 vs 212). Same direction both windows, neither excludes zero. SF Evans 2026: yards over baseline correlated 0.80 with opponent deep vulnerability over 7 games (wk12-14 his three worst games came vs his three most deep-strong opponents; wk12 was Mac Jones).",
+      "applicability": "Deep-heavy WR/TE; LAC ranks 3rd of 32 most deep-vulnerable (opponent-adjusted, wk1-14) but last 5 games deep-left 7.0 YPT on 5 targets.",
+      "supporting_cases": [
+        "2026_11_MIN_SF Evans +39",
+        "2026_06_WAS_SF Evans +29",
+        "held-out 2026 direction"
+      ],
+      "contradicting_cases": [
+        "CI includes zero in both windows",
+        "Evans wk12-14 slump confounded by Mac Jones start and Samuel's return"
+      ],
+      "validation_status": "directional_unproven",
+      "recall": "Lean, not a weight: deep-heavy receivers have done somewhat better vs deep-leaky defenses, but the effect is not significant. LAC is deep-leaky, which points to Evans as the best zone fit; do not size on it.",
+      "version": 1,
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "evidence_sources": [
+        "research/receiver_seesaw_2026-12-15/out/zones/zones.json",
+        "research/receiver_seesaw_2026-12-15/out/zones/sf_match_vs_outcome_2026.csv",
+        "research/receiver_seesaw_2026-12-15/out/zones/lac_defense_zones_wk1_14.csv"
+      ]
+    },
+    {
+      "id": "RZ-2026-12-15-03",
+      "category": "qb_zone_tendency",
+      "mechanism": "Purdy's last 7 starts: 84% short (short left 35%, short right 32%, short middle 17%), 16% deep vs league 19%; deep right only 2.9% of throws vs 7.6% league. LAC's deep right is its 7th-worst cell (15.2 YPT), so the LAC weakness sits where Purdy throws least.",
+      "evidence": "nflverse pbp pass_length x pass_location, 204 Purdy targets wk6,7,9,10,11,13,14; LAC 380 targets allowed wk1-14.",
+      "applicability": "SF@LAC wk15.",
+      "supporting_cases": [],
+      "contradicting_cases": [],
+      "validation_status": "descriptive_only",
+      "recall": "Purdy lives short left/right; LAC is average-to-good short (short middle 22nd worst = a strength) and leaky deep middle/right.",
+      "version": 1,
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "evidence_sources": [
+        "research/receiver_seesaw_2026-12-15/out/zones/zones.json",
+        "research/receiver_seesaw_2026-12-15/out/zones/sf_match_vs_outcome_2026.csv",
+        "research/receiver_seesaw_2026-12-15/out/zones/lac_defense_zones_wk1_14.csv"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "game_id": "2026_15_SF_LAC",
+      "mandatory": true,
+      "text": "Zone method (research only, weight 0): LAC leaks deep middle/deep right (adj ranks 4 and 7 of 32; 3rd most deep-vulnerable overall), strong short middle. Purdy throws 84% short and rarely deep right. Evans is the only SF receiver with a deep mix (35%) and the best zone fit; vertical-vs-deep-leaky effect +5.9 yds held-out but CI includes zero. Zone-match picks are a coin flip league-wide. See research/receiver_seesaw_2026-12-15/README.md (Zone method)."
+    }
+  ]
+}

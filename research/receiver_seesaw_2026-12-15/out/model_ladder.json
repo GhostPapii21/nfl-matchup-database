@@ -1,0 +1,170 @@
+{
+ "M0_baseline_usage": {
+  "features": [
+   "prior_share"
+  ],
+  "coef": {
+   "const": 0.0118,
+   "prior_share": 0.9204
+  },
+  "n_dev": 5255,
+  "n_eval": 1905,
+  "eval_targets_mae": 1.8036,
+  "delta_vs_M0": 0.0,
+  "delta_ci95": [
+   0.0,
+   0.0
+  ],
+  "improves_held_out": false
+ },
+ "M1_usage+alignment_route_proxy": {
+  "features": [
+   "prior_share",
+   "compat",
+   "pc"
+  ],
+  "coef": {
+   "const": 0.0117,
+   "prior_share": 0.9208,
+   "compat": 0.0436,
+   "pc": -0.19
+  },
+  "n_dev": 5255,
+  "n_eval": 1905,
+  "eval_targets_mae": 1.8038,
+  "delta_vs_M0": 0.0003,
+  "delta_ci95": [
+   -0.0016,
+   0.0021
+  ],
+  "improves_held_out": false
+ },
+ "M3_usage+personnel": {
+  "features": [
+   "prior_share",
+   "vacated",
+   "pv"
+  ],
+  "coef": {
+   "const": 0.0058,
+   "prior_share": 0.9376,
+   "vacated": 0.106,
+   "pv": -0.2275
+  },
+  "n_dev": 5255,
+  "n_eval": 1905,
+  "eval_targets_mae": 1.7959,
+  "delta_vs_M0": -0.0077,
+  "delta_ci95": [
+   -0.0136,
+   -0.0017
+  ],
+  "improves_held_out": true
+ },
+ "M4_usage+injury_recovery": {
+  "features": [
+   "prior_share",
+   "q_flag",
+   "pq",
+   "returning",
+   "pr",
+   "ps"
+  ],
+  "coef": {
+   "const": 0.0117,
+   "prior_share": 0.9256,
+   "q_flag": 0.0077,
+   "pq": -0.0876,
+   "returning": -0.0002,
+   "pr": -0.1683,
+   "ps": 0.6199
+  },
+  "n_dev": 5255,
+  "n_eval": 1905,
+  "eval_targets_mae": 1.8057,
+  "delta_vs_M0": 0.0022,
+  "delta_ci95": [
+   -0.0056,
+   0.0107
+  ],
+  "improves_held_out": false
+ },
+ "M5_full_interaction": {
+  "features": [
+   "prior_share",
+   "compat",
+   "pc",
+   "vacated",
+   "pv",
+   "q_flag",
+   "pq",
+   "returning",
+   "pr",
+   "ps"
+  ],
+  "coef": {
+   "const": 0.0055,
+   "prior_share": 0.9436,
+   "compat": 0.0441,
+   "pc": -0.2032,
+   "vacated": 0.11,
+   "pv": -0.247,
+   "q_flag": 0.0078,
+   "pq": -0.0888,
+   "returning": -0.006,
+   "pr": -0.1467,
+   "ps": 0.6108
+  },
+  "n_dev": 5255,
+  "n_eval": 1905,
+  "eval_targets_mae": 1.7984,
+  "delta_vs_M0": -0.0051,
+  "delta_ci95": [
+   -0.0144,
+   0.005
+  ],
+  "improves_held_out": false
+ },
+ "M5_coef_ci95_dev": {
+  "prior_share": [
+   0.9082,
+   0.9837
+  ],
+  "compat": [
+   -0.0319,
+   0.122
+  ],
+  "pc": [
+   -0.7606,
+   0.3764
+  ],
+  "vacated": [
+   0.0633,
+   0.1644
+  ],
+  "pv": [
+   -0.6303,
+   0.0962
+  ],
+  "q_flag": [
+   -0.0264,
+   0.0463
+  ],
+  "pq": [
+   -0.336,
+   0.1121
+  ],
+  "returning": [
+   -0.0319,
+   0.0203
+  ],
+  "pr": [
+   -0.3281,
+   0.0491
+  ],
+  "ps": [
+   -0.3118,
+   0.721
+  ]
+ }
+}

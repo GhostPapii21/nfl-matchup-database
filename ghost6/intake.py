@@ -32,6 +32,59 @@ KNOWN_INTAKES = [
 ]
 
 
+# Research-intake files committed to the working tree (not on a side branch). Each must carry the intake schema
+# and its own ``available_at``; lessons keep their structured fields and are stored quarantined with weight 0.
+LOCAL_INTAKE_DIR = ROOT / "research" / "learning_memory" / "research_intake"
+
+
+def local_intake_lessons(doc: dict, *, source_ref: str) -> list[tuple]:
+    """Records for one local intake file: every lesson as an ``external_lesson`` (weight 0, quarantined)."""
+    available_at = doc["available_at"]
+    mandatory_teams = set()
+    for n in doc.get("notes") or []:
+        if n.get("mandatory"):
+            mandatory_teams |= set(n.get("teams") or [])
+    items = []
+    for les in doc.get("lessons") or []:
+        teams = sorted(set(les.get("teams") or []) or set(teams_in(f"{les.get('evidence')} {les.get('mechanism')}")))
+        body = {"intake_id": les.get("id"), "lesson_id": les.get("id"), "version": les.get("version", 1),
+                "category": les.get("category"), "mechanism": les.get("mechanism"),
+                "supporting_evidence": les.get("evidence"), "evidence_sources": les.get("evidence_sources") or [],
+                "applicability": les.get("applicability"), "supporting_cases": les.get("supporting_cases") or [],
+                "contradicting_cases": les.get("contradicting_cases") or [], "recall_instruction": les.get("recall"),
+                "teams": teams, "scope": {"teams": teams},
+                "validation_status": les.get("validation_status") or "unvalidated_recall_only",
+                "activation_status": "quarantined", "numeric_weight": 0,
+                "mandatory_recall": bool(mandatory_teams & set(teams)),
+                "available_at": available_at, "source_ref": source_ref, "content_hash": content_hash(les)}
+        items.append(("external_lesson", f"intake:{les.get('id')}:v{les.get('version', 1)}", body, available_at))
+    items.append(("external_evidence", f"intake_file:{source_ref}",
+                  {"source_ref": source_ref, "content_hash": content_hash(doc), "status": doc.get("status"),
+                   "numeric_weight": 0, "document": doc}, available_at))
+    return items
+
+
+def ingest_local_intakes(store, directory: Path | None = None) -> dict:
+    """Ingest committed research-intake files (schema ``research_intake_not_native_ledger`` with ``available_at``)."""
+    directory = Path(directory or LOCAL_INTAKE_DIR)
+    report = {"files": [], "records_created": 0, "records_known": 0}
+    for f in sorted(directory.glob("*.json")):
+        doc = json.loads(f.read_text())
+        if doc.get("schema") != INTAKE_SCHEMA or not doc.get("available_at"):
+            continue      # other intake formats (e.g. research_intake_reconciled_v1) are read by engines/matchup_recall
+        try:
+            ref = f.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            ref = f.name
+        items = local_intake_lessons(doc, source_ref=ref)
+        written = store.put_many(items)
+        created = sum(w["created"] for w in written)
+        report["files"].append({"path": ref, "items": len(items), "created": created})
+        report["records_created"] += created
+        report["records_known"] += len(items) - created
+    return report
+
+
 def read_git_file(ref: str, path: str) -> dict | None:
     r = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, text=True, timeout=30)
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
@@ -258,6 +311,10 @@ def ingest_known_intakes(store) -> dict:
         report["records_created"] += entry["created"]
         report["records_known"] += len(items) - entry["created"]
         report["files"].append(entry)
+    local = ingest_local_intakes(store)
+    report["files"] += local["files"]
+    report["records_created"] += local["records_created"]
+    report["records_known"] += local["records_known"]
     reconciled = ingest_reconciled_intakes(store)
     report["reconciled"] = reconciled
     report["records_created"] += reconciled["records_created"]
