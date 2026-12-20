@@ -337,6 +337,8 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
         EB.attach_book_edges(engines, sides)   # engine range vs every book's main line (needs book_lines above)
     except Exception as e:  # noqa: BLE001 - the board renders without the engine check
         engines = {"error": f"{type(e).__name__}: {e}"[:200]}
+    from dashboard import operational_status
+    operational = operational_status.load(g["game_id"])
     alerts = X.nws_alerts(home, g.get("roof"), offline=offline, fetch_json=_get_json)
     return _clean({
         "schema": "game-board/1",
@@ -347,6 +349,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
         "h2h": X.head_to_head(games, data, grow, pk, rosters),
         "game_bets": game_bets,
         "engines": engines,
+        "operational_status": operational,
         "sides": sides,
         "teams": {t: {"name": X.TEAM_NAMES.get(t, t), "roster_moves": ex_team[t]["roster_moves"], "window": ex_team[t]["window"],
                       "depth_chart": ex_team[t]["depth_chart"],

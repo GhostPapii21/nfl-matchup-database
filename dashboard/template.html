@@ -630,9 +630,34 @@ const BOARD = /*__BOARD_DATA__*/null;
     const lv = (st) => /^AUTO/.test(st) ? "good" : /PARTIAL|PENDING|NOT_YET/.test(st) ? "warn" : "bad";
     return `<div class="card"><h4>Data checklist</h4><div class="sub">The 15-phase ledger from the packet: what is filled and what is still missing</div><ul class="list">${P.map((p) => `<li>${lvlDot(lv(p.status))}<span><b>${p.phase}. ${esc(p.name)}</b> <span class="note">${esc(p.status)}${p.detail ? " · " + esc(p.detail) : ""}</span></span></li>`).join("")}</ul></div>`;
   }
+  function operationalCard(g) {
+    const o = g.operational_status;
+    const names = {
+      data_collected: "Data collected", data_freshness_verified: "Data freshness verified",
+      learning_recall_completed: "Learning recall completed",
+      three_simulations_executed: "Three simulation families executed",
+      simulation_acceptance_passed: "Simulation acceptance passed",
+      market_coverage_completed: "Market coverage complete", intelligence_inputs: "Intelligence inputs verified"
+    };
+    if (!o) return '<div class="card"><h4>Operational evidence</h4><p class="empty">No operational receipt in this board.</p></div>';
+    const chips = Object.entries(names).map(([k, label]) => {
+      const state = (o.statuses || {})[k] || "MISSING";
+      return `<li>${lvlDot(state === "VERIFIED" ? "good" : state === "PARTIAL" ? "warn" : "bad")}<span>${esc(label)}: <b>${esc(state)}</b></span></li>`;
+    }).join("");
+    const coverage = Object.entries(o.markets || {}).map(([market, books]) => {
+      const lines = Object.entries(books).map(([book, evidence]) => {
+        const status = evidence.exact_pair_verified ? "exact pair" : evidence.freshness_verified ? "fresh, no pair"
+          : evidence.collected ? "collected, unverified" : "missing";
+        return esc(book) + ": " + status;
+      }).join(" · ");
+      return `<li><b>${esc(market.replaceAll("_", " "))}</b> <span>${lines}</span></li>`;
+    }).join("");
+    return `<div class="card"><h4>Operational evidence</h4><div class="sub">Research only · Production not ready</div><ul class="list">${chips}</ul><details><summary>Book coverage by market</summary><ul class="list">${coverage}</ul></details></div>`;
+  }
+
   function renderOverview(g) {
     const ks = sideKeys(g), s1 = g.sides[ks[0]], s2 = g.sides[ks[1]];
-    return `${gameBetsCard(g)}${bestBetsCard(g)}${watchCard(g)}${engineCard(g)}${oppLeadersCard(g)}<div class="grid two">${edgesCard(s1)}${edgesCard(s2)}</div>
+    return `${operationalCard(g)}${gameBetsCard(g)}${bestBetsCard(g)}${watchCard(g)}${engineCard(g)}${oppLeadersCard(g)}<div class="grid two">${edgesCard(s1)}${edgesCard(s2)}</div>
       <div class="grid two">${topReceiversCard(s1)}${topReceiversCard(s2)}</div>
       <div class="grid two">${targetsCard(s1)}${targetsCard(s2)}</div>
       <div class="grid two">${qbQuickCard(s1)}${qbQuickCard(s2)}</div>
