@@ -1,6 +1,6 @@
 # Game-day brief: NYJ at ARI (2026-12-20 16:05 ET)
 
-Made 2026-12-20T19:55:06+00:00 from the board built 2026-12-16T22:39:25+00:00. Projected score: ARI 19.5, NYJ 24.0. Spread (home) 4.5, total 43.5. Research only.
+Made 2026-12-20T20:07:01+00:00 from the board built 2026-12-16T22:39:25+00:00. Projected score: ARI 19.5, NYJ 24.0. Spread (home) 4.5, total 43.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 5.0 mph, rain chance up to 0% (forecast 2026-12-16T22:35:03+00:00).
