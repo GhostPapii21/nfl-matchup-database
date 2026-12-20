@@ -1,6 +1,6 @@
 # Game-day brief: DAL at LA (2026-12-20 16:25 ET)
 
-Made 2026-12-20T20:07:49+00:00 from the board built 2026-12-16T22:39:41+00:00. Projected score: LA 27.5, DAL 24.0. Spread (home) -3.5, total 51.5. Research only.
+Made 2026-12-20T20:22:11+00:00 from the board built 2026-12-16T22:39:41+00:00. Projected score: LA 27.5, DAL 24.0. Spread (home) -3.5, total 51.5. Research only.
 
 ## 1. Weather now
 Indoors.
