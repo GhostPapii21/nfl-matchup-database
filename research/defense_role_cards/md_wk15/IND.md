@@ -4,12 +4,12 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 76.0 | 3.5 | 52.8 | 59.5 |
-| WR2 | 64.8 | 22.8 | 39.5 | 41.9 |
-| WR3 | 13.8 | -6.7 | 37.4 | 25.5 |
-| TE1 | 12.4 | -22.6 | 28.9 | 33.4 |
+| WR1 | 76.0 | 3.5 | 52.8 | 59.8 |
+| WR2 | 64.8 | 22.8 | 39.5 | 42.3 |
+| WR3 | 13.8 | -6.7 | 37.4 | 25.4 |
+| TE1 | 12.4 | -22.6 | 28.9 | 33.3 |
 | TE2 | 12.6 | 1.8 | 10.7 | 12.9 |
-| RB1 | 19.4 | 9.9 | 28.4 | 18.2 |
+| RB1 | 19.4 | 9.9 | 28.4 | 18.3 |
 | RB2 | 2.6 | -1.7 | 5.6 | 9.4 |
 
 RB room last 5: 103.4 rush + 22.0 rec = 125.4 per game (5 games).

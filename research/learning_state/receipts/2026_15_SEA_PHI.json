@@ -1,6 +1,6 @@
 {
  "game_id": "2026_15_SEA_PHI",
- "written_at": "2026-12-20T03:35:59Z",
+ "written_at": "2026-12-20T09:45:38Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
@@ -9,14 +9,17 @@
  "projection_review_complete": true,
  "forecast_records_available": 0,
  "forecast_records_graded": 0,
- "breakdown_written": false,
+ "breakdown_written": true,
  "defense_role_cards_updated": true,
  "usage_reliance_updated": true,
  "official_video_discovered": false,
  "visual_video_processing_completed": false,
  "film_comprehension_verified": false,
- "film_status": "NOT_STARTED",
- "film_missing_credentials": null,
+ "film_status": "PENDING_NO_CREDENTIAL",
+ "film_missing_credentials": [
+  "GEMINI_API_KEY",
+  "YOUTUBE_API_KEY"
+ ],
  "external_analyst_film": null,
  "external_analyst_film_verified": false,
  "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
@@ -24,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-20T03:35:09Z",
+  "at": "2026-12-20T09:44:01Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-20T02:24:44Z had 101 lessons / 45 games; restored 101 / 45",
+  "restart_persistence": "PASS: my last save 2026-12-20T03:35:59Z had 101 lessons / 45 games; restored 101 / 45",
   "render_to_github": "PASS: read render's save from 2026-12-19T12:02:00Z (101 lessons, 45 games)"
  },
  "projection_ready": false,
@@ -39,7 +42,6 @@
  },
  "outstanding_evidence_gaps": [
   "projections_graded",
-  "breakdown_written",
   "official_video_discovered",
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -48,20 +50,20 @@
   "projection_ready",
   "production_ready"
  ],
- "statistical_learning_status": "PARTIAL",
+ "statistical_learning_status": "STATS_COMPLETE",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "80f188cda359b76a71b428ee2844a8510d67d48715eda7c4f100f7cc04b8d361",
-   "42059123c8ab2c0ce56ad5ee3b372351a5c488fddab9fb622a70931531264c11"
+   "5e8645da8fe430c0d97105538e715fc944cbd0177032663c121dda564a191934",
+   "075a2c8d6c12346a500602b2d8ad08b3e28aaca0ce31fa5052335810583485be"
   ],
-  "evidence_hash": "6af9935041941c03fd80883d2fb029bf25dfad24c0dc8a31eb00d88968b1fd1d",
-  "journal_digest": "3bf8c392e447108d5d8ab7f4fe0f9f1cff888b20f0775f5ef0ee39cc1943ad47",
+  "evidence_hash": "8e0222736edadf20702a86071a2b15a9fc13187c971591a8bf4b3e3dc77cbdd5",
+  "journal_digest": "393cf9f0bac3be12a49e4859a8c101fd84db8676dc11dd6f9430007d07a3d3f5",
   "available_at": "2026-12-20T02:24:17Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "PARTIAL"
+ "learning_status": "STATS_COMPLETE_FILM_PENDING"
 }
