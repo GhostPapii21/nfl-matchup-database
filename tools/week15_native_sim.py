@@ -32,6 +32,30 @@ def command(stage, game, dest, frozen, *, n, cutoff, forecast_at, seed):
         ["--keep", ""] if stage == "dooe" else [])
 
 
+def collect_ghost6(game, game_out, out, forecast_at, kickoff):
+    """Return separately verified Ghost6 pre-model recall, even on SIM refusal."""
+    from engines.autonomous_learning import stamp
+
+    path = game_out / "sim_v7" / "ghost6_recall" / f"{game}.json"
+    if not path.is_file():
+        return {"status": "MISSING"}
+    try:
+        from ghost6.core import content_hash
+        doc, sha = read(path)
+        rid = doc["receipt_id"]
+        if (doc.get("schema") != "ghost6-recall-receipt/1" or doc.get("game_id") != game
+                or doc.get("entrypoint") != "sim_v7.cli.run" or doc.get("projection_ready") is not False
+                or doc.get("silent_bypass") is not False or stamp(doc["as_of"]) != stamp(forecast_at)
+                or stamp(doc["kickoff"]) != stamp(kickoff) or not doc.get("state")
+                or rid != content_hash({k: v for k, v in doc.items() if k != "receipt_id"})):
+            raise ValueError("Ghost6 receipt scope, cutoff, readiness or digest mismatch")
+        return {"status": "VERIFIED", "path": str(path.relative_to(out.resolve())), "sha256": sha,
+                "state": doc["state"], "game_id": game, "entrypoint": doc["entrypoint"], "receipt_id": rid,
+                "teams": doc.get("teams"), "degraded": doc.get("degraded"), "blockers": doc.get("blockers")}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError) as exc:
+        return {"status": "REFUSED", "reason": str(exc)}
+
+
 def accepted_full(receipt):
     native = receipt.get("sim_v7_acceptance") or {}
     cells = native.get("primary_cells") or []
@@ -39,6 +63,7 @@ def accepted_full(receipt):
     evidenced = {(r["method"], r["scenario"]) for r in cells
                  if r.get("status") == "OK" and r.get("trial_count") == 100_000}
     return (receipt.get("completed_before_kickoff") is True
+            and (receipt.get("ghost6_recall") or {}).get("status") == "VERIFIED"
             and receipt.get("trials_requested") == 100_000
             and set(receipt["stages"]) == set(SUFFIX)
             and all(r.get("status") == "EXECUTED" and r.get("recall_verified") is True
@@ -184,6 +209,7 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_stat
                            recall_id=recall["recall_id"], recall_verified=True)
             except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as exc:
                 row["reason"] = str(exc)
+        receipt["ghost6_recall"] = collect_ghost6(game, game_out, out, forecast_at, kickoff)
         assert_state()
         success = all(r["status"] == "EXECUTED" for r in receipt["stages"].values())
         receipt["status"] = "EXECUTED_RESEARCH_ONLY" if success else "PARTIAL" if any(

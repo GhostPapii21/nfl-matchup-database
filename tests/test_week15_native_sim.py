@@ -39,6 +39,7 @@ def test_acceptance_requires_all_native_cells_three_stage_recall_and_real_deadli
     cells = [{"method": m, "scenario": s, "trial_count": 100_000, "status": "OK"}
              for m in ("mc", "gr", "bias") for s in W.PRIMARY]
     r = {"completed_before_kickoff": True, "trials_requested": 100_000,
+         "ghost6_recall": {"status": "VERIFIED"},
          "stages": {s: {"status": "EXECUTED", "recall_verified": True} for s in W.SUFFIX},
          "sim_v7_acceptance": {"status": "EXECUTED", "primary_cells": cells}}
     assert W.accepted_full(r)
@@ -65,3 +66,21 @@ def test_restored_state_binds_bytes_and_refuses_other_changes(tmp_path, monkeypa
     monkeypatch.setattr(W.subprocess, "check_output", lambda *a, **kw: " M engines/sim_v7/cli.py\0")
     with pytest.raises(ValueError, match="non-allowlisted"):
         W.state_hashes(True)
+
+
+def test_ghost6_recall_is_separate_from_sim_artifact(tmp_path):
+    from ghost6.core import content_hash
+    game_dir = tmp_path / G
+    file = game_dir / "sim_v7" / "ghost6_recall" / f"{G}.json"
+    file.parent.mkdir(parents=True)
+    kickoff = "2026-12-20T18:00:00Z"
+    doc = {"schema": "ghost6-recall-receipt/1", "game_id": G, "entrypoint": "sim_v7.cli.run",
+           "projection_ready": False, "silent_bypass": False, "as_of": T, "kickoff": kickoff,
+           "state": "RESEARCH_ONLY"}
+    doc["receipt_id"] = content_hash(doc)
+    file.write_text(json.dumps(doc))
+    rec = W.collect_ghost6(G, game_dir, tmp_path, T, kickoff)
+    assert rec["status"] == "VERIFIED" and rec["state"] == "RESEARCH_ONLY" and rec["sha256"]
+    doc["state"] = "pretend"
+    file.write_text(json.dumps(doc))
+    assert W.collect_ghost6(G, game_dir, tmp_path, T, kickoff)["status"] == "REFUSED"
