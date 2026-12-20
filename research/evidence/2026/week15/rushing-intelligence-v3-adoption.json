@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "status": "approved_design_pending_implementation",
+  "scope": "all running backs and full game breakdowns",
+  "reference": "spatial-v3-ind-ten.json",
+  "required_views": [
+    "pregame_projection",
+    "postgame_actual",
+    "historical_defensive_vulnerability"
+  ],
+  "lanes": [
+    "left_end",
+    "left_tackle",
+    "left_guard",
+    "middle",
+    "right_guard",
+    "right_tackle",
+    "right_end"
+  ],
+  "personnel": [
+    "named offensive line",
+    "named defensive front",
+    "linebackers",
+    "ball carrier",
+    "quarterback"
+  ],
+  "metrics": [
+    "carries",
+    "yards",
+    "yards_per_carry",
+    "carry_share",
+    "net_yard_share",
+    "explosive_runs_10_plus",
+    "explosive_runs_20_plus",
+    "unmapped_residual"
+  ],
+  "historical_windows": [
+    "last_5",
+    "last_10",
+    "season"
+  ],
+  "projection_inputs": [
+    "player_lane_usage",
+    "opponent_lane_efficiency_allowed",
+    "offensive_line_availability",
+    "defensive_front_availability",
+    "game_script",
+    "committee_share",
+    "opponent_quality",
+    "sample_size"
+  ],
+  "learning": {
+    "compare_frozen_projection_to_actual": true,
+    "retain_evidence_and_cutoff": true,
+    "validate_repeatability": true,
+    "mandatory_recall_target": true
+  },
+  "gates": [
+    "official_box_score_reconciliation",
+    "no fabricated lane or defender attribution",
+    "pregame evidence cutoff",
+    "held_out_validation",
+    "integration_tests"
+  ],
+  "production_activation": false
+}
