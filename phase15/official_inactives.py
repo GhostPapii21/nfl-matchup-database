@@ -103,9 +103,35 @@ def published_utc(article_html: str) -> datetime | None:
     return None
 
 
+def _official_pipe_list(article_html: str, nickname: str) -> list[dict] | None:
+    """Explicit club-owned full list; None means the layout was not found."""
+    heading = re.compile(rf"Here is the full list of the {re.escape(nickname)}['’] inactives:", re.I)
+    # Inline advertising scripts can appear between consecutive list rows.
+    visible = re.sub(r"<(script|style)\b[^>]*>.*?</\1\s*>", "", article_html,
+                     flags=re.I | re.S)
+    lines = _lines(visible)
+    for i, line in enumerate(lines):
+        if not heading.fullmatch(line):
+            continue
+        items = []
+        for row in lines[i + 1:]:
+            jersey = re.fullmatch(r"(.+?)\s*\|\s*\d{1,2}", row)
+            match = ITEM.fullmatch(jersey.group(1)) if jersey else None
+            if not match:
+                break
+            items.append({"pos": match["pos"], "name": match["name"].strip(), "note": match["note"]})
+        if len(items) >= MIN_PLAYERS and len({p["name"] for p in items}) == len(items):
+            return items
+        return []
+    return None
+
+
 def parse_inactives(article_html: str, nickname: str) -> list[dict]:
     """Players from <li> items. When the article has per-team headings ('GIANTS INACTIVES'), only the section
     under this club's heading is used; otherwise every matching item (club articles list only their own team)."""
+    explicit = _official_pipe_list(article_html, nickname)
+    if explicit is not None:
+        return explicit
     heads = [h for h in re.finditer(r"<(h\d|p|strong)[^>]*>([^<]*INACTIVES[^<]*)</\1>", article_html, flags=re.I)
              if re.fullmatch(r"\s*[\w.' ]+\s+INACTIVES\s*", _text(h.group(2)), flags=re.I)]
     if len(heads) >= 2:
@@ -209,6 +235,9 @@ def _names_in(unit: str, names: list[str]) -> list[str]:
 def parse_roster_checked(article_html: str, team_full: str, names: list[str]) -> tuple[list[dict], str]:
     """(players, method). List layout first (numbered lines under this club's full name), then sentences that say
     inactive / deactivated / healthy scratch / emergency third QB. Every name must be on the club's roster."""
+    explicit = _official_pipe_list(article_html, team_full.rsplit(maxsplit=1)[-1])
+    if explicit is not None:
+        return (explicit, "explicit club full inactives list") if explicit else ([], "")
     lines = _lines(article_html)
     nums = [i for i, x in enumerate(lines) if NUM_LINE.match(x)]
     if len(nums) >= MIN_PLAYERS:

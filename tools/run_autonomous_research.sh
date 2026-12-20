@@ -34,11 +34,37 @@ PY
   if [ "$SLATE_GAMES" = "0" ]; then echo "REFRESH_NO_GAMES_TODAY slate=$SLATE"; refresh=0; fi
 fi
 if test -f "$OUT/refresh.json"; then cat "$OUT/refresh.json"; fi
+native=0
+if [ -n "${GHOST6_NATIVE_PLAN:-}" ]; then
+  if [ -z "${GHOST6_NATIVE_PLAN_SHA256:-}" ] || [ -z "${GHOST6_NATIVE_OUT:-}" ]; then
+    echo "NATIVE_STATUS=REFUSED_MISSING_PIN_OR_RETAINED_OUTPUT"
+    native=8
+  else
+    python -m tools.run_week15_native_plan --plan "$GHOST6_NATIVE_PLAN" \
+      --plan-sha256 "$GHOST6_NATIVE_PLAN_SHA256" --out "$GHOST6_NATIVE_OUT"
+    native=$?
+    if [ -f "$GHOST6_NATIVE_OUT/native_plan_receipt.json" ]; then
+      export GHOST6_OPERATIONAL_EVIDENCE_DIR="$GHOST6_NATIVE_OUT"
+    fi
+    echo "NATIVE_EXIT=$native"
+  fi
+else
+  echo "NATIVE_STATUS=NOT_CONFIGURED"
+fi
 mkdir -p "$OUT/sim"
 python -m tools.autonomous_engine_adapters --slate "$SLATE" --sim-dir "$OUT/sim" --out "$OUT/audit.json" || exit 3
 python - "$OUT/audit.json" <<'PY'
 import json,sys
+from dashboard.operational_status import load
 d=json.load(open(sys.argv[1]))
-print(json.dumps({"market_games":len(d["markets"]),"books":sorted({b for g in d["markets"] for b in g.get("books_seen",[])}),"football":d["football"],"projection_ready":False}))
+ops = {}
+for item in d["football"]:
+    try:
+        board = load(item["game_id"])
+    except (ValueError, KeyError, TypeError):
+        continue
+    ops[item["game_id"]] = board["statuses"]
+print(json.dumps({"market_games":len(d["markets"]),"books":sorted({b for g in d["markets"] for b in g.get("books_seen",[])}),"football":d["football"],"operational_statuses":ops,"projection_ready":False}))
 PY
+if [ "$native" -ne 0 ]; then exit "$native"; fi
 exit "$refresh"
