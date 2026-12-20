@@ -23,3 +23,10 @@ native literal EXECUTED result for 9 exact 100,000-trial SIM V7 cells and all
 three native artifact verifications before real kickoff. Smoke success is
 never full acceptance. Model outputs and status are always research-only.
 This runner does not attest sportsbook freshness or official inactive status.
+
+For a hosted research worker that uses the existing durable-state restore
+script before modeling, pass `--allow-restored-state`. Only explicitly scoped
+state paths may differ from Git; record their byte hashes before the first
+launch and reject drift around every native stage. Source code, schedule and
+board changes still cause refusal. This opt-in does not attest the external
+storage or imply that an inactive report was consumed by the native board.

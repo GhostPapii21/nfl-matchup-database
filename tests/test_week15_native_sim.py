@@ -46,3 +46,22 @@ def test_acceptance_requires_all_native_cells_three_stage_recall_and_real_deadli
     assert not W.accepted_full(r | {"completed_before_kickoff": False})
     cells[-1]["status"] = "REFUSED_BIAS_NOT_CALIBRATED"
     assert not W.accepted_full(r)
+
+
+def test_restored_state_binds_bytes_and_refuses_other_changes(tmp_path, monkeypatch):
+    import pytest
+    monkeypatch.setattr(W, "ROOT", tmp_path)
+    name = "research/learning_memory/ledger.json"
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    path.write_text("{}")
+    monkeypatch.setattr(W.subprocess, "check_output", lambda *a, **kw: f" M {name}\0")
+    with pytest.raises(ValueError, match="non-allowlisted"):
+        W.state_hashes(False)
+    first = W.state_hashes(True)
+    assert first[name]
+    path.write_text('{"changed":true}')
+    assert W.state_hashes(True)[name] != first[name]
+    monkeypatch.setattr(W.subprocess, "check_output", lambda *a, **kw: " M engines/sim_v7/cli.py\0")
+    with pytest.raises(ValueError, match="non-allowlisted"):
+        W.state_hashes(True)

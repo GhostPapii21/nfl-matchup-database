@@ -47,7 +47,46 @@ def accepted_full(receipt):
             and len(cells) == len(wanted) and evidenced == wanted)
 
 
-def run(game, out, *, n, cutoff, forecast_at, seed, timeout):
+RESTORED_FILES = frozenset({
+    "research/learning_memory/ledger.json",
+    "learning/lessons_store/lessons_shadow.json",
+    "learning/lessons_store/registry_fits.json",
+    "research/learning_state/continuity.json",
+    "research/learning_state/game_states.json",
+    "research/ghost6_state/health/HEALTH.md",
+    "research/ghost6_state/health/health.json",
+})
+RESTORED_RECORD = re.compile(
+    r"research/(?:learning_state/receipts/20[0-9]{2}_[0-9]{2}_[A-Z0-9]{2,3}_[A-Z0-9]{2,3}\.json"
+    r"|ghost6_state/journal/[a-z0-9_-]+/20[0-9]{2}-[0-9]{2}\.jsonl)\Z"
+)
+
+
+def state_hashes(allow):
+    dirty = subprocess.check_output(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=no"],
+        cwd=ROOT, text=True, timeout=15)
+    paths = set()
+    for entry in filter(None, dirty.split("\0")):
+        status, path = entry[:2], entry[3:]
+        if (not allow or status not in {" M", "M ", "MM"}
+                or (path not in RESTORED_FILES and not RESTORED_RECORD.fullmatch(path))):
+            raise ValueError("tracked source or non-allowlisted data changed; refusing dispatch")
+        paths.add(path)
+    if allow:
+        # These are the only individually named restore outputs. Record their
+        # absence too, so a file appearing mid-run cannot alter the source.
+        paths |= RESTORED_FILES
+    hashes = {}
+    for name in sorted(paths):
+        path = ROOT / name
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError("restored state must be an ordinary file")
+        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    return hashes
+
+
+def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_state=False):
     from engines.autonomous_learning import stamp
 
     if not re.fullmatch(r"2026_15_[A-Z0-9]{2,3}_[A-Z0-9]{2,3}", game) or not 1 <= n <= 100_000:
@@ -72,10 +111,15 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout):
     try:
         receipt["code_revision"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=15).strip()
-        dirty = subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True, timeout=15)
-        if dirty or not re.fullmatch(r"[0-9a-f]{40}", receipt["code_revision"]):
-            raise ValueError("require exact clean tracked source revision")
+        if not re.fullmatch(r"[0-9a-f]{40}", receipt["code_revision"]):
+            raise ValueError("require exact tracked source revision")
+        recorded_state = receipt["restored_state_sha256"] = state_hashes(allow_restored_state)
+        receipt["allow_restored_state"] = allow_restored_state
+
+        def assert_state():
+            if state_hashes(allow_restored_state) != recorded_state:
+                raise ValueError("restored state changed during native orchestration")
+
         from sunday.kickoff import nfl_official_kickoff
         from engines.sim_v7.lesson_gate import validate_operational_board
         schedule = ROOT / "data/schedule/nfl_official_schedule_2026_15.json"
@@ -97,10 +141,12 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout):
                 continue
             dest.mkdir()
             try:
+                assert_state()
                 with (dest / "native.log").open("xb") as log:
                     subprocess.run(command(stage, game, dest, game_out / "sim_v7", n=n, cutoff=cutoff,
                                            forecast_at=forecast_at, seed=seed), cwd=ROOT, timeout=timeout,
                                    check=True, stdout=log, stderr=subprocess.STDOUT)
+                assert_state()
                 doc, sha = read(artifact)
                 meta, records = doc["meta"], doc["records"]
                 recall = meta["lesson_recall"]
@@ -138,6 +184,7 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout):
                            recall_id=recall["recall_id"], recall_verified=True)
             except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as exc:
                 row["reason"] = str(exc)
+        assert_state()
         success = all(r["status"] == "EXECUTED" for r in receipt["stages"].values())
         receipt["status"] = "EXECUTED_RESEARCH_ONLY" if success else "PARTIAL" if any(
             r["status"] == "EXECUTED" for r in receipt["stages"].values()) else "REFUSED"
@@ -161,6 +208,8 @@ def main(argv=None):
     p.add_argument("--n", type=int, default=100_000)
     p.add_argument("--seed", type=int, default=20261220)
     p.add_argument("--timeout", type=int, default=1200)
+    p.add_argument("--allow-restored-state", action="store_true",
+                   help="allow only audited restored state files; pin and recheck their hashes")
     try:
         report = run(**vars(p.parse_args(argv)))
     except (OSError, ValueError) as exc:
