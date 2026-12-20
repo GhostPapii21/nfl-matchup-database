@@ -1,0 +1,440 @@
+{
+ "game_id": "2026_15_JAX_HOU",
+ "made_utc": "2026-12-20T16:52:10+00:00",
+ "board_built_utc": "2026-12-16T22:38:23+00:00",
+ "game": {
+  "game_id": "2026_15_JAX_HOU",
+  "season": 2026,
+  "week": 15,
+  "away": "JAX",
+  "home": "HOU",
+  "date": "2026-12-20",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "HOU00",
+  "roof": null,
+  "surface": "astroturf",
+  "away_rest_days": 6,
+  "home_rest_days": 7,
+  "division_game": true,
+  "listed_qbs": {
+   "JAX": "Trevor Lawrence",
+   "HOU": "C.J. Stroud"
+  },
+  "coaches": {
+   "JAX": "Liam Coen",
+   "HOU": "DeMeco Ryans"
+  }
+ },
+ "implied_points": {
+  "HOU": 22.75,
+  "JAX": 19.75
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -3.0,
+  "total": 42.5,
+  "moneyline": {
+   "JAX": 131.0,
+   "HOU": -155.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 5.0,
+   "precip_pct_max": 29,
+   "retrieved_utc": "2026-12-16T22:34:49+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 10.0,
+   "precip_pct_max": 48,
+   "summary": "Chance Rain Showers"
+  },
+  "observed_now": {
+   "station": "KHOU",
+   "at": "2026-12-20T15:55:00+00:00",
+   "text": "Cloudy",
+   "wind_mph": 9.2
+  }
+ },
+ "inactives_used": {},
+ "availability": [],
+ "defenses": [
+  {
+   "defense": "HOU",
+   "man_rate": 0.139,
+   "zone_rate": 0.817,
+   "two_high_rate": 0.429,
+   "coverage_season": 2026,
+   "blitz_rate": 0.301,
+   "blitz_rank": 17,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 2,
+    "by_week": [
+     0.16,
+     0.22,
+     0.24,
+     0.14,
+     0.15,
+     0.4,
+     0.37,
+     0.21,
+     0.24
+    ],
+    "low": 0.14,
+    "high": 0.395,
+    "man_rate": 0.15,
+    "pressure_rate": 0.305,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 19,
+   "pass_yards_rank": 14,
+   "wr_rank": 17,
+   "te_rank": 16,
+   "rb_rush_rank": 21,
+   "separation": {
+    "vs_norm_yards": 0.09,
+    "rank": 22,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Derek Stingley Jr.",
+     "pos": "CB",
+     "yards": 430,
+     "targets": 40,
+     "grade": "target"
+    },
+    {
+     "player": "Calen Bullock",
+     "pos": "S",
+     "yards": 267,
+     "targets": 27,
+     "grade": "target"
+    },
+    {
+     "player": "Henry To'oTo'o",
+     "pos": "LB",
+     "yards": 226,
+     "targets": 23,
+     "grade": "target"
+    }
+   ]
+  },
+  {
+   "defense": "JAX",
+   "man_rate": 0.18,
+   "zone_rate": 0.766,
+   "two_high_rate": 0.534,
+   "coverage_season": 2026,
+   "blitz_rate": 0.351,
+   "blitz_rank": 9,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 3,
+    "by_week": [
+     0.23,
+     0.41,
+     0.14,
+     0.17,
+     0.36,
+     0.31,
+     0.27,
+     0.43,
+     0.28
+    ],
+    "low": 0.135,
+    "high": 0.429,
+    "man_rate": 0.223,
+    "pressure_rate": 0.298,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 23,
+   "pass_yards_rank": 5,
+   "wr_rank": 16,
+   "te_rank": 1,
+   "rb_rush_rank": 7,
+   "separation": {
+    "vs_norm_yards": 0.07,
+    "rank": 21,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Travis Hunter",
+     "pos": "WR",
+     "yards": 335,
+     "targets": 33,
+     "grade": "target"
+    },
+    {
+     "player": "Foyesade Oluokun",
+     "pos": "LB",
+     "yards": 234,
+     "targets": 28,
+     "grade": "target"
+    },
+    {
+     "player": "Montaric Brown",
+     "pos": "CB",
+     "yards": 144,
+     "targets": 28,
+     "grade": "avoid"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "JAX",
+   "player": "Bhayshul Tuten",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 65.5,
+   "side": "Under",
+   "p_model": 0.845,
+   "p_market": 0.5,
+   "p_blend": 0.7,
+   "rank_score": 0.67,
+   "model_shift_removed": 0.0,
+   "books": 3,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Xavier Hutchinson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.61,
+   "p_market": 0.567,
+   "p_blend": 0.588,
+   "rank_score": 0.588,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Nico Collins",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 64.5,
+   "side": "Under",
+   "p_model": 0.672,
+   "p_market": 0.5,
+   "p_blend": 0.589,
+   "rank_score": 0.559,
+   "model_shift_removed": 0.0,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.574,
+   "p_market": 0.531,
+   "p_blend": 0.552,
+   "rank_score": 0.552,
+   "model_shift_removed": -0.325,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Dalton Schultz",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 21.5,
+   "side": "Under",
+   "p_model": 0.643,
+   "p_market": 0.508,
+   "p_blend": 0.577,
+   "rank_score": 0.547,
+   "model_shift_removed": 0.0,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Woody Marks",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 40.5,
+   "side": "Over",
+   "p_model": 0.541,
+   "p_market": 0.5,
+   "p_blend": 0.521,
+   "rank_score": 0.521,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 32.5,
+   "side": "Under",
+   "p_model": 0.597,
+   "p_market": 0.5,
+   "p_blend": 0.549,
+   "rank_score": 0.519,
+   "model_shift_removed": 0.0,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Woody Marks",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.513,
+   "p_market": 0.577,
+   "p_blend": 0.545,
+   "rank_score": 0.515,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Marlin Klein",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.514,
+   "p_market": 0.573,
+   "p_blend": 0.544,
+   "rank_score": 0.514,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Tank Dell",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.508,
+   "p_market": 0.508,
+   "p_blend": 0.508,
+   "rank_score": 0.508,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Tank Dell",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 30.5,
+   "side": "Under",
+   "p_model": 0.581,
+   "p_market": 0.49,
+   "p_blend": 0.536,
+   "rank_score": 0.506,
+   "model_shift_removed": 0.0,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Xavier Hutchinson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 31.5,
+   "side": "Under",
+   "p_model": 0.556,
+   "p_market": 0.5,
+   "p_blend": 0.528,
+   "rank_score": 0.498,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Dalton Schultz",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.559,
+   "p_market": 0.472,
+   "p_blend": 0.516,
+   "rank_score": 0.486,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Nico Collins",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.568,
+   "p_market": 0.444,
+   "p_blend": 0.506,
+   "rank_score": 0.476,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "JAX",
+   "player": "Bhayshul Tuten",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 65.5,
+   "side": "Under",
+   "p_model": 0.845,
+   "p_market": 0.5,
+   "p_blend": 0.7,
+   "rank_score": 0.67,
+   "model_shift_removed": 0.0,
+   "books": 3,
+   "flags": []
+  },
+  {
+   "team": "HOU",
+   "player": "Xavier Hutchinson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.61,
+   "p_market": 0.567,
+   "p_blend": 0.588,
+   "rank_score": 0.588,
+   "model_shift_removed": -0.325,
+   "books": 5,
+   "flags": []
+  }
+ ]
+}
