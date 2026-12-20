@@ -1,0 +1,357 @@
+{
+ "game_id": "2026_15_MIA_GB",
+ "made_utc": "2026-12-20T17:06:51+00:00",
+ "board_built_utc": "2026-12-16T22:38:45+00:00",
+ "game": {
+  "game_id": "2026_15_MIA_GB",
+  "season": 2026,
+  "week": 15,
+  "away": "MIA",
+  "home": "GB",
+  "date": "2026-12-20",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "GNB00",
+  "roof": "outdoors",
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 7,
+  "division_game": false,
+  "listed_qbs": {
+   "MIA": "Kyle McCord",
+   "GB": "Jordan Love"
+  },
+  "coaches": {
+   "MIA": "Jeff Hafley",
+   "GB": "Matt LaFleur"
+  }
+ },
+ "implied_points": {
+  "GB": 28.0,
+  "MIA": 14.5
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": -13.5,
+  "total": 42.5,
+  "moneyline": {
+   "MIA": 600.0,
+   "GB": -890.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 12.0,
+   "precip_pct_max": 1,
+   "retrieved_utc": "2026-12-16T22:34:54+00:00"
+  },
+  "flag": "WORSE THAN THE BOARD: it is light rain at KGRB now; rain chance now 54% (board had 1%). Rain cuts receiver yards about 16% and 15+ mph wind about 8% (research/context_effects_2026-11-22): shade WR yards down; tight-end and running-back catches hold up better.",
+  "forecast_now": {
+   "wind_mph_max": 10.0,
+   "precip_pct_max": 54,
+   "summary": "Chance Light Rain"
+  },
+  "observed_now": {
+   "station": "KGRB",
+   "at": "2026-12-20T15:55:00+00:00",
+   "text": "Light Rain",
+   "wind_mph": 10.4
+  }
+ },
+ "inactives_used": {},
+ "availability": [],
+ "defenses": [
+  {
+   "defense": "GB",
+   "man_rate": 0.135,
+   "zone_rate": 0.784,
+   "two_high_rate": 0.602,
+   "coverage_season": 2026,
+   "blitz_rate": 0.379,
+   "blitz_rank": 5,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 4,
+    "by_week": [
+     0.3,
+     0.33,
+     0.24,
+     0.47,
+     0.17,
+     0.36,
+     0.3,
+     0.33,
+     0.43,
+     0.42
+    ],
+    "low": 0.17,
+    "high": 0.472,
+    "man_rate": 0.152,
+    "pressure_rate": 0.255,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 25,
+   "pass_yards_rank": 11,
+   "wr_rank": 21,
+   "te_rank": 8,
+   "rb_rush_rank": 31,
+   "separation": {
+    "vs_norm_yards": -0.05,
+    "rank": 12,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Keisean Nixon",
+     "pos": "CB",
+     "yards": 260,
+     "targets": 44,
+     "grade": "neutral"
+    },
+    {
+     "player": "Javon Bullard",
+     "pos": "S",
+     "yards": 184,
+     "targets": 34,
+     "grade": "neutral"
+    },
+    {
+     "player": "Brandon Cisse",
+     "pos": "CB",
+     "yards": 181,
+     "targets": 30,
+     "grade": "neutral"
+    }
+   ]
+  },
+  {
+   "defense": "MIA",
+   "man_rate": 0.137,
+   "zone_rate": 0.768,
+   "two_high_rate": 0.515,
+   "coverage_season": 2026,
+   "blitz_rate": 0.191,
+   "blitz_rank": 30,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 9,
+    "heavy_games": 0,
+    "by_week": [
+     0.26,
+     0.32,
+     0.12,
+     0.26,
+     0.24,
+     0.12,
+     0.08,
+     0.17,
+     0.12
+    ],
+    "low": 0.077,
+    "high": 0.32,
+    "man_rate": 0.138,
+    "pressure_rate": 0.286,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 14,
+   "pass_yards_rank": 13,
+   "wr_rank": 25,
+   "te_rank": 3,
+   "rb_rush_rank": 26,
+   "separation": {
+    "vs_norm_yards": 0.37,
+    "rank": 31,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Chris Johnson",
+     "pos": "CB",
+     "yards": 345,
+     "targets": 32,
+     "grade": "target"
+    },
+    {
+     "player": "Jacob Rodriguez",
+     "pos": "LB",
+     "yards": 268,
+     "targets": 37,
+     "grade": "neutral"
+    },
+    {
+     "player": "Julius Brents",
+     "pos": "CB",
+     "yards": 241,
+     "targets": 25,
+     "grade": "target"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 66.5,
+   "side": "Under",
+   "p_model": 0.806,
+   "p_market": 0.501,
+   "p_blend": 0.672,
+   "rank_score": 0.642,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Savion Williams",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.667,
+   "p_market": 0.519,
+   "p_blend": 0.595,
+   "rank_score": 0.565,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "Under",
+   "p_model": 0.572,
+   "p_market": 0.593,
+   "p_blend": 0.583,
+   "rank_score": 0.553,
+   "model_shift_removed": 0.0,
+   "books": 5,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Christian Watson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Over",
+   "p_model": 0.499,
+   "p_market": 0.563,
+   "p_blend": 0.531,
+   "rank_score": 0.531,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 5.5,
+   "side": "Under",
+   "p_model": 0.613,
+   "p_market": 0.492,
+   "p_blend": 0.553,
+   "rank_score": 0.523,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Christian Watson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 80.5,
+   "side": "Under",
+   "p_model": 0.576,
+   "p_market": 0.5,
+   "p_blend": 0.538,
+   "rank_score": 0.508,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 85.5,
+   "side": "Under",
+   "p_model": 0.564,
+   "p_market": 0.5,
+   "p_blend": 0.532,
+   "rank_score": 0.502,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  },
+  {
+   "team": "GB",
+   "player": "Savion Williams",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Under",
+   "p_model": 0.534,
+   "p_market": 0.497,
+   "p_blend": 0.516,
+   "rank_score": 0.486,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": [
+    "weather worse than the board: shade yards down"
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "team": "GB",
+   "player": "Josh Jacobs",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 66.5,
+   "side": "Under",
+   "p_model": 0.806,
+   "p_market": 0.501,
+   "p_blend": 0.672,
+   "rank_score": 0.642,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  },
+  {
+   "team": "GB",
+   "player": "Savion Williams",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.667,
+   "p_market": 0.519,
+   "p_blend": 0.595,
+   "rank_score": 0.565,
+   "model_shift_removed": 0.0,
+   "books": 6,
+   "flags": []
+  }
+ ]
+}
