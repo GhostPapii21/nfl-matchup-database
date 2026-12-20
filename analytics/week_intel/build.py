@@ -200,6 +200,7 @@ def main(argv=None) -> int:
         index.append({"game_id": row.game_id, "kickoff_utc": doc["game"]["kickoff_utc"], "as_of_utc": doc["as_of_utc"],
                       "file": os.path.basename(path), "leakage_pass": doc["leakage"]["pass"], "final": doc["game"]["final"]})
     write_flat(args.out, index)
+    write_summary(args.out, index)
     slate = {"schema": SCHEMA, "status": STATUS, "season": args.season, "week": args.week,
              "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "games": index, "blocked_by_recall": blocked, "quarter_score_crosscheck": data.quarter_crosscheck(),
@@ -243,6 +244,33 @@ def players_reconcile(contexts) -> dict | None:
         return None
     from analytics.week_intel import players
     return players.reconcile_gamebook(contexts["players"]["player_games"])
+
+
+def write_summary(out_dir: str, index: list[dict]) -> None:
+    """SLATE.md: one readable table per game (season windows unless noted). Context, not picks."""
+    L = ["# Week intel slate summary", "",
+         "Research context only. ATS/OU use each past game's nflverse reported close. Q2 is the second quarter alone. "
+         "None of these trends beat the closing line in held-out tests (see research/week_intel_2026-12-20/README.md).", ""]
+    for i in index:
+        doc = json.load(open(os.path.join(out_dir, i["file"])))
+        ms = doc["market_snapshot"]
+        L += [f"## {i['game_id']}  (kickoff {doc['game']['kickoff_utc'][:16]}Z, home line {ms['home_spread']}, total {ms['total']}, recall {doc['recall']['state']})", "",
+              "| Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for tm, b in doc["teams"].items():
+            w5, w10, ws = (b["scoring"]["windows"][k] for k in ("last5", "last10", "season"))
+            q5, qs = b["quarters"]["windows"]["last5"], b["quarters"]["windows"]["season"]
+            if not ws.get("n") or not qs.get("n") or not q5.get("n"):
+                L.append(f"| {tm} | insufficient history |  |  |  |  |  |  |  |  |  |")
+                continue
+            rec = lambda r: f"{r['w']}-{r['l']}-{r['p']}"
+            L.append(f"| {tm} | {w5['points_for_pg']}-{w5['points_against_pg']} | {w10['points_for_pg']}-{w10['points_against_pg']} | "
+                     f"{rec(ws['ats'])} | {ws['ou']['over']}-{ws['ou']['under']}-{ws['ou']['push']} | "
+                     f"{q5['q1']['pf_pg']}-{q5['q1']['pa_pg']} | {q5['q2']['pf_pg']}-{q5['q2']['pa_pg']} | {rec(qs['q2']['won'])} | "
+                     f"{rec(qs['first_half']['halftime'])} | {q5['first_half']['pf_pg']}-{q5['first_half']['pa_pg']} | "
+                     f"{qs['second_half']['adjustment_pg']} |")
+        L.append("")
+    open(os.path.join(out_dir, "SLATE.md"), "w").write("\n".join(L) + "\n")
 
 
 def write_flat(out_dir: str, index: list[dict]) -> None:
