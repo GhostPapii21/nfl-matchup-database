@@ -60,7 +60,63 @@ def _status(ok, partial=False):
     return "VERIFIED" if ok else ("PARTIAL" if partial else "MISSING")
 
 
-def load(game_id, evidence_root=None):
+def _descriptive_week_intel(path, game_id, expected_kickoff=None):
+    """Import bounded archived context; never confer market/forecast verification."""
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(2 * 1024 * 1024 + 1)
+        if len(raw) > 2 * 1024 * 1024:
+            return {"status": "REFUSED", "reason": "research artifact too large"}
+        doc = _object(json.loads(raw))
+    except FileNotFoundError:
+        return {"status": "MISSING"}
+    except (OSError, ValueError, UnicodeError):
+        return {"status": "REFUSED", "reason": "invalid Week Intelligence artifact"}
+    season, week, away, home = game_id.split("_")
+    game = _object(doc.get("game"))
+    teams, leak = _object(doc.get("teams")), _object(doc.get("leakage"))
+    if (doc.get("schema") != "week-intel/1"
+            or doc.get("status") != "RESEARCH_ONLY_NOT_BETTING_ADVICE"
+            or (game.get("game_id"), game.get("season"), game.get("week"),
+                game.get("away"), game.get("home")) != (game_id, int(season), int(week), away, home)
+            or type(game.get("final")) is not bool or set(teams) != {away, home}
+            or not all(isinstance(doc.get(k), dict) for k in ("market_snapshot", "provenance", "recall"))
+            or not isinstance(doc.get("missing_sources"), list)):
+        return {"status": "REFUSED", "reason": "Week Intelligence schema or game scope mismatch"}
+    as_of = _stamp(doc.get("as_of_utc"))
+    generated = _stamp(doc.get("generated_utc"))
+    kickoff = _stamp(game.get("kickoff_utc"))
+    if (not as_of or not generated or not kickoff or as_of > kickoff
+            or (expected_kickoff is not None and expected_kickoff != kickoff)
+            or leak.get("pass") is not True or leak.get("target_game_used") is not False
+            or leak.get("games_final_after_as_of") != []):
+        return {"status": "REFUSED", "reason": "missing/mismatched clock or leakage evidence"}
+    reasons = []
+    if as_of > generated:
+        reasons.append("cutoff is later than artifact generation")
+    if as_of >= kickoff:
+        reasons.append("cutoff is not strictly before kickoff")
+    if generated >= kickoff or game["final"]:
+        reasons.append("retrospective artifact")
+    if expected_kickoff is None:
+        reasons.append("no independently bound kickoff on the operational receipt")
+    summary = {}
+    for team, data in teams.items():
+        side = "home" if team == home else "away"
+        if not isinstance(data, dict) or data.get("side") != side or data.get("opponent") != (away if side == "home" else home):
+            return {"status": "REFUSED", "reason": "Week Intelligence team or opponent mismatch"}
+        windows = _object(_object(data.get("scoring")).get("windows"))
+        recent = _object(windows.get("last5"))
+        if type(recent.get("n")) is not int or not 0 <= recent["n"] <= 5:
+            return {"status": "REFUSED", "reason": "invalid last-five historical sample"}
+        summary[team] = {"historical_last_five_games": recent["n"]}
+    return {"status": "COLLECTED_DESCRIPTIVE_ONLY", "reason": "; ".join(reasons) or "unverified research snapshot",
+            "source_sha256": hashlib.sha256(raw).hexdigest(), "as_of_utc": doc["as_of_utc"],
+            "generated_utc": doc["generated_utc"], "kickoff_utc": game["kickoff_utc"],
+            "teams": summary, "freshness_verified": False, "research_only": True}
+
+
+def load(game_id, evidence_root=None, *, week_intel_dir=None):
     configured = os.environ.get("GHOST6_OPERATIONAL_EVIDENCE_DIR")
     root = Path(evidence_root or configured or "dashboard/operational_evidence")
     if not isinstance(game_id, str) or not GAME.fullmatch(game_id):
@@ -75,7 +131,17 @@ def load(game_id, evidence_root=None):
         market = {}
     if intel.get("game_id") != game_id:
         intel = {}
-    return summarize(game_id, game_root, native, market, intel)
+    repo = Path(__file__).resolve().parents[1]
+    reports = Path(week_intel_dir) if week_intel_dir is not None else repo / "runs" / "week_intel_2026_wk15"
+    week_intel = _descriptive_week_intel(
+        reports / f"{game_id}.json",
+        game_id, _stamp(native.get("kickoff_utc")))
+    output = summarize(game_id, game_root, native, market, intel)
+    output["week_intel_research"] = week_intel
+    if (week_intel["status"] == "COLLECTED_DESCRIPTIVE_ONLY"
+            and output["statuses"]["intelligence_inputs"] == "MISSING"):
+        output["statuses"]["intelligence_inputs"] = "PARTIAL"
+    return output
 
 
 def summarize(game_id, game_root, native, market, intel):

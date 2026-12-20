@@ -37,20 +37,20 @@ class TestOperationalBoard(unittest.TestCase):
                 "stages": stages}
 
     def test_empty_archives_do_not_inherit_readiness(self):
-        d = load(GID, self.root)
+        d = load(GID, self.root, week_intel_dir=self.root)
         self.assertFalse(d["projection_ready"])
         self.assertEqual(set(d["statuses"].values()), {"MISSING"})
 
     def test_batch_markets_are_not_strict_freshness(self):
         self.write("market_audit.json", {"schema": "nfl-market-coverage-audit/1", "game_id": GID, "coverage_completed": True,
                    "books": {b: {m: {"labeled_rows": 20, "strict_rows": 0} for m in MARKETS} for b in BOOKS}})
-        d = load(GID, self.root)
+        d = load(GID, self.root, week_intel_dir=self.root)
         self.assertEqual(d["statuses"]["data_freshness_verified"], "PARTIAL")
         self.assertNotEqual(d["statuses"]["market_coverage_completed"], "VERIFIED")
 
     def test_execution_distinct_from_acceptance_and_recall(self):
         self.write("native_receipt.json", self.native())
-        d = load(GID, self.root)["statuses"]
+        d = load(GID, self.root, week_intel_dir=self.root)["statuses"]
         self.assertEqual(d["three_simulations_executed"], "VERIFIED")
         self.assertEqual(d["simulation_acceptance_passed"], "PARTIAL")
         self.assertEqual(d["learning_recall_completed"], "MISSING")
@@ -61,17 +61,17 @@ class TestOperationalBoard(unittest.TestCase):
         self.write("native_receipt.json", n)
         self.write("sim_v7.json", {"changed": True})
         (self.game / "dooe.json").unlink()
-        self.assertNotEqual(load(GID, self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
+        self.assertNotEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
 
     def test_wrong_game_or_late_forecast_is_not_verified(self):
         n = self.native()
         n["forecast_at"] = "2026-12-20T13:00:00-05:00"
         self.write("native_receipt.json", n)
-        self.assertNotEqual(load(GID, self.root)["statuses"]["three_simulations_executed"], "VERIFIED")
+        self.assertNotEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["three_simulations_executed"], "VERIFIED")
         n["game_id"] = "2026_15_SEA_PHI"
         n["forecast_at"] = FORECAST
         self.write("native_receipt.json", n)
-        self.assertEqual(load(GID, self.root)["statuses"]["three_simulations_executed"], "MISSING")
+        self.assertEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["three_simulations_executed"], "MISSING")
 
     def test_full_gate_requires_shared_recall_and_exact_trials(self):
         n = self.native()
@@ -84,25 +84,25 @@ class TestOperationalBoard(unittest.TestCase):
             for m in ("mc", "gr", "bias")
             for s in ("competitive", "favorite_controls", "underdog_chases")]}
         self.write("native_receipt.json", n)
-        d = load(GID, self.root)
+        d = load(GID, self.root, week_intel_dir=self.root)
         self.assertEqual(d["statuses"]["simulation_acceptance_passed"], "VERIFIED")
         self.assertFalse(d["projection_ready"])
         n["stages"]["dooe"]["recall_id"] = "other"
         self.write("native_receipt.json", n)
-        self.assertNotEqual(load(GID, self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
+        self.assertNotEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
         n["stages"]["dooe"]["recall_id"] = "same-recall"
         n["sim_v7_acceptance"]["primary_cells"][0]["trial_count"] = 99999
         self.write("native_receipt.json", n)
-        self.assertNotEqual(load(GID, self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
+        self.assertNotEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["simulation_acceptance_passed"], "VERIFIED")
 
     def test_intelligence_is_content_bound_and_never_production(self):
         intel = {"game_id": GID, "kickoff_utc": START, "as_of_utc": FORECAST,
                  "research_only": True, **self.write("claude.json", {"game_id": GID})}
         self.write("intelligence_receipt.json", intel)
-        self.assertEqual(load(GID, self.root)["statuses"]["intelligence_inputs"], "VERIFIED")
+        self.assertEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["intelligence_inputs"], "VERIFIED")
         self.write("claude.json", {"other": "bytes"})
-        self.assertEqual(load(GID, self.root)["statuses"]["intelligence_inputs"], "PARTIAL")
-        self.assertFalse(load(GID, self.root)["projection_ready"])
+        self.assertEqual(load(GID, self.root, week_intel_dir=self.root)["statuses"]["intelligence_inputs"], "PARTIAL")
+        self.assertFalse(load(GID, self.root, week_intel_dir=self.root)["projection_ready"])
 
 
 if __name__ == "__main__":

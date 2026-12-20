@@ -644,6 +644,8 @@ const BOARD = /*__BOARD_DATA__*/null;
       const state = (o.statuses || {})[k] || "MISSING";
       return `<li>${lvlDot(state === "VERIFIED" ? "good" : state === "PARTIAL" ? "warn" : "bad")}<span>${esc(label)}: <b>${esc(state)}</b></span></li>`;
     }).join("");
+    const weekIntel = o.week_intel_research || {};
+    const summary = weekIntel.status === "COLLECTED_DESCRIPTIVE_ONLY" ? `<p class="note">Week Intelligence: descriptive only (${esc(weekIntel.reason)}).</p>` : "";
     const coverage = Object.entries(o.markets || {}).map(([market, books]) => {
       const lines = Object.entries(books).map(([book, evidence]) => {
         const status = evidence.exact_pair_verified ? "exact pair" : evidence.freshness_verified ? "fresh, no pair"
@@ -652,7 +654,7 @@ const BOARD = /*__BOARD_DATA__*/null;
       }).join(" · ");
       return `<li><b>${esc(market.replaceAll("_", " "))}</b> <span>${lines}</span></li>`;
     }).join("");
-    return `<div class="card"><h4>Operational evidence</h4><div class="sub">Research only · Production not ready</div><ul class="list">${chips}</ul><details><summary>Book coverage by market</summary><ul class="list">${coverage}</ul></details></div>`;
+    return `<div class="card"><h4>Operational evidence</h4><div class="sub">Research only · Production not ready</div><ul class="list">${chips}</ul>${summary}<details><summary>Book coverage by market</summary><ul class="list">${coverage}</ul></details></div>`;
   }
 
   function renderOverview(g) {
