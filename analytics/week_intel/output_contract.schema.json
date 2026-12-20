@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "week-intel/1",
+  "title": "Week intelligence per game (analytics.week_intel.build)",
+  "description": "One file per game: runs/week_intel_<season>_wkNN/<game_id>.json. Research context only (status RESEARCH_ONLY_NOT_BETTING_ADVICE); no field is a price or a pick. Every number is computed from data final before as_of_utc (the game's kickoff). Line kinds: historical_closing_line (each past game's own nflverse reported close), hypothetical_threshold (a chosen alt number applied to past results), derived_threshold_not_market (half the full-game close for 1H), pregame_snapshot (this game's line at the games-file pull time). Never treat the last three as book prices.",
+  "type": "object",
+  "required": ["schema", "status", "generated_utc", "as_of_utc", "game", "market_snapshot", "teams", "leakage", "provenance", "missing_sources", "recall"],
+  "properties": {
+    "schema": {"const": "week-intel/1"},
+    "status": {"const": "RESEARCH_ONLY_NOT_BETTING_ADVICE"},
+    "generated_utc": {"type": "string"},
+    "as_of_utc": {"type": "string", "description": "data cutoff = kickoff (or --as-of if earlier)"},
+    "game": {
+      "type": "object",
+      "required": ["game_id", "season", "week", "home", "away", "kickoff_utc", "final"],
+      "properties": {
+        "game_id": {"type": "string", "pattern": "^\\d{4}_\\d{2}_[A-Z]{2,3}_[A-Z]{2,3}$"},
+        "season": {"type": "integer"}, "week": {"type": "integer"},
+        "home": {"type": "string"}, "away": {"type": "string"}, "kickoff_utc": {"type": "string"},
+        "final": {"type": "boolean", "description": "true = built after the game finished (retro view, still cut at kickoff)"}
+      }
+    },
+    "market_snapshot": {
+      "type": "object",
+      "required": ["line_kind", "source", "pulled_utc", "home_spread", "total"],
+      "properties": {
+        "line_kind": {"enum": ["pregame_snapshot", "post_kickoff_snapshot"]},
+        "home_spread": {"type": ["number", "null"], "description": "home team's line, negative = home favored"},
+        "away_spread": {"type": ["number", "null"]},
+        "total": {"type": ["number", "null"]}
+      }
+    },
+    "teams": {
+      "type": "object",
+      "minProperties": 2, "maxProperties": 2,
+      "additionalProperties": {"$ref": "#/$defs/team"}
+    },
+    "leakage": {
+      "type": "object", "required": ["pass", "target_game_used", "games_final_after_as_of"],
+      "properties": {"pass": {"type": "boolean"}, "target_game_used": {"const": false}}
+    },
+    "recall": {
+      "type": "object", "required": ["state"],
+      "properties": {"state": {"enum": ["READY", "RESEARCH_ONLY", "NOT_APPLICABLE_POSTKICKOFF"]},
+                     "external_lessons": {"type": "array"}}
+    },
+    "provenance": {"type": "object"},
+    "missing_sources": {"type": "array", "items": {"type": "object", "required": ["item", "status", "detail"]}}
+  },
+  "$defs": {
+    "record": {"type": "object", "required": ["w", "l", "p"],
+               "properties": {"w": {"type": "integer"}, "l": {"type": "integer"}, "p": {"type": "integer"}, "pct": {"type": ["number", "null"]}}},
+    "scoring_window": {
+      "type": "object", "required": ["n"],
+      "properties": {
+        "n": {"type": "integer"},
+        "games": {"type": "array", "items": {"type": "string"}},
+        "points_for_pg": {"type": "number"}, "points_against_pg": {"type": "number"}, "game_total_pg": {"type": "number"},
+        "su": {"$ref": "#/$defs/record"}, "ats": {"$ref": "#/$defs/record"},
+        "ou": {"type": "object", "required": ["over", "under", "push"]},
+        "closing_spread_avg": {"type": ["number", "null"]}, "closing_total_avg": {"type": ["number", "null"]},
+        "opp_adjusted": {"type": "object"},
+        "line_kind": {"const": "historical_closing_line"}
+      }
+    },
+    "period_window": {
+      "type": "object", "required": ["n"],
+      "properties": {
+        "n": {"type": "integer"},
+        "q1": {"type": "object", "required": ["pf_pg", "pa_pg", "won"]},
+        "q2": {"type": "object", "required": ["pf_pg", "pa_pg", "margin_pg", "won"],
+               "description": "second quarter ONLY, never cumulative"},
+        "first_half": {"type": "object", "required": ["pf_pg", "pa_pg", "total_pg", "halftime"]},
+        "second_half": {"type": "object", "required": ["pf_pg", "pa_pg", "adjustment_pg"]},
+        "second_half_by_halftime_state": {"type": "object"},
+        "first_half_vs_derived_lines": {"type": "object", "properties": {"line_kind": {"const": "derived_threshold_not_market"}}},
+        "first_half_thresholds": {"type": "object", "properties": {"line_kind": {"const": "hypothetical_threshold"}}}
+      }
+    },
+    "team": {
+      "type": "object",
+      "required": ["side", "opponent", "current_team_spread", "scoring", "quarters", "coaching_by_score_state"],
+      "properties": {
+        "side": {"enum": ["home", "away"]},
+        "scoring": {
+          "type": "object", "required": ["windows", "splits", "thresholds", "game_log"],
+          "properties": {
+            "windows": {"type": "object", "required": ["last5", "last10", "season"],
+                        "additionalProperties": {"$ref": "#/$defs/scoring_window"}},
+            "splits": {"type": "object", "additionalProperties": {"$ref": "#/$defs/scoring_window"}},
+            "thresholds": {"type": "object", "additionalProperties": {
+              "type": "object", "required": ["line_kind", "spread", "total"],
+              "properties": {"line_kind": {"const": "hypothetical_threshold"}}}}
+          }
+        },
+        "quarters": {"type": "object", "required": ["windows"],
+                     "properties": {"windows": {"type": "object", "required": ["last5", "last10", "season"],
+                                                "additionalProperties": {"$ref": "#/$defs/period_window"}}}},
+        "coaching_by_score_state": {"type": "object", "required": ["season", "last5"]},
+        "players": {"type": "object", "description": "P1; absent with --no-players",
+                    "properties": {"players": {"type": "array", "items": {"type": "object",
+                      "required": ["player_id", "name", "position", "windows", "production_driver"]}},
+                                   "injury_redistribution": {"type": "array"}}},
+        "defense": {"type": "object", "description": "P1: this team's DEFENSE allowances; sacks/qb hits are events, not pressure"},
+        "offense_vs_comparable_defenses": {"type": "object"}
+      }
+    }
+  }
+}

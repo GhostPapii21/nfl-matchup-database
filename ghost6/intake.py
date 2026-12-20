@@ -157,7 +157,11 @@ RECONCILED_INTAKES = [
     "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
     "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
     "research/learning_memory/research_intake/week15_saturday_graded_20261220.json",
+    "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
 ]
+# Optional note fields carried into the stored record when present (lesson metadata; never weights).
+OPTIONAL_NOTE_FIELDS = ("lesson_id", "observed_at", "applicable_situations", "confidence", "held_out_result",
+                        "evidence_class", "contradictory_evidence", "source_evidence", "recall_eligibility")
 
 
 def ingest_reconciled_intakes(store) -> dict:
@@ -200,6 +204,7 @@ def ingest_reconciled_intakes(store) -> dict:
                     "validation_status": "unvalidated_recall_only", "activation_status": "quarantined",
                     "numeric_weight": 0, "mandatory_recall": False, "source_ref": path,
                     "content_hash": content_hash(note)}
+            body.update({f: note[f] for f in OPTIONAL_NOTE_FIELDS if f in note})
             key = f"intake:{ident}"
             # A shallow checkout can report a newer commit for an unchanged file.
             # Keep the first recorded availability and avoid re-ingesting identical evidence.
