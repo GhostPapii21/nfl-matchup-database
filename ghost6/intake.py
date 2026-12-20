@@ -156,6 +156,7 @@ def saints_lesson(doc291: dict, *, available_at: str, source_ref: str) -> dict:
 RECONCILED_INTAKES = [
     "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
     "research/learning_memory/research_intake/sf_lac_receiver_redistribution_2026.json",
+    "research/learning_memory/research_intake/week15_saturday_graded_20261220.json",
     "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
 ]
 # Optional note fields carried into the stored record when present (lesson metadata; never weights).
