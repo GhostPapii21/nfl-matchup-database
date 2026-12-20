@@ -91,11 +91,13 @@ export function audit(artifact, event = {}, {asOfUtc, maxAgeMinutes = 90} = {}) 
       }
       report.paired_rungs = paired.length;
       report.strict_paired_rungs = strictPaired.length;
+      report.explicit_alternate_paired_rungs = paired.filter(x => x.k === 'alternate').length;
+      report.explicit_alternate_strict_paired_rungs = strictPaired.filter(x => x.k === 'alternate').length;
       report.explicit_main_with_paired_alts_both_10_to_15 = ladders(paired);
       report.explicit_main_with_strict_paired_alts_both_10_to_15 = ladders(strictPaired);
     }
   }
-  return {game_id: artifact.game_id, retrieved_utc: artifact.retrieved_utc, matched_event_kickoff: kickoff !== null,
+  return {schema: 'nfl-market-coverage-audit/1', source_bytes_independently_verified: false, game_id: artifact.game_id, retrieved_utc: artifact.retrieved_utc, matched_event_kickoff: kickoff !== null,
     artifact_source: artifact.source ?? null, as_of_utc: asOfUtc, books: byBook};
 }
 
@@ -110,7 +112,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const events = eventsPath === "-" ? {} : JSON.parse(readFileSync(eventsPath, "utf8"));
   const result = paths.map(path => {
     const artifact = JSON.parse(readFileSync(path, "utf8"));
-    return audit(artifact, events[artifact.game_id], {asOfUtc});
+    return {artifact_path: path, ...audit(artifact, events[artifact.game_id], {asOfUtc})};
   });
   console.log(JSON.stringify(result, null, 2));
 }
