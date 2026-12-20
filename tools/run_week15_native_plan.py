@@ -35,8 +35,9 @@ def load_plan(path, digest, root=ROOT):
     if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("plan missing or changed from the authorized pin")
     plan = json.loads(raw)
-    if plan.get("schema") != "ghost6-week15-native-plan/1" or plan.get("stage") != "pregame_research":
-        raise ValueError("only pregame research is supported; final-inactive board binding is not certified")
+    stage = plan.get("stage")
+    if plan.get("schema") != "ghost6-week15-native-plan/1" or stage not in {"pregame_research", "postinactive_research"}:
+        raise ValueError("explicit supported native research plan stage required")
     games = plan["games"]
     if not isinstance(games, list) or not 1 <= len(games) <= 13:
         raise ValueError("require 1–13 explicitly authorized games")
@@ -59,6 +60,20 @@ def load_plan(path, digest, root=ROOT):
             raise ValueError("use explicit bounded smoke or the full 100,000 trial budget")
         if type(g["timeout_seconds"]) is not int or not 10 <= g["timeout_seconds"] <= 900:
             raise ValueError("game wall-time limit must be 10–900 seconds")
+        details = g.get("postinactive")
+        if stage == "postinactive_research":
+            from tools.week15_native_sim import prepare_postinactive
+            if not isinstance(details, dict):
+                raise ValueError(f"{game}: missing independently pinned post-inactive inputs")
+            details = dict(details)
+            for field in ("official_path", "roster_path"):
+                if field in details:
+                    details[field] = str((root / details[field]).resolve())
+            prepare_postinactive(game, details, forecast_at=g["forecast_at"],
+                                 kickoff=g["kickoff_utc"], now=now(), timeout=g["timeout_seconds"])
+            g["postinactive"] = details
+        elif "postinactive" in g:
+            raise ValueError("inactive evidence is not accepted outside explicit postinactive_research")
     return sorted(games, key=lambda g: (timestamp(g["kickoff_utc"]), g["game"]))
 
 
@@ -150,6 +165,8 @@ def dispatch(games, out, root=ROOT, *, invoke=subprocess.run, clock=now):
                     "tools.week15_native_sim", "--game", gid, "--out", str(out),
                     "--cutoff", g["cutoff"], "--forecast-at", g["forecast_at"], "--n", str(g["n"]),
                     "--timeout", str(budget)]
+            if "postinactive" in g:
+                args += ["--postinactive-research", json.dumps(g["postinactive"], sort_keys=True)]
             if g.get("restore_overlay") is True:
                 args.append("--allow-restored-state")
             try:

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -22,14 +22,52 @@ def read(path):
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
-def command(stage, game, dest, frozen, *, n, cutoff, forecast_at, seed):
+def command(stage, game, dest, frozen, *, n, cutoff, forecast_at, seed, personnel_path=None):
     base = [sys.executable, "-m"]
     flags = ["--cutoff", cutoff, "--n", str(n), "--seed", str(seed), "--out", str(dest)]
     if stage == "sim_v7":
-        return base + ["engines.sim_v7.cli", "run", "--game", game, "--as-of", forecast_at] + flags
+        return base + ["engines.sim_v7.cli", "run", "--game", game, "--as-of", forecast_at] + flags + (["--personnel", str(personnel_path)] if personnel_path else [])
     mod = "engines.spatial.slate" if stage == "spatial" else "engines.dooe.slate"
     return base + [mod, "--games", game, "--frozen", str(frozen), "--forecast-at", forecast_at] + flags + (
         ["--keep", ""] if stage == "dooe" else [])
+
+
+POST_FIELDS = {"roster_path", "roster_sha256", "official_path", "official_sha256"}
+
+
+def prepare_postinactive(game, evidence, *, forecast_at, kickoff, now, timeout):
+    from tools.run_week15_native_plan import timestamp
+    from personnel.official_inactives_bridge import build
+    if not isinstance(evidence, dict) or set(evidence) != POST_FIELDS:
+        raise ValueError("both independently pinned post-inactive input paths and hashes required")
+    for field, value in evidence.items():
+        if not isinstance(value, str) or not value or (
+            field.endswith("_sha256") and not re.fullmatch(r"[a-f0-9]{64}", value)
+        ):
+            raise ValueError("invalid post-inactive input path or SHA-256")
+    start, at = timestamp(kickoff), timestamp(forecast_at)
+    if (now.utcoffset() != timedelta(0) or
+            not timedelta(minutes=15) < start - now <= timedelta(minutes=95)
+            or not start - timedelta(minutes=95) <= at <= now
+            or timedelta(seconds=timeout + 120) >= start - now):
+        raise ValueError("invalid actual post-inactive clock or insufficient kickoff runway")
+    payload = build(game=game, as_of=forecast_at, kickoff=kickoff, **evidence)
+    snapshot = payload[game]["ledger_snapshot"]
+    marker = evidence["official_sha256"]
+    ids = sorted(p["player_id"] for p in snapshot["players"] if any(
+        row["evidence_id"] == f"{marker}:{p['player_id']}:game_day_inactive"
+        and row["source_sha256"] == marker and row["value"] is True
+        for row in p["evidence"]))
+    if not ids:
+        raise ValueError("no official stable inactive IDs in generated snapshot")
+    return payload, {"official_inactive_ids": ids, "ledger_fingerprint": snapshot["fingerprint"],
+                     "official_record_sha256": marker, "bound_roster_sha256": evidence["roster_sha256"]}
+
+
+def verify_postinactive_cfg(cfg, expected):
+    if ((cfg.get("personnel_scenario") or {}).get("ledger_fingerprint") != expected["ledger_fingerprint"]
+            or not set(expected["official_inactive_ids"]) <= set(cfg.get("exclude", ()))):
+        raise ValueError("frozen SIM configuration did not apply pinned roster fingerprint and official stable IDs")
 
 
 def collect_ghost6(game, game_out, out, forecast_at, kickoff):
@@ -111,7 +149,7 @@ def state_hashes(allow):
     return hashes
 
 
-def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_state=False):
+def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_state=False, postinactive_research=None):
     from engines.autonomous_learning import stamp
 
     if not re.fullmatch(r"2026_15_[A-Z0-9]{2,3}_[A-Z0-9]{2,3}", game) or not 1 <= n <= 100_000:
@@ -157,6 +195,17 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_stat
         board, board_sha = read(ROOT / "dashboard" / "data" / f"{game}.json")
         validate_operational_board(board, repo=ROOT, game_id=game, forecast_at=forecast_at, kickoff=kickoff)
         receipt.update(board_sha256=board_sha, kickoff_utc=kickoff, official_kickoff_source=official["source"])
+        personnel_path = None
+        if postinactive_research is not None:
+            payload, expected = prepare_postinactive(
+                game, postinactive_research, forecast_at=forecast_at, kickoff=kickoff,
+                now=datetime.now(timezone.utc), timeout=timeout)
+            personnel_path = game_out / "postinactive_personnel.json"
+            with personnel_path.open("x") as f:
+                json.dump(payload, f, sort_keys=True, allow_nan=False)
+                f.write("\n")
+            expected["scenario_sha256"] = hashlib.sha256(personnel_path.read_bytes()).hexdigest()
+            receipt["postinactive_research"] = expected
         for stage, suffix in SUFFIX.items():
             dest = game_out / stage
             artifact = dest / f"{game}.{suffix}.json"
@@ -167,9 +216,13 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_stat
             dest.mkdir()
             try:
                 assert_state()
+                if personnel_path is not None and stage != "sim_v7":
+                    raw = (game_out / "sim_v7" / f"{game}.sim_v7.json").read_bytes()
+                    if hashlib.sha256(raw).hexdigest() != frozen:
+                        raise ValueError("verified post-inactive frozen SIM input changed")
                 with (dest / "native.log").open("xb") as log:
                     subprocess.run(command(stage, game, dest, game_out / "sim_v7", n=n, cutoff=cutoff,
-                                           forecast_at=forecast_at, seed=seed), cwd=ROOT, timeout=timeout,
+                                           forecast_at=forecast_at, seed=seed, personnel_path=personnel_path), cwd=ROOT, timeout=timeout,
                                    check=True, stdout=log, stderr=subprocess.STDOUT)
                 assert_state()
                 doc, sha = read(artifact)
@@ -187,6 +240,11 @@ def run(game, out, *, n, cutoff, forecast_at, seed, timeout, allow_restored_stat
                         game, artifact, repo=ROOT, forecast_at=forecast_at, source_cutoff=cutoff)
                     if frozen_sha != sha or checked != recall or meta["game"].get("board_sha256") != board_sha:
                         raise ValueError("native frozen output changed during verification")
+                    if personnel_path is not None:
+                        if hashlib.sha256(personnel_path.read_bytes()).hexdigest() != expected["scenario_sha256"]:
+                            raise ValueError("post-inactive scenario changed during native execution")
+                        verify_postinactive_cfg(meta["game"], expected)
+                        expected["applied_verified"] = True
                     strict = receipt["sim_v7_acceptance"] = acceptance_receipt(doc, n_required=n)
                     cells = strict["primary_cells"]
                     ok = {(c["method"], c["scenario"]) for c in cells
@@ -236,8 +294,15 @@ def main(argv=None):
     p.add_argument("--timeout", type=int, default=1200)
     p.add_argument("--allow-restored-state", action="store_true",
                    help="allow only audited restored state files; pin and recheck their hashes")
+    p.add_argument("--postinactive-research", type=str,
+                   help="explicit research only: JSON of both pinned evidence paths and SHA-256s")
     try:
-        report = run(**vars(p.parse_args(argv)))
+        a = p.parse_args(argv)
+        if a.postinactive_research is not None:
+            a.postinactive_research = json.loads(a.postinactive_research)
+            if not isinstance(a.postinactive_research, dict):
+                p.error("postinactive research inputs must be a JSON object")
+        report = run(**vars(a))
     except (OSError, ValueError) as exc:
         p.error(str(exc))
     print(json.dumps(report, sort_keys=True))
