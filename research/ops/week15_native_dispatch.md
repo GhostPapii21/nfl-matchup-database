@@ -35,12 +35,15 @@ GNU timeout, including child engine processes. Size the run against the
 remaining kickoff window and existing Render limits; do not start a full
 slate on the basis of a smoke duration alone.
 
-The native CLI checks the exact scheduled start, cutoff and recall. The
-current pregame launcher does **not** certify a post-inactive rerun. A
-pinned final inactive list alone is insufficient: reconcile stable player
-IDs into a fresh exact board and make the native entrypoints consume it.
-The separate read-only post-inactive scheduling check can test the
-attestation and clock; it cannot replace the roster-bound engine gate.
+The native CLI checks the exact scheduled start, cutoff and recall. For an
+explicit `postinactive_research` plan see
+[the official inactive bridge](../../personnel/OFFICIAL_INACTIVES_BRIDGE.md).
+It needs an independently verified both-club Phase 15 record and a
+same-game canonical roster envelope with separate SHA-256 pins. The plan
+does not fetch or manufacture those inputs. The frozen SIM output is
+checked for every official inactive GSIS ID and the applied roster
+fingerprint before Spatial or DOOE can consume it. This path passed
+offline handoff tests; it is not live acceptance.
 
 Keep rendered statuses separate: explicit not configured, refusal, execution,
 full acceptance, and production readiness. Bias remains a recalibration
