@@ -81,13 +81,22 @@ def load(game_id, evidence_root=None):
 def summarize(game_id, game_root, native, market, intel):
     kickoff = _stamp(native.get("kickoff_utc"))
     forecast = _stamp(native.get("forecast_at"))
-    pregame = bool(forecast and kickoff and forecast < kickoff)
+    finished = _stamp(native.get("run_completed_utc"))
+    pregame = bool(forecast and finished and kickoff and forecast <= finished < kickoff
+                   and native.get("completed_before_kickoff") is True)
+    board_hash = native.get("board_sha256")
+    if not isinstance(board_hash, str) or not SHA.fullmatch(board_hash):
+        pregame = False
     stages = _object(native.get("stages"))
     methods = {}
     for name in METHODS:
         stage = _object(stages.get(name))
         claimed = stage.get("status")
-        candidate = _verified_file(game_root, stage)
+        path = stage.get("path")
+        scope = isinstance(path, str) and Path(path).parts[:1] == (game_id,)
+        candidate = _verified_file(game_root.parent, stage) if scope else None
+        if candidate and not candidate.is_relative_to(game_root.resolve()):
+            candidate = None
         methods[name] = {
             "status": _status(bool(pregame and claimed in ("OK", "EXECUTED") and candidate), bool(stage)),
             "reported_status": claimed if isinstance(claimed, str) else None,
@@ -95,8 +104,11 @@ def summarize(game_id, game_root, native, market, intel):
     executed = all(x["status"] == "VERIFIED" for x in methods.values())
     # The native validator certifies scenario counts and conservation. A smoke
     # receipt can verify execution, but cannot satisfy the acceptance field.
-    recall = _object(native.get("recall"))
-    recall_verified = bool(pregame and recall.get("verified") is True and _verified_file(game_root, recall))
+    recall_ids = [_object(stages.get(m)).get("recall_id") for m in METHODS]
+    any_recall = any(isinstance(i, str) and i for i in recall_ids)
+    recall_verified = bool(executed and all(isinstance(i, str) and i for i in recall_ids)
+                           and len(set(recall_ids)) == 1
+                           and all(_object(stages.get(m)).get("recall_verified") is True for m in METHODS))
     receipt = _object(native.get("sim_v7_acceptance"))
     cells = receipt.get("primary_cells")
     expected = {(m, s) for m in ("mc", "gr", "bias")
@@ -108,7 +120,8 @@ def summarize(game_id, game_root, native, market, intel):
                          and c.get("status") == "OK" for c in cells)
                  and {(c["method"], c["scenario"]) for c in cells} == expected)
     accepted = (executed and recall_verified and counts_ok
-                and native.get("simulation_acceptance_passed") is True)
+                and type(native.get("trials_requested")) is int and native["trials_requested"] == 100_000
+                and native.get("accepted") is True)
     status_by_market = {}
     raw_books = _object(market.get("books"))
     observed = _stamp(market.get("retrieved_utc"))
@@ -150,7 +163,7 @@ def summarize(game_id, game_root, native, market, intel):
     status = {
         "data_collected": _status(intelligence and any_quote, intelligence or any_quote),
         "data_freshness_verified": _status(freshness, any_strict or any_quote),
-        "learning_recall_completed": _status(recall_verified, bool(recall)),
+        "learning_recall_completed": _status(recall_verified, any_recall),
         "three_simulations_executed": _status(executed, any(bool(stages.get(k)) for k in METHODS)),
         "simulation_acceptance_passed": _status(accepted, executed),
         "market_coverage_completed": _status(market_complete, any_quote),
