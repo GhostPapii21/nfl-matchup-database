@@ -1,0 +1,532 @@
+{
+ "game_id": "2026_15_NYJ_ARI",
+ "made_utc": "2026-12-20T19:55:06+00:00",
+ "board_built_utc": "2026-12-16T22:39:25+00:00",
+ "game": {
+  "game_id": "2026_15_NYJ_ARI",
+  "season": 2026,
+  "week": 15,
+  "away": "NYJ",
+  "home": "ARI",
+  "date": "2026-12-20",
+  "weekday": "Sunday",
+  "kickoff_et": "16:05",
+  "slot": "Sunday late window",
+  "site": "Home",
+  "stadium_id": "PHO00",
+  "roof": null,
+  "surface": "grass",
+  "away_rest_days": 7,
+  "home_rest_days": 14,
+  "division_game": false,
+  "listed_qbs": {
+   "NYJ": "Geno Smith",
+   "ARI": "Kedon Slovis"
+  },
+  "coaches": {
+   "NYJ": "Aaron Glenn",
+   "ARI": "Mike LaFleur"
+  }
+ },
+ "implied_points": {
+  "ARI": 19.5,
+  "NYJ": 24.0
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 4.5,
+  "total": 43.5,
+  "moneyline": {
+   "NYJ": -218.0,
+   "ARI": 181.0
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "board": {
+   "wind_mph_max": 5.0,
+   "precip_pct_max": 0,
+   "retrieved_utc": "2026-12-16T22:35:03+00:00"
+  },
+  "flag": null,
+  "forecast_now": {
+   "wind_mph_max": 5.0,
+   "precip_pct_max": 0,
+   "summary": "Sunny"
+  },
+  "observed_now": {
+   "station": "KGEU",
+   "at": "2026-12-20T17:47:00+00:00",
+   "text": "Clear",
+   "wind_mph": 0.0
+  }
+ },
+ "inactives_used": {},
+ "availability": [],
+ "defenses": [
+  {
+   "defense": "ARI",
+   "man_rate": 0.099,
+   "zone_rate": 0.818,
+   "two_high_rate": 0.575,
+   "coverage_season": 2026,
+   "blitz_rate": 0.367,
+   "blitz_rank": 7,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 3,
+    "by_week": [
+     0.17,
+     0.26,
+     0.25,
+     0.27,
+     0.27,
+     0.36,
+     0.28,
+     0.41,
+     0.45,
+     0.21
+    ],
+    "low": 0.171,
+    "high": 0.448,
+    "man_rate": 0.129,
+    "pressure_rate": 0.243,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 22,
+   "pass_yards_rank": 7,
+   "wr_rank": 12,
+   "te_rank": 2,
+   "rb_rush_rank": 23,
+   "separation": {
+    "vs_norm_yards": 0.48,
+    "rank": 32,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Kalen King",
+     "pos": "CB",
+     "yards": 230,
+     "targets": 27,
+     "grade": "target"
+    },
+    {
+     "player": "Kei'Trel Clark",
+     "pos": "CB",
+     "yards": 229,
+     "targets": 30,
+     "grade": "neutral"
+    },
+    {
+     "player": "Mack Wilson",
+     "pos": "LB",
+     "yards": 226,
+     "targets": 32,
+     "grade": "avoid"
+    }
+   ]
+  },
+  {
+   "defense": "NYJ",
+   "man_rate": 0.248,
+   "zone_rate": 0.663,
+   "two_high_rate": 0.502,
+   "coverage_season": 2026,
+   "blitz_rate": 0.34,
+   "blitz_rank": 11,
+   "blitz_season": 2026,
+   "blitz_games": {
+    "games": 10,
+    "heavy_games": 5,
+    "by_week": [
+     0.26,
+     0.28,
+     0.44,
+     0.44,
+     0.52,
+     0.34,
+     0.46,
+     0.41,
+     0.31,
+     0.27
+    ],
+    "low": 0.256,
+    "high": 0.523,
+    "man_rate": 0.305,
+    "pressure_rate": 0.265,
+    "weeks": "1-10",
+    "source": "Sharp Football Analysis advanced box scores"
+   },
+   "pressure_rank": 12,
+   "pass_yards_rank": 10,
+   "wr_rank": 4,
+   "te_rank": 31,
+   "rb_rush_rank": 27,
+   "separation": {
+    "vs_norm_yards": -0.05,
+    "rank": 14,
+    "of": 32
+   },
+   "most_yards_allowed": [
+    {
+     "player": "Brandon Stephens",
+     "pos": "CB",
+     "yards": 397,
+     "targets": 42,
+     "grade": "target"
+    },
+    {
+     "player": "Azareye'h Thomas",
+     "pos": "CB",
+     "yards": 262,
+     "targets": 42,
+     "grade": "neutral"
+    },
+    {
+     "player": "Dane Belton",
+     "pos": "S",
+     "yards": 208,
+     "targets": 32,
+     "grade": "neutral"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "team": "NYJ",
+   "player": "Omar Cooper Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.726,
+   "p_market": 0.554,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Omar Cooper Jr.",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 35.5,
+   "side": "Over",
+   "p_model": 0.641,
+   "p_market": 0.5,
+   "p_blend": 0.572,
+   "rank_score": 0.572,
+   "model_shift_removed": -0.214,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Harrison Wallace III",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 43.5,
+   "side": "Over",
+   "p_model": 0.616,
+   "p_market": 0.501,
+   "p_blend": 0.559,
+   "rank_score": 0.559,
+   "model_shift_removed": -0.214,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Reggie Virgil",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.632,
+   "p_market": 0.479,
+   "p_blend": 0.557,
+   "rank_score": 0.557,
+   "model_shift_removed": -0.289,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Trey McBride",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 7.5,
+   "side": "Under",
+   "p_model": 0.596,
+   "p_market": 0.564,
+   "p_blend": 0.58,
+   "rank_score": 0.55,
+   "model_shift_removed": -0.289,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Garrett Wilson",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.656,
+   "p_market": 0.475,
+   "p_blend": 0.568,
+   "rank_score": 0.538,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Simi Fehoko",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.569,
+   "p_market": 0.547,
+   "p_blend": 0.558,
+   "rank_score": 0.528,
+   "model_shift_removed": -0.289,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Garrett Wilson",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 57.5,
+   "side": "Under",
+   "p_model": 0.604,
+   "p_market": 0.5,
+   "p_blend": 0.553,
+   "rank_score": 0.523,
+   "model_shift_removed": -0.214,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Trey McBride",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 64.5,
+   "side": "Over",
+   "p_model": 0.543,
+   "p_market": 0.5,
+   "p_blend": 0.522,
+   "rank_score": 0.522,
+   "model_shift_removed": -0.214,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Breece Hall",
+   "pos": "RB",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Under",
+   "p_model": 0.6,
+   "p_market": 0.5,
+   "p_blend": 0.55,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.214,
+   "books": 1,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Reggie Virgil",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 22.5,
+   "side": "Over",
+   "p_model": 0.541,
+   "p_market": 0.5,
+   "p_blend": 0.52,
+   "rank_score": 0.52,
+   "model_shift_removed": -0.214,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Kenyon Sadiq",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Over",
+   "p_model": 0.471,
+   "p_market": 0.558,
+   "p_blend": 0.515,
+   "rank_score": 0.515,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Adonai Mitchell",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.569,
+   "p_market": 0.519,
+   "p_blend": 0.544,
+   "rank_score": 0.514,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Adonai Mitchell",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 39.5,
+   "side": "Under",
+   "p_model": 0.586,
+   "p_market": 0.499,
+   "p_blend": 0.543,
+   "rank_score": 0.513,
+   "model_shift_removed": -0.214,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Braelon Allen",
+   "pos": "RB",
+   "market": "receptions",
+   "line": 1.5,
+   "side": "Under",
+   "p_model": 0.562,
+   "p_market": 0.519,
+   "p_blend": 0.54,
+   "rank_score": 0.51,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Simi Fehoko",
+   "pos": "WR",
+   "market": "receiving_yards",
+   "line": 20.5,
+   "side": "Over",
+   "p_model": 0.504,
+   "p_market": 0.501,
+   "p_blend": 0.502,
+   "rank_score": 0.502,
+   "model_shift_removed": -0.214,
+   "books": 2,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Mason Taylor",
+   "pos": "TE",
+   "market": "receiving_yards",
+   "line": 21.5,
+   "side": "Under",
+   "p_model": 0.554,
+   "p_market": 0.499,
+   "p_blend": 0.526,
+   "rank_score": 0.496,
+   "model_shift_removed": -0.214,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Breece Hall",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 44.5,
+   "side": "Under",
+   "p_model": 0.553,
+   "p_market": 0.5,
+   "p_blend": 0.526,
+   "rank_score": 0.496,
+   "model_shift_removed": 0.0,
+   "books": 1,
+   "flags": []
+  },
+  {
+   "team": "ARI",
+   "player": "Harrison Wallace III",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 4.5,
+   "side": "Under",
+   "p_model": 0.453,
+   "p_market": 0.598,
+   "p_blend": 0.526,
+   "rank_score": 0.496,
+   "model_shift_removed": -0.289,
+   "books": 1,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Braelon Allen",
+   "pos": "RB",
+   "market": "rushing_yards",
+   "line": 59.5,
+   "side": "Under",
+   "p_model": 0.549,
+   "p_market": 0.5,
+   "p_blend": 0.525,
+   "rank_score": 0.495,
+   "model_shift_removed": 0.0,
+   "books": 4,
+   "flags": []
+  },
+  {
+   "team": "NYJ",
+   "player": "Mason Taylor",
+   "pos": "TE",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Under",
+   "p_model": 0.541,
+   "p_market": 0.47,
+   "p_blend": 0.505,
+   "rank_score": 0.475,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  }
+ ],
+ "picks": [
+  {
+   "team": "NYJ",
+   "player": "Omar Cooper Jr.",
+   "pos": "WR",
+   "market": "receptions",
+   "line": 2.5,
+   "side": "Over",
+   "p_model": 0.726,
+   "p_market": 0.554,
+   "p_blend": 0.645,
+   "rank_score": 0.645,
+   "model_shift_removed": -0.289,
+   "books": 4,
+   "flags": []
+  }
+ ]
+}
