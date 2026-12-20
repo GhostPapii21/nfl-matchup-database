@@ -313,9 +313,16 @@ def pinnacle(probe: dict | None = None) -> dict:
     """Pinnacle's public guest feed (the one its website reads): game lines and the player specials it posts."""
     out = {"status": None, "rows": [], "events": {}}
     try:
-        mu = _get(f"{PIN}/matchups")
+        u1, u2 = f"{PIN}/matchups", f"{PIN}/markets/straight"
+        b1 = _get_bytes(u1)
+        t1 = datetime.now(timezone.utc).isoformat(timespec="seconds")
         time.sleep(PAUSE)
-        mk = _get(f"{PIN}/markets/straight")
+        b2 = _get_bytes(u2)
+        t2 = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        mu, mk = json.loads(b1), json.loads(b2)
+        matchups = save_raw("pinnacle_matchups", b1, u1, t1, prune=False)
+        markets = save_raw("pinnacle_straight", b2, u2, t2, prune=False)
+        out["fetch"] = [matchups, markets]
     except Exception as e:  # noqa: BLE001 - recorded, never filled in or worked around
         out["status"] = f"FAILED: {type(e).__name__}: {e}"[:200]
         return out
@@ -339,6 +346,18 @@ def pinnacle(probe: dict | None = None) -> dict:
                 specials[m["id"]] = {"event": str(par), "player": mm.group(1).strip(), "kind": kind,
                                      "names": {p.get("id"): p.get("name") for p in parts}}
     pin_period = {0: "", 1: "h1_", 2: "h2_", 3: "q1_", 4: "q2_", 5: "q3_", 6: "q4_"}
+    def append(x, event, kind, player, side, pr):
+        row = _row("pinnacle", event, kind, player, side, pr.get("points"), _dec_to_american(pr.get("price")))
+        row.update(source_book="pinnacle", source_event_id=event, source_sha256=markets["sha256"],
+                   source_matchups_sha256=matchups["sha256"], source_matchup_id=str(x["matchupId"]),
+                   source_market_key=x.get("key"), observed_utc=t2)
+        # cutoffAt is not a quote clock, and the version is opaque.
+        if type(x.get("isAlternate")) is bool:
+            row["is_main"] = not x["isAlternate"]
+            if x["isAlternate"]:
+                row["mname"] = f"Alternate {kind.replace('_', ' ')}"
+        out["rows"].append(row)
+
     for x in mk:
         mid = x.get("matchupId")
         if mid in games:
@@ -351,12 +370,12 @@ def pinnacle(probe: dict | None = None) -> dict:
             for pr in x.get("prices", []):
                 d = pr.get("designation")
                 side = {"home": ev.get("home"), "away": ev.get("away"), "over": "Over", "under": "Under"}.get(d, d)
-                out["rows"].append(_row("pinnacle", str(mid), kind, None, side, pr.get("points"), _dec_to_american(pr.get("price"))))
+                append(x, str(mid), kind, None, side, pr)
         elif mid in specials:
             sp = specials[mid]
             for pr in x.get("prices", []):
                 side = sp["names"].get(pr.get("participantId")) or pr.get("designation")
-                out["rows"].append(_row("pinnacle", sp["event"], sp["kind"], sp["player"], side, pr.get("points"), _dec_to_american(pr.get("price"))))
+                append(x, sp["event"], sp["kind"], sp["player"], side, pr)
     out["status"] = "OK" if out["rows"] else "NO_ROWS: endpoint answered but no kept markets were found (format may have changed)"
     return out
 
@@ -423,17 +442,23 @@ def _get_bytes(url, timeout=30):
         return r.read()
 
 
-def save_raw(source: str, body: bytes, url: str, fetched_utc: str) -> dict:
+def save_raw(source: str, body: bytes, url: str, fetched_utc: str, *, prune: bool = True) -> dict:
     """Keep the exact response body (gzipped) so every quote traces to bytes: returns {url, sha256, bytes, file}."""
     import gzip
     import hashlib
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     sha = hashlib.sha256(body).hexdigest()
     f = RAW_DIR / f"{source}_{fetched_utc.replace(':', '').replace('-', '')[:15]}Z_{sha[:12]}.json.gz"
-    f.write_bytes(gzip.compress(body, mtime=0))
-    old = sorted(RAW_DIR.glob(f"{source}_*.json.gz"))
-    for x in old[:-RAW_KEEP]:
-        x.unlink()
+    try:
+        with f.open("xb") as fh:
+            fh.write(gzip.compress(body, mtime=0))
+    except FileExistsError:
+        if gzip.decompress(f.read_bytes()) != body:
+            raise
+    if prune:
+        old = sorted(RAW_DIR.glob(f"{source}_*.json.gz"))
+        for x in old[:-RAW_KEEP]:
+            x.unlink()
     return {"source": source, "url": url, "sha256": sha, "bytes": len(body), "fetched_utc": fetched_utc,
             "file": str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else str(f)}
 
@@ -600,8 +625,11 @@ def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "pack
             gid = ids.get((ev.get("away"), ev.get("home")))
             if gid:
                 rr = {k: v for k, v in r.items() if k != "event"}
+                rr["source_provider"] = name
+                rr["source_channel"] = "aggregator" if name in {"startwho", "actionnetwork"} else "first_party"
                 key = tuple(rr.get(k) for k in ("book", "market", "player", "side", "line", "mname"))
                 per_game.setdefault(gid, {}).setdefault(key, rr)      # the same market appears on several pages
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")  # observation, not quote time
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {"retrieved_utc": now, "books": {k: {"status": v["status"], "rows": len(v["rows"]), "events": len(v["events"]),
                                                    **({"errors": v["errors"]} if v.get("errors") else {}), **({"state": v["state"]} if v.get("state") else {}),
@@ -611,7 +639,7 @@ def run(probe=False, out_dir: Path = OUT, index: Path = ROOT / "pregame" / "pack
                                                for k, v in books.items()}, "games": {}}
     for gid, rows in per_game.items():
         rows = list(rows.values())
-        rec = {"game_id": gid, "retrieved_utc": now, "source": "book websites' public JSON (unofficial)", "rows": rows}
+        rec = {"game_id": gid, "retrieved_utc": now, "source": "mixed public feeds; see row source_provider and source_channel", "rows": rows}
         (out_dir / f"{gid}.json").write_text(json.dumps(rec, indent=1) + "\n")
         summary["games"][gid] = {b: sum(1 for r in rows if r["book"] == b) for b in books}
     (out_dir / "latest.json").write_text(json.dumps(summary, indent=1) + "\n")
