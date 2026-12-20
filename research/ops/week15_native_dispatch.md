@@ -47,3 +47,15 @@ full acceptance, and production readiness. Bias remains a recalibration
 layer; the run reports its refusal separately. Do not turn a failed or
 low-trial smoke into an accepted cell, or send a search price as a live book
 quote with verified publisher time.
+
+With `NATIVE_ARCHIVE_ENABLE=1` and the service's existing authorized token,
+the plan invokes the append-only transport against the separate
+`data/native-run-archive` branch. Check the exact returned archive commit 
+and manifest SHA; no force pushes or retries on concurrent writes. Logs,
+credentials and learning-state are excluded. If the archive was requested
+but delivery fails, the plan does not exit successfully.
+
+The separate diagnostic marks true convergence untested without independent
+seed replications. It records same-script MC versus GR mean-total disagreement,
+accepted counts and approximate sampling error. Spatial or DOOE variants
+aren't silently mapped to those script labels.

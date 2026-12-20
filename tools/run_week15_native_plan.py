@@ -167,8 +167,10 @@ def dispatch(games, out, root=ROOT, *, invoke=subprocess.run, clock=now):
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 item["reason"] = str(exc)
         reports.append(item)
+    from tools.native_sim_diagnostics import sidecar as simulation_diagnostics
     for item in reports:
         item["market_sidecar"] = market_sidecar(item["game_id"], out, root)
+        item["simulation_diagnostics"] = simulation_diagnostics(item["game_id"], out)
         item["archive"] = archive_sidecar(item, out, root)
     report = {"schema": "ghost6-week15-native-plan-result/1", "research_only": True,
               "projection_ready": False, "games": reports}
