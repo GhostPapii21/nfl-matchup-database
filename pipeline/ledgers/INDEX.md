@@ -1,8 +1,8 @@
 # NFL-56 slate ledger
 
-Checked 2026-12-18 01:20 UTC. Research only; `projection_ready` is false.
+Checked 2026-12-20 17:29 UTC. Research only; `projection_ready` is false.
 
-**100k ran for 1 of 16 games; 0 refused.**
+**100k ran for 1 of 16 games; 1 refused.**
 
 | Game | Kickoff (ET) | Phase 15 inactives (source, pull time) | Phases | 100k entry point (checked) | First refusal reason |
 | --- | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Checked 2026-12-18 01:20 UTC. Research only; `projection_ready` is false.
 | 2026_15_SEA_PHI | 2026-12-19 17:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_15_CHI_BUF | 2026-12-19 20:20 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_15_ATL_WAS | 2026-12-20 13:00 | - | no ledger yet | NOT_CHECKED | - |
-| 2026_15_BAL_PIT | 2026-12-20 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| [2026_15_BAL_PIT](2026_15_BAL_PIT.md) | 2026-12-20 13:00 | AUTO; BAL https://www.baltimoreravens.com/news/mike-green-active-steelers-week-15-chris-boswell-inactive, PIT https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore; pulled 2026-12-20 11:51 AM ET | AUTO 2, MISSING 10, NOT_YET 1, PARTIAL 2 | REFUSED (2026-12-20 17:21 UTC) | G4: ftn_charting GAP: latest published asset (as-of 2026-12-17T14:49:40+00:00, nflverse_asset_digest_match) is missing completed-game coverage for: 2026_15_SF_LAC, 2026_15_SEA_PHI, 2026_15_CHI_BUF. |
 | 2026_15_CIN_CAR | 2026-12-20 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_15_CLE_NYG | 2026-12-20 13:00 | - | no ledger yet | NOT_CHECKED | - |
 | 2026_15_IND_TEN | 2026-12-20 13:00 | - | no ledger yet | NOT_CHECKED | - |
