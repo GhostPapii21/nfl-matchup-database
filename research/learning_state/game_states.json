@@ -4027,13 +4027,20 @@
   },
   "2026_15_CHI_BUF": {
    "espn_id": "401873126",
-   "espn_status": "STATUS_SCHEDULED",
+   "espn_status": "STATUS_IN_PROGRESS",
    "film": {
     "status": "NOT_STARTED"
    },
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-20T02:24:17Z",
+     "from": "GAME_SCHEDULED",
+     "note": "",
+     "to": "GAME_IN_PROGRESS"
+    }
+   ],
    "kickoff": "2026-12-20T01:20Z",
-   "state": "GAME_SCHEDULED",
+   "state": "GAME_IN_PROGRESS",
    "steps": {}
   },
   "2026_15_CIN_CAR": {
@@ -4159,9 +4166,16 @@
   },
   "2026_15_SEA_PHI": {
    "espn_id": "401873125",
-   "espn_status": "STATUS_IN_PROGRESS",
+   "espn_status": "STATUS_FINAL",
    "film": {
     "status": "NOT_STARTED"
+   },
+   "final_detected_at": "2026-12-20T02:24:17Z",
+   "final_source": "espn_scoreboard",
+   "gamebook": {
+    "at": "2026-12-20T02:24:44Z",
+    "attempts": 1,
+    "status": "INGESTED"
    },
    "history": [
     {
@@ -4169,11 +4183,77 @@
      "from": "GAME_SCHEDULED",
      "note": "",
      "to": "GAME_IN_PROGRESS"
+    },
+    {
+     "at": "2026-12-20T02:24:17Z",
+     "from": "GAME_IN_PROGRESS",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-20T02:24:18Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-20T02:24:19Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
     }
    ],
    "kickoff": "2026-12-19T22:00Z",
-   "state": "GAME_IN_PROGRESS",
-   "steps": {}
+   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
+   "next_retry_at": "2026-12-20T02:34:37Z",
+   "state": "PROJECTIONS_GRADED",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-20T02:24:37Z",
+     "ok": false,
+     "tail": [
+      "Traceback (most recent call last):",
+      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
+      "  File \"<frozen runpy>\", line 88, in _run_code",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
+      "    raise SystemExit(main())",
+      "                     ^^^^^^",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
+      "    b = breakdown(gid, pbp, lines, ftn)",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
+      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
+      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
+      "    return self._getitem_axis(maybe_callable, axis=axis)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
+      "    self._validate_integer(key, axis)",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
+      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
+      "IndexError: single positional indexer is out-of-bounds"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-20T02:24:17Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-20T02:24:19Z",
+     "ok": true,
+     "tail": [
+      "pre-game reads: {}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj', 'provisional'])",
+      "2026_15_SEA_PHI: no eligible live reads"
+     ]
+    }
+   }
   },
   "2026_15_SF_LAC": {
    "espn_id": "401873124",
@@ -4940,6 +5020,18 @@
     "2026_14_TB_BAL",
     "2026_14_TEN_DET",
     "2026_15_SF_LAC"
+   ],
+   "week": 15
+  },
+  {
+   "at": "2026-12-20T02:24:17Z",
+   "espn": true,
+   "new_final": [
+    "2026_15_SEA_PHI"
+   ],
+   "owner": "github:50570028882:2382",
+   "todo": [
+    "2026_15_SEA_PHI"
    ],
    "week": 15
   }
