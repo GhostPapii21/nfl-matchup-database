@@ -1,11 +1,11 @@
 # Game-day brief: JAX at HOU (2026-12-20 13:00 ET)
 
-Made 2026-12-20T16:52:10+00:00 from the board built 2026-12-16T22:38:23+00:00. Projected score: HOU 22.75, JAX 19.75. Spread (home) -3.0, total 42.5. Research only.
+Made 2026-12-20T17:07:14+00:00 from the board built 2026-12-16T22:38:23+00:00. Projected score: HOU 22.75, JAX 19.75. Spread (home) -3.0, total 42.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 5.0 mph, rain chance up to 29% (forecast 2026-12-16T22:34:49+00:00).
 - Forecast now: wind up to 10.0 mph, rain chance up to 48%, Chance Rain Showers.
-- Observed now at KHOU (2026-12-20T15:55:00+00:00): Cloudy, wind 9.2 mph.
+- Observed now at KHOU (2026-12-20T16:40:00+00:00): Mostly Cloudy, wind 10.4 mph.
 - No change from the board.
 
 ## 2. Who is out / in doubt
