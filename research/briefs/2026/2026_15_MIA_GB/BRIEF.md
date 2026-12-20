@@ -1,6 +1,6 @@
 # Game-day brief: MIA at GB (2026-12-20 13:00 ET)
 
-Made 2026-12-20T16:52:13+00:00 from the board built 2026-12-16T22:38:45+00:00. Projected score: GB 28.0, MIA 14.5. Spread (home) -13.5, total 42.5. Research only.
+Made 2026-12-20T17:06:51+00:00 from the board built 2026-12-16T22:38:45+00:00. Projected score: GB 28.0, MIA 14.5. Spread (home) -13.5, total 42.5. Research only.
 
 ## 1. Weather now
 - Board: wind up to 12.0 mph, rain chance up to 1% (forecast 2026-12-16T22:34:54+00:00).
