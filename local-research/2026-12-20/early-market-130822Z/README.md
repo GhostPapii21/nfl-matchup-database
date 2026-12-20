@@ -1,0 +1,1 @@
+Eight early-game public pre-inactive quote files captured on December 20 at batch start 13:08:22 UTC, with per-game/per-book coverage and provenance gaps. SHA-256 of bundle: `427597634fb9adda013b224c8e33045b1e428a07f233ce702de2cc954af16e53`. Do not treat intermediary labels as first-party or batch retrieval as publisher quote clocks. No wager or production change.
