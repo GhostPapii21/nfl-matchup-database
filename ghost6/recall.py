@@ -40,6 +40,7 @@ PROTECTED_ENTRYPOINTS = {
     "tools.sunday_sim_orchestrator": "tools/sunday_sim_orchestrator.py",
     "graphql.recall_preflight": "ghost6 GraphQL recallPreflight (API trigger)",
     "ghost6.jobs.pregame_recall": "scheduled pregame_recall job",
+    "analytics.week_intel.build": "analytics/week_intel/build.py (team/quarter/player/defense week intel)",
 }
 POSITIONAL_MEMORY = ROOT / "research" / "positional_memory_2026.json"
 NATIVE_LEDGER = ROOT / "research" / "learning_memory" / "ledger.json"
@@ -91,7 +92,8 @@ def _external(store, game, as_of):
                     "corrected_distinction": b.get("corrected_distinction"), "source_ref": b.get("source_ref"),
                     "supporting_evidence": b.get("supporting_evidence"), "caveats": b.get("caveats"),
                     "source_type": b.get("source_type"), "intake_id": b.get("intake_id"),
-                    "teams": b.get("teams", []),
+                    "teams": b.get("teams", []), "lesson_id": b.get("lesson_id"),
+                    "evidence_class": b.get("evidence_class"), "confidence": b.get("confidence"),
                     "rid": rec["rid"]})
     return out
 
