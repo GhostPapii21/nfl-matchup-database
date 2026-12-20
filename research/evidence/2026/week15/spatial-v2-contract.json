@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "status": "research_only_schema",
+  "depth_bins": [
+    {
+      "id": "behind_los",
+      "max": -1
+    },
+    {
+      "id": "short",
+      "min": 0,
+      "max": 9
+    },
+    {
+      "id": "intermediate",
+      "min": 10,
+      "max": 19
+    },
+    {
+      "id": "deep",
+      "min": 20
+    }
+  ],
+  "directions": [
+    "left",
+    "middle",
+    "right"
+  ],
+  "metrics": [
+    "attempts",
+    "completions",
+    "air_yards",
+    "receiving_yards",
+    "yac",
+    "touchdowns",
+    "interceptions",
+    "explosive_completions"
+  ],
+  "explosive": {
+    "pass_gain_min": 20,
+    "rush_gain_min": 10,
+    "baseline_windows": [
+      5,
+      10
+    ],
+    "pregame_cutoff_required": true,
+    "denominators": [
+      "per_game",
+      "per_attempt",
+      "per_carry"
+    ]
+  },
+  "receiver_rankings": {
+    "top_n": 3,
+    "include_positions": [
+      "TE",
+      "RB"
+    ],
+    "metrics": [
+      "targets",
+      "target_share",
+      "receptions",
+      "yards",
+      "routes",
+      "targets_per_route"
+    ]
+  },
+  "defender_overlay": {
+    "default": "schematic_3_4",
+    "alignment_status": "illustrative",
+    "actual_personnel_required": true,
+    "coverage_assignment_requires_charting": true,
+    "tackler_not_coverage_owner": true
+  },
+  "rush_lanes": [
+    "left_end",
+    "left_tackle",
+    "left_guard",
+    "middle",
+    "right_guard",
+    "right_tackle",
+    "right_end"
+  ],
+  "rush_metrics": [
+    "carries",
+    "yards",
+    "yards_per_carry",
+    "explosive_runs"
+  ],
+  "unknown_policy": "null; never split gamebook short into exact bins without air yards",
+  "activation": "requires reconciliation and ingestion tests"
+}
