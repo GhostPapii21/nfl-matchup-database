@@ -1,9 +1,0 @@
-# Independent reproduction of PR #316's 31/60 replay
-
-Exact original head `908cd0aaf9596e9d640774b628b7dafd2046c785`; run `PYTHONPATH=. python /path/to/replay.py /existing/out` from that detached checkout with pandas, PyArrow, and its tracked source artifacts available. Source/config inputs are identified by the original commit and tree in `receipt.json`. The CSV files contain exact ranked 60 and 29 misclassified rows; compressed rankings include every scored candidate over six weeks. These are W9–14 retrospective replay outcomes, not untouched holdout or verified point-in-time results.
-
-Champion 28/60, injury candidate 31/60; PPR RMSE 5.572 vs 5.576. Published 2025 replay 29/100 each; RMSE 5.617 vs 5.619. The published +7 to +11 interval is versus usage, not versus champion. No production weights or readiness changes.
-
-- `features.py:136` selects players with observed same-game offensive snaps rather than pregame active player eligibility; `:47,112` use observed game-time weather by default. `:129` derives player naming from the season roster.
-- `edge_layer.py:164–172` uses prior snap shares but filters latest-loaded injury rows only by week/team/status, with no publication cutoff. `model.py:20–26` zero-fills missing predictors. Chronological week-by-week fitting does not fix these issues.
-- 1,857 rows / 1,826 unique (game, team, player); 31 excess copies. W13 selected Kenneth Walker III twice for the same game and ID; 60 reported calls are 59 distinct. Selection-only sensitivity: retain first highest-ranked row per key and refill to 10 each week without refitting; weekly hits 4/6/5/8/2/6, still 31/60 but not a leakage fix. Model fitting still used duplicates. Distinguish the 29 false-positive ranking calls from 42 realized WR/RB breakouts ranked outside top 20 (27 WR, 15 RB).

@@ -1,5 +1,0 @@
-# Guarded provider intake
-
-Enable WEEK14_ORIGINAL_GRADES=1 only on an authorized supervised run of the existing restore → learning cycle → save wrapper. Restore certifies the copied ledger checksum and source state commit; the cycle refuses a modified or absent restore and seals the exact reviewed inventory before appending. Existing stale-restore and fast-forward behavior governs publication. The option is off by default and is not enabled on the read-only Actions cycle. A successful live run must show the reviewed digest, original grade counts, and a PUSHED or valid UNCHANGED result; a separate provider restore must independently verify the same digest. This change is not itself a live persistence receipt.
-
-The original-packet server activity SHA and UTC timestamps were independently matched 15/15 via GitHub repository activity cursor pagination. Event IDs and immutable blob identifiers are in packet_push_evidence.json. The curated intake adds no blueprints, changes no lessons or historical grades, and does not enable production forecasts.
