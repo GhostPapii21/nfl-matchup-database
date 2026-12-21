@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "grading" / "results"
 HOLDOUT_FIRST_WEEK = 10
 RULE = {"min_spots": 30, "min_edge_points": 3.0, "ci_lower_above": 0.0, "min_weeks": 4}
+# Pilot tier (Rico, 2026-12-21, refs NFL-49): capped small-stake tier below full live sizing.
+PILOT_RULE = {"min_spots": 30, "min_edge_points": 2.0, "ci90_lower_above": 0.0, "min_weeks": 3}
+TIERS = ("full_live", "pilot", "fail")
 
 
 def _utc(s):
@@ -75,12 +78,16 @@ def spots(results_dir: Path = RESULTS):
     return out, excluded
 
 
-def _game_boot_ci(clusters, n=20000, seed=0):
-    """Resample whole games; keep the spot-weighted denominator for each draw."""
+def _game_boot_ci(clusters, n=20000, seed=0, alphas=(0.025,)):
+    """Resample whole games; keep the spot-weighted denominator for each draw.
+
+    Returns (low, high) for a single alpha, or a list of (low, high) for several alphas,
+    all from the same seeded resamples so the 90% and 95% intervals are consistent.
+    """
     totals = [(math.fsum(v), len(v)) for _, v in sorted(clusters.items())]
     k = len(totals)
     if k < 2:
-        return None, None
+        return (None, None) if len(alphas) == 1 else [(None, None)] * len(alphas)
     rng = random.Random(seed)
     means = []
     for _ in range(n):
@@ -91,7 +98,8 @@ def _game_boot_ci(clusters, n=20000, seed=0):
             denominator += count
         means.append(numerator / denominator)
     means.sort()
-    return means[int(0.025 * n)], means[int(0.975 * n) - 1]
+    out = [(means[int(a * n)], means[int((1 - a) * n) - 1]) for a in alphas]
+    return out[0] if len(alphas) == 1 else out
 
 def market_table(sp):
     by = {}
@@ -106,18 +114,27 @@ def market_table(sp):
         by_game = {}
         for spot, delta in zip(ss, diffs):
             by_game.setdefault(spot["game_id"], []).append(delta)
-        lo, hi = _game_boot_ci(by_game)
+        (lo, hi), (lo90, hi90) = _game_boot_ci(by_game, alphas=(0.025, 0.05))
         weeks = sorted({s["week"] for s in ss})
         checks = {"spots>=30": n >= RULE["min_spots"],
                   "edge>=+3pts": edge is not None and edge >= RULE["min_edge_points"],
                   "ci_lower>0": lo is not None and lo > RULE["ci_lower_above"],
                   "weeks>=4": len(weeks) >= RULE["min_weeks"]}
+        pilot_checks = {"spots>=30": n >= PILOT_RULE["min_spots"],
+                        "edge>=+2pts": edge is not None and edge >= PILOT_RULE["min_edge_points"],
+                        "ci90_lower>0": lo90 is not None and lo90 > PILOT_RULE["ci90_lower_above"],
+                        "weeks>=3": len(weeks) >= PILOT_RULE["min_weeks"]}
+        live = m != "ALL" and all(checks.values())
+        pilot = m != "ALL" and all(pilot_checks.values())
+        tier = "full_live" if live else "pilot" if pilot else "fail"
         rows.append({"market": m, "spots": n, "independent_games": len(by_game), "wins": sum(s["win"] for s in ss),
                      "hit_rate": None if not n else round(sum(s["win"] for s in ss) / n, 4),
                      "mean_break_even": None if not n else round(sum(s["break_even"] for s in ss) / n, 4),
                      "edge_points": None if edge is None else round(edge, 2),
                      "ci95_points": None if lo is None else [round(100 * lo, 2), round(100 * hi, 2)],
-                     "weeks": weeks, "checks": checks, "live": m != "ALL" and all(checks.values())})
+                     "ci90_points": None if lo90 is None else [round(100 * lo90, 2), round(100 * hi90, 2)],
+                     "weeks": weeks, "checks": checks, "live": live,
+                     "pilot_checks": pilot_checks, "tier": tier})
     return rows
 
 
@@ -388,8 +405,12 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
             "report_only": True, "projection_ready_flag": flags.get("projection_ready"),
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
-            "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
-            "market_evidence": {"binding": "ELECTED_LOCK_EXACT_PACKET_SELECTION_PRICE_AND_FINAL",
+            "market_rule": RULE, "pilot_rule": PILOT_RULE,
+            "market_tiers": {t: [m["market"] for m in mt if m["market"] != "ALL" and m.get("tier") == t]
+                             for t in TIERS},
+            "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
+            "market_evidence": {"binding": "ELECTED_SCORED_PREKICKOFF_LOCK_APPROVED_BOOK_QUOTE_STRICTLY_PREKICKOFF_AND_FINAL",
+                                "approved_books": ["FanDuel", "DraftKings", "Pinnacle", "BetMGM"],
                                 "bootstrap": "WHOLE_GAME_SPOT_WEIGHTED", "error": market_evidence_error,
                                 "legacy_unjoined_spots_research_only": len(legacy),
                                 "legacy_unjoined_excluded": legacy_excluded},
@@ -429,16 +450,30 @@ def render(r: dict) -> str:
     L += ["", f"## NFL-56: {yn(r['nfl56_pass'])}", "", "| Criterion | Result | Evidence | Note |", "| --- | --- | --- | --- |"]
     for c in r["nfl56_criteria"]:
         L.append(f"| {c['criterion']} | {yn(c['pass'])} | {c['evidence']} | {c['note']} |")
-    L += ["", "## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, "
-          "CI > 0, >= 4 weeks)", "", f"Unseen = week >= {r['holdout_first_week']}. Exact selected-lock exclusions: {r['spots_excluded']}.",
+    L += ["", "## Market readiness", "",
+          "- **Full live** (Rico's rule, unchanged): 30+ real-price graded spots on unseen games, >= +3 pts over "
+          "break-even, game-clustered 95% CI > 0, >= 4 weeks.",
+          "- **Pilot** (capped small-stake tier below full live sizing, added 2026-12-21): 30+ real-price graded "
+          "spots on unseen games, >= +2 pts over break-even, game-clustered 90% CI > 0, >= 3 weeks.",
+          "- **Fail**: clears neither tier. Pilot never flips NFL-49 P3 or projection_ready; only full live counts there.",
+          "- Evidence binding: elected, scored pre-kickoff LOCK; approved books only (FanDuel, DraftKings, Pinnacle, "
+          "BetMGM); quote verified pulled strictly before kickoff (a pull after the LOCK second is allowed); "
+          "selection and price reproduced from the LOCK packet or the immutable pre-kickoff packet the grading row "
+          "cites; result reproduced from the saved official ESPN final.", "",
+          f"Unseen = week >= {r['holdout_first_week']}. Exact evidence exclusions: {r['spots_excluded']}.",
           f"Loose price grading rows (research only, no gate credit): {market_evidence.get('legacy_unjoined_spots_research_only', 'unknown')}. "
           f"Exact evidence error: {market_evidence.get('error')}.", "",
-          "| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+          "| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 90% CI (pts) | "
+          "Game-clustered 95% CI (pts) | Weeks | Tier | Live |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    tier_label = {"full_live": "FULL LIVE", "pilot": "PILOT", "fail": "FAIL"}
     for m in r["markets"]:
         L.append(f"| {m['market']} | {m['spots']} | {m['independent_games']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
                  f"{m['mean_break_even'] if m['mean_break_even'] is not None else 'unknown'} | "
-                 f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m['ci95_points'] or 'unknown'} | "
-                 f"{','.join(map(str, m['weeks'])) or '-'} | {'YES' if m['live'] else 'no'} |")
+                 f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m.get('ci90_points') or 'unknown'} | "
+                 f"{m['ci95_points'] or 'unknown'} | "
+                 f"{','.join(map(str, m['weeks'])) or '-'} | {tier_label.get(m.get('tier'), 'FAIL')} | "
+                 f"{'YES' if m['live'] else 'no'} |")
     return "\n".join(L) + "\n"
 
 
