@@ -1,0 +1,1539 @@
+{
+  "schema": "ghost6.spatial.rushing_reconciliation.research.v1",
+  "status": "official_totals_reconciled_directional_research_only",
+  "target_game_id": "2026_15_NE_KC",
+  "target_kickoff_utc": "2026-12-22T01:15:00Z",
+  "audit_observation_utc": "2026-12-21T20:00:22Z",
+  "cutoff_policy": "Only prior games through week 14; mutable source publication clocks not assumed, CDN path dates are object versions not independent attestations. No target game data.",
+  "production_weight": 0,
+  "projection_ready": false,
+  "forecast_or_original_grade_mutated": false,
+  "prior": {
+    "path": "research/learning_memory/research_intake/kc_rushing_lane_reconciliation_w01_w14.json",
+    "git_blob_sha": "d56b0bf5dc003f3a86ea706679f404955f301b05",
+    "branch": "research/spatial-mandatory-20261221"
+  },
+  "source_urls": {
+    "walker_log": "https://www.nfl.com/players/kenneth-walker-iii/stats/logs/2026/",
+    "johnson_log": "https://www.nfl.com/players/emmett-johnson-2/stats/logs/",
+    "injury_return": "https://www.chiefs.com/news/five-things-to-watch-on-thursday-chiefs-vs-rams",
+    "starter_gamebooks": [
+      [
+        "2026_10_KC_ATL",
+        "https://static.www.nfl.com/image/upload/v1794777676/gamecenter/ab582f5b-4feb-11f1-abca-2c54536568a9.pdf#page=1",
+        "2026-11-15T21:21:16.000Z"
+      ],
+      [
+        "2026_11_ARI_KC",
+        "https://static.www.nfl.com/image/upload/v1795380693/gamecenter/ab999891-4feb-11f1-abca-2c54536568a9.pdf#page=1",
+        "2026-11-22T20:51:33.000Z"
+      ],
+      [
+        "2026_12_KC_BUF",
+        "https://static.www.nfl.com/image/upload/v1795753954/gamecenter/abbf321b-4feb-11f1-abca-2c54536568a9.pdf#page=1",
+        "2026-11-27T04:32:34.000Z"
+      ]
+    ]
+  },
+  "play_level_changes": [
+    {
+      "game_id": "2026_07_KC_SEA",
+      "quarter": 1,
+      "clock": "13:11",
+      "down": 2,
+      "distance": 8,
+      "yardline": "SEA47",
+      "source": "https://static.www.nfl.com/image/upload/v1793014728/gamecenter/aaf7040e-4feb-11f1-abca-2c54536568a9.pdf#page=8",
+      "asset_version_utc": "2026-10-26T11:38:48.000Z",
+      "basis": "Fumble/recovery and backward exchange generated -4, -3, then +8 to SEA46. Official Walker box score is 14 for 36, while the 13 other counted rushes sum to 35. Infer credited rush at the net snap gain (+1), not the isolated +8 handoff segment. No lane is described.",
+      "correction": {
+        "lane": "unknown",
+        "delta_carries": 1,
+        "delta_yards": 1
+      },
+      "excluded": {
+        "quarter": 4,
+        "clock": "11:44",
+        "reason": "Holding at previous spot made the described six-yard left-tackle run a no play."
+      }
+    },
+    {
+      "game_id": "2026_08_KC_DEN",
+      "quarter": 2,
+      "clock": "09:03",
+      "down": 2,
+      "distance": 5,
+      "yardline": "KC32",
+      "source": "https://static.www.nfl.com/image/upload/v1793580202/gamecenter/ab166dc7-4feb-11f1-abca-2c54536568a9.pdf#page=12",
+      "asset_version_utc": "2026-11-02T00:43:22.000Z",
+      "basis": "Right-end run described as 10 yards. Accepted holding enforced from KC34, so the play earns the 2 yards before the enforcement spot; the penalty is separate. This resolves the official 21 for 69 without changing the carry count.",
+      "correction": {
+        "lane": "right_end",
+        "delta_carries": 0,
+        "delta_yards": -8
+      },
+      "retained": {
+        "quarter": 1,
+        "clock": "09:04",
+        "reason": "Four-yard right-guard gain counted; separate 15-yard defensive face-mask enforcement."
+      }
+    }
+  ],
+  "lane_units": [
+    "counted carries",
+    "credited rush yards"
+  ],
+  "weekly": [
+    {
+      "player": "Walker",
+      "week": 1,
+      "game_id": "2026_01_DEN_KC",
+      "official_carries": 23,
+      "official_rushing_yards": 173,
+      "official_receptions": 3,
+      "official_receiving_yards": 18,
+      "official_scrimmage_yards": 191,
+      "prior_lane_counts_yards": [
+        23,
+        173
+      ],
+      "lanes": {
+        "left_end": [
+          3,
+          86
+        ],
+        "left_tackle": [
+          5,
+          34
+        ],
+        "left_guard": [
+          2,
+          8
+        ],
+        "middle": [
+          10,
+          27
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          3,
+          18
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 2,
+      "game_id": "2026_02_IND_KC",
+      "official_carries": 24,
+      "official_rushing_yards": 117,
+      "official_receptions": 6,
+      "official_receiving_yards": 61,
+      "official_scrimmage_yards": 178,
+      "prior_lane_counts_yards": [
+        24,
+        117
+      ],
+      "lanes": {
+        "left_end": [
+          5,
+          35
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          5,
+          34
+        ],
+        "middle": [
+          10,
+          38
+        ],
+        "right_guard": [
+          3,
+          9
+        ],
+        "right_tackle": [
+          1,
+          1
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 3,
+      "game_id": "2026_03_KC_MIA",
+      "official_carries": 18,
+      "official_rushing_yards": 70,
+      "official_receptions": 2,
+      "official_receiving_yards": 3,
+      "official_scrimmage_yards": 73,
+      "prior_lane_counts_yards": [
+        18,
+        70
+      ],
+      "lanes": {
+        "left_end": [
+          1,
+          1
+        ],
+        "left_tackle": [
+          2,
+          7
+        ],
+        "left_guard": [
+          2,
+          8
+        ],
+        "middle": [
+          7,
+          22
+        ],
+        "right_guard": [
+          3,
+          17
+        ],
+        "right_tackle": [
+          2,
+          21
+        ],
+        "right_end": [
+          1,
+          -6
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 4,
+      "game_id": "2026_04_KC_LV",
+      "official_carries": 22,
+      "official_rushing_yards": 177,
+      "official_receptions": 1,
+      "official_receiving_yards": 2,
+      "official_scrimmage_yards": 179,
+      "prior_lane_counts_yards": [
+        22,
+        177
+      ],
+      "lanes": {
+        "left_end": [
+          3,
+          19
+        ],
+        "left_tackle": [
+          1,
+          21
+        ],
+        "left_guard": [
+          4,
+          11
+        ],
+        "middle": [
+          6,
+          14
+        ],
+        "right_guard": [
+          6,
+          86
+        ],
+        "right_tackle": [
+          1,
+          4
+        ],
+        "right_end": [
+          1,
+          22
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 6,
+      "game_id": "2026_06_LAC_KC",
+      "official_carries": 19,
+      "official_rushing_yards": 128,
+      "official_receptions": 2,
+      "official_receiving_yards": 11,
+      "official_scrimmage_yards": 139,
+      "prior_lane_counts_yards": [
+        19,
+        128
+      ],
+      "lanes": {
+        "left_end": [
+          3,
+          26
+        ],
+        "left_tackle": [
+          3,
+          15
+        ],
+        "left_guard": [
+          2,
+          2
+        ],
+        "middle": [
+          7,
+          70
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          2,
+          11
+        ],
+        "right_end": [
+          2,
+          4
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 7,
+      "game_id": "2026_07_KC_SEA",
+      "official_carries": 14,
+      "official_rushing_yards": 36,
+      "official_receptions": 4,
+      "official_receiving_yards": 21,
+      "official_scrimmage_yards": 57,
+      "prior_lane_counts_yards": [
+        13,
+        35
+      ],
+      "lanes": {
+        "left_end": [
+          2,
+          6
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          1,
+          7
+        ],
+        "middle": [
+          4,
+          10
+        ],
+        "right_guard": [
+          2,
+          3
+        ],
+        "right_tackle": [
+          3,
+          5
+        ],
+        "right_end": [
+          1,
+          4
+        ],
+        "unknown": [
+          1,
+          1
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 8,
+      "game_id": "2026_08_KC_DEN",
+      "official_carries": 21,
+      "official_rushing_yards": 69,
+      "official_receptions": 4,
+      "official_receiving_yards": 15,
+      "official_scrimmage_yards": 84,
+      "prior_lane_counts_yards": [
+        21,
+        77
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          4,
+          11
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          5,
+          11
+        ],
+        "right_guard": [
+          2,
+          5
+        ],
+        "right_tackle": [
+          4,
+          14
+        ],
+        "right_end": [
+          6,
+          28
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 9,
+      "game_id": "2026_09_NYJ_KC",
+      "official_carries": 18,
+      "official_rushing_yards": 102,
+      "official_receptions": 4,
+      "official_receiving_yards": 41,
+      "official_scrimmage_yards": 143,
+      "prior_lane_counts_yards": [
+        18,
+        102
+      ],
+      "lanes": {
+        "left_end": [
+          2,
+          10
+        ],
+        "left_tackle": [
+          2,
+          14
+        ],
+        "left_guard": [
+          1,
+          6
+        ],
+        "middle": [
+          8,
+          43
+        ],
+        "right_guard": [
+          1,
+          11
+        ],
+        "right_tackle": [
+          1,
+          9
+        ],
+        "right_end": [
+          3,
+          9
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 13,
+      "game_id": "2026_13_KC_LA",
+      "official_carries": 20,
+      "official_rushing_yards": 60,
+      "official_receptions": 3,
+      "official_receiving_yards": 40,
+      "official_scrimmage_yards": 100,
+      "prior_lane_counts_yards": [
+        20,
+        60
+      ],
+      "lanes": {
+        "left_end": [
+          3,
+          7
+        ],
+        "left_tackle": [
+          3,
+          7
+        ],
+        "left_guard": [
+          2,
+          6
+        ],
+        "middle": [
+          7,
+          17
+        ],
+        "right_guard": [
+          3,
+          22
+        ],
+        "right_tackle": [
+          2,
+          1
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Walker",
+      "week": 14,
+      "game_id": "2026_14_KC_CIN",
+      "official_carries": 19,
+      "official_rushing_yards": 59,
+      "official_receptions": 3,
+      "official_receiving_yards": 16,
+      "official_scrimmage_yards": 75,
+      "prior_lane_counts_yards": [
+        19,
+        59
+      ],
+      "lanes": {
+        "left_end": [
+          4,
+          15
+        ],
+        "left_tackle": [
+          2,
+          5
+        ],
+        "left_guard": [
+          3,
+          10
+        ],
+        "middle": [
+          0,
+          0
+        ],
+        "right_guard": [
+          3,
+          8
+        ],
+        "right_tackle": [
+          4,
+          15
+        ],
+        "right_end": [
+          3,
+          6
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 1,
+      "game_id": "2026_01_DEN_KC",
+      "official_carries": 8,
+      "official_rushing_yards": 24,
+      "official_receptions": 2,
+      "official_receiving_yards": 44,
+      "official_scrimmage_yards": 68,
+      "prior_lane_counts_yards": [
+        8,
+        24
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          2,
+          4
+        ],
+        "middle": [
+          3,
+          12
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          1,
+          3
+        ],
+        "right_end": [
+          2,
+          5
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 2,
+      "game_id": "2026_02_IND_KC",
+      "official_carries": 2,
+      "official_rushing_yards": 15,
+      "official_receptions": 2,
+      "official_receiving_yards": 20,
+      "official_scrimmage_yards": 35,
+      "prior_lane_counts_yards": [
+        2,
+        15
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          2,
+          15
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 3,
+      "game_id": "2026_03_KC_MIA",
+      "official_carries": 6,
+      "official_rushing_yards": 17,
+      "official_receptions": 0,
+      "official_receiving_yards": 0,
+      "official_scrimmage_yards": 17,
+      "prior_lane_counts_yards": [
+        6,
+        17
+      ],
+      "lanes": {
+        "left_end": [
+          1,
+          0
+        ],
+        "left_tackle": [
+          1,
+          7
+        ],
+        "left_guard": [
+          1,
+          4
+        ],
+        "middle": [
+          2,
+          3
+        ],
+        "right_guard": [
+          1,
+          3
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 4,
+      "game_id": "2026_04_KC_LV",
+      "official_carries": 0,
+      "official_rushing_yards": 0,
+      "official_receptions": 1,
+      "official_receiving_yards": 10,
+      "official_scrimmage_yards": 10,
+      "prior_lane_counts_yards": [
+        0,
+        0
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          0,
+          0
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 6,
+      "game_id": "2026_06_LAC_KC",
+      "official_carries": 3,
+      "official_rushing_yards": 6,
+      "official_receptions": 2,
+      "official_receiving_yards": 18,
+      "official_scrimmage_yards": 24,
+      "prior_lane_counts_yards": [
+        3,
+        6
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          1,
+          0
+        ],
+        "middle": [
+          2,
+          6
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 7,
+      "game_id": "2026_07_KC_SEA",
+      "official_carries": 0,
+      "official_rushing_yards": 0,
+      "official_receptions": 2,
+      "official_receiving_yards": 17,
+      "official_scrimmage_yards": 17,
+      "prior_lane_counts_yards": [
+        0,
+        0
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          0,
+          0
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 8,
+      "game_id": "2026_08_KC_DEN",
+      "official_carries": 1,
+      "official_rushing_yards": 15,
+      "official_receptions": 5,
+      "official_receiving_yards": 128,
+      "official_scrimmage_yards": 143,
+      "prior_lane_counts_yards": [
+        1,
+        15
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          1,
+          15
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 9,
+      "game_id": "2026_09_NYJ_KC",
+      "official_carries": 6,
+      "official_rushing_yards": 34,
+      "official_receptions": 0,
+      "official_receiving_yards": 0,
+      "official_scrimmage_yards": 34,
+      "prior_lane_counts_yards": [
+        6,
+        34
+      ],
+      "lanes": {
+        "left_end": [
+          1,
+          12
+        ],
+        "left_tackle": [
+          1,
+          4
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          4,
+          18
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 10,
+      "game_id": "2026_10_KC_ATL",
+      "official_carries": 22,
+      "official_rushing_yards": 101,
+      "official_receptions": 6,
+      "official_receiving_yards": 70,
+      "official_scrimmage_yards": 171,
+      "prior_lane_counts_yards": [
+        22,
+        101
+      ],
+      "lanes": {
+        "left_end": [
+          1,
+          3
+        ],
+        "left_tackle": [
+          1,
+          18
+        ],
+        "left_guard": [
+          5,
+          17
+        ],
+        "middle": [
+          8,
+          32
+        ],
+        "right_guard": [
+          4,
+          15
+        ],
+        "right_tackle": [
+          1,
+          3
+        ],
+        "right_end": [
+          2,
+          13
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 11,
+      "game_id": "2026_11_ARI_KC",
+      "official_carries": 23,
+      "official_rushing_yards": 105,
+      "official_receptions": 4,
+      "official_receiving_yards": 38,
+      "official_scrimmage_yards": 143,
+      "prior_lane_counts_yards": [
+        23,
+        105
+      ],
+      "lanes": {
+        "left_end": [
+          1,
+          6
+        ],
+        "left_tackle": [
+          1,
+          2
+        ],
+        "left_guard": [
+          1,
+          0
+        ],
+        "middle": [
+          13,
+          55
+        ],
+        "right_guard": [
+          1,
+          16
+        ],
+        "right_tackle": [
+          1,
+          4
+        ],
+        "right_end": [
+          5,
+          22
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 12,
+      "game_id": "2026_12_KC_BUF",
+      "official_carries": 17,
+      "official_rushing_yards": 72,
+      "official_receptions": 4,
+      "official_receiving_yards": 24,
+      "official_scrimmage_yards": 96,
+      "prior_lane_counts_yards": [
+        17,
+        72
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          1,
+          2
+        ],
+        "left_guard": [
+          1,
+          7
+        ],
+        "middle": [
+          9,
+          26
+        ],
+        "right_guard": [
+          3,
+          18
+        ],
+        "right_tackle": [
+          3,
+          19
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 13,
+      "game_id": "2026_13_KC_LA",
+      "official_carries": 1,
+      "official_rushing_yards": -2,
+      "official_receptions": 3,
+      "official_receiving_yards": 32,
+      "official_scrimmage_yards": 30,
+      "prior_lane_counts_yards": [
+        1,
+        -2
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          0,
+          0
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          0,
+          0
+        ],
+        "right_end": [
+          1,
+          -2
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    },
+    {
+      "player": "Johnson",
+      "week": 14,
+      "game_id": "2026_14_KC_CIN",
+      "official_carries": 1,
+      "official_rushing_yards": 4,
+      "official_receptions": 0,
+      "official_receiving_yards": 0,
+      "official_scrimmage_yards": 4,
+      "prior_lane_counts_yards": [
+        1,
+        4
+      ],
+      "lanes": {
+        "left_end": [
+          0,
+          0
+        ],
+        "left_tackle": [
+          0,
+          0
+        ],
+        "left_guard": [
+          0,
+          0
+        ],
+        "middle": [
+          0,
+          0
+        ],
+        "right_guard": [
+          0,
+          0
+        ],
+        "right_tackle": [
+          1,
+          4
+        ],
+        "right_end": [
+          0,
+          0
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      },
+      "tracking_chart_status": "not_retrieved"
+    }
+  ],
+  "groups": {
+    "walker_pre": {
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "carries": 159,
+      "rushing_yards": 872,
+      "ypc": 5.484276729559748,
+      "receptions": 26,
+      "receiving_yards": 172,
+      "scrimmage_yards": 1044,
+      "lanes": {
+        "left_end": {
+          "carries": 19,
+          "yards": 183,
+          "carry_share": 0.11949685534591195,
+          "ypc": 9.631578947368421
+        },
+        "left_tackle": {
+          "carries": 17,
+          "yards": 102,
+          "carry_share": 0.1069182389937107,
+          "ypc": 6
+        },
+        "left_guard": {
+          "carries": 17,
+          "yards": 76,
+          "carry_share": 0.1069182389937107,
+          "ypc": 4.470588235294118
+        },
+        "middle": {
+          "carries": 57,
+          "yards": 235,
+          "carry_share": 0.3584905660377358,
+          "ypc": 4.12280701754386
+        },
+        "right_guard": {
+          "carries": 17,
+          "yards": 131,
+          "carry_share": 0.1069182389937107,
+          "ypc": 7.705882352941177
+        },
+        "right_tackle": {
+          "carries": 14,
+          "yards": 65,
+          "carry_share": 0.0880503144654088,
+          "ypc": 4.642857142857143
+        },
+        "right_end": {
+          "carries": 17,
+          "yards": 79,
+          "carry_share": 0.1069182389937107,
+          "ypc": 4.647058823529412
+        },
+        "unknown": {
+          "carries": 1,
+          "yards": 1,
+          "carry_share": 0.006289308176100629,
+          "ypc": 1
+        }
+      }
+    },
+    "walker_post": {
+      "weeks": [
+        13,
+        14
+      ],
+      "carries": 39,
+      "rushing_yards": 119,
+      "ypc": 3.051282051282051,
+      "receptions": 6,
+      "receiving_yards": 56,
+      "scrimmage_yards": 175,
+      "lanes": {
+        "left_end": {
+          "carries": 7,
+          "yards": 22,
+          "carry_share": 0.1794871794871795,
+          "ypc": 3.142857142857143
+        },
+        "left_tackle": {
+          "carries": 5,
+          "yards": 12,
+          "carry_share": 0.1282051282051282,
+          "ypc": 2.4
+        },
+        "left_guard": {
+          "carries": 5,
+          "yards": 16,
+          "carry_share": 0.1282051282051282,
+          "ypc": 3.2
+        },
+        "middle": {
+          "carries": 7,
+          "yards": 17,
+          "carry_share": 0.1794871794871795,
+          "ypc": 2.4285714285714284
+        },
+        "right_guard": {
+          "carries": 6,
+          "yards": 30,
+          "carry_share": 0.15384615384615385,
+          "ypc": 5
+        },
+        "right_tackle": {
+          "carries": 6,
+          "yards": 16,
+          "carry_share": 0.15384615384615385,
+          "ypc": 2.6666666666666665
+        },
+        "right_end": {
+          "carries": 3,
+          "yards": 6,
+          "carry_share": 0.07692307692307693,
+          "ypc": 2
+        },
+        "unknown": {
+          "carries": 0,
+          "yards": 0,
+          "carry_share": 0,
+          "ypc": null
+        }
+      }
+    },
+    "johnson_starter": {
+      "weeks": [
+        10,
+        11,
+        12
+      ],
+      "carries": 62,
+      "rushing_yards": 278,
+      "ypc": 4.483870967741935,
+      "receptions": 14,
+      "receiving_yards": 132,
+      "scrimmage_yards": 410,
+      "lanes": {
+        "left_end": {
+          "carries": 2,
+          "yards": 9,
+          "carry_share": 0.03225806451612903,
+          "ypc": 4.5
+        },
+        "left_tackle": {
+          "carries": 3,
+          "yards": 22,
+          "carry_share": 0.04838709677419355,
+          "ypc": 7.333333333333333
+        },
+        "left_guard": {
+          "carries": 7,
+          "yards": 24,
+          "carry_share": 0.11290322580645161,
+          "ypc": 3.4285714285714284
+        },
+        "middle": {
+          "carries": 30,
+          "yards": 113,
+          "carry_share": 0.4838709677419355,
+          "ypc": 3.7666666666666666
+        },
+        "right_guard": {
+          "carries": 8,
+          "yards": 49,
+          "carry_share": 0.12903225806451613,
+          "ypc": 6.125
+        },
+        "right_tackle": {
+          "carries": 5,
+          "yards": 26,
+          "carry_share": 0.08064516129032258,
+          "ypc": 5.2
+        },
+        "right_end": {
+          "carries": 7,
+          "yards": 35,
+          "carry_share": 0.11290322580645161,
+          "ypc": 5
+        },
+        "unknown": {
+          "carries": 0,
+          "yards": 0,
+          "carry_share": 0,
+          "ypc": null
+        }
+      }
+    },
+    "johnson_backup": {
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14
+      ],
+      "carries": 28,
+      "rushing_yards": 113,
+      "ypc": 4.035714285714286,
+      "receptions": 17,
+      "receiving_yards": 269,
+      "scrimmage_yards": 382,
+      "lanes": {
+        "left_end": {
+          "carries": 2,
+          "yards": 12,
+          "carry_share": 0.07142857142857142,
+          "ypc": 6
+        },
+        "left_tackle": {
+          "carries": 2,
+          "yards": 11,
+          "carry_share": 0.07142857142857142,
+          "ypc": 5.5
+        },
+        "left_guard": {
+          "carries": 4,
+          "yards": 8,
+          "carry_share": 0.14285714285714285,
+          "ypc": 2
+        },
+        "middle": {
+          "carries": 14,
+          "yards": 69,
+          "carry_share": 0.5,
+          "ypc": 4.928571428571429
+        },
+        "right_guard": {
+          "carries": 1,
+          "yards": 3,
+          "carry_share": 0.03571428571428571,
+          "ypc": 3
+        },
+        "right_tackle": {
+          "carries": 2,
+          "yards": 7,
+          "carry_share": 0.07142857142857142,
+          "ypc": 3.5
+        },
+        "right_end": {
+          "carries": 3,
+          "yards": 3,
+          "carry_share": 0.10714285714285714,
+          "ypc": 1
+        },
+        "unknown": {
+          "carries": 0,
+          "yards": 0,
+          "carry_share": 0,
+          "ypc": null
+        }
+      }
+    }
+  },
+  "tracking_inventory": {
+    "all_appearance_weeks": {
+      "walker": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14
+      ],
+      "johnson": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "weekly_trajectory_artifacts_verified": 0,
+    "official_tracking_insight_urls": [
+      "https://pro.nfl.com/players/player/00-0038134",
+      "https://pro.nfl.com/players/player/62783",
+      "https://pro.nfl.com/games/game/abdfe9fb-4feb-11f1-abca-2c54536568a9/insights",
+      "https://pro.nfl.com/games/game/ab582f5b-4feb-11f1-abca-2c54536568a9"
+    ],
+    "attempted_public_chart_urls": [
+      "https://nextgenstats.nfl.com/charts/list/all/2026/14",
+      "https://nextgenstats.nfl.com/charts/list/rushing/2026/14"
+    ],
+    "chart_access_outcome": "Not accessible through the public web reader; official NFL Pro insights returned aggregate tracking observations, not rush trajectories.",
+    "board_ngs_aggregate_source": {
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
+      "status": "OK",
+      "retrieved_utc": "2026-12-21T15:08:06+00:00",
+      "sha256": "ce4469f58321e7a01f6de2ed3b20cb04ac10189a2d9770f25ab767cfe01e9412",
+      "bytes": 413955
+    },
+    "board_ngs_source_hash_status": "copied provenance from board, not independently rehashed",
+    "reconciled_gamebook_directions_are_not_tracking": true
+  },
+  "limitations": [
+    "Weekly official receiving totals verified; receiving target lanes, route/snap participation and blockers not independently reconciled.",
+    "Gamebook directional labels do not establish blocking concept, box count, actual player paths, or yards after contact.",
+    "Walker pre/post comparing 8 versus 2 appearances is descriptive. No isolation of groin injury from opponent quality, line availability or game script.",
+    "Johnson 3 starter versus 10 reserve appearances is descriptive; 73-yard Week 8 catch contributes to reserve receiving yardage.",
+    "No fresh forecast, simulation, feature consumption, or deployment claimed."
+  ]
+}
