@@ -58,9 +58,13 @@ TD_CAPACITY = os.environ.get("SIMV7_TD_CAPACITY", "1") == "1"
 # are scaled up so the unmodelled bucket keeps exactly TARGET_RESERVE (0.06 = 2024-25 fit-block share of team
 # attempts thrown to unmodelled players). Replay showed the bucket at ~13% of attempts vs ~6% real.
 TARGET_FILL_RESERVE = os.environ.get("SIMV7_TARGET_FILL", "0") == "1"
+# Shared game-environment shock (game-script challenger, DEFAULT 0 = off and draw-for-draw identical). Each team's
+# efficiency shock becomes rho*z_game + sqrt(1-rho^2)*z_team, so weather/officiating/game-flow style shocks move
+# both offenses together. V5.1 found real home/away points correlation +0.08/+0.13 vs sim about -0.02.
+ENV_RHO = float(os.environ.get("SIMV7_ENV_RHO", "0") or 0)
 TARGET_RESERVE = 0.06
 ENGINE_VERSION = ("sim_v7.3.2-joint-td-capacity" if TD_CAPACITY else "sim_v7.3.2-td-capacity-off") + (
-    "+target-fill" if TARGET_FILL_RESERVE else "")
+    "+target-fill" if TARGET_FILL_RESERVE else "") + (f"+env-rho{ENV_RHO:g}" if ENV_RHO > 0 else "")
 
 
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
@@ -285,9 +289,12 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
     pace = rng.lognormal(0, 0.06, n)
     out, pts, qp = {}, {}, {}
     eff = {}
+    z_game = rng.standard_normal(n) if ENV_RHO > 0 else None
     for t in teams:
         P = plans[t]
         z = rng.standard_normal(n)
+        if z_game is not None:
+            z = ENV_RHO * z_game + np.sqrt(1 - ENV_RHO ** 2) * z
         e = np.exp(sig_e * z - sig_e ** 2 / 2)
         eff[t] = e
         # Mild opponent-defense points tilt when available

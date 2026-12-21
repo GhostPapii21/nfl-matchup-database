@@ -2,9 +2,9 @@
  "schema": "sim-v7-bias-repair/1",
  "engine": "sim_v7.3.2-joint-td-capacity",
  "engine_source_sha256": [
-  "69b37c2e3db50d59513d914034300ad5e5f411904ba74a3b309ca4893559d211"
+  "0088a8e23b64e65ddd4ff02f301c7e85895e28a1004ff9f217936dc58ed9545e"
  ],
- "engine_source_sha256_now": "a091709cd8edf02ce4073b197830779da58e2b1cfcac65ff08ee3d6c878542c6",
+ "engine_source_sha256_now": "0088a8e23b64e65ddd4ff02f301c7e85895e28a1004ff9f217936dc58ed9545e",
  "feature_signature": [
   "schedule_close_implied_totals",
   "last8_team_context",
@@ -15,7 +15,7 @@
  ],
  "feature_signature_hash": "85e40d54f7dcd666",
  "mechanism": "engine.joint_bias_reweight: whole-row resample anchored on each starting QB's pass_yds PIT",
- "as_of": "2026-12-21T12:05:25.672962+00:00",
+ "as_of": "2026-12-21T13:33:53.978501+00:00",
  "data_cutoff": "2026-12-13",
  "splits": {
   "fit": [
@@ -61,8 +61,8 @@
  },
  "games_by_block": {
   "fit": 445,
-  "validation": 89,
-  "test": 40,
+  "validation": 88,
+  "test": 39,
   "diagnostic": 10,
   "late_validation": 151
  },
@@ -72,127 +72,127 @@
   {
    "K": 25,
    "weight": 0.0,
-   "crps_all": 7.3538,
-   "crps_pass_yds": 44.76756,
-   "n": 8314
+   "crps_all": 7.24837,
+   "crps_pass_yds": 44.25412,
+   "n": 8303
   },
   {
    "K": 25,
    "weight": 0.25,
-   "crps_all": 7.36435,
-   "crps_pass_yds": 44.60185,
-   "n": 8314
+   "crps_all": 7.25584,
+   "crps_pass_yds": 44.07927,
+   "n": 8303
   },
   {
    "K": 25,
    "weight": 0.5,
-   "crps_all": 7.37946,
-   "crps_pass_yds": 44.60154,
-   "n": 8314
+   "crps_all": 7.27214,
+   "crps_pass_yds": 44.0636,
+   "n": 8303
   },
   {
    "K": 25,
    "weight": 0.75,
-   "crps_all": 7.40185,
-   "crps_pass_yds": 44.61632,
-   "n": 8314
+   "crps_all": 7.29185,
+   "crps_pass_yds": 44.03717,
+   "n": 8303
   },
   {
    "K": 25,
    "weight": 1.0,
-   "crps_all": 7.43248,
-   "crps_pass_yds": 44.82529,
-   "n": 8314
+   "crps_all": 7.32597,
+   "crps_pass_yds": 44.19972,
+   "n": 8303
   },
   {
    "K": 100,
    "weight": 0.25,
-   "crps_all": 7.36541,
-   "crps_pass_yds": 44.67837,
-   "n": 8314
+   "crps_all": 7.25693,
+   "crps_pass_yds": 44.07445,
+   "n": 8303
   },
   {
    "K": 100,
    "weight": 0.5,
-   "crps_all": 7.37778,
-   "crps_pass_yds": 44.58482,
-   "n": 8314
+   "crps_all": 7.27519,
+   "crps_pass_yds": 44.12639,
+   "n": 8303
   },
   {
    "K": 100,
    "weight": 0.75,
-   "crps_all": 7.39646,
-   "crps_pass_yds": 44.59758,
-   "n": 8314
+   "crps_all": 7.29321,
+   "crps_pass_yds": 44.09405,
+   "n": 8303
   },
   {
    "K": 100,
    "weight": 1.0,
-   "crps_all": 7.41964,
-   "crps_pass_yds": 44.71766,
-   "n": 8314
+   "crps_all": 7.30718,
+   "crps_pass_yds": 44.13008,
+   "n": 8303
   },
   {
    "K": 400,
    "weight": 0.25,
-   "crps_all": 7.36133,
-   "crps_pass_yds": 44.6672,
-   "n": 8314
+   "crps_all": 7.25392,
+   "crps_pass_yds": 44.11641,
+   "n": 8303
   },
   {
    "K": 400,
    "weight": 0.5,
-   "crps_all": 7.37266,
-   "crps_pass_yds": 44.59792,
-   "n": 8314
+   "crps_all": 7.26408,
+   "crps_pass_yds": 44.04158,
+   "n": 8303
   },
   {
    "K": 400,
    "weight": 0.75,
-   "crps_all": 7.38279,
-   "crps_pass_yds": 44.5681,
-   "n": 8314
+   "crps_all": 7.28124,
+   "crps_pass_yds": 44.04735,
+   "n": 8303
   },
   {
    "K": 400,
    "weight": 1.0,
-   "crps_all": 7.39619,
-   "crps_pass_yds": 44.59856,
-   "n": 8314
+   "crps_all": 7.28907,
+   "crps_pass_yds": 44.00777,
+   "n": 8303
   },
   {
    "K": 1600,
    "weight": 0.25,
-   "crps_all": 7.35811,
-   "crps_pass_yds": 44.71813,
-   "n": 8314
+   "crps_all": 7.25021,
+   "crps_pass_yds": 44.15904,
+   "n": 8303
   },
   {
    "K": 1600,
    "weight": 0.5,
-   "crps_all": 7.36548,
-   "crps_pass_yds": 44.66781,
-   "n": 8314
+   "crps_all": 7.25773,
+   "crps_pass_yds": 44.12805,
+   "n": 8303
   },
   {
    "K": 1600,
    "weight": 0.75,
-   "crps_all": 7.3678,
-   "crps_pass_yds": 44.6082,
-   "n": 8314
+   "crps_all": 7.2601,
+   "crps_pass_yds": 44.06604,
+   "n": 8303
   },
   {
    "K": 1600,
    "weight": 1.0,
-   "crps_all": 7.37219,
-   "crps_pass_yds": 44.58164,
-   "n": 8314
+   "crps_all": 7.26656,
+   "crps_pass_yds": 44.02491,
+   "n": 8303
   }
  ],
  "validation_raw": {
-  "crps_all": 7.3538,
-  "crps_pass_yds": 44.76756,
-  "n": 8314
+  "crps_all": 7.24837,
+  "crps_pass_yds": 44.25412,
+  "n": 8303
  },
  "market_line_basis": "NONE_IN_TEST_BLOCK",
  "distribution_status": "NOT_VALIDATED",
@@ -202,12 +202,12 @@
   "exact_engine_core_replay": true,
   "exact_engine_full_pipeline": false,
   "full_pipeline_gap": "defensive_profiles / shared_intelligence / lesson_draw / weather inputs exist only for 2026 wk12+ pregame packets; not replayable",
-  "anchor_test_games": 40,
+  "anchor_test_games": 39,
   "anchor_test_obs": 74,
   "crps_delta_repaired_vs_raw": {
    "pass_att": {
     "n": 74,
-    "games": 40,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -220,7 +220,7 @@
    },
    "pass_cmp": {
     "n": 74,
-    "games": 40,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -233,7 +233,7 @@
    },
    "pass_td": {
     "n": 74,
-    "games": 40,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -246,7 +246,7 @@
    },
    "pass_yds": {
     "n": 74,
-    "games": 40,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -258,8 +258,8 @@
     "significant_improvement": false
    },
    "rec_td": {
-    "n": 326,
-    "games": 40,
+    "n": 322,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -271,8 +271,8 @@
     "significant_improvement": false
    },
    "rec_yds": {
-    "n": 567,
-    "games": 40,
+    "n": 556,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -284,8 +284,8 @@
     "significant_improvement": false
    },
    "receptions": {
-    "n": 567,
-    "games": 40,
+    "n": 556,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -297,8 +297,8 @@
     "significant_improvement": false
    },
    "rush_att": {
-    "n": 310,
-    "games": 40,
+    "n": 304,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -310,8 +310,8 @@
     "significant_improvement": false
    },
    "rush_rec_yds": {
-    "n": 573,
-    "games": 40,
+    "n": 561,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -323,8 +323,8 @@
     "significant_improvement": false
    },
    "rush_td": {
-    "n": 131,
-    "games": 40,
+    "n": 128,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -336,8 +336,8 @@
     "significant_improvement": false
    },
    "rush_yds": {
-    "n": 310,
-    "games": 40,
+    "n": 304,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -349,8 +349,8 @@
     "significant_improvement": false
    },
    "targets": {
-    "n": 567,
-    "games": 40,
+    "n": 556,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -362,8 +362,8 @@
     "significant_improvement": false
    },
    "team_points": {
-    "n": 80,
-    "games": 40,
+    "n": 78,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -375,8 +375,8 @@
     "significant_improvement": false
    },
    "ALL": {
-    "n": 3727,
-    "games": 40,
+    "n": 3661,
+    "games": 39,
     "crps_delta_vs_raw": 0.0,
     "ci95": [
      0.0,
@@ -393,311 +393,311 @@
    {
     "market": "pass_att",
     "n": 74,
-    "games": 40,
-    "delta": -0.0345,
-    "lo": -0.0569,
-    "hi": -0.0114
+    "games": 39,
+    "delta": -0.0316,
+    "lo": -0.052,
+    "hi": -0.0103
    },
    {
     "market": "pass_cmp",
     "n": 74,
-    "games": 40,
-    "delta": -0.0446,
-    "lo": -0.0598,
-    "hi": -0.0281
+    "games": 39,
+    "delta": -0.0424,
+    "lo": -0.0575,
+    "hi": -0.026
    },
    {
     "market": "pass_td",
     "n": 74,
-    "games": 40,
-    "delta": -0.0007,
-    "lo": -0.002,
-    "hi": 0.0006
+    "games": 39,
+    "delta": -0.0012,
+    "lo": -0.0025,
+    "hi": 0.0001
    },
    {
     "market": "pass_yds",
     "n": 74,
-    "games": 40,
-    "delta": -0.3515,
-    "lo": -0.6027,
-    "hi": -0.1042
+    "games": 39,
+    "delta": -0.3544,
+    "lo": -0.6029,
+    "hi": -0.0996
    },
    {
     "market": "rec_td",
-    "n": 326,
-    "games": 40,
-    "delta": -0.0001,
+    "n": 322,
+    "games": 39,
+    "delta": 0.0,
     "lo": -0.0003,
-    "hi": 0.0002
+    "hi": 0.0003
    },
    {
     "market": "rec_yds",
-    "n": 567,
-    "games": 40,
-    "delta": 0.0129,
-    "lo": -0.0065,
-    "hi": 0.033
+    "n": 556,
+    "games": 39,
+    "delta": 0.0164,
+    "lo": -0.002,
+    "hi": 0.0352
    },
    {
     "market": "receptions",
-    "n": 567,
-    "games": 40,
-    "delta": 0.0001,
-    "lo": -0.0011,
-    "hi": 0.0013
+    "n": 556,
+    "games": 39,
+    "delta": 0.0002,
+    "lo": -0.0009,
+    "hi": 0.0014
    },
    {
     "market": "rush_att",
-    "n": 310,
-    "games": 40,
+    "n": 304,
+    "games": 39,
     "delta": -0.0009,
     "lo": -0.003,
-    "hi": 0.0012
+    "hi": 0.0011
    },
    {
     "market": "rush_rec_yds",
-    "n": 573,
-    "games": 40,
-    "delta": 0.0028,
-    "lo": -0.0166,
-    "hi": 0.0234
+    "n": 561,
+    "games": 39,
+    "delta": 0.0056,
+    "lo": -0.0141,
+    "hi": 0.0263
    },
    {
     "market": "rush_td",
-    "n": 131,
-    "games": 40,
-    "delta": -0.0005,
-    "lo": -0.0012,
-    "hi": 0.0002
+    "n": 128,
+    "games": 39,
+    "delta": -0.0006,
+    "lo": -0.0013,
+    "hi": 0.0001
    },
    {
     "market": "rush_yds",
-    "n": 310,
-    "games": 40,
-    "delta": -0.0019,
-    "lo": -0.0158,
-    "hi": 0.0107
+    "n": 304,
+    "games": 39,
+    "delta": -0.0018,
+    "lo": -0.0146,
+    "hi": 0.0112
    },
    {
     "market": "targets",
-    "n": 567,
-    "games": 40,
-    "delta": 0.0001,
-    "lo": -0.0013,
-    "hi": 0.0015
+    "n": 556,
+    "games": 39,
+    "delta": 0.0003,
+    "lo": -0.001,
+    "hi": 0.0017
    },
    {
     "market": "team_points",
-    "n": 80,
-    "games": 40,
-    "delta": -0.0033,
-    "lo": -0.0145,
-    "hi": 0.0084
+    "n": 78,
+    "games": 39,
+    "delta": -0.0063,
+    "lo": -0.0188,
+    "hi": 0.0067
    },
    {
     "market": "ALL",
-    "n": 3727,
-    "games": 40,
-    "delta": -0.0065,
-    "lo": -0.0172,
-    "hi": 0.0032
+    "n": 3661,
+    "games": 39,
+    "delta": -0.0056,
+    "lo": -0.0162,
+    "hi": 0.0049
    }
   ],
   "repaired_vs_legacy": [
    {
     "market": "pass_att",
     "n": 74,
-    "games": 40,
-    "delta": 0.0345,
-    "lo": 0.0114,
-    "hi": 0.0569
+    "games": 39,
+    "delta": 0.0316,
+    "lo": 0.0103,
+    "hi": 0.052
    },
    {
     "market": "pass_cmp",
     "n": 74,
-    "games": 40,
-    "delta": 0.0446,
-    "lo": 0.0281,
-    "hi": 0.0598
+    "games": 39,
+    "delta": 0.0424,
+    "lo": 0.026,
+    "hi": 0.0575
    },
    {
     "market": "pass_td",
     "n": 74,
-    "games": 40,
-    "delta": 0.0007,
-    "lo": -0.0006,
-    "hi": 0.002
+    "games": 39,
+    "delta": 0.0012,
+    "lo": -0.0001,
+    "hi": 0.0025
    },
    {
     "market": "pass_yds",
     "n": 74,
-    "games": 40,
-    "delta": 0.3515,
-    "lo": 0.1042,
-    "hi": 0.6027
+    "games": 39,
+    "delta": 0.3544,
+    "lo": 0.0996,
+    "hi": 0.6029
    },
    {
     "market": "rec_td",
-    "n": 326,
-    "games": 40,
-    "delta": 0.0001,
-    "lo": -0.0002,
+    "n": 322,
+    "games": 39,
+    "delta": -0.0,
+    "lo": -0.0003,
     "hi": 0.0003
    },
    {
     "market": "rec_yds",
-    "n": 567,
-    "games": 40,
-    "delta": -0.0129,
-    "lo": -0.033,
-    "hi": 0.0065
+    "n": 556,
+    "games": 39,
+    "delta": -0.0164,
+    "lo": -0.0352,
+    "hi": 0.002
    },
    {
     "market": "receptions",
-    "n": 567,
-    "games": 40,
-    "delta": -0.0001,
-    "lo": -0.0013,
-    "hi": 0.0011
+    "n": 556,
+    "games": 39,
+    "delta": -0.0002,
+    "lo": -0.0014,
+    "hi": 0.0009
    },
    {
     "market": "rush_att",
-    "n": 310,
-    "games": 40,
+    "n": 304,
+    "games": 39,
     "delta": 0.0009,
-    "lo": -0.0012,
+    "lo": -0.0011,
     "hi": 0.003
    },
    {
     "market": "rush_rec_yds",
-    "n": 573,
-    "games": 40,
-    "delta": -0.0028,
-    "lo": -0.0234,
-    "hi": 0.0166
+    "n": 561,
+    "games": 39,
+    "delta": -0.0056,
+    "lo": -0.0263,
+    "hi": 0.0141
    },
    {
     "market": "rush_td",
-    "n": 131,
-    "games": 40,
-    "delta": 0.0005,
-    "lo": -0.0002,
-    "hi": 0.0012
-   },
-   {
-    "market": "rush_yds",
-    "n": 310,
-    "games": 40,
-    "delta": 0.0019,
-    "lo": -0.0107,
-    "hi": 0.0158
-   },
-   {
-    "market": "targets",
-    "n": 567,
-    "games": 40,
-    "delta": -0.0001,
-    "lo": -0.0015,
+    "n": 128,
+    "games": 39,
+    "delta": 0.0006,
+    "lo": -0.0001,
     "hi": 0.0013
    },
    {
+    "market": "rush_yds",
+    "n": 304,
+    "games": 39,
+    "delta": 0.0018,
+    "lo": -0.0112,
+    "hi": 0.0146
+   },
+   {
+    "market": "targets",
+    "n": 556,
+    "games": 39,
+    "delta": -0.0003,
+    "lo": -0.0017,
+    "hi": 0.001
+   },
+   {
     "market": "team_points",
-    "n": 80,
-    "games": 40,
-    "delta": 0.0033,
-    "lo": -0.0084,
-    "hi": 0.0145
+    "n": 78,
+    "games": 39,
+    "delta": 0.0063,
+    "lo": -0.0067,
+    "hi": 0.0188
    },
    {
     "market": "ALL",
-    "n": 3727,
-    "games": 40,
-    "delta": 0.0065,
-    "lo": -0.0032,
-    "hi": 0.0172
+    "n": 3661,
+    "games": 39,
+    "delta": 0.0056,
+    "lo": -0.0049,
+    "hi": 0.0162
    }
   ]
  },
  "verified_line_brier": {
   "validation": {
    "legacy_production": {
-    "n": 2342,
-    "games": 89,
-    "brier": 0.2787,
+    "n": 2328,
+    "games": 88,
+    "brier": 0.2766,
     "by_market": {
      "pass_yds": {
-      "n": 75,
-      "brier": 0.2855
+      "n": 76,
+      "brier": 0.284
      },
      "rec_yds": {
-      "n": 1015,
-      "brier": 0.2687
+      "n": 1006,
+      "brier": 0.2662
      },
      "receptions": {
       "n": 489,
-      "brier": 0.2575
+      "brier": 0.2569
      },
      "rush_rec_yds": {
-      "n": 264,
-      "brier": 0.282
+      "n": 261,
+      "brier": 0.2778
      },
      "rush_yds": {
-      "n": 499,
-      "brier": 0.3171
+      "n": 496,
+      "brier": 0.3152
      }
     }
    },
    "raw_mc": {
-    "n": 2342,
-    "games": 89,
-    "brier": 0.2782,
+    "n": 2328,
+    "games": 88,
+    "brier": 0.2761,
     "by_market": {
      "pass_yds": {
-      "n": 75,
-      "brier": 0.2854
+      "n": 76,
+      "brier": 0.2839
      },
      "rec_yds": {
-      "n": 1015,
-      "brier": 0.2679
+      "n": 1006,
+      "brier": 0.2655
      },
      "receptions": {
       "n": 489,
-      "brier": 0.2568
+      "brier": 0.2563
      },
      "rush_rec_yds": {
-      "n": 264,
-      "brier": 0.2818
+      "n": 261,
+      "brier": 0.2777
      },
      "rush_yds": {
-      "n": 499,
-      "brier": 0.3171
+      "n": 496,
+      "brier": 0.3151
      }
     }
    },
    "repaired": {
-    "n": 2342,
-    "games": 89,
-    "brier": 0.2782,
+    "n": 2328,
+    "games": 88,
+    "brier": 0.2761,
     "by_market": {
      "pass_yds": {
-      "n": 75,
-      "brier": 0.2854
+      "n": 76,
+      "brier": 0.2839
      },
      "rec_yds": {
-      "n": 1015,
-      "brier": 0.2679
+      "n": 1006,
+      "brier": 0.2655
      },
      "receptions": {
       "n": 489,
-      "brier": 0.2568
+      "brier": 0.2563
      },
      "rush_rec_yds": {
-      "n": 264,
-      "brier": 0.2818
+      "n": 261,
+      "brier": 0.2777
      },
      "rush_yds": {
-      "n": 499,
-      "brier": 0.3171
+      "n": 496,
+      "brier": 0.3151
      }
     }
    }
@@ -788,251 +788,251 @@
  },
  "late_season_challenger": {
   "selected": {
-   "K": 100,
-   "weight": 0.75,
-   "crps_all": 6.93596,
-   "crps_pass_yds": 48.02464,
-   "n": 14641
+   "K": 400,
+   "weight": 1.0,
+   "crps_all": 6.93276,
+   "crps_pass_yds": 48.17923,
+   "n": 14659
   },
   "grid": [
    {
     "K": 25,
     "weight": 0.0,
-    "crps_all": 6.94748,
-    "crps_pass_yds": 49.39065,
-    "n": 14641
+    "crps_all": 6.94762,
+    "crps_pass_yds": 49.38638,
+    "n": 14659
    },
    {
     "K": 25,
     "weight": 0.25,
-    "crps_all": 6.94008,
-    "crps_pass_yds": 48.8171,
-    "n": 14641
+    "crps_all": 6.9392,
+    "crps_pass_yds": 48.80876,
+    "n": 14659
    },
    {
     "K": 25,
     "weight": 0.5,
-    "crps_all": 6.93854,
-    "crps_pass_yds": 48.29678,
-    "n": 14641
+    "crps_all": 6.93472,
+    "crps_pass_yds": 48.28223,
+    "n": 14659
    },
    {
     "K": 25,
     "weight": 0.75,
-    "crps_all": 6.93664,
-    "crps_pass_yds": 47.86626,
-    "n": 14641
+    "crps_all": 6.93697,
+    "crps_pass_yds": 47.88845,
+    "n": 14659
    },
    {
     "K": 25,
     "weight": 1.0,
-    "crps_all": 6.94519,
-    "crps_pass_yds": 47.60451,
-    "n": 14641
+    "crps_all": 6.94795,
+    "crps_pass_yds": 47.65337,
+    "n": 14659
    },
    {
     "K": 100,
     "weight": 0.25,
-    "crps_all": 6.94184,
-    "crps_pass_yds": 48.86695,
-    "n": 14641
+    "crps_all": 6.94101,
+    "crps_pass_yds": 48.86514,
+    "n": 14659
    },
    {
     "K": 100,
     "weight": 0.5,
-    "crps_all": 6.93648,
-    "crps_pass_yds": 48.42218,
-    "n": 14641
+    "crps_all": 6.9359,
+    "crps_pass_yds": 48.42258,
+    "n": 14659
    },
    {
     "K": 100,
     "weight": 0.75,
-    "crps_all": 6.93596,
-    "crps_pass_yds": 48.02464,
-    "n": 14641
+    "crps_all": 6.93289,
+    "crps_pass_yds": 47.99174,
+    "n": 14659
    },
    {
     "K": 100,
     "weight": 1.0,
-    "crps_all": 6.94072,
-    "crps_pass_yds": 47.77382,
-    "n": 14641
+    "crps_all": 6.93928,
+    "crps_pass_yds": 47.80146,
+    "n": 14659
    },
    {
     "K": 400,
     "weight": 0.25,
-    "crps_all": 6.94256,
-    "crps_pass_yds": 49.08225,
-    "n": 14641
+    "crps_all": 6.94363,
+    "crps_pass_yds": 49.06685,
+    "n": 14659
    },
    {
     "K": 400,
     "weight": 0.5,
-    "crps_all": 6.93831,
-    "crps_pass_yds": 48.7367,
-    "n": 14641
+    "crps_all": 6.93744,
+    "crps_pass_yds": 48.74415,
+    "n": 14659
    },
    {
     "K": 400,
     "weight": 0.75,
-    "crps_all": 6.93606,
-    "crps_pass_yds": 48.48578,
-    "n": 14641
+    "crps_all": 6.9334,
+    "crps_pass_yds": 48.41596,
+    "n": 14659
    },
    {
     "K": 400,
     "weight": 1.0,
-    "crps_all": 6.93962,
-    "crps_pass_yds": 48.26925,
-    "n": 14641
+    "crps_all": 6.93276,
+    "crps_pass_yds": 48.17923,
+    "n": 14659
    },
    {
     "K": 1600,
     "weight": 0.25,
-    "crps_all": 6.94526,
-    "crps_pass_yds": 49.22035,
-    "n": 14641
+    "crps_all": 6.94604,
+    "crps_pass_yds": 49.23371,
+    "n": 14659
    },
    {
     "K": 1600,
     "weight": 0.5,
-    "crps_all": 6.94202,
-    "crps_pass_yds": 49.08908,
-    "n": 14641
+    "crps_all": 6.9441,
+    "crps_pass_yds": 49.09435,
+    "n": 14659
    },
    {
     "K": 1600,
     "weight": 0.75,
-    "crps_all": 6.94116,
-    "crps_pass_yds": 48.95279,
-    "n": 14641
+    "crps_all": 6.94236,
+    "crps_pass_yds": 48.97424,
+    "n": 14659
    },
    {
     "K": 1600,
     "weight": 1.0,
-    "crps_all": 6.94226,
-    "crps_pass_yds": 48.87681,
-    "n": 14641
+    "crps_all": 6.9403,
+    "crps_pass_yds": 48.86725,
+    "n": 14659
    }
   ],
   "raw": {
-   "crps_all": 6.94748,
-   "crps_pass_yds": 49.39065,
-   "n": 14641
+   "crps_all": 6.94762,
+   "crps_pass_yds": 49.38638,
+   "n": 14659
   },
   "status": "NOT_VALIDATED",
   "delta_vs_raw": [
    {
     "market": "pass_att",
     "n": 74,
-    "games": 40,
-    "delta": -0.2044,
-    "lo": -0.324,
-    "hi": -0.0807
+    "games": 39,
+    "delta": -0.1827,
+    "lo": -0.288,
+    "hi": -0.0769
    },
    {
     "market": "pass_cmp",
     "n": 74,
-    "games": 40,
-    "delta": -0.2534,
-    "lo": -0.3487,
-    "hi": -0.1511
+    "games": 39,
+    "delta": -0.2294,
+    "lo": -0.3157,
+    "hi": -0.1392
    },
    {
     "market": "pass_td",
     "n": 74,
-    "games": 40,
-    "delta": 0.0018,
-    "lo": -0.0017,
-    "hi": 0.0053
+    "games": 39,
+    "delta": 0.0021,
+    "lo": -0.0014,
+    "hi": 0.0055
    },
    {
     "market": "pass_yds",
     "n": 74,
-    "games": 40,
-    "delta": -1.6978,
-    "lo": -3.3502,
-    "hi": -0.0031
+    "games": 39,
+    "delta": -1.6873,
+    "lo": -3.1974,
+    "hi": -0.0465
    },
    {
     "market": "rec_td",
-    "n": 326,
-    "games": 40,
-    "delta": 0.0003,
-    "lo": -0.0005,
-    "hi": 0.0012
-   },
-   {
-    "market": "rec_yds",
-    "n": 567,
-    "games": 40,
-    "delta": 0.1052,
-    "lo": 0.0113,
-    "hi": 0.1993
-   },
-   {
-    "market": "receptions",
-    "n": 567,
-    "games": 40,
-    "delta": 0.0005,
-    "lo": -0.005,
-    "hi": 0.006
-   },
-   {
-    "market": "rush_att",
-    "n": 310,
-    "games": 40,
-    "delta": 0.0003,
-    "lo": -0.0063,
-    "hi": 0.0064
-   },
-   {
-    "market": "rush_rec_yds",
-    "n": 573,
-    "games": 40,
-    "delta": 0.0591,
-    "lo": -0.0333,
-    "hi": 0.153
-   },
-   {
-    "market": "rush_td",
-    "n": 131,
-    "games": 40,
-    "delta": -0.0008,
-    "lo": -0.0021,
+    "n": 322,
+    "games": 39,
+    "delta": 0.0,
+    "lo": -0.0006,
     "hi": 0.0006
    },
    {
+    "market": "rec_yds",
+    "n": 556,
+    "games": 39,
+    "delta": 0.1154,
+    "lo": 0.025,
+    "hi": 0.2021
+   },
+   {
+    "market": "receptions",
+    "n": 556,
+    "games": 39,
+    "delta": 0.0005,
+    "lo": -0.0042,
+    "hi": 0.0051
+   },
+   {
+    "market": "rush_att",
+    "n": 304,
+    "games": 39,
+    "delta": 0.0021,
+    "lo": -0.0033,
+    "hi": 0.0077
+   },
+   {
+    "market": "rush_rec_yds",
+    "n": 561,
+    "games": 39,
+    "delta": 0.0719,
+    "lo": -0.0196,
+    "hi": 0.1546
+   },
+   {
+    "market": "rush_td",
+    "n": 128,
+    "games": 39,
+    "delta": -0.0014,
+    "lo": -0.0026,
+    "hi": -0.0001
+   },
+   {
     "market": "rush_yds",
-    "n": 310,
-    "games": 40,
-    "delta": -0.0159,
-    "lo": -0.0513,
-    "hi": 0.0186
+    "n": 304,
+    "games": 39,
+    "delta": -0.004,
+    "lo": -0.036,
+    "hi": 0.0261
    },
    {
     "market": "targets",
-    "n": 567,
-    "games": 40,
-    "delta": 0.0017,
-    "lo": -0.0052,
-    "hi": 0.0081
+    "n": 556,
+    "games": 39,
+    "delta": 0.0002,
+    "lo": -0.0065,
+    "hi": 0.0066
    },
    {
     "market": "team_points",
-    "n": 80,
-    "games": 40,
-    "delta": 0.0354,
-    "lo": 0.0027,
-    "hi": 0.0693
+    "n": 78,
+    "games": 39,
+    "delta": 0.0164,
+    "lo": -0.0095,
+    "hi": 0.0451
    },
    {
     "market": "ALL",
-    "n": 3727,
-    "games": 40,
-    "delta": -0.0179,
-    "lo": -0.0828,
-    "hi": 0.0436
+    "n": 3661,
+    "games": 39,
+    "delta": -0.0136,
+    "lo": -0.0751,
+    "hi": 0.0449
    }
   ],
   "disclosure": "hypothesis formed after seeing anchor PIT means that included the 2026 wk9-13 test block; also visible in 2024 and 2025 fit weeks"
@@ -1041,108 +1041,108 @@
   "pass_yds": {
    "ginv": [
     0.0,
-    0.00022,
-    0.00045,
-    0.00116,
-    0.00307,
-    0.0065,
-    0.01421,
-    0.02357,
-    0.02905,
-    0.03379,
-    0.04888,
-    0.05744,
-    0.06802,
-    0.0777,
-    0.08628,
-    0.09223,
-    0.10368,
-    0.11458,
-    0.12037,
-    0.13037,
-    0.13803,
-    0.14356,
-    0.15398,
-    0.16369,
-    0.18131,
-    0.19282,
-    0.20366,
-    0.21439,
-    0.22233,
-    0.22985,
-    0.23734,
-    0.24532,
-    0.25404,
-    0.2669,
-    0.27877,
-    0.29282,
-    0.30135,
-    0.31224,
-    0.32219,
-    0.33316,
-    0.35112,
-    0.36227,
-    0.37851,
-    0.38503,
-    0.39341,
-    0.40396,
-    0.41064,
-    0.41477,
-    0.42393,
-    0.44022,
-    0.45112,
-    0.46511,
-    0.47783,
-    0.48658,
-    0.50106,
-    0.51168,
-    0.51992,
-    0.52848,
-    0.53986,
-    0.55224,
+    0.0002,
+    0.0004,
+    0.00109,
+    0.0031,
+    0.00688,
+    0.01493,
+    0.02346,
+    0.02922,
+    0.03464,
+    0.04895,
+    0.05709,
+    0.06758,
+    0.07758,
+    0.08482,
+    0.09099,
+    0.09974,
+    0.11398,
+    0.11836,
+    0.12484,
+    0.1368,
+    0.14386,
+    0.15484,
+    0.1643,
+    0.17884,
+    0.19096,
+    0.20141,
+    0.21395,
+    0.22134,
+    0.22918,
+    0.23788,
+    0.24497,
+    0.25456,
+    0.26827,
+    0.27827,
+    0.29167,
+    0.29991,
+    0.30974,
+    0.32019,
+    0.33121,
+    0.34258,
+    0.35655,
+    0.36911,
+    0.38248,
+    0.38877,
+    0.39954,
+    0.40642,
+    0.41121,
+    0.41786,
+    0.43022,
+    0.44317,
+    0.45202,
+    0.46515,
+    0.47807,
+    0.48628,
+    0.50103,
+    0.50932,
+    0.51856,
+    0.52828,
+    0.54053,
+    0.55248,
     0.56168,
-    0.57455,
-    0.58837,
-    0.59645,
-    0.60776,
-    0.61383,
-    0.6198,
-    0.63316,
-    0.64041,
-    0.65155,
-    0.65806,
-    0.66555,
-    0.67251,
-    0.68161,
-    0.69064,
-    0.70308,
-    0.71054,
-    0.71966,
-    0.73064,
-    0.74589,
-    0.75191,
-    0.76682,
-    0.77456,
-    0.78766,
-    0.79576,
-    0.79922,
-    0.8086,
-    0.81575,
-    0.82266,
-    0.83112,
-    0.8435,
-    0.85636,
-    0.86592,
-    0.87963,
-    0.89593,
-    0.91237,
-    0.92579,
-    0.93828,
-    0.95367,
-    0.97499,
+    0.5747,
+    0.58786,
+    0.59824,
+    0.60642,
+    0.61356,
+    0.61973,
+    0.63253,
+    0.64052,
+    0.65194,
+    0.66104,
+    0.66818,
+    0.67662,
+    0.68366,
+    0.70076,
+    0.7066,
+    0.71428,
+    0.7228,
+    0.73513,
+    0.74807,
+    0.75833,
+    0.76954,
+    0.77915,
+    0.79297,
+    0.79829,
+    0.80279,
+    0.81159,
+    0.82121,
+    0.82925,
+    0.84317,
+    0.8568,
+    0.86656,
+    0.87993,
+    0.89541,
+    0.91088,
+    0.92537,
+    0.93813,
+    0.95435,
+    0.97563,
     0.99951
    ],
-   "n_fit": 1087,
+   "n_fit": 1218,
    "K": 25,
    "weight": 0.0
   }

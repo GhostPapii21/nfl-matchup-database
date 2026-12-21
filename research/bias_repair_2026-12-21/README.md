@@ -47,8 +47,14 @@ team points identical. **Accepted** (removes impossible draws, numerically neutr
 | Untouched test | 2026 wk9-13 | 40 |
 | Diagnostic only (already used in model work) | 2026 wk14 | 10 |
 
-624 games replayed: 620 OK, 4 refused (QB unresolved). 36 frozen LOCK games are excluded from every block, which is
-why the test block is 40 games. Every map for week W uses only PITs from games that finished before week W began.
+**Re-run 12-21 ~14:00Z after the active-roster rule** (a modelled player must be ACTIVE on that team's official gameday
+roster; before, players who had changed teams stayed in their old team's history window, e.g. 2025 wk1 SEA was simulated
+with Geno Smith): 704 games replayed (2024 wk4-18, 2025 wk1-18, 2026 wk1-14), 683 OK, 0 integrity refusals, 21 refused
+QB_IDENTITY_UNRESOLVED (new-team starting QB with no history for his new team; coverage gap, not a wrong forecast). All
+numbers in calibration_v732.json and the csv files are from this re-run; verdicts unchanged (validation picks weight 0;
+legacy map on test pass_yds -0.35 [-0.60,-0.10], ALL -0.0056 n.s.; late-season map K=400 w=1.0 pass_yds -1.69 but
+rec_yds +0.115 sig worse). Earlier pass (below) for history: 624 games replayed: 620 OK, 4 refused (QB unresolved). 36
+frozen LOCK games are excluded from every block, which is why the test block is 40 games (39 after the re-run). Every map for week W uses only PITs from games that finished before week W began.
 
 ## 4. Bias acceptance (test block, 2026 wk9-13, CRPS deltas vs raw MC, game-clustered 95% CI)
 

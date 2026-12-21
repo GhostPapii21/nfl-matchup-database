@@ -118,3 +118,21 @@ def test_real_replay_game_has_no_integrity_failures():
         assert len(qbs) == 1 and qbs[0]["pos"] == "QB"
         assert len({p["player_id"] for p in sea["players"]}) == len(sea["players"])
         assert all(r["status"] == "OK" for r in recs)
+
+
+def test_team_history_ids_only_counts_that_team_before_gameday():
+    import pandas as pd
+    from engines.sim_v7 import bias_repair as BR
+    P = pd.DataFrame(dict(
+        posteam=["SEA", "SEA", "LV", "SEA"],
+        game_date=["2024-12-01", "2024-12-08", "2025-09-07", "2025-09-07"],
+        passer_player_id=["geno", "geno", "geno", "darnold"],
+        receiver_player_id=["dk", None, "x", "jsn"],
+        rusher_player_id=[None, "walker", None, None]))
+    h = BR._team_history_ids(P, "SEA", "LV", "2025-09-07")
+    assert h["SEA"] == {"geno", "dk", "walker"}   # same-day game not included
+    assert h["LV"] == set()
+    # roster rule: a SEA-history player active for LV is excluded from SEA
+    active = {"SEA": {"darnold", "walker"}, "LV": {"geno"}}
+    excl_sea = h["SEA"] - active["SEA"]
+    assert "geno" in excl_sea and "walker" not in excl_sea

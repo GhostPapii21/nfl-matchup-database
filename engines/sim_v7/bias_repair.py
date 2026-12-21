@@ -174,6 +174,18 @@ def _inactives(season: int, week: int) -> dict:
     return out
 
 
+def _team_history_ids(P, home, away, gameday) -> dict:
+    """Every player who touched the ball for each team before gameday (candidates for its context window)."""
+    out = {}
+    for t in (home, away):
+        g = P[(P.posteam == t) & (P.game_date < gameday)]
+        ids = set()
+        for c in ("passer_player_id", "receiver_player_id", "rusher_player_id"):
+            ids |= set(g[c].dropna().astype(str))
+        out[t] = ids
+    return out
+
+
 def completed_before(catalog, gameday, gametime) -> tuple[list, bool]:
     kick = kickoff_utc(gameday, gametime)
     if kick is None:
@@ -212,16 +224,20 @@ def replay_week(season: int, week: int, outdir: str, n: int = 2000, seed: int = 
         ids, ok = completed_before(catalog, row.gameday, row.gametime)
         sl, tl = row.get("spread_line"), row.get("total_line")
         imp = None if (pd.isna(sl) or pd.isna(tl)) else {home: (tl + sl) / 2, away: (tl - sl) / 2}
-        excl = set()
-        for t in (home, away):
-            excl |= (ina.get(t) or {}).get("inactive", set())
+        # Per-team exclusion: a modelled player must be ACTIVE on THIS team's gameday roster. Inactives alone were
+        # not enough: players who changed teams (offseason, trades) stayed in their old team's history window and
+        # were simulated for it, which the integrity gate caught as player targets > team targets.
+        hist = _team_history_ids(P, home, away, str(row.gameday))
+        excl_by = {t: (hist[t] - (ina.get(t) or {}).get("active", set())) | (ina.get(t) or {}).get("inactive", set())
+                   for t in (home, away)}
+        excl = excl_by[home] | excl_by[away]
         rec = dict(game_id=gid, season=season, week=week, home=home, away=away, gameday=str(row.gameday),
                    gametime=str(row.gametime), leakage_free=ok, implied=imp, lock_game=gid in locks,
                    engine=E.ENGINE_VERSION, engine_source_sha256=engine_source_hash(),
                    feature_signature=list(REPLAY_FEATURES), n=n, seed=E.seed_for(seed, gid, "mc"),
-                   n_inactive_excluded=len(excl))
+                   n_inactive_excluded=len(excl), roster_rule="active_on_team_gameday_roster")
         try:
-            ctxs = {t: D.team_context(t, str(row.gameday), exclude=excl, before_game_ids=frozenset(ids))
+            ctxs = {t: D.team_context(t, str(row.gameday), exclude=excl_by[t], before_game_ids=frozenset(ids))
                     for t in (home, away)}
         except Exception as ex:
             rec.update(status="SKIPPED_CONTEXT", reason=str(ex))
@@ -230,7 +246,13 @@ def replay_week(season: int, week: int, outdir: str, n: int = 2000, seed: int = 
             continue
         plans = {t: E.mc_team_plan(ctxs[t], ctxs[[x for x in ctxs if x != t][0]], (imp or {}).get(t)) for t in ctxs}
         X = E.mc_batch(ctxs, plans, n, np.random.default_rng(rec["seed"]))
-        integ = opportunity_integrity(X, ctxs, excl)
+        integ = opportunity_integrity(X, ctxs, None)
+        for t in (home, away):  # nobody simulated for a team unless active on its roster
+            stray = set(map(str, ctxs[t].players.gsis)) & excl_by[t]
+            if stray:
+                integ["status"] = "REFUSED"
+                integ.setdefault("failures", []).append({"rule": "player_not_active_for_team", "team": t,
+                                                         "players": sorted(stray)})
         act = D.actual_player_stats(gid)
         ag = D.actual_game(gid)
         players = []
