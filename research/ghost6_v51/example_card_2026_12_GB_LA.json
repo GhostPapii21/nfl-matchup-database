@@ -1,0 +1,1484 @@
+{
+ "game_id": "2026_12_GB_LA",
+ "home": "LA",
+ "away": "GB",
+ "trials": 2000,
+ "status": {
+  "scenario_layer": {
+   "status": "validated",
+   "why": "probability-weighted mixture beats a single script, and the market-anchored mixture beats the raw engine, on 2025 and 2026; it ties (does not beat) the market itself",
+   "mixture_vs_single_script": {
+    "diff": -0.4147,
+    "ci90": [
+     -0.5942,
+     -0.2399
+    ],
+    "n_units": 131,
+    "significant": true
+   },
+   "market_tilt_vs_raw": {
+    "diff": -0.5561,
+    "ci90": [
+     -0.7653,
+     -0.3391
+    ],
+    "n_units": 131,
+    "significant": true
+   },
+   "beats_market_on_points": false,
+   "beats_market_on_environments": false,
+   "production_weight": 1.0
+  },
+  "player_market_tilt": {
+   "targets": {
+    "tilt_vs_raw": "not_proven",
+    "mixture_vs_single_script": "validated"
+   },
+   "rec_yds": {
+    "tilt_vs_raw": "validated",
+    "mixture_vs_single_script": "not_proven"
+   },
+   "carries": {
+    "tilt_vs_raw": "not_proven",
+    "mixture_vs_single_script": "validated"
+   },
+   "rush_yds": {
+    "tilt_vs_raw": "not_proven",
+    "mixture_vs_single_script": "validated"
+   }
+  },
+  "conservation": {
+   "identities": "hold in every trial",
+   "realism_bounds": {
+    "dooe/game/possession_alternation": {
+     "trials": 44,
+     "share_of_all_trials": 8.2e-05
+    },
+    "dooe/h/plays_in_range": {
+     "trials": 9,
+     "share_of_all_trials": 1.7e-05
+    },
+    "dooe/a/plays_in_range": {
+     "trials": 11,
+     "share_of_all_trials": 2.1e-05
+    }
+   },
+   "status": "validated"
+  },
+  "receipts": {
+   "dooe": {
+    "games": 268,
+    "verified": 268
+   },
+   "sp": {
+    "games": 268,
+    "verified": 268
+   },
+   "bp": {
+    "games": 100,
+    "verified": 100
+   }
+  },
+  "narrow_assumption_flag": {
+   "status": "research_only",
+   "why": "diagnostic; no promotion test defined",
+   "production_weight": 0.0,
+   "by_stat": {
+    "carries": {
+     "not_narrow": {
+      "n": 758,
+      "pred": 0.207,
+      "actual": 0.223,
+      "span": 0.33
+     }
+    },
+    "rec_yds": {
+     "not_narrow": {
+      "n": 1897,
+      "pred": 0.246,
+      "actual": 0.271,
+      "span": 0.088
+     }
+    },
+    "rush_yds": {
+     "not_narrow": {
+      "n": 602,
+      "pred": 0.25,
+      "actual": 0.264,
+      "span": 0.353
+     }
+    },
+    "targets": {
+     "not_narrow": {
+      "n": 2042,
+      "pred": 0.192,
+      "actual": 0.19,
+      "span": 0.091
+     }
+    }
+   }
+  },
+  "coaching_profiles": {
+   "opening_drive_pass": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "neutral_pass": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "trailing_pass": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "leading_pass": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "second_half_neutral": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "fourth_go": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "no_huddle_neutral": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "q4_lead_sec_per_play": {
+    "status": "research_only",
+    "verdict": "documented_not_predictive"
+   },
+   "rematch_neutral_delta": {
+    "status": "research_only",
+    "verdict": "research_only"
+   },
+   "qb_change_neutral": {
+    "status": "research_only",
+    "verdict": "research_only"
+   }
+  },
+  "production_mechanisms": {
+   "status": "research_only",
+   "competitive_share": "not_promoted",
+   "explosive_regression": "signal",
+   "production_weight": 0.0
+  },
+  "trench_protection": {
+   "status": "research_only",
+   "production_weight": 0.0,
+   "why": "no 2026 OL snap participation or pressure-by-alignment; earlier PFR pressure feature failed held-out (sim/heldout, learning-blueprint 12-12)"
+  },
+  "contextual": {
+   "status": "research_only",
+   "production_weight": 0.0,
+   "validated_elsewhere": [
+    "wind 15+ ypa x0.93 (7 seasons, sim.pbp_sim)",
+    "game-day inactives / active set"
+   ],
+   "untested_here": [
+    "rest",
+    "travel",
+    "officiating",
+    "defensive fatigue",
+    "injury return"
+   ]
+  },
+  "routes": {
+   "status": "not_modeled",
+   "why": "no free 2026 route participation; not fabricated"
+  }
+ },
+ "environments_raw": {
+  "script": {
+   "home_blowout": 0.173,
+   "home_control": 0.166,
+   "one_score": 0.4695,
+   "away_control": 0.1095,
+   "away_blowout": 0.082
+  },
+  "scoring": {
+   "low": 0.3705,
+   "mid": 0.3695,
+   "high": 0.26
+  },
+  "half_flip": 0.2235000000000001,
+  "joint": {
+   "home_blowout|low": 0.059,
+   "home_blowout|mid": 0.0655,
+   "home_blowout|high": 0.0485,
+   "home_control|low": 0.0595,
+   "home_control|mid": 0.0685,
+   "home_control|high": 0.038,
+   "one_score|low": 0.177,
+   "one_score|mid": 0.161,
+   "one_score|high": 0.1315,
+   "away_control|low": 0.047,
+   "away_control|mid": 0.0435,
+   "away_control|high": 0.019,
+   "away_blowout|low": 0.028,
+   "away_blowout|mid": 0.031,
+   "away_blowout|high": 0.023
+  }
+ },
+ "market_line": {
+  "game_id": "2026_12_GB_LA",
+  "as_of": "2026-11-25T23:30:00+00:00",
+  "book": "pinnacle",
+  "home_margin": 7.5,
+  "total": 50.5,
+  "spread_snapshot_utc": "2026-11-25T23:26:26+00:00",
+  "total_snapshot_utc": "2026-11-25T23:26:26+00:00",
+  "kickoff_utc": "2026-11-26T01:00:00+00:00"
+ },
+ "tilt": {
+  "ok": true,
+  "lam": [
+   0.34126883787681384,
+   0.614686217265563
+  ],
+  "ess": 1179.3140603861036,
+  "ess_frac": 0.5896570301930518
+ },
+ "environments_tilted": {
+  "script": {
+   "home_blowout": 0.2794,
+   "home_control": 0.1851,
+   "one_score": 0.4319,
+   "away_control": 0.0622,
+   "away_blowout": 0.0414
+  },
+  "scoring": {
+   "low": 0.1684,
+   "mid": 0.3322,
+   "high": 0.4994
+  },
+  "half_flip": 0.22419897231032487,
+  "joint": {
+   "home_blowout|low": 0.0453,
+   "home_blowout|mid": 0.0948,
+   "home_blowout|high": 0.1394,
+   "home_control|low": 0.0316,
+   "home_control|mid": 0.0702,
+   "home_control|high": 0.0833,
+   "one_score|low": 0.0716,
+   "one_score|mid": 0.1278,
+   "one_score|high": 0.2325,
+   "away_control|low": 0.013,
+   "away_control|mid": 0.0253,
+   "away_control|high": 0.0239,
+   "away_blowout|low": 0.007,
+   "away_blowout|mid": 0.0141,
+   "away_blowout|high": 0.0203
+  }
+ },
+ "conservation": "all checks pass",
+ "players": [
+  {
+   "team": "LA",
+   "player_id": "00-0037840",
+   "player": "Kyren Williams",
+   "stat": "carries",
+   "distribution": {
+    "mean": 14.69,
+    "p10": 8.0,
+    "p25": 11.0,
+    "median": 14.0,
+    "p75": 18.0,
+    "p90": 21.0,
+    "sd": 5.04
+   },
+   "threshold": 14.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.484,
+   "sensitivity_span": 0.503,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.7,
+    "team_control": 0.599,
+    "one_score": 0.375,
+    "opp_control": 0.197,
+    "opp_blowout": 0.086
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039738",
+   "player": "Blake Corum",
+   "stat": "carries",
+   "distribution": {
+    "mean": 11.07,
+    "p10": 6.0,
+    "p25": 8.0,
+    "median": 10.0,
+    "p75": 14.0,
+    "p90": 17.0,
+    "sd": 4.56
+   },
+   "threshold": 10.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.493,
+   "sensitivity_span": 0.502,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.698,
+    "team_control": 0.509,
+    "one_score": 0.425,
+    "opp_control": 0.196,
+    "opp_blowout": 0.18
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0037840",
+   "player": "Kyren Williams",
+   "stat": "rush_yds",
+   "distribution": {
+    "mean": 64.85,
+    "p10": 29.5,
+    "p25": 43.7,
+    "median": 60.6,
+    "p75": 82.9,
+    "p90": 103.7,
+    "sd": 27.94
+   },
+   "threshold": 60.6,
+   "threshold_kind": "sim median",
+   "p_over": 0.501,
+   "sensitivity_span": 0.465,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.697,
+    "team_control": 0.615,
+    "one_score": 0.39,
+    "opp_control": 0.232,
+    "opp_blowout": 0.225
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0039811",
+   "player": "MarShawn Lloyd",
+   "stat": "carries",
+   "distribution": {
+    "mean": 6.89,
+    "p10": 3.0,
+    "p25": 4.0,
+    "median": 7.0,
+    "p75": 9.0,
+    "p90": 12.0,
+    "sd": 3.65
+   },
+   "threshold": 7.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.384,
+   "sensitivity_span": 0.414,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.692,
+    "team_control": 0.651,
+    "one_score": 0.447,
+    "opp_control": 0.301,
+    "opp_blowout": 0.236
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0039811",
+   "player": "MarShawn Lloyd",
+   "stat": "rush_yds",
+   "distribution": {
+    "mean": 20.93,
+    "p10": 3.8,
+    "p25": 9.3,
+    "median": 17.5,
+    "p75": 28.8,
+    "p90": 42.7,
+    "sd": 16.65
+   },
+   "threshold": 17.5,
+   "threshold_kind": "sim median",
+   "p_over": 0.502,
+   "sensitivity_span": 0.393,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.725,
+    "team_control": 0.753,
+    "one_score": 0.558,
+    "opp_control": 0.448,
+    "opp_blowout": 0.36
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040142",
+   "player": "Kaleb Johnson",
+   "stat": "carries",
+   "distribution": {
+    "mean": 8.96,
+    "p10": 4.0,
+    "p25": 6.0,
+    "median": 9.0,
+    "p75": 11.0,
+    "p90": 14.0,
+    "sd": 3.92
+   },
+   "threshold": 9.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.396,
+   "sensitivity_span": 0.384,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.766,
+    "team_control": 0.651,
+    "one_score": 0.432,
+    "opp_control": 0.34,
+    "opp_blowout": 0.267
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039738",
+   "player": "Blake Corum",
+   "stat": "rush_yds",
+   "distribution": {
+    "mean": 53.58,
+    "p10": 19.4,
+    "p25": 31.7,
+    "median": 49.1,
+    "p75": 71.9,
+    "p90": 94.2,
+    "sd": 28.05
+   },
+   "threshold": 49.1,
+   "threshold_kind": "sim median",
+   "p_over": 0.5,
+   "sensitivity_span": 0.377,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.711,
+    "team_control": 0.481,
+    "one_score": 0.421,
+    "opp_control": 0.333,
+    "opp_blowout": 0.236
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040142",
+   "player": "Kaleb Johnson",
+   "stat": "rush_yds",
+   "distribution": {
+    "mean": 30.32,
+    "p10": 7.8,
+    "p25": 14.3,
+    "median": 26.2,
+    "p75": 41.9,
+    "p90": 58.1,
+    "sd": 20.97
+   },
+   "threshold": 26.2,
+   "threshold_kind": "sim median",
+   "p_over": 0.501,
+   "sensitivity_span": 0.278,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.747,
+    "team_control": 0.658,
+    "one_score": 0.553,
+    "opp_control": 0.456,
+    "opp_blowout": 0.38
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038685",
+   "player": "Chris Brooks",
+   "stat": "rush_yds",
+   "distribution": {
+    "mean": 14.63,
+    "p10": 0.0,
+    "p25": 3.9,
+    "median": 10.4,
+    "p75": 20.6,
+    "p90": 32.9,
+    "sd": 14.74
+   },
+   "threshold": 10.4,
+   "threshold_kind": "sim median",
+   "p_over": 0.502,
+   "sensitivity_span": 0.236,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.762,
+    "team_control": 0.641,
+    "one_score": 0.531,
+    "opp_control": 0.479,
+    "opp_blowout": 0.404
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0036244",
+   "player": "Colby Parkinson",
+   "stat": "targets",
+   "distribution": {
+    "mean": 5.16,
+    "p10": 2.0,
+    "p25": 3.0,
+    "median": 5.0,
+    "p75": 7.0,
+    "p90": 9.0,
+    "sd": 2.78
+   },
+   "threshold": 5.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.401,
+   "sensitivity_span": 0.223,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.334,
+    "team_control": 0.373,
+    "one_score": 0.439,
+    "opp_control": 0.557,
+    "opp_blowout": 0.349
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0037840",
+   "player": "Kyren Williams",
+   "stat": "targets",
+   "distribution": {
+    "mean": 5.68,
+    "p10": 2.0,
+    "p25": 4.0,
+    "median": 5.0,
+    "p75": 7.0,
+    "p90": 10.0,
+    "sd": 2.93
+   },
+   "threshold": 5.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.483,
+   "sensitivity_span": 0.22,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.386,
+    "team_control": 0.429,
+    "one_score": 0.54,
+    "opp_control": 0.605,
+    "opp_blowout": 0.61
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0033110",
+   "player": "Tyler Higbee",
+   "stat": "targets",
+   "distribution": {
+    "mean": 6.13,
+    "p10": 3.0,
+    "p25": 4.0,
+    "median": 6.0,
+    "p75": 8.0,
+    "p90": 10.0,
+    "sd": 3.05
+   },
+   "threshold": 6.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.388,
+   "sensitivity_span": 0.215,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.276,
+    "team_control": 0.314,
+    "one_score": 0.491,
+    "opp_control": 0.378,
+    "opp_blowout": 0.419
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038685",
+   "player": "Chris Brooks",
+   "stat": "carries",
+   "distribution": {
+    "mean": 3.58,
+    "p10": 1.0,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 5.0,
+    "p90": 7.0,
+    "sd": 2.56
+   },
+   "threshold": 3.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.437,
+   "sensitivity_span": 0.187,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.727,
+    "team_control": 0.504,
+    "one_score": 0.497,
+    "opp_control": 0.39,
+    "opp_blowout": 0.317
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040667",
+   "player": "Matthew Golden",
+   "stat": "targets",
+   "distribution": {
+    "mean": 8.77,
+    "p10": 4.0,
+    "p25": 6.0,
+    "median": 9.0,
+    "p75": 11.0,
+    "p90": 13.0,
+    "sd": 3.46
+   },
+   "threshold": 9.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.389,
+   "sensitivity_span": 0.184,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.202,
+    "team_control": 0.254,
+    "one_score": 0.383,
+    "opp_control": 0.438,
+    "opp_blowout": 0.421
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038124",
+   "player": "Christian Watson",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 61.0,
+    "p10": 14.0,
+    "p25": 31.0,
+    "median": 55.0,
+    "p75": 86.0,
+    "p90": 113.5,
+    "sd": 38.78
+   },
+   "threshold": 55.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.497,
+   "sensitivity_span": 0.174,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.64,
+    "team_control": 0.539,
+    "one_score": 0.564,
+    "opp_control": 0.456,
+    "opp_blowout": 0.391
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0033110",
+   "player": "Tyler Higbee",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 46.48,
+    "p10": 11.7,
+    "p25": 24.0,
+    "median": 42.8,
+    "p75": 64.7,
+    "p90": 83.0,
+    "sd": 28.58
+   },
+   "threshold": 42.8,
+   "threshold_kind": "sim median",
+   "p_over": 0.501,
+   "sensitivity_span": 0.169,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.499,
+    "team_control": 0.456,
+    "one_score": 0.543,
+    "opp_control": 0.374,
+    "opp_blowout": 0.467
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039074",
+   "player": "Davis Allen",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.53,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 4.0,
+    "p90": 5.0,
+    "sd": 2.08
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.433,
+   "sensitivity_span": 0.151,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.33,
+    "team_control": 0.444,
+    "one_score": 0.481,
+    "opp_control": 0.473,
+    "opp_blowout": 0.505
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039738",
+   "player": "Blake Corum",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.47,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 3.2,
+    "p90": 5.0,
+    "sd": 1.99
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.417,
+   "sensitivity_span": 0.15,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.337,
+    "team_control": 0.397,
+    "one_score": 0.462,
+    "opp_control": 0.486,
+    "opp_blowout": 0.458
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0036849",
+   "player": "Tutu Atwell",
+   "stat": "targets",
+   "distribution": {
+    "mean": 3.58,
+    "p10": 1.0,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 5.0,
+    "p90": 7.0,
+    "sd": 2.3
+   },
+   "threshold": 3.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.465,
+   "sensitivity_span": 0.142,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.386,
+    "team_control": 0.431,
+    "one_score": 0.529,
+    "opp_control": 0.505,
+    "opp_blowout": 0.424
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038996",
+   "player": "Tucker Kraft",
+   "stat": "targets",
+   "distribution": {
+    "mean": 5.47,
+    "p10": 2.0,
+    "p25": 3.0,
+    "median": 5.0,
+    "p75": 7.0,
+    "p90": 9.0,
+    "sd": 2.79
+   },
+   "threshold": 5.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.459,
+   "sensitivity_span": 0.136,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.361,
+    "team_control": 0.367,
+    "one_score": 0.455,
+    "opp_control": 0.455,
+    "opp_blowout": 0.502
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0040590",
+   "player": "Konata Mumpfield",
+   "stat": "targets",
+   "distribution": {
+    "mean": 3.95,
+    "p10": 1.0,
+    "p25": 2.0,
+    "median": 4.0,
+    "p75": 5.0,
+    "p90": 7.0,
+    "sd": 2.49
+   },
+   "threshold": 4.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.362,
+   "sensitivity_span": 0.135,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.29,
+    "team_control": 0.296,
+    "one_score": 0.425,
+    "opp_control": 0.421,
+    "opp_blowout": 0.391
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040009",
+   "player": "Savion Williams",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.55,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 4.0,
+    "p90": 5.0,
+    "sd": 1.9
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.44,
+   "sensitivity_span": 0.135,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.392,
+    "team_control": 0.372,
+    "one_score": 0.445,
+    "opp_control": 0.507,
+    "opp_blowout": 0.409
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040667",
+   "player": "Matthew Golden",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 65.08,
+    "p10": 20.0,
+    "p25": 37.0,
+    "median": 59.2,
+    "p75": 89.0,
+    "p90": 118.9,
+    "sd": 37.22
+   },
+   "threshold": 59.2,
+   "threshold_kind": "sim median",
+   "p_over": 0.5,
+   "sensitivity_span": 0.132,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.481,
+    "team_control": 0.547,
+    "one_score": 0.555,
+    "opp_control": 0.477,
+    "opp_blowout": 0.424
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039074",
+   "player": "Davis Allen",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 17.59,
+    "p10": 0.0,
+    "p25": 3.0,
+    "median": 13.0,
+    "p75": 26.0,
+    "p90": 43.0,
+    "sd": 17.58
+   },
+   "threshold": 13.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.485,
+   "sensitivity_span": 0.117,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.427,
+    "team_control": 0.477,
+    "one_score": 0.519,
+    "opp_control": 0.544,
+    "opp_blowout": 0.46
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0037840",
+   "player": "Kyren Williams",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 31.5,
+    "p10": 7.0,
+    "p25": 15.4,
+    "median": 28.0,
+    "p75": 44.0,
+    "p90": 61.2,
+    "sd": 21.28
+   },
+   "threshold": 28.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.485,
+   "sensitivity_span": 0.115,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.424,
+    "team_control": 0.449,
+    "one_score": 0.539,
+    "opp_control": 0.5,
+    "opp_blowout": 0.472
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040009",
+   "player": "Savion Williams",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 20.4,
+    "p10": 0.0,
+    "p25": 2.0,
+    "median": 14.0,
+    "p75": 30.0,
+    "p90": 55.0,
+    "sd": 21.37
+   },
+   "threshold": 14.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.49,
+   "sensitivity_span": 0.111,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.491,
+    "team_control": 0.515,
+    "one_score": 0.497,
+    "opp_control": 0.546,
+    "opp_blowout": 0.435
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038090",
+   "player": "Skyy Moore",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 16.36,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 10.2,
+    "p75": 23.0,
+    "p90": 44.2,
+    "sd": 18.78
+   },
+   "threshold": 10.2,
+   "threshold_kind": "sim median",
+   "p_over": 0.5,
+   "sensitivity_span": 0.11,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.46,
+    "team_control": 0.415,
+    "one_score": 0.525,
+    "opp_control": 0.506,
+    "opp_blowout": 0.484
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038090",
+   "player": "Skyy Moore",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.6,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 4.0,
+    "p90": 5.0,
+    "sd": 1.98
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.431,
+   "sensitivity_span": 0.109,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.367,
+    "team_control": 0.359,
+    "one_score": 0.427,
+    "opp_control": 0.423,
+    "opp_blowout": 0.468
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0040948",
+   "player": "J. Michael Sturdivant",
+   "stat": "targets",
+   "distribution": {
+    "mean": 1.06,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 1.0,
+    "p75": 2.0,
+    "p90": 3.0,
+    "sd": 1.24
+   },
+   "threshold": 1.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.279,
+   "sensitivity_span": 0.092,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.224,
+    "team_control": 0.233,
+    "one_score": 0.312,
+    "opp_control": 0.22,
+    "opp_blowout": 0.284
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0036849",
+   "player": "Tutu Atwell",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 33.31,
+    "p10": 0.0,
+    "p25": 9.0,
+    "median": 27.0,
+    "p75": 50.0,
+    "p90": 76.0,
+    "sd": 28.5
+   },
+   "threshold": 27.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.493,
+   "sensitivity_span": 0.091,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.443,
+    "team_control": 0.508,
+    "one_score": 0.534,
+    "opp_control": 0.447,
+    "opp_blowout": 0.409
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0038359",
+   "player": "Xavier Smith",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.7,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 4.0,
+    "p90": 6.0,
+    "sd": 2.13
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.454,
+   "sensitivity_span": 0.091,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.398,
+    "team_control": 0.457,
+    "one_score": 0.482,
+    "opp_control": 0.489,
+    "opp_blowout": 0.486
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0041399",
+   "player": "CJ Daniels",
+   "stat": "targets",
+   "distribution": {
+    "mean": 1.27,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 1.0,
+    "p75": 2.0,
+    "p90": 3.0,
+    "sd": 1.36
+   },
+   "threshold": 1.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.361,
+   "sensitivity_span": 0.091,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.309,
+    "team_control": 0.345,
+    "one_score": 0.4,
+    "opp_control": 0.368,
+    "opp_blowout": 0.355
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038124",
+   "player": "Christian Watson",
+   "stat": "targets",
+   "distribution": {
+    "mean": 7.02,
+    "p10": 3.0,
+    "p25": 5.0,
+    "median": 7.0,
+    "p75": 9.0,
+    "p90": 11.0,
+    "sd": 3.07
+   },
+   "threshold": 7.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.406,
+   "sensitivity_span": 0.09,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.406,
+    "team_control": 0.348,
+    "one_score": 0.438,
+    "opp_control": 0.398,
+    "opp_blowout": 0.376
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038685",
+   "player": "Chris Brooks",
+   "stat": "targets",
+   "distribution": {
+    "mean": 1.27,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 1.0,
+    "p75": 2.0,
+    "p90": 3.0,
+    "sd": 1.4
+   },
+   "threshold": 1.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.344,
+   "sensitivity_span": 0.088,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.356,
+    "team_control": 0.292,
+    "one_score": 0.335,
+    "opp_control": 0.38,
+    "opp_blowout": 0.345
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0037091",
+   "player": "Bo Melton",
+   "stat": "targets",
+   "distribution": {
+    "mean": 1.13,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 1.0,
+    "p75": 2.0,
+    "p90": 3.0,
+    "sd": 1.3
+   },
+   "threshold": 1.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.291,
+   "sensitivity_span": 0.074,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.243,
+    "team_control": 0.227,
+    "one_score": 0.296,
+    "opp_control": 0.301,
+    "opp_blowout": 0.296
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0041399",
+   "player": "CJ Daniels",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 10.44,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 16.0,
+    "p90": 31.0,
+    "sd": 15.12
+   },
+   "threshold": 0.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.491,
+   "sensitivity_span": 0.073,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.491,
+    "team_control": 0.489,
+    "one_score": 0.502,
+    "opp_control": 0.428,
+    "opp_blowout": 0.494
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0039738",
+   "player": "Blake Corum",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 14.62,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 10.0,
+    "p75": 21.0,
+    "p90": 35.2,
+    "sd": 15.58
+   },
+   "threshold": 10.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.493,
+   "sensitivity_span": 0.069,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.487,
+    "team_control": 0.461,
+    "one_score": 0.524,
+    "opp_control": 0.456,
+    "opp_blowout": 0.415
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0038996",
+   "player": "Tucker Kraft",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 40.06,
+    "p10": 7.0,
+    "p25": 18.0,
+    "median": 35.0,
+    "p75": 57.0,
+    "p90": 80.0,
+    "sd": 28.12
+   },
+   "threshold": 35.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.488,
+   "sensitivity_span": 0.068,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.522,
+    "team_control": 0.508,
+    "one_score": 0.508,
+    "opp_control": 0.496,
+    "opp_blowout": 0.441
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0040590",
+   "player": "Konata Mumpfield",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 33.14,
+    "p10": 0.0,
+    "p25": 10.0,
+    "median": 27.0,
+    "p75": 49.0,
+    "p90": 72.0,
+    "sd": 27.3
+   },
+   "threshold": 27.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.495,
+   "sensitivity_span": 0.056,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.467,
+    "team_control": 0.494,
+    "one_score": 0.522,
+    "opp_control": 0.482,
+    "opp_blowout": 0.419
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0039811",
+   "player": "MarShawn Lloyd",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 10.9,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 7.0,
+    "p75": 16.0,
+    "p90": 28.0,
+    "sd": 13.14
+   },
+   "threshold": 7.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.476,
+   "sensitivity_span": 0.045,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.46,
+    "team_control": 0.477,
+    "one_score": 0.491,
+    "opp_control": 0.49,
+    "opp_blowout": 0.446
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0036244",
+   "player": "Colby Parkinson",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 35.97,
+    "p10": 6.0,
+    "p25": 17.0,
+    "median": 32.7,
+    "p75": 50.0,
+    "p90": 69.5,
+    "sd": 23.77
+   },
+   "threshold": 32.7,
+   "threshold_kind": "sim median",
+   "p_over": 0.5,
+   "sensitivity_span": 0.042,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.483,
+    "team_control": 0.523,
+    "one_score": 0.51,
+    "opp_control": 0.525,
+    "opp_blowout": 0.367
+   }
+  },
+  {
+   "team": "GB",
+   "player_id": "00-0039811",
+   "player": "MarShawn Lloyd",
+   "stat": "targets",
+   "distribution": {
+    "mean": 2.05,
+    "p10": 0.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "p75": 3.0,
+    "p90": 4.0,
+    "sd": 1.75
+   },
+   "threshold": 2.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.342,
+   "sensitivity_span": 0.042,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.294,
+    "team_control": 0.323,
+    "one_score": 0.366,
+    "opp_control": 0.326,
+    "opp_blowout": 0.329
+   }
+  },
+  {
+   "team": "LA",
+   "player_id": "00-0038359",
+   "player": "Xavier Smith",
+   "stat": "rec_yds",
+   "distribution": {
+    "mean": 26.05,
+    "p10": 0.0,
+    "p25": 3.2,
+    "median": 19.0,
+    "p75": 39.7,
+    "p90": 63.0,
+    "sd": 25.28
+   },
+   "threshold": 19.0,
+   "threshold_kind": "sim median",
+   "p_over": 0.491,
+   "sensitivity_span": 0.019,
+   "narrow_assumption": false,
+   "narrow_env": [],
+   "by_script": {
+    "team_blowout": 0.485,
+    "team_control": 0.504,
+    "one_score": 0.491,
+    "opp_control": 0.501,
+    "opp_blowout": 0.466
+   }
+  }
+ ]
+}

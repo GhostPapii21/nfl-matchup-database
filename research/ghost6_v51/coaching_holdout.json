@@ -1,0 +1,167 @@
+{
+ "start": "2026-09-24",
+ "end": "2026-12-14",
+ "weeks": 12,
+ "behaviours": {
+  "opening_drive_pass": {
+   "n_plays": 2103,
+   "n_games": 176,
+   "logloss_league": 0.64906,
+   "logloss_coach": 0.6514,
+   "diff_per_play": 0.00233,
+   "ci90": [
+    3e-05,
+    0.00453
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.65255,
+    "diff_per_play": 0.00349,
+    "ci90": [
+     0.00083,
+     0.00629
+    ]
+   }
+  },
+  "neutral_pass": {
+   "n_plays": 7919,
+   "n_games": 176,
+   "logloss_league": 0.68576,
+   "logloss_coach": 0.68553,
+   "diff_per_play": -0.00023,
+   "ci90": [
+    -0.00143,
+    0.0009
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.68449,
+    "diff_per_play": -0.00127,
+    "ci90": [
+     -0.00275,
+     0.00014
+    ]
+   }
+  },
+  "trailing_pass": {
+   "n_plays": 3816,
+   "n_games": 148,
+   "logloss_league": 0.59919,
+   "logloss_coach": 0.60199,
+   "diff_per_play": 0.0028,
+   "ci90": [
+    5e-05,
+    0.0057
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.60089,
+    "diff_per_play": 0.0017,
+    "ci90": [
+     -0.00122,
+     0.00478
+    ]
+   }
+  },
+  "leading_pass": {
+   "n_plays": 2403,
+   "n_games": 124,
+   "logloss_league": 0.66681,
+   "logloss_coach": 0.66763,
+   "diff_per_play": 0.00082,
+   "ci90": [
+    -0.00197,
+    0.00417
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.66819,
+    "diff_per_play": 0.00138,
+    "ci90": [
+     -0.00305,
+     0.00619
+    ]
+   }
+  },
+  "second_half_neutral": {
+   "n_plays": 1879,
+   "n_games": 120,
+   "logloss_league": 0.67702,
+   "logloss_coach": 0.67919,
+   "diff_per_play": 0.00217,
+   "ci90": [
+    -0.00028,
+    0.00485
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.67916,
+    "diff_per_play": 0.00214,
+    "ci90": [
+     -0.00087,
+     0.00527
+    ]
+   }
+  },
+  "fourth_go": {
+   "n_plays": 349,
+   "n_games": 150,
+   "logloss_league": 0.51846,
+   "logloss_coach": 0.5139,
+   "diff_per_play": -0.00455,
+   "ci90": [
+    -0.02091,
+    0.01153
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.74568,
+    "diff_per_play": 0.22723,
+    "ci90": [
+     0.13972,
+     0.32075
+    ]
+   }
+  },
+  "no_huddle_neutral": {
+   "n_plays": 7919,
+   "n_games": 176,
+   "logloss_league": 0.19681,
+   "logloss_coach": 0.20712,
+   "diff_per_play": 0.01031,
+   "ci90": [
+    -0.00034,
+    0.02239
+   ],
+   "verdict": "documented_not_predictive",
+   "team_season_challenger": {
+    "logloss": 0.18293,
+    "diff_per_play": -0.01389,
+    "ci90": [
+     -0.01788,
+     -0.00997
+    ]
+   }
+  },
+  "q4_lead_sec_per_play": {
+   "n_plays": 1732,
+   "n_games": 148,
+   "mse_league": 344.665,
+   "mse_coach": 344.658,
+   "diff_per_play": -0.0077,
+   "ci90": [
+    -2.1846,
+    2.3539
+   ],
+   "verdict": "documented_not_predictive"
+  },
+  "rematch_neutral_delta": {
+   "verdict": "research_only",
+   "reason": "profiled with n shown; too few events per coach to run a per-coach chronological test"
+  },
+  "qb_change_neutral": {
+   "verdict": "research_only",
+   "reason": "profiled with n shown; too few events per coach to run a per-coach chronological test"
+  }
+ }
+}
