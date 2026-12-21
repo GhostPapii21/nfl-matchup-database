@@ -1,0 +1,109 @@
+{
+ "actual_sources": {
+  "espn_summary": {
+   "retrieved_utc": "2026-12-21T00:20:32+00:00",
+   "sha256": "1e2fde4fe3bf9820e015a188b12b14d6ae35e75b54d1df94d6d8ef2fb9865eb2",
+   "status": "STATUS_FINAL",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873130"
+  }
+ },
+ "counts": {
+  "flagged_prop": {
+   "actual_known": 52,
+   "closing_known": 72,
+   "edges": 0,
+   "rows": 72
+  },
+  "player_projection": {
+   "actual_known": 36,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 41
+  },
+  "team_market": {
+   "actual_known": 6,
+   "closing_known": 4,
+   "edges": 0,
+   "rows": 6
+  },
+  "team_projection": {
+   "actual_known": 8,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 8
+  }
+ },
+ "final_score": {
+  "CLE": 13,
+  "NYG": 21,
+  "pulled_utc": "2026-12-21T00:20:32+00:00",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873130 saved grading/results/sources/espn_summary_2026_15_CLE_NYG_401873130.json sha256_full_response=1e2fde4fe3bf9820e015a188b12b14d6ae35e75b54d1df94d6d8ef2fb9865eb2"
+ },
+ "freeze_ref": "working tree",
+ "game_id": "2026_15_CLE_NYG",
+ "graded_utc": "2026-12-21T00:20:33+00:00",
+ "holdout_by_market_type": {
+  "moneyline": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "receiving_yards": {
+   "beat_close": 1,
+   "did_not_beat": 7,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 8,
+   "positive": false
+  },
+  "receptions": {
+   "beat_close": 1,
+   "did_not_beat": 8,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 9,
+   "positive": false
+  },
+  "rush_rec_yards": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "rushing_yards": {
+   "beat_close": 2,
+   "did_not_beat": 1,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 3,
+   "positive": false
+  },
+  "spread": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "total": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  }
+ },
+ "kickoff_utc": "2026-12-20T18:00:00+00:00",
+ "packet_source": "git:68e1892ff0007371675431adc33aaa952804a3e3:pregame/packets/2026_15_CLE_NYG/packet.json",
+ "projection_ready": false,
+ "research_artifacts": {},
+ "schema": "grading.summary.v1",
+ "validation": "research only, not validated"
+}

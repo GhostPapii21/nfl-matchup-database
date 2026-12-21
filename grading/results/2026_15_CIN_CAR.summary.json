@@ -1,0 +1,109 @@
+{
+ "actual_sources": {
+  "espn_summary": {
+   "retrieved_utc": "2026-12-21T00:20:32+00:00",
+   "sha256": "4221beb04dd3c010881ac8fbaeb8ab1cf90255812fd214c06a347d1459a42915",
+   "status": "STATUS_FINAL",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873129"
+  }
+ },
+ "counts": {
+  "flagged_prop": {
+   "actual_known": 156,
+   "closing_known": 159,
+   "edges": 0,
+   "rows": 159
+  },
+  "player_projection": {
+   "actual_known": 34,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 37
+  },
+  "team_market": {
+   "actual_known": 6,
+   "closing_known": 4,
+   "edges": 0,
+   "rows": 6
+  },
+  "team_projection": {
+   "actual_known": 8,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 8
+  }
+ },
+ "final_score": {
+  "CAR": 45,
+  "CIN": 20,
+  "pulled_utc": "2026-12-21T00:20:32+00:00",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873129 saved grading/results/sources/espn_summary_2026_15_CIN_CAR_401873129.json sha256_full_response=4221beb04dd3c010881ac8fbaeb8ab1cf90255812fd214c06a347d1459a42915"
+ },
+ "freeze_ref": "working tree",
+ "game_id": "2026_15_CIN_CAR",
+ "graded_utc": "2026-12-21T00:20:32+00:00",
+ "holdout_by_market_type": {
+  "moneyline": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "receiving_yards": {
+   "beat_close": 1,
+   "did_not_beat": 7,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 8,
+   "positive": false
+  },
+  "receptions": {
+   "beat_close": 1,
+   "did_not_beat": 8,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 9,
+   "positive": false
+  },
+  "rush_rec_yards": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "rushing_yards": {
+   "beat_close": 2,
+   "did_not_beat": 1,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 3,
+   "positive": false
+  },
+  "spread": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "total": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  }
+ },
+ "kickoff_utc": "2026-12-20T18:00:00+00:00",
+ "packet_source": "git:68e1892ff0007371675431adc33aaa952804a3e3:pregame/packets/2026_15_CIN_CAR/packet.json",
+ "projection_ready": false,
+ "research_artifacts": {},
+ "schema": "grading.summary.v1",
+ "validation": "research only, not validated"
+}
