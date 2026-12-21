@@ -32,6 +32,7 @@ from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
 from . import book_pricing as BP
+from .roster_input import load_snapshot
 from .qb_resolver import QBResolutionError, resolve_starting_qb
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
@@ -88,7 +89,8 @@ def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict |
 
 
 def game_config(game_id: str, as_of: str | None = None,
-                qb_scenario_file: str | None = None, *, _validate_board=None) -> tuple[dict, dict]:
+                qb_scenario_file: str | None = None, *, roster_snapshot: str | None = None,
+                _validate_board=None) -> tuple[dict, dict]:
     path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
     b = json.load(open(path))
     if _validate_board is not None:
@@ -100,6 +102,8 @@ def game_config(game_id: str, as_of: str | None = None,
     if hs is not None and tot is not None:   # dashboard home_spread: negative = home favoured
         implied = {home: (tot - hs) / 2, away: (tot + hs) / 2}
     fav = home if (hs is None or hs <= 0) else away
+    if roster_snapshot is not None and g.get("game_id") != game_id:
+        raise ValueError("roster snapshot cannot be bound to a different game")
     excl = set()
     pl = D.load_players()
     for side in b.get("sides", {}).values():
@@ -118,7 +122,36 @@ def game_config(game_id: str, as_of: str | None = None,
         for inj in side.get("offense_injuries", []) or []:
             listed[norm(inj.get("player"))] = str(inj.get("espn") or inj.get("game_status") or "").lower()
     returning = set()
-    ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
+    source_manifest = b.get("sources") or {}
+    roster_source = source_manifest.get("rosters") or {}
+    official_exclusions = set()
+    if roster_snapshot is not None:
+        ros, roster_input = load_snapshot(roster_snapshot, repo=D.REPO, board=b, as_of=as_of,
+                                          teams={home, away}, team_aliases=D.NV)
+        for side in b.get("sides", {}).values():
+            team = D.NV.get(side.get("offense"), side.get("offense"))
+            if team not in {home, away}:
+                continue
+            same_team = ros[ros.team == team]
+            hard_names = {norm(i.get("player")) for i in side.get("offense_injuries", []) or []
+                          if {str(i.get("espn") or "").lower(), str(i.get("game_status") or "").lower()}
+                          & OUT_STATUSES}
+            hard_names |= {norm(n) for n in side.get("official_inactives") or []}
+            # Use current stable identities, even if the historical player dimension has an old team.
+            official_exclusions.update(same_team.loc[same_team.full_name.map(norm).isin(hard_names), "gsis_id"])
+        excl |= official_exclusions
+    else:
+        ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
+        legacy = os.path.join(D.REPO, ROSTER_2026)
+        with open(os.path.splitext(legacy)[0] + ".provenance.json", encoding="utf-8") as fp:
+            provenance = json.load(fp)
+        actual = D.sha256_file(legacy)
+        roster_input = {"mode": "LEGACY_PINNED_ROSTER", "path": ROSTER_2026, "sha256": actual,
+                        "url": provenance.get("source_url"),
+                        "retrieved_utc": provenance.get("pulled_utc"),
+                        "week_by_team": {k: int(v) for k, v in ros.groupby("team").week.max().items()},
+                        "membership_only": True,
+                        "board_sha256_matches": actual == roster_source.get("sha256")}
     for x in ros.itertuples(index=False):
         st = listed.get(norm(x.full_name))
         if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
@@ -136,11 +169,10 @@ def game_config(game_id: str, as_of: str | None = None,
     # omitting an explicit as-of uses the execution timestamp, never game result.
     source_as_of = as_of or datetime.now(timezone.utc).isoformat()
     qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of)
-    source_manifest = b.get("sources") or {}
-    roster_source = source_manifest.get("rosters") or {}
     if qb_scenario is not None:
         declared_roster = qb_scenario.get("roster_snapshot") or {}
-        if (declared_roster.get("sha256") != roster_source.get("sha256") or
+        if (declared_roster.get("sha256") != roster_input["sha256"]
+                or declared_roster.get("sha256") != roster_source.get("sha256") or
                 declared_roster.get("retrieved_utc") != roster_source.get("retrieved_utc")):
             raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
                 "scenario roster snapshot does not match the game board source manifest")
@@ -194,7 +226,7 @@ def game_config(game_id: str, as_of: str | None = None,
             receipt = {"status": "LISTED_QB_ELIGIBLE", "player_id": pid,
                        "player_name": starter_qb_names[team], "team_id": team,
                        "as_of": source_as_of,
-                       "roster_source": {k: roster_source.get(k) for k in ("url", "retrieved_utc", "sha256")},
+                       "roster_source": roster_input,
                        "depth_chart_source": {k: chart.get(k) for k in ("url", "retrieved_utc", "sha256")}}
             qb_resolution[team] = receipt | {"fingerprint": hashlib.sha256(
                 json.dumps(receipt, sort_keys=True).encode()).hexdigest()}
@@ -209,8 +241,8 @@ def game_config(game_id: str, as_of: str | None = None,
         # current-roster members here; the packet's independent injury
         # exclusions remain hard exclusions for this run.
         roster_evidence = []
-        roster_url = str(roster_source.get("url") or "")
-        roster_observed = str(roster_source.get("retrieved_utc") or "")
+        roster_url = str(roster_input.get("url") or "")
+        roster_observed = str(roster_input.get("retrieved_utc") or "")
         if roster_url.startswith("https://") and roster_observed:
             for candidate in roster_qbs.get(team, []):
                 roster_status = str(candidate.get("roster_status") or "").upper()
@@ -245,7 +277,7 @@ def game_config(game_id: str, as_of: str | None = None,
             conditional_ids = {str(row.get("player_id")) for row in structured
                                if str(row.get("status", "")).casefold() == "scenario"
                                and row.get("condition") and row.get("probability") is None}
-            resolver_exclusions -= conditional_ids
+            resolver_exclusions -= conditional_ids - official_exclusions
         resolved = resolve_starting_qb(team_id=team, candidates=by_id.values(),
             evidence=structured, as_of=source_as_of,
             listed_name=(str(name) if name else None),
@@ -255,6 +287,8 @@ def game_config(game_id: str, as_of: str | None = None,
             if not selected_id or selected_mode not in {"confirmed", "expected", "conditional"}:
                 raise QBResolutionError("QB_SCENARIO_SELECTION_INVALID", f"{team}: selected QB id/mode missing")
             candidates_by_id = {str(c.get("player_id")): c for c in by_id.values()}
+            if selected_id in official_exclusions:
+                raise QBResolutionError("QB_SCENARIO_OFFICIALLY_OUT", f"{team}: selected QB is out")
             if selected_id not in candidates_by_id:
                 raise QBResolutionError("QB_SCENARIO_ID_NOT_ON_CURRENT_ROSTER",
                     f"{team}: selected QB {selected_id} is absent from the cutoff-valid weekly roster")
@@ -278,7 +312,7 @@ def game_config(game_id: str, as_of: str | None = None,
             receipt.update({"selected_player_id": selected_id, "selected_mode": selected_mode,
                             "selected_condition": (selected or {}).get("condition"),
                             "probability": None})
-            qb_resolution[team] = receipt
+            qb_resolution[team] = receipt | {"roster_source": roster_input}
             if selected_mode == "conditional":
                 excl.discard(selected_id)
         else:
@@ -288,10 +322,10 @@ def game_config(game_id: str, as_of: str | None = None,
             starter_qbs[team] = resolved.starter_name or (str(name) if name else "")
             starter_qb_ids[team] = str(resolved.starter_player_id)
             starter_qb_names[team] = resolved.starter_name or str(name)
-            qb_resolution[team] = resolved.to_dict()
+            qb_resolution[team] = resolved.to_dict() | {"roster_source": roster_input}
 
     cfg = dict(game_id=game_id, home=home, away=away, cutoff=SOURCE_CUTOFF, fav=fav, implied=implied,
-               returning=sorted(returning),
+               returning=sorted(returning), roster_input=roster_input,
                starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
                starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
                qb_scenario_id=(qb_scenario or {}).get("scenario_id"),
@@ -480,7 +514,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   forecast_at: str | None = None, kickoff: str | None = None,
                   require_official_kickoff: bool = False, paired_archive_path=None, personnel: dict | None = None,
                   ghost6_recall_mode: str | None = None, ghost6_recall_receipt: dict | None = None,
-                  ghost6_recall_out_dir: str | None = None) -> dict:
+                  ghost6_recall_out_dir: str | None = None,
+                  roster_snapshot: str | None = None) -> dict:
     # Enforce Ghost6 recall at the shared callable boundary, not only in the CLI wrapper.
     from ghost6.core import BlockedError
     from ghost6.recall import allowed as ghost6_allowed, default_mode as ghost6_default_mode, guard as ghost6_guard
@@ -511,6 +546,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         config_options["_validate_board"] = lambda b: validate_operational_board(
             b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
             require_official=require_official_kickoff)
+    if roster_snapshot is not None:
+        config_options["roster_snapshot"] = roster_snapshot
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file, **config_options)
     scenario = (personnel or {}).get(game_id)
@@ -917,6 +954,7 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
     r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
+    r.add_argument("--roster-snapshot", help="archived nflverse parquet bound to board hash and pregame cutoff")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
     r.add_argument("--archive-paired-draws", action="store_true", help="write immutable paired Parquet draws")
@@ -969,7 +1007,7 @@ def main(argv=None):
             ghost6_receipts = guard("sim_v7.cli.run", [gid], a.as_of, out_dir=a.out)
             ghost6_receipt = ghost6_receipts[0]
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, roster_snapshot=a.roster_snapshot,
                                 ghost6_recall_receipt=ghost6_receipt, ghost6_recall_out_dir=a.out,
                                 lesson_recall=receipt, require_lesson_recall=True,
                                 forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True,
