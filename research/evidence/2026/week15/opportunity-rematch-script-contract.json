@@ -1,0 +1,63 @@
+{
+  "status": "research_only",
+  "case": {
+    "game": "IND-TEN",
+    "first": {
+      "carries": 21,
+      "rush": 94,
+      "receiving": 57,
+      "receptions": 2
+    },
+    "second": {
+      "carries": 11,
+      "rush": 16,
+      "receiving": 30,
+      "receptions": 5
+    },
+    "frozen": {
+      "rush": 106,
+      "receiving": 22,
+      "combined": 128
+    },
+    "first_carry_deficit": 14,
+    "max_deficit": 20,
+    "team_rush": 121,
+    "defensive_intent": null,
+    "sources": [
+      "https://www.statmuse.com/nfl/ask/colts-jonathan-taylor-game-log",
+      "https://www.colts.com/news/slow-start-missed-opportunities-sink-colts-anthony-richardson-sr-in-loss-to-titans",
+      "https://www.footballdb.com/games/boxscore/indianapolis-colts-vs-tennessee-titans-2026122002"
+    ]
+  },
+  "requirements": {
+    "opportunity": [
+      "conditional possessions",
+      "plays per drive",
+      "score-state play calling",
+      "snap and route share",
+      "carry and target allocation",
+      "substitutions",
+      "drive survival"
+    ],
+    "rematch": [
+      "prior game mechanism",
+      "personnel and coordinator changes",
+      "front and coverage changes",
+      "counter-adjustments",
+      "score-state normalized comparison"
+    ],
+    "joint_script": [
+      "shared game realizations",
+      "period-specific score states",
+      "conditional opportunity conservation",
+      "reject incompatible scenario dependence",
+      "allow robust outcomes across scenarios"
+    ],
+    "learning": [
+      "separate volume and efficiency errors",
+      "retain uncertainty about defensive intent",
+      "held-out validation"
+    ]
+  },
+  "production_activation": false
+}
