@@ -1,0 +1,263 @@
+{
+  "schema_version": "research_intake_reconciled_v1",
+  "created_at_utc": "2026-12-21T02:30:00Z",
+  "source_cutoff_utc": "2026-12-21T02:30:00Z",
+  "forecast_status": "research_only",
+  "numerical_weight": 0,
+  "snapshot": "GHOST6-W15-20261220-EARLY-V1",
+  "snapshot_timing": "13:07 ET after kickoff; analyst estimates, not certified pregame",
+  "games": [
+    {
+      "game": "CIN-CAR",
+      "forecast": [
+        31,
+        27
+      ],
+      "actual": [
+        20,
+        45
+      ],
+      "winner_correct": false,
+      "total_error": 7
+    },
+    {
+      "game": "MIA-GB",
+      "forecast": [
+        14,
+        28
+      ],
+      "actual": [
+        7,
+        28
+      ],
+      "winner_correct": true,
+      "total_error": -7
+    },
+    {
+      "game": "JAX-HOU",
+      "forecast": [
+        17,
+        24
+      ],
+      "actual": [
+        16,
+        10
+      ],
+      "winner_correct": false,
+      "total_error": -15
+    },
+    {
+      "game": "CLE-NYG",
+      "forecast": [
+        20,
+        23
+      ],
+      "actual": [
+        13,
+        21
+      ],
+      "winner_correct": true,
+      "total_error": -9
+    },
+    {
+      "game": "IND-TEN",
+      "forecast": [
+        27,
+        24
+      ],
+      "actual": [
+        14,
+        20
+      ],
+      "winner_correct": false,
+      "total_error": -17
+    },
+    {
+      "game": "NO-TB",
+      "forecast": [
+        16,
+        27
+      ],
+      "actual": [
+        32,
+        20
+      ],
+      "winner_correct": false,
+      "total_error": 9
+    },
+    {
+      "game": "ATL-WAS",
+      "forecast": [
+        20,
+        24
+      ],
+      "actual": [
+        22,
+        21
+      ],
+      "winner_correct": false,
+      "total_error": -1
+    },
+    {
+      "game": "BAL-PIT",
+      "forecast": [
+        23,
+        20
+      ],
+      "actual": [
+        13,
+        13
+      ],
+      "winner_correct": null,
+      "total_error": -17
+    }
+  ],
+  "players": [
+    {
+      "player": "McMillan",
+      "market": "receiving_yards",
+      "forecast": 92,
+      "actual": 171,
+      "error": 79
+    },
+    {
+      "player": "Chase",
+      "market": "receiving_yards",
+      "forecast": 103,
+      "actual": 121,
+      "error": 18
+    },
+    {
+      "player": "Higgins",
+      "market": "receiving_yards",
+      "forecast": 76,
+      "actual": 96,
+      "error": 20
+    },
+    {
+      "player": "Collins",
+      "market": "receiving_yards",
+      "forecast": 83,
+      "actual": 37,
+      "error": -46
+    },
+    {
+      "player": "Collins",
+      "market": "receptions",
+      "forecast": 6,
+      "actual": 5,
+      "error": -1
+    },
+    {
+      "player": "Taylor",
+      "market": "rushing_yards",
+      "forecast": 106,
+      "actual": 16,
+      "error": -90
+    },
+    {
+      "player": "Taylor",
+      "market": "combined_yards",
+      "forecast": 128,
+      "actual": 46,
+      "error": -82
+    },
+    {
+      "player": "Pollard",
+      "market": "rushing_yards",
+      "forecast": 67,
+      "actual": 143,
+      "error": 76
+    },
+    {
+      "player": "Pollard",
+      "market": "combined_yards",
+      "forecast": 93,
+      "actual": 158,
+      "error": 65
+    },
+    {
+      "player": "Tate",
+      "market": "receiving_yards",
+      "forecast": 94,
+      "actual": 21,
+      "error": -73
+    },
+    {
+      "player": "Tyler Warren",
+      "market": "receiving_yards",
+      "forecast": 53,
+      "actual": 65,
+      "error": 12
+    },
+    {
+      "player": "Ward",
+      "market": "passing_yards",
+      "forecast": 248,
+      "actual": 249,
+      "error": 1
+    },
+    {
+      "player": "Burrow",
+      "market": "passing_yards",
+      "forecast": 307,
+      "actual": 257,
+      "error": -50
+    },
+    {
+      "player": "Love",
+      "market": "passing_yards",
+      "forecast": 257,
+      "actual": 215,
+      "error": -42
+    },
+    {
+      "player": "Stroud",
+      "market": "passing_yards",
+      "forecast": 254,
+      "actual": 235,
+      "error": -19
+    }
+  ],
+  "notes": [
+    {
+      "id": "w15-sun-opportunity-collapse",
+      "teams": [
+        "IND",
+        "TEN"
+      ],
+      "claim": "Separate conditional carry volume from efficiency.",
+      "verified_finding": "Taylor 11 carries 16 yards; Pollard 25 carries 143 yards.",
+      "caveats": "Single rematch; defensive intent unverified.",
+      "status": "research_only",
+      "available_at": "2026-12-21T02:30:00Z"
+    },
+    {
+      "id": "w15-sun-target-allocation",
+      "teams": [
+        "JAX",
+        "HOU"
+      ],
+      "claim": "Team passing volume does not imply individual target share.",
+      "verified_finding": "Stroud 45 attempts; Collins seven targets five catches 37 yards.",
+      "caveats": "No causal coverage attribution.",
+      "status": "research_only",
+      "available_at": "2026-12-21T02:30:00Z"
+    },
+    {
+      "id": "w15-sun-explosive-dependence",
+      "teams": [
+        "CIN",
+        "CAR"
+      ],
+      "claim": "Separate explosive conversion from repeatable target volume.",
+      "verified_finding": "McMillan six targets five catches 171 yards.",
+      "caveats": "Single game; exact coverage attribution unavailable.",
+      "status": "research_only",
+      "available_at": "2026-12-21T02:30:00Z"
+    }
+  ],
+  "source": "Earlier official gamebook audit and conversation snapshot; partial player grading",
+  "afternoon": "no verified pregame lock",
+  "production_activation": false
+}
