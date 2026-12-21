@@ -61,7 +61,7 @@ def test_exact_matching_artifact_needs_verified_real_lines():
        "feature_signature":list(G.FEATURES),
        "market_line_basis":"VERIFIED_PREGAME_SPORTSBOOK_SNAPSHOTS",
        "holdout_scorecard":{"phase":"test","exact_engine_full_pipeline":True,
-           "markets":{"rec_yds":{"mc_raw":{"crps":15.0,"brier_proxy_line":.22},
+           "markets":{"rec_yds":{"mc_raw":{"n":150,"crps":15.0,"brier_proxy_line":.22},
                                  "bias_calibrated":{"n":150,"crps":14.5,"brier_proxy_line":.21}}}},
        "as_of":"2026-11-28T15:00:00Z"}
     assert G.calibration_eligibility(a,E.ENGINE_VERSION,

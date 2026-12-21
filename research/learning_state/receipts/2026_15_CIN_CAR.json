@@ -1,22 +1,25 @@
 {
  "game_id": "2026_15_CIN_CAR",
- "written_at": "2026-12-21T00:21:00Z",
+ "written_at": "2026-12-21T11:32:30Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
- "gamebook_ingested": false,
+ "gamebook_ingested": true,
  "projections_graded": false,
  "projection_review_complete": true,
  "forecast_records_available": 0,
  "forecast_records_graded": 0,
- "breakdown_written": false,
+ "breakdown_written": true,
  "defense_role_cards_updated": true,
  "usage_reliance_updated": true,
  "official_video_discovered": false,
  "visual_video_processing_completed": false,
  "film_comprehension_verified": false,
- "film_status": "NOT_STARTED",
- "film_missing_credentials": null,
+ "film_status": "PENDING_NO_CREDENTIAL",
+ "film_missing_credentials": [
+  "GEMINI_API_KEY",
+  "YOUTUBE_API_KEY"
+ ],
  "external_analyst_film": null,
  "external_analyst_film_verified": false,
  "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
@@ -24,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-21T00:19:51Z",
+  "at": "2026-12-21T11:30:17Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-20T20:47:26Z had 103 lessons / 45 games; restored 103 / 45",
+  "restart_persistence": "PASS: my last save 2026-12-21T03:55:35Z had 103 lessons / 45 games; restored 103 / 45",
   "render_to_github": "PASS: read render's save from 2026-12-20T12:02:10Z (103 lessons, 45 games)"
  },
  "projection_ready": false,
@@ -38,9 +41,7 @@
   ]
  },
  "outstanding_evidence_gaps": [
-  "gamebook_ingested",
   "projections_graded",
-  "breakdown_written",
   "official_video_discovered",
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -49,20 +50,20 @@
   "projection_ready",
   "production_ready"
  ],
- "statistical_learning_status": "PARTIAL",
+ "statistical_learning_status": "STATS_COMPLETE",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "07e34772f9a4194d2861605c7831f0b426bbf37ac17fd124255167a863db7cf1",
-   "447f09774036d92ba01ad8658d0b79ea5da83517c2862e467bfcb0c1520dbcc0"
+   "51ad60a54ac2b645927347b8bcefdf97f1930f003f6d175d6e4cd47d96764271",
+   "d7cd08e6f451f6147638eb84423fe48acd2090b251858bc7a771eafeaeda5008"
   ],
-  "evidence_hash": "9ead0557c56b8181b8d1b1c0034005449d786af3c17c97cffe7fe048ef2b985a",
-  "journal_digest": "ef160bdb45f0e4ce532419aad8b1bc2e699958f97b8e5bad78605ec14632df1b",
+  "evidence_hash": "930e38decb35bc70c0aa4d6b8f52a333f29e881951a9bbc03794e0091e634b78",
+  "journal_digest": "edea4eded46bbfb94e1777ccf1c09b9b4efe076654a519c7f7716e4a8a0b28a2",
   "available_at": "2026-12-21T00:20:29Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "PARTIAL"
+ "learning_status": "STATS_COMPLETE_FILM_PENDING"
 }

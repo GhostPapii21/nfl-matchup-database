@@ -38,6 +38,7 @@
          "2",
          "1",
          "2-15",
+         "32.6",
          "124.8"
         ]
        },
@@ -73,6 +74,7 @@
          "1",
          "0",
          "0-0",
+         "100.0",
          "158.3"
         ]
        }
@@ -84,6 +86,7 @@
        "Touchdowns",
        "Interceptions",
        "Sacks",
+       "Adjusted QBR",
        "Passer Rating"
       ],
       "keys": [
@@ -103,6 +106,7 @@
        "TD",
        "INT",
        "SACKS",
+       "QBR",
        "RTG"
       ],
       "name": "passing",
@@ -114,6 +118,7 @@
        "3",
        "1",
        "2-15",
+       "--",
        "140.1"
       ]
      },
@@ -775,8 +780,8 @@
          "uid": "s:20~l:28~a:3925345"
         },
         "stats": [
-         "9",
-         "6",
+         "8",
+         "5",
          "0",
          "1",
          "1",
@@ -1972,6 +1977,7 @@
          "2",
          "1",
          "0-0",
+         "39.9",
          "91.3"
         ]
        },
@@ -2007,6 +2013,7 @@
          "0",
          "1",
          "2-5",
+         "8.4",
          "40.6"
         ]
        },
@@ -2042,6 +2049,7 @@
          "0",
          "0",
          "0-0",
+         "--",
          "118.8"
         ]
        }
@@ -2053,6 +2061,7 @@
        "Touchdowns",
        "Interceptions",
        "Sacks",
+       "Adjusted QBR",
        "Passer Rating"
       ],
       "keys": [
@@ -2072,6 +2081,7 @@
        "TD",
        "INT",
        "SACKS",
+       "QBR",
        "RTG"
       ],
       "name": "passing",
@@ -2083,6 +2093,7 @@
        "2",
        "2",
        "2-5",
+       "--",
        "72.0"
       ]
      },
@@ -4353,7 +4364,7 @@
    }
   ]
  },
- "bytes_full_response": 651270,
+ "bytes_full_response": 662123,
  "event": "401873135",
  "game_id": "2026_15_NYJ_ARI",
  "header": {
@@ -5123,6 +5134,18 @@
     "text": "Gamecast"
    },
    {
+    "href": "https://www.espn.com/nfl/recap?gameId=401873135",
+    "isExternal": false,
+    "isPremium": false,
+    "rel": [
+     "recap",
+     "desktop",
+     "event"
+    ],
+    "shortText": "Recap",
+    "text": "Recap"
+   },
+   {
     "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873135",
     "isExternal": false,
     "isPremium": false,
@@ -5181,8 +5204,8 @@
   "week": 15
  },
  "note": "header + boxscore kept from the full public response; nothing edited",
- "retrieved_utc": "2026-12-21T00:20:37+00:00",
+ "retrieved_utc": "2026-12-21T03:54:30+00:00",
  "schema": "grading.espn_summary.v1",
- "sha256_full_response": "4db54909f264384f79f8a9de9846ade6d94a70b8444ecf82bce174a6332f62b4",
+ "sha256_full_response": "92f5e9da3fe172a638d2d70cc94b0da8ecfa901c9e41144e6894a912fb2b3e08",
  "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873135"
 }

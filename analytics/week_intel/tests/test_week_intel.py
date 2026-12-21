@@ -169,7 +169,11 @@ def test_lessons_are_quarantined_and_ingestible(tmp_path, monkeypatch):
     b = rec["body"]
     assert b["numeric_weight"] == 0 and b["activation_status"] == "quarantined"
     assert b["evidence_class"] == "research_hypothesis" and b["lesson_id"].startswith("WI-")
-    got = intake.external_lessons_for(store, ["PIT"], "2026-12-20T17:00:00Z")
+    # Recall is point-in-time on BOTH clocks: availability (13:31Z commit) and when the store learned it
+    # (known_by = recorded_at, i.e. now). A fixed 2026-12-20T17:00Z as_of made this test fail once that
+    # moment passed, so ask as of one minute from now (both clocks are strict and stored to the second).
+    from datetime import datetime, timedelta, timezone
+    got = intake.external_lessons_for(store, ["PIT"], (datetime.now(timezone.utc) + timedelta(minutes=1)).isoformat())
     assert any(r["key"] == "intake:wi-ats-last5-streak-null" for r in got)
     early = intake.external_lessons_for(store, ["PIT"], "2026-12-20T13:00:00Z")   # before availability
     assert not early

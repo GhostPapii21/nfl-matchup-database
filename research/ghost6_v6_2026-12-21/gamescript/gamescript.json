@@ -1,0 +1,590 @@
+{
+ "A": {
+  "games": 683,
+  "actual_script_freq": {
+   "favorite_controls": 0.324,
+   "competitive": 0.274,
+   "underdog_chases": 0.138,
+   "residual": 0.265
+  },
+  "sim_script_freq": {
+   "favorite_controls": 0.334,
+   "competitive": 0.19,
+   "underdog_chases": 0.109,
+   "residual": 0.368
+  },
+  "brier": {
+   "favorite_controls": 0.2073,
+   "competitive": 0.2046,
+   "underdog_chases": 0.12,
+   "residual": 0.2008
+  },
+  "brier_climatology": {
+   "favorite_controls": 0.2189,
+   "competitive": 0.1988,
+   "underdog_chases": 0.1187,
+   "residual": 0.1948
+  },
+  "crps": {
+   "half_margin": 5.342,
+   "final_margin": 6.991,
+   "half_total": 5.226,
+   "final_total": 7.446,
+   "q1": 2.332,
+   "q2": 2.964,
+   "q3": 2.498,
+   "q4": 3.016
+  },
+  "pit_mean": {
+   "half_margin": 0.52,
+   "final_margin": 0.526,
+   "half_total": 0.513,
+   "final_total": 0.54
+  },
+  "coverage80": {
+   "half_margin": 0.889,
+   "final_margin": 0.905,
+   "half_total": 0.902,
+   "final_total": 0.902
+  },
+  "home_away_pts_corr": {
+   "sim": 0.014,
+   "actual": -0.021
+  },
+  "workload_script_conditioning": {
+   "pass": {
+    "n": 1366,
+    "mae_unconditional": 6.524,
+    "mae_given_actual_script": 6.33
+   },
+   "rush": {
+    "n": 1366,
+    "mae_unconditional": 6.016,
+    "mae_given_actual_script": 5.567
+   }
+  },
+  "reliability": {
+   "favorite_controls": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 2,
+     "mean_p": 0.192,
+     "obs": 0.0
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 574,
+     "mean_p": 0.309,
+     "obs": 0.286
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 103,
+     "mean_p": 0.464,
+     "obs": 0.524
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 4,
+     "mean_p": 0.62,
+     "obs": 0.75
+    }
+   ],
+   "competitive": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 453,
+     "mean_p": 0.175,
+     "obs": 0.254
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 230,
+     "mean_p": 0.219,
+     "obs": 0.313
+    }
+   ],
+   "underdog_chases": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 680,
+     "mean_p": 0.108,
+     "obs": 0.138
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 3,
+     "mean_p": 0.213,
+     "obs": 0.0
+    }
+   ],
+   "residual": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 15,
+     "mean_p": 0.18,
+     "obs": 0.067
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 439,
+     "mean_p": 0.331,
+     "obs": 0.237
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 228,
+     "mean_p": 0.449,
+     "obs": 0.329
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 1,
+     "mean_p": 0.603,
+     "obs": 1.0
+    }
+   ]
+  }
+ },
+ "B": {
+  "games": 683,
+  "actual_script_freq": {
+   "favorite_controls": 0.324,
+   "competitive": 0.274,
+   "underdog_chases": 0.138,
+   "residual": 0.265
+  },
+  "sim_script_freq": {
+   "favorite_controls": 0.334,
+   "competitive": 0.19,
+   "underdog_chases": 0.109,
+   "residual": 0.368
+  },
+  "brier": {
+   "favorite_controls": 0.2073,
+   "competitive": 0.2046,
+   "underdog_chases": 0.12,
+   "residual": 0.2008
+  },
+  "brier_climatology": {
+   "favorite_controls": 0.2189,
+   "competitive": 0.1988,
+   "underdog_chases": 0.1187,
+   "residual": 0.1948
+  },
+  "crps": {
+   "half_margin": 5.342,
+   "final_margin": 6.991,
+   "half_total": 5.226,
+   "final_total": 7.446,
+   "q1": 2.332,
+   "q2": 2.964,
+   "q3": 2.498,
+   "q4": 3.016
+  },
+  "pit_mean": {
+   "half_margin": 0.52,
+   "final_margin": 0.526,
+   "half_total": 0.513,
+   "final_total": 0.54
+  },
+  "coverage80": {
+   "half_margin": 0.889,
+   "final_margin": 0.905,
+   "half_total": 0.902,
+   "final_total": 0.902
+  },
+  "home_away_pts_corr": {
+   "sim": 0.014,
+   "actual": -0.021
+  },
+  "workload_script_conditioning": {
+   "pass": {
+    "n": 1366,
+    "mae_unconditional": 6.517,
+    "mae_given_actual_script": 6.324
+   },
+   "rush": {
+    "n": 1366,
+    "mae_unconditional": 6.013,
+    "mae_given_actual_script": 5.569
+   }
+  },
+  "reliability": {
+   "favorite_controls": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 2,
+     "mean_p": 0.192,
+     "obs": 0.0
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 574,
+     "mean_p": 0.309,
+     "obs": 0.286
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 103,
+     "mean_p": 0.464,
+     "obs": 0.524
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 4,
+     "mean_p": 0.62,
+     "obs": 0.75
+    }
+   ],
+   "competitive": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 453,
+     "mean_p": 0.175,
+     "obs": 0.254
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 230,
+     "mean_p": 0.219,
+     "obs": 0.313
+    }
+   ],
+   "underdog_chases": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 680,
+     "mean_p": 0.108,
+     "obs": 0.138
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 3,
+     "mean_p": 0.213,
+     "obs": 0.0
+    }
+   ],
+   "residual": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 15,
+     "mean_p": 0.18,
+     "obs": 0.067
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 439,
+     "mean_p": 0.331,
+     "obs": 0.237
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 228,
+     "mean_p": 0.449,
+     "obs": 0.329
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 1,
+     "mean_p": 0.603,
+     "obs": 1.0
+    }
+   ]
+  }
+ },
+ "C": {
+  "games": 683,
+  "actual_script_freq": {
+   "favorite_controls": 0.324,
+   "competitive": 0.274,
+   "underdog_chases": 0.138,
+   "residual": 0.265
+  },
+  "sim_script_freq": {
+   "favorite_controls": 0.334,
+   "competitive": 0.191,
+   "underdog_chases": 0.108,
+   "residual": 0.368
+  },
+  "brier": {
+   "favorite_controls": 0.2078,
+   "competitive": 0.2044,
+   "underdog_chases": 0.12,
+   "residual": 0.2007
+  },
+  "brier_climatology": {
+   "favorite_controls": 0.2189,
+   "competitive": 0.1988,
+   "underdog_chases": 0.1187,
+   "residual": 0.1948
+  },
+  "crps": {
+   "half_margin": 5.343,
+   "final_margin": 7.002,
+   "half_total": 5.228,
+   "final_total": 7.448,
+   "q1": 2.334,
+   "q2": 2.963,
+   "q3": 2.497,
+   "q4": 3.015
+  },
+  "pit_mean": {
+   "half_margin": 0.52,
+   "final_margin": 0.526,
+   "half_total": 0.514,
+   "final_total": 0.541
+  },
+  "coverage80": {
+   "half_margin": 0.89,
+   "final_margin": 0.899,
+   "half_total": 0.903,
+   "final_total": 0.906
+  },
+  "home_away_pts_corr": {
+   "sim": 0.017,
+   "actual": -0.021
+  },
+  "workload_script_conditioning": {
+   "pass": {
+    "n": 1366,
+    "mae_unconditional": 6.527,
+    "mae_given_actual_script": 6.339
+   },
+   "rush": {
+    "n": 1366,
+    "mae_unconditional": 6.02,
+    "mae_given_actual_script": 5.574
+   }
+  },
+  "reliability": {
+   "favorite_controls": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 1,
+     "mean_p": 0.194,
+     "obs": 0.0
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 571,
+     "mean_p": 0.308,
+     "obs": 0.289
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 108,
+     "mean_p": 0.464,
+     "obs": 0.5
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 3,
+     "mean_p": 0.613,
+     "obs": 0.667
+    }
+   ],
+   "competitive": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 453,
+     "mean_p": 0.176,
+     "obs": 0.252
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 230,
+     "mean_p": 0.219,
+     "obs": 0.317
+    }
+   ],
+   "underdog_chases": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 680,
+     "mean_p": 0.107,
+     "obs": 0.138
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 3,
+     "mean_p": 0.207,
+     "obs": 0.0
+    }
+   ],
+   "residual": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 17,
+     "mean_p": 0.178,
+     "obs": 0.118
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 445,
+     "mean_p": 0.334,
+     "obs": 0.236
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 220,
+     "mean_p": 0.45,
+     "obs": 0.332
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 1,
+     "mean_p": 0.601,
+     "obs": 1.0
+    }
+   ]
+  }
+ },
+ "D": {
+  "games": 683,
+  "actual_script_freq": {
+   "favorite_controls": 0.324,
+   "competitive": 0.274,
+   "underdog_chases": 0.138,
+   "residual": 0.265
+  },
+  "sim_script_freq": {
+   "favorite_controls": 0.334,
+   "competitive": 0.191,
+   "underdog_chases": 0.108,
+   "residual": 0.368
+  },
+  "brier": {
+   "favorite_controls": 0.2078,
+   "competitive": 0.2044,
+   "underdog_chases": 0.12,
+   "residual": 0.2007
+  },
+  "brier_climatology": {
+   "favorite_controls": 0.2189,
+   "competitive": 0.1988,
+   "underdog_chases": 0.1187,
+   "residual": 0.1948
+  },
+  "crps": {
+   "half_margin": 5.343,
+   "final_margin": 7.002,
+   "half_total": 5.228,
+   "final_total": 7.448,
+   "q1": 2.334,
+   "q2": 2.963,
+   "q3": 2.497,
+   "q4": 3.015
+  },
+  "pit_mean": {
+   "half_margin": 0.52,
+   "final_margin": 0.526,
+   "half_total": 0.514,
+   "final_total": 0.541
+  },
+  "coverage80": {
+   "half_margin": 0.89,
+   "final_margin": 0.899,
+   "half_total": 0.903,
+   "final_total": 0.906
+  },
+  "home_away_pts_corr": {
+   "sim": 0.017,
+   "actual": -0.021
+  },
+  "workload_script_conditioning": {
+   "pass": {
+    "n": 1366,
+    "mae_unconditional": 6.528,
+    "mae_given_actual_script": 6.338
+   },
+   "rush": {
+    "n": 1366,
+    "mae_unconditional": 6.018,
+    "mae_given_actual_script": 5.573
+   }
+  },
+  "reliability": {
+   "favorite_controls": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 1,
+     "mean_p": 0.194,
+     "obs": 0.0
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 571,
+     "mean_p": 0.308,
+     "obs": 0.289
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 108,
+     "mean_p": 0.464,
+     "obs": 0.5
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 3,
+     "mean_p": 0.613,
+     "obs": 0.667
+    }
+   ],
+   "competitive": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 453,
+     "mean_p": 0.176,
+     "obs": 0.252
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 230,
+     "mean_p": 0.219,
+     "obs": 0.317
+    }
+   ],
+   "underdog_chases": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 680,
+     "mean_p": 0.107,
+     "obs": 0.138
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 3,
+     "mean_p": 0.207,
+     "obs": 0.0
+    }
+   ],
+   "residual": [
+    {
+     "bin": "(-0.001, 0.2]",
+     "n": 17,
+     "mean_p": 0.178,
+     "obs": 0.118
+    },
+    {
+     "bin": "(0.2, 0.4]",
+     "n": 445,
+     "mean_p": 0.334,
+     "obs": 0.236
+    },
+    {
+     "bin": "(0.4, 0.6]",
+     "n": 220,
+     "mean_p": 0.45,
+     "obs": 0.332
+    },
+    {
+     "bin": "(0.6, 0.8]",
+     "n": 1,
+     "mean_p": 0.601,
+     "obs": 1.0
+    }
+   ]
+  }
+ }
+}

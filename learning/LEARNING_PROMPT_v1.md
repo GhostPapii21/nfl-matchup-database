@@ -34,6 +34,14 @@ SGP study (2,018 games / 4,004 team-games, nflverse pbp 2018–2023, 2025, 2026 
 Dec 6 slate (fd_20261206_loss_diagnosis.md): TD specials 0 for 4; legs cleared in 4+ of last 5 hit 18 of 20 vs 6 of 10; 79.2% leg rate makes long slips fail; one fragile player per day; skip legs −300 or shorter; live legs hit 31/37 but 0 of 4 live slips paid.
 Slip auditor (research/slip-auditor-20261211@74c01bab): 18 quarantined lessons; promotion needs ≥30 walk-forward test slips over ≥4 dates and Rico's OK.
 
+**Priority (2026-12-21)**: Build and improve off user strengths — see `learning/sources/user_strengths_build_priority_20261221.md`. Highest priority: same-player moderate multi-stat, moderate primary WR + QB, lead-back moderate + complementary. Hard filters on stretch alts, multi-TD stacks, secondary stretch, and long cross-game. Prefer 2-leg same-script pods ranked by these strengths. Status: shadow_eligible for slip_construction. Correlation heatmap remains supporting context.
+
+**Failure avoidance (2026-12-21)**: Game-script and opportunity mismatch — see `learning/sources/user_slip_failure_lessons_game_script_20261221.md`. Dominant loss mode in settled tickets was a structurally good multi-leg slip killed by one “favorite player” leg that did not match the actual script, opportunity, QB delivery, or defensive matchup. Every leg must clear a script/opportunity filter before it is eligible. Flag or replace the weakest script-aligned leg in longer constructions. Status: shadow_eligible for slip_construction.
+
+**Market efficiency & line shopping (2026-12-21)**: Main lines are highly efficient; player props and alts are softer — see `learning/sources/market_efficiency_takeaways_and_line_shopping_20261221.md`. Prioritize moderate volume pairs that clear the script/opportunity filter. Shop the best price on the same moderate number across FanDuel, DraftKings, and other books (receptions first, then moderate yards). Treat FanDuel/DraftKings as soft references to exploit via shopping and filtering, not as sharp benchmarks. Status: shadow_eligible for slip_construction.
+
+**No-vig prop value & correlated pods (2026-12-21)**: Compute no-vig fair probability from FanDuel/DraftKings (or shopped) prices, compare to model script-conditioned probability, and enforce 2–3 correlated legs per game — see `learning/sources/no_vig_prop_value_and_correlated_pods_20261221.md`. Show both book price and no-vig probability. Advance only moderate legs with positive model-vs-no-vig edge that clear the script filter. Hard max 2–3 legs per game (prefer 1 per team + optional game-level), overall slip max 7–8, positive correlation required, decent combined odds. Status: shadow_eligible for slip_construction.
+
 ## Step 5: Critical game read
 For each game: baseline → fired lessons (with why) → watch flags → what would make the read wrong. Never present a shadow number as production. Missing data is "unknown", not zero. Every figure needs a source and pull time.
 

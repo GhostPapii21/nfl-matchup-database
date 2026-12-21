@@ -1,0 +1,101 @@
+{
+ "actual_sources": {
+  "espn_summary": {
+   "retrieved_utc": "2026-12-21T03:54:26+00:00",
+   "sha256": "5df95a7ad676ac6af0f96938f254432b2364d0ff81f45315e5f98011783a3592",
+   "status": "STATUS_FINAL",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873136"
+  }
+ },
+ "counts": {
+  "flagged_prop": {
+   "actual_known": 139,
+   "closing_known": 139,
+   "edges": 0,
+   "rows": 139
+  },
+  "player_projection": {
+   "actual_known": 34,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 39
+  },
+  "team_market": {
+   "actual_known": 6,
+   "closing_known": 4,
+   "edges": 0,
+   "rows": 6
+  },
+  "team_projection": {
+   "actual_known": 8,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 8
+  }
+ },
+ "final_score": {
+  "DAL": 23,
+  "LA": 30,
+  "pulled_utc": "2026-12-21T03:54:26+00:00",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873136 saved grading/results/sources/espn_summary_2026_15_DAL_LA_401873136.json sha256_full_response=5df95a7ad676ac6af0f96938f254432b2364d0ff81f45315e5f98011783a3592"
+ },
+ "freeze_ref": "working tree",
+ "game_id": "2026_15_DAL_LA",
+ "graded_utc": "2026-12-21T03:54:26+00:00",
+ "holdout_by_market_type": {
+  "moneyline": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "receiving_yards": {
+   "beat_close": 1,
+   "did_not_beat": 7,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 8,
+   "positive": false
+  },
+  "receptions": {
+   "beat_close": 1,
+   "did_not_beat": 8,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 9,
+   "positive": false
+  },
+  "rushing_yards": {
+   "beat_close": 2,
+   "did_not_beat": 1,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 3,
+   "positive": false
+  },
+  "spread": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "total": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  }
+ },
+ "kickoff_utc": "2026-12-20T21:25:00+00:00",
+ "packet_source": "git:c573c9bd189231660fbffad632bbf68b482eed9a:pregame/packets/2026_15_DAL_LA/packet.json",
+ "projection_ready": false,
+ "research_artifacts": {},
+ "schema": "grading.summary.v1",
+ "validation": "research only, not validated"
+}

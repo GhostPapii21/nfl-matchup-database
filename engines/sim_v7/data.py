@@ -177,9 +177,13 @@ def league_params(cutoff: str, before_game_ids=None) -> dict:
     pas = pas.assign(pg=pas.receiver_player_id.map(pos))
     comp = pas[pas.complete_pass == 1]
     lg = dict(bP=bP, bR=bR, cutoff=cutoff, seasons=[int(y) for y in yrs])
-    lg["cr"] = {k: float(v) for k, v in pas.groupby("pg").complete_pass.mean().items()}
-    lg["ypr"] = {k: float(v) for k, v in comp.groupby("pg").receiving_yards.mean().items()}
-    lg["ypr_var"] = {k: float(v) for k, v in comp.groupby("pg").receiving_yards.var().items()}
+    # Position priors need real samples: a single LB fake-punt catch produced cr=1.0 and a NaN variance, which
+    # turned 300-800 of 2000 MC receiving-yard draws into NaN. Thin groups fall back to the *_all priors.
+    tgt_n, rec_n = pas.groupby("pg").size(), comp.groupby("pg").size()
+    lg["cr"] = {k: float(v) for k, v in pas.groupby("pg").complete_pass.mean().items() if tgt_n.get(k, 0) >= 50}
+    lg["ypr"] = {k: float(v) for k, v in comp.groupby("pg").receiving_yards.mean().items() if rec_n.get(k, 0) >= 30}
+    lg["ypr_var"] = {k: float(v) for k, v in comp.groupby("pg").receiving_yards.var().items()
+                     if rec_n.get(k, 0) >= 30 and np.isfinite(v)}
     lg["ypc"] = float(ru.rushing_yards.mean())
     lg["ypc_var"] = float(ru.rushing_yards.var())
     lg["cr_all"] = float(pas.complete_pass.mean())
@@ -271,8 +275,19 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
         # same-team observations.
         qb=matches[0]
     else:
-        qb = u3.att.idxmax()
+        qb = None
     historical_qbs=set(pos.index[pos.position_group.fillna("").str.upper()=="QB"])
+    if qb is None:
+        # Fallback starter = the quarterback with the most recent attempts. It must be a QB: when the usual
+        # starter is excluded (inactive) an RB/TE/WR trick-play passer used to win idxmax and was then
+        # modelled twice (QB slot and skill slot). Widen to the whole window before giving up.
+        qbs3 = u3[u3.index.isin(historical_qbs) & (u3.att > 0)]
+        if qbs3.empty:
+            uN = pg[~pg.gsis.isin(exclude or set())].groupby("gsis")[["att"]].sum()
+            qbs3 = uN[uN.index.isin(historical_qbs) & (uN.att > 0)]
+        if qbs3.empty:
+            raise ValueError(f"{team}: QB_IDENTITY_UNRESOLVED; no eligible quarterback with recent attempts")
+        qb = qbs3.att.idxmax()
     recv = u3[(u3.tgt > 0) & ~u3.index.isin(historical_qbs)].sort_values("tgt", ascending=False).head(max_rec).index.tolist()
     rush = u3[(u3.car > 0) & ~u3.index.isin(historical_qbs)].sort_values("car", ascending=False).head(max_rush).index.tolist()
     # players back from a multi-week absence: modeled from their usage earlier in the n-game window

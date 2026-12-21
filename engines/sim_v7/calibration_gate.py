@@ -37,13 +37,18 @@ def calibration_eligibility(artifact: dict | None, engine: str,
     for market,card in scorecards.items():
         raw=card.get("mc_raw") or {}
         calibrated=card.get("bias_calibrated") or {}
-        n=int(calibrated.get("n") or 0)
-        crps_ok=(calibrated.get("crps") is not None and raw.get("crps") is not None
-                 and calibrated["crps"]<=raw["crps"])
-        brier_ok=(calibrated.get("brier_proxy_line") is not None and
-                  raw.get("brier_proxy_line") is not None and
-                  calibrated["brier_proxy_line"]<=raw["brier_proxy_line"])
-        enough=n>=100
+        # Reject malformed or non-finite scorecards instead of crashing or admitting them.
+        def valid_score(value):
+            return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                    and np.isfinite(value) and value >= 0)
+        n = calibrated.get("n", 0)
+        enough = (isinstance(n, int) and not isinstance(n, bool) and n >= 100
+                  and raw.get("n") == n)
+        crps_ok = (valid_score(calibrated.get("crps")) and valid_score(raw.get("crps"))
+                   and calibrated["crps"] <= raw["crps"])
+        brier_ok = (valid_score(calibrated.get("brier_proxy_line"))
+                    and valid_score(raw.get("brier_proxy_line"))
+                    and calibrated["brier_proxy_line"] <= raw["brier_proxy_line"] <= 1)
         metrics[market]={"n":n,"crps_not_worse":crps_ok,"brier_not_worse":brier_ok,
                          "min_100_holdout_rows":enough,
                          "eligible":bool(enough and crps_ok and brier_ok)}
@@ -117,3 +122,31 @@ def draw_integrity(X: dict, ctxs: dict) -> dict:
                                    "violations":violations})
     return {"status":"PASS" if not errors else "REFUSED",
             "observations_checked":checked,"failures":errors}
+
+
+def distribution_calibration_eligibility(artifact: dict | None, engine: str, run_features,
+                                         *, kickoff_utc: str | None = None) -> dict:
+    """Distribution component only (CRPS/coverage vs actual outcomes). Separate from the market-probability
+    component, which still requires verified pregame sportsbook lines through calibration_eligibility().
+    The map must come from the same engine version AND the same active feature signature as the run."""
+    a = artifact or {}
+    reasons = []
+    if not artifact:
+        reasons.append("NO_CALIBRATION_ARTIFACT")
+    if a.get("engine") != engine:
+        reasons.append("ENGINE_VERSION_MISMATCH")
+    if not run_features or set(a.get("feature_signature") or []) != set(run_features):
+        reasons.append("FEATURE_SIGNATURE_MISSING_OR_MISMATCH")
+    if a.get("distribution_status") != "VALIDATED":
+        reasons.append("DISTRIBUTION_NOT_VALIDATED_ON_HOLDOUT")
+    if (a.get("holdout_scorecard") or {}).get("markets_significantly_worse"):
+        reasons.append("SOME_MARKET_SIGNIFICANTLY_WORSE")
+    if kickoff_utc and a.get("as_of"):
+        try:
+            if datetime.fromisoformat(a["as_of"].replace("Z", "+00:00")) >= datetime.fromisoformat(
+                    kickoff_utc.replace("Z", "+00:00")):
+                reasons.append("AFTER_KICKOFF_CALIBRATION")
+        except (TypeError, ValueError):
+            reasons.append("CALIBRATION_TIME_UNPARSEABLE")
+    return {"schema": "sim-v7-distribution-calibration-eligibility/1", "eligible": not reasons,
+            "reasons": reasons, "market_probability_status": a.get("market_probability_status", "UNKNOWN")}
