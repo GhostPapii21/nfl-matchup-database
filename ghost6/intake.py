@@ -159,6 +159,7 @@ RECONCILED_INTAKES = [
     "research/learning_memory/research_intake/week15_saturday_research_20261219.json",
     "research/learning_memory/research_intake/week15_saturday_graded_20261220.json",
     "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
+    "research/learning_memory/research_intake/ne_kc_spatial_reconciliation_20261221.json",
 ]
 # Optional note fields carried into the stored record when present (lesson metadata; never weights).
 OPTIONAL_NOTE_FIELDS = ("lesson_id", "observed_at", "applicable_situations", "confidence", "held_out_result",
