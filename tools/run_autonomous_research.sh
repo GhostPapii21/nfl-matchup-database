@@ -35,8 +35,9 @@ PY
 fi
 if test -f "$OUT/refresh.json"; then cat "$OUT/refresh.json"; fi
 native=0
+audit_root="$OUT/no-native-execution"
 if [ -n "${GHOST6_NATIVE_PLAN:-}" ]; then
-  if [ -z "${GHOST6_NATIVE_PLAN_SHA256:-}" ] || [ -z "${GHOST6_NATIVE_OUT:-}" ]; then
+  if [ -z "${GHOST6_NATIVE_PLAN_SHA256:-}" ] || [ -z "${GHOST6_NATIVE_OUT:-}" ] || [ -e "$GHOST6_NATIVE_OUT" ]; then
     echo "NATIVE_STATUS=REFUSED_MISSING_PIN_OR_RETAINED_OUTPUT"
     native=8
   else
@@ -44,6 +45,7 @@ if [ -n "${GHOST6_NATIVE_PLAN:-}" ]; then
       --plan-sha256 "$GHOST6_NATIVE_PLAN_SHA256" --out "$GHOST6_NATIVE_OUT"
     native=$?
     if [ -f "$GHOST6_NATIVE_OUT/native_plan_receipt.json" ]; then
+      audit_root="$GHOST6_NATIVE_OUT"
       export GHOST6_OPERATIONAL_EVIDENCE_DIR="$GHOST6_NATIVE_OUT"
     fi
     echo "NATIVE_EXIT=$native"
@@ -51,8 +53,7 @@ if [ -n "${GHOST6_NATIVE_PLAN:-}" ]; then
 else
   echo "NATIVE_STATUS=NOT_CONFIGURED"
 fi
-mkdir -p "$OUT/sim"
-python -m tools.autonomous_engine_adapters --slate "$SLATE" --sim-dir "$OUT/sim" --out "$OUT/audit.json" || exit 3
+python -m tools.autonomous_engine_adapters --slate "$SLATE" --native-root "$audit_root" --out "$OUT/audit.json" || exit 3
 python - "$OUT/audit.json" <<'PY'
 import json,sys
 from dashboard.operational_status import load
