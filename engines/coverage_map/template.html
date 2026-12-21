@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Defensive zone coverage map</title>
+<meta name="claude:search" content="Interactive NFL defensive coverage map. Pick a game and a defense to see its lineup drawn on a football field, a heat map of the zones where it gives up yards, the offense's usual personnel, and the receivers its soft spots point to. Dark night-field look. Also called a zone vulnerability map or matchup field.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111412;--panel:#1b1f1c;--line:#343a35;--ink:#f4f5f1;--dim:#b3bab1;--hot:#ff5a3c;--pick:#5df07f;--star:#ffd23e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:23px;margin-bottom:10px}
+p{margin:0}.dim{color:var(--dim)}
+button,select{font:600 15px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+select{font-size:16px;width:100%}
+button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;align-items:end;margin-bottom:16px}
+.pickers{display:grid;gap:8px}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 auto}
+.main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;gap:24px}
+.side table{width:100%;border-collapse:collapse}
+td,th{padding:7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:14px;color:var(--dim)}td:first-child,th:first-child{text-align:left}
+td b{font-size:19px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px}
+.box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.box li:last-child{border:0}.box ul{list-style:none;margin:0;padding:0}
+.rk{font-weight:700}.bad{color:#ff8a70}.good{color:#9ec5ff}
+.pick{color:var(--pick);font-weight:700}.pick .big{display:block;font-size:27px;font-weight:800;margin:1px 0 3px}
+.pick p{font-weight:600;font-size:15px}.pick+.pick{margin-top:16px}
+.tools{display:grid;gap:8px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center}
+.row>span{font-size:14px;color:var(--dim)}
+#stage{position:relative;border-radius:10px;overflow:hidden;background:#24361f url(__TURF__) center/100% 100%}
+#heat{position:absolute;inset:0;width:100%;height:100%}#svg{position:relative;display:block;width:100%}
+#svg text{font-family:Barlow,system-ui,sans-serif;paint-order:stroke;stroke:rgba(8,12,8,.85);stroke-width:3px;stroke-linejoin:round;fill:#fff}
+#svg .plain{stroke:none}#svg .hit{cursor:pointer}#svg .hit:focus-visible circle{stroke:var(--star);stroke-width:4}
+#info{margin-top:10px;min-height:66px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-top:10px}
+.ramp{display:inline-block;width:90px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 6px}
+.notes{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px;font-size:15px;color:var(--dim)}
+.notes b{color:var(--ink)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{display:contents}.side>#allow{order:-2}#map{order:-1}#map .seg{flex-wrap:nowrap;gap:4px}#map .seg button{padding:0 6px;font-size:14px}.top{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 9px}}
+</style></head><body>
+<div class="wrap">
+<div class="top">
+ <div><h1 id="ttl">Defensive zone coverage map</h1><p id="sub" class="dim" style="margin-top:6px"></p></div>
+ <div class="pickers"><select id="game" aria-label="Game"></select><div class="seg" id="teams" role="group" aria-label="Defense"></div></div>
+</div>
+<div class="main">
+ <div class="side">
+  <section id="allow"></section>
+  <section class="box" id="facts"></section>
+  <section id="picks"></section>
+ </div>
+ <section id="map">
+  <div class="tools">
+   <div class="row"><span>Front</span><div class="seg" id="front"></div></div>
+   <div class="row"><span>Personnel</span><div class="seg" id="pers"></div></div>
+   <div class="row"><span>Heat for</span><div class="seg" id="pos"></div></div>
+   <div class="row"><span>Layers</span><div class="seg" id="layers"></div></div>
+  </div>
+  <div id="stage"><canvas id="heat" aria-hidden="true"></canvas><svg id="svg" role="group" aria-label="Football field with the defense above the line of scrimmage and the offense below it"></svg></div>
+  <div class="key"><span>Gives up less than the league<i class="ramp" style="background:linear-gradient(90deg,#2f7fe0,#2f7fe033 45%,#ffc53a66 55%,#ff7a2a,#e8201c)"></i>more</span><span><b style="color:var(--star)">★★★</b> gives up the most in coverage</span></div>
+  <div class="box" id="info" aria-live="polite"></div>
+ </section>
+</div>
+<div class="notes" id="notes"></div>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const nick=t=>D.names[t].split(' ').pop();
+const DEP=['behind','short','intermediate','deep'],SID=['left','middle','right'];
+const BAND={behind:[-10,0],short:[0,15],intermediate:[15,25],deep:[25,43.5]};
+const S={g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true},sel:null};
+const G=()=>D.games[S.g],off=()=>G().home===S.def?G().away:G().home;
+const rk=r=>`<span class="rk ${r>=22?'bad':r<=11?'good':''}">${ord(r)}</span>`;
+
+/* where each listed spot lines up: [x % across, yards past the line, side its stats sit on] */
+function lineup(){
+  const d=D.def[S.def],P=d.players,three=d.front==='3-4',L=[];
+  const put=(k,x,y,o={})=>P[k]&&L.push({...P[k],k,x,y,...o});
+  if(S.front==='nickel'){
+    if(three){put('WLB',22,2.4,{edge:1});put('RDE',41,1.5);put('LDE',59,1.5);put('SLB',78,2.4,{edge:1});put('RILB',44,6.8,{s:1});put('LILB',62,6.8,{s:1})}
+    else{put('RDE',22,2.4,{edge:1});put('RDT',41,1.5);put('LDT',59,1.5);put('LDE',78,2.4,{edge:1});put('WLB',44,6.8,{s:1});put('MLB',62,6.8,{s:1})}
+    put('NB',22,W<560?6.1:7.4,{s:1});
+  }else if(S.front==='43'){
+    put('RDE',22,2.4,{edge:1});put('RDT',41,1.5);put('LDT',59,1.5);put('LDE',78,2.4,{edge:1});put('WLB',29,7.4,{s:-1});put('MLB',50,6.8,{s:1});put('SLB',73,7.4,{s:1});
+  }else{
+    const f=three?['WLB','RDE','NT','LDE','SLB','RILB','LILB']:['RDE','RDT','LDT','LDE','SLB','WLB','MLB'];
+    put(f[0],20,2.4,{edge:1});put(f[1],36,1.5);put(f[2],50,1.5,{hi:1});put(f[3],64,1.5);put(f[4],80,2.4,{edge:1});put(f[5],40,7.2,{s:-1});put(f[6],60,7.2,{s:1});
+  }
+  put('RCB',8,9.6,{s:1});put('LCB',92,9.6,{s:-1});put('FS',33,18.2,{s:-1});put('SS',67,18.2,{s:1});
+  return L;
+}
+function offense(){
+  const O=D.off[off()].players,p=S.pers,te=+p[1],rb=+p[0],L=[];
+  const put=(k,x,y)=>O[k]&&L.push({...O[k],k,x,y,o:1});
+  ['LT','LG','C','RG','RT'].forEach((n,i)=>L.push({pos:n,x:38+i*6,y:-1.5,ol:1}));
+  const wr=5-te-rb;
+  put('X',8,-1.7);if(wr>1)put('Z',92,W<560?-4.5:-2.4);if(wr>2)put('SLOT',25,W<560?-4.3:-2.9);
+  put('TE1',71,-1.6);if(te>1)put('TE2',28.5,W<560?-3.6:-1.6);if(te>2)put('TE3',82,-2.4);
+  put('QB',50,-4.6);
+  if(rb>1){put(O.FB?'FB':'RB2',41,-7);put('RB1',61,-7)}else put('RB1',64,-6);
+  return L;
+}
+const HOT=[[47,127,224],[255,197,58],[255,122,42],[232,32,28]];
+function heatColor(v){ /* v = yards vs league, 1 = average */
+  const a=[];
+  if(v<1){const t=Math.min(1,(1-v)/.35);return[...HOT[0],t*.55]}
+  const t=Math.min(1,(v-1)/.35);
+  const k=t<.5?[1,2,t*2]:[2,3,t*2-1];for(let i=0;i<3;i++)a.push(HOT[k[0]][i]+(HOT[k[1]][i]-HOT[k[0]][i])*k[2]);
+  return[...a,Math.min(.7,t*1.5)];
+}
+let W=0,H=0,top0=43.5,bot=-10;const Y=y=>H*(top0-y)/(top0-bot),X=x=>gut+(W-gut)*x/100;let gut=0;
+function drawHeat(){
+  const c=$('heat'),n=90,m=170;c.width=n;c.height=m;const x=c.getContext('2d');if(!S.on.heat)return;
+  const z=D.def[S.def].zones[S.pos],im=x.createImageData(n,m),pts=[];
+  DEP.forEach(d=>SID.forEach((s,i)=>{const b=BAND[d];pts.push([(i+.5)/3,(b[0]+b[1])/2,z[d+'_'+s][4],(b[1]-b[0])/2])}));
+  for(let j=0;j<m;j++){const y=top0-(top0-bot)*(j+.5)/m;for(let i=0;i<n;i++){
+    const u=((i+.5)/n*W-gut)/(W-gut);let w=0,v=0;
+    for(const p of pts){const dx=(u-p[0])/.17,dy=(y-p[1])/(p[3]*.95),q=Math.exp(-(dx*dx+dy*dy));w+=q;v+=q*p[2]}
+    const k=heatColor(v/w),o=(j*n+i)*4;im.data[o]=k[0];im.data[o+1]=k[1];im.data[o+2]=k[2];im.data[o+3]=u<0?0:k[3]*255}}
+  x.putImageData(im,0,0);
+}
+function draw(){
+  const svg=$('svg');W=$('stage').clientWidth;const sm=W<560;H=Math.round(sm?W*2.35:Math.min(W*1.28,1120));gut=sm?0:104;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const f=sm?11.5:14,R=sm?13:19;let h='';
+  const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+  if(S.on.lines){
+    for(let y=-10;y<=40;y+=5)h+=`<line x1="${gut}" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" stroke="#fff" stroke-opacity="${y%10?.28:.6}" stroke-width="${y%10?1:2}"/>`;
+    for(let y=-9;y<=40;y++)if(y%5)for(const x of[1.2,38,62,98.8])h+=`<line x1="${X(x)-(sm?3:5)}" x2="${X(x)+(sm?3:5)}" y1="${Y(y)}" y2="${Y(y)}" stroke="#fff" stroke-opacity=".5"/>`;
+    [[10,20],[20,30],[30,40],[40,50]].forEach(([y,n])=>[[27.5,-90],[72.5,90]].forEach(([x,r])=>h+=`<text class="plain" fill-opacity=".5" style="font:700 ${sm?24:40}px Barlow Condensed" text-anchor="middle" transform="translate(${X(x)} ${Y(y)}) rotate(${r})" dy=".35em">${n/10} 0</text>`));
+  }
+  for(const y of[15,25])h+=`<line x1="${gut}" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" stroke="#fff" stroke-width="2" stroke-dasharray="3 7"/>`;
+  for(const i of[1,2])h+=`<line x1="${X(i*100/3)}" x2="${X(i*100/3)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 7"/>`;
+  h+=`<line x1="${gut}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#53a3ff" stroke-width="4"/>`;
+  SID.forEach((s,i)=>h+=T(X((i+.5)*100/3),sm?17:24,s[0].toUpperCase()+s.slice(1),`text-anchor="middle" font-weight="700" font-size="${f+2}"`));
+  /* yardage ruler */
+  const RUL={deep:['Deep','25+ yards'],intermediate:['Intermediate','15 to 24'],short:['Short','0 to 14'],behind:['Behind line','of scrimmage']};
+  if(!sm)h+=`<rect x="0" width="${gut}" y="0" height="${H}" fill="#111412" fill-opacity=".82"/>`;
+  DEP.forEach(d=>{const b=BAND[d],my=(Y(b[0])+Y(b[1]))/2;
+    if(sm)h+=T(5,d==='behind'?Y(-7.3):d==='deep'?Y(43.5)+34:Y(b[1])+13,d==='behind'?'Behind the line':RUL[d].join(', '),'font-size="11.5" font-weight="700"');
+    else h+=T(8,my-3,RUL[d][0],'font-size="14" font-weight="700" class="plain"')+T(8,my+15,RUL[d][1],'font-size="14" class="plain"')});
+  /* zone numbers */
+  const z=D.def[S.def].zones[S.pos],zy={behind:-8.9,short:12.3,intermediate:22.3,deep:32.5};
+  if(S.on.heat)DEP.forEach(d=>SID.forEach((s,i)=>{const v=z[d+'_'+s],cx=X((i+.5)*100/3),cy=Y(zy[d]);
+    h+=`<g class="hit" tabindex="0" role="button" data-z="${d}_${s}" aria-label="${d} ${s}, ${v[0]} yards a game, ranks ${ord(v[2])}"><rect x="${cx-W*.13}" y="${cy-20}" width="${W*.26}" height="42" fill="transparent"/>`+
+      T(cx,cy,`${v[0]} yds/g`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),`${v[1]} rec, ${ord(v[2])}`,`text-anchor="middle" font-size="${f}"`)+'</g>'}));
+  if(S.on.players){
+    for(const p of[...offense(),...lineup()]){
+      const x=X(p.x),y=Y(p.y),r=p.ol?R*.68:R;
+      if(p.ol){h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#20262b" stroke="#fff" stroke-opacity=".6"/>`+T(x,y+4,p.pos,`class="plain" text-anchor="middle" font-size="${sm?8.5:12}" font-weight="600"`);continue}
+      const fill=p.o?'#1f5fd0':p.star?'#d3261c':'#f4f5f1',ink=p.o||p.star?'#fff':'#111';
+      h+=`<g class="hit" tabindex="0" role="button" data-p="${p.k}" data-o="${p.o||''}" aria-label="${esc(p.name)}, ${p.pos}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${p.star?'#ffd23e':p.o?'#fff':'#111'}" stroke-width="${p.star?3:1.5}"/>`+
+        `<text class="plain" style="fill:${ink}" x="${x}" y="${y-(sm?1:1)}" text-anchor="middle" font-weight="700" font-size="${sm?11:15}">${p.pos}</text>`+
+        `<text class="plain" style="fill:${ink}" x="${x}" y="${y+(sm?9:13)}" text-anchor="middle" font-size="${sm?9:12}">${p.no??''}</text>`;
+      const nm=esc(p.short),st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:'';
+      const stat=p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.ypg!=null?[p.ypg+' yds',p.rpg+' rec']:null);
+      /* names: above for the front, below for everyone else */
+      const up=!p.o&&!p.s,ny=up?y-r-(p.hi?(sm?17:21):6):y+r+f;
+      let nx=x,a='middle';if(p.x<12){nx=X(0)+4;a='start'}else if(p.x>88){nx=W-4;a='end'}
+      h+=T(nx,ny,nm+st,`text-anchor="${a}" font-weight="700" font-size="${f}"`);
+      if(stat){const sd=p.s||(p.x>88||p.k==='TE2'?-1:1),sx=x+sd*(r+4),sa=sd>0?'start':'end';
+        h+=T(sx,y-1,stat[0],`text-anchor="${sa}" font-weight="600" font-size="${f}"`)+T(sx,y+f-1,stat[1],`text-anchor="${sa}" font-size="${f}"`)}
+      h+='</g>';
+    }
+  }
+  svg.innerHTML=h;drawHeat();
+}
+function info(){
+  const e=$('info'),s=S.sel;
+  if(!s){e.innerHTML='<p class="dim">Tap a player or a zone number for the full line.</p>';return}
+  if(s.z){const v=D.def[S.def].zones[S.pos][s.z],[a,b]=s.z.split('_'),who={ALL:'everyone',WR:'receivers',TE:'tight ends',RB:'running backs'}[S.pos];
+    e.innerHTML=`<b>${a==='behind'?'Behind the line':a[0].toUpperCase()+a.slice(1)} ${b}, to ${who}</b><p>${v[0]} yards and ${v[1]} catches a game on ${v[5]} targets this season. ${(v[3]*100).toFixed(0)}% of the yards they allow to ${who}. ${ord(v[2])} fewest of 32 defenses.</p>`;return}
+  const p=(s.o?D.off[off()]:D.def[S.def]).players[s.p];if(!p){S.sel=null;return info()}
+  const hd=`<b>${esc(p.name)}, ${p.pos}${p.no!=null?' #'+p.no:''}</b>`;
+  if(s.o)e.innerHTML=hd+(p.ypg!=null?`<p>${p.ypg} receiving yards, ${p.rpg} catches and ${p.tpg} targets a game this season. Last 5 games: ${p.yds5} yards, ${p.rec5} catches, ${p.tgt5} targets.</p>`:'<p class="dim">No receiving numbers to show.</p>');
+  else e.innerHTML=hd+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Main leak.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets (${Math.round(100*p.rec/p.tgt)}%) for ${p.yds} yards and ${p.td} TD in ${p.g} games. That is ${p.ypg} yards and ${p.rpg} catches a game, ${(p.share*100).toFixed(0)}% of the team's coverage yards.</p>`:'<p class="dim">Not charged with a target in coverage this season.</p>');
+}
+function side(){
+  const d=D.def[S.def],n=nick(S.def),P=d.pos,row=(l,k)=>`<tr><td>${l}</td><td><b>${P[k][0].toFixed(1)}</b></td><td><b>${P[k][1].toFixed(1)}</b></td></tr>`;
+  $('allow').innerHTML=`<h2>${n} give up, per game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
+  const li=(a,b,r)=>`<li><span>${a}</span>${rk(r)}<span class="dim" style="grid-column:1/-1;font-size:15px">${b}</span></li>`;
+  $('facts').innerHTML=`<h2>Where the ${n} rank</h2><p class="dim" style="font-size:14px">1st allows the least, 32nd the most</p><ul>`+Object.values(d.players).filter(p=>p.star).sort((a,b)=>b.ypg-a.ypg).map(p=>`<li><span><b style="color:var(--star)">★★★</b> <b>${esc(p.name)}</b></span><span>${p.pos}</span><span class="dim" style="grid-column:1/-1;font-size:15px">Allows ${p.ypg} yards, ${p.rpg} catches a game</span></li>`).join('')+
+    li('Against tight ends',`${P.TE[0]} yards a game, ${ord(P.TE[3])} in catches`,P.TE[2])+li('Against receivers',`${P.WR[0]} yards a game, ${ord(P.WR[3])} in catches`,P.WR[2])+
+    li('Against slot receivers',`${d.ypt.slot[0]} yards per target`,d.ypt.slot[1])+li('Against outside receivers',`${d.ypt.outside[0]} yards per target`,d.ypt.outside[1])+
+    li('Against backs, catching',`${P.RB[0]} yards a game`,P.RB[2])+li('Passing yards',`${d.team.pass[0]} a game`,d.team.pass[1])+li('Rushing yards',`${d.team.rush[0]} a game`,d.team.rush[1])+'</ul>';
+  const k=G().picks[S.def],o=nick(off());
+  const one=(t,p)=>{const up=Math.round((p.mult-1)*100);return`<div class="pick">*** ${t} ***<span class="big">${esc(p.name)}, ${p.pos}</span><p>The ${n} rank ${ord(p.pos_rank)} against ${({WR:'receivers',TE:'tight ends',RB:'backs catching passes'})[p.pos]} (${p.pos_yds} yards a game). Best zone to attack: ${p.zone}, where they rank ${ord(p.zone_rank)} and ${esc(p.name.split(' ')[0])} gets ${Math.round(p.zone_share*100)}% of targets. Last 5 games: ${p.yds5} yards on ${p.tgt5} targets a game. ${up<5?`Matchup bump is small, about +${up}%.`:`Matchup bump: about +${up}%.`}</p></div>`};
+  $('picks').innerHTML=`<h2>Who it helps on the ${o}</h2>`+(k.breakout?one('Breakout candidate',k.breakout):'')+(k.edge?one(k.edge.mult<1.05?'Slight edge':'Strong edge',k.edge):'')+(!k.breakout&&!k.edge?`<p class="dim">No ${o} regular gets a real plus from this defense.</p>`:k.breakout&&k.edge?'':`<p class="dim" style="margin-top:12px">Nobody else clears the bar.</p>`);
+}
+function seg(id,items,cur,cb){const e=$(id);e.innerHTML=items.map(([k,l])=>`<button type="button" id="${id}-${k}" data-k="${k}" aria-pressed="${typeof cur==='function'?cur(k):cur===k}">${l}</button>`).join('');
+  e.onclick=v=>{const b=v.target.closest('button');if(b){cb(b.dataset.k);$(b.id)?.focus()}}}
+function all(){
+  const g=G(),d=D.def[S.def],pk=D.off[off()].packages;
+  if(!pk[S.pers])S.pers=Object.entries(pk).sort((a,b)=>b[1]-a[1])[0][0];
+  if(S.front==='43'&&d.front!=='4-3')S.front='34';
+  $('ttl').textContent=`${D.names[S.def]} defense`;
+  $('sub').textContent=`vs the ${nick(off())} offense, week ${g.week}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
+  seg('teams',[g.away,g.home].map(t=>[t,nick(t)+' defense']),S.def,k=>{S.def=k;S.pers=null;S.sel=null;all()});
+  seg('front',[['34','Base 3-4'],...(d.front==='4-3'?[['43','Base 4-3']]:[]),['nickel',`Nickel ${Math.round(d.scheme.sub)}%`]],S.front,k=>{S.front=k;all()});
+  seg('pers',Object.entries(pk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,`${k}: ${Math.round(v*100)}%`]),S.pers,k=>{S.pers=k;all()});
+  seg('pos',[['ALL','All'],['WR','WR'],['TE','TE'],['RB','RB']],S.pos,k=>{S.pos=k;all()});
+  seg('layers',[['players','Players'],['heat','Heat'],['lines','Yard lines']],k=>S.on[k],k=>{S.on[k]=!S.on[k];all()});
+  side();draw();info();
+}
+$('game').innerHTML=D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('');
+$('game').onchange=e=>{S.g=+e.target.value;S.def=G().home;S.pers=null;S.sel=null;all()};
+const pickHit=e=>{const t=e.target.closest('.hit');if(!t)return;S.sel=t.dataset.z?{z:t.dataset.z}:{p:t.dataset.p,o:t.dataset.o};info()};
+$('svg').addEventListener('click',pickHit);$('svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickHit(e)}});
+$('notes').innerHTML=`<p><b>Zones.</b> Every 2026 regular-season target through week ${D.through_week}, by air yards. Left and right are from the offense's view. Heat compares each zone with the league average, pulled toward average so one long play does not light it up.</p>
+<p><b>Defenders.</b> Yards and catches allowed are Pro Football Reference's charting, per game played, and trail by about a week. Three stars go to the lineup's highest yards allowed per game, plus anyone above ${D.star_cut} a game (the league's top 10%). It is a volume count, so a top corner who follows the best receiver can earn them.</p>
+<p><b>Alignment.</b> Players come from today's depth charts, minus anyone inactive, out or doubtful. Exact 2026 snap alignment is not public, so spots are the standard ones for each formation, and the slot is our estimate: the receiver with the shortest average target. Teams that list a 4-3 are fitted into the 3-4 look.</p>
+<p><b>The green picks.</b> Tested on 2024 to 2026, using only earlier weeks each time. Breakout candidates had a big game (1.5 times their average, and 20+ yards over it) __BT_BREAK__ of the time against __BT_BREAK_O__ for other regulars. Edge picks did no better than other regulars (__BT_EDGE__ against __BT_EDGE_O__). Neither has been tested against book lines, so treat them as pointers, not bets.</p>
+<p><b>Sources.</b> nflverse, Pro Football Reference charting, and Sharp Football (slot, outside, personnel and coverage rates, updated ${esc(D.sharp_updated)}). Pulled ${new Date(D.pulled).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Turf artwork made with Higgsfield.</p>`;
+S.def=G().home;all();
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('stage').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('stage'));document.fonts?.ready.then(draw);
+}
+</script></body></html>
