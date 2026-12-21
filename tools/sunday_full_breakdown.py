@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse, csv, glob, gzip, importlib.util, json, math, os, re, subprocess, sys, time
+from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -316,13 +317,15 @@ def load_slip_lessons(date: str, loader_roots: list) -> dict:
 
 
 # ----------------------------------------------------------------- baseline
-def run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of):
+def run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of, roster_snapshot=None):
     docs, log = {}, []
     if mode == "run":
         sim_out = os.path.join(out_dir, "sim_v7")
         for g in slate:
             cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", g["game_id"], "--n", str(n),
                    "--cutoff", date, "--out", sim_out] + (["--as-of", as_of] if as_of else [])
+            if roster_snapshot:
+                cmd += ["--roster-snapshot", roster_snapshot]
             t0 = time.time()
             p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
             log.append({"game_id": g["game_id"], "rc": p.returncode, "secs": round(time.time() - t0, 1),
@@ -644,6 +647,11 @@ def render_md(doc: dict) -> str:
         L.append("Market: home spread %s, total %s, implied %s (%s; board built %s)." % (fmt(m["home_spread"]), fmt(m["total"]), m["implied_points"], m["source"], m["pulled"]))
         if not a.get("baseline_available"):
             L.append("**Baseline sim: unknown (no sim_v7 output for this game).**")
+        if "spatial_intelligence" in a:
+            L.append("Spatial evidence: %s." % a["spatial_intelligence"]["status"])
+            for note in a["spatial_intelligence"]["missing"]:
+                L.append("- " + note)
+            L.append("Native simulation acceptance: " + ("passed" if a["simulation_acceptance"]["accepted"] else "not passed"))
         L.append("### Expected script")
         L += ["- " + x for x in a["script_by_quarter"]] or ["- unknown"]
         L.append("### Where the edge comes from (board matchup ranks; not a pick)")
@@ -697,32 +705,56 @@ def slip_guardrails(slip: dict) -> list:
 
 
 # ----------------------------------------------------------------- main
+def spatial_evidence_for(slate, as_of, index_path=None, index_digest=None):
+    from tools import spatial_v4_gate as gate
+    index, errors = gate.load_index(index_path, index_digest)
+    return {g["game_id"]:gate.audit(g["board"], Path(g["path"]).read_bytes(),
+                                    index.get(g["game_id"]), as_of=as_of, index_errors=errors, repo=REPO)
+            for g in slate}
+
+
 def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n=100_000, as_of=None,
-          dry_run=False, loader_roots=None, repo_copy=True):
+          dry_run=False, loader_roots=None, repo_copy=True,
+          spatial_index=None, spatial_index_sha256=None, roster_snapshot=None):
     t0 = time.time()
     slate = find_slate(date)
     if not slate:
         raise SystemExit("NO_SLATE: no dashboard boards dated %s" % date)
     season, week = slate[0]["board"]["game"]["season"], slate[0]["board"]["game"]["week"]
     out_dir = os.path.join(out_root, "%s-SUNDAY" % date)
-    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(out_dir, exist_ok=False)
     loader_roots = loader_roots or [os.path.join(BOX, "wt-learning-fix-20261211"), os.path.join(BOX, "nfl-learning"), REPO]
     if baseline_dir and not os.path.isabs(baseline_dir):
         baseline_dir = os.path.join(REPO, baseline_dir)
     layers = inventory_layers(date, slate)
     lp = load_projection_lessons(date, season, week, loader_roots)
     sl = load_slip_lessons(date, loader_roots)
-    docs, blog = run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of)
+    from tools import spatial_v4_gate as gate
+    audits = spatial_evidence_for(slate, as_of, spatial_index, spatial_index_sha256)
+    permitted = [g for g in slate if mode != "run" or (audits[g["game_id"]]["complete"] and roster_snapshot)]
+    docs, blog = run_baseline(permitted, date, mode, baseline_dir, out_dir, n, as_of, roster_snapshot)
+    blog += [{"game_id":g["game_id"],"status":("BLOCKED_SPATIAL_EVIDENCE" if
+             not audits[g["game_id"]]["complete"] else "BLOCKED_PINNED_ROSTER_REQUIRED")}
+             for g in slate if g not in permitted]
     games = []
     for g in slate:
         sim = summarize_sim(docs[g["game_id"]]) if g["game_id"] in docs else None
         a = assess_game(g, sim, lp, sl, layers)
+        a["spatial_intelligence"] = audits[g["game_id"]]
+        native_entry = docs.get(g["game_id"])
+        if native_entry:
+            import hashlib
+            native_entry["expected_board_sha256"] = hashlib.sha256(Path(g["path"]).read_bytes()).hexdigest()
+        a["simulation_acceptance"] = gate.audit_native(g["board"], native_entry, as_of)
+        a["full_breakdown_complete"] = bool(a["spatial_intelligence"]["complete"] and
+                                            a["simulation_acceptance"]["accepted"])
         a["baseline_available"] = sim is not None
         a["baseline_source"] = "%s (file %s)" % (sim["source"], sim["pulled"]) if sim else "unknown"
         games.append(a)
     doc = {"schema": SCHEMA, "status": STATUS, "date": date, "season": season, "week": week, "dry_run": dry_run,
            "generated_et": now_et(), "baseline_mode": mode, "baseline_dir": rel(baseline_dir) if baseline_dir else None,
            "layers": layers, "baseline_log": blog,
+           "full_breakdown_complete": all(g["full_breakdown_complete"] for g in games),
            "lessons": {"projection": {"notes": lp["notes"], "loader": lp["loader"], "groups_ord": lp.get("groups_ord"),
                                       "groups": lp["groups"], "player_count": len(lp["player"]), "defense_count": len(lp["defense"]),
                                       "registry_count": lp["registry_count"], "film_count": sum(len(v) for v in lp["film"].values()),
@@ -740,9 +772,10 @@ def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n
         f.write(render_md(doc))
     with open(os.path.join(out_dir, "layers.json"), "w") as f:
         json.dump(layers, f, indent=1)
-    if repo_copy:
+    # Never publish incomplete research over a prior evidence packet.
+    if repo_copy and doc["full_breakdown_complete"]:
         rd = os.path.join(REPO, "runs", "sunday_breakdown", date)
-        os.makedirs(rd, exist_ok=True)
+        os.makedirs(rd, exist_ok=False)
         for fn in ("breakdown.md", "breakdown.json", "layers.json"):
             with open(os.path.join(out_dir, fn)) as src, open(os.path.join(rd, fn), "w") as dst:
                 dst.write(src.read())
@@ -765,14 +798,26 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--readiness", action="store_true", help="only print layer readiness for --date")
     ap.add_argument("--no-repo-copy", action="store_true")
+    ap.add_argument("--roster-snapshot", help="hash-bound native roster parquet for a new simulation")
+    ap.add_argument("--spatial-index", help="independently reviewed spatial V4 index JSON")
+    ap.add_argument("--spatial-index-sha256", help="independently pinned SHA-256 for the reviewed index")
     a = ap.parse_args(argv)
     if a.readiness:
-        print(json.dumps(readiness(a.date), indent=1))
+        data = readiness(a.date)
+        data["spatial_intelligence"] = spatial_evidence_for(find_slate(a.date), a.as_of,
+                                                          a.spatial_index, a.spatial_index_sha256)
+        data["projection_ready"] = False
+        print(json.dumps(data, indent=1))
         return 0
-    doc, out = build(a.date, a.baseline, a.baseline_dir, a.out_root, a.n, a.as_of, a.dry_run, repo_copy=not a.no_repo_copy)
+    doc, out = build(a.date, a.baseline, a.baseline_dir, a.out_root, a.n, a.as_of, a.dry_run,
+                     repo_copy=not a.no_repo_copy, spatial_index=a.spatial_index,
+                     spatial_index_sha256=a.spatial_index_sha256, roster_snapshot=a.roster_snapshot)
     ok = sum(1 for g in doc["games"] if g["baseline_available"])
-    print("DONE %s games=%d baseline=%d runtime=%ss" % (out, len(doc["games"]), ok, doc["runtime_seconds"]))
-    return 0 if ok == len(doc["games"]) or a.baseline == "skip" else 3
+    status = "FULL_RESEARCH_BREAKDOWN" if doc["full_breakdown_complete"] else "INCOMPLETE_RESEARCH_ONLY"
+    print("%s %s games=%d baseline=%d runtime=%ss" % (status, out, len(doc["games"]), ok, doc["runtime_seconds"]))
+    if not all(g["spatial_intelligence"]["complete"] for g in doc["games"]):
+        return 4
+    return 0 if doc["full_breakdown_complete"] else 3
 
 
 if __name__ == "__main__":
