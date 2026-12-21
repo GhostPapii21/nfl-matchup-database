@@ -1,0 +1,1252 @@
+{
+ "games_common": 648,
+ "dirs": {
+  "A": "runs/bias_repair_tdoff",
+  "B": "runs/bias_repair",
+  "C": [
+   "runs/abcd_rho035",
+   "runs/abcd_rho070"
+  ],
+  "D": "runs/abcd_D"
+ },
+ "blocks": {
+  "fit_2024_25_wk4_18": {
+   "games": 445,
+   "rows_per_variant": 42856,
+   "mean_crps": {
+    "A": 7.0244,
+    "A_raw": 7.0253,
+    "B": 7.0756,
+    "B_legacy_bias": 7.0751,
+    "C:abcd_rho035": 7.0766,
+    "C:abcd_rho070": 7.078,
+    "D": 7.0795
+   },
+   "B_vs_A": {
+    "all": 0.001,
+    "ci": [
+     -0.0034,
+     0.006
+    ],
+    "better": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ],
+    "worse": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0009,
+    "ci": [
+     -0.004,
+     0.0023
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": 0.0001,
+    "ci": [
+     -0.003,
+     0.0032
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": -0.0005,
+    "ci": [
+     -0.0036,
+     0.0025
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0025,
+    "ci": [
+     -0.0029,
+     0.0076
+    ],
+    "better": [],
+    "worse": [
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0031,
+    "ci": [
+     -0.0021,
+     0.0079
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "pass_att",
+     "pass_cmp",
+     "rush_yds"
+    ]
+   }
+  },
+  "2024_wk4_8": {
+   "games": 75,
+   "rows_per_variant": 7005,
+   "mean_crps": {
+    "A": 7.5625,
+    "A_raw": 7.5554,
+    "B": 7.616,
+    "B_legacy_bias": 7.6196,
+    "C:abcd_rho035": 7.6074,
+    "C:abcd_rho070": 7.6185,
+    "D": 7.6186
+   },
+   "B_vs_A": {
+    "all": -0.0047,
+    "ci": [
+     -0.0142,
+     0.0047
+    ],
+    "better": [
+     "rec_yds",
+     "rush_rec_yds",
+     "targets"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": 0.0071,
+    "ci": [
+     -0.0003,
+     0.0147
+    ],
+    "better": [
+     "pass_cmp"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": 0.0024,
+    "ci": [
+     -0.0048,
+     0.0096
+    ],
+    "better": [],
+    "worse": [
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": 0.0036,
+    "ci": [
+     -0.004,
+     0.0111
+    ],
+    "better": [
+     "pass_cmp"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0002,
+    "ci": [
+     -0.0135,
+     0.0128
+    ],
+    "better": [],
+    "worse": [
+     "team_points"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0029,
+    "ci": [
+     -0.0082,
+     0.0134
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp"
+    ]
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0083,
+    "ci": [
+     -0.0259,
+     0.0429
+    ],
+    "better": [
+     "targets"
+    ],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": 0.0038,
+    "ci": [
+     -0.0312,
+     0.037
+    ],
+    "better": [
+     "targets"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "D_vs_B": {
+    "all": 0.0085,
+    "ci": [
+     -0.0253,
+     0.0415
+    ],
+    "better": [
+     "targets"
+    ],
+    "worse": [
+     "team_points"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.0002,
+    "ci": [
+     -0.0135,
+     0.0128
+    ],
+    "better": [],
+    "worse": [
+     "team_points"
+    ]
+   }
+  },
+  "2024_wk9_18": {
+   "games": 146,
+   "rows_per_variant": 14076,
+   "mean_crps": {
+    "A": 6.9126,
+    "A_raw": 6.9131,
+    "B": 6.9722,
+    "B_legacy_bias": 6.9727,
+    "C:abcd_rho035": 6.9762,
+    "C:abcd_rho070": 6.9765,
+    "D": 6.9852
+   },
+   "B_vs_A": {
+    "all": 0.0012,
+    "ci": [
+     -0.0067,
+     0.0098
+    ],
+    "better": [
+     "receptions",
+     "targets"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0005,
+    "ci": [
+     -0.0059,
+     0.0044
+    ],
+    "better": [
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_att",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": 0.0007,
+    "ci": [
+     -0.0047,
+     0.0065
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": 0.0005,
+    "ci": [
+     -0.0048,
+     0.0056
+    ],
+    "better": [
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_att",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.009,
+    "ci": [
+     0.0001,
+     0.0177
+    ],
+    "better": [],
+    "worse": [
+     "rush_yds",
+     "targets",
+     "team_points"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0081,
+    "ci": [
+     -0.0002,
+     0.0166
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp",
+     "rush_yds"
+    ]
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0044,
+    "ci": [
+     -0.0166,
+     0.0253
+    ],
+    "better": [],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": 0.0145,
+    "ci": [
+     -0.008,
+     0.0381
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "D_vs_B": {
+    "all": 0.0134,
+    "ci": [
+     -0.0084,
+     0.0358
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp",
+     "rush_yds",
+     "team_points"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.009,
+    "ci": [
+     0.0001,
+     0.0177
+    ],
+    "better": [],
+    "worse": [
+     "rush_yds",
+     "targets",
+     "team_points"
+    ]
+   }
+  },
+  "2025_wk1_8": {
+   "games": 111,
+   "rows_per_variant": 10525,
+   "mean_crps": {
+    "A": 7.0332,
+    "A_raw": 7.0388,
+    "B": 7.0728,
+    "B_legacy_bias": 7.0714,
+    "C:abcd_rho035": 7.0869,
+    "C:abcd_rho070": 7.086,
+    "D": 7.1154
+   },
+   "B_vs_A": {
+    "all": 0.0024,
+    "ci": [
+     -0.0071,
+     0.0114
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0056,
+    "ci": [
+     -0.012,
+     0.0013
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds",
+     "rush_yds"
+    ],
+    "worse": [
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": -0.0032,
+    "ci": [
+     -0.0086,
+     0.0027
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": -0.0015,
+    "ci": [
+     -0.0073,
+     0.0048
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0086,
+    "ci": [
+     -0.0015,
+     0.0192
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0102,
+    "ci": [
+     -0.0,
+     0.0204
+    ],
+    "better": [
+     "rec_td"
+    ],
+    "worse": [
+     "rush_rec_yds"
+    ]
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0337,
+    "ci": [
+     -0.0021,
+     0.0709
+    ],
+    "better": [],
+    "worse": [
+     "rush_rec_yds"
+    ]
+   },
+   "D_vs_A": {
+    "all": 0.0447,
+    "ci": [
+     0.0048,
+     0.0868
+    ],
+    "better": [],
+    "worse": [
+     "rush_rec_yds"
+    ]
+   },
+   "D_vs_B": {
+    "all": 0.0423,
+    "ci": [
+     0.0042,
+     0.0833
+    ],
+    "better": [],
+    "worse": [
+     "rec_yds",
+     "rush_rec_yds"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.0086,
+    "ci": [
+     -0.0015,
+     0.0192
+    ],
+    "better": [],
+    "worse": []
+   }
+  },
+  "2025_wk9_18": {
+   "games": 151,
+   "rows_per_variant": 14684,
+   "mean_crps": {
+    "A": 6.8986,
+    "A_raw": 6.9029,
+    "B": 6.9476,
+    "B_legacy_bias": 6.9431,
+    "C:abcd_rho035": 6.9464,
+    "C:abcd_rho070": 6.9442,
+    "D": 6.9418
+   },
+   "B_vs_A": {
+    "all": 0.0051,
+    "ci": [
+     -0.0025,
+     0.0129
+    ],
+    "better": [
+     "targets"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds",
+     "rush_td"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0043,
+    "ci": [
+     -0.0095,
+     0.001
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": 0.0008,
+    "ci": [
+     -0.0045,
+     0.0064
+    ],
+    "better": [
+     "targets"
+    ],
+    "worse": [
+     "rush_td"
+    ]
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": -0.0045,
+    "ci": [
+     -0.0095,
+     0.0004
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds",
+     "rush_td"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": -0.0033,
+    "ci": [
+     -0.0123,
+     0.0056
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": -0.0047,
+    "ci": [
+     -0.0134,
+     0.004
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": []
+   },
+   "ablation_target_fill_on_C": {
+    "all": -0.0034,
+    "ci": [
+     -0.0242,
+     0.0181
+    ],
+    "better": [],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": -0.0016,
+    "ci": [
+     -0.0234,
+     0.0218
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "pass_cmp",
+     "rush_att"
+    ]
+   },
+   "D_vs_B": {
+    "all": -0.0067,
+    "ci": [
+     -0.029,
+     0.0161
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "rush_att"
+    ]
+   },
+   "C_vs_B": {
+    "all": -0.0033,
+    "ci": [
+     -0.0123,
+     0.0056
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "targets"
+    ]
+   }
+  },
+  "2026_wk1_8": {
+   "games": 116,
+   "rows_per_variant": 10638,
+   "mean_crps": {
+    "A": 7.2455,
+    "A_raw": 7.2443,
+    "B": 7.2833,
+    "B_legacy_bias": 7.2861,
+    "C:abcd_rho035": 7.2924,
+    "C:abcd_rho070": 7.2842,
+    "D": 7.3035
+   },
+   "B_vs_A": {
+    "all": -0.0035,
+    "ci": [
+     -0.0128,
+     0.0059
+    ],
+    "better": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": 0.0012,
+    "ci": [
+     -0.0047,
+     0.0069
+    ],
+    "better": [
+     "pass_cmp"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": -0.0024,
+    "ci": [
+     -0.0096,
+     0.0044
+    ],
+    "better": [
+     "pass_att"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": 0.0028,
+    "ci": [
+     -0.003,
+     0.0086
+    ],
+    "better": [
+     "pass_cmp"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.008,
+    "ci": [
+     -0.0022,
+     0.0183
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "pass_cmp"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0022,
+    "ci": [
+     -0.0081,
+     0.0129
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0097,
+    "ci": [
+     -0.0377,
+     0.0613
+    ],
+    "better": [
+     "rush_yds"
+    ],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": 0.0142,
+    "ci": [
+     -0.0375,
+     0.0717
+    ],
+    "better": [],
+    "worse": []
+   },
+   "D_vs_B": {
+    "all": 0.0177,
+    "ci": [
+     -0.031,
+     0.0728
+    ],
+    "better": [],
+    "worse": [
+     "pass_att"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.008,
+    "ci": [
+     -0.0022,
+     0.0183
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "pass_cmp"
+    ]
+   }
+  },
+  "2026_wk9_14": {
+   "games": 49,
+   "rows_per_variant": 4645,
+   "mean_crps": {
+    "A": 7.1847,
+    "A_raw": 7.191,
+    "B": 7.2301,
+    "B_legacy_bias": 7.2264,
+    "C:abcd_rho035": 7.2444,
+    "C:abcd_rho070": 7.2413,
+    "D": 7.2246
+   },
+   "B_vs_A": {
+    "all": 0.0009,
+    "ci": [
+     -0.0113,
+     0.0128
+    ],
+    "better": [
+     "pass_td",
+     "rec_yds"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0064,
+    "ci": [
+     -0.0162,
+     0.0034
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": []
+   },
+   "ablation_engine_repairs": {
+    "all": -0.0055,
+    "ci": [
+     -0.0154,
+     0.0035
+    ],
+    "better": [
+     "pass_att",
+     "pass_td",
+     "rec_yds"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": -0.0037,
+    "ci": [
+     -0.013,
+     0.0054
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0094,
+    "ci": [
+     -0.0042,
+     0.0236
+    ],
+    "better": [],
+    "worse": [
+     "rec_yds",
+     "receptions"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0065,
+    "ci": [
+     -0.0056,
+     0.0189
+    ],
+    "better": [
+     "team_points"
+    ],
+    "worse": [
+     "receptions"
+    ]
+   },
+   "ablation_target_fill_on_C": {
+    "all": -0.0181,
+    "ci": [
+     -0.0478,
+     0.0119
+    ],
+    "better": [
+     "pass_yds"
+    ],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": -0.0077,
+    "ci": [
+     -0.0405,
+     0.0247
+    ],
+    "better": [],
+    "worse": [
+     "pass_cmp"
+    ]
+   },
+   "D_vs_B": {
+    "all": -0.0086,
+    "ci": [
+     -0.0415,
+     0.0248
+    ],
+    "better": [],
+    "worse": []
+   },
+   "C_vs_B": {
+    "all": 0.0094,
+    "ci": [
+     -0.0042,
+     0.0236
+    ],
+    "better": [],
+    "worse": [
+     "rec_yds",
+     "receptions"
+    ]
+   }
+  },
+  "holdout_2026_wk1_14": {
+   "games": 165,
+   "rows_per_variant": 15283,
+   "mean_crps": {
+    "A": 7.227,
+    "A_raw": 7.2281,
+    "B": 7.2671,
+    "B_legacy_bias": 7.268,
+    "C:abcd_rho035": 7.2778,
+    "C:abcd_rho070": 7.2711,
+    "D": 7.2795
+   },
+   "B_vs_A": {
+    "all": -0.0022,
+    "ci": [
+     -0.0094,
+     0.0051
+    ],
+    "better": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0011,
+    "ci": [
+     -0.0063,
+     0.0039
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": -0.0033,
+    "ci": [
+     -0.009,
+     0.0021
+    ],
+    "better": [
+     "pass_att",
+     "rec_yds"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": 0.0009,
+    "ci": [
+     -0.004,
+     0.0058
+    ],
+    "better": [
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0084,
+    "ci": [
+     0.0001,
+     0.017
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "rec_yds",
+     "receptions"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0035,
+    "ci": [
+     -0.0045,
+     0.0117
+    ],
+    "better": [],
+    "worse": []
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0012,
+    "ci": [
+     -0.0343,
+     0.0397
+    ],
+    "better": [
+     "rush_yds"
+    ],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": 0.0075,
+    "ci": [
+     -0.0308,
+     0.0496
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "pass_cmp"
+    ]
+   },
+   "D_vs_B": {
+    "all": 0.0097,
+    "ci": [
+     -0.0282,
+     0.0495
+    ],
+    "better": [],
+    "worse": [
+     "pass_att"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.0084,
+    "ci": [
+     0.0001,
+     0.017
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "rec_yds",
+     "receptions"
+    ]
+   }
+  },
+  "all_weeks": {
+   "games": 648,
+   "rows_per_variant": 61575,
+   "mean_crps": {
+    "A": 7.0818,
+    "A_raw": 7.0834,
+    "B": 7.13,
+    "B_legacy_bias": 7.1294,
+    "C:abcd_rho035": 7.1347,
+    "C:abcd_rho070": 7.1337,
+    "D": 7.1423
+   },
+   "B_vs_A": {
+    "all": 0.0008,
+    "ci": [
+     -0.0029,
+     0.0048
+    ],
+    "better": [
+     "rec_yds",
+     "receptions",
+     "targets"
+    ],
+    "worse": [
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "ablation_legacy_bias_on_oldengine": {
+    "all": -0.0016,
+    "ci": [
+     -0.0042,
+     0.0009
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_engine_repairs": {
+    "all": -0.0007,
+    "ci": [
+     -0.0035,
+     0.0019
+    ],
+    "better": [
+     "pass_att",
+     "rec_yds"
+    ],
+    "worse": []
+   },
+   "ablation_legacy_bias_on_B": {
+    "all": -0.0006,
+    "ci": [
+     -0.0031,
+     0.0019
+    ],
+    "better": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ],
+    "worse": [
+     "rec_yds",
+     "receptions",
+     "rush_rec_yds",
+     "targets"
+    ]
+   },
+   "ablation_env_shock_abcd_rho035": {
+    "all": 0.0049,
+    "ci": [
+     0.0008,
+     0.009
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "rush_rec_yds"
+    ]
+   },
+   "ablation_env_shock_abcd_rho070": {
+    "all": 0.0037,
+    "ci": [
+     -0.0005,
+     0.0079
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "pass_att",
+     "pass_cmp"
+    ]
+   },
+   "ablation_target_fill_on_C": {
+    "all": 0.0072,
+    "ci": [
+     -0.006,
+     0.0213
+    ],
+    "better": [],
+    "worse": []
+   },
+   "D_vs_A": {
+    "all": 0.0129,
+    "ci": [
+     -0.0015,
+     0.0278
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "pass_cmp",
+     "pass_yds"
+    ]
+   },
+   "D_vs_B": {
+    "all": 0.0121,
+    "ci": [
+     -0.0017,
+     0.0268
+    ],
+    "better": [],
+    "worse": [
+     "pass_att",
+     "pass_cmp",
+     "rush_rec_yds"
+    ]
+   },
+   "C_vs_B": {
+    "all": 0.0049,
+    "ci": [
+     0.0008,
+     0.009
+    ],
+    "better": [
+     "pass_td"
+    ],
+    "worse": [
+     "rush_rec_yds"
+    ]
+   }
+  }
+ },
+ "rho_choice": "abcd_rho035",
+ "rho_choice_basis": {
+  "block": "fit_2024_25_wk4_18",
+  "all_delta_vs_B": {
+   "abcd_rho035": 0.0025,
+   "abcd_rho070": 0.0031
+  }
+ }
+}

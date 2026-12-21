@@ -50,7 +50,21 @@ SK_STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd")
 MARKET = {"att": "pass_att", "cmp": "pass_cmp", "passyds": "pass_yds", "passtd": "pass_td", "car": "rush_att",
           "rushyds": "rush_yds", "rushtd": "rush_td", "tgt": "targets", "rec": "receptions", "recyds": "rec_yds",
           "rectd": "rec_td"}
-ENGINE_VERSION = "sim_v7.3.1-rush-fill-reserve"
+# Joint TD capacity (2026-12-21 bias repair). Before this, receiving/rushing TDs were multinomial draws made
+# BEFORE catches/carries, so 1-10% of draws credited a TD to a player with zero receptions (or carries) in that
+# same draw. False restores the unconstrained allocation (draw order differs from 7.3.1).
+TD_CAPACITY = os.environ.get("SIMV7_TD_CAPACITY", "1") == "1"
+# Target fill (challenger, DEFAULT OFF). Same logic as RUSH_FILL_RESERVE for targets: modelled receivers' shares
+# are scaled up so the unmodelled bucket keeps exactly TARGET_RESERVE (0.06 = 2024-25 fit-block share of team
+# attempts thrown to unmodelled players). Replay showed the bucket at ~13% of attempts vs ~6% real.
+TARGET_FILL_RESERVE = os.environ.get("SIMV7_TARGET_FILL", "0") == "1"
+# Shared game-environment shock (game-script challenger, DEFAULT 0 = off and draw-for-draw identical). Each team's
+# efficiency shock becomes rho*z_game + sqrt(1-rho^2)*z_team, so weather/officiating/game-flow style shocks move
+# both offenses together. V5.1 found real home/away points correlation +0.08/+0.13 vs sim about -0.02.
+ENV_RHO = float(os.environ.get("SIMV7_ENV_RHO", "0") or 0)
+TARGET_RESERVE = 0.06
+ENGINE_VERSION = ("sim_v7.3.2-joint-td-capacity" if TD_CAPACITY else "sim_v7.3.2-td-capacity-off") + (
+    "+target-fill" if TARGET_FILL_RESERVE else "") + (f"+env-rho{ENV_RHO:g}" if ENV_RHO > 0 else "")
 
 
 # Carries of backs who are out are redistributed over the active rushers instead of the other bucket
@@ -230,6 +244,28 @@ def _coverage_share_means(ctx, rec_ids, adj) -> list:
     return out
 
 
+def _capacity_alloc(rng, total, weights, cap, rounds: int = 12):
+    """Multinomial(total, weights) per draw, constrained to alloc <= cap per draw. Excess is re-drawn over
+    buckets with spare capacity (same weights). Returns (alloc, spill) where spill = units that fit nowhere."""
+    total = np.asarray(total, dtype=np.int64)
+    weights = np.asarray(weights, dtype=float)
+    A = rng.multinomial(total, weights)
+    for _ in range(rounds):
+        ex = np.maximum(A - cap, 0)
+        if not ex.any():
+            break
+        A = A - ex
+        left = ex.sum(1)
+        w = weights[None, :] * (cap - A > 0)
+        ws = w.sum(1)
+        rows = np.flatnonzero((left > 0) & (ws > 0))
+        if not len(rows):
+            break
+        A[rows] += rng.multinomial(left[rows], w[rows] / ws[rows, None])
+    A = np.minimum(A, cap)
+    return A, total - A.sum(1)
+
+
 def _rz_td_weights(ctx, ids, team_rz, share_mean, kind: str, opp_allow: float = 1.0):
     """Red-zone / goal-line TD allocation weights with defensive allowance tilt."""
     # kind: 'pass' uses rz targets; 'rush' uses rz carries; goal-line = yardline<=5 approx via 0.35 of RZ
@@ -253,9 +289,12 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
     pace = rng.lognormal(0, 0.06, n)
     out, pts, qp = {}, {}, {}
     eff = {}
+    z_game = rng.standard_normal(n) if ENV_RHO > 0 else None
     for t in teams:
         P = plans[t]
         z = rng.standard_normal(n)
+        if z_game is not None:
+            z = ENV_RHO * z_game + np.sqrt(1 - ENV_RHO ** 2) * z
         e = np.exp(sig_e * z - sig_e ** 2 / 2)
         eff[t] = e
         # Mild opponent-defense points tilt when available
@@ -310,11 +349,13 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         opportunity = adj.get("opportunity") or {}
         means = OP.allocate_means(_coverage_share_means(ctx, rec_ids, adj), rec_ids,
                                   opportunity.get("receivers") or {},
-                                  recent_five=OW.shares(ctx, rec_ids, "target"))
+                                  recent_five=OW.shares(ctx, rec_ids, "target"),
+                                  **({"reserve": TARGET_RESERVE, "fill_reserve": True} if TARGET_FILL_RESERVE else {}))
         means = OP.apply_workload(means, rec_ids, P.get("workload"), "target")
         sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
         tot = sh.sum(1, keepdims=True)
-        sh = np.where(tot > 0.97, sh * 0.97 / np.maximum(tot, 1e-9), sh)
+        cap_sh = 1 - TARGET_RESERVE if TARGET_FILL_RESERVE else 0.97
+        sh = np.where(tot > cap_sh, sh * cap_sh / np.maximum(tot, 1e-9), sh)
         pv = np.column_stack([sh, 1 - sh.sum(1)]) if rec_ids else np.ones((n, 1))
         PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
         T = rng.multinomial(PA_i, pv)
@@ -348,29 +389,11 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         qb_des = rng.poisson(np.clip(designed_mu * pace, 0, 8)) if designed_mu > 0 else np.zeros(n, dtype=int)
         RA_skill = np.maximum(RA - qb_des, 0)
         C = rng.multinomial(RA_skill, np.column_stack([shr, 1 - shr.sum(1)])) if rush_ids else np.zeros((n, 1), dtype=int)
-        # --- TDs with RZ / GL / defense allowances
-        td = out[f"{t}|td"]
-        # QB pressure response: more sacks/scrambles slightly shift TD mix toward rush
-        scr_frac = qb_scr_att / np.maximum(PA0, 1)
-        p_pass = np.clip(P["p_pass"] * (1.0 - 0.15 * scr_frac) * float(adj.get("pass_td_factor", 1.0)), 0.25, 0.85)
-        ptd = rng.binomial(td, p_pass)
-        rtd = td - ptd
-        rzt, rzc = ctx.rz["_team"]
-        tsh = pv.mean(0) if pv.size else np.array([1.0])
-        opp_pass_allow = 1 + 0.5 * (lg["opp_cr"].get((o, "WR"), 1.0) - 1)
-        opp_rush_allow = 1 + 0.5 * (lg["opp_ypc"].get(o, 1.0) - 1)
-        rz_p = _rz_td_weights(ctx, rec_ids, rzt, tsh, "pass", opp_pass_allow)
-        RT = rng.multinomial(ptd, rz_p)
-        csh = shr.mean(0) if rush_ids else np.zeros(0)
-        # include QB designed+scramble in rush TD pool as final bucket before _other
-        rush_td_ids = rush_ids + ([qb] if (designed_mu > 0 or qb_scr_att.mean() > 0) else [])
-        csh_qb = list(csh) + ([max(designed_mu, 0.5) / max(P["ra"], 1)] if qb in rush_td_ids else [])
-        rz_r = _rz_td_weights(ctx, rush_td_ids, rzc, csh_qb, "rush", opp_rush_allow)
-        UT = rng.multinomial(rtd, rz_r)
         e = eff[t]
         opp = o
         recent_catch_profiles = OW.window(ctx)["players"]
         tot_rec, tot_ry = np.zeros(n), np.zeros(n)
+        R_all = []
         for i, g in enumerate(rec_ids + ["_other"]):
             pos = "WR" if g == "_other" else ctx.players.set_index("gsis").pos.get(g, "WR")
             if g == "_other":
@@ -393,8 +416,43 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             Y = _gamma_sum(rng, R, y_m * a_y * adj.get("yards_per_completion", 1.), y_v * a_y ** 2) * e
             tot_rec += R
             tot_ry += Y
+            R_all.append(R)
             if g != "_other":
-                out[f"{g}|tgt"], out[f"{g}|rec"], out[f"{g}|recyds"], out[f"{g}|rectd"] = T[:, i], R, Y, RT[:, i]
+                out[f"{g}|tgt"], out[f"{g}|rec"], out[f"{g}|recyds"] = T[:, i], R, Y
+        # --- TDs with RZ / GL / defense allowances
+        td = out[f"{t}|td"]
+        # QB pressure response: more sacks/scrambles slightly shift TD mix toward rush
+        scr_frac = qb_scr_att / np.maximum(PA0, 1)
+        p_pass = np.clip(P["p_pass"] * (1.0 - 0.15 * scr_frac) * float(adj.get("pass_td_factor", 1.0)), 0.25, 0.85)
+        ptd = rng.binomial(td, p_pass)
+        rtd = td - ptd
+        rzt, rzc = ctx.rz["_team"]
+        tsh = pv.mean(0) if pv.size else np.array([1.0])
+        opp_pass_allow = 1 + 0.5 * (lg["opp_cr"].get((o, "WR"), 1.0) - 1)
+        opp_rush_allow = 1 + 0.5 * (lg["opp_ypc"].get(o, 1.0) - 1)
+        rz_p = _rz_td_weights(ctx, rec_ids, rzt, tsh, "pass", opp_pass_allow)
+        if TD_CAPACITY:
+            # A receiving TD needs a reception: allocate pass TDs only up to each receiver's simulated catches
+            # in the SAME draw; any pass TD with no catch anywhere becomes a rush TD (team TDs/points unchanged).
+            RT, spill = _capacity_alloc(rng, ptd, rz_p, np.column_stack(R_all).astype(np.int64))
+            ptd, rtd = ptd - spill, rtd + spill
+        else:
+            RT = rng.multinomial(ptd, rz_p)
+        csh = shr.mean(0) if rush_ids else np.zeros(0)
+        # include QB designed+scramble in rush TD pool as final bucket before _other
+        rush_td_ids = rush_ids + ([qb] if (designed_mu > 0 or qb_scr_att.mean() > 0) else [])
+        csh_qb = list(csh) + ([max(designed_mu, 0.5) / max(P["ra"], 1)] if qb in rush_td_ids else [])
+        rz_r = _rz_td_weights(ctx, rush_td_ids, rzc, csh_qb, "rush", opp_rush_allow)
+        if TD_CAPACITY:
+            # A rushing TD needs a carry in the same draw. The final (_other) bucket is the uncapped sink.
+            qb_cap = (qb_des + np.asarray(qb_scr_att)).astype(np.int64)
+            cap = [C[:, i] for i in range(len(rush_ids))] + ([qb_cap] if qb in rush_td_ids else [])
+            cap.append(np.full(n, 10**6, dtype=np.int64))
+            UT, _ = _capacity_alloc(rng, rtd, rz_r, np.column_stack(cap).astype(np.int64))
+        else:
+            UT = rng.multinomial(rtd, rz_r)
+        for i, g in enumerate(rec_ids):
+            out[f"{g}|rectd"] = RT[:, i]
         # Consistency: pass_td equals sum of allocated receiving TDs (including _other bucket)
         # Modeled receivers get RT[:, :-1]; QB passtd = ptd (= sum RT)
         a_ypc = 1 + 0.5 * (lg["opp_ypc"].get(opp, 1.0) - 1)

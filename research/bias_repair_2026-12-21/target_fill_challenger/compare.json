@@ -1,0 +1,519 @@
+{
+ "champion_engine": [
+  "sim_v7.3.2-joint-td-capacity"
+ ],
+ "challenger_engine": [
+  "sim_v7.3.2-joint-td-capacity+target-fill"
+ ],
+ "games": 584,
+ "blocks": {
+  "validation": {
+   "delta": [
+    {
+     "market": "pass_att",
+     "n": 164,
+     "games": 88,
+     "delta": 0.0056,
+     "lo": -0.0088,
+     "hi": 0.0198
+    },
+    {
+     "market": "pass_cmp",
+     "n": 164,
+     "games": 88,
+     "delta": 0.0209,
+     "lo": 0.0032,
+     "hi": 0.0395
+    },
+    {
+     "market": "pass_td",
+     "n": 164,
+     "games": 88,
+     "delta": -0.0008,
+     "lo": -0.0029,
+     "hi": 0.0014
+    },
+    {
+     "market": "pass_yds",
+     "n": 164,
+     "games": 88,
+     "delta": 0.1628,
+     "lo": -0.0172,
+     "hi": 0.354
+    },
+    {
+     "market": "rec_td",
+     "n": 700,
+     "games": 89,
+     "delta": -0.0003,
+     "lo": -0.0011,
+     "hi": 0.0004
+    },
+    {
+     "market": "rec_yds",
+     "n": 1270,
+     "games": 89,
+     "delta": 0.0188,
+     "lo": -0.0812,
+     "hi": 0.116
+    },
+    {
+     "market": "receptions",
+     "n": 1270,
+     "games": 89,
+     "delta": 0.0002,
+     "lo": -0.0104,
+     "hi": 0.0105
+    },
+    {
+     "market": "rush_att",
+     "n": 690,
+     "games": 89,
+     "delta": 0.0029,
+     "lo": -0.0012,
+     "hi": 0.0068
+    },
+    {
+     "market": "rush_rec_yds",
+     "n": 1295,
+     "games": 89,
+     "delta": 0.0124,
+     "lo": -0.0765,
+     "hi": 0.1019
+    },
+    {
+     "market": "rush_td",
+     "n": 284,
+     "games": 89,
+     "delta": 0.0002,
+     "lo": -0.0009,
+     "hi": 0.0013
+    },
+    {
+     "market": "rush_yds",
+     "n": 690,
+     "games": 89,
+     "delta": 0.0019,
+     "lo": -0.0241,
+     "hi": 0.0255
+    },
+    {
+     "market": "targets",
+     "n": 1270,
+     "games": 89,
+     "delta": -0.0015,
+     "lo": -0.0158,
+     "hi": 0.0128
+    },
+    {
+     "market": "team_points",
+     "n": 178,
+     "games": 89,
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "market": "ALL",
+     "n": 8303,
+     "games": 89,
+     "delta": 0.0087,
+     "lo": -0.0254,
+     "hi": 0.0425
+    }
+   ]
+  },
+  "test": {
+   "delta": [
+    {
+     "market": "pass_att",
+     "n": 74,
+     "games": 40,
+     "delta": 0.0107,
+     "lo": -0.0022,
+     "hi": 0.0248
+    },
+    {
+     "market": "pass_cmp",
+     "n": 74,
+     "games": 40,
+     "delta": 0.0194,
+     "lo": -0.005,
+     "hi": 0.0444
+    },
+    {
+     "market": "pass_td",
+     "n": 74,
+     "games": 40,
+     "delta": 0.0018,
+     "lo": -0.0008,
+     "hi": 0.0043
+    },
+    {
+     "market": "pass_yds",
+     "n": 74,
+     "games": 40,
+     "delta": 0.1304,
+     "lo": -0.2105,
+     "hi": 0.5114
+    },
+    {
+     "market": "rec_td",
+     "n": 320,
+     "games": 40,
+     "delta": 0.0002,
+     "lo": -0.0008,
+     "hi": 0.0014
+    },
+    {
+     "market": "rec_yds",
+     "n": 567,
+     "games": 40,
+     "delta": 0.0247,
+     "lo": -0.1151,
+     "hi": 0.188
+    },
+    {
+     "market": "receptions",
+     "n": 567,
+     "games": 40,
+     "delta": 0.0075,
+     "lo": -0.0098,
+     "hi": 0.0322
+    },
+    {
+     "market": "rush_att",
+     "n": 310,
+     "games": 40,
+     "delta": -0.0022,
+     "lo": -0.0065,
+     "hi": 0.0025
+    },
+    {
+     "market": "rush_rec_yds",
+     "n": 573,
+     "games": 40,
+     "delta": 0.0455,
+     "lo": -0.1024,
+     "hi": 0.2207
+    },
+    {
+     "market": "rush_td",
+     "n": 130,
+     "games": 40,
+     "delta": 0.0003,
+     "lo": -0.0017,
+     "hi": 0.0022
+    },
+    {
+     "market": "rush_yds",
+     "n": 310,
+     "games": 40,
+     "delta": -0.0092,
+     "lo": -0.0399,
+     "hi": 0.0207
+    },
+    {
+     "market": "targets",
+     "n": 567,
+     "games": 40,
+     "delta": 0.0067,
+     "lo": -0.0226,
+     "hi": 0.042
+    },
+    {
+     "market": "team_points",
+     "n": 80,
+     "games": 40,
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "market": "ALL",
+     "n": 3720,
+     "games": 40,
+     "delta": 0.0152,
+     "lo": -0.0336,
+     "hi": 0.0761
+    }
+   ]
+  },
+  "diagnostic": {
+   "delta": [
+    {
+     "market": "pass_att",
+     "n": 19,
+     "games": 10,
+     "delta": 0.0399,
+     "lo": 0.0093,
+     "hi": 0.0745
+    },
+    {
+     "market": "pass_cmp",
+     "n": 19,
+     "games": 10,
+     "delta": 0.0387,
+     "lo": 0.0154,
+     "hi": 0.0657
+    },
+    {
+     "market": "pass_td",
+     "n": 19,
+     "games": 10,
+     "delta": -0.0034,
+     "lo": -0.0078,
+     "hi": 0.0013
+    },
+    {
+     "market": "pass_yds",
+     "n": 19,
+     "games": 10,
+     "delta": 0.1378,
+     "lo": -0.3465,
+     "hi": 0.6065
+    },
+    {
+     "market": "rec_td",
+     "n": 83,
+     "games": 10,
+     "delta": -0.0,
+     "lo": -0.0015,
+     "hi": 0.0012
+    },
+    {
+     "market": "rec_yds",
+     "n": 150,
+     "games": 10,
+     "delta": -0.0099,
+     "lo": -0.1948,
+     "hi": 0.1497
+    },
+    {
+     "market": "receptions",
+     "n": 150,
+     "games": 10,
+     "delta": -0.0001,
+     "lo": -0.0195,
+     "hi": 0.0154
+    },
+    {
+     "market": "rush_att",
+     "n": 76,
+     "games": 10,
+     "delta": 0.0091,
+     "lo": -0.0015,
+     "hi": 0.0208
+    },
+    {
+     "market": "rush_rec_yds",
+     "n": 151,
+     "games": 10,
+     "delta": 0.0353,
+     "lo": -0.1033,
+     "hi": 0.1669
+    },
+    {
+     "market": "rush_td",
+     "n": 36,
+     "games": 10,
+     "delta": 0.0022,
+     "lo": -0.0005,
+     "hi": 0.0057
+    },
+    {
+     "market": "rush_yds",
+     "n": 76,
+     "games": 10,
+     "delta": 0.0288,
+     "lo": -0.0336,
+     "hi": 0.0837
+    },
+    {
+     "market": "targets",
+     "n": 150,
+     "games": 10,
+     "delta": -0.0061,
+     "lo": -0.0311,
+     "hi": 0.0127
+    },
+    {
+     "market": "team_points",
+     "n": 20,
+     "games": 10,
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "market": "ALL",
+     "n": 968,
+     "games": 10,
+     "delta": 0.0102,
+     "lo": -0.0477,
+     "hi": 0.0601
+    }
+   ]
+  },
+  "late_validation": {
+   "delta": [
+    {
+     "market": "pass_att",
+     "n": 283,
+     "games": 151,
+     "delta": -0.0011,
+     "lo": -0.0095,
+     "hi": 0.0075
+    },
+    {
+     "market": "pass_cmp",
+     "n": 283,
+     "games": 151,
+     "delta": 0.0081,
+     "lo": -0.0025,
+     "hi": 0.0182
+    },
+    {
+     "market": "pass_td",
+     "n": 283,
+     "games": 151,
+     "delta": -0.001,
+     "lo": -0.0025,
+     "hi": 0.0005
+    },
+    {
+     "market": "pass_yds",
+     "n": 283,
+     "games": 151,
+     "delta": -0.1516,
+     "lo": -0.288,
+     "hi": -0.0245
+    },
+    {
+     "market": "rec_td",
+     "n": 1204,
+     "games": 151,
+     "delta": -0.0,
+     "lo": -0.0006,
+     "hi": 0.0005
+    },
+    {
+     "market": "rec_yds",
+     "n": 2220,
+     "games": 151,
+     "delta": -0.0247,
+     "lo": -0.0918,
+     "hi": 0.0366
+    },
+    {
+     "market": "receptions",
+     "n": 2220,
+     "games": 151,
+     "delta": 0.0001,
+     "lo": -0.0064,
+     "hi": 0.0064
+    },
+    {
+     "market": "rush_att",
+     "n": 1261,
+     "games": 151,
+     "delta": 0.0012,
+     "lo": -0.0011,
+     "hi": 0.0035
+    },
+    {
+     "market": "rush_rec_yds",
+     "n": 2256,
+     "games": 151,
+     "delta": -0.0019,
+     "lo": -0.0672,
+     "hi": 0.06
+    },
+    {
+     "market": "rush_td",
+     "n": 539,
+     "games": 151,
+     "delta": -0.0005,
+     "lo": -0.0015,
+     "hi": 0.0006
+    },
+    {
+     "market": "rush_yds",
+     "n": 1261,
+     "games": 151,
+     "delta": -0.0033,
+     "lo": -0.017,
+     "hi": 0.0113
+    },
+    {
+     "market": "targets",
+     "n": 2220,
+     "games": 151,
+     "delta": 0.001,
+     "lo": -0.0072,
+     "hi": 0.0099
+    },
+    {
+     "market": "team_points",
+     "n": 302,
+     "games": 151,
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "market": "ALL",
+     "n": 14615,
+     "games": 151,
+     "delta": -0.0069,
+     "lo": -0.0289,
+     "hi": 0.0146
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "validation": {
+   "all_delta": 0.0087,
+   "all_ci": [
+    -0.0254,
+    0.0425
+   ],
+   "worse": [
+    "pass_cmp"
+   ],
+   "passes": false
+  },
+  "test": {
+   "all_delta": 0.0152,
+   "all_ci": [
+    -0.0336,
+    0.0761
+   ],
+   "worse": [],
+   "passes": false
+  },
+  "diagnostic": {
+   "all_delta": 0.0102,
+   "all_ci": [
+    -0.0477,
+    0.0601
+   ],
+   "worse": [
+    "pass_att",
+    "pass_cmp"
+   ],
+   "passes": false
+  },
+  "late_validation": {
+   "all_delta": -0.0069,
+   "all_ci": [
+    -0.0289,
+    0.0146
+   ],
+   "worse": [],
+   "passes": true
+  }
+ },
+ "accepted": false
+}
