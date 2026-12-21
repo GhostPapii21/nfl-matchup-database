@@ -166,6 +166,11 @@ def main(argv=None):
     ap.add_argument("--legs", type=int, default=4, help="legs per Rico-style same-game block")
     ap.add_argument("--target", type=int, default=250, help="minimum American price per block")
     ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--structure", choices=["current", "pods_222", "pods_221"], default="current",
+                    help="pods_222 / pods_221: two legs per game across three games, priced on shared DOOE trials "
+                         "(rico_slips/pods.py). Option only until it beats current in research/slip_pods_2026-12-21.")
+    ap.add_argument("--trials-dir", default=None, help="dir with <game>.V4_full.npz (DOOE slate --keep) or <game>.npz")
+    ap.add_argument("--slip-target", type=int, default=800, help="pods: minimum American price for the whole slip")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -178,6 +183,8 @@ def main(argv=None):
         print("No slips: every requested game is BLOCKED by mandatory recall (see ghost6_recall receipts).")
         return 3
     inactive = {norm_name(x) for x in a.inactive}
+    if a.structure != "current":
+        return pod_main(a, before, inactive, out)
     allc, metas, md = [], [], [f"# Slips in Rico's style ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", ""]
     sgps = {}
     for g in a.games:
@@ -217,6 +224,46 @@ def main(argv=None):
     (out / "SLIPS.md").write_text("\n".join(md) + "\n")
     (out / "meta.json").write_text(json.dumps(metas, indent=1))
     print("\n".join(md))
+
+
+def pod_main(a, before, inactive, out: Path) -> int:
+    """2+2+2 / 2+2+1 pod slips: Python prices every pod on shared trials; this only lays them out."""
+    from rico_slips import pods as PD
+    if not a.trials_dir:
+        raise SystemExit("--structure pods_* needs --trials-dir (run engines.dooe.slate with --keep first)")
+    from engines.spatial.data import player_names
+    names = player_names()
+    sizes = PD.STRUCTURES[a.structure]
+    leg_t = PD.per_leg_target(a.slip_target, sum(sizes))
+    pods, allc, metas, notes = {}, [], [], []
+    for g in a.games:
+        f = next((p for p in (Path(a.trials_dir) / f"{g}.V4_full.npz", Path(a.trials_dir) / f"{g}.npz") if p.exists()), None)
+        if f is None:
+            notes.append(f"{g}: no trials file, skipped (no pod without shared simulations)")
+            continue
+        tr = PD.load_trials(f, names)
+        c, meta = candidate_legs(g, Path(a.reads_dir), before, inactive)
+        c = c.assign(key=c.player.map(norm_name))
+        metas.append(meta)
+        allc.append(c)
+        pods[g] = {"2": PD.best_pod(c, tr, 2, leg_t ** 2, a.style_min_p), "1": PD.best_pod(c, tr, 1, leg_t, a.style_min_p)}
+    slips = PD.assemble(pods, a.structure)
+    md = [f"# Pod slips {a.structure} ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", "",
+          f"Two legs per game, slip priced to {a.slip_target:+d} or longer. Joint chances come from shared simulated "
+          "games (DOOE trials), not from multiplying legs inside a game. Games are multiplied with each other.", ""]
+    for i, s in enumerate(slips, 1):
+        md += [PD.render(s, f"Slip {i}: {' + '.join(g[8:] for g in s['games'])}"), ""]
+    if not slips:
+        md += ["_Not enough games with a pod at this price for one slip._", ""]
+    md += [f"- {n}" for n in notes]
+    md += ["", "Research option. The default generator stays `--structure current` until the pod backtest says otherwise "
+           "(research/slip_pods_2026-12-21/README.md). FanDuel's SGP+ price will be shorter than the product shown."]
+    if allc:
+        pd.concat(allc).to_csv(out / "candidate_legs.csv", index=False)
+    (out / "POD_SLIPS.md").write_text("\n".join(md) + "\n")
+    (out / "meta.json").write_text(json.dumps(metas, indent=1))
+    print("\n".join(md))
+    return 0
 
 
 if __name__ == "__main__":

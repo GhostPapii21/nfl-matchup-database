@@ -86,6 +86,21 @@ leaking future data. Build on the existing code wherever possible.
 - Never overwrite raw data. Keep raw, cleaned, and feature data separate.
 - If something can't be validated, say so instead of guessing.
 
+## Model routing (which Claude runs what)
+Config: `config/model_routing.json` (prices checked 2026-12-21 against Anthropic's
+pricing page). Details and the claim check: `docs/MODEL_ROUTING.md`.
+- Building or changing engines, backtests, slip code: Claude Opus 5.5 at effort
+  **high** (its default is medium, so set it). Escalate one hard problem to Claude
+  Fable 5.2 (2x price) only after Opus has failed it on our own evals.
+- Pre-lock slip assembly and news synthesis over Python output: Claude Sonnet 5.5.
+- Parsing injury reports, inactives, beat-writer posts into JSON: Claude Haiku 5.5,
+  effort low, prompts under 100K tokens (5x price above that).
+- Post-slate miss audits: Opus 5.5 through the Message Batches API (50% off).
+- Math stays in Python (betmath/, rico_slips/): the model never computes a
+  probability, de-vig, Kelly stake, pod or slip price in text.
+- Any Claude API call reads its model and effort from the config
+  (`tools/model_routing.py`); `tests/test_model_routing.py` fails otherwise.
+
 ## Deliverables (in order)
 1. AUDIT.md of the existing folder
 2. Odds/probability utility module with unit tests

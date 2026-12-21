@@ -183,10 +183,24 @@ him the blocks and the stacked SGP+. Rules (keep them unless a backtest beats th
    Never promise profit: alt rungs are priced 3-7 points above their hit rate.
 7. Receptions rungs of 6+ only on STEP UP players (his 6+ receptions legs hit 8/18, vs 23/31
    at 1-5). Prefer FanDuel alt rungs over PrizePicks/Underdog main lines for the same stat.
+8. **Two-legs-per-game pods (2+2+2 / 2+2+1) are an option, not the default.** Run them with
+   `--structure pods_222 --trials-dir <DOOE slate --keep dir> --slip-target 800`. The pod pricer
+   takes each pair's joint chance from shared simulated games, never by multiplying legs inside a
+   game. On wk8-12 it tied independence (8,895 pairs) and did not beat the current generator at the
+   same slip price (`research/slip_pods_2026-12-21/README.md`). Re-test after wk16 before switching.
 After the games, add his settled slips to `rico_slips/data/` (new file per day) and run
 `python -m rico_slips.analyze`, then append the graded legs to
 `rico_slips/data/history_handlog.csv` and re-run `python -m rico_slips.history` so his
 record by market and rung keeps growing.
+
+## 6c. Which Claude model runs which job
+
+`config/model_routing.json` is the source (`python -m tools.model_routing` prints it):
+engine and code work on Opus 5.5 at effort high, pre-lock slip assembly and news synthesis
+on Sonnet 5.5, injury/inactives/news parsing on Haiku 5.5 at effort low, post-slate miss
+audits on Opus 5.5 through the Batch API. The model reads Python's numbers and writes the
+judgment; it never prices anything itself. Static rules (this file, schemas) go first in
+the prompt with prompt caching on; today's lines and timestamps go after them.
 
 ## 7. Lessons already learned (as of 2026-12-06; re-check, do not just trust)
 
