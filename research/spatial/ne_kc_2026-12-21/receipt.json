@@ -1,0 +1,491 @@
+{
+  "actual_roster_sha256": "7b9f59cae82c8ce9fcabb1e0673ace043dbe1944689701612eef307526b95653",
+  "artifacts": {
+    "build_maps.py": {
+      "bytes": 10202,
+      "sha256": "fe9c3823d9f7ffb0f76efaa42c43fde7374ab3c4201e7107dbc2436928d3882a"
+    },
+    "check_viewer.cjs": {
+      "bytes": 2028,
+      "sha256": "cf28a4e515003e969e55e712acb1d66fef72f8315afd5c2c7d9d5694731f16e8"
+    },
+    "market-refresh/2026_15_NE_KC.json": {
+      "bytes": 40053,
+      "sha256": "a217e88dd65259e9b4357131c38ee044926448d82483ff77ac7e9267418fe4c0"
+    },
+    "market-refresh/latest.json": {
+      "bytes": 3121,
+      "sha256": "fe0cf513638acbf7a451ad650bbe8de1290d3028d0a4cc4786ae1ec31fe0e948"
+    },
+    "native-research-100k.log": {
+      "bytes": 1004,
+      "sha256": "d780f0908ff6bce2922b72e39d70d295787db9ab1ecf40467175ca8c7a0ad3b9"
+    },
+    "native-research-100k/2026_15_NE_KC.fanduel_draftkings_prices.json": {
+      "bytes": 161583,
+      "sha256": "3786574511e852214be89ab3bd5797d9c6392bea09d5574a406e917bd172a65f"
+    },
+    "native-research-100k/2026_15_NE_KC.matchup.md": {
+      "bytes": 50660,
+      "sha256": "90a5a1f60623ab5a6445d78ee0c923df2b57b80e1ac9211ada63e9eda8387986"
+    },
+    "native-research-100k/2026_15_NE_KC.receiver_breakdown.csv": {
+      "bytes": 72441,
+      "sha256": "7ae6e841194827ab42270fb656662b8fab0d7fd0dde56cf9c674cd15dffcbd23"
+    },
+    "native-research-100k/2026_15_NE_KC.receiver_breakdown.json": {
+      "bytes": 138837,
+      "sha256": "98a261d20d3e739f02920fb7a4852d991e11b4ccf5ed84c551a60e0da115e4d8"
+    },
+    "native-research-100k/2026_15_NE_KC.receiver_breakdown.md": {
+      "bytes": 17386,
+      "sha256": "31c1a2f1b45fef01c2be0d7aeb69e2885baf0f16ca527102a6586e59bb967c9d"
+    },
+    "native-research-100k/2026_15_NE_KC.receiver_breakdown.status.json": {
+      "bytes": 421,
+      "sha256": "20b15a4cb5307e64dee103e8e523c3692386417dc6d56c54e64017a68323ed85"
+    },
+    "native-research-100k/2026_15_NE_KC.sim_v7.json": {
+      "bytes": 2456289,
+      "sha256": "02e3f353da3735197df6e288f27cdfe35ea47c2c919ce5e29a373f3c188fa2e7"
+    },
+    "native-research-100k/2026_15_NE_KC.sim_v7.residual.json": {
+      "bytes": 1446041,
+      "sha256": "720da7930f9dbc48523956b972dc4571354c79978c4161220e13c85d288e9ca6"
+    },
+    "native-research-100k/ghost6_recall/2026_15_NE_KC.json": {
+      "bytes": 50934,
+      "sha256": "8e530d2b7917757cceb108a19fa266ec5c1b04e6d7cbd410f02a7ad39f08ff6a"
+    },
+    "native-smoke-replay.log": {
+      "bytes": 972,
+      "sha256": "afa81374fdb3423c11b94354680fd21c78fddf3f87e1dd3eb4b80867ba70eddf"
+    },
+    "native-smoke.log": {
+      "bytes": 965,
+      "sha256": "68be3910cb1f08aceb1e8e4151fc2ab776f59fece612eb3dccd488b69a00876e"
+    },
+    "ne-kc-spatial-research.html": {
+      "bytes": 650246,
+      "sha256": "a7ca04a48af0b87a77ccd9c89ac0ba3593cb673b2c26858ea3d01684eee2bed7"
+    },
+    "ne-kc-spatial-research.json": {
+      "bytes": 650357,
+      "sha256": "7580ce47d93b8db7c31b81ce6ac8b48af4abec69e5400cf37463173ad4a486ff"
+    },
+    "render_maps.py": {
+      "bytes": 7762,
+      "sha256": "87217e89407cca5e7c8ea285b97f93ca8f3fe9b2a673e31ad5c6344265efcc43"
+    }
+  },
+  "bias_interpretation": "MC-derived recalibration, not a third independent method; refused and not substituted",
+  "board_reported_roster_sha256": "8ca1af1d5eb7fe551451d4739068e5f23c7c8864494dd153e9fa6a84106e2285",
+  "board_sha256": "d62f9e809fbe60432c53440af593bca4ae26723efbedfb4d80109ceaeee9887b",
+  "calibration_gate": {
+    "artifact_engine": "sim_v7.0.0",
+    "eligible": false,
+    "engine": "sim_v7.3.2-joint-td-capacity",
+    "feature_signature": [
+      "coverage_v1",
+      "pressure_v1",
+      "opportunity_last5",
+      "catch_last5",
+      "current_sharp_2026",
+      "personnel_source_tiers",
+      "joint_bias_coupling"
+    ],
+    "market_eligibility": {
+      "pass_att": {
+        "brier_not_worse": true,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": false,
+        "n": 70
+      },
+      "pass_cmp": {
+        "brier_not_worse": true,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": false,
+        "n": 70
+      },
+      "pass_td": {
+        "brier_not_worse": false,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": false,
+        "n": 70
+      },
+      "pass_yds": {
+        "brier_not_worse": true,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": false,
+        "n": 70
+      },
+      "rec_td": {
+        "brier_not_worse": false,
+        "crps_not_worse": false,
+        "eligible": false,
+        "min_100_holdout_rows": true,
+        "n": 320
+      },
+      "rec_yds": {
+        "brier_not_worse": true,
+        "crps_not_worse": true,
+        "eligible": true,
+        "min_100_holdout_rows": true,
+        "n": 569
+      },
+      "receptions": {
+        "brier_not_worse": false,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": true,
+        "n": 569
+      },
+      "rush_att": {
+        "brier_not_worse": true,
+        "crps_not_worse": true,
+        "eligible": true,
+        "min_100_holdout_rows": true,
+        "n": 406
+      },
+      "rush_td": {
+        "brier_not_worse": true,
+        "crps_not_worse": false,
+        "eligible": false,
+        "min_100_holdout_rows": true,
+        "n": 156
+      },
+      "rush_yds": {
+        "brier_not_worse": true,
+        "crps_not_worse": false,
+        "eligible": false,
+        "min_100_holdout_rows": true,
+        "n": 406
+      },
+      "targets": {
+        "brier_not_worse": false,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": true,
+        "n": 569
+      },
+      "team_points": {
+        "brier_not_worse": false,
+        "crps_not_worse": true,
+        "eligible": false,
+        "min_100_holdout_rows": false,
+        "n": 84
+      }
+    },
+    "mode": "REFUSED_UNVALIDATED_ARTIFACT",
+    "reasons": [
+      "ENGINE_VERSION_MISMATCH",
+      "FEATURE_SIGNATURE_MISSING_OR_MISMATCH",
+      "PROXY_OR_UNVERIFIED_MARKET_LINES",
+      "NO_EXACT_ENGINE_CHRONOLOGICAL_HOLDOUT"
+    ],
+    "schema": "sim-v73-calibration-eligibility/1"
+  },
+  "cells": {
+    "bias": {
+      "competitive": {
+        "accepted": 0,
+        "frequency": null,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": null,
+        "rows": 1,
+        "seed": null,
+        "status": "REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+      },
+      "favorite_controls": {
+        "accepted": 0,
+        "frequency": null,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": null,
+        "rows": 1,
+        "seed": null,
+        "status": "REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+      },
+      "residual": {
+        "accepted": 0,
+        "frequency": null,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": null,
+        "rows": 1,
+        "seed": null,
+        "status": "REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+      },
+      "underdog_chases": {
+        "accepted": 0,
+        "frequency": null,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": null,
+        "rows": 1,
+        "seed": null,
+        "status": "REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
+      }
+    },
+    "gr": {
+      "competitive": {
+        "accepted": 100000,
+        "frequency": 0.234602,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 900000,
+        "rows": 205,
+        "seed": 2663794136,
+        "status": "OK"
+      },
+      "favorite_controls": {
+        "accepted": 100000,
+        "frequency": 0.185482,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 900000,
+        "rows": 205,
+        "seed": 2663794136,
+        "status": "OK"
+      },
+      "residual": {
+        "accepted": 100000,
+        "frequency": 0.455855,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 900000,
+        "rows": 205,
+        "seed": 2663794136,
+        "status": "OK"
+      },
+      "underdog_chases": {
+        "accepted": 100000,
+        "frequency": 0.124061,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 900000,
+        "rows": 205,
+        "seed": 2663794136,
+        "status": "OK"
+      }
+    },
+    "mc": {
+      "competitive": {
+        "accepted": 100000,
+        "frequency": 0.18374,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 1000000,
+        "rows": 205,
+        "seed": 4236436462,
+        "status": "OK"
+      },
+      "favorite_controls": {
+        "accepted": 100000,
+        "frequency": 0.47027,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 1000000,
+        "rows": 205,
+        "seed": 4236436462,
+        "status": "OK"
+      },
+      "residual": {
+        "accepted": 100000,
+        "frequency": 0.24133,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 1000000,
+        "rows": 205,
+        "seed": 4236436462,
+        "status": "OK"
+      },
+      "underdog_chases": {
+        "accepted": 100000,
+        "frequency": 0.10466,
+        "input_hash": "23a28a08eb745531542457464588d421bef639d7ac72db7d10c89ee39a8e0e73",
+        "raw_trials": 1000000,
+        "rows": 205,
+        "seed": 4236436462,
+        "status": "OK"
+      }
+    }
+  },
+  "code_sha": "d4df00e3f331e3adf072a51d3d82701ebe981d74",
+  "execution_blockers": [
+    "SPATIAL_V4_ARTIFACTS_NOT_ATTESTED",
+    "PREINACTIVES_ONLY",
+    "BIAS_ARTIFACT_REFUSED",
+    "ROSTER_PROVENANCE_MISMATCH_ROMEODOUBS",
+    "PINNED_SIM_PBP_LAGS_WEEK14",
+    "QUOTE_PUBLISHER_CLOCKS_UNVERIFIED",
+    "NO_RENDER_RUN_OF_V4"
+  ],
+  "forecast_input_cutoff_utc": "2026-12-21T15:08:30Z",
+  "freq": {
+    "gr": {
+      "competitive": 0.234602,
+      "favorite_controls": 0.185482,
+      "residual": 0.455855,
+      "underdog_chases": 0.124061
+    },
+    "mc": {
+      "competitive": 0.18374,
+      "favorite_controls": 0.47027,
+      "residual": 0.24133,
+      "underdog_chases": 0.10466
+    }
+  },
+  "fresh_market_coverage": {
+    "betmgm": {
+      "markets": {
+        "moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "spread": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "total": {
+          "count": 2,
+          "opposing_pairs": 1
+        }
+      },
+      "publisher_clock_rows": 0,
+      "rows": 6,
+      "source": "Action Network aggregator, not verified direct"
+    },
+    "draftkings": {
+      "markets": {
+        "moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "spread": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "total": {
+          "count": 2,
+          "opposing_pairs": 1
+        }
+      },
+      "publisher_clock_rows": 0,
+      "rows": 6,
+      "source": "Action Network aggregator, not verified direct"
+    },
+    "fanduel": {
+      "markets": {
+        "moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "spread": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "total": {
+          "count": 2,
+          "opposing_pairs": 1
+        }
+      },
+      "publisher_clock_rows": 0,
+      "rows": 6,
+      "source": "Action Network aggregator, not verified direct"
+    },
+    "pinnacle": {
+      "markets": {
+        "h1_moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "h1_spread": {
+          "count": 18,
+          "opposing_pairs": 9
+        },
+        "h1_total": {
+          "count": 18,
+          "opposing_pairs": 9
+        },
+        "moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "passing_yards": {
+          "count": 4,
+          "opposing_pairs": 2
+        },
+        "q1_moneyline": {
+          "count": 2,
+          "opposing_pairs": 1
+        },
+        "q1_spread": {
+          "count": 6,
+          "opposing_pairs": 3
+        },
+        "q1_total": {
+          "count": 6,
+          "opposing_pairs": 3
+        },
+        "receiving_yards": {
+          "count": 28,
+          "opposing_pairs": 14
+        },
+        "receptions": {
+          "count": 28,
+          "opposing_pairs": 14
+        },
+        "rushing_yards": {
+          "count": 10,
+          "opposing_pairs": 5
+        },
+        "spread": {
+          "count": 26,
+          "opposing_pairs": 13
+        },
+        "total": {
+          "count": 26,
+          "opposing_pairs": 13
+        }
+      },
+      "publisher_clock_rows": 0,
+      "rows": 176,
+      "source": "first-party Pinnacle guest feed"
+    }
+  },
+  "game_id": "2026_15_NE_KC",
+  "independent_methods_executed": [
+    "mc",
+    "gr"
+  ],
+  "kickoff_utc": "2026-12-22T01:15:00+00:00",
+  "market_observation_utc": "2026-12-21T20:04:37+00:00",
+  "production_ready": false,
+  "production_weight": 0,
+  "projection_ready": false,
+  "reconciliation_commit": "8a7686b76a7c408638ce8d92b50256ab9fa0c06b",
+  "research_only": true,
+  "scenario_abs_difference_pp_mc_vs_gr": {
+    "competitive": 5.0862,
+    "favorite_controls": 28.4788,
+    "residual": 21.4525,
+    "underdog_chases": 1.9401
+  },
+  "schema": "ghost6-ne-kc-spatial-research-receipt/1",
+  "seed": 20261129,
+  "sim_uses_w1_13_pbp": {
+    "path": "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+    "sha256": "e28cdf938bf53d0da4d4400dbd0d538366d681d2f0a1dd7450e7dbec5757c309"
+  },
+  "smoke_to_full_frequency_abs_max": {
+    "gr": 0.003717999999999999,
+    "mc": 0.0010399999999999993
+  },
+  "source_cutoff": "2026-12-21",
+  "structured_validation": {
+    "accepted_cells": 8,
+    "exact_smoke_records_repeat": true,
+    "native_full_quantiles_finite_and_ordered": true,
+    "native_sim_exit": 0,
+    "paired_conservation_diagnostics_not_claimed": true,
+    "quote_unverified": true,
+    "required_third_method_passed": false,
+    "rss_not_instrumented": true,
+    "smoke_exit": 0
+  }
+}

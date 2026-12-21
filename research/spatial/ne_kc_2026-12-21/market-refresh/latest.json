@@ -1,0 +1,147 @@
+{
+ "retrieved_utc": "2026-12-21T20:04:37+00:00",
+ "books": {
+  "draftkings": {
+   "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
+   "rows": 0,
+   "events": 0
+  },
+  "fanduel": {
+   "status": "FAILED: il: HTTPError: HTTP Error 403: Forbidden",
+   "rows": 0,
+   "events": 0
+  },
+  "pinnacle": {
+   "status": "OK",
+   "rows": 1656,
+   "events": 15
+  },
+  "actionnetwork": {
+   "status": "OK",
+   "rows": 816,
+   "events": 17,
+   "fetch": [
+    {
+     "source": "actionnetwork",
+     "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
+     "sha256": "49c376f4fbe8c3e5337d1d937464c636e86f8a889cf044aa5a4910dea6cc75ec",
+     "bytes": 556629,
+     "fetched_utc": "2026-12-21T20:05:01+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261221T200501Z_49c376f4fbe8.json.gz"
+    },
+    {
+     "source": "actionnetwork_next",
+     "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
+     "sha256": "6d49d4f5b35aef0bd421330cc28174e3d90671f4ec713b306a165b20e4720505",
+     "bytes": 591708,
+     "fetched_utc": "2026-12-21T20:05:01+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261221T200501Z_6d49d4f5b35a.json.gz"
+    }
+   ]
+  }
+ },
+ "games": {
+  "2026_15_NE_KC": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 176,
+   "actionnetwork": 0
+  },
+  "2026_16_CLE_BAL": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_BUF_DEN": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_WAS_MIN": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_CIN_IND": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_LAC_MIA": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_ARI_NO": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 104,
+   "actionnetwork": 0
+  },
+  "2026_16_LA_SEA": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_GB_CHI": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_CAR_PIT": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_HOU_PHI": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_TB_ATL": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_JAX_DAL": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_TEN_LV": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 106,
+   "actionnetwork": 0
+  },
+  "2026_16_NYG_DET": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 104,
+   "actionnetwork": 0
+  },
+  "2026_16_NE_NYJ": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 0,
+   "actionnetwork": 0
+  },
+  "2026_16_SF_KC": {
+   "draftkings": 6,
+   "fanduel": 6,
+   "pinnacle": 0,
+   "actionnetwork": 0
+  }
+ }
+}
