@@ -101,6 +101,8 @@ def test_positive_path(tmp_path):
     lambda d:d["sides"]["NE"]["qb_map"]["cells"]["R1"].update(yards=float('inf')),
     lambda d:d["sides"]["NE"]["qb_map"]["cells"]["R1"].update(attempts=2),
     lambda d:d["sides"]["NE"]["qb_map"]["cells"]["R1"].update(assignment="schematic",defender_id="00-0000001"),
+    lambda d:d["sides"]["NE"]["qb_map"]["cells"]["R1"].update(assignment="verified_charting",defender_id="00-0000001",charting_source="pbp"),
+    lambda d:d["sides"]["NE"]["defender_overlays"][0].update(evidence_class="verified_assignment",charting_source="roster"),
     lambda d:d["sides"]["NE"]["role_and_injury_splits"].pop("starter_backup"),
     lambda d:d["sides"]["NE"]["compatibility"].clear(),
     lambda d:d["sources"].pop("recall"),

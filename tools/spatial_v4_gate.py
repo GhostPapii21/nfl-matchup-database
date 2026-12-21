@@ -85,6 +85,20 @@ def _source(s, root, at):
     return observed
 
 
+def _verified_charting(refs, root, key, player_id, gid, zone=None, shell=None):
+    ensure(key in refs and refs[key].get("kind") == "verified_play_charting",
+           "MEASURED_ASSIGNMENT_REQUIRES_CHARTING_SOURCE")
+    r=refs[key]
+    d=json.loads(file_bytes(root,r["path"],r["sha256"]))
+    ensure(d.get("schema")=="ghost6-verified-play-charting/1" and
+           any(row.get("player_id")==player_id and
+               (zone is None or row.get("zone")==zone) and
+               (shell is None or row.get("shell")==shell) and
+               row.get("game_id") != gid and GAME.fullmatch(str(row.get("game_id",""))) and
+               re.fullmatch(r"[0-9]+",str(row.get("play_id","")))
+               for row in d.get("observations",[])), "MEASURED_ASSIGNMENT_NOT_FOUND_IN_CHARTING")
+
+
 def _maps(m, keys, stats, refs, root, at, gid, map_key):
     ensure(set(m["cells"]) == set(keys) and "UNK" in m["cells"], "WRONG_ZONE_OR_LANE_TAXONOMY")
     ensure(m["windows"] and WINDOWS.issubset(m["windows"]), "REQUIRED_WINDOWS_MISSING")
@@ -101,7 +115,7 @@ def _maps(m, keys, stats, refs, root, at, gid, map_key):
     totals=json.loads(file_bytes(root,total_ref["path"],total_ref["sha256"]))
     ensure(totals["game_id"]==gid and totals["official_totals_by_map"][map_key]==m["official_totals"],
            "OFFICIAL_TOTAL_ATTESTATION_MISMATCH")
-    for cell in m["cells"].values():
+    for zone,cell in m["cells"].items():
         for stat in stats:
             ensure(type(cell[stat]) is int, "COUNTS_OR_YARDS_MUST_BE_INTEGRAL")
             ensure(stat == "yards" or cell[stat] >= 0, "NEGATIVE_COUNT")
@@ -111,6 +125,9 @@ def _maps(m, keys, stats, refs, root, at, gid, map_key):
             a = cell["assignment"]
             ensure(a in {"verified_charting", "schematic", "unknown"}, "BAD_ASSIGNMENT_CLASS")
             ensure(a == "verified_charting" or cell.get("defender_id") is None, "UNVERIFIED_ASSIGNMENT_AS_DATA")
+            if a == "verified_charting":
+                ensure(IDS.fullmatch(str(cell.get("defender_id",""))), "INVALID_TRACKED_DEFENDER_ID")
+                _verified_charting(refs,root,cell.get("charting_source"),cell["defender_id"],gid,zone=zone)
     for stat in stats:
         ensure(sum(c[stat] for c in m["cells"].values()) == m["official_totals"][stat], "OFFICIAL_TOTAL_MISMATCH")
 
@@ -205,6 +222,9 @@ def audit(board, board_bytes, entry, *, as_of, index_errors=(), repo=None):
                    x["source_ref"] in refs and x["evidence_class"] in {"schematic","verified_alignment","verified_assignment","unknown"} and
                    (x["evidence_class"] not in {"verified_alignment","verified_assignment"} or
                     x.get("charting_source") in refs) for x in side["defender_overlays"]), "DEFENDER_ATTRIBUTION")
+            for x in side["defender_overlays"]:
+                if x["evidence_class"] in {"verified_alignment","verified_assignment"}:
+                    _verified_charting(refs,root,x["charting_source"],x["player_id"],gid,shell=x["shell"])
         result.update(complete=True, evidence_verified=True, status="EVIDENCE_VERIFIED")
     except (OSError, KeyError, TypeError, ValueError, AttributeError, OverflowError, StopIteration) as e:
         result["missing"].append(f"SPATIAL_EVIDENCE_INVALID: {e}")
