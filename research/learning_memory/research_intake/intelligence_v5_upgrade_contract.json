@@ -1,0 +1,107 @@
+{
+  "schema_version": "intelligence_upgrade_contract_v5",
+  "status": "research_design_pending_implementation",
+  "numerical_weight": 0,
+  "production_activation": false,
+  "modules": {
+    "opportunity_redistribution": {
+      "features": [
+        "pregame absence versus in-game exit",
+        "QB and coordinator continuity",
+        "conditional team plays",
+        "snap and route participation",
+        "targets and carries",
+        "red zone",
+        "personnel packages",
+        "coverage and pressure"
+      ],
+      "constraints": [
+        "vacated volume not automatically conserved",
+        "allocated opportunities cannot exceed team opportunities",
+        "matched historical controls",
+        "small sample shrinkage"
+      ]
+    },
+    "rematch_rushing": {
+      "features": [
+        "prior lane usage and efficiency",
+        "front and box count when charted",
+        "OL DL LB personnel",
+        "score state",
+        "QB change",
+        "run concepts",
+        "explosive dependence"
+      ],
+      "validation": "chronological held-out rematches versus existing baseline; separate volume and efficiency"
+    },
+    "qb_yardage": {
+      "features": [
+        "both offenses drive survival",
+        "possessions",
+        "plays per drive",
+        "score-state dropbacks",
+        "sacks",
+        "scrambles",
+        "coverage and blitz interaction",
+        "receiver separation when charted",
+        "air yards and YAC",
+        "active personnel"
+      ],
+      "constraints": [
+        "opponent failure does not imply extra productive drives",
+        "no fabricated coverage assignments"
+      ]
+    },
+    "breakout": {
+      "metrics": [
+        "precision",
+        "recall",
+        "rank lift",
+        "baseline-relative production",
+        "opportunity error",
+        "efficiency error"
+      ],
+      "constraints": [
+        "freeze candidate universe and definitions before kickoff",
+        "include missed candidates and false positives"
+      ]
+    },
+    "game_script": {
+      "features": [
+        "period score progression",
+        "conditional workload",
+        "competitive and asymmetric scenarios",
+        "turnover uncertainty"
+      ],
+      "validation": "held-out score and possession calibration"
+    },
+    "slip_research": {
+      "requirements": [
+        "shared simulated outcomes",
+        "verified market quotes",
+        "combined yards",
+        "halftime winner",
+        "period and full-game spreads",
+        "joint outcome validation",
+        "no forced selections"
+      ],
+      "status": "research_only"
+    }
+  },
+  "tests": [
+    "chronological leakage",
+    "opportunity conservation",
+    "missing data",
+    "rematch holdout",
+    "QB possession sensitivity",
+    "injury redistribution holdout",
+    "ablation",
+    "native simulation integration",
+    "persistence readback"
+  ],
+  "evidence": [
+    "week15_sunday_early_graded_20261220.json",
+    "week15_saturday_graded_20261220.json",
+    "sf_lac_receiver_redistribution_2026.json"
+  ]
+}
