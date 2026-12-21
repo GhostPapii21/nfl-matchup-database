@@ -103,3 +103,27 @@ python -m engines.scenarios.card --trials <keep_dir>/<GAME>.V4_full.npz --game <
 python -m pytest engines/scenarios/tests engines/coaching/tests
 ```
 The 105 MB trial store is not committed; its per-week manifests are in `trial_manifests/`.
+
+## Follow-up 2026-12-21: breakout 31/60 test and slip legs
+
+**Breakout** (`engines/scenarios/breakout.py`; same breakout rule and top-10 per week as the 31/60 scoreboard; P(breakout)
+counted inside each DOOE trial from that player's catches, yards and TDs; trials tilted to the Pinnacle/FanDuel line
+quoted >= 90 min before kickoff in 2026, nflverse near-close in 2025 because no timestamped 2025 game lines exist).
+Rule fixed before scoring 2026: the best 2025 config other than the champion is the challenger.
+
+| Config | 2025 wk9-18 /100 | 2026 wk9-14 /60 |
+|---|---|---|
+| A champion (31/60, reproduced) | 29 | 31 |
+| V V5.1 alone (rule's challenger) | **39** | **32** |
+| avg(A, V) | 37 | **35** |
+| A + V5.1 as a feature | 28 | 30 |
+
+The rule's pick (V5.1 alone) beats 31 by one hit, inside the noise (SD ~3.9). The champion/V5.1 average is ahead
+in both seasons (+8/100, +4/60) but was not the pre-registered pick, so weeks 15-18 decide it. Same caveat as
+before: active sets come from game snaps (inactives-level knowledge).
+
+**Slip legs** (`engines/scenarios/slips_v51.py`; parlay_reads FanDuel alt ladders 2026 wk8-12, 8,876 rungs, reads
+fitted two ways out of sample). Log loss: FanDuel 0.5064, current read 0.5006, V5.1-probability read 0.5002
+(diff -0.0004, CI -0.0028 to +0.0019: a tie). The V5.1 read is calibrated within ~2 points. Slips (24 per strategy,
+too few to separate): anchor 3-leg 15/24 both; anchor step-up 14/21 current vs 13/24 V5.1; value 2-leg 10/24 vs
+13/24; value 3-leg 7/24 vs 12/24. Not proven either way.

@@ -119,8 +119,32 @@ def _bp_week(season, week, games, n, seed):
     return out
 
 
+# --data-through 14: newer committed nflverse pulls (same publisher). Fits still use only game_date < cutoff, so a
+# newer file adds later weeks without changing what any earlier week's fit can see.
+DATA_THROUGH = {
+    14: {"pbp": "data/historical/nflverse/pbp_2026_w1_14_pulled_20261216T0051ET.parquet",
+         "snaps": "data/historical/nflverse/snaps_2026_pulled_20261218T1648Z.parquet",
+         "ftn": "data/historical/nflverse/ftn_charting_2026_pulled_20261217T1714Z.parquet",
+         "roster": "data/historical/nflverse/roster_weekly_2026_pulled_20261218T1020Z.parquet"},
+}
+
+
+def use_data_through(week):
+    if not week:
+        return
+    f = DATA_THROUGH[int(week)]
+    from engines.dooe import data as D
+    from engines.spatial import data as SD
+    D.PBP[2026] = f["pbp"]
+    SD.PBP_FILES[2026] = f["pbp"]
+    SD.SNAPS[2026] = f["snaps"]
+    SD.FTN_FILES[2026] = f["ftn"]
+    SD.ROSTER_2026 = f["roster"]
+
+
 def run_week(args):
-    season, week, n, bp_n, outdir, seed = args
+    season, week, n, bp_n, outdir, seed = args[:6]
+    use_data_through(args[6] if len(args) > 6 else None)
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     from engines.dooe import data as D, models as M
     from engines.dooe.build import teams_wf
@@ -175,6 +199,9 @@ def run_week(args):
             arr[f"dooe_{side}_p_rec_yds"] = o["p_rec_yds"]
             arr[f"dooe_{side}_p_carries"] = o["p_carries"]
             arr[f"dooe_{side}_p_rush_yds"] = o["p_rush_yds"]
+            arr[f"dooe_{side}_p_rec"] = o["p_rec"]
+            arr[f"dooe_{side}_p_rec_td"] = o["p_rec_td"]
+            arr[f"dooe_{side}_p_rush_td"] = o["p_rush_td"]
         # spatial: margin from the (near-closing) spread, as in the DOOE walk-forward SP_V0
         spr = act.loc[(act.game_id == gm.game_id) & (act.posteam == gm.home), "spread_line"]
         mu_home = float(spr.iloc[0]) if len(spr) and np.isfinite(spr.iloc[0]) else 1.5
@@ -267,9 +294,10 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--procs", type=int, default=3)
     p.add_argument("--seed", type=int, default=20261221)
+    p.add_argument("--data-through", type=int, choices=sorted(DATA_THROUGH), help="use newer committed 2026 pulls")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
-    jobs = [(s, w, a.n, a.bp_n, a.out, a.seed) for s, w in _weeks(a.weeks)
+    jobs = [(s, w, a.n, a.bp_n, a.out, a.seed, a.data_through) for s, w in _weeks(a.weeks)
             if not os.path.exists(os.path.join(a.out, f"manifest_{s}_{w:02d}.json"))]
     if a.procs > 1:
         import multiprocessing as mp
