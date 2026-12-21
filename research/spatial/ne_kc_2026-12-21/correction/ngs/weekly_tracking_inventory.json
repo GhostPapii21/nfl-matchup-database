@@ -1,0 +1,222 @@
+{
+  "code": "stat_inventory_only",
+  "game_id": "2026_15_NE_KC",
+  "source_manifest": {
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
+    "status": "OK",
+    "retrieved_utc": "2026-12-21T15:08:06+00:00",
+    "sha256": "ce4469f58321e7a01f6de2ed3b20cb04ac10189a2d9770f25ab767cfe01e9412",
+    "bytes": 413955
+  },
+  "independent_readback_sha256": "ce4469f58321e7a01f6de2ed3b20cb04ac10189a2d9770f25ab767cfe01e9412",
+  "reobserved_utc": "2026-12-21T20:17:20Z",
+  "spatial_assignment_level": "weekly_player_aggregate_only",
+  "tracking_trajectories_obtained": 0,
+  "season_rollup_not_used_in_splits": true,
+  "projection_ready": false,
+  "production_weight": 0.0,
+  "players": {
+    "Kenneth Walker III": {
+      "player_id": "00-0038134",
+      "weekly_rows": [
+        {
+          "week": 1,
+          "rush_attempts": 23,
+          "rush_yards": 173,
+          "expected_rush_yards": 70.28869,
+          "rush_yards_over_expected": 102.71131,
+          "avg_time_to_los": 2.95027,
+          "percent_attempts_gte_eight_defenders": 30.43478
+        },
+        {
+          "week": 2,
+          "rush_attempts": 24,
+          "rush_yards": 117,
+          "expected_rush_yards": 91.59683,
+          "rush_yards_over_expected": 25.40317,
+          "avg_time_to_los": 2.85283,
+          "percent_attempts_gte_eight_defenders": 29.16667
+        },
+        {
+          "week": 3,
+          "rush_attempts": 18,
+          "rush_yards": 70,
+          "expected_rush_yards": 58.58421,
+          "rush_yards_over_expected": 16.41579,
+          "avg_time_to_los": 2.44638,
+          "percent_attempts_gte_eight_defenders": 16.66667
+        },
+        {
+          "week": 4,
+          "rush_attempts": 22,
+          "rush_yards": 177,
+          "expected_rush_yards": 106.39137,
+          "rush_yards_over_expected": 70.60863,
+          "avg_time_to_los": 2.75805,
+          "percent_attempts_gte_eight_defenders": 27.27273
+        },
+        {
+          "week": 6,
+          "rush_attempts": 19,
+          "rush_yards": 128,
+          "expected_rush_yards": 62.35449,
+          "rush_yards_over_expected": 65.64551,
+          "avg_time_to_los": 2.75078,
+          "percent_attempts_gte_eight_defenders": 31.57895
+        },
+        {
+          "week": 7,
+          "rush_attempts": 14,
+          "rush_yards": 36,
+          "expected_rush_yards": 46.91036,
+          "rush_yards_over_expected": -14.91036,
+          "avg_time_to_los": 3.04608,
+          "percent_attempts_gte_eight_defenders": 7.14286
+        },
+        {
+          "week": 8,
+          "rush_attempts": 21,
+          "rush_yards": 69,
+          "expected_rush_yards": 77.65807,
+          "rush_yards_over_expected": -14.65807,
+          "avg_time_to_los": 3.06429,
+          "percent_attempts_gte_eight_defenders": 14.28571
+        },
+        {
+          "week": 9,
+          "rush_attempts": 18,
+          "rush_yards": 102,
+          "expected_rush_yards": 95.94864,
+          "rush_yards_over_expected": 6.05136,
+          "avg_time_to_los": 2.73053,
+          "percent_attempts_gte_eight_defenders": 16.66667
+        },
+        {
+          "week": 13,
+          "rush_attempts": 20,
+          "rush_yards": 60,
+          "expected_rush_yards": 77.4775,
+          "rush_yards_over_expected": -17.4775,
+          "avg_time_to_los": 2.861,
+          "percent_attempts_gte_eight_defenders": 20.0
+        },
+        {
+          "week": 14,
+          "rush_attempts": 19,
+          "rush_yards": 59,
+          "expected_rush_yards": 77.18978,
+          "rush_yards_over_expected": -22.18978,
+          "avg_time_to_los": 2.81494,
+          "percent_attempts_gte_eight_defenders": 10.52632
+        }
+      ],
+      "splits": {
+        "pre_injury": {
+          "rows": 8,
+          "weeks": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "candidate_weeks_without_ngs_row": [],
+          "rush_attempts": 159,
+          "rush_yards": 872,
+          "expected_rush_yards": 609.733,
+          "yards_over_expected": 257.267,
+          "attempt_weighted_time_to_los_s": 2.827,
+          "attempt_weighted_eight_in_box_pct": 22.642
+        },
+        "post_return": {
+          "rows": 2,
+          "weeks": [
+            13,
+            14
+          ],
+          "candidate_weeks_without_ngs_row": [],
+          "rush_attempts": 39,
+          "rush_yards": 119,
+          "expected_rush_yards": 154.667,
+          "yards_over_expected": -39.667,
+          "attempt_weighted_time_to_los_s": 2.839,
+          "attempt_weighted_eight_in_box_pct": 15.385
+        }
+      }
+    },
+    "Emmett Johnson": {
+      "player_id": "00-0041013",
+      "weekly_rows": [
+        {
+          "week": 10,
+          "rush_attempts": 22,
+          "rush_yards": 101,
+          "expected_rush_yards": 73.09567,
+          "rush_yards_over_expected": 27.90433,
+          "avg_time_to_los": 3.00005,
+          "percent_attempts_gte_eight_defenders": 13.63636
+        },
+        {
+          "week": 11,
+          "rush_attempts": 23,
+          "rush_yards": 105,
+          "expected_rush_yards": 88.69883,
+          "rush_yards_over_expected": 16.30117,
+          "avg_time_to_los": 2.75535,
+          "percent_attempts_gte_eight_defenders": 17.3913
+        },
+        {
+          "week": 12,
+          "rush_attempts": 17,
+          "rush_yards": 72,
+          "expected_rush_yards": 66.59422,
+          "rush_yards_over_expected": 5.40578,
+          "avg_time_to_los": 2.62712,
+          "percent_attempts_gte_eight_defenders": 11.76471
+        }
+      ],
+      "splits": {
+        "starter": {
+          "rows": 3,
+          "weeks": [
+            10,
+            11,
+            12
+          ],
+          "candidate_weeks_without_ngs_row": [],
+          "rush_attempts": 62,
+          "rush_yards": 278,
+          "expected_rush_yards": 228.389,
+          "yards_over_expected": 49.611,
+          "attempt_weighted_time_to_los_s": 2.807,
+          "attempt_weighted_eight_in_box_pct": 14.516
+        },
+        "backup": {
+          "rows": 0,
+          "weeks": [],
+          "candidate_weeks_without_ngs_row": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14
+          ],
+          "rush_attempts": null,
+          "rush_yards": null,
+          "expected_rush_yards": null,
+          "yards_over_expected": null,
+          "attempt_weighted_time_to_los_s": null,
+          "attempt_weighted_eight_in_box_pct": null
+        }
+      }
+    }
+  }
+}
