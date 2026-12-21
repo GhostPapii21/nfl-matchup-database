@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -43,6 +44,51 @@ class TestNativePlan(unittest.TestCase):
         r = dispatch([self.g], self.tmp / "results", self.src,
                      invoke=lambda *a, **k: self.fail("called with changed board"), clock=lambda: timestamp(CLOCK))
         self.assertEqual(r["games"][0]["status"], "REFUSED")
+
+    def test_wrong_game_cannot_claim_acceptance_even_with_green_exit(self):
+        report = {"game_id": "2026_15_NO_TB", "schema": "nfl-week15-native-orchestration/1",
+                  "accepted": True}
+        result = self.dispatch_receipt(report)
+        self.assertFalse(result.get("accepted", False))
+        self.assertIn("schema or game mismatch", result["reason"])
+
+    def test_child_cannot_claim_acceptance_without_hashed_artifacts(self):
+        from tools.week15_native_sim import PRIMARY, SCHEMA, SUFFIX
+        report = {"game_id": GAME, "schema": SCHEMA, "accepted": True,
+                  "trials_requested": 100000, "completed_before_kickoff": True,
+                  "forecast_at": self.g["forecast_at"], "kickoff_utc": self.g["kickoff_utc"],
+                  "board_sha256": self.g["board_sha256"], "research_only": True, "projection_ready": False,
+                  "stages": {name: {"status": "EXECUTED", "recall_verified": True,
+                                    "path": f"{GAME}/{name}.json", "sha256": hashlib.sha256(b"{}").hexdigest()}
+                             for name in SUFFIX},
+                  "ghost6_recall": {"status": "VERIFIED", "path": f"{GAME}/recall.json",
+                                    "sha256": hashlib.sha256(b"{}").hexdigest()},
+                  "sim_v7_acceptance": {"status": "EXECUTED", "primary_cells": [
+                      {"method": m, "scenario": s, "status": "OK", "trial_count": 100000}
+                      for m in ("mc", "gr", "bias") for s in PRIMARY]}}
+        missing = self.dispatch_receipt(report)
+        self.assertFalse(missing.get("accepted", False))
+        self.assertIn("missing or misplaced", missing["reason"])
+        found = self.dispatch_receipt(report, artifacts=True)
+        self.assertTrue(found["accepted"])
+        tampered = self.dispatch_receipt(report, artifacts=True, tamper=True)
+        self.assertFalse(tampered.get("accepted", False))
+        self.assertIn("hash mismatch", tampered["reason"])
+
+    def dispatch_receipt(self, report, *, artifacts=False, tamper=False):
+        out = Path(tempfile.mkdtemp(dir=self.tmp)) / "result"
+
+        def fake(args, **kwargs):
+            directory = out / GAME
+            directory.mkdir()
+            (directory / "native_receipt.json").write_text(json.dumps(report))
+            if artifacts:
+                for i, row in enumerate([*report["stages"].values(), report["ghost6_recall"]]):
+                    (out / row["path"]).write_bytes(b"tampered" if tamper and i == 0 else b"{}")
+            return SimpleNamespace(returncode=0)
+
+        return dispatch([self.g], out, self.src, invoke=fake,
+                        clock=lambda: timestamp(CLOCK))["games"][0]
 
     def test_wrong_plan_pin(self):
         p = self.tmp / "plan.json"

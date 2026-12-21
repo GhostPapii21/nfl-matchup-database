@@ -150,6 +150,36 @@ def archive_sidecar(item, out, root=ROOT):
         return {"status": "ARCHIVE_UNVERIFIED"}
 
 
+def verify_native_receipt(out, g, receipt):
+    """Bind a child receipt to the reviewed game and the artifacts actually written."""
+    from tools.week15_native_sim import SCHEMA, accepted_full
+
+    gid = g["game"]
+    if (receipt.get("schema") != SCHEMA or receipt.get("game_id") != gid
+            or receipt.get("trials_requested") != g["n"]
+            or timestamp(receipt["forecast_at"]) != timestamp(g["forecast_at"])
+            or timestamp(receipt["kickoff_utc"]) != timestamp(g["kickoff_utc"])
+            or receipt.get("board_sha256") != g["board_sha256"]
+            or receipt.get("research_only") is not True
+            or receipt.get("projection_ready") is not False):
+        raise ValueError("native receipt does not match the reviewed plan")
+    if receipt.get("accepted") is not True:
+        return False
+    if not accepted_full(receipt):
+        raise ValueError("native receipt lacks full trial, recall, or stage evidence")
+    for row in [*receipt["stages"].values(), receipt["ghost6_recall"]]:
+        relative = Path(row["path"])
+        artifact = out / relative
+        if (not relative.parts or relative.parts[0] != gid or ".." in relative.parts
+                or artifact.resolve() != artifact or not artifact.is_file()):
+            raise ValueError("missing or misplaced native acceptance artifact")
+        with artifact.open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != row["sha256"]:
+            raise ValueError("native acceptance artifact hash mismatch")
+    return True
+
+
 def dispatch(games, out, root=ROOT, *, invoke=subprocess.run, clock=now):
     # Process group is killed by GNU timeout so the launcher's engine children
     # cannot keep running after the game's wall limit.
@@ -185,14 +215,22 @@ def dispatch(games, out, root=ROOT, *, invoke=subprocess.run, clock=now):
                 item["returncode"] = p.returncode
                 receipt_path = out / gid / "native_receipt.json"
                 if receipt_path.is_file():
+                    if receipt_path.resolve() != receipt_path:
+                        raise ValueError("native receipt path mismatch")
                     receipt = json.loads(receipt_path.read_bytes())
-                    item["status"] = "RECEIPT_WRITTEN" if receipt.get("game_id") == gid else "WRONG_GAME_RECEIPT"
+                    # Still retain a valid same-game refusal for diagnosis even
+                    # if it failed before writing the board or kickoff fields.
+                    from tools.week15_native_sim import SCHEMA
+                    if not isinstance(receipt, dict) or receipt.get("schema") != SCHEMA or receipt.get("game_id") != gid:
+                        raise ValueError("native receipt schema or game mismatch")
                     item["accepted"] = (receipt.get("accepted") is True and p.returncode == 0
-                                        and g["n"] == 100_000 and clock() < start)
+                                        and g["n"] == 100_000 and clock() < start
+                                        and verify_native_receipt(out, g, receipt))
+                    item["status"] = "RECEIPT_WRITTEN"
                     item["receipt_path"] = str(receipt_path.relative_to(out))
                 else:
                     item["reason"] = "native runner produced no receipt"
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
                 item["reason"] = str(exc)
         reports.append(item)
     from tools.native_sim_diagnostics import sidecar as simulation_diagnostics

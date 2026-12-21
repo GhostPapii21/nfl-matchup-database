@@ -57,7 +57,7 @@ def test_plan_native_postinactive_handoff(tmp_path, monkeypatch, mode, expected_
     monkeypatch.setattr(W.subprocess, 'check_output', lambda *a, **kw: 'a' * 40)
     monkeypatch.setattr(W, 'state_hashes', lambda _: {})
     monkeypatch.setattr(W, 'collect_ghost6', lambda *a: {'status':'VERIFIED'})
-    monkeypatch.setattr(P, 'market_sidecar', lambda *a: 'NOT_TESTED')
+    monkeypatch.setattr(P, 'market_sidecar', lambda *a, kickoff_utc: ('NOT_TESTED' if kickoff_utc == KO else pytest.fail('wrong kickoff')))
     monkeypatch.setattr(P, 'archive_sidecar', lambda *a: {'status':'NOT_ENABLED'})
     dispatched = []
 
