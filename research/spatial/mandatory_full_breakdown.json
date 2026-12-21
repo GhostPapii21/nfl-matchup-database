@@ -1,0 +1,57 @@
+{
+  "schema": "ghost6.spatial.full_breakdown.v1",
+  "required": true,
+  "scope": "both teams all relevant active QB RB WR TE",
+  "rushing_lanes": [
+    "LE",
+    "LT",
+    "LG",
+    "MID",
+    "RG",
+    "RT",
+    "RE"
+  ],
+  "passing_depths": [
+    "behind_los",
+    "short_0_9",
+    "intermediate_10_19",
+    "deep_20_plus"
+  ],
+  "directions": [
+    "left",
+    "middle",
+    "right"
+  ],
+  "windows": [
+    "season_as_of",
+    "last10",
+    "last5",
+    "pre_injury",
+    "post_return",
+    "starter",
+    "backup"
+  ],
+  "required_fields": [
+    "attempts",
+    "yards",
+    "official_totals",
+    "unknown_count",
+    "source",
+    "cutoff",
+    "defensive_allowance",
+    "sample_size",
+    "role",
+    "personnel",
+    "coverage_or_front_when_verified"
+  ],
+  "acceptance": [
+    "reconcile per game counts and yards",
+    "do not label gamebook data NGS",
+    "unknown stays unknown",
+    "no postkickoff evidence",
+    "render individual maps before projections",
+    "record actual feature consumption"
+  ],
+  "on_missing": "spatial_incomplete; do not certify full breakdown",
+  "implementation_status": "contract only; runtime enforcement pending"
+}
