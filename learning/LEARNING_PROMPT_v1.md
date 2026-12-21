@@ -36,6 +36,8 @@ Slip auditor (research/slip-auditor-20261211@74c01bab): 18 quarantined lessons; 
 
 **Priority (2026-12-21)**: Build and improve off user strengths — see `learning/sources/user_strengths_build_priority_20261221.md`. Highest priority: same-player moderate multi-stat, moderate primary WR + QB, lead-back moderate + complementary. Hard filters on stretch alts, multi-TD stacks, secondary stretch, and long cross-game. Prefer 2-leg same-script pods ranked by these strengths. Status: shadow_eligible for slip_construction. Correlation heatmap remains supporting context.
 
+**Failure avoidance (2026-12-21)**: Game-script and opportunity mismatch — see `learning/sources/user_slip_failure_lessons_game_script_20261221.md`. Dominant loss mode in settled tickets was a structurally good multi-leg slip killed by one “favorite player” leg that did not match the actual script, opportunity, QB delivery, or defensive matchup. Every leg must clear a script/opportunity filter before it is eligible. Flag or replace the weakest script-aligned leg in longer constructions. Status: shadow_eligible for slip_construction.
+
 ## Step 5: Critical game read
 For each game: baseline → fired lessons (with why) → watch flags → what would make the read wrong. Never present a shadow number as production. Missing data is "unknown", not zero. Every figure needs a source and pull time.
 
