@@ -1,0 +1,63 @@
+{
+  "command": "python -m engines.spatial.profiles --cutoff 2026-12-21 --season 2026 --out NEW_RESEARCH_PATH",
+  "code_sha": "d4df00e3f331e3adf072a51d3d82701ebe981d74",
+  "runtime_wall": "2m0.581s",
+  "exit": 0,
+  "defenses": 32,
+  "qb_profiles": 173,
+  "coverage_2026": {
+    "dropbacks": 14120,
+    "targets": 11993,
+    "pressure_measured_share": 0.0,
+    "blitz_charted_share": 0.878257790368272,
+    "coverage_charted_share": 0.0,
+    "targeted_route_charted_share": 0.0,
+    "zone_known_share": 0.9999166180271826,
+    "time_to_throw_share": 0.0
+  },
+  "input_pbp_max_week": 13,
+  "scope": "native descriptive research profile generator, not complete V4 certification",
+  "projection_ready": false,
+  "artifacts": {
+    "coverage_manifest.json": {
+      "sha256": "1478a6723a303b9a467bf04d5e5fe3d8964b0820efab7a735541f72e9199f422",
+      "bytes": 11101
+    },
+    "def_tendency.csv": {
+      "sha256": "17bb8c8a59fd8e211b463e06233a3f33c47939c719a02bdda900c69e42192422",
+      "bytes": 64165
+    },
+    "def_zone.csv.gz": {
+      "sha256": "c8501021c19d1c4870e006712cb783bfc443afc4f36029f11fdf552de744efe8",
+      "bytes": 5592132
+    },
+    "receiver_zone.csv.gz": {
+      "sha256": "ce8eec1e92edb3a0b31fc99d1ea05dd9ecce0398f2609551c1eedf526c922877",
+      "bytes": 651928
+    },
+    "receiver_profile.csv": {
+      "sha256": "472efabe62b6cac00757546d1ec848ece596d9a19f57fee8098b8fdb397ac1ae",
+      "bytes": 1302341
+    },
+    "receiver_route_by_coverage.csv.gz": {
+      "sha256": "b5fdcdc55ef213675e159cc8ba97dbd18f864ed3e7d4457096884ac90a9f7943",
+      "bytes": 318688
+    },
+    "receiver_routes.csv.gz": {
+      "sha256": "fc525d000b5983fba9d46e8b5445bd3e208b53c6346dd13a5f346ae86b04a964",
+      "bytes": 408559
+    },
+    "qb_response.csv": {
+      "sha256": "d351fee5d544147c8c58f7ef9aa4ef57e209187fe1c7d4d49a65a6c5b9a77900",
+      "bytes": 718956
+    },
+    "qb_targets_by_receiver.csv.gz": {
+      "sha256": "82462a42b03d24ea4e2848e80e47bebb1f62972bfc7734b1ac6c84ede6b7b928",
+      "bytes": 495986
+    },
+    "qb_zone.csv.gz": {
+      "sha256": "c136389120b1abf3450d98e2f72407165c701b2d0d1e97e0792693e3b8e706e2",
+      "bytes": 4563369
+    }
+  }
+}
