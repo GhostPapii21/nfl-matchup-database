@@ -1,0 +1,311 @@
+{
+ "built_utc": "2026-12-21T15:12:33+00:00",
+ "game_id": "2026_15_NE_KC",
+ "kickoff_utc": "2026-12-22T01:15:00Z",
+ "lines_file": "/tmp/mnf/lines_1512.json",
+ "lines_retrieved_utc": "2026-12-21T15:05:21+00:00",
+ "sim": {
+  "as_of": "2026-12-21 15:03:19.022098+00:00",
+  "data_through": "2026-12-21T05:50:00+00:00",
+  "trials": 4000,
+  "kc_margin_shift": -4.5,
+  "p_cover_target": 0.5023
+ },
+ "generator": "PR 357 research/correlated-2leg-pods-20261221 @ 31101c14 (slips/pod_pricer.py validate_pod_pair, slips/joint.py joint_from_hits)",
+ "legs": [
+  {
+   "key": "walker_60",
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "market": "rush_yards",
+   "line": 59.5,
+   "fd_american": -470.0,
+   "fd_implied": 0.8246,
+   "rung_tax_ratio": 0.972,
+   "anchor_main_line": 87.5,
+   "fair": 0.8012,
+   "ours": 0.8012,
+   "shift": 0.0,
+   "why": "Bell cow again: 20 and 19 carries the last two games (E.Johnson 1 carry each). KC -10.5 leading script adds 4th-quarter carries. 60/59 yds those games, so step DOWN to 60+, not the 87.5 line.",
+   "sim_median": 55.0
+  },
+  {
+   "key": "walker_80",
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "market": "rush_yards",
+   "line": 79.5,
+   "fd_american": -166.0,
+   "fd_implied": 0.6241,
+   "rung_tax_ratio": 0.972,
+   "anchor_main_line": 87.5,
+   "fair": 0.6064,
+   "ours": 0.5764,
+   "shift": -0.03,
+   "why": "Same volume case, but 3.0 yds/carry the last two weeks: we sit a touch under the market at 80+.",
+   "sim_median": 55.0
+  },
+  {
+   "key": "rice_3rec",
+   "player": "Rashee Rice",
+   "team": "KC",
+   "market": "receptions",
+   "line": 2.5,
+   "fd_american": -215.0,
+   "fd_implied": 0.6825,
+   "rung_tax_ratio": 0.935,
+   "anchor_main_line": 3.5,
+   "fair": 0.6379,
+   "ours": 0.6679,
+   "shift": 0.03,
+   "why": "NE is the WR funnel: 166 WR yds/g allowed (#26), slot 11.1 yds/target, 69% zone. Rice 3+ catches in 5 of last 6, short game survives the wind.",
+   "sim_median": 3.0
+  },
+  {
+   "key": "rice_40",
+   "player": "Rashee Rice",
+   "team": "KC",
+   "market": "rec_yards",
+   "line": 39.5,
+   "fd_american": 116.0,
+   "fd_implied": 0.463,
+   "rung_tax_ratio": 0.94,
+   "anchor_main_line": null,
+   "fair": 0.4352,
+   "ours": 0.4552,
+   "shift": 0.02,
+   "why": "Same WR-funnel matchup; 49+ in 4 of his last 6 full games.",
+   "sim_median": 36.0
+  },
+  {
+   "key": "kelce_30",
+   "player": "Travis Kelce",
+   "team": "KC",
+   "market": "rec_yards",
+   "line": 29.5,
+   "fd_american": -245.0,
+   "fd_implied": 0.7101,
+   "rung_tax_ratio": 0.885,
+   "anchor_main_line": 41.5,
+   "fair": 0.6282,
+   "ours": 0.6282,
+   "shift": 0.0,
+   "why": "30+ in 7 of last 8 (14 the miss). NE is good vs TEs (44.9/g, #7), so we agree with the price, no step up.",
+   "sim_median": 48.0
+  },
+  {
+   "key": "stev_3rec",
+   "player": "Rhamondre Stevenson",
+   "team": "NE",
+   "market": "receptions",
+   "line": 2.5,
+   "fd_american": -225.0,
+   "fd_implied": 0.6923,
+   "rung_tax_ratio": 0.924,
+   "anchor_main_line": 3.5,
+   "fair": 0.6397,
+   "ours": 0.6797,
+   "shift": 0.04,
+   "why": "Trailing script: NE +10.5 with a hurt DeVito in 20 mph wind = checkdowns. 4 catches on 5 targets in each of the last 3; KC pressure 34% and only 2.94 s to throw.",
+   "sim_median": 3.0
+  },
+  {
+   "key": "stev_20rec",
+   "player": "Rhamondre Stevenson",
+   "team": "NE",
+   "market": "rec_yards",
+   "line": 19.5,
+   "fd_american": -102.0,
+   "fd_implied": 0.505,
+   "rung_tax_ratio": 0.99,
+   "anchor_main_line": 18.5,
+   "fair": 0.5,
+   "ours": 0.51,
+   "shift": 0.01,
+   "why": "Same checkdown role, but yards after the catch vary (1 yard on 4 catches last week).",
+   "sim_median": 25.0
+  },
+  {
+   "key": "henry_20",
+   "player": "Hunter Henry",
+   "team": "NE",
+   "market": "rec_yards",
+   "line": 19.5,
+   "fd_american": -198.0,
+   "fd_implied": 0.6644,
+   "rung_tax_ratio": 0.885,
+   "anchor_main_line": 26.5,
+   "fair": 0.5878,
+   "ours": 0.6178,
+   "shift": 0.03,
+   "why": "KC gives TEs the most catches in the league (6.3/g, #30) while shutting down WRs (#1). Henry 22+ in each of the last 6.",
+   "sim_median": 25.0
+  },
+  {
+   "key": "henry_3rec",
+   "player": "Hunter Henry",
+   "team": "NE",
+   "market": "receptions",
+   "line": 2.5,
+   "fd_american": -132.0,
+   "fd_implied": 0.569,
+   "rung_tax_ratio": 0.935,
+   "anchor_main_line": 2.5,
+   "fair": 0.5323,
+   "ours": 0.5623,
+   "shift": 0.03,
+   "why": "Same TE funnel; 3+ catches in 5 of last 7.",
+   "sim_median": 3.0
+  },
+  {
+   "key": "hollins_20",
+   "player": "Mack Hollins",
+   "team": "NE",
+   "market": "rec_yards",
+   "line": 19.5,
+   "fd_american": -205.0,
+   "fd_implied": 0.6721,
+   "rung_tax_ratio": 1.03,
+   "anchor_main_line": 27.5,
+   "fair": 0.6923,
+   "ours": 0.6423,
+   "shift": -0.05,
+   "why": "Fade check: 2 catches on 9 targets last week, outside WR into KC's #2 WR defense and the wind. Kept only to show why he is off the slips.",
+   "sim_median": 38.0
+  },
+  {
+   "key": "kc_ml",
+   "player": "Kansas City Chiefs",
+   "team": "KC",
+   "market": "moneyline",
+   "line": 0,
+   "fd_american": -650.0,
+   "fd_implied": 0.8667,
+   "fair": 0.8341,
+   "ours": 0.802,
+   "shift": 0,
+   "why": "Market win chance (sim margin shifted to Pinnacle's -10.5 cover price).",
+   "rung_tax_ratio": null,
+   "anchor_main_line": null,
+   "sim_median": null
+  }
+ ],
+ "slips": {
+  "S1_script_core": {
+   "legs": [
+    "walker_60",
+    "rice_3rec",
+    "kelce_30",
+    "stev_3rec",
+    "henry_20"
+   ],
+   "per_team": {
+    "KC": 3,
+    "NE": 2
+   },
+   "p_joint": 0.1325,
+   "p_joint_ci95": [
+    0.1223,
+    0.1434
+   ],
+   "p_indep": 0.1412,
+   "lift": 0.938,
+   "fair_american_ours": 655,
+   "product_of_fd_prices": 444,
+   "product_of_fair_prices_indep": 728,
+   "generator_pair_flags": [
+    "walker_60+rice_3rec: insufficient_positive_correlation",
+    "walker_60+kelce_30: insufficient_positive_correlation",
+    "walker_60+stev_3rec: insufficient_positive_correlation",
+    "walker_60+henry_20: insufficient_positive_correlation",
+    "rice_3rec+kelce_30: insufficient_positive_correlation",
+    "rice_3rec+stev_3rec: insufficient_positive_correlation",
+    "rice_3rec+henry_20: insufficient_positive_correlation",
+    "kelce_30+stev_3rec: insufficient_positive_correlation",
+    "kelce_30+henry_20: insufficient_positive_correlation",
+    "stev_3rec+henry_20: insufficient_positive_correlation"
+   ]
+  },
+  "S2_script_plus": {
+   "legs": [
+    "walker_80",
+    "rice_40",
+    "kc_ml",
+    "stev_3rec",
+    "henry_3rec",
+    "henry_20"
+   ],
+   "per_team": {
+    "KC": 3,
+    "NE": 3
+   },
+   "p_joint": 0.0685,
+   "p_joint_ci95": [
+    0.0611,
+    0.0767
+   ],
+   "p_indep": 0.0497,
+   "lift": 1.378,
+   "fair_american_ours": 1360,
+   "product_of_fd_prices": 1426,
+   "product_of_fair_prices_indep": 2170,
+   "generator_pair_flags": [
+    "walker_80+rice_40: insufficient_positive_correlation",
+    "walker_80+stev_3rec: insufficient_positive_correlation",
+    "walker_80+henry_3rec: insufficient_positive_correlation",
+    "walker_80+henry_20: insufficient_positive_correlation",
+    "rice_40+kc_ml: insufficient_positive_correlation",
+    "rice_40+stev_3rec: insufficient_positive_correlation",
+    "rice_40+henry_3rec: insufficient_positive_correlation",
+    "rice_40+henry_20: insufficient_positive_correlation",
+    "kc_ml+stev_3rec: insufficient_positive_correlation",
+    "kc_ml+henry_3rec: insufficient_positive_correlation",
+    "kc_ml+henry_20: insufficient_positive_correlation",
+    "stev_3rec+henry_3rec: insufficient_positive_correlation",
+    "stev_3rec+henry_20: insufficient_positive_correlation",
+    "henry_3rec+henry_20: conflict_same_player_redundant_stack;insufficient_positive_correlation"
+   ]
+  },
+  "S3_same_player_stacks": {
+   "legs": [
+    "walker_60",
+    "rice_3rec",
+    "rice_40",
+    "stev_3rec",
+    "stev_20rec",
+    "henry_20"
+   ],
+   "per_team": {
+    "KC": 3,
+    "NE": 3
+   },
+   "p_joint": 0.0907,
+   "p_joint_ci95": [
+    0.0822,
+    0.1
+   ],
+   "p_indep": 0.0522,
+   "lift": 1.739,
+   "fair_american_ours": 1002,
+   "product_of_fd_prices": 1552,
+   "product_of_fair_prices_indep": 2291,
+   "generator_pair_flags": [
+    "walker_60+rice_3rec: insufficient_positive_correlation",
+    "walker_60+rice_40: insufficient_positive_correlation",
+    "walker_60+stev_3rec: insufficient_positive_correlation",
+    "walker_60+stev_20rec: insufficient_positive_correlation",
+    "walker_60+henry_20: insufficient_positive_correlation",
+    "rice_3rec+rice_40: conflict_same_player_redundant_stack;insufficient_positive_correlation",
+    "rice_3rec+stev_3rec: insufficient_positive_correlation",
+    "rice_3rec+stev_20rec: insufficient_positive_correlation",
+    "rice_3rec+henry_20: insufficient_positive_correlation",
+    "rice_40+stev_3rec: insufficient_positive_correlation",
+    "rice_40+stev_20rec: insufficient_positive_correlation",
+    "rice_40+henry_20: insufficient_positive_correlation",
+    "stev_3rec+stev_20rec: conflict_same_player_redundant_stack;insufficient_positive_correlation",
+    "stev_3rec+henry_20: insufficient_positive_correlation",
+    "stev_20rec+henry_20: insufficient_positive_correlation"
+   ]
+  }
+ }
+}
