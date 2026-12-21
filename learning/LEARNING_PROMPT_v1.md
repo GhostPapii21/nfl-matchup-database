@@ -38,6 +38,8 @@ Slip auditor (research/slip-auditor-20261211@74c01bab): 18 quarantined lessons; 
 
 **Failure avoidance (2026-12-21)**: Game-script and opportunity mismatch — see `learning/sources/user_slip_failure_lessons_game_script_20261221.md`. Dominant loss mode in settled tickets was a structurally good multi-leg slip killed by one “favorite player” leg that did not match the actual script, opportunity, QB delivery, or defensive matchup. Every leg must clear a script/opportunity filter before it is eligible. Flag or replace the weakest script-aligned leg in longer constructions. Status: shadow_eligible for slip_construction.
 
+**Market efficiency & line shopping (2026-12-21)**: Main lines are highly efficient; player props and alts are softer — see `learning/sources/market_efficiency_takeaways_and_line_shopping_20261221.md`. Prioritize moderate volume pairs that clear the script/opportunity filter. Shop the best price on the same moderate number across FanDuel, DraftKings, and other books (receptions first, then moderate yards). Treat FanDuel/DraftKings as soft references to exploit via shopping and filtering, not as sharp benchmarks. Status: shadow_eligible for slip_construction.
+
 ## Step 5: Critical game read
 For each game: baseline → fired lessons (with why) → watch flags → what would make the read wrong. Never present a shadow number as production. Missing data is "unknown", not zero. Every figure needs a source and pull time.
 
