@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-21T02:30:44+00:00",
+ "retrieved_utc": "2026-12-21T02:42:21+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,7 +8,7 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 7298,
+   "rows": 7963,
    "events": 19,
    "state": "nj",
    "market_names": {
@@ -21,8 +21,10 @@
     "1st Half GB Packers Total Points": null,
     "1st Half HOU Texans Total Points": null,
     "1st Half KC Chiefs Total Points": null,
+    "1st Half LA Rams Total Points": null,
     "1st Half NE Patriots Total Points": null,
     "1st Half PHI Eagles Total Points": null,
+    "1st Half SEA Seahawks Total Points": null,
     "1st Half Spread": "h1_spread",
     "1st Half Total": "h1_total",
     "1st Half Total Touchdowns": null,
@@ -47,9 +49,11 @@
     "2nd Half GB Packers Total Points": null,
     "2nd Half HOU Texans Total Points": null,
     "2nd Half KC Chiefs Total Points": null,
+    "2nd Half LA Rams Total Points": null,
     "2nd Half MIN Vikings Total Points": null,
     "2nd Half NE Patriots Total Points": null,
     "2nd Half PHI Eagles Total Points": null,
+    "2nd Half SEA Seahawks Total Points": null,
     "2nd Half Spread": "h2_spread",
     "2nd Half Total": "h2_total",
     "2nd Half Winner": "h2_moneyline",
@@ -80,8 +84,8 @@
     "AP NFL Offensive Player Of The Year 2026-27": null,
     "AP NFL Offensive Rookie Of The Year 2026-27": null,
     "AP NFL Regular Season MVP 2026-27": null,
-    "Aaron Jones Drive 4 Receiving Yds MIN Vikings": null,
-    "Aaron Jones Drive 4 Rushing Yds MIN Vikings": null,
+    "Aaron Jones Drive 5 Receiving Yds MIN Vikings": null,
+    "Aaron Jones Drive 5 Rushing Yds MIN Vikings": null,
     "Alt Passing TDs": null,
     "Alt Passing Yds": "alt_passing_yards",
     "Alt Receiving Yds": "alt_receiving_yards",
@@ -97,7 +101,7 @@
     "Anytime Touchdown Scorer": "anytime_td",
     "BUF Bills Alternate Total": null,
     "BUF Bills Total Points": null,
-    "Ben Yurosek Drive 4 Receiving Yds MIN Vikings": null,
+    "Ben Yurosek Drive 5 Receiving Yds MIN Vikings": null,
     "CHI Bears": null,
     "CHI Bears Alternate Total": null,
     "CHI Bears Total Points": null,
@@ -121,12 +125,15 @@
     "Jahmyr Gibbs Drive 5 Rushing Yds DET Lions": null,
     "Jameson Williams Drive 5 Receiving Yds DET Lions": null,
     "Jared Goff Drive 5 Passing Yds DET Lions": null,
-    "Jordan Addison Drive 4 Receiving Yds MIN Vikings": null,
-    "Justin Jefferson Drive 4 Receiving Yds MIN Vikings": null,
+    "Jordan Addison Drive 5 Receiving Yds MIN Vikings": null,
+    "Jordan Mason Drive 5 Rushing Yds MIN Vikings": null,
+    "Justin Jefferson Drive 5 Receiving Yds MIN Vikings": null,
     "KC Chiefs": null,
     "KC Chiefs Alternate Total": null,
     "KC Chiefs Total Points": null,
-    "Kirk Cousins Drive 4 Passing Yds MIN Vikings": null,
+    "Kirk Cousins Drive 5 Passing Yds MIN Vikings": null,
+    "LA Rams Alternate Total": null,
+    "LA Rams Total Points": null,
     "Last Touchdown Scorer": null,
     "MIN Vikings Alternate Total": null,
     "MIN Vikings Total Points": null,
@@ -155,29 +162,30 @@
     "Rushing": null,
     "Rushing + Receiving Yds": "rush_rec_yards",
     "Rushing Yds": "rushing_yards",
+    "SEA Seahawks": null,
+    "SEA Seahawks Alternate Total": null,
+    "SEA Seahawks Total Points": null,
     "Sam LaPorta Drive 5 Receiving Yds DET Lions": null,
     "Spread": "spread",
     "Super Bowl LXI Winner": null,
-    "T.J. Hockenson Drive 4 Receiving Yds MIN Vikings": null,
+    "T.J. Hockenson Drive 5 Receiving Yds MIN Vikings": null,
     "To Make the Playoffs AFC 2026-27": null,
     "To Make the Playoffs NFC 2026-27": null,
     "To Miss the Playoffs AFC 2026-27": null,
     "To Miss the Playoffs NFC 2026-27": null,
     "To Score 2+ Touchdowns": "td_2plus",
     "To Score 3+ Touchdowns": null,
-    "To Score 4+ Touchdowns": null,
     "To Score a TD": null,
     "Total Points": "total",
     "Total Receptions": "receptions",
     "Touchdowns": null,
     "Will there be Overtime?": null,
-    "Winning Margin (4-Way)": null,
     "Worst Regular Season Record 2026-27": null
    }
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1496,
+   "rows": 1562,
    "events": 14
   },
   "caesars": {
@@ -211,18 +219,18 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "cb78c2159b433cf6207ea287d9ff3a71b4f8ef66ea8ca8e89fc3ee5edeb5faf4",
-     "bytes": 678325,
-     "fetched_utc": "2026-12-21T02:36:33+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261221T023633Z_cb78c2159b43.json.gz"
+     "sha256": "97f547eb0a3fd46c6e74e90347a0f74060c91723d083de9742f34ec1c5b220fd",
+     "bytes": 678337,
+     "fetched_utc": "2026-12-21T02:48:11+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261221T024811Z_97f547eb0a3f.json.gz"
     },
     {
      "source": "actionnetwork_next",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
-     "sha256": "859f5a1214679560f612834a38714f578d623138a62b3e576cf5d518f38ca6ee",
-     "bytes": 421282,
-     "fetched_utc": "2026-12-21T02:36:33+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_next_20261221T023633Z_859f5a121467.json.gz"
+     "sha256": "b5bdd7fb6997a7182079fe021e4d8b2899a28181008c9ec4e096ffb733823529",
+     "bytes": 427152,
+     "fetched_utc": "2026-12-21T02:48:11+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261221T024811Z_b5bdd7fb6997.json.gz"
     }
    ]
   }
@@ -254,8 +262,8 @@
   },
   "2026_15_DET_MIN": {
    "draftkings": 0,
-   "fanduel": 577,
-   "pinnacle": 0,
+   "fanduel": 568,
+   "pinnacle": 66,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -263,6 +271,14 @@
   "2026_16_GB_CHI": {
    "draftkings": 6,
    "fanduel": 544,
+   "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_16_LA_SEA": {
+   "draftkings": 6,
+   "fanduel": 527,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -286,7 +302,7 @@
   },
   "2026_16_CLE_BAL": {
    "draftkings": 6,
-   "fanduel": 8,
+   "fanduel": 6,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -312,14 +328,6 @@
    "draftkings": 6,
    "fanduel": 6,
    "pinnacle": 0,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_16_LA_SEA": {
-   "draftkings": 6,
-   "fanduel": 6,
-   "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -353,118 +361,6 @@
    "fanduel": 6,
    "pinnacle": 106,
    "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_CIN_CAR": {
-   "draftkings": 64,
-   "fanduel": 68,
-   "pinnacle": 0,
-   "caesars": 68,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_SEA_PHI": {
-   "draftkings": 60,
-   "fanduel": 58,
-   "pinnacle": 0,
-   "caesars": 58,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_DAL_LA": {
-   "draftkings": 60,
-   "fanduel": 56,
-   "pinnacle": 0,
-   "caesars": 60,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_MIA_GB": {
-   "draftkings": 54,
-   "fanduel": 54,
-   "pinnacle": 0,
-   "caesars": 54,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_IND_TEN": {
-   "draftkings": 60,
-   "fanduel": 60,
-   "pinnacle": 0,
-   "caesars": 60,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_ATL_WAS": {
-   "draftkings": 54,
-   "fanduel": 54,
-   "pinnacle": 0,
-   "caesars": 54,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_BAL_PIT": {
-   "draftkings": 68,
-   "fanduel": 68,
-   "pinnacle": 0,
-   "caesars": 68,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_NO_TB": {
-   "draftkings": 64,
-   "fanduel": 62,
-   "pinnacle": 0,
-   "caesars": 60,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_SF_LAC": {
-   "draftkings": 58,
-   "fanduel": 58,
-   "pinnacle": 0,
-   "caesars": 58,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_JAX_HOU": {
-   "draftkings": 60,
-   "fanduel": 60,
-   "pinnacle": 0,
-   "caesars": 60,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_CHI_BUF": {
-   "draftkings": 76,
-   "fanduel": 76,
-   "pinnacle": 0,
-   "caesars": 74,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_CLE_NYG": {
-   "draftkings": 52,
-   "fanduel": 56,
-   "pinnacle": 0,
-   "caesars": 54,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_NYJ_ARI": {
-   "draftkings": 60,
-   "fanduel": 58,
-   "pinnacle": 0,
-   "caesars": 60,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_DEN_LV": {
-   "draftkings": 52,
-   "fanduel": 52,
-   "pinnacle": 0,
-   "caesars": 52,
    "startwho": 0,
    "actionnetwork": 0
   },
