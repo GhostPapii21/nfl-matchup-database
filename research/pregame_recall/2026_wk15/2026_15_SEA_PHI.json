@@ -590,15 +590,6 @@
     },
     {
      "role": "WR3",
-     "name": "Darius Cooper",
-     "prior_target_share": 0.121,
-     "prior_rec_avg": 27.7,
-     "prior_rush_avg": 0.0,
-     "new": false,
-     "roster_week": 15
-    },
-    {
-     "role": "WR4",
      "name": "Elijah Moore",
      "prior_target_share": 0.028,
      "prior_rec_avg": 14.8,
@@ -607,7 +598,7 @@
      "roster_week": 15
     },
     {
-     "role": "WR5",
+     "role": "WR4",
      "name": "Britain Covey",
      "prior_target_share": 0.008,
      "prior_rec_avg": 7.5,
@@ -616,16 +607,16 @@
      "roster_week": 15
     },
     {
-     "role": "TE1",
-     "name": "Dallas Goedert",
-     "prior_target_share": 0.113,
-     "prior_rec_avg": 39.4,
-     "prior_rush_avg": 0.2,
-     "new": false,
+     "role": "WR5",
+     "name": "Erik Ezukanma",
+     "prior_target_share": 0.0,
+     "prior_rec_avg": NaN,
+     "prior_rush_avg": NaN,
+     "new": true,
      "roster_week": 15
     },
     {
-     "role": "TE2",
+     "role": "TE1",
      "name": "Zach Ertz",
      "prior_target_share": 0.036,
      "prior_rec_avg": 13.0,
@@ -634,7 +625,7 @@
      "roster_week": 15
     },
     {
-     "role": "TE3",
+     "role": "TE2",
      "name": "Eli Stowers",
      "prior_target_share": 0.028,
      "prior_rec_avg": 14.0,
@@ -643,7 +634,7 @@
      "roster_week": 15
     },
     {
-     "role": "TE4",
+     "role": "TE3",
      "name": "Johnny Mundt",
      "prior_target_share": 0.021,
      "prior_rec_avg": 5.4,
@@ -652,11 +643,20 @@
      "roster_week": 15
     },
     {
-     "role": "TE5",
+     "role": "TE4",
      "name": "Grant Calcaterra",
      "prior_target_share": 0.005,
      "prior_rec_avg": 3.0,
      "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 15
+    },
+    {
+     "role": "RB1",
+     "name": "Saquon Barkley",
+     "prior_target_share": 0.034,
+     "prior_rec_avg": 5.2,
+     "prior_rush_avg": 47.4,
      "new": false,
      "roster_week": 15
     }
@@ -1268,20 +1268,191 @@
     ]
    },
    "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w15-sat-sea-phi-team-period-market-disagreement",
+   "teams": [
+    "SEA",
+    "PHI"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-19T14:21:54Z",
+   "claim": "Separate game-winner probability from spread cover, and model a leading-team second-quarter surge independently of full-game margin and total. Audit QB availability and large favorite script before projecting receiver and RB volume.",
+   "verified_finding": "Last five SEA 4-1 ATS, PHI 2-3 ATS (closing-line source); SEA Q2 4-1 and halftime 4-1; PHI Q2 1-3-1 and halftime 3-2. SEA actual game totals 48,46,37,34,20; PHI 27,77,77,35,30. Dec 19 public main spread SEA -11.5, consensus total 39.5. Dec 16 repository matchup_pair mean SEA 24.4 PHI 19.0, independent SEA 26.4 PHI 21.0. Market-model disagreement is descriptive, not evidence of an exploitable edge.",
+   "caveats": "Current direct four-book prop/alternate prices, official inactives and fresh three-method 100k receipts unavailable at intake. Historical ATS line providers can differ. Prior JSN breakout and Charbonnet/Wilson competition are hypotheses; role and pressure mechanisms require fresh evidence. No weights or forecast changes.",
+   "evidence": {
+    "last_five": {
+     "SEA": {
+      "rows": [
+       {
+        "vs": "NYG",
+        "pf": 38,
+        "pa": 10,
+        "total": 48,
+        "margin": 28,
+        "q2": 7,
+        "half": 7
+       },
+       {
+        "vs": "DAL",
+        "pf": 36,
+        "pa": 10,
+        "total": 46,
+        "margin": 26,
+        "q2": 16,
+        "half": 20
+       },
+       {
+        "vs": "SF",
+        "pf": 17,
+        "pa": 20,
+        "total": 37,
+        "margin": -3,
+        "q2": 17,
+        "half": 14
+       },
+       {
+        "vs": "LV",
+        "pf": 21,
+        "pa": 13,
+        "total": 34,
+        "margin": 8,
+        "q2": -3,
+        "half": -3
+       },
+       {
+        "vs": "ARI",
+        "pf": 17,
+        "pa": 3,
+        "total": 20,
+        "margin": 14,
+        "q2": 14,
+        "half": 11
+       }
+      ],
+      "avgPF": 25.8,
+      "avgPA": 11.2,
+      "avgTotal": 37,
+      "q2": [
+       4,
+       1,
+       0
+      ],
+      "half": [
+       4,
+       1,
+       0
+      ]
+     },
+     "PHI": {
+      "rows": [
+       {
+        "vs": "IND",
+        "pf": 0,
+        "pa": 27,
+        "total": 27,
+        "margin": -27,
+        "q2": -14,
+        "half": -17
+       },
+       {
+        "vs": "ARI",
+        "pf": 38,
+        "pa": 39,
+        "total": 77,
+        "margin": -1,
+        "q2": 18,
+        "half": 11
+       },
+       {
+        "vs": "DAL",
+        "pf": 39,
+        "pa": 38,
+        "total": 77,
+        "margin": 1,
+        "q2": -4,
+        "half": -18
+       },
+       {
+        "vs": "PIT",
+        "pf": 19,
+        "pa": 16,
+        "total": 35,
+        "margin": 3,
+        "q2": -3,
+        "half": 10
+       },
+       {
+        "vs": "NYG",
+        "pf": 11,
+        "pa": 19,
+        "total": 30,
+        "margin": -8,
+        "q2": 0,
+        "half": 2
+       }
+      ],
+      "avgPF": 21.4,
+      "avgPA": 27.8,
+      "avgTotal": 49.2,
+      "q2": [
+       1,
+       3,
+       1
+      ],
+      "half": [
+       3,
+       2,
+       0
+      ]
+     }
+    },
+    "sources": [
+     "https://www.nfl.com/schedules/2026/by-week/week-15",
+     "https://heatstreak.app/games/83221",
+     "https://www.betmetrics.ai/odds/nfl?game=seattle-seahawks-at-philadelphia-eagles-2026-12-19",
+     "pregame/packets/2026_15_SEA_PHI/brief.md",
+     "DraftKings official scores feed, retrieved 2026-12-19"
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week15_saturday_research_20261219.json"
+  },
+  {
+   "id": "w15-sat-market-ladder-research-requirement",
+   "teams": [
+    "SEA",
+    "PHI",
+    "CHI",
+    "BUF"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-19T14:21:54Z",
+   "claim": "For future pregame market audits retain timestamped, book-specific exact-line quotes, \u00b110 and \u00b115 yard thresholds, integer reception ladders \u00b11 and \u00b12, main and alternative spread/total, Q2 winner/spread and first-half winner, distinguishing unquoted thresholds from listed odds.",
+   "verified_finding": "The currently inspected tools/autonomous_engine_adapters.py reads existing SIM receipts from a directory and only audits two-sided book quotes; tools/run_autonomous_research.sh creates an empty sim directory then calls the adapter, and does not itself invoke SIM V7. This can yield a successful learning run without fresh simulations. Render 2026-12-19 12:00:48\u201312:08:49 UTC successful run crn-dcao8a2vcj2c73al8ut0-29961360 logged market_games=2, books betmgm/draftkings/fanduel/pinnacle, football status MISSING_SIM for both games, projection_ready=false.",
+   "caveats": "Check actual deployed commit and receipt before asserting current execution; no production weight. Preserve chronology and official-inactives gate; do not invent missing prices.",
+   "evidence": {
+    "paths": [
+     "tools/autonomous_engine_adapters.py",
+     "tools/run_autonomous_research.sh",
+     "engines/matchup_recall.py"
+    ],
+    "render_run": "crn-dcao8a2vcj2c73al8ut0-29961360"
+   },
+   "source_file": "research/learning_memory/research_intake/week15_saturday_research_20261219.json"
   }
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T22:41:43Z",
-  "memory_snapshot_id": "8af727278fad1245",
+  "recalled_at": "2026-12-21T02:38:37Z",
+  "memory_snapshot_id": "5bd5360f9e5cba57",
   "kickoff_utc": "2026-12-19T22:00:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T22:41:43.751465+00:00",
+  "intake_cutoff_utc": "2026-12-19T22:00:00+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 1,
-  "intake_notes": 6,
+  "intake_notes": 8,
   "numeric_adjustments_applied": 0
  }
 }

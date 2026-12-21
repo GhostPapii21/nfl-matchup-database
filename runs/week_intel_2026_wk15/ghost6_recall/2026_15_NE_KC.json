@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-20T13:09:36Z",
+ "as_of": "2026-12-21T02:38:01Z",
  "blockers": [],
  "checks": [
   {
-   "count": 47,
+   "count": 80,
    "mandatory": true,
    "source": "native_ledger",
    "status": "ok"
@@ -16,7 +16,7 @@
    "status": "ok"
   },
   {
-   "count": 0,
+   "count": 4,
    "mandatory": false,
    "source": "postgame_experiences",
    "status": "ok"
@@ -31,8 +31,8 @@
    "game_week": 15,
    "mandatory": true,
    "provenance": {
-    "commit": "f6167eaa6e7734d5e69a723b146f64c4b210e0b1",
-    "committed_at": "2026-12-17T17:14:47+00:00",
+    "commit": "048db3f8d41e24ee78bb6c722ef1d03ff917cf62",
+    "committed_at": "2026-12-19T01:27:23Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -57,7 +57,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-17T17:14:47Z",
+   "available_at": "2026-12-16T11:03:00Z",
    "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
    "confidence": null,
    "corrected_distinction": null,
@@ -68,7 +68,7 @@
    "mandatory": false,
    "mechanism": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
    "numeric_weight": 0,
-   "rid": "5fb22fb25fd2ecf5039e466992abef5dce6f2ea3278f61a23797f29e8002ef44",
+   "rid": "ba2ee28aacccbb83a244c78cfc8ba7817e17e76a39c22a396ac6b5babc1fc861",
    "source_ref": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "2026_14_KC_CIN: KC 20, CIN 30. KC T.Kelce caught 7 of 10 targets for 100 receiving yards; KC K.Walker rushed for 59 on 19 carries (long 9); KC third down 8-13-61.5%; CIN J.Chase caught 7 of 8 targets for 80 receiving yards; CIN C.Brown rushed for 80 on 17 carries (long 19); CIN third down 5-10-50.0%.",
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-17T17:14:47Z",
+   "available_at": "2026-12-16T11:03:00Z",
    "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,7 +91,7 @@
    "mandatory": false,
    "mechanism": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
    "numeric_weight": 0,
-   "rid": "2854414383ee2eac58ba43f4a1f3ae2d9e99f82088a0c7d0f5851277e3161ea2",
+   "rid": "ac04adee987f99f531e45006b6173f4fe5c1e6df6d5c63c2a0f2fac379a27553",
    "source_ref": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "2026_14_MIN_NE: MIN 10, NE 9. MIN J.Jefferson caught 7 of 14 targets for 83 receiving yards; MIN J.Mason rushed for 38 on 12 carries (long 12); MIN third down 3-13-23.1%; NE R.Doubs caught 4 of 7 targets for 54 receiving yards; NE R.Stevenson rushed for 34 on 13 carries (long 5); NE third down 5-15-33.3%.",
@@ -103,7 +103,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Closing lines are nflverse reported closes. Team-game rows count each game twice (both sides).",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -114,7 +114,7 @@
    "mandatory": false,
    "mechanism": "A team's last-5 ATS record does not predict its next ATS result.",
    "numeric_weight": 0,
-   "rid": "a55d57d1e09b96e300e0be7ec3318a56bb1fb3ce0ba284462bdea9e6fb3b493e",
+   "rid": "31689ef1e38b2df1c0de5eb8cdb1d030b53b6ceb4c0e794a90055d5cb8a4a05c",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Teams 4-1+ ATS covered next 0.489 (n=186) held-out vs 0.5 base; 1-4 or worse covered 0.449 (n=196). Cold-team sign flipped between dev (0.544) and held-out, so it is noise.",
@@ -156,7 +156,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "This is a derived threshold, not a book price; real 1H markets carry vig and their own shading. No 1H odds are stored.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -167,7 +167,7 @@
    "mandatory": false,
    "mechanism": "Half of the full-game closing total (rounded to 0.5) has been an unbiased first-half total reference.",
    "numeric_weight": 0,
-   "rid": "08c305d9c16b163b5b1bbda3b3413c9e59e401f15acf481cd2520857c8ffc99e",
+   "rid": "fa1e08c1ef4b65e7178160243660f5705da159240850ad75978d0895e1518f19",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "1765 games 2018-2026: 1H went under it 876 times, over 846, push 43 (under share 0.509, z 0.72); median 1H total minus half-close = 0.0.",
@@ -209,7 +209,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -220,7 +220,7 @@
    "mandatory": false,
    "mechanism": "A team's 'second-half adjustment' (2H margin minus 1H margin) does not persist to the next game.",
    "numeric_weight": 0,
-   "rid": "23448a636735deadec305f5c37d2e87fbef513befe76e34e7624f9915b5f81e2",
+   "rid": "192679b91dee692e54717b61989aad436fad66880065424f6bc7e8311b19c80a",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Held-out MAE 11.0797 without vs 11.0832 with the trend (gain -0.0035, 95% CI [-0.009, 0.002], n=1126); fit on 2398 dev rows.",
@@ -262,7 +262,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -273,7 +273,7 @@
    "mandatory": false,
    "mechanism": "Beating the implied team total over the last 5 does not carry to the next game.",
    "numeric_weight": 0,
-   "rid": "d4c393cb2ae2ce42af10d88d82523d6b23986fd10029ae60a323cd4be66eb968",
+   "rid": "1bbaecb0cb493d9188412412e3f2177b0d6b9381c5835cba36ee3e8b5eaa16f6",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Held-out MAE 7.179 without vs 7.1779 with the trend (gain 0.0011, 95% CI [-0.0031, 0.0055], n=1126); fit on 2398 dev rows.",
@@ -315,7 +315,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -326,7 +326,7 @@
    "mandatory": false,
    "mechanism": "Last-5 opponent-adjusted scoring does not predict points vs the market-implied team total.",
    "numeric_weight": 0,
-   "rid": "802aa08e97f113d184c06e6fb498503d3697d04e4328389910d419c81844d92d",
+   "rid": "1deaec5209c1ce1ed2f9ef1b4eef95bf788a9a26ef2ad9dc75ac175e3759975a",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Held-out MAE 7.179 without vs 7.1748 with the trend (gain 0.0042, 95% CI [-0.0039, 0.0122], n=1126); fit on 2398 dev rows.",
@@ -368,7 +368,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Same direction in both splits but held-out is not significant at 95% (|z| < 1.96). Research hypothesis only; a mechanism (market over-adjusts totals to recent overs) is NOT confirmed.",
    "confidence": "low",
    "corrected_distinction": null,
@@ -379,7 +379,7 @@
    "mandatory": false,
    "mechanism": "Teams whose games went over 60%+ of the time so far this season go over LESS than the base rate next game.",
    "numeric_weight": 0,
-   "rid": "4db67d6c69270714e2d679f3158a4260122d53b598fae9e5d49747d4080be934",
+   "rid": "93c2820e421e7c8edc274b77c00db386bc1db3a2e4d7a29a22643477cd9def1d",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Dev: hot over-rate teams went over 0.425 vs base 0.473 (z -2.12, n=496). Held-out: 0.506 vs 0.55 (z -1.65, n=346).",
@@ -421,7 +421,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -432,7 +432,7 @@
    "mandatory": false,
    "mechanism": "Season-to-date first-quarter points do not predict next-game Q1 points beyond the implied team total.",
    "numeric_weight": 0,
-   "rid": "39abc08538ee0d1d97189f820ed749c1240c91f9f770d8d664798502a3e9549b",
+   "rid": "73f1a75db2884ccc9f22293fbd7b114a9ecfda5424b13756f515385e786d8dba",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Held-out MAE 3.4403 without vs 3.4402 with the trend (gain 0.0, 95% CI [-0.0004, 0.0004], n=1126); fit on 2398 dev rows.",
@@ -474,7 +474,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-20T13:04:27Z",
+   "available_at": "2026-12-20T13:27:07Z",
    "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
    "confidence": "medium",
    "corrected_distinction": null,
@@ -485,7 +485,7 @@
    "mandatory": false,
    "mechanism": "Season-to-date second-quarter scoring margin does not predict the next game's Q2 margin beyond the closing spread.",
    "numeric_weight": 0,
-   "rid": "159c7422dfa3a7951365ed78dd66eae0aa29522416f7ca0ca5d2f03ecb8cb665",
+   "rid": "e35b4f708c8b8e46a89e3f7c4cf415a005eaf5f082335143d868f928a5658293",
    "source_ref": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
    "source_type": "reconciled_research_intake_v1",
    "supporting_evidence": "Held-out MAE 6.2116 without vs 6.211 with the trend (gain 0.0007, 95% CI [-0.0003, 0.0017], n=1126); fit on 2398 dev rows.",
@@ -532,14 +532,14 @@
  "native_lessons": [
   {
    "activation": "recall_only",
-   "available_at": "2026-11-09T21:00:00Z",
+   "available_at": "2026-11-23T21:00:00Z",
    "engine": "touchdowns",
-   "lesson_id": "3a391274a0818417e98f86916ad7d5d76a7386bd7e1afb4288097c4ae3448e6c",
+   "lesson_id": "a20c065cc53112b7a03f81612d9bc1f57b8153cd2c202505f9aea2ac8a5908df",
    "lesson_key": "02a99994eb215c318b8d05438b73469cc1ae9236f166d9b6b4d859785688ba79",
    "signal_id": "prior_td_rate_above_league",
    "status": "quarantined",
-   "version": 1,
-   "weight": 0.005525
+   "version": 7,
+   "weight": 0.00607
   },
   {
    "activation": "recall_only",
@@ -553,6 +553,28 @@
    "weight": 0.03
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "c167ca5a11e5534e1f9cae958d23fc02f849c3b9be160669d3d24974dac4ec0e",
+   "lesson_key": "041f9fecb77d08d24f37c830bc0603f7c4b112a36e0e0741b499791709641a9a",
+   "signal_id": "rush_yards_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "6a9380b16b75a790ad78092b10f19aa2e118377c109ff51e9fb86dc5d8582b5a",
+   "lesson_key": "078135b52be634df903392b27d7bf6e48d5d28d99078c385d11297bbb7785b8b",
+   "signal_id": "pass_right_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.028875
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -562,6 +584,17 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.029782
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "edb44d0bdf12874c4540ba8a9ef44efdeca760182fef1aa4133ac052204d47d8",
+   "lesson_key": "0a9f544744dae3e550aa735db3b92f39f63aec15c8e970e31108b432e6124e7a",
+   "signal_id": "named_tackler_on_pass_20_40_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.027851
   },
   {
    "activation": "recall_only",
@@ -641,6 +674,17 @@
    "weight": -0.03
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "7e059874c006e62a208caa02db7c5aee07459fcb440a7c22e870424b809ec1db",
+   "lesson_key": "22ae1e629075693660e95ce4e341e102eca03eae2d43eef2843ff14db552dbbf",
+   "signal_id": "receiving_back_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-16T21:00:00Z",
    "engine": "receptions",
@@ -650,6 +694,17 @@
    "status": "quarantined",
    "version": 2,
    "weight": 0.021332
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "rushing_yards",
+   "lesson_id": "bb9110028a5ba3b72172662aef3ea4bc0649249ca546cda578d810264fecdb39",
+   "lesson_key": "266ad6d9d5648e44db315e27d4823cdba25ce63247f694f402170473b194f262",
+   "signal_id": "soft_defense_back_clears_average_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.02482
   },
   {
    "activation": "recall_only",
@@ -674,6 +729,28 @@
    "weight": 0.029459
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "b75d94183523c5b8bb6a05dcac94fe6ac81c4fbf0debcba074a8390fd40eb48c",
+   "lesson_key": "2d4979a163c25e5deb3cb65e14eb15f9b36f2eb0ee464bc469c61d3aa619c9aa",
+   "signal_id": "tight_end_yards_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-15T21:00:00Z",
+   "engine": "receiving_yards",
+   "lesson_id": "f665f7b33c4e5eead309338a463d5b0dfbfbb07868b3f25f89ac8f7063643652",
+   "lesson_key": "2e264994ac8b01adaedd7a0857f36bc44d7f86f1aea83ffbbd1f7cb0100357db",
+   "signal_id": "soft_defense_tight_end_clears_average_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.020542
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -683,6 +760,50 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.029797
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "5e64f44987269f21ea9a9432b21024e3bc195eb6e72bd66f72d920e3a576c275",
+   "lesson_key": "2fe3ea7b454f55854a2ec04b1551bacc1a31f6388609a8ddd0765cd5c01afd46",
+   "signal_id": "inside_runner_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "bcd5239d3d045429a88888d0219672b9aa38ccc338aef70f1d38af7c2e13c48b",
+   "lesson_key": "30292414d9516a0392b42f260b80e8a1442ff712824cbc996267c8a67d6ba181",
+   "signal_id": "outside_receiver_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029825
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "ae87a9625997a9c5fe5167d6be0e0b504ac2cd7669a11579135317366d767736",
+   "lesson_key": "30618391da8808e4dc94943b03fedc528263283dca0b08bb2169f740fafb76cc",
+   "signal_id": "rush_middle_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "0d2bdb5f9fedb623f09d90215c0787fa60efbed2aa68671d910aa8ac893e075e",
+   "lesson_key": "3242a576a6b20d6bae3865c6a6c034a64717a629787d5708b7064f346f7e74fb",
+   "signal_id": "inside_receiving_back_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
   },
   {
    "activation": "recall_only",
@@ -751,6 +872,17 @@
    "weight": -0.02793
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-23T21:00:00Z",
+   "engine": "touchdowns",
+   "lesson_id": "bf44f001c72157e8cdbdb7be07dc08d77496c76c8210a47b64241efc1b8962bb",
+   "lesson_key": "47d056d542865beff9284705816d4aa92e5d2b064fa32bf684f41335ed431c9c",
+   "signal_id": "prior_td_rate_above_league_comes_back",
+   "status": "active",
+   "version": 2,
+   "weight": -0.00607
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -784,6 +916,50 @@
    "weight": 0.029921
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "receptions",
+   "lesson_id": "196821e428ed2610fc498b8febcd7bc088c89f6efc91f6f798e8492910b84d96",
+   "lesson_key": "59eeeb043da79820f35d5cd181addf955783a8084876d4e246b1f4b40e9aae70",
+   "signal_id": "prior_te_receptions_per_target_above_league_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.021332
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "receiving_yards",
+   "lesson_id": "045ef5a743e3b5ba5c917c159b9a0dcec7f903ab777e24d28a9af9f59d6678d7",
+   "lesson_key": "5bac488176921e76da346278c4f932e00e8bd2b713d01556e20a10a34cf9895d",
+   "signal_id": "prior_rec_ypt_above_league_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029407
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "87cd3ccd46306800db11a122c1146fad35c876c890cad68f3f4d6e4bc736edc8",
+   "lesson_key": "5be64820c72c52b917e9b4704617a72f48e7a655a5bd0485cdba9063a52d1bb9",
+   "signal_id": "pass_middle_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "f107129a91a40963816a9ee663757acdc37bc455d50f08ba4aef1b8a629aef8a",
+   "lesson_key": "5fd0534fd2a03c71b7a0208933a34b2d72f22728228d7bbaed8e0e405eb0c826",
+   "signal_id": "receiver_yards_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -795,14 +971,36 @@
    "weight": 0.029884
   },
   {
-   "activation": "recall_only",
+   "activation": "eligible_research",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
-   "lesson_id": "4f927459abc90bda353ac127338d0abe405b65f39eb6f17e1ebdb8d36e87f4f3",
+   "lesson_id": "d3298e0ef6cca8751f626dfd5bddeed285d2693c4f04cb5bf58e6b64c2ca73ba",
+   "lesson_key": "6e2140592f266045cb4b4d73e2b0cce3fb92141e40b9b09f7dffccd9f9e35ca3",
+   "signal_id": "rush_right_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029814
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "dd411365c53c638b28d00101fb0e8dec7b997730d13d588e0bd183eb83c57b79",
+   "lesson_key": "6ebe6358ab261c636aeeab145be8db2acb831be4c795c2f7d35b18e3742ff49d",
+   "signal_id": "rush_middle_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029797
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-12-15T17:18:35Z",
+   "engine": "defense",
+   "lesson_id": "e794f615cbf2df5d9537def68d1e4ade0a62ede41ef3dd6802be8641589ce18f",
    "lesson_key": "722d5b92fa86efa19b6510669cbddb81f24c5d030a9db23141394ef5f2d3ec79",
    "signal_id": "inside_runner_strength_persists",
-   "status": "quarantined",
-   "version": 1,
+   "status": "active",
+   "version": 2,
    "weight": 0.029833
   },
   {
@@ -817,14 +1015,25 @@
    "weight": 0.0
   },
   {
-   "activation": "recall_only",
-   "available_at": "2026-11-09T21:00:00Z",
+   "activation": "eligible_research",
+   "available_at": "2026-11-15T21:00:00Z",
    "engine": "defense",
-   "lesson_id": "6e44f7ee9a444c24a19611e43547668e00c34cb3b95ffaa41911255ee116e79d",
+   "lesson_id": "222f41315eee181bd700de55f5c9e3eadb9beca523c2cad92910a83b66d93945",
+   "lesson_key": "7712e229cc34788160f6beb847f5a10fc570a230f08d63c97da27ccb7ecfa9ef",
+   "signal_id": "prior_team_sacks_above_league_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.027276
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-12-15T17:18:35Z",
+   "engine": "defense",
+   "lesson_id": "807cb359600b399c20d663fce45ffae0d5e59c8a664a428cac77660b14abd222",
    "lesson_key": "78239ac33fcc3cd93cfb5ea2b2c72c51b456682a191c53dfdb5473082ac50e26",
    "signal_id": "outside_receiving_back_strength_persists",
-   "status": "quarantined",
-   "version": 1,
+   "status": "active",
+   "version": 2,
    "weight": 0.029954
   },
   {
@@ -848,6 +1057,17 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.029814
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "receiving_yards",
+   "lesson_id": "3609601cd09216e8eda098370478da21c2999baf9f904af1568f6891400bb2f0",
+   "lesson_key": "7c50478276acb1a0cc18e0ba7a2d30a8c3cdadf7e5602f32af53436fb73816fb",
+   "signal_id": "prior_te_ypt_above_league_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029459
   },
   {
    "activation": "recall_only",
@@ -883,6 +1103,39 @@
    "weight": 0.025447
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "599e15d6c57a15db5d5f47fcdfc39c80530dcc270fd43580aacb990d80c146b0",
+   "lesson_key": "893c4585fdd9d6eda20c9646d1060c0bb90ec67516eac850df14114e4fb285ca",
+   "signal_id": "pass_left_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029901
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "064c747de5b817ebbe083c545ed4b17a0322568c6e7886c7d550e7ea62d6f218",
+   "lesson_key": "8b64690e874ce2a038d1c5c8515b53eb07219f5b6a702551c3c786af0ed88b58",
+   "signal_id": "pass_middle_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029982
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "544cd3722355496c362bbe394b5c72e1912889dca33637049d875a093c39a57b",
+   "lesson_key": "902970d8150ea3182aed7ccfc3cc4668e699d8e1d7b3c1bb6e585e429890b95d",
+   "signal_id": "rush_left_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -892,6 +1145,17 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "24be6e0eb12e875605a253a795d620c865194e7656ccf246ee993ca2023abba0",
+   "lesson_key": "9c631ee58064fe46b22ad73604d0e3b93d944949166fa686a5d5715e94c26276",
+   "signal_id": "number_one_receiver_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
   },
   {
    "activation": "recall_only",
@@ -914,6 +1178,17 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.029982
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-23T21:00:00Z",
+   "engine": "passing_yards",
+   "lesson_id": "706bd0a8a3a9f88b316b0f61bc039078d95bb5998c8e1f9c68436711d84abf8e",
+   "lesson_key": "ac8d9b5ba691744bd49db330aa6f92e5de9b606b40898966ca0783e4c2e0f193",
+   "signal_id": "prior_sack_rate_above_league_comes_back",
+   "status": "active",
+   "version": 2,
+   "weight": 0.006906
   },
   {
    "activation": "recall_only",
@@ -941,12 +1216,34 @@
    "activation": "eligible_research",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
+   "lesson_id": "2db4df048a77d4c7bb086a4d52d2bf43360738e1ffee4ffdc392833b5468213d",
+   "lesson_key": "b170e27e81dafe3d37d19eb35529241786c308d141b94f76ea832619416c99ec",
+   "signal_id": "receiver_yards_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
    "lesson_id": "4937fd0e9bc11110c0cf0d0450734858e09d77f516eaad7d473d26344edab04c",
    "lesson_key": "b4449327fbdca7c23b83b90ee7616c0c94db767a06495c8a3c9e640228e91af3",
    "signal_id": "inside_receiving_back_strength_persists",
    "status": "active",
    "version": 1,
    "weight": 0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "69eec440b88ceff36a2f4301848527bcd2414f8cce1c1ffb9e8be0872c291fce",
+   "lesson_key": "b60bc8938612bdae914aaf567a378469e9d088622b6b0a4ab575be38b63a9e30",
+   "signal_id": "pass_left_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
   },
   {
    "activation": "recall_only",
@@ -1016,14 +1313,14 @@
   },
   {
    "activation": "recall_only",
-   "available_at": "2026-11-09T21:00:00Z",
+   "available_at": "2026-11-23T21:00:00Z",
    "engine": "passing_yards",
-   "lesson_id": "480e54a4c01e593f9b98b248a6065d03ae6f16b71eee55d028caf2db65dd662f",
+   "lesson_id": "c9d38e1781e1d7f1d7ebb95629347c3e28bbba55cffb89d784680c40526b102e",
    "lesson_key": "e6396edcf6fc607d662238bfcb4189037d973d876a4aae671bbf8ded3743bd11",
    "signal_id": "prior_sack_rate_above_league",
    "status": "quarantined",
-   "version": 1,
-   "weight": -0.006901
+   "version": 7,
+   "weight": -0.006906
   },
   {
    "activation": "recall_only",
@@ -1037,6 +1334,17 @@
    "weight": 0.03
   },
   {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "2697fa66c0340fb5afb5a16eb80197114a8898db8cf13235b4403249d4b93001",
+   "lesson_key": "ee0e05e291803dc50ea985c281c50589743eca4bb69202bc0567c05e509dced5",
+   "signal_id": "rush_right_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
    "activation": "recall_only",
    "available_at": "2026-11-09T21:00:00Z",
    "engine": "defense",
@@ -1046,11 +1354,156 @@
    "status": "quarantined",
    "version": 1,
    "weight": 0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-16T21:00:00Z",
+   "engine": "receptions",
+   "lesson_id": "dcda6ee2882cb5e354c0a5c13db34b846301ebac1a7d662ee412d6f7452f8195",
+   "lesson_key": "f138055d9e3f4256fd05a7d52b7f8d012ff781b69894fb17a9c64c68be53a946",
+   "signal_id": "prior_receptions_per_target_above_league_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.022615
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "13b4d02b46b396e819fdfc36729285dba4cd7184ab87a66caad5e6670c01c918",
+   "lesson_key": "f3a730365cf3d5dbb2f5a76d2dee50364a666510af646f853dcc264253c2ffbb",
+   "signal_id": "rush_yards_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "bf33ef20567d9f2e7f61e1730855e0f581431cc6e6d0ec6a2c84702365214aad",
+   "lesson_key": "f58c729238aede2785b4b0a31c96a38a8f7fccb9789f0f44cad7a3b7f720970d",
+   "signal_id": "outside_receiving_back_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029873
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "03867aebe532e2446246998895e3202b0ae08a1d06b9353a1e102d306432b3b1",
+   "lesson_key": "f7d502643deed68cd5cac36731f5175632720cf33f664ad16e77c23cbaf5a08e",
+   "signal_id": "rush_left_strength_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.029578
+  },
+  {
+   "activation": "eligible_research",
+   "available_at": "2026-11-09T21:00:00Z",
+   "engine": "defense",
+   "lesson_id": "95206c0cf23ee15697273588eeafddc28fb0329f3783cb2723174eb12e5db7ec",
+   "lesson_key": "faf9930447a0af52421eac76c9419b92bba2dee55d402320ed73e7e4bed4ab84",
+   "signal_id": "number_one_receiver_leak_persists_comes_back",
+   "status": "active",
+   "version": 1,
+   "weight": -0.03
   }
  ],
- "postgame_experiences": [],
+ "postgame_experiences": [
+  {
+   "activation_status": "episodic_recall_only",
+   "available_at": "2026-12-14T21:22:29Z",
+   "evidence_gaps": [
+    "projections_graded",
+    "projection_review_complete",
+    "official_video_discovered",
+    "visual_video_processing_completed",
+    "film_comprehension_verified",
+    "external_analyst_film_verified",
+    "numeric_adaptations_promoted",
+    "projection_ready",
+    "production_ready"
+   ],
+   "evidence_hash": "909898993f1324501daadbf294bd8ce493fa58c4a5dcd72fbb43b4fbd494bd66",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "game_id": "2026_13_BUF_NE",
+   "learning_status": "PARTIAL",
+   "numerical_weight": 0,
+   "record_id": "8b06a844848e2bb03ff9551d26bef0841f12f9458fdf78c644f8a88baf714bc8",
+   "recorded_at": "2026-12-16T05:03:57Z",
+   "team": "NE"
+  },
+  {
+   "activation_status": "episodic_recall_only",
+   "available_at": "2026-12-14T21:22:29Z",
+   "evidence_gaps": [
+    "projections_graded",
+    "official_video_discovered",
+    "visual_video_processing_completed",
+    "film_comprehension_verified",
+    "external_analyst_film_verified",
+    "numeric_adaptations_promoted",
+    "projection_ready",
+    "production_ready"
+   ],
+   "evidence_hash": "286ba954d550b362e6da2cd972af4190adcff2126251a09aa9fce3c406297f9b",
+   "final_source": "espn_scoreboard",
+   "game_id": "2026_14_MIN_NE",
+   "learning_status": "STATS_COMPLETE",
+   "numerical_weight": 0,
+   "record_id": "64833a77b248934a3a990fbe4a2cc6111f5675cdf754a5a856ab6076eb7ae249",
+   "recorded_at": "2026-12-16T05:03:59Z",
+   "team": "NE"
+  },
+  {
+   "activation_status": "episodic_recall_only",
+   "available_at": "2026-12-14T21:22:29Z",
+   "evidence_gaps": [
+    "projections_graded",
+    "projection_review_complete",
+    "official_video_discovered",
+    "visual_video_processing_completed",
+    "film_comprehension_verified",
+    "external_analyst_film_verified",
+    "numeric_adaptations_promoted",
+    "projection_ready",
+    "production_ready"
+   ],
+   "evidence_hash": "5f08aef342bfdf75aa1ad30d47aada4d653690ce10f8e32fcdf661785c829fb3",
+   "final_source": "nflverse_schedule_result (recovery)",
+   "game_id": "2026_13_KC_LA",
+   "learning_status": "PARTIAL",
+   "numerical_weight": 0,
+   "record_id": "d8ed77cba418bd58088e7db03f397f8811c9e92a380eca38420abe73e386f607",
+   "recorded_at": "2026-12-16T05:03:58Z",
+   "team": "KC"
+  },
+  {
+   "activation_status": "episodic_recall_only",
+   "available_at": "2026-12-14T21:22:29Z",
+   "evidence_gaps": [
+    "projections_graded",
+    "visual_video_processing_completed",
+    "film_comprehension_verified",
+    "external_analyst_film_verified",
+    "numeric_adaptations_promoted",
+    "projection_ready",
+    "production_ready"
+   ],
+   "evidence_hash": "6ac3611a604b76db98007df2912d6d1db789a57d7a39b91802ef9559ff040d74",
+   "final_source": "espn_scoreboard",
+   "game_id": "2026_14_KC_CIN",
+   "learning_status": "STATS_COMPLETE",
+   "numerical_weight": 0,
+   "record_id": "ee10ab64ad7cf3aad2d5c8d7100e2241d9a90288f4a2aa651e2ac68296531fe8",
+   "recorded_at": "2026-12-17T04:36:26Z",
+   "team": "KC"
+  }
+ ],
  "projection_ready": false,
- "receipt_id": "9328cb2c37a0f5e3b7a257cced42f6704b08d3910c378089c4c27225b715c4a3",
+ "receipt_id": "0988592971150cf4cde314ffef9342797b8b7e4ebbcb55c6ebc61f9ee8f5d220",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "monday_night",
@@ -1059,5 +1512,5 @@
   "NE",
   "KC"
  ],
- "trigger": "manual"
+ "trigger": "scheduled"
 }

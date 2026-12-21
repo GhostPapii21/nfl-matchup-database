@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-20T13:09:46+00:00",
+ "generated_utc": "2026-12-21T02:38:07+00:00",
  "as_of_utc": "2026-12-20T18:00:00+00:00",
  "game": {
   "game_id": "2026_15_JAX_HOU",
@@ -10,19 +10,19 @@
   "home": "HOU",
   "away": "JAX",
   "kickoff_utc": "2026-12-20T18:00:00+00:00",
-  "roof": null,
+  "roof": "closed",
   "div_game": true,
   "home_coach": "DeMeco Ryans",
   "away_coach": "Liam Coen",
-  "final": false
+  "final": true
  },
  "market_snapshot": {
-  "line_kind": "pregame_snapshot",
+  "line_kind": "post_kickoff_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261220T0944Z.csv",
-  "pulled_utc": "2026-12-20T09:44:47+00:00",
-  "home_spread": -4.5,
-  "away_spread": 4.5,
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261221T0038Z.csv",
+  "pulled_utc": "2026-12-21T00:38:53+00:00",
+  "home_spread": -3.5,
+  "away_spread": 3.5,
   "total": 40.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
@@ -30,7 +30,7 @@
   "HOU": {
    "side": "home",
    "opponent": "JAX",
-   "current_team_spread": -4.5,
+   "current_team_spread": -3.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -70,8 +70,8 @@
       },
       "total_vs_close_pg": -4.1,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.19,
-       "def_pts_vs_opp_scored_pg": 2.17,
+       "off_pts_vs_opp_allowed_pg": -0.98,
+       "def_pts_vs_opp_scored_pg": -0.62,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -119,8 +119,8 @@
       },
       "total_vs_close_pg": 4.0,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 7.66,
-       "def_pts_vs_opp_scored_pg": 2.26,
+       "off_pts_vs_opp_allowed_pg": 0.98,
+       "def_pts_vs_opp_scored_pg": 4.19,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -171,8 +171,8 @@
       },
       "total_vs_close_pg": 2.88,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.38,
-       "def_pts_vs_opp_scored_pg": 2.21,
+       "off_pts_vs_opp_allowed_pg": 3.37,
+       "def_pts_vs_opp_scored_pg": 4.75,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -218,8 +218,8 @@
       },
       "total_vs_close_pg": 1.67,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": -0.08,
-       "def_pts_vs_opp_scored_pg": 2.29,
+       "off_pts_vs_opp_allowed_pg": 0.04,
+       "def_pts_vs_opp_scored_pg": 0.11,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -264,8 +264,8 @@
       },
       "total_vs_close_pg": 3.93,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 8.2,
-       "def_pts_vs_opp_scored_pg": 2.15,
+       "off_pts_vs_opp_allowed_pg": 6.22,
+       "def_pts_vs_opp_scored_pg": 8.72,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -307,8 +307,8 @@
       },
       "total_vs_close_pg": 1.75,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 2.08,
-       "def_pts_vs_opp_scored_pg": -1.25,
+       "off_pts_vs_opp_allowed_pg": -4.43,
+       "def_pts_vs_opp_scored_pg": -2.63,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -352,8 +352,8 @@
       },
       "total_vs_close_pg": 5.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 11.38,
-       "def_pts_vs_opp_scored_pg": 4.6,
+       "off_pts_vs_opp_allowed_pg": 4.58,
+       "def_pts_vs_opp_scored_pg": 8.73,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -402,8 +402,8 @@
       },
       "total_vs_close_pg": -0.68,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.05,
-       "def_pts_vs_opp_scored_pg": 0.19,
+       "off_pts_vs_opp_allowed_pg": 0.77,
+       "def_pts_vs_opp_scored_pg": 3.83,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -443,8 +443,8 @@
       },
       "total_vs_close_pg": 22.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.15,
-       "def_pts_vs_opp_scored_pg": 13.33,
+       "off_pts_vs_opp_allowed_pg": 17.65,
+       "def_pts_vs_opp_scored_pg": 9.83,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -456,13 +456,6 @@
       "line_kind": "hypothetical_threshold",
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
-       {
-        "team_line": -11.5,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
        {
         "team_line": -10.5,
         "cover": 3,
@@ -485,13 +478,6 @@
         "n": 10
        },
        {
-        "team_line": -4.5,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": -3.5,
         "cover": 3,
         "fail": 7,
@@ -507,6 +493,13 @@
        },
        {
         "team_line": -1.5,
+        "cover": 5,
+        "fail": 5,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -0.5,
         "cover": 5,
         "fail": 5,
         "push": 0,
@@ -612,13 +605,6 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -11.5,
-        "cover": 3,
-        "fail": 10,
-        "push": 0,
-        "n": 13
-       },
-       {
         "team_line": -10.5,
         "cover": 3,
         "fail": 10,
@@ -640,13 +626,6 @@
         "n": 13
        },
        {
-        "team_line": -4.5,
-        "cover": 3,
-        "fail": 10,
-        "push": 0,
-        "n": 13
-       },
-       {
         "team_line": -3.5,
         "cover": 3,
         "fail": 10,
@@ -662,6 +641,13 @@
        },
        {
         "team_line": -1.5,
+        "cover": 5,
+        "fail": 8,
+        "push": 0,
+        "n": 13
+       },
+       {
+        "team_line": -0.5,
         "cover": 5,
         "fail": 8,
         "push": 0,
@@ -778,8 +764,8 @@
       "closing_total": 48.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": -6.45,
-      "adj_def": -2.79,
+      "adj_off": -8.29,
+      "adj_def": -3.29,
       "known_at_utc": "2026-10-04T21:30:00+00:00"
      },
      {
@@ -796,8 +782,8 @@
       "closing_total": 37.5,
       "ats": 1,
       "ou": -1,
-      "adj_off": 9.26,
-      "adj_def": -2.45,
+      "adj_off": -3.88,
+      "adj_def": 25.83,
       "known_at_utc": "2026-10-11T21:30:00+00:00"
      },
      {
@@ -832,8 +818,8 @@
       "closing_total": 42.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 6.74,
-      "adj_def": 4.85,
+      "adj_off": -9.3,
+      "adj_def": 10.33,
       "known_at_utc": "2026-10-25T21:30:00+00:00"
      },
      {
@@ -868,8 +854,8 @@
       "closing_total": 40.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 5.74,
-      "adj_def": 12.92,
+      "adj_off": -4.49,
+      "adj_def": 2.93,
       "known_at_utc": "2026-11-15T22:30:00+00:00"
      },
      {
@@ -904,8 +890,8 @@
       "closing_total": 47.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 8.19,
-      "adj_def": 11.27,
+      "adj_off": 0.04,
+      "adj_def": 0.75,
       "known_at_utc": "2026-11-29T22:30:00+00:00"
      },
      {
@@ -922,8 +908,8 @@
       "closing_total": 36.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": -9.64,
-      "adj_def": -9.14,
+      "adj_off": -9.42,
+      "adj_def": -15.28,
       "known_at_utc": "2026-12-07T05:50:00+00:00"
      },
      {
@@ -940,8 +926,8 @@
       "closing_total": 44.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": 26.81,
-      "adj_def": 14.14,
+      "adj_off": 9.14,
+      "adj_def": 26.81,
       "known_at_utc": "2026-12-13T22:30:00+00:00"
      }
     ]
@@ -1055,7 +1041,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -2.5,
+         "team_line": -2.0,
          "cover": 3,
          "fail": 2,
          "push": 0,
@@ -1185,7 +1171,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -2.5,
+         "team_line": -2.0,
          "cover": 7,
          "fail": 3,
          "push": 0,
@@ -1318,7 +1304,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -2.5,
+         "team_line": -2.0,
          "cover": 7,
          "fail": 6,
          "push": 0,
@@ -1581,7 +1567,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      -2.5
+      -2.0
      ],
      "total": [
       20.5
@@ -2356,7 +2342,7 @@
       "player_id": "00-0038608",
       "name": "Kayshon Boutte",
       "position": "WR",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "INA",
       "windows": {
        "last5": {
         "games_played": 2,
@@ -2705,7 +2691,7 @@
       "player_id": "00-0039405",
       "name": "Jawhar Jordan",
       "position": "RB",
-      "roster_status_latest": "DEV",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 1,
@@ -2798,85 +2784,6 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0039405",
-      "absent_name": "Jawhar Jordan",
-      "position": "RB",
-      "season_target_share": 0.049,
-      "season_carry_share": 0.346,
-      "games_with": 2,
-      "games_without": 11,
-      "games_without_ids": [
-       "2026_01_BUF_HOU",
-       "2026_02_CIN_HOU",
-       "2026_03_HOU_IND",
-       "2026_04_DAL_HOU",
-       "2026_05_HOU_TEN",
-       "2026_07_NYG_HOU",
-       "2026_09_HOU_LAC",
-       "2026_10_HOU_CLE",
-       "2026_11_IND_HOU",
-       "2026_12_BAL_HOU",
-       "2026_13_HOU_PIT"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0035685",
-        "name": "David Montgomery",
-        "position": "RB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.051,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.363
-       },
-       {
-        "player_id": "00-0040583",
-        "name": "Woody Marks",
-        "position": "RB",
-        "target_share_with": 0.099,
-        "target_share_without": 0.078,
-        "carry_share_with": 0.538,
-        "carry_share_without": 0.404
-       },
-       {
-        "player_id": "00-0039849",
-        "name": "Marvin Harrison Jr.",
-        "position": "WR",
-        "target_share_with": 0.148,
-        "target_share_without": 0.045,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038705",
-        "name": "Emari Demercado",
-        "position": "RB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.016,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.067
-       },
-       {
-        "player_id": "00-0039163",
-        "name": "C.J. Stroud",
-        "position": "QB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.058,
-        "carry_share_without": 0.115
-       },
-       {
-        "player_id": "00-0038977",
-        "name": "Tank Dell",
-        "position": "WR",
-        "target_share_with": 0.037,
-        "target_share_without": 0.078,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.011
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
-     },
-     {
       "absent_player_id": "00-0035685",
       "absent_name": "David Montgomery",
       "position": "RB",
@@ -2950,7 +2857,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T0944Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T2030Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3286,6 +3193,12 @@
       "roster_status": "RES"
      },
      {
+      "player": "Jake Hansen",
+      "position": "LB",
+      "season_def_snap_pct": 0.621,
+      "roster_status": "INA"
+     },
+     {
       "player": "Jake Hummel",
       "position": "LB",
       "season_def_snap_pct": 0.71,
@@ -3339,7 +3252,7 @@
   "JAX": {
    "side": "away",
    "opponent": "HOU",
-   "current_team_spread": 4.5,
+   "current_team_spread": 3.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -3379,8 +3292,8 @@
       },
       "total_vs_close_pg": 2.9,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 1.83,
-       "def_pts_vs_opp_scored_pg": -5.21,
+       "off_pts_vs_opp_allowed_pg": 5.41,
+       "def_pts_vs_opp_scored_pg": -1.28,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3428,8 +3341,8 @@
       },
       "total_vs_close_pg": 2.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 3.2,
-       "def_pts_vs_opp_scored_pg": -4.21,
+       "off_pts_vs_opp_allowed_pg": 5.32,
+       "def_pts_vs_opp_scored_pg": -2.97,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3480,8 +3393,8 @@
       },
       "total_vs_close_pg": 0.81,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.7,
-       "def_pts_vs_opp_scored_pg": -1.92,
+       "off_pts_vs_opp_allowed_pg": 4.42,
+       "def_pts_vs_opp_scored_pg": -1.63,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3528,8 +3441,8 @@
       },
       "total_vs_close_pg": 3.79,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 11.7,
-       "def_pts_vs_opp_scored_pg": 0.06,
+       "off_pts_vs_opp_allowed_pg": 4.93,
+       "def_pts_vs_opp_scored_pg": -0.63,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3573,8 +3486,8 @@
       },
       "total_vs_close_pg": -2.67,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 0.85,
-       "def_pts_vs_opp_scored_pg": -4.23,
+       "off_pts_vs_opp_allowed_pg": 3.84,
+       "def_pts_vs_opp_scored_pg": -2.79,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3617,8 +3530,8 @@
       },
       "total_vs_close_pg": 5.7,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.46,
-       "def_pts_vs_opp_scored_pg": -5.05,
+       "off_pts_vs_opp_allowed_pg": 6.13,
+       "def_pts_vs_opp_scored_pg": -4.29,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3661,8 +3574,8 @@
       },
       "total_vs_close_pg": -0.7,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 0.93,
-       "def_pts_vs_opp_scored_pg": -3.37,
+       "off_pts_vs_opp_allowed_pg": 4.51,
+       "def_pts_vs_opp_scored_pg": -1.64,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3710,8 +3623,8 @@
       },
       "total_vs_close_pg": 4.2,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 8.02,
-       "def_pts_vs_opp_scored_pg": -1.79,
+       "off_pts_vs_opp_allowed_pg": 5.89,
+       "def_pts_vs_opp_scored_pg": -0.47,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3752,8 +3665,8 @@
       },
       "total_vs_close_pg": -10.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 2.28,
-       "def_pts_vs_opp_scored_pg": -2.37,
+       "off_pts_vs_opp_allowed_pg": -0.48,
+       "def_pts_vs_opp_scored_pg": -5.49,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3808,6 +3721,13 @@
         "n": 10
        },
        {
+        "team_line": 0.5,
+        "cover": 7,
+        "fail": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
         "team_line": 1.5,
         "cover": 7,
         "fail": 3,
@@ -3829,13 +3749,6 @@
         "n": 10
        },
        {
-        "team_line": 4.5,
-        "cover": 8,
-        "fail": 2,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": 6.5,
         "cover": 9,
         "fail": 1,
@@ -3851,13 +3764,6 @@
        },
        {
         "team_line": 10.5,
-        "cover": 9,
-        "fail": 1,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": 11.5,
         "cover": 9,
         "fail": 1,
         "push": 0,
@@ -3963,6 +3869,13 @@
         "n": 13
        },
        {
+        "team_line": 0.5,
+        "cover": 9,
+        "fail": 4,
+        "push": 0,
+        "n": 13
+       },
+       {
         "team_line": 1.5,
         "cover": 9,
         "fail": 4,
@@ -3984,13 +3897,6 @@
         "n": 13
        },
        {
-        "team_line": 4.5,
-        "cover": 10,
-        "fail": 3,
-        "push": 0,
-        "n": 13
-       },
-       {
         "team_line": 6.5,
         "cover": 11,
         "fail": 2,
@@ -4006,13 +3912,6 @@
        },
        {
         "team_line": 10.5,
-        "cover": 12,
-        "fail": 1,
-        "push": 0,
-        "n": 13
-       },
-       {
-        "team_line": 11.5,
         "cover": 12,
         "fail": 1,
         "push": 0,
@@ -4087,8 +3986,8 @@
       "closing_total": 51.5,
       "ats": 1,
       "ou": -1,
-      "adj_off": -1.95,
-      "adj_def": 2.38,
+      "adj_off": 4.55,
+      "adj_def": -2.29,
       "known_at_utc": "2026-10-04T21:30:00+00:00"
      },
      {
@@ -4105,8 +4004,8 @@
       "closing_total": 41.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": -4.17,
-      "adj_def": -3.6,
+      "adj_off": -0.45,
+      "adj_def": -5.74,
       "known_at_utc": "2026-10-11T18:00:00+00:00"
      },
      {
@@ -4141,8 +4040,8 @@
       "closing_total": 45.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": 12.39,
-      "adj_def": -13.81,
+      "adj_off": 5.49,
+      "adj_def": -14.21,
       "known_at_utc": "2026-11-01T22:30:00+00:00"
      },
      {
@@ -4177,8 +4076,8 @@
       "closing_total": 45.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": -5.9,
-      "adj_def": -6.08,
+      "adj_off": 5.74,
+      "adj_def": 12.92,
       "known_at_utc": "2026-11-15T22:30:00+00:00"
      },
      {
@@ -4195,8 +4094,8 @@
       "closing_total": 45.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": -4.09,
-      "adj_def": 0.33,
+      "adj_off": 10.46,
+      "adj_def": -0.62,
       "known_at_utc": "2026-11-23T01:55:00+00:00"
      },
      {
@@ -4213,8 +4112,8 @@
       "closing_total": 47.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": 2.81,
-      "adj_def": -6.81,
+      "adj_off": 9.35,
+      "adj_def": -0.5,
       "known_at_utc": "2026-11-29T22:30:00+00:00"
      },
      {
@@ -4231,8 +4130,8 @@
       "closing_total": 42.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": 8.35,
-      "adj_def": -0.94,
+      "adj_off": -6.44,
+      "adj_def": -5.65,
       "known_at_utc": "2026-12-06T22:30:00+00:00"
      },
      {
@@ -4364,7 +4263,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 2.5,
+         "team_line": 2.0,
          "cover": 4,
          "fail": 1,
          "push": 0,
@@ -4494,7 +4393,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 2.5,
+         "team_line": 2.0,
          "cover": 7,
          "fail": 3,
          "push": 0,
@@ -4627,7 +4526,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 2.5,
+         "team_line": 2.0,
          "cover": 10,
          "fail": 3,
          "push": 0,
@@ -4890,7 +4789,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      2.5
+      2.0
      ],
      "total": [
       20.5
@@ -5759,7 +5658,7 @@
       "player_id": "00-0036971",
       "name": "Trevor Lawrence",
       "position": "QB",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "INA",
       "windows": {
        "last5": {
         "games_played": 5,
@@ -6133,7 +6032,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T0944Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T2030Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6520,10 +6419,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261220T0944Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261221T0038Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-20T09:44:47+00:00",
-    "sha256": "40d2db43009ab14306459bee97e5ea91d09ac2ebdd05b2cbab91b8484002d409",
+    "pulled_utc": "2026-12-21T00:38:53+00:00",
+    "sha256": "11653ece02991e90cffa4653a80ac5938655ee5efc9a6f7bc823dd5de2002bdd",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6599,76 +6498,7 @@
   }
  ],
  "recall": {
-  "state": "RESEARCH_ONLY",
-  "receipt_id": "fe6b724123b2a392920a34c98c7acbec71d1c4f15ed1bf19108218ce7a9a6bd0",
-  "as_of": "2026-12-20T13:09:36Z",
-  "degraded": [
-   "learning_freshness"
-  ],
-  "blockers": [],
-  "native_lessons": 47,
-  "external_lessons": [
-   {
-    "lesson_key": "intake:w14-postgame-hou-was",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme."
-   },
-   {
-    "lesson_key": "intake:w14-postgame-pit-jax",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme."
-   },
-   {
-    "lesson_key": "intake:wi-ats-last5-streak-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "A team's last-5 ATS record does not predict its next ATS result."
-   },
-   {
-    "lesson_key": "intake:wi-first-half-half-close-unbiased",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Half of the full-game closing total (rounded to 0.5) has been an unbiased first-half total reference."
-   },
-   {
-    "lesson_key": "intake:wi-h2-adjustment-persistence-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "A team's 'second-half adjustment' (2H margin minus 1H margin) does not persist to the next game."
-   },
-   {
-    "lesson_key": "intake:wi-implied-total-streak-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Beating the implied team total over the last 5 does not carry to the next game."
-   },
-   {
-    "lesson_key": "intake:wi-opp-adjusted-offense-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Last-5 opponent-adjusted scoring does not predict points vs the market-implied team total."
-   },
-   {
-    "lesson_key": "intake:wi-over-rate-hot-teams-regress",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Teams whose games went over 60%+ of the time so far this season go over LESS than the base rate next game."
-   },
-   {
-    "lesson_key": "intake:wi-q1-scoring-persistence-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Season-to-date first-quarter points do not predict next-game Q1 points beyond the implied team total."
-   },
-   {
-    "lesson_key": "intake:wi-q2-margin-persistence-null",
-    "mandatory": false,
-    "validation_status": "unvalidated_recall_only",
-    "summary": "Season-to-date second-quarter scoring margin does not predict the next game's Q2 margin beyond the closing spread."
-   }
-  ],
-  "weight_policy": "recall is context only; numeric weight 0 for every quarantined lesson"
+  "state": "NOT_APPLICABLE_POSTKICKOFF",
+  "note": "built after kickoff as a retro view; all data still cut at kickoff"
  }
 }

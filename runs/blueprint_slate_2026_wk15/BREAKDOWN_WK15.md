@@ -1,6 +1,6 @@
-# Week 15 Sunday slate breakdown (2026-12-17)
+# Week 15 Sunday slate breakdown (2026-12-21)
 
-Built 2026-12-16T22:41:11+00:00 from data through 2026-12-16T01:20:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-21T02:37:40+00:00 from data through 2026-12-20T22:30:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -8,45 +8,49 @@ Built 2026-12-16T22:41:11+00:00 from data through 2026-12-16T01:20:00+00:00 (eve
 
 **Book blend.** Where a FanDuel main line is saved, `blend` = 20% sim median + 80% line for receiving yards (15% / 25% for rushing / passing). Fit on weeks 6-9, scored once on weeks 10-13: receiving-yard MAE 22.00 vs the line's 22.16 (gain 0.17 yd, 90% CI 0.01-0.31). Rushing gain is not significant. Passing has only n=24. The sim on its own does not beat the line.
 
-## SF @ LAC
+## NE @ KC
 
-**Weather:** indoor; wind 0.0 mph, gust None mph, temperature low None F, precipitation chance None%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 20.0 mph, gust 31.1 mph, temperature low 58 F, precipitation chance 0%. Adjustment eligibility: existing_validated_wind_rule; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: LAC +10.5, total 50.5. Wind: 0.0 mph (indoor).
-- SF: sim points 21 / 27 / 34 (market implied 30.5), plays 56 / 60 / 65, 3rd-down conv 41%, three-and-out rate 20%.
-- LAC: sim points 10 / 14 / 21 (market implied 20.0), plays 48 / 52 / 57, 3rd-down conv 32%, three-and-out rate 28%.
+- Market: KC -10.5, total 37.5. Wind: 20.0 mph (NWS forecast).
+- NE: sim points 13 / 17 / 24 (market implied 13.5), plays 54 / 58 / 63, 3rd-down conv 33%, three-and-out rate 29%.
+  - Wind effect applied to NE passing: deep x0.87, yards/att x0.92 from 70 team-games.
+- KC: sim points 17 / 24 / 31 (market implied 24.0), plays 56 / 61 / 66, 3rd-down conv 37%, three-and-out rate 24%.
+  - Wind effect applied to KC passing: deep x0.87, yards/att x0.92 from 70 team-games.
 
 ### Trench, blitz and QB pressure battle
 
-- SF offense (B.Purdy): LAC is a 4-man front (5+ rushers 25%, 4-man sack/hit 14%, 74.9% zone / 49.9% two-high (Sharp snapshot)); B.Purdy (pocket, slow, 3.032s to throw) shreds the blitz. Sim: faces 5+ on 25% of dropbacks, sack/hit 13%, sacks 1 / 1 / 2.
-- LAC offense (J.Herbert): SF is a balanced front (5+ rushers 30%, 4-man sack/hit 15%, 83.5% zone / 42.9% two-high (Sharp snapshot)); J.Herbert (pocket, average, 2.877s to throw) shreds the blitz. Sim: faces 5+ on 30% of dropbacks, sack/hit 21%, sacks 2 / 3 / 5.
+- NE offense (T.DeVito): KC is a 4-man front (5+ rushers 26%, 4-man sack/hit 12%, 75.3% zone / 56.7% two-high (Sharp snapshot)); T.DeVito (pocket, average, 2.947s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 26% of dropbacks, sack/hit 14%, sacks 2 / 3 / 4.
+- KC offense (P.Mahomes): NE is a balanced front (5+ rushers 34%, 4-man sack/hit 13%, 67.8% zone / 48.1% two-high (Sharp snapshot)); P.Mahomes (pocket, average, 2.713s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 34% of dropbacks, sack/hit 16%, sacks 1 / 1 / 2.
 
 ### Spatial and route matchup edges
 
-- SF target zones in sim: L_SHORT 19%, R_SHORT 15%, L_INT 14%, M_SHORT 12%. Short/behind-LOS share of throws under stress 58%.
-- LAC target zones in sim: R_SHORT 21%, L_SHORT 13%, R_INT 12%, L_INT 10%. Short/behind-LOS share of throws under stress 58%.
+- NE target zones in sim: R_SHORT 23%, L_SHORT 18%, L_BLOS 12%, R_INT 9%. Short/behind-LOS share of throws under stress 64%.
+- KC target zones in sim: R_SHORT 20%, L_SHORT 14%, R_BLOS 13%, M_SHORT 11%. Short/behind-LOS share of throws under stress 66%.
 
 ### Player projections and takeaways
 
 | Player | Pos | Line (P25 / P50 / P75) | Season avg | FanDuel line -> blend | Tags | Why |
 |---|---|---|---|---|---|---|
-| J.Herbert (LAC) | QB | pass 170 / 211 / 257; rush 0 / 0 / 2 | 192.667 |  |  | Usage-driven: no matchup edge fired. |
-| O.Hampton (LAC) | RB | rush 30 / 45 / 64; rec 0 / 5 / 14 | 58.769 |  | SCRIPT_LIMITED (unproven) | LAC is a +10.5 underdog; trailing scripts cut early-down rushing; carries move to passes. |
-| L.McConkey (LAC) | WR | rec yds 14 / 29 / 50; catches 1 / 2 / 3 | 53.3 |  |  | Usage-driven: no matchup edge fired. |
-| T.Harris (LAC) | WR | rec yds 9 / 23 / 42; catches 1 / 2 / 3 | 40.182 |  |  | Usage-driven: no matchup edge fired. |
-| K.Vidal (LAC) | RB | rush 5 / 12 / 21; rec 0 / 9 / 19 | 24.111 |  |  | Usage-driven: no matchup edge fired. |
-| Q.Johnston (LAC) | WR | rec yds 4 / 19 / 38; catches 1 / 1 / 2 | 37.667 |  |  | Usage-driven: no matchup edge fired. |
-| K.Lambert-Smith (LAC) | WR | rec yds 2 / 18 / 35; catches 1 / 1 / 2 | 26.5 |  |  | Usage-driven: no matchup edge fired. |
-| D.Njoku (LAC) | TE | rec yds 3 / 14 / 27; catches 1 / 1 / 2 | 25.0 |  |  | Usage-driven: no matchup edge fired. |
-| K.Mitchell (LAC) | RB | rush 0 / 2 / 8; rec 0 / 8 / 20 | 15.417 |  |  | Usage-driven: no matchup edge fired. |
-| B.Purdy (SF) | QB | pass 229 / 269 / 310; rush 0 / 0 / 1 | 262.417 |  |  | Usage-driven: no matchup edge fired. |
-| C.McCaffrey (SF) | RB | rush 40 / 58 / 81; rec 17 / 30 / 46 | 60.538 |  | BREAKOUT_SPOT (unproven) | SF is a -10.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
-| M.Evans (SF) | WR | rec yds 23 / 43 / 69; catches 2 / 3 / 4 | 64.0 |  |  | Usage-driven: no matchup edge fired. |
-| D.Samuel (SF) | WR | rec yds 13 / 26 / 44; catches 2 / 3 / 4 | 38.222 |  |  | Usage-driven: no matchup edge fired. |
-| G.Kittle (SF) | TE | rec yds 20 / 37 / 58; catches 2 / 3 / 4 | 55.692 |  |  | Usage-driven: no matchup edge fired. |
-| K.Black (SF) | RB | rush 10 / 20 / 33; rec 0 / 0 / 11 | 34.538 |  |  | Usage-driven: no matchup edge fired. |
+| P.Mahomes (KC) | QB | pass 219 / 258 / 305; rush 0 / 0 / 2 | 264.692 |  | WEATHER_CAPPED (unproven) | forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.871 (n=70). |
+| K.Walker (KC) | RB | rush 38 / 56 / 76; rec 12 / 24 / 39 | 99.1 |  | BREAKOUT_SPOT (unproven) | KC is a -10.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
+| E.Johnson (KC) | RB | rush 17 / 28 / 43; rec 6 / 17 / 30 | 30.077 |  | BREAKOUT_SPOT (unproven) | KC is a -10.5 favourite; leading scripts add 4th-quarter clock-killing carries. |
+| T.Kelce (KC) | TE | rec yds 28 / 47 / 70; catches 3 / 4 / 5 | 59.308 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| R.Rice (KC) | WR | rec yds 21 / 37 / 58; catches 2 / 3 / 4 | 52.3 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| X.Worthy (KC) | WR | rec yds 15 / 33 / 54; catches 2 / 3 / 4 | 28.538 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| N.Gray (KC) | TE | rec yds 5 / 16 / 29; catches 1 / 2 / 3 | 22.231 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| J.Ott (KC) | RB | rush 4 / 9 / 17; rec 0 / 0 / 0 | 15.5 |  |  | Usage-driven: no matchup edge fired. |
+| T.DeVito (NE) | QB | pass 186 / 229 / 270; rush 0 / 0 / 7 | 124.667 |  | WEATHER_CAPPED (unproven) | forecast wind 20 mph; historical team-games in this wind: yards/attempt x0.916, deep share x0.871 (n=70). |
+| R.Stevenson (NE) | RB | rush 29 / 45 / 63; rec 13 / 25 / 41 | 49.077 |  | SCRIPT_LIMITED (unproven) | NE is a +10.5 underdog; trailing scripts cut early-down rushing; carries move to passes. |
+| M.Hollins (NE) | WR | rec yds 21 / 38 / 60; catches 2 / 3 / 5 | 42.333 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| D.Douglas (NE) | WR | rec yds 14 / 30 / 50; catches 2 / 3 / 4 | 44.846 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| R.Doubs (NE) | WR | rec yds 9 / 24 / 43; catches 1 / 2 / 3 | 43.0 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| H.Henry (NE) | TE | rec yds 12 / 25 / 42; catches 2 / 3 / 4 | 38.231 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| C.Kiner (NE) | RB | rush 12 / 21 / 34; rec 0 / 0 / 0 | 27.0 |  |  | Usage-driven: no matchup edge fired. |
+| E.Raridon (NE) | TE | rec yds 8 / 20 / 35; catches 1 / 2 / 3 | 32.818 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
+| E.Chism (NE) | WR | rec yds 4 / 14 / 27; catches 1 / 1 / 2 | 20.0 |  | WEATHER_CAPPED (unproven) | Usage-driven: no matchup edge fired. |
 
 ## What this system cannot see
 

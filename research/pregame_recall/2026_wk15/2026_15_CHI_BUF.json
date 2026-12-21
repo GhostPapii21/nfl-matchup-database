@@ -94,15 +94,6 @@
     },
     {
      "role": "TE1",
-     "name": "Colston Loveland",
-     "prior_target_share": 0.149,
-     "prior_rec_avg": 36.1,
-     "prior_rush_avg": 0.0,
-     "new": false,
-     "roster_week": 15
-    },
-    {
-     "role": "TE2",
      "name": "Sam Roush",
      "prior_target_share": 0.039,
      "prior_rec_avg": 16.8,
@@ -111,16 +102,7 @@
      "roster_week": 15
     },
     {
-     "role": "TE3",
-     "name": "Stephen Carlson",
-     "prior_target_share": 0.022,
-     "prior_rec_avg": 13.3,
-     "prior_rush_avg": 0.0,
-     "new": false,
-     "roster_week": 15
-    },
-    {
-     "role": "TE4",
+     "role": "TE2",
      "name": "Qadir Ismail",
      "prior_target_share": 0.002,
      "prior_rec_avg": 0.0,
@@ -129,11 +111,29 @@
      "roster_week": 15
     },
     {
+     "role": "TE3",
+     "name": "Hayden Large",
+     "prior_target_share": 0.0,
+     "prior_rec_avg": NaN,
+     "prior_rush_avg": NaN,
+     "new": true,
+     "roster_week": 15
+    },
+    {
      "role": "RB1",
      "name": "D'Andre Swift",
      "prior_target_share": 0.098,
      "prior_rec_avg": 22.2,
      "prior_rush_avg": 60.6,
+     "new": false,
+     "roster_week": 15
+    },
+    {
+     "role": "RB2",
+     "name": "Kyle Monangai",
+     "prior_target_share": 0.027,
+     "prior_rec_avg": 9.5,
+     "prior_rush_avg": 61.8,
      "new": false,
      "roster_week": 15
     }
@@ -582,15 +582,6 @@
     },
     {
      "role": "WR5",
-     "name": "Skyler Bell",
-     "prior_target_share": 0.011,
-     "prior_rec_avg": 0.0,
-     "prior_rush_avg": 0.0,
-     "new": false,
-     "roster_week": 15
-    },
-    {
-     "role": "WR6",
      "name": "Greg Dortch",
      "prior_target_share": 0.003,
      "prior_rec_avg": 0.0,
@@ -626,11 +617,20 @@
      "roster_week": 15
     },
     {
-     "role": "TE4",
-     "name": "Keleki Latu",
-     "prior_target_share": 0.013,
-     "prior_rec_avg": 27.5,
-     "prior_rush_avg": 0.0,
+     "role": "RB1",
+     "name": "James Cook",
+     "prior_target_share": 0.073,
+     "prior_rec_avg": 11.7,
+     "prior_rush_avg": 102.0,
+     "new": false,
+     "roster_week": 15
+    },
+    {
+     "role": "RB2",
+     "name": "Ty Johnson",
+     "prior_target_share": 0.084,
+     "prior_rec_avg": 26.5,
+     "prior_rush_avg": 1.8,
      "new": false,
      "roster_week": 15
     }
@@ -1194,20 +1194,192 @@
     ]
    },
    "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w15-sat-chi-buf-team-period-market-disagreement",
+   "teams": [
+    "CHI",
+    "BUF"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-19T14:21:54Z",
+   "claim": "Treat Buffalo-Chicago high market total as a separate question from winner, and test drive efficiency, red-zone defense, weather, RB combined production and receiver redistribution. Do not conflate Q2 winner with halftime leader.",
+   "verified_finding": "CHI last five 5-0 outright, 2-3 ATS; BUF 4-1 outright, FreeOdds ATS 2-1-2 (other closing line feeds differ); CHI Q2 2-3 and halftime 4-1; BUF Q2 2-3 and halftime 3-2. CHI actual game totals 52,36,74,34,51; BUF 77,50,23,35,43. Market BUF -3 total 56.5. Dec 16 matchup_pair 49.8 total with BUF +2 mean margin; independent 55.6 total, BUF +2.6. Prior Cook breakout and Shakir/Kincaid/Moore, Odunze/Burden redistribution are hypotheses, not validated individual edges. Cross-check: Covers records BUF 4-1 ATS, using -2.5 vs KC and -16.5 vs MIA, whereas FreeOdds lists both pushes; Statsbench records 3-1-1. Exact historical line provenance must be retained.",
+   "caveats": "Historical totals are descriptive; opponent adjustment and inactives required. Public snapshots differ by book/time. No native 100k execution receipt here; no numerical weights or forecast changes.",
+   "evidence": {
+    "last_five": {
+     "CHI": {
+      "rows": [
+       {
+        "vs": "MIA",
+        "pf": 29,
+        "pa": 23,
+        "total": 52,
+        "margin": 6,
+        "q2": -1,
+        "half": 6
+       },
+       {
+        "vs": "JAX",
+        "pf": 27,
+        "pa": 9,
+        "total": 36,
+        "margin": 18,
+        "q2": 7,
+        "half": 1
+       },
+       {
+        "vs": "DET",
+        "pf": 39,
+        "pa": 35,
+        "total": 74,
+        "margin": 4,
+        "q2": -6,
+        "half": -9
+       },
+       {
+        "vs": "NO",
+        "pf": 21,
+        "pa": 13,
+        "total": 34,
+        "margin": 8,
+        "q2": 3,
+        "half": 6
+       },
+       {
+        "vs": "TB",
+        "pf": 27,
+        "pa": 24,
+        "total": 51,
+        "margin": 3,
+        "q2": -3,
+        "half": 11
+       }
+      ],
+      "avgPF": 28.6,
+      "avgPA": 20.8,
+      "avgTotal": 49.4,
+      "q2": [
+       2,
+       3,
+       0
+      ],
+      "half": [
+       4,
+       1,
+       0
+      ]
+     },
+     "BUF": {
+      "rows": [
+       {
+        "vs": "GB",
+        "pf": 40,
+        "pa": 37,
+        "total": 77,
+        "margin": 3,
+        "q2": -14,
+        "half": -10
+       },
+       {
+        "vs": "NE",
+        "pf": 24,
+        "pa": 26,
+        "total": 50,
+        "margin": -2,
+        "q2": -10,
+        "half": -10
+       },
+       {
+        "vs": "KC",
+        "pf": 13,
+        "pa": 10,
+        "total": 23,
+        "margin": 3,
+        "q2": 4,
+        "half": 4
+       },
+       {
+        "vs": "MIA",
+        "pf": 26,
+        "pa": 9,
+        "total": 35,
+        "margin": 17,
+        "q2": 8,
+        "half": 14
+       },
+       {
+        "vs": "NYJ",
+        "pf": 31,
+        "pa": 12,
+        "total": 43,
+        "margin": 19,
+        "q2": -3,
+        "half": 4
+       }
+      ],
+      "avgPF": 26.8,
+      "avgPA": 18.8,
+      "avgTotal": 45.6,
+      "q2": [
+       2,
+       3,
+       0
+      ],
+      "half": [
+       3,
+       2,
+       0
+      ]
+     }
+    },
+    "sources": [
+     "https://freeodds.com/nfl/2026-12-19/chicago-at-buffalo/",
+     "https://www.sportsbettingterminal.com/odds/nfl/chicago-bears-vs-buffalo-bills-2026-12-19",
+     "pregame/packets/2026_15_CHI_BUF/brief.md",
+     "DraftKings official scores feed, retrieved 2026-12-19",
+     "https://www.covers.com/sport/football/nfl/matchup/380119",
+     "https://blog.statsbench.com/bears-vs-bills-prediction-props-2026-12-19/"
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week15_saturday_research_20261219.json"
+  },
+  {
+   "id": "w15-sat-market-ladder-research-requirement",
+   "teams": [
+    "SEA",
+    "PHI",
+    "CHI",
+    "BUF"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-19T14:21:54Z",
+   "claim": "For future pregame market audits retain timestamped, book-specific exact-line quotes, \u00b110 and \u00b115 yard thresholds, integer reception ladders \u00b11 and \u00b12, main and alternative spread/total, Q2 winner/spread and first-half winner, distinguishing unquoted thresholds from listed odds.",
+   "verified_finding": "The currently inspected tools/autonomous_engine_adapters.py reads existing SIM receipts from a directory and only audits two-sided book quotes; tools/run_autonomous_research.sh creates an empty sim directory then calls the adapter, and does not itself invoke SIM V7. This can yield a successful learning run without fresh simulations. Render 2026-12-19 12:00:48\u201312:08:49 UTC successful run crn-dcao8a2vcj2c73al8ut0-29961360 logged market_games=2, books betmgm/draftkings/fanduel/pinnacle, football status MISSING_SIM for both games, projection_ready=false.",
+   "caveats": "Check actual deployed commit and receipt before asserting current execution; no production weight. Preserve chronology and official-inactives gate; do not invent missing prices.",
+   "evidence": {
+    "paths": [
+     "tools/autonomous_engine_adapters.py",
+     "tools/run_autonomous_research.sh",
+     "engines/matchup_recall.py"
+    ],
+    "render_run": "crn-dcao8a2vcj2c73al8ut0-29961360"
+   },
+   "source_file": "research/learning_memory/research_intake/week15_saturday_research_20261219.json"
   }
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-16T22:41:43Z",
-  "memory_snapshot_id": "18ca6663345474c0",
+  "recalled_at": "2026-12-21T02:38:37Z",
+  "memory_snapshot_id": "a43f5f70f0e44e8d",
   "kickoff_utc": "2026-12-20T01:20:00+00:00",
-  "intake_cutoff_utc": "2026-12-16T22:41:43.795078+00:00",
+  "intake_cutoff_utc": "2026-12-20T01:20:00+00:00",
   "cards_as_of_week": 14,
   "reliance_as_of_week": 14,
   "evidence_cutoff": "games before week 15",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 2,
+  "intake_notes": 4,
   "numeric_adjustments_applied": 0
  }
 }
