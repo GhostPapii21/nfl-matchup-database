@@ -4,13 +4,13 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 73.6 | 14.9 | 51.1 | 59.4 |
-| WR2 | 53.2 | 25.2 | 57.3 | 41.8 |
+| WR1 | 73.6 | 14.9 | 51.1 | 59.3 |
+| WR2 | 53.2 | 25.2 | 57.3 | 41.9 |
 | WR3 | 24.8 | -10.4 | 39.5 | 25.9 |
 | TE1 | 39.6 | 12.9 | 33.5 | 33.6 |
 | TE2 | 12.4 | 2.0 | 18.1 | 12.8 |
 | RB1 | 14.6 | 0.5 | 18.9 | 18.1 |
-| RB2 | 15.4 | -11.2 | 10.2 | 9.5 |
+| RB2 | 15.4 | -11.2 | 10.2 | 9.4 |
 
 RB room last 5: 63.6 rush + 30.0 rec = 93.6 per game (5 games).
 
@@ -75,6 +75,6 @@ RB room last 5: 63.6 rush + 30.0 rec = 93.6 per game (5 games).
 - wk11 DEN: top-2 61 yds (-6.0), rest 164 (+14.5), rest share 73% vs usual 69%, best other Evan Engram (74), longest 36
 - wk12 CLE: top-2 132 yds (+54.9), rest 138 (-50.7), rest share 51% vs usual 71%, best other Harold Fannin Jr. (52), longest 24
 - wk14 LAC: top-2 196 yds (+114.7), rest 76 (-39.6), rest share 28% vs usual 59%, best other David Njoku (24), longest 19
-- wk15 DEN: top-2 40 yds (-26.3), rest 286 (+79.6), rest share 88% vs usual 76%, best other Pat Bryant (84), longest 32
+- wk15 DEN: top-2 40 yds (-26.3), rest 286 (+85.4), rest share 88% vs usual 75%, best other Pat Bryant (84), longest 32
 
 Third read (best of WR3/TE1/TE2) over own norm in 3 of last 5: leak=False.

@@ -4,13 +4,13 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 42.4 | -12.9 | 56.9 | 59.4 |
-| WR2 | 21.6 | -5.6 | 30.3 | 41.8 |
-| WR3 | 11.2 | -11.6 | 16.6 | 25.9 |
+| WR1 | 42.4 | -12.9 | 56.9 | 59.3 |
+| WR2 | 21.6 | -5.6 | 30.3 | 41.9 |
+| WR3 | 11.2 | -6.1 | 16.6 | 25.9 |
 | TE1 | 31.8 | -9.9 | 43.6 | 33.6 |
 | TE2 | 18.2 | -4.8 | 14.0 | 12.8 |
 | RB1 | 38.2 | 9.7 | 25.9 | 18.1 |
-| RB2 | 4.2 | -5.8 | 12.6 | 9.5 |
+| RB2 | 4.2 | -5.8 | 12.6 | 9.4 |
 
 RB room last 5: 95.4 rush + 42.4 rec = 137.8 per game (5 games).
 
@@ -30,13 +30,13 @@ RB room last 5: 95.4 rush + 42.4 rec = 137.8 per game (5 games).
 - wk15 LV Jalen Nailor: 0/0 for 0 rec (own avg 14.4, -14.4 vs norm, longest 0)
 - counterexamples: wk14 NYJ Adonai Mitchell -51 vs own norm; wk15 LV Jalen Nailor -14 vs own norm
 
-**WR3 (no leak)**: over own norm in 1/5, mean -11.6. Longest-play share 0.93, top opponent {'team': 'PIT', 'share': 0.66}.
+**WR3 (no leak)**: over own norm in 1/5, mean -6.1. Longest-play share 0.93, top opponent {'team': 'PIT', 'share': 0.66}.
 - wk11 LV Cody White: 0/0 for 0 rec (own avg 16.8, -16.8 vs norm, longest 0)
 - wk12 PIT Roman Wilson: 1/1 for 37 rec (own avg 38.5, -1.5 vs norm, longest 37)
 - wk13 MIA Kevin Coleman Jr.: 2/3 for 19 rec (own avg 8.8, +10.2 vs norm, longest 15)
 - wk14 NYJ Isaiah Williams: 0/0 for 0 rec (own avg 19.8, -19.8 vs norm, longest 0)
-- wk15 LV Jack Bech: 0/0 for 0 rec (own avg 30.3, -30.3 vs norm, longest 0)
-- counterexamples: wk11 LV Cody White -17 vs own norm; wk12 PIT Roman Wilson -2 vs own norm; wk14 NYJ Isaiah Williams -20 vs own norm; wk15 LV Jack Bech -30 vs own norm
+- wk15 LV Malik Benson: 0/0 for 0 rec (own avg 2.4, -2.4 vs norm, longest 0)
+- counterexamples: wk11 LV Cody White -17 vs own norm; wk12 PIT Roman Wilson -2 vs own norm; wk14 NYJ Isaiah Williams -20 vs own norm; wk15 LV Malik Benson -2 vs own norm
 
 **TE1 (no leak)**: over own norm in 2/5, mean -9.9. Longest-play share 0.56, top opponent {'team': 'LV', 'share': 0.72}.
 - wk11 LV Michael Mayer: 1/4 for 4 rec (own avg 40.4, -36.4 vs norm, longest 4)
@@ -75,6 +75,6 @@ RB room last 5: 95.4 rush + 42.4 rec = 137.8 per game (5 games).
 - wk12 PIT: top-2 94 yds (+14.6), rest 48 (-189.6), rest share 34% vs usual 75%, best other Roman Wilson (37), longest 37
 - wk13 MIA: top-2 103 yds (+29.2), rest 59 (-52.3), rest share 36% vs usual 60%, best other Greg Dulcich (20), longest 15
 - wk14 NYJ: top-2 47 yds (-75.0), rest 124 (-96.6), rest share 73% vs usual 64%, best other Mason Taylor (54), longest 32
-- wk15 LV: top-2 10 yds (-58.2), rest 214 (-41.4), rest share 96% vs usual 79%, best other Brock Bowers (110), longest 51
+- wk15 LV: top-2 10 yds (-58.2), rest 214 (-11.1), rest share 96% vs usual 77%, best other Brock Bowers (110), longest 51
 
 Third read (best of WR3/TE1/TE2) over own norm in 4 of last 5: leak=True.

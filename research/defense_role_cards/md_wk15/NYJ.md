@@ -4,13 +4,13 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 41.6 | -4.3 | 33.6 | 59.4 |
-| WR2 | 21.2 | -12.4 | 32.8 | 41.8 |
+| WR1 | 41.6 | -4.3 | 33.6 | 59.3 |
+| WR2 | 21.2 | -12.4 | 32.8 | 41.9 |
 | WR3 | 61.8 | 21.5 | 39.0 | 25.9 |
 | TE1 | 40.8 | 3.2 | 44.4 | 33.6 |
 | TE2 | 16.8 | 3.5 | 13.3 | 12.8 |
 | RB1 | 11.6 | -1.8 | 18.2 | 18.1 |
-| RB2 | 16.6 | -1.9 | 8.8 | 9.5 |
+| RB2 | 16.6 | -1.9 | 8.8 | 9.4 |
 
 RB room last 5: 86.2 rush + 28.2 rec = 114.4 per game (5 games).
 
@@ -75,6 +75,6 @@ RB room last 5: 86.2 rush + 28.2 rec = 114.4 per game (5 games).
 - wk11 LAC: top-2 37 yds (-39.7), rest 94 (-76.2), rest share 72% vs usual 69%, best other Ladd McConkey (37), longest 15
 - wk12 MIA: top-2 62 yds (-37.7), rest 156 (+31.9), rest share 72% vs usual 55%, best other Ollie Gordon II (48), longest 38
 - wk14 DEN: top-2 72 yds (+6.3), rest 242 (+48.9), rest share 77% vs usual 75%, best other Pat Bryant (79), longest 37
-- wk15 ARI: top-2 106 yds (+38.0), rest 185 (+24.1), rest share 64% vs usual 70%, best other Reggie Virgil (79), longest 51
+- wk15 ARI: top-2 106 yds (+38.0), rest 185 (+35.6), rest share 64% vs usual 69%, best other Reggie Virgil (79), longest 51
 
 Third read (best of WR3/TE1/TE2) over own norm in 4 of last 5: leak=True.

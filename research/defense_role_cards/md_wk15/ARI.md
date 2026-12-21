@@ -4,13 +4,13 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 64.4 | 12.7 | 62.2 | 59.4 |
-| WR2 | 37.2 | -4.2 | 38.9 | 41.8 |
+| WR1 | 64.4 | 12.7 | 62.2 | 59.3 |
+| WR2 | 37.2 | -4.2 | 38.9 | 41.9 |
 | WR3 | 20.4 | -7.7 | 24.8 | 25.9 |
 | TE1 | 33.4 | 0.5 | 35.7 | 33.6 |
 | TE2 | 15.8 | 0.2 | 8.7 | 12.8 |
 | RB1 | 13.6 | -4.3 | 14.2 | 18.1 |
-| RB2 | 6.4 | -5.6 | 8.9 | 9.5 |
+| RB2 | 6.4 | -5.6 | 8.9 | 9.4 |
 
 RB room last 5: 104.6 rush + 20.0 rec = 124.6 per game (5 games).
 
@@ -75,6 +75,6 @@ RB room last 5: 104.6 rush + 20.0 rec = 124.6 per game (5 games).
 - wk11 KC: top-2 91 yds (-2.2), rest 233 (+16.0), rest share 72% vs usual 70%, best other Travis Kelce (74), longest 26
 - wk12 WAS: top-2 98 yds (+5.3), rest 62 (-104.2), rest share 39% vs usual 64%, best other Chig Okonkwo (28), longest 18
 - wk13 PHI: top-2 81 yds (-44.1), rest 74 (-12.8), rest share 48% vs usual 41%, best other Darius Cooper (30), longest 21
-- wk15 NYJ: top-2 126 yds (+11.6), rest 177 (-52.3), rest share 58% vs usual 67%, best other Jeremy Ruckert (49), longest 41
+- wk15 NYJ: top-2 126 yds (+11.6), rest 177 (-29.2), rest share 58% vs usual 64%, best other Jeremy Ruckert (49), longest 41
 
 Third read (best of WR3/TE1/TE2) over own norm in 3 of last 5: leak=False.

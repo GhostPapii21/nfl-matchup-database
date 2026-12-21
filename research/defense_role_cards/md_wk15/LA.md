@@ -4,13 +4,13 @@ Roles are set before each game from prior target share (not the box score). `vs 
 
 | Role | last-5 yds/g | vs norm | season yds/g | league yds/g |
 |---|---|---|---|---|
-| WR1 | 26.6 | -34.3 | 36.3 | 59.4 |
-| WR2 | 64.4 | 11.6 | 42.5 | 41.8 |
+| WR1 | 26.6 | -34.3 | 36.3 | 59.3 |
+| WR2 | 64.4 | 11.6 | 42.5 | 41.9 |
 | WR3 | 20.0 | -10.0 | 29.5 | 25.9 |
 | TE1 | 24.0 | -23.7 | 29.1 | 33.6 |
-| TE2 | 4.2 | -14.4 | 9.9 | 12.8 |
+| TE2 | 4.2 | -13.2 | 9.9 | 12.8 |
 | RB1 | 19.2 | -1.7 | 17.6 | 18.1 |
-| RB2 | 11.4 | 2.0 | 17.4 | 9.5 |
+| RB2 | 11.4 | 2.0 | 17.4 | 9.4 |
 
 RB room last 5: 60.4 rush + 30.6 rec = 91.0 per game (5 games).
 
@@ -46,13 +46,13 @@ RB room last 5: 60.4 rush + 30.6 rec = 91.0 per game (5 games).
 - wk15 DAL Brevyn Spann-Ford: 1/2 for 25 rec (own avg 16.8, +8.2 vs norm, longest 25)
 - counterexamples: wk10 ARI Trey McBride -29 vs own norm; wk12 GB Tucker Kraft -13 vs own norm; wk13 KC Travis Kelce -46 vs own norm; wk14 SF George Kittle -39 vs own norm
 
-**TE2 (no leak)**: over own norm in 0/5, mean -14.4. Longest-play share 0.71, top opponent {'team': 'KC', 'share': 1.0}.
+**TE2 (no leak)**: over own norm in 0/5, mean -13.2. Longest-play share 0.71, top opponent {'team': 'KC', 'share': 1.0}.
 - wk10 ARI Elijah Higgins: 0/0 for 0 rec (own avg 23.1, -23.1 vs norm, longest 0)
 - wk12 GB Jonnu Smith: 0/0 for 0 rec (own avg 23.5, -23.5 vs norm, longest 0)
 - wk13 KC Noah Gray: 2/3 for 21 rec (own avg 21.3, -0.3 vs norm, longest 15)
 - wk14 SF Luke Farrell: 0/0 for 0 rec (own avg 7.9, -7.9 vs norm, longest 0)
-- wk15 DAL Jake Ferguson: 0/0 for 0 rec (own avg 17.0, -17.0 vs norm, longest 0)
-- counterexamples: wk10 ARI Elijah Higgins -23 vs own norm; wk12 GB Jonnu Smith -24 vs own norm; wk13 KC Noah Gray -0 vs own norm; wk14 SF Luke Farrell -8 vs own norm; wk15 DAL Jake Ferguson -17 vs own norm
+- wk15 DAL Luke Schoonmaker: 0/0 for 0 rec (own avg 11.2, -11.2 vs norm, longest 0)
+- counterexamples: wk10 ARI Elijah Higgins -23 vs own norm; wk12 GB Jonnu Smith -24 vs own norm; wk13 KC Noah Gray -0 vs own norm; wk14 SF Luke Farrell -8 vs own norm; wk15 DAL Luke Schoonmaker -11 vs own norm
 
 **RB1 (no leak)**: over own norm in 1/5, mean -17.3. Longest-play share None, top opponent {'team': 'SF', 'share': 0.34}.
 - wk10 ARI Tyler Allgeier: 0/1 for 0 rec, 14 rush (own avg 14.2, -41.2 vs norm, longest 5)
@@ -75,6 +75,6 @@ RB room last 5: 60.4 rush + 30.6 rec = 91.0 per game (5 games).
 - wk12 GB: top-2 104 yds (-72.9), rest 94 (-54.2), rest share 47% vs usual 46%, best other Tucker Kraft (24), longest 19
 - wk13 KC: top-2 107 yds (+22.5), rest 208 (-10.9), rest share 66% vs usual 72%, best other Josh Downs (86), longest 27
 - wk14 SF: top-2 98 yds (-4.1), rest 119 (-140.9), rest share 55% vs usual 72%, best other Christian McCaffrey (37), longest 30
-- wk15 DAL: top-2 111 yds (-64.7), rest 70 (-108.4), rest share 39% vs usual 50%, best other Ryan Flournoy (32), longest 25
+- wk15 DAL: top-2 111 yds (-64.7), rest 70 (-81.9), rest share 39% vs usual 46%, best other Ryan Flournoy (32), longest 25
 
 Third read (best of WR3/TE1/TE2) over own norm in 2 of last 5: leak=False.
