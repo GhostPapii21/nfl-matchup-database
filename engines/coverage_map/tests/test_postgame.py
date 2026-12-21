@@ -48,7 +48,7 @@ def test_expectation_uses_earlier_weeks_only():
     S = {"pbp": p, "q": M.targets(p, {"w1": "WR"}), "osnaps": pd.DataFrame({"receiver_player_id": ["w1"] * 7, "week": range(1, 8), "offense_pct": 0.9})}
     assert G.prior_to(S, 3) is None
     k = G.prior_to(S, 7)
-    assert k["dz_all"].loc[("BBB", "short_left"), "yds_pg"] == 10 and k["lg"]["short_left"] == 10 and k["rec"].yds["w1"] == 20 / 2
+    assert k["dz_all"].loc[("BBB", "short_left"), "yds_pg"] == 10 and k["lg"]["short_left"] == 10 and k["rec"].yds["w1"] == 20      # both games that week, and never week 7
 
 
 def test_notes_pass_the_intake_rules_and_do_not_churn(tmp_path, monkeypatch):
