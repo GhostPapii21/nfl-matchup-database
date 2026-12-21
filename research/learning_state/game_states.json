@@ -4007,7 +4007,13 @@
    "espn_id": "401873127",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:33Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:33Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4034,38 +4040,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:05Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:05Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4093,6 +4139,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4100,7 +4151,13 @@
    "espn_id": "401873128",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4127,38 +4184,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:05Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:05Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4186,6 +4283,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4323,7 +4425,13 @@
    "espn_id": "401873129",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4350,38 +4458,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:05Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:05Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4409,6 +4557,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4416,7 +4569,13 @@
    "espn_id": "401873130",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4443,38 +4602,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:05Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4502,14 +4701,32 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
   "2026_15_DAL_LA": {
    "espn_id": "401873136",
-   "espn_status": "STATUS_IN_PROGRESS",
+   "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-21T03:54:23Z",
+   "final_source": "espn_scoreboard",
+   "gamebook": {
+    "at": "2026-12-21T03:55:33Z",
+    "attempts": 1,
+    "status": "INGESTED"
    },
    "history": [
     {
@@ -4517,17 +4734,151 @@
      "from": "GAME_SCHEDULED",
      "note": "",
      "to": "GAME_IN_PROGRESS"
+    },
+    {
+     "at": "2026-12-21T03:54:23Z",
+     "from": "GAME_IN_PROGRESS",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-21T03:54:23Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-21T03:54:31Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T21:25Z",
-   "state": "GAME_IN_PROGRESS",
-   "steps": {}
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
+     "tail": [
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:54:23Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:54:31Z",
+     "ok": true,
+     "tail": [
+      "pre-game reads: {}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj', 'provisional'])",
+      "2026_15_ATL_WAS: no eligible live reads",
+      "2026_15_BAL_PIT: no eligible live reads",
+      "2026_15_CIN_CAR: no eligible live reads",
+      "2026_15_CLE_NYG: no eligible live reads",
+      "2026_15_DAL_LA: no eligible live reads",
+      "2026_15_DEN_LV: no eligible live reads",
+      "2026_15_IND_TEN: no eligible live reads",
+      "2026_15_JAX_HOU: no eligible live reads",
+      "2026_15_MIA_GB: no eligible live reads",
+      "2026_15_NO_TB: no eligible live reads",
+      "2026_15_NYJ_ARI: no eligible live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
   },
   "2026_15_DEN_LV": {
    "espn_id": "401873137",
-   "espn_status": "STATUS_IN_PROGRESS",
+   "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
+   },
+   "final_detected_at": "2026-12-21T03:54:23Z",
+   "final_source": "espn_scoreboard",
+   "gamebook": {
+    "at": "2026-12-21T03:55:33Z",
+    "attempts": 1,
+    "status": "INGESTED"
    },
    "history": [
     {
@@ -4535,28 +4886,162 @@
      "from": "GAME_SCHEDULED",
      "note": "",
      "to": "GAME_IN_PROGRESS"
+    },
+    {
+     "at": "2026-12-21T03:54:23Z",
+     "from": "GAME_IN_PROGRESS",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-21T03:54:23Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-21T03:54:31Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:23Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T21:25Z",
-   "state": "GAME_IN_PROGRESS",
-   "steps": {}
+   "state": "STATS_LEARNING_COMPLETE",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
+     "tail": [
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:54:23Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:54:31Z",
+     "ok": true,
+     "tail": [
+      "pre-game reads: {}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj', 'provisional'])",
+      "2026_15_ATL_WAS: no eligible live reads",
+      "2026_15_BAL_PIT: no eligible live reads",
+      "2026_15_CIN_CAR: no eligible live reads",
+      "2026_15_CLE_NYG: no eligible live reads",
+      "2026_15_DAL_LA: no eligible live reads",
+      "2026_15_DEN_LV: no eligible live reads",
+      "2026_15_IND_TEN: no eligible live reads",
+      "2026_15_JAX_HOU: no eligible live reads",
+      "2026_15_MIA_GB: no eligible live reads",
+      "2026_15_NO_TB: no eligible live reads",
+      "2026_15_NYJ_ARI: no eligible live reads"
+     ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
+    }
+   }
   },
   "2026_15_DET_MIN": {
    "espn_id": "401873138",
-   "espn_status": "STATUS_SCHEDULED",
+   "espn_status": "STATUS_IN_PROGRESS",
    "film": {
     "status": "NOT_STARTED"
    },
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-21T03:54:23Z",
+     "from": "GAME_SCHEDULED",
+     "note": "",
+     "to": "GAME_IN_PROGRESS"
+    }
+   ],
    "kickoff": "2026-12-21T01:20Z",
-   "state": "GAME_SCHEDULED",
+   "state": "GAME_IN_PROGRESS",
    "steps": {}
   },
   "2026_15_IND_TEN": {
    "espn_id": "401873131",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4583,38 +5068,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:24Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:23Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4642,6 +5167,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4649,7 +5179,13 @@
    "espn_id": "401873132",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4676,38 +5212,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:24Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:24Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4735,6 +5311,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4742,7 +5323,13 @@
    "espn_id": "401873133",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4769,38 +5356,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:24Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:34Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:24Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4828,6 +5455,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4846,7 +5478,13 @@
    "espn_id": "401873134",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:34Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:34Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4873,38 +5511,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:24Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:35Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T18:00Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:24Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -4932,6 +5610,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:35Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -4939,7 +5622,13 @@
    "espn_id": "401873135",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "status": "NOT_STARTED"
+    "checked_at": "2026-12-21T03:55:35Z",
+    "missing": [
+     "GEMINI_API_KEY",
+     "YOUTUBE_API_KEY"
+    ],
+    "next_retry_at": "2026-12-21T09:55:35Z",
+    "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-21T00:20:29Z",
    "final_source": "espn_scoreboard",
@@ -4966,38 +5655,78 @@
      "from": "OFFICIAL_RESULTS_INGESTED",
      "note": "",
      "to": "PROJECTIONS_GRADED"
+    },
+    {
+     "at": "2026-12-21T03:55:06Z",
+     "from": "PROJECTIONS_GRADED",
+     "note": "",
+     "to": "BREAKDOWN_WRITTEN"
+    },
+    {
+     "at": "2026-12-21T03:55:24Z",
+     "from": "BREAKDOWN_WRITTEN",
+     "note": "",
+     "to": "MEMORY_UPDATED"
+    },
+    {
+     "at": "2026-12-21T03:55:35Z",
+     "from": "MEMORY_UPDATED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-20T21:05Z",
-   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
-   "next_retry_at": "2026-12-21T00:31:00Z",
-   "state": "PROJECTIONS_GRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
-     "attempts": 1,
-     "last_at": "2026-12-21T00:21:00Z",
-     "ok": false,
+     "attempts": 2,
+     "last_at": "2026-12-21T03:55:06Z",
+     "ok": true,
      "tail": [
-      "Traceback (most recent call last):",
-      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
-      "  File \"<frozen runpy>\", line 88, in _run_code",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
-      "    raise SystemExit(main())",
-      "                     ^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
-      "    b = breakdown(gid, pbp, lines, ftn)",
-      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
-      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
-      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
-      "    return self._getitem_axis(maybe_callable, axis=axis)",
-      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
-      "    self._validate_integer(key, axis)",
-      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
-      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
-      "IndexError: single positional indexer is out-of-bounds"
+      "2026_15_ATL_WAS: 3 ceiling/breakout games, QB shut down: none",
+      "2026_15_BAL_PIT: 0 ceiling/breakout games, QB shut down: ['J.Brissett', 'M.Rudolph']",
+      "2026_15_CIN_CAR: 6 ceiling/breakout games, QB shut down: none",
+      "2026_15_CLE_NYG: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DAL_LA: 4 ceiling/breakout games, QB shut down: none",
+      "2026_15_DEN_LV: 5 ceiling/breakout games, QB shut down: none",
+      "2026_15_IND_TEN: 2 ceiling/breakout games, QB shut down: ['A.Richardson']",
+      "2026_15_JAX_HOU: 0 ceiling/breakout games, QB shut down: ['C.Stroud', 'Q.Ewers']",
+      "2026_15_MIA_GB: 2 ceiling/breakout games, QB shut down: ['M.Willis']",
+      "2026_15_NO_TB: 3 ceiling/breakout games, QB shut down: ['B.Mayfield']",
+      "2026_15_NYJ_ARI: 2 ceiling/breakout games, QB shut down: ['K.Slovis']"
+     ]
+    },
+    "MEMORY_UPDATED": {
+     "attempts": 1,
+     "last_at": "2026-12-21T03:55:24Z",
+     "ok": true,
+     "tail": [
+      "role cards as of week 15: 32 defenses, 18 leak flags",
+      "  ARI WR1 +12.7",
+      "  ATL RB2 +25.6",
+      "  CAR RB1 +23.9",
+      "  CAR WR1 +61.3",
+      "  CHI WR1 +33.7",
+      "  CIN TE1 +19.0",
+      "  CLE WR1 +29.4",
+      "  DAL RB2 +35.9",
+      "  IND WR2 +28.5",
+      "  LAC RB1 +27.3",
+      "  LV WR1 +14.9",
+      "  LV WR2 +25.2",
+      "  MIN WR1 +15.4",
+      "  NE WR1 +32.6",
+      "  NYG RB1 +19.0",
+      "  NYJ WR3 +21.5",
+      "  PHI RB1 +20.0",
+      "  TB WR2 +44.7",
+      "usage reliance as of week 15: 32 teams; multi-TD games this week:",
+      "  DAL D.Prescott 3 TD (3 rush, 0 rec) vs LA",
+      "  BUF D.Moore 2 TD (0 rush, 2 rec) vs CHI",
+      "  CAR C.Hubbard 2 TD (2 rush, 0 rec) vs CIN",
+      "  CAR T.McMillan 2 TD (0 rush, 2 rec) vs CIN",
+      "  NO A.Estime 2 TD (2 rush, 0 rec) vs TB",
+      "  TB S.Tucker 2 TD (2 rush, 0 rec) vs NO"
      ]
     },
     "OFFICIAL_RESULTS_INGESTED": {
@@ -5025,6 +5754,11 @@
       "2026_15_NO_TB: no eligible live reads",
       "2026_15_NYJ_ARI: no eligible live reads"
      ]
+    },
+    "RECEIPT_WRITTEN": {
+     "last_at": "2026-12-21T03:55:35Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
+     "ok": true
     }
    }
   },
@@ -6088,6 +6822,29 @@
     "2026_15_NYJ_ARI",
     "2026_15_SEA_PHI",
     "2026_15_SF_LAC"
+   ],
+   "week": 15
+  },
+  {
+   "at": "2026-12-21T03:54:23Z",
+   "espn": true,
+   "new_final": [
+    "2026_15_DEN_LV",
+    "2026_15_DAL_LA"
+   ],
+   "owner": "github:50724104153:2553",
+   "todo": [
+    "2026_15_ATL_WAS",
+    "2026_15_BAL_PIT",
+    "2026_15_CIN_CAR",
+    "2026_15_CLE_NYG",
+    "2026_15_DAL_LA",
+    "2026_15_DEN_LV",
+    "2026_15_IND_TEN",
+    "2026_15_JAX_HOU",
+    "2026_15_MIA_GB",
+    "2026_15_NO_TB",
+    "2026_15_NYJ_ARI"
    ],
    "week": 15
   }
