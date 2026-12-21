@@ -1,26 +1,48 @@
 # Data Gaps — latest Phase 10 source run
 
-Run: 2026-12-07T12:57:34.045568+00:00
+Run: 2026-12-21T12:57:35.243571+00:00
 
 All source families are checked independently. Historical/stale evidence is retained but cannot satisfy current mandatory checks.
 
 | Source | Fetch | Parsed observations | Freshness | Gaps |
 | --- | --- | --- | --- | --- |
-| espn_win_rates | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| sharp_position | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| sharp_scheme | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| sharp_tendencies | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| sharp_advanced | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
+| espn_win_rates | OK | 144 | STALE | FRESHNESS_STALE; PARTIAL_LEADERBOARD; REQUESTED_COLUMNS_MISSING |
+| sharp_position | OK | 160 | STALE | FRESHNESS_STALE |
+| sharp_scheme | OK | 128 | STALE | FRESHNESS_STALE |
+| sharp_tendencies | OK | 128 | STALE | FRESHNESS_STALE |
+| sharp_advanced | OK | 84 | STALE | FRESHNESS_STALE; GAME_ID_UNRESOLVED; GAME_ID_UNRESOLVED; REQUESTED_COLUMNS_MISSING |
 | raiders_cb | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| statrankings_explosive_rate | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| statrankings_explosive_count | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| statrankings_adot | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| statrankings_perimeter | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
-| hashtag_discovery | FETCH_ERROR | 0 | UNKNOWN | FETCH_ERROR |
+| statrankings_explosive_rate | OK | 5 | FRESH | PARTIAL_PAID_METRICS |
+| statrankings_explosive_count | OK | 5 | FRESH | PARTIAL_PAID_METRICS |
+| statrankings_adot | OK | 5 | FRESH | PARTIAL_PAID_METRICS |
+| statrankings_perimeter | OK | 5 | FRESH | PARTIAL_PAID_METRICS |
+| hashtag_discovery | OK | 0 | UNKNOWN | FRESHNESS_UNKNOWN; DISCOVERY_ONLY |
 
 Detailed gap records and raw snapshot paths are in external_sources_status.json and SQLite external_gaps. No-source and missing metric cells remain INSUFFICIENT DATA.
 
 Latest provider snapshots and original masters are separate. The profile links label season aggregates as scouting context, not game measurements. Full Phases 1–10 green-card readiness is not certified by this pipeline.
+
+## Weekly audit — December 21, 2026
+
+ESPN's scoreboard for December 20 lists all 12 Sunday games as final, with no postponement. The registered ESPN win-rate article identifies its sample as through Week 14. All four Sharp pages and ESPN exceed 48 hours. Sharp positional headers separately identify YPT Allowed Outside and YPT Allowed Slot. Lower YPT allowed indicates stronger coverage. Two Sharp advanced-box identity gaps remain.
+
+Four StatRankings public CB tables supplied 20 new observations. Their page timestamps are within 48 hours, but the game cutoff and sample denominators are unverified; the explosive-rate page contains a last-loaded-results warning. Treat these as partial season observations; Week 15 coverage cannot be certified. Raiders Rundown returned HTTP 429. Hashtag remains discovery-only. No new official ESPN canonical URL was identified.
+
+Verified all raw hashes, all new observation IDs in SQLite, and unique IDs across the 10,787-line MASTER. There are 640 new profile links and no season-only observation marked as a measured game. The profile export contains 320 cards. Individual coverage assignments remain unmeasured. Ten collector tests passed.
+
+Scoreboard: https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261220
+
+## Weekly source audit — 2026-12-14
+
+Official NFL schedule review confirms all 13 Sunday, December 13 Week 14 games are final. It lists Steelers at Jaguars for Monday, December 14 at 8:15 PM ET; no Sunday postponement is listed.
+
+The Phase 10 collector was run at 2026-12-14 13:05 UTC across all six source families. Every registered fetch failed DNS resolution; all 32 roster identity requests failed for the same reason. It produced zero new observations and zero new profile links. SQLite integrity remained `ok`, `profiles_with_external` contains 10,686 rows, `external_observations_MASTER.jsonl` remains at 10,123 rows, and original MASTER files were unchanged. `external_sources_status.json` records those per-source errors.
+
+Browser rediscovery found Sharp positional coverage, coverage schemes, defensive tendencies, and advanced box-score pages readable with visible December 8 updates; the advanced box-score page still identifies Week 13. These snapshots exceed the 48-hour freshness threshold, so no values were ingested. Headers remain YPT Allowed WR/TE/RB/Outside/Slot; Man/Zone/Middle Closed/Open; Blitz/Light Box/Heavy Box/Sub Package; advanced box columns include EPA/play, success rate, explosive plays, pressure rate allowed, and points/drive. ESPN still returned a JavaScript/robot challenge, so no new canonical ESPN URL was verified and the registry was not changed.
+
+Individual defender sources remain unavailable or stale: Raiders Rundown was inaccessible; StatRankings CB pages displayed stale cached results with “Couldn’t update” notices (CB YPT date metadata also conflicts across retrievals); Hashtag Football was updated November 30 and visibly covers Weeks 1–12, with tackles/playmakers only. No browser output was saved as a raw source snapshot, so these checks are discovery/freshness metadata only; no CB values, coverage assignments, or player-level claims were normalized. Detailed evidence is in `external_browser_audit_2026-12-14.json`.
+
+## Prior public audit history (preserved)
 
 ## Audit notes — 2026-11-30
 
