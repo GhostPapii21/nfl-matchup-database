@@ -1,6 +1,6 @@
 # Week 15 Sunday slate breakdown (2026-12-21)
 
-Built 2026-12-21T15:08:40+00:00 from data through 2026-12-21T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-21T22:34:29+00:00 from data through 2026-12-21T05:50:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -10,14 +10,14 @@ Built 2026-12-21T15:08:40+00:00 from data through 2026-12-21T05:50:00+00:00 (eve
 
 ## NE @ KC
 
-**Weather:** NWS forecast; wind 20.0 mph, gust 31.1 mph, temperature low 59 F, precipitation chance 0%. Adjustment eligibility: existing_validated_wind_rule; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 20.0 mph, gust 34.5 mph, temperature low 56 F, precipitation chance 0%. Adjustment eligibility: existing_validated_wind_rule; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: KC -10.5, total 37.5. Wind: 20.0 mph (NWS forecast).
-- NE: sim points 13 / 17 / 23 (market implied 13.5), plays 54 / 58 / 63, 3rd-down conv 34%, three-and-out rate 29%.
+- Market: KC -10.5, total 36.5. Wind: 20.0 mph (NWS forecast).
+- NE: sim points 13 / 17 / 23 (market implied 13.0), plays 54 / 58 / 63, 3rd-down conv 34%, three-and-out rate 29%.
   - Wind effect applied to NE passing: deep x0.87, yards/att x0.92 from 70 team-games.
-- KC: sim points 17 / 24 / 30 (market implied 24.0), plays 57 / 61 / 66, 3rd-down conv 37%, three-and-out rate 24%.
+- KC: sim points 17 / 24 / 30 (market implied 23.5), plays 57 / 61 / 66, 3rd-down conv 37%, three-and-out rate 24%.
   - Wind effect applied to KC passing: deep x0.87, yards/att x0.92 from 70 team-games.
 
 ### Trench, blitz and QB pressure battle
