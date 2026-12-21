@@ -924,10 +924,12 @@ def main(argv=None):
     s.add_argument("--game", default="2026_12_NO_CIN")
     a = ap.parse_args(argv)
     if a.cmd == "smoke":
+        # Pin as_of: it feeds input_hash, so two unpinned runs always differed by wall-clock time only.
+        pinned = datetime.now(timezone.utc).isoformat()
         d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
-                           ghost6_recall_mode="audit")
+                           ghost6_recall_mode="audit", as_of=pinned)
         d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
-                           ghost6_recall_mode="audit")
+                           ghost6_recall_mode="audit", as_of=pinned)
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1

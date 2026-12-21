@@ -122,3 +122,31 @@ def draw_integrity(X: dict, ctxs: dict) -> dict:
                                    "violations":violations})
     return {"status":"PASS" if not errors else "REFUSED",
             "observations_checked":checked,"failures":errors}
+
+
+def distribution_calibration_eligibility(artifact: dict | None, engine: str, run_features,
+                                         *, kickoff_utc: str | None = None) -> dict:
+    """Distribution component only (CRPS/coverage vs actual outcomes). Separate from the market-probability
+    component, which still requires verified pregame sportsbook lines through calibration_eligibility().
+    The map must come from the same engine version AND the same active feature signature as the run."""
+    a = artifact or {}
+    reasons = []
+    if not artifact:
+        reasons.append("NO_CALIBRATION_ARTIFACT")
+    if a.get("engine") != engine:
+        reasons.append("ENGINE_VERSION_MISMATCH")
+    if not run_features or set(a.get("feature_signature") or []) != set(run_features):
+        reasons.append("FEATURE_SIGNATURE_MISSING_OR_MISMATCH")
+    if a.get("distribution_status") != "VALIDATED":
+        reasons.append("DISTRIBUTION_NOT_VALIDATED_ON_HOLDOUT")
+    if (a.get("holdout_scorecard") or {}).get("markets_significantly_worse"):
+        reasons.append("SOME_MARKET_SIGNIFICANTLY_WORSE")
+    if kickoff_utc and a.get("as_of"):
+        try:
+            if datetime.fromisoformat(a["as_of"].replace("Z", "+00:00")) >= datetime.fromisoformat(
+                    kickoff_utc.replace("Z", "+00:00")):
+                reasons.append("AFTER_KICKOFF_CALIBRATION")
+        except (TypeError, ValueError):
+            reasons.append("CALIBRATION_TIME_UNPARSEABLE")
+    return {"schema": "sim-v7-distribution-calibration-eligibility/1", "eligible": not reasons,
+            "reasons": reasons, "market_probability_status": a.get("market_probability_status", "UNKNOWN")}
