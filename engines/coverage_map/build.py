@@ -1,6 +1,7 @@
 """Build the defensive zone coverage map page.
 
-    python -m engines.coverage_map.build --week 16 --also 2026_15_NE_KC --out runs/coverage_map/index.html
+    python -m engines.coverage_map.build --week 16 --also 2026_15_NE_KC --plug runs/coverage_map/plug.json \
+        --out runs/coverage_map/index.html
 
 Pulls fresh public data into --work (nflverse play-by-play, rosters, depth charts, injuries, PFR coverage charting and
 schedule; Sharp Football's free team tables), then writes one self-contained page. Pass --no-fetch to reuse --work.
@@ -21,7 +22,9 @@ import pandas as pd
 
 from pregame.coverage_rates import NAME2AB, UA, _Table
 
+from . import brief as B
 from . import model as M
+from . import plug as P
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -84,13 +87,13 @@ def label(players: list[dict]) -> None:
         p["short"] = l if len(twins) == 1 else f"{p['name'].split()[0]} {l}" if same_initial else f"{p['name'][0]}. {l}"
 
 
-def depth_now(work: Path, roster: pd.DataFrame, inj: pd.DataFrame) -> pd.DataFrame:
+def depth_now(work: Path, roster: pd.DataFrame, inj: pd.DataFrame, back: set = frozenset()) -> pd.DataFrame:
     """Latest depth chart without anyone off the active roster or ruled out / doubtful on the latest report."""
     d = pd.read_parquet(work / "depth.parquet")
     d = d[d.dt == d.groupby("team").dt.transform("max")]
     active = set(roster[roster.status.isin(["ACT", "INA"])].gsis_id)
     out = set(inj[inj.report_status.isin(OUT_STATUS)].gsis_id)
-    d = d[d.gsis_id.isin(active - out)]
+    d = d[d.gsis_id.isin((active - out) | back)]
     return d.sort_values(["team", "pos_grp", "pos_abb", "pos_rank"])
 
 
@@ -114,22 +117,29 @@ CIRCLE = {"LDE": "DE", "RDE": "DE", "LDT": "DT", "RDT": "DT", "NT": "DT", "WLB":
           "LILB": "LB", "RILB": "LB", "LCB": "CB", "RCB": "CB", "NB": "CB", "FS": "S", "SS": "S"}
 
 
-def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame) -> dict:
+def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame, forced: dict) -> dict:
     d = depth[(depth.team == team) & depth.pos_grp.str.contains("Base")]
     front = d.pos_grp.iloc[0].replace("Base ", "").replace(" D", "")
-    players, used = {}, set()
-    for slot in d.sort_values("pos_slot").pos_abb.unique():
-        for r in d[d.pos_abb == slot].sort_values("pos_rank").itertuples():
-            if r.gsis_id in used:
-                continue
-            used.add(r.gsis_id)
-            p = {"name": r.player_name, "pos": CIRCLE[slot], "no": jersey.get(r.gsis_id), "slot": slot}
-            if r.gsis_id in ds.index:
-                s = ds.loc[r.gsis_id]
-                p |= {"g": int(s.g), "tgt": int(s.tgt), "rec": int(s.rec), "yds": int(s.yds), "td": int(s.td),
-                      "ypg": round(s.yds / s.g, 1), "rpg": round(s.rec / s.g, 1), "share": round(float(s.share), 3)}
-            players[slot] = p
-            break
+    slots = list(d.sort_values("pos_slot").pos_abb.unique())
+    bad = set(forced) - set(slots)
+    if bad:
+        raise P.PlugError(f"{team} defense has no spot {sorted(bad)}; use {slots}")
+    players, used = {}, {i for i, _ in forced.values()}
+    for slot in slots:
+        listed = [(r.gsis_id, r.player_name) for r in d[d.pos_abb == slot].sort_values("pos_rank").itertuples() if r.gsis_id not in used]
+        if slot not in forced and not listed:                   # everyone listed is out or used: next man at the same position
+            listed = [(r.gsis_id, r.player_name) for r in d[d.pos_abb.map(CIRCLE) == CIRCLE[slot]].sort_values("pos_rank").itertuples()
+                      if r.gsis_id not in used]
+        if slot not in forced and not listed:
+            raise P.PlugError(f"{team} has nobody left for {slot}; name one under teams.{team}.defense")
+        pid, name = forced.get(slot) or listed[0]
+        used.add(pid)
+        p = {"name": name, "pos": CIRCLE[slot], "no": jersey.get(pid), "slot": slot}
+        if pid in ds.index:
+            s = ds.loc[pid]
+            p |= {"g": int(s.g), "tgt": int(s.tgt), "rec": int(s.rec), "yds": int(s.yds), "td": int(s.td),
+                  "ypg": round(s.yds / s.g, 1), "rpg": round(s.rec / s.g, 1), "share": round(float(s.share), 3)}
+        players[slot] = p
     label(list(players.values()))
     return {"front": front, "players": players}
 
@@ -146,22 +156,24 @@ def stars(defenses: dict) -> float:
     return round(cut, 1)
 
 
-def offense_side(team: str, depth: pd.DataFrame, jersey: dict, rec: pd.DataFrame, packages: dict) -> dict:
+def offense_side(team: str, depth: pd.DataFrame, jersey: dict, rec: pd.DataFrame, packages: dict, forced: dict) -> dict:
     d = depth[(depth.team == team) & depth.pos_grp.isin(["3WR 1TE"])]
 
+    taken = {i for i, _ in forced.values()}
+
+    def person(pid, name, pos):
+        p = {"pid": pid, "name": name, "pos": pos, "no": jersey.get(pid)}
+        if pid in rec.index:
+            s = rec.loc[pid]
+            side = lambda w: float(s[[z for z in M.ZONES if z.endswith(w)]].sum())
+            p |= {"ypg": round(s.yds, 1), "rpg": round(s.rec, 1), "tpg": round(s.tgt, 1), "yds5": round(s.yds5, 1),
+                  "rec5": round(s.rec5, 1), "tgt5": round(s.tgt5, 1), "snap2": None if pd.isna(s.snap2) else round(float(s.snap2), 2),
+                  "left": side("left"), "right": side("right"), "adot": float(s.adot)}
+        return p
+
     def top(pos, n):
-        out = []
-        for r in d[d.pos_abb == pos].sort_values("pos_rank").drop_duplicates("gsis_id").head(n).itertuples():
-            p = {"pid": r.gsis_id, "name": r.player_name, "pos": pos, "no": jersey.get(r.gsis_id)}
-            if r.gsis_id in rec.index:
-                s = rec.loc[r.gsis_id]
-                p |= {"ypg": round(s.yds, 1), "rpg": round(s.rec, 1), "tpg": round(s.tgt, 1), "yds5": round(s.yds5, 1),
-                      "rec5": round(s.rec5, 1), "tgt5": round(s.tgt5, 1), "snap2": None if pd.isna(s.snap2) else round(float(s.snap2), 2),
-                      "left": float(s[[z for z in M.ZONES if z.endswith("left")]].sum()),
-                      "adot": float(s.adot),
-                      "right": float(s[[z for z in M.ZONES if z.endswith("right")]].sum())}
-            out.append(p)
-        return out
+        rows = d[(d.pos_abb == pos) & ~d.gsis_id.isin(taken)].sort_values("pos_rank").drop_duplicates("gsis_id").head(n)
+        return [person(r.gsis_id, r.player_name, pos) for r in rows.itertuples()]
 
     wr, te, rb, qb, fb = top("WR", 3), top("TE", 3), top("RB", 2), top("QB", 1), top("FB", 1)
     if len(wr) == 3:                                    # slot = shortest average target; no public alignment data for 2026
@@ -175,38 +187,33 @@ def offense_side(team: str, depth: pd.DataFrame, jersey: dict, rec: pd.DataFrame
         pl["FB"] = fb[0]
     if qb:
         pl["QB"] = qb[0]
+    if forced:                                          # named spots win; everyone else fills the rest in chart order
+        for group in (["X", "Z", "SLOT"], ["TE1", "TE2", "TE3"], ["RB1", "RB2"], ["FB"], ["QB"]):
+            rest = [pl[k] for k in group if k in pl]
+            for k in group:
+                if k in forced:
+                    pl[k] = person(*forced[k], k.rstrip("123") if k[:2] in ("TE", "RB", "QB", "FB") else "WR")
+                elif rest:
+                    pl[k] = rest.pop(0)
+                else:
+                    pl.pop(k, None)
     label(list(pl.values()))
     pk = {k: packages[k] for k in ("11", "12", "13", "21", "22") if packages.get(k, 0) >= 0.05}
     return {"players": pl, "packages": pk}
 
 
-def zone_words(z: str) -> str:
-    d, s = z.split("_")
-    return f"{'behind the line' if d == 'behind' else d} {s}"
-
-
-def make_picks(off: dict, o: str, dteam: str, rec: pd.DataFrame, dz, dp) -> dict:
-    ids = {p["pid"]: p for k, p in off["players"].items() if p["pos"] in M.POS}
-    r = rec.loc[[i for i in ids if i in rec.index]]
-    s = M.score(r, dz, dp, dteam)
+def matchup(off: dict, dteam: str, rec: pd.DataFrame, dz, dp) -> dict:
+    """Every regular on one offense against one defense: {lineup key: [multiplier, best zone index, share of his targets there]},
+    plus the keys of the breakout candidate (b) and the edge (e)."""
+    keys = {p["pid"]: k for k, p in off["players"].items() if p["pos"] in M.POS}
+    s = M.score(rec.loc[[i for i in keys if i in rec.index]], dz, dp, dteam)
     edge, brk = M.picks(s)
-    z = dz[(dz.defteam == dteam) & (dz.p == "ALL")].set_index("zone")
-    pr = dp[dp.defteam == dteam].set_index("pos")
-    out = {}
-    for k, pid in (("breakout", brk), ("edge", edge)):
-        if pid is None:
-            continue
-        x = s.loc[pid]
-        bz = z.loc[x.best_zone]
-        out[k] = {"name": ids[pid]["name"], "team": o, "pos": x.pos, "mult": round(float(x.mult), 2), "yds5": round(x.yds5, 1),
-                  "tgt5": round(x.tgt5, 1), "tgt3": round(x.tgt3, 1), "tgt": round(x.tgt, 1),
-                  "zone": zone_words(x.best_zone), "zone_id": x.best_zone, "zone_share": round(float(x[x.best_zone]), 2), "snap2": round(float(x.snap2), 2),
-                  "zone_rank": int(bz["rank"]), "zone_yds": round(bz.yds_pg, 1), "pos_rank": int(pr.loc[x.pos, "yds_pg_rank"]),
-                  "pos_yds": round(pr.loc[x.pos, "yds_pg"], 1)}
-    return out
+    return {"b": keys.get(brk), "e": keys.get(edge),
+            "m": {keys[i]: [round(float(x.mult), 3), M.ZONES.index(x.best_zone), round(float(x[x.best_zone]), 2)]
+                  for i, x in s.iterrows() if x.tgt5 >= 1}}
 
 
-def build(work: Path, season: int, week: int, also: list[str]) -> dict:
+def build(work: Path, season: int, week: int, also: list[str], plug: dict | None = None) -> dict:
     pbp = pd.read_parquet(work / "pbp.parquet", columns=M.PBP_COLS)
     ro = pd.read_parquet(work / "roster.parquet").dropna(subset=["gsis_id"]).sort_values("week")
     pos = dict(zip(ro.gsis_id, ro.position))
@@ -214,7 +221,8 @@ def build(work: Path, season: int, week: int, also: list[str]) -> dict:
     jersey = {k: int(v) for k, v in zip(now.gsis_id, now.jersey_number) if pd.notna(v)}
     inj = pd.read_parquet(work / "inj.parquet")
     inj = inj[(inj.game_type == "REG") & (inj.week == inj.week.max())]
-    depth = depth_now(work, now, inj)
+    plug = P.resolve(plug or {}, now)
+    depth = P.apply_out(depth_now(work, now, inj, plug["in"]), plug)
     q = M.targets(pbp, pos)
     g = M.games_played(pbp)
     dz, dp, rec = M.defense_zones(q, g), M.defense_positions(q, g), M.receivers(q, M.offense_snaps(pd.read_parquet(work / "snaps.parquet"), id_map()))
@@ -231,7 +239,7 @@ def build(work: Path, season: int, week: int, also: list[str]) -> dict:
 
     defenses, offenses = {}, {}
     for t in sorted(g.index):
-        d = defense_side(t, depth, jersey, ds)
+        d = defense_side(t, depth, jersey, ds, plug["defense"].get(t, {}))
         z = dz[dz.defteam == t]
         d["zones"] = {p: {r.zone: [round(r.yds_pg, 1), round(r.rec_pg, 1), int(r.rank), round(r.share, 3), round(r.heat, 3), int(r.tgt)]
                           for r in z[z.p == p].itertuples()} for p in ["ALL"] + M.POS}
@@ -243,20 +251,20 @@ def build(work: Path, season: int, week: int, also: list[str]) -> dict:
                        "sub": float(fr.loc[t, [c for c in fr if "sub" in c][0]])}
         d["games"] = int(g[t])
         defenses[t] = d
-        offenses[t] = offense_side(t, depth, jersey, rec, pers[t]["personnel"]["packages"])
+        offenses[t] = offense_side(t, depth, jersey, rec, pers[t]["personnel"]["packages"], plug["offense"].get(t, {}))
     cut = stars(defenses)
     sched = pd.read_csv(work / "games.csv", low_memory=False)
     sched = sched[(sched.season == season) & ((sched.week == week) | sched.game_id.isin(also))].sort_values(["gameday", "gametime"])
     games = []
     for r in sched.itertuples():
-        games.append({"id": r.game_id, "away": r.away_team, "home": r.home_team, "week": int(r.week), "day": r.weekday[:3], "date": r.gameday, "time": r.gametime,
-                      "picks": {r.home_team: make_picks(offenses[r.away_team], r.away_team, r.home_team, rec, dz, dp),
-                                r.away_team: make_picks(offenses[r.home_team], r.home_team, r.away_team, rec, dz, dp)}})
+        games.append({"id": r.game_id, "away": r.away_team, "home": r.home_team, "week": int(r.week), "day": r.weekday[:3], "date": r.gameday, "time": r.gametime})
+    picks = {d: {o: matchup(offenses[o], d, rec, dz, dp) for o in offenses if o != d} for d in defenses}
+    reads = P.attach_reads(plug, offenses, defenses)
     for o in offenses.values():
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 
@@ -282,16 +290,21 @@ def main():
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--week", type=int, required=True)
     ap.add_argument("--also", nargs="*", default=[], help="extra game ids to put first, such as tonight's game")
+    ap.add_argument("--plug", type=Path, help="depth-chart changes and AI reads (see AI_GUIDE.md)")
     ap.add_argument("--work", type=Path, default=Path("/tmp/coverage_map_work"))
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if not a.no_fetch:
         fetch(a.work, a.season)
-    data = build(a.work, a.season, a.week, a.also)
+    data = build(a.work, a.season, a.week, a.also, P.load(a.plug))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(render(data))
     (a.out.parent / "data.json").write_text(json.dumps(data, indent=1))
+    n = B.write(data, a.out.parent / "briefs")
+    for c in data["plug"]["changes"]:
+        print("plugged in:", c)
+    print(f"{n} briefs in {a.out.parent / 'briefs'}")
     print(f"{a.out}: {len(data['games'])} games, through week {data['through_week']}, star cut {data['star_cut']} yds/g")
 
 

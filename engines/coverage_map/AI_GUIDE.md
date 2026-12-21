@@ -1,0 +1,36 @@
+# Using the coverage map as an AI
+
+1. Build once: `python -m engines.coverage_map.build --week <W> [--also <game_id>] --out runs/coverage_map/index.html`.
+   It already loads today's depth charts and drops anyone out, doubtful or off the active roster.
+2. Read `runs/coverage_map/briefs/<game_id>.md`: the same numbers the map draws, both defenses.
+3. Check current injury and depth-chart news. If the chart is wrong or late, write the change in a plug file. Do not guess a name.
+4. Add your reads to the plug file and build again with `--plug`. Each read needs a `why` that cites the brief.
+5. Publish the page to the same link as before.
+
+## Plug file
+
+    {
+      "as_of": "2026-12-21 18:50 ET",
+      "source": "official inactives",
+      "teams": {
+        "KC": {"out": ["Josh Downs"], "defense": {"NB": "Kristian Fulton"}, "offense": {"SLOT": "Rashee Rice"}}
+      },
+      "reads": [
+        {"defense": "NE", "offense": "KC",
+         "breakout": {"player": "Rashee Rice", "why": "NE is 30th in yards per target to the slot."},
+         "edge": {"player": "Travis Kelce", "why": "..."},
+         "note": "optional line about the whole matchup"}
+      ]
+    }
+
+- Every part is optional. Lineup changes need `as_of` and `source`.
+- `out` removes a player and the next one on the chart moves up. Naming a player in a spot also brings that player back if listed out.
+- Offense spots: X, Z (outside), SLOT, TE1 to TE3, RB1, RB2, FB, QB. Defense spots: the team's own chart, such as LCB, RCB, NB, FS, SS,
+  WLB, MLB (4-3) or LILB, RILB (3-4). The build prints the valid list if a spot is wrong.
+- The build stops on a name that is not on that team, a player in two spots, or a read on someone who is not in the lineup.
+- AI reads show in green with the numbers' own pick printed under them, so a disagreement stays visible.
+
+## Reading it honestly
+
+The breakout pick beat other regulars in the 2024 to 2026 check by a few points and needs fresh weeks. The edge pick did not beat
+them. A matchup percentage is not a projection, and neither pick was tested against book prices. Say so when you use them.

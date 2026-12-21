@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Defensive zone coverage map</title>
-<meta name="claude:search" content="Interactive NFL defensive coverage map. Pick a game and a defense to see its lineup drawn on a football field, a heat map of the zones where it gives up yards, the offense's usual personnel, and the receivers its soft spots point to. Dark night-field look. Also called a zone vulnerability map or matchup field.">
+<meta name="claude:search" content="Interactive NFL defensive coverage map. Pick a scheduled game or any defense against any offense to see its lineup drawn on a football field, a heat map of the zones where it gives up yards, the offense's usual personnel, and the receivers its soft spots point to. Dark night-field look. Also called a zone vulnerability map or matchup field.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,9 @@ button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--in
 :focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;align-items:end;margin-bottom:16px}
 .pickers{display:grid;gap:8px}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 auto}
+#own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px;color:var(--dim)}#own[hidden]{display:none}#own select{margin-top:3px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center;width:100%;min-height:44px;padding:4px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-weight:500}.bar b{text-align:right}.bar i{position:relative;height:10px;background:linear-gradient(90deg,transparent 49%,#6b736c 49%,#6b736c 51%,transparent 51%)}.bar i::after{content:"";position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--c)}
+.pick button{margin-top:8px;border-color:var(--pick);color:var(--pick);background:none}
 .main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 .side{display:grid;gap:24px}
 .side table{width:100%;border-collapse:collapse}
@@ -47,13 +50,14 @@ td b{font-size:19px}
 <div class="wrap">
 <div class="top">
  <div><h1 id="ttl">Defensive zone coverage map</h1><p id="sub" class="dim" style="margin-top:6px"></p></div>
- <div class="pickers"><select id="game" aria-label="Game"></select><div class="seg" id="teams" role="group" aria-label="Defense"></div></div>
+ <div class="pickers"><select id="game" aria-label="Game"></select><div class="seg" id="teams" role="group" aria-label="Defense"></div><div id="own" hidden><label>Defense<select id="cd"></select></label><label>Offense<select id="co"></select></label></div></div>
 </div>
 <div class="main">
  <div class="side">
   <section id="allow"></section>
   <section class="box" id="facts"></section>
   <section id="picks"></section>
+  <section id="all"></section>
  </div>
  <section id="map">
   <div class="tools">
@@ -78,8 +82,18 @@ const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nick=t=>D.names[t].split(' ').pop();
 const DEP=['behind','short','intermediate','deep'],SID=['left','middle','right'];
 const BAND={behind:[-10,0],short:[0,15],intermediate:[15,25],deep:[25,43.5]};
-const S={g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true},sel:null};
-const G=()=>D.games[S.g],off=()=>G().home===S.def?G().away:G().home;
+const S={g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true,picks:true},rb:'RB1',te:'TE1',own:null,sel:null};
+const G=()=>D.games[S.g],off=()=>S.own||(G().home===S.def?G().away:G().home);
+const ZN=DEP.flatMap(d=>SID.map(s=>d+'_'+s)),zw=z=>{const[a,b]=z.split('_');return(a==='behind'?'behind the line':a)+' '+b};
+/* the two green players: an AI read wins when there is one, the numbers' own pick stays as "model" */
+function picked(){const m=D.picks[S.def][off()],r=D.reads[S.def+'|'+off()]||{};
+  return[['breakout','Breakout candidate',m.b],['edge','Strong edge',m.e]].map(([k,t,n])=>{const key=r[k]?.key||n;if(!key)return null;
+    const v=m.m[key];return{k,t,key,model:n,why:r[k]?.why,ai:!!r[k],v,p:D.off[off()].players[key]}}).filter(Boolean)}
+function onField(k,p){const te=+p[1],rb=+p[0],wr=5-te-rb,fb=D.off[off()].players.FB;
+  return{X:wr>0,Z:wr>1,SLOT:wr>2,TE1:te>0&&(S.te==='TE1'||te>2),TE2:te>1,TE3:te>2||(te>0&&S.te==='TE3'),FB:rb>1&&!!fb,RB1:rb>1||S.rb==='RB1',RB2:rb>1?!fb:S.rb==='RB2'}[k]}
+function show(k){const pk=Object.entries(D.off[off()].packages).sort((a,b)=>b[1]-a[1]);S.sel={p:k,o:1};
+  if(k==='RB2'||k==='RB1')S.rb=k;if(k==='TE3'||k==='TE1')S.te=k;if(!onField(k,S.pers)){const f=pk.find(([p])=>onField(k,p));if(f)S.pers=f[0]}
+  S.on.players=true;all();$('stage').scrollIntoView({block:'end',behavior:'smooth'})}
 const rk=r=>`<span class="rk ${r>=22?'bad':r<=11?'good':''}">${ord(r)}</span>`;
 
 /* where each listed spot lines up: [x % across, yards past the line, side its stats sit on] */
@@ -105,9 +119,9 @@ function offense(){
   ['LT','LG','C','RG','RT'].forEach((n,i)=>L.push({pos:n,x:38+i*6,y:-1.5,ol:1}));
   const wr=5-te-rb;
   put('X',8,-1.7);if(wr>1)put('Z',92,W<560?-4.5:-2.4);if(wr>2)put('SLOT',25,W<560?-4.3:-2.9);
-  put('TE1',71,-1.6);if(te>1)put('TE2',28.5,W<560?-3.6:-1.6);if(te>2)put('TE3',82,-2.4);
+  put(te<3&&O[S.te]?S.te:'TE1',71,-1.6);if(te>1)put('TE2',28.5,W<560?-3.6:-1.6);if(te>2)put('TE3',82,-2.4);
   put('QB',50,-4.6);
-  if(rb>1){put(O.FB?'FB':'RB2',41,-7);put('RB1',61,-7)}else put('RB1',64,-6);
+  if(rb>1){put(O.FB?'FB':'RB2',41,-7);put('RB1',61,-7)}else put(O[S.rb]?S.rb:'RB1',64,-6);
   return L;
 }
 const HOT=[[47,127,224],[255,197,58],[255,122,42],[232,32,28]];
@@ -154,15 +168,20 @@ function draw(){
   if(S.on.heat)DEP.forEach(d=>SID.forEach((s,i)=>{const v=z[d+'_'+s],cx=X((i+.5)*100/3),cy=Y(zy[d]);
     h+=`<g class="hit" tabindex="0" role="button" data-z="${d}_${s}" aria-label="${d} ${s}, ${v[0]} yards a game, ranks ${ord(v[2])}"><rect x="${cx-W*.13}" y="${cy-20}" width="${W*.26}" height="42" fill="transparent"/>`+
       T(cx,cy,`${v[0]} yds/g`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),`${v[1]} rec, ${ord(v[2])}`,`text-anchor="middle" font-size="${f}"`)+'</g>'}));
+  const grn={};
+  if(S.on.picks&&S.on.players){const L=offense();for(const q of picked()){const f=L.find(p=>p.k===q.key);if(!f)continue;grn[q.key]=1;if(!q.v)continue;
+    const[a,b]=ZN[q.v[1]].split('_'),cx=X((SID.indexOf(b)+.5)*100/3),cy=Y(zy[a]);
+    h+=`<path d="M${X(f.x)} ${Y(f.y)} L${cx} ${cy+(a==='behind'?-20:sm?24:30)}" stroke="#5df07f" stroke-width="${sm?2.5:3.5}" stroke-dasharray="9 6" fill="none" pointer-events="none"/>`+
+      `<rect x="${cx-(sm?47:62)}" y="${cy-(sm?17:23)}" width="${sm?94:124}" height="${sm?38:50}" rx="8" fill="none" stroke="#5df07f" stroke-width="${sm?2:3}" pointer-events="none"/>`}}
   if(S.on.players){
     for(const p of[...offense(),...lineup()]){
       const x=X(p.x),y=Y(p.y),r=p.ol?R*.68:R;
       if(p.ol){h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#20262b" stroke="#fff" stroke-opacity=".6"/>`+T(x,y+4,p.pos,`class="plain" text-anchor="middle" font-size="${sm?8.5:12}" font-weight="600"`);continue}
-      const fill=p.o?'#1f5fd0':p.star?'#d3261c':'#f4f5f1',ink=p.o||p.star?'#fff':'#111';
-      h+=`<g class="hit" tabindex="0" role="button" data-p="${p.k}" data-o="${p.o||''}" aria-label="${esc(p.name)}, ${p.pos}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${p.star?'#ffd23e':p.o?'#fff':'#111'}" stroke-width="${p.star?3:1.5}"/>`+
+      const gp=p.o&&grn[p.k],fill=gp?'#0f7a33':p.o?'#1f5fd0':p.star?'#d3261c':'#f4f5f1',ink=p.o||p.star?'#fff':'#111';
+      h+=`<g class="hit" tabindex="0" role="button" data-p="${p.k}" data-o="${p.o||''}" aria-label="${esc(p.name)}, ${p.pos}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${p.star?'#ffd23e':gp?'#5df07f':p.o?'#fff':'#111'}" stroke-width="${p.star||gp?3:1.5}"/>`+
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y-(sm?1:1)}" text-anchor="middle" font-weight="700" font-size="${sm?11:15}">${p.pos}</text>`+
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y+(sm?9:13)}" text-anchor="middle" font-size="${sm?9:12}">${p.no??''}</text>`;
-      const nm=esc(p.short),st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:'';
+      const nm=esc(p.short),st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:gp?`<tspan style="fill:#5df07f"> ★</tspan>`:'';
       const stat=p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.ypg!=null?[p.ypg+' yds',p.rpg+' rec']:null);
       /* names: above for the front, below for everyone else */
       const up=!p.o&&!p.s,ny=up?y-r-(p.hi?(sm?17:21):6):y+r+f;
@@ -193,35 +212,51 @@ function side(){
     li('Against tight ends',`${P.TE[0]} yards a game, ${ord(P.TE[3])} in catches`,P.TE[2])+li('Against receivers',`${P.WR[0]} yards a game, ${ord(P.WR[3])} in catches`,P.WR[2])+
     li('Against slot receivers',`${d.ypt.slot[0]} yards per target`,d.ypt.slot[1])+li('Against outside receivers',`${d.ypt.outside[0]} yards per target`,d.ypt.outside[1])+
     li('Against backs, catching',`${P.RB[0]} yards a game`,P.RB[2])+li('Passing yards',`${d.team.pass[0]} a game`,d.team.pass[1])+li('Rushing yards',`${d.team.rush[0]} a game`,d.team.rush[1])+'</ul>';
-  const k=G().picks[S.def],o=nick(off());
-  const one=(t,p)=>{const up=Math.round((p.mult-1)*100);return`<div class="pick">*** ${t} ***<span class="big">${esc(p.name)}, ${p.pos}</span><p>The ${n} rank ${ord(p.pos_rank)} against ${({WR:'receivers',TE:'tight ends',RB:'backs catching passes'})[p.pos]} (${p.pos_yds} yards a game). Best zone to attack: ${p.zone}, where they rank ${ord(p.zone_rank)} and ${esc(p.name.split(' ')[0])} gets ${Math.round(p.zone_share*100)}% of targets. Last 5 games: ${p.yds5} yards on ${p.tgt5} targets a game. ${up<5?`Matchup bump is small, about +${up}%.`:`Matchup bump: about +${up}%.`}</p></div>`};
-  $('picks').innerHTML=`<h2>Who it helps on the ${o}</h2>`+(k.breakout?one('Breakout candidate',k.breakout):'')+(k.edge?one(k.edge.mult<1.05?'Slight edge':'Strong edge',k.edge):'')+(!k.breakout&&!k.edge?`<p class="dim">No ${o} regular gets a real plus from this defense.</p>`:k.breakout&&k.edge?'':`<p class="dim" style="margin-top:12px">Nobody else clears the bar.</p>`);
+  const o=nick(off()),PK=picked(),OP=D.off[off()].players,word={WR:'receivers',TE:'tight ends',RB:'backs catching passes'};
+  const one=q=>{const p=q.p,v=q.v,up=v?Math.round((v[0]-1)*100):null,pr=P[p.pos],z=v&&ZN[v[1]],zr=z&&d.zones.ALL[z][2],f=esc(p.name.split(' ')[0]);
+    const t=q.k==='edge'&&!q.ai&&up<5?'Slight edge':q.t;
+    const num=(pr?`The ${n} rank ${ord(pr[2])} against ${word[p.pos]} (${pr[0]} yards a game). `:'')+(v?`Best zone to attack: ${zw(z)}, where they rank ${ord(zr)} and ${f} gets ${Math.round(v[2]*100)}% of targets. `:'')+(p.yds5!=null?`Last 5 games: ${p.yds5} yards on ${p.tgt5} targets a game. `:'')+(v?`Matchup bump: ${up<0?'':'+'}${up}%${up>=0&&up<5?', which is small':''}.`:'');
+    const model=q.ai?`<p class="dim" style="margin-top:6px;font-weight:500">AI read. ${q.model===q.key?'The numbers pick the same player.':q.model?`The numbers pick ${esc(OP[q.model].name)} instead.`:'The numbers do not pick anyone here.'}</p>`:'';
+    return`<div class="pick">*** ${t} ***<span class="big">${esc(p.name)}, ${p.pos}</span>${q.why?`<p>${esc(q.why)}</p><p style="margin-top:6px;font-weight:500">${num}</p>`:`<p>${num}</p>`}${model}<button type="button" data-show="${q.key}">Show on the map</button></div>`};
+  const note=D.reads[S.def+'|'+off()]?.note;
+  $('picks').innerHTML=`<h2>Who it helps on the ${o}</h2>`+(note?`<p style="margin-bottom:12px">${esc(note)}</p>`:'')+(PK.length?PK.map(one).join(''):`<p class="dim">No ${o} regular gets a real plus from this defense.</p>`)+(PK.length===1?'<p class="dim" style="margin-top:12px">Nobody else clears the bar.</p>':'');
+  const M=Object.entries(D.picks[S.def][off()].m).sort((a,b)=>b[1][0]-a[1][0]),gk=new Set(PK.map(q=>q.key));
+  $('all').innerHTML=`<h2>Every ${o} regular vs this defense</h2><p class="dim" style="font-size:14px">Matchup bump against each player's own average. Not a yardage projection.</p>`+M.map(([k,v])=>{const u=(v[0]-1)*100,w=Math.min(50,Math.abs(u)*2),r=Math.round(u);
+    return`<button type="button" class="bar" data-show="${k}"><span${gk.has(k)?' class="pick"':''}>${esc(OP[k].name)}, ${OP[k].pos}${gk.has(k)?' ***':''}</span><i style="--l:${u<0?50-w:50}%;--w:${w}%;--c:${u<0?'#5b9bf0':'#ff7a2a'}"></i><b>${r>0?'+':''}${r===0?0:r}%</b></button>`}).join('');
 }
 function seg(id,items,cur,cb){const e=$(id);e.innerHTML=items.map(([k,l])=>`<button type="button" id="${id}-${k}" data-k="${k}" aria-pressed="${typeof cur==='function'?cur(k):cur===k}">${l}</button>`).join('');
   e.onclick=v=>{const b=v.target.closest('button');if(b){cb(b.dataset.k);$(b.id)?.focus()}}}
 function all(){
-  const g=G(),d=D.def[S.def],pk=D.off[off()].packages;
+  const g=G(),d=D.def[S.def],pk=D.off[off()].packages;$('own').hidden=!S.own;$('teams').hidden=!!S.own;$('teams').style.display=S.own?'none':'';
+  if(!D.off[off()].players[S.rb])S.rb='RB1';$('cd').value=S.def;$('co').value=off();$('game').value=S.own?'own':S.g;
   if(!pk[S.pers])S.pers=Object.entries(pk).sort((a,b)=>b[1]-a[1])[0][0];
   if(S.front==='43'&&d.front!=='4-3')S.front='34';
   $('ttl').textContent=`${D.names[S.def]} defense`;
-  $('sub').textContent=`vs the ${nick(off())} offense, week ${g.week}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
-  seg('teams',[g.away,g.home].map(t=>[t,nick(t)+' defense']),S.def,k=>{S.def=k;S.pers=null;S.sel=null;all()});
+  $('sub').textContent=`vs the ${nick(off())} offense${S.own?'':`, week ${g.week}`}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
+  seg('teams',[g.away,g.home].map(t=>[t,nick(t)+' defense']),S.def,k=>{go(()=>{S.def=k})});
   seg('front',[['34','Base 3-4'],...(d.front==='4-3'?[['43','Base 4-3']]:[]),['nickel',`Nickel ${Math.round(d.scheme.sub)}%`]],S.front,k=>{S.front=k;all()});
   seg('pers',Object.entries(pk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,`${k}: ${Math.round(v*100)}%`]),S.pers,k=>{S.pers=k;all()});
   seg('pos',[['ALL','All'],['WR','WR'],['TE','TE'],['RB','RB']],S.pos,k=>{S.pos=k;all()});
-  seg('layers',[['players','Players'],['heat','Heat'],['lines','Yard lines']],k=>S.on[k],k=>{S.on[k]=!S.on[k];all()});
+  seg('layers',[['players','Players'],['heat','Heat'],['lines','Lines'],['picks','Picks']],k=>S.on[k],k=>{S.on[k]=!S.on[k];all()});
   side();draw();info();
 }
-$('game').innerHTML=D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('');
-$('game').onchange=e=>{S.g=+e.target.value;S.def=G().home;S.pers=null;S.sel=null;all()};
+$('game').innerHTML='<option value="own">Any defense vs any offense</option>'+D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('');
+for(const i of['cd','co'])$(i).innerHTML=Object.keys(D.names).sort((a,b)=>D.names[a]<D.names[b]?-1:1).map(t=>`<option value="${t}">${D.names[t]}</option>`).join('');
+const go=f=>{f();S.pers=null;S.sel=null;S.rb='RB1';S.te='TE1';all();try{history.replaceState(null,'','#'+(S.def+'-defense-vs-'+off()).toLowerCase())}catch{}};
+const open=(d,o)=>go(()=>{const i=D.games.findIndex(g=>[g.home,g.away].includes(d)&&[g.home,g.away].includes(o));S.def=d;if(i<0)S.own=o;else{S.own=null;S.g=i}});
+$('game').onchange=e=>{const v=e.target.value;go(()=>{if(v==='own')S.own=off();else{S.own=null;S.g=+v;S.def=G().home}})};
+$('cd').onchange=e=>go(()=>{const n=e.target.value;if(n===S.own)S.own=S.def;S.def=n});
+$('co').onchange=e=>go(()=>{const n=e.target.value;if(n===S.def)S.def=S.own;S.own=n});
+$('picks').onclick=$('all').onclick=e=>{const b=e.target.closest('[data-show]');if(b)show(b.dataset.show)};
 const pickHit=e=>{const t=e.target.closest('.hit');if(!t)return;S.sel=t.dataset.z?{z:t.dataset.z}:{p:t.dataset.p,o:t.dataset.o};info()};
 $('svg').addEventListener('click',pickHit);$('svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickHit(e)}});
 $('notes').innerHTML=`<p><b>Zones.</b> Every 2026 regular-season target through week ${D.through_week}, by air yards. Left and right are from the offense's view. Heat compares each zone with the league average, pulled toward average so one long play does not light it up.</p>
 <p><b>Defenders.</b> Yards and catches allowed are Pro Football Reference's charting, per game played, and trail by about a week. Three stars go to the lineup's highest yards allowed per game, plus anyone above ${D.star_cut} a game (the league's top 10%). It is a volume count, so a top corner who follows the best receiver can earn them.</p>
-<p><b>Alignment.</b> Players come from today's depth charts, minus anyone inactive, out or doubtful. Exact 2026 snap alignment is not public, so spots are the standard ones for each formation, and the slot is our estimate: the receiver with the shortest average target. Teams that list a 4-3 are fitted into the 3-4 look.</p>
+<p><b>Lineups.</b> Players come from the latest depth charts, minus anyone inactive, out or doubtful.${D.plug.changes.length?` Changes plugged in ${esc(D.plug.as_of)} from ${esc(D.plug.source)}: ${D.plug.changes.map(esc).join('; ')}.`:''} Exact 2026 snap alignment is not public, so spots are the standard ones for each formation, and the slot is our estimate: the receiver with the shortest average target. Teams that list a 4-3 are fitted into the 3-4 look.</p>
 <p><b>The green picks.</b> Tested on 2024 to 2026, using only earlier weeks each time. Breakout candidates had a big game (1.5 times their average, and 20+ yards over it) __BT_BREAK__ of the time against __BT_BREAK_O__ for other regulars. Edge picks did no better than other regulars (__BT_EDGE__ against __BT_EDGE_O__). Neither has been tested against book lines, so treat them as pointers, not bets.</p>
 <p><b>Sources.</b> nflverse, Pro Football Reference charting, and Sharp Football (slot, outside, personnel and coverage rates, updated ${esc(D.sharp_updated)}). Pulled ${new Date(D.pulled).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Turf artwork made with Higgsfield.</p>`;
-S.def=G().home;all();
+const fromHash=()=>{const m=location.hash.match(/^#([a-z]+)-defense-vs-([a-z]+)$/i);if(!m)return false;const[a,b]=[m[1].toUpperCase(),m[2].toUpperCase()];if(!D.def[a]||!D.off[b]||a===b)return false;open(a,b);return true};
+S.def=G().home;if(!fromHash())all();addEventListener('hashchange',fromHash);
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('stage').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('stage'));document.fonts?.ready.then(draw);
 }
 </script></body></html>
