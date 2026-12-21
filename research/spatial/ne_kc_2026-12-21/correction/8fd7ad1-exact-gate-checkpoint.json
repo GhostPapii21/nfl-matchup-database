@@ -1,0 +1,59 @@
+{
+  "candidate": "8fd7ad1fea7ba857fd7e41f21ff7245848b9e013",
+  "pr": 364,
+  "original_baseline_gate_run": {
+    "date": "2026-12-21",
+    "source": "preserved exact a1be61c8 corrected native archives",
+    "exit": 4,
+    "full_breakdown_complete": false,
+    "guards": {
+      "weights_or_formulas_changed": false,
+      "projection_ready": false,
+      "weather_changes_numbers": false,
+      "slip_lessons_touch_projections": false,
+      "picks_emitted": false
+    },
+    "games": [
+      {
+        "game_id": "2026_15_NE_KC",
+        "spatial_intelligence": {
+          "complete": false,
+          "data_collected": true,
+          "research_only": true,
+          "research_visualization_available": true,
+          "evidence_verified": false,
+          "status": "INCOMPLETE",
+          "missing": [
+            "INDEPENDENT_SPATIAL_INDEX_AND_DIGEST_REQUIRED",
+            "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+          ],
+          "projection_ready": false
+        },
+        "simulation_acceptance": {
+          "executed": true,
+          "accepted": false,
+          "issues": [
+            "BIAS_CALIBRATION_INELIGIBLE"
+          ]
+        },
+        "baseline_available": true,
+        "baseline_source": "/tmp/spv4-roster-100k-a1be61c8/2026_15_NE_KC.sim_v7.json (file 2026-12-21 03:08 PM ET)"
+      }
+    ]
+  },
+  "focused": {
+    "passed": 60,
+    "failed": 0,
+    "runtime": "8.16s",
+    "sha256": "0529440bebf5a72d2b0d1deac6a931fe2e5c7fe72a05f56c54d5cfaa76b773cc"
+  },
+  "offline_full": {
+    "status": "running at checkpoint; no final pass claimed",
+    "command": "bash scripts/test_offline.sh"
+  },
+  "hosted": {
+    "deployed": false,
+    "runtime_verified": false
+  },
+  "projection_ready": false
+}
