@@ -40,6 +40,8 @@ Slip auditor (research/slip-auditor-20261211@74c01bab): 18 quarantined lessons; 
 
 **Market efficiency & line shopping (2026-12-21)**: Main lines are highly efficient; player props and alts are softer — see `learning/sources/market_efficiency_takeaways_and_line_shopping_20261221.md`. Prioritize moderate volume pairs that clear the script/opportunity filter. Shop the best price on the same moderate number across FanDuel, DraftKings, and other books (receptions first, then moderate yards). Treat FanDuel/DraftKings as soft references to exploit via shopping and filtering, not as sharp benchmarks. Status: shadow_eligible for slip_construction.
 
+**No-vig prop value & correlated pods (2026-12-21)**: Compute no-vig fair probability from FanDuel/DraftKings (or shopped) prices, compare to model script-conditioned probability, and enforce 2–3 correlated legs per game — see `learning/sources/no_vig_prop_value_and_correlated_pods_20261221.md`. Show both book price and no-vig probability. Advance only moderate legs with positive model-vs-no-vig edge that clear the script filter. Hard max 2–3 legs per game (prefer 1 per team + optional game-level), overall slip max 7–8, positive correlation required, decent combined odds. Status: shadow_eligible for slip_construction.
+
 ## Step 5: Critical game read
 For each game: baseline → fired lessons (with why) → watch flags → what would make the read wrong. Never present a shadow number as production. Missing data is "unknown", not zero. Every figure needs a source and pull time.
 
