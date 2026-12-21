@@ -77,14 +77,25 @@ def load_plan(path, digest, root=ROOT):
     return sorted(games, key=lambda g: (timestamp(g["kickoff_utc"]), g["game"]))
 
 
-def market_sidecar(game, out, root=ROOT):
+def market_sidecar(game, out, root=ROOT, *, kickoff_utc):
     """Audit an existing capture without collecting, endorsing or changing a quote."""
     path = root / "pregame" / "direct_lines" / f"{game}.json"
     if not path.is_file():
         return "MISSING_CAPTURE"
     try:
+        from pregame.sportsbooks import TEAMS
+        away, home = game.split("_")[-2:]
+        event = {"game_id": game, "kickoff_utc": kickoff_utc, "home": home,
+                 "teams": {team: TEAMS[team] for team in (away, home)}}
+        # The plan loader independently matched this kickoff to the official schedule.
+        # Book event IDs remain unknown unless independently authenticated.
+        game_dir = out / game
+        game_dir.mkdir(exist_ok=True)
+        event_path = game_dir / "market_event.json"
+        with event_path.open("x") as stream:
+            json.dump({game: event}, stream)
         proc = subprocess.run(
-            ["node", "tools/market_coverage_audit.mjs", now().isoformat(), "-", str(path)],
+            ["node", "tools/market_coverage_audit.mjs", now().isoformat(), str(event_path), str(path)],
             cwd=root, capture_output=True, text=True, timeout=15, check=True,
         )
         records = json.loads(proc.stdout)
@@ -185,8 +196,9 @@ def dispatch(games, out, root=ROOT, *, invoke=subprocess.run, clock=now):
                 item["reason"] = str(exc)
         reports.append(item)
     from tools.native_sim_diagnostics import sidecar as simulation_diagnostics
+    kickoffs = {game["game"]: game["kickoff_utc"] for game in games}
     for item in reports:
-        item["market_sidecar"] = market_sidecar(item["game_id"], out, root)
+        item["market_sidecar"] = market_sidecar(item["game_id"], out, root, kickoff_utc=kickoffs[item["game_id"]])
         item["simulation_diagnostics"] = simulation_diagnostics(item["game_id"], out)
         item["archive"] = archive_sidecar(item, out, root)
     report = {"schema": "ghost6-week15-native-plan-result/1", "research_only": True,

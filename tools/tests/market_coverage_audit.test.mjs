@@ -25,3 +25,13 @@ test("book mismatch and distinct sources do not become verified pairs", () => {
   assert.equal(props({...artifact,rows:artifact.rows.map(r=>({...r,source_book:"betmgm"}))}).strict_rows,0);
   assert.equal(props({...artifact,rows:artifact.rows.map(r=>({...r,source_sha256:(r.side==="Over"?"a":"b").repeat(64)}))}).strict_paired_rungs,0);
 });
+
+test("reception ladder uses actual quoted one- and two-catch increments", () => {
+  const rows = [4, 5, 7].flatMap(line => ["Over", "Under"].map(side => ({
+    ...row(60, side), market: line === 5 ? "receptions" : "alt_receptions",
+    line, is_main: line === 5
+  })));
+  const result = audit({...artifact, rows}, event, options).books.fanduel.receptions;
+  assert.equal(result.main_with_strict_paired_alts_in_band, 1);
+  assert.equal(result.explicit_main_with_strict_paired_alts_both_10_to_15, 0);
+});

@@ -81,20 +81,25 @@ export function audit(artifact, event = {}, {asOfUtc, maxAgeMinutes = 90} = {}) 
         if (k) paired.push({subject,line,k});
         if (s) strictPaired.push({subject,line,k:s});
       }
-      function ladders(rungs) {
+      function ladders(rungs, minimum, maximum) {
         return rungs.filter(a => a.k === "main" && a.line !== null &&
           rungs.filter(b=>a.subject===b.subject && b.k==="main").length===1 &&
           [-1,1].every(sign=>rungs.some(b=>{
             const d = sign*(b.line-a.line);
-            return b.subject===a.subject && b.k==="alternate" && d>=10 && d<=15;
+            return b.subject===a.subject && b.k==="alternate" && d>=minimum && d<=maximum;
           }))).length;
       }
       report.paired_rungs = paired.length;
       report.strict_paired_rungs = strictPaired.length;
       report.explicit_alternate_paired_rungs = paired.filter(x => x.k === 'alternate').length;
       report.explicit_alternate_strict_paired_rungs = strictPaired.filter(x => x.k === 'alternate').length;
-      report.explicit_main_with_paired_alts_both_10_to_15 = ladders(paired);
-      report.explicit_main_with_strict_paired_alts_both_10_to_15 = ladders(strictPaired);
+      const band = market.endsWith("_yards") ? [10, 15] :
+        market === "receptions" ? [1, 2] : market.endsWith("spread") || market === "total" ? [0.5, 3] : null;
+      report.alternate_distance_band = band;
+      report.main_with_paired_alts_in_band = band ? ladders(paired, ...band) : null;
+      report.main_with_strict_paired_alts_in_band = band ? ladders(strictPaired, ...band) : null;
+      report.explicit_main_with_paired_alts_both_10_to_15 = ladders(paired, 10, 15);
+      report.explicit_main_with_strict_paired_alts_both_10_to_15 = ladders(strictPaired, 10, 15);
     }
   }
   return {schema: 'nfl-market-coverage-audit/1', source_bytes_independently_verified: false, game_id: artifact.game_id, retrieved_utc: artifact.retrieved_utc, matched_event_kickoff: kickoff !== null,
