@@ -1,0 +1,73 @@
+{
+  "schema_version": "research_intake_reconciled_v1",
+  "created_at_utc": "2026-12-21T20:11:57Z",
+  "source_cutoff_utc": "2026-12-21T20:11:57Z",
+  "forecast_status": "research_only",
+  "numerical_weight": 0,
+  "notes": [
+    {
+      "id": "ne-kc-w15-walker-lane-reconcile",
+      "lesson_id": "ne-kc-w15-walker-lane-reconcile",
+      "teams": [
+        "KC"
+      ],
+      "status": "research_only",
+      "available_at": "2026-12-21T20:11:57Z",
+      "observed_at": "2026-12-21T20:11:57Z",
+      "claim": "Reconcile multidirectional and penalty-adjusted carries before comparing runner injury-return splits.",
+      "verified_finding": "Walker W1\u201314 pre-injury 159 carries/872 yards, after-return 39/119. Week 7 Seattle botched snap/handoff records one yard in UNKNOWN. Week 8 Denver right-end carry retains two of ten yards after holding enforcement.",
+      "caveats": "Eight prior and two post-return appearances; blocking, opponents and selection change. Play direction is not tracking. Do not infer recovery status from YPC.",
+      "confidence": "moderate for descriptive stats; predictive value unvalidated",
+      "evidence_class": "official_gamebook_arithmetic",
+      "applicable_situations": "Historical Walker KC appearances and cases with aborted-play or penalty carry attribution.",
+      "source_evidence": [
+        "https://github.com/GhostPapii21/nfl-matchup-database/blob/8a7686b76a7c408638ce8d92b50256ab9fa0c06b/research/spatial/NE_KC_rushing_lane_reconciliation_w01_w14_20261221.json"
+      ],
+      "held_out_result": "not tested",
+      "recall_eligibility": "quarantined explanatory research only; no projection adjustment"
+    },
+    {
+      "id": "ne-kc-w15-johnson-role-reconcile",
+      "lesson_id": "ne-kc-w15-johnson-role-reconcile",
+      "teams": [
+        "KC"
+      ],
+      "status": "research_only",
+      "available_at": "2026-12-21T20:11:57Z",
+      "observed_at": "2026-12-21T20:11:57Z",
+      "claim": "Separate role from explosive-play variation in combined yards.",
+      "verified_finding": "Johnson W10\u201312 starter 62 carries/278 rush yards and 14 catches/132 receiving; other appearances 28/113 rushing and 17/269 receiving, including a 73-yard catch.",
+      "caveats": "Few starts; does not establish a schedule-invariant workload or buying signal. Do not promote to numeric weights.",
+      "confidence": "moderate for descriptive stats; predictive value unvalidated",
+      "evidence_class": "official_gamebook_arithmetic",
+      "applicable_situations": "KC backfield starter/backup conditional comparison, not a future role assignment.",
+      "source_evidence": [
+        "https://github.com/GhostPapii21/nfl-matchup-database/blob/8a7686b76a7c408638ce8d92b50256ab9fa0c06b/research/spatial/NE_KC_rushing_lane_reconciliation_w01_w14_20261221.json"
+      ],
+      "held_out_result": "not tested",
+      "recall_eligibility": "quarantined explanatory research only; no projection adjustment"
+    },
+    {
+      "id": "ne-kc-w15-coverage-target-fit",
+      "lesson_id": "ne-kc-w15-coverage-target-fit",
+      "teams": [
+        "NE",
+        "KC"
+      ],
+      "status": "research_only",
+      "available_at": "2026-12-21T20:11:57Z",
+      "observed_at": "2026-12-21T20:11:57Z",
+      "claim": "A defensive zone weakness is actionable research only if the listed QB and recipient have compatible opportunity.",
+      "verified_finding": "Pinned W1\u201314 pass-location bins show KC defense deep-left has a small-sample relative weakness; only five of 112 DeVito attempts were deep left. Mahomes has fewer throws into the larger NE intermediate-middle/deep-right descriptive effects than into the short-left volume window.",
+      "caveats": "Role/personnel and opponent mix are confounded. No tracked assignments, all-route rates, or out-of-sample validation. QB may not start. No game result included.",
+      "confidence": "moderate for descriptive stats; predictive value unvalidated",
+      "evidence_class": "pinned_pbp_descriptive_only",
+      "applicable_situations": "Comparable team direction/window only; recompute for verified personnel and QB.",
+      "source_evidence": [
+        "https://github.com/GhostPapii21/nfl-matchup-database/tree/b0e117ff944a0dba540d5d5cb3951d22e2c9a272/research/spatial/ne_kc_2026-12-21"
+      ],
+      "held_out_result": "not tested",
+      "recall_eligibility": "quarantined explanatory research only; no projection adjustment"
+    }
+  ]
+}

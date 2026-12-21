@@ -1,0 +1,17 @@
+# Full-breakdown Spatial V4 gate
+
+The tools.sunday_full_breakdown CLI separates incomplete research from full research completion. An archive can still be inspected. A new simulation will not launch through this entry point without both a complete spatial certificate and the explicit hash-verified roster input. Skipping simulations cannot claim a complete output. Use a new output directory for each run; existing reports are not replaced. This workflow never changes projection_ready.
+
+## Positive review
+
+1. Use the official, cutoff-valid NFL kickoff for the board's game. Pin the exact board bytes. Derive both offenses' role censuses and starting QBs from independently reviewed same-game active-roster evidence; the separate weekly NFLverse snapshot establishes identity/membership, not final gameday status.
+2. Build ghost6-spatial-evidence/4 with both offense-to-defense directions. Each side carries QB-specific, receiver and defense 12-zone maps and rusher and defense seven-lane maps, plus explicit UNK. Bind them to source bytes and separate official total attestations. The source manifest provides publisher and published/observed/window clocks, URL, relative path and SHA-256. Positional sidebars, compatibility, evidence-tiered named shell overlays, and role/injury split status are distinct. Schematic and unknown do not establish measured responsibility or numeric boosts. See the positive/negative fixtures in tools/tests/test_spatial_v4_gate.py for the data shape.
+3. Include the existing Ghost6 recall receipt, bound to kickoff and forecast and without future lessons. Write a reviewed ghost6-reviewed-spatial-index/1: games[game_id] = {path, sha256, board_sha256}. Stage trusted files under the index's directory. Pass the expected SHA-256 via a separate independently authorized review process. A checksum produced from the same unreviewed payload is not an attestation. This gate checks structure, chronology, bytes and cross-artifact consistency, not the authenticity of an untrusted reviewer.
+4. For a new native execution supply --roster-snapshot and --n 100000. The saved receipt must contain all required method and script/residual records. Bias refusal, missing artifacts, or missing recall cannot advance completion. No other method substitutes for Bias. To inspect a replay, pass --baseline archive --baseline-dir with the same cutoff and board.
+5. Inspect breakdown.json: spatial_intelligence and simulation_acceptance are separate. Exit 4 = spatial incomplete; exit 3 = evidence verified but native acceptance incomplete; exit 0 = full research breakdown, not production readiness. --readiness is read-only.
+
+## Existing Render service hook
+
+tools/run_autonomous_research.sh invokes tools/run_spatial_full_breakdown.sh only on a deliberate trigger, GHOST6_FULL_BREAKDOWN=1. Supply GHOST6_FULL_BREAKDOWN_DATE (ET), GHOST6_FULL_BREAKDOWN_AS_OF (UTC), GHOST6_SPATIAL_INDEX, separately pinned GHOST6_SPATIAL_INDEX_SHA256, GHOST6_FULL_BREAKDOWN_ROSTER, and a new durable GHOST6_FULL_BREAKDOWN_OUTPUT parent. The launcher bounds execution to 900 seconds and propagates refusals. A daily research job without a full-breakdown trigger is unchanged. A workflow definition is not a hosted execution receipt, archive durability proof, or automatic post-inactive assembly.
+
+The NE–KC public-data replay is research only, not a production certificate. Original forecasts and calibration stay unchanged.
