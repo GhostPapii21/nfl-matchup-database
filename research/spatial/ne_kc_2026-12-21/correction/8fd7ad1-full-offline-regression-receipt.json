@@ -1,0 +1,50 @@
+{
+  "revision": "8fd7ad1fea7ba857fd7e41f21ff7245848b9e013",
+  "comparison_base": "f1f65b831adb2aaf19ff80f79c97d2b1c07fce13",
+  "verdict": "ALL_OFFLINE_SUITES_PASSED_ACROSS_SEGMENTS",
+  "completed_suites": 28,
+  "passed": 2170,
+  "skipped": 49,
+  "failed": 0,
+  "segments": [
+    {
+      "suites": 26,
+      "passed": 1869,
+      "skipped": 49,
+      "command": "bash scripts/test_offline.sh",
+      "process_exit": "unavailable; original process stopped while running suite 27",
+      "partial_suite_27_not_counted": true
+    },
+    {
+      "suites": 1,
+      "passed": 262,
+      "skipped": 0,
+      "command": "python -m pytest -q -p no:cacheprovider -rs engines/sim_v7/tests",
+      "exit": 0,
+      "runtime_s": 137.33
+    },
+    {
+      "suites": 1,
+      "passed": 39,
+      "skipped": 0,
+      "command": "python -m pytest -q -p no:cacheprovider -rs tools/tests/test_spatial_v4_gate.py tools/tests/test_sunday_full_breakdown.py ghost6/tests/test_ne_kc_spatial_intake.py tools/tests/test_spatial_render_hook.py",
+      "exit": 0,
+      "runtime_s": 6.84
+    }
+  ],
+  "log_sha256": {
+    "spatial-v4-8fd7ad1-full.log": "84cfd496a3fa9002f12a49e8b4f3365e5241af932587cc5e19a67fddd09da4f9",
+    "spatial-v4-8fd7ad1-resume-simv7.log": "04413d648c87c48a34f898d5a4b53ac353862afaf708487dc3aee5e052192d58",
+    "spatial-v4-8fd7ad1-resume-spatial.log": "69ac47de047b7c5bb00c657d51733bd0f202526aab6838fc0b7cff36684af9be"
+  },
+  "actual_game": {
+    "game_id": "2026_15_NE_KC",
+    "archived_cli_exit": 4,
+    "status": "INCOMPLETE_RESEARCH_ONLY",
+    "spatial_index": "missing independent reviewed certificate",
+    "bias": "calibration ineligible"
+  },
+  "projection_ready": false,
+  "merged": false,
+  "deployed": false
+}
