@@ -99,3 +99,10 @@ leaking future data. Build on the existing code wherever possible.
 
 Work through these one at a time. After each deliverable, summarize what
 you built, what the numbers show, and what you recommend next.
+
+## 2-Legs-Per-Game Correlated Slip Architecture (Research Only)
+- See `slips/RULES.md` for the full constraint spec (`projection_ready = false`, research/shadow only).
+- **Hard structure**: All multi-leg slips are built from intra-game 2-leg pods (`5-leg = 2+2+1`, `6-leg = 2+2+2`, `7-8 leg = 3 pods + game spread/ML/total ONLY`, never a 3rd player prop in the same game).
+- **Two-layer Python math**: Layer 1 `slips/pod_pricer.py` (bivariate intra-game simulation reusing `slips/joint.py` and `betmath/`; reports joint P(A ∩ B) alongside independent comparison, correlation boost, correlation tax, and EV) and Layer 2 `slips/slip_assembler.py` (cross-game portfolio optimizer multiplying distinct-game pod super-legs).
+- **Approved books only**: FanDuel, DraftKings, Pinnacle, BetMGM (no Kalshi/prediction markets; zero paid Odds API calls).
+- **Future model routing (math stays in Python)**: Opus 5.5 for heavy modeling, Sonnet 5.5 for assembly, Haiku 5.5 for high-volume parsing; LLMs handle judgment/edge cases only.
