@@ -82,6 +82,7 @@ def main(argv=None):
                     help="fetch player-prop lines only for games kicking off within this many hours (each game costs API credits); 0 = never")
     ap.add_argument("--no-index", action="store_true",
                     help="do not rewrite latest.json / INDEX.md (use with --game: one game's refresh must not drop the rest of the slate)")
+    ap.add_argument("--no-coverage-map", action="store_true", help="skip the coverage map section (it adds about a minute)")
     a = ap.parse_args(argv)
 
     today = date.fromisoformat(a.today) if a.today else (datetime.now(timezone.utc) - timedelta(hours=5)).date()
@@ -158,6 +159,9 @@ def main(argv=None):
                       "books": (pk["books"].get("status") if not pk["books"].get("markets") else "OK"), "weather": str(pk["weather"].get("status"))[:40],
                       "phases": {str(p["phase"]): p["status"] for p in pk["phase_ledger"]}})
         print(f"pregame: wrote {g.game_id} ({pk['game']['slot']})")
+    if not a.offline and not a.no_coverage_map:   # the coverage map is part of every breakdown; when a feed is down the packet says so
+        from engines.coverage_map.attach import attach
+        attach([i["game_id"] for i in index], out)
     q = O.quota()
     print("pregame: " + O.credit_line() + (f" (account total used={q.get('credits_used')})" if q.get("credits_used") is not None else ""))
     for c in O.CREDIT_LOG:
@@ -173,7 +177,7 @@ def main(argv=None):
              "Research only. `projection_ready` is false. Start with `pregame/ANALYST_PROMPT.md`, then open a brief.", "",
              R.table(["Game", "Slot", "Kickoff (ET)", "Brief", "Data", "Updated (UTC)", "Book prices", "Weather", "Play-by-play"],
                      [[f"{i['away']} at {i['home']} (week {i['week']})", i["slot"], f"{i['date']} {i['kickoff_et']}",
-                       f"[brief]({i['game_id']}/brief.md)", f"[json]({i['game_id']}/packet.json)", i["generated_utc"],
+                       f"[brief]({i['game_id']}/brief.md)", f"[json]({i['game_id']}/packet.json), [map]({i['game_id']}/coverage_map.md)", i["generated_utc"],
                        str(i["books"])[:30], i["weather"], "STALE" if i["stale"] else "current"] for i in index]), ""]
     if q:
         lines += [f"Odds API credits remaining: {q.get('credits_remaining')} (used {q.get('credits_used')})." + (f" **{q['warning']}**" if q.get("warning") else ""), ""]

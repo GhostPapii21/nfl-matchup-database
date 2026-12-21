@@ -74,6 +74,7 @@ td b{font-size:19px}
 <div class="notes" id="notes"></div>
 </div>
 <script type="application/json" id="data">__DATA__</script>
+<script type="text/plain" id="past">__PAST__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
@@ -82,23 +83,26 @@ const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nick=t=>D.names[t].split(' ').pop();
 const DEP=['behind','short','intermediate','deep'],SID=['left','middle','right'];
 const BAND={behind:[-10,0],short:[0,15],intermediate:[15,25],deep:[25,43.5]};
-const S={g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true,picks:true},rb:'RB1',te:'TE1',own:null,sel:null};
-const G=()=>D.games[S.g],off=()=>S.own||(G().home===S.def?G().away:G().home);
+const S={past:null,g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true,picks:true},rb:'RB1',te:'TE1',own:null,sel:null};
+const G=()=>S.past||D.games[S.g],off=()=>S.own||(G().home===S.def?G().away:G().home);
+/* a finished game carries its own lineups, zones and picks in the same shape, so the same field draws both */
+const R=()=>S.past&&S.past.sides[S.def],DF=()=>S.past?{front:R().front,players:R().D,zones:R().z}:D.def[S.def],OF=()=>S.past?{players:R().O,packages:R().pk}:D.off[off()];
+const MK=()=>S.past?{b:R().picks.breakout?.key,e:R().picks.edge?.key,m:Object.fromEntries(Object.entries(R().O).filter(([,p])=>p.zone!=null).map(([k,p])=>[k,[null,p.zone]]))}:D.picks[S.def][off()];
 const ZN=DEP.flatMap(d=>SID.map(s=>d+'_'+s)),zw=z=>{const[a,b]=z.split('_');return(a==='behind'?'behind the line':a)+' '+b};
 /* the two green players: an AI read wins when there is one, the numbers' own pick stays as "model" */
-function picked(){const m=D.picks[S.def][off()],r=D.reads[S.def+'|'+off()]||{};
+function picked(){const m=MK(),r=S.past?{}:D.reads[S.def+'|'+off()]||{};
   return[['breakout','Breakout candidate',m.b],['edge','Strong edge',m.e]].map(([k,t,n])=>{const key=r[k]?.key||n;if(!key)return null;
-    const v=m.m[key];return{k,t,key,model:n,why:r[k]?.why,ai:!!r[k],v,p:D.off[off()].players[key]}}).filter(Boolean)}
-function onField(k,p){const te=+p[1],rb=+p[0],wr=5-te-rb,fb=D.off[off()].players.FB;
+    const v=m.m[key];return{k,t,key,model:n,why:r[k]?.why,ai:!!r[k],v,p:OF().players[key]}}).filter(Boolean)}
+function onField(k,p){const te=+p[1],rb=+p[0],wr=5-te-rb,fb=OF().players.FB;
   return{X:wr>0,Z:wr>1,SLOT:wr>2,TE1:te>0&&(S.te==='TE1'||te>2),TE2:te>1,TE3:te>2||(te>0&&S.te==='TE3'),FB:rb>1&&!!fb,RB1:rb>1||S.rb==='RB1',RB2:rb>1?!fb:S.rb==='RB2'}[k]}
-function show(k){const pk=Object.entries(D.off[off()].packages).sort((a,b)=>b[1]-a[1]);S.sel={p:k,o:1};
+function show(k){const pk=Object.entries(OF().packages).sort((a,b)=>b[1]-a[1]);S.sel={p:k,o:1};
   if(k==='RB2'||k==='RB1')S.rb=k;if(k==='TE3'||k==='TE1')S.te=k;if(!onField(k,S.pers)){const f=pk.find(([p])=>onField(k,p));if(f)S.pers=f[0]}
   S.on.players=true;all();$('stage').scrollIntoView({block:'end',behavior:'smooth'})}
 const rk=r=>`<span class="rk ${r>=22?'bad':r<=11?'good':''}">${ord(r)}</span>`;
 
 /* where each listed spot lines up: [x % across, yards past the line, side its stats sit on] */
 function lineup(){
-  const d=D.def[S.def],P=d.players,three=d.front==='3-4',L=[];
+  const d=DF(),P=d.players,three=d.front==='3-4',L=[];
   const put=(k,x,y,o={})=>P[k]&&L.push({...P[k],k,x,y,...o});
   if(S.front==='nickel'){
     if(three){put('WLB',22,2.4,{edge:1});put('RDE',41,1.5);put('LDE',59,1.5);put('SLB',78,2.4,{edge:1});put('RILB',44,6.8,{s:1});put('LILB',62,6.8,{s:1})}
@@ -114,7 +118,7 @@ function lineup(){
   return L;
 }
 function offense(){
-  const O=D.off[off()].players,p=S.pers,te=+p[1],rb=+p[0],L=[];
+  const O=OF().players,p=S.pers,te=+p[1],rb=+p[0],L=[];
   const put=(k,x,y)=>O[k]&&L.push({...O[k],k,x,y,o:1});
   ['LT','LG','C','RG','RT'].forEach((n,i)=>L.push({pos:n,x:38+i*6,y:-1.5,ol:1}));
   const wr=5-te-rb;
@@ -135,7 +139,7 @@ function heatColor(v){ /* v = yards vs league, 1 = average */
 let W=0,H=0,top0=43.5,bot=-10;const Y=y=>H*(top0-y)/(top0-bot),X=x=>gut+(W-gut)*x/100;let gut=0;
 function drawHeat(){
   const c=$('heat'),n=90,m=170;c.width=n;c.height=m;const x=c.getContext('2d');if(!S.on.heat)return;
-  const z=D.def[S.def].zones[S.pos],im=x.createImageData(n,m),pts=[];
+  const z=DF().zones[S.pos],im=x.createImageData(n,m),pts=[];
   DEP.forEach(d=>SID.forEach((s,i)=>{const b=BAND[d];pts.push([(i+.5)/3,(b[0]+b[1])/2,z[d+'_'+s][4],(b[1]-b[0])/2])}));
   for(let j=0;j<m;j++){const y=top0-(top0-bot)*(j+.5)/m;for(let i=0;i<n;i++){
     const u=((i+.5)/n*W-gut)/(W-gut);let w=0,v=0;
@@ -144,7 +148,7 @@ function drawHeat(){
   x.putImageData(im,0,0);
 }
 function draw(){
-  const svg=$('svg');W=$('stage').clientWidth;const sm=W<560;H=Math.round(sm?W*2.35:Math.min(W*1.28,1120));gut=sm?0:104;
+  if(!S.pers)return;const svg=$('svg');W=$('stage').clientWidth;const sm=W<560;H=Math.round(sm?W*2.35:Math.min(W*1.28,1120));gut=sm?0:104;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   const f=sm?11.5:14,R=sm?13:19;let h='';
   const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
@@ -164,10 +168,10 @@ function draw(){
     if(sm)h+=T(5,d==='behind'?Y(-7.3):d==='deep'?Y(43.5)+34:Y(b[1])+13,d==='behind'?'Behind the line':RUL[d].join(', '),'font-size="11.5" font-weight="700"');
     else h+=T(8,my-3,RUL[d][0],'font-size="14" font-weight="700" class="plain"')+T(8,my+15,RUL[d][1],'font-size="14" class="plain"')});
   /* zone numbers */
-  const z=D.def[S.def].zones[S.pos],zy={behind:-8.9,short:12.3,intermediate:22.3,deep:32.5};
+  const z=DF().zones[S.pos],zy={behind:-8.9,short:12.3,intermediate:22.3,deep:32.5};
   if(S.on.heat)DEP.forEach(d=>SID.forEach((s,i)=>{const v=z[d+'_'+s],cx=X((i+.5)*100/3),cy=Y(zy[d]);
-    h+=`<g class="hit" tabindex="0" role="button" data-z="${d}_${s}" aria-label="${d} ${s}, ${v[0]} yards a game, ranks ${ord(v[2])}"><rect x="${cx-W*.13}" y="${cy-20}" width="${W*.26}" height="42" fill="transparent"/>`+
-      T(cx,cy,`${v[0]} yds/g`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),`${v[1]} rec, ${ord(v[2])}`,`text-anchor="middle" font-size="${f}"`)+'</g>'}));
+    h+=`<g class="hit" tabindex="0" role="button" data-z="${d}_${s}" aria-label="${d} ${s}, ${v[0]} yards${S.past?` on ${v[2]} targets`:` a game, ranks ${ord(v[2])}`}"><rect x="${cx-W*.13}" y="${cy-20}" width="${W*.26}" height="42" fill="transparent"/>`+
+      T(cx,cy,S.past?(v[2]?v[0]+' yds':'No throws'):`${v[0]} yds/g`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),S.past?(v[2]?`${v[1]} of ${v[2]}`:'')+(v[3]!=null?(v[2]?', ':'')+`usual ${Math.round(v[3])}`:''):`${v[1]} rec, ${ord(v[2])}`,`text-anchor="middle" font-size="${f}"`)+'</g>'}));
   const grn={};
   if(S.on.picks&&S.on.players){const L=offense();for(const q of picked()){const f=L.find(p=>p.k===q.key);if(!f)continue;grn[q.key]=1;if(!q.v)continue;
     const[a,b]=ZN[q.v[1]].split('_'),cx=X((SID.indexOf(b)+.5)*100/3),cy=Y(zy[a]);
@@ -182,7 +186,7 @@ function draw(){
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y-(sm?1:1)}" text-anchor="middle" font-weight="700" font-size="${sm?11:15}">${p.pos}</text>`+
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y+(sm?9:13)}" text-anchor="middle" font-size="${sm?9:12}">${p.no??''}</text>`;
       const nm=esc(p.short),st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:gp?`<tspan style="fill:#5df07f"> ★</tspan>`:'';
-      const stat=p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.ypg!=null?[p.ypg+' yds',p.rpg+' rec']:null);
+      const stat=S.past?(p.tgt!=null&&(p.o||p.s)?[p.yds+' yds',p.tgt?`${p.rec} of ${p.tgt}`:'no targets']:null):p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.ypg!=null?[p.ypg+' yds',p.rpg+' rec']:null);
       /* names: above for the front, below for everyone else */
       const up=!p.o&&!p.s,ny=up?y-r-(p.hi?(sm?17:21):6):y+r+f;
       let nx=x,a='middle';if(p.x<12){nx=X(0)+4;a='start'}else if(p.x>88){nx=W-4;a='end'}
@@ -195,7 +199,7 @@ function draw(){
   svg.innerHTML=h;drawHeat();
 }
 function info(){
-  const e=$('info'),s=S.sel;
+  const e=$('info'),s=S.sel;if(S.past)return pastInfo(e,s);
   if(!s){e.innerHTML='<p class="dim">Tap a player or a zone number for the full line.</p>';return}
   if(s.z){const v=D.def[S.def].zones[S.pos][s.z],[a,b]=s.z.split('_'),who={ALL:'everyone',WR:'receivers',TE:'tight ends',RB:'running backs'}[S.pos];
     e.innerHTML=`<b>${a==='behind'?'Behind the line':a[0].toUpperCase()+a.slice(1)} ${b}, to ${who}</b><p>${v[0]} yards and ${v[1]} catches a game on ${v[5]} targets this season. ${(v[3]*100).toFixed(0)}% of the yards they allow to ${who}. ${ord(v[2])} fewest of 32 defenses.</p>`;return}
@@ -205,6 +209,7 @@ function info(){
   else e.innerHTML=hd+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Main leak.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets (${Math.round(100*p.rec/p.tgt)}%) for ${p.yds} yards and ${p.td} TD in ${p.g} games. That is ${p.ypg} yards and ${p.rpg} catches a game, ${(p.share*100).toFixed(0)}% of the team's coverage yards.</p>`:'<p class="dim">Not charged with a target in coverage this season.</p>');
 }
 function side(){
+  if(S.past)return pastSide();
   const d=D.def[S.def],n=nick(S.def),P=d.pos,row=(l,k)=>`<tr><td>${l}</td><td><b>${P[k][0].toFixed(1)}</b></td><td><b>${P[k][1].toFixed(1)}</b></td></tr>`;
   $('allow').innerHTML=`<h2>${n} give up, per game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
   const li=(a,b,r)=>`<li><span>${a}</span>${rk(r)}<span class="dim" style="grid-column:1/-1;font-size:15px">${b}</span></li>`;
@@ -212,7 +217,7 @@ function side(){
     li('Against tight ends',`${P.TE[0]} yards a game, ${ord(P.TE[3])} in catches`,P.TE[2])+li('Against receivers',`${P.WR[0]} yards a game, ${ord(P.WR[3])} in catches`,P.WR[2])+
     li('Against slot receivers',`${d.ypt.slot[0]} yards per target`,d.ypt.slot[1])+li('Against outside receivers',`${d.ypt.outside[0]} yards per target`,d.ypt.outside[1])+
     li('Against backs, catching',`${P.RB[0]} yards a game`,P.RB[2])+li('Passing yards',`${d.team.pass[0]} a game`,d.team.pass[1])+li('Rushing yards',`${d.team.rush[0]} a game`,d.team.rush[1])+'</ul>';
-  const o=nick(off()),PK=picked(),OP=D.off[off()].players,word={WR:'receivers',TE:'tight ends',RB:'backs catching passes'};
+  const o=nick(off()),PK=picked(),OP=OF().players,word={WR:'receivers',TE:'tight ends',RB:'backs catching passes'};
   const one=q=>{const p=q.p,v=q.v,up=v?Math.round((v[0]-1)*100):null,pr=P[p.pos],z=v&&ZN[v[1]],zr=z&&d.zones.ALL[z][2],f=esc(p.name.split(' ')[0]);
     const t=q.k==='edge'&&!q.ai&&up<5?'Slight edge':q.t;
     const num=(pr?`The ${n} rank ${ord(pr[2])} against ${word[p.pos]} (${pr[0]} yards a game). `:'')+(v?`Best zone to attack: ${zw(z)}, where they rank ${ord(zr)} and ${f} gets ${Math.round(v[2]*100)}% of targets. `:'')+(p.yds5!=null?`Last 5 games: ${p.yds5} yards on ${p.tgt5} targets a game. `:'')+(v?`Matchup bump: ${up<0?'':'+'}${up}%${up>=0&&up<5?', which is small':''}.`:'');
@@ -222,29 +227,52 @@ function side(){
   $('picks').innerHTML=`<h2>Who it helps on the ${o}</h2>`+(note?`<p style="margin-bottom:12px">${esc(note)}</p>`:'')+(PK.length?PK.map(one).join(''):`<p class="dim">No ${o} regular gets a real plus from this defense.</p>`)+(PK.length===1?'<p class="dim" style="margin-top:12px">Nobody else clears the bar.</p>':'');
   const M=Object.entries(D.picks[S.def][off()].m).sort((a,b)=>b[1][0]-a[1][0]),gk=new Set(PK.map(q=>q.key));
   $('all').innerHTML=`<h2>Every ${o} regular vs this defense</h2><p class="dim" style="font-size:14px">Matchup bump against each player's own average. Not a yardage projection.</p>`+M.map(([k,v])=>{const u=(v[0]-1)*100,w=Math.min(50,Math.abs(u)*2),r=Math.round(u);
-    return`<button type="button" class="bar" data-show="${k}"><span${gk.has(k)?' class="pick"':''}>${esc(OP[k].name)}, ${OP[k].pos}${gk.has(k)?' ***':''}</span><i style="--l:${u<0?50-w:50}%;--w:${w}%;--c:${u<0?'#5b9bf0':'#ff7a2a'}"></i><b>${r>0?'+':''}${r===0?0:r}%</b></button>`}).join('');
+    return`<button type="button" class="bar" data-show="${k}"><span${gk.has(k)?' class="pick"':''}>${esc(OP[k].name)}, ${OP[k].pos}${gk.has(k)?' ***':''}</span><i style="--l:${u<0?50-w:50}%;--w:${w}%;--c:${u<0?'#5b9bf0':'#ff7a2a'}"></i><b>${r>0?'+':''}${r===0?0:r}%</b></button>`}).join('')+lately();
 }
+const src=t=>`<span class="dim" style="font-size:14px"> ${t}</span>`;
+function pastInfo(e,s){
+  if(!s){e.innerHTML='<p class="dim">Tap a player or a zone number for the full line.</p>';return}
+  if(s.z){const v=DF().zones[S.pos][s.z];e.innerHTML=`<b>${zw(s.z)[0].toUpperCase()+zw(s.z).slice(1)}</b><p>${v[2]?`${v[1]} catches on ${v[2]} targets for ${v[0]} yards in this game.`:'Nobody was thrown at here.'}${v[3]!=null?` Going in, ${v[3]} yards a game was normal for this defense here.`:''}</p>`;return}
+  const p=(s.o?R().O:R().D)[s.p];if(!p){S.sel=null;return pastInfo(e,null)}
+  const hd=`<b>${esc(p.name)}, ${p.pos}${p.no!=null?' #'+p.no:''}</b>`;
+  if(!s.o)e.innerHTML=hd+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Most yards allowed in this game.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets for ${p.yds} yards${p.td?` and ${p.td} TD`:''}.</p>`:'<p class="dim">Not charged with a target in this game.</p>');
+  else e.innerHTML=hd+(p.tgt?`<p>${p.rec} catches on ${p.tgt} targets for ${p.yds} yards${p.td?` and ${p.td} TD`:''}.${p.base!=null?` His average going in was ${p.base}.`:''}${p.sep!=null?` ${p.sep} yards of separation, ${p.cush} of cushion (Next Gen Stats).`:''}${p.left?` ${p.left} air yards of catchable balls to him hit the ground.`:''}</p>`:'<p class="dim">Not targeted in this game.</p>')}
+function pastSide(){
+  const r=R(),n=nick(S.def),o=nick(off()),row=(l,k)=>`<tr><td>${l}</td><td><b>${r.pos[k][0]}</b></td><td><b>${r.pos[k][1]}</b></td></tr>`;
+  $('allow').innerHTML=`<h2>${n} gave up in this game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
+  $('facts').innerHTML=`<h2>What this game showed</h2>`+(r.find.length?'<ul>'+r.find.map(([w,t])=>`<li><span style="grid-column:1/-1">${esc(t)}${src(w)}</span></li>`).join('')+'</ul>':'<p class="dim">Nothing cleared the bar in this game.</p>')+(r.miss.length?`<p class="dim" style="margin-top:10px;font-size:14px">Not posted for this game yet: ${r.miss.join(', ')}.</p>`:'');
+  const one=(k,t)=>{const p=r.picks[k];if(!p)return'';const w=p.big?'Big game.':p.beat?'Beat his average.':'Did not beat his average.';
+    return`<div class="pick">*** ${t} ***<span class="big">${esc(p.name)}</span><p>${w} ${p.yds} yards against ${p.base} a game going in. The map gave him ${Math.round((p.mult-1)*100)}% for the matchup.</p>${p.key?`<button type="button" data-show="${p.key}">Show on the map</button>`:''}</div>`};
+  $('picks').innerHTML=`<h2>What the map said before kickoff</h2>`+(one('breakout','Breakout candidate')+one('edge','Strong edge')||`<p class="dim">${S.past.week<4?'Too early in the season for a read.':'Nobody cleared the bar.'}</p>`);
+  const L=Object.entries(r.O).filter(([,p])=>p.tgt).sort((a,b)=>b[1].yds-a[1].yds);
+  $('all').innerHTML=`<h2>${o} receivers against their averages</h2>`+L.map(([k,p])=>{const u=p.base==null?0:p.yds-p.base,w=Math.min(50,Math.abs(u));
+    return`<button type="button" class="bar" data-show="${k}"><span>${esc(p.name)}, ${p.pos}</span><i style="--l:${u<0?50-w:50}%;--w:${w}%;--c:${u<0?'#5b9bf0':'#ff7a2a'}"></i><b>${p.yds}</b></button>`}).join('')}
+function lately(){const x=D.recent[S.def];if(!x||!x.weeks.length)return'';
+  const rp=Object.entries(x.leaks).filter(([,c])=>c>1).map(([z,c])=>`${zw(z)} (${c} of ${x.weeks.length})`);
+  return`<h2 style="margin-top:24px">${nick(S.def)}, last ${x.weeks.length} games</h2><p>${rp.length?`Leaked well past normal more than once: ${rp.join(', ')}.`:'No zone leaked well past normal twice.'}</p><ul style="padding-left:18px;margin:8px 0">`+x.findings.slice(0,4).map(f=>`<li style="margin-bottom:6px">Week ${f.week} vs ${nick(f.off)}: ${esc(f.text)}${src(f.seen_in)}</li>`).join('')+`</ul><p class="dim" style="font-size:14px">${esc(D.tests)}</p>`}
 function seg(id,items,cur,cb){const e=$(id);e.innerHTML=items.map(([k,l])=>`<button type="button" id="${id}-${k}" data-k="${k}" aria-pressed="${typeof cur==='function'?cur(k):cur===k}">${l}</button>`).join('');
   e.onclick=v=>{const b=v.target.closest('button');if(b){cb(b.dataset.k);$(b.id)?.focus()}}}
 function all(){
-  const g=G(),d=D.def[S.def],pk=D.off[off()].packages;$('own').hidden=!S.own;$('teams').hidden=!!S.own;$('teams').style.display=S.own?'none':'';
-  if(!D.off[off()].players[S.rb])S.rb='RB1';$('cd').value=S.def;$('co').value=off();$('game').value=S.own?'own':S.g;
+  const g=G(),d=DF(),pk=OF().packages;$('own').hidden=!S.own;$('teams').hidden=!!S.own;$('teams').style.display=S.own?'none':'';
+  if(!OF().players[S.rb])S.rb='RB1';$('cd').value=S.def;$('co').value=off();$('game').value=S.past?S.past.id:S.own?'own':S.g;
   if(!pk[S.pers])S.pers=Object.entries(pk).sort((a,b)=>b[1]-a[1])[0][0];
   if(S.front==='43'&&d.front!=='4-3')S.front='34';
   $('ttl').textContent=`${D.names[S.def]} defense`;
-  $('sub').textContent=`vs the ${nick(off())} offense${S.own?'':`, week ${g.week}`}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
+  $('sub').textContent=S.past?`vs the ${nick(off())} offense, week ${g.week}. Final: ${g.score}.`:`vs the ${nick(off())} offense${S.own?'':`, week ${g.week}`}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
   seg('teams',[g.away,g.home].map(t=>[t,nick(t)+' defense']),S.def,k=>{go(()=>{S.def=k})});
-  seg('front',[['34','Base 3-4'],...(d.front==='4-3'?[['43','Base 4-3']]:[]),['nickel',`Nickel ${Math.round(d.scheme.sub)}%`]],S.front,k=>{S.front=k;all()});
+  seg('front',[['34','Base 3-4'],...(d.front==='4-3'?[['43','Base 4-3']]:[]),['nickel',S.past?'Nickel':`Nickel ${Math.round(d.scheme.sub)}%`]],S.front,k=>{S.front=k;all()});
   seg('pers',Object.entries(pk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,`${k}: ${Math.round(v*100)}%`]),S.pers,k=>{S.pers=k;all()});
   seg('pos',[['ALL','All'],['WR','WR'],['TE','TE'],['RB','RB']],S.pos,k=>{S.pos=k;all()});
   seg('layers',[['players','Players'],['heat','Heat'],['lines','Lines'],['picks','Picks']],k=>S.on[k],k=>{S.on[k]=!S.on[k];all()});
   side();draw();info();
 }
-$('game').innerHTML='<option value="own">Any defense vs any offense</option>'+D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('');
+$('game').innerHTML='<option value="own">Any defense vs any offense</option>'+'<optgroup label="Upcoming">'+D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('')+'</optgroup>'+[...new Set(D.done.map(g=>g[1]))].map(w=>`<optgroup label="Finished, week ${w}">`+D.done.filter(g=>g[1]===w).map(g=>`<option value="${g[0]}">${g[2]}</option>`).join('')+'</optgroup>').join('');
 for(const i of['cd','co'])$(i).innerHTML=Object.keys(D.names).sort((a,b)=>D.names[a]<D.names[b]?-1:1).map(t=>`<option value="${t}">${D.names[t]}</option>`).join('');
-const go=f=>{f();S.pers=null;S.sel=null;S.rb='RB1';S.te='TE1';all();try{history.replaceState(null,'','#'+(S.def+'-defense-vs-'+off()).toLowerCase())}catch{}};
-const open=(d,o)=>go(()=>{const i=D.games.findIndex(g=>[g.home,g.away].includes(d)&&[g.home,g.away].includes(o));S.def=d;if(i<0)S.own=o;else{S.own=null;S.g=i}});
-$('game').onchange=e=>{const v=e.target.value;go(()=>{if(v==='own')S.own=off();else{S.own=null;S.g=+v;S.def=G().home}})};
+const go=f=>{f();S.pers=null;S.sel=null;S.rb='RB1';S.te='TE1';all();try{history.replaceState(null,'','#'+((S.past?S.past.id+'-':'')+S.def+'-defense-vs-'+off()).toLowerCase())}catch{}};
+let PAST=null;const past=async()=>PAST||=JSON.parse(await new Response(new Blob([Uint8Array.from(atob($('past').textContent),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+const openPast=async(id,d)=>{const g=(await past()).find(x=>x.id===id);if(g)go(()=>{S.own=null;S.past=g;S.def=g.sides[d]?d:g.home})};
+const open=(d,o)=>go(()=>{S.past=null;const i=D.games.findIndex(g=>[g.home,g.away].includes(d)&&[g.home,g.away].includes(o));S.def=d;if(i<0)S.own=o;else{S.own=null;S.g=i}});
+$('game').onchange=e=>{const v=e.target.value;if(v.includes('_'))return openPast(v);go(()=>{if(v==='own'){const o=off();S.past=null;S.own=o}else{S.past=null;S.own=null;S.g=+v;S.def=G().home}})};
 $('cd').onchange=e=>go(()=>{const n=e.target.value;if(n===S.own)S.own=S.def;S.def=n});
 $('co').onchange=e=>go(()=>{const n=e.target.value;if(n===S.def)S.def=S.own;S.own=n});
 $('picks').onclick=$('all').onclick=e=>{const b=e.target.closest('[data-show]');if(b)show(b.dataset.show)};
@@ -254,8 +282,9 @@ $('notes').innerHTML=`<p><b>Zones.</b> Every 2026 regular-season target through 
 <p><b>Defenders.</b> Yards and catches allowed are Pro Football Reference's charting, per game played, and trail by about a week. Three stars go to the lineup's highest yards allowed per game, plus anyone above ${D.star_cut} a game (the league's top 10%). It is a volume count, so a top corner who follows the best receiver can earn them.</p>
 <p><b>Lineups.</b> Players come from the latest depth charts, minus anyone inactive, out or doubtful.${D.plug.changes.length?` Changes plugged in ${esc(D.plug.as_of)} from ${esc(D.plug.source)}: ${D.plug.changes.map(esc).join('; ')}.`:''} Exact 2026 snap alignment is not public, so spots are the standard ones for each formation, and the slot is our estimate: the receiver with the shortest average target. Teams that list a 4-3 are fitted into the 3-4 look.</p>
 <p><b>The green picks.</b> Tested on 2024 to 2026, using only earlier weeks each time. Breakout candidates had a big game (1.5 times their average, and 20+ yards over it) __BT_BREAK__ of the time against __BT_BREAK_O__ for other regulars. Edge picks did no better than other regulars (__BT_EDGE__ against __BT_EDGE_O__). Neither has been tested against book lines, so treat them as pointers, not bets.</p>
-<p><b>Sources.</b> nflverse, Pro Football Reference charting, and Sharp Football (slot, outside, personnel and coverage rates, updated ${esc(D.sharp_updated)}). Pulled ${new Date(D.pulled).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Turf artwork made with Higgsfield.</p>`;
-const fromHash=()=>{const m=location.hash.match(/^#([a-z]+)-defense-vs-([a-z]+)$/i);if(!m)return false;const[a,b]=[m[1].toUpperCase(),m[2].toUpperCase()];if(!D.def[a]||!D.off[b]||a===b)return false;open(a,b);return true};
+<p><b>Finished games.</b> Each one is drawn with who played that day, against what the map expected from earlier weeks only. Separation, time to throw and rush yards over expected are Next Gen Stats. Blitzes, motion, play action, box counts, drops and catchable balls are FTN's charting.</p>
+<p><b>Sources.</b> nflverse, FTN Data (CC BY-SA 4.0), Pro Football Reference charting, and Sharp Football (slot, outside, personnel and coverage rates, updated ${esc(D.sharp_updated)}). Pulled ${new Date(D.pulled).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Turf artwork made with Higgsfield.</p>`;
+const fromHash=()=>{const q=location.hash.match(/^#(\d{4}_\d\d_[a-z]+_[a-z]+)-([a-z]+)-defense/i);if(q&&D.done.some(g=>g[0]===q[1].toUpperCase())){openPast(q[1].toUpperCase(),q[2].toUpperCase());return true}const m=location.hash.match(/^#([a-z]+)-defense-vs-([a-z]+)$/i);if(!m)return false;const[a,b]=[m[1].toUpperCase(),m[2].toUpperCase()];if(!D.def[a]||!D.off[b]||a===b)return false;open(a,b);return true};
 S.def=G().home;if(!fromHash())all();addEventListener('hashchange',fromHash);
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('stage').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('stage'));document.fonts?.ready.then(draw);
 }

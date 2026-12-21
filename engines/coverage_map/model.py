@@ -108,10 +108,8 @@ def receivers(q: pd.DataFrame, snaps: pd.DataFrame) -> pd.DataFrame:
     r["adot"] = q.groupby("receiver_player_id").air_yards.mean()
     lg = q.groupby(["pos", "zone"]).size().unstack(fill_value=0).reindex(columns=ZONES, fill_value=0)
     lg = lg.div(lg.sum(axis=1), axis=0)
-    r[ZONES] = 0.0
-    for pid in r.index:                       # 10 league-average targets of prior on the zone mix
-        n = mix.loc[pid].to_numpy(float)
-        r.loc[pid, ZONES] = (n + 10 * lg.loc[r.loc[pid, "pos"]].to_numpy()) / (n.sum() + 10)
+    n = mix.reindex(r.index).to_numpy(float)              # 10 league-average targets of prior on the zone mix
+    r[ZONES] = (n + 10 * lg.loc[r.pos].to_numpy()) / (n.sum(axis=1, keepdims=True) + 10)
     return r
 
 

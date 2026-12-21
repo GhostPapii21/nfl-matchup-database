@@ -39,12 +39,23 @@ def side(data: dict, d: str, o: str) -> str:
     for k in ("breakout", "edge"):
         if r and k in r:
             L.append(f"AI {k} read on file: {nm(r[k]['key'])}. {r[k]['why']}")
+    x = data.get("recent", {}).get(d)
+    if x and x["weeks"]:
+        rep = [f"{_words(z)} ({n} of {len(x['weeks'])})" for z, n in x["leaks"].items() if n > 1]
+        L += ["", f"### What the {d} defense's last {len(x['weeks'])} finished maps showed (weeks {', '.join(map(str, x['weeks']))})", "",
+              f"Leaked well past normal more than once: {', '.join(rep) or 'no zone'}.", ""]
+        L += [f"- Week {f['week']} vs {f['off']}: {f['text']} ({f['seen_in']})" for f in x["findings"][:8]]
+        L += ["", data["tests"]]
     return "\n".join(L)
+
+
+def game(data: dict, g: dict) -> str:
+    head = f"Data through week {data['through_week']}, pulled {data['pulled']}. Player spots are estimates. Matchup % is not a projection.\n\n"
+    return head + side(data, g["home"], g["away"]) + "\n\n" + side(data, g["away"], g["home"]) + "\n"
 
 
 def write(data: dict, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for g in data["games"]:
-        head = f"# {g['id']}\n\nData through week {data['through_week']}, pulled {data['pulled']}. Player spots are estimates. Matchup % is not a projection.\n\n"
-        (out / f"{g['id']}.md").write_text(head + side(data, g["home"], g["away"]) + "\n\n" + side(data, g["away"], g["home"]) + "\n")
+        (out / f"{g['id']}.md").write_text(f"# {g['id']}\n\n" + game(data, g))
     return len(data["games"])

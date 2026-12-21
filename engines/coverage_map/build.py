@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import gzip
 import json
 import re
 import subprocess
@@ -23,8 +24,10 @@ import pandas as pd
 from pregame.coverage_rates import NAME2AB, UA, _Table
 
 from . import brief as B
+from . import finished as F
 from . import model as M
 from . import plug as P
+from . import postgame as PG
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -40,7 +43,8 @@ def files(season: int) -> dict:
     return {"pbp": f"pbp/play_by_play_{season}.parquet", "roster": f"weekly_rosters/roster_weekly_{season}.parquet",
             "depth": f"depth_charts/depth_charts_{season}.parquet", "inj": f"injuries/injuries_{season}.parquet",
             "snaps": f"snap_counts/snap_counts_{season}.parquet",
-            "pfr": f"pfr_advstats/advstats_week_def_{season}.parquet"}
+            "pfr": f"pfr_advstats/advstats_week_def_{season}.parquet", "ftn": f"ftn_charting/ftn_charting_{season}.parquet",
+            **{f"ngs_{k}": f"nextgen_stats/ngs_{k}.parquet" for k in ("receiving", "passing", "rushing")}}
 
 
 def _get(url: str, dest: Path) -> None:
@@ -48,16 +52,18 @@ def _get(url: str, dest: Path) -> None:
         dest.write_bytes(r.read())
 
 
-def fetch(work: Path, season: int) -> None:
+def fetch(work: Path, season: int, sharp: bool = True) -> None:
     work.mkdir(parents=True, exist_ok=True)
     for k, p in files(season).items():
         _get(f"{NFLVERSE}/{p}", work / f"{k}.parquet")
     _get(f"{NFLVERSE}/schedules/games.csv", work / "games.csv")
+    (work / "pulled_utc.txt").write_text(datetime.now(timezone.utc).isoformat(timespec="minutes"))
+    if not sharp:
+        return
     for k, p in SHARP_PAGES.items():
         _get(SHARP.format(p), work / f"sharp_{k}.html")
     subprocess.run([sys.executable, str(ROOT / "tools/refresh_sharp_public_2026.py"), "--out", str(work / "personnel.json")],
                    check=True, stdout=subprocess.DEVNULL)
-    (work / "pulled_utc.txt").write_text(datetime.now(timezone.utc).isoformat(timespec="minutes"))
 
 
 def sharp_table(work: Path, key: str) -> tuple[pd.DataFrame, str | None]:
@@ -117,10 +123,14 @@ CIRCLE = {"LDE": "DE", "RDE": "DE", "LDT": "DT", "RDT": "DT", "NT": "DT", "WLB":
           "LILB": "LB", "RILB": "LB", "LCB": "CB", "RCB": "CB", "NB": "CB", "FS": "S", "SS": "S"}
 
 
-def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame, forced: dict) -> dict:
+def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame, forced: dict, chart: pd.DataFrame | None = None, spare=()) -> dict:
+    """The lineup, spot by spot. chart: the full chart the spots come from, when depth holds only who was available.
+    spare: (id, name, position) of others who played, most snaps first, for a spot whose listed players all sat."""
     d = depth[(depth.team == team) & depth.pos_grp.str.contains("Base")]
-    front = d.pos_grp.iloc[0].replace("Base ", "").replace(" D", "")
-    slots = list(d.sort_values("pos_slot").pos_abb.unique())
+    chart = d if chart is None else chart[(chart.team == team) & chart.pos_grp.str.contains("Base")]
+    front = chart.pos_grp.iloc[0].replace("Base ", "").replace(" D", "")
+    slots = list(chart.sort_values("pos_slot").pos_abb.unique())
+    group = lambda p: "secondary" if p in ("CB", "S", "DB", "FS", "SS") else "front"
     bad = set(forced) - set(slots)
     if bad:
         raise P.PlugError(f"{team} defense has no spot {sorted(bad)}; use {slots}")
@@ -130,6 +140,9 @@ def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame,
         if slot not in forced and not listed:                   # everyone listed is out or used: next man at the same position
             listed = [(r.gsis_id, r.player_name) for r in d[d.pos_abb.map(CIRCLE) == CIRCLE[slot]].sort_values("pos_rank").itertuples()
                       if r.gsis_id not in used]
+        if slot not in forced and not listed:                   # then whoever else played there
+            free = [x for x in spare if x[0] not in used | set(d.gsis_id)] or [x for x in spare if x[0] not in used]
+            listed = [x[:2] for x in sorted(free, key=lambda x: (x[2] != CIRCLE[slot], group(x[2]) != group(CIRCLE[slot])))]
         if slot not in forced and not listed:
             raise P.PlugError(f"{team} has nobody left for {slot}; name one under teams.{team}.defense")
         pid, name = forced.get(slot) or listed[0]
@@ -265,7 +278,26 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
     return {"games": games, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
-            "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
+            **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
+
+
+def lately(work: Path, season: int, teams: list[str]) -> dict:
+    """What each defense's last three finished maps showed. A missing charting feed never stops the map itself."""
+    try:
+        S = PG.prepare(PG.load(work, season), id_map())
+        last = int(S["pbp"].week.max())
+        R = PG.review(S, set(range(last - 4, last + 1)))
+    except (FileNotFoundError, KeyError) as e:
+        print(f"coverage map: recent games left out ({e!r})")
+        R = []
+    return {"recent": {t: PG.recent(R, t) for t in teams}, "tests": PG.plain(PG.VERDICTS)}
+
+
+def history(work: Path, season: int) -> list[dict]:
+    """Every finished game for the page's finished view."""
+    S = PG.prepare(PG.load(work, season), id_map())
+    sched = pd.read_csv(work / "games.csv", low_memory=False)
+    return F.past(work, season, S, PG.review(S), sched[sched.season == season])
 
 
 def backtest_text() -> dict:
@@ -276,13 +308,15 @@ def backtest_text() -> dict:
             for s, who, n in (("", "pick", "n_picks"), ("_O", "others", "n_others"))}
 
 
-def render(data: dict) -> str:
+def render(data: dict, past: list[dict] = ()) -> str:
+    data = data | {"done": [[g["id"], g["week"], g["score"]] for g in past]}
+    zipped = base64.b64encode(gzip.compress(json.dumps(list(past), separators=(",", ":"), allow_nan=False).encode(), mtime=0)).decode()
     turf = "data:image/jpeg;base64," + base64.b64encode((HERE / "turf.jpg").read_bytes()).decode()
     js = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     page = (HERE / "template.html").read_text()
     for k, v in backtest_text().items():
         page = page.replace(k, v)
-    return page.replace("__TURF__", turf).replace("__DATA__", js)
+    return page.replace("__TURF__", turf).replace("__PAST__", zipped).replace("__DATA__", js)
 
 
 def main():
@@ -299,7 +333,7 @@ def main():
         fetch(a.work, a.season)
     data = build(a.work, a.season, a.week, a.also, P.load(a.plug))
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(render(data))
+    a.out.write_text(render(data, history(a.work, a.season)))
     (a.out.parent / "data.json").write_text(json.dumps(data, indent=1))
     n = B.write(data, a.out.parent / "briefs")
     for c in data["plug"]["changes"]:

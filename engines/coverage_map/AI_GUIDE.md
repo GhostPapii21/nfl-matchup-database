@@ -34,3 +34,9 @@
 
 The breakout pick beat other regulars in the 2024 to 2026 check by a few points and needs fresh weeks. The edge pick did not beat
 them. A matchup percentage is not a projection, and neither pick was tested against book prices. Say so when you use them.
+
+## Finished games
+
+Use the page's "Finished" games, or `data/historical/coverage_map/<season>.json`, when reviewing a game: compare each zone with
+`exp` (what earlier weeks led us to expect), then read `findings`, each of which names its source. They describe that game. Only a
+zone leak has been shown to repeat, by about 2 yards, and the season average already includes it. Do not sell the others as an edge.

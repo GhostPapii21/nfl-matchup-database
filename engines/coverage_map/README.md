@@ -23,5 +23,33 @@ The snap-share filter was added after a first look at these same seasons (withou
 breakout result still needs fresh weeks. Neither pick was tested against book prices or closing lines. Not an input to any model
 or bet card.
 
+## Always part of a breakdown
+
+`pregame.build_packets` calls `attach.py`, so every packet has `coverage_map.md`, a "Coverage map" section in `brief.md` and
+`packet.json["coverage_map"]`. If a feed is down the packet says NOT AVAILABLE and why. MASTER_PROMPT.md and
+pregame/ANALYST_PROMPT.md make the map a required step.
+
+## Finished games and the learning loop
+
+    python -m engines.coverage_map.postgame --season 2026
+
+- `postgame.py`: for every finished game and defense, what each zone gave up against what earlier weeks led us to expect, how the
+  pre-game picks did, and findings from Next Gen Stats, FTN and PFR charting. Writes `data/historical/coverage_map/<season>.json`
+  and one recall note per defense in the research intake (weight 0), which the pregame recall already reads.
+- `finished.py`: the same games drawn on the page, with the players who took snaps that day.
+- `carryforward.py`: does a finding say anything about the next game? 2024 to 2026, 99% intervals, all seasons must agree.
+
+| Finding | Next game | 99% interval | Verdict |
+|---|---|---|---|
+| A zone leaked (1,087 of 13,800) | +2.3 yards in that zone over the average before the leak | +0.5 to +4.0 | repeats |
+| Same leak, against the average that includes it | -1.8 yards | -3.5 to -0.1 | the season average already has it |
+| Open but not paid (182 of 901) | +3.4 yards | -4.3 to +10.9 | not proven |
+| Catchable yards left (194 of 3,623) | -6.0 yards | -11.7 to +0.2 | not proven |
+| Attacked defender (1,025 of 7,361) | -1.4 yards allowed | -3.8 to +1.1 | not proven |
+| Blitz, play-action, motion gaps; rush and completion over expected | correlations -0.05 to +0.08 | all cross 0 | not proven |
+
+The first version of this test used a baseline that included the flagged game, which fakes a bounce-back; it was fixed after that
+first look. The receiver rows count only players targeted again in the next game.
+
 Limits: 2026 snap alignment, slot rate and coverage assignments are not public. Player spots are standard for the formation, the
 slot receiver is the one with the shortest average target, and 4-3 teams are fitted into the 3-4 view.
