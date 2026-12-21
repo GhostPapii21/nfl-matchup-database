@@ -1,0 +1,27 @@
+{
+  "status": "research_contract",
+  "markets": [
+    "rushing_yards",
+    "receiving_yards",
+    "receptions",
+    "combined_rushing_receiving_yards",
+    "passing_yards",
+    "second_quarter_winner",
+    "second_quarter_spread",
+    "halftime_winner",
+    "first_half_winner",
+    "first_half_spread",
+    "full_game_spread",
+    "full_game_total",
+    "alternate_spreads",
+    "alternate_totals"
+  ],
+  "requirements": {
+    "combined_yards": "derive from paired rushing and receiving outcomes within each simulation",
+    "halftime_winner": "first-half score distribution with tie and settlement rules",
+    "spreads": "period-specific margin distribution with push and settlement rules",
+    "quotes": "actual timestamped book quotes only",
+    "compatibility": "shared simulation outcomes; avoid redundant exposure"
+  },
+  "production_activation": false
+}
