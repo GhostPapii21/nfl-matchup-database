@@ -31,6 +31,9 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# Preserve the documented direct script entry point without relying on PYTHONPATH.
+if __package__ in (None, "") and REPO not in sys.path:
+    sys.path.insert(0, REPO)
 BOX = os.environ.get("SBD_BOX_ROOT", "/workspace")
 CL = os.path.join(BOX, "rcv-layer", "closed_loop")
 SCHEMA = "sunday-full-breakdown/1"

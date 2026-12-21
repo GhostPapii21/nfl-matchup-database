@@ -1,5 +1,8 @@
 import hashlib
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -124,3 +127,13 @@ def test_cli_real_board_baseline_skip_cannot_pass(tmp_path):
 
 def test_missing_native_receipts_fail():
     assert not G.audit_native({},None,ASOF)["accepted"]
+
+
+def test_direct_script_entrypoint_without_pythonpath():
+    env={k:v for k,v in os.environ.items() if k!="PYTHONPATH"}
+    script=Path(S.__file__).resolve()
+    run=subprocess.run([sys.executable,str(script),"--date","2026-12-21","--readiness"],
+                       cwd=S.REPO,env=env,text=True,capture_output=True,timeout=15)
+    assert run.returncode==0, run.stderr
+    doc=json.loads(run.stdout)
+    assert not doc["projection_ready"] and not doc["spatial_intelligence"][GID]["complete"]
