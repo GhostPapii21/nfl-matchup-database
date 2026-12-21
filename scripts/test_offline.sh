@@ -44,6 +44,6 @@ run .                                   sweetspot/tests
 # The native SIM V7 tests contain data-backed draw-sensitivity checks for
 # defensive profiles and the RB_V3 allocation flag. Keep them in CI.
 run .                                   engines/sim_v7/tests
-run .                                   tools/tests/test_spatial_v4_gate.py tools/tests/test_sunday_full_breakdown.py ghost6/tests/test_ne_kc_spatial_intake.py
+run .                                   tools/tests/test_spatial_v4_gate.py tools/tests/test_sunday_full_breakdown.py ghost6/tests/test_ne_kc_spatial_intake.py tools/tests/test_spatial_render_hook.py
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"

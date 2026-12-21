@@ -41,4 +41,10 @@ import json,sys
 d=json.load(open(sys.argv[1]))
 print(json.dumps({"market_games":len(d["markets"]),"books":sorted({b for g in d["markets"] for b in g.get("books_seen",[])}),"football":d["football"],"projection_ready":False}))
 PY
+if [[ "${GHOST6_FULL_BREAKDOWN:-0}" == 1 ]]; then
+  bash tools/run_spatial_full_breakdown.sh
+  spatial=$?
+  echo "SPATIAL_FULL_BREAKDOWN_EXIT=$spatial"
+  if [ "$spatial" -ne 0 ]; then exit "$spatial"; fi
+fi
 exit "$refresh"
