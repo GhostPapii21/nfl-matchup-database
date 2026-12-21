@@ -32,7 +32,7 @@ def _make_pod(game_id: str, team: str, sgp_odds: float = 215.0, prob_a: float = 
         role="SLOT_WR",
         marginal_prob=prob_b,
     )
-    return price_pod_bivariate(qb, slot, sgp_american_odds=sgp_odds, n_trials=20_000, seed=42)
+    return price_pod_bivariate(qb, slot, sgp_american_odds=sgp_odds, sgp_book="FanDuel", n_trials=20_000, seed=42)
 
 
 def test_5_6_7_8_leg_structures_and_joint_vs_independent_math():
@@ -74,7 +74,10 @@ def test_5_6_7_8_leg_structures_and_joint_vs_independent_math():
     assert slips_7[0].ev_per_dollar_joint >= slips_7[1].ev_per_dollar_joint
 
     # 8-leg = 2+2+2 + 2 game lines only
-    slips_8 = assemble_slips([p1, p2, p3], standalone_legs=[extra_total_g4, extra_ml_g4], target_legs=8, top_n=5)
+    extra_ml_g5 = PodLeg(
+        "G5", "moneyline", "SEA ML", "SEA", "home", 0.0, "DraftKings", -150, is_game_market=True, marginal_prob=0.58
+    )
+    slips_8 = assemble_slips([p1, p2, p3], standalone_legs=[extra_total_g4, extra_ml_g5], target_legs=8, top_n=5)
     assert len(slips_8) == 1
     assert slips_8[0].structure_code == "2+2+2+2(game_lines)"
 
@@ -120,7 +123,8 @@ def test_overlapping_pod_games_and_total_under_conflict_rejected():
     )
     v_conflict = validate_slip_structure([p1a, p2, p3], [g1_total_under], target_legs=7)
     assert not v_conflict.valid
-    assert any("conflict_total_under_vs_player_over" in r for r in v_conflict.reasons)
+    # Stricter after Ghost6 vet: an extra leg may not share a game with a pod at all (not jointly priced)
+    assert any("extra_leg_shares_game_with_pod_not_jointly_priced" in r for r in v_conflict.reasons)
 
     with pytest.raises(ValueError):
         score_assembled_slip([p1a, p2, p3], [g1_total_under], target_legs=7)

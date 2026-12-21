@@ -36,6 +36,54 @@ APPROVED_BOOKS: frozenset[str] = frozenset({"FanDuel", "DraftKings", "Pinnacle",
 _APPROVED_BOOK_LOOKUP: dict[str, str] = {b.lower(): b for b in APPROVED_BOOKS}
 
 GAME_LINE_EXTRA_MARKETS: frozenset[str] = frozenset({"spread", "moneyline", "total"})
+
+# Standing rule (CORRELATED_LEG_RULES.md / generator_rules.json banned_markets): QB passing-yards legs stay off slips.
+BANNED_MARKETS: frozenset[str] = frozenset({"pass_yards", "passing_yards", "pass_yds", "alt_passing_yards"})
+
+# Market-name aliases used by repo price snapshots (e.g. "receiving_yards") -> internal names.
+MARKET_ALIASES: dict[str, str] = {
+    "receiving_yards": "rec_yards",
+    "rushing_yards": "rush_yards",
+    "passing_yards": "pass_yards",
+    "passing_tds": "pass_tds",
+    "passing_touchdowns": "pass_tds",
+    "passing_completions": "pass_completions",
+    "completions": "pass_completions",
+}
+
+BASIS_SIM_TRIALS: str = "EMPIRICAL_SIM_TRIALS"
+BASIS_UNCALIBRATED_PRIOR: str = "UNCALIBRATED_PRIOR_ESTIMATE"
+UNCALIBRATED_PRIOR_NOTE: str = (
+    "UNCALIBRATED_PRIOR_ESTIMATE: bivariate copula rho is a hand-set prior with no empirical source; "
+    "joint probability, boost, lift and EV are prior-based estimates, not measured values"
+)
+
+
+def normalize_market(market: str) -> str:
+    m = market.strip().lower()
+    return MARKET_ALIASES.get(m, m)
+
+
+def normalize_game_id(game_id: str) -> str:
+    if not isinstance(game_id, str) or not game_id.strip():
+        raise ValueError("game_id must be a non-empty string")
+    return game_id.strip().upper()
+
+
+def is_banned_market(leg: "PodLeg") -> bool:
+    return leg.market in BANNED_MARKETS
+
+
+@dataclass(frozen=True)
+class SGPQuote:
+    """A same-game-parlay price for a 2-leg pod, tagged with the book that posted it (approved books only)."""
+
+    american_odds: float
+    book: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "book", normalize_approved_book(self.book))
+        american_to_decimal(self.american_odds)
 GAME_MARKETS: frozenset[str] = frozenset({"spread", "moneyline", "total", "team_total", "home_pts", "away_pts", "home_margin"})
 
 PASSING_VOLUME_MARKETS: frozenset[str] = frozenset(
@@ -86,11 +134,10 @@ class PodLeg:
     op: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.game_id or not self.game_id.strip():
-            raise ValueError("game_id must be non-empty")
+        object.__setattr__(self, "game_id", normalize_game_id(self.game_id))
         canonical_book = normalize_approved_book(self.book)
         object.__setattr__(self, "book", canonical_book)
-        object.__setattr__(self, "market", self.market.strip().lower())
+        object.__setattr__(self, "market", normalize_market(self.market))
         object.__setattr__(self, "side", self.side.strip().lower())
         object.__setattr__(self, "role", self.role.strip().upper())
         # Validate American odds early via betmath
@@ -153,6 +200,9 @@ class MatchupContext:
     trailing_pass_boost: float = 0.0
     ghost6_intel_notes: tuple[str, ...] = ()
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "game_id", normalize_game_id(self.game_id))
+
 
 @dataclass(frozen=True)
 class PodValidationResult:
@@ -192,6 +242,8 @@ class PodPricingResult:
     probability_basis: str
     independent_basis_label: str = "independent_marginal_product_comparison_only"
     cautions: tuple[str, ...] = ()
+    estimate_label: str = BASIS_UNCALIBRATED_PRIOR
+    sgp_book: str = ""
     research_only: bool = RESEARCH_ONLY
     projection_ready: bool = PROJECTION_READY
     disclaimer: str = DISCLAIMER
@@ -203,6 +255,8 @@ class PodPricingResult:
             "archetype": self.archetype,
             "correlation_rationale": self.correlation_rationale,
             "probability_basis": self.probability_basis,
+            "estimate_label": self.estimate_label,
+            "sgp_book": self.sgp_book,
             "independent_basis_label": self.independent_basis_label,
             "p_joint": round(self.p_joint, 6),
             "p_joint_wilson95": [round(self.p_joint_wilson95[0], 6), round(self.p_joint_wilson95[1], 6)],
@@ -254,6 +308,12 @@ def _is_primary_receiver(leg: PodLeg) -> bool:
 def check_leg_pair_conflicts(leg_a: PodLeg, leg_b: PodLeg) -> list[str]:
     """Return all conflict/unalignment reason codes between two same-game legs."""
     reasons: list[str] = []
+
+    # Standing passing-yards ban: hard rejection, never bypassed by a manual rho.
+    for leg in (leg_a, leg_b):
+        if is_banned_market(leg):
+            reasons.append("banned_passing_yards_leg")
+            break
 
     if leg_a.game_id != leg_b.game_id:
         reasons.append("different_game_ids_not_intra_game_pod")
@@ -347,10 +407,6 @@ def classify_pod_archetype(
     Returns (archetype_name, estimated_rho, cautions).
     """
     cautions: list[str] = []
-    if leg_a.market == "pass_yards" or leg_b.market == "pass_yards":
-        cautions.append(
-            "pass_yards_standing_caution: CORRELATED_LEG_RULES notes QB passing-yards legs are excluded from live slips"
-        )
 
     for first, second in ((leg_a, leg_b), (leg_b, leg_a)):
         # 1. NFL Zone-Beater Duo: QB Pass Completions Over + Slot WR Receptions Over
@@ -412,6 +468,11 @@ def classify_pod_archetype(
             and second.is_over_like
             and _is_rb_role(second)
         ):
+            if not _is_favored_side(first, context):
+                cautions.append(
+                    f"favorite_rb_not_confirmed: {first.selection} is not confirmed as the favored side; not labeled favorite_rb_script"
+                )
+                continue
             rho = 0.24
             if context is not None and context.spread_favorite_team:
                 if context.spread_favorite_team.upper() == second.team.upper():
@@ -434,6 +495,23 @@ def classify_pod_archetype(
             return ("shootout_pass_stack", round(min(rho, 0.48), 4), cautions)
 
     return ("unclassified_pair", 0.0, cautions)
+
+
+def _is_favored_side(leg: PodLeg, context: MatchupContext | None) -> bool:
+    """True only when the spread/ML leg's team is actually favored.
+
+    Spread: the team's own spread line must be negative (< 0).
+    Moneyline: negative American odds mean favored; otherwise fall back to context.spread_favorite_team.
+    """
+    if leg.market == "spread":
+        return leg.line < 0
+    if leg.market == "moneyline":
+        if leg.american_odds < 0:
+            return True
+        if context is not None and context.spread_favorite_team:
+            return context.spread_favorite_team.strip().upper() == leg.team.strip().upper() and leg.american_odds <= 100
+        return False
+    return False
 
 
 def validate_pod_pair(
@@ -462,6 +540,45 @@ def validate_pod_pair(
         estimated_rho=rho,
         cautions=tuple(cautions),
     )
+
+
+def sim_leg_hits(sim: dict, leg: PodLeg) -> np.ndarray:
+    """Boolean per-trial hit mask for one PodLeg.
+
+    Spread and moneyline legs are graded from the leg's own team perspective:
+      * home spread L: hit iff (home_pts - away_pts) + L > 0
+      * away spread L: hit iff (away_pts - home_pts) + L > 0
+      * home ML: hit iff home_pts > away_pts ; away ML: hit iff away_pts > home_pts
+    Pushes (spread lands exactly) and ties (moneyline) are NOT hits.
+    Spread/ML legs must declare side "home" or "away".
+    Other game legs (total, team points, margin) and player legs use slips/joint.py semantics.
+    """
+    if leg.is_game_market and leg.market in {"spread", "moneyline"}:
+        if leg.side not in {"home", "away"}:
+            raise ValueError(f"{leg.market} leg must use side 'home' or 'away', got {leg.side!r}")
+        h = np.asarray(sim["arrays"]["fg_home"], dtype=float)
+        a = np.asarray(sim["arrays"]["fg_away"], dtype=float)
+        team_margin = (h - a) if leg.side == "home" else (a - h)
+        if leg.market == "moneyline":
+            return team_margin > 0
+        return team_margin + float(leg.line) > 0
+
+    if leg.is_game_market:
+        key = leg.sim_key or leg.market
+        if key not in GAME_KEYS:
+            raise ValueError(f"unsupported game sim key {key!r}; expected one of {GAME_KEYS}")
+        return OPS[_infer_op(leg)](game_values(sim["arrays"], key), leg.line)
+
+    kind = leg.sim_kind or leg.market
+    key = leg.sim_key or f"{leg.team}|{leg.selection}"
+    if kind in PLAYER_KINDS:
+        return leg_hits(sim, [Leg(kind, key, _infer_op(leg), leg.line)])[:, 0]
+    full = f"{kind}|{key}"
+    samples = sim["player_samples"]
+    if not any(full in t for t in samples):
+        raise KeyError(f"{full} never appears in simulation player_samples; refusing to treat as 0")
+    vals = np.array([float(t.get(full, 0.0)) for t in samples], dtype=float)
+    return OPS[_infer_op(leg)](vals, leg.line)
 
 
 def _sim_leg_values(sim: dict, leg: PodLeg) -> np.ndarray:
@@ -508,6 +625,7 @@ def _build_pricing_result(
     rho_used: float | None,
     probability_basis: str,
     context: MatchupContext | None,
+    sgp_book: str,
 ) -> PodPricingResult:
     stats = joint_from_hits(hits)
     p_joint = float(stats["p_joint"])
@@ -520,6 +638,13 @@ def _build_pricing_result(
     tax_ratio = sgp_dec / ind_dec
 
     cautions = list(validation.cautions)
+    estimate_label = BASIS_SIM_TRIALS if probability_basis == "joint_sim_trials" else BASIS_UNCALIBRATED_PRIOR
+    if estimate_label == BASIS_UNCALIBRATED_PRIOR:
+        cautions.append(UNCALIBRATED_PRIOR_NOTE)
+        if validation.archetype == "zone_beater_duo":
+            cautions.append(
+                "zone_beater_duo is not in CORRELATED_LEG_RULES.md; its rho prior is uncalibrated until measured walk-forward"
+            )
     if tax_ratio < 0.70:
         cautions.append(
             f"steep_correlation_tax: SGP decimal {sgp_dec:.3f} is {tax_ratio:.1%} of independent {ind_dec:.3f} (<70%)"
@@ -562,6 +687,8 @@ def _build_pricing_result(
         marginals=marginals,
         probability_basis=probability_basis,
         cautions=tuple(cautions),
+        estimate_label=estimate_label,
+        sgp_book=sgp_book,
     )
 
 
@@ -571,50 +698,23 @@ def price_pod_from_sim(
     leg_b: PodLeg,
     sgp_american_odds: float,
     *,
+    sgp_book: str,
     context: MatchupContext | None = None,
     override_rho: float | None = None,
     min_positive_rho: float = 0.05,
 ) -> PodPricingResult:
-    """Layer 1 direct sim-trial pricing: reuse paired simulation trials via slips/joint.py."""
+    """Layer 1 direct sim-trial pricing: reuse paired simulation trials (EMPIRICAL_SIM_TRIALS).
+
+    sgp_book is required and must be an approved book (FanDuel, DraftKings, Pinnacle, BetMGM).
+    """
+    book = normalize_approved_book(sgp_book)
     validation = validate_pod_pair(
         leg_a, leg_b, context=context, override_rho=override_rho, min_positive_rho=min_positive_rho
     )
     if not validation.valid:
         raise ValueError(f"invalid pod pair: {', '.join(validation.reasons)}")
 
-    # Use slips.joint.leg_hits directly whenever both legs are native slips/joint.py kinds
-    def _is_native_joint_leg(leg: PodLeg) -> bool:
-        if leg.is_game_market:
-            return (leg.sim_key or leg.market) in GAME_KEYS
-        return (leg.sim_kind or leg.market) in PLAYER_KINDS
-
-    if _is_native_joint_leg(leg_a) and _is_native_joint_leg(leg_b):
-        joint_legs = [
-            Leg(
-                "game" if l.is_game_market else (l.sim_kind or l.market),
-                (l.sim_key or l.market) if l.is_game_market else (l.sim_key or f"{l.team}|{l.selection}"),
-                _infer_op(l),
-                l.line,
-            )
-            for l in (leg_a, leg_b)
-        ]
-        hits = leg_hits(sim, joint_legs)
-    else:
-        cols = []
-        for leg in (leg_a, leg_b):
-            op = _infer_op(leg)
-            if leg.is_game_market:
-                vals = game_values(sim["arrays"], leg.sim_key or leg.market)
-            else:
-                kind = leg.sim_kind or leg.market
-                key = leg.sim_key or f"{leg.team}|{leg.selection}"
-                full = f"{kind}|{key}"
-                samples = sim["player_samples"]
-                if not any(full in t for t in samples):
-                    raise KeyError(f"{full} never appears in simulation player_samples; refusing to treat as 0")
-                vals = np.array([float(t.get(full, 0.0)) for t in samples], dtype=float)
-            cols.append(OPS[op](vals, leg.line))
-        hits = np.column_stack(cols)
+    hits = np.column_stack([sim_leg_hits(sim, leg_a), sim_leg_hits(sim, leg_b)])
 
     return _build_pricing_result(
         leg_a=leg_a,
@@ -622,9 +722,10 @@ def price_pod_from_sim(
         validation=validation,
         hits=hits,
         sgp_american_odds=sgp_american_odds,
-        rho_used=validation.estimated_rho,
+        rho_used=None,
         probability_basis="joint_sim_trials",
         context=context,
+        sgp_book=book,
     )
 
 
@@ -633,6 +734,7 @@ def price_pod_bivariate(
     leg_b: PodLeg,
     sgp_american_odds: float,
     *,
+    sgp_book: str,
     rho: float | None = None,
     context: MatchupContext | None = None,
     n_trials: int = 50_000,
@@ -648,6 +750,7 @@ def price_pod_bivariate(
     """
     if n_trials <= 0:
         raise ValueError(f"n_trials must be positive, got {n_trials}")
+    book = normalize_approved_book(sgp_book)
 
     validation = validate_pod_pair(
         leg_a, leg_b, context=context, override_rho=rho, min_positive_rho=min_positive_rho
@@ -680,12 +783,37 @@ def price_pod_bivariate(
         rho_used=rho_val,
         probability_basis="joint_bivariate_copula",
         context=context,
+        sgp_book=book,
     )
+
+
+def _parse_sgp_quote(value) -> tuple[float | None, str | None, str | None]:
+    """Return (american_odds, book, error_reason). Quotes must carry an approved book."""
+    if value is None:
+        return None, None, "missing_sgp_quote"
+    if isinstance(value, SGPQuote):
+        return float(value.american_odds), value.book, None
+    if isinstance(value, Mapping):
+        odds = value.get("american_odds", value.get("odds"))
+        book = value.get("book", value.get("sgp_book"))
+    elif isinstance(value, tuple) and len(value) == 2:
+        odds, book = value
+    else:
+        return None, None, "missing_sgp_book"
+    if odds is None:
+        return None, None, "missing_sgp_quote"
+    if book is None:
+        return None, None, "missing_sgp_book"
+    try:
+        book = normalize_approved_book(book)
+    except ValueError:
+        return None, None, f"unapproved_sgp_book:{book}"
+    return float(odds), book, None
 
 
 def build_candidate_pods(
     legs: Sequence[PodLeg],
-    sgp_odds_lookup: Callable[[PodLeg, PodLeg], float | None] | Mapping[tuple[str, str], float],
+    sgp_odds_lookup,
     *,
     sim_by_game: Mapping[str, dict] | None = None,
     context_by_game: Mapping[str, MatchupContext] | None = None,
@@ -701,10 +829,12 @@ def build_candidate_pods(
 
     valid_pods: list[PodPricingResult] = []
     rejected: list[dict] = []
+    sim_norm = {normalize_game_id(k): v for k, v in (sim_by_game or {}).items()}
+    ctx_norm = {normalize_game_id(k): v for k, v in (context_by_game or {}).items()}
 
     for game_idx, (game_id, game_legs) in enumerate(sorted(by_game.items())):
-        ctx = context_by_game.get(game_id) if context_by_game else None
-        sim = sim_by_game.get(game_id) if sim_by_game else None
+        ctx = ctx_norm.get(game_id) if context_by_game else None
+        sim = sim_norm.get(game_id) if sim_by_game else None
 
         for pair_idx, (leg_a, leg_b) in enumerate(combinations(game_legs, 2)):
             validation = validate_pod_pair(leg_a, leg_b, context=ctx, min_positive_rho=min_positive_rho)
@@ -719,17 +849,18 @@ def build_candidate_pods(
                 continue
 
             if callable(sgp_odds_lookup):
-                sgp_odds = sgp_odds_lookup(leg_a, leg_b)
+                raw_quote = sgp_odds_lookup(leg_a, leg_b)
             else:
-                sgp_odds = sgp_odds_lookup.get((leg_a.label, leg_b.label)) or sgp_odds_lookup.get(
-                    (leg_b.label, leg_a.label)
-                )
-            if sgp_odds is None:
+                raw_quote = sgp_odds_lookup.get((leg_a.label, leg_b.label))
+                if raw_quote is None:
+                    raw_quote = sgp_odds_lookup.get((leg_b.label, leg_a.label))
+            sgp_odds, sgp_book, quote_error = _parse_sgp_quote(raw_quote)
+            if quote_error is not None:
                 rejected.append(
                     {
                         "game_id": game_id,
                         "legs": [leg_a.label, leg_b.label],
-                        "reasons": ["missing_sgp_quote"],
+                        "reasons": [quote_error],
                     }
                 )
                 continue
@@ -740,6 +871,7 @@ def build_candidate_pods(
                     leg_a,
                     leg_b,
                     sgp_odds,
+                    sgp_book=sgp_book,
                     context=ctx,
                     min_positive_rho=min_positive_rho,
                 )
@@ -748,6 +880,7 @@ def build_candidate_pods(
                     leg_a,
                     leg_b,
                     sgp_odds,
+                    sgp_book=sgp_book,
                     context=ctx,
                     n_trials=n_trials,
                     seed=seed + game_idx * 1009 + pair_idx,

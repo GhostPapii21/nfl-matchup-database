@@ -116,8 +116,8 @@ def test_bivariate_pricer_joint_beats_independent_and_deterministic():
     slot = _slot_receptions(prob=0.57)
     ctx = MatchupContext(game_id="G1", opp_zone_rate=0.74, pace_tier="fast")
 
-    r1 = price_pod_bivariate(qb, slot, sgp_american_odds=215, context=ctx, n_trials=40_000, seed=12345)
-    r2 = price_pod_bivariate(qb, slot, sgp_american_odds=215, context=ctx, n_trials=40_000, seed=12345)
+    r1 = price_pod_bivariate(qb, slot, sgp_american_odds=215, sgp_book="FanDuel", context=ctx, n_trials=40_000, seed=12345)
+    r2 = price_pod_bivariate(qb, slot, sgp_american_odds=215, sgp_book="FanDuel", context=ctx, n_trials=40_000, seed=12345)
     assert r1 == r2
     assert r1.research_only is True
     assert r1.projection_ready is False
@@ -137,7 +137,7 @@ def test_steep_correlation_tax_flagged():
     qb = _qb_completions(prob=0.55)
     slot = _slot_receptions(prob=0.55)
     # Independent decimal is ~1.87 * 1.91 = 3.57; +110 (2.10) is ~59% (<70%)
-    res = price_pod_bivariate(qb, slot, sgp_american_odds=110, n_trials=10_000, seed=7)
+    res = price_pod_bivariate(qb, slot, sgp_american_odds=110, sgp_book="FanDuel", n_trials=10_000, seed=7)
     assert res.correlation_tax_ratio < 0.70
     assert any("steep_correlation_tax" in c for c in res.cautions)
 
@@ -159,7 +159,7 @@ def test_price_pod_from_sim_reuses_joint_trials():
     }
     qb = _qb_completions()
     slot = _slot_receptions()
-    res = price_pod_from_sim(sim, qb, slot, sgp_american_odds=200)
+    res = price_pod_from_sim(sim, qb, slot, sgp_american_odds=200, sgp_book="FanDuel")
     assert res.probability_basis == "joint_sim_trials"
     assert res.n_trials == 8
     # Both hit together in 5 of 8 trials => p_joint = 5/8 = 0.625, p_independent = (5/8)*(5/8) = 0.390625
@@ -175,7 +175,7 @@ def test_build_candidate_pods_filters_and_ranks():
 
     valid, rejected = build_candidate_pods(
         [qb, slot, total_under],
-        sgp_odds_lookup=lambda a, b: 220.0,
+        sgp_odds_lookup=lambda a, b: (220.0, "FanDuel"),
         n_trials=10_000,
         seed=99,
     )

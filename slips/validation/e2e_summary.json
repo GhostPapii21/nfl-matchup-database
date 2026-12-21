@@ -1,0 +1,61 @@
+{
+  "W14": {
+    "source": "research/slip_practice/week14_2026-12-13/prices.json.gz",
+    "n_legs": 429,
+    "n_games": 13,
+    "leg_build_notes": {
+      "player_team_unresolved_skipped": 2
+    },
+    "valid_pods": 351,
+    "rejected_pairs": 6643,
+    "rejected_reason_counts": {
+      "insufficient_positive_correlation": 6643,
+      "conflict_total_under_vs_player_over": 351,
+      "conflict_same_player_redundant_stack": 227,
+      "conflicting_opposing_game_sides": 52,
+      "conflict_opposing_rb_rush_overs": 43,
+      "mutually_exclusive_opposite_sides": 13
+    },
+    "archetypes": {
+      "shootout_pass_stack": 305,
+      "favorite_rb_script": 46
+    },
+    "slips_returned": {
+      "5": 5,
+      "6": 5,
+      "7": 5,
+      "8": 5
+    }
+  },
+  "W15": {
+    "source": "pregame/direct_lines/2026_15_*.json (props) + pregame/packets/2026_15_*/packet.json (game lines)",
+    "n_legs": 584,
+    "n_games": 16,
+    "leg_build_notes": {
+      "prop_without_under_side_skipped": 1,
+      "player_team_unresolved_skipped": 1
+    },
+    "valid_pods": 496,
+    "rejected_pairs": 9967,
+    "rejected_reason_counts": {
+      "insufficient_positive_correlation": 9967,
+      "conflict_total_under_vs_player_over": 488,
+      "conflict_same_player_redundant_stack": 314,
+      "conflict_opposing_rb_rush_overs": 77,
+      "conflicting_opposing_game_sides": 64,
+      "mutually_exclusive_opposite_sides": 16,
+      "duplicate_leg": 1
+    },
+    "archetypes": {
+      "shootout_pass_stack": 418,
+      "favorite_rb_script": 78
+    },
+    "slips_returned": {
+      "5": 5,
+      "6": 5,
+      "7": 5,
+      "8": 5
+    }
+  },
+  "maxrss_mb": 432
+}

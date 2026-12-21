@@ -35,6 +35,15 @@ from slips.pod_pricer import (
     PodLeg,
     PodPricingResult,
     check_leg_pair_conflicts,
+    is_banned_market,
+    normalize_game_id,
+)
+
+# Rico's call pending: may the 5-leg "+1" slot be a game line (spread/ML/total), or must it be a single player prop?
+# Default keeps the prior behavior (either allowed) but every 5-leg slip carries five_leg_plus_one_note.
+FIVE_LEG_PLUS_ONE_ALLOWED: frozenset[str] = frozenset({"any", "player_prop", "game_line"})
+FIVE_LEG_PLUS_ONE_OPEN_QUESTION = (
+    "OPEN_QUESTION_FOR_RICO: 5-leg '+1' slot type (single player prop vs game line) is not settled; "
 )
 
 SUPPORTED_TARGET_LEGS: frozenset[int] = frozenset({5, 6, 7, 8})
@@ -46,6 +55,7 @@ class SlipValidationResult:
     reasons: tuple[str, ...] = ()
     structure_code: str = ""
     cross_game_independence_note: str = ""
+    five_leg_plus_one_note: str = ""
 
 
 @dataclass(frozen=True)
@@ -70,6 +80,8 @@ class AssembledSlip:
     probability_basis: str = "cross_game_product_of_intra_game_joint_pods"
     independent_basis_label: str = "cross_game_product_of_independent_marginals_comparison_only"
     cross_game_independence_note: str = "all_components_from_distinct_games"
+    five_leg_plus_one_note: str = ""
+    estimate_label: str = ""
     research_only: bool = RESEARCH_ONLY
     projection_ready: bool = PROJECTION_READY
     disclaimer: str = DISCLAIMER
@@ -94,6 +106,8 @@ class AssembledSlip:
             "probability_basis": self.probability_basis,
             "independent_basis_label": self.independent_basis_label,
             "cross_game_independence_note": self.cross_game_independence_note,
+            "five_leg_plus_one_note": self.five_leg_plus_one_note,
+            "estimate_label": self.estimate_label,
             "p_slip_joint": round(self.p_slip_joint, 6),
             "p_slip_independent_comparison_only": round(self.p_slip_independent, 6),
             "slip_correlation_boost": round(self.slip_correlation_boost, 6),
@@ -118,6 +132,8 @@ def validate_slip_structure(
     pods: Sequence[PodPricingResult],
     extra_legs: Sequence[PodLeg],
     target_legs: int,
+    *,
+    five_leg_plus_one: str = "any",
 ) -> SlipValidationResult:
     """Enforce the 2-legs-per-game architecture and conflict rules for 5–8 leg slips."""
     reasons: list[str] = []
@@ -127,6 +143,8 @@ def validate_slip_structure(
             valid=False,
             reasons=(f"unsupported_target_legs:{target_legs}",),
         )
+    if five_leg_plus_one not in FIVE_LEG_PLUS_ONE_ALLOWED:
+        raise ValueError(f"five_leg_plus_one must be one of {sorted(FIVE_LEG_PLUS_ONE_ALLOWED)}")
 
     expected_pods = 2 if target_legs == 5 else 3
     expected_extras = target_legs - expected_pods * 2
@@ -136,6 +154,15 @@ def validate_slip_structure(
     if len(extra_legs) != expected_extras:
         reasons.append(f"expected_{expected_extras}_extra_legs_got_{len(extra_legs)}")
 
+    # Standing passing-yards ban on every leg in the slip
+    for pod in pods:
+        for leg in pod.legs:
+            if is_banned_market(leg):
+                reasons.append(f"banned_passing_yards_leg:{leg.selection}")
+    for extra in extra_legs:
+        if is_banned_market(extra):
+            reasons.append(f"banned_passing_yards_leg:{extra.selection}")
+
     # Pods must each contain exactly 2 legs and come from distinct games
     pod_games: list[str] = []
     player_prop_count_by_game: dict[str, int] = {}
@@ -144,46 +171,53 @@ def validate_slip_structure(
     for pod in pods:
         if len(pod.legs) != 2:
             reasons.append(f"pod_must_have_exactly_2_legs:{pod.game_id}")
-        if pod.game_id in pod_by_game:
-            reasons.append(f"overlapping_pod_game:{pod.game_id}")
-        pod_games.append(pod.game_id)
-        pod_by_game[pod.game_id] = pod
+        pod_gid = normalize_game_id(pod.game_id)
+        if pod_gid in pod_by_game:
+            reasons.append(f"overlapping_pod_game:{pod_gid}")
+        pod_games.append(pod_gid)
+        pod_by_game[pod_gid] = pod
         for leg in pod.legs:
+            if normalize_game_id(leg.game_id) != pod_gid:
+                reasons.append(f"pod_leg_game_mismatch:{pod_gid}:{leg.game_id}")
             if leg.is_player_prop:
-                player_prop_count_by_game[leg.game_id] = player_prop_count_by_game.get(leg.game_id, 0) + 1
+                player_prop_count_by_game[pod_gid] = player_prop_count_by_game.get(pod_gid, 0) + 1
 
     # Extra-leg rules by slip size
-    shared_game_extras: list[str] = []
+    five_note = ""
     for extra in extra_legs:
+        extra_gid = normalize_game_id(extra.game_id)
         if extra.is_player_prop:
-            player_prop_count_by_game[extra.game_id] = player_prop_count_by_game.get(extra.game_id, 0) + 1
+            player_prop_count_by_game[extra_gid] = player_prop_count_by_game.get(extra_gid, 0) + 1
+
+        # Every extra multiplier must come from a game not already used by a pod, so the
+        # cross-game product never treats same-game legs as independent.
+        if extra_gid in pod_by_game:
+            if target_legs == 5:
+                reasons.append(f"five_leg_extra_must_be_from_distinct_3rd_game:{extra_gid}")
+            else:
+                reasons.append(f"extra_leg_shares_game_with_pod_not_jointly_priced:{extra_gid}")
 
         if target_legs == 5:
-            # 5-leg = 2 + 2 + 1 across 3 distinct games
-            if extra.game_id in pod_by_game:
-                reasons.append(f"five_leg_extra_must_be_from_distinct_3rd_game:{extra.game_id}")
+            # 5-leg = 2 + 2 + 1 across 3 distinct games. Whether the +1 may be a game line is Rico's call.
+            kind = "player_prop" if extra.is_player_prop else f"game_line:{extra.market}"
+            five_note = FIVE_LEG_PLUS_ONE_OPEN_QUESTION + f"this slip's +1 is {kind}"
+            if five_leg_plus_one == "player_prop" and not extra.is_player_prop:
+                reasons.append(f"five_leg_plus_one_must_be_player_prop:{extra.market}")
+            elif five_leg_plus_one == "game_line" and (
+                not extra.is_game_market or extra.market not in GAME_LINE_EXTRA_MARKETS
+            ):
+                reasons.append(f"five_leg_plus_one_must_be_game_line:{extra.market}")
         elif target_legs in {7, 8}:
             # 7–8 leg slips: extra leg(s) may ONLY be game spread, moneyline, or total
             if not extra.is_game_market or extra.market not in GAME_LINE_EXTRA_MARKETS:
                 reasons.append(
                     f"extra_leg_must_be_spread_ml_or_total_only:{extra.market}"
                 )
-            if extra.game_id in pod_by_game:
-                shared_game_extras.append(extra.game_id)
-                pod = pod_by_game[extra.game_id]
-                for pod_leg in pod.legs:
-                    conflicts = check_leg_pair_conflicts(extra, pod_leg)
-                    for c in conflicts:
-                        reasons.append(f"extra_conflicts_with_pod({extra.game_id}):{c}")
 
-    # Check conflicts among multiple extra legs (for 8-leg slips)
+    # 8-leg slips: the two extra legs must come from distinct games (no unpriced same-game dependence)
     for leg_a, leg_b in combinations(extra_legs, 2):
-        if leg_a.game_id == leg_b.game_id:
-            conflicts = check_leg_pair_conflicts(leg_a, leg_b)
-            for c in conflicts:
-                reasons.append(f"extra_leg_conflict({leg_a.game_id}):{c}")
-            if leg_a.market == leg_b.market:
-                reasons.append(f"duplicate_extra_game_market:{leg_a.game_id}:{leg_a.market}")
+        if normalize_game_id(leg_a.game_id) == normalize_game_id(leg_b.game_id):
+            reasons.append(f"extra_legs_must_be_from_distinct_games:{normalize_game_id(leg_a.game_id)}")
 
     # Hard cap: NEVER more than 2 player props in any single game
     for gid, count in player_prop_count_by_game.items():
@@ -191,19 +225,14 @@ def validate_slip_structure(
             reasons.append(f"exceeds_max_2_player_props_in_game:{gid}:{count}")
 
     structure_code = {5: "2+2+1", 6: "2+2+2", 7: "2+2+2+1(game_line)", 8: "2+2+2+2(game_lines)"}[target_legs]
-    if shared_game_extras:
-        ind_note = (
-            f"extra_game_line_shares_game_with_pod:{sorted(set(shared_game_extras))}; "
-            "treated_as_independent_multiplier_for_research_ranking_only"
-        )
-    else:
-        ind_note = "all_components_from_distinct_games"
+    ind_note = "all_components_from_distinct_games"
 
     return SlipValidationResult(
         valid=len(reasons) == 0,
         reasons=tuple(reasons),
         structure_code=structure_code,
         cross_game_independence_note=ind_note,
+        five_leg_plus_one_note=five_note,
     )
 
 
@@ -215,9 +244,11 @@ def score_assembled_slip(
     pods: Sequence[PodPricingResult],
     extra_legs: Sequence[PodLeg],
     target_legs: int,
+    *,
+    five_leg_plus_one: str = "any",
 ) -> AssembledSlip:
     """Validate and compute cross-game joint vs independent EV for one slip."""
-    validation = validate_slip_structure(pods, extra_legs, target_legs)
+    validation = validate_slip_structure(pods, extra_legs, target_legs, five_leg_plus_one=five_leg_plus_one)
     if not validation.valid:
         raise ValueError(f"invalid slip structure: {', '.join(validation.reasons)}")
 
@@ -242,7 +273,14 @@ def score_assembled_slip(
     ev_ind = ev_per_dollar(p_ind, american)
     lift = (p_joint / p_ind) if p_ind > 0 else None
 
-    games = tuple(dict.fromkeys([p.game_id for p in pods] + [e.game_id for e in extra_legs]))
+    games = tuple(dict.fromkeys([normalize_game_id(p.game_id) for p in pods] + [normalize_game_id(e.game_id) for e in extra_legs]))
+    labels = {pod.estimate_label for pod in pods}
+    if labels == {"EMPIRICAL_SIM_TRIALS"}:
+        estimate_label = "EMPIRICAL_SIM_TRIALS"
+    elif "UNCALIBRATED_PRIOR_ESTIMATE" in labels:
+        estimate_label = "UNCALIBRATED_PRIOR_ESTIMATE (at least one pod priced from hand-set rho prior)"
+    else:
+        estimate_label = "+".join(sorted(labels))
 
     return AssembledSlip(
         target_legs=target_legs,
@@ -261,6 +299,8 @@ def score_assembled_slip(
         ev_per_dollar_independent=ev_ind,
         edge_joint_vs_implied=p_joint - implied,
         cross_game_independence_note=validation.cross_game_independence_note,
+        five_leg_plus_one_note=validation.five_leg_plus_one_note,
+        estimate_label=estimate_label,
     )
 
 
@@ -271,7 +311,8 @@ def assemble_slips(
     target_legs: int = 6,
     top_n: int = 10,
     min_ev: float | None = None,
-    allow_extra_in_pod_game: bool = True,
+    allow_extra_in_pod_game: bool = False,
+    five_leg_plus_one: str = "any",
 ) -> list[AssembledSlip]:
     """Layer 2 optimizer: assemble and rank highest-EV cross-game slips without overlapping pod games."""
     if target_legs not in SUPPORTED_TARGET_LEGS:
@@ -295,7 +336,7 @@ def assemble_slips(
     assembled: list[AssembledSlip] = []
 
     for pod_combo in combinations(pods, expected_pods):
-        pod_game_ids = {p.game_id for p in pod_combo}
+        pod_game_ids = {normalize_game_id(p.game_id) for p in pod_combo}
         if len(pod_game_ids) != expected_pods:
             continue
 
@@ -306,12 +347,17 @@ def assemble_slips(
             continue
 
         for extra_combo in combinations(eligible_extras, expected_extras):
-            if not allow_extra_in_pod_game and any(e.game_id in pod_game_ids for e in extra_combo):
+            extra_games = [normalize_game_id(e.game_id) for e in extra_combo]
+            if len(set(extra_games)) != len(extra_games):
                 continue
-            validation = validate_slip_structure(pod_combo, extra_combo, target_legs)
+            if not allow_extra_in_pod_game and any(g in pod_game_ids for g in extra_games):
+                continue
+            validation = validate_slip_structure(
+                pod_combo, extra_combo, target_legs, five_leg_plus_one=five_leg_plus_one
+            )
             if not validation.valid:
                 continue
-            slip = score_assembled_slip(pod_combo, extra_combo, target_legs)
+            slip = score_assembled_slip(pod_combo, extra_combo, target_legs, five_leg_plus_one=five_leg_plus_one)
             if min_ev is None or slip.ev_per_dollar_joint >= min_ev:
                 assembled.append(slip)
 

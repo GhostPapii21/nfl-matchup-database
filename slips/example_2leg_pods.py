@@ -11,6 +11,7 @@ from slips.pod_pricer import (
     DISCLAIMER,
     MatchupContext,
     PodLeg,
+    SGPQuote,
     build_candidate_pods,
 )
 from slips.slip_assembler import assemble_slips
@@ -151,7 +152,22 @@ def run_example() -> dict:
         ),
     ]
 
-    # Standalone extra game-line legs (spread/moneyline/total ONLY for 7-8 leg slips)
+    # 5-leg "+1" slot: uses a distinct-game SINGLE PLAYER PROP. Whether the 5-leg +1 may instead be a
+    # game line is an open question for Rico (see slips/RULES.md); the assembler flags it either way.
+    five_leg_plus_one_prop = PodLeg(
+        game_id="2026_W15_SEA_PHI",
+        market="receptions",
+        selection="J.Smith-Njigba",
+        team="SEA",
+        side="over",
+        line=5.5,
+        book="DraftKings",
+        american_odds=-125,
+        role="WR1",
+        marginal_prob=0.60,
+    )
+
+    # Standalone extra game-line legs (spread/moneyline/total ONLY for 7-8 leg slips), each from a DISTINCT game
     standalone_extras = [
         PodLeg(
             game_id="2026_W15_SF_LAC",
@@ -167,28 +183,28 @@ def run_example() -> dict:
             marginal_prob=0.54,
         ),
         PodLeg(
-            game_id="2026_W15_SF_LAC",
+            game_id="2026_W15_SEA_PHI",
             market="moneyline",
-            selection="SF ML",
-            team="SF",
-            side="away",
+            selection="SEA ML",
+            team="SEA",
+            side="home",
             line=0.0,
             book="FanDuel",
-            american_odds=-125,
+            american_odds=-150,
             role="GAME",
             is_game_market=True,
             marginal_prob=0.58,
         ),
     ]
 
-    # Illustrative sportsbook SGP quotes (for research comparison)
+    # Illustrative sportsbook SGP quotes, each tagged with the book that posted it (approved books only)
     sgp_quotes = {
-        ("P.Mahomes", "R.Rice"): 215.0,
-        ("BUF -6.5", "J.Cook"): 245.0,
-        ("J.Goff", "A.St. Brown"): 180.0,
+        ("P.Mahomes", "R.Rice"): SGPQuote(215.0, "FanDuel"),
+        ("BUF -6.5", "J.Cook"): SGPQuote(245.0, "DraftKings"),
+        ("J.Goff", "A.St. Brown"): SGPQuote(180.0, "BetMGM"),
     }
 
-    def lookup_sgp(a: PodLeg, b: PodLeg) -> float | None:
+    def lookup_sgp(a: PodLeg, b: PodLeg) -> SGPQuote | None:
         return sgp_quotes.get((a.selection, b.selection)) or sgp_quotes.get((b.selection, a.selection))
 
     valid_pods, rejected = build_candidate_pods(
@@ -200,7 +216,13 @@ def run_example() -> dict:
     )
 
     slips_by_size = {
-        5: assemble_slips(valid_pods, standalone_legs=standalone_extras, target_legs=5, top_n=2),
+        5: assemble_slips(
+            valid_pods,
+            standalone_legs=[five_leg_plus_one_prop],
+            target_legs=5,
+            top_n=2,
+            five_leg_plus_one="player_prop",
+        ),
         6: assemble_slips(valid_pods, target_legs=6, top_n=2),
         7: assemble_slips(valid_pods, standalone_legs=standalone_extras, target_legs=7, top_n=2),
         8: assemble_slips(valid_pods, standalone_legs=standalone_extras, target_legs=8, top_n=2),
@@ -218,11 +240,11 @@ def run_example() -> dict:
             f"Joint P(A∩B)={pod.p_joint:.4f} (95% CI {pod.p_joint_wilson95[0]:.4f}-{pod.p_joint_wilson95[1]:.4f}) | "
             f"Indep P(A)*P(B)={pod.p_independent:.4f} [comparison only] | "
             f"Boost={pod.correlation_boost:+.4f} (lift={pod.lift_joint_over_independent:.3f}x) | "
-            f"CorrTax={pod.correlation_tax_ratio:.1%} | "
+            f"CorrTax={pod.correlation_tax_ratio:.1%} | SGP book={pod.sgp_book} | "
             f"EV_joint={pod.ev_per_dollar_joint:+.4f} vs EV_indep={pod.ev_per_dollar_independent:+.4f}"
         )
         print(f"   Legs: {pod.legs[0].label}  +  {pod.legs[1].label}")
-        print(f"   Basis: {pod.probability_basis} | Rationale: {pod.correlation_rationale}")
+        print(f"   Basis: {pod.probability_basis} [{pod.estimate_label}] | Rationale: {pod.correlation_rationale}")
 
     print("\n--- LAYER 1: REJECTED CONFLICT / UNALIGNED PAIRS ---")
     for item in rejected:
@@ -241,8 +263,11 @@ def run_example() -> dict:
             f"Odds={top.slip_american_odds:+.0f} ({top.slip_decimal_odds:.2f}x) | "
             f"P_slip_joint={top.p_slip_joint:.4f} vs P_slip_indep={top.p_slip_independent:.4f} [comparison only] | "
             f"Boost={top.slip_correlation_boost:+.4f} (lift={top.slip_lift_joint_over_independent:.3f}x) | "
-            f"EV_joint={top.ev_per_dollar_joint:+.4f} vs EV_indep={top.ev_per_dollar_independent:+.4f}"
+            f"EV_joint={top.ev_per_dollar_joint:+.4f} vs EV_indep={top.ev_per_dollar_independent:+.4f} | "
+            f"{top.estimate_label} | {top.cross_game_independence_note}"
         )
+        if top.five_leg_plus_one_note:
+            print(f"   {top.five_leg_plus_one_note}")
         if top.extra_legs:
             print(f"   Extra leg(s): {' ; '.join(e.label for e in top.extra_legs)}")
 
