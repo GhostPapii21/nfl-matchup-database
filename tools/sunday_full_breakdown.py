@@ -416,6 +416,29 @@ def book_line(board, name, market):
     return "unknown"
 
 
+def spatial_audit(board):
+    """Fail closed: legacy six-zone summaries and schematic assignments are research only."""
+    sides = board.get("sides") or {}
+    expected = {board["game"]["away"], board["game"]["home"]}
+    results = {}
+    for team in sorted(expected):
+        side = side_of(board, team)
+        missing = []
+        # Existing visual data is retained, but is not a verified spatial receipt.
+        for key in ("defense_12_zone", "starting_qb_12_zone", "receiver_12_zone",
+                    "rusher_7_lane", "defender_alignment_by_shell",
+                    "position_allowances", "role_and_injury_splits",
+                    "offense_defense_compatibility"):
+            missing.append(key)
+        results[team] = {"status": "INCOMPLETE", "missing": missing,
+                         "research_visual": side.get("visual"),
+                         "coverage": side.get("coverage_profile"),
+                         "defenders": side.get("defenders"),
+                         "position_allowances": side.get("defense_allowed")}
+    return {"status": "INCOMPLETE", "complete": False, "sides": results,
+            "note": "Verified spatial receipt validator not yet implemented; fail closed."}
+
+
 def assess_game(g, sim, lessons, slip, layers) -> dict:
     b = g["board"]; gm = b["game"]; home, away = gm["home"], gm["away"]
     mkt = b.get("market") or {}
@@ -487,6 +510,7 @@ def assess_game(g, sim, lessons, slip, layers) -> dict:
                 inj.append("%s %s %s: %s (%s), snap share %s, next up %s" % (off, i.get("position"), i.get("player"),
                            i.get("espn") or i.get("game_status") or "unknown", i.get("practice") or "practice unknown",
                            i.get("snap_share", "unknown"), i.get("next_up", "unknown")))
+    A["spatial_intelligence"] = spatial_audit(b)
     A["edge_sources"] = edges or ["unknown"]
     A["coverage"] = covs or ["unknown"]
     A["key_matchups"] = matchups or ["no defender graded 'target' on the board"]
@@ -644,6 +668,10 @@ def render_md(doc: dict) -> str:
         L.append("Market: home spread %s, total %s, implied %s (%s; board built %s)." % (fmt(m["home_spread"]), fmt(m["total"]), m["implied_points"], m["source"], m["pulled"]))
         if not a.get("baseline_available"):
             L.append("**Baseline sim: unknown (no sim_v7 output for this game).**")
+        L.append("### Mandatory spatial intelligence")
+        L.append("Status: " + a["spatial_intelligence"]["status"])
+        for team, spatial in a["spatial_intelligence"]["sides"].items():
+            L.append("- %s missing verified evidence: %s" % (team, ", ".join(spatial["missing"])))
         L.append("### Expected script")
         L += ["- " + x for x in a["script_by_quarter"]] or ["- unknown"]
         L.append("### Where the edge comes from (board matchup ranks; not a pick)")
@@ -771,8 +799,8 @@ def main(argv=None):
         return 0
     doc, out = build(a.date, a.baseline, a.baseline_dir, a.out_root, a.n, a.as_of, a.dry_run, repo_copy=not a.no_repo_copy)
     ok = sum(1 for g in doc["games"] if g["baseline_available"])
-    print("DONE %s games=%d baseline=%d runtime=%ss" % (out, len(doc["games"]), ok, doc["runtime_seconds"]))
-    return 0 if ok == len(doc["games"]) or a.baseline == "skip" else 3
+    print("INCOMPLETE_SPATIAL %s games=%d baseline=%d runtime=%ss" % (out, len(doc["games"]), ok, doc["runtime_seconds"]))
+    return 4 if not all(g["spatial_intelligence"]["complete"] for g in doc["games"]) else (0 if ok == len(doc["games"]) or a.baseline == "skip" else 3)
 
 
 if __name__ == "__main__":
