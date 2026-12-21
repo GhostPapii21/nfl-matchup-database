@@ -37,13 +37,18 @@ def calibration_eligibility(artifact: dict | None, engine: str,
     for market,card in scorecards.items():
         raw=card.get("mc_raw") or {}
         calibrated=card.get("bias_calibrated") or {}
-        n=int(calibrated.get("n") or 0)
-        crps_ok=(calibrated.get("crps") is not None and raw.get("crps") is not None
-                 and calibrated["crps"]<=raw["crps"])
-        brier_ok=(calibrated.get("brier_proxy_line") is not None and
-                  raw.get("brier_proxy_line") is not None and
-                  calibrated["brier_proxy_line"]<=raw["brier_proxy_line"])
-        enough=n>=100
+        # Reject malformed or non-finite scorecards instead of crashing or admitting them.
+        def valid_score(value):
+            return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                    and np.isfinite(value) and value >= 0)
+        n = calibrated.get("n", 0)
+        enough = (isinstance(n, int) and not isinstance(n, bool) and n >= 100
+                  and raw.get("n") == n)
+        crps_ok = (valid_score(calibrated.get("crps")) and valid_score(raw.get("crps"))
+                   and calibrated["crps"] <= raw["crps"])
+        brier_ok = (valid_score(calibrated.get("brier_proxy_line"))
+                    and valid_score(raw.get("brier_proxy_line"))
+                    and calibrated["brier_proxy_line"] <= raw["brier_proxy_line"] <= 1)
         metrics[market]={"n":n,"crps_not_worse":crps_ok,"brier_not_worse":brier_ok,
                          "min_100_holdout_rows":enough,
                          "eligible":bool(enough and crps_ok and brier_ok)}
