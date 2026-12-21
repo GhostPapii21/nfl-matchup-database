@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-21T02:38:14+00:00",
+ "generated_utc": "2026-12-21T15:09:13+00:00",
  "as_of_utc": "2026-12-20T21:25:00+00:00",
  "game": {
   "game_id": "2026_15_DAL_LA",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "post_kickoff_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261221T0038Z.csv",
-  "pulled_utc": "2026-12-21T00:38:53+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261221T1209Z.csv",
+  "pulled_utc": "2026-12-21T12:09:26+00:00",
   "home_spread": -4.5,
   "away_spread": 4.5,
   "total": 51.5,
@@ -70,8 +70,8 @@
       },
       "total_vs_close_pg": -8.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": -1.08,
-       "def_pts_vs_opp_scored_pg": -2.65,
+       "off_pts_vs_opp_allowed_pg": -1.88,
+       "def_pts_vs_opp_scored_pg": -3.48,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -119,8 +119,8 @@
       },
       "total_vs_close_pg": -5.0,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": -0.83,
-       "def_pts_vs_opp_scored_pg": -2.97,
+       "off_pts_vs_opp_allowed_pg": -0.47,
+       "def_pts_vs_opp_scored_pg": -3.39,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -171,8 +171,8 @@
       },
       "total_vs_close_pg": -4.96,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": -2.06,
-       "def_pts_vs_opp_scored_pg": 0.44,
+       "off_pts_vs_opp_allowed_pg": -1.78,
+       "def_pts_vs_opp_scored_pg": 0.12,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -264,8 +264,8 @@
       },
       "total_vs_close_pg": -0.17,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 0.67,
-       "def_pts_vs_opp_scored_pg": 0.45,
+       "off_pts_vs_opp_allowed_pg": 1.27,
+       "def_pts_vs_opp_scored_pg": -0.25,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -352,8 +352,8 @@
       },
       "total_vs_close_pg": -2.7,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 0.04,
-       "def_pts_vs_opp_scored_pg": -1.59,
+       "off_pts_vs_opp_allowed_pg": 0.76,
+       "def_pts_vs_opp_scored_pg": -2.43,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -402,8 +402,8 @@
       },
       "total_vs_close_pg": -6.32,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": -2.03,
-       "def_pts_vs_opp_scored_pg": -1.81,
+       "off_pts_vs_opp_allowed_pg": -1.7,
+       "def_pts_vs_opp_scored_pg": -2.19,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -778,7 +778,7 @@
       "closing_total": 42.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": -7.62,
+      "adj_off": 0.05,
       "adj_def": -7.79,
       "known_at_utc": "2026-10-04T21:30:00+00:00"
      },
@@ -868,8 +868,8 @@
       "closing_total": 48.5,
       "ats": 1,
       "ou": -1,
-      "adj_off": -0.28,
-      "adj_def": 4.08,
+      "adj_off": -4.31,
+      "adj_def": -0.11,
       "known_at_utc": "2026-11-08T22:30:00+00:00"
      },
      {
@@ -2975,7 +2975,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T2030Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261221T1109Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3300,6 +3300,12 @@
     },
     "key_defenders_unavailable": [
      {
+      "player": "Josh Wallace",
+      "position": "CB",
+      "season_def_snap_pct": 0.795,
+      "roster_status": "INA"
+     },
+     {
       "player": "Jaylen Watson",
       "position": "CB",
       "season_def_snap_pct": 0.84,
@@ -3393,8 +3399,8 @@
       },
       "total_vs_close_pg": 15.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 7.67,
-       "def_pts_vs_opp_scored_pg": 6.86,
+       "off_pts_vs_opp_allowed_pg": 3.15,
+       "def_pts_vs_opp_scored_pg": 7.04,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3442,8 +3448,8 @@
       },
       "total_vs_close_pg": 9.0,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.09,
-       "def_pts_vs_opp_scored_pg": 2.88,
+       "off_pts_vs_opp_allowed_pg": 3.67,
+       "def_pts_vs_opp_scored_pg": 3.41,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3494,8 +3500,8 @@
       },
       "total_vs_close_pg": 8.27,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.01,
-       "def_pts_vs_opp_scored_pg": 2.88,
+       "off_pts_vs_opp_allowed_pg": 4.21,
+       "def_pts_vs_opp_scored_pg": 2.66,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3542,8 +3548,8 @@
       },
       "total_vs_close_pg": 14.21,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 7.77,
-       "def_pts_vs_opp_scored_pg": 7.5,
+       "off_pts_vs_opp_allowed_pg": 9.66,
+       "def_pts_vs_opp_scored_pg": 6.3,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3587,8 +3593,8 @@
       },
       "total_vs_close_pg": 1.33,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 1.8,
-       "def_pts_vs_opp_scored_pg": -2.51,
+       "off_pts_vs_opp_allowed_pg": -2.14,
+       "def_pts_vs_opp_scored_pg": -1.59,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3631,8 +3637,8 @@
       },
       "total_vs_close_pg": 16.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.87,
-       "def_pts_vs_opp_scored_pg": 9.23,
+       "off_pts_vs_opp_allowed_pg": 8.75,
+       "def_pts_vs_opp_scored_pg": 9.19,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3675,8 +3681,8 @@
       },
       "total_vs_close_pg": 1.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 3.31,
-       "def_pts_vs_opp_scored_pg": -3.47,
+       "off_pts_vs_opp_allowed_pg": -1.42,
+       "def_pts_vs_opp_scored_pg": -2.36,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3723,8 +3729,8 @@
       },
       "total_vs_close_pg": 6.06,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.0,
-       "def_pts_vs_opp_scored_pg": 0.48,
+       "off_pts_vs_opp_allowed_pg": 3.31,
+       "def_pts_vs_opp_scored_pg": 1.59,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3766,8 +3772,8 @@
       },
       "total_vs_close_pg": 13.25,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.04,
-       "def_pts_vs_opp_scored_pg": 8.27,
+       "off_pts_vs_opp_allowed_pg": 6.25,
+       "def_pts_vs_opp_scored_pg": 5.06,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -4173,8 +4179,8 @@
       "closing_total": 54.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 6.39,
-      "adj_def": 12.79,
+      "adj_off": 14.77,
+      "adj_def": 17.22,
       "known_at_utc": "2026-11-01T22:30:00+00:00"
      },
      {
@@ -4191,8 +4197,8 @@
       "closing_total": 51.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": 11.63,
-      "adj_def": -9.74,
+      "adj_off": -12.01,
+      "adj_def": -4.21,
       "known_at_utc": "2026-11-08T22:30:00+00:00"
      },
      {
@@ -4209,8 +4215,8 @@
       "closing_total": 55.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 19.56,
-      "adj_def": 18.38,
+      "adj_off": 20.59,
+      "adj_def": 13.76,
       "known_at_utc": "2026-11-16T01:55:00+00:00"
      },
      {
@@ -5679,7 +5685,7 @@
       "player_id": "00-0038041",
       "name": "Jake Ferguson",
       "position": "TE",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "INA",
       "windows": {
        "last5": {
         "games_played": 1,
@@ -6223,7 +6229,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261220T2030Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261221T1109Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6629,10 +6635,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261221T0038Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261221T1209Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-21T00:38:53+00:00",
-    "sha256": "11653ece02991e90cffa4653a80ac5938655ee5efc9a6f7bc823dd5de2002bdd",
+    "pulled_utc": "2026-12-21T12:09:26+00:00",
+    "sha256": "0a68ab5935e622bfc462cece3d654c52a7906143955e802a947b63d4943f3986",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {

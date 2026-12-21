@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-21T07:52:45+00:00",
+ "retrieved_utc": "2026-12-21T15:01:30+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,14 +8,17 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 8913,
+   "rows": 9824,
    "events": 20,
    "state": "nj",
    "market_names": {
+    "1st CHI Bears TD Scorer": null,
+    "1st GB Packers TD Scorer": null,
     "1st Half Alt Total Points": null,
     "1st Half Alternate Spread": "h1_spread",
     "1st Half Alternate Total Points": "h1_total",
     "1st Half BUF Bills Total Points": null,
+    "1st Half CAR Panthers Total Points": null,
     "1st Half CHI Bears Total Points": null,
     "1st Half DEN Broncos Total Points": null,
     "1st Half GB Packers Total Points": null,
@@ -24,12 +27,14 @@
     "1st Half LA Rams Total Points": null,
     "1st Half NE Patriots Total Points": null,
     "1st Half PHI Eagles Total Points": null,
+    "1st Half PIT Steelers Total Points": null,
     "1st Half SEA Seahawks Total Points": null,
     "1st Half Spread": "h1_spread",
     "1st Half Total": "h1_total",
     "1st Half Total Touchdowns": null,
     "1st Half Winner": "h1_moneyline",
     "1st Half Winner (3-Way)": null,
+    "1st LA Rams TD Scorer": null,
     "1st Quarter Both Teams to Score": null,
     "1st Quarter Spread": "q1_spread",
     "1st Quarter Total": "q1_total",
@@ -37,11 +42,13 @@
     "1st Quarter Touchdown (Yes/No)": null,
     "1st Quarter Winner": "q1_moneyline",
     "1st Quarter Winner (3-Way)": null,
+    "1st SEA Seahawks TD Scorer": null,
     "1st Touchdown Scorer": null,
     "2nd Half Alt Total Points": null,
     "2nd Half Alternate Spread": "h2_spread",
     "2nd Half Alternate Total Points": "h2_total",
     "2nd Half BUF Bills Total Points": null,
+    "2nd Half CAR Panthers Total Points": null,
     "2nd Half CHI Bears Total Points": null,
     "2nd Half DEN Broncos Total Points": null,
     "2nd Half GB Packers Total Points": null,
@@ -50,6 +57,7 @@
     "2nd Half LA Rams Total Points": null,
     "2nd Half NE Patriots Total Points": null,
     "2nd Half PHI Eagles Total Points": null,
+    "2nd Half PIT Steelers Total Points": null,
     "2nd Half SEA Seahawks Total Points": null,
     "2nd Half Spread": "h2_spread",
     "2nd Half Total": "h2_total",
@@ -91,6 +99,8 @@
     "Anytime Touchdown Scorer": "anytime_td",
     "BUF Bills Alternate Total": null,
     "BUF Bills Total Points": null,
+    "CAR Panthers Alternate Total": null,
+    "CAR Panthers Total Points": null,
     "CHI Bears": null,
     "CHI Bears Alternate Total": null,
     "CHI Bears Total Points": null,
@@ -123,6 +133,9 @@
     "PHI Eagles": null,
     "PHI Eagles Alternate Total": null,
     "PHI Eagles Total Points": null,
+    "PIT Steelers": null,
+    "PIT Steelers Alternate Total": null,
+    "PIT Steelers Total Points": null,
     "Passing": null,
     "Passing TDs": null,
     "Passing Yds": "passing_yards",
@@ -157,7 +170,7 @@
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1440,
+   "rows": 1428,
    "events": 13
   },
   "caesars": {
@@ -191,18 +204,18 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "e531300f8e1f2b463d26973dcae11566de120fc3b611b23a185fe3ac88ef9853",
-     "bytes": 646750,
-     "fetched_utc": "2026-12-21T07:59:30+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261221T075930Z_e531300f8e1f.json.gz"
+     "sha256": "99f07e0ca076dc2572b01fa11fa801d5d164b1440c0ef550d27e8b4d7d56ac13",
+     "bytes": 564112,
+     "fetched_utc": "2026-12-21T15:08:01+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261221T150801Z_99f07e0ca076.json.gz"
     },
     {
      "source": "actionnetwork_next",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
-     "sha256": "c58f95b6c575e77892e0877c641cbddf3b455a0a1a6226325af87ab88f51faab",
-     "bytes": 433176,
-     "fetched_utc": "2026-12-21T07:59:30+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_next_20261221T075930Z_c58f95b6c575.json.gz"
+     "sha256": "f15b5132692214ac378e5346cb5d504c6023be6e327d414eda3646f1a7a948f1",
+     "bytes": 464536,
+     "fetched_utc": "2026-12-21T15:08:01+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261221T150801Z_f15b51326922.json.gz"
     }
    ]
   }
@@ -210,7 +223,7 @@
  "games": {
   "2026_16_HOU_PHI": {
    "draftkings": 6,
-   "fanduel": 715,
+   "fanduel": 714,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -218,23 +231,23 @@
   },
   "2026_16_BUF_DEN": {
    "draftkings": 6,
-   "fanduel": 842,
-   "pinnacle": 104,
+   "fanduel": 918,
+   "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_15_NE_KC": {
    "draftkings": 68,
-   "fanduel": 911,
-   "pinnacle": 170,
+   "fanduel": 918,
+   "pinnacle": 158,
    "caesars": 62,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_GB_CHI": {
    "draftkings": 6,
-   "fanduel": 793,
+   "fanduel": 849,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -242,7 +255,7 @@
   },
   "2026_16_LA_SEA": {
    "draftkings": 6,
-   "fanduel": 642,
+   "fanduel": 712,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
@@ -291,7 +304,7 @@
   "2026_16_ARI_NO": {
    "draftkings": 6,
    "fanduel": 6,
-   "pinnacle": 106,
+   "pinnacle": 104,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -314,7 +327,7 @@
   },
   "2026_16_CAR_PIT": {
    "draftkings": 6,
-   "fanduel": 6,
+   "fanduel": 467,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,

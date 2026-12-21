@@ -100,7 +100,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | LV | 17.6-30.2 | 22.1-32.7 | 7-6-0 | 9-4-0 | 2.0-7.6 | 5.8-7.6 | 6-7-0 | 5-7-1 | 7.8-15.2 | 4.0 |
 | DEN | 26.8-20.8 | 24.6-19.9 | 9-4-0 | 7-6-0 | 5.2-4.0 | 7.8-6.6 | 4-7-2 | 7-5-1 | 13.0-10.6 | 2.15 |
 
-## 2026_15_DET_MIN  (kickoff 2026-12-21T01:20Z, home line -3.5, total 46.5, recall NOT_APPLICABLE_POSTKICKOFF)
+## 2026_15_DET_MIN  (kickoff 2026-12-21T01:20Z, home line -3.5, total 47.5, recall NOT_APPLICABLE_POSTKICKOFF)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
