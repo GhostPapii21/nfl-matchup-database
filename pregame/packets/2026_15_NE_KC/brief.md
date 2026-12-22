@@ -4,89 +4,89 @@
 
 Market (schedule consensus, not a timestamped quote): KC -10.5, total 36.5.
 
-Generated 2026-12-21T22:33:38+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-22T00:53:12+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-21T22:33:36+00:00 UTC. At kickoff: 56 F, wind 20 mph S, 0% chance of precipitation, Mostly Cloudy. During the game: low 56 F, wind up to 20 mph, precipitation chance up to 0%. Roof: outdoors. Flags: WIND_15_PLUS.
+National Weather Service, retrieved 2026-12-22T00:53:09+00:00 UTC. At kickoff: 56 F, wind 20 mph S, 0% chance of precipitation, Mostly Cloudy. During the game: low 56 F, wind up to 20 mph, precipitation chance up to 0%. Roof: outdoors. Flags: WIND_15_PLUS.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-21T22:27:43Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-22T00:47:19Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | KC -10.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-21T22:27:43+00:00 |
-| spread | pinnacle | KC -10.5 | -104 | -106 | 49.8% | 50.2% | 2.4% | 2026-12-21T22:27:43+00:00 |
-| spread | consensus | KC -10.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| spread | draftkings | KC -10.5 | -110 | -109 | 50.1% | 49.9% | 4.5% | 2026-12-21T22:27:43+00:00 |
-| spread | betrivers | KC -10.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-21T22:27:43+00:00 |
-| spread | betmgm | KC -10.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-21T22:27:43+00:00 |
-| spread | bet365 | KC -10.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| spread | open | KC -2.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| spread | williamhill_us | KC -11 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| total | fanduel | Over 36.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-21T22:27:43+00:00 |
-| total | pinnacle | Over 36.5 | -109 | -105 | 50.4% | 49.5% | 3.4% | 2026-12-21T22:27:43+00:00 |
-| total | consensus | Over 36.5 | -111 | -108 | 50.3% | 49.7% | 4.5% | 2026-12-21T22:27:43+00:00 |
-| total | draftkings | Over 36.5 | -113 | -106 | 50.8% | 49.2% | 4.5% | 2026-12-21T22:27:43+00:00 |
-| total | betmgm | Over 36.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-21T22:27:43+00:00 |
-| total | bet365 | Over 36.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| total | williamhill_us | Over 36.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-21T22:27:43+00:00 |
-| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-21T22:27:43+00:00 |
-| total | betrivers | Over 37 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-21T22:27:43+00:00 |
-| moneyline | fanduel | KC | -770 | +540 | 85.0% | 15.0% | 4.1% | 2026-12-21T22:27:43+00:00 |
-| moneyline | pinnacle | KC | -560 | +445 | 82.2% | 17.8% | 3.2% | 2026-12-21T22:27:43+00:00 |
-| moneyline | consensus | KC | -667 | +475 | 83.3% | 16.7% | 4.3% | 2026-12-21T22:27:43+00:00 |
-| moneyline | draftkings | KC | -620 | +456 | 82.7% | 17.3% | 4.1% | 2026-12-21T22:27:43+00:00 |
-| moneyline | betrivers | KC | -625 | +450 | 82.6% | 17.4% | 4.4% | 2026-12-21T22:27:43+00:00 |
-| moneyline | betmgm | KC | -700 | +525 | 84.5% | 15.5% | 3.5% | 2026-12-21T22:27:43+00:00 |
-| moneyline | bet365 | KC | -650 | +475 | 83.3% | 16.7% | 4.1% | 2026-12-21T22:27:43+00:00 |
-| moneyline | williamhill_us | KC | -675 | +475 | 83.4% | 16.6% | 4.5% | 2026-12-21T22:27:43+00:00 |
+| spread | fanduel | KC -10.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-22T00:47:19+00:00 |
+| spread | pinnacle | KC -11 | -105 | -106 | 49.9% | 50.1% | 2.7% | 2026-12-22T00:47:19+00:00 |
+| spread | consensus | KC -10.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-22T00:47:19+00:00 |
+| spread | draftkings | KC -10.5 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-22T00:47:19+00:00 |
+| spread | betrivers | KC -10.5 | -109 | -112 | 49.7% | 50.3% | 5.0% | 2026-12-22T00:47:19+00:00 |
+| spread | betmgm | KC -10.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-22T00:47:19+00:00 |
+| spread | bet365 | KC -10.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-22T00:47:19+00:00 |
+| spread | williamhill_us | KC -10.5 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-22T00:47:19+00:00 |
+| spread | open | KC -2.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T00:47:19+00:00 |
+| total | fanduel | Over 36.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-22T00:47:19+00:00 |
+| total | pinnacle | Over 37 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-22T00:47:19+00:00 |
+| total | consensus | Over 36.5 | -117 | -105 | 51.3% | 48.7% | 5.1% | 2026-12-22T00:47:19+00:00 |
+| total | betmgm | Over 36.5 | -115 | -105 | 51.1% | 48.9% | 4.7% | 2026-12-22T00:47:19+00:00 |
+| total | bet365 | Over 36.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-22T00:47:19+00:00 |
+| total | williamhill_us | Over 36.5 | -117 | -104 | 51.4% | 48.6% | 4.9% | 2026-12-22T00:47:19+00:00 |
+| total | draftkings | Over 37.5 | -101 | -119 | 48.0% | 51.9% | 4.6% | 2026-12-22T00:47:19+00:00 |
+| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T00:47:19+00:00 |
+| total | betrivers | Over 37 | -109 | -110 | 49.9% | 50.1% | 4.5% | 2026-12-22T00:47:19+00:00 |
+| moneyline | fanduel | KC | -720 | +520 | 84.5% | 15.5% | 3.9% | 2026-12-22T00:47:19+00:00 |
+| moneyline | pinnacle | KC | -586 | +463 | 82.8% | 17.2% | 3.2% | 2026-12-22T00:47:19+00:00 |
+| moneyline | consensus | KC | -650 | +491 | 83.7% | 16.3% | 3.6% | 2026-12-22T00:47:19+00:00 |
+| moneyline | draftkings | KC | -680 | +491 | 83.8% | 16.2% | 4.1% | 2026-12-22T00:47:19+00:00 |
+| moneyline | betrivers | KC | -625 | +450 | 82.6% | 17.4% | 4.4% | 2026-12-22T00:47:19+00:00 |
+| moneyline | betmgm | KC | -650 | +475 | 83.3% | 16.7% | 4.1% | 2026-12-22T00:47:19+00:00 |
+| moneyline | bet365 | KC | -650 | +475 | 83.3% | 16.7% | 4.1% | 2026-12-22T00:47:19+00:00 |
+| moneyline | williamhill_us | KC | -675 | +475 | 83.4% | 16.6% | 4.5% | 2026-12-22T00:47:19+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Emmett Johnson | rushing yards | fanduel | 14.5 | -113 / -113 | 50.0% | 48.4% | 45.8 | 34.7 | 7 | 31.3 |
-| Emmett Johnson | rushing yards | williamhill_us | 14.5 | -122 / -110 | 51.2% | 48.4% | 45.8 | 34.7 | 7 | 31.3 |
-| Emmett Johnson | rushing yards | betrivers | 14.5 | -112 / -120 | 49.2% | 48.4% | 45.8 | 34.7 | 7 | 31.3 |
-| Emmett Johnson | rushing yards | draftkings | 15.5 | -107 / -117 | 48.9% | n/a | 45.8 | 34.7 | 7 | 30.3 |
-| Emmett Johnson | rushing yards | betonlineag | 15.5 | -111 / -116 | 49.5% | n/a | 45.8 | 34.7 | 7 | 30.3 |
-| Emmett Johnson | rushing yards | betmgm | 15.5 | -111 / -120 | 49.1% | n/a | 45.8 | 34.7 | 7 | 30.3 |
-| Eli Raridon | receiving yards | betmgm | 14.5 | -140 / +105 | 54.5% | n/a | 40.0 | 52.1 | 7 | 25.5 |
-| DeMario Douglas | receiving yards | betrivers | 21.5 | -118 / -113 | 50.5% | 50.6% | 45.5 | 54.6 | 8 | 24.0 |
-| DeMario Douglas | receiving yards | betmgm | 21.5 | -115 / -115 | 50.0% | 50.6% | 45.5 | 54.6 | 8 | 24.0 |
-| Eli Raridon | receiving yards | betonlineag | 16.5 | -123 / -105 | 51.8% | 54.3% | 40.0 | 52.1 | 7 | 23.5 |
-| Eli Raridon | receiving yards | betrivers | 16.5 | -120 / -112 | 50.8% | 54.3% | 40.0 | 52.1 | 7 | 23.5 |
+| Kenneth Walker | rushing yards | bovada | 109.5 | +200 / -275 | 31.2% | n/a | 67.8 | 61.3 | 5 | -41.7 |
+| Emmett Johnson | rushing yards | betrivers | 14.5 | -117 / -114 | 50.3% | n/a | 45.8 | 34.7 | 7 | 31.3 |
+| Emmett Johnson | rushing yards | fanduel | 16.5 | -113 / -113 | 50.0% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| Emmett Johnson | rushing yards | draftkings | 16.5 | -110 / -114 | 49.6% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| Emmett Johnson | rushing yards | williamhill_us | 16.5 | -113 / -118 | 49.5% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| Emmett Johnson | rushing yards | betonlineag | 16.5 | -114 / -114 | 50.0% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| Emmett Johnson | rushing yards | betmgm | 16.5 | -105 / -125 | 48.0% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| Emmett Johnson | rushing yards | bovada | 16.5 | -115 / -115 | 50.0% | n/a | 45.8 | 34.7 | 7 | 29.3 |
+| DeMario Douglas | receiving yards | betmgm | 20.5 | -125 / -105 | 52.0% | n/a | 45.5 | 54.6 | 8 | 25.0 |
+| Eli Raridon | receiving yards | betrivers | 15.5 | -120 / -112 | 50.8% | n/a | 40.0 | 52.1 | 7 | 24.5 |
+| Eli Raridon | receiving yards | betmgm | 15.5 | -135 / +100 | 53.5% | n/a | 40.0 | 52.1 | 7 | 24.5 |
+| DeMario Douglas | receiving yards | betrivers | 21.5 | -117 / -114 | 50.3% | 50.2% | 45.5 | 54.6 | 8 | 24.0 |
 | Demario Douglas | receiving yards | fanduel | 22.5 | -113 / -113 | 50.0% | n/a | 45.5 | 54.6 | 8 | 23.0 |
-| DeMario Douglas | receiving yards | williamhill_us | 22.5 | -127 / -107 | 52.0% | n/a | 45.5 | 54.6 | 8 | 23.0 |
+| DeMario Douglas | receiving yards | draftkings | 22.5 | -113 / -111 | 50.2% | n/a | 45.5 | 54.6 | 8 | 23.0 |
+| DeMario Douglas | receiving yards | williamhill_us | 22.5 | -128 / -105 | 52.3% | n/a | 45.5 | 54.6 | 8 | 23.0 |
 | DeMario Douglas | receiving yards | fanduel | 22.5 | -113 / -113 | 50.0% | n/a | 45.5 | 54.6 | 8 | 23.0 |
-| DeMario Douglas | receiving yards | betonlineag | 22.5 | -116 / -111 | 50.5% | n/a | 45.5 | 54.6 | 8 | 23.0 |
-| Eli Raridon | receiving yards | draftkings | 17.5 | -115 / -109 | 50.6% | n/a | 40.0 | 52.1 | 7 | 22.5 |
-| Eli Raridon | receiving yards | williamhill_us | 17.5 | -127 / -107 | 52.0% | n/a | 40.0 | 52.1 | 7 | 22.5 |
-| DeMario Douglas | receiving yards | draftkings | 23.5 | -108 / -116 | 49.2% | n/a | 45.5 | 54.6 | 8 | 22.0 |
+| DeMario Douglas | receiving yards | betonlineag | 22.5 | -115 / -112 | 50.3% | n/a | 45.5 | 54.6 | 8 | 23.0 |
+| DeMario Douglas | receiving yards | bovada | 22.5 | -115 / -115 | 50.0% | n/a | 45.5 | 54.6 | 8 | 23.0 |
+| Kenneth Walker | rushing yards | draftkings | 89.5 | -112 / -112 | 50.0% | n/a | 67.8 | 61.3 | 5 | -21.7 |
 | Eli Raridon | receiving yards | fanduel | 18.5 | -113 / -113 | 50.0% | n/a | 40.0 | 52.1 | 7 | 21.5 |
-| Kenneth Walker | rushing yards | draftkings | 87.5 | -110 / -114 | 49.6% | n/a | 67.8 | 61.3 | 5 | -19.7 |
-| Kenneth Walker | rushing yards | williamhill_us | 87.5 | -114 / -114 | 50.0% | n/a | 67.8 | 61.3 | 5 | -19.7 |
+| Eli Raridon | receiving yards | draftkings | 18.5 | -112 / -112 | 50.0% | n/a | 40.0 | 52.1 | 7 | 21.5 |
+| Eli Raridon | receiving yards | williamhill_us | 18.5 | -127 / -107 | 52.0% | n/a | 40.0 | 52.1 | 7 | 21.5 |
+| Eli Raridon | receiving yards | betonlineag | 18.5 | -114 / -114 | 50.0% | n/a | 40.0 | 52.1 | 7 | 21.5 |
+| Eli Raridon | receiving yards | bovada | 18.5 | -115 / -115 | 50.0% | n/a | 40.0 | 52.1 | 7 | 21.5 |
+| Kenneth Walker | rushing yards | williamhill_us | 87.5 | -120 / -112 | 50.8% | n/a | 67.8 | 61.3 | 5 | -19.7 |
 | Kenneth Walker | rushing yards | fanduel | 87.5 | -113 / -113 | 50.0% | n/a | 67.8 | 61.3 | 5 | -19.7 |
 | Kenneth Walker | rushing yards | betonlineag | 87.5 | -114 / -114 | 50.0% | n/a | 67.8 | 61.3 | 5 | -19.7 |
 | Kenneth Walker | rushing yards | betmgm | 87.5 | -115 / -115 | 50.0% | n/a | 67.8 | 61.3 | 5 | -19.7 |
 | Kenneth Walker | rushing yards | circasports | 87.5 | -110 / -110 | 50.0% | n/a | 67.8 | 61.3 | 5 | -19.7 |
-| Kenneth Walker | rushing yards | betrivers | 86.5 | -113 / -118 | 49.5% | n/a | 67.8 | 61.3 | 5 | -18.7 |
-| Rashee Rice | receiving yards | betrivers | 33.5 | -114 / -117 | 49.7% | n/a | 50.8 | 58.3 | 7 | 17.3 |
-| Rashee Rice | receiving yards | fanduel | 34.5 | -113 / -113 | 50.0% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Rashee Rice | receiving yards | draftkings | 34.5 | -114 / -110 | 50.4% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Rashee Rice | receiving yards | williamhill_us | 34.5 | -114 / -114 | 50.0% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Rashee Rice | receiving yards | betonlineag | 34.5 | -115 / -112 | 50.3% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Rashee Rice | receiving yards | betmgm | 34.5 | -120 / -111 | 50.9% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Rashee Rice | receiving yards | circasports | 34.5 | -110 / -110 | 50.0% | 51.3% | 50.8 | 58.3 | 7 | 16.3 |
-| Travis Kelce | receiving yards | betrivers | 40.5 | -114 / -117 | 49.7% | n/a | 55.5 | 63.8 | 8 | 15.0 |
-| Hunter Henry | receiving yards | betmgm | 24.5 | -135 / +100 | 53.5% | n/a | 38.8 | 36.5 | 8 | 14.3 |
-| Travis Kelce | receiving yards | fanduel | 41.5 | -113 / -113 | 50.0% | 50.4% | 55.5 | 63.8 | 8 | 14.0 |
+| Kenneth Walker | rushing yards | betrivers | 86.5 | -115 / -115 | 50.0% | n/a | 67.8 | 61.3 | 5 | -18.7 |
+| Rashee Rice | receiving yards | betrivers | 33.5 | -115 / -115 | 50.0% | n/a | 50.8 | 58.3 | 7 | 17.3 |
+| Rashee Rice | receiving yards | fanduel | 34.5 | -113 / -113 | 50.0% | 52.3% | 50.8 | 58.3 | 7 | 16.3 |
+| Rashee Rice | receiving yards | betonlineag | 34.5 | -118 / -110 | 50.8% | 52.3% | 50.8 | 58.3 | 7 | 16.3 |
+| Rashee Rice | receiving yards | betmgm | 34.5 | -115 / -115 | 50.0% | 52.3% | 50.8 | 58.3 | 7 | 16.3 |
+| Rashee Rice | receiving yards | circasports | 34.5 | -110 / -110 | 50.0% | 52.3% | 50.8 | 58.3 | 7 | 16.3 |
+| Rashee Rice | receiving yards | draftkings | 35.5 | -110 / -114 | 49.6% | n/a | 50.8 | 58.3 | 7 | 15.3 |
+| Rashee Rice | receiving yards | williamhill_us | 35.5 | -114 / -114 | 50.0% | n/a | 50.8 | 58.3 | 7 | 15.3 |
+| Travis Kelce | receiving yards | betrivers | 41.5 | -113 / -118 | 49.5% | 51.6% | 55.5 | 63.8 | 8 | 14.0 |
+| Travis Kelce | receiving yards | betmgm | 41.5 | -115 / -115 | 50.0% | 51.6% | 55.5 | 63.8 | 8 | 14.0 |
 | Hunter Henry | receiving yards | betrivers | 25.5 | -115 / -115 | 50.0% | n/a | 38.8 | 36.5 | 8 | 13.3 |
-| Travis Kelce | receiving yards | draftkings | 42.5 | -113 / -111 | 50.2% | n/a | 55.5 | 63.8 | 8 | 13.0 |
-| Travis Kelce | receiving yards | williamhill_us | 42.5 | -121 / -111 | 51.0% | n/a | 55.5 | 63.8 | 8 | 13.0 |
-| Travis Kelce | receiving yards | betonlineag | 42.5 | -115 / -112 | 50.3% | n/a | 55.5 | 63.8 | 8 | 13.0 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -438,7 +438,7 @@ Defensive front: LDE DaQuan Jones, NT Cory Durden, RDE Milton Williams, WLB Elij
 | Caleb Lomu | T |  | Out | Did Not Participate In Practice | Knee |
 | DeMario Douglas | WR |  | Questionable | Limited Participation in Practice | Ankle |
 
-ESPN live list (designations only): Drake Maye (QB) Out; Harold Landry III (LB) Out; A.J. Brown (WR) Injured Reserve; DeMario Douglas (WR) Questionable; TreVeyon Henderson (RB) Injured Reserve; Tommy DeVito (QB) Questionable; Caleb Lomu (OT) Injured Reserve.
+ESPN live list (designations only): Harold Landry III (LB) Out; A.J. Brown (WR) Injured Reserve; TreVeyon Henderson (RB) Injured Reserve; Karon Prunty (CB) Out; Drake Maye (QB) Out; Channing Canada (CB) Out; Dametrious Crownover (OT) Out; Caleb Lomu (OT) Injured Reserve.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -665,7 +665,7 @@ Defensive front: LDE George Karlaftis, LDT Chris Jones, RDT Khyiris Tonga, RDE F
 | Bryson Eason | DT |  | Questionable | Did Not Participate In Practice | Illness |
 | Jaydn Ott | RB |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Omarr Norman-Lott (DT) Questionable; Melvin Smith Jr. (CB) Injured Reserve; Jeffrey Bassa (LB) Questionable; Bryson Eason (DT) Questionable; Jaylon Moore (OT) Questionable; L'Jarius Sneed (CB) Questionable.
+ESPN live list (designations only): Melvin Smith Jr. (CB) Injured Reserve; Diego Pounds (OT) Out; Harrison Butker (PK) Out; Garrett Nussmeier (QB) Out; Jaylon Moore (OT) Out; Omarr Norman-Lott (DT) Out; Bryson Eason (DT) Out.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -681,7 +681,7 @@ Left for another team: Jacob De Jesus (WR) to SEA.
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
 | NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
@@ -709,20 +709,20 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-21T22:33:33+00:00 | a92915bcd35c |
-| pbp | OK | 2026-12-21T22:33:33+00:00 | d7e762a63aa9 |
-| rosters | OK | 2026-12-21T22:33:33+00:00 | 24b4ffa71781 |
-| injuries | OK | 2026-12-21T22:33:33+00:00 | c862183a4034 |
-| depth_charts | OK | 2026-12-21T22:33:34+00:00 | 06517331a313 |
-| snap_counts | OK | 2026-12-21T22:33:34+00:00 | dceb0cb67dea |
-| ftn | OK | 2026-12-21T22:33:34+00:00 | 0320f6383273 |
-| pfr_def | OK | 2026-12-21T22:33:34+00:00 | d2e46b74e7a0 |
-| pfr_rec | OK | 2026-12-21T22:33:34+00:00 | 398e8572a3bd |
-| pfr_rush | OK | 2026-12-21T22:33:34+00:00 | 6aab5cc3dbe0 |
-| ngs_receiving | OK | 2026-12-21T22:33:35+00:00 | 6c7d08833446 |
-| ngs_rushing | OK | 2026-12-21T22:33:35+00:00 | ce4469f58321 |
-| ngs_passing | OK | 2026-12-21T22:33:35+00:00 | 0f8cdd0f57cd |
-| espn_injuries | OK | 2026-12-21T22:33:36+00:00 |  |
+| games | OK | 2026-12-22T00:53:06+00:00 | eef887ac158e |
+| pbp | OK | 2026-12-22T00:53:07+00:00 | d7e762a63aa9 |
+| rosters | OK | 2026-12-22T00:53:07+00:00 | 24b4ffa71781 |
+| injuries | OK | 2026-12-22T00:53:07+00:00 | c862183a4034 |
+| depth_charts | OK | 2026-12-22T00:53:07+00:00 | 06517331a313 |
+| snap_counts | OK | 2026-12-22T00:53:07+00:00 | dceb0cb67dea |
+| ftn | OK | 2026-12-22T00:53:07+00:00 | 0320f6383273 |
+| pfr_def | OK | 2026-12-22T00:53:07+00:00 | d2e46b74e7a0 |
+| pfr_rec | OK | 2026-12-22T00:53:08+00:00 | 398e8572a3bd |
+| pfr_rush | OK | 2026-12-22T00:53:08+00:00 | 6aab5cc3dbe0 |
+| ngs_receiving | OK | 2026-12-22T00:53:08+00:00 | 6c7d08833446 |
+| ngs_rushing | OK | 2026-12-22T00:53:08+00:00 | ce4469f58321 |
+| ngs_passing | OK | 2026-12-22T00:53:08+00:00 | 0f8cdd0f57cd |
+| espn_injuries | OK | 2026-12-22T00:53:09+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

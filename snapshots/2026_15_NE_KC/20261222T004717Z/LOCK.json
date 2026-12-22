@@ -1,0 +1,81 @@
+{
+ "schema": "snapshot-lock/1",
+ "game_id": "2026_15_NE_KC",
+ "locked_utc": "2026-12-22T00:47:17+00:00",
+ "kickoff_utc": "2026-12-22T01:15:00+00:00",
+ "kickoff_config_utc": "2026-12-22T01:15:00+00:00",
+ "kickoff_espn_utc": "2026-12-22T01:15:00+00:00",
+ "projection_ready": false,
+ "research_only": true,
+ "code_commit": "8a0c8c03a7075c353916783a5469c1cfba9552fc",
+ "code_dirty": false,
+ "engine_tree_sha256": "314e0ade1208e0ecdf964abc5ad02f7934066d34f8987a4983165091d905c96e",
+ "config_id": "ne_kc_2026-12-21_data_only_nfl43",
+ "model_weights_changed": false,
+ "nfl43_review": "ACCEPTED",
+ "still_unsupported": [
+  "kick-play fouls",
+  "joint_producer penalties/return yards",
+  "blocked kicks/onside/fakes"
+ ],
+ "sim": {
+  "n": 100000,
+  "seed": 111237533,
+  "chunks": 4,
+  "chunk_seeds": [
+   111237533,
+   112237536,
+   113237539,
+   114237542
+  ],
+  "runtime_sec": 2297.1,
+  "statuses": [
+   "OK"
+  ]
+ },
+ "inputs": {
+  "pbp_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+  "pbp_sha256": "112fc1b5fccf9190c6daacbf9a65a769df2ebc418b30484e160bf8f095ebfc41",
+  "pbp_local_name": "pbp_2026_w1_14_pulled_20261216T0051ET.parquet",
+  "price_freeze_origin": "main@8a0c8c03a7075c353916783a5469c1cfba9552fc",
+  "price_freeze_sha256": "752803ac4db9a5a1c990bba88401f97f74ad5641aa96736512a3202cc7cd6be8",
+  "packet_path": "pregame/packets/2026_15_NE_KC/packet.json",
+  "packet_sha256": "11a57be12b35d04986d03bd38bd13386b81d912a4942937612322a8d1e8e2c31",
+  "packet_generated_utc": "2026-12-22T00:08:57+00:00",
+  "price_freeze_pulled_utc": "2026-12-22T00:03:00Z",
+  "price_status": "OK",
+  "price_freeze_books": [
+   "bet365",
+   "betmgm",
+   "betrivers",
+   "draftkings",
+   "fanduel",
+   "williamhill_us"
+  ]
+ },
+ "asof_checks": "PASS",
+ "limitations": [
+  "Vertical slice: empirical team-only snap resampling + explicit same-team coarser fallbacks",
+  "Clock costs use empirical median deltas when available else fixed means \u2014 not a situational clock model",
+  "OT rule: official 2025 regular-season (both possess, then sudden death, ties allowed)",
+  "No league silent pool; proposed pooling config default false",
+  "W1-8 development set; no betting edge claim",
+  "Inspired conceptually by NFLSimulatoR/nflfastR (MIT); no R source copied",
+  "See FEATURE_MATRIX.md for unimplemented coverage/route/pressure fields",
+  "NFL-43 still_unsupported (not invented): kick-play fouls, joint_producer penalties/return yards, blocked kicks/onside/fakes",
+  "data_only config: no injury/inactive adjustment; Phase 15 inactives not applied to the sim",
+  "team scores only; player yards are bootstrap credits, not a player projection model"
+ ],
+ "scoring": {
+  "command": "python3 -m snapshots.score --snapshot snapshots/2026_15_NE_KC/20261222T004717Z",
+  "status": "NOT_SCORED_UNTIL_FINAL"
+ },
+ "files": {
+  "inputs/ne_kc_2026-12-21_data_only_nfl43.json": "5f7e5b039fd4c07dd2cdeb43db02dbffb62226c36be6e9634a1d34f1f15c94cd",
+  "inputs/team_prices_freeze_20261222T000859Z.json": "d7981151cfd8e20129d8d4e015c740aacb7c8ef71330997350030355a68fc081",
+  "report.md": "16e93eb9cafbbb7a64a7db735594b50c7281362f4dc5ad77a8546d1ad086a7b1",
+  "sim_arrays.npz": "fc4c2b675f2f59bcf3a25cc97148dcae5e4e1bd9f5dc0b31fdcf98b74b11201f",
+  "sim_meta.json": "0efc0110b188701c2a7e6ffad33a257b6c07c3803b6f1c8a72b7c657197a89e6",
+  "summary.json": "91d29be80c4d72834e74887cbd1e53554204b64cbd8a4682b0df25bdf60f7e6c"
+ }
+}
