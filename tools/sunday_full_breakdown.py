@@ -644,6 +644,8 @@ def render_md(doc: dict) -> str:
         L.append("Market: home spread %s, total %s, implied %s (%s; board built %s)." % (fmt(m["home_spread"]), fmt(m["total"]), m["implied_points"], m["source"], m["pulled"]))
         if not a.get("baseline_available"):
             L.append("**Baseline sim: unknown (no sim_v7 output for this game).**")
+        L.append("### Mandatory intelligence boards")
+        L.append("Tactical Intelligence V5 and Rushing Intelligence V4 artifacts: runs/dual_boards/%s/ (see verified artifact receipt in breakdown.json)." % a["dual_board_receipt"]["game_id"])
         L.append("### Expected script")
         L += ["- " + x for x in a["script_by_quarter"]] or ["- unknown"]
         L.append("### Where the edge comes from (board matchup ranks; not a pick)")
@@ -712,6 +714,27 @@ def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n
     layers = inventory_layers(date, slate)
     lp = load_projection_lessons(date, season, week, loader_roots)
     sl = load_slip_lessons(date, loader_roots)
+    # Mandatory dual-board gate: never certify a text-only breakdown.
+    from pathlib import Path
+    import hashlib
+    board_receipts = {}
+    for game in slate:
+        gid = game["game_id"]
+        root = Path(REPO) / "runs" / "dual_boards" / gid
+        receipt = root / "receipt.json"
+        if not receipt.is_file():
+            raise SystemExit("DUAL_BOARD_INCOMPLETE: %s missing renderer receipt" % gid)
+        record = json.loads(receipt.read_text(encoding="utf-8"))
+        if record.get("game_id") != gid or record.get("date") != date:
+            raise SystemExit("DUAL_BOARD_INCOMPLETE: wrong matchup receipt")
+        for version in ("tactical_v5", "rushing_v4"):
+            entry = record.get(version, {})
+            artifact = root / (version + ".html")
+            if not artifact.is_file() or not entry.get("sha256"):
+                raise SystemExit("DUAL_BOARD_INCOMPLETE: %s %s missing" % (gid, version))
+            if hashlib.sha256(artifact.read_bytes()).hexdigest() != entry["sha256"]:
+                raise SystemExit("DUAL_BOARD_INCOMPLETE: %s %s hash mismatch" % (gid, version))
+        board_receipts[gid] = record
     docs, blog = run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of)
     games = []
     for g in slate:
@@ -719,6 +742,7 @@ def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n
         a = assess_game(g, sim, lp, sl, layers)
         a["baseline_available"] = sim is not None
         a["baseline_source"] = "%s (file %s)" % (sim["source"], sim["pulled"]) if sim else "unknown"
+        a["dual_board_receipt"] = board_receipts[g["game_id"]]
         games.append(a)
     doc = {"schema": SCHEMA, "status": STATUS, "date": date, "season": season, "week": week, "dry_run": dry_run,
            "generated_et": now_et(), "baseline_mode": mode, "baseline_dir": rel(baseline_dir) if baseline_dir else None,
