@@ -1,5 +1,7 @@
 # Master prompt: "Give me your full breakdown for all the games today"
 
+For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
+
 Read this whole file before doing anything. It tells any AI (Claude, ChatGPT or
 another) how to run this repo as a self-reviewing NFL betting analyst. When Rico
 says only "give me your full breakdown for all the games today", do everything
@@ -90,6 +92,7 @@ Open each game with its identifiers and scenario layers, then the players.
   maps showed. Also read its three matchup layers: this week's starting QB's last seven games by zone against
   this defense's rank there, each receiver's routes (season printed beside them), and who likely covers him.
   Coverage is an ESTIMATE, never an assignment; name any layer the map marks Missing. The matchup % is not a projection, and the edge pick has shown no gain in testing.
+- **Rushing intelligence board, both offenses (required):** Immediately after the coverage maps, pull the exact game's Game Board run-direction table and each relevant back's seven-lane field chart. Follow the retrieval and freshness checks in `pregame/ANALYST_PROMPT.md`. Show both directions and cite the board path. Mark missing or stale rushing evidence at the top and the full breakdown incomplete.
 - **Per player:** the eight markets where offered, each with engine median,
   learned median, book line and price, P(over), action, and one line of why.
 - **Spread and total:** engine margin/total, learned margin/total, closing
