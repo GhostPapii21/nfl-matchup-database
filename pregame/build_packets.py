@@ -35,6 +35,12 @@ def season_for(day: date) -> int:
     return day.year if day.month >= 3 else day.year - 1
 
 
+def listed(slate):
+    """The schedule leaves a retractable roof blank until the week of the game. Blank must read as None: NaN counts as true in Python."""
+    blank = [c for c in ("roof", "surface") if c in slate]
+    return slate.assign(**{c: slate[c].astype(object).where(slate[c].notna(), None) for c in blank})
+
+
 def pick_games(games, *, season, today, week=None, game=None, weekdays=DEFAULT_DAYS, horizon_days=8):
     # Include recognized regular-season and postseason games. The old REG-only
     # filter silently made the existing packet builder unavailable in the
@@ -91,7 +97,7 @@ def main(argv=None):
     read = lambda k: pd.read_parquet(src[k]["path"]) if src[k].get("path") else None
     games, pbp, rosters = read("games"), read("pbp"), read("rosters")
     weekdays = "all" if a.weekdays == "all" else tuple(x.strip().capitalize() for x in a.weekdays.split(","))
-    slate = pick_games(games, season=season, today=today, week=a.week, game=a.game, weekdays=weekdays)
+    slate = listed(pick_games(games, season=season, today=today, week=a.week, game=a.game, weekdays=weekdays))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if not len(slate):
         print(f"pregame: no unplayed {a.weekdays} games found from {today} (season {season}); nothing written")

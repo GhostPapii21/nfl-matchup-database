@@ -66,3 +66,12 @@ def test_best_price_single_line_unchanged():
     best = next(iter(O.summarize_event(ev, "PHI", "PIT").values()))["best_retail_price"]
     assert best["Over"]["book"] == "draftkings" and best["Over"]["price"] == -105 and best["Over"]["break_even"] == round(105 / 205, 4)
     assert best["Under"]["book"] == "fanduel"
+
+
+def test_blank_retractable_roof_is_unknown_not_a_crash():
+    import pandas as pd
+    from pregame import weather as W
+    from pregame.build_packets import listed
+    g = next(listed(pd.DataFrame({"roof": [float("nan"), "dome"], "surface": ["", None]})).itertuples())
+    assert g.roof is None
+    assert W.forecast("ATL", float("nan"), "Home", "2026-12-27", "13:00", offline=True)["status"] == "SKIPPED_OFFLINE"

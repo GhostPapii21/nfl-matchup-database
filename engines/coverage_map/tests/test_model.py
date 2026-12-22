@@ -23,6 +23,13 @@ def _parts():
     return q, M.defense_zones(q, g), M.defense_positions(q, g)
 
 
+def test_an_empty_lineup_scores_to_no_picks():
+    q, dz, dp = _parts()
+    r = M.receivers(q, pd.DataFrame({"receiver_player_id": ["w1", "w1"], "week": [1, 2], "offense_pct": [0.9, 0.9]}))
+    r["pos"] = r.pos.astype("str")
+    assert M.picks(M.score(r.iloc[:0], dz, dp, "BBB")) == (None, None)
+
+
 def test_depth_band_edges():
     q, _, _ = _parts()
     got = dict(zip(q.air_yards, q.depth))

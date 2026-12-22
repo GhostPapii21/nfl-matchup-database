@@ -121,7 +121,7 @@ def score(r: pd.DataFrame, dz: pd.DataFrame, dp: pd.DataFrame, defteam: str) -> 
     o = r.copy()
     m = o[ZONES].to_numpy(float) * z
     o["zone_fit"] = m.sum(axis=1)
-    o["pos_fit"] = o.pos.map(p)
+    o["pos_fit"] = o.pos.map(p).astype(float)      # an empty lineup would otherwise come back as text
     o["mult"] = (o.zone_fit + o.pos_fit) / 2
     o["base"] = (o.yds5 + o.yds) / 2
     o["gain"] = o.base * (o.mult - 1)

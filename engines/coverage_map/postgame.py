@@ -149,8 +149,8 @@ def side(o: str, d: str, gid: str, week: int, S: dict, prior: dict | None) -> di
     lo, hi = run[run.n_defense_box <= 6], run[run.n_defense_box > 6]
     box = None if min(len(lo), len(hi)) < MIN_SPLIT else {"light": _num(lo.yards_gained.mean()), "heavy": _num(hi.yards_gained.mean()),
                                                            "n": [len(lo), len(hi)], "gap": _num(lo.yards_gained.mean() - hi.yards_gained.mean())}
-    picks = {}
-    if prior is not None:
+    picks, snaps = {}, (gid, o) in S["by"]["snaps"]
+    if prior is not None and snaps:      # snap counts can post hours after the plays; without them there is no active list to pick from
         # everyone who took a snap that day (the active list a map drawn after inactives would have), targeted or not
         sn = S["by"]["snaps"].get((gid, o), S["snaps"].iloc[:0])
         sn = sn[sn.offense_snaps > 0].pfr_player_id.map(S["pfr_to_gsis"])
@@ -166,7 +166,7 @@ def side(o: str, d: str, gid: str, week: int, S: dict, prior: dict | None) -> di
     h = p.iloc[0]
     return {"game_id": gid, "week": week, "def": d, "off": o, "score": f"{h.away_team} {int(h.away_score)}, {h.home_team} {int(h.home_score)}",
             "zones": zones, "rec": [r for r in rec if r["tgt"] >= 1], "dfs": dfs, "splits": splits, "qb": qb, "rb": rb, "box": box, "picks": picks,
-            "charted": bool(len(db)), "ngs": bool(len(ng)), "pfr": bool(len(dfs)),
+            "charted": bool(len(db)), "ngs": bool(len(ng)), "pfr": bool(len(dfs)), "snaps": snaps,
             "findings": findings(d, o, zones, rec, dfs, splits, qb, rb, box)}
 
 

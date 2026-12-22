@@ -287,7 +287,7 @@ def lately(work: Path, season: int, teams: list[str]) -> dict:
         S = PG.prepare(PG.load(work, season), id_map())
         last = int(S["pbp"].week.max())
         R = PG.review(S, set(range(last - 4, last + 1)))
-    except (FileNotFoundError, KeyError) as e:
+    except Exception as e:                                        # noqa: BLE001  a late or changed feed
         print(f"coverage map: recent games left out ({e!r})")
         R = []
     return {"recent": {t: PG.recent(R, t) for t in teams}, "tests": PG.plain(PG.VERDICTS)}

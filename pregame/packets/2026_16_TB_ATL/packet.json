@@ -1,0 +1,8092 @@
+{
+ "schema": "pregame-packet/1",
+ "generated_utc": "2026-12-22T11:35:11+00:00",
+ "projection_ready": false,
+ "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
+ "game": {
+  "game_id": "2026_16_TB_ATL",
+  "season": 2026,
+  "week": 16,
+  "away": "TB",
+  "home": "ATL",
+  "date": "2026-12-27",
+  "weekday": "Sunday",
+  "kickoff_et": "13:00",
+  "slot": "Sunday early window",
+  "site": "Home",
+  "stadium_id": "ATL97",
+  "roof": null,
+  "surface": "fieldturf",
+  "away_rest_days": 7,
+  "home_rest_days": 7,
+  "division_game": true,
+  "listed_qbs": {
+   "TB": "Baker Mayfield",
+   "ATL": "Andy Dalton"
+  },
+  "coaches": {
+   "TB": "Todd Bowles",
+   "ATL": "Kevin Stefanski"
+  }
+ },
+ "market": {
+  "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
+  "home_spread": 3.0,
+  "total": 42.5,
+  "moneyline": {
+   "TB": -156.0,
+   "ATL": 131.0
+  }
+ },
+ "data_freshness": {
+  "TB": {
+   "games_played": 14,
+   "games_with_plays": 14,
+   "missing_play_by_play": [],
+   "status": "OK"
+  },
+  "ATL": {
+   "games_played": 14,
+   "games_with_plays": 14,
+   "missing_play_by_play": [],
+   "status": "OK"
+  }
+ },
+ "books": {
+  "status": "OK_DIRECT",
+  "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
+  "retrieved_utc": "2026-12-22T07:07:22Z",
+  "book_retrieved_utc": {
+   "bet365": "2026-12-22T07:07:22Z",
+   "betmgm": "2026-12-22T07:07:22Z",
+   "betrivers": "2026-12-22T07:07:22Z",
+   "consensus": "2026-12-22T07:07:22Z",
+   "draftkings": "2026-12-22T07:07:22Z",
+   "fanduel": "2026-12-22T07:07:22Z",
+   "open": "2026-12-22T07:07:22Z",
+   "pinnacle": "2026-12-22T07:07:22Z",
+   "williamhill_us": "2026-12-22T07:07:22Z"
+  },
+  "markets": {
+   "spread": {
+    "sides": [
+     "ATL",
+     "TB"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -110.0
+      },
+      "no_vig": {
+       "ATL": 0.5,
+       "TB": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -102.0
+      },
+      "no_vig": {
+       "ATL": 0.5092,
+       "TB": 0.4908
+      },
+      "hold": 0.0288,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -110.0
+      },
+      "no_vig": {
+       "ATL": 0.5,
+       "TB": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -114.0,
+       "TB": -105.0
+      },
+      "no_vig": {
+       "ATL": 0.5098,
+       "TB": 0.4902
+      },
+      "hold": 0.0449,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -108.0
+      },
+      "no_vig": {
+       "ATL": 0.5022,
+       "TB": 0.4978
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 3.0,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -109.0
+      },
+      "no_vig": {
+       "ATL": 0.5011,
+       "TB": 0.4989
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 1.5,
+      "prices": {
+       "ATL": -110.0,
+       "TB": -110.0
+      },
+      "no_vig": {
+       "ATL": 0.5,
+       "TB": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 2.5,
+      "prices": {
+       "ATL": -104.0,
+       "TB": -120.0
+      },
+      "no_vig": {
+       "ATL": 0.4831,
+       "TB": 0.5169
+      },
+      "hold": 0.0553,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 2.5,
+      "prices": {
+       "ATL": 106.0,
+       "TB": -126.0
+      },
+      "no_vig": {
+       "ATL": 0.4654,
+       "TB": 0.5346
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": "pinnacle",
+     "line": 3.0,
+     "no_vig": {
+      "ATL": 0.5092,
+      "TB": 0.4908
+     }
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 3.0,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "ATL": 0.5033,
+      "TB": 0.4967
+     }
+    },
+    "best_retail_price": {
+     "ATL": {
+      "book": "bet365",
+      "price": 106.0,
+      "line": 2.5,
+      "break_even": 0.4854
+     },
+     "TB": {
+      "book": "draftkings",
+      "price": -105.0,
+      "line": 3.0,
+      "break_even": 0.5122
+     }
+    }
+   },
+   "total": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 42.5,
+      "prices": {
+       "Over": -111.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4958,
+       "Under": 0.5042
+      },
+      "hold": 0.061,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 42.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -106.0
+      },
+      "no_vig": {
+       "Over": 0.5023,
+       "Under": 0.4977
+      },
+      "hold": 0.0338,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 42.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.4989,
+       "Under": 0.5011
+      },
+      "hold": 0.0499,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 42.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -107.0
+      },
+      "no_vig": {
+       "Over": 0.5055,
+       "Under": 0.4945
+      },
+      "hold": 0.0452,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 42.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.4947,
+       "Under": 0.5053
+      },
+      "hold": 0.0542,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 42.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5022,
+       "Under": 0.4978
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 42.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.4957,
+       "Under": 0.5043
+      },
+      "hold": 0.0475,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 42.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": 45.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0476,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": "pinnacle",
+     "line": 42.5,
+     "no_vig": {
+      "Over": 0.5023,
+      "Under": 0.4977
+     }
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 42.5,
+     "n_books_at_line": 6,
+     "no_vig": {
+      "Over": 0.499,
+      "Under": 0.501
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "bet365",
+      "price": -108.0,
+      "line": 42.5,
+      "break_even": 0.5192
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -107.0,
+      "line": 42.5,
+      "break_even": 0.5169
+     }
+    }
+   },
+   "moneyline": {
+    "sides": [
+     "ATL",
+     "TB"
+    ],
+    "books": {
+     "fanduel": {
+      "line": null,
+      "prices": {
+       "ATL": 140.0,
+       "TB": -166.0
+      },
+      "no_vig": {
+       "ATL": 0.4004,
+       "TB": 0.5996
+      },
+      "hold": 0.0407,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": null,
+      "prices": {
+       "ATL": 139.0,
+       "TB": -157.0
+      },
+      "no_vig": {
+       "ATL": 0.4065,
+       "TB": 0.5935
+      },
+      "hold": 0.0293,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": null,
+      "prices": {
+       "ATL": 135.0,
+       "TB": -160.0
+      },
+      "no_vig": {
+       "ATL": 0.4088,
+       "TB": 0.5912
+      },
+      "hold": 0.0409,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "open": {
+      "line": null,
+      "prices": {
+       "ATL": 105.0,
+       "TB": -125.0
+      },
+      "no_vig": {
+       "ATL": 0.4675,
+       "TB": 0.5325
+      },
+      "hold": 0.0434,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": null,
+      "prices": {
+       "ATL": 131.0,
+       "TB": -156.0
+      },
+      "no_vig": {
+       "ATL": 0.4153,
+       "TB": 0.5847
+      },
+      "hold": 0.0423,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": null,
+      "prices": {
+       "ATL": 123.0,
+       "TB": -155.0
+      },
+      "no_vig": {
+       "ATL": 0.4245,
+       "TB": 0.5755
+      },
+      "hold": 0.0563,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": null,
+      "prices": {
+       "ATL": 135.0,
+       "TB": -160.0
+      },
+      "no_vig": {
+       "ATL": 0.4088,
+       "TB": 0.5912
+      },
+      "hold": 0.0409,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": null,
+      "prices": {
+       "ATL": 136.0,
+       "TB": -161.0
+      },
+      "no_vig": {
+       "ATL": 0.4072,
+       "TB": 0.5928
+      },
+      "hold": 0.0406,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": null,
+      "prices": {
+       "ATL": 135.0,
+       "TB": -159.0
+      },
+      "no_vig": {
+       "ATL": 0.4094,
+       "TB": 0.5906
+      },
+      "hold": 0.0394,
+      "last_update": "2026-12-22T07:07:22+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": "pinnacle",
+     "line": null,
+     "no_vig": {
+      "ATL": 0.4065,
+      "TB": 0.5935
+     }
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": null,
+     "n_books_at_line": 6,
+     "no_vig": {
+      "ATL": 0.4109,
+      "TB": 0.5891
+     }
+    },
+    "best_retail_price": {
+     "ATL": {
+      "book": "fanduel",
+      "price": 140.0,
+      "line": null,
+      "break_even": 0.4167
+     },
+     "TB": {
+      "book": "betrivers",
+      "price": -155.0,
+      "line": null,
+      "break_even": 0.6078
+     }
+    }
+   }
+  },
+  "dropped": [],
+  "props_status": "OK",
+  "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
+  "freeze": {
+   "pulled_utc": "2026-12-22T07:07:22Z",
+   "files": [
+    "pregame/price_freezes/2026-12-27_TB@ATL/freeze_20261222T113513Z.json"
+   ]
+  }
+ },
+ "weather": {
+  "status": "OK",
+  "source": "US National Weather Service hourly forecast",
+  "url": "https://api.weather.gov/gridpoints/FFC/50,87/forecast/hourly",
+  "retrieved_utc": "2026-12-22T11:35:07+00:00",
+  "kickoff_utc": "2026-12-27T18:00:00+00:00",
+  "roof": "not listed (may be retractable: confirm open or closed)",
+  "at_kickoff": {
+   "temp_f": 48,
+   "wind_mph": 10.0,
+   "wind_dir": "NW",
+   "precip_chance_pct": 24,
+   "summary": "Slight Chance Rain Showers"
+  },
+  "during_game": {
+   "temp_f_min": 48,
+   "wind_mph_max": 10.0,
+   "precip_chance_pct_max": 24
+  },
+  "flags": []
+ },
+ "teams": {
+  "TB": {
+   "window": {
+    "games": 8,
+    "weeks": [
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "requested": 8
+   },
+   "defense": {
+    "allowed": {
+     "games": 8,
+     "weeks": [
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "points_pg": 23.125,
+     "plays_pg": 55.75,
+     "pass_yards_pg": 241.25,
+     "pass_att_pg": 30.125,
+     "completions_pg": 18.625,
+     "yards_per_pass_attempt": 8.008298755186722,
+     "completion_rate": 0.6182572614107884,
+     "pass_td": 11,
+     "interceptions": 14,
+     "fumbles_lost": 4,
+     "takeaways_pg": 2.25,
+     "sacks": 16,
+     "sack_rate": 0.05947955390334572,
+     "qb_hits": 37,
+     "pressure_rate": 0.137546468401487,
+     "avg_depth_of_target": 8.319502074688797,
+     "deep_attempts_pg": 3.25,
+     "deep_completion_rate": 0.38461538461538464,
+     "rush_att_pg": 22.125,
+     "rush_yards_pg": 97.25,
+     "yards_per_carry": 4.395480225988701,
+     "rush_td": 10,
+     "rb_carries_pg": 20.875,
+     "rb_rush_yards_pg": 96.375,
+     "rb_yards_per_carry": 4.616766467065868,
+     "qb_rush_yards_pg": 11.625,
+     "scrambles_pg": 1.5,
+     "explosive_pass": 22,
+     "explosive_rush": 10,
+     "explosive_pass_pg": 2.75,
+     "explosive_rush_pg": 1.25,
+     "explosive_total_pg": 4.0,
+     "third_down_rate": 0.42391304347826086,
+     "red_zone_drives": 25,
+     "red_zone_td_rate": 0.6,
+     "pass_epa_per_dropback": -0.06270069156440884,
+     "rush_epa_per_carry": 0.03664861436930908,
+     "neutral_pass_rate": 0.5517241379310345,
+     "blitz_rate": 0.3991228070175439,
+     "play_action_rate": 0.2850877192982456,
+     "sack_rate_when_blitzing": 0.02197802197802198,
+     "dropbacks_charted": 228,
+     "wr_targets_pg": 15.75,
+     "wr_receptions_pg": 9.375,
+     "wr_rec_yards_pg": 154.125,
+     "wr_rec_td": 7,
+     "wr_yards_per_target": 9.785714285714286,
+     "wr_explosive": 16,
+     "wr_target_share": 0.5407725321888412,
+     "te_targets_pg": 8.625,
+     "te_receptions_pg": 5.875,
+     "te_rec_yards_pg": 69.5,
+     "te_rec_td": 4,
+     "te_yards_per_target": 8.057971014492754,
+     "te_explosive": 6,
+     "te_target_share": 0.296137339055794,
+     "rb_targets_pg": 4.625,
+     "rb_receptions_pg": 3.25,
+     "rb_rec_yards_pg": 17.875,
+     "rb_rec_td": 0,
+     "rb_yards_per_target": 3.864864864864865,
+     "rb_explosive": 0,
+     "rb_target_share": 0.15879828326180256
+    },
+    "rank": {
+     "points_pg": {
+      "rank": 15,
+      "of": 32,
+      "league_avg": 23.17578125
+     },
+     "pass_yards_pg": {
+      "rank": 21,
+      "of": 32,
+      "league_avg": 233.8046875
+     },
+     "rush_yards_pg": {
+      "rank": 12,
+      "of": 32,
+      "league_avg": 102.8203125
+     },
+     "yards_per_carry": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 4.105862315737995
+     },
+     "rb_rush_yards_pg": {
+      "rank": 15,
+      "of": 32,
+      "league_avg": 95.5234375
+     },
+     "explosive_pass_pg": {
+      "rank": 7,
+      "of": 32,
+      "league_avg": 3.00390625
+     },
+     "explosive_rush_pg": {
+      "rank": 17,
+      "of": 32,
+      "league_avg": 1.1953125
+     },
+     "explosive_total_pg": {
+      "rank": 13,
+      "of": 32,
+      "league_avg": 4.19921875
+     },
+     "wr_rec_yards_pg": {
+      "rank": 21,
+      "of": 32,
+      "league_avg": 146.83984375
+     },
+     "te_rec_yards_pg": {
+      "rank": 28,
+      "of": 32,
+      "league_avg": 53.83203125
+     },
+     "rb_rec_yards_pg": {
+      "rank": 1,
+      "of": 32,
+      "league_avg": 33.09375
+     },
+     "wr_receptions_pg": {
+      "rank": 7,
+      "of": 32,
+      "league_avg": 10.984375
+     },
+     "te_receptions_pg": {
+      "rank": 26,
+      "of": 32,
+      "league_avg": 5.0546875
+     },
+     "rb_receptions_pg": {
+      "rank": 2,
+      "of": 32,
+      "league_avg": 4.28125
+     },
+     "sack_rate": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 0.06977645077684438
+     },
+     "pressure_rate": {
+      "rank": 24,
+      "of": 32,
+      "league_avg": 0.15436050787221417
+     },
+     "third_down_rate": {
+      "rank": 22,
+      "of": 32,
+      "league_avg": 0.3960260469012207
+     },
+     "red_zone_td_rate": {
+      "rank": 18,
+      "of": 32,
+      "league_avg": 0.5788809110347402
+     },
+     "pass_epa_per_dropback": {
+      "rank": 5,
+      "of": 32,
+      "league_avg": 0.04509808465676318
+     },
+     "rush_epa_per_carry": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": -0.03233979302732616
+     },
+     "takeaways_pg": {
+      "rank": 1,
+      "of": 32,
+      "league_avg": 1.19921875
+     },
+     "yards_per_pass_attempt": {
+      "rank": 24,
+      "of": 32,
+      "league_avg": 7.397614377361162
+     }
+    },
+    "by_game": [
+     {
+      "week": 7,
+      "opp": "@ CAR",
+      "points": 13,
+      "pass_yards": 210,
+      "rush_yards": 64,
+      "carries": 16,
+      "rb_rush_yards": 64,
+      "sacks": 5,
+      "explosive_pass": 2,
+      "explosive_rush": 1,
+      "wr_targets": 16,
+      "wr_receptions": 7,
+      "wr_rec_yards": 69,
+      "wr_rec_td": 0,
+      "te_targets": 6,
+      "te_receptions": 4,
+      "te_rec_yards": 97,
+      "te_rec_td": 1,
+      "rb_targets": 7,
+      "rb_receptions": 6,
+      "rb_rec_yards": 44,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 8,
+      "opp": "vs ATL",
+      "points": 0,
+      "pass_yards": 125,
+      "rush_yards": 92,
+      "carries": 27,
+      "rb_rush_yards": 88,
+      "sacks": 0,
+      "explosive_pass": 1,
+      "explosive_rush": 1,
+      "wr_targets": 13,
+      "wr_receptions": 4,
+      "wr_rec_yards": 107,
+      "wr_rec_td": 0,
+      "te_targets": 8,
+      "te_receptions": 3,
+      "te_rec_yards": 15,
+      "te_rec_td": 0,
+      "rb_targets": 2,
+      "rb_receptions": 1,
+      "rb_rec_yards": 3,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 9,
+      "opp": "@ CHI",
+      "points": 27,
+      "pass_yards": 279,
+      "rush_yards": 56,
+      "carries": 17,
+      "rb_rush_yards": 56,
+      "sacks": 1,
+      "explosive_pass": 4,
+      "explosive_rush": 0,
+      "wr_targets": 26,
+      "wr_receptions": 16,
+      "wr_rec_yards": 202,
+      "wr_rec_td": 2,
+      "te_targets": 8,
+      "te_receptions": 6,
+      "te_rec_yards": 77,
+      "te_rec_td": 0,
+      "rb_targets": 1,
+      "rb_receptions": 0,
+      "rb_rec_yards": 0,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 11,
+      "opp": "@ DET",
+      "points": 31,
+      "pass_yards": 279,
+      "rush_yards": 101,
+      "carries": 26,
+      "rb_rush_yards": 97,
+      "sacks": 1,
+      "explosive_pass": 3,
+      "explosive_rush": 1,
+      "wr_targets": 13,
+      "wr_receptions": 9,
+      "wr_rec_yards": 130,
+      "wr_rec_td": 2,
+      "te_targets": 9,
+      "te_receptions": 6,
+      "te_rec_yards": 122,
+      "te_rec_td": 0,
+      "rb_targets": 6,
+      "rb_receptions": 5,
+      "rb_rec_yards": 27,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 12,
+      "opp": "vs CAR",
+      "points": 38,
+      "pass_yards": 304,
+      "rush_yards": 195,
+      "carries": 27,
+      "rb_rush_yards": 195,
+      "sacks": 2,
+      "explosive_pass": 3,
+      "explosive_rush": 3,
+      "wr_targets": 14,
+      "wr_receptions": 13,
+      "wr_rec_yards": 244,
+      "wr_rec_td": 1,
+      "te_targets": 9,
+      "te_receptions": 5,
+      "te_rec_yards": 38,
+      "te_rec_td": 1,
+      "rb_targets": 5,
+      "rb_receptions": 4,
+      "rb_rec_yards": 22,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 13,
+      "opp": "vs LAC",
+      "points": 12,
+      "pass_yards": 189,
+      "rush_yards": 52,
+      "carries": 19,
+      "rb_rush_yards": 52,
+      "sacks": 2,
+      "explosive_pass": 1,
+      "explosive_rush": 0,
+      "wr_targets": 16,
+      "wr_receptions": 10,
+      "wr_rec_yards": 140,
+      "wr_rec_td": 0,
+      "te_targets": 7,
+      "te_receptions": 6,
+      "te_rec_yards": 44,
+      "te_rec_td": 0,
+      "rb_targets": 4,
+      "rb_receptions": 1,
+      "rb_rec_yards": 5,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 14,
+      "opp": "@ BAL",
+      "points": 32,
+      "pass_yards": 303,
+      "rush_yards": 110,
+      "carries": 22,
+      "rb_rush_yards": 110,
+      "sacks": 1,
+      "explosive_pass": 5,
+      "explosive_rush": 2,
+      "wr_targets": 16,
+      "wr_receptions": 8,
+      "wr_rec_yards": 197,
+      "wr_rec_td": 1,
+      "te_targets": 9,
+      "te_receptions": 8,
+      "te_rec_yards": 91,
+      "te_rec_td": 2,
+      "rb_targets": 4,
+      "rb_receptions": 3,
+      "rb_rec_yards": 15,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 15,
+      "opp": "vs NO",
+      "points": 32,
+      "pass_yards": 241,
+      "rush_yards": 108,
+      "carries": 23,
+      "rb_rush_yards": 109,
+      "sacks": 4,
+      "explosive_pass": 3,
+      "explosive_rush": 2,
+      "wr_targets": 12,
+      "wr_receptions": 8,
+      "wr_rec_yards": 144,
+      "wr_rec_td": 1,
+      "te_targets": 13,
+      "te_receptions": 9,
+      "te_rec_yards": 72,
+      "te_rec_td": 0,
+      "rb_targets": 8,
+      "rb_receptions": 6,
+      "rb_rec_yards": 27,
+      "rb_rec_td": 0
+     }
+    ],
+    "top_lines_allowed": [
+     {
+      "week": 7,
+      "opp": "CAR",
+      "top_receiver": {
+       "player": "D.Waller",
+       "pos": "TE",
+       "targets": 2,
+       "receptions": 1,
+       "yards": 50,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "C.Hubbard",
+       "pos": "RB",
+       "carries": 7,
+       "yards": 33,
+       "td": 0
+      }
+     },
+     {
+      "week": 8,
+      "opp": "ATL",
+      "top_receiver": {
+       "player": "J.Dotson",
+       "pos": "WR",
+       "targets": 5,
+       "receptions": 2,
+       "yards": 95,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "Bi.Robinson",
+       "pos": "RB",
+       "carries": 19,
+       "yards": 76,
+       "td": 0
+      }
+     },
+     {
+      "week": 9,
+      "opp": "CHI",
+      "top_receiver": {
+       "player": "L.Burden",
+       "pos": "WR",
+       "targets": 10,
+       "receptions": 7,
+       "yards": 97,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "D.Swift",
+       "pos": "RB",
+       "carries": 12,
+       "yards": 31,
+       "td": 0
+      }
+     },
+     {
+      "week": 11,
+      "opp": "DET",
+      "top_receiver": {
+       "player": "J.Williams",
+       "pos": "WR",
+       "targets": 4,
+       "receptions": 4,
+       "yards": 93,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "J.Gibbs",
+       "pos": "RB",
+       "carries": 23,
+       "yards": 98,
+       "td": 2
+      }
+     },
+     {
+      "week": 12,
+      "opp": "CAR",
+      "top_receiver": {
+       "player": "J.Coker",
+       "pos": "WR",
+       "targets": 7,
+       "receptions": 6,
+       "yards": 162,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "C.Hubbard",
+       "pos": "RB",
+       "carries": 25,
+       "yards": 198,
+       "td": 3
+      }
+     },
+     {
+      "week": 13,
+      "opp": "LAC",
+      "top_receiver": {
+       "player": "L.McConkey",
+       "pos": "WR",
+       "targets": 9,
+       "receptions": 6,
+       "yards": 112,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "O.Hampton",
+       "pos": "RB",
+       "carries": 16,
+       "yards": 49,
+       "td": 0
+      }
+     },
+     {
+      "week": 14,
+      "opp": "BAL",
+      "top_receiver": {
+       "player": "Z.Flowers",
+       "pos": "WR",
+       "targets": 9,
+       "receptions": 4,
+       "yards": 104,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "J.Hill",
+       "pos": "RB",
+       "carries": 4,
+       "yards": 84,
+       "td": 0
+      }
+     },
+     {
+      "week": 15,
+      "opp": "NO",
+      "top_receiver": {
+       "player": "C.Olave",
+       "pos": "WR",
+       "targets": 6,
+       "receptions": 3,
+       "yards": 104,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "A.Estime",
+       "pos": "RB",
+       "carries": 5,
+       "yards": 57,
+       "td": 2
+      }
+     }
+    ],
+    "run_defense_by_direction": [
+     {
+      "direction": "middle",
+      "carries": 35,
+      "yards": 149,
+      "ypc": 4.26,
+      "explosive": 2
+     },
+     {
+      "direction": "right end",
+      "carries": 29,
+      "yards": 93,
+      "ypc": 3.21,
+      "explosive": 0
+     },
+     {
+      "direction": "left guard",
+      "carries": 25,
+      "yards": 108,
+      "ypc": 4.32,
+      "explosive": 1
+     },
+     {
+      "direction": "right guard",
+      "carries": 23,
+      "yards": 185,
+      "ypc": 8.04,
+      "explosive": 2
+     },
+     {
+      "direction": "left tackle",
+      "carries": 23,
+      "yards": 46,
+      "ypc": 2.0,
+      "explosive": 0
+     },
+     {
+      "direction": "right tackle",
+      "carries": 22,
+      "yards": 166,
+      "ypc": 7.55,
+      "explosive": 3
+     },
+     {
+      "direction": "left end",
+      "carries": 19,
+      "yards": 31,
+      "ypc": 1.63,
+      "explosive": 0
+     }
+    ],
+    "defenders": {
+     "status": "OK",
+     "weeks": [
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+     ],
+     "coverage": [
+      {
+       "player": "Zyon McCollum",
+       "games": 6,
+       "targets": 37,
+       "completions": 15,
+       "yards": 204,
+       "yards_per_target": 5.513513513513513,
+       "td_allowed": 2,
+       "interceptions": 4,
+       "missed_tackles": 1
+      },
+      {
+       "player": "Jacob Parrish",
+       "games": 7,
+       "targets": 36,
+       "completions": 19,
+       "yards": 411,
+       "yards_per_target": 11.416666666666666,
+       "td_allowed": 1,
+       "interceptions": 1,
+       "missed_tackles": 2
+      },
+      {
+       "player": "Tykee Smith",
+       "games": 7,
+       "targets": 31,
+       "completions": 15,
+       "yards": 267,
+       "yards_per_target": 8.612903225806452,
+       "td_allowed": 0,
+       "interceptions": 3,
+       "missed_tackles": 4
+      },
+      {
+       "player": "Alex Anzalone",
+       "games": 7,
+       "targets": 28,
+       "completions": 18,
+       "yards": 144,
+       "yards_per_target": 5.142857142857143,
+       "td_allowed": 0,
+       "interceptions": 4,
+       "missed_tackles": 2
+      },
+      {
+       "player": "Keionte Scott",
+       "games": 7,
+       "targets": 23,
+       "completions": 15,
+       "yards": 159,
+       "yards_per_target": 6.913043478260869,
+       "td_allowed": 2,
+       "interceptions": 0,
+       "missed_tackles": 4
+      },
+      {
+       "player": "Josiah Trotter",
+       "games": 7,
+       "targets": 23,
+       "completions": 14,
+       "yards": 94,
+       "yards_per_target": 4.086956521739131,
+       "td_allowed": 1,
+       "interceptions": 0,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Ifeatu Melifonwu",
+       "games": 6,
+       "targets": 15,
+       "completions": 9,
+       "yards": 124,
+       "yards_per_target": 8.266666666666667,
+       "td_allowed": 1,
+       "interceptions": 0,
+       "missed_tackles": 1
+      },
+      {
+       "player": "David Walker",
+       "games": 7,
+       "targets": 6,
+       "completions": 4,
+       "yards": 20,
+       "yards_per_target": 3.3333333333333335,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 2
+      },
+      {
+       "player": "Benjamin Morrison",
+       "games": 1,
+       "targets": 6,
+       "completions": 5,
+       "yards": 131,
+       "yards_per_target": 21.833333333333332,
+       "td_allowed": 2,
+       "interceptions": 0,
+       "missed_tackles": 0
+      },
+      {
+       "player": "Antoine Winfield Jr.",
+       "games": 2,
+       "targets": 5,
+       "completions": 2,
+       "yards": 9,
+       "yards_per_target": 1.8,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 0
+      }
+     ],
+     "pass_rush": [
+      {
+       "player": "YaYa Diaby",
+       "games": 5,
+       "pressures": 9,
+       "sacks": 4.5,
+       "hurries": 0,
+       "blitzes": 8
+      },
+      {
+       "player": "Rueben Bain",
+       "games": 7,
+       "pressures": 9,
+       "sacks": 0.5,
+       "hurries": 3,
+       "blitzes": 9
+      },
+      {
+       "player": "Calijah Kancey",
+       "games": 5,
+       "pressures": 7,
+       "sacks": 1.5,
+       "hurries": 2,
+       "blitzes": 0
+      },
+      {
+       "player": "Josiah Trotter",
+       "games": 7,
+       "pressures": 7,
+       "sacks": 1.0,
+       "hurries": 4,
+       "blitzes": 28
+      },
+      {
+       "player": "David Walker",
+       "games": 7,
+       "pressures": 6,
+       "sacks": 1.0,
+       "hurries": 3,
+       "blitzes": 4
+      },
+      {
+       "player": "Al-Quadin Muhammad",
+       "games": 5,
+       "pressures": 5,
+       "sacks": 1.0,
+       "hurries": 3,
+       "blitzes": 2
+      },
+      {
+       "player": "Vita Vea",
+       "games": 3,
+       "pressures": 5,
+       "sacks": 1.5,
+       "hurries": 1,
+       "blitzes": 0
+      },
+      {
+       "player": "Anthony Nelson",
+       "games": 3,
+       "pressures": 2,
+       "sacks": 0.5,
+       "hurries": 0,
+       "blitzes": 2
+      }
+     ]
+    }
+   },
+   "offense": {
+    "produced": {
+     "games": 8,
+     "weeks": [
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "points_pg": 24.625,
+     "plays_pg": 64.125,
+     "pass_yards_pg": 190.5,
+     "pass_att_pg": 28.75,
+     "completions_pg": 18.375,
+     "yards_per_pass_attempt": 6.626086956521739,
+     "completion_rate": 0.6391304347826087,
+     "pass_td": 9,
+     "interceptions": 7,
+     "fumbles_lost": 4,
+     "takeaways_pg": 1.375,
+     "sacks": 24,
+     "sack_rate": 0.08921933085501858,
+     "qb_hits": 35,
+     "pressure_rate": 0.13382899628252787,
+     "avg_depth_of_target": 6.852173913043479,
+     "deep_attempts_pg": 2.25,
+     "deep_completion_rate": 0.2222222222222222,
+     "rush_att_pg": 30.5,
+     "rush_yards_pg": 149.125,
+     "yards_per_carry": 4.889344262295082,
+     "rush_td": 12,
+     "rb_carries_pg": 29.125,
+     "rb_rush_yards_pg": 144.25,
+     "rb_yards_per_carry": 4.952789699570816,
+     "qb_rush_yards_pg": 16.0,
+     "scrambles_pg": 1.875,
+     "explosive_pass": 13,
+     "explosive_rush": 16,
+     "explosive_pass_pg": 1.625,
+     "explosive_rush_pg": 2.0,
+     "explosive_total_pg": 3.625,
+     "third_down_rate": 0.43119266055045874,
+     "red_zone_drives": 30,
+     "red_zone_td_rate": 0.6,
+     "pass_epa_per_dropback": -0.027091999600743107,
+     "rush_epa_per_carry": 0.031008777487440586,
+     "neutral_pass_rate": 0.37341772151898733,
+     "blitz_rate": 0.24347826086956523,
+     "play_action_rate": 0.1565217391304348,
+     "sack_rate_when_blitzing": 0.017857142857142856,
+     "dropbacks_charted": 230,
+     "wr_targets_pg": 15.875,
+     "wr_receptions_pg": 9.625,
+     "wr_rec_yards_pg": 105.625,
+     "wr_rec_td": 7,
+     "wr_yards_per_target": 6.653543307086614,
+     "wr_explosive": 8,
+     "wr_target_share": 0.5825688073394495,
+     "te_targets_pg": 5.875,
+     "te_receptions_pg": 4.25,
+     "te_rec_yards_pg": 42.75,
+     "te_rec_td": 1,
+     "te_yards_per_target": 7.276595744680851,
+     "te_explosive": 3,
+     "te_target_share": 0.21559633027522937,
+     "rb_targets_pg": 5.5,
+     "rb_receptions_pg": 4.5,
+     "rb_rec_yards_pg": 42.125,
+     "rb_rec_td": 1,
+     "rb_yards_per_target": 7.659090909090909,
+     "rb_explosive": 2,
+     "rb_target_share": 0.2018348623853211
+    },
+    "rank": {
+     "points_pg": {
+      "rank": 12,
+      "of": 32,
+      "league_avg": 23.2265625
+     },
+     "pass_yards_pg": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 233.6484375
+     },
+     "rush_yards_pg": {
+      "rank": 2,
+      "of": 32,
+      "league_avg": 103.91796875
+     },
+     "yards_per_carry": {
+      "rank": 3,
+      "of": 32,
+      "league_avg": 4.103924823464986
+     },
+     "rb_rush_yards_pg": {
+      "rank": 2,
+      "of": 32,
+      "league_avg": 96.515625
+     },
+     "explosive_pass_pg": {
+      "rank": 31,
+      "of": 32,
+      "league_avg": 3.01171875
+     },
+     "explosive_rush_pg": {
+      "rank": 1,
+      "of": 32,
+      "league_avg": 1.20703125
+     },
+     "explosive_total_pg": {
+      "rank": 25,
+      "of": 32,
+      "league_avg": 4.21875
+     },
+     "wr_rec_yards_pg": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 146.89453125
+     },
+     "te_rec_yards_pg": {
+      "rank": 21,
+      "of": 32,
+      "league_avg": 53.25390625
+     },
+     "rb_rec_yards_pg": {
+      "rank": 8,
+      "of": 32,
+      "league_avg": 33.4609375
+     },
+     "wr_receptions_pg": {
+      "rank": 20,
+      "of": 32,
+      "league_avg": 11.01171875
+     },
+     "te_receptions_pg": {
+      "rank": 22,
+      "of": 32,
+      "league_avg": 5.03515625
+     },
+     "rb_receptions_pg": {
+      "rank": 13,
+      "of": 32,
+      "league_avg": 4.29296875
+     },
+     "sack_rate": {
+      "rank": 27,
+      "of": 32,
+      "league_avg": 0.06947097869012187
+     },
+     "pressure_rate": {
+      "rank": 10,
+      "of": 32,
+      "league_avg": 0.1544208538186505
+     },
+     "third_down_rate": {
+      "rank": 10,
+      "of": 32,
+      "league_avg": 0.39888256135257866
+     },
+     "red_zone_td_rate": {
+      "rank": 13,
+      "of": 32,
+      "league_avg": 0.5698197889526094
+     },
+     "pass_epa_per_dropback": {
+      "rank": 24,
+      "of": 32,
+      "league_avg": 0.0426525002835382
+     },
+     "rush_epa_per_carry": {
+      "rank": 5,
+      "of": 32,
+      "league_avg": -0.033391924651601346
+     },
+     "takeaways_pg": {
+      "rank": 22,
+      "of": 32,
+      "league_avg": 1.1953125
+     },
+     "yards_per_pass_attempt": {
+      "rank": 26,
+      "of": 32,
+      "league_avg": 7.371822780883669
+     }
+    },
+    "by_game": [
+     {
+      "week": 7,
+      "opp": "@ CAR",
+      "points": 43,
+      "pass_yards": 64,
+      "rush_yards": 261,
+      "carries": 47,
+      "rb_rush_yards": 246,
+      "sacks": 0,
+      "explosive_pass": 0,
+      "explosive_rush": 4,
+      "wr_targets": 8,
+      "wr_receptions": 6,
+      "wr_rec_yards": 60,
+      "wr_rec_td": 1,
+      "te_targets": 1,
+      "te_receptions": 0,
+      "te_rec_yards": 0,
+      "te_rec_td": 0,
+      "rb_targets": 2,
+      "rb_receptions": 1,
+      "rb_rec_yards": 4,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 8,
+      "opp": "vs ATL",
+      "points": 16,
+      "pass_yards": 0,
+      "rush_yards": 322,
+      "carries": 54,
+      "rb_rush_yards": 310,
+      "sacks": 1,
+      "explosive_pass": 0,
+      "explosive_rush": 4,
+      "wr_targets": 2,
+      "wr_receptions": 0,
+      "wr_rec_yards": 0,
+      "wr_rec_td": 0,
+      "te_targets": 0,
+      "te_receptions": 0,
+      "te_rec_yards": 0,
+      "te_rec_td": 0,
+      "rb_targets": 1,
+      "rb_receptions": 0,
+      "rb_rec_yards": 0,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 9,
+      "opp": "@ CHI",
+      "points": 24,
+      "pass_yards": 243,
+      "rush_yards": 126,
+      "carries": 28,
+      "rb_rush_yards": 113,
+      "sacks": 4,
+      "explosive_pass": 3,
+      "explosive_rush": 1,
+      "wr_targets": 14,
+      "wr_receptions": 7,
+      "wr_rec_yards": 130,
+      "wr_rec_td": 0,
+      "te_targets": 8,
+      "te_receptions": 4,
+      "te_rec_yards": 25,
+      "te_rec_td": 0,
+      "rb_targets": 8,
+      "rb_receptions": 7,
+      "rb_rec_yards": 88,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 11,
+      "opp": "@ DET",
+      "points": 21,
+      "pass_yards": 187,
+      "rush_yards": 84,
+      "carries": 22,
+      "rb_rush_yards": 84,
+      "sacks": 4,
+      "explosive_pass": 1,
+      "explosive_rush": 1,
+      "wr_targets": 18,
+      "wr_receptions": 12,
+      "wr_rec_yards": 104,
+      "wr_rec_td": 2,
+      "te_targets": 4,
+      "te_receptions": 1,
+      "te_rec_yards": 8,
+      "te_rec_td": 0,
+      "rb_targets": 9,
+      "rb_receptions": 7,
+      "rb_rec_yards": 75,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 12,
+      "opp": "vs CAR",
+      "points": 20,
+      "pass_yards": 323,
+      "rush_yards": 144,
+      "carries": 15,
+      "rb_rush_yards": 144,
+      "sacks": 6,
+      "explosive_pass": 3,
+      "explosive_rush": 3,
+      "wr_targets": 26,
+      "wr_receptions": 16,
+      "wr_rec_yards": 182,
+      "wr_rec_td": 1,
+      "te_targets": 12,
+      "te_receptions": 8,
+      "te_rec_yards": 96,
+      "te_rec_td": 0,
+      "rb_targets": 7,
+      "rb_receptions": 7,
+      "rb_rec_yards": 45,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 13,
+      "opp": "vs LAC",
+      "points": 20,
+      "pass_yards": 234,
+      "rush_yards": 77,
+      "carries": 33,
+      "rb_rush_yards": 85,
+      "sacks": 0,
+      "explosive_pass": 3,
+      "explosive_rush": 2,
+      "wr_targets": 17,
+      "wr_receptions": 11,
+      "wr_rec_yards": 128,
+      "wr_rec_td": 0,
+      "te_targets": 5,
+      "te_receptions": 5,
+      "te_rec_yards": 73,
+      "te_rec_td": 0,
+      "rb_targets": 3,
+      "rb_receptions": 3,
+      "rb_rec_yards": 33,
+      "rb_rec_td": 1
+     },
+     {
+      "week": 14,
+      "opp": "@ BAL",
+      "points": 33,
+      "pass_yards": 306,
+      "rush_yards": 72,
+      "carries": 21,
+      "rb_rush_yards": 72,
+      "sacks": 6,
+      "explosive_pass": 3,
+      "explosive_rush": 0,
+      "wr_targets": 23,
+      "wr_receptions": 16,
+      "wr_rec_yards": 150,
+      "wr_rec_td": 3,
+      "te_targets": 13,
+      "te_receptions": 12,
+      "te_rec_yards": 99,
+      "te_rec_td": 1,
+      "rb_targets": 7,
+      "rb_receptions": 7,
+      "rb_rec_yards": 57,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 15,
+      "opp": "vs NO",
+      "points": 20,
+      "pass_yards": 167,
+      "rush_yards": 107,
+      "carries": 24,
+      "rb_rush_yards": 100,
+      "sacks": 3,
+      "explosive_pass": 0,
+      "explosive_rush": 1,
+      "wr_targets": 19,
+      "wr_receptions": 9,
+      "wr_rec_yards": 91,
+      "wr_rec_td": 0,
+      "te_targets": 4,
+      "te_receptions": 4,
+      "te_rec_yards": 41,
+      "te_rec_td": 0,
+      "rb_targets": 7,
+      "rb_receptions": 4,
+      "rb_rec_yards": 35,
+      "rb_rec_td": 0
+     }
+    ],
+    "run_game_by_direction": [
+     {
+      "direction": "middle",
+      "carries": 48,
+      "yards": 234,
+      "ypc": 4.88,
+      "explosive": 4
+     },
+     {
+      "direction": "left guard",
+      "carries": 42,
+      "yards": 162,
+      "ypc": 3.86,
+      "explosive": 1
+     },
+     {
+      "direction": "right tackle",
+      "carries": 39,
+      "yards": 154,
+      "ypc": 3.95,
+      "explosive": 2
+     },
+     {
+      "direction": "right guard",
+      "carries": 31,
+      "yards": 203,
+      "ypc": 6.55,
+      "explosive": 2
+     },
+     {
+      "direction": "left tackle",
+      "carries": 31,
+      "yards": 133,
+      "ypc": 4.29,
+      "explosive": 3
+     },
+     {
+      "direction": "left end",
+      "carries": 25,
+      "yards": 173,
+      "ypc": 6.92,
+      "explosive": 2
+     },
+     {
+      "direction": "right end",
+      "carries": 25,
+      "yards": 114,
+      "ypc": 4.56,
+      "explosive": 0
+     }
+    ],
+    "players": {
+     "receivers": [
+      {
+       "player": "C.Otton",
+       "player_id": "00-0038129",
+       "pos": "TE",
+       "games": 7,
+       "targets": 35,
+       "receptions": 25,
+       "yards": 248,
+       "td": 1,
+       "target_share": 0.16055045871559634,
+       "air_yards_share": 0.17495158166559072,
+       "avg_depth_of_target": 7.742857142857143,
+       "yards_per_target": 7.085714285714285,
+       "explosive": 2,
+       "red_zone_targets": 8,
+       "log": [
+        {
+         "week": 7,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 8,
+         "receptions": 4,
+         "yards": 25
+        },
+        {
+         "week": 11,
+         "targets": 3,
+         "receptions": 1,
+         "yards": 8
+        },
+        {
+         "week": 12,
+         "targets": 8,
+         "receptions": 5,
+         "yards": 60
+        },
+        {
+         "week": 13,
+         "targets": 4,
+         "receptions": 4,
+         "yards": 58
+        },
+        {
+         "week": 14,
+         "targets": 9,
+         "receptions": 9,
+         "yards": 65
+        },
+        {
+         "week": 15,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 32
+        }
+       ]
+      },
+      {
+       "player": "E.Egbuka",
+       "player_id": "00-0040129",
+       "pos": "WR",
+       "games": 6,
+       "targets": 35,
+       "receptions": 24,
+       "yards": 247,
+       "td": 1,
+       "target_share": 0.16055045871559634,
+       "air_yards_share": 0.19625564880568108,
+       "avg_depth_of_target": 8.685714285714285,
+       "yards_per_target": 7.057142857142857,
+       "explosive": 2,
+       "red_zone_targets": 7,
+       "log": [
+        {
+         "week": 9,
+         "targets": 5,
+         "receptions": 3,
+         "yards": 38
+        },
+        {
+         "week": 11,
+         "targets": 5,
+         "receptions": 2,
+         "yards": 18
+        },
+        {
+         "week": 12,
+         "targets": 9,
+         "receptions": 7,
+         "yards": 74
+        },
+        {
+         "week": 13,
+         "targets": 7,
+         "receptions": 5,
+         "yards": 57
+        },
+        {
+         "week": 14,
+         "targets": 6,
+         "receptions": 5,
+         "yards": 39
+        },
+        {
+         "week": 15,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 21
+        }
+       ]
+      },
+      {
+       "player": "T.Hurst",
+       "player_id": "00-0041048",
+       "pos": "WR",
+       "games": 8,
+       "targets": 34,
+       "receptions": 19,
+       "yards": 243,
+       "td": 4,
+       "target_share": 0.1559633027522936,
+       "air_yards_share": 0.25177533892834086,
+       "avg_depth_of_target": 11.470588235294118,
+       "yards_per_target": 7.147058823529412,
+       "explosive": 4,
+       "red_zone_targets": 9,
+       "log": [
+        {
+         "week": 7,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 11,
+         "targets": 7,
+         "receptions": 5,
+         "yards": 56
+        },
+        {
+         "week": 12,
+         "targets": 6,
+         "receptions": 3,
+         "yards": 46
+        },
+        {
+         "week": 13,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 37
+        },
+        {
+         "week": 14,
+         "targets": 9,
+         "receptions": 6,
+         "yards": 75
+        },
+        {
+         "week": 15,
+         "targets": 6,
+         "receptions": 3,
+         "yards": 29
+        }
+       ]
+      },
+      {
+       "player": "C.Godwin",
+       "player_id": "00-0033921",
+       "pos": "WR",
+       "games": 7,
+       "targets": 26,
+       "receptions": 18,
+       "yards": 129,
+       "td": 0,
+       "target_share": 0.11926605504587157,
+       "air_yards_share": 0.08457069076823757,
+       "avg_depth_of_target": 5.038461538461538,
+       "yards_per_target": 4.961538461538462,
+       "explosive": 0,
+       "red_zone_targets": 5,
+       "log": [
+        {
+         "week": 7,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 27
+        },
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 16
+        },
+        {
+         "week": 11,
+         "targets": 3,
+         "receptions": 3,
+         "yards": 13
+        },
+        {
+         "week": 12,
+         "targets": 8,
+         "receptions": 5,
+         "yards": 39
+        },
+        {
+         "week": 13,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 34
+        },
+        {
+         "week": 15,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        }
+       ]
+      },
+      {
+       "player": "B.Irving",
+       "player_id": "00-0039361",
+       "pos": "RB",
+       "games": 6,
+       "targets": 20,
+       "receptions": 17,
+       "yards": 120,
+       "td": 1,
+       "target_share": 0.09174311926605505,
+       "air_yards_share": -0.0071013557133634605,
+       "avg_depth_of_target": -0.55,
+       "yards_per_target": 6.0,
+       "explosive": 0,
+       "red_zone_targets": 5,
+       "log": [
+        {
+         "week": 7,
+         "targets": 2,
+         "receptions": 1,
+         "yards": 4
+        },
+        {
+         "week": 9,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 28
+        },
+        {
+         "week": 11,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 32
+        },
+        {
+         "week": 12,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 13
+        },
+        {
+         "week": 13,
+         "targets": 3,
+         "receptions": 3,
+         "yards": 33
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 4,
+         "yards": 10
+        }
+       ]
+      },
+      {
+       "player": "T.Johnson",
+       "player_id": "00-0040237",
+       "pos": "WR",
+       "games": 6,
+       "targets": 19,
+       "receptions": 11,
+       "yards": 179,
+       "td": 1,
+       "target_share": 0.0871559633027523,
+       "air_yards_share": 0.1394448030987734,
+       "avg_depth_of_target": 11.368421052631579,
+       "yards_per_target": 9.421052631578947,
+       "explosive": 2,
+       "red_zone_targets": 1,
+       "log": [
+        {
+         "week": 7,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 33
+        },
+        {
+         "week": 9,
+         "targets": 5,
+         "receptions": 2,
+         "yards": 76
+        },
+        {
+         "week": 11,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 17
+        },
+        {
+         "week": 12,
+         "targets": 3,
+         "receptions": 1,
+         "yards": 23
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 2,
+         "yards": 14
+        },
+        {
+         "week": 15,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 16
+        }
+       ]
+      },
+      {
+       "player": "K.Gainwell",
+       "player_id": "00-0036919",
+       "pos": "RB",
+       "games": 4,
+       "targets": 13,
+       "receptions": 11,
+       "yards": 126,
+       "td": 0,
+       "target_share": 0.05963302752293578,
+       "air_yards_share": 0.02130406714009038,
+       "avg_depth_of_target": 2.5384615384615383,
+       "yards_per_target": 9.692307692307692,
+       "explosive": 1,
+       "red_zone_targets": 1,
+       "log": [
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 3,
+         "receptions": 3,
+         "yards": 60
+        },
+        {
+         "week": 11,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 43
+        },
+        {
+         "week": 12,
+         "targets": 4,
+         "receptions": 4,
+         "yards": 23
+        }
+       ]
+      },
+      {
+       "player": "J.McMillan",
+       "player_id": "00-0039855",
+       "pos": "WR",
+       "games": 3,
+       "targets": 13,
+       "receptions": 5,
+       "yards": 47,
+       "td": 1,
+       "target_share": 0.05963302752293578,
+       "air_yards_share": 0.0974822466107166,
+       "avg_depth_of_target": 11.615384615384615,
+       "yards_per_target": 3.6153846153846154,
+       "explosive": 0,
+       "red_zone_targets": 3,
+       "log": [
+        {
+         "week": 13,
+         "targets": 2,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 22
+        },
+        {
+         "week": 15,
+         "targets": 7,
+         "receptions": 2,
+         "yards": 25
+        }
+       ]
+      },
+      {
+       "player": "B.Sharp",
+       "player_id": "00-0041094",
+       "pos": "TE",
+       "games": 5,
+       "targets": 10,
+       "receptions": 7,
+       "yards": 83,
+       "td": 0,
+       "target_share": 0.045871559633027525,
+       "air_yards_share": 0.03744351194318916,
+       "avg_depth_of_target": 5.8,
+       "yards_per_target": 8.3,
+       "explosive": 1,
+       "red_zone_targets": 2,
+       "log": [
+        {
+         "week": 11,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 12,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 36
+        },
+        {
+         "week": 13,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 15
+        },
+        {
+         "week": 14,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 28
+        },
+        {
+         "week": 15,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 4
+        }
+       ]
+      }
+     ],
+     "rushers": [
+      {
+       "player": "B.Irving",
+       "player_id": "00-0039361",
+       "pos": "RB",
+       "games": 7,
+       "carries": 151,
+       "yards": 718,
+       "rush_attempts_official": 151,
+       "rushing_yards_official": 718,
+       "kneels_included": true,
+       "td": 8,
+       "carry_share": 0.6188524590163934,
+       "yards_per_carry": 4.754966887417218,
+       "explosive": 8,
+       "red_zone_carries": 40,
+       "log": [
+        {
+         "week": 7,
+         "carries": 24,
+         "yards": 106,
+         "official_attempts": 24,
+         "official_yards": 106
+        },
+        {
+         "week": 8,
+         "carries": 27,
+         "yards": 170,
+         "official_attempts": 27,
+         "official_yards": 170
+        },
+        {
+         "week": 9,
+         "carries": 20,
+         "yards": 97,
+         "official_attempts": 20,
+         "official_yards": 97
+        },
+        {
+         "week": 11,
+         "carries": 18,
+         "yards": 68,
+         "official_attempts": 18,
+         "official_yards": 68
+        },
+        {
+         "week": 12,
+         "carries": 15,
+         "yards": 144,
+         "official_attempts": 15,
+         "official_yards": 144
+        },
+        {
+         "week": 13,
+         "carries": 30,
+         "yards": 85,
+         "official_attempts": 30,
+         "official_yards": 85
+        },
+        {
+         "week": 14,
+         "carries": 17,
+         "yards": 48,
+         "official_attempts": 17,
+         "official_yards": 48
+        }
+       ]
+      },
+      {
+       "player": "K.Gainwell",
+       "player_id": "00-0036919",
+       "pos": "RB",
+       "games": 4,
+       "carries": 48,
+       "yards": 260,
+       "rush_attempts_official": 48,
+       "rushing_yards_official": 260,
+       "kneels_included": true,
+       "td": 0,
+       "carry_share": 0.19672131147540983,
+       "yards_per_carry": 5.416666666666667,
+       "explosive": 4,
+       "red_zone_carries": 4,
+       "log": [
+        {
+         "week": 7,
+         "carries": 14,
+         "yards": 88,
+         "official_attempts": 14,
+         "official_yards": 88
+        },
+        {
+         "week": 8,
+         "carries": 25,
+         "yards": 140,
+         "official_attempts": 25,
+         "official_yards": 140
+        },
+        {
+         "week": 9,
+         "carries": 5,
+         "yards": 16,
+         "official_attempts": 5,
+         "official_yards": 16
+        },
+        {
+         "week": 11,
+         "carries": 4,
+         "yards": 16,
+         "official_attempts": 4,
+         "official_yards": 16
+        }
+       ]
+      },
+      {
+       "player": "S.Tucker",
+       "player_id": "00-0038951",
+       "pos": "RB",
+       "games": 3,
+       "carries": 32,
+       "yards": 169,
+       "rush_attempts_official": 32,
+       "rushing_yards_official": 169,
+       "kneels_included": true,
+       "td": 3,
+       "carry_share": 0.13114754098360656,
+       "yards_per_carry": 5.28125,
+       "explosive": 2,
+       "red_zone_carries": 5,
+       "log": [
+        {
+         "week": 7,
+         "carries": 7,
+         "yards": 52,
+         "official_attempts": 7,
+         "official_yards": 52
+        },
+        {
+         "week": 14,
+         "carries": 4,
+         "yards": 24,
+         "official_attempts": 4,
+         "official_yards": 24
+        },
+        {
+         "week": 15,
+         "carries": 21,
+         "yards": 93,
+         "official_attempts": 21,
+         "official_yards": 93
+        }
+       ]
+      },
+      {
+       "player": "B.Mayfield",
+       "player_id": "00-0034855",
+       "pos": "QB",
+       "games": 7,
+       "carries": 5,
+       "yards": 14,
+       "rush_attempts_official": 25,
+       "rushing_yards_official": 123,
+       "kneels_included": true,
+       "td": 1,
+       "carry_share": 0.020491803278688523,
+       "yards_per_carry": 2.8,
+       "explosive": 0,
+       "red_zone_carries": 2,
+       "log": [
+        {
+         "week": 7,
+         "carries": 1,
+         "yards": 1,
+         "official_attempts": 1,
+         "official_yards": 1
+        },
+        {
+         "week": 8,
+         "carries": 2,
+         "yards": 12,
+         "official_attempts": 4,
+         "official_yards": 14
+        },
+        {
+         "week": 9,
+         "carries": 1,
+         "yards": 0,
+         "official_attempts": 1,
+         "official_yards": 0
+        },
+        {
+         "week": 11,
+         "carries": 0,
+         "yards": 0,
+         "official_attempts": 6,
+         "official_yards": 36
+        },
+        {
+         "week": 12,
+         "carries": 0,
+         "yards": 0,
+         "official_attempts": 2,
+         "official_yards": 20
+        },
+        {
+         "week": 13,
+         "carries": 1,
+         "yards": 1,
+         "official_attempts": 7,
+         "official_yards": 20
+        },
+        {
+         "week": 15,
+         "carries": 0,
+         "yards": 0,
+         "official_attempts": 4,
+         "official_yards": 32
+        }
+       ]
+      },
+      {
+       "player": "T.Johnson",
+       "player_id": "00-0040237",
+       "pos": "WR",
+       "games": 3,
+       "carries": 4,
+       "yards": 12,
+       "rush_attempts_official": 4,
+       "rushing_yards_official": 12,
+       "kneels_included": true,
+       "td": 0,
+       "carry_share": 0.01639344262295082,
+       "yards_per_carry": 3.0,
+       "explosive": 0,
+       "red_zone_carries": 1,
+       "log": [
+        {
+         "week": 7,
+         "carries": 1,
+         "yards": 14,
+         "official_attempts": 1,
+         "official_yards": 14
+        },
+        {
+         "week": 13,
+         "carries": 2,
+         "yards": -9,
+         "official_attempts": 2,
+         "official_yards": -9
+        },
+        {
+         "week": 15,
+         "carries": 1,
+         "yards": 7,
+         "official_attempts": 1,
+         "official_yards": 7
+        }
+       ]
+      }
+     ],
+     "quarterbacks": [
+      {
+       "player": "B.Mayfield",
+       "player_id": "00-0034855",
+       "games": 8,
+       "attempts": 229,
+       "completions": 147,
+       "yards": 1524,
+       "td": 9,
+       "int": 7,
+       "sacks": 24,
+       "yards_per_attempt": 6.655021834061135,
+       "avg_depth_of_target": 6.790393013100437,
+       "epa_per_dropback": -0.05094828307012769,
+       "pressure_rate_faced": 0.1383399209486166,
+       "log": [
+        {
+         "week": 7,
+         "att": 11,
+         "cmp": 7,
+         "yards": 64,
+         "td": 1,
+         "int": 0,
+         "sacks": 0
+        },
+        {
+         "week": 8,
+         "att": 3,
+         "cmp": 0,
+         "yards": 0,
+         "td": 0,
+         "int": 0,
+         "sacks": 1
+        },
+        {
+         "week": 9,
+         "att": 32,
+         "cmp": 18,
+         "yards": 243,
+         "td": 0,
+         "int": 2,
+         "sacks": 4
+        },
+        {
+         "week": 11,
+         "att": 32,
+         "cmp": 20,
+         "yards": 187,
+         "td": 2,
+         "int": 0,
+         "sacks": 4
+        },
+        {
+         "week": 12,
+         "att": 46,
+         "cmp": 31,
+         "yards": 323,
+         "td": 1,
+         "int": 2,
+         "sacks": 6
+        },
+        {
+         "week": 13,
+         "att": 27,
+         "cmp": 19,
+         "yards": 234,
+         "td": 1,
+         "int": 1,
+         "sacks": 0
+        },
+        {
+         "week": 14,
+         "att": 46,
+         "cmp": 35,
+         "yards": 306,
+         "td": 4,
+         "int": 0,
+         "sacks": 6
+        },
+        {
+         "week": 15,
+         "att": 32,
+         "cmp": 17,
+         "yards": 167,
+         "td": 0,
+         "int": 2,
+         "sacks": 3
+        }
+       ]
+      },
+      {
+       "player": "E.Egbuka",
+       "player_id": "00-0040129",
+       "games": 1,
+       "attempts": 1,
+       "completions": 0,
+       "yards": 0,
+       "td": 0,
+       "int": 0,
+       "sacks": 0,
+       "yards_per_attempt": 0.0,
+       "avg_depth_of_target": 21.0,
+       "epa_per_dropback": -0.5652707350491881,
+       "pressure_rate_faced": 1.0,
+       "log": [
+        {
+         "week": 13,
+         "att": 1,
+         "cmp": 0,
+         "yards": 0,
+         "td": 0,
+         "int": 0,
+         "sacks": 0
+        }
+       ]
+      }
+     ]
+    },
+    "offense_snap_share": {
+     "Graham Barton": 1.0,
+     "Luke Goedeke": 0.999,
+     "Baker Mayfield": 0.988,
+     "Ben Bredeson": 0.988,
+     "Cody Mauch": 0.988,
+     "Tristan Wirfs": 0.976,
+     "Cade Otton": 0.927,
+     "Emeka Egbuka": 0.813,
+     "Chris Godwin Jr.": 0.697,
+     "Bucky Irving": 0.674,
+     "Ted Hurst III": 0.554,
+     "Tez Johnson": 0.427,
+     "Jalen McMillan": 0.423,
+     "Kenny Gainwell": 0.368,
+     "Benjamin Chukwuma": 0.347,
+     "Payne Durham": 0.324,
+     "Josh Williams": 0.29,
+     "David Sills": 0.237,
+     "Sean Tucker": 0.232,
+     "Bauer Sharp": 0.198,
+     "Jalon Daniels": 0.1,
+     "Luke Haggard": 0.1
+    }
+   },
+   "formation_zone_splits": {
+    "offense_by_formation": [
+     {
+      "formation": "Shotgun",
+      "plays": 298,
+      "share": 0.581,
+      "pass_rate": 0.708,
+      "yards_per_play": 4.93,
+      "epa_per_play": -0.022
+     },
+     {
+      "formation": "Under center",
+      "plays": 175,
+      "share": 0.341,
+      "pass_rate": 0.154,
+      "yards_per_play": 5.74,
+      "epa_per_play": 0.029
+     },
+     {
+      "formation": "No huddle",
+      "plays": 40,
+      "share": 0.078,
+      "pass_rate": 0.775,
+      "yards_per_play": 5.12,
+      "epa_per_play": 0.04
+     }
+    ],
+    "offense_pass_zones": [
+     {
+      "zone": "Short left",
+      "attempts": 79,
+      "share": 0.343,
+      "completion_rate": 0.671,
+      "yards_per_attempt": 5.2,
+      "explosive": 2
+     },
+     {
+      "zone": "Short middle",
+      "attempts": 32,
+      "share": 0.139,
+      "completion_rate": 0.75,
+      "yards_per_attempt": 7.38,
+      "explosive": 1
+     },
+     {
+      "zone": "Short right",
+      "attempts": 82,
+      "share": 0.357,
+      "completion_rate": 0.659,
+      "yards_per_attempt": 6.23,
+      "explosive": 4
+     },
+     {
+      "zone": "Deep left",
+      "attempts": 12,
+      "share": 0.052,
+      "completion_rate": 0.5,
+      "yards_per_attempt": 11.25,
+      "explosive": 2
+     },
+     {
+      "zone": "Deep middle",
+      "attempts": 8,
+      "share": 0.035,
+      "completion_rate": 0.5,
+      "yards_per_attempt": 14.75,
+      "explosive": 2
+     },
+     {
+      "zone": "Deep right",
+      "attempts": 17,
+      "share": 0.074,
+      "completion_rate": 0.353,
+      "yards_per_attempt": 6.65,
+      "explosive": 2
+     }
+    ],
+    "defense_vs_formation": [
+     {
+      "formation": "Shotgun",
+      "plays": 235,
+      "share": 0.527,
+      "pass_rate": 0.787,
+      "yards_per_play": 7.41,
+      "epa_per_play": -0.089
+     },
+     {
+      "formation": "Under center",
+      "plays": 174,
+      "share": 0.39,
+      "pass_rate": 0.333,
+      "yards_per_play": 4.47,
+      "epa_per_play": 0.022
+     },
+     {
+      "formation": "No huddle",
+      "plays": 37,
+      "share": 0.083,
+      "pass_rate": 0.703,
+      "yards_per_play": 5.57,
+      "epa_per_play": 0.181
+     }
+    ],
+    "defense_pass_zones_allowed": [
+     {
+      "zone": "Short left",
+      "attempts": 67,
+      "share": 0.278,
+      "completion_rate": 0.672,
+      "yards_per_attempt": 5.75,
+      "explosive": 1
+     },
+     {
+      "zone": "Short middle",
+      "attempts": 46,
+      "share": 0.191,
+      "completion_rate": 0.696,
+      "yards_per_attempt": 7.07,
+      "explosive": 2
+     },
+     {
+      "zone": "Short right",
+      "attempts": 82,
+      "share": 0.34,
+      "completion_rate": 0.634,
+      "yards_per_attempt": 5.4,
+      "explosive": 2
+     },
+     {
+      "zone": "Deep left",
+      "attempts": 18,
+      "share": 0.075,
+      "completion_rate": 0.556,
+      "yards_per_attempt": 17.56,
+      "explosive": 7
+     },
+     {
+      "zone": "Deep middle",
+      "attempts": 11,
+      "share": 0.046,
+      "completion_rate": 0.455,
+      "yards_per_attempt": 24.18,
+      "explosive": 5
+     },
+     {
+      "zone": "Deep right",
+      "attempts": 17,
+      "share": 0.071,
+      "completion_rate": 0.294,
+      "yards_per_attempt": 11.47,
+      "explosive": 5
+     }
+    ]
+   },
+   "depth_chart": {
+    "status": "OK",
+    "as_of": "2026-12-22T07:01:17Z",
+    "starters": [
+     {
+      "slot": "WR",
+      "player": "Emeka Egbuka",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LT",
+      "player": "Tristan Wirfs",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LG",
+      "player": "Ben Bredeson",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "C",
+      "player": "Graham Barton",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RG",
+      "player": "Cody Mauch",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RT",
+      "player": "Luke Goedeke",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "QB",
+      "player": "Baker Mayfield",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "TE",
+      "player": "Cade Otton",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RB",
+      "player": "Bucky Irving",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LDE",
+      "player": "Calijah Kancey",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "NT",
+      "player": "Vita Vea",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RDE",
+      "player": "A'Shawn Robinson",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "WLB",
+      "player": "Rueben Bain Jr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "LILB",
+      "player": "Alex Anzalone",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RILB",
+      "player": "Josiah Trotter",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "SLB",
+      "player": "Yaya Diaby",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "LCB",
+      "player": "Zyon McCollum",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "SS",
+      "player": "Tykee Smith",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "FS",
+      "player": "Antoine Winfield Jr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RCB",
+      "player": "Jacob Parrish",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "NB",
+      "player": "Keionte Scott",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "PK",
+      "player": "Chase McLaughlin",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "P",
+      "player": "Riley Dixon",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "H",
+      "player": "Riley Dixon",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "PR",
+      "player": "Tez Johnson",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "KR",
+      "player": "Sean Tucker",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "LS",
+      "player": "Evan Deckers",
+      "group": "Special Teams"
+     }
+    ],
+    "second_string": [
+     {
+      "slot": "WR",
+      "player": "Ted Hurst III"
+     },
+     {
+      "slot": "LT",
+      "player": "Benjamin Chukwuma"
+     },
+     {
+      "slot": "LG",
+      "player": "Billy Schrauth"
+     },
+     {
+      "slot": "C",
+      "player": "Dan Feeney"
+     },
+     {
+      "slot": "RG",
+      "player": "Dan Feeney"
+     },
+     {
+      "slot": "RT",
+      "player": "Benjamin Chukwuma"
+     },
+     {
+      "slot": "QB",
+      "player": "Jalon Daniels"
+     },
+     {
+      "slot": "TE",
+      "player": "Payne Durham"
+     },
+     {
+      "slot": "RB",
+      "player": "Sean Tucker"
+     },
+     {
+      "slot": "LDE",
+      "player": "Elijah Roberts"
+     },
+     {
+      "slot": "NT",
+      "player": "Elijah Simmons"
+     },
+     {
+      "slot": "RDE",
+      "player": "Rakeem Nunez-Roches"
+     },
+     {
+      "slot": "WLB",
+      "player": "Al-Quadin Muhammad"
+     },
+     {
+      "slot": "LILB",
+      "player": "Christian Rozeboom"
+     },
+     {
+      "slot": "RILB",
+      "player": "SirVocea Dennis"
+     },
+     {
+      "slot": "SLB",
+      "player": "David Walker"
+     },
+     {
+      "slot": "LCB",
+      "player": "Kevin Knowles"
+     },
+     {
+      "slot": "SS",
+      "player": "Miles Killebrew"
+     },
+     {
+      "slot": "FS",
+      "player": "Ifeatu Melifonwu"
+     },
+     {
+      "slot": "RCB",
+      "player": "Ayden Garnes"
+     },
+     {
+      "slot": "PR",
+      "player": "Josh Williams"
+     },
+     {
+      "slot": "KR",
+      "player": "Tez Johnson"
+     }
+    ]
+   },
+   "injuries": {
+    "official_report": [],
+    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
+    "espn_live": [
+     {
+      "player": "Antoine Winfield Jr.",
+      "position": "S",
+      "status": "Out",
+      "date": "2026-12-21T17:44Z",
+      "comment": "out",
+      "team": "TB"
+     },
+     {
+      "player": "Justin Skule",
+      "position": "OT",
+      "status": "Out",
+      "date": "2026-12-21T17:44Z",
+      "comment": "out",
+      "team": "TB"
+     },
+     {
+      "player": "Bucky Irving",
+      "position": "RB",
+      "status": "Out",
+      "date": "2026-12-21T17:53Z",
+      "comment": "Buccaneers head coach Todd Bowles said Monday that Irving (ankle/personal) is \"doing better\" but didn't speculate on the running back's availability for the rest of the season, Scott Smith of the team",
+      "team": "TB"
+     },
+     {
+      "player": "Kameron Johnson",
+      "position": "WR",
+      "status": "Out",
+      "date": "2026-12-21T20:19Z",
+      "comment": "Head coach Todd Bowles said Monday that Johnson will miss the rest of the season with a fractured ankle, Scott Smith of the Buccaneers' official site reports.",
+      "team": "TB"
+     },
+     {
+      "player": "Tristan Wirfs",
+      "position": "OT",
+      "status": "Questionable",
+      "date": "2026-12-21T20:33Z",
+      "comment": "Head coach Todd Bowles said Monday that Wirfs (knee) is \"sore\" and will be evaluated more in the practice week to determine his availability in Week 16, Greg Auman of Fox Sports reports.",
+      "team": "TB"
+     },
+     {
+      "player": "JJ Roberts",
+      "position": "S",
+      "status": "Active",
+      "date": "2026-12-07T16:47Z",
+      "comment": "",
+      "team": "TB"
+     },
+     {
+      "player": "Calijah Kancey",
+      "position": "DT",
+      "status": "Active",
+      "date": "2026-12-10T21:56Z",
+      "comment": "",
+      "team": "TB"
+     },
+     {
+      "player": "Cody Mauch",
+      "position": "G",
+      "status": "Active",
+      "date": "2026-12-13T17:48Z",
+      "comment": "Mauch (knee/hamstring) is active for Sunday's game versus Baltimore, Scott Smith of the Buccaneers' official site reports.",
+      "team": "TB"
+     },
+     {
+      "player": "Tez Johnson",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-15T04:31Z",
+      "comment": "Johnson caught two of four targets for 14 yards in Sunday's 33-32 win over the Ravens. He added one punt return for four yards but lost a fumble on that return.",
+      "team": "TB"
+     },
+     {
+      "player": "Bauer Sharp",
+      "position": "TE",
+      "status": "Active",
+      "date": "2026-12-15T04:37Z",
+      "comment": "Sharp caught two passes for 28 yards on three targets Sunday in a 33-32 win over the Ravens.",
+      "team": "TB"
+     },
+     {
+      "player": "Anthony Nelson",
+      "position": "LB",
+      "status": "Active",
+      "date": "2026-12-17T22:07Z",
+      "comment": "",
+      "team": "TB"
+     },
+     {
+      "player": "Tykee Smith",
+      "position": "S",
+      "status": "Active",
+      "date": "2026-12-19T00:10Z",
+      "comment": "Smith (ankle) does not have an injury designation for Sunday's game against the Saints.",
+      "team": "TB"
+     },
+     {
+      "player": "Alex Anzalone",
+      "position": "LB",
+      "status": "Active",
+      "date": "2026-12-20T17:15Z",
+      "comment": "Anzalone (ankle) is active for Sunday's game against the Saints, Scott Smith of the Buccaneers' official site reports.",
+      "team": "TB"
+     },
+     {
+      "player": "Sean Tucker",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-21T00:13Z",
+      "comment": "Tucker rushed 21 times for 93 yards and two touchdowns and failed to bring in either of his two targets in the Buccaneers' 32-20 loss to the Saints on Sunday.",
+      "team": "TB"
+     },
+     {
+      "player": "Baker Mayfield",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-21T02:04Z",
+      "comment": "Mayfield completed 17 of 34 passes for 167 yards with no touchdowns and two interceptions while adding four carries for 32 yards in the Buccaneers' 32-20 loss to the Saints on Sunday. He also lost a f",
+      "team": "TB"
+     },
+     {
+      "player": "Emeka Egbuka",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-21T02:37Z",
+      "comment": "Egbuka brought in two of three targets for 21 yards in the Buccaneers' 32-20 loss to the Saints on Sunday.",
+      "team": "TB"
+     },
+     {
+      "player": "Josh Williams",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-21T02:43Z",
+      "comment": "Williams rushed twice for seven yards and brought in four of five targets for 35 yards in the Buccaneers' 32-20 loss to the Saints on Sunday. He also returned four kickoffs for 119 yards.",
+      "team": "TB"
+     },
+     {
+      "player": "Chris Godwin Jr.",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-21T04:17Z",
+      "comment": "Godwin failed to catch in his only target during Sunday's 32-20 loss to the Saints.",
+      "team": "TB"
+     },
+     {
+      "player": "Josiah Trotter",
+      "position": "LB",
+      "status": "Active",
+      "date": "2026-12-21T14:58Z",
+      "comment": "Trotter registered 14 tackles (two for loss) in Sunday's 32-20 loss to the Saints.",
+      "team": "TB"
+     },
+     {
+      "player": "Elijah Roberts",
+      "position": "DE",
+      "status": "Active",
+      "date": "2026-12-21T17:44Z",
+      "comment": "",
+      "team": "TB"
+     },
+     {
+      "player": "Easton Stick",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-21T17:44Z",
+      "comment": "",
+      "team": "TB"
+     },
+     {
+      "player": "Cade Otton",
+      "position": "TE",
+      "status": "Active",
+      "date": "2026-12-22T00:33Z",
+      "comment": "Otton brought in both of his targets for 32 yards during the Buccaneers' 32-20 loss to the Saints on Sunday.",
+      "team": "TB"
+     },
+     {
+      "player": "Ted Hurst III",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-22T00:40Z",
+      "comment": "Hurst caught three of six targets for 29 yards during the Buccaneers' 32-20 loss to the Saints on Sunday.",
+      "team": "TB"
+     },
+     {
+      "player": "Jalen McMillan",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-22T00:46Z",
+      "comment": "McMillan caught two of seven targets for 25 yards during the Buccaneers' 32-20 loss to the Saints on Sunday.",
+      "team": "TB"
+     },
+     {
+      "player": "Chase McLaughlin",
+      "position": "PK",
+      "status": "Active",
+      "date": "2026-12-22T02:33Z",
+      "comment": "McLaughlin went 2-for-2 on field-goal tries and made both of his PATs during Sunday's 32-20 loss to the Saints.",
+      "team": "TB"
+     }
+    ],
+    "espn_live_status": "OK",
+    "espn_live_note": "ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.",
+    "note": "A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file."
+   },
+   "roster_moves": {
+    "window_weeks": 4,
+    "arrivals_from_other_teams": [
+     {
+      "player": "David Blay Jr.",
+      "position": "DL",
+      "from": "LV",
+      "status": "DEV"
+     }
+    ],
+    "departures_to_other_teams": [
+     {
+      "player": "Brandon Johnson",
+      "position": "DB",
+      "to": "LA"
+     },
+     {
+      "player": "DeMonte Capehart",
+      "position": "DL",
+      "to": "TEN"
+     }
+    ],
+    "note": "From weekly roster snapshots: covers trades, waiver claims and signings of players who were on another roster. It does not say which kind of move it was."
+   }
+  },
+  "ATL": {
+   "window": {
+    "games": 8,
+    "weeks": [
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15
+    ],
+    "requested": 8
+   },
+   "defense": {
+    "allowed": {
+     "games": 8,
+     "weeks": [
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "points_pg": 25.125,
+     "plays_pg": 59.375,
+     "pass_yards_pg": 225.125,
+     "pass_att_pg": 27.5,
+     "completions_pg": 19.625,
+     "yards_per_pass_attempt": 8.186363636363636,
+     "completion_rate": 0.7136363636363636,
+     "pass_td": 14,
+     "interceptions": 5,
+     "fumbles_lost": 5,
+     "takeaways_pg": 1.25,
+     "sacks": 12,
+     "sack_rate": 0.04878048780487805,
+     "qb_hits": 41,
+     "pressure_rate": 0.16666666666666666,
+     "avg_depth_of_target": 7.672727272727273,
+     "deep_attempts_pg": 3.375,
+     "deep_completion_rate": 0.37037037037037035,
+     "rush_att_pg": 28.625,
+     "rush_yards_pg": 134.375,
+     "yards_per_carry": 4.6943231441048034,
+     "rush_td": 9,
+     "rb_carries_pg": 26.75,
+     "rb_rush_yards_pg": 127.25,
+     "rb_yards_per_carry": 4.757009345794392,
+     "qb_rush_yards_pg": 12.625,
+     "scrambles_pg": 1.75,
+     "explosive_pass": 25,
+     "explosive_rush": 14,
+     "explosive_pass_pg": 3.125,
+     "explosive_rush_pg": 1.75,
+     "explosive_total_pg": 4.875,
+     "third_down_rate": 0.3956043956043956,
+     "red_zone_drives": 22,
+     "red_zone_td_rate": 0.7272727272727273,
+     "pass_epa_per_dropback": 0.15726069401128473,
+     "rush_epa_per_carry": -0.0207483639925445,
+     "neutral_pass_rate": 0.4928909952606635,
+     "blitz_rate": 0.3037383177570093,
+     "play_action_rate": 0.24766355140186916,
+     "sack_rate_when_blitzing": 0.046153846153846156,
+     "dropbacks_charted": 214,
+     "wr_targets_pg": 15.375,
+     "wr_receptions_pg": 10.5,
+     "wr_rec_yards_pg": 133.25,
+     "wr_rec_td": 9,
+     "wr_yards_per_target": 8.666666666666666,
+     "wr_explosive": 15,
+     "wr_target_share": 0.5747663551401869,
+     "te_targets_pg": 6.0,
+     "te_receptions_pg": 4.375,
+     "te_rec_yards_pg": 45.75,
+     "te_rec_td": 2,
+     "te_yards_per_target": 7.625,
+     "te_explosive": 5,
+     "te_target_share": 0.22429906542056074,
+     "rb_targets_pg": 5.375,
+     "rb_receptions_pg": 4.75,
+     "rb_rec_yards_pg": 46.125,
+     "rb_rec_td": 3,
+     "rb_yards_per_target": 8.581395348837209,
+     "rb_explosive": 5,
+     "rb_target_share": 0.20093457943925233
+    },
+    "rank": {
+     "points_pg": {
+      "rank": 21,
+      "of": 32,
+      "league_avg": 23.17578125
+     },
+     "pass_yards_pg": {
+      "rank": 12,
+      "of": 32,
+      "league_avg": 233.8046875
+     },
+     "rush_yards_pg": {
+      "rank": 31,
+      "of": 32,
+      "league_avg": 102.8203125
+     },
+     "yards_per_carry": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 4.105862315737995
+     },
+     "rb_rush_yards_pg": {
+      "rank": 31,
+      "of": 32,
+      "league_avg": 95.5234375
+     },
+     "explosive_pass_pg": {
+      "rank": 20,
+      "of": 32,
+      "league_avg": 3.00390625
+     },
+     "explosive_rush_pg": {
+      "rank": 28,
+      "of": 32,
+      "league_avg": 1.1953125
+     },
+     "explosive_total_pg": {
+      "rank": 25,
+      "of": 32,
+      "league_avg": 4.19921875
+     },
+     "wr_rec_yards_pg": {
+      "rank": 8,
+      "of": 32,
+      "league_avg": 146.83984375
+     },
+     "te_rec_yards_pg": {
+      "rank": 7,
+      "of": 32,
+      "league_avg": 53.83203125
+     },
+     "rb_rec_yards_pg": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 33.09375
+     },
+     "wr_receptions_pg": {
+      "rank": 13,
+      "of": 32,
+      "league_avg": 10.984375
+     },
+     "te_receptions_pg": {
+      "rank": 9,
+      "of": 32,
+      "league_avg": 5.0546875
+     },
+     "rb_receptions_pg": {
+      "rank": 24,
+      "of": 32,
+      "league_avg": 4.28125
+     },
+     "sack_rate": {
+      "rank": 29,
+      "of": 32,
+      "league_avg": 0.06977645077684438
+     },
+     "pressure_rate": {
+      "rank": 10,
+      "of": 32,
+      "league_avg": 0.15436050787221417
+     },
+     "third_down_rate": {
+      "rank": 17,
+      "of": 32,
+      "league_avg": 0.3960260469012207
+     },
+     "red_zone_td_rate": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 0.5788809110347402
+     },
+     "pass_epa_per_dropback": {
+      "rank": 28,
+      "of": 32,
+      "league_avg": 0.04509808465676318
+     },
+     "rush_epa_per_carry": {
+      "rank": 16,
+      "of": 32,
+      "league_avg": -0.03233979302732616
+     },
+     "takeaways_pg": {
+      "rank": 10,
+      "of": 32,
+      "league_avg": 1.19921875
+     },
+     "yards_per_pass_attempt": {
+      "rank": 28,
+      "of": 32,
+      "league_avg": 7.397614377361162
+     }
+    },
+    "by_game": [
+     {
+      "week": 7,
+      "opp": "vs SF",
+      "points": 20,
+      "pass_yards": 288,
+      "rush_yards": 123,
+      "carries": 23,
+      "rb_rush_yards": 108,
+      "sacks": 2,
+      "explosive_pass": 4,
+      "explosive_rush": 2,
+      "wr_targets": 14,
+      "wr_receptions": 7,
+      "wr_rec_yards": 107,
+      "wr_rec_td": 0,
+      "te_targets": 11,
+      "te_receptions": 9,
+      "te_rec_yards": 102,
+      "te_rec_td": 0,
+      "rb_targets": 14,
+      "rb_receptions": 11,
+      "rb_rec_yards": 79,
+      "rb_rec_td": 1
+     },
+     {
+      "week": 8,
+      "opp": "@ TB",
+      "points": 16,
+      "pass_yards": 0,
+      "rush_yards": 322,
+      "carries": 54,
+      "rb_rush_yards": 310,
+      "sacks": 1,
+      "explosive_pass": 0,
+      "explosive_rush": 4,
+      "wr_targets": 2,
+      "wr_receptions": 0,
+      "wr_rec_yards": 0,
+      "wr_rec_td": 0,
+      "te_targets": 0,
+      "te_receptions": 0,
+      "te_rec_yards": 0,
+      "te_rec_td": 0,
+      "rb_targets": 1,
+      "rb_receptions": 0,
+      "rb_rec_yards": 0,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 9,
+      "opp": "vs CIN",
+      "points": 34,
+      "pass_yards": 271,
+      "rush_yards": 117,
+      "carries": 22,
+      "rb_rush_yards": 100,
+      "sacks": 2,
+      "explosive_pass": 3,
+      "explosive_rush": 3,
+      "wr_targets": 22,
+      "wr_receptions": 18,
+      "wr_rec_yards": 238,
+      "wr_rec_td": 3,
+      "te_targets": 3,
+      "te_receptions": 3,
+      "te_rec_yards": 15,
+      "te_rec_td": 0,
+      "rb_targets": 3,
+      "rb_receptions": 3,
+      "rb_rec_yards": 18,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 10,
+      "opp": "vs KC",
+      "points": 35,
+      "pass_yards": 348,
+      "rush_yards": 107,
+      "carries": 25,
+      "rb_rush_yards": 107,
+      "sacks": 1,
+      "explosive_pass": 7,
+      "explosive_rush": 1,
+      "wr_targets": 19,
+      "wr_receptions": 12,
+      "wr_rec_yards": 222,
+      "wr_rec_td": 3,
+      "te_targets": 7,
+      "te_receptions": 4,
+      "te_rec_yards": 56,
+      "te_rec_td": 0,
+      "rb_targets": 7,
+      "rb_receptions": 6,
+      "rb_rec_yards": 70,
+      "rb_rec_td": 2
+     },
+     {
+      "week": 12,
+      "opp": "@ MIN",
+      "points": 28,
+      "pass_yards": 186,
+      "rush_yards": 111,
+      "carries": 23,
+      "rb_rush_yards": 98,
+      "sacks": 1,
+      "explosive_pass": 1,
+      "explosive_rush": 0,
+      "wr_targets": 17,
+      "wr_receptions": 9,
+      "wr_rec_yards": 84,
+      "wr_rec_td": 0,
+      "te_targets": 7,
+      "te_receptions": 6,
+      "te_rec_yards": 85,
+      "te_rec_td": 1,
+      "rb_targets": 4,
+      "rb_receptions": 4,
+      "rb_rec_yards": 17,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 13,
+      "opp": "vs DET",
+      "points": 20,
+      "pass_yards": 258,
+      "rush_yards": 82,
+      "carries": 29,
+      "rb_rush_yards": 84,
+      "sacks": 2,
+      "explosive_pass": 5,
+      "explosive_rush": 1,
+      "wr_targets": 12,
+      "wr_receptions": 8,
+      "wr_rec_yards": 127,
+      "wr_rec_td": 1,
+      "te_targets": 9,
+      "te_receptions": 5,
+      "te_rec_yards": 36,
+      "te_rec_td": 0,
+      "rb_targets": 6,
+      "rb_receptions": 6,
+      "rb_rec_yards": 95,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 14,
+      "opp": "@ CLE",
+      "points": 27,
+      "pass_yards": 235,
+      "rush_yards": 154,
+      "carries": 36,
+      "rb_rush_yards": 152,
+      "sacks": 1,
+      "explosive_pass": 0,
+      "explosive_rush": 3,
+      "wr_targets": 18,
+      "wr_receptions": 17,
+      "wr_rec_yards": 116,
+      "wr_rec_td": 0,
+      "te_targets": 8,
+      "te_receptions": 7,
+      "te_rec_yards": 63,
+      "te_rec_td": 1,
+      "rb_targets": 6,
+      "rb_receptions": 6,
+      "rb_rec_yards": 56,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 15,
+      "opp": "@ WAS",
+      "points": 21,
+      "pass_yards": 215,
+      "rush_yards": 59,
+      "carries": 17,
+      "rb_rush_yards": 59,
+      "sacks": 2,
+      "explosive_pass": 5,
+      "explosive_rush": 0,
+      "wr_targets": 19,
+      "wr_receptions": 13,
+      "wr_rec_yards": 172,
+      "wr_rec_td": 2,
+      "te_targets": 3,
+      "te_receptions": 1,
+      "te_rec_yards": 9,
+      "te_rec_td": 0,
+      "rb_targets": 2,
+      "rb_receptions": 2,
+      "rb_rec_yards": 34,
+      "rb_rec_td": 0
+     }
+    ],
+    "top_lines_allowed": [
+     {
+      "week": 7,
+      "opp": "SF",
+      "top_receiver": {
+       "player": "G.Kittle",
+       "pos": "TE",
+       "targets": 10,
+       "receptions": 8,
+       "yards": 88,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "K.Black",
+       "pos": "RB",
+       "carries": 12,
+       "yards": 63,
+       "td": 1
+      }
+     },
+     {
+      "week": 8,
+      "opp": "TB",
+      "top_receiver": {
+       "player": "T.Hurst",
+       "pos": "WR",
+       "targets": 1,
+       "receptions": 0,
+       "yards": 0,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "B.Irving",
+       "pos": "RB",
+       "carries": 27,
+       "yards": 170,
+       "td": 1
+      }
+     },
+     {
+      "week": 9,
+      "opp": "CIN",
+      "top_receiver": {
+       "player": "J.Chase",
+       "pos": "WR",
+       "targets": 12,
+       "receptions": 10,
+       "yards": 155,
+       "td": 1
+      },
+      "top_rusher": {
+       "player": "C.Brown",
+       "pos": "RB",
+       "carries": 9,
+       "yards": 57,
+       "td": 0
+      }
+     },
+     {
+      "week": 10,
+      "opp": "KC",
+      "top_receiver": {
+       "player": "R.Rice",
+       "pos": "WR",
+       "targets": 6,
+       "receptions": 5,
+       "yards": 82,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "E.Johnson",
+       "pos": "RB",
+       "carries": 22,
+       "yards": 101,
+       "td": 0
+      }
+     },
+     {
+      "week": 12,
+      "opp": "MIN",
+      "top_receiver": {
+       "player": "J.Jefferson",
+       "pos": "WR",
+       "targets": 13,
+       "receptions": 8,
+       "yards": 74,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "J.Mason",
+       "pos": "RB",
+       "carries": 12,
+       "yards": 58,
+       "td": 1
+      }
+     },
+     {
+      "week": 13,
+      "opp": "DET",
+      "top_receiver": {
+       "player": "J.Gibbs",
+       "pos": "RB",
+       "targets": 5,
+       "receptions": 5,
+       "yards": 91,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "S.Vaki",
+       "pos": "RB",
+       "carries": 9,
+       "yards": 50,
+       "td": 0
+      }
+     },
+     {
+      "week": 14,
+      "opp": "CLE",
+      "top_receiver": {
+       "player": "K.Concepcion",
+       "pos": "WR",
+       "targets": 10,
+       "receptions": 9,
+       "yards": 79,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "R.Sanders",
+       "pos": "RB",
+       "carries": 24,
+       "yards": 107,
+       "td": 2
+      }
+     },
+     {
+      "week": 15,
+      "opp": "WAS",
+      "top_receiver": {
+       "player": "S.Diggs",
+       "pos": "WR",
+       "targets": 6,
+       "receptions": 5,
+       "yards": 74,
+       "td": 0
+      },
+      "top_rusher": {
+       "player": "J.Croskey-Merritt",
+       "pos": "RB",
+       "carries": 12,
+       "yards": 34,
+       "td": 0
+      }
+     }
+    ],
+    "run_defense_by_direction": [
+     {
+      "direction": "middle",
+      "carries": 68,
+      "yards": 294,
+      "ypc": 4.32,
+      "explosive": 3
+     },
+     {
+      "direction": "right guard",
+      "carries": 35,
+      "yards": 183,
+      "ypc": 5.23,
+      "explosive": 2
+     },
+     {
+      "direction": "left guard",
+      "carries": 34,
+      "yards": 74,
+      "ypc": 2.18,
+      "explosive": 0
+     },
+     {
+      "direction": "right end",
+      "carries": 26,
+      "yards": 118,
+      "ypc": 4.54,
+      "explosive": 1
+     },
+     {
+      "direction": "left end",
+      "carries": 25,
+      "yards": 202,
+      "ypc": 8.08,
+      "explosive": 3
+     },
+     {
+      "direction": "left tackle",
+      "carries": 20,
+      "yards": 117,
+      "ypc": 5.85,
+      "explosive": 3
+     },
+     {
+      "direction": "right tackle",
+      "carries": 18,
+      "yards": 67,
+      "ypc": 3.72,
+      "explosive": 1
+     }
+    ],
+    "defenders": {
+     "status": "OK",
+     "weeks": [
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "coverage": [
+      {
+       "player": "AJ Terrell",
+       "games": 7,
+       "targets": 31,
+       "completions": 22,
+       "yards": 307,
+       "yards_per_target": 9.903225806451612,
+       "td_allowed": 5,
+       "interceptions": 0,
+       "missed_tackles": 5
+      },
+      {
+       "player": "C.J. Henderson",
+       "games": 7,
+       "targets": 26,
+       "completions": 13,
+       "yards": 196,
+       "yards_per_target": 7.538461538461538,
+       "td_allowed": 3,
+       "interceptions": 0,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Harold Perkins",
+       "games": 7,
+       "targets": 25,
+       "completions": 18,
+       "yards": 153,
+       "yards_per_target": 6.12,
+       "td_allowed": 1,
+       "interceptions": 0,
+       "missed_tackles": 6
+      },
+      {
+       "player": "Kendal Daniels",
+       "games": 7,
+       "targets": 25,
+       "completions": 18,
+       "yards": 121,
+       "yards_per_target": 4.84,
+       "td_allowed": 0,
+       "interceptions": 1,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Mike Hughes",
+       "games": 6,
+       "targets": 20,
+       "completions": 12,
+       "yards": 128,
+       "yards_per_target": 6.4,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 2
+      },
+      {
+       "player": "Xavier Watts",
+       "games": 6,
+       "targets": 19,
+       "completions": 15,
+       "yards": 182,
+       "yards_per_target": 9.578947368421053,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 4
+      },
+      {
+       "player": "Jessie Bates III",
+       "games": 2,
+       "targets": 11,
+       "completions": 8,
+       "yards": 62,
+       "yards_per_target": 5.636363636363637,
+       "td_allowed": 1,
+       "interceptions": 1,
+       "missed_tackles": 0
+      },
+      {
+       "player": "Jammie Robinson",
+       "games": 3,
+       "targets": 9,
+       "completions": 7,
+       "yards": 106,
+       "yards_per_target": 11.777777777777779,
+       "td_allowed": 1,
+       "interceptions": 1,
+       "missed_tackles": 0
+      },
+      {
+       "player": "DeMarcco Hellams",
+       "games": 4,
+       "targets": 9,
+       "completions": 6,
+       "yards": 55,
+       "yards_per_target": 6.111111111111111,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 1
+      },
+      {
+       "player": "Billy Bowman",
+       "games": 1,
+       "targets": 7,
+       "completions": 5,
+       "yards": 52,
+       "yards_per_target": 7.428571428571429,
+       "td_allowed": 1,
+       "interceptions": 0,
+       "missed_tackles": 0
+      }
+     ],
+     "pass_rush": [
+      {
+       "player": "Za'Darius Smith",
+       "games": 6,
+       "pressures": 9,
+       "sacks": 2.0,
+       "hurries": 0,
+       "blitzes": 4
+      },
+      {
+       "player": "Cameron Thomas",
+       "games": 6,
+       "pressures": 8,
+       "sacks": 0.0,
+       "hurries": 2,
+       "blitzes": 0
+      },
+      {
+       "player": "Maason Smith",
+       "games": 6,
+       "pressures": 7,
+       "sacks": 2.0,
+       "hurries": 3,
+       "blitzes": 0
+      },
+      {
+       "player": "Brandon Dorlus",
+       "games": 5,
+       "pressures": 6,
+       "sacks": 0.5,
+       "hurries": 5,
+       "blitzes": 1
+      },
+      {
+       "player": "LaCale London",
+       "games": 4,
+       "pressures": 4,
+       "sacks": 1.0,
+       "hurries": 1,
+       "blitzes": 0
+      },
+      {
+       "player": "Zach Harrison",
+       "games": 4,
+       "pressures": 4,
+       "sacks": 1.0,
+       "hurries": 1,
+       "blitzes": 0
+      },
+      {
+       "player": "Gervon Dexter",
+       "games": 4,
+       "pressures": 4,
+       "sacks": 1.5,
+       "hurries": 1,
+       "blitzes": 0
+      },
+      {
+       "player": "Kendal Daniels",
+       "games": 7,
+       "pressures": 3,
+       "sacks": 0.5,
+       "hurries": 2,
+       "blitzes": 7
+      }
+     ]
+    }
+   },
+   "offense": {
+    "produced": {
+     "games": 8,
+     "weeks": [
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "points_pg": 15.0,
+     "plays_pg": 60.0,
+     "pass_yards_pg": 221.625,
+     "pass_att_pg": 33.875,
+     "completions_pg": 20.0,
+     "yards_per_pass_attempt": 6.5424354243542435,
+     "completion_rate": 0.5904059040590406,
+     "pass_td": 10,
+     "interceptions": 12,
+     "fumbles_lost": 3,
+     "takeaways_pg": 1.875,
+     "sacks": 10,
+     "sack_rate": 0.03436426116838488,
+     "qb_hits": 21,
+     "pressure_rate": 0.07216494845360824,
+     "avg_depth_of_target": 8.59409594095941,
+     "deep_attempts_pg": 4.25,
+     "deep_completion_rate": 0.2647058823529412,
+     "rush_att_pg": 23.625,
+     "rush_yards_pg": 88.625,
+     "yards_per_carry": 3.751322751322751,
+     "rush_td": 4,
+     "rb_carries_pg": 21.125,
+     "rb_rush_yards_pg": 82.5,
+     "rb_yards_per_carry": 3.905325443786982,
+     "qb_rush_yards_pg": 14.0,
+     "scrambles_pg": 1.25,
+     "explosive_pass": 21,
+     "explosive_rush": 10,
+     "explosive_pass_pg": 2.625,
+     "explosive_rush_pg": 1.25,
+     "explosive_total_pg": 3.875,
+     "third_down_rate": 0.29411764705882354,
+     "red_zone_drives": 25,
+     "red_zone_td_rate": 0.48,
+     "pass_epa_per_dropback": -0.12560146737851563,
+     "rush_epa_per_carry": -0.05281193733202353,
+     "neutral_pass_rate": 0.449438202247191,
+     "blitz_rate": 0.30158730158730157,
+     "play_action_rate": 0.1865079365079365,
+     "sack_rate_when_blitzing": 0.0,
+     "dropbacks_charted": 252,
+     "wr_targets_pg": 17.25,
+     "wr_receptions_pg": 9.125,
+     "wr_rec_yards_pg": 133.75,
+     "wr_rec_td": 5,
+     "wr_yards_per_target": 7.753623188405797,
+     "wr_explosive": 15,
+     "wr_target_share": 0.5307692307692308,
+     "te_targets_pg": 8.25,
+     "te_receptions_pg": 5.5,
+     "te_rec_yards_pg": 42.5,
+     "te_rec_td": 4,
+     "te_yards_per_target": 5.151515151515151,
+     "te_explosive": 2,
+     "te_target_share": 0.25384615384615383,
+     "rb_targets_pg": 7.0,
+     "rb_receptions_pg": 5.375,
+     "rb_rec_yards_pg": 45.375,
+     "rb_rec_td": 1,
+     "rb_yards_per_target": 6.482142857142857,
+     "rb_explosive": 4,
+     "rb_target_share": 0.2153846153846154
+    },
+    "rank": {
+     "points_pg": {
+      "rank": 31,
+      "of": 32,
+      "league_avg": 23.2265625
+     },
+     "pass_yards_pg": {
+      "rank": 22,
+      "of": 32,
+      "league_avg": 233.6484375
+     },
+     "rush_yards_pg": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 103.91796875
+     },
+     "yards_per_carry": {
+      "rank": 27,
+      "of": 32,
+      "league_avg": 4.103924823464986
+     },
+     "rb_rush_yards_pg": {
+      "rank": 22,
+      "of": 32,
+      "league_avg": 96.515625
+     },
+     "explosive_pass_pg": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 3.01171875
+     },
+     "explosive_rush_pg": {
+      "rank": 15,
+      "of": 32,
+      "league_avg": 1.20703125
+     },
+     "explosive_total_pg": {
+      "rank": 21,
+      "of": 32,
+      "league_avg": 4.21875
+     },
+     "wr_rec_yards_pg": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 146.89453125
+     },
+     "te_rec_yards_pg": {
+      "rank": 23,
+      "of": 32,
+      "league_avg": 53.25390625
+     },
+     "rb_rec_yards_pg": {
+      "rank": 6,
+      "of": 32,
+      "league_avg": 33.4609375
+     },
+     "wr_receptions_pg": {
+      "rank": 26,
+      "of": 32,
+      "league_avg": 11.01171875
+     },
+     "te_receptions_pg": {
+      "rank": 10,
+      "of": 32,
+      "league_avg": 5.03515625
+     },
+     "rb_receptions_pg": {
+      "rank": 6,
+      "of": 32,
+      "league_avg": 4.29296875
+     },
+     "sack_rate": {
+      "rank": 1,
+      "of": 32,
+      "league_avg": 0.06947097869012187
+     },
+     "pressure_rate": {
+      "rank": 1,
+      "of": 32,
+      "league_avg": 0.1544208538186505
+     },
+     "third_down_rate": {
+      "rank": 31,
+      "of": 32,
+      "league_avg": 0.39888256135257866
+     },
+     "red_zone_td_rate": {
+      "rank": 24,
+      "of": 32,
+      "league_avg": 0.5698197889526094
+     },
+     "pass_epa_per_dropback": {
+      "rank": 28,
+      "of": 32,
+      "league_avg": 0.0426525002835382
+     },
+     "rush_epa_per_carry": {
+      "rank": 19,
+      "of": 32,
+      "league_avg": -0.033391924651601346
+     },
+     "takeaways_pg": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 1.1953125
+     },
+     "yards_per_pass_attempt": {
+      "rank": 30,
+      "of": 32,
+      "league_avg": 7.371822780883669
+     }
+    },
+    "by_game": [
+     {
+      "week": 7,
+      "opp": "vs SF",
+      "points": 29,
+      "pass_yards": 213,
+      "rush_yards": 83,
+      "carries": 25,
+      "rb_rush_yards": 72,
+      "sacks": 0,
+      "explosive_pass": 1,
+      "explosive_rush": 0,
+      "wr_targets": 16,
+      "wr_receptions": 9,
+      "wr_rec_yards": 95,
+      "wr_rec_td": 1,
+      "te_targets": 10,
+      "te_receptions": 10,
+      "te_rec_yards": 54,
+      "te_rec_td": 2,
+      "rb_targets": 6,
+      "rb_receptions": 6,
+      "rb_rec_yards": 64,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 8,
+      "opp": "@ TB",
+      "points": 0,
+      "pass_yards": 125,
+      "rush_yards": 92,
+      "carries": 27,
+      "rb_rush_yards": 88,
+      "sacks": 0,
+      "explosive_pass": 1,
+      "explosive_rush": 1,
+      "wr_targets": 13,
+      "wr_receptions": 4,
+      "wr_rec_yards": 107,
+      "wr_rec_td": 0,
+      "te_targets": 8,
+      "te_receptions": 3,
+      "te_rec_yards": 15,
+      "te_rec_td": 0,
+      "rb_targets": 2,
+      "rb_receptions": 1,
+      "rb_rec_yards": 3,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 9,
+      "opp": "vs CIN",
+      "points": 17,
+      "pass_yards": 162,
+      "rush_yards": 107,
+      "carries": 21,
+      "rb_rush_yards": 107,
+      "sacks": 0,
+      "explosive_pass": 2,
+      "explosive_rush": 4,
+      "wr_targets": 11,
+      "wr_receptions": 8,
+      "wr_rec_yards": 89,
+      "wr_rec_td": 0,
+      "te_targets": 6,
+      "te_receptions": 4,
+      "te_rec_yards": 24,
+      "te_rec_td": 1,
+      "rb_targets": 10,
+      "rb_receptions": 8,
+      "rb_rec_yards": 49,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 10,
+      "opp": "vs KC",
+      "points": 13,
+      "pass_yards": 286,
+      "rush_yards": 74,
+      "carries": 18,
+      "rb_rush_yards": 71,
+      "sacks": 3,
+      "explosive_pass": 6,
+      "explosive_rush": 2,
+      "wr_targets": 28,
+      "wr_receptions": 12,
+      "wr_rec_yards": 215,
+      "wr_rec_td": 0,
+      "te_targets": 6,
+      "te_receptions": 5,
+      "te_rec_yards": 58,
+      "te_rec_td": 0,
+      "rb_targets": 8,
+      "rb_receptions": 6,
+      "rb_rec_yards": 13,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 12,
+      "opp": "@ MIN",
+      "points": 14,
+      "pass_yards": 175,
+      "rush_yards": 190,
+      "carries": 36,
+      "rb_rush_yards": 169,
+      "sacks": 3,
+      "explosive_pass": 3,
+      "explosive_rush": 3,
+      "wr_targets": 12,
+      "wr_receptions": 7,
+      "wr_rec_yards": 114,
+      "wr_rec_td": 0,
+      "te_targets": 7,
+      "te_receptions": 5,
+      "te_rec_yards": 29,
+      "te_rec_td": 0,
+      "rb_targets": 2,
+      "rb_receptions": 2,
+      "rb_rec_yards": 32,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 13,
+      "opp": "vs DET",
+      "points": 12,
+      "pass_yards": 253,
+      "rush_yards": 28,
+      "carries": 19,
+      "rb_rush_yards": 18,
+      "sacks": 1,
+      "explosive_pass": 2,
+      "explosive_rush": 0,
+      "wr_targets": 21,
+      "wr_receptions": 12,
+      "wr_rec_yards": 121,
+      "wr_rec_td": 1,
+      "te_targets": 7,
+      "te_receptions": 4,
+      "te_rec_yards": 50,
+      "te_rec_td": 0,
+      "rb_targets": 12,
+      "rb_receptions": 7,
+      "rb_rec_yards": 82,
+      "rb_rec_td": 0
+     },
+     {
+      "week": 14,
+      "opp": "@ CLE",
+      "points": 13,
+      "pass_yards": 250,
+      "rush_yards": 31,
+      "carries": 8,
+      "rb_rush_yards": 31,
+      "sacks": 1,
+      "explosive_pass": 3,
+      "explosive_rush": 0,
+      "wr_targets": 21,
+      "wr_receptions": 12,
+      "wr_rec_yards": 155,
+      "wr_rec_td": 1,
+      "te_targets": 10,
+      "te_receptions": 5,
+      "te_rec_yards": 43,
+      "te_rec_td": 0,
+      "rb_targets": 8,
+      "rb_receptions": 6,
+      "rb_rec_yards": 52,
+      "rb_rec_td": 1
+     },
+     {
+      "week": 15,
+      "opp": "@ WAS",
+      "points": 22,
+      "pass_yards": 309,
+      "rush_yards": 104,
+      "carries": 35,
+      "rb_rush_yards": 104,
+      "sacks": 2,
+      "explosive_pass": 3,
+      "explosive_rush": 0,
+      "wr_targets": 16,
+      "wr_receptions": 9,
+      "wr_rec_yards": 174,
+      "wr_rec_td": 2,
+      "te_targets": 12,
+      "te_receptions": 8,
+      "te_rec_yards": 67,
+      "te_rec_td": 1,
+      "rb_targets": 8,
+      "rb_receptions": 7,
+      "rb_rec_yards": 68,
+      "rb_rec_td": 0
+     }
+    ],
+    "run_game_by_direction": [
+     {
+      "direction": "middle",
+      "carries": 45,
+      "yards": 134,
+      "ypc": 2.98,
+      "explosive": 1
+     },
+     {
+      "direction": "left end",
+      "carries": 37,
+      "yards": 181,
+      "ypc": 4.89,
+      "explosive": 4
+     },
+     {
+      "direction": "left guard",
+      "carries": 30,
+      "yards": 125,
+      "ypc": 4.17,
+      "explosive": 2
+     },
+     {
+      "direction": "left tackle",
+      "carries": 28,
+      "yards": 101,
+      "ypc": 3.61,
+      "explosive": 0
+     },
+     {
+      "direction": "right tackle",
+      "carries": 17,
+      "yards": 57,
+      "ypc": 3.35,
+      "explosive": 0
+     },
+     {
+      "direction": "right end",
+      "carries": 15,
+      "yards": 53,
+      "ypc": 3.53,
+      "explosive": 0
+     },
+     {
+      "direction": "right guard",
+      "carries": 13,
+      "yards": 58,
+      "ypc": 4.46,
+      "explosive": 0
+     }
+    ],
+    "players": {
+     "receivers": [
+      {
+       "player": "D.London",
+       "player_id": "00-0037238",
+       "pos": "WR",
+       "games": 8,
+       "targets": 67,
+       "receptions": 41,
+       "yards": 573,
+       "td": 3,
+       "target_share": 0.25769230769230766,
+       "air_yards_share": 0.3347260909935005,
+       "avg_depth_of_target": 10.761194029850746,
+       "yards_per_target": 8.552238805970148,
+       "explosive": 9,
+       "red_zone_targets": 12,
+       "log": [
+        {
+         "week": 7,
+         "targets": 10,
+         "receptions": 7,
+         "yards": 66
+        },
+        {
+         "week": 8,
+         "targets": 6,
+         "receptions": 1,
+         "yards": 8
+        },
+        {
+         "week": 9,
+         "targets": 5,
+         "receptions": 5,
+         "yards": 68
+        },
+        {
+         "week": 10,
+         "targets": 12,
+         "receptions": 6,
+         "yards": 109
+        },
+        {
+         "week": 12,
+         "targets": 10,
+         "receptions": 6,
+         "yards": 108
+        },
+        {
+         "week": 13,
+         "targets": 11,
+         "receptions": 8,
+         "yards": 88
+        },
+        {
+         "week": 14,
+         "targets": 12,
+         "receptions": 8,
+         "yards": 126
+        },
+        {
+         "week": 15,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        }
+       ]
+      },
+      {
+       "player": "K.Pitts",
+       "player_id": "00-0036970",
+       "pos": "TE",
+       "games": 8,
+       "targets": 46,
+       "receptions": 30,
+       "yards": 249,
+       "td": 2,
+       "target_share": 0.17692307692307693,
+       "air_yards_share": 0.13649025069637882,
+       "avg_depth_of_target": 6.391304347826087,
+       "yards_per_target": 5.413043478260869,
+       "explosive": 2,
+       "red_zone_targets": 6,
+       "log": [
+        {
+         "week": 7,
+         "targets": 5,
+         "receptions": 5,
+         "yards": 22
+        },
+        {
+         "week": 8,
+         "targets": 5,
+         "receptions": 2,
+         "yards": 6
+        },
+        {
+         "week": 9,
+         "targets": 5,
+         "receptions": 3,
+         "yards": 23
+        },
+        {
+         "week": 10,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 50
+        },
+        {
+         "week": 12,
+         "targets": 5,
+         "receptions": 3,
+         "yards": 19
+        },
+        {
+         "week": 13,
+         "targets": 6,
+         "receptions": 3,
+         "yards": 44
+        },
+        {
+         "week": 14,
+         "targets": 7,
+         "receptions": 4,
+         "yards": 28
+        },
+        {
+         "week": 15,
+         "targets": 8,
+         "receptions": 6,
+         "yards": 57
+        }
+       ]
+      },
+      {
+       "player": "Bi.Robinson",
+       "player_id": "00-0038542",
+       "pos": "RB",
+       "games": 8,
+       "targets": 38,
+       "receptions": 29,
+       "yards": 278,
+       "td": 1,
+       "target_share": 0.14615384615384616,
+       "air_yards_share": 0.04224698235840297,
+       "avg_depth_of_target": 2.3947368421052633,
+       "yards_per_target": 7.315789473684211,
+       "explosive": 3,
+       "red_zone_targets": 4,
+       "log": [
+        {
+         "week": 7,
+         "targets": 5,
+         "receptions": 5,
+         "yards": 59
+        },
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 7,
+         "receptions": 6,
+         "yards": 47
+        },
+        {
+         "week": 10,
+         "targets": 5,
+         "receptions": 4,
+         "yards": 6
+        },
+        {
+         "week": 12,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 32
+        },
+        {
+         "week": 13,
+         "targets": 11,
+         "receptions": 6,
+         "yards": 74
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 23
+        },
+        {
+         "week": 15,
+         "targets": 3,
+         "receptions": 3,
+         "yards": 37
+        }
+       ]
+      },
+      {
+       "player": "J.Dotson",
+       "player_id": "00-0037741",
+       "pos": "WR",
+       "games": 6,
+       "targets": 27,
+       "receptions": 13,
+       "yards": 267,
+       "td": 1,
+       "target_share": 0.10384615384615385,
+       "air_yards_share": 0.18662952646239556,
+       "avg_depth_of_target": 14.88888888888889,
+       "yards_per_target": 9.88888888888889,
+       "explosive": 3,
+       "red_zone_targets": 5,
+       "log": [
+        {
+         "week": 7,
+         "targets": 3,
+         "receptions": 1,
+         "yards": 6
+        },
+        {
+         "week": 8,
+         "targets": 5,
+         "receptions": 2,
+         "yards": 95
+        },
+        {
+         "week": 9,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 16
+        },
+        {
+         "week": 10,
+         "targets": 6,
+         "receptions": 3,
+         "yards": 63
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 1,
+         "yards": 7
+        },
+        {
+         "week": 15,
+         "targets": 7,
+         "receptions": 4,
+         "yards": 80
+        }
+       ]
+      },
+      {
+       "player": "Z.Branch",
+       "player_id": "00-0041044",
+       "pos": "WR",
+       "games": 4,
+       "targets": 16,
+       "receptions": 9,
+       "yards": 126,
+       "td": 1,
+       "target_share": 0.06153846153846154,
+       "air_yards_share": 0.07613741875580315,
+       "avg_depth_of_target": 10.25,
+       "yards_per_target": 7.875,
+       "explosive": 2,
+       "red_zone_targets": 4,
+       "log": [
+        {
+         "week": 7,
+         "targets": 2,
+         "receptions": 1,
+         "yards": 9
+        },
+        {
+         "week": 13,
+         "targets": 5,
+         "receptions": 2,
+         "yards": 14
+        },
+        {
+         "week": 14,
+         "targets": 5,
+         "receptions": 3,
+         "yards": 22
+        },
+        {
+         "week": 15,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 81
+        }
+       ]
+      },
+      {
+       "player": "C.Blair",
+       "player_id": "00-0036463",
+       "pos": "WR",
+       "games": 5,
+       "targets": 14,
+       "receptions": 5,
+       "yards": 58,
+       "td": 0,
+       "target_share": 0.05384615384615385,
+       "air_yards_share": 0.0882079851439183,
+       "avg_depth_of_target": 13.571428571428571,
+       "yards_per_target": 4.142857142857143,
+       "explosive": 1,
+       "red_zone_targets": 3,
+       "log": [
+        {
+         "week": 7,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 9,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 10,
+         "targets": 4,
+         "receptions": 1,
+         "yards": 26
+        },
+        {
+         "week": 13,
+         "targets": 4,
+         "receptions": 2,
+         "yards": 19
+        },
+        {
+         "week": 15,
+         "targets": 4,
+         "receptions": 2,
+         "yards": 13
+        }
+       ]
+      },
+      {
+       "player": "K.Herbert",
+       "player_id": "00-0036906",
+       "pos": "RB",
+       "games": 6,
+       "targets": 14,
+       "receptions": 11,
+       "yards": 79,
+       "td": 0,
+       "target_share": 0.05384615384615385,
+       "air_yards_share": 0.002785515320334262,
+       "avg_depth_of_target": 0.42857142857142855,
+       "yards_per_target": 5.642857142857143,
+       "explosive": 1,
+       "red_zone_targets": 1,
+       "log": [
+        {
+         "week": 7,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 19
+        },
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 3
+        },
+        {
+         "week": 9,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 2
+        },
+        {
+         "week": 10,
+         "targets": 3,
+         "receptions": 2,
+         "yards": 7
+        },
+        {
+         "week": 14,
+         "targets": 4,
+         "receptions": 3,
+         "yards": 29
+        },
+        {
+         "week": 15,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 19
+        }
+       ]
+      },
+      {
+       "player": "O.Zaccheaus",
+       "player_id": "00-0035208",
+       "pos": "WR",
+       "games": 4,
+       "targets": 10,
+       "receptions": 4,
+       "yards": 26,
+       "td": 0,
+       "target_share": 0.038461538461538464,
+       "air_yards_share": 0.04596100278551532,
+       "avg_depth_of_target": 9.9,
+       "yards_per_target": 2.6,
+       "explosive": 0,
+       "red_zone_targets": 4,
+       "log": [
+        {
+         "week": 8,
+         "targets": 2,
+         "receptions": 1,
+         "yards": 4
+        },
+        {
+         "week": 9,
+         "targets": 3,
+         "receptions": 1,
+         "yards": 5
+        },
+        {
+         "week": 10,
+         "targets": 4,
+         "receptions": 2,
+         "yards": 17
+        },
+        {
+         "week": 12,
+         "targets": 1,
+         "receptions": 0,
+         "yards": 0
+        }
+       ]
+      },
+      {
+       "player": "A.Hooper",
+       "player_id": "00-0032392",
+       "pos": "TE",
+       "games": 6,
+       "targets": 9,
+       "receptions": 6,
+       "yards": 48,
+       "td": 0,
+       "target_share": 0.03461538461538462,
+       "air_yards_share": 0.02181987000928505,
+       "avg_depth_of_target": 5.222222222222222,
+       "yards_per_target": 5.333333333333333,
+       "explosive": 0,
+       "red_zone_targets": 0,
+       "log": [
+        {
+         "week": 7,
+         "targets": 2,
+         "receptions": 2,
+         "yards": 21
+        },
+        {
+         "week": 8,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 9
+        },
+        {
+         "week": 10,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 8
+        },
+        {
+         "week": 13,
+         "targets": 1,
+         "receptions": 1,
+         "yards": 6
+        },
+        {
+         "week": 14,
+         "targets": 2,
+         "receptions": 0,
+         "yards": 0
+        },
+        {
+         "week": 15,
+         "targets": 2,
+         "receptions": 1,
+         "yards": 4
+        }
+       ]
+      }
+     ],
+     "rushers": [
+      {
+       "player": "Bi.Robinson",
+       "player_id": "00-0038542",
+       "pos": "RB",
+       "games": 8,
+       "carries": 147,
+       "yards": 578,
+       "rush_attempts_official": 147,
+       "rushing_yards_official": 578,
+       "kneels_included": true,
+       "td": 3,
+       "carry_share": 0.7777777777777778,
+       "yards_per_carry": 3.931972789115646,
+       "explosive": 7,
+       "red_zone_carries": 23,
+       "log": [
+        {
+         "week": 7,
+         "carries": 20,
+         "yards": 63,
+         "official_attempts": 20,
+         "official_yards": 63
+        },
+        {
+         "week": 8,
+         "carries": 19,
+         "yards": 76,
+         "official_attempts": 19,
+         "official_yards": 76
+        },
+        {
+         "week": 9,
+         "carries": 19,
+         "yards": 100,
+         "official_attempts": 19,
+         "official_yards": 100
+        },
+        {
+         "week": 10,
+         "carries": 16,
+         "yards": 71,
+         "official_attempts": 16,
+         "official_yards": 71
+        },
+        {
+         "week": 12,
+         "carries": 27,
+         "yards": 151,
+         "official_attempts": 27,
+         "official_yards": 151
+        },
+        {
+         "week": 13,
+         "carries": 15,
+         "yards": 18,
+         "official_attempts": 15,
+         "official_yards": 18
+        },
+        {
+         "week": 14,
+         "carries": 8,
+         "yards": 31,
+         "official_attempts": 8,
+         "official_yards": 31
+        },
+        {
+         "week": 15,
+         "carries": 23,
+         "yards": 68,
+         "official_attempts": 23,
+         "official_yards": 68
+        }
+       ]
+      },
+      {
+       "player": "Br.Robinson",
+       "player_id": "00-0037746",
+       "pos": "RB",
+       "games": 1,
+       "carries": 11,
+       "yards": 36,
+       "rush_attempts_official": 11,
+       "rushing_yards_official": 36,
+       "kneels_included": true,
+       "td": 0,
+       "carry_share": 0.0582010582010582,
+       "yards_per_carry": 3.272727272727273,
+       "explosive": 0,
+       "red_zone_carries": 2,
+       "log": [
+        {
+         "week": 15,
+         "carries": 11,
+         "yards": 36,
+         "official_attempts": 11,
+         "official_yards": 36
+        }
+       ]
+      },
+      {
+       "player": "M.Penix",
+       "player_id": "00-0039917",
+       "pos": "QB",
+       "games": 5,
+       "carries": 11,
+       "yards": 17,
+       "rush_attempts_official": 23,
+       "rushing_yards_official": 106,
+       "kneels_included": true,
+       "td": 1,
+       "carry_share": 0.0582010582010582,
+       "yards_per_carry": 1.5454545454545454,
+       "explosive": 0,
+       "red_zone_carries": 3,
+       "log": [
+        {
+         "week": 7,
+         "carries": 1,
+         "yards": 0,
+         "official_attempts": 5,
+         "official_yards": -1
+        },
+        {
+         "week": 8,
+         "carries": 4,
+         "yards": 4,
+         "official_attempts": 5,
+         "official_yards": 11
+        },
+        {
+         "week": 9,
+         "carries": 0,
+         "yards": 0,
+         "official_attempts": 3,
+         "official_yards": 50
+        },
+        {
+         "week": 10,
+         "carries": 2,
+         "yards": 3,
+         "official_attempts": 4,
+         "official_yards": 29
+        },
+        {
+         "week": 12,
+         "carries": 4,
+         "yards": 10,
+         "official_attempts": 6,
+         "official_yards": 17
+        }
+       ]
+      },
+      {
+       "player": "K.Herbert",
+       "player_id": "00-0036906",
+       "pos": "RB",
+       "games": 3,
+       "carries": 7,
+       "yards": 28,
+       "rush_attempts_official": 7,
+       "rushing_yards_official": 28,
+       "kneels_included": true,
+       "td": 0,
+       "carry_share": 0.037037037037037035,
+       "yards_per_carry": 4.0,
+       "explosive": 0,
+       "red_zone_carries": 1,
+       "log": [
+        {
+         "week": 7,
+         "carries": 2,
+         "yards": 9,
+         "official_attempts": 2,
+         "official_yards": 9
+        },
+        {
+         "week": 8,
+         "carries": 4,
+         "yards": 12,
+         "official_attempts": 4,
+         "official_yards": 12
+        },
+        {
+         "week": 9,
+         "carries": 1,
+         "yards": 7,
+         "official_attempts": 1,
+         "official_yards": 7
+        }
+       ]
+      },
+      {
+       "player": "J.Miller",
+       "player_id": "00-0041129",
+       "pos": "RB",
+       "games": 1,
+       "carries": 4,
+       "yards": 18,
+       "rush_attempts_official": 4,
+       "rushing_yards_official": 18,
+       "kneels_included": true,
+       "td": 0,
+       "carry_share": 0.021164021164021163,
+       "yards_per_carry": 4.5,
+       "explosive": 0,
+       "red_zone_carries": 1,
+       "log": [
+        {
+         "week": 12,
+         "carries": 4,
+         "yards": 18,
+         "official_attempts": 4,
+         "official_yards": 18
+        }
+       ]
+      }
+     ],
+     "quarterbacks": [
+      {
+       "player": "M.Penix",
+       "player_id": "00-0039917",
+       "games": 6,
+       "attempts": 153,
+       "completions": 90,
+       "yards": 961,
+       "td": 4,
+       "int": 9,
+       "sacks": 7,
+       "yards_per_attempt": 6.281045751633987,
+       "avg_depth_of_target": 8.006535947712418,
+       "epa_per_dropback": -0.2552117820423442,
+       "pressure_rate_faced": 0.05625,
+       "log": [
+        {
+         "week": 7,
+         "att": 33,
+         "cmp": 25,
+         "yards": 213,
+         "td": 3,
+         "int": 0,
+         "sacks": 0
+        },
+        {
+         "week": 8,
+         "att": 24,
+         "cmp": 8,
+         "yards": 125,
+         "td": 0,
+         "int": 4,
+         "sacks": 0
+        },
+        {
+         "week": 9,
+         "att": 31,
+         "cmp": 20,
+         "yards": 162,
+         "td": 1,
+         "int": 1,
+         "sacks": 0
+        },
+        {
+         "week": 10,
+         "att": 43,
+         "cmp": 23,
+         "yards": 286,
+         "td": 0,
+         "int": 1,
+         "sacks": 3
+        },
+        {
+         "week": 12,
+         "att": 21,
+         "cmp": 14,
+         "yards": 175,
+         "td": 0,
+         "int": 3,
+         "sacks": 3
+        },
+        {
+         "week": 13,
+         "att": 1,
+         "cmp": 0,
+         "yards": 0,
+         "td": 0,
+         "int": 0,
+         "sacks": 1
+        }
+       ]
+      },
+      {
+       "player": "A.Dalton",
+       "player_id": "00-0027973",
+       "games": 3,
+       "attempts": 118,
+       "completions": 70,
+       "yards": 812,
+       "td": 6,
+       "int": 3,
+       "sacks": 3,
+       "yards_per_attempt": 6.88135593220339,
+       "avg_depth_of_target": 9.35593220338983,
+       "epa_per_dropback": -0.0145100256419169,
+       "pressure_rate_faced": 0.09917355371900827,
+       "log": [
+        {
+         "week": 13,
+         "att": 40,
+         "cmp": 23,
+         "yards": 253,
+         "td": 1,
+         "int": 2,
+         "sacks": 0
+        },
+        {
+         "week": 14,
+         "att": 41,
+         "cmp": 23,
+         "yards": 250,
+         "td": 2,
+         "int": 0,
+         "sacks": 1
+        },
+        {
+         "week": 15,
+         "att": 37,
+         "cmp": 24,
+         "yards": 309,
+         "td": 3,
+         "int": 1,
+         "sacks": 2
+        }
+       ]
+      }
+     ]
+    },
+    "offense_snap_share": {
+     "Chris Lindstrom": 1.0,
+     "Jawaan Taylor": 1.0,
+     "Matthew Bergeron": 1.0,
+     "Ryan Neuzil": 1.0,
+     "Jake Matthews": 0.996,
+     "Andy Dalton": 0.983,
+     "Michael Penix Jr.": 0.842,
+     "Drake London": 0.82,
+     "Jahan Dotson": 0.785,
+     "Bijan Robinson": 0.762,
+     "Kyle Pitts": 0.689,
+     "Corey Levin": 0.649,
+     "Charlie Woerner": 0.547,
+     "Zachariah Branch": 0.43,
+     "Olamide Zaccheaus": 0.362,
+     "Chris Blair": 0.346,
+     "Brian Robinson": 0.27,
+     "Kyle Hinton": 0.268,
+     "Austin Hooper": 0.201,
+     "Khalil Herbert": 0.184,
+     "Beaux Collins": 0.172,
+     "Nick Muse": 0.166
+    }
+   },
+   "formation_zone_splits": {
+    "offense_by_formation": [
+     {
+      "formation": "Shotgun",
+      "plays": 250,
+      "share": 0.521,
+      "pass_rate": 0.8,
+      "yards_per_play": 5.9,
+      "epa_per_play": -0.108
+     },
+     {
+      "formation": "Under center",
+      "plays": 186,
+      "share": 0.388,
+      "pass_rate": 0.301,
+      "yards_per_play": 4.38,
+      "epa_per_play": -0.068
+     },
+     {
+      "formation": "No huddle",
+      "plays": 44,
+      "share": 0.092,
+      "pass_rate": 0.795,
+      "yards_per_play": 5.2,
+      "epa_per_play": -0.152
+     }
+    ],
+    "offense_pass_zones": [
+     {
+      "zone": "Short left",
+      "attempts": 98,
+      "share": 0.362,
+      "completion_rate": 0.622,
+      "yards_per_attempt": 4.79,
+      "explosive": 3
+     },
+     {
+      "zone": "Short middle",
+      "attempts": 46,
+      "share": 0.17,
+      "completion_rate": 0.652,
+      "yards_per_attempt": 7.0,
+      "explosive": 1
+     },
+     {
+      "zone": "Short right",
+      "attempts": 76,
+      "share": 0.28,
+      "completion_rate": 0.697,
+      "yards_per_attempt": 6.14,
+      "explosive": 3
+     },
+     {
+      "zone": "Deep left",
+      "attempts": 24,
+      "share": 0.089,
+      "completion_rate": 0.458,
+      "yards_per_attempt": 14.5,
+      "explosive": 9
+     },
+     {
+      "zone": "Deep middle",
+      "attempts": 12,
+      "share": 0.044,
+      "completion_rate": 0.25,
+      "yards_per_attempt": 8.92,
+      "explosive": 3
+     },
+     {
+      "zone": "Deep right",
+      "attempts": 15,
+      "share": 0.055,
+      "completion_rate": 0.133,
+      "yards_per_attempt": 4.0,
+      "explosive": 2
+     }
+    ],
+    "defense_vs_formation": [
+     {
+      "formation": "Shotgun",
+      "plays": 261,
+      "share": 0.549,
+      "pass_rate": 0.716,
+      "yards_per_play": 6.27,
+      "epa_per_play": 0.051
+     },
+     {
+      "formation": "Under center",
+      "plays": 203,
+      "share": 0.427,
+      "pass_rate": 0.256,
+      "yards_per_play": 5.88,
+      "epa_per_play": 0.089
+     },
+     {
+      "formation": "No huddle",
+      "plays": 11,
+      "share": 0.023,
+      "pass_rate": 0.636,
+      "yards_per_play": 4.82,
+      "epa_per_play": 0.218
+     }
+    ],
+    "defense_pass_zones_allowed": [
+     {
+      "zone": "Short left",
+      "attempts": 62,
+      "share": 0.282,
+      "completion_rate": 0.79,
+      "yards_per_attempt": 6.02,
+      "explosive": 2
+     },
+     {
+      "zone": "Short middle",
+      "attempts": 35,
+      "share": 0.159,
+      "completion_rate": 0.657,
+      "yards_per_attempt": 7.26,
+      "explosive": 2
+     },
+     {
+      "zone": "Short right",
+      "attempts": 84,
+      "share": 0.382,
+      "completion_rate": 0.81,
+      "yards_per_attempt": 8.02,
+      "explosive": 9
+     },
+     {
+      "zone": "Deep left",
+      "attempts": 13,
+      "share": 0.059,
+      "completion_rate": 0.308,
+      "yards_per_attempt": 9.0,
+      "explosive": 2
+     },
+     {
+      "zone": "Deep middle",
+      "attempts": 9,
+      "share": 0.041,
+      "completion_rate": 0.778,
+      "yards_per_attempt": 22.44,
+      "explosive": 5
+     },
+     {
+      "zone": "Deep right",
+      "attempts": 17,
+      "share": 0.077,
+      "completion_rate": 0.353,
+      "yards_per_attempt": 10.65,
+      "explosive": 5
+     }
+    ]
+   },
+   "depth_chart": {
+    "status": "OK",
+    "as_of": "2026-12-22T07:01:17Z",
+    "starters": [
+     {
+      "slot": "WR",
+      "player": "Drake London",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LT",
+      "player": "Jake Matthews",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LG",
+      "player": "Matthew Bergeron",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "C",
+      "player": "Corey Levin",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RG",
+      "player": "Chris Lindstrom",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RT",
+      "player": "Jawaan Taylor",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "QB",
+      "player": "Andy Dalton",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "TE",
+      "player": "Kyle Pitts Sr.",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "RB",
+      "player": "Bijan Robinson",
+      "group": "3WR 1TE"
+     },
+     {
+      "slot": "LDE",
+      "player": "Maason Smith",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "NT",
+      "player": "Gervon Dexter Sr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RDE",
+      "player": "Brandon Dorlus",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "WLB",
+      "player": "Cameron Thomas",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "LILB",
+      "player": "Kendal Daniels",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RILB",
+      "player": "Harold Perkins Jr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "SLB",
+      "player": "James Pearce Jr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "LCB",
+      "player": "A.J. Terrell Jr.",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "SS",
+      "player": "DeMarcco Hellams",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "FS",
+      "player": "Xavier Watts",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "RCB",
+      "player": "C.J. Henderson",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "NB",
+      "player": "Avieon Terrell",
+      "group": "Base 3-4 D"
+     },
+     {
+      "slot": "PK",
+      "player": "Jake Moody",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "P",
+      "player": "Jake Bailey",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "H",
+      "player": "Jake Bailey",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "PR",
+      "player": "Zachariah Branch",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "KR",
+      "player": "Khalil Herbert",
+      "group": "Special Teams"
+     },
+     {
+      "slot": "LS",
+      "player": "Liam McCullough",
+      "group": "Special Teams"
+     }
+    ],
+    "second_string": [
+     {
+      "slot": "WR",
+      "player": "Jahan Dotson"
+     },
+     {
+      "slot": "LT",
+      "player": "Cameron Williams"
+     },
+     {
+      "slot": "LG",
+      "player": "Kyle Hinton"
+     },
+     {
+      "slot": "RG",
+      "player": "Andrew Vorhees"
+     },
+     {
+      "slot": "RT",
+      "player": "Ethan Onianwa"
+     },
+     {
+      "slot": "QB",
+      "player": "Jack Strand"
+     },
+     {
+      "slot": "TE",
+      "player": "Charlie Woerner"
+     },
+     {
+      "slot": "RB",
+      "player": "Brian Robinson Jr."
+     },
+     {
+      "slot": "LDE",
+      "player": "LaCale London"
+     },
+     {
+      "slot": "NT",
+      "player": "Anterio Thompson"
+     },
+     {
+      "slot": "RDE",
+      "player": "Zach Harrison"
+     },
+     {
+      "slot": "WLB",
+      "player": "Za'Darius Smith"
+     },
+     {
+      "slot": "LILB",
+      "player": "Josh Woods"
+     },
+     {
+      "slot": "RILB",
+      "player": "Brian Asamoah II"
+     },
+     {
+      "slot": "SLB",
+      "player": "Yasir Abdullah"
+     },
+     {
+      "slot": "LCB",
+      "player": "Mike Ford Jr."
+     },
+     {
+      "slot": "SS",
+      "player": "Jammie Robinson"
+     },
+     {
+      "slot": "FS",
+      "player": "Delarrin Turner-Yell"
+     },
+     {
+      "slot": "RCB",
+      "player": "Mike Hughes"
+     },
+     {
+      "slot": "NB",
+      "player": "Sydney Brown"
+     },
+     {
+      "slot": "PR",
+      "player": "Olamide Zaccheaus"
+     },
+     {
+      "slot": "KR",
+      "player": "Brian Robinson Jr."
+     }
+    ]
+   },
+   "injuries": {
+    "official_report": [],
+    "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
+    "espn_live": [
+     {
+      "player": "Billy Bowman Jr.",
+      "position": "CB",
+      "status": "Out",
+      "date": "2026-12-21T17:03Z",
+      "comment": "out",
+      "team": "ATL"
+     },
+     {
+      "player": "Bijan Robinson",
+      "position": "RB",
+      "status": "Questionable",
+      "date": "2026-12-21T18:22Z",
+      "comment": "Head coach Kevin Stefanski said Monday that \"there is nothing structurally wrong, nothing torn\" after Robinson left Sunday's win against the Commanders due to a knee injury, and the running back is co",
+      "team": "ATL"
+     },
+     {
+      "player": "Drake London",
+      "position": "WR",
+      "status": "Questionable",
+      "date": "2026-12-21T18:29Z",
+      "comment": "Head coach Kevin Stefanski said Monday that London is in the concussion protocol following Sunday's 22-21 win at Washington, Jeremy Fowler of ESPN.com reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "Brandon Dorlus",
+      "position": "DT",
+      "status": "Active",
+      "date": "2026-12-18T18:50Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Sydney Brown",
+      "position": "S",
+      "status": "Active",
+      "date": "2026-12-18T18:52Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Zach Harrison",
+      "position": "DE",
+      "status": "Active",
+      "date": "2026-12-18T18:53Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Cameron Thomas",
+      "position": "DE",
+      "status": "Active",
+      "date": "2026-12-18T18:54Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Kendal Daniels",
+      "position": "LB",
+      "status": "Active",
+      "date": "2026-12-18T22:48Z",
+      "comment": "Daniels (Achilles) does not have an injury designation for Sunday's game against the Commanders, Tori McElhaney of the Falcons' official site reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "C.J. Henderson",
+      "position": "CB",
+      "status": "Active",
+      "date": "2026-12-18T22:51Z",
+      "comment": "Henderson (knee) does not have an injury designation for Sunday's game against the Commanders, Tori McElhaney of the Falcons' official site reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "Khalil Herbert",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-20T03:04Z",
+      "comment": "Herbert will be the Falcons' third-string running back against the Commanders on Sunday after Brian Robinson (hamstring) was activated from injured reserve Saturday, per Will McFadden of the Falcons' ",
+      "team": "ATL"
+     },
+     {
+      "player": "Josh Woods",
+      "position": "LB",
+      "status": "Active",
+      "date": "2026-12-20T16:44Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "DeMarcco Hellams",
+      "position": "S",
+      "status": "Active",
+      "date": "2026-12-20T17:16Z",
+      "comment": "Hellams (foot) is active for Sunday's game against the Commanders, Tori McElhaney of the Falcons' official site reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "LaCale London",
+      "position": "DE",
+      "status": "Active",
+      "date": "2026-12-20T17:18Z",
+      "comment": "London (hip) is active for Sunday's game against the Commanders, Tori McElhaney of the Falcons' official site reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "Mike Ford Jr.",
+      "position": "CB",
+      "status": "Active",
+      "date": "2026-12-20T19:40Z",
+      "comment": "Ford (back) has been ruled out for the remainder of Sunday's game against the Commanders, Will McFadden of the Falcons' official site reports.",
+      "team": "ATL"
+     },
+     {
+      "player": "Andy Dalton",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-20T22:56Z",
+      "comment": "Dalton completed 24 of 37 passes for 309 yards and three touchdowns with one interception in Sunday's 22-21 win over the Commanders. He also threw a two-point conversion.",
+      "team": "ATL"
+     },
+     {
+      "player": "Brian Robinson Jr.",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-20T23:00Z",
+      "comment": "Robinson carried the ball 11 times for 36 yards and caught two of three targets for 12 yards in Sunday's 22-21 win over the Commanders.",
+      "team": "ATL"
+     },
+     {
+      "player": "Jahan Dotson",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-20T23:04Z",
+      "comment": "Dotson caught four of seven targets for 80 yards and a touchdown in Sunday's 22-21 win over the Commanders.",
+      "team": "ATL"
+     },
+     {
+      "player": "Zachariah Branch",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-20T23:13Z",
+      "comment": "Branch caught three of four targets for 81 yards and a touchdown in Sunday's 22-21 win over the Commanders.",
+      "team": "ATL"
+     },
+     {
+      "player": "Kyle Pitts Sr.",
+      "position": "TE",
+      "status": "Active",
+      "date": "2026-12-20T23:22Z",
+      "comment": "Pitts caught six of eight targets for 57 yards and a touchdown in Sunday's 22-21 win over the Commanders.",
+      "team": "ATL"
+     },
+     {
+      "player": "Robert Longerbeam",
+      "position": "CB",
+      "status": "Active",
+      "date": "2026-12-21T17:03Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Jam Miller",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-21T17:03Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Jack Strand",
+      "position": "QB",
+      "status": "Active",
+      "date": "2026-12-21T17:03Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Olamide Zaccheaus",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-21T17:03Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Cameron Williams",
+      "position": "OT",
+      "status": "Active",
+      "date": "2026-12-21T17:03Z",
+      "comment": "",
+      "team": "ATL"
+     },
+     {
+      "player": "Chris Blair",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-22T03:19Z",
+      "comment": "Blair caught two of four targets for 13 yards during Sunday's 22-21 win at Washington.",
+      "team": "ATL"
+     }
+    ],
+    "espn_live_status": "OK",
+    "espn_live_note": "ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.",
+    "note": "A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file."
+   },
+   "roster_moves": {
+    "window_weeks": 4,
+    "arrivals_from_other_teams": [],
+    "departures_to_other_teams": [],
+    "note": "From weekly roster snapshots: covers trades, waiver claims and signings of players who were on another roster. It does not say which kind of move it was."
+   }
+  }
+ },
+ "matchup": {
+  "TB_offense_vs_ATL_defense": {
+   "edges": [
+    {
+     "area": "wide receiver yards",
+     "is_rate": false,
+     "offense_value": 105.625,
+     "offense_rank": 30,
+     "defense_value": 133.25,
+     "defense_rank": 8,
+     "league_avg": 146.83984375,
+     "why": "TB offence ranks 30 of 32, ATL defence ranks 8 of 32 (1 = best at its own job)",
+     "edge": "ATL DEFENCE ADVANTAGE"
+    },
+    {
+     "area": "running back receiving yards",
+     "is_rate": false,
+     "offense_value": 42.125,
+     "offense_rank": 8,
+     "defense_value": 46.125,
+     "defense_rank": 30,
+     "league_avg": 33.09375,
+     "why": "TB offence ranks 8 of 32, ATL defence ranks 30 of 32 (1 = best at its own job)",
+     "edge": "TB OFFENCE ADVANTAGE"
+    },
+    {
+     "area": "running back rushing yards",
+     "is_rate": false,
+     "offense_value": 144.25,
+     "offense_rank": 2,
+     "defense_value": 127.25,
+     "defense_rank": 31,
+     "league_avg": 95.5234375,
+     "why": "TB offence ranks 2 of 32, ATL defence ranks 31 of 32 (1 = best at its own job)",
+     "edge": "TB OFFENCE ADVANTAGE"
+    },
+    {
+     "area": "explosive passes (20+)",
+     "is_rate": false,
+     "offense_value": 1.625,
+     "offense_rank": 31,
+     "defense_value": 3.125,
+     "defense_rank": 20,
+     "league_avg": 3.00390625,
+     "why": "TB offence ranks 31 of 32, ATL defence ranks 20 of 32 (1 = best at its own job)",
+     "edge": "TB OFFENCE WEAK SPOT"
+    },
+    {
+     "area": "explosive runs (15+)",
+     "is_rate": false,
+     "offense_value": 2.0,
+     "offense_rank": 1,
+     "defense_value": 1.75,
+     "defense_rank": 28,
+     "league_avg": 1.1953125,
+     "why": "TB offence ranks 1 of 32, ATL defence ranks 28 of 32 (1 = best at its own job)",
+     "edge": "TB OFFENCE ADVANTAGE"
+    },
+    {
+     "area": "passing yards",
+     "is_rate": false,
+     "offense_value": 190.5,
+     "offense_rank": 30,
+     "defense_value": 225.125,
+     "defense_rank": 12,
+     "league_avg": 233.8046875,
+     "why": "TB offence ranks 30 of 32, ATL defence ranks 12 of 32 (1 = best at its own job)",
+     "edge": "TB OFFENCE WEAK SPOT"
+    },
+    {
+     "area": "red-zone touchdowns",
+     "is_rate": true,
+     "offense_value": 0.6,
+     "offense_rank": 13,
+     "defense_value": 0.7272727272727273,
+     "defense_rank": 30,
+     "league_avg": 0.5788809110347402,
+     "why": "TB offence ranks 13 of 32, ATL defence ranks 30 of 32 (1 = best at its own job)",
+     "edge": "ATL DEFENCE WEAK SPOT"
+    },
+    {
+     "area": "sacks (pass protection vs pass rush)",
+     "is_rate": true,
+     "offense_value": 0.08921933085501858,
+     "offense_rank": 27,
+     "defense_value": 0.04878048780487805,
+     "defense_rank": 29,
+     "league_avg": 0.06977645077684438,
+     "why": "TB offence ranks 27 of 32, ATL defence ranks 29 of 32 (1 = best at its own job)",
+     "edge": "ATL DEFENCE WEAK SPOT"
+    }
+   ],
+   "player_baselines": {
+    "status": "BASELINE_RESEARCH_ONLY",
+    "method": "The player's own games in the window (recency-weighted mean; percentiles of his game log), scaled by half of the opponent's allowed-per-game deviation from league average for that position, capped at +/-15%. This is NOT the three-model consensus and has not been validated against prices. Injury replacements, role changes and game script are not applied: the analyst must adjust for them.",
+    "players": [
+     {
+      "player": "C.Otton",
+      "pos": "TE",
+      "target_share": 0.16055045871559634,
+      "receiving_yards": {
+       "games": 7,
+       "weighted_mean": 36.1,
+       "opponent_factor": 0.925,
+       "p5": 2.2,
+       "p10": 4.4,
+       "p15": 6.7,
+       "p20": 10.5,
+       "p25": 15.3,
+       "p50": 29.6,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 7,
+       "weighted_mean": 3.6,
+       "opponent_factor": 0.933,
+       "p5": 0.3,
+       "p10": 0.6,
+       "p15": 0.8,
+       "p20": 1.1,
+       "p25": 1.4,
+       "p50": 3.7,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 7,
+       "weighted_mean": 5.1,
+       "opponent_factor": 1.0,
+       "p5": 1.3,
+       "p10": 1.6,
+       "p15": 1.9,
+       "p20": 2.2,
+       "p25": 2.5,
+       "p50": 4.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "E.Egbuka",
+      "pos": "WR",
+      "target_share": 0.16055045871559634,
+      "receiving_yards": {
+       "games": 6,
+       "weighted_mean": 38.8,
+       "opponent_factor": 0.954,
+       "p5": 17.9,
+       "p10": 18.6,
+       "p15": 19.3,
+       "p20": 20.0,
+       "p25": 24.1,
+       "p50": 36.7,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 6,
+       "weighted_mean": 3.9,
+       "opponent_factor": 0.978,
+       "p5": 2.0,
+       "p10": 2.0,
+       "p15": 2.0,
+       "p20": 2.0,
+       "p25": 2.2,
+       "p50": 3.9,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 6,
+       "weighted_mean": 5.7,
+       "opponent_factor": 1.0,
+       "p5": 3.5,
+       "p10": 4.0,
+       "p15": 4.5,
+       "p20": 5.0,
+       "p25": 5.0,
+       "p50": 5.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "T.Hurst",
+      "pos": "WR",
+      "target_share": 0.1559633027522936,
+      "receiving_yards": {
+       "games": 8,
+       "weighted_mean": 32.8,
+       "opponent_factor": 0.954,
+       "p5": 0.0,
+       "p10": 0.0,
+       "p15": 0.0,
+       "p20": 0.0,
+       "p25": 0.0,
+       "p50": 31.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 8,
+       "weighted_mean": 2.6,
+       "opponent_factor": 0.978,
+       "p5": 0.0,
+       "p10": 0.0,
+       "p15": 0.0,
+       "p20": 0.0,
+       "p25": 0.0,
+       "p50": 2.4,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 8,
+       "weighted_mean": 4.7,
+       "opponent_factor": 1.0,
+       "p5": 1.0,
+       "p10": 1.0,
+       "p15": 1.0,
+       "p20": 1.0,
+       "p25": 1.0,
+       "p50": 4.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "C.Godwin",
+      "pos": "WR",
+      "target_share": 0.11926605504587157,
+      "receiving_yards": {
+       "games": 7,
+       "weighted_mean": 17.7,
+       "opponent_factor": 0.954,
+       "p5": 0.0,
+       "p10": 0.0,
+       "p15": 0.0,
+       "p20": 2.5,
+       "p25": 6.2,
+       "p50": 15.3,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 7,
+       "weighted_mean": 2.5,
+       "opponent_factor": 0.978,
+       "p5": 0.0,
+       "p10": 0.0,
+       "p15": 0.0,
+       "p20": 0.4,
+       "p25": 1.0,
+       "p50": 2.9,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 7,
+       "weighted_mean": 3.7,
+       "opponent_factor": 1.0,
+       "p5": 1.0,
+       "p10": 1.0,
+       "p15": 1.0,
+       "p20": 1.4,
+       "p25": 2.0,
+       "p50": 3.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "B.Irving",
+      "pos": "RB",
+      "target_share": 0.09174311926605505,
+      "receiving_yards": {
+       "games": 6,
+       "weighted_mean": 23.3,
+       "opponent_factor": 1.15,
+       "p5": 6.3,
+       "p10": 8.1,
+       "p15": 9.8,
+       "p20": 11.5,
+       "p25": 12.4,
+       "p50": 23.6,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 6,
+       "weighted_mean": 3.1,
+       "opponent_factor": 1.055,
+       "p5": 1.3,
+       "p10": 1.6,
+       "p15": 1.8,
+       "p20": 2.1,
+       "p25": 2.4,
+       "p50": 3.2,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 6,
+       "weighted_mean": 3.4,
+       "opponent_factor": 1.0,
+       "p5": 2.0,
+       "p10": 2.0,
+       "p15": 2.0,
+       "p20": 2.0,
+       "p25": 2.2,
+       "p50": 3.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "T.Johnson",
+      "pos": "WR",
+      "target_share": 0.0871559633027523,
+      "receiving_yards": {
+       "games": 6,
+       "weighted_mean": 25.6,
+       "opponent_factor": 0.954,
+       "p5": 13.8,
+       "p10": 14.3,
+       "p15": 14.8,
+       "p20": 15.3,
+       "p25": 15.5,
+       "p50": 19.1,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 6,
+       "weighted_mean": 1.8,
+       "opponent_factor": 0.978,
+       "p5": 1.2,
+       "p10": 1.5,
+       "p15": 1.7,
+       "p20": 2.0,
+       "p25": 2.0,
+       "p50": 2.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 6,
+       "weighted_mean": 3.1,
+       "opponent_factor": 1.0,
+       "p5": 2.0,
+       "p10": 2.0,
+       "p15": 2.0,
+       "p20": 2.0,
+       "p25": 2.2,
+       "p50": 3.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "B.Irving",
+      "pos": "RB",
+      "carry_share": 0.6188524590163934,
+      "rushing_yards": {
+       "games": 7,
+       "weighted_mean": 112.5,
+       "opponent_factor": 1.15,
+       "p5": 62.1,
+       "p10": 69.0,
+       "p15": 75.9,
+       "p20": 82.1,
+       "p25": 88.0,
+       "p50": 111.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "carries": {
+       "games": 7,
+       "weighted_mean": 21.3,
+       "opponent_factor": 1.0,
+       "p5": 15.6,
+       "p10": 16.2,
+       "p15": 16.8,
+       "p20": 17.2,
+       "p25": 17.5,
+       "p50": 20.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "K.Gainwell",
+      "pos": "RB",
+      "carry_share": 0.19672131147540983,
+      "rushing_yards": {
+       "games": 4,
+       "weighted_mean": 63.9,
+       "opponent_factor": 1.15,
+       "p5": 18.4,
+       "p10": 18.4,
+       "p15": 18.4,
+       "p20": 18.4,
+       "p25": 18.4,
+       "p50": 59.8,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "carries": {
+       "games": 4,
+       "weighted_mean": 10.6,
+       "opponent_factor": 1.0,
+       "p5": 4.2,
+       "p10": 4.3,
+       "p15": 4.5,
+       "p20": 4.6,
+       "p25": 4.8,
+       "p50": 9.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "S.Tucker",
+      "pos": "RB",
+      "carry_share": 0.13114754098360656,
+      "rushing_yards": {
+       "games": 3,
+       "weighted_mean": 70.0,
+       "opponent_factor": 1.15,
+       "p5": 30.8,
+       "p10": 34.0,
+       "p15": 37.3,
+       "p20": 40.5,
+       "p25": 43.7,
+       "p50": 59.8,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "carries": {
+       "games": 3,
+       "weighted_mean": 12.2,
+       "opponent_factor": 1.0,
+       "p5": 4.3,
+       "p10": 4.6,
+       "p15": 4.9,
+       "p20": 5.2,
+       "p25": 5.5,
+       "p50": 7.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "B.Mayfield",
+      "pos": "QB",
+      "passing_yards": {
+       "games": 8,
+       "weighted_mean": 200.8,
+       "opponent_factor": 0.981,
+       "p5": 22.0,
+       "p10": 44.0,
+       "p15": 67.9,
+       "p20": 103.2,
+       "p25": 138.6,
+       "p50": 206.6,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "pass_attempts": {
+       "games": 8,
+       "weighted_mean": 30.8,
+       "opponent_factor": 1.0,
+       "p5": 5.8,
+       "p10": 8.6,
+       "p15": 11.8,
+       "p20": 17.4,
+       "p25": 23.0,
+       "p50": 32.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     }
+    ]
+   },
+   "rain_adjusted": {
+    "status": "OK",
+    "rain_chance": 0.24,
+    "wind_mph": 10.0,
+    "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
+    "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
+    "team_passing": {
+     "dry": {
+      "attempts": 28.8,
+      "completion_pct": 0.639,
+      "completions": 18.4,
+      "yards": 190.5
+     },
+     "rain": {
+      "attempts": 27.5,
+      "completion_pct": 0.6,
+      "completions": 16.5,
+      "yards": 162.8
+     },
+     "forecast": {
+      "attempts": 28.5,
+      "completion_pct": 0.63,
+      "completions": 17.9,
+      "yards": 183.8
+     }
+    },
+    "receivers": [
+     {
+      "player": "C.Otton",
+      "pos": "TE",
+      "games": 7,
+      "target_share": 0.16055045871559634,
+      "dry": {
+       "targets": 5.0,
+       "catch_rate": 0.714,
+       "receptions": 3.6,
+       "yards_per_target": 7.09,
+       "yards": 35.4
+      },
+      "rain": {
+       "targets": 4.8,
+       "catch_rate": 0.665,
+       "receptions": 3.2,
+       "yards_per_target": 6.27,
+       "yards": 30.0
+      },
+      "forecast": {
+       "targets": 4.9,
+       "catch_rate": 0.703,
+       "receptions": 3.5,
+       "yards_per_target": 6.89,
+       "yards": 34.1
+      }
+     },
+     {
+      "player": "E.Egbuka",
+      "pos": "WR",
+      "games": 6,
+      "target_share": 0.16055045871559634,
+      "dry": {
+       "targets": 5.8,
+       "catch_rate": 0.686,
+       "receptions": 4.0,
+       "yards_per_target": 7.06,
+       "yards": 41.2
+      },
+      "rain": {
+       "targets": 5.6,
+       "catch_rate": 0.641,
+       "receptions": 3.6,
+       "yards_per_target": 6.26,
+       "yards": 34.9
+      },
+      "forecast": {
+       "targets": 5.8,
+       "catch_rate": 0.675,
+       "receptions": 3.9,
+       "yards_per_target": 6.87,
+       "yards": 39.6
+      }
+     },
+     {
+      "player": "T.Hurst",
+      "pos": "WR",
+      "games": 8,
+      "target_share": 0.1559633027522936,
+      "dry": {
+       "targets": 4.2,
+       "catch_rate": 0.559,
+       "receptions": 2.4,
+       "yards_per_target": 7.15,
+       "yards": 30.4
+      },
+      "rain": {
+       "targets": 4.1,
+       "catch_rate": 0.522,
+       "receptions": 2.1,
+       "yards_per_target": 6.34,
+       "yards": 25.8
+      },
+      "forecast": {
+       "targets": 4.2,
+       "catch_rate": 0.55,
+       "receptions": 2.3,
+       "yards_per_target": 6.95,
+       "yards": 29.2
+      }
+     },
+     {
+      "player": "C.Godwin",
+      "pos": "WR",
+      "games": 7,
+      "target_share": 0.11926605504587157,
+      "dry": {
+       "targets": 3.7,
+       "catch_rate": 0.692,
+       "receptions": 2.6,
+       "yards_per_target": 4.96,
+       "yards": 18.4
+      },
+      "rain": {
+       "targets": 3.6,
+       "catch_rate": 0.647,
+       "receptions": 2.3,
+       "yards_per_target": 4.4,
+       "yards": 15.6
+      },
+      "forecast": {
+       "targets": 3.7,
+       "catch_rate": 0.681,
+       "receptions": 2.5,
+       "yards_per_target": 4.83,
+       "yards": 17.7
+      }
+     },
+     {
+      "player": "B.Irving",
+      "pos": "RB",
+      "games": 6,
+      "target_share": 0.09174311926605505,
+      "dry": {
+       "targets": 3.3,
+       "catch_rate": 0.85,
+       "receptions": 2.8,
+       "yards_per_target": 6.0,
+       "yards": 20.0
+      },
+      "rain": {
+       "targets": 3.2,
+       "catch_rate": 0.817,
+       "receptions": 2.6,
+       "yards_per_target": 5.22,
+       "yards": 16.7
+      },
+      "forecast": {
+       "targets": 3.3,
+       "catch_rate": 0.842,
+       "receptions": 2.8,
+       "yards_per_target": 5.81,
+       "yards": 19.2
+      }
+     },
+     {
+      "player": "T.Johnson",
+      "pos": "WR",
+      "games": 6,
+      "target_share": 0.0871559633027523,
+      "dry": {
+       "targets": 3.2,
+       "catch_rate": 0.579,
+       "receptions": 1.8,
+       "yards_per_target": 9.42,
+       "yards": 29.8
+      },
+      "rain": {
+       "targets": 3.0,
+       "catch_rate": 0.541,
+       "receptions": 1.6,
+       "yards_per_target": 8.35,
+       "yards": 25.3
+      },
+      "forecast": {
+       "targets": 3.1,
+       "catch_rate": 0.57,
+       "receptions": 1.8,
+       "yards_per_target": 9.17,
+       "yards": 28.7
+      }
+     },
+     {
+      "player": "K.Gainwell",
+      "pos": "RB",
+      "games": 4,
+      "target_share": 0.05963302752293578,
+      "dry": {
+       "targets": 3.2,
+       "catch_rate": 0.846,
+       "receptions": 2.8,
+       "yards_per_target": 9.69,
+       "yards": 31.5
+      },
+      "rain": {
+       "targets": 3.1,
+       "catch_rate": 0.813,
+       "receptions": 2.5,
+       "yards_per_target": 8.44,
+       "yards": 26.2
+      },
+      "forecast": {
+       "targets": 3.2,
+       "catch_rate": 0.838,
+       "receptions": 2.7,
+       "yards_per_target": 9.39,
+       "yards": 30.2
+      }
+     },
+     {
+      "player": "J.McMillan",
+      "pos": "WR",
+      "games": 3,
+      "target_share": 0.05963302752293578,
+      "dry": {
+       "targets": 4.3,
+       "catch_rate": 0.385,
+       "receptions": 1.7,
+       "yards_per_target": 3.62,
+       "yards": 15.7
+      },
+      "rain": {
+       "targets": 4.1,
+       "catch_rate": 0.36,
+       "receptions": 1.5,
+       "yards_per_target": 3.21,
+       "yards": 13.3
+      },
+      "forecast": {
+       "targets": 4.3,
+       "catch_rate": 0.379,
+       "receptions": 1.6,
+       "yards_per_target": 3.52,
+       "yards": 15.1
+      }
+     },
+     {
+      "player": "B.Sharp",
+      "pos": "TE",
+      "games": 5,
+      "target_share": 0.045871559633027525,
+      "dry": {
+       "targets": 2.0,
+       "catch_rate": 0.7,
+       "receptions": 1.4,
+       "yards_per_target": 8.3,
+       "yards": 16.6
+      },
+      "rain": {
+       "targets": 1.9,
+       "catch_rate": 0.652,
+       "receptions": 1.2,
+       "yards_per_target": 7.34,
+       "yards": 14.0
+      },
+      "forecast": {
+       "targets": 2.0,
+       "catch_rate": 0.688,
+       "receptions": 1.4,
+       "yards_per_target": 8.07,
+       "yards": 16.0
+      }
+     }
+    ],
+    "listed_qb": {
+     "player": "B.Mayfield",
+     "attempts_in_window": 229,
+     "small_sample": false,
+     "dry": {
+      "completion_pct": 0.642,
+      "yards_per_attempt": 6.66
+     },
+     "rain": {
+      "completion_pct": 0.603,
+      "yards_per_attempt": 5.85
+     },
+     "forecast": {
+      "completion_pct": 0.633,
+      "yards_per_attempt": 6.46
+     }
+    }
+   }
+  },
+  "ATL_offense_vs_TB_defense": {
+   "edges": [
+    {
+     "area": "tight end yards",
+     "is_rate": false,
+     "offense_value": 42.5,
+     "offense_rank": 23,
+     "defense_value": 69.5,
+     "defense_rank": 28,
+     "league_avg": 53.83203125,
+     "why": "ATL offence ranks 23 of 32, TB defence ranks 28 of 32 (1 = best at its own job)",
+     "edge": "TB DEFENCE WEAK SPOT"
+    },
+    {
+     "area": "running back receiving yards",
+     "is_rate": false,
+     "offense_value": 45.375,
+     "offense_rank": 6,
+     "defense_value": 17.875,
+     "defense_rank": 1,
+     "league_avg": 33.09375,
+     "why": "ATL offence ranks 6 of 32, TB defence ranks 1 of 32 (1 = best at its own job)",
+     "edge": "TB DEFENCE STRENGTH"
+    },
+    {
+     "area": "explosive passes (20+)",
+     "is_rate": false,
+     "offense_value": 2.625,
+     "offense_rank": 23,
+     "defense_value": 2.75,
+     "defense_rank": 7,
+     "league_avg": 3.00390625,
+     "why": "ATL offence ranks 23 of 32, TB defence ranks 7 of 32 (1 = best at its own job)",
+     "edge": "TB DEFENCE ADVANTAGE"
+    },
+    {
+     "area": "points",
+     "is_rate": false,
+     "offense_value": 15.0,
+     "offense_rank": 31,
+     "defense_value": 23.125,
+     "defense_rank": 15,
+     "league_avg": 23.17578125,
+     "why": "ATL offence ranks 31 of 32, TB defence ranks 15 of 32 (1 = best at its own job)",
+     "edge": "ATL OFFENCE WEAK SPOT"
+    },
+    {
+     "area": "third-down conversions",
+     "is_rate": true,
+     "offense_value": 0.29411764705882354,
+     "offense_rank": 31,
+     "defense_value": 0.42391304347826086,
+     "defense_rank": 22,
+     "league_avg": 0.3960260469012207,
+     "why": "ATL offence ranks 31 of 32, TB defence ranks 22 of 32 (1 = best at its own job)",
+     "edge": "ATL OFFENCE WEAK SPOT"
+    },
+    {
+     "area": "sacks (pass protection vs pass rush)",
+     "is_rate": true,
+     "offense_value": 0.03436426116838488,
+     "offense_rank": 1,
+     "defense_value": 0.05947955390334572,
+     "defense_rank": 23,
+     "league_avg": 0.06977645077684438,
+     "why": "ATL offence ranks 1 of 32, TB defence ranks 23 of 32 (1 = best at its own job)",
+     "edge": "ATL OFFENCE ADVANTAGE"
+    },
+    {
+     "area": "pressure (sacks + hits)",
+     "is_rate": true,
+     "offense_value": 0.07216494845360824,
+     "offense_rank": 1,
+     "defense_value": 0.137546468401487,
+     "defense_rank": 24,
+     "league_avg": 0.15436050787221417,
+     "why": "ATL offence ranks 1 of 32, TB defence ranks 24 of 32 (1 = best at its own job)",
+     "edge": "ATL OFFENCE ADVANTAGE"
+    }
+   ],
+   "player_baselines": {
+    "status": "BASELINE_RESEARCH_ONLY",
+    "method": "The player's own games in the window (recency-weighted mean; percentiles of his game log), scaled by half of the opponent's allowed-per-game deviation from league average for that position, capped at +/-15%. This is NOT the three-model consensus and has not been validated against prices. Injury replacements, role changes and game script are not applied: the analyst must adjust for them.",
+    "players": [
+     {
+      "player": "D.London",
+      "pos": "WR",
+      "target_share": 0.25769230769230766,
+      "receiving_yards": {
+       "games": 8,
+       "weighted_mean": 74.5,
+       "opponent_factor": 1.025,
+       "p5": 2.9,
+       "p10": 5.7,
+       "p15": 11.2,
+       "p20": 32.0,
+       "p25": 52.8,
+       "p50": 79.9,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 8,
+       "weighted_mean": 4.7,
+       "opponent_factor": 0.927,
+       "p5": 0.3,
+       "p10": 0.6,
+       "p15": 1.1,
+       "p20": 2.4,
+       "p25": 3.7,
+       "p50": 5.6,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 8,
+       "weighted_mean": 8.3,
+       "opponent_factor": 1.0,
+       "p5": 2.4,
+       "p10": 3.8,
+       "p15": 5.0,
+       "p20": 5.4,
+       "p25": 5.8,
+       "p50": 10.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "K.Pitts",
+      "pos": "TE",
+      "target_share": 0.17692307692307693,
+      "receiving_yards": {
+       "games": 8,
+       "weighted_mean": 38.3,
+       "opponent_factor": 1.146,
+       "p5": 12.1,
+       "p10": 17.3,
+       "p15": 21.9,
+       "p20": 23.1,
+       "p25": 24.3,
+       "p50": 29.2,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 8,
+       "weighted_mean": 4.2,
+       "opponent_factor": 1.081,
+       "p5": 2.5,
+       "p10": 2.9,
+       "p15": 3.2,
+       "p20": 3.2,
+       "p25": 3.2,
+       "p50": 3.8,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 8,
+       "weighted_mean": 6.0,
+       "opponent_factor": 1.0,
+       "p5": 5.0,
+       "p10": 5.0,
+       "p15": 5.0,
+       "p20": 5.0,
+       "p25": 5.0,
+       "p50": 5.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "Bi.Robinson",
+      "pos": "RB",
+      "target_share": 0.14615384615384616,
+      "receiving_yards": {
+       "games": 8,
+       "weighted_mean": 29.9,
+       "opponent_factor": 0.85,
+       "p5": 1.8,
+       "p10": 3.6,
+       "p15": 5.8,
+       "p20": 10.9,
+       "p25": 15.9,
+       "p50": 29.3,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 8,
+       "weighted_mean": 3.2,
+       "opponent_factor": 0.88,
+       "p5": 0.6,
+       "p10": 1.2,
+       "p15": 1.8,
+       "p20": 2.1,
+       "p25": 2.4,
+       "p50": 3.1,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 8,
+       "weighted_mean": 4.8,
+       "opponent_factor": 1.0,
+       "p5": 1.4,
+       "p10": 1.7,
+       "p15": 2.0,
+       "p20": 2.4,
+       "p25": 2.8,
+       "p50": 4.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "J.Dotson",
+      "pos": "WR",
+      "target_share": 0.10384615384615385,
+      "receiving_yards": {
+       "games": 6,
+       "weighted_mean": 47.3,
+       "opponent_factor": 1.025,
+       "p5": 6.4,
+       "p10": 6.7,
+       "p15": 6.9,
+       "p20": 7.2,
+       "p25": 9.5,
+       "p50": 40.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "receptions": {
+       "games": 6,
+       "weighted_mean": 2.1,
+       "opponent_factor": 0.927,
+       "p5": 0.9,
+       "p10": 0.9,
+       "p15": 0.9,
+       "p20": 0.9,
+       "p25": 1.2,
+       "p50": 1.9,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "targets": {
+       "games": 6,
+       "weighted_mean": 4.7,
+       "opponent_factor": 1.0,
+       "p5": 2.2,
+       "p10": 2.5,
+       "p15": 2.8,
+       "p20": 3.0,
+       "p25": 3.2,
+       "p50": 4.5,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "Bi.Robinson",
+      "pos": "RB",
+      "carry_share": 0.7777777777777778,
+      "rushing_yards": {
+       "games": 8,
+       "weighted_mean": 70.4,
+       "opponent_factor": 1.004,
+       "p5": 22.7,
+       "p10": 27.2,
+       "p15": 32.7,
+       "p20": 44.0,
+       "p25": 55.2,
+       "p50": 69.8,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "carries": {
+       "games": 8,
+       "weighted_mean": 18.2,
+       "opponent_factor": 1.0,
+       "p5": 10.4,
+       "p10": 12.9,
+       "p15": 15.1,
+       "p20": 15.4,
+       "p25": 15.8,
+       "p50": 19.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     },
+     {
+      "player": "A.Dalton",
+      "pos": "QB",
+      "passing_yards": {
+       "games": 3,
+       "weighted_mean": 281.3,
+       "opponent_factor": 1.016,
+       "p5": 254.3,
+       "p10": 254.6,
+       "p15": 254.9,
+       "p20": 255.2,
+       "p25": 255.5,
+       "p50": 257.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      },
+      "pass_attempts": {
+       "games": 3,
+       "weighted_mean": 39.0,
+       "opponent_factor": 1.0,
+       "p5": 37.3,
+       "p10": 37.6,
+       "p15": 37.9,
+       "p20": 38.2,
+       "p25": 38.5,
+       "p50": 40.0,
+       "label_map": "p5 Floor, p10 Slight Edge, p15 MAIN, p20 Edge, p25 Pure Edge, p50 Median (PHASE_SCRIPT labels)"
+      }
+     }
+    ]
+   },
+   "rain_adjusted": {
+    "status": "OK",
+    "rain_chance": 0.24,
+    "wind_mph": 10.0,
+    "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
+    "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
+    "team_passing": {
+     "dry": {
+      "attempts": 33.9,
+      "completion_pct": 0.59,
+      "completions": 20.0,
+      "yards": 221.6
+     },
+     "rain": {
+      "attempts": 32.4,
+      "completion_pct": 0.555,
+      "completions": 18.0,
+      "yards": 189.4
+     },
+     "forecast": {
+      "attempts": 33.5,
+      "completion_pct": 0.582,
+      "completions": 19.5,
+      "yards": 213.9
+     }
+    },
+    "receivers": [
+     {
+      "player": "D.London",
+      "pos": "WR",
+      "games": 8,
+      "target_share": 0.25769230769230766,
+      "dry": {
+       "targets": 8.4,
+       "catch_rate": 0.612,
+       "receptions": 5.1,
+       "yards_per_target": 8.55,
+       "yards": 71.6
+      },
+      "rain": {
+       "targets": 8.0,
+       "catch_rate": 0.572,
+       "receptions": 4.6,
+       "yards_per_target": 7.58,
+       "yards": 60.8
+      },
+      "forecast": {
+       "targets": 8.3,
+       "catch_rate": 0.602,
+       "receptions": 5.0,
+       "yards_per_target": 8.32,
+       "yards": 69.0
+      }
+     },
+     {
+      "player": "K.Pitts",
+      "pos": "TE",
+      "games": 8,
+      "target_share": 0.17692307692307693,
+      "dry": {
+       "targets": 5.8,
+       "catch_rate": 0.652,
+       "receptions": 3.8,
+       "yards_per_target": 5.41,
+       "yards": 31.1
+      },
+      "rain": {
+       "targets": 5.5,
+       "catch_rate": 0.607,
+       "receptions": 3.3,
+       "yards_per_target": 4.79,
+       "yards": 26.3
+      },
+      "forecast": {
+       "targets": 5.7,
+       "catch_rate": 0.641,
+       "receptions": 3.6,
+       "yards_per_target": 5.26,
+       "yards": 29.9
+      }
+     },
+     {
+      "player": "Bi.Robinson",
+      "pos": "RB",
+      "games": 8,
+      "target_share": 0.14615384615384616,
+      "dry": {
+       "targets": 4.8,
+       "catch_rate": 0.763,
+       "receptions": 3.6,
+       "yards_per_target": 7.32,
+       "yards": 34.8
+      },
+      "rain": {
+       "targets": 4.5,
+       "catch_rate": 0.733,
+       "receptions": 3.3,
+       "yards_per_target": 6.37,
+       "yards": 28.9
+      },
+      "forecast": {
+       "targets": 4.7,
+       "catch_rate": 0.756,
+       "receptions": 3.6,
+       "yards_per_target": 7.09,
+       "yards": 33.3
+      }
+     },
+     {
+      "player": "J.Dotson",
+      "pos": "WR",
+      "games": 6,
+      "target_share": 0.10384615384615385,
+      "dry": {
+       "targets": 4.5,
+       "catch_rate": 0.481,
+       "receptions": 2.2,
+       "yards_per_target": 9.89,
+       "yards": 44.5
+      },
+      "rain": {
+       "targets": 4.3,
+       "catch_rate": 0.45,
+       "receptions": 1.9,
+       "yards_per_target": 8.77,
+       "yards": 37.8
+      },
+      "forecast": {
+       "targets": 4.5,
+       "catch_rate": 0.474,
+       "receptions": 2.1,
+       "yards_per_target": 9.62,
+       "yards": 42.8
+      }
+     },
+     {
+      "player": "Z.Branch",
+      "pos": "WR",
+      "games": 4,
+      "target_share": 0.06153846153846154,
+      "dry": {
+       "targets": 4.0,
+       "catch_rate": 0.562,
+       "receptions": 2.2,
+       "yards_per_target": 7.88,
+       "yards": 31.5
+      },
+      "rain": {
+       "targets": 3.8,
+       "catch_rate": 0.526,
+       "receptions": 2.0,
+       "yards_per_target": 6.98,
+       "yards": 26.7
+      },
+      "forecast": {
+       "targets": 4.0,
+       "catch_rate": 0.554,
+       "receptions": 2.2,
+       "yards_per_target": 7.66,
+       "yards": 30.3
+      }
+     },
+     {
+      "player": "C.Blair",
+      "pos": "WR",
+      "games": 5,
+      "target_share": 0.05384615384615385,
+      "dry": {
+       "targets": 2.8,
+       "catch_rate": 0.357,
+       "receptions": 1.0,
+       "yards_per_target": 4.14,
+       "yards": 11.6
+      },
+      "rain": {
+       "targets": 2.7,
+       "catch_rate": 0.334,
+       "receptions": 0.9,
+       "yards_per_target": 3.67,
+       "yards": 9.8
+      },
+      "forecast": {
+       "targets": 2.8,
+       "catch_rate": 0.352,
+       "receptions": 1.0,
+       "yards_per_target": 4.03,
+       "yards": 11.2
+      }
+     },
+     {
+      "player": "K.Herbert",
+      "pos": "RB",
+      "games": 6,
+      "target_share": 0.05384615384615385,
+      "dry": {
+       "targets": 2.3,
+       "catch_rate": 0.786,
+       "receptions": 1.8,
+       "yards_per_target": 5.64,
+       "yards": 13.2
+      },
+      "rain": {
+       "targets": 2.2,
+       "catch_rate": 0.755,
+       "receptions": 1.7,
+       "yards_per_target": 4.91,
+       "yards": 11.0
+      },
+      "forecast": {
+       "targets": 2.3,
+       "catch_rate": 0.778,
+       "receptions": 1.8,
+       "yards_per_target": 5.47,
+       "yards": 12.6
+      }
+     },
+     {
+      "player": "O.Zaccheaus",
+      "pos": "WR",
+      "games": 4,
+      "target_share": 0.038461538461538464,
+      "dry": {
+       "targets": 2.5,
+       "catch_rate": 0.4,
+       "receptions": 1.0,
+       "yards_per_target": 2.6,
+       "yards": 6.5
+      },
+      "rain": {
+       "targets": 2.4,
+       "catch_rate": 0.374,
+       "receptions": 0.9,
+       "yards_per_target": 2.31,
+       "yards": 5.5
+      },
+      "forecast": {
+       "targets": 2.5,
+       "catch_rate": 0.394,
+       "receptions": 1.0,
+       "yards_per_target": 2.53,
+       "yards": 6.3
+      }
+     },
+     {
+      "player": "A.Hooper",
+      "pos": "TE",
+      "games": 6,
+      "target_share": 0.03461538461538462,
+      "dry": {
+       "targets": 1.5,
+       "catch_rate": 0.667,
+       "receptions": 1.0,
+       "yards_per_target": 5.33,
+       "yards": 8.0
+      },
+      "rain": {
+       "targets": 1.4,
+       "catch_rate": 0.621,
+       "receptions": 0.9,
+       "yards_per_target": 4.72,
+       "yards": 6.8
+      },
+      "forecast": {
+       "targets": 1.5,
+       "catch_rate": 0.656,
+       "receptions": 1.0,
+       "yards_per_target": 5.19,
+       "yards": 7.7
+      }
+     }
+    ],
+    "listed_qb": {
+     "player": "A.Dalton",
+     "attempts_in_window": 118,
+     "small_sample": true,
+     "dry": {
+      "completion_pct": 0.593,
+      "yards_per_attempt": 6.88
+     },
+     "rain": {
+      "completion_pct": 0.557,
+      "yards_per_attempt": 6.05
+     },
+     "forecast": {
+      "completion_pct": 0.585,
+      "yards_per_attempt": 6.68
+     }
+    }
+   }
+  }
+ },
+ "team_projection": {
+  "status": "RESEARCH_ONLY_NOT_VALIDATED",
+  "engine": "core/period_engine_v0",
+  "trials": 20000,
+  "history_games": 496,
+  "includes_prior_season": true,
+  "samplers": {
+   "matchup_pair": {
+    "home_points": 21.8,
+    "away_points": 23.3,
+    "home_margin": -1.4,
+    "total": 45.1,
+    "home_win": 0.506,
+    "away_win": 0.492,
+    "total_p10_p50_p90": [
+     30.0,
+     44.0,
+     60.0
+    ],
+    "first_half": {
+     "home": 10.9,
+     "away": 11.3
+    },
+    "by_quarter": {
+     "q1": {
+      "home": 4.6,
+      "away": 4.3
+     },
+     "q2": {
+      "home": 6.2,
+      "away": 7.0
+     },
+     "q3": {
+      "home": 4.0,
+      "away": 5.9
+     },
+     "q4": {
+      "home": 6.7,
+      "away": 5.9
+     }
+    },
+    "home_covers_market_spread": 0.651,
+    "over_market_total": 0.58
+   },
+   "independent": {
+    "home_points": 19.9,
+    "away_points": 22.6,
+    "home_margin": -2.7,
+    "total": 42.5,
+    "home_win": 0.443,
+    "away_win": 0.556,
+    "total_p10_p50_p90": [
+     26.0,
+     43.0,
+     59.0
+    ],
+    "first_half": {
+     "home": 10.1,
+     "away": 11.2
+    },
+    "by_quarter": {
+     "q1": {
+      "home": 4.2,
+      "away": 3.4
+     },
+     "q2": {
+      "home": 5.9,
+      "away": 7.8
+     },
+     "q3": {
+      "home": 3.3,
+      "away": 6.3
+     },
+     "q4": {
+      "home": 6.4,
+      "away": 5.0
+     }
+    },
+    "home_covers_market_spread": 0.521,
+    "over_market_total": 0.52
+   }
+  },
+  "note": "Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information."
+ },
+ "sources": {
+  "games": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:45+00:00",
+   "sha256": "87a5102b215b5d54cc2f53617f884d747a1d45c7ae8405c70e8aa8e3d25ed8ad",
+   "bytes": 524570
+  },
+  "pbp": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:46+00:00",
+   "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
+   "bytes": 17783646
+  },
+  "rosters": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "sha256": "6c9fcdeff94931fbf02bdbad2142e43203d2cb3a76dc3c384303a5c078ff6bda",
+   "bytes": 856035
+  },
+  "injuries": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "sha256": "0bd033933ffd4edf2127c8d65cd1c81a0a039b9e83e7588ef114b5133965c8cd",
+   "bytes": 85098
+  },
+  "depth_charts": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "sha256": "6f4629ed77b0efc36755c74649621fce8d44bce6d0bc0cfcf909a4ae5219b033",
+   "bytes": 4094704
+  },
+  "snap_counts": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:48+00:00",
+   "sha256": "dceb0cb67dea79bb405b8f2e0eed24a68fd35c708d4194d333c9e49eceb0b38e",
+   "bytes": 198822
+  },
+  "ftn": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:49+00:00",
+   "sha256": "0320f638327364cbaf326d265fbe010cb9f57edc5c0ad3205f785b6d0c182307",
+   "bytes": 429175
+  },
+  "pfr_def": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:49+00:00",
+   "sha256": "d2e46b74e7a05030ac37596125f2d8a58cfb169dacd990d29043a8e4549f20c8",
+   "bytes": 125539
+  },
+  "pfr_rec": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "sha256": "398e8572a3bd2821f54d79bef7a4fb894a8d86d8159122ffb9892ab780b26a28",
+   "bytes": 42728
+  },
+  "pfr_rush": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "sha256": "6aab5cc3dbe082b1382c9ea16fd4885c1051de35609996544f8a36d9524986c9",
+   "bytes": 34836
+  },
+  "ngs_receiving": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "sha256": "8c2317a8d8b740eaf4f98583d81038c36f3f346b2e86c342ea158d1595b784b5",
+   "bytes": 1201272
+  },
+  "ngs_rushing": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:51+00:00",
+   "sha256": "084f2cd236410a1ce5e77e669cde27f9982fe5359594968929ae686b9d8afaee",
+   "bytes": 414268
+  },
+  "ngs_passing": {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
+   "status": "OK",
+   "retrieved_utc": "2026-12-22T11:33:51+00:00",
+   "sha256": "4c70969a2c90adbdb119699014b0a46a9af42b8ffa20b3f7a07e2a13b8cd5b1b",
+   "bytes": 781375
+  },
+  "espn_injuries": {
+   "status": "OK",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+   "retrieved_utc": "2026-12-22T11:33:53+00:00"
+  },
+  "nfl_savant": {
+   "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
+   "url": "https://nflsavant.com/"
+  },
+  "book_odds": {
+   "status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
+   "url": "https://the-odds-api.com (FanDuel, DraftKings, Hard Rock Bet, Caesars; Pinnacle reference)",
+   "retrieved_utc": null
+  }
+ },
+ "phase_ledger": [
+  {
+   "phase": 1,
+   "name": "Slate, schedule, venue",
+   "status": "AUTO",
+   "detail": "Schedule, kickoff, site, roof, surface, rest days, listed QBs."
+  },
+  {
+   "phase": 2,
+   "name": "Player identity and position",
+   "status": "AUTO",
+   "detail": "Positions from weekly rosters (GSIS IDs). Name-only joins are used for snap counts and PFR defenders."
+  },
+  {
+   "phase": 3,
+   "name": "Verified player game history",
+   "status": "AUTO",
+   "detail": "Per-game logs for QBs, receivers and rushers over the window, from play-by-play."
+  },
+  {
+   "phase": 4,
+   "name": "Role, snaps, routes, opportunity",
+   "status": "PARTIAL",
+   "detail": "Target share, air-yards share, carry share, red-zone looks, snap share. Routes run and route participation are NOT available."
+  },
+  {
+   "phase": 5,
+   "name": "Team offense/defense baselines",
+   "status": "AUTO",
+   "detail": "Allowed and produced tables with league ranks and game-by-game trends."
+  },
+  {
+   "phase": 6,
+   "name": "Opponent context and game script",
+   "status": "PARTIAL",
+   "detail": "Market spread/total, neutral pass rate, pace. The script call itself is the analyst's."
+  },
+  {
+   "phase": 7,
+   "name": "Coverage structure and shell",
+   "status": "PARTIAL",
+   "detail": "Blitz and play-action rates from FTN charting. Man/zone and shell are NOT in any free source here."
+  },
+  {
+   "phase": 8,
+   "name": "Defender assignment and explosive allowance",
+   "status": "PARTIAL",
+   "detail": "Per-defender targets/yards allowed (PFR) and explosive plays allowed. Who covers whom is NOT known."
+  },
+  {
+   "phase": 9,
+   "name": "QB pressure, blitz, scramble",
+   "status": "PARTIAL",
+   "detail": "Sack rate, sacks + QB hits rate (a floor on pressure), blitz rate, scrambles."
+  },
+  {
+   "phase": 10,
+   "name": "Offensive line, pass rush, coaching",
+   "status": "PARTIAL",
+   "detail": "Depth-chart line, pressure allowed, run yards by direction, pass-rush leaders. No line grades."
+  },
+  {
+   "phase": 11,
+   "name": "Injury and depth chart",
+   "status": "PARTIAL",
+   "detail": "Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures."
+  },
+  {
+   "phase": 12,
+   "name": "Weather, roof, travel",
+   "status": "AUTO",
+   "detail": "Roof, surface, rest days, site; National Weather Service kickoff forecast: OK."
+  },
+  {
+   "phase": 13,
+   "name": "Timestamped book prices",
+   "status": "PARTIAL",
+   "detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, no player props in this run. No FTN model, no true opening line."
+  },
+  {
+   "phase": 14,
+   "name": "Projection and simulation",
+   "status": "PARTIAL_RESEARCH_ONLY",
+   "detail": "Period-engine team scores; player baselines. Not the three-model consensus; not validated."
+  },
+  {
+   "phase": 15,
+   "name": "Final inactive pregame freeze",
+   "status": "PENDING",
+   "detail": "Inactives post about 90 minutes before kickoff. Re-run or check them by hand before any final call."
+  }
+ ],
+ "connectors": {
+  "checked_utc": "2026-12-22T11:33:53+00:00",
+  "sources": {
+   "ODDS_API_KEY": {
+    "provider": "The Odds API",
+    "used_for": "Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet",
+    "status": "KEY_PRESENT"
+   },
+   "NFL_BDL_API_KEY": {
+    "provider": "BallDontLie NFL",
+    "used_for": "second-source check of the slate (schedule and teams)",
+    "status": "KEY_PRESENT_REQUEST_FAILED: HTTPError"
+   },
+   "NFL_API_SPORTS_KEY": {
+    "provider": "API-Sports NFL",
+    "used_for": "access check only; not used in the packet",
+    "status": "KEY_PRESENT_REQUEST_FAILED: HTTPError"
+   }
+  },
+  "note": "Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here."
+ },
+ "coverage_map": {
+  "status": "OK",
+  "through_week": 15,
+  "pulled_utc": "2026-12-22T11:35+00:00",
+  "weight": 0,
+  "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "defenses": {
+   "ATL": {
+    "vs": "TB",
+    "zones": {
+     "behind_left": {
+      "yards_pg": 14.4,
+      "catches_pg": 2.3,
+      "rank": 26,
+      "vs_league": 1.094
+     },
+     "behind_middle": {
+      "yards_pg": 2.1,
+      "catches_pg": 0.2,
+      "rank": 26,
+      "vs_league": 1.065
+     },
+     "behind_right": {
+      "yards_pg": 17.1,
+      "catches_pg": 2.6,
+      "rank": 30,
+      "vs_league": 1.202
+     },
+     "short_left": {
+      "yards_pg": 43.9,
+      "catches_pg": 5.5,
+      "rank": 19,
+      "vs_league": 1.004
+     },
+     "short_middle": {
+      "yards_pg": 28.1,
+      "catches_pg": 2.7,
+      "rank": 4,
+      "vs_league": 0.843
+     },
+     "short_right": {
+      "yards_pg": 60.1,
+      "catches_pg": 6.4,
+      "rank": 28,
+      "vs_league": 1.166
+     },
+     "intermediate_left": {
+      "yards_pg": 18.0,
+      "catches_pg": 0.6,
+      "rank": 17,
+      "vs_league": 0.987
+     },
+     "intermediate_middle": {
+      "yards_pg": 10.3,
+      "catches_pg": 0.5,
+      "rank": 8,
+      "vs_league": 0.867
+     },
+     "intermediate_right": {
+      "yards_pg": 20.0,
+      "catches_pg": 0.9,
+      "rank": 20,
+      "vs_league": 1.035
+     },
+     "deep_left": {
+      "yards_pg": 4.8,
+      "catches_pg": 0.1,
+      "rank": 5,
+      "vs_league": 0.772
+     },
+     "deep_middle": {
+      "yards_pg": 12.7,
+      "catches_pg": 0.3,
+      "rank": 27,
+      "vs_league": 1.365
+     },
+     "deep_right": {
+      "yards_pg": 11.4,
+      "catches_pg": 0.3,
+      "rank": 16,
+      "vs_league": 0.976
+     }
+    },
+    "main_leaks": [
+     "A.J. Terrell Jr."
+    ],
+    "breakout": "Ted Hurst III",
+    "edge": "Emeka Egbuka",
+    "recent": {
+     "weeks": [
+      13,
+      14,
+      15
+     ],
+     "leaks": {
+      "short_right": 2
+     },
+     "findings": [
+      {
+       "week": 15,
+       "off": "WAS",
+       "kind": "run_over_expected",
+       "text": "Jacory Croskey-Merritt ran for 34 yards, 20 fewer than the blocking and defenders allowed for. 17% of the runs faced eight or more in the box.",
+       "n": 12,
+       "player": "Jacory Croskey-Merritt",
+       "size": -20.3,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "zone_leak",
+       "text": "ATL leaked short right: 96 yards on 9 targets, where 54 was normal for them.",
+       "n": 9,
+       "zone": "short_right",
+       "size": 42.4,
+       "seen_in": "play-by-play"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "open_not_paid",
+       "text": "Harold Fannin Jr. got open but was not paid: 5.3 yards of separation on 7 targets, only 45 yards against a 67 average.",
+       "n": 7,
+       "player": "Harold Fannin Jr.",
+       "pid": "00-0040663",
+       "size": 22.4,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "defender_attacked",
+       "text": "CLE went at AJ Terrell: 7 of 7 for 56 yards.",
+       "n": 7,
+       "player": "AJ Terrell",
+       "size": 56,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "defender_attacked",
+       "text": "CLE went at Xavier Watts: 6 of 6 for 50 yards.",
+       "n": 6,
+       "player": "Xavier Watts",
+       "size": 50,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "qb_accuracy",
+       "text": "Shedeur Sanders completed 19 points more than the throws called for, holding the ball 2.84 seconds.",
+       "n": 33,
+       "size": 19.0,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 14,
+       "off": "CLE",
+       "kind": "run_over_expected",
+       "text": "Raheim Sanders ran for 107 yards, 22 more than the blocking and defenders allowed for. 29% of the runs faced eight or more in the box.",
+       "n": 24,
+       "player": "Raheim Sanders",
+       "size": 22.1,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 13,
+       "off": "DET",
+       "kind": "zone_leak",
+       "text": "ATL leaked short right: 82 yards on 6 targets, where 52 was normal for them.",
+       "n": 6,
+       "zone": "short_right",
+       "size": 30.4,
+       "seen_in": "play-by-play"
+      },
+      {
+       "week": 13,
+       "off": "DET",
+       "kind": "open_not_paid",
+       "text": "Amon-Ra St. Brown got open but was not paid: 4.2 yards of separation on 9 targets, only 61 yards against a 84 average.",
+       "n": 9,
+       "player": "Amon-Ra St. Brown",
+       "pid": "00-0036963",
+       "size": 22.9,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 13,
+       "off": "DET",
+       "kind": "blitz",
+       "text": "-0.32 points a dropback for DET when ATL blitzed (12 plays), +0.46 when they did not (20).",
+       "n": 32,
+       "size": -0.77,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 13,
+       "off": "DET",
+       "kind": "play_action",
+       "text": "+0.47 points a dropback for DET on DET play action (13 plays), -0.04 on other dropbacks (19).",
+       "n": 32,
+       "size": 0.5,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 13,
+       "off": "DET",
+       "kind": "run_over_expected",
+       "text": "Jahmyr Gibbs ran for 34 yards, 23 fewer than the blocking and defenders allowed for. 6% of the runs faced eight or more in the box.",
+       "n": 17,
+       "player": "Jahmyr Gibbs",
+       "size": -23.0,
+       "seen_in": "Next Gen Stats"
+      }
+     ]
+    }
+   },
+   "TB": {
+    "vs": "ATL",
+    "zones": {
+     "behind_left": {
+      "yards_pg": 10.5,
+      "catches_pg": 2.6,
+      "rank": 9,
+      "vs_league": 0.943
+     },
+     "behind_middle": {
+      "yards_pg": 1.9,
+      "catches_pg": 0.3,
+      "rank": 22,
+      "vs_league": 1.041
+     },
+     "behind_right": {
+      "yards_pg": 13.6,
+      "catches_pg": 2.1,
+      "rank": 24,
+      "vs_league": 1.064
+     },
+     "short_left": {
+      "yards_pg": 42.2,
+      "catches_pg": 4.4,
+      "rank": 16,
+      "vs_league": 0.979
+     },
+     "short_middle": {
+      "yards_pg": 37.5,
+      "catches_pg": 3.4,
+      "rank": 16,
+      "vs_league": 1.005
+     },
+     "short_right": {
+      "yards_pg": 46.1,
+      "catches_pg": 5.1,
+      "rank": 14,
+      "vs_league": 0.97
+     },
+     "intermediate_left": {
+      "yards_pg": 34.0,
+      "catches_pg": 1.4,
+      "rank": 32,
+      "vs_league": 1.461
+     },
+     "intermediate_middle": {
+      "yards_pg": 12.2,
+      "catches_pg": 0.4,
+      "rank": 12,
+      "vs_league": 0.936
+     },
+     "intermediate_right": {
+      "yards_pg": 12.7,
+      "catches_pg": 0.5,
+      "rank": 7,
+      "vs_league": 0.822
+     },
+     "deep_left": {
+      "yards_pg": 5.1,
+      "catches_pg": 0.1,
+      "rank": 7,
+      "vs_league": 0.785
+     },
+     "deep_middle": {
+      "yards_pg": 15.7,
+      "catches_pg": 0.3,
+      "rank": 31,
+      "vs_league": 1.532
+     },
+     "deep_right": {
+      "yards_pg": 8.3,
+      "catches_pg": 0.2,
+      "rank": 9,
+      "vs_league": 0.852
+     }
+    },
+    "main_leaks": [
+     "Jacob Parrish"
+    ],
+    "breakout": "Zachariah Branch",
+    "edge": "Kyle Pitts Sr.",
+    "recent": {
+     "weeks": [
+      13,
+      14,
+      15
+     ],
+     "leaks": {
+      "intermediate_left": 1,
+      "behind_right": 1
+     },
+     "findings": [
+      {
+       "week": 15,
+       "off": "NO",
+       "kind": "zone_leak",
+       "text": "TB leaked behind the line right: 53 yards on 6 targets, where 11 was normal for them.",
+       "n": 6,
+       "zone": "behind_right",
+       "size": 42.1,
+       "seen_in": "play-by-play"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "zone_leak",
+       "text": "TB leaked intermediate left: 92 yards on 3 targets, where 28 was normal for them.",
+       "n": 3,
+       "zone": "intermediate_left",
+       "size": 63.5,
+       "seen_in": "play-by-play"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "left_on_field",
+       "text": "28 air yards of catchable balls to Zay Flowers hit the ground, with 2 drops.",
+       "n": 9,
+       "player": "Zay Flowers",
+       "pid": "00-0039064",
+       "size": 28,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "left_on_field",
+       "text": "39 air yards of catchable balls to Devontez Walker hit the ground.",
+       "n": 3,
+       "player": "Devontez Walker",
+       "pid": "00-0039792",
+       "size": 39,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "defender_attacked",
+       "text": "BAL went at Jacob Parrish: 3 of 5 for 112 yards, 1 TD.",
+       "n": 5,
+       "player": "Jacob Parrish",
+       "size": 112,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "defender_attacked",
+       "text": "BAL went at Tykee Smith: 2 of 6 for 72 yards.",
+       "n": 6,
+       "player": "Tykee Smith",
+       "size": 72,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "play_action",
+       "text": "+0.25 points a dropback for BAL on BAL play action (10 plays), -0.20 on other dropbacks (20).",
+       "n": 30,
+       "size": 0.45,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 14,
+       "off": "BAL",
+       "kind": "run_over_expected",
+       "text": "Derrick Henry ran for 26 yards, 23 fewer than the blocking and defenders allowed for. 53% of the runs faced eight or more in the box.",
+       "n": 15,
+       "player": "Derrick Henry",
+       "size": -23.2,
+       "seen_in": "Next Gen Stats"
+      },
+      {
+       "week": 13,
+       "off": "LAC",
+       "kind": "left_on_field",
+       "text": "36 air yards of catchable balls to Keaton Mitchell hit the ground.",
+       "n": 4,
+       "player": "Keaton Mitchell",
+       "pid": "00-0038454",
+       "size": 36,
+       "seen_in": "FTN charting"
+      },
+      {
+       "week": 13,
+       "off": "LAC",
+       "kind": "defender_attacked",
+       "text": "LAC went at Jacob Parrish: 5 of 7 for 84 yards.",
+       "n": 7,
+       "player": "Jacob Parrish",
+       "size": 84,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 13,
+       "off": "LAC",
+       "kind": "run_over_expected",
+       "text": "Omarion Hampton ran for 49 yards, 28 fewer than the blocking and defenders allowed for. 56% of the runs faced eight or more in the box.",
+       "n": 16,
+       "player": "Omarion Hampton",
+       "size": -27.7,
+       "seen_in": "Next Gen Stats"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
