@@ -1,14 +1,14 @@
 # 2026_16_HOU_PHI: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
-The map has Tanner McKee at quarterback for PHI, but Joe Milton III threw the most passes in their last game and the schedule file lists Joe Milton III. ESPN on 2026-12-20: McKee is likely to start Thursday against the Texans with Joe Milton (ankle) not expected to be available, Mike Garafolo of NFL Network reports.
+The map has Tanner McKee at quarterback for PHI, but Joe Milton III threw the most passes in their last game and the schedule file lists Joe Milton III. ESPN on 2026-12-22: Eagles head coach Nick Sirianni said Tuesday in his appearance on SportsRadio 94WIP that McKee will start at quarterback in Thursday's game versus the Texans,
 
 ## Philadelphia Eagles defense vs Houston Texans offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 178.6 yards (31), 12.9 catches (28); TE 44.8 yards (7), 4.2 catches (3); RB 20.4 yards (1), 3.4 catches (1). Slot 8.8 yards per target (19), outside 9.3 (22). Pass 243.9 (23), rush 132.2 (29).
+Allowed per game: WR 178.6 yards (31), 12.9 catches (28); TE 44.8 yards (7), 4.2 catches (3); RB 20.4 yards (1), 3.4 catches (1). Slot 8.8 yards per target (20), outside 9.1 (20). Pass 243.9 (23), rush 132.2 (29).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 |---|---|---|---|
 | 15 | SEA | 53 yards, 6 of 9 | Jaxon Smith-Njigba (WR1) 65 yards; Cooper Kupp (WR96) 46 yards |
 | 14 | IND | 54 yards, 2 of 5, 1 TD | Laquon Treadwell (WR104) 56 yards; Quez Watkins (WR) 41 yards |
-| 13 | ARI | 56 yards, 3 of 4 | Harrison Wallace III (WR29) 114 yards; Reggie Virgil (WR40) 114 yards |
+| 13 | ARI | 56 yards, 3 of 4 | Reggie Virgil (WR40) 114 yards; Harrison Wallace III (WR29) 114 yards |
 | 11 | PIT | 16 yards, 2 of 5 | Max Hurleman (WR) 61 yards; Roman Wilson (WR80) 43 yards |
 | 9 | NYG | 7 yards, 2 of 4 | Darnell Mooney (WR107) 54 yards; Malik Nabers (WR18) 43 yards |
 | 8 | WAS | 65 yards, 3 of 6 | Treylon Burks (WR72) 81 yards; Antonio Williams (WR51) 54 yards |
@@ -100,7 +100,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### C.J. Stroud, last 7 games (measured)
 
 Games: 2026_15_JAX_HOU, 2026_14_HOU_WAS, 2026_13_HOU_PIT, 2026_12_BAL_HOU, 2026_11_IND_HOU, 2026_10_HOU_CLE, 2026_09_HOU_LAC. 172 of 274 for 1858 yards, 16 TD, 7 INT, 15 sacks, +0.05 EPA a dropback. Time to throw 2.85 seconds, completions +0.2 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.19 EPA on 84; not blitzed +0.07 EPA on 159; play action +0.18 EPA on 47; no play action +0.09 EPA on 196.
+Splits (FTN): blitzed +0.07 EPA on 100; not blitzed +0.04 EPA on 189; play action +0.16 EPA on 56; no play action +0.02 EPA on 233.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | PHI yards allowed a game | PHI rank |
 |---|---|---|---|---|---|---|---|---|
@@ -135,13 +135,13 @@ Splits (FTN): blitzed +0.19 EPA on 84; not blitzed +0.07 EPA on 159; play action
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs SEA: PHI leaked short middle: 72 yards on 6 targets, where 44 was normal for them. (play-by-play)
+- Week 15 vs SEA: 43 air yards of catchable balls to Cooper Kupp hit the ground. (FTN charting)
 - Week 15 vs SEA: SEA went at Quinyon Mitchell: 6 of 9 for 53 yards. (PFR charting)
 - Week 15 vs SEA: Sam Darnold completed 8 points more than the throws called for, holding the ball 2.98 seconds. (Next Gen Stats)
 - Week 14 vs IND: Anthony Gould got open but was not paid: 5.1 yards of separation on 5 targets, only 24 yards against a 31 average. (Next Gen Stats)
 - Week 14 vs IND: IND went at Quinyon Mitchell: 2 of 5 for 54 yards, 1 TD. (PFR charting)
 - Week 14 vs IND: +0.84 points a dropback for IND when PHI blitzed (12 plays), -0.08 when they did not (24). (FTN charting)
 - Week 14 vs IND: +0.61 points a dropback for IND with IND motion before the snap (26 plays), -0.77 without it (10). (FTN charting)
-- Week 14 vs IND: Jonathan Taylor ran for 107 yards, 31 fewer than the blocking and defenders allowed for. 19% of the runs faced eight or more in the box. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -149,7 +149,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 157.9 yards (24), 10.6 catches (12); TE 47.4 yards (12), 4.4 catches (7); RB 23.1 yards (4), 4.4 catches (18). Slot 7.2 yards per target (3), outside 10.8 (32). Pass 228.4 (10), rush 111.9 (13).
+Allowed per game: WR 157.9 yards (24), 10.6 catches (12); TE 47.4 yards (12), 4.4 catches (7); RB 23.1 yards (4), 4.4 catches (18). Slot 7.0 yards per target (3), outside 10.3 (32). Pass 228.4 (10), rush 111.9 (13).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -298,12 +298,13 @@ Splits (FTN): blitzed -0.11 EPA on 51; not blitzed -0.17 EPA on 116; play action
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs JAX: Parker Washington got open but was not paid: 4.3 yards of separation on 8 targets, only 33 yards against a 77 average. (Next Gen Stats)
+- Week 15 vs JAX: -0.97 points a dropback for JAX when HOU blitzed (13 plays), +0.36 when they did not (12). (FTN charting)
+- Week 15 vs JAX: -0.56 points a dropback for JAX with JAX motion before the snap (14 plays), -0.05 without it (11). (FTN charting)
 - Week 15 vs JAX: Quinn Ewers completed 16 points fewer than the throws called for, holding the ball 2.33 seconds. (Next Gen Stats)
 - Week 14 vs WAS: Stefon Diggs got open but was not paid: 3.9 yards of separation on 5 targets, only 48 yards against a 52 average. (Next Gen Stats)
 - Week 14 vs WAS: +0.17 points a dropback for WAS when HOU blitzed (9 plays), -0.31 when they did not (16). (FTN charting)
 - Week 14 vs WAS: Jacory Croskey-Merritt ran for 130 yards, 68 more than the blocking and defenders allowed for. 47% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 13 vs PIT: PIT went at Henry To'oTo'o: 4 of 5 for 82 yards. (PFR charting)
-- Week 13 vs PIT: PIT went at Derek Stingley Jr.: 5 of 8 for 74 yards, 1 TD. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

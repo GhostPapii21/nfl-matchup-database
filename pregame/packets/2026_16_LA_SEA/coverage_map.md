@@ -1,12 +1,12 @@
 # 2026_16_LA_SEA: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Seattle Seahawks defense vs Los Angeles Rams offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 107.2 yards (1), 9.3 catches (2); TE 46.1 yards (9), 5.3 catches (17); RB 26.6 yards (7), 4.4 catches (18). Slot 4.4 yards per target (1), outside 7.5 (4). Pass 180.0 (1), rush 91.1 (4).
+Allowed per game: WR 107.2 yards (1), 9.3 catches (2); TE 46.1 yards (9), 5.3 catches (17); RB 26.6 yards (7), 4.4 catches (18). Slot 5.7 yards per target (1), outside 7.6 (5). Pass 180.0 (1), rush 91.1 (4).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
 | 15 | PHI | 66 yards, 5 of 5 | Eli Stowers (TE45) 38 yards; Saquon Barkley (RB75) 19 yards |
-| 14 | NYG | 62 yards, 5 of 7, 1 TD | Isaiah Likely (TE5) 66 yards; Cam Skattebo (RB34) 7 yards |
+| 14 | NYG | 62 yards, 5 of 7, 1 TD | Isaiah Likely (TE5) 66 yards; Tyrone Tracy Jr. (RB39) 7 yards |
 | 13 | DAL | 0 yards, 0 of 0 | Brevyn Spann-Ford (TE47) 25 yards; Luke Schoonmaker (TE68) 19 yards |
 | 12 | SF | 89 yards, 6 of 9 | George Kittle (TE6) 55 yards; Christian McCaffrey (RB2) 26 yards |
 | 10 | LV | 31 yards, 5 of 6 | Ashton Jeanty (RB1) 46 yards; Brock Bowers (TE1) 18 yards |
@@ -82,7 +82,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
 | 15 | PHI | 105 yards, 3 of 3, 1 TD | DeVonta Smith (WR14) 99 yards; Makai Lemon (WR73) 64 yards |
-| 14 | NYG | 0 yards, 0 of 2 | Malik Nabers (WR18) 66 yards; Isaiah Likely (TE5) 66 yards |
+| 14 | NYG | 0 yards, 0 of 2 | Isaiah Likely (TE5) 66 yards; Malik Nabers (WR18) 66 yards |
 | 13 | DAL | 21 yards, 1 of 1 | CeeDee Lamb (WR3) 99 yards; Ryan Flournoy (WR57) 33 yards |
 | 12 | SF | 49 yards, 3 of 5, 1 TD | Deebo Samuel Sr. (WR49) 87 yards; George Kittle (TE6) 55 yards |
 | 10 | LV | 25 yards, 2 of 3 | Cody White (WR133) 22 yards; Brock Bowers (TE1) 18 yards |
@@ -120,7 +120,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Matthew Stafford, last 7 games (measured)
 
 Games: 2026_15_DAL_LA, 2026_14_LA_SF, 2026_13_KC_LA, 2026_12_GB_LA, 2026_10_LA_ARI, 2026_09_LA_WAS, 2026_08_LAC_LA. 135 of 200 for 1316 yards, 8 TD, 6 INT, 12 sacks, +0.02 EPA a dropback. Time to throw 2.73 seconds, completions -1.2 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.02 EPA on 57; not blitzed -0.01 EPA on 127; play action +0.03 EPA on 45; no play action -0.03 EPA on 139.
+Splits (FTN): blitzed +0.07 EPA on 68; not blitzed -0.01 EPA on 144; play action +0.05 EPA on 60; no play action +0.00 EPA on 152.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | SEA yards allowed a game | SEA rank |
 |---|---|---|---|---|---|---|---|---|
@@ -155,12 +155,12 @@ Leaked well past normal more than once: no zone.
 
 - Week 15 vs PHI: SEA leaked short middle: 126 yards on 6 targets, where 32 was normal for them. (play-by-play)
 - Week 15 vs PHI: PHI went at Ernest Jones: 5 of 5 for 66 yards. (PFR charting)
+- Week 15 vs PHI: +1.48 points a dropback for PHI when SEA blitzed (8 plays), -0.02 when they did not (27). (FTN charting)
 - Week 14 vs NYG: NYG went at Josh Jobe: 6 of 10 for 72 yards. (PFR charting)
 - Week 14 vs NYG: NYG went at Ernest Jones: 5 of 7 for 62 yards, 1 TD. (PFR charting)
 - Week 14 vs NYG: -0.79 points a dropback for NYG when SEA blitzed (8 plays), -0.03 when they did not (30). (FTN charting)
 - Week 14 vs NYG: -0.61 points a dropback for NYG with NYG motion before the snap (14 plays), +0.06 without it (24). (FTN charting)
 - Week 14 vs NYG: J.J. McCarthy completed 9 points fewer than the throws called for, holding the ball 3.14 seconds. (Next Gen Stats)
-- Week 13 vs DAL: SEA leaked intermediate left: 88 yards on 3 targets, where 10 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -168,7 +168,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 123.9 yards (4), 9.6 catches (4); TE 41.1 yards (3), 4.6 catches (10); RB 42.2 yards (31), 4.9 catches (25). Slot 8.6 yards per target (17), outside 7.7 (9). Pass 207.2 (4), rush 98.2 (7).
+Allowed per game: WR 123.9 yards (4), 9.6 catches (4); TE 41.1 yards (3), 4.6 catches (10); RB 42.2 yards (31), 4.9 catches (25). Slot 8.3 yards per target (15), outside 7.7 (7). Pass 207.2 (4), rush 98.2 (7).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 8 | LAC | 47 yards, 3 of 3 | Ladd McConkey (WR36) 86 yards; Oronde Gadsden II (TE53) 52 yards |
 | 7 | LV | 39 yards, 5 of 5, 1 TD | Tre Tucker (WR38) 103 yards; Brock Bowers (TE1) 73 yards |
 | 6 | ARI | 0 yards, 0 of 0 | Trey McBride (TE2) 53 yards; Kendrick Bourne (WR68) 47 yards |
-| 5 | BUF | 26 yards, 1 of 1 | Khalil Shakir (WR28) 80 yards; Dalton Kincaid (TE8) 7 yards |
+| 5 | BUF | 26 yards, 1 of 1 | Khalil Shakir (WR28) 80 yards; Keon Coleman (WR90) 7 yards |
 | 4 | PHI | 0 yards, 0 of 2 | Darius Cooper (WR92) 33 yards; Makai Lemon (WR73) 27 yards |
 
 **Quentin Lake (NB)**
@@ -263,7 +263,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Sam Darnold, last 7 games (measured)
 
 Games: 2026_15_SEA_PHI, 2026_14_NYG_SEA, 2026_13_DAL_SEA, 2026_12_SEA_SF, 2026_08_CHI_SEA, 2026_07_KC_SEA, 2026_06_SEA_DEN. 128 of 197 for 1526 yards, 12 TD, 6 INT, 22 sacks, +0.10 EPA a dropback. Time to throw 2.79 seconds, completions +2.1 points against expected (Next Gen Stats, 6 games).
-Splits (FTN): blitzed +0.19 EPA on 69; not blitzed +0.06 EPA on 150; play action +0.08 EPA on 38; no play action +0.11 EPA on 181.
+Splits (FTN): blitzed +0.20 EPA on 78; not blitzed +0.05 EPA on 141; play action +0.09 EPA on 52; no play action +0.10 EPA on 167.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | LA yards allowed a game | LA rank |
 |---|---|---|---|---|---|---|---|---|
@@ -298,13 +298,13 @@ Splits (FTN): blitzed +0.19 EPA on 69; not blitzed +0.06 EPA on 150; play action
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs DAL: LA leaked deep left: 41 yards on 3 targets, where 5 was normal for them. (play-by-play)
+- Week 15 vs DAL: 33 air yards of catchable balls to George Pickens hit the ground. (FTN charting)
 - Week 15 vs DAL: Ryan Flournoy got open but was not paid: 4.0 yards of separation on 6 targets, only 32 yards against a 36 average. (Next Gen Stats)
+- Week 15 vs DAL: +0.42 points a dropback for DAL on DAL play action (9 plays), +0.04 on other dropbacks (23). (FTN charting)
 - Week 14 vs SF: SF went at Kamren Curl: 7 of 7 for 132 yards, 1 TD. (PFR charting)
 - Week 14 vs SF: -0.01 points a dropback for SF when LA blitzed (12 plays), +0.38 when they did not (21). (FTN charting)
 - Week 14 vs SF: Brock Purdy completed 9 points more than the throws called for, holding the ball 2.98 seconds. (Next Gen Stats)
 - Week 13 vs KC: LA leaked behind the line left: 50 yards on 5 targets, where 10 was normal for them. (play-by-play)
-- Week 13 vs KC: LA leaked behind the line right: 47 yards on 5 targets, where 17 was normal for them. (play-by-play)
-- Week 13 vs KC: LA leaked short middle: 62 yards on 7 targets, where 35 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

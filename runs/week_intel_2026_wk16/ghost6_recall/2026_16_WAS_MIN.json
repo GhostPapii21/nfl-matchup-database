@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -30,8 +30,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -57,7 +57,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -68,10 +68,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the MIN defense, weeks 13, 14, 15: leaked more than once short middle (2 of 3).",
    "numeric_weight": 0,
-   "rid": "31de40b8513d772ad854fec0b1829ebf97b603773d428a120252707cecf8bbf2",
+   "rid": "98a4efcb45d6b82a77f718ea6a1640441e0bfbbd817f0ccb802c24f51ca044b1",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs DET: Jahmyr Gibbs ran for 133 yards, 62 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. wk14 vs NE: -0.48 points a dropback for NE with NE motion before the snap (18 plays), -0.13 without it (19). wk14 vs NE: Tommy DeVito completed 14 points fewer than the throws called for, holding the ball 2.93 seconds. wk13 vs CAR: 34 air yards of catchable balls to Tetairoa McMillan hit the ground, with 2 drops.",
+   "supporting_evidence": "wk15 vs DET: +0.17 points a dropback for DET when MIN blitzed (19 plays), -0.23 when they did not (8). wk15 vs DET: -0.11 points a dropback for DET with DET motion before the snap (18 plays), +0.37 without it (9). wk15 vs DET: Jahmyr Gibbs ran for 133 yards, 62 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. wk14 vs NE: -0.48 points a dropback for NE with NE motion before the snap (18 plays), -0.13 without it (19).",
    "teams": [
     "MIN"
    ],
@@ -79,7 +79,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -90,10 +90,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the WAS defense, weeks 13, 14, 15: leaked more than once short right (2 of 3), deep left (2 of 3).",
    "numeric_weight": 0,
-   "rid": "874d37d790a1e944a1943a8f1ed82b80ab48c9a663caf75d1353db206e277f15",
+   "rid": "0eb82e7c8600758faac80b20108512316a7bebbb87772cf49555f058ed50a640",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs HOU: HOU went at Amik Robertson: 9 of 14 for 75 yards. wk14 vs HOU: HOU went at Trey Amos: 4 of 7 for 64 yards. wk14 vs HOU: HOU gained 4.3 yards a carry against six or fewer in the box (13 runs) and 1.1 against more (12). wk13 vs TEN: TEN went at Jeremy Reaves: 4 of 5 for 141 yards, 1 TD.",
+   "supporting_evidence": "wk15 vs ATL: -0.21 points a dropback for ATL on ATL play action (8 plays), +0.14 on other dropbacks (32). wk14 vs HOU: HOU went at Amik Robertson: 9 of 14 for 75 yards. wk14 vs HOU: HOU went at Trey Amos: 4 of 7 for 64 yards. wk14 vs HOU: HOU gained 4.3 yards a carry against six or fewer in the box (13 runs) and 1.1 against more (12).",
    "teams": [
     "WAS"
    ],
@@ -1663,7 +1663,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "5441449011e45bbbda95ab738d4bd80ce56e426c23829f95409cb1883f8e2bb3",
+ "receipt_id": "09a02d6118d5a4c203878961fe1438947cd9528075e1a78f0f72813ef6c613f9",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "saturday",
@@ -1672,5 +1672,5 @@
   "WAS",
   "MIN"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

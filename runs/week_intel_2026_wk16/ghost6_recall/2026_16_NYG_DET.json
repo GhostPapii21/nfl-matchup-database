@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the DET defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "6c3b89208e1fb09be8792795977bba8988a06f32fc8b1a6ef0fc3f2e4e3bd4eb",
+   "rid": "90d6d9665280c8fd59d4da0a6689c7e8b73674f2ba0c7e4e0af830bba4fede64",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs MIN: Kirk Cousins completed 12 points more than the throws called for, holding the ball 2.88 seconds. wk14 vs TEN: Xavier Restrepo got open but was not paid: 4.9 yards of separation on 5 targets, only 19 yards against a 23 average. wk14 vs TEN: TEN went at Roger McCreary: 9 of 12 for 110 yards, 1 TD. wk14 vs TEN: TEN went at Andre Cisco: 5 of 7 for 67 yards.",
+   "supporting_evidence": "wk15 vs MIN: +0.12 points a dropback for MIN with MIN motion before the snap (23 plays), -0.36 without it (27). wk15 vs MIN: Kirk Cousins completed 12 points more than the throws called for, holding the ball 2.88 seconds. wk14 vs TEN: Xavier Restrepo got open but was not paid: 4.9 yards of separation on 5 targets, only 19 yards against a 23 average. wk14 vs TEN: TEN went at Roger McCreary: 9 of 12 for 110 yards, 1 TD.",
    "teams": [
     "DET"
    ],
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,10 +91,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the NYG defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "3c556d27b7c300e4677fa1b923b6c229da72cb9b116916138b288d68fed568d7",
+   "rid": "8202e3098199bf97cbf189d24f311eef72e4ee9918c365e0ff9fc1b42fb41a9d",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs SEA: +0.55 points a dropback for SEA when NYG blitzed (13 plays), +1.04 when they did not (8). wk14 vs SEA: +0.46 points a dropback for SEA with SEA motion before the snap (12 plays), +1.10 without it (9). wk14 vs SEA: Sam Darnold completed 15 points more than the throws called for, holding the ball 2.83 seconds. wk14 vs SEA: Emanuel Wilson ran for 72 yards, 24 more than the blocking and defenders allowed for. 40% of the runs faced eight or more in the box.",
+   "supporting_evidence": "wk15 vs CLE: 42 air yards of catchable balls to Denzel Boston hit the ground. wk15 vs CLE: +0.80 points a dropback for CLE when NYG blitzed (8 plays), -0.49 when they did not (24). wk14 vs SEA: +0.55 points a dropback for SEA when NYG blitzed (13 plays), +1.04 when they did not (8). wk14 vs SEA: +0.46 points a dropback for SEA with SEA motion before the snap (12 plays), +1.10 without it (9).",
    "teams": [
     "NYG"
    ],
@@ -1591,7 +1591,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "de8be398f1c4affadb950b91e4f010770c5c50c90b9101772b14410a5116126f",
+ "receipt_id": "c2af9940f721a1c1978b6486a52ee0a3fb38863313f9b3e8013f0da24b9d16d2",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "monday_night",
@@ -1600,5 +1600,5 @@
   "NYG",
   "DET"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

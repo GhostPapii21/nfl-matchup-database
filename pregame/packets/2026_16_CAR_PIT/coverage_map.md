@@ -1,6 +1,6 @@
 # 2026_16_CAR_PIT: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Will Howard at quarterback for PIT, but Mason Rudolph threw the most passes in their last game. ESPN on 2026-12-21: Howard is slated to start this coming Sunday's game against the Panthers, Tom Pelissero of Netflix reports.
 
@@ -8,7 +8,7 @@ The map has Will Howard at quarterback for PIT, but Mason Rudolph threw the most
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 147.1 yards (15), 12.6 catches (26); TE 43.6 yards (5), 4.1 catches (1); RB 41.3 yards (29), 5.9 catches (32). Slot 7.9 yards per target (12), outside 7.2 (3). Pass 231.8 (14), rush 83.6 (2).
+Allowed per game: WR 147.1 yards (15), 12.6 catches (26); TE 43.6 yards (5), 4.1 catches (1); RB 41.3 yards (29), 5.9 catches (32). Slot 7.9 yards per target (10), outside 7.1 (3). Pass 231.8 (14), rush 83.6 (2).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 13 | HOU | 53 yards, 7 of 10 | Xavier Hutchinson (WR69) 83 yards; Marvin Harrison Jr. (WR78) 48 yards |
 | 11 | PHI | 40 yards, 6 of 8 | Darius Cooper (WR92) 59 yards; DeVonta Smith (WR14) 41 yards |
 | 10 | CIN | 33 yards, 4 of 6 | Ja'Marr Chase (WR4) 231 yards; Tee Higgins (WR7) 66 yards |
-| 8 | CLE | 31 yards, 4 of 8 | KC Concepcion (WR37) 37 yards; Denzel Boston (WR50) 37 yards |
+| 8 | CLE | 31 yards, 4 of 8 | Denzel Boston (WR50) 37 yards; KC Concepcion (WR37) 37 yards |
 | 7 | NO | 86 yards, 6 of 8 | Barion Brown (WR) 57 yards; Chris Olave (WR5) 56 yards |
 | 6 | TB | 41 yards, 3 of 12 | Emeka Egbuka (WR60) 48 yards; Ted Hurst III (WR82) 40 yards |
 
@@ -105,7 +105,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Bryce Young, last 7 games (measured)
 
 Games: 2026_15_CIN_CAR, 2026_14_NO_CAR, 2026_13_CAR_MIN, 2026_12_CAR_TB, 2026_11_BAL_CAR, 2026_10_CAR_NO, 2026_09_DEN_CAR. 158 of 227 for 1941 yards, 17 TD, 2 INT, 16 sacks, +0.20 EPA a dropback. Time to throw 2.63 seconds, completions +5.0 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.12 EPA on 78; not blitzed +0.12 EPA on 134; play action +0.04 EPA on 59; no play action +0.15 EPA on 153.
+Splits (FTN): blitzed +0.19 EPA on 86; not blitzed +0.20 EPA on 157; play action +0.05 EPA on 70; no play action +0.25 EPA on 173.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | PIT yards allowed a game | PIT rank |
 |---|---|---|---|---|---|---|---|---|
@@ -139,6 +139,8 @@ Splits (FTN): blitzed +0.12 EPA on 78; not blitzed +0.12 EPA on 134; play action
 
 Leaked well past normal more than once: no zone.
 
+- Week 15 vs BAL: -0.69 points a dropback for BAL when PIT blitzed (9 plays), -0.04 when they did not (33). (FTN charting)
+- Week 15 vs BAL: -0.50 points a dropback for BAL on BAL play action (8 plays), -0.10 on other dropbacks (34). (FTN charting)
 - Week 14 vs JAX: JAX went at Daylen Everette: 5 of 6 for 55 yards. (PFR charting)
 - Week 14 vs JAX: -0.47 points a dropback for JAX when PIT blitzed (10 plays), +0.36 when they did not (20). (FTN charting)
 - Week 13 vs HOU: HOU went at Jamel Dean: 7 of 10 for 53 yards. (PFR charting)
@@ -149,7 +151,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 171.1 yards (30), 13.8 catches (31); TE 49.4 yards (15), 4.9 catches (13); RB 31.6 yards (15), 5.0 catches (27). Slot 8.8 yards per target (19), outside 8.3 (15). Pass 252.1 (28), rush 123.4 (22).
+Allowed per game: WR 171.1 yards (30), 13.8 catches (31); TE 49.4 yards (15), 4.9 catches (13); RB 31.6 yards (15), 5.0 catches (27). Slot 8.5 yards per target (17), outside 8.5 (15). Pass 252.1 (28), rush 123.4 (22).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -277,13 +279,13 @@ No games with 10 or more dropbacks this season or last.
 Leaked well past normal more than once: short left (2 of 3).
 
 - Week 15 vs CIN: CAR leaked deep left: 70 yards on 3 targets, where 9 was normal for them. (play-by-play)
+- Week 15 vs CIN: 25 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop. (FTN charting)
 - Week 14 vs NO: CAR leaked short left: 106 yards on 10 targets, where 46 was normal for them. (play-by-play)
 - Week 14 vs NO: CAR leaked short middle: 106 yards on 9 targets, where 42 was normal for them. (play-by-play)
 - Week 14 vs NO: Jordyn Tyson got open but was not paid: 4.0 yards of separation on 5 targets, only 26 yards against a 38 average. (Next Gen Stats)
 - Week 14 vs NO: NO went at Michael Jackson: 5 of 6 for 76 yards, 1 TD. (PFR charting)
 - Week 14 vs NO: NO went at Will Lee: 2 of 5 for 58 yards. (PFR charting)
 - Week 14 vs NO: -0.95 points a dropback for NO when CAR blitzed (11 plays), +0.58 when they did not (29). (FTN charting)
-- Week 14 vs NO: +0.67 points a dropback for NO on NO play action (10 plays), -0.01 on other dropbacks (30). (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

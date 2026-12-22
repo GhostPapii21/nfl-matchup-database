@@ -1,6 +1,6 @@
 # 2026_16_LAC_MIA: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-20: Willis (groin) is officially listed as active for Sunday's game against the Packers.
 
@@ -8,7 +8,7 @@ The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyl
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 142.9 yards (10), 10.6 catches (13); TE 49.1 yards (13), 4.8 catches (11); RB 36.7 yards (24), 4.6 catches (22). Slot 10.0 yards per target (28), outside 10.2 (31). Pass 228.7 (11), rush 117.7 (18).
+Allowed per game: WR 142.9 yards (10), 10.6 catches (13); TE 49.1 yards (13), 4.8 catches (11); RB 36.7 yards (24), 4.6 catches (22). Slot 9.6 yards per target (25), outside 9.8 (29). Pass 228.7 (11), rush 117.7 (18).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -131,11 +131,11 @@ Leaked well past normal more than once: no zone.
 - Week 15 vs GB: MIA leaked behind the line middle: 31 yards on 3 targets, where 0 was normal for them. (play-by-play)
 - Week 15 vs GB: MIA leaked short left: 94 yards on 11 targets, where 39 was normal for them. (play-by-play)
 - Week 15 vs GB: Matthew Golden got open but was not paid: 4.2 yards of separation on 5 targets, only 38 yards against a 94 average. (Next Gen Stats)
+- Week 15 vs GB: +1.05 points a dropback for GB when MIA blitzed (8 plays), +0.17 when they did not (28). (FTN charting)
 - Week 14 vs CHI: CHI went at Julius Brents: 3 of 6 for 50 yards, 1 TD. (PFR charting)
 - Week 14 vs CHI: +0.44 points a dropback for CHI when MIA blitzed (8 plays), -0.11 when they did not (20). (FTN charting)
 - Week 14 vs CHI: Caleb Williams completed 10 points fewer than the throws called for, holding the ball 3.56 seconds. (Next Gen Stats)
 - Week 13 vs DEN: MIA leaked behind the line left: 39 yards on 3 targets, where 12 was normal for them. (play-by-play)
-- Week 13 vs DEN: MIA leaked behind the line right: 46 yards on 3 targets, where 10 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -143,7 +143,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 146.9 yards (14), 10.6 catches (13); TE 64.0 yards (27), 5.3 catches (17); RB 33.1 yards (20), 4.5 catches (21). Slot 8.9 yards per target (21), outside 9.8 (28). Pass 244.1 (24), rush 118.5 (19).
+Allowed per game: WR 146.9 yards (14), 10.6 catches (13); TE 64.0 yards (27), 5.3 catches (17); RB 33.1 yards (20), 4.5 catches (21). Slot 8.6 yards per target (19), outside 10.1 (30). Pass 244.1 (24), rush 118.5 (19).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -221,7 +221,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 14 | LV | 56 yards, 3 of 4 | Tre Tucker (WR38) 87 yards; Brock Bowers (TE1) 55 yards |
 | 13 | TB | 10 yards, 1 of 1 | Cade Otton (TE21) 58 yards; Emeka Egbuka (WR60) 57 yards |
 | 12 | NE | 11 yards, 1 of 1, 1 TD | Eli Raridon (TE14) 69 yards; Hunter Henry (TE11) 38 yards |
-| 11 | NYJ | 29 yards, 2 of 3 | Garrett Wilson (WR20) 39 yards; Kenyon Sadiq (TE35) 30 yards |
+| 11 | NYJ | 29 yards, 2 of 3 | Garrett Wilson (WR20) 39 yards; Adonai Mitchell (WR46) 30 yards |
 | 10 | BAL | 45 yards, 3 of 3 | Mark Andrews (TE31) 82 yards; Zay Flowers (WR11) 74 yards |
 | 9 | HOU | 107 yards, 4 of 5, 1 TD | Kayshon Boutte (WR71) 125 yards; Tank Dell (WR43) 105 yards |
 
@@ -256,7 +256,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Malik Willis, last 7 games (measured)
 
 Games: 2026_15_MIA_GB, 2026_09_DET_MIA, 2026_08_NE_MIA, 2026_07_MIA_NYJ, 2026_05_CIN_MIA, 2026_04_MIA_MIN, 2026_03_KC_MIA. 101 of 171 for 1089 yards, 6 TD, 5 INT, 19 sacks, -0.11 EPA a dropback. Time to throw 3.1 seconds, completions -1.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.04 EPA on 61; not blitzed -0.19 EPA on 110; play action -0.00 EPA on 41; no play action -0.14 EPA on 130.
+Splits (FTN): blitzed -0.06 EPA on 72; not blitzed -0.15 EPA on 118; play action -0.03 EPA on 45; no play action -0.14 EPA on 145.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | LAC yards allowed a game | LAC rank |
 |---|---|---|---|---|---|---|---|---|

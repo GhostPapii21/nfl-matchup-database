@@ -1,12 +1,12 @@
 # 2026_16_GB_CHI: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Chicago Bears defense vs Green Bay Packers offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 163.7 yards (26), 10.8 catches (17); TE 43.3 yards (4), 4.2 catches (3); RB 35.7 yards (23), 4.3 catches (16). Slot 8.1 yards per target (16), outside 9.6 (27). Pass 242.7 (20), rush 111.9 (13).
+Allowed per game: WR 163.7 yards (26), 10.8 catches (17); TE 43.3 yards (4), 4.2 catches (3); RB 35.7 yards (23), 4.3 catches (16). Slot 9.3 yards per target (22), outside 9.5 (27). Pass 242.7 (20), rush 111.9 (13).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Jordan Love, last 7 games (measured)
 
 Games: 2026_15_MIA_GB, 2026_14_BUF_GB, 2026_13_GB_NO, 2026_12_GB_LA, 2026_10_MIN_GB, 2026_09_GB_NE, 2026_08_CAR_GB. 152 of 223 for 1919 yards, 16 TD, 5 INT, 16 sacks, +0.16 EPA a dropback. Time to throw 2.61 seconds, completions +4.9 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.40 EPA on 79; not blitzed -0.00 EPA on 127; play action +0.69 EPA on 39; no play action +0.03 EPA on 167.
+Splits (FTN): blitzed +0.43 EPA on 86; not blitzed +0.01 EPA on 153; play action +0.60 EPA on 45; no play action +0.06 EPA on 194.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | CHI yards allowed a game | CHI rank |
 |---|---|---|---|---|---|---|---|---|
@@ -151,7 +151,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 141.9 yards (9), 12.5 catches (25); TE 37.7 yards (2), 4.3 catches (5); RB 28.0 yards (9), 3.9 catches (8). Slot 7.2 yards per target (3), outside 7.6 (7). Pass 207.6 (5), rush 129.8 (27).
+Allowed per game: WR 141.9 yards (9), 12.5 catches (25); TE 37.7 yards (2), 4.3 catches (5); RB 28.0 yards (9), 3.9 catches (8). Slot 7.7 yards per target (7), outside 7.6 (5). Pass 207.6 (5), rush 129.8 (27).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -235,7 +235,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Caleb Williams, last 7 games (measured)
 
 Games: 2026_15_CHI_BUF, 2026_14_CHI_MIA, 2026_13_JAX_CHI, 2026_12_CHI_DET, 2026_11_NO_CHI, 2026_09_TB_CHI, 2026_08_CHI_SEA. 147 of 233 for 1899 yards, 13 TD, 6 INT, 15 sacks, +0.05 EPA a dropback. Time to throw 3.34 seconds, completions -1.5 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.15 EPA on 89; not blitzed +0.16 EPA on 159; play action +0.11 EPA on 68; no play action +0.03 EPA on 180.
+Splits (FTN): blitzed -0.13 EPA on 100; not blitzed +0.17 EPA on 148; play action +0.13 EPA on 78; no play action +0.01 EPA on 170.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | GB yards allowed a game | GB rank |
 |---|---|---|---|---|---|---|---|---|
@@ -269,6 +269,7 @@ Splits (FTN): blitzed -0.15 EPA on 89; not blitzed +0.16 EPA on 159; play action
 
 Leaked well past normal more than once: no zone.
 
+- Week 15 vs MIA: -0.61 points a dropback for MIA when GB blitzed (13 plays), +0.54 when they did not (11). (FTN charting)
 - Week 14 vs BUF: GB leaked short middle: 95 yards on 9 targets, where 37 was normal for them. (play-by-play)
 - Week 14 vs BUF: GB leaked short right: 89 yards on 9 targets, where 43 was normal for them. (play-by-play)
 - Week 14 vs BUF: BUF went at Ty'Ron Hopper: 7 of 7 for 64 yards, 2 TD. (PFR charting)
@@ -276,7 +277,6 @@ Leaked well past normal more than once: no zone.
 - Week 14 vs BUF: Josh Allen completed 14 points more than the throws called for, holding the ball 2.57 seconds. (Next Gen Stats)
 - Week 14 vs BUF: James Cook ran for 96 yards, 42 more than the blocking and defenders allowed for. 29% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 13 vs NO: +0.27 points a dropback for NO with NO motion before the snap (19 plays), -0.53 without it (11). (FTN charting)
-- Week 13 vs NO: Spencer Rattler completed 13 points fewer than the throws called for, holding the ball 2.93 seconds. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

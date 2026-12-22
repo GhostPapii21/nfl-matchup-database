@@ -1,12 +1,14 @@
 # 2026_16_TB_ATL: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
+
+The map has Andy Dalton at quarterback for ATL, but the schedule file lists Daniel Jones. ESPN on 2026-12-22: Dalton will move into a backup role for Sunday's game against the Buccaneers, as the Falcons plan to promote Daniel Jones from the practice squad to serve as their starting quarterback in Week 16, Ada
 
 ## Atlanta Falcons defense vs Tampa Bay Buccaneers offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 153.4 yards (22), 12.4 catches (23); TE 50.2 yards (16), 5.2 catches (16); RB 39.3 yards (28), 5.0 catches (27). Slot 7.9 yards per target (12), outside 9.4 (23). Pass 242.9 (22), rush 117.4 (17).
+Allowed per game: WR 153.4 yards (22), 12.4 catches (23); TE 50.2 yards (16), 5.2 catches (16); RB 39.3 yards (28), 5.0 catches (27). Slot 8.3 yards per target (15), outside 9.3 (24). Pass 242.9 (22), rush 117.4 (17).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -90,7 +92,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Baker Mayfield, last 7 games (measured)
 
 Games: 2026_15_NO_TB, 2026_14_TB_BAL, 2026_13_LAC_TB, 2026_12_CAR_TB, 2026_11_TB_DET, 2026_09_TB_CHI, 2026_07_TB_CAR. 147 of 226 for 1524 yards, 9 TD, 7 INT, 23 sacks, -0.03 EPA a dropback. Time to throw 2.82 seconds, completions -1.0 points against expected (Next Gen Stats, 6 games).
-Splits (FTN): blitzed -0.03 EPA on 51; not blitzed +0.08 EPA on 163; play action +0.04 EPA on 33; no play action +0.06 EPA on 181.
+Splits (FTN): blitzed -0.05 EPA on 61; not blitzed -0.03 EPA on 188; play action +0.03 EPA on 39; no play action -0.04 EPA on 210.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | ATL yards allowed a game | ATL rank |
 |---|---|---|---|---|---|---|---|---|
@@ -139,7 +141,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 150.5 yards (18), 10.7 catches (16); TE 63.8 yards (26), 5.9 catches (25); RB 25.6 yards (5), 4.1 catches (13). Slot 8.7 yards per target (18), outside 8.9 (19). Pass 239.7 (17), rush 93.9 (6).
+Allowed per game: WR 150.5 yards (18), 10.7 catches (16); TE 63.8 yards (26), 5.9 catches (25); RB 25.6 yards (5), 4.1 catches (13). Slot 8.5 yards per target (17), outside 9.2 (23). Pass 239.7 (17), rush 93.9 (6).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -238,7 +240,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Andy Dalton, last 4 games (measured)
 
 Games: 2026_15_ATL_WAS, 2026_14_ATL_CLE, 2026_13_DET_ATL, 2025_08_BUF_CAR. 1 of them from last season. 86 of 142 for 987 yards, 7 TD, 4 INT, 10 sacks, -0.08 EPA a dropback. Time to throw 2.74 seconds, completions -0.6 points against expected (Next Gen Stats, 4 games).
-Splits (FTN): blitzed +0.08 EPA on 33; not blitzed -0.21 EPA on 80; play action +0.17 EPA on 19; no play action -0.18 EPA on 94.
+Splits (FTN): blitzed +0.10 EPA on 48; not blitzed -0.16 EPA on 104; play action +0.02 EPA on 26; no play action -0.10 EPA on 126.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | TB yards allowed a game | TB rank |
 |---|---|---|---|---|---|---|---|---|

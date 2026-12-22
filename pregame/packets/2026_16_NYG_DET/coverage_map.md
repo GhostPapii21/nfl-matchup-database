@@ -1,12 +1,12 @@
 # 2026_16_NYG_DET: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Detroit Lions defense vs New York Giants offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 152.4 yards (20), 13.4 catches (30); TE 69.6 yards (30), 6.9 catches (32); RB 41.3 yards (29), 5.0 catches (27). Slot 7.9 yards per target (12), outside 7.5 (4). Pass 263.7 (31), rush 91.5 (5).
+Allowed per game: WR 152.4 yards (20), 13.4 catches (30); TE 69.6 yards (30), 6.9 catches (32); RB 41.3 yards (29), 5.0 catches (27). Slot 7.9 yards per target (10), outside 7.5 (4). Pass 263.7 (31), rush 91.5 (5).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### J.J. McCarthy, last 7 games (measured)
 
 Games: 2026_15_CLE_NYG, 2026_14_NYG_SEA, 2026_13_SF_NYG, 2026_12_NYG_IND, 2026_11_JAX_NYG, 2026_10_WAS_NYG, 2026_09_NYG_PHI. 113 of 196 for 1398 yards, 7 TD, 5 INT, 18 sacks, +0.04 EPA a dropback. Time to throw 2.85 seconds, completions -5.2 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.15 EPA on 59; not blitzed -0.05 EPA on 136; play action +0.05 EPA on 40; no play action -0.00 EPA on 155.
+Splits (FTN): blitzed +0.28 EPA on 66; not blitzed -0.06 EPA on 148; play action +0.02 EPA on 43; no play action +0.05 EPA on 171.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | DET yards allowed a game | DET rank |
 |---|---|---|---|---|---|---|---|---|
@@ -138,13 +138,13 @@ Splits (FTN): blitzed +0.15 EPA on 59; not blitzed -0.05 EPA on 136; play action
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs MIN: DET leaked short left: 70 yards on 12 targets, where 45 was normal for them. (play-by-play)
+- Week 15 vs MIN: +0.12 points a dropback for MIN with MIN motion before the snap (23 plays), -0.36 without it (27). (FTN charting)
 - Week 15 vs MIN: Kirk Cousins completed 12 points more than the throws called for, holding the ball 2.88 seconds. (Next Gen Stats)
 - Week 14 vs TEN: Xavier Restrepo got open but was not paid: 4.9 yards of separation on 5 targets, only 19 yards against a 23 average. (Next Gen Stats)
 - Week 14 vs TEN: TEN went at Roger McCreary: 9 of 12 for 110 yards, 1 TD. (PFR charting)
 - Week 14 vs TEN: TEN went at Andre Cisco: 5 of 7 for 67 yards. (PFR charting)
 - Week 14 vs TEN: TEN gained 5.0 yards a carry against six or fewer in the box (8 runs) and 2.1 against more (13). (FTN charting)
 - Week 13 vs ATL: DET leaked short right: 105 yards on 10 targets, where 61 was normal for them. (play-by-play)
-- Week 13 vs ATL: 30 air yards of catchable balls to Chris Blair hit the ground. (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -152,7 +152,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 137.2 yards (7), 10.2 catches (10); TE 51.3 yards (18), 5.5 catches (22); RB 27.2 yards (8), 3.6 catches (5). Slot 7.7 yards per target (7), outside 8.1 (12). Pass 215.1 (6), rush 123.7 (23).
+Allowed per game: WR 137.2 yards (7), 10.2 catches (10); TE 51.3 yards (18), 5.5 catches (22); RB 27.2 yards (8), 3.6 catches (5). Slot 7.6 yards per target (6), outside 8.1 (11). Pass 215.1 (6), rush 123.7 (23).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -200,6 +200,7 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Amon-Ra St. Brown (WR) | SLOT | -5% | short left | 22% | 74.0 | 8.2 | 64% |
 | Sam LaPorta (TE) | TE1 | -5% | short left | 20% | 34.0 | 6.0 | 89% |
 | Jahmyr Gibbs (RB) | RB1 | -11% | short left | 18% | 54.2 | 5.4 | 72% |
+| Sione Vaki (RB) | RB2 | -11% | short left | 26% | 6.4 | 1.6 | 40% |
 
 The numbers pick: breakout nobody clears the bar; edge nobody clears the bar.
 Personnel: 11 52%, 12 35%, 13 11%.
@@ -255,13 +256,15 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Role changes and questionable players (snap counts, ESPN)
 
 - NYG Deonte Banks (LCB): smaller role, 38% of snaps last game against 99% before; questionable (ESPN 2026-12-20: Banks is being evaluated for a potential concussion and is questionable to return to Sunday's game against the Browns, Evan Barnes of Newsday reports.).
-- DET Amon-Ra St. Brown (SLOT): smaller role, 42% of snaps last game against 84% before; questionable (ESPN 2026-12-21: St. Brown received good news regarding tests on his injured  ribs, according to Ian Rapoport of NFL Network, who indicates "there's even a chance" that the star wideout is able to play next Monday...).
+- NYG Paulson Adebo (RCB): questionable (ESPN 2026-12-22: Dan Duggan of The AthleticAdebo sustained a shoulder injury in Sunday's win over the Browns, making his status for Week 16 uncertain, Dan Duggan reports.).
+- DET Amon-Ra St. Brown (SLOT): smaller role, 42% of snaps last game against 84% before; questionable (ESPN 2026-12-22: Head coach Dan Campbell said Tuesday that the Lions received "good news just on the scan overall" regarding St. Brown's rib injury, but the wideout's availability for next Monday's game against the...).
 - DET Brock Wright (TE2): bigger role, 79% of snaps last game against 56% before.
+- DET Sione Vaki (RB2): did not play a snap in the last game.
 
 ### Jared Goff, last 7 games (measured)
 
 Games: 2026_15_DET_MIN, 2026_14_TEN_DET, 2026_13_DET_ATL, 2026_12_CHI_DET, 2026_11_TB_DET, 2026_10_NE_DET, 2026_09_DET_MIA. 144 of 207 for 1759 yards, 9 TD, 4 INT, 11 sacks, +0.14 EPA a dropback. Time to throw 2.78 seconds, completions +1.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.06 EPA on 59; not blitzed +0.19 EPA on 132; play action +0.03 EPA on 59; no play action +0.20 EPA on 132.
+Splits (FTN): blitzed +0.08 EPA on 78; not blitzed +0.17 EPA on 140; play action +0.02 EPA on 64; no play action +0.19 EPA on 154.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | NYG yards allowed a game | NYG rank |
 |---|---|---|---|---|---|---|---|---|
@@ -289,20 +292,20 @@ Splits (FTN): blitzed +0.06 EPA on 59; not blitzed +0.19 EPA on 132; play action
 | Brock Wright (TE2) | 2025, 22 targets: quick out 45% (8 for 59 yards), hitch 27% (3 for 21 yards), drag 18% (2 for 25 yards), go 5% (1 for 3 yards) | Micah McFadden (RILB) 21%, Ar'Darius Washington (SS) 17%, Jevon Holland (FS) 15% |
 | Tyler Conklin (TE3) | 2025 with LAC, 10 targets: hitch 40% (2 for 30 yards), screen 20% (1 for 3 yards), go 10% (1 for 33 yards), corner 10% (1 for 17 yards) | Micah McFadden (RILB) 19%, Ar'Darius Washington (SS) 18%, Jevon Holland (FS) 16% |
 | Jahmyr Gibbs (RB1) | 2025, 93 targets: screen 23% (17 for 172 yards), hitch 23% (18 for 116 yards), quick out 22% (16 for 123 yards), swing 19% (16 for 85 yards) | Micah McFadden (RILB) 33%, Arvell Reese (LILB) 23%, Ar'Darius Washington (SS) 8% |
-| Jacob Saylors (RB2) | none charted | Micah McFadden (RILB) 33%, Arvell Reese (LILB) 23%, Ar'Darius Washington (SS) 8% |
+| Sione Vaki (RB2) | none charted | Micah McFadden (RILB) 33%, Arvell Reese (LILB) 24%, Ar'Darius Washington (SS) 8% |
 
 ### What the NYG defense's last 3 finished maps showed (weeks 13, 14, 15)
 
 Leaked well past normal more than once: no zone.
 
+- Week 15 vs CLE: 42 air yards of catchable balls to Denzel Boston hit the ground. (FTN charting)
+- Week 15 vs CLE: +0.80 points a dropback for CLE when NYG blitzed (8 plays), -0.49 when they did not (24). (FTN charting)
 - Week 14 vs SEA: +0.55 points a dropback for SEA when NYG blitzed (13 plays), +1.04 when they did not (8). (FTN charting)
 - Week 14 vs SEA: +0.46 points a dropback for SEA with SEA motion before the snap (12 plays), +1.10 without it (9). (FTN charting)
 - Week 14 vs SEA: Sam Darnold completed 15 points more than the throws called for, holding the ball 2.83 seconds. (Next Gen Stats)
 - Week 14 vs SEA: Emanuel Wilson ran for 72 yards, 24 more than the blocking and defenders allowed for. 40% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 14 vs SEA: SEA gained 8.5 yards a carry against six or fewer in the box (11 runs) and 2.3 against more (19). (FTN charting)
 - Week 13 vs SF: NYG leaked short right: 82 yards on 11 targets, where 48 was normal for them. (play-by-play)
-- Week 13 vs SF: SF went at Micah McFadden: 5 of 5 for 62 yards. (PFR charting)
-- Week 13 vs SF: SF went at Paulson Adebo: 5 of 6 for 54 yards, 1 TD. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

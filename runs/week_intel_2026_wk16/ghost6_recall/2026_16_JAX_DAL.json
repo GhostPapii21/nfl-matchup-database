@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the DAL defense, weeks 12, 13, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "d0b87fad1b638a1cb1a82cb50f1abb432d58579b2001c73a0e643d270bacf501",
+   "rid": "d3f7fbcc83c3c9b30e079f2493da649f3893682fdeb2abdf6af81baeadc644da",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs LA: Matthew Stafford completed 11 points more than the throws called for, holding the ball 2.74 seconds. wk15 vs LA: Blake Corum ran for 149 yards, 25 more than the blocking and defenders allowed for. 52% of the runs faced eight or more in the box. wk13 vs SEA: +0.57 points a dropback for SEA when DAL blitzed (8 plays), +0.14 when they did not (8). wk13 vs SEA: Zach Charbonnet ran for 111 yards, 26 more than the blocking and defenders allowed for. 56% of the runs faced eight or more in the box.",
+   "supporting_evidence": "wk15 vs LA: +0.52 points a dropback for LA when DAL blitzed (11 plays), +0.05 when they did not (17). wk15 vs LA: Matthew Stafford completed 11 points more than the throws called for, holding the ball 2.74 seconds. wk15 vs LA: Blake Corum ran for 149 yards, 25 more than the blocking and defenders allowed for. 52% of the runs faced eight or more in the box. wk13 vs SEA: +0.57 points a dropback for SEA when DAL blitzed (8 plays), +0.14 when they did not (8).",
    "teams": [
     "DAL"
    ],
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,10 +91,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the JAX defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "3ae51ac8d2466998c3540808a59abc09b0568092ec8db456602ef7bdee90be25",
+   "rid": "ac21c988349b91199bb0bdc49e9ac25b99cd9ce0a57530721a1c99251dcc321c",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs HOU: Xavier Hutchinson got open but was not paid: 3.8 yards of separation on 6 targets, only 24 yards against a 40 average. wk14 vs PIT: PIT went at Travis Hunter: 5 of 7 for 95 yards. wk14 vs PIT: -0.70 points a dropback for PIT with PIT motion before the snap (9 plays), -0.10 without it (24). wk13 vs CHI: Luther Burden III got open but was not paid: 3.9 yards of separation on 6 targets, only 35 yards against a 65 average.",
+   "supporting_evidence": "wk15 vs HOU: Xavier Hutchinson got open but was not paid: 3.8 yards of separation on 6 targets, only 24 yards against a 40 average. wk15 vs HOU: -0.59 points a dropback for HOU when JAX blitzed (16 plays), -0.10 when they did not (33). wk14 vs PIT: PIT went at Travis Hunter: 5 of 7 for 95 yards. wk14 vs PIT: -0.70 points a dropback for PIT with PIT motion before the snap (9 plays), -0.10 without it (24).",
    "teams": [
     "JAX"
    ],
@@ -1620,7 +1620,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "ee6b8fc6dc42e06797f8b58ddcd8fed34dd7d4846257fa3214ea9899168f4739",
+ "receipt_id": "38ac80d7a39609dbc7827424f6246696a3e3e9cb6a654baaaae60e191ddb4de5",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_night",
@@ -1629,5 +1629,5 @@
   "JAX",
   "DAL"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -81,7 +81,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -92,10 +92,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the HOU defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "42af5e067b5384812fda1dc6faac1f2a6a3f1c5f535a07cff4ce3bcf51fa9a5e",
+   "rid": "a94b87dda84b3e406e4b494de6308da11fa08f7cb15f6b6b8e05fe9544508509",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs JAX: Parker Washington got open but was not paid: 4.3 yards of separation on 8 targets, only 33 yards against a 77 average. wk15 vs JAX: Quinn Ewers completed 16 points fewer than the throws called for, holding the ball 2.33 seconds. wk14 vs WAS: Stefon Diggs got open but was not paid: 3.9 yards of separation on 5 targets, only 48 yards against a 52 average. wk14 vs WAS: +0.17 points a dropback for WAS when HOU blitzed (9 plays), -0.31 when they did not (16).",
+   "supporting_evidence": "wk15 vs JAX: Parker Washington got open but was not paid: 4.3 yards of separation on 8 targets, only 33 yards against a 77 average. wk15 vs JAX: -0.97 points a dropback for JAX when HOU blitzed (13 plays), +0.36 when they did not (12). wk15 vs JAX: -0.56 points a dropback for JAX with JAX motion before the snap (14 plays), -0.05 without it (11). wk15 vs JAX: Quinn Ewers completed 16 points fewer than the throws called for, holding the ball 2.33 seconds.",
    "teams": [
     "HOU"
    ],
@@ -103,7 +103,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -114,10 +114,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the PHI defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "fb56e987ec8ca5e04e37b95e4ab2c467817480fbd54848aa3992dbddc52f648d",
+   "rid": "2c87b824ba377685bf75f336bcfd7736fb527e7c88ba7ced9d6490cb924f8441",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs SEA: Sam Darnold completed 8 points more than the throws called for, holding the ball 2.98 seconds. wk14 vs IND: Anthony Gould got open but was not paid: 5.1 yards of separation on 5 targets, only 24 yards against a 31 average. wk14 vs IND: IND went at Quinyon Mitchell: 2 of 5 for 54 yards, 1 TD. wk14 vs IND: +0.84 points a dropback for IND when PHI blitzed (12 plays), -0.08 when they did not (24).",
+   "supporting_evidence": "wk15 vs SEA: 43 air yards of catchable balls to Cooper Kupp hit the ground. wk15 vs SEA: SEA went at Quinyon Mitchell: 6 of 9 for 53 yards. wk15 vs SEA: Sam Darnold completed 8 points more than the throws called for, holding the ball 2.98 seconds. wk14 vs IND: Anthony Gould got open but was not paid: 5.1 yards of separation on 5 targets, only 24 yards against a 31 average.",
    "teams": [
     "PHI"
    ],
@@ -1759,7 +1759,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "5941efd8e78c900330004df4f3d5d9a73332d522939de4d56bc7752fac86d034",
+ "receipt_id": "b931e16299bbe003743530317d31efb8cf28fbe7904a07488459d5ce27b919d0",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1768,5 +1768,5 @@
   "HOU",
   "PHI"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

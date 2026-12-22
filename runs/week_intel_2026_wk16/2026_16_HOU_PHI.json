@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T13:41:03+00:00",
+ "generated_utc": "2026-12-22T20:20:29+00:00",
  "as_of_utc": "2026-12-25T01:15:00+00:00",
  "game": {
   "game_id": "2026_16_HOU_PHI",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
-  "pulled_utc": "2026-12-22T12:58:54+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+  "pulled_utc": "2026-12-22T19:53:18+00:00",
   "home_spread": 7.0,
   "away_spread": -7.0,
   "total": 36.5,
@@ -1738,7 +1738,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0034844",
@@ -2187,7 +2187,7 @@
       "player_id": "00-0040024",
       "name": "Darius Cooper",
       "position": "WR",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 4,
@@ -2281,7 +2281,7 @@
       "player_id": "00-0034351",
       "name": "Dallas Goedert",
       "position": "TE",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 2,
@@ -2931,153 +2931,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0034351",
-      "absent_name": "Dallas Goedert",
-      "position": "TE",
-      "season_target_share": 0.154,
-      "season_carry_share": 0.005,
-      "games_with": 9,
-      "games_without": 5,
-      "games_without_ids": [
-       "2026_03_PHI_CHI",
-       "2026_04_LA_PHI",
-       "2026_13_PHI_ARI",
-       "2026_14_IND_PHI",
-       "2026_15_SEA_PHI"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0037258",
-        "name": "Dameon Pierce",
-        "position": "RB",
-        "target_share_with": 0.038,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.18,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038555",
-        "name": "Tank Bigsby",
-        "position": "RB",
-        "target_share_with": 0.007,
-        "target_share_without": 0.023,
-        "carry_share_with": 0.068,
-        "carry_share_without": 0.182
-       },
-       {
-        "player_id": "00-0034844",
-        "name": "Saquon Barkley",
-        "position": "RB",
-        "target_share_with": 0.028,
-        "target_share_without": 0.055,
-        "carry_share_with": 0.359,
-        "carry_share_without": 0.464
-       },
-       {
-        "player_id": "00-0030061",
-        "name": "Zach Ertz",
-        "position": "TE",
-        "target_share_with": 0.007,
-        "target_share_without": 0.109,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0036567",
-        "name": "Elijah Mitchell",
-        "position": "RB",
-        "target_share_with": 0.049,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.083,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0041483",
-        "name": "Eli Stowers",
-        "position": "TE",
-        "target_share_with": 0.017,
-        "target_share_without": 0.086,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0040024",
-      "absent_name": "Darius Cooper",
-      "position": "WR",
-      "season_target_share": 0.138,
-      "season_carry_share": 0.0,
-      "games_with": 11,
-      "games_without": 3,
-      "games_without_ids": [
-       "2026_01_WAS_PHI",
-       "2026_03_PHI_CHI",
-       "2026_15_SEA_PHI"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0034844",
-        "name": "Saquon Barkley",
-        "position": "RB",
-        "target_share_with": 0.026,
-        "target_share_without": 0.082,
-        "carry_share_with": 0.339,
-        "carry_share_without": 0.603
-       },
-       {
-        "player_id": "00-0037258",
-        "name": "Dameon Pierce",
-        "position": "RB",
-        "target_share_with": 0.032,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.149,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0036912",
-        "name": "DeVonta Smith",
-        "position": "WR",
-        "target_share_with": 0.191,
-        "target_share_without": 0.288,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0036389",
-        "name": "Jalen Hurts",
-        "position": "QB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.048,
-        "carry_share_without": 0.132
-       },
-       {
-        "player_id": "00-0036567",
-        "name": "Elijah Mitchell",
-        "position": "RB",
-        "target_share_with": 0.041,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.069,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038393",
-        "name": "Dontayvion Wicks",
-        "position": "WR",
-        "target_share_with": 0.067,
-        "target_share_without": 0.123,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3105,10 +2961,10 @@
       "qb_hit_rate_per_dropback": 0.159,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 151,
+       "charted_dropbacks": 182,
        "dropbacks": 182,
-       "blitz_rate_5plus": 0.205,
-       "avg_pass_rushers": 4.2,
+       "blitz_rate_5plus": 0.22,
+       "avg_pass_rushers": 4.21,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3162,10 +3018,10 @@
       "qb_hit_rate_per_dropback": 0.142,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 335,
+       "charted_dropbacks": 366,
        "dropbacks": 366,
-       "blitz_rate_5plus": 0.275,
-       "avg_pass_rushers": 4.27,
+       "blitz_rate_5plus": 0.276,
+       "avg_pass_rushers": 4.28,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3223,9 +3079,9 @@
       "qb_hit_rate_per_dropback": 0.125,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 486,
+       "charted_dropbacks": 517,
        "dropbacks": 518,
-       "blitz_rate_5plus": 0.251,
+       "blitz_rate_5plus": 0.253,
        "avg_pass_rushers": 4.26,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
@@ -3423,12 +3279,6 @@
       "position": "LB",
       "season_def_snap_pct": 0.532,
       "roster_status": "RES"
-     },
-     {
-      "player": "Riq Woolen",
-      "position": "CB",
-      "season_def_snap_pct": 0.944,
-      "roster_status": "INA"
      }
     ]
    },
@@ -5186,7 +5036,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0040583",
@@ -5944,7 +5794,7 @@
       "player_id": "00-0038608",
       "name": "Kayshon Boutte",
       "position": "WR",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 1,
@@ -6038,7 +5888,7 @@
       "player_id": "00-0039405",
       "name": "Jawhar Jordan",
       "position": "RB",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "DEV",
       "windows": {
        "last5": {
         "games_played": 2,
@@ -6292,6 +6142,85 @@
     ],
     "injury_redistribution": [
      {
+      "absent_player_id": "00-0039405",
+      "absent_name": "Jawhar Jordan",
+      "position": "RB",
+      "season_target_share": 0.041,
+      "season_carry_share": 0.359,
+      "games_with": 3,
+      "games_without": 11,
+      "games_without_ids": [
+       "2026_01_BUF_HOU",
+       "2026_02_CIN_HOU",
+       "2026_03_HOU_IND",
+       "2026_04_DAL_HOU",
+       "2026_05_HOU_TEN",
+       "2026_07_NYG_HOU",
+       "2026_09_HOU_LAC",
+       "2026_10_HOU_CLE",
+       "2026_11_IND_HOU",
+       "2026_12_BAL_HOU",
+       "2026_13_HOU_PIT"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0035685",
+        "name": "David Montgomery",
+        "position": "RB",
+        "target_share_with": 0.0,
+        "target_share_without": 0.051,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.363
+       },
+       {
+        "player_id": "00-0040583",
+        "name": "Woody Marks",
+        "position": "RB",
+        "target_share_with": 0.107,
+        "target_share_without": 0.078,
+        "carry_share_with": 0.5,
+        "carry_share_without": 0.404
+       },
+       {
+        "player_id": "00-0039849",
+        "name": "Marvin Harrison Jr.",
+        "position": "WR",
+        "target_share_with": 0.14,
+        "target_share_without": 0.045,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038705",
+        "name": "Emari Demercado",
+        "position": "RB",
+        "target_share_with": 0.0,
+        "target_share_without": 0.016,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.067
+       },
+       {
+        "player_id": "00-0038608",
+        "name": "Kayshon Boutte",
+        "position": "WR",
+        "target_share_with": 0.025,
+        "target_share_without": 0.075,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0034383",
+        "name": "Dalton Schultz",
+        "position": "TE",
+        "target_share_with": 0.174,
+        "target_share_without": 0.136,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
+     },
+     {
       "absent_player_id": "00-0035685",
       "absent_name": "David Montgomery",
       "position": "RB",
@@ -6366,7 +6295,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6394,10 +6323,10 @@
       "qb_hit_rate_per_dropback": 0.145,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 113,
+       "charted_dropbacks": 138,
        "dropbacks": 138,
-       "blitz_rate_5plus": 0.292,
-       "avg_pass_rushers": 4.41,
+       "blitz_rate_5plus": 0.333,
+       "avg_pass_rushers": 4.51,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6451,10 +6380,10 @@
       "qb_hit_rate_per_dropback": 0.148,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 312,
+       "charted_dropbacks": 337,
        "dropbacks": 338,
-       "blitz_rate_5plus": 0.285,
-       "avg_pass_rushers": 4.4,
+       "blitz_rate_5plus": 0.303,
+       "avg_pass_rushers": 4.44,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6512,10 +6441,10 @@
       "qb_hit_rate_per_dropback": 0.157,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 472,
+       "charted_dropbacks": 497,
        "dropbacks": 498,
-       "blitz_rate_5plus": 0.258,
-       "avg_pass_rushers": 4.36,
+       "blitz_rate_5plus": 0.272,
+       "avg_pass_rushers": 4.39,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6698,12 +6627,6 @@
       "roster_status": "RES"
      },
      {
-      "player": "Jake Hansen",
-      "position": "LB",
-      "season_def_snap_pct": 0.621,
-      "roster_status": "INA"
-     },
-     {
       "player": "Jake Hummel",
       "position": "LB",
       "season_def_snap_pct": 0.71,
@@ -6765,10 +6688,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T12:58:54+00:00",
-    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
+    "pulled_utc": "2026-12-22T19:53:18+00:00",
+    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6845,8 +6768,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "5941efd8e78c900330004df4f3d5d9a73332d522939de4d56bc7752fac86d034",
-  "as_of": "2026-12-22T13:40:59Z",
+  "receipt_id": "b931e16299bbe003743530317d31efb8cf28fbe7904a07488459d5ce27b919d0",
+  "as_of": "2026-12-22T20:20:21Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

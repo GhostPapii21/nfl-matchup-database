@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -102,7 +102,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -113,10 +113,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the CLE defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "e55cc066f5676362969f8483a3bf7337dd5743da078f7c8d46f70cb3beb7a078",
+   "rid": "fa0395c7da73cce24143ffbec21d6979288c528fc34110a5425dda4a327ad13f",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs NYG: Cam Skattebo ran for 117 yards, 48 more than the blocking and defenders allowed for. 39% of the runs faced eight or more in the box. wk14 vs ATL: ATL went at Myles Harden: 5 of 7 for 69 yards. wk13 vs CIN: 98 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop. wk13 vs CIN: CIN went at Tyson Campbell: 5 of 10 for 75 yards.",
+   "supporting_evidence": "wk15 vs NYG: +0.57 points a dropback for NYG with NYG motion before the snap (9 plays), +0.15 without it (12). wk15 vs NYG: Cam Skattebo ran for 117 yards, 48 more than the blocking and defenders allowed for. 39% of the runs faced eight or more in the box. wk14 vs ATL: ATL went at Myles Harden: 5 of 7 for 69 yards. wk13 vs CIN: 98 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop.",
    "teams": [
     "CLE"
    ],
@@ -1589,7 +1589,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "87bde7b338fa2e2423eb1d1922a873ea19dc178127ded9113bb63308ac8ce1d9",
+ "receipt_id": "ae3d9088198a3367635b755547c657c44dacd0027d747025a6336b2377142007",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1598,5 +1598,5 @@
   "CLE",
   "BAL"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

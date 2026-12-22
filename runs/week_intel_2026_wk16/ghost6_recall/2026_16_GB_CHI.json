@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the CHI defense, weeks 13, 14, 15: leaked more than once short left (2 of 3).",
    "numeric_weight": 0,
-   "rid": "cefe1695229ea1e21c7118333fba9829e8902af56d2ca545295db625e0cc748b",
+   "rid": "c13b9c0b386d173d2955527aa853c3e82dd235654b0a6cee880b216500c89ed4",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs BUF: James Cook ran for 115 yards, 25 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. wk14 vs MIA: MIA went at Dillon Thieneman: 7 of 8 for 120 yards. wk14 vs MIA: MIA went at Malik Muhammad: 4 of 12 for 61 yards, 1 TD. wk14 vs MIA: +0.29 points a dropback for MIA when CHI blitzed (13 plays), -0.10 when they did not (32).",
+   "supporting_evidence": "wk15 vs BUF: BUF went at Isaac Yiadom: 4 of 7 for 82 yards, 2 TD. wk15 vs BUF: James Cook ran for 115 yards, 25 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. wk14 vs MIA: MIA went at Dillon Thieneman: 7 of 8 for 120 yards. wk14 vs MIA: MIA went at Malik Muhammad: 4 of 12 for 61 yards, 1 TD.",
    "teams": [
     "CHI"
    ],
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,10 +91,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the GB defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "12a3ad008707caf624e7b0a2a7c111ebd4b0a19c2dae912ef737b39da0b73b6a",
+   "rid": "69829b82eaf1a94a17ac50f2f8cc084155f93d852e266dea62252b13f2bba456",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs BUF: BUF went at Ty'Ron Hopper: 7 of 7 for 64 yards, 2 TD. wk14 vs BUF: +0.65 points a dropback for BUF with BUF motion before the snap (32 plays), -0.27 without it (8). wk14 vs BUF: Josh Allen completed 14 points more than the throws called for, holding the ball 2.57 seconds. wk14 vs BUF: James Cook ran for 96 yards, 42 more than the blocking and defenders allowed for. 29% of the runs faced eight or more in the box.",
+   "supporting_evidence": "wk15 vs MIA: -0.61 points a dropback for MIA when GB blitzed (13 plays), +0.54 when they did not (11). wk14 vs BUF: BUF went at Ty'Ron Hopper: 7 of 7 for 64 yards, 2 TD. wk14 vs BUF: +0.65 points a dropback for BUF with BUF motion before the snap (32 plays), -0.27 without it (8). wk14 vs BUF: Josh Allen completed 14 points more than the throws called for, holding the ball 2.57 seconds.",
    "teams": [
     "GB"
    ],
@@ -1736,7 +1736,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "97f66634cf1ec5903ba18946fb537e41ce149f814b3f0b0ed3d5441eadba4171",
+ "receipt_id": "4a7c1fc8f5303099615e12e28ccc1085bbd4e9ce65b248e5a1dc2b13bd176f20",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1745,5 +1745,5 @@
   "GB",
   "CHI"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

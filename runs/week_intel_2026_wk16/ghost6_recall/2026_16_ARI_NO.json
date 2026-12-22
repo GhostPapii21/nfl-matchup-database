@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -33,8 +33,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -82,7 +82,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -93,10 +93,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the ARI defense, weeks 12, 13, 15: leaked more than once short left (2 of 3).",
    "numeric_weight": 0,
-   "rid": "15953bc3b01a4f6168390f5b194e66eb3d23130fbdd46938fcb882d3eb5bcad9",
+   "rid": "05cf4662aa95ef8e669e5491b1064dc5e3ba1abfa5e7158609c600300ef89ec0",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs NYJ: Geno Smith completed 12 points more than the throws called for, holding the ball 3.08 seconds. wk13 vs PHI: Saquon Barkley ran for 100 yards, 47 more than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box. wk13 vs PHI: PHI gained 7.3 yards a carry against six or fewer in the box (11 runs) and 4.0 against more (12). wk12 vs WAS: Chig Okonkwo got open but was not paid: 4.5 yards of separation on 7 targets, only 28 yards against a 45 average.",
+   "supporting_evidence": "wk15 vs NYJ: +0.16 points a dropback for NYJ when ARI blitzed (12 plays), +0.66 when they did not (15). wk15 vs NYJ: -0.37 points a dropback for NYJ with NYJ motion before the snap (10 plays), +0.91 without it (17). wk15 vs NYJ: Geno Smith completed 12 points more than the throws called for, holding the ball 3.08 seconds. wk13 vs PHI: Saquon Barkley ran for 100 yards, 47 more than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box.",
    "teams": [
     "ARI"
    ],
@@ -104,7 +104,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -115,10 +115,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the NO defense, weeks 13, 14, 15: leaked more than once short left (2 of 3).",
    "numeric_weight": 0,
-   "rid": "4429fc1c9011dea4cfcd81f12c017dba83b4a9e10f5236dce925124749c4e227",
+   "rid": "53e295fcd6f4779582aa06264968cb26a7f68ce6708787f07d10dc26eaa8c29c",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs CAR: CAR went at Kaden Elliss: 5 of 5 for 55 yards, 1 TD. wk14 vs CAR: +0.90 points a dropback for CAR when NO blitzed (8 plays), +0.27 when they did not (24). wk14 vs CAR: +0.11 points a dropback for CAR with CAR motion before the snap (15 plays), +0.72 without it (17). wk14 vs CAR: Bryce Young completed 11 points more than the throws called for, holding the ball 2.54 seconds.",
+   "supporting_evidence": "wk15 vs TB: -0.01 points a dropback for TB when NO blitzed (11 plays), -0.58 when they did not (28). wk14 vs CAR: CAR went at Kaden Elliss: 5 of 5 for 55 yards, 1 TD. wk14 vs CAR: +0.90 points a dropback for CAR when NO blitzed (8 plays), +0.27 when they did not (24). wk14 vs CAR: +0.11 points a dropback for CAR with CAR motion before the snap (15 plays), +0.72 without it (17).",
    "teams": [
     "NO"
    ],
@@ -1680,7 +1680,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "767b848fff772851bb1da5c47dc8f107610c91fc001be9adf8e137e77f758522",
+ "receipt_id": "7e48a11295c537570d88c83c1e664646cd168c2dfdd4335fe25e4b47528f6637",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1689,5 +1689,5 @@
   "ARI",
   "NO"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

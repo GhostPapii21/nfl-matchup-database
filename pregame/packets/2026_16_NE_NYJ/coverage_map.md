@@ -1,12 +1,12 @@
 # 2026_16_NE_NYJ: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## New York Jets defense vs New England Patriots offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 124.7 yards (5), 9.9 catches (5); TE 62.9 yards (25), 5.5 catches (22); RB 30.9 yards (14), 4.0 catches (10). Slot 7.7 yards per target (7), outside 8.1 (12). Pass 218.5 (7), rush 123.1 (21).
+Allowed per game: WR 124.7 yards (5), 9.9 catches (5); TE 62.9 yards (25), 5.5 catches (22); RB 30.9 yards (14), 4.0 catches (10). Slot 7.7 yards per target (7), outside 8.0 (9). Pass 218.5 (7), rush 123.1 (21).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -84,7 +84,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - NYJ Demario Davis (WLB): smaller role, 61% of snaps last game against 89% before.
 - NYJ Trevin Wallace (SLB): no snaps for this team yet.
 - NYJ D'Angelo Ponds (NB): bigger role, 72% of snaps last game against 48% before.
-- NE Reggie Gilliam (FB): questionable (ESPN 2026-12-22: Gilliam (wrist) is questionable to return to Monday night's contest against the Chiefs, Mark Daniels of MassLive.com reports.).
+- NE Reggie Gilliam (FB): questionable (ESPN 2026-12-22: Gilliam will undergo further tests for a wrist injury sustained in Monday night's win over the Chiefs, Andrew Callahan of the Boston Herald reports.).
 
 ### Tommy DeVito, last 5 games (measured)
 
@@ -136,7 +136,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 156.8 yards (23), 11.6 catches (20); TE 46.9 yards (11), 4.8 catches (11); RB 34.8 yards (22), 3.9 catches (9). Slot 11.1 yards per target (30), outside 8.8 (18). Pass 238.4 (16), rush 112.1 (15).
+Allowed per game: WR 156.8 yards (23), 11.6 catches (20); TE 46.9 yards (11), 4.8 catches (11); RB 34.8 yards (22), 3.9 catches (9). Slot 10.3 yards per target (29), outside 8.7 (17). Pass 238.4 (16), rush 112.1 (15).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -244,7 +244,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Geno Smith, last 7 games (measured)
 
 Games: 2026_15_NYJ_ARI, 2026_14_DEN_NYJ, 2026_12_NYJ_MIA, 2026_11_NYJ_LAC, 2026_10_BUF_NYJ, 2026_09_NYJ_KC, 2026_08_LV_NYJ. 120 of 189 for 1454 yards, 9 TD, 2 INT, 14 sacks, +0.03 EPA a dropback. Time to throw 3.0 seconds, completions -0.7 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.19 EPA on 56; not blitzed +0.08 EPA on 122; play action -0.06 EPA on 41; no play action +0.02 EPA on 137.
+Splits (FTN): blitzed -0.14 EPA on 67; not blitzed +0.12 EPA on 136; play action -0.19 EPA on 46; no play action +0.10 EPA on 157.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | NE yards allowed a game | NE rank |
 |---|---|---|---|---|---|---|---|---|

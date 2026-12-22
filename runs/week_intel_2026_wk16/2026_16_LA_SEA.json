@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T13:41:05+00:00",
+ "generated_utc": "2026-12-22T20:20:32+00:00",
  "as_of_utc": "2026-12-26T01:15:00+00:00",
  "game": {
   "game_id": "2026_16_LA_SEA",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
-  "pulled_utc": "2026-12-22T12:58:54+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+  "pulled_utc": "2026-12-22T19:53:18+00:00",
   "home_spread": -3.5,
   "away_spread": 3.5,
   "total": 40.5,
@@ -1646,7 +1646,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0038797",
@@ -2921,7 +2921,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -2949,10 +2949,10 @@
       "qb_hit_rate_per_dropback": 0.203,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 147,
+       "charted_dropbacks": 181,
        "dropbacks": 182,
-       "blitz_rate_5plus": 0.252,
-       "avg_pass_rushers": 4.29,
+       "blitz_rate_5plus": 0.249,
+       "avg_pass_rushers": 4.27,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3006,10 +3006,10 @@
       "qb_hit_rate_per_dropback": 0.179,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 317,
+       "charted_dropbacks": 351,
        "dropbacks": 352,
-       "blitz_rate_5plus": 0.265,
-       "avg_pass_rushers": 4.31,
+       "blitz_rate_5plus": 0.262,
+       "avg_pass_rushers": 4.3,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3067,10 +3067,10 @@
       "qb_hit_rate_per_dropback": 0.188,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 466,
+       "charted_dropbacks": 500,
        "dropbacks": 501,
-       "blitz_rate_5plus": 0.249,
-       "avg_pass_rushers": 4.3,
+       "blitz_rate_5plus": 0.248,
+       "avg_pass_rushers": 4.29,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3245,20 +3245,7 @@
      "head_coach_changes": [],
      "coordinators": "not in a structured source (MISSING)"
     },
-    "key_defenders_unavailable": [
-     {
-      "player": "DeMarcus Lawrence",
-      "position": "LB",
-      "season_def_snap_pct": 0.595,
-      "roster_status": "INA"
-     },
-     {
-      "player": "Ty Okada",
-      "position": "S",
-      "season_def_snap_pct": 0.952,
-      "roster_status": "INA"
-     }
-    ]
+    "key_defenders_unavailable": []
    },
    "offense_vs_comparable_defenses": {
     "method": "defenses split into terciles by season share of targets allowed to each position; offense's share in games vs the opponent's tercile compared with all its games",
@@ -4957,7 +4944,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0037840",
@@ -6080,82 +6067,6 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0031381",
-      "absent_name": "Davante Adams",
-      "position": "WR",
-      "season_target_share": 0.202,
-      "season_carry_share": 0.0,
-      "games_with": 6,
-      "games_without": 8,
-      "games_without_ids": [
-       "2026_07_LA_LV",
-       "2026_08_LAC_LA",
-       "2026_09_LA_WAS",
-       "2026_10_LA_ARI",
-       "2026_12_GB_LA",
-       "2026_13_KC_LA",
-       "2026_14_LA_SF",
-       "2026_15_DAL_LA"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0039738",
-        "name": "Blake Corum",
-        "position": "RB",
-        "target_share_with": 0.054,
-        "target_share_without": 0.071,
-        "carry_share_with": 0.329,
-        "carry_share_without": 0.556
-       },
-       {
-        "player_id": "00-0037840",
-        "name": "Kyren Williams",
-        "position": "RB",
-        "target_share_with": 0.161,
-        "target_share_without": 0.102,
-        "carry_share_with": 0.559,
-        "carry_share_without": 0.333
-       },
-       {
-        "player_id": "00-0036244",
-        "name": "Colby Parkinson",
-        "position": "TE",
-        "target_share_with": 0.054,
-        "target_share_without": 0.151,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040590",
-        "name": "Konata Mumpfield",
-        "position": "WR",
-        "target_share_with": 0.07,
-        "target_share_without": 0.142,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.004
-       },
-       {
-        "player_id": "00-0036849",
-        "name": "Tutu Atwell",
-        "position": "WR",
-        "target_share_with": 0.017,
-        "target_share_without": 0.08,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040737",
-        "name": "Terrance Ferguson",
-        "position": "TE",
-        "target_share_with": 0.05,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
-     },
-     {
       "absent_player_id": "00-0040737",
       "absent_name": "Terrance Ferguson",
       "position": "TE",
@@ -6308,9 +6219,85 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
+     },
+     {
+      "absent_player_id": "00-0031381",
+      "absent_name": "Davante Adams",
+      "position": "WR",
+      "season_target_share": 0.202,
+      "season_carry_share": 0.0,
+      "games_with": 6,
+      "games_without": 8,
+      "games_without_ids": [
+       "2026_07_LA_LV",
+       "2026_08_LAC_LA",
+       "2026_09_LA_WAS",
+       "2026_10_LA_ARI",
+       "2026_12_GB_LA",
+       "2026_13_KC_LA",
+       "2026_14_LA_SF",
+       "2026_15_DAL_LA"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0039738",
+        "name": "Blake Corum",
+        "position": "RB",
+        "target_share_with": 0.054,
+        "target_share_without": 0.071,
+        "carry_share_with": 0.329,
+        "carry_share_without": 0.556
+       },
+       {
+        "player_id": "00-0037840",
+        "name": "Kyren Williams",
+        "position": "RB",
+        "target_share_with": 0.161,
+        "target_share_without": 0.102,
+        "carry_share_with": 0.559,
+        "carry_share_without": 0.333
+       },
+       {
+        "player_id": "00-0036244",
+        "name": "Colby Parkinson",
+        "position": "TE",
+        "target_share_with": 0.054,
+        "target_share_without": 0.151,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040590",
+        "name": "Konata Mumpfield",
+        "position": "WR",
+        "target_share_with": 0.07,
+        "target_share_without": 0.142,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.004
+       },
+       {
+        "player_id": "00-0036849",
+        "name": "Tutu Atwell",
+        "position": "WR",
+        "target_share_with": 0.017,
+        "target_share_without": 0.08,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040737",
+        "name": "Terrance Ferguson",
+        "position": "TE",
+        "target_share_with": 0.05,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6338,10 +6325,10 @@
       "qb_hit_rate_per_dropback": 0.097,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 133,
+       "charted_dropbacks": 165,
        "dropbacks": 165,
-       "blitz_rate_5plus": 0.256,
-       "avg_pass_rushers": 4.36,
+       "blitz_rate_5plus": 0.279,
+       "avg_pass_rushers": 4.38,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6395,10 +6382,10 @@
       "qb_hit_rate_per_dropback": 0.095,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 325,
+       "charted_dropbacks": 357,
        "dropbacks": 357,
-       "blitz_rate_5plus": 0.262,
-       "avg_pass_rushers": 4.36,
+       "blitz_rate_5plus": 0.272,
+       "avg_pass_rushers": 4.37,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6456,9 +6443,9 @@
       "qb_hit_rate_per_dropback": 0.107,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 463,
+       "charted_dropbacks": 495,
        "dropbacks": 496,
-       "blitz_rate_5plus": 0.281,
+       "blitz_rate_5plus": 0.287,
        "avg_pass_rushers": 4.38,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
@@ -6636,12 +6623,6 @@
     },
     "key_defenders_unavailable": [
      {
-      "player": "Josh Wallace",
-      "position": "CB",
-      "season_def_snap_pct": 0.795,
-      "roster_status": "INA"
-     },
-     {
       "player": "Jaylen Watson",
       "position": "CB",
       "season_def_snap_pct": 0.84,
@@ -6702,10 +6683,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T12:58:54+00:00",
-    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
+    "pulled_utc": "2026-12-22T19:53:18+00:00",
+    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6782,8 +6763,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "3133d3631aff6ae65d211d68fd71cb80cc6cdbb70513b8c6dec64ca79c70793a",
-  "as_of": "2026-12-22T13:40:59Z",
+  "receipt_id": "ecc2b479121373a1db381f5ceac172b9f6ca591a94f6b18c6fa1e2dc524278ef",
+  "as_of": "2026-12-22T20:20:21Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

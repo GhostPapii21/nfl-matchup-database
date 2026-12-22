@@ -1,12 +1,12 @@
 # 2026_16_TEN_LV: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Las Vegas Raiders defense vs Tennessee Titans offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.9 yards per target (31), outside 9.5 (24). Pass 254.2 (29), rush 135.9 (31).
+Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 254.2 (29), rush 135.9 (31).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Cam Ward, last 7 games (measured)
 
 Games: 2026_15_IND_TEN, 2026_14_TEN_DET, 2026_13_WAS_TEN, 2026_12_TEN_JAX, 2026_11_TEN_DAL, 2026_10_JAX_TEN, 2026_08_TEN_CIN. 175 of 246 for 1826 yards, 13 TD, 1 INT, 19 sacks, +0.05 EPA a dropback. Time to throw 2.76 seconds, completions +2.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.05 EPA on 68; not blitzed +0.05 EPA on 156; play action +0.32 EPA on 54; no play action -0.04 EPA on 170.
+Splits (FTN): blitzed +0.04 EPA on 78; not blitzed +0.06 EPA on 187; play action +0.23 EPA on 64; no play action -0.00 EPA on 201.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | LV yards allowed a game | LV rank |
 |---|---|---|---|---|---|---|---|---|
@@ -165,7 +165,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 12.1 yards per target (32), outside 9.5 (24). Pass 271.3 (32), rush 121.3 (20).
+Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 271.3 (32), rush 121.3 (20).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -276,7 +276,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Fernando Mendoza, last 5 games (measured)
 
 Games: 2026_15_DEN_LV, 2026_14_LAC_LV, 2026_12_LV_CLE, 2026_11_LV_DEN, 2026_10_SEA_LV. 80 of 138 for 1019 yards, 6 TD, 2 INT, 27 sacks, -0.06 EPA a dropback. Time to throw 3.03 seconds, completions -7.0 points against expected (Next Gen Stats, 5 games).
-Splits (FTN): blitzed -0.29 EPA on 43; not blitzed +0.01 EPA on 93; play action +0.14 EPA on 33; no play action -0.16 EPA on 103.
+Splits (FTN): blitzed -0.21 EPA on 57; not blitzed +0.01 EPA on 108; play action +0.17 EPA on 45; no play action -0.15 EPA on 120.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | TEN yards allowed a game | TEN rank |
 |---|---|---|---|---|---|---|---|---|
@@ -311,13 +311,13 @@ Splits (FTN): blitzed -0.29 EPA on 43; not blitzed +0.01 EPA on 93; play action 
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs IND: Anthony Gould got open but was not paid: 3.8 yards of separation on 6 targets, only 26 yards against a 32 average. (Next Gen Stats)
+- Week 15 vs IND: -0.52 points a dropback for IND when TEN blitzed (11 plays), -0.12 when they did not (23). (FTN charting)
+- Week 15 vs IND: -0.53 points a dropback for IND on IND play action (11 plays), -0.11 on other dropbacks (23). (FTN charting)
 - Week 15 vs IND: Anthony Richardson completed 13 points fewer than the throws called for, holding the ball 2.82 seconds. (Next Gen Stats)
+- Week 15 vs IND: IND gained 2.4 yards a carry against six or fewer in the box (13 runs) and 8.2 against more (11). (FTN charting)
 - Week 14 vs DET: 46 air yards of catchable balls to Jameson Williams hit the ground, with 2 drops. (FTN charting)
 - Week 14 vs DET: DET went at Cordale Flott: 9 of 13 for 116 yards, 1 TD. (PFR charting)
 - Week 14 vs DET: -0.02 points a dropback for DET when TEN blitzed (9 plays), +0.38 when they did not (27). (FTN charting)
-- Week 14 vs DET: Jared Goff completed 8 points more than the throws called for, holding the ball 2.45 seconds. (Next Gen Stats)
-- Week 13 vs WAS: WAS went at Cedric Gray: 6 of 8 for 61 yards. (PFR charting)
-- Week 13 vs WAS: -0.22 points a dropback for WAS with WAS motion before the snap (23 plays), +0.42 without it (14). (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

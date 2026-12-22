@@ -1,6 +1,6 @@
 # 2026_16_JAX_DAL: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Quinn Ewers at quarterback for JAX, but the schedule file lists Trevor Lawrence. ESPN on 2026-12-21: Ewers completed 11 of 23 passes for 80 yards with an interception in Sunday's 16-10 win over the Texans.
 
@@ -8,7 +8,7 @@ The map has Quinn Ewers at quarterback for JAX, but the schedule file lists Trev
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 160.7 yards (25), 11.8 catches (21); TE 49.1 yards (13), 5.1 catches (15); RB 32.9 yards (19), 4.0 catches (10). Slot 10.2 yards per target (29), outside 8.7 (17). Pass 242.8 (21), rush 152.4 (32).
+Allowed per game: WR 160.7 yards (25), 11.8 catches (21); TE 49.1 yards (13), 5.1 catches (15); RB 32.9 yards (19), 4.0 catches (10). Slot 9.9 yards per target (27), outside 8.7 (17). Pass 242.8 (21), rush 152.4 (32).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -92,7 +92,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Quinn Ewers, last 5 games (measured)
 
 Games: 2026_15_JAX_HOU, 2025_18_MIA_NE, 2025_17_TB_MIA, 2025_16_CIN_MIA, 2025_07_MIA_CLE. 4 of them from last season. 66 of 106 for 702 yards, 3 TD, 4 INT, 9 sacks, -0.13 EPA a dropback. Time to throw 2.7 seconds, completions -0.5 points against expected (Next Gen Stats, 4 games).
-Splits (FTN): blitzed +0.26 EPA on 22; not blitzed -0.15 EPA on 69; play action +0.11 EPA on 35; no play action -0.15 EPA on 56.
+Splits (FTN): blitzed -0.20 EPA on 35; not blitzed -0.09 EPA on 80; play action +0.04 EPA on 41; no play action -0.22 EPA on 74.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | DAL yards allowed a game | DAL rank |
 |---|---|---|---|---|---|---|---|---|
@@ -126,6 +126,7 @@ Splits (FTN): blitzed +0.26 EPA on 22; not blitzed -0.15 EPA on 69; play action 
 
 Leaked well past normal more than once: no zone.
 
+- Week 15 vs LA: +0.52 points a dropback for LA when DAL blitzed (11 plays), +0.05 when they did not (17). (FTN charting)
 - Week 15 vs LA: Matthew Stafford completed 11 points more than the throws called for, holding the ball 2.74 seconds. (Next Gen Stats)
 - Week 15 vs LA: Blake Corum ran for 149 yards, 25 more than the blocking and defenders allowed for. 52% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 13 vs SEA: +0.57 points a dropback for SEA when DAL blitzed (8 plays), +0.14 when they did not (8). (FTN charting)
@@ -133,7 +134,6 @@ Leaked well past normal more than once: no zone.
 - Week 13 vs SEA: Emanuel Wilson ran for 87 yards, 21 more than the blocking and defenders allowed for. 50% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 13 vs SEA: SEA gained 7.0 yards a carry against six or fewer in the box (8 runs) and 4.5 against more (32). (FTN charting)
 - Week 12 vs PHI: DAL leaked intermediate right: 93 yards on 5 targets, where 22 was normal for them. (play-by-play)
-- Week 12 vs PHI: DAL leaked deep right: 95 yards on 4 targets, where 7 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -141,7 +141,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 169.7 yards (29), 13.0 catches (29); TE 33.6 yards (1), 4.1 catches (1); RB 29.8 yards (11), 4.9 catches (26). Slot 7.7 yards per target (7), outside 9.9 (29). Pass 233.1 (15), rush 85.1 (3).
+Allowed per game: WR 169.7 yards (29), 13.0 catches (29); TE 33.6 yards (1), 4.1 catches (1); RB 29.8 yards (11), 4.9 catches (26). Slot 7.4 yards per target (4), outside 9.7 (28). Pass 233.1 (15), rush 85.1 (3).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -208,7 +208,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 9 | BAL | 9 yards, 2 of 2 | Mark Andrews (TE31) 19 yards; Justice Hill (RB23) 7 yards |
 | 8 | IND | 37 yards, 7 of 7 | Jonathan Taylor (RB14) 24 yards; Tyler Warren (TE12) 18 yards |
 
-**Travis Hunter (LCB)**
+**Travis Hunter (LCB)**: 0 yards a game in 1 against offenses where a top-12 receiver led the way, 61 in the other 6.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
@@ -217,7 +217,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 12 | TEN | 82 yards, 6 of 8 | Carnell Tate (WR15) 141 yards; Elic Ayomanor (WR75) 28 yards |
 | 11 | NYG | 32 yards, 4 of 5 | Malik Nabers (WR18) 55 yards; Malachi Fields (WR67) 25 yards |
 | 10 | TEN | 68 yards, 4 of 5 | Elic Ayomanor (WR75) 79 yards; Xavier Restrepo (WR88) 31 yards |
-| 9 | BAL | 0 yards, 0 of 1 | LaJohntay Wester (WR137) 14 yards; Rashod Bateman (WR83) 6 yards |
+| 9 | BAL | 0 yards, 0 of 1 | LaJohntay Wester (WR137) 14 yards; Zay Flowers (WR11) 6 yards |
 | 8 | IND | 34 yards, 3 of 3 | Keenan Allen (WR53) 67 yards; Josh Downs (WR66) 23 yards |
 
 ### Who is likely to draw JAX's weak defenders (estimated coverage)
@@ -234,7 +234,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Dak Prescott, last 7 games (measured)
 
 Games: 2026_15_DAL_LA, 2026_13_DAL_SEA, 2026_12_PHI_DAL, 2026_11_TEN_DAL, 2026_10_SF_DAL, 2026_09_DAL_IND, 2026_08_ARI_DAL. 148 of 224 for 1868 yards, 15 TD, 4 INT, 16 sacks, +0.18 EPA a dropback. Time to throw 2.86 seconds, completions +2.5 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.02 EPA on 70; not blitzed +0.29 EPA on 142; play action +0.32 EPA on 56; no play action +0.16 EPA on 156.
+Splits (FTN): blitzed +0.05 EPA on 81; not blitzed +0.25 EPA on 159; play action +0.33 EPA on 65; no play action +0.13 EPA on 175.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | JAX yards allowed a game | JAX rank |
 |---|---|---|---|---|---|---|---|---|
@@ -268,12 +268,12 @@ Leaked well past normal more than once: no zone.
 
 - Week 15 vs HOU: JAX leaked intermediate middle: 43 yards on 3 targets, where 10 was normal for them. (play-by-play)
 - Week 15 vs HOU: Xavier Hutchinson got open but was not paid: 3.8 yards of separation on 6 targets, only 24 yards against a 40 average. (Next Gen Stats)
+- Week 15 vs HOU: -0.59 points a dropback for HOU when JAX blitzed (16 plays), -0.10 when they did not (33). (FTN charting)
 - Week 14 vs PIT: JAX leaked intermediate left: 74 yards on 4 targets, where 16 was normal for them. (play-by-play)
 - Week 14 vs PIT: PIT went at Travis Hunter: 5 of 7 for 95 yards. (PFR charting)
 - Week 14 vs PIT: -0.70 points a dropback for PIT with PIT motion before the snap (9 plays), -0.10 without it (24). (FTN charting)
 - Week 13 vs CHI: JAX leaked deep right: 125 yards on 3 targets, where 12 was normal for them. (play-by-play)
 - Week 13 vs CHI: Luther Burden III got open but was not paid: 3.9 yards of separation on 6 targets, only 35 yards against a 65 average. (Next Gen Stats)
-- Week 13 vs CHI: CHI went at Travis Hunter: 2 of 6 for 56 yards, 1 TD. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

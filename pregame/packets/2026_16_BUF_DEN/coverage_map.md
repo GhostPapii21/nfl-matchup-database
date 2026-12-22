@@ -1,12 +1,12 @@
 # 2026_16_BUF_DEN: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Denver Broncos defense vs Buffalo Bills offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 119.1 yards (3), 9.4 catches (3); TE 66.4 yards (29), 6.3 catches (28); RB 43.6 yards (32), 4.7 catches (23). Slot 7.6 yards per target (6), outside 7.8 (10). Pass 229.2 (12), rush 124.1 (24).
+Allowed per game: WR 119.1 yards (3), 9.4 catches (3); TE 66.4 yards (29), 6.3 catches (28); RB 43.6 yards (32), 4.7 catches (23). Slot 7.5 yards per target (5), outside 7.8 (8). Pass 229.2 (12), rush 124.1 (24).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Josh Allen, last 7 games (measured)
 
 Games: 2026_15_CHI_BUF, 2026_14_BUF_GB, 2026_13_BUF_NE, 2026_12_KC_BUF, 2026_11_MIA_BUF, 2026_10_BUF_NYJ, 2026_09_BUF_MIN. 132 of 211 for 1579 yards, 13 TD, 9 INT, 13 sacks, +0.10 EPA a dropback. Time to throw 2.89 seconds, completions -3.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.22 EPA on 66; not blitzed +0.23 EPA on 158; play action +0.18 EPA on 46; no play action +0.08 EPA on 178.
+Splits (FTN): blitzed -0.11 EPA on 69; not blitzed +0.19 EPA on 155; play action +0.21 EPA on 52; no play action +0.07 EPA on 172.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | DEN yards allowed a game | DEN rank |
 |---|---|---|---|---|---|---|---|---|
@@ -138,13 +138,13 @@ Splits (FTN): blitzed -0.22 EPA on 66; not blitzed +0.23 EPA on 158; play action
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs LV: DEN leaked short right: 96 yards on 10 targets, where 60 was normal for them. (play-by-play)
+- Week 15 vs LV: +0.48 points a dropback for LV on LV play action (15 plays), -0.09 on other dropbacks (17). (FTN charting)
 - Week 15 vs LV: Fernando Mendoza completed 9 points more than the throws called for, holding the ball 2.67 seconds. (Next Gen Stats)
 - Week 15 vs LV: Mike Washington Jr. ran for 64 yards, 21 more than the blocking and defenders allowed for. 33% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 14 vs NYJ: 41 air yards of catchable balls to Garrett Wilson hit the ground. (FTN charting)
 - Week 14 vs NYJ: 26 air yards of catchable balls to Breece Hall hit the ground, with 2 drops. (FTN charting)
 - Week 14 vs NYJ: -0.65 points a dropback for NYJ with NYJ motion before the snap (12 plays), +0.02 without it (29). (FTN charting)
 - Week 14 vs NYJ: Geno Smith completed 10 points fewer than the throws called for, holding the ball 3.02 seconds. (Next Gen Stats)
-- Week 13 vs MIA: MIA went at Riley Moss: 4 of 12 for 50 yards. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -152,7 +152,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 152.2 yards (19), 11.2 catches (19); TE 60.5 yards (23), 5.3 catches (17); RB 38.0 yards (27), 5.2 catches (30). Slot 7.8 yards per target (11), outside 7.5 (4). Pass 251.5 (27), rush 100.5 (8).
+Allowed per game: WR 152.2 yards (19), 11.2 catches (19); TE 60.5 yards (23), 5.3 catches (17); RB 38.0 yards (27), 5.2 catches (30). Slot 8.1 yards per target (14), outside 8.0 (9). Pass 251.5 (27), rush 100.5 (8).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -218,7 +218,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 15 | CHI | 89 yards, 4 of 5 | Rome Odunze (WR21) 102 yards; Luther Burden III (WR26) 92 yards |
 | 14 | GB | 81 yards, 6 of 7, 1 TD | Matthew Golden (WR8) 94 yards; Christian Watson (WR6) 48 yards |
 | 13 | NE | 13 yards, 1 of 2 | DeMario Douglas (WR52) 76 yards; Mack Hollins (WR58) 42 yards |
-| 11 | MIA | 29 yards, 2 of 8 | Caleb Douglas (WR34) 30 yards; Malik Washington (WR62) 30 yards |
+| 11 | MIA | 29 yards, 2 of 8 | Malik Washington (WR62) 30 yards; Caleb Douglas (WR34) 30 yards |
 | 10 | NYJ | 52 yards, 4 of 9 | Garrett Wilson (WR20) 106 yards; Adonai Mitchell (WR46) 59 yards |
 | 9 | MIN | 0 yards, 0 of 2 | Justin Jefferson (WR16) 58 yards; Jordan Addison (WR48) 28 yards |
 | 8 | BAL | 7 yards, 1 of 2 | Rashod Bateman (WR83) 22 yards; Ja'Kobi Lane (WR55) 13 yards |
@@ -239,7 +239,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Bo Nix, last 7 games (measured)
 
 Games: 2026_15_DEN_LV, 2026_14_DEN_NYJ, 2026_13_MIA_DEN, 2026_12_DEN_PIT, 2026_11_LV_DEN, 2026_09_DEN_CAR, 2026_08_KC_DEN. 163 of 250 for 1751 yards, 12 TD, 7 INT, 10 sacks, +0.08 EPA a dropback. Time to throw 2.92 seconds, completions -1.0 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.01 EPA on 62; not blitzed +0.08 EPA on 156; play action +0.33 EPA on 50; no play action -0.02 EPA on 168.
+Splits (FTN): blitzed +0.05 EPA on 81; not blitzed +0.09 EPA on 179; play action +0.30 EPA on 65; no play action +0.01 EPA on 195.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | BUF yards allowed a game | BUF rank |
 |---|---|---|---|---|---|---|---|---|
@@ -277,10 +277,10 @@ Leaked well past normal more than once: intermediate right (2 of 3).
 - Week 15 vs CHI: BUF leaked intermediate left: 62 yards on 3 targets, where 28 was normal for them. (play-by-play)
 - Week 15 vs CHI: BUF leaked intermediate right: 86 yards on 5 targets, where 24 was normal for them. (play-by-play)
 - Week 15 vs CHI: BUF leaked deep left: 39 yards on 3 targets, where 4 was normal for them. (play-by-play)
+- Week 15 vs CHI: 32 air yards of catchable balls to Kalif Raymond hit the ground, with 1 drop. (FTN charting)
 - Week 15 vs CHI: CHI went at Davison Igbinosun: 4 of 5 for 89 yards. (PFR charting)
 - Week 15 vs CHI: Caleb Williams completed 8 points more than the throws called for, holding the ball 3.65 seconds. (Next Gen Stats)
 - Week 14 vs GB: BUF leaked short left: 71 yards on 8 targets, where 39 was normal for them. (play-by-play)
-- Week 14 vs GB: BUF leaked intermediate right: 49 yards on 4 targets, where 22 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

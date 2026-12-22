@@ -28,33 +28,34 @@
  },
  "result": null,
  "implied_points": {
-  "NYJ": 21.0,
-  "NE": 19.5
+  "NYJ": 21.75,
+  "NE": 19.25
  },
- "generated_utc": "2026-12-22T13:36:28+00:00",
- "board_built_utc": "2026-12-22T13:38:55+00:00",
+ "generated_utc": "2026-12-22T20:13:18+00:00",
+ "board_built_utc": "2026-12-22T20:17:08+00:00",
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
-  "home_spread": -1.5,
+  "home_spread": -2.5,
   "total": 40.5,
   "moneyline": {
-   "NE": 103.0,
-   "NYJ": -122.0
+   "NE": 112.0,
+   "NYJ": -132.0
   }
  },
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-22T13:29:23Z",
+  "retrieved_utc": "2026-12-22T20:06:12Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-22T13:29:23Z",
-   "betmgm": "2026-12-22T13:29:23Z",
-   "betrivers": "2026-12-22T13:29:23Z",
-   "consensus": "2026-12-22T13:29:23Z",
-   "draftkings": "2026-12-22T13:29:23Z",
-   "fanduel": "2026-12-22T13:29:23Z",
-   "open": "2026-12-22T13:29:23Z",
-   "williamhill_us": "2026-12-22T13:29:23Z"
+   "bet365": "2026-12-22T20:06:12Z",
+   "betmgm": "2026-12-22T20:06:12Z",
+   "betrivers": "2026-12-22T20:06:12Z",
+   "consensus": "2026-12-22T20:06:12Z",
+   "draftkings": "2026-12-22T20:06:12Z",
+   "fanduel": "2026-12-22T20:06:12Z",
+   "open": "2026-12-22T20:06:12Z",
+   "pinnacle": "2026-12-22T20:06:12Z",
+   "williamhill_us": "2026-12-22T20:06:12Z"
   },
   "markets": {
    "spread": {
@@ -64,17 +65,59 @@
     ],
     "books": {
      "fanduel": {
-      "line": -1.5,
+      "line": -2.5,
       "prices": {
-       "NYJ": -118.0,
+       "NYJ": -113.0,
+       "NE": -113.0
+      },
+      "no_vig": {
+       "NYJ": 0.5,
+       "NE": 0.5
+      },
+      "hold": 0.061,
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -104.0,
        "NE": -108.0
       },
       "no_vig": {
-       "NYJ": 0.5104,
-       "NE": 0.4896
+       "NYJ": 0.4954,
+       "NE": 0.5046
       },
-      "hold": 0.0605,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.029,
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -107.0,
+       "NE": -112.0
+      },
+      "no_vig": {
+       "NYJ": 0.4945,
+       "NE": 0.5055
+      },
+      "hold": 0.0452,
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -107.0,
+       "NE": -112.0
+      },
+      "no_vig": {
+       "NYJ": 0.4945,
+       "NE": 0.5055
+      },
+      "hold": 0.0452,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -88,49 +131,35 @@
        "NE": 0.5085
       },
       "hold": 0.0518,
-      "last_update": "2026-12-22T13:29:23+00:00",
-      "source": "direct"
-     },
-     "draftkings": {
-      "line": -1.5,
-      "prices": {
-       "NYJ": -108.0,
-       "NE": -111.0
-      },
-      "no_vig": {
-       "NYJ": 0.4967,
-       "NE": 0.5033
-      },
-      "hold": 0.0453,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "bet365": {
-      "line": -1.5,
+      "line": -2.5,
       "prices": {
-       "NYJ": -113.0,
-       "NE": -107.0
+       "NYJ": -106.0,
+       "NE": -114.0
       },
       "no_vig": {
-       "NYJ": 0.5065,
-       "NE": 0.4935
+       "NYJ": 0.4913,
+       "NE": 0.5087
       },
-      "hold": 0.0474,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0473,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "williamhill_us": {
-      "line": -1.5,
+      "line": -2.5,
       "prices": {
-       "NYJ": -115.0,
-       "NE": -105.0
+       "NYJ": -106.0,
+       "NE": -113.0
       },
       "no_vig": {
-       "NYJ": 0.5108,
-       "NE": 0.4892
+       "NYJ": 0.4924,
+       "NE": 0.5076
       },
-      "hold": 0.0471,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0451,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "open": {
@@ -144,63 +173,53 @@
        "NE": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T13:29:23+00:00",
-      "source": "direct"
-     },
-     "consensus": {
-      "line": -2.0,
-      "prices": {
-       "NYJ": -108.0,
-       "NE": -110.0
-      },
-      "no_vig": {
-       "NYJ": 0.4978,
-       "NE": 0.5022
-      },
-      "hold": 0.043,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": -2.0,
       "prices": {
-       "NYJ": -108.0,
-       "NE": -110.0
+       "NYJ": -110.0,
+       "NE": -108.0
       },
       "no_vig": {
-       "NYJ": 0.4978,
-       "NE": 0.5022
+       "NYJ": 0.5022,
+       "NE": 0.4978
       },
       "hold": 0.043,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": -2.5,
+     "no_vig": {
+      "NYJ": 0.4954,
+      "NE": 0.5046
+     }
     },
     "books_agree_on_line": false,
     "consensus": {
-     "line": -1.5,
-     "n_books_at_line": 4,
+     "line": -2.5,
+     "n_books_at_line": 5,
      "no_vig": {
-      "NYJ": 0.5061,
-      "NE": 0.4939
+      "NYJ": 0.4939,
+      "NE": 0.5061
      }
     },
     "best_retail_price": {
      "NYJ": {
-      "book": "betrivers",
-      "price": -107.0,
+      "book": "bet365",
+      "price": -106.0,
       "line": -2.5,
-      "break_even": 0.5169
+      "break_even": 0.5146
      },
      "NE": {
-      "book": "williamhill_us",
-      "price": -105.0,
-      "line": -1.5,
-      "break_even": 0.5122
+      "book": "betmgm",
+      "price": -108.0,
+      "line": -2.0,
+      "break_even": 0.5192
      }
     }
    },
@@ -213,43 +232,57 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "NYJ": -130.0,
-       "NE": 110.0
+       "NYJ": -136.0,
+       "NE": 116.0
       },
       "no_vig": {
-       "NYJ": 0.5427,
-       "NE": 0.4573
+       "NYJ": 0.5545,
+       "NE": 0.4455
       },
-      "hold": 0.0414,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0392,
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": null,
+      "prices": {
+       "NYJ": -133.0,
+       "NE": 118.0
+      },
+      "no_vig": {
+       "NYJ": 0.5544,
+       "NE": 0.4456
+      },
+      "hold": 0.0295,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
-       "NYJ": -130.0,
-       "NE": 105.0
+       "NYJ": -135.0,
+       "NE": 113.0
       },
       "no_vig": {
-       "NYJ": 0.5368,
-       "NE": 0.4632
+       "NYJ": 0.5503,
+       "NE": 0.4497
       },
-      "hold": 0.053,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.044,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "NYJ": -122.0,
-       "NE": 103.0
+       "NYJ": -132.0,
+       "NE": 112.0
       },
       "no_vig": {
-       "NYJ": 0.5273,
-       "NE": 0.4727
+       "NYJ": 0.5467,
+       "NE": 0.4533
       },
-      "hold": 0.0422,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0407,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -263,35 +296,35 @@
        "NE": 0.444
       },
       "hold": 0.0524,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": null,
       "prices": {
-       "NYJ": -130.0,
-       "NE": 105.0
+       "NYJ": -135.0,
+       "NE": 110.0
       },
       "no_vig": {
-       "NYJ": 0.5368,
-       "NE": 0.4632
+       "NYJ": 0.5468,
+       "NE": 0.4532
       },
-      "hold": 0.053,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0507,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": null,
       "prices": {
-       "NYJ": -126.0,
-       "NE": 106.0
+       "NYJ": -133.0,
+       "NE": 113.0
       },
       "no_vig": {
-       "NYJ": 0.5346,
-       "NE": 0.4654
+       "NYJ": 0.5487,
+       "NE": 0.4513
       },
-      "hold": 0.043,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0403,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -305,35 +338,39 @@
        "NE": 0.4544
       },
       "hold": 0.0429,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": null,
+     "no_vig": {
+      "NYJ": 0.5544,
+      "NE": 0.4456
+     }
     },
     "books_agree_on_line": true,
     "consensus": {
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "NYJ": 0.5405,
-      "NE": 0.4595
+      "NYJ": 0.5497,
+      "NE": 0.4503
      }
     },
     "best_retail_price": {
      "NYJ": {
       "book": "draftkings",
-      "price": -122.0,
+      "price": -132.0,
       "line": null,
-      "break_even": 0.5495
+      "break_even": 0.569
      },
      "NE": {
-      "book": "betrivers",
-      "price": 114.0,
+      "book": "fanduel",
+      "price": 116.0,
       "line": null,
-      "break_even": 0.4673
+      "break_even": 0.463
      }
     }
    },
@@ -346,29 +383,43 @@
      "fanduel": {
       "line": 40.5,
       "prices": {
-       "Over": -115.0,
+       "Over": -118.0,
        "Under": -108.0
       },
       "no_vig": {
-       "Over": 0.5074,
-       "Under": 0.4926
+       "Over": 0.5104,
+       "Under": 0.4896
       },
-      "hold": 0.0541,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0605,
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "pinnacle": {
+      "line": 41.0,
+      "prices": {
+       "Over": -107.0,
+       "Under": -107.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0338,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": 40.5,
       "prices": {
        "Over": -115.0,
-       "Under": -108.0
+       "Under": -105.0
       },
       "no_vig": {
-       "Over": 0.5074,
-       "Under": 0.4926
+       "Over": 0.5108,
+       "Under": 0.4892
       },
-      "hold": 0.0541,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "hold": 0.0471,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "open": {
@@ -382,7 +433,7 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -396,7 +447,7 @@
        "Under": 0.488
       },
       "hold": 0.0447,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -410,7 +461,21 @@
        "Under": 0.4946
       },
       "hold": 0.0497,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 40.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -105.0
+      },
+      "no_vig": {
+       "Over": 0.5077,
+       "Under": 0.4923
+      },
+      "hold": 0.0405,
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -424,7 +489,7 @@
        "Under": 0.4892
       },
       "hold": 0.0471,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -438,43 +503,33 @@
        "Under": 0.4913
       },
       "hold": 0.0473,
-      "last_update": "2026-12-22T13:29:23+00:00",
-      "source": "direct"
-     },
-     "betmgm": {
-      "line": 41.0,
-      "prices": {
-       "Over": -105.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.4923,
-       "Under": 0.5077
-      },
-      "hold": 0.0405,
-      "last_update": "2026-12-22T13:29:23+00:00",
+      "last_update": "2026-12-22T20:06:12+00:00",
       "source": "direct"
      }
     },
     "reference": {
-     "book": null,
-     "note": "Pinnacle did not list this market"
+     "book": "pinnacle",
+     "line": 41.0,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
     },
-    "books_agree_on_line": false,
+    "books_agree_on_line": true,
     "consensus": {
      "line": 40.5,
-     "n_books_at_line": 5,
+     "n_books_at_line": 6,
      "no_vig": {
-      "Over": 0.5089,
-      "Under": 0.4911
+      "Over": 0.5092,
+      "Under": 0.4908
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "betmgm",
-      "price": -105.0,
-      "line": 41.0,
-      "break_even": 0.5122
+      "price": -112.0,
+      "line": 40.5,
+      "break_even": 0.5283
      },
      "Under": {
       "book": "draftkings",
@@ -490,15 +545,15 @@
     "label": "moneyline",
     "line": null,
     "book": "open",
-    "reason": "no-vig 0.300 vs median 0.540 of other books"
+    "reason": "no-vig 0.300 vs median 0.548 of other books"
    }
   ],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-22T13:29:23Z",
+   "pulled_utc": "2026-12-22T20:06:12Z",
    "files": [
-    "pregame/price_freezes/2026-12-27_NE@NYJ/freeze_20261222T133628Z.json"
+    "pregame/price_freezes/2026-12-27_NE@NYJ/freeze_20261222T201319Z.json"
    ]
   }
  },
@@ -506,34 +561,40 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/OKX/30,46/forecast/hourly",
-  "retrieved_utc": "2026-12-22T13:36:26+00:00",
+  "retrieved_utc": "2026-12-22T20:13:16+00:00",
   "kickoff_utc": "2026-12-27T18:00:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
    "temp_f": 48,
    "wind_mph": 5.0,
    "wind_dir": "NW",
-   "precip_chance_pct": 9,
-   "summary": "Partly Sunny"
+   "precip_chance_pct": 15,
+   "summary": "Slight Chance Light Rain"
   },
   "during_game": {
    "temp_f_min": 48,
    "wind_mph_max": 5.0,
-   "precip_chance_pct_max": 9
+   "precip_chance_pct_max": 15
   },
   "flags": []
  },
  "weather_verdict": {
   "level": "good",
-  "headline": "Clean conditions: 9% rain, wind up to 5 mph.",
+  "headline": "Clean conditions: 15% rain, wind up to 5 mph.",
   "details": [
-   "NWS alert: Flood Watch: Flood Watch issued December 22 at 1:31AM EST until December 25 at 7:00AM EST by NWS Upton NY"
+   "NWS alert: Coastal Flood Watch: Coastal Flood Watch issued December 22 at 2:41PM EST until December 24 at 10:00AM EST by NWS Upton NY",
+   "NWS alert: Flood Watch: Flood Watch issued December 22 at 1:49PM EST until December 25 at 7:00AM EST by NWS Upton NY"
   ]
  },
  "weather_alerts": [
   {
+   "event": "Coastal Flood Watch",
+   "headline": "Coastal Flood Watch issued December 22 at 2:41PM EST until December 24 at 10:00AM EST by NWS Upton NY",
+   "ends": "2026-12-24T10:00:00-05:00"
+  },
+  {
    "event": "Flood Watch",
-   "headline": "Flood Watch issued December 22 at 1:31AM EST until December 25 at 7:00AM EST by NWS Upton NY",
+   "headline": "Flood Watch issued December 22 at 1:49PM EST until December 25 at 7:00AM EST by NWS Upton NY",
    "ends": "2026-12-25T07:00:00-05:00"
   }
  ],
@@ -913,242 +974,22 @@
  "game_bets": {
   "picks": [
    {
-    "market": "spread",
-    "period": "Game",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": -7.5,
-     "american": 390,
-     "break_even": 0.2041,
-     "p_model": 0.408,
-     "p_market": 0.335,
-     "p_bet": 0.371,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.8172,
-     "alt": true,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 114,
-    "books": [
-     "bet365",
-     "betmgm",
-     "betrivers",
-     "consensus",
-     "draftkings",
-     "fanduel",
-     "open",
-     "williamhill_us"
-    ],
-    "main_line_home_or_over": -2.0,
-    "vs_fanduel_main": null,
-    "flags": []
-   },
-   {
-    "market": "q1_spread",
-    "period": "1st quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": 1.5,
-     "american": -164,
-     "break_even": 0.6212,
-     "p_model": 0.712,
-     "p_market": 0.592,
-     "p_bet": 0.655,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0538,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -1.5,
-    "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -164,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "q3_spread",
-    "period": "3rd quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": 1.5,
-     "american": -182,
-     "break_even": 0.6454,
-     "p_model": 0.724,
-     "p_market": 0.615,
-     "p_bet": 0.672,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0413,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -1.5,
-    "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -182,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "h1_total",
-    "period": "1st half",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Over",
-     "line": 24.5,
-     "american": 230,
-     "break_even": 0.303,
-     "p_model": 0.324,
-     "p_market": 0.304,
-     "p_bet": 0.314,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0365,
-     "alt": true,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 67,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 20.5,
-    "vs_fanduel_main": {
-     "line": 20.5,
-     "american": 110,
-     "ev_gain": 0.0608
-    },
-    "flags": []
-   },
-   {
-    "market": "q4_spread",
-    "period": "4th quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": 1.5,
-     "american": -166,
-     "break_even": 0.6241,
-     "p_model": 0.676,
-     "p_market": 0.596,
-     "p_bet": 0.637,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0203,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -1.5,
-    "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -166,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "q2_spread",
-    "period": "2nd quarter",
-    "kind": "spread",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": 1.5,
-     "american": -150,
-     "break_even": 0.6,
-     "p_model": 0.648,
-     "p_market": 0.573,
-     "p_bet": 0.611,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0189,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": -1.5,
-    "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -150,
-     "ev_gain": 0.0
-    },
-    "flags": []
-   },
-   {
-    "market": "h2_total",
-    "period": "2nd half",
-    "kind": "total",
-    "best": {
-     "book": "fanduel",
-     "side": "Over",
-     "line": 17.5,
-     "american": -174,
-     "break_even": 0.635,
-     "p_model": 0.636,
-     "p_market": 0.647,
-     "p_bet": 0.642,
-     "p_push": 0.0,
-     "ev_per_dollar": 0.0104,
-     "alt": true,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 61,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": 20.5,
-    "vs_fanduel_main": {
-     "line": 20.5,
-     "american": 100,
-     "ev_gain": 0.0703
-    },
-    "flags": []
-   },
-   {
     "market": "moneyline",
     "period": "Game",
     "kind": "moneyline",
     "best": {
-     "book": "betrivers",
-     "side": "NE",
+     "book": "open",
+     "side": "NYJ",
      "line": null,
-     "american": 114,
-     "break_even": 0.4673,
-     "p_model": 0.729,
-     "p_market": 0.463,
-     "p_bet": 0.604,
-     "p_push": 0.04,
-     "ev_per_dollar": 0.2806,
+     "american": 220,
+     "break_even": 0.3125,
+     "p_model": 0.567,
+     "p_market": 0.554,
+     "p_bet": 0.561,
+     "p_push": 0.02,
+     "ev_per_dollar": 0.779,
      "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
     "n_prices": 16,
@@ -1165,12 +1006,10 @@
     "main_line_home_or_over": null,
     "vs_fanduel_main": {
      "line": null,
-     "american": 110,
-     "ev_gain": 0.0232
+     "american": -136,
+     "ev_gain": 0.8051
     },
-    "flags": [
-     "model 73% vs market 46%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
     "market": "h2_spread",
@@ -1178,17 +1017,17 @@
     "kind": "spread",
     "best": {
      "book": "fanduel",
-     "side": "NE",
-     "line": -4.5,
-     "american": 250,
-     "break_even": 0.2857,
-     "p_model": 0.46,
-     "p_market": 0.278,
-     "p_bet": 0.364,
+     "side": "NYJ",
+     "line": -6.5,
+     "american": 280,
+     "break_even": 0.2632,
+     "p_model": 0.296,
+     "p_market": 0.271,
+     "p_bet": 0.283,
      "p_push": 0.0,
-     "ev_per_dollar": 0.2753,
+     "ev_per_dollar": 0.077,
      "alt": true,
-     "t": "2026-12-22T13:29:23+00:00",
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
     "n_prices": 44,
@@ -1197,13 +1036,11 @@
     ],
     "main_line_home_or_over": -1.5,
     "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -140,
-     "ev_gain": 0.149
+     "line": -1.5,
+     "american": 115,
+     "ev_gain": 0.0863
     },
-    "flags": [
-     "model 46% vs market 28%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
     "market": "h1_spread",
@@ -1211,235 +1048,171 @@
     "kind": "spread",
     "best": {
      "book": "fanduel",
-     "side": "NE",
-     "line": -4.5,
-     "american": 255,
-     "break_even": 0.2817,
-     "p_model": 0.424,
-     "p_market": 0.291,
-     "p_bet": 0.354,
+     "side": "NYJ",
+     "line": -7.5,
+     "american": 320,
+     "break_even": 0.2381,
+     "p_model": 0.256,
+     "p_market": 0.247,
+     "p_bet": 0.252,
      "p_push": 0.0,
-     "ev_per_dollar": 0.2583,
+     "ev_per_dollar": 0.0566,
      "alt": true,
-     "t": "2026-12-22T13:29:23+00:00",
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
     "n_prices": 44,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": -1.5,
+    "main_line_home_or_over": -0.5,
     "vs_fanduel_main": {
-     "line": 1.5,
-     "american": -130,
-     "ev_gain": 0.1812
+     "line": -0.5,
+     "american": -113,
+     "ev_gain": 0.1228
     },
-    "flags": [
-     "model 42% vs market 29%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
-    "market": "h2_moneyline",
-    "period": "2nd half",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": 100,
-     "break_even": 0.5,
-     "p_model": 0.672,
-     "p_market": 0.482,
-     "p_bet": 0.58,
-     "p_push": 0.06,
-     "ev_per_dollar": 0.1508,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": 100,
-     "ev_gain": 0.0
-    },
-    "flags": [
-     "model 67% vs market 48%: a big disagreement, check news"
-    ]
-   },
-   {
-    "market": "q1_moneyline",
-    "period": "1st quarter",
-    "kind": "moneyline",
-    "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": 106,
-     "break_even": 0.4854,
-     "p_model": 0.644,
-     "p_market": 0.462,
-     "p_bet": 0.555,
-     "p_push": 0.136,
-     "ev_per_dollar": 0.1231,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
-     "source": "direct"
-    },
-    "n_prices": 2,
-    "books": [
-     "fanduel"
-    ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": 106,
-     "ev_gain": 0.0
-    },
-    "flags": [
-     "model 64% vs market 46%: a big disagreement, check news"
-    ]
-   },
-   {
-    "market": "h1_moneyline",
+    "market": "h1_total",
     "period": "1st half",
-    "kind": "moneyline",
+    "kind": "total",
     "best": {
      "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": 106,
-     "break_even": 0.4854,
-     "p_model": 0.619,
-     "p_market": 0.462,
-     "p_bet": 0.542,
-     "p_push": 0.044,
-     "ev_per_dollar": 0.1108,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
+     "side": "Over",
+     "line": 27.5,
+     "american": 370,
+     "break_even": 0.2128,
+     "p_model": 0.212,
+     "p_market": 0.231,
+     "p_bet": 0.221,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.0394,
+     "alt": true,
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 67,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": null,
+    "main_line_home_or_over": 20.5,
     "vs_fanduel_main": {
-     "line": null,
-     "american": 106,
-     "ev_gain": 0.0
+     "line": 20.5,
+     "american": 108,
+     "ev_gain": 0.0336
     },
-    "flags": [
-     "model 62% vs market 46%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
-    "market": "q3_moneyline",
-    "period": "3rd quarter",
-    "kind": "moneyline",
+    "market": "total",
+    "period": "Game",
+    "kind": "total",
     "best": {
      "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": -106,
-     "break_even": 0.5146,
-     "p_model": 0.659,
-     "p_market": 0.491,
-     "p_bet": 0.577,
-     "p_push": 0.156,
-     "ev_per_dollar": 0.1029,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
+     "side": "Over",
+     "line": 51.5,
+     "american": 340,
+     "break_even": 0.2273,
+     "p_model": 0.224,
+     "p_market": 0.236,
+     "p_bet": 0.23,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.0127,
+     "alt": true,
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 126,
     "books": [
-     "fanduel"
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
     ],
-    "main_line_home_or_over": null,
-    "vs_fanduel_main": {
-     "line": null,
-     "american": -106,
-     "ev_gain": 0.0
-    },
-    "flags": [
-     "model 66% vs market 49%: a big disagreement, check news"
-    ]
+    "main_line_home_or_over": 41.0,
+    "vs_fanduel_main": null,
+    "flags": []
    },
    {
-    "market": "q4_moneyline",
-    "period": "4th quarter",
-    "kind": "moneyline",
+    "market": "h2_total",
+    "period": "2nd half",
+    "kind": "total",
     "best": {
      "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": -105,
-     "break_even": 0.5122,
-     "p_model": 0.627,
-     "p_market": 0.49,
-     "p_bet": 0.56,
-     "p_push": 0.088,
-     "ev_per_dollar": 0.0848,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
+     "side": "Under",
+     "line": 16.5,
+     "american": 180,
+     "break_even": 0.3571,
+     "p_model": 0.364,
+     "p_market": 0.359,
+     "p_bet": 0.362,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.0124,
+     "alt": true,
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 61,
     "books": [
      "fanduel"
     ],
-    "main_line_home_or_over": null,
+    "main_line_home_or_over": 20.5,
     "vs_fanduel_main": {
-     "line": null,
-     "american": -105,
-     "ev_gain": 0.0
+     "line": 20.5,
+     "american": -120,
+     "ev_gain": 0.0565
     },
-    "flags": [
-     "model 63% vs market 49%: a big disagreement, check news"
-    ]
+    "flags": []
    },
    {
-    "market": "q2_moneyline",
-    "period": "2nd quarter",
-    "kind": "moneyline",
+    "market": "spread",
+    "period": "Game",
+    "kind": "spread",
     "best": {
-     "book": "fanduel",
-     "side": "NE",
-     "line": null,
-     "american": 100,
-     "break_even": 0.5,
-     "p_model": 0.597,
-     "p_market": 0.476,
-     "p_bet": 0.537,
-     "p_push": 0.068,
-     "ev_per_dollar": 0.069,
-     "alt": false,
-     "t": "2026-12-22T13:29:23+00:00",
+     "book": "open",
+     "side": "NYJ",
+     "line": 6.5,
+     "american": -110,
+     "break_even": 0.5238,
+     "p_model": 0.772,
+     "p_market": 0.632,
+     "p_bet": 0.707,
+     "p_push": 0.0,
+     "ev_per_dollar": 0.3497,
+     "alt": true,
+     "t": "2026-12-22T20:06:12+00:00",
      "source": "direct"
     },
-    "n_prices": 2,
+    "n_prices": 114,
     "books": [
-     "fanduel"
+     "bet365",
+     "betmgm",
+     "betrivers",
+     "consensus",
+     "draftkings",
+     "fanduel",
+     "open",
+     "williamhill_us"
     ],
-    "main_line_home_or_over": null,
+    "main_line_home_or_over": -2.5,
     "vs_fanduel_main": {
-     "line": null,
-     "american": 100,
-     "ev_gain": 0.0
+     "line": -2.5,
+     "american": -108,
+     "ev_gain": 0.395
     },
     "flags": [
-     "model 60% vs market 48%: a big disagreement, check news"
+     "model 77% vs market 63%: a big disagreement, check news"
     ]
    }
   ],
   "implied_points": {
-   "home": 17.0,
-   "away": 23.5
+   "home": 21.8,
+   "away": 19.2
   },
   "neighbors": 250,
   "method": "250 most similar games 2022-2026 by implied points, blended with the market's fair price at each line"
@@ -1499,10 +1272,10 @@
     "pass_epa_per_dropback": 0.11236493574790171,
     "rush_epa_per_carry": 0.009052661487057669,
     "neutral_pass_rate": 0.4915254237288136,
-    "blitz_rate": 0.341991341991342,
-    "play_action_rate": 0.26406926406926406,
-    "sack_rate_when_blitzing": 0.02531645569620253,
-    "dropbacks_charted": 231,
+    "blitz_rate": 0.31386861313868614,
+    "play_action_rate": 0.23357664233576642,
+    "sack_rate_when_blitzing": 0.023255813953488372,
+    "dropbacks_charted": 274,
     "wr_targets_pg": 15.0,
     "wr_receptions_pg": 9.0,
     "wr_rec_yards_pg": 116.875,
@@ -2949,7 +2722,7 @@
    },
    "rain": {
     "status": "OK",
-    "rain_chance": 0.09,
+    "rain_chance": 0.15,
     "wind_mph": 5.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
@@ -2967,10 +2740,10 @@
       "yards": 196.5
      },
      "forecast": {
-      "attempts": 29.3,
-      "completion_pct": 0.643,
-      "completions": 18.8,
-      "yards": 227.0
+      "attempts": 29.2,
+      "completion_pct": 0.641,
+      "completions": 18.7,
+      "yards": 225.0
      }
     },
     "receivers": [
@@ -2995,10 +2768,10 @@
       },
       "forecast": {
        "targets": 6.0,
-       "catch_rate": 0.635,
+       "catch_rate": 0.633,
        "receptions": 3.8,
-       "yards_per_target": 5.64,
-       "yards": 33.7
+       "yards_per_target": 5.6,
+       "yards": 33.4
       }
      },
      {
@@ -3021,11 +2794,11 @@
        "yards": 33.0
       },
       "forecast": {
-       "targets": 4.4,
-       "catch_rate": 0.852,
+       "targets": 4.3,
+       "catch_rate": 0.848,
        "receptions": 3.7,
-       "yards_per_target": 8.82,
-       "yards": 38.4
+       "yards_per_target": 8.76,
+       "yards": 38.1
       }
      },
      {
@@ -3048,11 +2821,11 @@
        "yards": 25.7
       },
       "forecast": {
-       "targets": 4.4,
-       "catch_rate": 0.797,
+       "targets": 4.3,
+       "catch_rate": 0.795,
        "receptions": 3.5,
-       "yards_per_target": 6.97,
-       "yards": 30.4
+       "yards_per_target": 6.92,
+       "yards": 30.1
       }
      },
      {
@@ -3075,11 +2848,11 @@
        "yards": 39.8
       },
       "forecast": {
-       "targets": 4.4,
-       "catch_rate": 0.682,
+       "targets": 4.3,
+       "catch_rate": 0.679,
        "receptions": 3.0,
-       "yards_per_target": 10.61,
-       "yards": 46.2
+       "yards_per_target": 10.53,
+       "yards": 45.8
       }
      },
      {
@@ -3103,10 +2876,10 @@
       },
       "forecast": {
        "targets": 4.0,
-       "catch_rate": 0.568,
-       "receptions": 2.3,
-       "yards_per_target": 11.45,
-       "yards": 45.6
+       "catch_rate": 0.566,
+       "receptions": 2.2,
+       "yards_per_target": 11.37,
+       "yards": 45.2
       }
      },
      {
@@ -3130,10 +2903,10 @@
       },
       "forecast": {
        "targets": 2.6,
-       "catch_rate": 0.841,
+       "catch_rate": 0.838,
        "receptions": 2.2,
-       "yards_per_target": 7.77,
-       "yards": 20.1
+       "yards_per_target": 7.71,
+       "yards": 19.9
       }
      },
      {
@@ -3157,10 +2930,10 @@
       },
       "forecast": {
        "targets": 4.0,
-       "catch_rate": 0.663,
+       "catch_rate": 0.66,
        "receptions": 2.6,
-       "yards_per_target": 9.07,
-       "yards": 36.2
+       "yards_per_target": 9.01,
+       "yards": 35.8
       }
      },
      {
@@ -3184,9 +2957,9 @@
       },
       "forecast": {
        "targets": 1.4,
-       "catch_rate": 0.199,
+       "catch_rate": 0.198,
        "receptions": 0.3,
-       "yards_per_target": 5.44,
+       "yards_per_target": 5.41,
        "yards": 7.7
       }
      }
@@ -3204,8 +2977,8 @@
       "yards_per_attempt": 5.99
      },
      "forecast": {
-      "completion_pct": 0.612,
-      "yards_per_attempt": 6.73
+      "completion_pct": 0.61,
+      "yards_per_attempt": 6.68
      }
     }
    },
@@ -4448,7 +4221,7 @@
      "practice": null,
      "injury": null,
      "espn": "Out",
-     "espn_comment": "out",
+     "espn_comment": "Maye (fibula) is progressing well and has a chance to play again this season, with a Week 18 return likely representing a \"best-case scenario\" for the quarterback, Ian Rapoport of NFL Network reports.",
      "starter_slot": null,
      "snap_share": 0.745,
      "next_up": null,
@@ -4476,7 +4249,7 @@
      "practice": null,
      "injury": null,
      "espn": "Questionable",
-     "espn_comment": "Gilliam (wrist) is questionable to return to Monday night's contest against the Chiefs, Mark Daniels of MassLive.com reports.",
+     "espn_comment": "Gilliam will undergo further tests for a wrist injury sustained in Monday night's win over the Chiefs, Andrew Callahan of the Boston Herald reports.",
      "starter_slot": "FB",
      "snap_share": 0.244,
      "next_up": null,
@@ -4490,7 +4263,7 @@
      "practice": null,
      "injury": null,
      "espn": "Injured Reserve",
-     "espn_comment": "Henderson (illness) has been downgraded to out for Monday's game against the Chiefs.",
+     "espn_comment": "Head coach Mike Vrabel wasn't willing to commit to Henderson (illness) returning from injured reserve ahead of Sunday's game against the Jets, Doug Kyed of the Boston Herald reports. \"As optimistic as",
      "starter_slot": null,
      "snap_share": 0.24,
      "next_up": null,
@@ -5184,16 +4957,16 @@
      }
     ],
     "pressure_rate": 0.238,
-    "five_plus_rushers_rate": 0.343,
+    "five_plus_rushers_rate": 0.315,
     "five_plus_rushers_season": 2026,
     "five_plus_rushers_rate_last_season": 0.28,
     "blitz_this_season": {
      "season": 2026,
-     "dropbacks": 233,
-     "blitz_rate": 0.343,
-     "five_plus_rushers_rate": 0.343,
-     "league_blitz_rate": 0.303,
-     "blitz_rank": 10,
+     "dropbacks": 276,
+     "blitz_rate": 0.315,
+     "five_plus_rushers_rate": 0.315,
+     "league_blitz_rate": 0.308,
+     "blitz_rank": 13,
      "of": 32,
      "source": "FTN charting via nflverse (n_blitzers > 0; n_pass_rushers >= 5)"
     },
@@ -5696,13 +5469,13 @@
     "team": "NE",
     "vs": "NYJ",
     "team_pass_attempts": 29.5,
-    "team_rush_attempts": 28.9,
+    "team_rush_attempts": 28.8,
     "backup_qb": null,
     "plays": 59.1,
     "pass_ratio": 0.509,
-    "script_pass_multiplier": 0.986,
-    "weather_attempts_multiplier": 0.997,
-    "implied_margin": -1.5,
+    "script_pass_multiplier": 0.987,
+    "weather_attempts_multiplier": 0.993,
+    "implied_margin": -2.5,
     "missing_target_share": 0.054,
     "missing_carry_share": 0.0,
     "receivers": [
@@ -5716,10 +5489,10 @@
        "injury_bump": 0.01,
        "catch_rate": 0.619,
        "yards_per_catch": 11.0,
-       "yards_per_target": 6.75,
+       "yards_per_target": 6.71,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9916,
-       "rain_catch": 0.9937,
+       "rain_yards": 0.9859,
+       "rain_catch": 0.9906,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.6,
        "def_yards_per_catch_allowed": 13.0,
@@ -5738,42 +5511,42 @@
       },
       "player_id": "00-0033555",
       "sim": {
-       "targets_raw": 5.807,
+       "targets_raw": 5.791,
        "k": 50.0,
        "catch_rate": 0.6189,
        "ypr": 11.001,
-       "rain_yards": 0.9916,
-       "rain_catch": 0.9937,
+       "rain_yards": 0.9859,
+       "rain_catch": 0.9906,
        "pool": "WR"
       },
       "targets_mean": 5.1,
       "receptions_mean": 3.2,
-      "yards_mean": 34.7,
-      "yards_median": 29.4,
+      "yards_mean": 34.4,
+      "yards_median": 29.2,
       "yards_p25_p75": [
        14.0,
-       50.0
+       49.0
       ],
       "yards": {
-       "20": 0.641,
-       "30": 0.491,
-       "40": 0.39,
-       "50": 0.278,
+       "20": 0.646,
+       "30": 0.489,
+       "40": 0.386,
+       "50": 0.267,
        "60": 0.182,
-       "70": 0.134,
-       "80": 0.091,
-       "90": 0.054,
+       "70": 0.129,
+       "80": 0.087,
+       "90": 0.053,
        "100": 0.028,
-       "120": 0.011
+       "120": 0.01
       },
       "receptions": {
-       "2": 0.79,
+       "2": 0.787,
        "3": 0.585,
-       "4": 0.383,
+       "4": 0.384,
        "5": 0.228,
-       "6": 0.125,
-       "7": 0.062,
-       "8": 0.03
+       "6": 0.122,
+       "7": 0.059,
+       "8": 0.028
       },
       "targets_needed": {
        "50": 8,
@@ -5783,23 +5556,23 @@
        "100": 15
       },
       "targets_needed_chance": {
-       "50": 0.182,
-       "60": 0.113,
-       "70": 0.039,
-       "80": 0.022,
+       "50": 0.183,
+       "60": 0.112,
+       "70": 0.038,
+       "80": 0.021,
        "100": 0.003
       },
       "yards_sim": {
-       "20": 0.641,
-       "30": 0.491,
-       "40": 0.39,
-       "50": 0.278,
+       "20": 0.646,
+       "30": 0.489,
+       "40": 0.386,
+       "50": 0.267,
        "60": 0.182,
-       "70": 0.117,
-       "80": 0.076,
-       "90": 0.046,
+       "70": 0.112,
+       "80": 0.071,
+       "90": 0.045,
        "100": 0.028,
-       "120": 0.011
+       "120": 0.01
       },
       "recal": {
        "snap_share": 0.755,
@@ -5817,10 +5590,10 @@
        "injury_bump": 0.002,
        "catch_rate": 0.773,
        "yards_per_catch": 11.7,
-       "yards_per_target": 8.93,
+       "yards_per_target": 8.9,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9904,
-       "rain_catch": 0.9942,
+       "rain_yards": 0.9873,
+       "rain_catch": 0.9895,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.7,
        "def_yards_per_catch_allowed": 12.9,
@@ -5839,42 +5612,42 @@
       },
       "player_id": "00-0033090",
       "sim": {
-       "targets_raw": 4.047,
+       "targets_raw": 4.036,
        "k": 50.0,
        "catch_rate": 0.7731,
        "ypr": 11.659,
-       "rain_yards": 0.9904,
-       "rain_catch": 0.9942,
+       "rain_yards": 0.9873,
+       "rain_catch": 0.9895,
        "pool": "TE"
       },
       "targets_mean": 3.6,
-      "receptions_mean": 2.8,
-      "yards_mean": 32.1,
-      "yards_median": 26.7,
+      "receptions_mean": 2.7,
+      "yards_mean": 31.7,
+      "yards_median": 26.1,
       "yards_p25_p75": [
-       13.0,
-       46.0
+       12.0,
+       45.0
       ],
       "yards": {
-       "20": 0.614,
-       "30": 0.446,
-       "40": 0.35,
-       "50": 0.24,
-       "60": 0.158,
-       "70": 0.114,
-       "80": 0.07,
-       "90": 0.044,
-       "100": 0.025,
-       "120": 0.007
+       "20": 0.615,
+       "30": 0.445,
+       "40": 0.342,
+       "50": 0.229,
+       "60": 0.155,
+       "70": 0.113,
+       "80": 0.067,
+       "90": 0.043,
+       "100": 0.023,
+       "120": 0.006
       },
       "receptions": {
        "2": 0.728,
        "3": 0.5,
-       "4": 0.303,
-       "5": 0.166,
-       "6": 0.084,
-       "7": 0.039,
-       "8": 0.016
+       "4": 0.301,
+       "5": 0.159,
+       "6": 0.079,
+       "7": 0.036,
+       "8": 0.015
       },
       "targets_needed": {
        "50": 6,
@@ -5885,22 +5658,22 @@
       },
       "targets_needed_chance": {
        "50": 0.178,
-       "60": 0.097,
-       "70": 0.052,
-       "80": 0.026,
+       "60": 0.096,
+       "70": 0.05,
+       "80": 0.023,
        "100": 0.002
       },
       "yards_sim": {
-       "20": 0.614,
-       "30": 0.446,
-       "40": 0.35,
-       "50": 0.24,
-       "60": 0.158,
-       "70": 0.098,
-       "80": 0.061,
-       "90": 0.037,
-       "100": 0.022,
-       "120": 0.007
+       "20": 0.615,
+       "30": 0.445,
+       "40": 0.342,
+       "50": 0.229,
+       "60": 0.155,
+       "70": 0.097,
+       "80": 0.058,
+       "90": 0.035,
+       "100": 0.02,
+       "120": 0.006
       },
       "recal": {
        "snap_share": 0.584,
@@ -5918,10 +5691,10 @@
        "injury_bump": 0.002,
        "catch_rate": 0.823,
        "yards_per_catch": 8.8,
-       "yards_per_target": 7.14,
+       "yards_per_target": 7.08,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9875,
-       "rain_catch": 0.9962,
+       "rain_yards": 0.9802,
+       "rain_catch": 0.9938,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.846,
        "def_yards_per_catch_allowed": 8.5,
@@ -5940,42 +5713,42 @@
       },
       "player_id": "00-0036875",
       "sim": {
-       "targets_raw": 4.384,
+       "targets_raw": 4.371,
        "k": 50.0,
        "catch_rate": 0.8228,
        "ypr": 8.783,
-       "rain_yards": 0.9875,
-       "rain_catch": 0.9962,
+       "rain_yards": 0.9802,
+       "rain_catch": 0.9938,
        "pool": "RB"
       },
       "targets_mean": 3.9,
       "receptions_mean": 3.2,
-      "yards_mean": 27.8,
-      "yards_median": 22.3,
+      "yards_mean": 27.5,
+      "yards_median": 22.1,
       "yards_p25_p75": [
-       11.0,
-       40.0
+       10.0,
+       38.0
       ],
       "yards": {
-       "20": 0.533,
-       "30": 0.373,
+       "20": 0.531,
+       "30": 0.37,
        "40": 0.271,
-       "50": 0.18,
-       "60": 0.113,
-       "70": 0.095,
-       "80": 0.058,
-       "90": 0.035,
-       "100": 0.019,
-       "120": 0.005
+       "50": 0.176,
+       "60": 0.109,
+       "70": 0.093,
+       "80": 0.059,
+       "90": 0.037,
+       "100": 0.02,
+       "120": 0.006
       },
       "receptions": {
-       "2": 0.795,
+       "2": 0.794,
        "3": 0.59,
-       "4": 0.391,
-       "5": 0.237,
-       "6": 0.13,
-       "7": 0.065,
-       "8": 0.029
+       "4": 0.39,
+       "5": 0.229,
+       "6": 0.124,
+       "7": 0.067,
+       "8": 0.032
       },
       "targets_needed": {
        "50": 8,
@@ -5985,23 +5758,23 @@
        "100": 15
       },
       "targets_needed_chance": {
-       "50": 0.07,
+       "50": 0.071,
        "60": 0.037,
-       "70": 0.017,
+       "70": 0.018,
        "80": 0.004,
-       "100": 0.0
+       "100": 0.001
       },
       "yards_sim": {
-       "20": 0.533,
-       "30": 0.373,
+       "20": 0.531,
+       "30": 0.37,
        "40": 0.271,
-       "50": 0.18,
-       "60": 0.113,
-       "70": 0.069,
-       "80": 0.042,
-       "90": 0.025,
-       "100": 0.015,
-       "120": 0.005
+       "50": 0.176,
+       "60": 0.109,
+       "70": 0.067,
+       "80": 0.043,
+       "90": 0.027,
+       "100": 0.016,
+       "120": 0.006
       },
       "recal": {
        "snap_share": 0.718,
@@ -6019,10 +5792,10 @@
        "injury_bump": 0.008,
        "catch_rate": 0.64,
        "yards_per_catch": 14.3,
-       "yards_per_target": 9.07,
+       "yards_per_target": 9.03,
        "dispersion_k": 14.5,
-       "rain_yards": 0.9909,
-       "rain_catch": 0.9942,
+       "rain_yards": 0.9866,
+       "rain_catch": 0.9898,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.6,
        "def_yards_per_catch_allowed": 13.0,
@@ -6041,41 +5814,41 @@
       },
       "player_id": "00-0038621",
       "sim": {
-       "targets_raw": 4.102,
+       "targets_raw": 4.09,
        "k": 14.48,
        "catch_rate": 0.6402,
        "ypr": 14.296,
-       "rain_yards": 0.9909,
-       "rain_catch": 0.9942,
+       "rain_yards": 0.9866,
+       "rain_catch": 0.9898,
        "pool": "WR"
       },
       "targets_mean": 3.6,
       "receptions_mean": 2.3,
-      "yards_mean": 32.7,
-      "yards_median": 25.8,
+      "yards_mean": 32.2,
+      "yards_median": 24.6,
       "yards_p25_p75": [
        9.0,
-       48.0
+       47.0
       ],
       "yards": {
-       "20": 0.583,
-       "30": 0.439,
-       "40": 0.364,
-       "50": 0.262,
-       "60": 0.185,
-       "70": 0.135,
-       "80": 0.093,
-       "90": 0.065,
-       "100": 0.04,
+       "20": 0.58,
+       "30": 0.437,
+       "40": 0.362,
+       "50": 0.258,
+       "60": 0.181,
+       "70": 0.131,
+       "80": 0.09,
+       "90": 0.061,
+       "100": 0.038,
        "120": 0.016
       },
       "receptions": {
-       "2": 0.624,
-       "3": 0.391,
-       "4": 0.216,
-       "5": 0.113,
-       "6": 0.053,
-       "7": 0.023,
+       "2": 0.625,
+       "3": 0.386,
+       "4": 0.212,
+       "5": 0.107,
+       "6": 0.05,
+       "7": 0.022,
        "8": 0.009
       },
       "targets_needed": {
@@ -6086,22 +5859,22 @@
        "100": 12
       },
       "targets_needed_chance": {
-       "50": 0.193,
+       "50": 0.191,
        "60": 0.111,
-       "70": 0.063,
+       "70": 0.064,
        "80": 0.034,
-       "100": 0.004
+       "100": 0.005
       },
       "yards_sim": {
-       "20": 0.583,
-       "30": 0.439,
-       "40": 0.364,
-       "50": 0.262,
-       "60": 0.185,
-       "70": 0.128,
-       "80": 0.086,
-       "90": 0.06,
-       "100": 0.039,
+       "20": 0.58,
+       "30": 0.437,
+       "40": 0.362,
+       "50": 0.258,
+       "60": 0.181,
+       "70": 0.123,
+       "80": 0.082,
+       "90": 0.055,
+       "100": 0.037,
        "120": 0.016
       },
       "recal": {
@@ -6120,10 +5893,10 @@
        "injury_bump": 0.001,
        "catch_rate": 0.65,
        "yards_per_catch": 16.0,
-       "yards_per_target": 10.28,
+       "yards_per_target": 10.23,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9901,
-       "rain_catch": 0.9947,
+       "rain_yards": 0.9849,
+       "rain_catch": 0.9912,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.7,
        "def_yards_per_catch_allowed": 12.9,
@@ -6142,39 +5915,39 @@
       },
       "player_id": "00-0041395",
       "sim": {
-       "targets_raw": 3.984,
+       "targets_raw": 3.973,
        "k": 50.0,
        "catch_rate": 0.6501,
        "ypr": 15.972,
-       "rain_yards": 0.9901,
-       "rain_catch": 0.9947,
+       "rain_yards": 0.9849,
+       "rain_catch": 0.9912,
        "pool": "TE"
       },
       "targets_mean": 3.5,
       "receptions_mean": 2.3,
-      "yards_mean": 36.3,
-      "yards_median": 29.6,
+      "yards_mean": 35.9,
+      "yards_median": 29.5,
       "yards_p25_p75": [
        11.0,
        53.0
       ],
       "yards": {
-       "20": 0.633,
-       "30": 0.485,
-       "40": 0.416,
-       "50": 0.299,
-       "60": 0.221,
-       "70": 0.146,
-       "80": 0.105,
-       "90": 0.068,
-       "100": 0.039,
-       "120": 0.023
+       "20": 0.63,
+       "30": 0.488,
+       "40": 0.414,
+       "50": 0.297,
+       "60": 0.218,
+       "70": 0.137,
+       "80": 0.101,
+       "90": 0.062,
+       "100": 0.038,
+       "120": 0.02
       },
       "receptions": {
-       "2": 0.643,
-       "3": 0.393,
-       "4": 0.209,
-       "5": 0.097,
+       "2": 0.636,
+       "3": 0.39,
+       "4": 0.205,
+       "5": 0.095,
        "6": 0.042,
        "7": 0.017,
        "8": 0.006
@@ -6187,23 +5960,23 @@
        "100": 10
       },
       "targets_needed_chance": {
-       "50": 0.291,
-       "60": 0.172,
+       "50": 0.29,
+       "60": 0.17,
        "70": 0.093,
-       "80": 0.047,
-       "100": 0.011
+       "80": 0.046,
+       "100": 0.01
       },
       "yards_sim": {
-       "20": 0.633,
-       "30": 0.485,
-       "40": 0.416,
-       "50": 0.299,
-       "60": 0.221,
-       "70": 0.16,
-       "80": 0.109,
-       "90": 0.078,
-       "100": 0.05,
-       "120": 0.023
+       "20": 0.63,
+       "30": 0.488,
+       "40": 0.414,
+       "50": 0.297,
+       "60": 0.218,
+       "70": 0.148,
+       "80": 0.104,
+       "90": 0.069,
+       "100": 0.049,
+       "120": 0.02
       },
       "recal": {
        "snap_share": 0.628,
@@ -6221,10 +5994,10 @@
        "injury_bump": 0.003,
        "catch_rate": 0.665,
        "yards_per_catch": 11.8,
-       "yards_per_target": 7.76,
+       "yards_per_target": 7.71,
        "dispersion_k": 3.1,
-       "rain_yards": 0.9912,
-       "rain_catch": 0.9941,
+       "rain_yards": 0.9848,
+       "rain_catch": 0.9905,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.6,
        "def_yards_per_catch_allowed": 13.0,
@@ -6243,42 +6016,42 @@
       },
       "player_id": "00-0040563",
       "sim": {
-       "targets_raw": 2.255,
+       "targets_raw": 2.249,
        "k": 3.07,
        "catch_rate": 0.6654,
        "ypr": 11.767,
-       "rain_yards": 0.9912,
-       "rain_catch": 0.9941,
+       "rain_yards": 0.9848,
+       "rain_catch": 0.9905,
        "pool": "WR"
       },
       "targets_mean": 2.0,
       "receptions_mean": 1.3,
-      "yards_mean": 15.7,
+      "yards_mean": 15.5,
       "yards_median": 8.3,
       "yards_p25_p75": [
        0.0,
        23.0
       ],
       "yards": {
-       "20": 0.297,
-       "30": 0.189,
+       "20": 0.293,
+       "30": 0.186,
        "40": 0.136,
-       "50": 0.08,
-       "60": 0.047,
-       "70": 0.024,
-       "80": 0.016,
-       "90": 0.009,
-       "100": 0.005,
+       "50": 0.081,
+       "60": 0.049,
+       "70": 0.026,
+       "80": 0.018,
+       "90": 0.01,
+       "100": 0.006,
        "120": 0.002
       },
       "receptions": {
-       "2": 0.357,
-       "3": 0.172,
+       "2": 0.354,
+       "3": 0.174,
        "4": 0.082,
-       "5": 0.035,
-       "6": 0.015,
-       "7": 0.007,
-       "8": 0.004
+       "5": 0.036,
+       "6": 0.016,
+       "7": 0.006,
+       "8": 0.003
       },
       "targets_needed": {
        "50": 7,
@@ -6288,22 +6061,22 @@
        "100": 13
       },
       "targets_needed_chance": {
-       "50": 0.031,
-       "60": 0.017,
+       "50": 0.03,
+       "60": 0.016,
        "70": 0.005,
        "80": 0.002,
        "100": 0.001
       },
       "yards_sim": {
-       "20": 0.297,
-       "30": 0.189,
+       "20": 0.293,
+       "30": 0.186,
        "40": 0.136,
-       "50": 0.08,
-       "60": 0.047,
-       "70": 0.029,
-       "80": 0.016,
-       "90": 0.01,
-       "100": 0.006,
+       "50": 0.081,
+       "60": 0.049,
+       "70": 0.031,
+       "80": 0.018,
+       "90": 0.011,
+       "100": 0.007,
        "120": 0.002
       },
       "recal": {
@@ -6327,10 +6100,10 @@
        "injury_bump": 0.003,
        "catch_rate": 0.622,
        "yards_per_catch": 13.1,
-       "yards_per_target": 8.07,
+       "yards_per_target": 8.02,
        "dispersion_k": 5.3,
-       "rain_yards": 0.9923,
-       "rain_catch": 0.994,
+       "rain_yards": 0.9858,
+       "rain_catch": 0.9895,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.6,
        "def_yards_per_catch_allowed": 13.0,
@@ -6349,42 +6122,42 @@
       },
       "player_id": "00-0037816",
       "sim": {
-       "targets_raw": 3.438,
+       "targets_raw": 3.429,
        "k": 5.33,
        "catch_rate": 0.6216,
        "ypr": 13.082,
-       "rain_yards": 0.9923,
-       "rain_catch": 0.994,
+       "rain_yards": 0.9858,
+       "rain_catch": 0.9895,
        "pool": "WR"
       },
       "targets_mean": 3.1,
       "receptions_mean": 1.9,
-      "yards_mean": 24.6,
-      "yards_median": 17.5,
+      "yards_mean": 24.2,
+      "yards_median": 17.4,
       "yards_p25_p75": [
        4.0,
-       37.0
+       36.0
       ],
       "yards": {
-       "20": 0.455,
-       "30": 0.319,
-       "40": 0.258,
-       "50": 0.17,
-       "60": 0.11,
-       "70": 0.041,
-       "80": 0.036,
-       "90": 0.017,
-       "100": 0.009,
-       "120": 0.008
+       "20": 0.451,
+       "30": 0.314,
+       "40": 0.243,
+       "50": 0.165,
+       "60": 0.108,
+       "70": 0.04,
+       "80": 0.034,
+       "90": 0.016,
+       "100": 0.008,
+       "120": 0.007
       },
       "receptions": {
-       "2": 0.518,
-       "3": 0.298,
-       "4": 0.155,
-       "5": 0.076,
-       "6": 0.035,
+       "2": 0.511,
+       "3": 0.291,
+       "4": 0.151,
+       "5": 0.073,
+       "6": 0.034,
        "7": 0.016,
-       "8": 0.008
+       "8": 0.007
       },
       "targets_needed": {
        "50": 7,
@@ -6394,23 +6167,23 @@
        "100": 13
       },
       "targets_needed_chance": {
-       "50": 0.083,
+       "50": 0.082,
        "60": 0.049,
        "70": 0.028,
-       "80": 0.017,
+       "80": 0.016,
        "100": 0.003
       },
       "yards_sim": {
-       "20": 0.455,
-       "30": 0.319,
-       "40": 0.258,
-       "50": 0.17,
-       "60": 0.11,
-       "70": 0.071,
-       "80": 0.048,
-       "90": 0.031,
-       "100": 0.02,
-       "120": 0.008
+       "20": 0.451,
+       "30": 0.314,
+       "40": 0.243,
+       "50": 0.165,
+       "60": 0.108,
+       "70": 0.069,
+       "80": 0.045,
+       "90": 0.028,
+       "100": 0.019,
+       "120": 0.007
       },
       "recal": {
        "snap_share": 0.565,
@@ -6428,10 +6201,10 @@
        "injury_bump": 0.002,
        "catch_rate": 0.529,
        "yards_per_catch": 13.9,
-       "yards_per_target": 7.21,
+       "yards_per_target": 7.25,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9796,
-       "rain_catch": 0.995,
+       "rain_yards": 0.9845,
+       "rain_catch": 0.99,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.6,
        "def_yards_per_catch_allowed": 13.0,
@@ -6450,12 +6223,12 @@
       },
       "player_id": "00-0040131",
       "sim": {
-       "targets_raw": 1.516,
+       "targets_raw": 1.512,
        "k": 50.0,
        "catch_rate": 0.5287,
        "ypr": 13.923,
-       "rain_yards": 0.9796,
-       "rain_catch": 0.995,
+       "rain_yards": 0.9845,
+       "rain_catch": 0.99,
        "pool": "WR"
       },
       "targets_mean": 1.4,
@@ -6467,21 +6240,21 @@
        15.0
       ],
       "yards": {
-       "20": 0.182,
-       "30": 0.099,
-       "40": 0.064,
-       "50": 0.036,
-       "60": 0.019,
-       "70": 0.011,
+       "20": 0.179,
+       "30": 0.101,
+       "40": 0.068,
+       "50": 0.034,
+       "60": 0.018,
+       "70": 0.01,
        "80": 0.006,
        "90": 0.003,
        "100": 0.001,
        "120": 0.0
       },
       "receptions": {
-       "2": 0.164,
-       "3": 0.041,
-       "4": 0.008,
+       "2": 0.163,
+       "3": 0.039,
+       "4": 0.007,
        "5": 0.001,
        "6": 0.0,
        "7": 0.0,
@@ -6502,12 +6275,12 @@
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.182,
-       "30": 0.099,
-       "40": 0.064,
-       "50": 0.036,
-       "60": 0.019,
-       "70": 0.01,
+       "20": 0.179,
+       "30": 0.101,
+       "40": 0.068,
+       "50": 0.034,
+       "60": 0.018,
+       "70": 0.009,
        "80": 0.005,
        "90": 0.003,
        "100": 0.001,
@@ -6543,34 +6316,34 @@
       },
       "player_id": "00-0036875",
       "sim": {
-       "carries_raw": 17.796,
+       "carries_raw": 17.73,
        "k": 5.61,
        "ypc": 4.378
       },
-      "carries_mean": 14.7,
-      "yards_mean": 63.9,
-      "yards_median": 54.5,
+      "carries_mean": 14.6,
+      "yards_mean": 63.6,
+      "yards_median": 54.6,
       "yards_p25_p75": [
        32.0,
-       86.0
+       85.0
       ],
       "yards": {
-       "30": 0.778,
-       "40": 0.661,
-       "50": 0.569,
-       "60": 0.471,
-       "70": 0.383,
-       "80": 0.308,
-       "100": 0.176,
-       "120": 0.104
+       "30": 0.775,
+       "40": 0.663,
+       "50": 0.571,
+       "60": 0.469,
+       "70": 0.38,
+       "80": 0.305,
+       "100": 0.173,
+       "120": 0.103
       },
       "carries": {
-       "8": 0.813,
-       "10": 0.705,
-       "12": 0.653,
-       "15": 0.469,
-       "18": 0.306,
-       "20": 0.237
+       "8": 0.812,
+       "10": 0.701,
+       "12": 0.652,
+       "15": 0.465,
+       "18": 0.302,
+       "20": 0.234
       }
      },
      {
@@ -6595,33 +6368,33 @@
       },
       "player_id": "00-0040556",
       "sim": {
-       "carries_raw": 7.171,
+       "carries_raw": 7.144,
        "k": 50.0,
        "ypc": 4.295
       },
       "carries_mean": 6.3,
-      "yards_mean": 27.0,
+      "yards_mean": 26.9,
       "yards_median": 22.7,
       "yards_p25_p75": [
        13.0,
        36.0
       ],
       "yards": {
-       "30": 0.345,
-       "40": 0.2,
+       "30": 0.346,
+       "40": 0.204,
        "50": 0.155,
-       "60": 0.095,
-       "70": 0.058,
+       "60": 0.093,
+       "70": 0.056,
        "80": 0.036,
        "100": 0.008,
-       "120": 0.002
+       "120": 0.003
       },
       "carries": {
-       "8": 0.318,
-       "10": 0.143,
-       "12": 0.106,
-       "15": 0.024,
-       "18": 0.003,
+       "8": 0.315,
+       "10": 0.145,
+       "12": 0.107,
+       "15": 0.023,
+       "18": 0.002,
        "20": 0.001
       }
      },
@@ -6647,7 +6420,7 @@
       },
       "player_id": "00-0040568",
       "sim": {
-       "carries_raw": 1.727,
+       "carries_raw": 1.721,
        "k": 50.0,
        "ypc": 4.235
       },
@@ -6661,10 +6434,10 @@
       "yards": {
        "30": 0.039,
        "40": 0.019,
-       "50": 0.018,
+       "50": 0.019,
        "60": 0.01,
-       "70": 0.005,
-       "80": 0.002,
+       "70": 0.006,
+       "80": 0.003,
        "100": 0.0,
        "120": 0.0
       },
@@ -6694,19 +6467,20 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.1,
-      "p100": 0.042,
+      "p80": 0.097,
+      "p100": 0.041,
       "stars": 0,
       "targets": 5.6,
       "yds_pg": 34.2,
       "ex_pg": 0.33,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
-       "a teammate's absence adds targets"
+       "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.1,
+       "p80": 0.098,
        "stars": 0,
        "season_share": 0.207,
        "last_game_share": 0.2,
@@ -6718,8 +6492,7 @@
        "of": 32,
        "allowed_pg": 116.9,
        "league_avg": 146.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "DeMario Douglas",
@@ -6727,19 +6500,20 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.084,
-      "p100": 0.031,
+      "p80": 0.082,
+      "p100": 0.03,
       "stars": 0,
-      "targets": 3.9,
+      "targets": 3.8,
       "yds_pg": 46.9,
       "ex_pg": 0.88,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
-       "a teammate's absence adds targets"
+       "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.069,
+       "p80": 0.068,
        "stars": 0,
        "season_share": 0.157,
        "last_game_share": 0.057,
@@ -6751,8 +6525,7 @@
        "of": 32,
        "allowed_pg": 116.9,
        "league_avg": 146.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "Eli Raridon",
@@ -6760,19 +6533,20 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.075,
-      "p100": 0.027,
+      "p80": 0.073,
+      "p100": 0.026,
       "stars": 0,
       "targets": 3.7,
       "yds_pg": 46.3,
       "ex_pg": 0.71,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
-       "a teammate's absence adds targets"
+       "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.081,
+       "p80": 0.079,
        "stars": 0,
        "season_share": 0.147,
        "last_game_share": 0.2,
@@ -6784,8 +6558,7 @@
        "of": 32,
        "allowed_pg": 78.8,
        "league_avg": 53.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "Hunter Henry",
@@ -6793,19 +6566,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.066,
+      "p80": 0.064,
       "p100": 0.023,
       "stars": 0,
       "targets": 3.8,
       "yds_pg": 39.0,
       "ex_pg": 0.5,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
        "a teammate's absence adds targets"
       ],
       "shadow": {
-       "p80": 0.068,
+       "p80": 0.066,
        "stars": 0,
        "season_share": 0.157,
        "last_game_share": 0.171,
@@ -6817,8 +6590,7 @@
        "of": 32,
        "allowed_pg": 78.8,
        "league_avg": 53.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "Romeo Doubs",
@@ -6826,19 +6598,20 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.055,
-      "p100": 0.019,
+      "p80": 0.054,
+      "p100": 0.018,
       "stars": 0,
       "targets": 3.4,
       "yds_pg": 36.7,
       "ex_pg": 0.67,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
-       "a teammate's absence adds targets"
+       "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.051,
+       "p80": 0.05,
        "stars": 0,
        "season_share": 0.13,
        "last_game_share": 0.086,
@@ -6850,8 +6623,7 @@
        "of": 32,
        "allowed_pg": 116.9,
        "league_avg": 146.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "Efton Chism III",
@@ -6862,13 +6634,14 @@
       "p80": 0.015,
       "p100": 0.004,
       "stars": 0,
-      "targets": 2.2,
+      "targets": 2.1,
       "yds_pg": 20.4,
       "ex_pg": 0.2,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
-       "a teammate's absence adds targets"
+       "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
        "p80": 0.012,
@@ -6883,8 +6656,7 @@
        "of": 32,
        "allowed_pg": 116.9,
        "league_avg": 146.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      },
      {
       "player": "Kyle Williams",
@@ -6899,9 +6671,10 @@
       "yds_pg": 7.9,
       "ex_pg": 0.14,
       "why": [
-       "team only expected to score 20",
+       "team only expected to score 19",
        "NYJ rarely allows 80+ games",
        "a teammate's absence adds targets",
+       "rain/wind in the forecast cuts his yards about 3%",
        "back after missing 1 game(s); working back in (24% of snaps last game vs 43% before)"
       ],
       "shadow": {
@@ -6929,8 +6702,7 @@
        "of": 32,
        "allowed_pg": 116.9,
        "league_avg": 146.8
-      },
-      "pressure_note": "defense sends 5+ rushers 34% of dropbacks; Tommy DeVito averages 7.9 yards an attempt vs the blitz, 6.1 without"
+      }
      }
     ],
     "rushers": [
@@ -6938,8 +6710,8 @@
       "player": "Rhamondre Stevenson",
       "player_id": "00-0036875",
       "pos": "RB",
-      "p80": 0.323,
-      "p100": 0.169,
+      "p80": 0.319,
+      "p100": 0.168,
       "stars": 1,
       "carries": 14.8,
       "yds_pg": 57.0,
@@ -6958,7 +6730,7 @@
     "context": {
      "pass_yards_last5": 200.0,
      "pass_offense_rank": 18,
-     "implied": 19.5,
+     "implied": 19.25,
      "defense_g80_rank": 29,
      "defense_explosive_rank": 16
     },
@@ -13149,10 +12921,10 @@
     "pass_epa_per_dropback": 0.05942893778385998,
     "rush_epa_per_carry": -0.05729726763146834,
     "neutral_pass_rate": 0.43805309734513276,
-    "blitz_rate": 0.28512396694214875,
-    "play_action_rate": 0.2190082644628099,
-    "sack_rate_when_blitzing": 0.014492753623188406,
-    "dropbacks_charted": 242,
+    "blitz_rate": 0.30111524163568776,
+    "play_action_rate": 0.21933085501858737,
+    "sack_rate_when_blitzing": 0.012345679012345678,
+    "dropbacks_charted": 269,
     "wr_targets_pg": 16.5,
     "wr_receptions_pg": 9.375,
     "wr_rec_yards_pg": 137.375,
@@ -14083,7 +13855,7 @@
    },
    "rain": {
     "status": "OK",
-    "rain_chance": 0.09,
+    "rain_chance": 0.15,
     "wind_mph": 5.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
@@ -14101,10 +13873,10 @@
       "yards": 205.1
      },
      "forecast": {
-      "attempts": 30.0,
-      "completion_pct": 0.644,
-      "completions": 19.3,
-      "yards": 236.9
+      "attempts": 29.9,
+      "completion_pct": 0.641,
+      "completions": 19.2,
+      "yards": 234.8
      }
     },
     "receivers": [
@@ -14129,10 +13901,10 @@
       },
       "forecast": {
        "targets": 7.8,
-       "catch_rate": 0.56,
+       "catch_rate": 0.558,
        "receptions": 4.4,
-       "yards_per_target": 8.48,
-       "yards": 66.3
+       "yards_per_target": 8.42,
+       "yards": 65.7
       }
      },
      {
@@ -14156,10 +13928,10 @@
       },
       "forecast": {
        "targets": 5.2,
-       "catch_rate": 0.426,
+       "catch_rate": 0.424,
        "receptions": 2.2,
-       "yards_per_target": 8.15,
-       "yards": 42.6
+       "yards_per_target": 8.1,
+       "yards": 42.2
       }
      },
      {
@@ -14183,10 +13955,10 @@
       },
       "forecast": {
        "targets": 3.7,
-       "catch_rate": 0.828,
+       "catch_rate": 0.825,
        "receptions": 3.1,
-       "yards_per_target": 9.5,
-       "yards": 35.5
+       "yards_per_target": 9.43,
+       "yards": 35.1
       }
      },
      {
@@ -14209,11 +13981,11 @@
        "yards": 18.2
       },
       "forecast": {
-       "targets": 3.7,
-       "catch_rate": 0.634,
+       "targets": 3.6,
+       "catch_rate": 0.633,
        "receptions": 2.3,
-       "yards_per_target": 5.89,
-       "yards": 21.5
+       "yards_per_target": 5.84,
+       "yards": 21.3
       }
      },
      {
@@ -14237,10 +14009,10 @@
       },
       "forecast": {
        "targets": 5.5,
-       "catch_rate": 0.768,
+       "catch_rate": 0.765,
        "receptions": 4.2,
-       "yards_per_target": 9.27,
-       "yards": 50.8
+       "yards_per_target": 9.2,
+       "yards": 50.3
       }
      },
      {
@@ -14264,10 +14036,10 @@
       },
       "forecast": {
        "targets": 2.6,
-       "catch_rate": 0.807,
+       "catch_rate": 0.805,
        "receptions": 2.1,
-       "yards_per_target": 5.32,
-       "yards": 13.9
+       "yards_per_target": 5.28,
+       "yards": 13.8
       }
      },
      {
@@ -14291,10 +14063,10 @@
       },
       "forecast": {
        "targets": 2.5,
-       "catch_rate": 0.894,
+       "catch_rate": 0.891,
        "receptions": 2.2,
-       "yards_per_target": 9.45,
-       "yards": 23.5
+       "yards_per_target": 9.38,
+       "yards": 23.3
       }
      },
      {
@@ -14318,10 +14090,10 @@
       },
       "forecast": {
        "targets": 3.3,
-       "catch_rate": 0.596,
+       "catch_rate": 0.594,
        "receptions": 2.0,
-       "yards_per_target": 4.65,
-       "yards": 15.4
+       "yards_per_target": 4.62,
+       "yards": 15.3
       }
      }
     ],
@@ -14338,8 +14110,8 @@
       "yards_per_attempt": 6.99
      },
      "forecast": {
-      "completion_pct": 0.649,
-      "yards_per_attempt": 7.86
+      "completion_pct": 0.647,
+      "yards_per_attempt": 7.81
      }
     }
    },
@@ -14483,47 +14255,47 @@
       "epa_per_dropback": 0.063
      },
      "vs_blitz": {
-      "dropbacks": 62,
-      "attempts": 57,
-      "completion_pct": 0.509,
-      "yards_per_attempt": 5.75,
-      "td": 3,
-      "int": 0,
-      "sack_rate": 0.081,
-      "epa_per_dropback": -0.039
-     },
-     "no_blitz": {
-      "dropbacks": 148,
-      "attempts": 139,
-      "completion_pct": 0.691,
-      "yards_per_attempt": 8.29,
-      "td": 7,
-      "int": 2,
-      "sack_rate": 0.061,
-      "epa_per_dropback": 0.07
-     },
-     "blitzed_rate": 0.295,
-     "play_action": {
-      "dropbacks": 49,
-      "attempts": 45,
-      "completion_pct": 0.578,
-      "yards_per_attempt": 7.44,
-      "td": 1,
+      "dropbacks": 73,
+      "attempts": 67,
+      "completion_pct": 0.537,
+      "yards_per_attempt": 6.16,
+      "td": 5,
       "int": 0,
       "sack_rate": 0.082,
-      "epa_per_dropback": -0.045
+      "epa_per_dropback": -0.015
+     },
+     "no_blitz": {
+      "dropbacks": 162,
+      "attempts": 152,
+      "completion_pct": 0.704,
+      "yards_per_attempt": 8.74,
+      "td": 7,
+      "int": 3,
+      "sack_rate": 0.062,
+      "epa_per_dropback": 0.098
+     },
+     "blitzed_rate": 0.311,
+     "play_action": {
+      "dropbacks": 54,
+      "attempts": 49,
+      "completion_pct": 0.571,
+      "yards_per_attempt": 7.18,
+      "td": 1,
+      "int": 1,
+      "sack_rate": 0.093,
+      "epa_per_dropback": -0.159
      },
      "out_of_pocket": {
-      "dropbacks": 34,
-      "attempts": 31,
-      "completion_pct": 0.516,
-      "yards_per_attempt": 7.97,
+      "dropbacks": 40,
+      "attempts": 35,
+      "completion_pct": 0.543,
+      "yards_per_attempt": 8.34,
       "td": 2,
       "int": 1,
-      "sack_rate": 0.088,
-      "epa_per_dropback": -0.14
+      "sack_rate": 0.125,
+      "epa_per_dropback": -0.187
      },
-     "charted_dropbacks": 210,
+     "charted_dropbacks": 235,
      "pressured": {
       "times_pressured": 47,
       "pressure_rate": 0.2,
@@ -16356,8 +16128,8 @@
      "dropbacks": 258,
      "blitz_rate": 0.333,
      "five_plus_rushers_rate": 0.333,
-     "league_blitz_rate": 0.309,
-     "blitz_rank": 11,
+     "league_blitz_rate": 0.313,
+     "blitz_rank": 13,
      "of": 32,
      "source": "FTN charting via nflverse (n_blitzers > 0; n_pass_rushers >= 5)"
     },
@@ -16391,7 +16163,7 @@
      "practice": null,
      "injury": null,
      "espn": "Out",
-     "espn_comment": "out",
+     "espn_comment": "Maye (fibula) is progressing well and has a chance to play again this season, with a Week 18 return likely representing a \"best-case scenario\" for the quarterback, Ian Rapoport of NFL Network reports.",
      "starter_slot": null,
      "snap_share": 0.745,
      "next_up": null,
@@ -16419,7 +16191,7 @@
      "practice": null,
      "injury": null,
      "espn": "Questionable",
-     "espn_comment": "Gilliam (wrist) is questionable to return to Monday night's contest against the Chiefs, Mark Daniels of MassLive.com reports.",
+     "espn_comment": "Gilliam will undergo further tests for a wrist injury sustained in Monday night's win over the Chiefs, Andrew Callahan of the Boston Herald reports.",
      "starter_slot": "FB",
      "snap_share": 0.244,
      "next_up": null,
@@ -16433,7 +16205,7 @@
      "practice": null,
      "injury": null,
      "espn": "Injured Reserve",
-     "espn_comment": "Henderson (illness) has been downgraded to out for Monday's game against the Chiefs.",
+     "espn_comment": "Head coach Mike Vrabel wasn't willing to commit to Henderson (illness) returning from injured reserve ahead of Sunday's game against the Jets, Doug Kyed of the Boston Herald reports. \"As optimistic as",
      "starter_slot": null,
      "snap_share": 0.24,
      "next_up": null,
@@ -16859,14 +16631,14 @@
    "opportunity": {
     "team": "NYJ",
     "vs": "NE",
-    "team_pass_attempts": 30.1,
-    "team_rush_attempts": 31.7,
+    "team_pass_attempts": 30.0,
+    "team_rush_attempts": 31.8,
     "backup_qb": null,
     "plays": 62.1,
     "pass_ratio": 0.494,
-    "script_pass_multiplier": 0.985,
-    "weather_attempts_multiplier": 0.997,
-    "implied_margin": 1.5,
+    "script_pass_multiplier": 0.984,
+    "weather_attempts_multiplier": 0.993,
+    "implied_margin": 2.5,
     "missing_target_share": 0.0,
     "missing_carry_share": 0.0,
     "receivers": [
@@ -16880,10 +16652,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.608,
        "yards_per_catch": 15.2,
-       "yards_per_target": 9.2,
+       "yards_per_target": 9.15,
        "dispersion_k": 7.8,
-       "rain_yards": 0.9922,
-       "rain_catch": 0.9929,
+       "rain_yards": 0.9867,
+       "rain_catch": 0.9894,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.664,
        "def_yards_per_catch_allowed": 14.8,
@@ -16902,42 +16674,42 @@
       },
       "player_id": "00-0037740",
       "sim": {
-       "targets_raw": 7.546,
+       "targets_raw": 7.517,
        "k": 7.76,
        "catch_rate": 0.6081,
        "ypr": 15.246,
-       "rain_yards": 0.9922,
-       "rain_catch": 0.9929,
+       "rain_yards": 0.9867,
+       "rain_catch": 0.9894,
        "pool": "WR"
       },
       "targets_mean": 6.7,
       "receptions_mean": 4.0,
-      "yards_mean": 60.8,
-      "yards_median": 51.5,
+      "yards_mean": 60.2,
+      "yards_median": 50.0,
       "yards_p25_p75": [
        25.0,
-       86.0
+       85.0
       ],
       "yards": {
        "20": 0.801,
-       "30": 0.689,
-       "40": 0.636,
-       "50": 0.545,
-       "60": 0.447,
-       "70": 0.402,
-       "80": 0.325,
-       "90": 0.246,
-       "100": 0.169,
+       "30": 0.692,
+       "40": 0.638,
+       "50": 0.544,
+       "60": 0.445,
+       "70": 0.399,
+       "80": 0.317,
+       "90": 0.244,
+       "100": 0.167,
        "120": 0.113
       },
       "receptions": {
-       "2": 0.835,
-       "3": 0.68,
-       "4": 0.512,
-       "5": 0.367,
-       "6": 0.247,
+       "2": 0.833,
+       "3": 0.677,
+       "4": 0.508,
+       "5": 0.362,
+       "6": 0.246,
        "7": 0.163,
-       "8": 0.105
+       "8": 0.103
       },
       "targets_needed": {
        "50": 6,
@@ -16947,22 +16719,22 @@
        "100": 11
       },
       "targets_needed_chance": {
-       "50": 0.559,
-       "60": 0.45,
+       "50": 0.558,
+       "60": 0.452,
        "70": 0.352,
-       "80": 0.272,
-       "100": 0.152
+       "80": 0.271,
+       "100": 0.154
       },
       "yards_sim": {
        "20": 0.801,
-       "30": 0.689,
-       "40": 0.636,
-       "50": 0.545,
-       "60": 0.447,
-       "70": 0.372,
-       "80": 0.304,
-       "90": 0.24,
-       "100": 0.193,
+       "30": 0.692,
+       "40": 0.638,
+       "50": 0.544,
+       "60": 0.445,
+       "70": 0.368,
+       "80": 0.294,
+       "90": 0.237,
+       "100": 0.19,
        "120": 0.113
       },
       "recal": {
@@ -16981,10 +16753,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.541,
        "yards_per_catch": 16.7,
-       "yards_per_target": 8.97,
+       "yards_per_target": 8.93,
        "dispersion_k": 17.9,
-       "rain_yards": 0.9931,
-       "rain_catch": 0.993,
+       "rain_yards": 0.9884,
+       "rain_catch": 0.9883,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.664,
        "def_yards_per_catch_allowed": 14.8,
@@ -17003,42 +16775,42 @@
       },
       "player_id": "00-0039890",
       "sim": {
-       "targets_raw": 4.749,
+       "targets_raw": 4.73,
        "k": 17.95,
        "catch_rate": 0.5408,
        "ypr": 16.7,
-       "rain_yards": 0.9931,
-       "rain_catch": 0.993,
+       "rain_yards": 0.9884,
+       "rain_catch": 0.9883,
        "pool": "WR"
       },
       "targets_mean": 4.2,
-      "receptions_mean": 2.3,
-      "yards_mean": 37.5,
-      "yards_median": 28.9,
+      "receptions_mean": 2.2,
+      "yards_mean": 36.8,
+      "yards_median": 28.8,
       "yards_p25_p75": [
-       11.0,
-       55.0
+       10.0,
+       54.0
       ],
       "yards": {
-       "20": 0.616,
-       "30": 0.493,
-       "40": 0.418,
-       "50": 0.313,
-       "60": 0.239,
-       "70": 0.192,
-       "80": 0.14,
-       "90": 0.098,
+       "20": 0.608,
+       "30": 0.49,
+       "40": 0.412,
+       "50": 0.309,
+       "60": 0.232,
+       "70": 0.188,
+       "80": 0.134,
+       "90": 0.095,
        "100": 0.061,
-       "120": 0.031
+       "120": 0.03
       },
       "receptions": {
-       "2": 0.623,
-       "3": 0.38,
-       "4": 0.206,
-       "5": 0.105,
-       "6": 0.047,
-       "7": 0.019,
-       "8": 0.008
+       "2": 0.62,
+       "3": 0.376,
+       "4": 0.2,
+       "5": 0.098,
+       "6": 0.042,
+       "7": 0.017,
+       "8": 0.007
       },
       "targets_needed": {
        "50": 6,
@@ -17048,23 +16820,23 @@
        "100": 12
       },
       "targets_needed_chance": {
-       "50": 0.266,
+       "50": 0.263,
        "60": 0.168,
-       "70": 0.103,
-       "80": 0.062,
-       "100": 0.01
+       "70": 0.101,
+       "80": 0.058,
+       "100": 0.011
       },
       "yards_sim": {
-       "20": 0.616,
-       "30": 0.493,
-       "40": 0.418,
-       "50": 0.313,
-       "60": 0.239,
-       "70": 0.173,
-       "80": 0.129,
-       "90": 0.091,
-       "100": 0.064,
-       "120": 0.031
+       "20": 0.608,
+       "30": 0.49,
+       "40": 0.412,
+       "50": 0.309,
+       "60": 0.232,
+       "70": 0.168,
+       "80": 0.122,
+       "90": 0.088,
+       "100": 0.063,
+       "120": 0.03
       },
       "recal": {
        "snap_share": 0.682,
@@ -17082,10 +16854,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.683,
        "yards_per_catch": 10.7,
-       "yards_per_target": 7.26,
+       "yards_per_target": 7.2,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9921,
-       "rain_catch": 0.994,
+       "rain_yards": 0.9845,
+       "rain_catch": 0.9904,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.559,
        "def_yards_per_catch_allowed": 9.9,
@@ -17104,41 +16876,41 @@
       },
       "player_id": "00-0040736",
       "sim": {
-       "targets_raw": 3.727,
+       "targets_raw": 3.712,
        "k": 50.0,
        "catch_rate": 0.6828,
        "ypr": 10.713,
-       "rain_yards": 0.9921,
-       "rain_catch": 0.994,
+       "rain_yards": 0.9845,
+       "rain_catch": 0.9904,
        "pool": "TE"
       },
       "targets_mean": 3.3,
-      "receptions_mean": 2.3,
-      "yards_mean": 23.9,
-      "yards_median": 18.9,
+      "receptions_mean": 2.2,
+      "yards_mean": 23.5,
+      "yards_median": 18.7,
       "yards_p25_p75": [
        7.0,
-       35.0
+       34.0
       ],
       "yards": {
-       "20": 0.476,
-       "30": 0.318,
-       "40": 0.223,
-       "50": 0.135,
-       "60": 0.076,
-       "70": 0.061,
+       "20": 0.473,
+       "30": 0.314,
+       "40": 0.216,
+       "50": 0.125,
+       "60": 0.073,
+       "70": 0.057,
        "80": 0.034,
-       "90": 0.019,
+       "90": 0.018,
        "100": 0.008,
-       "120": 0.001
+       "120": 0.002
       },
       "receptions": {
-       "2": 0.635,
-       "3": 0.384,
-       "4": 0.204,
-       "5": 0.097,
-       "6": 0.041,
-       "7": 0.015,
+       "2": 0.627,
+       "3": 0.382,
+       "4": 0.199,
+       "5": 0.093,
+       "6": 0.04,
+       "7": 0.016,
        "8": 0.006
       },
       "targets_needed": {
@@ -17149,23 +16921,23 @@
        "100": 14
       },
       "targets_needed_chance": {
-       "50": 0.076,
+       "50": 0.073,
        "60": 0.017,
-       "70": 0.007,
+       "70": 0.008,
        "80": 0.001,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.476,
-       "30": 0.318,
-       "40": 0.223,
-       "50": 0.135,
-       "60": 0.076,
-       "70": 0.044,
+       "20": 0.473,
+       "30": 0.314,
+       "40": 0.216,
+       "50": 0.125,
+       "60": 0.073,
+       "70": 0.04,
        "80": 0.023,
-       "90": 0.012,
+       "90": 0.011,
        "100": 0.006,
-       "120": 0.001
+       "120": 0.002
       },
       "recal": {
        "snap_share": 0.696,
@@ -17183,10 +16955,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.718,
        "yards_per_catch": 9.0,
-       "yards_per_target": 6.37,
+       "yards_per_target": 6.32,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9893,
-       "rain_catch": 0.9969,
+       "rain_yards": 0.9817,
+       "rain_catch": 0.9953,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.757,
        "def_yards_per_catch_allowed": 9.0,
@@ -17205,68 +16977,68 @@
       },
       "player_id": "00-0038120",
       "sim": {
-       "targets_raw": 3.7,
+       "targets_raw": 3.685,
        "k": 50.0,
        "catch_rate": 0.7184,
        "ypr": 8.959,
-       "rain_yards": 0.9893,
-       "rain_catch": 0.9969,
+       "rain_yards": 0.9817,
+       "rain_catch": 0.9953,
        "pool": "RB"
       },
       "targets_mean": 3.3,
       "receptions_mean": 2.3,
-      "yards_mean": 20.9,
-      "yards_median": 15.6,
+      "yards_mean": 20.5,
+      "yards_median": 15.5,
       "yards_p25_p75": [
        5.0,
        30.0
       ],
       "yards": {
-       "20": 0.415,
-       "30": 0.245,
+       "20": 0.407,
+       "30": 0.243,
        "40": 0.176,
-       "50": 0.109,
-       "60": 0.061,
-       "70": 0.036,
-       "80": 0.026,
+       "50": 0.101,
+       "60": 0.06,
+       "70": 0.034,
+       "80": 0.024,
        "90": 0.014,
-       "100": 0.008,
-       "120": 0.003
+       "100": 0.007,
+       "120": 0.002
       },
       "receptions": {
-       "2": 0.652,
-       "3": 0.41,
-       "4": 0.22,
-       "5": 0.106,
-       "6": 0.047,
-       "7": 0.02,
-       "8": 0.008
+       "2": 0.65,
+       "3": 0.406,
+       "4": 0.217,
+       "5": 0.105,
+       "6": 0.045,
+       "7": 0.018,
+       "8": 0.006
       },
       "targets_needed": {
        "50": 8,
        "60": 10,
-       "70": 11,
+       "70": 12,
        "80": 13,
        "100": 16
       },
       "targets_needed_chance": {
-       "50": 0.035,
-       "60": 0.007,
-       "70": 0.003,
-       "80": 0.001,
+       "50": 0.032,
+       "60": 0.006,
+       "70": 0.001,
+       "80": 0.0,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.415,
-       "30": 0.245,
+       "20": 0.407,
+       "30": 0.243,
        "40": 0.176,
-       "50": 0.109,
-       "60": 0.061,
-       "70": 0.038,
-       "80": 0.023,
+       "50": 0.101,
+       "60": 0.06,
+       "70": 0.036,
+       "80": 0.021,
        "90": 0.013,
-       "100": 0.008,
-       "120": 0.003
+       "100": 0.007,
+       "120": 0.002
       },
       "recal": {
        "snap_share": 0.495,
@@ -17284,10 +17056,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.699,
        "yards_per_catch": 13.5,
-       "yards_per_target": 9.35,
+       "yards_per_target": 9.29,
        "dispersion_k": 3.0,
-       "rain_yards": 0.9928,
-       "rain_catch": 0.9935,
+       "rain_yards": 0.9869,
+       "rain_catch": 0.9897,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.664,
        "def_yards_per_catch_allowed": 14.8,
@@ -17306,42 +17078,42 @@
       },
       "player_id": "00-0041511",
       "sim": {
-       "targets_raw": 5.159,
+       "targets_raw": 5.139,
        "k": 3.0,
        "catch_rate": 0.6986,
        "ypr": 13.48,
-       "rain_yards": 0.9928,
-       "rain_catch": 0.9935,
+       "rain_yards": 0.9869,
+       "rain_catch": 0.9897,
        "pool": "WR"
       },
-      "targets_mean": 4.6,
-      "receptions_mean": 3.2,
-      "yards_mean": 42.1,
-      "yards_median": 31.8,
+      "targets_mean": 4.5,
+      "receptions_mean": 3.1,
+      "yards_mean": 41.6,
+      "yards_median": 31.6,
       "yards_p25_p75": [
        12.0,
-       61.0
+       60.0
       ],
       "yards": {
-       "20": 0.637,
-       "30": 0.511,
-       "40": 0.46,
-       "50": 0.36,
-       "60": 0.283,
-       "70": 0.134,
-       "80": 0.125,
-       "90": 0.076,
-       "100": 0.05,
-       "120": 0.05
+       "20": 0.639,
+       "30": 0.513,
+       "40": 0.459,
+       "50": 0.356,
+       "60": 0.281,
+       "70": 0.133,
+       "80": 0.123,
+       "90": 0.073,
+       "100": 0.048,
+       "120": 0.048
       },
       "receptions": {
-       "2": 0.694,
-       "3": 0.513,
-       "4": 0.362,
-       "5": 0.249,
-       "6": 0.168,
-       "7": 0.112,
-       "8": 0.072
+       "2": 0.69,
+       "3": 0.511,
+       "4": 0.36,
+       "5": 0.247,
+       "6": 0.169,
+       "7": 0.111,
+       "8": 0.071
       },
       "targets_needed": {
        "50": 6,
@@ -17351,23 +17123,23 @@
        "100": 11
       },
       "targets_needed_chance": {
-       "50": 0.319,
-       "60": 0.24,
-       "70": 0.178,
-       "80": 0.134,
-       "100": 0.07
+       "50": 0.315,
+       "60": 0.238,
+       "70": 0.177,
+       "80": 0.131,
+       "100": 0.069
       },
       "yards_sim": {
-       "20": 0.637,
-       "30": 0.511,
-       "40": 0.46,
-       "50": 0.36,
-       "60": 0.283,
-       "70": 0.215,
-       "80": 0.17,
-       "90": 0.132,
-       "100": 0.1,
-       "120": 0.055
+       "20": 0.639,
+       "30": 0.513,
+       "40": 0.459,
+       "50": 0.356,
+       "60": 0.281,
+       "70": 0.213,
+       "80": 0.166,
+       "90": 0.126,
+       "100": 0.096,
+       "120": 0.052
       },
       "recal": {
        "snap_share": 0.559,
@@ -17385,10 +17157,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.779,
        "yards_per_catch": 7.8,
-       "yards_per_target": 6.04,
+       "yards_per_target": 6.01,
        "dispersion_k": 6.4,
-       "rain_yards": 0.9895,
-       "rain_catch": 0.9963,
+       "rain_yards": 0.9848,
+       "rain_catch": 0.9938,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.757,
        "def_yards_per_catch_allowed": 9.0,
@@ -17407,42 +17179,42 @@
       },
       "player_id": "00-0039794",
       "sim": {
-       "targets_raw": 2.65,
+       "targets_raw": 2.64,
        "k": 6.43,
        "catch_rate": 0.7786,
        "ypr": 7.845,
-       "rain_yards": 0.9895,
-       "rain_catch": 0.9963,
+       "rain_yards": 0.9848,
+       "rain_catch": 0.9938,
        "pool": "RB"
       },
-      "targets_mean": 2.4,
+      "targets_mean": 2.3,
       "receptions_mean": 1.8,
-      "yards_mean": 14.2,
+      "yards_mean": 14.0,
       "yards_median": 9.4,
       "yards_p25_p75": [
        0.0,
        21.0
       ],
       "yards": {
-       "20": 0.256,
+       "20": 0.255,
        "30": 0.146,
-       "40": 0.093,
+       "40": 0.092,
        "50": 0.052,
-       "60": 0.029,
+       "60": 0.027,
        "70": 0.023,
-       "80": 0.013,
-       "90": 0.008,
+       "80": 0.014,
+       "90": 0.007,
        "100": 0.003,
        "120": 0.001
       },
       "receptions": {
-       "2": 0.5,
-       "3": 0.278,
-       "4": 0.14,
+       "2": 0.496,
+       "3": 0.275,
+       "4": 0.139,
        "5": 0.065,
-       "6": 0.029,
-       "7": 0.013,
-       "8": 0.005
+       "6": 0.03,
+       "7": 0.014,
+       "8": 0.006
       },
       "targets_needed": {
        "50": 9,
@@ -17452,21 +17224,21 @@
        "100": 17
       },
       "targets_needed_chance": {
-       "50": 0.007,
+       "50": 0.008,
        "60": 0.004,
        "70": 0.001,
        "80": 0.0,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.256,
+       "20": 0.255,
        "30": 0.146,
-       "40": 0.093,
+       "40": 0.092,
        "50": 0.052,
-       "60": 0.029,
+       "60": 0.027,
        "70": 0.016,
-       "80": 0.008,
-       "90": 0.005,
+       "80": 0.009,
+       "90": 0.004,
        "100": 0.002,
        "120": 0.001
       },
@@ -17486,10 +17258,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.693,
        "yards_per_catch": 10.2,
-       "yards_per_target": 7.02,
+       "yards_per_target": 6.98,
        "dispersion_k": 50.0,
-       "rain_yards": 0.9899,
-       "rain_catch": 0.9933,
+       "rain_yards": 0.9847,
+       "rain_catch": 0.99,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.559,
        "def_yards_per_catch_allowed": 9.9,
@@ -17508,66 +17280,66 @@
       },
       "player_id": "00-0041032",
       "sim": {
-       "targets_raw": 2.577,
+       "targets_raw": 2.566,
        "k": 50.0,
        "catch_rate": 0.6932,
        "ypr": 10.226,
-       "rain_yards": 0.9899,
-       "rain_catch": 0.9933,
+       "rain_yards": 0.9847,
+       "rain_catch": 0.99,
        "pool": "TE"
       },
       "targets_mean": 2.3,
       "receptions_mean": 1.6,
-      "yards_mean": 16.2,
-      "yards_median": 12.0,
+      "yards_mean": 16.1,
+      "yards_median": 11.9,
       "yards_p25_p75": [
        3.0,
        24.0
       ],
       "yards": {
-       "20": 0.315,
-       "30": 0.172,
+       "20": 0.314,
+       "30": 0.173,
        "40": 0.106,
        "50": 0.053,
        "60": 0.026,
-       "70": 0.015,
+       "70": 0.017,
        "80": 0.009,
-       "90": 0.005,
+       "90": 0.004,
        "100": 0.002,
        "120": 0.0
       },
       "receptions": {
        "2": 0.464,
-       "3": 0.222,
-       "4": 0.091,
+       "3": 0.221,
+       "4": 0.089,
        "5": 0.032,
-       "6": 0.009,
+       "6": 0.011,
        "7": 0.003,
        "8": 0.001
       },
       "targets_needed": {
        "50": 8,
        "60": 9,
-       "70": 10,
+       "70": 11,
        "80": 12,
        "100": 15
       },
       "targets_needed_chance": {
-       "50": 0.005,
+       "50": 0.006,
        "60": 0.002,
-       "70": 0.001,
+       "70": 0.0,
        "80": 0.0,
        "100": 0.0
       },
       "yards_sim": {
-       "20": 0.315,
-       "30": 0.172,
+       "20": 0.314,
+       "30": 0.173,
        "40": 0.106,
        "50": 0.053,
        "60": 0.026,
-       "70": 0.011,
+       "70": 0.012,
        "80": 0.006,
-       "90": 0.003,
+       "90": 0.002,
        "100": 0.001,
        "120": 0.0
       },
@@ -17587,10 +17359,10 @@
        "injury_bump": 0.0,
        "catch_rate": 0.639,
        "yards_per_catch": 12.7,
-       "yards_per_target": 8.01,
+       "yards_per_target": 7.99,
        "dispersion_k": 3.0,
-       "rain_yards": 0.9875,
-       "rain_catch": 0.9933,
+       "rain_yards": 0.9844,
+       "rain_catch": 0.99,
        "backup_qb_yards": 1.0,
        "def_catch_rate_allowed": 0.664,
        "def_yards_per_catch_allowed": 14.8,
@@ -17609,68 +17381,68 @@
       },
       "player_id": "00-0039451",
       "sim": {
-       "targets_raw": 3.144,
+       "targets_raw": 3.132,
        "k": 3.0,
        "catch_rate": 0.6391,
        "ypr": 12.696,
-       "rain_yards": 0.9875,
-       "rain_catch": 0.9933,
+       "rain_yards": 0.9844,
+       "rain_catch": 0.99,
        "pool": "WR"
       },
       "targets_mean": 2.8,
       "receptions_mean": 1.8,
-      "yards_mean": 22.3,
+      "yards_mean": 22.0,
       "yards_median": 13.9,
       "yards_p25_p75": [
        0.0,
-       34.0
+       33.0
       ],
       "yards": {
-       "20": 0.401,
-       "30": 0.279,
-       "40": 0.223,
-       "50": 0.15,
-       "60": 0.101,
-       "70": 0.034,
-       "80": 0.03,
-       "90": 0.015,
-       "100": 0.009,
-       "120": 0.009
+       "20": 0.399,
+       "30": 0.276,
+       "40": 0.222,
+       "50": 0.153,
+       "60": 0.1,
+       "70": 0.033,
+       "80": 0.028,
+       "90": 0.013,
+       "100": 0.008,
+       "120": 0.006
       },
       "receptions": {
-       "2": 0.465,
-       "3": 0.268,
-       "4": 0.149,
-       "5": 0.077,
+       "2": 0.463,
+       "3": 0.267,
+       "4": 0.14,
+       "5": 0.075,
        "6": 0.04,
-       "7": 0.021,
-       "8": 0.011
+       "7": 0.02,
+       "8": 0.01
       },
       "targets_needed": {
        "50": 7,
        "60": 8,
        "70": 9,
-       "80": 10,
+       "80": 11,
        "100": 13
       },
       "targets_needed_chance": {
-       "50": 0.082,
-       "60": 0.052,
-       "70": 0.033,
-       "80": 0.02,
-       "100": 0.005
+       "50": 0.078,
+       "60": 0.051,
+       "70": 0.031,
+       "80": 0.012,
+       "100": 0.004
       },
       "yards_sim": {
-       "20": 0.401,
-       "30": 0.279,
-       "40": 0.223,
-       "50": 0.15,
-       "60": 0.101,
-       "70": 0.069,
-       "80": 0.045,
-       "90": 0.03,
-       "100": 0.019,
-       "120": 0.009
+       "20": 0.399,
+       "30": 0.276,
+       "40": 0.222,
+       "50": 0.153,
+       "60": 0.1,
+       "70": 0.066,
+       "80": 0.042,
+       "90": 0.025,
+       "100": 0.015,
+       "120": 0.006
       },
       "recal": {
        "snap_share": 0.327,
@@ -17702,34 +17474,34 @@
       },
       "player_id": "00-0039794",
       "sim": {
-       "carries_raw": 17.082,
+       "carries_raw": 17.144,
        "k": 14.23,
        "ypc": 4.654
       },
       "carries_mean": 14.2,
-      "yards_mean": 65.5,
-      "yards_median": 58.7,
+      "yards_mean": 65.7,
+      "yards_median": 59.2,
       "yards_p25_p75": [
        38.0,
-       86.0
+       85.0
       ],
       "yards": {
-       "30": 0.838,
-       "40": 0.725,
-       "50": 0.614,
-       "60": 0.503,
-       "70": 0.398,
-       "80": 0.315,
-       "100": 0.166,
-       "120": 0.09
+       "30": 0.843,
+       "40": 0.728,
+       "50": 0.616,
+       "60": 0.507,
+       "70": 0.403,
+       "80": 0.311,
+       "100": 0.163,
+       "120": 0.089
       },
       "carries": {
-       "8": 0.864,
-       "10": 0.747,
-       "12": 0.675,
-       "15": 0.456,
-       "18": 0.267,
-       "20": 0.188
+       "8": 0.867,
+       "10": 0.756,
+       "12": 0.679,
+       "15": 0.459,
+       "18": 0.265,
+       "20": 0.185
       }
      },
      {
@@ -17754,34 +17526,34 @@
       },
       "player_id": "00-0038120",
       "sim": {
-       "carries_raw": 13.004,
+       "carries_raw": 13.052,
        "k": 50.0,
        "ypc": 3.875
       },
       "carries_mean": 11.0,
       "yards_mean": 42.3,
-      "yards_median": 37.2,
+      "yards_median": 37.3,
       "yards_p25_p75": [
        23.0,
        56.0
       ],
       "yards": {
-       "30": 0.625,
-       "40": 0.454,
-       "50": 0.351,
-       "60": 0.248,
-       "70": 0.169,
-       "80": 0.116,
-       "100": 0.038,
+       "30": 0.628,
+       "40": 0.456,
+       "50": 0.352,
+       "60": 0.244,
+       "70": 0.168,
+       "80": 0.111,
+       "100": 0.036,
        "120": 0.015
       },
       "carries": {
        "8": 0.768,
-       "10": 0.591,
+       "10": 0.594,
        "12": 0.501,
-       "15": 0.255,
-       "18": 0.085,
-       "20": 0.045
+       "15": 0.252,
+       "18": 0.089,
+       "20": 0.047
       }
      }
     ],
@@ -17801,19 +17573,20 @@
       "pos": "WR",
       "tier": "tier B",
       "style": "volume",
-      "p80": 0.286,
-      "p100": 0.15,
+      "p80": 0.288,
+      "p100": 0.151,
       "stars": 0,
-      "targets": 7.3,
+      "targets": 7.2,
       "yds_pg": 67.3,
       "ex_pg": 1.0,
       "why": [
        "tier B receiver: 7.9 targets and 67 yards a game",
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.296,
+       "p80": 0.298,
        "stars": 0,
        "season_share": 0.271,
        "last_game_share": 0.32,
@@ -17826,7 +17599,7 @@
        "allowed_pg": 168.1,
        "league_avg": 146.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      },
      {
       "player": "Omar Cooper Jr.",
@@ -17834,18 +17607,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.151,
+      "p80": 0.152,
       "p100": 0.063,
       "stars": 0,
       "targets": 5.1,
       "yds_pg": 51.5,
       "ex_pg": 0.5,
       "why": [
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.115,
+       "p80": 0.116,
        "stars": 0,
        "season_share": 0.18,
        "last_game_share": 0.04,
@@ -17858,7 +17632,7 @@
        "allowed_pg": 168.1,
        "league_avg": 146.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      },
      {
       "player": "Adonai Mitchell",
@@ -17866,18 +17640,19 @@
       "pos": "WR",
       "tier": null,
       "style": "volume",
-      "p80": 0.111,
+      "p80": 0.112,
       "p100": 0.043,
       "stars": 0,
       "targets": 4.6,
       "yds_pg": 43.2,
       "ex_pg": 1.0,
       "why": [
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.096,
+       "p80": 0.097,
        "stars": 0,
        "season_share": 0.18,
        "last_game_share": 0.08,
@@ -17890,7 +17665,7 @@
        "allowed_pg": 168.1,
        "league_avg": 146.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      },
      {
       "player": "Mason Taylor",
@@ -17898,18 +17673,19 @@
       "pos": "TE",
       "tier": null,
       "style": "volume",
-      "p80": 0.056,
+      "p80": 0.057,
       "p100": 0.019,
       "stars": 0,
       "targets": 3.6,
       "yds_pg": 36.0,
       "ex_pg": 0.5,
       "why": [
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
-       "p80": 0.056,
+       "p80": 0.057,
        "stars": 0,
        "season_share": 0.129,
        "last_game_share": 0.12,
@@ -17922,7 +17698,7 @@
        "allowed_pg": 47.1,
        "league_avg": 53.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      },
      {
       "player": "Kenyon Sadiq",
@@ -17937,8 +17713,9 @@
       "yds_pg": 23.9,
       "ex_pg": 0.25,
       "why": [
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
        "p80": 0.025,
@@ -17954,7 +17731,7 @@
        "allowed_pg": 47.1,
        "league_avg": 53.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      },
      {
       "player": "Isaiah Williams",
@@ -17963,14 +17740,15 @@
       "tier": null,
       "style": "volume",
       "p80": 0.022,
-      "p100": 0.006,
+      "p100": 0.007,
       "stars": 0,
       "targets": 3.1,
       "yds_pg": 15.7,
       "ex_pg": 0.0,
       "why": [
-       "team only expected to score 21",
-       "NE has allowed 11 receivers 80+ in 14 games"
+       "team only expected to score 22",
+       "NE has allowed 11 receivers 80+ in 14 games",
+       "rain/wind in the forecast cuts his yards about 3%"
       ],
       "shadow": {
        "p80": 0.022,
@@ -17986,7 +17764,7 @@
        "allowed_pg": 168.1,
        "league_avg": 146.8
       },
-      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 5.8 yards an attempt vs the blitz, 8.3 without"
+      "pressure_note": "defense sends 5+ rushers 33% of dropbacks; Geno Smith averages 6.2 yards an attempt vs the blitz, 8.7 without"
      }
     ],
     "rushers": [
@@ -17994,8 +17772,8 @@
       "player": "Braelon Allen",
       "player_id": "00-0039794",
       "pos": "RB",
-      "p80": 0.291,
-      "p100": 0.131,
+      "p80": 0.293,
+      "p100": 0.134,
       "stars": 0,
       "carries": 15.6,
       "yds_pg": 75.1,
@@ -18016,7 +17794,7 @@
       "player_id": "00-0038120",
       "pos": "RB",
       "p80": 0.117,
-      "p100": 0.044,
+      "p100": 0.045,
       "stars": 0,
       "carries": 12.2,
       "yds_pg": 48.7,
@@ -18036,7 +17814,7 @@
     "context": {
      "pass_yards_last5": 236.0,
      "pass_offense_rank": 13,
-     "implied": 21.0,
+     "implied": 21.75,
      "defense_g80_rank": 4,
      "defense_explosive_rank": 12
     },
@@ -22681,7 +22459,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-22T07:01:17Z",
+    "as_of": "2026-12-22T17:01:11Z",
     "starters": [
      {
       "slot": "WR",
@@ -23169,7 +22947,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-22T07:01:17Z",
+    "as_of": "2026-12-22T17:01:11Z",
     "starters": [
      {
       "slot": "WR",
@@ -23696,7 +23474,7 @@
       "away": 5.7
      }
     },
-    "home_covers_market_spread": 0.268,
+    "home_covers_market_spread": 0.247,
     "over_market_total": 0.633
    }
   },
@@ -23798,98 +23576,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:35:59+00:00",
-   "sha256": "d24be5a8501495b84a518c42b8420c0a2de223c7e1617e854cadba485e05bbae",
-   "bytes": 524566
+   "retrieved_utc": "2026-12-22T20:12:37+00:00",
+   "sha256": "8246ca6b22985c2883605f2d77c50f5cab570868bc6d2b62117539972a70c525",
+   "bytes": 524792
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:00+00:00",
+   "retrieved_utc": "2026-12-22T20:12:37+00:00",
    "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
    "bytes": 17783646
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:00+00:00",
-   "sha256": "6c9fcdeff94931fbf02bdbad2142e43203d2cb3a76dc3c384303a5c078ff6bda",
-   "bytes": 856035
+   "retrieved_utc": "2026-12-22T20:12:37+00:00",
+   "sha256": "5dbd56fd7cf73b4bee3224ba04729f634dfe4acd7e8f0aef690cf50601a91b08",
+   "bytes": 854829
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:00+00:00",
-   "sha256": "0bd033933ffd4edf2127c8d65cd1c81a0a039b9e83e7588ef114b5133965c8cd",
+   "retrieved_utc": "2026-12-22T20:12:38+00:00",
+   "sha256": "8311727064185fe4fbf17cc2c88b691b3f61afba4a17275d991bdf78ed0b3dca",
    "bytes": 85098
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:01+00:00",
-   "sha256": "6f4629ed77b0efc36755c74649621fce8d44bce6d0bc0cfcf909a4ae5219b033",
-   "bytes": 4094704
+   "retrieved_utc": "2026-12-22T20:12:38+00:00",
+   "sha256": "7e6a32281ff9b2af963a735106f3baf1c0bce584d37666d631a94ef15f690397",
+   "bytes": 4136657
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:01+00:00",
+   "retrieved_utc": "2026-12-22T20:12:38+00:00",
    "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
    "bytes": 199541
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:01+00:00",
-   "sha256": "0320f638327364cbaf326d265fbe010cb9f57edc5c0ad3205f785b6d0c182307",
-   "bytes": 429175
+   "retrieved_utc": "2026-12-22T20:12:38+00:00",
+   "sha256": "b3fa91a879cd81726203e76bef4089e30bbc8739f105748b93d848a75ca9d9f5",
+   "bytes": 452452
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "retrieved_utc": "2026-12-22T20:12:39+00:00",
    "sha256": "cd1b51d408d936cf40f6d7bb340cee6adcbbd40d4e4818d073bbc60688b94c1e",
    "bytes": 126258
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "retrieved_utc": "2026-12-22T20:12:39+00:00",
    "sha256": "d5be54135e36191a39b02846bdd9bdfb392dac14965b9d176898911f0cd9d1a8",
    "bytes": 42974
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "retrieved_utc": "2026-12-22T20:12:39+00:00",
    "sha256": "74c3940857d673f91232d75ee168184473f07acb9dd95adba8e228770b38d3e2",
    "bytes": 35022
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:03+00:00",
+   "retrieved_utc": "2026-12-22T20:12:39+00:00",
    "sha256": "8c2317a8d8b740eaf4f98583d81038c36f3f346b2e86c342ea158d1595b784b5",
    "bytes": 1201272
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:03+00:00",
+   "retrieved_utc": "2026-12-22T20:12:40+00:00",
    "sha256": "084f2cd236410a1ce5e77e669cde27f9982fe5359594968929ae686b9d8afaee",
    "bytes": 414268
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T13:36:04+00:00",
+   "retrieved_utc": "2026-12-22T20:12:40+00:00",
    "sha256": "4c70969a2c90adbdb119699014b0a46a9af42b8ffa20b3f7a07e2a13b8cd5b1b",
    "bytes": 781375
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-22T13:36:04+00:00"
+   "retrieved_utc": "2026-12-22T20:12:41+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",

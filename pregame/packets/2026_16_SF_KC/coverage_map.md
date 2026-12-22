@@ -1,12 +1,12 @@
 # 2026_16_SF_KC: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Kansas City Chiefs defense vs San Francisco 49ers offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 108.0 yards (2), 9.1 catches (1); TE 64.6 yards (28), 6.4 catches (29); RB 32.6 yards (17), 4.3 catches (16). Slot 7.7 yards per target (7), outside 6.5 (1). Pass 205.3 (3), rush 107.4 (11).
+Allowed per game: WR 108.0 yards (2), 9.1 catches (1); TE 64.6 yards (28), 6.4 catches (29); RB 32.6 yards (17), 4.3 catches (16). Slot 7.8 yards per target (9), outside 6.6 (1). Pass 205.3 (3), rush 107.4 (11).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -147,7 +147,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 148.9 yards (17), 12.1 catches (22); TE 58.7 yards (22), 6.4 catches (29); RB 32.1 yards (16), 5.3 catches (31). Slot 6.6 yards per target (2), outside 8.1 (12). Pass 239.8 (18), rush 83.3 (1).
+Allowed per game: WR 148.9 yards (17), 12.1 catches (22); TE 58.7 yards (22), 6.4 catches (29); RB 32.1 yards (16), 5.3 catches (31). Slot 6.5 yards per target (2), outside 8.1 (11). Pass 239.8 (18), rush 83.3 (1).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -214,7 +214,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 12 | SEA | 39 yards, 5 of 5 | Jaxon Smith-Njigba (WR1) 138 yards; Cooper Kupp (WR96) 38 yards |
 | 11 | MIN | 40 yards, 6 of 8 | Justin Jefferson (WR16) 86 yards; Tai Felton (WR126) 42 yards |
 | 10 | DAL | 37 yards, 5 of 6 | George Pickens (WR17) 145 yards; CeeDee Lamb (WR3) 72 yards |
-| 9 | LV | 71 yards, 7 of 8 | Tre Tucker (WR38) 55 yards; Jalen Nailor (WR138) 9 yards |
+| 9 | LV | 71 yards, 7 of 8 | Tre Tucker (WR38) 55 yards; Jack Bech (WR85) 9 yards |
 
 ### Who is likely to draw SF's weak defenders (estimated coverage)
 

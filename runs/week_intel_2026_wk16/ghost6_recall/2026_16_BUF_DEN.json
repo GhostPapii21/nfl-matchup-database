@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the BUF defense, weeks 13, 14, 15: leaked more than once intermediate right (2 of 3).",
    "numeric_weight": 0,
-   "rid": "be35f30c13c4403a11d533555256c8d085ac0b2c962b6d4f75af54f0579b13fe",
+   "rid": "e87eea978c6e3facc0e010faf1215ac66f14f1ea177e3f55190238a567a9faca",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs CHI: Caleb Williams completed 8 points more than the throws called for, holding the ball 3.65 seconds. wk14 vs GB: GB went at Davison Igbinosun: 6 of 7 for 81 yards, 1 TD. wk14 vs GB: +1.04 points a dropback for GB when BUF blitzed (9 plays), +0.11 when they did not (26). wk14 vs GB: +0.27 points a dropback for GB with GB motion before the snap (27 plays), +0.63 without it (8).",
+   "supporting_evidence": "wk15 vs CHI: 32 air yards of catchable balls to Kalif Raymond hit the ground, with 1 drop. wk15 vs CHI: CHI went at Davison Igbinosun: 4 of 5 for 89 yards. wk15 vs CHI: Caleb Williams completed 8 points more than the throws called for, holding the ball 3.65 seconds. wk14 vs GB: GB went at Davison Igbinosun: 6 of 7 for 81 yards, 1 TD.",
    "teams": [
     "BUF"
    ],
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,10 +91,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the DEN defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "dbfc8207a11371c1fae36c3604aae3c947300e71ee1a42c1345184007d4e7994",
+   "rid": "73f15a7ced4498a3bf9b9ebcefbe668034e735633b47f7069f6c73acf989330f",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs LV: Fernando Mendoza completed 9 points more than the throws called for, holding the ball 2.67 seconds. wk15 vs LV: Mike Washington Jr. ran for 64 yards, 21 more than the blocking and defenders allowed for. 33% of the runs faced eight or more in the box. wk14 vs NYJ: 41 air yards of catchable balls to Garrett Wilson hit the ground. wk14 vs NYJ: 26 air yards of catchable balls to Breece Hall hit the ground, with 2 drops.",
+   "supporting_evidence": "wk15 vs LV: +0.48 points a dropback for LV on LV play action (15 plays), -0.09 on other dropbacks (17). wk15 vs LV: Fernando Mendoza completed 9 points more than the throws called for, holding the ball 2.67 seconds. wk15 vs LV: Mike Washington Jr. ran for 64 yards, 21 more than the blocking and defenders allowed for. 33% of the runs faced eight or more in the box. wk14 vs NYJ: 41 air yards of catchable balls to Garrett Wilson hit the ground.",
    "teams": [
     "DEN"
    ],
@@ -1735,7 +1735,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "38049162ed9c2fa359adea1fdf2a618474f2e5a6d8d4fb0e37f86fedd52ff80d",
+ "receipt_id": "5b81ee850aaa6197ffaf1be363175cb6d454c002c02c2c6872e00e7358ac7681",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1744,5 +1744,5 @@
   "BUF",
   "DEN"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

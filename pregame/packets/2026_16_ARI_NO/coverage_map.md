@@ -1,6 +1,6 @@
 # 2026_16_ARI_NO: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Carson Beck at quarterback for ARI, but the schedule file lists Kedon Slovis. ESPN on 2026-12-21: Head coach Mike LaFleur confirmed Monday that Beck will start the Cardinals' Week 16 game against the Saints, Darren Urban of the team's official site reports.
 
@@ -8,7 +8,7 @@ The map has Carson Beck at quarterback for ARI, but the schedule file lists Kedo
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 144.1 yards (12), 10.0 catches (7); TE 60.9 yards (24), 5.3 catches (17); RB 37.1 yards (26), 4.2 catches (15). Slot 9.8 yards per target (25), outside 9.1 (20). Pass 242.1 (19), rush 133.9 (30).
+Allowed per game: WR 144.1 yards (12), 10.0 catches (7); TE 60.9 yards (24), 5.3 catches (17); RB 37.1 yards (26), 4.2 catches (15). Slot 9.5 yards per target (24), outside 8.7 (17). Pass 242.1 (19), rush 133.9 (30).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -98,7 +98,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Carson Beck, last 2 games (measured)
 
 Games: 2026_15_NYJ_ARI, 2026_10_LA_ARI. 24 of 40 for 259 yards, 2 TD, 3 INT, 5 sacks, -0.25 EPA a dropback. Time to throw 2.56 seconds, completions -2.9 points against expected (Next Gen Stats, 2 games).
-Splits (FTN): not blitzed -0.63 EPA on 19; no play action -0.47 EPA on 18.
+Splits (FTN): not blitzed -0.23 EPA on 38; no play action -0.16 EPA on 40.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | NO yards allowed a game | NO rank |
 |---|---|---|---|---|---|---|---|---|
@@ -129,6 +129,7 @@ Splits (FTN): not blitzed -0.63 EPA on 19; no play action -0.47 EPA on 18.
 
 Leaked well past normal more than once: short left (2 of 3).
 
+- Week 15 vs TB: -0.01 points a dropback for TB when NO blitzed (11 plays), -0.58 when they did not (28). (FTN charting)
 - Week 14 vs CAR: NO leaked short left: 121 yards on 10 targets, where 38 was normal for them. (play-by-play)
 - Week 14 vs CAR: NO leaked short right: 103 yards on 8 targets, where 39 was normal for them. (play-by-play)
 - Week 14 vs CAR: NO leaked intermediate left: 63 yards on 4 targets, where 22 was normal for them. (play-by-play)
@@ -136,7 +137,6 @@ Leaked well past normal more than once: short left (2 of 3).
 - Week 14 vs CAR: +0.90 points a dropback for CAR when NO blitzed (8 plays), +0.27 when they did not (24). (FTN charting)
 - Week 14 vs CAR: +0.11 points a dropback for CAR with CAR motion before the snap (15 plays), +0.72 without it (17). (FTN charting)
 - Week 14 vs CAR: Bryce Young completed 11 points more than the throws called for, holding the ball 2.54 seconds. (Next Gen Stats)
-- Week 14 vs CAR: Chuba Hubbard ran for 174 yards, 54 more than the blocking and defenders allowed for. 36% of the runs faced eight or more in the box. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -144,7 +144,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 140.9 yards (8), 10.0 catches (7); TE 56.2 yards (19), 5.5 catches (22); RB 30.6 yards (13), 3.6 catches (4). Slot 9.3 yards per target (23), outside 9.9 (29). Pass 227.6 (9), rush 125.1 (25).
+Allowed per game: WR 140.9 yards (8), 10.0 catches (7); TE 56.2 yards (19), 5.5 catches (22); RB 30.6 yards (13), 3.6 catches (4). Slot 9.3 yards per target (22), outside 10.1 (30). Pass 227.6 (9), rush 125.1 (25).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -207,7 +207,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 13 | PHI | 27 yards, 3 of 7 | Eli Stowers (TE45) 17 yards; AJ Dillon (RB) 16 yards |
 | 12 | WAS | 34 yards, 3 of 3 | Chig Okonkwo (TE22) 28 yards; Austin Ekeler (RB45) 9 yards |
 | 11 | KC | 29 yards, 3 of 5, 1 TD | Travis Kelce (TE3) 74 yards; Emmett Johnson (RB5) 38 yards |
-| 10 | LA | 0 yards, 0 of 1 | Davis Allen (TE59) 19 yards; Blake Corum (RB47) 19 yards |
+| 10 | LA | 0 yards, 0 of 1 | Blake Corum (RB47) 19 yards; Davis Allen (TE59) 19 yards |
 | 9 | SEA | 43 yards, 4 of 6 | Jadarian Price (RB39) 54 yards; Zach Charbonnet (RB51) 9 yards |
 | 8 | DAL | 47 yards, 3 of 3 | Brevyn Spann-Ford (TE47) 31 yards; Tyler Goodson (RB80) 19 yards |
 | 7 | DEN | 13 yards, 2 of 3 | RJ Harvey (RB4) 54 yards; Jonah Coleman (RB13) 15 yards |
@@ -240,7 +240,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Spencer Rattler, last 7 games (measured)
 
 Games: 2026_15_NO_TB, 2026_14_NO_CAR, 2026_13_GB_NO, 2025_08_TB_NO, 2025_07_NO_CHI, 2025_06_NE_NO, 2025_05_NYG_NO. 4 of them from last season. 136 of 203 for 1503 yards, 8 TD, 8 INT, 20 sacks, -0.06 EPA a dropback. Time to throw 2.75 seconds, completions +0.1 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.33 EPA on 65; not blitzed +0.08 EPA on 119; play action -0.05 EPA on 38; no play action -0.07 EPA on 146.
+Splits (FTN): blitzed -0.26 EPA on 76; not blitzed +0.05 EPA on 147; play action -0.06 EPA on 47; no play action -0.06 EPA on 176.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | ARI yards allowed a game | ARI rank |
 |---|---|---|---|---|---|---|---|---|
@@ -276,12 +276,12 @@ Leaked well past normal more than once: short left (2 of 3).
 
 - Week 15 vs NYJ: ARI leaked short left: 83 yards on 8 targets, where 45 was normal for them. (play-by-play)
 - Week 15 vs NYJ: ARI leaked short middle: 95 yards on 6 targets, where 36 was normal for them. (play-by-play)
+- Week 15 vs NYJ: +0.16 points a dropback for NYJ when ARI blitzed (12 plays), +0.66 when they did not (15). (FTN charting)
+- Week 15 vs NYJ: -0.37 points a dropback for NYJ with NYJ motion before the snap (10 plays), +0.91 without it (17). (FTN charting)
 - Week 15 vs NYJ: Geno Smith completed 12 points more than the throws called for, holding the ball 3.08 seconds. (Next Gen Stats)
 - Week 13 vs PHI: ARI leaked short left: 74 yards on 12 targets, where 43 was normal for them. (play-by-play)
 - Week 13 vs PHI: Saquon Barkley ran for 100 yards, 47 more than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 13 vs PHI: PHI gained 7.3 yards a carry against six or fewer in the box (11 runs) and 4.0 against more (12). (FTN charting)
-- Week 12 vs WAS: Chig Okonkwo got open but was not paid: 4.5 yards of separation on 7 targets, only 28 yards against a 45 average. (Next Gen Stats)
-- Week 12 vs WAS: 30 air yards of catchable balls to Chig Okonkwo hit the ground. (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

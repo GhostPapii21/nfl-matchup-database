@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the CAR defense, weeks 13, 14, 15: leaked more than once short left (2 of 3).",
    "numeric_weight": 0,
-   "rid": "8d08de02afbc381e8d0562d30012c4db57d4dff48d981add8750def149e11446",
+   "rid": "f41a7175ac5c749a6d4338389b38df5efb21762047453343a8eec604ab9af59c",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs NO: Jordyn Tyson got open but was not paid: 4.0 yards of separation on 5 targets, only 26 yards against a 38 average. wk14 vs NO: NO went at Michael Jackson: 5 of 6 for 76 yards, 1 TD. wk14 vs NO: NO went at Will Lee: 2 of 5 for 58 yards. wk14 vs NO: -0.95 points a dropback for NO when CAR blitzed (11 plays), +0.58 when they did not (29).",
+   "supporting_evidence": "wk15 vs CIN: 25 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop. wk14 vs NO: Jordyn Tyson got open but was not paid: 4.0 yards of separation on 5 targets, only 26 yards against a 38 average. wk14 vs NO: NO went at Michael Jackson: 5 of 6 for 76 yards, 1 TD. wk14 vs NO: NO went at Will Lee: 2 of 5 for 58 yards.",
    "teams": [
     "CAR"
    ],
@@ -80,7 +80,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -91,10 +91,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the PIT defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "636644569e2debeddc552f8fc35f608ab4c668faf6d2111dff103f2f5915a7ef",
+   "rid": "7451f32cde1def3397ff717a27b7b899a288bde5a3ff2431b13a2e29e79672a2",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs JAX: JAX went at Daylen Everette: 5 of 6 for 55 yards. wk14 vs JAX: -0.47 points a dropback for JAX when PIT blitzed (10 plays), +0.36 when they did not (20). wk13 vs HOU: HOU went at Jamel Dean: 7 of 10 for 53 yards.",
+   "supporting_evidence": "wk15 vs BAL: -0.69 points a dropback for BAL when PIT blitzed (9 plays), -0.04 when they did not (33). wk15 vs BAL: -0.50 points a dropback for BAL on BAL play action (8 plays), -0.10 on other dropbacks (34). wk14 vs JAX: JAX went at Daylen Everette: 5 of 6 for 55 yards. wk14 vs JAX: -0.47 points a dropback for JAX when PIT blitzed (10 plays), +0.36 when they did not (20).",
    "teams": [
     "PIT"
    ],
@@ -1591,7 +1591,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "aeb711973b20b379215e5d2c162d2074268479cdc9ae446127e4ae6bf8db836a",
+ "receipt_id": "81a06816b33c1f455a937f5a184ef67fba53a1dd42b8b73fe11b5af1e4fcf367",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1600,5 +1600,5 @@
   "CAR",
   "PIT"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

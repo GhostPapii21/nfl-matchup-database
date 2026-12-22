@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -81,7 +81,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -92,10 +92,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the CIN defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "574ae6e7b319ed14c95880954b450a1807916033996fa8d64930e8dcf4e7cc0e",
+   "rid": "cf4fde26817d7de9a247efb3aab3fb67c6e977d09f7d726267ff5adb6440d0b7",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs CAR: Bryce Young completed 8 points more than the throws called for, holding the ball 2.7 seconds. wk15 vs CAR: Chuba Hubbard ran for 100 yards, 34 more than the blocking and defenders allowed for. 37% of the runs faced eight or more in the box. wk14 vs KC: 28 air yards of catchable balls to Rashee Rice hit the ground, with 1 drop. wk14 vs KC: KC went at Daxton Hill: 5 of 6 for 80 yards, 1 TD.",
+   "supporting_evidence": "wk15 vs CAR: +0.13 points a dropback for CAR on CAR play action (11 plays), +0.91 on other dropbacks (23). wk15 vs CAR: Bryce Young completed 8 points more than the throws called for, holding the ball 2.7 seconds. wk15 vs CAR: Chuba Hubbard ran for 100 yards, 34 more than the blocking and defenders allowed for. 37% of the runs faced eight or more in the box. wk15 vs CAR: CAR gained 9.9 yards a carry against six or fewer in the box (8 runs) and 3.0 against more (22).",
    "teams": [
     "CIN"
    ],
@@ -103,7 +103,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -114,10 +114,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the IND defense, weeks 12, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "0b9d9b544b14bdab04abf675a5c41fda0e53cf2222a3e14f8d9f84343ddf2953",
+   "rid": "acd766b101d968058fdfeb1d5376ce1ff445282f3fcc81563730db51b47276db",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs PHI: Joe Milton III completed 14 points fewer than the throws called for, holding the ball 2.85 seconds. wk12 vs NYG: NYG went at Bryce Boettcher: 5 of 5 for 110 yards, 1 TD. wk12 vs NYG: NYG went at Sauce Gardner: 3 of 5 for 105 yards. wk12 vs NYG: +0.46 points a dropback for NYG on NYG play action (8 plays), -0.07 on other dropbacks (19).",
+   "supporting_evidence": "wk15 vs TEN: -0.25 points a dropback for TEN on TEN play action (10 plays), +0.19 on other dropbacks (33). wk15 vs TEN: TEN gained 7.9 yards a carry against six or fewer in the box (12 runs) and 3.4 against more (14). wk14 vs PHI: Joe Milton III completed 14 points fewer than the throws called for, holding the ball 2.85 seconds. wk12 vs NYG: NYG went at Bryce Boettcher: 5 of 5 for 110 yards, 1 TD.",
    "teams": [
     "IND"
    ],
@@ -1591,7 +1591,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "6b7e20b8e02f5901a96e6d71304ce90a8adf4e975235ef196efed0a3d746569a",
+ "receipt_id": "aff5542a6253b3bd439ac01a292324db724cb7494a1442ff2527b2316fe23e0e",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "saturday",
@@ -1600,5 +1600,5 @@
   "CIN",
   "IND"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

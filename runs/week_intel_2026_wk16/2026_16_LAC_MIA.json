@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T13:41:09+00:00",
+ "generated_utc": "2026-12-22T20:20:37+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_LAC_MIA",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
-  "pulled_utc": "2026-12-22T12:58:54+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+  "pulled_utc": "2026-12-22T19:53:18+00:00",
   "home_spread": 4.5,
   "away_spread": -4.5,
   "total": 41.5,
@@ -1660,13 +1660,13 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0040198",
       "name": "Ollie Gordon II",
       "position": "RB",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 3,
@@ -2837,72 +2837,72 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0040198",
-      "absent_name": "Ollie Gordon II",
-      "position": "RB",
-      "season_target_share": 0.09,
-      "season_carry_share": 0.575,
+      "absent_player_id": "00-0039880",
+      "absent_name": "Malik Washington",
+      "position": "WR",
+      "season_target_share": 0.193,
+      "season_carry_share": 0.039,
       "games_with": 11,
       "games_without": 3,
       "games_without_ids": [
-       "2026_01_MIA_LV",
+       "2026_13_MIA_DEN",
        "2026_14_CHI_MIA",
        "2026_15_MIA_GB"
       ],
       "share_moves": [
        {
+        "player_id": "00-0040198",
+        "name": "Ollie Gordon II",
+        "position": "RB",
+        "target_share_with": 0.082,
+        "target_share_without": 0.027,
+        "carry_share_with": 0.55,
+        "carry_share_without": 0.101
+       },
+       {
         "player_id": "00-0041096",
         "name": "Kaytron Allen",
         "position": "RB",
-        "target_share_with": 0.01,
-        "target_share_without": 0.026,
-        "carry_share_with": 0.021,
-        "carry_share_without": 0.29
+        "target_share_with": 0.007,
+        "target_share_without": 0.041,
+        "carry_share_with": 0.007,
+        "carry_share_without": 0.348
        },
        {
         "player_id": "00-0039874",
         "name": "Jaylen Wright",
         "position": "RB",
-        "target_share_with": 0.027,
-        "target_share_without": 0.038,
-        "carry_share_with": 0.125,
-        "carry_share_without": 0.304
+        "target_share_with": 0.016,
+        "target_share_without": 0.081,
+        "carry_share_with": 0.114,
+        "carry_share_without": 0.348
        },
        {
         "player_id": "00-0039040",
         "name": "De'Von Achane",
         "position": "RB",
-        "target_share_with": 0.023,
-        "target_share_without": 0.064,
-        "carry_share_with": 0.082,
-        "carry_share_without": 0.159
+        "target_share_with": 0.039,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.121,
+        "carry_share_without": 0.0
        },
        {
-        "player_id": "00-0039880",
-        "name": "Malik Washington",
+        "player_id": "00-0037666",
+        "name": "Jalen Tolbert",
         "position": "WR",
-        "target_share_with": 0.169,
-        "target_share_without": 0.103,
-        "carry_share_with": 0.039,
+        "target_share_with": 0.026,
+        "target_share_without": 0.122,
+        "carry_share_with": 0.0,
         "carry_share_without": 0.0
        },
        {
         "player_id": "00-0041525",
         "name": "Chris Bell",
         "position": "WR",
-        "target_share_with": 0.116,
-        "target_share_without": 0.179,
-        "carry_share_with": 0.014,
-        "carry_share_without": 0.014
-       },
-       {
-        "player_id": "00-0037666",
-        "name": "Jalen Tolbert",
-        "position": "WR",
-        "target_share_with": 0.033,
-        "target_share_without": 0.09,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
+        "target_share_with": 0.111,
+        "target_share_without": 0.203,
+        "carry_share_with": 0.007,
+        "carry_share_without": 0.043
        }
       ],
       "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
@@ -2985,80 +2985,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0039880",
-      "absent_name": "Malik Washington",
-      "position": "WR",
-      "season_target_share": 0.193,
-      "season_carry_share": 0.039,
-      "games_with": 11,
-      "games_without": 3,
-      "games_without_ids": [
-       "2026_13_MIA_DEN",
-       "2026_14_CHI_MIA",
-       "2026_15_MIA_GB"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0040198",
-        "name": "Ollie Gordon II",
-        "position": "RB",
-        "target_share_with": 0.082,
-        "target_share_without": 0.027,
-        "carry_share_with": 0.55,
-        "carry_share_without": 0.101
-       },
-       {
-        "player_id": "00-0041096",
-        "name": "Kaytron Allen",
-        "position": "RB",
-        "target_share_with": 0.007,
-        "target_share_without": 0.041,
-        "carry_share_with": 0.007,
-        "carry_share_without": 0.348
-       },
-       {
-        "player_id": "00-0039874",
-        "name": "Jaylen Wright",
-        "position": "RB",
-        "target_share_with": 0.016,
-        "target_share_without": 0.081,
-        "carry_share_with": 0.114,
-        "carry_share_without": 0.348
-       },
-       {
-        "player_id": "00-0039040",
-        "name": "De'Von Achane",
-        "position": "RB",
-        "target_share_with": 0.039,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.121,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0037666",
-        "name": "Jalen Tolbert",
-        "position": "WR",
-        "target_share_with": 0.026,
-        "target_share_without": 0.122,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0041525",
-        "name": "Chris Bell",
-        "position": "WR",
-        "target_share_with": 0.111,
-        "target_share_without": 0.203,
-        "carry_share_with": 0.007,
-        "carry_share_without": 0.043
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3086,10 +3015,10 @@
       "qb_hit_rate_per_dropback": 0.132,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 130,
+       "charted_dropbacks": 166,
        "dropbacks": 167,
        "blitz_rate_5plus": 0.223,
-       "avg_pass_rushers": 4.26,
+       "avg_pass_rushers": 4.25,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3143,9 +3072,9 @@
       "qb_hit_rate_per_dropback": 0.146,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 277,
+       "charted_dropbacks": 313,
        "dropbacks": 315,
-       "blitz_rate_5plus": 0.195,
+       "blitz_rate_5plus": 0.198,
        "avg_pass_rushers": 4.21,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
@@ -3204,7 +3133,7 @@
       "qb_hit_rate_per_dropback": 0.144,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 401,
+       "charted_dropbacks": 437,
        "dropbacks": 439,
        "blitz_rate_5plus": 0.224,
        "avg_pass_rushers": 4.24,
@@ -3411,12 +3340,6 @@
       "position": "DL",
       "season_def_snap_pct": 0.76,
       "roster_status": "RES"
-     },
-     {
-      "player": "Dante Trader",
-      "position": "S",
-      "season_def_snap_pct": 0.8,
-      "roster_status": "INA"
      }
     ]
    },
@@ -5131,7 +5054,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0040666",
@@ -5325,7 +5248,7 @@
       "player_id": "00-0039391",
       "name": "Kimani Vidal",
       "position": "RB",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 2,
@@ -5701,7 +5624,7 @@
       "player_id": "00-0040727",
       "name": "Tre Harris",
       "position": "WR",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 3,
@@ -6356,153 +6279,8 @@
       }
      }
     ],
-    "injury_redistribution": [
-     {
-      "absent_player_id": "00-0040727",
-      "absent_name": "Tre Harris",
-      "position": "WR",
-      "season_target_share": 0.182,
-      "season_carry_share": 0.0,
-      "games_with": 11,
-      "games_without": 3,
-      "games_without_ids": [
-       "2026_06_LAC_KC",
-       "2026_14_LAC_LV",
-       "2026_15_SF_LAC"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0040184",
-        "name": "KeAndre Lambert-Smith",
-        "position": "WR",
-        "target_share_with": 0.024,
-        "target_share_without": 0.117,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038454",
-        "name": "Keaton Mitchell",
-        "position": "RB",
-        "target_share_with": 0.092,
-        "target_share_without": 0.029,
-        "carry_share_with": 0.156,
-        "carry_share_without": 0.066
-       },
-       {
-        "player_id": "00-0036355",
-        "name": "Justin Herbert",
-        "position": "QB",
-        "target_share_with": 0.003,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.146,
-        "carry_share_without": 0.23
-       },
-       {
-        "player_id": "00-0038544",
-        "name": "Quentin Johnston",
-        "position": "WR",
-        "target_share_with": 0.127,
-        "target_share_without": 0.194,
-        "carry_share_with": 0.012,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038046",
-        "name": "Charlie Kolar",
-        "position": "TE",
-        "target_share_with": 0.068,
-        "target_share_without": 0.136,
-        "carry_share_with": 0.003,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "position": "RB",
-        "target_share_with": 0.048,
-        "target_share_without": 0.097,
-        "carry_share_with": 0.526,
-        "carry_share_without": 0.574
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
-     },
-     {
-      "absent_player_id": "00-0039391",
-      "absent_name": "Kimani Vidal",
-      "position": "RB",
-      "season_target_share": 0.101,
-      "season_carry_share": 0.187,
-      "games_with": 9,
-      "games_without": 5,
-      "games_without_ids": [
-       "2026_01_ARI_LAC",
-       "2026_02_LV_LAC",
-       "2026_13_LAC_TB",
-       "2026_14_LAC_LV",
-       "2026_15_SF_LAC"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "position": "RB",
-        "target_share_with": 0.065,
-        "target_share_without": 0.054,
-        "carry_share_with": 0.466,
-        "carry_share_without": 0.693
-       },
-       {
-        "player_id": "00-0033885",
-        "name": "David Njoku",
-        "position": "TE",
-        "target_share_with": 0.024,
-        "target_share_without": 0.15,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038544",
-        "name": "Quentin Johnston",
-        "position": "WR",
-        "target_share_with": 0.101,
-        "target_share_without": 0.218,
-        "carry_share_with": 0.011,
-        "carry_share_without": 0.009
-       },
-       {
-        "player_id": "00-0039915",
-        "name": "Ladd McConkey",
-        "position": "WR",
-        "target_share_with": 0.113,
-        "target_share_without": 0.204,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040727",
-        "name": "Tre Harris",
-        "position": "WR",
-        "target_share_with": 0.165,
-        "target_share_without": 0.082,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038454",
-        "name": "Keaton Mitchell",
-        "position": "RB",
-        "target_share_with": 0.093,
-        "target_share_without": 0.048,
-        "carry_share_with": 0.149,
-        "carry_share_without": 0.123
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
-     }
-    ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "injury_redistribution": [],
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6826,14 +6604,7 @@
      "head_coach_changes": [],
      "coordinators": "not in a structured source (MISSING)"
     },
-    "key_defenders_unavailable": [
-     {
-      "player": "Daiyan Henley",
-      "position": "LB",
-      "season_def_snap_pct": 0.87,
-      "roster_status": "INA"
-     }
-    ]
+    "key_defenders_unavailable": []
    },
    "offense_vs_comparable_defenses": {
     "method": "defenses split into terciles by season share of targets allowed to each position; offense's share in games vs the opponent's tercile compared with all its games",
@@ -6888,10 +6659,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T12:58:54+00:00",
-    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
+    "pulled_utc": "2026-12-22T19:53:18+00:00",
+    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6968,8 +6739,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "094570a67f5ee31dfc7608efd38f928df4c70fd1284cb062045b5b5f0ac5c065",
-  "as_of": "2026-12-22T13:40:59Z",
+  "receipt_id": "0c9fe14b78cb6f901e005049024091f6ad142a376d46e4239744651f547b7ee6",
+  "as_of": "2026-12-22T20:20:21Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

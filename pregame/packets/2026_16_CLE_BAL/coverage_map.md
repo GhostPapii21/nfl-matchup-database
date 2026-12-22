@@ -1,12 +1,12 @@
 # 2026_16_CLE_BAL: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Baltimore Ravens defense vs Cleveland Browns offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 164.4 yards (27), 12.4 catches (24); TE 57.6 yards (21), 5.4 catches (21); RB 22.3 yards (2), 4.1 catches (13). Slot 9.3 yards per target (23), outside 9.5 (24). Pass 244.4 (25), rush 102.2 (10).
+Allowed per game: WR 164.4 yards (27), 12.4 catches (24); TE 57.6 yards (21), 5.4 catches (21); RB 22.3 yards (2), 4.1 catches (13). Slot 9.1 yards per target (21), outside 9.1 (20). Pass 244.4 (25), rush 102.2 (10).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Shedeur Sanders, last 7 games (measured)
 
 Games: 2026_15_CLE_NYG, 2026_14_ATL_CLE, 2026_13_CIN_CLE, 2026_09_CLE_NO, 2025_18_CLE_CIN, 2025_17_PIT_CLE, 2025_16_BUF_CLE. 3 of them from last season. 126 of 183 for 1382 yards, 7 TD, 6 INT, 20 sacks, -0.04 EPA a dropback. Time to throw 3.1 seconds, completions +4.0 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.05 EPA on 56; not blitzed -0.06 EPA on 120; play action +0.02 EPA on 49; no play action -0.04 EPA on 127.
+Splits (FTN): blitzed +0.14 EPA on 63; not blitzed -0.12 EPA on 140; play action -0.05 EPA on 60; no play action -0.03 EPA on 143.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | BAL yards allowed a game | BAL rank |
 |---|---|---|---|---|---|---|---|---|
@@ -153,7 +153,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 143.4 yards (11), 10.9 catches (18); TE 50.4 yards (17), 4.6 catches (8); RB 26.1 yards (6), 3.6 catches (5). Slot 9.8 yards per target (25), outside 6.6 (2). Pass 219.9 (8), rush 113.6 (16).
+Allowed per game: WR 143.4 yards (11), 10.9 catches (18); TE 50.4 yards (17), 4.6 catches (8); RB 26.1 yards (6), 3.6 catches (5). Slot 9.9 yards per target (27), outside 6.8 (2). Pass 219.9 (8), rush 113.6 (16).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -194,7 +194,6 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
-| Rashod Bateman (WR) | X | -4% | short middle | 13% | 23.0 | 3.2 | 65% |
 | Ja'Kobi Lane (WR) | Z | -5% | short middle | 14% | 40.8 | 4.4 | 76% |
 | Zay Flowers (WR) | SLOT | -2% | short middle | 23% | 85.8 | 8.8 | 83% |
 | Mark Andrews (TE) | TE1 | -3% | short middle | 37% | 31.6 | 4.0 | 62% |
@@ -241,7 +240,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Jacoby Brissett, last 7 games (measured)
 
 Games: 2026_15_BAL_PIT, 2026_14_TB_BAL, 2026_12_BAL_HOU, 2026_11_BAL_CAR, 2026_10_LAC_BAL, 2026_08_ARI_DAL, 2026_07_DEN_ARI. 149 of 248 for 1736 yards, 7 TD, 5 INT, 15 sacks, -0.10 EPA a dropback. Time to throw 3.03 seconds, completions -2.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed -0.16 EPA on 53; not blitzed -0.06 EPA on 170; play action +0.05 EPA on 60; no play action -0.13 EPA on 163.
+Splits (FTN): blitzed -0.24 EPA on 62; not blitzed -0.05 EPA on 201; play action -0.02 EPA on 67; no play action -0.13 EPA on 196.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | CLE yards allowed a game | CLE rank |
 |---|---|---|---|---|---|---|---|---|
@@ -262,7 +261,7 @@ Splits (FTN): blitzed -0.16 EPA on 53; not blitzed -0.06 EPA on 170; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Rashod Bateman (X) | 2025, 38 targets: hitch 29% (9 for 94 yards), go 18% (0 for 0 yards), drag 16% (3 for 18 yards), post 11% (1 for 20 yards) | Denzel Ward (LCB) 25%, Myles Harden (NB) 22%, Tyson Campbell (RCB) 19% |
+| Elijah Sarratt (X) | none charted | Denzel Ward (LCB) 22%, Myles Harden (NB) 22%, Tyson Campbell (RCB) 20% |
 | Ja'Kobi Lane (Z) | none charted | Denzel Ward (LCB) 28%, Myles Harden (NB) 23%, Tyson Campbell (RCB) 16% |
 | Zay Flowers (SLOT) | 2025, 118 targets: hitch 17% (16 for 144 yards), dig 16% (15 for 274 yards), screen 13% (13 for 78 yards), quick out 10% (11 for 73 yards) | Denzel Ward (LCB) 25%, Myles Harden (NB) 20%, Tyson Campbell (RCB) 16% |
 | Mark Andrews (TE1) | 2025, 70 targets: hitch 27% (13 for 93 yards), quick out 24% (16 for 87 yards), deep out 13% (5 for 40 yards), post 7% (4 for 57 yards) | Quincy Williams (WLB) 21%, Grant Delpit (SS) 18%, Easton Mascarenas-Arnold (MLB) 16% |
@@ -275,6 +274,7 @@ Splits (FTN): blitzed -0.16 EPA on 53; not blitzed -0.06 EPA on 170; play action
 
 Leaked well past normal more than once: no zone.
 
+- Week 15 vs NYG: +0.57 points a dropback for NYG with NYG motion before the snap (9 plays), +0.15 without it (12). (FTN charting)
 - Week 15 vs NYG: Cam Skattebo ran for 117 yards, 48 more than the blocking and defenders allowed for. 39% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 14 vs ATL: CLE leaked intermediate left: 85 yards on 5 targets, where 15 was normal for them. (play-by-play)
 - Week 14 vs ATL: ATL went at Myles Harden: 5 of 7 for 69 yards. (PFR charting)
@@ -282,7 +282,6 @@ Leaked well past normal more than once: no zone.
 - Week 13 vs CIN: CLE leaked intermediate right: 43 yards on 6 targets, where 13 was normal for them. (play-by-play)
 - Week 13 vs CIN: 98 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop. (FTN charting)
 - Week 13 vs CIN: CIN went at Tyson Campbell: 5 of 10 for 75 yards. (PFR charting)
-- Week 13 vs CIN: CIN went at Denzel Ward: 6 of 15 for 50 yards. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

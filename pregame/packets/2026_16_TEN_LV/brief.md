@@ -4,7 +4,7 @@
 
 Market (schedule consensus, not a timestamped quote): LV -2.5, total 51.5.
 
-Generated 2026-12-22T13:36:32+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-22T20:13:25+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,37 +12,37 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-22T13:29:23Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-22T20:06:12Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | LV -2.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-22T13:29:23+00:00 |
-| spread | pinnacle | LV -2.5 | -117 | +104 | 52.4% | 47.6% | 2.9% | 2026-12-22T13:29:23+00:00 |
-| spread | consensus | LV -2.5 | -120 | -102 | 51.9% | 48.1% | 5.0% | 2026-12-22T13:29:23+00:00 |
-| spread | draftkings | LV -2.5 | -121 | +101 | 52.4% | 47.6% | 4.5% | 2026-12-22T13:29:23+00:00 |
-| spread | betrivers | LV -2.5 | -122 | -103 | 52.0% | 48.0% | 5.7% | 2026-12-22T13:29:23+00:00 |
-| spread | bet365 | LV -2.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-22T13:29:23+00:00 |
-| spread | williamhill_us | LV -2.5 | -120 | +100 | 52.2% | 47.8% | 4.5% | 2026-12-22T13:29:23+00:00 |
-| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T13:29:23+00:00 |
-| spread | betmgm | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-22T13:29:23+00:00 |
-| total | fanduel | Over 52.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-22T13:29:23+00:00 |
-| total | pinnacle | Over 51.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-22T13:29:23+00:00 |
-| total | consensus | Over 51.5 | -116 | -108 | 50.8% | 49.2% | 5.6% | 2026-12-22T13:29:23+00:00 |
-| total | draftkings | Over 51.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-22T13:29:23+00:00 |
-| total | betrivers | Over 51.5 | -106 | -117 | 48.8% | 51.2% | 5.4% | 2026-12-22T13:29:23+00:00 |
-| total | bet365 | Over 51.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-22T13:29:23+00:00 |
-| total | williamhill_us | Over 51.5 | -107 | -114 | 49.2% | 50.7% | 5.0% | 2026-12-22T13:29:23+00:00 |
-| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T13:29:23+00:00 |
-| total | betmgm | Over 52 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T13:29:23+00:00 |
-| moneyline | fanduel | LV | -148 | +126 | 57.4% | 42.6% | 3.9% | 2026-12-22T13:29:23+00:00 |
-| moneyline | pinnacle | LV | -146 | +130 | 57.7% | 42.3% | 2.8% | 2026-12-22T13:29:23+00:00 |
-| moneyline | consensus | LV | -154 | +126 | 57.8% | 42.2% | 4.9% | 2026-12-22T13:29:23+00:00 |
-| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-22T13:29:23+00:00 |
-| moneyline | draftkings | LV | -154 | +130 | 58.2% | 41.8% | 4.1% | 2026-12-22T13:29:23+00:00 |
-| moneyline | betrivers | LV | -157 | +128 | 58.2% | 41.8% | 5.0% | 2026-12-22T13:29:23+00:00 |
-| moneyline | betmgm | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T13:29:23+00:00 |
-| moneyline | bet365 | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T13:29:23+00:00 |
-| moneyline | williamhill_us | LV | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-22T13:29:23+00:00 |
+| spread | fanduel | LV -2.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-22T20:06:12+00:00 |
+| spread | pinnacle | LV -2.5 | -117 | +104 | 52.4% | 47.6% | 2.9% | 2026-12-22T20:06:12+00:00 |
+| spread | consensus | LV -2.5 | -120 | -100 | 52.2% | 47.8% | 4.5% | 2026-12-22T20:06:12+00:00 |
+| spread | draftkings | LV -2.5 | -121 | +101 | 52.4% | 47.6% | 4.5% | 2026-12-22T20:06:12+00:00 |
+| spread | betrivers | LV -2.5 | -122 | +100 | 52.4% | 47.6% | 5.0% | 2026-12-22T20:06:12+00:00 |
+| spread | bet365 | LV -2.5 | -120 | +100 | 52.2% | 47.8% | 4.5% | 2026-12-22T20:06:12+00:00 |
+| spread | williamhill_us | LV -2.5 | -120 | +100 | 52.2% | 47.8% | 4.5% | 2026-12-22T20:06:12+00:00 |
+| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T20:06:12+00:00 |
+| spread | betmgm | LV -3 | -105 | -125 | 48.0% | 52.0% | 6.8% | 2026-12-22T20:06:12+00:00 |
+| total | fanduel | Over 52.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-22T20:06:12+00:00 |
+| total | pinnacle | Over 51.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-22T20:06:12+00:00 |
+| total | consensus | Over 51.5 | -118 | -108 | 51.0% | 49.0% | 6.0% | 2026-12-22T20:06:12+00:00 |
+| total | draftkings | Over 51.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-22T20:06:12+00:00 |
+| total | betrivers | Over 51.5 | -103 | -121 | 48.1% | 51.9% | 5.5% | 2026-12-22T20:06:12+00:00 |
+| total | bet365 | Over 51.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-22T20:06:12+00:00 |
+| total | williamhill_us | Over 51.5 | -107 | -114 | 49.2% | 50.7% | 5.0% | 2026-12-22T20:06:12+00:00 |
+| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T20:06:12+00:00 |
+| total | betmgm | Over 52 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T20:06:12+00:00 |
+| moneyline | fanduel | LV | -148 | +126 | 57.4% | 42.6% | 3.9% | 2026-12-22T20:06:12+00:00 |
+| moneyline | pinnacle | LV | -147 | +130 | 57.8% | 42.2% | 3.0% | 2026-12-22T20:06:12+00:00 |
+| moneyline | consensus | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T20:06:12+00:00 |
+| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-22T20:06:12+00:00 |
+| moneyline | draftkings | LV | -147 | +124 | 57.1% | 42.9% | 4.2% | 2026-12-22T20:06:12+00:00 |
+| moneyline | betrivers | LV | -157 | +128 | 58.2% | 41.8% | 5.0% | 2026-12-22T20:06:12+00:00 |
+| moneyline | betmgm | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T20:06:12+00:00 |
+| moneyline | bet365 | LV | -148 | +124 | 57.2% | 42.8% | 4.3% | 2026-12-22T20:06:12+00:00 |
+| moneyline | williamhill_us | LV | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-22T20:06:12+00:00 |
 
 Player props: OK.
 
@@ -159,7 +159,7 @@ The player's own games in the window (recency-weighted mean; percentiles of his 
 | Red-zone TD rate allowed | 80.0% | 31/32 | 57.9% |
 | Takeaways / game | 1.12 | 15/32 | 1.20 |
 
-Blitz rate 25.9% and play-action faced 28.1% on 270 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.0 per game, 40.0% completed.
+Blitz rate 26.6% and play-action faced 28.6% on 304 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.0 per game, 40.0% completed.
 
 ### TEN defense, game by game
 
@@ -328,7 +328,7 @@ Neutral-situation pass rate 51.0%; 65.4 plays per game; target share WR 63% / TE
 | defense allows | Deep middle | 11 | 4% | 55% | 17.45 | 6 |
 | defense allows | Deep right | 24 | 9% | 46% | 11.17 | 7 |
 
-### TEN lines (depth chart as of 2026-12-22T07:01:17Z)
+### TEN lines (depth chart as of 2026-12-22T17:01:11Z)
 
 Offensive line: LT Dan Moore Jr., LG Peter Skoronski, C Austin Schlottmann, RG Atonio Mafi, RT JC Latham.  
 Defensive front: LDE Jacob Martin, LDT John Franklin-Myers, RDT Solomon Thomas, RDE Jermaine Johnson II, WLB Cedric Gray, SLB Cody Barton.
@@ -344,8 +344,8 @@ A player missing from the report is UNKNOWN, not healthy. Final inactives post a
 
 ### TEN roster moves (last 4 weeks)
 
-Arrived: DeMonte Capehart (DL) from TB.  
-Left for another team: Timmy Horne (DL) to SF; Jason Brownlee (WR) to LV; Mohamoud Diabate (LB) to GB; Bishop Fitzgerald (DB) to PIT.
+Arrived: none.  
+Left for another team: Timmy Horne (DL) to SF; Jason Brownlee (WR) to LV; Mohamoud Diabate (LB) to GB.
 
 ## LV (last 8 games: weeks 7, 8, 9, 10, 11, 12, 14, 15)
 
@@ -373,7 +373,7 @@ Left for another team: Timmy Horne (DL) to SF; Jason Brownlee (WR) to LV; Mohamo
 | Red-zone TD rate allowed | 69.7% | 29/32 | 57.9% |
 | Takeaways / game | 1.25 | 10/32 | 1.20 |
 
-Blitz rate 32.9% and play-action faced 27.7% on 231 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.9 per game, 38.3% completed.
+Blitz rate 34.8% and play-action faced 28.9% on 273 charted dropbacks (FTN). Deep passes (20+ air yards) faced 5.9 per game, 38.3% completed.
 
 ### LV defense, game by game
 
@@ -542,7 +542,7 @@ Neutral-situation pass rate 45.4%; 60.5 plays per game; target share WR 41% / TE
 | defense allows | Deep middle | 17 | 7% | 47% | 15.41 | 6 |
 | defense allows | Deep right | 22 | 9% | 46% | 10.45 | 7 |
 
-### LV lines (depth chart as of 2026-12-22T07:01:17Z)
+### LV lines (depth chart as of 2026-12-22T17:01:11Z)
 
 Offensive line: LT Kolton Miller, LG Spencer Burford, C Tyler Linderbaum, RG Trey Zuhn III, RT DJ Glaze.  
 Defensive front: LDE Folorunso Fatukasi, NT Adam Butler, RDE Tonka Hemingway, WLB Maxx Crosby, SLB Kwity Paye.
@@ -558,7 +558,7 @@ A player missing from the report is UNKNOWN, not healthy. Final inactives post a
 
 ### LV roster moves (last 4 weeks)
 
-Arrived: Jason Brownlee (WR) from TEN.  
+Arrived: none.  
 Left for another team: Cody White (WR) to MIN; David Blay Jr. (DL) to TB.
 
 ## Keyed connectors in this run
@@ -574,13 +574,13 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 <!-- coverage map -->
 ## Coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ### Las Vegas Raiders defense vs Tennessee Titans offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.9 yards per target (31), outside 9.5 (24). Pass 254.2 (29), rush 135.9 (31).
+Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 254.2 (29), rush 135.9 (31).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -691,7 +691,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 #### Cam Ward, last 7 games (measured)
 
 Games: 2026_15_IND_TEN, 2026_14_TEN_DET, 2026_13_WAS_TEN, 2026_12_TEN_JAX, 2026_11_TEN_DAL, 2026_10_JAX_TEN, 2026_08_TEN_CIN. 175 of 246 for 1826 yards, 13 TD, 1 INT, 19 sacks, +0.05 EPA a dropback. Time to throw 2.76 seconds, completions +2.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.05 EPA on 68; not blitzed +0.05 EPA on 156; play action +0.32 EPA on 54; no play action -0.04 EPA on 170.
+Splits (FTN): blitzed +0.04 EPA on 78; not blitzed +0.06 EPA on 187; play action +0.23 EPA on 64; no play action -0.00 EPA on 201.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | LV yards allowed a game | LV rank |
 |---|---|---|---|---|---|---|---|---|
@@ -739,7 +739,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 12.1 yards per target (32), outside 9.5 (24). Pass 271.3 (32), rush 121.3 (20).
+Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 271.3 (32), rush 121.3 (20).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -850,7 +850,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 #### Fernando Mendoza, last 5 games (measured)
 
 Games: 2026_15_DEN_LV, 2026_14_LAC_LV, 2026_12_LV_CLE, 2026_11_LV_DEN, 2026_10_SEA_LV. 80 of 138 for 1019 yards, 6 TD, 2 INT, 27 sacks, -0.06 EPA a dropback. Time to throw 3.03 seconds, completions -7.0 points against expected (Next Gen Stats, 5 games).
-Splits (FTN): blitzed -0.29 EPA on 43; not blitzed +0.01 EPA on 93; play action +0.14 EPA on 33; no play action -0.16 EPA on 103.
+Splits (FTN): blitzed -0.21 EPA on 57; not blitzed +0.01 EPA on 108; play action +0.17 EPA on 45; no play action -0.15 EPA on 120.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | TEN yards allowed a game | TEN rank |
 |---|---|---|---|---|---|---|---|---|
@@ -885,13 +885,13 @@ Splits (FTN): blitzed -0.29 EPA on 43; not blitzed +0.01 EPA on 93; play action 
 Leaked well past normal more than once: no zone.
 
 - Week 15 vs IND: Anthony Gould got open but was not paid: 3.8 yards of separation on 6 targets, only 26 yards against a 32 average. (Next Gen Stats)
+- Week 15 vs IND: -0.52 points a dropback for IND when TEN blitzed (11 plays), -0.12 when they did not (23). (FTN charting)
+- Week 15 vs IND: -0.53 points a dropback for IND on IND play action (11 plays), -0.11 on other dropbacks (23). (FTN charting)
 - Week 15 vs IND: Anthony Richardson completed 13 points fewer than the throws called for, holding the ball 2.82 seconds. (Next Gen Stats)
+- Week 15 vs IND: IND gained 2.4 yards a carry against six or fewer in the box (13 runs) and 8.2 against more (11). (FTN charting)
 - Week 14 vs DET: 46 air yards of catchable balls to Jameson Williams hit the ground, with 2 drops. (FTN charting)
 - Week 14 vs DET: DET went at Cordale Flott: 9 of 13 for 116 yards, 1 TD. (PFR charting)
 - Week 14 vs DET: -0.02 points a dropback for DET when TEN blitzed (9 plays), +0.38 when they did not (27). (FTN charting)
-- Week 14 vs DET: Jared Goff completed 8 points more than the throws called for, holding the ball 2.45 seconds. (Next Gen Stats)
-- Week 13 vs WAS: WAS went at Cedric Gray: 6 of 8 for 61 yards. (PFR charting)
-- Week 13 vs WAS: -0.22 points a dropback for WAS with WAS motion before the snap (23 plays), +0.42 without it (14). (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -931,20 +931,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-22T13:35:59+00:00 | d24be5a85014 |
-| pbp | OK | 2026-12-22T13:36:00+00:00 | 9e94ac4371be |
-| rosters | OK | 2026-12-22T13:36:00+00:00 | 6c9fcdeff949 |
-| injuries | OK | 2026-12-22T13:36:00+00:00 | 0bd033933ffd |
-| depth_charts | OK | 2026-12-22T13:36:01+00:00 | 6f4629ed77b0 |
-| snap_counts | OK | 2026-12-22T13:36:01+00:00 | 5f8ae7e45f10 |
-| ftn | OK | 2026-12-22T13:36:01+00:00 | 0320f6383273 |
-| pfr_def | OK | 2026-12-22T13:36:02+00:00 | cd1b51d408d9 |
-| pfr_rec | OK | 2026-12-22T13:36:02+00:00 | d5be54135e36 |
-| pfr_rush | OK | 2026-12-22T13:36:02+00:00 | 74c3940857d6 |
-| ngs_receiving | OK | 2026-12-22T13:36:03+00:00 | 8c2317a8d8b7 |
-| ngs_rushing | OK | 2026-12-22T13:36:03+00:00 | 084f2cd23641 |
-| ngs_passing | OK | 2026-12-22T13:36:04+00:00 | 4c70969a2c90 |
-| espn_injuries | OK | 2026-12-22T13:36:04+00:00 |  |
+| games | OK | 2026-12-22T20:12:37+00:00 | 8246ca6b2298 |
+| pbp | OK | 2026-12-22T20:12:37+00:00 | 9e94ac4371be |
+| rosters | OK | 2026-12-22T20:12:37+00:00 | 5dbd56fd7cf7 |
+| injuries | OK | 2026-12-22T20:12:38+00:00 | 831172706418 |
+| depth_charts | OK | 2026-12-22T20:12:38+00:00 | 7e6a32281ff9 |
+| snap_counts | OK | 2026-12-22T20:12:38+00:00 | 5f8ae7e45f10 |
+| ftn | OK | 2026-12-22T20:12:38+00:00 | b3fa91a879cd |
+| pfr_def | OK | 2026-12-22T20:12:39+00:00 | cd1b51d408d9 |
+| pfr_rec | OK | 2026-12-22T20:12:39+00:00 | d5be54135e36 |
+| pfr_rush | OK | 2026-12-22T20:12:39+00:00 | 74c3940857d6 |
+| ngs_receiving | OK | 2026-12-22T20:12:39+00:00 | 8c2317a8d8b7 |
+| ngs_rushing | OK | 2026-12-22T20:12:40+00:00 | 084f2cd23641 |
+| ngs_passing | OK | 2026-12-22T20:12:40+00:00 | 4c70969a2c90 |
+| espn_injuries | OK | 2026-12-22T20:12:41+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

@@ -1,12 +1,12 @@
 # 2026_16_WAS_MIN: coverage map
 
-Data through week 15, pulled 2026-12-22T13:36+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Minnesota Vikings defense vs Washington Commanders offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 126.9 yards (6), 9.9 catches (5); TE 45.3 yards (8), 4.3 catches (5); RB 23.1 yards (3), 3.4 catches (1). Slot 7.9 yards per target (12), outside 8.0 (11). Pass 195.2 (2), rush 109.9 (12).
+Allowed per game: WR 126.9 yards (6), 9.9 catches (5); TE 45.3 yards (8), 4.3 catches (5); RB 23.1 yards (3), 3.4 catches (1). Slot 7.9 yards per target (10), outside 8.2 (14). Pass 195.2 (2), rush 109.9 (12).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -92,7 +92,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Jayden Daniels, last 7 games (measured)
 
 Games: 2026_15_ATL_WAS, 2026_14_HOU_WAS, 2026_12_WAS_ARI, 2026_11_CIN_WAS, 2026_10_WAS_NYG, 2026_09_LA_WAS, 2026_08_PHI_WAS. 134 of 198 for 1460 yards, 8 TD, 5 INT, 16 sacks, -0.04 EPA a dropback. Time to throw 2.69 seconds, completions -0.9 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.25 EPA on 66; not blitzed -0.23 EPA on 124; play action +0.14 EPA on 38; no play action -0.12 EPA on 152.
+Splits (FTN): blitzed +0.26 EPA on 69; not blitzed -0.18 EPA on 145; play action +0.15 EPA on 42; no play action -0.09 EPA on 172.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | MIN yards allowed a game | MIN rank |
 |---|---|---|---|---|---|---|---|---|
@@ -127,13 +127,13 @@ Splits (FTN): blitzed +0.25 EPA on 66; not blitzed -0.23 EPA on 124; play action
 Leaked well past normal more than once: short middle (2 of 3).
 
 - Week 15 vs DET: MIN leaked short middle: 67 yards on 4 targets, where 35 was normal for them. (play-by-play)
+- Week 15 vs DET: +0.17 points a dropback for DET when MIN blitzed (19 plays), -0.23 when they did not (8). (FTN charting)
+- Week 15 vs DET: -0.11 points a dropback for DET with DET motion before the snap (18 plays), +0.37 without it (9). (FTN charting)
 - Week 15 vs DET: Jahmyr Gibbs ran for 133 yards, 62 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. (Next Gen Stats)
 - Week 14 vs NE: MIN leaked behind the line left: 41 yards on 6 targets, where 10 was normal for them. (play-by-play)
 - Week 14 vs NE: -0.48 points a dropback for NE with NE motion before the snap (18 plays), -0.13 without it (19). (FTN charting)
 - Week 14 vs NE: Tommy DeVito completed 14 points fewer than the throws called for, holding the ball 2.93 seconds. (Next Gen Stats)
 - Week 13 vs CAR: MIN leaked behind the line right: 37 yards on 7 targets, where 10 was normal for them. (play-by-play)
-- Week 13 vs CAR: MIN leaked short middle: 82 yards on 6 targets, where 31 was normal for them. (play-by-play)
-- Week 13 vs CAR: 34 air yards of catchable balls to Tetairoa McMillan hit the ground, with 2 drops. (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -141,7 +141,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 152.8 yards (21), 12.7 catches (27); TE 71.1 yards (31), 6.5 catches (31); RB 37.1 yards (25), 4.7 catches (23). Slot 7.5 yards per target (5), outside 8.5 (16). Pass 261.6 (30), rush 101.1 (9).
+Allowed per game: WR 152.8 yards (21), 12.7 catches (27); TE 71.1 yards (31), 6.5 catches (31); RB 37.1 yards (25), 4.7 catches (23). Slot 7.9 yards per target (10), outside 8.6 (16). Pass 261.6 (30), rush 101.1 (9).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
@@ -208,7 +208,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 12 | ARI | 9 yards, 1 of 2 | Trey McBride (TE2) 67 yards; Tyler Allgeier (RB53) 13 yards |
 | 11 | CIN | 72 yards, 5 of 8 | Mike Gesicki (TE26) 77 yards; Samaje Perine (RB26) 71 yards |
 | 10 | NYG | 18 yards, 3 of 4 | Isaiah Likely (TE5) 127 yards; Cam Skattebo (RB34) 44 yards |
-| 9 | LA | 23 yards, 3 of 4 | Kyren Williams (RB17) 16 yards; Tyler Higbee (TE28) 13 yards |
+| 9 | LA | 23 yards, 3 of 4 | Kyren Williams (RB17) 16 yards; Colby Parkinson (TE38) 13 yards |
 | 8 | PHI | 53 yards, 3 of 5 | Eli Stowers (TE45) 53 yards; Dallas Goedert (TE10) 30 yards |
 
 **Sonny Styles (RILB)**
@@ -220,7 +220,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 12 | ARI | 13 yards, 1 of 2, 1 TD | Trey McBride (TE2) 67 yards; Tyler Allgeier (RB53) 13 yards |
 | 11 | CIN | 27 yards, 4 of 5 | Mike Gesicki (TE26) 77 yards; Samaje Perine (RB26) 71 yards |
 | 10 | NYG | 32 yards, 5 of 7 | Isaiah Likely (TE5) 127 yards; Cam Skattebo (RB34) 44 yards |
-| 9 | LA | 42 yards, 4 of 6 | Kyren Williams (RB17) 16 yards; Tyler Higbee (TE28) 13 yards |
+| 9 | LA | 42 yards, 4 of 6 | Kyren Williams (RB17) 16 yards; Colby Parkinson (TE38) 13 yards |
 | 8 | PHI | 62 yards, 5 of 7 | Eli Stowers (TE45) 53 yards; Dallas Goedert (TE10) 30 yards |
 
 **Jeremy Reaves (FS)**
@@ -263,7 +263,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Kirk Cousins, last 7 games (measured)
 
 Games: 2026_15_DET_MIN, 2026_14_MIN_NE, 2026_13_CAR_MIN, 2026_12_ATL_MIN, 2026_11_MIN_SF, 2026_10_MIN_GB, 2026_09_LV_SF. 175 of 252 for 1754 yards, 9 TD, 11 INT, 16 sacks, -0.04 EPA a dropback. Time to throw 2.77 seconds, completions +3.5 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.19 EPA on 70; not blitzed -0.12 EPA on 148; play action +0.08 EPA on 75; no play action -0.07 EPA on 143.
+Splits (FTN): blitzed +0.13 EPA on 84; not blitzed -0.12 EPA on 184; play action +0.08 EPA on 86; no play action -0.10 EPA on 182.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | WAS yards allowed a game | WAS rank |
 |---|---|---|---|---|---|---|---|---|
@@ -298,12 +298,12 @@ Leaked well past normal more than once: short right (2 of 3), deep left (2 of 3)
 
 - Week 15 vs ATL: WAS leaked short left: 72 yards on 12 targets, where 46 was normal for them. (play-by-play)
 - Week 15 vs ATL: WAS leaked deep left: 67 yards on 3 targets, where 6 was normal for them. (play-by-play)
+- Week 15 vs ATL: -0.21 points a dropback for ATL on ATL play action (8 plays), +0.14 on other dropbacks (32). (FTN charting)
 - Week 14 vs HOU: WAS leaked short right: 79 yards on 15 targets, where 46 was normal for them. (play-by-play)
 - Week 14 vs HOU: WAS leaked deep left: 38 yards on 4 targets, where 4 was normal for them. (play-by-play)
 - Week 14 vs HOU: HOU went at Amik Robertson: 9 of 14 for 75 yards. (PFR charting)
 - Week 14 vs HOU: HOU went at Trey Amos: 4 of 7 for 64 yards. (PFR charting)
 - Week 14 vs HOU: HOU gained 4.3 yards a carry against six or fewer in the box (13 runs) and 1.1 against more (12). (FTN charting)
-- Week 13 vs TEN: WAS leaked short right: 120 yards on 7 targets, where 41 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 

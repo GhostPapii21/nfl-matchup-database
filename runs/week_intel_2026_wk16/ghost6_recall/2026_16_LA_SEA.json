@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T13:40:59Z",
+ "as_of": "2026-12-22T20:20:21Z",
  "blockers": [],
  "checks": [
   {
@@ -30,8 +30,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "0d73858c50ea0d350925b1e20e56257b93f21437",
-    "committed_at": "2026-12-21T06:24:30Z",
+    "commit": "8b7b76be7b7680786d0376ce33ff41b2ac76cedd",
+    "committed_at": "2026-12-21T08:29:47-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -57,7 +57,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -68,10 +68,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the LA defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "0e91458d1933cde71ec9e5c40919201214b68aed93d89c2fa8a3a222e47b50cd",
+   "rid": "e425627c5b63a88793fdf83637eee2513ab8393889642ff86afcf88734c79ea7",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs DAL: Ryan Flournoy got open but was not paid: 4.0 yards of separation on 6 targets, only 32 yards against a 36 average. wk14 vs SF: SF went at Kamren Curl: 7 of 7 for 132 yards, 1 TD. wk14 vs SF: -0.01 points a dropback for SF when LA blitzed (12 plays), +0.38 when they did not (21). wk14 vs SF: Brock Purdy completed 9 points more than the throws called for, holding the ball 2.98 seconds.",
+   "supporting_evidence": "wk15 vs DAL: 33 air yards of catchable balls to George Pickens hit the ground. wk15 vs DAL: Ryan Flournoy got open but was not paid: 4.0 yards of separation on 6 targets, only 32 yards against a 36 average. wk15 vs DAL: +0.42 points a dropback for DAL on DAL play action (9 plays), +0.04 on other dropbacks (23). wk14 vs SF: SF went at Kamren Curl: 7 of 7 for 132 yards, 1 TD.",
    "teams": [
     "LA"
    ],
@@ -79,7 +79,7 @@
   },
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-22T12:03:23Z",
+   "available_at": "2026-12-22T19:59:07Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -90,10 +90,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the SEA defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "a6db570ace99c134a07698947cdbc3335207ad4337b3e2d75057a1bd5a133fce",
+   "rid": "536703fa9bf260b95e54bcb90d5ffaa6e96f1933f7e1fb950d44db260f4cac01",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk14 vs NYG: NYG went at Josh Jobe: 6 of 10 for 72 yards. wk14 vs NYG: NYG went at Ernest Jones: 5 of 7 for 62 yards, 1 TD. wk14 vs NYG: -0.79 points a dropback for NYG when SEA blitzed (8 plays), -0.03 when they did not (30). wk14 vs NYG: -0.61 points a dropback for NYG with NYG motion before the snap (14 plays), +0.06 without it (24).",
+   "supporting_evidence": "wk15 vs PHI: PHI went at Ernest Jones: 5 of 5 for 66 yards. wk15 vs PHI: +1.48 points a dropback for PHI when SEA blitzed (8 plays), -0.02 when they did not (27). wk14 vs NYG: NYG went at Josh Jobe: 6 of 10 for 72 yards. wk14 vs NYG: NYG went at Ernest Jones: 5 of 7 for 62 yards, 1 TD.",
    "teams": [
     "SEA"
    ],
@@ -1830,7 +1830,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "3133d3631aff6ae65d211d68fd71cb80cc6cdbb70513b8c6dec64ca79c70793a",
+ "receipt_id": "ecc2b479121373a1db381f5ceac172b9f6ca591a94f6b18c6fa1e2dc524278ef",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1839,5 +1839,5 @@
   "LA",
   "SEA"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }

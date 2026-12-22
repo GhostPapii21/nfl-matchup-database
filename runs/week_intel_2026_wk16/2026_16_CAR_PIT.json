@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T13:41:11+00:00",
+ "generated_utc": "2026-12-22T20:20:41+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_CAR_PIT",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
-  "pulled_utc": "2026-12-22T12:58:54+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+  "pulled_utc": "2026-12-22T19:53:18+00:00",
   "home_spread": 3.0,
   "away_spread": -3.0,
   "total": 42.5,
@@ -1738,7 +1738,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0037228",
@@ -2870,7 +2870,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -2898,10 +2898,10 @@
       "qb_hit_rate_per_dropback": 0.088,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 139,
+       "charted_dropbacks": 181,
        "dropbacks": 181,
-       "blitz_rate_5plus": 0.403,
-       "avg_pass_rushers": 4.5,
+       "blitz_rate_5plus": 0.359,
+       "avg_pass_rushers": 4.45,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -2955,10 +2955,10 @@
       "qb_hit_rate_per_dropback": 0.116,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 371,
+       "charted_dropbacks": 413,
        "dropbacks": 413,
-       "blitz_rate_5plus": 0.315,
-       "avg_pass_rushers": 4.4,
+       "blitz_rate_5plus": 0.305,
+       "avg_pass_rushers": 4.38,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3016,10 +3016,10 @@
       "qb_hit_rate_per_dropback": 0.129,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 501,
+       "charted_dropbacks": 543,
        "dropbacks": 543,
-       "blitz_rate_5plus": 0.307,
-       "avg_pass_rushers": 4.38,
+       "blitz_rate_5plus": 0.3,
+       "avg_pass_rushers": 4.37,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -4949,7 +4949,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0036555",
@@ -5331,7 +5331,7 @@
       "player_id": "00-0031610",
       "name": "Darren Waller",
       "position": "TE",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 3,
@@ -6030,79 +6030,8 @@
       }
      }
     ],
-    "injury_redistribution": [
-     {
-      "absent_player_id": "00-0031610",
-      "absent_name": "Darren Waller",
-      "position": "TE",
-      "season_target_share": 0.118,
-      "season_carry_share": 0.0,
-      "games_with": 12,
-      "games_without": 2,
-      "games_without_ids": [
-       "2026_14_NO_CAR",
-       "2026_15_CIN_CAR"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0039344",
-        "name": "Jonathon Brooks",
-        "position": "RB",
-        "target_share_with": 0.012,
-        "target_share_without": 0.034,
-        "carry_share_with": 0.038,
-        "carry_share_without": 0.257
-       },
-       {
-        "player_id": "00-0037005",
-        "name": "Tommy Tremble",
-        "position": "TE",
-        "target_share_with": 0.106,
-        "target_share_without": 0.237,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0036555",
-        "name": "Chuba Hubbard",
-        "position": "RB",
-        "target_share_with": 0.116,
-        "target_share_without": 0.119,
-        "carry_share_with": 0.775,
-        "carry_share_without": 0.714
-       },
-       {
-        "player_id": "00-0036265",
-        "name": "AJ Dillon",
-        "position": "RB",
-        "target_share_with": 0.005,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.059,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040644",
-        "name": "Trevor Etienne",
-        "position": "RB",
-        "target_share_with": 0.012,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.073,
-        "carry_share_without": 0.014
-       },
-       {
-        "player_id": "00-0040124",
-        "name": "Tetairoa McMillan",
-        "position": "WR",
-        "target_share_with": 0.254,
-        "target_share_without": 0.203,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
-     }
-    ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "injury_redistribution": [],
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6130,10 +6059,10 @@
       "qb_hit_rate_per_dropback": 0.119,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 178,
+       "charted_dropbacks": 219,
        "dropbacks": 219,
-       "blitz_rate_5plus": 0.18,
-       "avg_pass_rushers": 4.19,
+       "blitz_rate_5plus": 0.205,
+       "avg_pass_rushers": 4.23,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6187,10 +6116,10 @@
       "qb_hit_rate_per_dropback": 0.12,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 359,
+       "charted_dropbacks": 400,
        "dropbacks": 401,
-       "blitz_rate_5plus": 0.242,
-       "avg_pass_rushers": 4.27,
+       "blitz_rate_5plus": 0.25,
+       "avg_pass_rushers": 4.29,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6248,10 +6177,10 @@
       "qb_hit_rate_per_dropback": 0.114,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 528,
+       "charted_dropbacks": 569,
        "dropbacks": 570,
-       "blitz_rate_5plus": 0.28,
-       "avg_pass_rushers": 4.31,
+       "blitz_rate_5plus": 0.283,
+       "avg_pass_rushers": 4.32,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6439,18 +6368,6 @@
       "position": "DT",
       "season_def_snap_pct": 0.54,
       "roster_status": "RES"
-     },
-     {
-      "player": "Patrick Jones II",
-      "position": "LB",
-      "season_def_snap_pct": 0.67,
-      "roster_status": "INA"
-     },
-     {
-      "player": "Devin Lloyd",
-      "position": "LB",
-      "season_def_snap_pct": 0.889,
-      "roster_status": "INA"
      }
     ]
    },
@@ -6508,10 +6425,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T12:58:54+00:00",
-    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
+    "pulled_utc": "2026-12-22T19:53:18+00:00",
+    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6588,8 +6505,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "aeb711973b20b379215e5d2c162d2074268479cdc9ae446127e4ae6bf8db836a",
-  "as_of": "2026-12-22T13:40:59Z",
+  "receipt_id": "81a06816b33c1f455a937f5a184ef67fba53a1dd42b8b73fe11b5af1e4fcf367",
+  "as_of": "2026-12-22T20:20:21Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T13:41:13+00:00",
+ "generated_utc": "2026-12-22T20:20:44+00:00",
  "as_of_utc": "2026-12-28T01:20:00+00:00",
  "game": {
   "game_id": "2026_16_JAX_DAL",
@@ -19,11 +19,11 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
-  "pulled_utc": "2026-12-22T12:58:54+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+  "pulled_utc": "2026-12-22T19:53:18+00:00",
   "home_spread": 3.5,
   "away_spread": -3.5,
-  "total": 53.5,
+  "total": 54.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
  "teams": {
@@ -553,14 +553,7 @@
       ],
       "total": [
        {
-        "total": 46.5,
-        "over": 7,
-        "under": 3,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "total": 49.5,
+        "total": 47.5,
         "over": 7,
         "under": 3,
         "push": 0,
@@ -574,14 +567,14 @@
         "n": 10
        },
        {
-        "total": 53.5,
-        "over": 5,
-        "under": 5,
+        "total": 51.5,
+        "over": 6,
+        "under": 4,
         "push": 0,
         "n": 10
        },
        {
-        "total": 56.5,
+        "total": 54.5,
         "over": 5,
         "under": 5,
         "push": 0,
@@ -595,7 +588,14 @@
         "n": 10
        },
        {
-        "total": 60.5,
+        "total": 58.5,
+        "over": 5,
+        "under": 5,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 61.5,
         "over": 4,
         "under": 6,
         "push": 0,
@@ -701,16 +701,9 @@
       ],
       "total": [
        {
-        "total": 46.5,
+        "total": 47.5,
         "over": 11,
         "under": 3,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "total": 49.5,
-        "over": 10,
-        "under": 4,
         "push": 0,
         "n": 14
        },
@@ -722,14 +715,14 @@
         "n": 14
        },
        {
-        "total": 53.5,
-        "over": 8,
-        "under": 6,
+        "total": 51.5,
+        "over": 9,
+        "under": 5,
         "push": 0,
         "n": 14
        },
        {
-        "total": 56.5,
+        "total": 54.5,
         "over": 8,
         "under": 6,
         "push": 0,
@@ -743,7 +736,14 @@
         "n": 14
        },
        {
-        "total": 60.5,
+        "total": 58.5,
+        "over": 7,
+        "under": 7,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 61.5,
         "over": 6,
         "under": 8,
         "push": 0,
@@ -1053,7 +1053,7 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 4,
          "under": 1,
          "push": 0,
@@ -1183,7 +1183,7 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 5,
          "under": 5,
          "push": 0,
@@ -1317,10 +1317,10 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 6,
-         "under": 7,
-         "push": 1,
+         "under": 8,
+         "push": 0,
          "n": 14
         }
        ]
@@ -1574,7 +1574,7 @@
       2.0
      ],
      "total": [
-      27.0
+      27.5
      ]
     }
    },
@@ -1682,7 +1682,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0036997",
@@ -2319,7 +2319,7 @@
       "player_id": "00-0038041",
       "name": "Jake Ferguson",
       "position": "TE",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 0
@@ -2480,7 +2480,7 @@
       "player_id": "00-0037410",
       "name": "Jashaun Corbin",
       "position": "RB",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "DEV",
       "windows": {
        "last5": {
         "games_played": 3,
@@ -2810,7 +2810,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -2838,10 +2838,10 @@
       "qb_hit_rate_per_dropback": 0.148,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 127,
+       "charted_dropbacks": 155,
        "dropbacks": 155,
-       "blitz_rate_5plus": 0.228,
-       "avg_pass_rushers": 4.28,
+       "blitz_rate_5plus": 0.258,
+       "avg_pass_rushers": 4.31,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -2895,10 +2895,10 @@
       "qb_hit_rate_per_dropback": 0.143,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 328,
+       "charted_dropbacks": 356,
        "dropbacks": 356,
-       "blitz_rate_5plus": 0.213,
-       "avg_pass_rushers": 4.24,
+       "blitz_rate_5plus": 0.228,
+       "avg_pass_rushers": 4.26,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -2956,10 +2956,10 @@
       "qb_hit_rate_per_dropback": 0.14,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 457,
+       "charted_dropbacks": 485,
        "dropbacks": 486,
-       "blitz_rate_5plus": 0.23,
-       "avg_pass_rushers": 4.26,
+       "blitz_rate_5plus": 0.239,
+       "avg_pass_rushers": 4.27,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3732,16 +3732,9 @@
       ],
       "total": [
        {
-        "total": 46.5,
+        "total": 47.5,
         "over": 4,
         "under": 6,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "total": 49.5,
-        "over": 3,
-        "under": 7,
         "push": 0,
         "n": 10
        },
@@ -3753,14 +3746,14 @@
         "n": 10
        },
        {
-        "total": 53.5,
+        "total": 51.5,
         "over": 3,
         "under": 7,
         "push": 0,
         "n": 10
        },
        {
-        "total": 56.5,
+        "total": 54.5,
         "over": 3,
         "under": 7,
         "push": 0,
@@ -3774,7 +3767,14 @@
         "n": 10
        },
        {
-        "total": 60.5,
+        "total": 58.5,
+        "over": 2,
+        "under": 8,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 61.5,
         "over": 2,
         "under": 8,
         "push": 0,
@@ -3880,16 +3880,9 @@
       ],
       "total": [
        {
-        "total": 46.5,
+        "total": 47.5,
         "over": 4,
         "under": 10,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "total": 49.5,
-        "over": 3,
-        "under": 11,
         "push": 0,
         "n": 14
        },
@@ -3901,14 +3894,14 @@
         "n": 14
        },
        {
-        "total": 53.5,
+        "total": 51.5,
         "over": 3,
         "under": 11,
         "push": 0,
         "n": 14
        },
        {
-        "total": 56.5,
+        "total": 54.5,
         "over": 3,
         "under": 11,
         "push": 0,
@@ -3922,7 +3915,14 @@
         "n": 14
        },
        {
-        "total": 60.5,
+        "total": 58.5,
+        "over": 2,
+        "under": 12,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 61.5,
         "over": 2,
         "under": 12,
         "push": 0,
@@ -4232,7 +4232,7 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 1,
          "under": 4,
          "push": 0,
@@ -4362,7 +4362,7 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 3,
          "under": 7,
          "push": 0,
@@ -4496,7 +4496,7 @@
        ],
        "total": [
         {
-         "total": 27.0,
+         "total": 27.5,
          "over": 3,
          "under": 11,
          "push": 0,
@@ -4753,7 +4753,7 @@
       -2.0
      ],
      "total": [
-      27.0
+      27.5
      ]
     }
    },
@@ -4861,7 +4861,7 @@
    },
    "players": {
     "season": 2026,
-    "roster_week": 15,
+    "roster_week": 16,
     "players": [
      {
       "player_id": "00-0040719",
@@ -5619,7 +5619,7 @@
       "player_id": "00-0036971",
       "name": "Trevor Lawrence",
       "position": "QB",
-      "roster_status_latest": "INA",
+      "roster_status_latest": "ACT",
       "windows": {
        "last5": {
         "games_played": 4,
@@ -6087,7 +6087,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6115,10 +6115,10 @@
       "qb_hit_rate_per_dropback": 0.123,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 155,
+       "charted_dropbacks": 204,
        "dropbacks": 204,
-       "blitz_rate_5plus": 0.368,
-       "avg_pass_rushers": 4.5,
+       "blitz_rate_5plus": 0.358,
+       "avg_pass_rushers": 4.47,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6172,10 +6172,10 @@
       "qb_hit_rate_per_dropback": 0.128,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 333,
+       "charted_dropbacks": 382,
        "dropbacks": 382,
-       "blitz_rate_5plus": 0.357,
-       "avg_pass_rushers": 4.47,
+       "blitz_rate_5plus": 0.353,
+       "avg_pass_rushers": 4.46,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6233,7 +6233,7 @@
       "qb_hit_rate_per_dropback": 0.139,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 488,
+       "charted_dropbacks": 537,
        "dropbacks": 538,
        "blitz_rate_5plus": 0.328,
        "avg_pass_rushers": 4.41,
@@ -6479,10 +6479,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T12:58:54+00:00",
-    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
+    "pulled_utc": "2026-12-22T19:53:18+00:00",
+    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6559,8 +6559,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "ee6b8fc6dc42e06797f8b58ddcd8fed34dd7d4846257fa3214ea9899168f4739",
-  "as_of": "2026-12-22T13:40:59Z",
+  "receipt_id": "38ac80d7a39609dbc7827424f6246696a3e3e9cb6a654baaaae60e191ddb4de5",
+  "as_of": "2026-12-22T20:20:21Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"
