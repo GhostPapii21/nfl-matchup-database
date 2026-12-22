@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T12:15:09+00:00",
+ "generated_utc": "2026-12-22T13:41:04+00:00",
  "as_of_utc": "2026-12-25T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_GB_CHI",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1125Z.csv",
-  "pulled_utc": "2026-12-22T11:25:28+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
+  "pulled_utc": "2026-12-22T12:58:54+00:00",
   "home_spread": -3.5,
   "away_spread": 3.5,
   "total": 49.5,
@@ -6116,75 +6116,6 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0038996",
-      "absent_name": "Tucker Kraft",
-      "position": "TE",
-      "season_target_share": 0.149,
-      "season_carry_share": 0.014,
-      "games_with": 13,
-      "games_without": 1,
-      "games_without_ids": [
-       "2026_15_MIA_GB"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0035700",
-        "name": "Josh Jacobs",
-        "position": "RB",
-        "target_share_with": 0.044,
-        "target_share_without": 0.062,
-        "carry_share_with": 0.264,
-        "carry_share_without": 0.629
-       },
-       {
-        "player_id": "00-0039811",
-        "name": "MarShawn Lloyd",
-        "position": "RB",
-        "target_share_with": 0.047,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.224,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040142",
-        "name": "Kaleb Johnson",
-        "position": "RB",
-        "target_share_with": 0.011,
-        "target_share_without": 0.062,
-        "carry_share_with": 0.235,
-        "carry_share_without": 0.057
-       },
-       {
-        "player_id": "00-0040009",
-        "name": "Savion Williams",
-        "position": "WR",
-        "target_share_with": 0.053,
-        "target_share_without": 0.188,
-        "carry_share_with": 0.051,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038124",
-        "name": "Christian Watson",
-        "position": "WR",
-        "target_share_with": 0.224,
-        "target_share_without": 0.344,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040667",
-        "name": "Matthew Golden",
-        "position": "WR",
-        "target_share_with": 0.268,
-        "target_share_without": 0.156,
-        "carry_share_with": 0.004,
-        "carry_share_without": 0.029
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
-     },
-     {
       "absent_player_id": "00-0039811",
       "absent_name": "MarShawn Lloyd",
       "position": "RB",
@@ -6255,6 +6186,75 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
+     },
+     {
+      "absent_player_id": "00-0038996",
+      "absent_name": "Tucker Kraft",
+      "position": "TE",
+      "season_target_share": 0.149,
+      "season_carry_share": 0.014,
+      "games_with": 13,
+      "games_without": 1,
+      "games_without_ids": [
+       "2026_15_MIA_GB"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0035700",
+        "name": "Josh Jacobs",
+        "position": "RB",
+        "target_share_with": 0.044,
+        "target_share_without": 0.062,
+        "carry_share_with": 0.264,
+        "carry_share_without": 0.629
+       },
+       {
+        "player_id": "00-0039811",
+        "name": "MarShawn Lloyd",
+        "position": "RB",
+        "target_share_with": 0.047,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.224,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040142",
+        "name": "Kaleb Johnson",
+        "position": "RB",
+        "target_share_with": 0.011,
+        "target_share_without": 0.062,
+        "carry_share_with": 0.235,
+        "carry_share_without": 0.057
+       },
+       {
+        "player_id": "00-0040009",
+        "name": "Savion Williams",
+        "position": "WR",
+        "target_share_with": 0.053,
+        "target_share_without": 0.188,
+        "carry_share_with": 0.051,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038124",
+        "name": "Christian Watson",
+        "position": "WR",
+        "target_share_with": 0.224,
+        "target_share_without": 0.344,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040667",
+        "name": "Matthew Golden",
+        "position": "WR",
+        "target_share_with": 0.268,
+        "target_share_without": 0.156,
+        "carry_share_with": 0.004,
+        "carry_share_without": 0.029
+       }
+      ],
+      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
      }
     ],
     "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
@@ -6655,10 +6655,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1125Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1258Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T11:25:28+00:00",
-    "sha256": "491eb41e6deb688390b3fff7cb3af7226d79e4f7c4465eced1f4694b82554b22",
+    "pulled_utc": "2026-12-22T12:58:54+00:00",
+    "sha256": "5ecd52f9d5e45d750025ceefe8e39624bf46785a57fca31004c0c98be2f66c84",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6735,8 +6735,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "95ee7de5d5117b464e4d9e600cdaae6dddeb33386262d5614c3f25417f682380",
-  "as_of": "2026-12-22T12:15:04Z",
+  "receipt_id": "97f66634cf1ec5903ba18946fb537e41ce149f814b3f0b0ed3d5441eadba4171",
+  "as_of": "2026-12-22T13:40:59Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

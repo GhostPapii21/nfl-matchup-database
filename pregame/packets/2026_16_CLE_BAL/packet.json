@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-22T12:10:39+00:00",
+ "generated_utc": "2026-12-22T13:36:23+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -32,10 +32,10 @@
  "market": {
   "source": "nflverse schedule (consensus line at retrieval; not a timestamped book quote)",
   "home_spread": -3.0,
-  "total": 40.5,
+  "total": 41.5,
   "moneyline": {
-   "CLE": 123.0,
-   "BAL": -146.0
+   "CLE": 122.0,
+   "BAL": -144.0
   }
  },
  "data_freshness": {
@@ -55,17 +55,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-22T12:04:45Z",
+  "retrieved_utc": "2026-12-22T13:29:23Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-22T12:04:45Z",
-   "betmgm": "2026-12-22T12:04:45Z",
-   "betrivers": "2026-12-22T12:04:45Z",
-   "consensus": "2026-12-22T12:04:45Z",
-   "draftkings": "2026-12-22T12:04:45Z",
-   "fanduel": "2026-12-22T12:04:45Z",
-   "open": "2026-12-22T12:04:45Z",
-   "pinnacle": "2026-12-22T12:04:45Z",
-   "williamhill_us": "2026-12-22T12:04:45Z"
+   "bet365": "2026-12-22T13:29:23Z",
+   "betmgm": "2026-12-22T13:29:23Z",
+   "betrivers": "2026-12-22T13:29:23Z",
+   "consensus": "2026-12-22T13:29:23Z",
+   "draftkings": "2026-12-22T13:29:23Z",
+   "fanduel": "2026-12-22T13:29:23Z",
+   "open": "2026-12-22T13:29:23Z",
+   "pinnacle": "2026-12-22T13:29:23Z",
+   "williamhill_us": "2026-12-22T13:29:23Z"
   },
   "markets": {
    "total": {
@@ -75,17 +75,17 @@
     ],
     "books": {
      "fanduel": {
-      "line": 40.5,
+      "line": 41.5,
       "prices": {
-       "Over": -118.0,
-       "Under": -108.0
+       "Over": -108.0,
+       "Under": -118.0
       },
       "no_vig": {
-       "Over": 0.5104,
-       "Under": 0.4896
+       "Over": 0.4896,
+       "Under": 0.5104
       },
       "hold": 0.0605,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -99,77 +99,63 @@
        "Under": 0.5089
       },
       "hold": 0.0381,
-      "last_update": "2026-12-22T12:04:45+00:00",
-      "source": "direct"
-     },
-     "consensus": {
-      "line": 40.5,
-      "prices": {
-       "Over": -114.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5064,
-       "Under": 0.4936
-      },
-      "hold": 0.0519,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "draftkings": {
-      "line": 40.5,
+      "line": 41.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -105.0
+       "Over": -102.0,
+       "Under": -117.0
       },
       "no_vig": {
-       "Over": 0.5098,
-       "Under": 0.4902
+       "Over": 0.4836,
+       "Under": 0.5164
       },
-      "hold": 0.0449,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0441,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": 40.5,
       "prices": {
-       "Over": -112.0,
-       "Under": -112.0
-      },
-      "no_vig": {
-       "Over": 0.5,
-       "Under": 0.5
-      },
-      "hold": 0.0566,
-      "last_update": "2026-12-22T12:04:45+00:00",
-      "source": "direct"
-     },
-     "bet365": {
-      "line": 40.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -108.0
-      },
-      "no_vig": {
-       "Over": 0.5043,
-       "Under": 0.4957
-      },
-      "hold": 0.0475,
-      "last_update": "2026-12-22T12:04:45+00:00",
-      "source": "direct"
-     },
-     "williamhill_us": {
-      "line": 40.5,
-      "prices": {
-       "Over": -108.0,
-       "Under": -112.0
+       "Over": -109.0,
+       "Under": -113.0
       },
       "no_vig": {
        "Over": 0.4957,
        "Under": 0.5043
       },
-      "hold": 0.0475,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.052,
+      "last_update": "2026-12-22T13:29:23+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": 40.5,
+      "prices": {
+       "Over": -119.0,
+       "Under": -101.0
+      },
+      "no_vig": {
+       "Over": 0.5195,
+       "Under": 0.4805
+      },
+      "hold": 0.0459,
+      "last_update": "2026-12-22T13:29:23+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 40.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -105.0
+      },
+      "no_vig": {
+       "Over": 0.5108,
+       "Under": 0.4892
+      },
+      "hold": 0.0471,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "open": {
@@ -183,7 +169,21 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
+      "source": "direct"
+     },
+     "consensus": {
+      "line": 41.0,
+      "prices": {
+       "Over": -108.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.4978,
+       "Under": 0.5022
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -197,7 +197,7 @@
        "Under": 0.5022
       },
       "hold": 0.043,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -212,24 +212,24 @@
     "books_agree_on_line": false,
     "consensus": {
      "line": 40.5,
-     "n_books_at_line": 5,
+     "n_books_at_line": 3,
      "no_vig": {
-      "Over": 0.504,
-      "Under": 0.496
+      "Over": 0.5087,
+      "Under": 0.4913
      }
     },
     "best_retail_price": {
      "Over": {
-      "book": "williamhill_us",
-      "price": -108.0,
-      "line": 40.5,
-      "break_even": 0.5192
+      "book": "draftkings",
+      "price": -102.0,
+      "line": 41.5,
+      "break_even": 0.505
      },
      "Under": {
-      "book": "draftkings",
-      "price": -105.0,
+      "book": "bet365",
+      "price": -101.0,
       "line": 40.5,
-      "break_even": 0.5122
+      "break_even": 0.5025
      }
     }
    },
@@ -250,7 +250,7 @@
        "CLE": 0.4958
       },
       "hold": 0.061,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -264,35 +264,35 @@
        "CLE": 0.4794
       },
       "hold": 0.0275,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": -2.5,
       "prices": {
-       "BAL": -118.0,
+       "BAL": -117.0,
        "CLE": -103.0
       },
       "no_vig": {
-       "BAL": 0.5162,
-       "CLE": 0.4838
+       "BAL": 0.5152,
+       "CLE": 0.4848
       },
-      "hold": 0.0487,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0466,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": -2.5,
       "prices": {
-       "BAL": -117.0,
-       "CLE": -105.0
+       "BAL": -115.0,
+       "CLE": -106.0
       },
       "no_vig": {
-       "BAL": 0.5128,
-       "CLE": 0.4872
+       "BAL": 0.5097,
+       "CLE": 0.4903
       },
-      "hold": 0.0514,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0494,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -306,7 +306,7 @@
        "CLE": 0.4826
       },
       "hold": 0.0462,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -320,7 +320,7 @@
        "CLE": 0.4848
       },
       "hold": 0.0466,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -334,21 +334,21 @@
        "CLE": 0.4848
       },
       "hold": 0.0466,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": -3.0,
       "prices": {
-       "BAL": -103.0,
-       "CLE": -116.0
+       "BAL": -104.0,
+       "CLE": -115.0
       },
       "no_vig": {
-       "BAL": 0.4858,
-       "CLE": 0.5142
+       "BAL": 0.488,
+       "CLE": 0.512
       },
-      "hold": 0.0444,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0447,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "open": {
@@ -362,7 +362,7 @@
        "CLE": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -379,16 +379,16 @@
      "line": -2.5,
      "n_books_at_line": 5,
      "no_vig": {
-      "BAL": 0.513,
-      "CLE": 0.487
+      "BAL": 0.5123,
+      "CLE": 0.4877
      }
     },
     "best_retail_price": {
      "BAL": {
       "book": "draftkings",
-      "price": -103.0,
+      "price": -104.0,
       "line": -3.0,
-      "break_even": 0.5074
+      "break_even": 0.5098
      },
      "CLE": {
       "book": "betmgm",
@@ -407,15 +407,15 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "BAL": -138.0,
-       "CLE": 118.0
+       "BAL": -142.0,
+       "CLE": 120.0
       },
       "no_vig": {
-       "BAL": 0.5583,
-       "CLE": 0.4417
+       "BAL": 0.5635,
+       "CLE": 0.4365
       },
-      "hold": 0.0385,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0413,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -429,49 +429,49 @@
        "CLE": 0.4204
       },
       "hold": 0.0297,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
-       "BAL": -146.0,
+       "BAL": -145.0,
        "CLE": 123.0
       },
       "no_vig": {
-       "BAL": 0.5696,
-       "CLE": 0.4304
+       "BAL": 0.5689,
+       "CLE": 0.4311
       },
-      "hold": 0.0419,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0403,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "BAL": -146.0,
-       "CLE": 123.0
+       "BAL": -144.0,
+       "CLE": 122.0
       },
       "no_vig": {
-       "BAL": 0.5696,
-       "CLE": 0.4304
+       "BAL": 0.5671,
+       "CLE": 0.4329
       },
-      "hold": 0.0419,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0406,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": null,
       "prices": {
-       "BAL": -155.0,
-       "CLE": 125.0
+       "BAL": -152.0,
+       "CLE": 123.0
       },
       "no_vig": {
-       "BAL": 0.5776,
-       "CLE": 0.4224
+       "BAL": 0.5736,
+       "CLE": 0.4264
       },
-      "hold": 0.0523,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "hold": 0.0516,
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -485,7 +485,7 @@
        "CLE": 0.4289
       },
       "hold": 0.0363,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -499,7 +499,7 @@
        "CLE": 0.4304
       },
       "hold": 0.0419,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -513,7 +513,7 @@
        "CLE": 0.4279
       },
       "hold": 0.0432,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -530,19 +530,19 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "BAL": 0.5697,
-      "CLE": 0.4303
+      "BAL": 0.5695,
+      "CLE": 0.4305
      }
     },
     "best_retail_price": {
      "BAL": {
       "book": "fanduel",
-      "price": -138.0,
+      "price": -142.0,
       "line": null,
-      "break_even": 0.5798
+      "break_even": 0.5868
      },
      "CLE": {
-      "book": "betrivers",
+      "book": "betmgm",
       "price": 125.0,
       "line": null,
       "break_even": 0.4444
@@ -566,7 +566,7 @@
        "Under": 0.583
       },
       "hold": 0.0705,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -615,7 +615,7 @@
        "Under": 0.4836
       },
       "hold": 0.0641,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -664,7 +664,7 @@
        "Under": 0.4542
       },
       "hold": 0.0688,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -713,7 +713,7 @@
        "Under": 0.433
       },
       "hold": 0.0693,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -762,7 +762,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -811,7 +811,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -860,7 +860,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -909,7 +909,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -958,7 +958,7 @@
        "Under": 0.4858
       },
       "hold": 0.0688,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -1007,7 +1007,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -1056,7 +1056,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -1105,7 +1105,7 @@
        "Under": 0.5
       },
       "hold": 0.0654,
-      "last_update": "2026-12-22T12:04:45+00:00",
+      "last_update": "2026-12-22T13:29:23+00:00",
       "source": "direct"
      }
     },
@@ -1346,9 +1346,9 @@
    ]
   },
   "freeze": {
-   "pulled_utc": "2026-12-22T12:04:45Z",
+   "pulled_utc": "2026-12-22T13:29:23Z",
    "files": [
-    "pregame/price_freezes/2026-12-27_CLE@BAL/freeze_20261222T121039Z.json"
+    "pregame/price_freezes/2026-12-27_CLE@BAL/freeze_20261222T133624Z.json"
    ]
   }
  },
@@ -1356,7 +1356,7 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/LWX/109,90/forecast/hourly",
-  "retrieved_utc": "2026-12-22T12:10:37+00:00",
+  "retrieved_utc": "2026-12-22T13:36:22+00:00",
   "kickoff_utc": "2026-12-27T18:00:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
@@ -3927,22 +3927,6 @@
     "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
     "espn_live": [
      {
-      "player": "Mike Hall Jr.",
-      "position": "DT",
-      "status": "Out",
-      "date": "2026-12-21T17:11Z",
-      "comment": "out",
-      "team": "CLE"
-     },
-     {
-      "player": "Quinshon Judkins",
-      "position": "RB",
-      "status": "Out",
-      "date": "2026-12-21T18:55Z",
-      "comment": "Browns coach Todd Monken said Monday that he expects Judkins (concussion) to practice this week, Scott Petrak of the Elyria Chronicle-Telegram reports.",
-      "team": "CLE"
-     },
-     {
       "player": "Quincy Williams",
       "position": "LB",
       "status": "Questionable",
@@ -3964,6 +3948,22 @@
       "status": "Questionable",
       "date": "2026-12-22T01:30Z",
       "comment": "Howard (knee) is considered day-to-day ahead of the Browns' Week 16 matchup with the Ravens, Daniel Oyefusi of ESPN.com reports.",
+      "team": "CLE"
+     },
+     {
+      "player": "Mike Hall Jr.",
+      "position": "DT",
+      "status": "Questionable",
+      "date": "2026-12-22T12:23Z",
+      "comment": "questionable",
+      "team": "CLE"
+     },
+     {
+      "player": "Quinshon Judkins",
+      "position": "RB",
+      "status": "Questionable",
+      "date": "2026-12-22T12:23Z",
+      "comment": "questionable",
       "team": "CLE"
      },
      {
@@ -6684,22 +6684,6 @@
     "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
     "espn_live": [
      {
-      "player": "Nate Wiggins",
-      "position": "CB",
-      "status": "Out",
-      "date": "2026-12-21T17:03Z",
-      "comment": "out",
-      "team": "BAL"
-     },
-     {
-      "player": "Keyon Martin",
-      "position": "CB",
-      "status": "Out",
-      "date": "2026-12-21T17:03Z",
-      "comment": "out",
-      "team": "BAL"
-     },
-     {
       "player": "Devontez Walker",
       "position": "WR",
       "status": "Injured Reserve",
@@ -6721,6 +6705,22 @@
       "status": "Questionable",
       "date": "2026-12-22T01:04Z",
       "comment": "Rosengarten sustained a concussion during Sunday's game against the Steelers, Ryan Mink of the Ravens' official site reports.",
+      "team": "BAL"
+     },
+     {
+      "player": "Nate Wiggins",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-22T12:23Z",
+      "comment": "questionable",
+      "team": "BAL"
+     },
+     {
+      "player": "Keyon Martin",
+      "position": "CB",
+      "status": "Questionable",
+      "date": "2026-12-22T12:23Z",
+      "comment": "questionable",
       "team": "BAL"
      },
      {
@@ -8322,7 +8322,7 @@
      }
     },
     "home_covers_market_spread": 0.407,
-    "over_market_total": 0.564
+    "over_market_total": 0.547
    },
    "independent": {
     "home_points": 23.5,
@@ -8359,7 +8359,7 @@
      }
     },
     "home_covers_market_spread": 0.606,
-    "over_market_total": 0.492
+    "over_market_total": 0.462
    }
   },
   "note": "Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information."
@@ -8368,98 +8368,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:16+00:00",
-   "sha256": "2c41350329106cc16f558c0b792d58707c4c44fb474032bc505d866d326a5171",
-   "bytes": 524570
+   "retrieved_utc": "2026-12-22T13:35:59+00:00",
+   "sha256": "d24be5a8501495b84a518c42b8420c0a2de223c7e1617e854cadba485e05bbae",
+   "bytes": 524566
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:16+00:00",
+   "retrieved_utc": "2026-12-22T13:36:00+00:00",
    "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
    "bytes": 17783646
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:16+00:00",
+   "retrieved_utc": "2026-12-22T13:36:00+00:00",
    "sha256": "6c9fcdeff94931fbf02bdbad2142e43203d2cb3a76dc3c384303a5c078ff6bda",
    "bytes": 856035
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:16+00:00",
+   "retrieved_utc": "2026-12-22T13:36:00+00:00",
    "sha256": "0bd033933ffd4edf2127c8d65cd1c81a0a039b9e83e7588ef114b5133965c8cd",
    "bytes": 85098
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:17+00:00",
+   "retrieved_utc": "2026-12-22T13:36:01+00:00",
    "sha256": "6f4629ed77b0efc36755c74649621fce8d44bce6d0bc0cfcf909a4ae5219b033",
    "bytes": 4094704
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:17+00:00",
+   "retrieved_utc": "2026-12-22T13:36:01+00:00",
    "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
    "bytes": 199541
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:17+00:00",
+   "retrieved_utc": "2026-12-22T13:36:01+00:00",
    "sha256": "0320f638327364cbaf326d265fbe010cb9f57edc5c0ad3205f785b6d0c182307",
    "bytes": 429175
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:17+00:00",
-   "sha256": "d2e46b74e7a05030ac37596125f2d8a58cfb169dacd990d29043a8e4549f20c8",
-   "bytes": 125539
+   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "sha256": "cd1b51d408d936cf40f6d7bb340cee6adcbbd40d4e4818d073bbc60688b94c1e",
+   "bytes": 126258
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:17+00:00",
-   "sha256": "398e8572a3bd2821f54d79bef7a4fb894a8d86d8159122ffb9892ab780b26a28",
-   "bytes": 42728
+   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "sha256": "d5be54135e36191a39b02846bdd9bdfb392dac14965b9d176898911f0cd9d1a8",
+   "bytes": 42974
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:18+00:00",
-   "sha256": "6aab5cc3dbe082b1382c9ea16fd4885c1051de35609996544f8a36d9524986c9",
-   "bytes": 34836
+   "retrieved_utc": "2026-12-22T13:36:02+00:00",
+   "sha256": "74c3940857d673f91232d75ee168184473f07acb9dd95adba8e228770b38d3e2",
+   "bytes": 35022
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:18+00:00",
+   "retrieved_utc": "2026-12-22T13:36:03+00:00",
    "sha256": "8c2317a8d8b740eaf4f98583d81038c36f3f346b2e86c342ea158d1595b784b5",
    "bytes": 1201272
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:18+00:00",
+   "retrieved_utc": "2026-12-22T13:36:03+00:00",
    "sha256": "084f2cd236410a1ce5e77e669cde27f9982fe5359594968929ae686b9d8afaee",
    "bytes": 414268
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T12:10:18+00:00",
+   "retrieved_utc": "2026-12-22T13:36:04+00:00",
    "sha256": "4c70969a2c90adbdb119699014b0a46a9af42b8ffa20b3f7a07e2a13b8cd5b1b",
    "bytes": 781375
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-22T12:10:19+00:00"
+   "retrieved_utc": "2026-12-22T13:36:04+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -8564,7 +8564,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-22T12:10:19+00:00",
+  "checked_utc": "2026-12-22T13:36:04+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
@@ -8588,9 +8588,48 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T12:10+00:00",
+  "pulled_utc": "2026-12-22T13:36+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "layers": [
+   [
+    "Zones a defense gives up",
+    "Measured",
+    "2026 season through week 15",
+    "nflverse play-by-play."
+   ],
+   [
+    "Defenders, last seven games",
+    "Measured",
+    "Each man's own last seven",
+    "Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools."
+   ],
+   [
+    "Lineups",
+    "Listed",
+    "Depth charts posted 2026-12-22",
+    "Injuries from ESPN's live list on 2026-12-22 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones."
+   ],
+   [
+    "Starting quarterback, last seven games",
+    "Measured",
+    "Through week 15",
+    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
+   ],
+   [
+    "Receiver routes",
+    "Measured",
+    "2025 season",
+    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
+   ],
+   [
+    "Who covers whom",
+    "Estimated",
+    "Through week 15",
+    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
+   ]
+  ],
+  "notes": [],
   "defenses": {
    "BAL": {
     "vs": "CLE",
@@ -8668,8 +8707,1613 @@
       "vs_league": 0.981
      }
     },
+    "mismatches_estimated": [
+     {
+      "player": "KC Concepcion",
+      "position": "WR",
+      "defender": "T.J. Tampa",
+      "likely_pct": 21,
+      "coverage_vs_average": 1.13
+     },
+     {
+      "player": "Harold Fannin Jr.",
+      "position": "TE",
+      "defender": "Jaylinn Hawkins",
+      "likely_pct": 17,
+      "coverage_vs_average": 1.1
+     }
+    ],
+    "average_starter_allows": {
+     "CB": {
+      "ypg": 33.4,
+      "rpg": 2.8,
+      "n": 92
+     },
+     "LB": {
+      "ypg": 21.4,
+      "rpg": 2.4,
+      "n": 65
+     },
+     "S": {
+      "ypg": 24.6,
+      "rpg": 1.8,
+      "n": 60
+     }
+    },
+    "coverage_last_seven": {
+     "source": "Pro Football Reference charting",
+     "groups": {
+      "CB": {
+       "ypg": 38.5,
+       "rpg": 3.3,
+       "ypt": 7.7,
+       "n": 3,
+       "rank": 27,
+       "of": 32
+      },
+      "LB": {
+       "ypg": 20.9,
+       "rpg": 2.1,
+       "ypt": 7.5,
+       "n": 2,
+       "rank": 17,
+       "of": 32
+      },
+      "S": {
+       "ypg": 29.9,
+       "rpg": 1.7,
+       "ypt": 9.7,
+       "n": 2,
+       "rank": 28,
+       "of": 32
+      }
+     },
+     "players": {
+      "Mike Green": {
+       "spot": "WLB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 3,
+         "catches": 1,
+         "yards": 7,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ],
+          [
+           "Josh Williams",
+           "RB",
+           47,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Woody Marks",
+           "RB38",
+           35,
+           4
+          ],
+          [
+           "Marlin Klein",
+           "TE52",
+           29,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 1,
+         "catches": 1,
+         "yards": 6,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Mitchell Evans",
+           "TE43",
+           44,
+           5
+          ],
+          [
+           "Darren Waller",
+           "TE20",
+           42,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 1,
+         "catches": 1,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Charlie Kolar",
+           "TE40",
+           16,
+           2
+          ],
+          [
+           "Kimani Vidal",
+           "RB51",
+           14,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 1,
+         "catches": 1,
+         "yards": 11,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nate Boerkircher",
+           "TE55",
+           61,
+           2
+          ],
+          [
+           "Brenton Strange",
+           "TE16",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Dalton Kincaid",
+           "TE8",
+           86,
+           4
+          ],
+          [
+           "James Cook",
+           "RB55",
+           21,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 1,
+         "catches": 1,
+         "yards": 16,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Erick All",
+           "TE",
+           26,
+           3
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           24,
+           2
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 7,
+       "rec": 5,
+       "yds": 40,
+       "td": 1,
+       "int": 0,
+       "mt": 3,
+       "ypg": 5.7,
+       "rpg": 0.7,
+       "tpg": 1.0,
+       "ypt": 5.7,
+       "rate": 125.0
+      },
+      "Roquan Smith": {
+       "spot": "LILB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 2,
+         "catches": 1,
+         "yards": 15,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ],
+          [
+           "Josh Williams",
+           "RB",
+           47,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 1,
+         "catches": 1,
+         "yards": 6,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Woody Marks",
+           "RB38",
+           35,
+           4
+          ],
+          [
+           "Marlin Klein",
+           "TE52",
+           29,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 5,
+         "catches": 4,
+         "yards": 37,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Mitchell Evans",
+           "TE43",
+           44,
+           5
+          ],
+          [
+           "Darren Waller",
+           "TE20",
+           42,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 2,
+         "catches": 1,
+         "yards": 7,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Charlie Kolar",
+           "TE40",
+           16,
+           2
+          ],
+          [
+           "Kimani Vidal",
+           "RB51",
+           14,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 5,
+         "catches": 3,
+         "yards": 23,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nate Boerkircher",
+           "TE55",
+           61,
+           2
+          ],
+          [
+           "Brenton Strange",
+           "TE16",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 3,
+         "catches": 2,
+         "yards": 25,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Dalton Kincaid",
+           "TE8",
+           86,
+           4
+          ],
+          [
+           "James Cook",
+           "RB55",
+           21,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 2,
+         "catches": 2,
+         "yards": 27,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Erick All",
+           "TE",
+           26,
+           3
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           24,
+           2
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 20,
+       "rec": 14,
+       "yds": 140,
+       "td": 0,
+       "int": 0,
+       "mt": 1,
+       "ypg": 20.0,
+       "rpg": 2.0,
+       "tpg": 2.9,
+       "ypt": 7.0,
+       "rate": 89.6,
+       "avg": 21.4,
+       "rank": 26,
+       "of": 65,
+       "weak": false
+      },
+      "Trenton Simpson": {
+       "spot": "RILB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 2,
+         "catches": 2,
+         "yards": 13,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ],
+          [
+           "Josh Williams",
+           "RB",
+           47,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 4,
+         "catches": 3,
+         "yards": 52,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Woody Marks",
+           "RB38",
+           35,
+           4
+          ],
+          [
+           "Marlin Klein",
+           "TE52",
+           29,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 3,
+         "catches": 3,
+         "yards": 35,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Mitchell Evans",
+           "TE43",
+           44,
+           5
+          ],
+          [
+           "Darren Waller",
+           "TE20",
+           42,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 3,
+         "catches": 3,
+         "yards": 22,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Charlie Kolar",
+           "TE40",
+           16,
+           2
+          ],
+          [
+           "Kimani Vidal",
+           "RB51",
+           14,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 1,
+         "catches": 1,
+         "yards": 4,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nate Boerkircher",
+           "TE55",
+           61,
+           2
+          ],
+          [
+           "Brenton Strange",
+           "TE16",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 3,
+         "catches": 1,
+         "yards": 12,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Dalton Kincaid",
+           "TE8",
+           86,
+           4
+          ],
+          [
+           "James Cook",
+           "RB55",
+           21,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 3,
+         "catches": 2,
+         "yards": 15,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Erick All",
+           "TE",
+           26,
+           3
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           24,
+           2
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 19,
+       "rec": 15,
+       "yds": 153,
+       "td": 0,
+       "int": 0,
+       "mt": 2,
+       "ypg": 21.9,
+       "rpg": 2.1,
+       "tpg": 2.7,
+       "ypt": 8.1,
+       "rate": 100.2,
+       "avg": 21.4,
+       "rank": 36,
+       "of": 65,
+       "weak": false
+      },
+      "Zion Young": {
+       "spot": "SLB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ],
+          [
+           "Josh Williams",
+           "RB",
+           47,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Woody Marks",
+           "RB38",
+           35,
+           4
+          ],
+          [
+           "Marlin Klein",
+           "TE52",
+           29,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nate Boerkircher",
+           "TE55",
+           61,
+           2
+          ],
+          [
+           "Brenton Strange",
+           "TE16",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Erick All",
+           "TE",
+           26,
+           3
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           24,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 6,
+         "opponent": "CLE",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jaleel McLaughlin",
+           "RB",
+           14,
+           4
+          ],
+          [
+           "Harold Fannin Jr.",
+           "TE4",
+           9,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 5,
+         "opponent": "ATL",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Kyle Pitts",
+           "TE29",
+           42,
+           5
+          ],
+          [
+           "Bijan Robinson",
+           "RB7",
+           32,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 2,
+         "opponent": "NO",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Juwan Johnson",
+           "TE19",
+           66,
+           4
+          ],
+          [
+           "Oscar Delp",
+           "TE82",
+           8,
+           1
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 2,
+       "to": 14,
+       "tgt": 1,
+       "rec": 0,
+       "yds": 0,
+       "td": 0,
+       "int": 0,
+       "mt": 1,
+       "ypg": 0.0,
+       "rpg": 0.0,
+       "tpg": 0.1,
+       "ypt": 0.0,
+       "rate": 39.6
+      },
+      "T.J. Tampa": {
+       "spot": "LCB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 9,
+         "catches": 8,
+         "yards": 54,
+         "td": 2,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ted Hurst III",
+           "WR82",
+           75,
+           6
+          ],
+          [
+           "Emeka Egbuka",
+           "WR60",
+           39,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 10,
+         "catches": 7,
+         "yards": 95,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           102,
+           6
+          ],
+          [
+           "Tank Dell",
+           "WR43",
+           64,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 5,
+         "catches": 3,
+         "yards": 56,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tetairoa McMillan",
+           "WR9",
+           71,
+           6
+          ],
+          [
+           "Jalen Coker",
+           "WR31",
+           47,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 2,
+         "catches": 1,
+         "yards": 18,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jakobi Meyers",
+           "WR35",
+           65,
+           4
+          ],
+          [
+           "Parker Washington",
+           "WR19",
+           61,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 1,
+         "catches": 1,
+         "yards": 4,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "DJ Moore",
+           "WR23",
+           82,
+           4
+          ],
+          [
+           "Khalil Shakir",
+           "WR28",
+           64,
+           5
+          ]
+         ]
+        }
+       ],
+       "g": 5,
+       "from": 8,
+       "to": 14,
+       "tgt": 27,
+       "rec": 20,
+       "yds": 227,
+       "td": 4,
+       "int": 1,
+       "mt": 2,
+       "ypg": 45.4,
+       "rpg": 4.0,
+       "tpg": 5.4,
+       "ypt": 8.4,
+       "rate": 123.0,
+       "avg": 33.4,
+       "rank": 75,
+       "of": 92,
+       "weak": true
+      },
+      "Jaylinn Hawkins": {
+       "spot": "SS",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 6,
+         "catches": 2,
+         "yards": 19,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ted Hurst III",
+           "WR82",
+           75,
+           6
+          ],
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ]
+         ]
+        },
+        {
+         "week": 6,
+         "opponent": "CLE",
+         "targets": 4,
+         "catches": 3,
+         "yards": 56,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jerry Jeudy",
+           "WR86",
+           69,
+           4
+          ],
+          [
+           "KC Concepcion",
+           "WR37",
+           37,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 5,
+         "opponent": "ATL",
+         "targets": 2,
+         "catches": 2,
+         "yards": 27,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           118,
+           7
+          ],
+          [
+           "Jahan Dotson",
+           "WR54",
+           54,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 4,
+         "opponent": "TEN",
+         "targets": 2,
+         "catches": 1,
+         "yards": 13,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Carnell Tate",
+           "WR15",
+           145,
+           9
+          ],
+          [
+           "Elic Ayomanor",
+           "WR75",
+           22,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 3,
+         "opponent": "DAL",
+         "targets": 2,
+         "catches": 1,
+         "yards": 19,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "CeeDee Lamb",
+           "WR3",
+           112,
+           7
+          ],
+          [
+           "George Pickens",
+           "WR17",
+           82,
+           7
+          ]
+         ]
+        },
+        {
+         "week": 2,
+         "opponent": "NO",
+         "targets": 5,
+         "catches": 4,
+         "yards": 96,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           86,
+           8
+          ],
+          [
+           "Juwan Johnson",
+           "TE19",
+           66,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 1,
+         "opponent": "IND",
+         "targets": 3,
+         "catches": 1,
+         "yards": 2,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Alec Pierce",
+           "WR",
+           61,
+           4
+          ],
+          [
+           "Josh Downs",
+           "WR66",
+           37,
+           2
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 1,
+       "to": 14,
+       "tgt": 24,
+       "rec": 14,
+       "yds": 232,
+       "td": 2,
+       "int": 0,
+       "mt": 2,
+       "ypg": 33.1,
+       "rpg": 2.0,
+       "tpg": 3.4,
+       "ypt": 9.7,
+       "rate": 118.8,
+       "avg": 24.6,
+       "rank": 51,
+       "of": 60,
+       "weak": true
+      },
+      "Malaki Starks": {
+       "spot": "FS",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 3,
+         "catches": 1,
+         "yards": 7,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ted Hurst III",
+           "WR82",
+           75,
+           6
+          ],
+          [
+           "Cade Otton",
+           "TE21",
+           65,
+           9
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 5,
+         "catches": 3,
+         "yards": 44,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           102,
+           6
+          ],
+          [
+           "Tank Dell",
+           "WR43",
+           64,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tetairoa McMillan",
+           "WR9",
+           71,
+           6
+          ],
+          [
+           "Jalen Coker",
+           "WR31",
+           47,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Harris",
+           "WR64",
+           86,
+           5
+          ],
+          [
+           "Charlie Kolar",
+           "TE40",
+           16,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 4,
+         "catches": 3,
+         "yards": 64,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jakobi Meyers",
+           "WR35",
+           65,
+           4
+          ],
+          [
+           "Nate Boerkircher",
+           "TE55",
+           61,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 3,
+         "catches": 2,
+         "yards": 41,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Dalton Kincaid",
+           "TE8",
+           86,
+           4
+          ],
+          [
+           "DJ Moore",
+           "WR23",
+           82,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 2,
+         "catches": 1,
+         "yards": 30,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tee Higgins",
+           "WR7",
+           148,
+           6
+          ],
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           62,
+           5
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 19,
+       "rec": 10,
+       "yds": 186,
+       "td": 3,
+       "int": 0,
+       "mt": 1,
+       "ypg": 26.6,
+       "rpg": 1.4,
+       "tpg": 2.7,
+       "ypt": 9.8,
+       "rate": 126.3,
+       "avg": 24.6,
+       "rank": 34,
+       "of": 60,
+       "weak": false
+      },
+      "Marlon Humphrey": {
+       "spot": "RCB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 5,
+         "catches": 2,
+         "yards": 30,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ted Hurst III",
+           "WR82",
+           75,
+           6
+          ],
+          [
+           "Emeka Egbuka",
+           "WR60",
+           39,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 1,
+         "catches": 1,
+         "yards": 7,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           102,
+           6
+          ],
+          [
+           "Tank Dell",
+           "WR43",
+           64,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 2,
+         "catches": 1,
+         "yards": 8,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Harris",
+           "WR64",
+           86,
+           5
+          ],
+          [
+           "Quentin Johnston",
+           "WR65",
+           6,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 5,
+         "catches": 1,
+         "yards": 7,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jakobi Meyers",
+           "WR35",
+           65,
+           4
+          ],
+          [
+           "Parker Washington",
+           "WR19",
+           61,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 6,
+         "catches": 2,
+         "yards": 53,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "DJ Moore",
+           "WR23",
+           82,
+           4
+          ],
+          [
+           "Khalil Shakir",
+           "WR28",
+           64,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 5,
+         "catches": 3,
+         "yards": 60,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tee Higgins",
+           "WR7",
+           148,
+           6
+          ],
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           62,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 6,
+         "opponent": "CLE",
+         "targets": 6,
+         "catches": 3,
+         "yards": 30,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jerry Jeudy",
+           "WR86",
+           69,
+           4
+          ],
+          [
+           "KC Concepcion",
+           "WR37",
+           37,
+           4
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 6,
+       "to": 14,
+       "tgt": 30,
+       "rec": 13,
+       "yds": 195,
+       "td": 0,
+       "int": 0,
+       "mt": 5,
+       "ypg": 27.9,
+       "rpg": 1.9,
+       "tpg": 4.3,
+       "ypt": 6.5,
+       "rate": 65.3,
+       "avg": 33.4,
+       "rank": 34,
+       "of": 92,
+       "weak": false
+      },
+      "Kyle Hamilton": {
+       "spot": "NB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "TB",
+         "targets": 10,
+         "catches": 8,
+         "yards": 43,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ted Hurst III",
+           "WR82",
+           75,
+           6
+          ],
+          [
+           "Emeka Egbuka",
+           "WR60",
+           39,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "HOU",
+         "targets": 7,
+         "catches": 5,
+         "yards": 47,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           102,
+           6
+          ],
+          [
+           "Tank Dell",
+           "WR43",
+           64,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 11,
+         "opponent": "CAR",
+         "targets": 1,
+         "catches": 1,
+         "yards": 35,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tetairoa McMillan",
+           "WR9",
+           71,
+           6
+          ],
+          [
+           "Jalen Coker",
+           "WR31",
+           47,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "LAC",
+         "targets": 5,
+         "catches": 4,
+         "yards": 78,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Harris",
+           "WR64",
+           86,
+           5
+          ],
+          [
+           "Quentin Johnston",
+           "WR65",
+           6,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "JAX",
+         "targets": 3,
+         "catches": 2,
+         "yards": 28,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Jakobi Meyers",
+           "WR35",
+           65,
+           4
+          ],
+          [
+           "Parker Washington",
+           "WR19",
+           61,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "BUF",
+         "targets": 6,
+         "catches": 5,
+         "yards": 35,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "DJ Moore",
+           "WR23",
+           82,
+           4
+          ],
+          [
+           "Khalil Shakir",
+           "WR28",
+           64,
+           5
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "CIN",
+         "targets": 4,
+         "catches": 4,
+         "yards": 30,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tee Higgins",
+           "WR7",
+           148,
+           6
+          ],
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           62,
+           5
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 36,
+       "rec": 29,
+       "yds": 296,
+       "td": 2,
+       "int": 0,
+       "mt": 7,
+       "ypg": 42.3,
+       "rpg": 4.1,
+       "tpg": 5.1,
+       "ypt": 8.2,
+       "rate": 119.4,
+       "avg": 33.4,
+       "rank": 68,
+       "of": 92,
+       "weak": false
+      }
+     }
+    },
     "main_leaks": [
-     "Marlon Humphrey"
+     "T.J. Tampa"
     ],
     "breakout": "Harold Fannin Jr.",
     "edge": "KC Concepcion",
@@ -8829,6 +10473,400 @@
        "seen_in": "FTN charting"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Shedeur Sanders",
+     "games": 7,
+     "old": 3,
+     "ids": [
+      "2026_15_CLE_NYG",
+      "2026_14_ATL_CLE",
+      "2026_13_CIN_CLE",
+      "2026_09_CLE_NO",
+      "2025_18_CLE_CIN",
+      "2025_17_PIT_CLE",
+      "2025_16_BUF_CLE"
+     ],
+     "z": {
+      "behind_left": [
+       24,
+       20,
+       96,
+       0,
+       0,
+       -0.06
+      ],
+      "behind_middle": [
+       6,
+       3,
+       18,
+       0,
+       0,
+       -0.18
+      ],
+      "behind_right": [
+       19,
+       14,
+       68,
+       0,
+       1,
+       -0.51
+      ],
+      "short_left": [
+       32,
+       22,
+       175,
+       1,
+       0,
+       -0.13
+      ],
+      "short_middle": [
+       28,
+       20,
+       214,
+       1,
+       2,
+       0.17
+      ],
+      "short_right": [
+       43,
+       31,
+       339,
+       3,
+       1,
+       0.29
+      ],
+      "intermediate_left": [
+       10,
+       5,
+       91,
+       0,
+       1,
+       0.13
+      ],
+      "intermediate_middle": [
+       4,
+       2,
+       34,
+       0,
+       0,
+       0.4
+      ],
+      "intermediate_right": [
+       5,
+       3,
+       66,
+       0,
+       0,
+       0.61
+      ],
+      "deep_left": [
+       5,
+       2,
+       72,
+       0,
+       1,
+       -0.14
+      ],
+      "deep_right": [
+       7,
+       4,
+       209,
+       2,
+       0,
+       2.0
+      ]
+     },
+     "att": 183,
+     "zoned": 183,
+     "cmp": 126,
+     "yds": 1382,
+     "int": 6,
+     "td": 7,
+     "sacks": 20,
+     "epa": -0.04,
+     "blitz": [
+      56,
+      0.05
+     ],
+     "calm": [
+      120,
+      -0.06
+     ],
+     "pa": [
+      49,
+      0.02
+     ],
+     "nopa": [
+      127,
+      -0.04
+     ],
+     "ttt": 3.1,
+     "cpoe": 4.0,
+     "ngs_g": 7
+    },
+    "role_changes": [
+     "T.J. Tampa is drawn ahead of Chidobe Awuzie, who is higher on the depth chart: 88% of snaps last game against 23%, and a gap that wide over the last two.",
+     "Mike Green: smaller role, 28% of snaps last game against 76% before",
+     "Zion Young: bigger role, 73% of snaps last game against 40% before",
+     "T.J. Tampa: bigger role, 88% of snaps last game against 46% before",
+     "Marlon Humphrey: bigger role, 94% of snaps last game against 65% before",
+     "Denzel Boston: bigger role, 85% of snaps last game against 62% before",
+     "Shedeur Sanders: bigger role, 100% of snaps last game against 75% before"
+    ],
+    "receivers": {
+     "Jerry Jeudy": {
+      "spot": "X",
+      "routes": {
+       "n": 105,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "dig",
+         20,
+         10,
+         151
+        ],
+        [
+         "hitch",
+         17,
+         9,
+         69
+        ],
+        [
+         "quick out",
+         15,
+         9,
+         69
+        ],
+        [
+         "go",
+         13,
+         2,
+         45
+        ],
+        [
+         "deep out",
+         12,
+         6,
+         67
+        ],
+        [
+         "post",
+         7,
+         3,
+         87
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "T.J. Tampa": 23,
+       "Marlon Humphrey": 22,
+       "Kyle Hamilton": 20
+      }
+     },
+     "Denzel Boston": {
+      "spot": "Z",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "T.J. Tampa": 23,
+       "Marlon Humphrey": 22,
+       "Kyle Hamilton": 21
+      }
+     },
+     "KC Concepcion": {
+      "spot": "SLOT",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "T.J. Tampa": 21,
+       "Marlon Humphrey": 20,
+       "Kyle Hamilton": 19
+      }
+     },
+     "Harold Fannin Jr.": {
+      "spot": "TE1",
+      "routes": {
+       "n": 107,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         29,
+         23,
+         179
+        ],
+        [
+         "quick out",
+         18,
+         9,
+         57
+        ],
+        [
+         "dig",
+         16,
+         9,
+         135
+        ],
+        [
+         "corner",
+         10,
+         6,
+         130
+        ],
+        [
+         "screen",
+         9,
+         9,
+         23
+        ],
+        [
+         "drag",
+         8,
+         5,
+         39
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Roquan Smith": 20,
+       "Jaylinn Hawkins": 17,
+       "Trenton Simpson": 15
+      }
+     },
+     "Blake Whiteheart": {
+      "spot": "TE2",
+      "routes": {
+       "n": 6,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         2,
+         1,
+         4
+        ],
+        [
+         "hitch",
+         2,
+         1,
+         0
+        ],
+        [
+         "dig",
+         1,
+         0,
+         0
+        ],
+        [
+         "post",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Roquan Smith": 18,
+       "Jaylinn Hawkins": 18,
+       "Malaki Starks": 16
+      }
+     },
+     "Carsen Ryan": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Roquan Smith": 19,
+       "Jaylinn Hawkins": 18,
+       "Malaki Starks": 15
+      }
+     },
+     "Dylan Sampson": {
+      "spot": "RB1",
+      "routes": {
+       "n": 40,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "swing",
+         18,
+         14,
+         121
+        ],
+        [
+         "hitch",
+         6,
+         4,
+         26
+        ],
+        [
+         "screen",
+         5,
+         5,
+         23
+        ],
+        [
+         "quick out",
+         4,
+         3,
+         18
+        ],
+        [
+         "slant",
+         3,
+         3,
+         50
+        ],
+        [
+         "dig",
+         1,
+         1,
+         14
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Roquan Smith": 31,
+       "Trenton Simpson": 24,
+       "Mike Green": 9
+      }
+     },
+     "Raheim Sanders": {
+      "spot": "RB2",
+      "routes": {
+       "n": 4,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         2,
+         1,
+         7
+        ],
+        [
+         "slant",
+         1,
+         1,
+         10
+        ],
+        [
+         "hitch",
+         1,
+         1,
+         4
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Roquan Smith": 31,
+       "Trenton Simpson": 24,
+       "Mike Green": 10
+      }
+     }
     }
    },
    "CLE": {
@@ -8907,8 +10945,1203 @@
       "vs_league": 0.914
      }
     },
+    "mismatches_estimated": [],
+    "average_starter_allows": {
+     "CB": {
+      "ypg": 33.4,
+      "rpg": 2.8,
+      "n": 92
+     },
+     "LB": {
+      "ypg": 21.4,
+      "rpg": 2.4,
+      "n": 65
+     },
+     "S": {
+      "ypg": 24.6,
+      "rpg": 1.8,
+      "n": 60
+     }
+    },
+    "coverage_last_seven": {
+     "source": "Pro Football Reference charting",
+     "groups": {
+      "CB": {
+       "ypg": 34.6,
+       "rpg": 3.1,
+       "ypt": 5.8,
+       "n": 3,
+       "rank": 22,
+       "of": 32
+      },
+      "LB": {
+       "ypg": 20.9,
+       "rpg": 2.0,
+       "ypt": 6.1,
+       "n": 1,
+       "rank": 16,
+       "of": 32
+      },
+      "S": {
+       "ypg": 23.8,
+       "rpg": 1.7,
+       "ypt": 8.1,
+       "n": 2,
+       "rank": 15,
+       "of": 32
+      }
+     },
+     "players": {
+      "Quincy Williams": {
+       "spot": "WLB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 3,
+         "catches": 2,
+         "yards": 36,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Khalil Herbert",
+           "RB44",
+           29,
+           3
+          ],
+          [
+           "Kyle Pitts",
+           "TE29",
+           28,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 8,
+         "catches": 4,
+         "yards": 47,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chase Brown",
+           "RB15",
+           37,
+           4
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 1,
+         "catches": 1,
+         "yards": 10,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Michael Mayer",
+           "TE13",
+           73,
+           5
+          ],
+          [
+           "Ashton Jeanty",
+           "RB1",
+           66,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "HOU",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Woody Marks",
+           "RB38",
+           15,
+           1
+          ],
+          [
+           "Dare Ogunbowale",
+           "RB",
+           13,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 4,
+         "catches": 2,
+         "yards": 11,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Juwan Johnson",
+           "TE19",
+           34,
+           2
+          ],
+          [
+           "Alvin Kamara",
+           "RB37",
+           17,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 2,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Darnell Washington",
+           "TE32",
+           94,
+           3
+          ],
+          [
+           "Pat Freiermuth",
+           "TE25",
+           35,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "TEN",
+         "targets": 5,
+         "catches": 5,
+         "yards": 42,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tony Pollard",
+           "RB41",
+           26,
+           3
+          ],
+          [
+           "Gunnar Helm",
+           "TE33",
+           24,
+           3
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 24,
+       "rec": 14,
+       "yds": 146,
+       "td": 0,
+       "int": 0,
+       "mt": 4,
+       "ypg": 20.9,
+       "rpg": 2.0,
+       "tpg": 3.4,
+       "ypt": 6.1,
+       "rate": 76.0,
+       "avg": 21.4,
+       "rank": 29,
+       "of": 65,
+       "weak": false
+      },
+      "Easton Mascarenas-Arnold": {
+       "spot": "MLB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 8,
+         "catches": 4,
+         "yards": 43,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Khalil Herbert",
+           "RB44",
+           29,
+           3
+          ],
+          [
+           "Kyle Pitts",
+           "TE29",
+           28,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chase Brown",
+           "RB15",
+           37,
+           4
+          ],
+          [
+           "Drew Sample",
+           "TE69",
+           22,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 1,
+         "opponent": "JAX",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Brenton Strange",
+           "TE16",
+           23,
+           2
+          ],
+          [
+           "Bhayshul Tuten",
+           "RB20",
+           22,
+           1
+          ]
+         ]
+        }
+       ],
+       "g": 3,
+       "from": 1,
+       "to": 14,
+       "tgt": 9,
+       "rec": 4,
+       "yds": 43,
+       "td": 1,
+       "int": 0,
+       "mt": 0,
+       "ypg": 14.3,
+       "rpg": 1.3,
+       "tpg": 3.0,
+       "ypt": 4.8,
+       "rate": 96.1
+      },
+      "Denzel Ward": {
+       "spot": "LCB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 5,
+         "catches": 3,
+         "yards": 14,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           126,
+           8
+          ],
+          [
+           "Zachariah Branch",
+           "WR113",
+           22,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 15,
+         "catches": 6,
+         "yards": 50,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           172,
+           12
+          ],
+          [
+           "Andrei Iosivas",
+           "WR97",
+           45,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 3,
+         "catches": 1,
+         "yards": 22,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Tucker",
+           "WR38",
+           24,
+           1
+          ],
+          [
+           "Jack Bech",
+           "WR85",
+           3,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "HOU",
+         "targets": 8,
+         "catches": 3,
+         "yards": 20,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           94,
+           9
+          ],
+          [
+           "Xavier Hutchinson",
+           "WR69",
+           58,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 3,
+         "catches": 1,
+         "yards": 1,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           98,
+           7
+          ],
+          [
+           "Barion Brown",
+           "WR",
+           52,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 5,
+         "catches": 3,
+         "yards": 8,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Germie Bernard",
+           "WR74",
+           30,
+           5
+          ],
+          [
+           "Brandon Johnson",
+           "WR",
+           9,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "TEN",
+         "targets": 6,
+         "catches": 2,
+         "yards": 17,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Carnell Tate",
+           "WR15",
+           69,
+           5
+          ],
+          [
+           "Elic Ayomanor",
+           "WR75",
+           44,
+           3
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 45,
+       "rec": 19,
+       "yds": 132,
+       "td": 1,
+       "int": 3,
+       "mt": 4,
+       "ypg": 18.9,
+       "rpg": 2.7,
+       "tpg": 6.4,
+       "ypt": 2.9,
+       "rate": 29.4,
+       "avg": 33.4,
+       "rank": 9,
+       "of": 92,
+       "weak": false
+      },
+      "Grant Delpit": {
+       "spot": "SS",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 5,
+         "catches": 1,
+         "yards": 6,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           126,
+           8
+          ],
+          [
+           "Kyle Pitts",
+           "TE29",
+           28,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 3,
+         "catches": 1,
+         "yards": 13,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           172,
+           12
+          ],
+          [
+           "Andrei Iosivas",
+           "WR97",
+           45,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 2,
+         "catches": 2,
+         "yards": 32,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Michael Mayer",
+           "TE13",
+           73,
+           5
+          ],
+          [
+           "Tre Tucker",
+           "WR38",
+           24,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "HOU",
+         "targets": 4,
+         "catches": 2,
+         "yards": 25,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           94,
+           9
+          ],
+          [
+           "Xavier Hutchinson",
+           "WR69",
+           58,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 5,
+         "catches": 3,
+         "yards": 29,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           98,
+           7
+          ],
+          [
+           "Barion Brown",
+           "WR",
+           52,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 2,
+         "catches": 1,
+         "yards": 15,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Darnell Washington",
+           "TE32",
+           94,
+           3
+          ],
+          [
+           "Pat Freiermuth",
+           "TE25",
+           35,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "TEN",
+         "targets": 2,
+         "catches": 2,
+         "yards": 29,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Carnell Tate",
+           "WR15",
+           69,
+           5
+          ],
+          [
+           "Elic Ayomanor",
+           "WR75",
+           44,
+           3
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 23,
+       "rec": 12,
+       "yds": 149,
+       "td": 1,
+       "int": 0,
+       "mt": 5,
+       "ypg": 21.3,
+       "rpg": 1.7,
+       "tpg": 3.3,
+       "ypt": 6.5,
+       "rate": 87.0,
+       "avg": 24.6,
+       "rank": 25,
+       "of": 60,
+       "weak": false
+      },
+      "Ronnie Hickman": {
+       "spot": "FS",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 5,
+         "catches": 4,
+         "yards": 33,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           126,
+           8
+          ],
+          [
+           "Kyle Pitts",
+           "TE29",
+           28,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 3,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           172,
+           12
+          ],
+          [
+           "Andrei Iosivas",
+           "WR97",
+           45,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 1,
+         "catches": 1,
+         "yards": 24,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Michael Mayer",
+           "TE13",
+           73,
+           5
+          ],
+          [
+           "Tre Tucker",
+           "WR38",
+           24,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 4,
+         "catches": 2,
+         "yards": 55,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           98,
+           7
+          ],
+          [
+           "Barion Brown",
+           "WR",
+           52,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 1,
+         "catches": 1,
+         "yards": 28,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Darnell Washington",
+           "TE32",
+           94,
+           3
+          ],
+          [
+           "Pat Freiermuth",
+           "TE25",
+           35,
+           2
+          ]
+         ]
+        },
+        {
+         "week": 6,
+         "opponent": "BAL",
+         "targets": 3,
+         "catches": 3,
+         "yards": 12,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Zay Flowers",
+           "WR11",
+           66,
+           6
+          ],
+          [
+           "Josh Cuevas",
+           "TE34",
+           44,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 5,
+         "opponent": "NYJ",
+         "targets": 1,
+         "catches": 1,
+         "yards": 32,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Garrett Wilson",
+           "WR20",
+           104,
+           7
+          ],
+          [
+           "Tim Patrick",
+           "WR",
+           26,
+           2
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 5,
+       "to": 14,
+       "tgt": 18,
+       "rec": 12,
+       "yds": 184,
+       "td": 1,
+       "int": 0,
+       "mt": 5,
+       "ypg": 26.3,
+       "rpg": 1.7,
+       "tpg": 2.6,
+       "ypt": 10.2,
+       "rate": 118.8,
+       "avg": 24.6,
+       "rank": 32,
+       "of": 60,
+       "weak": false
+      },
+      "Tyson Campbell": {
+       "spot": "RCB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 7,
+         "catches": 3,
+         "yards": 34,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           126,
+           8
+          ],
+          [
+           "Zachariah Branch",
+           "WR113",
+           22,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 10,
+         "catches": 5,
+         "yards": 75,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           172,
+           12
+          ],
+          [
+           "Andrei Iosivas",
+           "WR97",
+           45,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 0,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Tucker",
+           "WR38",
+           24,
+           1
+          ],
+          [
+           "Jack Bech",
+           "WR85",
+           3,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "HOU",
+         "targets": 11,
+         "catches": 5,
+         "yards": 47,
+         "td": 2,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           94,
+           9
+          ],
+          [
+           "Xavier Hutchinson",
+           "WR69",
+           58,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 6,
+         "catches": 5,
+         "yards": 74,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           98,
+           7
+          ],
+          [
+           "Barion Brown",
+           "WR",
+           52,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 4,
+         "catches": 1,
+         "yards": 2,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Germie Bernard",
+           "WR74",
+           30,
+           5
+          ],
+          [
+           "Brandon Johnson",
+           "WR",
+           9,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "TEN",
+         "targets": 5,
+         "catches": 4,
+         "yards": 37,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Carnell Tate",
+           "WR15",
+           69,
+           5
+          ],
+          [
+           "Elic Ayomanor",
+           "WR75",
+           44,
+           3
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 43,
+       "rec": 23,
+       "yds": 269,
+       "td": 3,
+       "int": 1,
+       "mt": 3,
+       "ypg": 38.4,
+       "rpg": 3.3,
+       "tpg": 6.1,
+       "ypt": 6.3,
+       "rate": 86.3,
+       "avg": 33.4,
+       "rank": 62,
+       "of": 92,
+       "weak": false
+      },
+      "Myles Harden": {
+       "spot": "NB",
+       "games": [
+        {
+         "week": 14,
+         "opponent": "ATL",
+         "targets": 7,
+         "catches": 5,
+         "yards": 69,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Drake London",
+           "WR12",
+           126,
+           8
+          ],
+          [
+           "Zachariah Branch",
+           "WR113",
+           22,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 13,
+         "opponent": "CIN",
+         "targets": 6,
+         "catches": 3,
+         "yards": 41,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Ja'Marr Chase",
+           "WR4",
+           172,
+           12
+          ],
+          [
+           "Andrei Iosivas",
+           "WR97",
+           45,
+           3
+          ]
+         ]
+        },
+        {
+         "week": 12,
+         "opponent": "LV",
+         "targets": 3,
+         "catches": 3,
+         "yards": 45,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Tre Tucker",
+           "WR38",
+           24,
+           1
+          ],
+          [
+           "Jack Bech",
+           "WR85",
+           3,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 10,
+         "opponent": "HOU",
+         "targets": 6,
+         "catches": 3,
+         "yards": 46,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Nico Collins",
+           "WR25",
+           94,
+           9
+          ],
+          [
+           "Xavier Hutchinson",
+           "WR69",
+           58,
+           4
+          ]
+         ]
+        },
+        {
+         "week": 9,
+         "opponent": "NO",
+         "targets": 4,
+         "catches": 3,
+         "yards": 56,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Chris Olave",
+           "WR5",
+           98,
+           7
+          ],
+          [
+           "Barion Brown",
+           "WR",
+           52,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 8,
+         "opponent": "PIT",
+         "targets": 2,
+         "catches": 2,
+         "yards": 18,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Germie Bernard",
+           "WR74",
+           30,
+           5
+          ],
+          [
+           "Brandon Johnson",
+           "WR",
+           9,
+           1
+          ]
+         ]
+        },
+        {
+         "week": 7,
+         "opponent": "TEN",
+         "targets": 9,
+         "catches": 5,
+         "yards": 51,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Carnell Tate",
+           "WR15",
+           69,
+           5
+          ],
+          [
+           "Elic Ayomanor",
+           "WR75",
+           44,
+           3
+          ]
+         ]
+        }
+       ],
+       "g": 7,
+       "from": 7,
+       "to": 14,
+       "tgt": 37,
+       "rec": 24,
+       "yds": 326,
+       "td": 0,
+       "int": 0,
+       "mt": 1,
+       "ypg": 46.6,
+       "rpg": 3.4,
+       "tpg": 5.3,
+       "ypt": 8.8,
+       "rate": 92.8,
+       "avg": 33.4,
+       "rank": 77,
+       "of": 92,
+       "weak": true
+      }
+     }
+    },
     "main_leaks": [
-     "Tyson Campbell",
      "Myles Harden"
     ],
     "breakout": null,
@@ -9007,6 +12240,432 @@
        "seen_in": "PFR charting"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Jacoby Brissett",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_BAL_PIT",
+      "2026_14_TB_BAL",
+      "2026_12_BAL_HOU",
+      "2026_11_BAL_CAR",
+      "2026_10_LAC_BAL",
+      "2026_08_ARI_DAL",
+      "2026_07_DEN_ARI"
+     ],
+     "z": {
+      "behind_left": [
+       24,
+       17,
+       113,
+       0,
+       0,
+       -0.1
+      ],
+      "behind_middle": [
+       8,
+       2,
+       18,
+       0,
+       0,
+       -0.83
+      ],
+      "behind_right": [
+       30,
+       20,
+       100,
+       0,
+       1,
+       -0.28
+      ],
+      "short_left": [
+       35,
+       23,
+       234,
+       1,
+       0,
+       -0.01
+      ],
+      "short_middle": [
+       39,
+       26,
+       276,
+       0,
+       3,
+       -0.16
+      ],
+      "short_right": [
+       64,
+       39,
+       337,
+       4,
+       1,
+       -0.2
+      ],
+      "intermediate_left": [
+       13,
+       6,
+       155,
+       0,
+       0,
+       0.28
+      ],
+      "intermediate_middle": [
+       9,
+       5,
+       131,
+       0,
+       0,
+       0.72
+      ],
+      "intermediate_right": [
+       12,
+       7,
+       143,
+       0,
+       0,
+       0.52
+      ],
+      "deep_left": [
+       3,
+       1,
+       75,
+       1,
+       0,
+       1.43
+      ],
+      "deep_middle": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       -0.68
+      ],
+      "deep_right": [
+       9,
+       3,
+       154,
+       1,
+       0,
+       0.95
+      ]
+     },
+     "att": 248,
+     "zoned": 248,
+     "cmp": 149,
+     "yds": 1736,
+     "int": 5,
+     "td": 7,
+     "sacks": 15,
+     "epa": -0.1,
+     "blitz": [
+      53,
+      -0.16
+     ],
+     "calm": [
+      170,
+      -0.06
+     ],
+     "pa": [
+      60,
+      0.05
+     ],
+     "nopa": [
+      163,
+      -0.13
+     ],
+     "ttt": 3.03,
+     "cpoe": -2.4,
+     "ngs_g": 7
+    },
+    "role_changes": [
+     "T.J. Tampa is drawn ahead of Chidobe Awuzie, who is higher on the depth chart: 88% of snaps last game against 23%, and a gap that wide over the last two.",
+     "Quincy Williams: questionable (ESPN 2026-12-21: Head coach Todd Monken said Monday that Williams is in concussion protocol, Mary Kay Cabot of The Cleveland Plain Dealer reports.)",
+     "Easton Mascarenas-Arnold: bigger role, 100% of snaps last game against 41% before",
+     "Winston Reid: bigger role, 27% of snaps last game against 3% before",
+     "Tyson Campbell: smaller role, 56% of snaps last game against 99% before; questionable (ESPN 2026-12-21: Head coach Todd Monken said Monday that Campbell is week-to-week with a knee injury, Chris Easterling of the Akron Beacon Journal reports.)",
+     "Myles Harden: smaller role, 44% of snaps last game against 74% before",
+     "Ja'Kobi Lane: bigger role, 88% of snaps last game against 52% before"
+    ],
+    "receivers": {
+     "Rashod Bateman": {
+      "spot": "X",
+      "routes": {
+       "n": 38,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         11,
+         9,
+         94
+        ],
+        [
+         "go",
+         7,
+         0,
+         0
+        ],
+        [
+         "drag",
+         6,
+         3,
+         18
+        ],
+        [
+         "post",
+         4,
+         1,
+         20
+        ],
+        [
+         "quick out",
+         3,
+         1,
+         3
+        ],
+        [
+         "deep out",
+         2,
+         2,
+         24
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Denzel Ward": 25,
+       "Myles Harden": 22,
+       "Tyson Campbell": 19
+      }
+     },
+     "Ja'Kobi Lane": {
+      "spot": "Z",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Denzel Ward": 28,
+       "Myles Harden": 23,
+       "Tyson Campbell": 16
+      }
+     },
+     "Zay Flowers": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 118,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         20,
+         16,
+         144
+        ],
+        [
+         "dig",
+         19,
+         15,
+         274
+        ],
+        [
+         "screen",
+         15,
+         13,
+         78
+        ],
+        [
+         "quick out",
+         12,
+         11,
+         73
+        ],
+        [
+         "post",
+         11,
+         6,
+         196
+        ],
+        [
+         "deep out",
+         11,
+         5,
+         77
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Denzel Ward": 25,
+       "Myles Harden": 20,
+       "Tyson Campbell": 16
+      }
+     },
+     "Mark Andrews": {
+      "spot": "TE1",
+      "routes": {
+       "n": 70,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         19,
+         13,
+         93
+        ],
+        [
+         "quick out",
+         17,
+         16,
+         87
+        ],
+        [
+         "deep out",
+         9,
+         5,
+         40
+        ],
+        [
+         "post",
+         5,
+         4,
+         57
+        ],
+        [
+         "go",
+         5,
+         3,
+         53
+        ],
+        [
+         "corner",
+         5,
+         3,
+         52
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Quincy Williams": 21,
+       "Grant Delpit": 18,
+       "Easton Mascarenas-Arnold": 16
+      }
+     },
+     "Matthew Hibner": {
+      "spot": "TE2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Quincy Williams": 23,
+       "Easton Mascarenas-Arnold": 21,
+       "Grant Delpit": 18
+      }
+     },
+     "Josh Cuevas": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Quincy Williams": 21,
+       "Grant Delpit": 19,
+       "Easton Mascarenas-Arnold": 18
+      }
+     },
+     "Derrick Henry": {
+      "spot": "RB1",
+      "routes": {
+       "n": 21,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         12,
+         9,
+         114
+        ],
+        [
+         "swing",
+         3,
+         2,
+         20
+        ],
+        [
+         "screen",
+         3,
+         2,
+         8
+        ],
+        [
+         "hitch",
+         2,
+         1,
+         6
+        ],
+        [
+         "drag",
+         1,
+         1,
+         2
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Quincy Williams": 36,
+       "Easton Mascarenas-Arnold": 32,
+       "Grant Delpit": 9
+      }
+     },
+     "Justice Hill": {
+      "spot": "RB2",
+      "routes": {
+       "n": 27,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         6,
+         6,
+         77
+        ],
+        [
+         "quick out",
+         6,
+         5,
+         21
+        ],
+        [
+         "screen",
+         5,
+         4,
+         39
+        ],
+        [
+         "swing",
+         4,
+         3,
+         13
+        ],
+        [
+         "drag",
+         2,
+         1,
+         13
+        ],
+        [
+         "angle",
+         2,
+         2,
+         6
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Quincy Williams": 35,
+       "Easton Mascarenas-Arnold": 32,
+       "Grant Delpit": 9
+      }
+     }
     }
    }
   }
