@@ -59,8 +59,10 @@ if [[ "${#GAMES[@]}" -ne 10 ]]; then
   echo "REFUSED: expected ten Sunday game boards, found ${#GAMES[@]}" >&2
   exit 3
 fi
+GHOST6_DUAL_BOARD_RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)
+export GHOST6_DUAL_BOARD_RUN_ID
 bash tools/run_dual_board_slate.sh "$SLATE" "$OUT/dual_boards" || ENGINE_EXIT=$?
-SIMDIR="$OUT/dual_boards/$SLATE-SUNDAY/sim_v7"
+SIMDIR="$OUT/dual_boards/$GHOST6_DUAL_BOARD_RUN_ID/$SLATE-SUNDAY/sim_v7"
 if [[ -d "$SIMDIR" ]]; then
   for gid in "${GAMES[@]}"; do
     if [[ -f "$SIMDIR/$gid.sim_v7.json" ]]; then cp "$SIMDIR/$gid.sim_v7.json" "$OUT/out/"; fi

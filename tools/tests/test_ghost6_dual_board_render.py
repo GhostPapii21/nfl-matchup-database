@@ -8,7 +8,7 @@ from tools.ghost6_dual_board_render import COMPONENTS, payload_bytes, render
 def fixture():
     def team(t, rb):
         row = {"player_id": "00-000000"+("1" if t=="AAA" else "2"), "pos":"RB", "full_name":rb, "carries_pg":10,"yards_pg":50,"yards_per_carry":5,"carry_share":.5}
-        return {"roster":{"depth_chart":{"starters":[]}}, "offense":{"roles":{"rushers":[row]}}, "defense":{}, "players":{}}
+        return {"roster":{"logo":"data:image/webp;base64,UklGRg==","depth_chart":{"starters":[]}}, "offense":{"roles":{"rushers":[row]}}, "defense":{}, "players":{}}
     return {"game_id":"2026_16_AAA_BBB","week":16,"season":2026,"away":"AAA","home":"BBB","kickoff_utc":"2026-12-25T01:15:00Z","teams":{"AAA":team("AAA","Test Runner"),"BBB":team("BBB","Other Runner")},"missing_data":["<script>alert(1)</script>"]}
 
 class RenderTests(unittest.TestCase):
@@ -42,6 +42,7 @@ const context={document:{querySelector:(sel)=>sel==='#ghost6-payload'?{textConte
 vm.createContext(context); vm.runInContext(scripts[1],context);
 const assert=require('node:assert/strict');
 assert.ok(root.innerHTML.includes('GHOST6'));
+if(process.argv[1]==='tactical')assert.ok(root.innerHTML.includes('data:image/webp;base64,UklGRg=='));
 const tabs=process.argv[1]==='tactical'?['Field','Zones','QB','Routes','Packages']:['Team usage','DEF weakness','Combined'];
 for(const tab of tabs){events.click({target:{closest:()=>({dataset:{tab}})}});assert.ok(root.innerHTML.includes('id="active-panel"'));assert.ok(root.innerHTML.includes('data-tab="'+tab+'"'))}
 events.click({target:{closest:()=>({dataset:{team:'BBB'}})}});

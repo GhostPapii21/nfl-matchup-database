@@ -4,6 +4,9 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 SLATE=${1:-$(TZ=America/New_York date +%F)}
 OUT=${2:-${GHOST6_DUAL_BOARD_OUT:-/tmp/ghost6-dual-board-runs}}
+RUN_ID=${GHOST6_DUAL_BOARD_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}
+[[ "$RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || exit 2
+OUT="$OUT/$RUN_ID"
 mkdir -p "$OUT"
 ARGS=(--date "$SLATE" --baseline run --n 100000 --out-root "$OUT" --no-repo-copy)
 if [[ -n ${GHOST6_SPATIAL_INDEX:-} && -n ${GHOST6_SPATIAL_INDEX_SHA256:-} ]]; then

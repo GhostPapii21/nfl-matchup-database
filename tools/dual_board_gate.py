@@ -141,7 +141,9 @@ def prepare(game, output_root, *, as_of=None, repo=None, spatial_entry=None, ind
         if builder is None:
             from tools.dual_board_data import build_payload as builder
         if renderer is None:
-            from tools.ghost6_dual_board_render import render as renderer
+            from tools import ghost6_dual_board_render as canonical_renderer
+            renderer=canonical_renderer.render
+            receipt["renderer_source_sha256"]=digest(Path(canonical_renderer.__file__).read_bytes())
         board_raw = Path(game["path"]).read_bytes()
         board = json.loads(board_raw)
         _require(board["game"]["game_id"] == gid, "SOURCE_GAME_MISMATCH")

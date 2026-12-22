@@ -83,7 +83,7 @@ const time=()=>{try{return new Date(data.kickoff_utc).toLocaleString('en-US',{ti
 const title=kind==='tactical'?'TACTICAL INTELLIGENCE V5':'RUSHING INTELLIGENCE V4';
 function header(){return '<header><span class="brand">GHOST6</span><span class="week">WEEK '+esc(data.week)+'</span></header><div class="title">'+title+'</div>'}
 function control(choices,current,attr,labels){return '<div role="tablist" class="'+(attr==='team'?'row':'tabs')+'">'+choices.map((v,i)=>'<button type="button" role="tab" aria-selected="'+(v===current)+'" data-'+attr+'="'+esc(v)+'">'+esc(labels?labels[i]:v)+'</button>').join('')+'</div>'}
-function emblem(t){const url=obj(roster(t)).logo_url;return typeof url==='string'&&/^https:\/\//.test(url)?'<img class="logo" src="'+esc(url)+'" alt="'+esc(t)+' logo">':'<span class="team-mark">'+esc(t)+'</span>'}
+function emblem(t){const url=obj(roster(t)).logo_url??obj(roster(t)).logo;return typeof url==='string'&&(/^https:\/\//.test(url)||/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(url))?'<img class="logo" src="'+esc(url)+'" alt="'+esc(t)+' logo">':'<span class="team-mark">'+esc(t)+'</span>'}
 function match(){return '<hr><div class="match">'+emblem(data.away)+'<div><h1>'+esc(data.away)+' @ '+esc(data.home)+'</h1><p>'+esc(time())+'</p></div>'+emblem(data.home)+'</div>'}
 function metrics(entries){return '<div class="metric-list">'+entries.map(([k,v])=>'<div><b>'+esc(k)+'</b>'+esc(present(v)?v:'—')+'</div>').join('')+'</div>'}
 function details(label,contents){return '<details><summary>'+esc(label)+'</summary>'+contents+'</details>'}
