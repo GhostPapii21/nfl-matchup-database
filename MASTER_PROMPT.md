@@ -1,5 +1,7 @@
 # Master prompt: "Give me your full breakdown for all the games today"
 
+For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
+
 Read this whole file before doing anything. It tells any AI (Claude, ChatGPT or
 another) how to run this repo as a self-reviewing NFL betting analyst. When Rico
 says only "give me your full breakdown for all the games today", do everything
