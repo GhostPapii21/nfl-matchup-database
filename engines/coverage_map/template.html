@@ -22,14 +22,14 @@ button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--in
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center;width:100%;min-height:44px;padding:4px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-weight:500}.bar b{text-align:right}.bar i{position:relative;height:10px;background:linear-gradient(90deg,transparent 49%,#6b736c 49%,#6b736c 51%,transparent 51%)}.bar i::after{content:"";position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--c)}
 .pick button{margin-top:8px;border-color:var(--pick);color:var(--pick);background:none}
 .main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
-.side{display:grid;gap:24px;grid-row:1/span 2}.main{grid-template-rows:auto 1fr}#deep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}#deep table{width:100%;border-collapse:collapse}#weak td:not(:first-child),#weak th:not(:first-child){padding-left:12px;white-space:nowrap}.lay{display:grid;grid-template-columns:1.3fr .6fr 1.1fr 2.6fr;gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.side{display:grid;gap:24px;grid-row:1/span 2}.main{grid-template-rows:auto 1fr}#folds table{width:100%;border-collapse:collapse}#weak td:not(:first-child),#weak th:not(:first-child){padding-left:12px;white-space:nowrap}.lay{display:grid;grid-template-columns:1.3fr .6fr 1.1fr 2.6fr;gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .side table{width:100%;border-collapse:collapse}
 td,th{padding:7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th{font-weight:500;font-size:14px;color:var(--dim)}td:first-child,th:first-child{text-align:left}
 td b{font-size:19px}
 .box{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px}
-.box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.box li:last-child{border:0}.box ul{list-style:none;margin:0;padding:0}
+.box li,#facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.box li:last-child,#facts li:last-child{border:0}.box ul,#facts ul{list-style:none;margin:0;padding:0}
 .rk{font-weight:700}.bad{color:#ff8a70}.good{color:#9ec5ff}
 .pick{color:var(--pick);font-weight:700}.pick .big{display:block;font-size:27px;font-weight:800;margin:1px 0 3px}
 .pick p{font-weight:600;font-size:15px}.pick+.pick{margin-top:16px}
@@ -45,7 +45,12 @@ td b{font-size:19px}
 .ramp{display:inline-block;width:90px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 6px}
 .notes{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px;font-size:15px;color:var(--dim)}
 .notes b{color:var(--ink)}
-@media(max-width:860px){#map #layers{flex-wrap:wrap}#map #layers button{flex:1 1 30%}.main{grid-template-columns:minmax(0,1fr)}.main{grid-template-rows:none}#deep{grid-template-columns:minmax(0,1fr)}.lay{grid-template-columns:minmax(0,1fr) auto}.lay>:nth-child(n+3){grid-column:1/-1}.side{display:contents}.side>#allow{order:-2}#map{order:-1}#map .seg{flex-wrap:nowrap;gap:4px}#map .seg button{padding:0 6px;font-size:14px}.top{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 9px}}
+@media(max-width:860px){#map #layers{flex-wrap:wrap}#map #layers button{flex:1 1 30%}.main{grid-template-columns:minmax(0,1fr)}.main{grid-template-rows:none}.lay{grid-template-columns:minmax(0,1fr) auto}.lay>:nth-child(n+3){grid-column:1/-1}.side{display:contents}.side>#quick{order:-3}.side>#allow{order:-2}#map{order:-1}#map .seg{flex-wrap:nowrap;gap:4px}#map .seg button{padding:0 6px;font-size:14px}.top{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 9px}}
+.quick{border-color:#5b645c;padding:12px 14px}.quick ul{list-style:none;margin:0;padding:0}.quick li{padding:7px 0;display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:baseline;line-height:1.3}.quick li>span:first-child{color:var(--dim);font-size:14px}.quick b{font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip div{border-top:3px solid var(--line);padding-top:6px;line-height:1.25}.strip b{display:block;font-size:21px}.strip span{font-size:14px;color:var(--dim)}
+.fold{border-bottom:1px solid var(--line)}.fold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:700 20px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";margin-left:auto;font-size:26px;color:var(--dim)}.fold[open]>summary::after{content:"\2212"}.fold>section{padding:2px 0 18px}.fold>section>h2:first-child{display:none}.fold .box{border:0;background:none;padding:0 0 14px}.fold[hidden]{display:none}
+#folds{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.wide{grid-column:1/-1}.opts{margin-bottom:8px}.opts>summary{min-height:40px;font:600 15px Barlow,system-ui,sans-serif;color:var(--dim)}.opts .row{margin-top:8px}.opts[open]{padding-bottom:10px}
+@media(max-width:860px){#folds{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:14px}#sub{margin-top:2px!important}.side{gap:16px}.main{gap:16px}}
 </style></head><body>
 <div class="wrap">
 <div class="top">
@@ -54,28 +59,37 @@ td b{font-size:19px}
 </div>
 <div class="main">
  <div class="side">
+  <section class="box quick" id="quick"></section>
   <section id="allow"></section>
-  <section class="box" id="facts"></section>
-  <section id="picks"></section>
-  <section id="meet"></section>
-  <section id="all"></section>
  </div>
  <section id="map">
   <div class="tools">
+   <div class="row"><span>View</span><div class="seg" id="view"></div></div>
+   <div class="row"><span>Heat for</span><div class="seg" id="pos"></div></div>
+  </div>
+  <details class="fold opts"><summary>Change front, personnel or layers</summary>
    <div class="row"><span>Front</span><div class="seg" id="front"></div></div>
    <div class="row"><span>Personnel</span><div class="seg" id="pers"></div></div>
-   <div class="row"><span>Heat for</span><div class="seg" id="pos"></div></div>
    <div class="row"><span>Layers</span><div class="seg" id="layers"></div></div>
-  </div>
+  </details>
   <div id="stage"><canvas id="heat" aria-hidden="true"></canvas><svg id="svg" role="group" aria-label="Football field with the defense above the line of scrimmage and the offense below it"></svg></div>
-  <div class="key"><span>Gives up less than the league<i class="ramp" style="background:linear-gradient(90deg,#2f7fe0,#2f7fe033 45%,#ffc53a66 55%,#ff7a2a,#e8201c)"></i>more</span><span><b style="color:var(--star)">★★★</b> gives up the most in coverage</span><span><b style="color:#ff5a3c">◯</b> worst quarter at his position</span><span><b style="color:#ff8a2b">◯</b> likely to draw a weak defender</span><span id="avg"></span></div>
   <div class="box" id="info" aria-live="polite"></div>
-  <section id="who" style="margin-top:20px"></section>
+  <div class="key"><span>Gives up less than the league<i class="ramp" style="background:linear-gradient(90deg,#2f7fe0,#2f7fe033 45%,#ffc53a66 55%,#ff7a2a,#e8201c)"></i>more</span><span><b style="color:var(--star)">★★★</b> main leak</span><span><b style="color:#ff5a3c">◯</b> bottom quarter at his position</span><span><b style="color:#ff8a2b">◯</b> likely to draw a weak defender</span><span><b style="color:var(--pick)">▭</b> best zone for the green players</span><span id="avg"></span></div>
  </section>
- <div id="deep"><section id="weak" style="grid-column:1/-1"></section><section id="qb"></section><section id="cov"></section><section id="roles" style="grid-column:1/-1"></section></div>
 </div>
-<section id="src" style="margin-top:32px"></section>
-<div class="notes" id="notes"></div>
+<div id="folds">
+  <details class="fold"><summary>Who it helps</summary><section id="picks"></section></details>
+  <details class="fold"><summary>Who produced against the weak ones</summary><section id="who"></section></details>
+  <details class="fold"><summary>Who draws the weak defenders</summary><section id="meet"></section></details>
+  <details class="fold"><summary>Where they rank</summary><section id="facts"></section></details>
+  <details class="fold"><summary>Who likely covers whom</summary><section id="cov"></section></details>
+  <details class="fold"><summary>Quarterback</summary><section id="qb"></section></details>
+  <details class="fold"><summary>Every regular</summary><section id="all"></section></details>
+  <details class="fold"><summary>Role changes and injuries</summary><section id="roles"></section></details>
+  <details class="fold wide"><summary>Every defender</summary><section id="weak"></section></details>
+  <details class="fold wide"><summary>What each layer is</summary><section id="src"></section></details>
+  <details class="fold wide"><summary>How it works and sources</summary><section class="notes" id="notes" style="margin:0;border:0"></section></details>
+</div>
 </div>
 <script type="application/json" id="data">__DATA__</script>
 <script type="text/plain" id="past">__PAST__</script>
@@ -87,7 +101,7 @@ const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nick=t=>D.names[t].split(' ').pop();
 const DEP=['behind','short','intermediate','deep'],SID=['left','middle','right'];
 const BAND={behind:[-10,0],short:[0,15],intermediate:[15,25],deep:[25,43.5]};
-const S={past:null,g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true,picks:true,qb:true,meet:true},rb:'RB1',te:'TE1',own:null,sel:null};
+const S={past:null,g:0,def:null,front:'34',pers:null,pos:'ALL',on:{players:true,heat:true,lines:true,picks:true,qb:false,meet:true},full:false,rb:'RB1',te:'TE1',own:null,sel:null};
 const G=()=>S.past||D.games[S.g],off=()=>S.own||(G().home===S.def?G().away:G().home);
 /* a finished game carries its own lineups, zones and picks in the same shape, so the same field draws both */
 const R=()=>S.past&&S.past.sides[S.def],DF=()=>S.past?{front:R().front,players:R().D,zones:R().z}:D.def[S.def],OF=()=>S.past?{players:R().O,packages:R().pk}:D.off[off()];
@@ -102,7 +116,7 @@ function onField(k,p){const te=+p[1],rb=+p[0],wr=5-te-rb,fb=OF().players.FB;
   return{X:wr>0,Z:wr>1,SLOT:wr>2,TE1:te>0&&(S.te==='TE1'||te>2),TE2:te>1,TE3:te>2||(te>0&&S.te==='TE3'),FB:rb>1&&!!fb,RB1:rb>1||S.rb==='RB1',RB2:rb>1?!fb:S.rb==='RB2'}[k]}
 function show(k){const pk=Object.entries(OF().packages).sort((a,b)=>b[1]-a[1]);S.sel={p:k,o:1};
   if(k==='RB2'||k==='RB1')S.rb=k;if(k==='TE3'||k==='TE1')S.te=k;if(!onField(k,S.pers)){const f=pk.find(([p])=>onField(k,p));if(f)S.pers=f[0]}
-  S.on.players=true;all();$('stage').scrollIntoView({block:'end',behavior:'smooth'})}
+  S.on.players=true;all();$('stage').scrollIntoView({block:innerWidth<860?'start':'end',behavior:'smooth'})}
 const rk=r=>`<span class="rk ${r>=22?'bad':r<=11?'good':''}">${ord(r)}</span>`;
 
 /* where each listed spot lines up: [x % across, yards past the line, side its stats sit on] */
@@ -153,7 +167,7 @@ function drawHeat(){
   x.putImageData(im,0,0);
 }
 function draw(){
-  if(!S.pers)return;const svg=$('svg');W=$('stage').clientWidth;const sm=W<560;H=Math.round(sm?W*2.35:Math.min(W*1.28,1120));gut=sm?0:104;
+  if(!S.pers)return;const svg=$('svg');W=$('stage').clientWidth;const sm=W<560;H=Math.round(S.full?(sm?W*2.35:Math.min(W*1.28,1120)):sm?W*1.95:Math.min(W*1.02,900));gut=sm?0:104;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   const f=sm?11.5:14,R=sm?13:19;let h='';
   const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
@@ -173,10 +187,10 @@ function draw(){
     if(sm)h+=T(5,d==='behind'?Y(-7.3):d==='deep'?Y(43.5)+34:Y(b[1])+13,d==='behind'?'Behind the line':RUL[d].join(', '),'font-size="11.5" font-weight="700"');
     else h+=T(8,my-3,RUL[d][0],'font-size="14" font-weight="700" class="plain"')+T(8,my+15,RUL[d][1],'font-size="14" class="plain"')});
   /* zone numbers */
-  const z=DF().zones[S.pos],zy={behind:-8.9,short:12.3,intermediate:22.3,deep:32.5};
+  const z=DF().zones[S.pos],zy={behind:S.full?-8.9:-8.3,short:12.3,intermediate:22.3,deep:32.5};
   if(S.on.heat)DEP.forEach(d=>SID.forEach((s,i)=>{const v=z[d+'_'+s],cx=X((i+.5)*100/3),cy=Y(zy[d]);
     h+=`<g class="hit" tabindex="0" role="button" data-z="${d}_${s}" aria-label="${d} ${s}, ${v[0]} yards${S.past?` on ${v[2]} targets`:` a game, ranks ${ord(v[2])}`}"><rect x="${cx-W*.13}" y="${cy-20}" width="${W*.26}" height="42" fill="transparent"/>`+
-      T(cx,cy,S.past?(v[2]?v[0]+' yds':'No throws'):`${v[0]} yds/g`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),S.past?(v[2]?`${v[1]} of ${v[2]}`:'')+(v[3]!=null?(v[2]?', ':'')+`usual ${Math.round(v[3])}`:''):`${v[1]} rec, ${ord(v[2])}`,`text-anchor="middle" font-size="${f}"`)+'</g>'}));
+      T(cx,cy,S.past?(v[2]?v[0]+' yds':'No throws'):`${v[0]} ${S.full?'yds/g':'yds'}`,`text-anchor="middle" font-weight="700" font-size="${sm?14:19}"`)+T(cx,cy+(sm?14:18),S.past?(v[2]?`${v[1]} of ${v[2]}`:'')+(v[3]!=null?(v[2]?', ':'')+`usual ${Math.round(v[3])}`:''):S.full?`${v[1]} rec, ${ord(v[2])}`:ord(v[2]),`text-anchor="middle" font-size="${f}"`)+'</g>'}));
   const qb=S.on.qb&&QB();
   if(qb)DEP.forEach(d=>SID.forEach((s,i)=>{const v=qb.z[d+'_'+s],n=v?Math.round(100*v[0]/qb.zoned):0;
     h+=T(X((i+.5)*100/3),Y(zy[d])-(sm?14:20),`QB ${n}%`,`text-anchor="middle" font-weight="700" font-size="${f}" style="fill:#8fd0ff"`)}));
@@ -190,9 +204,10 @@ function draw(){
   const org={},mt=S.on.meet&&S.on.players&&MEET();
   if(mt)for(const k of mt.top){const a=offense().find(p=>p.k===k),b=lineup().find(p=>p.k===mt.all[k][1]);if(!a)continue;org[k]=1;if(b)h+=`<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}" stroke="#ff8a2b" stroke-width="${sm?2.5:3.5}" pointer-events="none"/>`}
   const grn={};
-  if(S.on.picks&&S.on.players){const L=offense();for(const q of picked()){const f=L.find(p=>p.k===q.key);if(!f)continue;grn[q.key]=1;if(!q.v)continue;
+  if(S.on.picks&&S.on.players){const L=offense(),tag={},f0=f;for(const q of picked()){const f=L.find(p=>p.k===q.key);if(!f)continue;grn[q.key]=1;if(!q.v)continue;const zn=ZN[q.v[1]];
     const[a,b]=ZN[q.v[1]].split('_'),cx=X((SID.indexOf(b)+.5)*100/3),cy=Y(zy[a]);
-    h+=`<path d="M${X(f.x)} ${Y(f.y)} L${cx} ${cy+(a==='behind'?-20:sm?24:30)}" stroke="#5df07f" stroke-width="${sm?2.5:3.5}" stroke-dasharray="9 6" fill="none" pointer-events="none"/>`+
+    if(!qb&&!S.full)h+=T(cx,a==='behind'?cy-(sm?21:28)-(tag[zn]||0):cy+(sm?33:41)+(tag[zn]||0),esc(q.p.short),`text-anchor="middle" font-weight="700" font-size="${f0}" style="fill:#5df07f"`),tag[zn]=(tag[zn]||0)+f0+1;
+    h+=(S.full?`<path d="M${X(f.x)} ${Y(f.y)} L${cx} ${cy+(a==='behind'?-20:sm?24:30)}" stroke="#5df07f" stroke-width="${sm?2.5:3.5}" stroke-dasharray="9 6" fill="none" pointer-events="none"/>`:'')+
       `<rect x="${cx-(sm?47:62)}" y="${cy-(sm?17:23)-(qb?(sm?11:12):0)}" width="${sm?94:124}" height="${(sm?38:50)+(qb?(sm?11:12):0)}" rx="8" fill="none" stroke="#5df07f" stroke-width="${sm?2:3}" pointer-events="none"/>`}}
   if(S.on.players){
     for(const p of[...offense(),...lineup()]){
@@ -205,12 +220,14 @@ function draw(){
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y+(sm?9:13)}" text-anchor="middle" font-size="${sm?9:12}">${p.no??''}</text>`;
       const rl=S.past?'':({up:' ▲',down:' ▼'}[p.role?.[0]]||''),nm=esc(p.short)+rl,st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:gp?`<tspan style="fill:#5df07f"> ★</tspan>`:'';
       const stat=S.past?(p.tgt!=null&&(p.o||p.s)?[p.yds+' yds',p.tgt?`${p.rec} of ${p.tgt}`:'no targets']:null):p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.l7?[p.l7.ypg+' yds',p.l7.rpg+' rec',p.l7.rank?`${sg(p.l7.ypg-p.l7.avg)}, ${ord(p.l7.rank)}/${p.l7.of}`:'']:null);
+      if(stat&&!S.full&&!S.past){if(stat[2])stat[1]=stat[2].split(', ')[1];stat[0]=Math.round(parseFloat(stat[0]))+' yds';stat[2]=''}
+      const tone=!S.full&&!p.o&&p.l7?.rank?`font-weight="700" style="fill:${p.l7.weak?'#ff9d86':p.l7.ypg>p.l7.avg?'#ffd9a0':'#a9dcff'}"`:'';
       /* names: above for the front, below for everyone else */
       const up=!p.o&&!p.s,ny=up?y-r-(p.hi?(sm?17:21):6):y+r+f;
       let nx=x,a='middle';if(p.x<12){nx=X(0)+4;a='start'}else if(p.x>88){nx=W-4;a='end'}
       h+=T(nx,ny,nm+st,`text-anchor="${a}" font-weight="700" font-size="${f}"`);
       if(stat){const sd=p.s||(p.x>88||p.k==='TE2'?-1:1),sx=x+sd*(r+4),sa=sd>0?'start':'end';
-        const y0=stat[2]?y-f+2:y-1;h+=T(sx,y0,stat[0],`text-anchor="${sa}" font-weight="600" font-size="${f}"`)+T(sx,y0+f,stat[1],`text-anchor="${sa}" font-size="${f}"`)+(stat[2]?T(sx,y0+2*f,stat[2],`text-anchor="${sa}" font-weight="700" font-size="${f}" style="fill:${p.l7.weak?'#ff9d86':p.l7.ypg>p.l7.avg?'#ffd9a0':'#a9dcff'}"`):'')}
+        const y0=stat[2]?y-f+2:y-1;h+=T(sx,y0,stat[0],`text-anchor="${sa}" font-weight="600" font-size="${f}"`)+T(sx,y0+f,stat[1],`text-anchor="${sa}" font-size="${f}" ${S.past?'':tone}`)+(stat[2]?T(sx,y0+2*f,stat[2],`text-anchor="${sa}" font-weight="700" font-size="${f}" style="fill:${p.l7.weak?'#ff9d86':p.l7.ypg>p.l7.avg?'#ffd9a0':'#a9dcff'}"`):'')}
       h+='</g>';
     }
   }
@@ -233,11 +250,31 @@ function info(){
   if(s.o)e.innerHTML=hd+hd2+(p.ypg!=null?`<p>${p.ypg} receiving yards, ${p.rpg} catches and ${p.tpg} targets a game this season. Last 5 games: ${p.yds5} yards, ${p.rec5} catches, ${p.tgt5} targets.</p>`+(near(s.p)?`<p style="margin-top:8px"><b>Routes thrown to him</b>${src('measured')}<br>${rts(p)}</p><p style="margin-top:8px"><b>Likely in coverage</b>${src('estimated')}<br>${near(s.p)}</p>`:''):'<p class="dim">No receiving numbers to show.</p>');
   else e.innerHTML=hd+hd2+(p.l7&&p.l7.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Main leak.</b> ':''}Last ${p.l7.g} games: ${p.l7.rec} catches on ${p.l7.tgt} targets for ${p.l7.yds} yards, ${p.l7.td} TD, ${p.l7.int} INT. That is ${p.l7.ypg} yards and ${p.l7.rpg} catches a game, a ${p.l7.rate} passer rating.${p.l7.rank?` ${ord(p.l7.rank)} of ${p.l7.of} at his position.`:''}</p><p class="dim">The average starter at his position allows ${p.l7.avg??''} yards. Season: ${p.ypg} yards and ${p.rpg} catches a game over ${p.g} games.</p>`+logTable(p):'<p class="dim">Not charged with a target in coverage in his last games.</p>');
 }
+/* the ten-second read at the top; everything else on the page backs it up */
+function quick(){
+  const li=(a,b)=>`<li><span>${a}</span><span>${b}</span></li>`,P=DF().players,O=OF().players,L=[];
+  if(S.past){const r=R(),w=Object.values(P).filter(p=>p.tgt).sort((a,b)=>b.yds-a.yds)[0],t=Object.values(O).filter(p=>p.tgt).sort((a,b)=>b.yds-a.yds)[0];
+    if(w)L.push(li('Beaten most',`<b>${esc(w.name)}</b>, ${w.yds} yards on ${w.tgt} targets`));
+    if(t)L.push(li('Top man',`<b>${esc(t.name)}</b>, ${t.yds} yards${t.base!=null?` (usually ${t.base})`:''}`));
+    if(r.find[0])L.push(li('Showed',esc(r.find[0][1])));
+    const c=['breakout','edge'].map(k=>r.picks[k]).filter(Boolean).map(p=>`${esc(p.name)} ${p.big?'had a big game':p.beat?'beat his average':'did not beat his average'}`);
+    L.push(li('Map called',c.length?c.join('. ')+'.':'Nobody'));
+  }else{const d=D.def[S.def],[k,v]=Object.entries(d.pos).sort((a,b)=>b[1][2]-a[1][2])[0],m=MEET(),PK=picked();
+    L.push(li('Softest to',`<b>${{TE:'Tight ends',WR:'Receivers',RB:'Backs catching passes'}[k]}</b>, ${rk(v[2])} of 32`));
+    const w=Object.values(P).filter(p=>p.l7?.weak).sort((a,b)=>b.l7.rank/b.l7.of-a.l7.rank/a.l7.of).slice(0,2);
+    L.push(li('Weak link',w.length?w.map(p=>`<b>${esc(p.name)}</b>, ${p.pos}, ${Math.round(p.l7.ypg)} yards a game, <span class="bad">${ord(p.l7.rank)} of ${p.l7.of}</span>`).join('<br>'):'No starter in the bottom quarter'));
+    if(m)L.push(li('Draws them',m.top.length?m.top.map(k=>`<b style="color:#ff8a2b">${esc(O[k].name)}</b> on ${esc(P[m.all[k][1]].short)}`).join('<br>'):'Nobody clearly'));
+    L.push(li('Best edge',PK.length?PK.map(q=>`<b class="pick">${esc(q.p.name)}</b>${q.v?`, ${zw(ZN[q.v[1]])}${q.k==='edge'&&!q.ai&&q.v[0]<1.05?' (slight)':''}`:''}`).join('<br>'):'Nobody clears the bar'));
+  }
+  $('quick').innerHTML=`<h2>Quick read</h2><ul>${L.join('')}</ul>`;
+}
+/* each folded section is titled by its own heading, and disappears when it has nothing to say */
+function folds(){for(const e of document.querySelectorAll('#folds>.fold')){const s=e.querySelector('section'),h=s.querySelector('h2');e.hidden=!s.innerHTML.trim();if(h&&h===s.firstElementChild)e.firstElementChild.textContent=h.textContent}}
 function side(){
   layers();rolesList();weakList();meetList();
   if(S.past)return pastSide();
-  const d=D.def[S.def],n=nick(S.def),P=d.pos,row=(l,k)=>`<tr><td>${l}</td><td><b>${P[k][0].toFixed(1)}</b></td><td><b>${P[k][1].toFixed(1)}</b></td></tr>`;
-  $('allow').innerHTML=`<h2>${n} give up, per game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
+  const d=D.def[S.def],n=nick(S.def),P=d.pos,row=(l,k)=>`<div><span>${{TE:'Tight ends',WR:'Receivers',RB:'Backs'}[k]}</span><b>${P[k][0].toFixed(1)} yds</b><span>${P[k][1].toFixed(1)} rec</span></div>`;
+  $('allow').innerHTML=`<h2>${n} give up, per game</h2><div class="strip">${row('TE','TE')}${row('WR','WR')}${row('RB','RB')}</div>`;
   const li=(a,b,r)=>`<li><span>${a}</span>${rk(r)}<span class="dim" style="grid-column:1/-1;font-size:15px">${b}</span></li>`;
   $('facts').innerHTML=`<h2>Where the ${n} rank</h2><p class="dim" style="font-size:14px">1st allows the least, 32nd the most</p><ul>`+Object.values(d.players).filter(p=>p.star).sort((a,b)=>b.l7.ypg-a.l7.ypg).map(p=>`<li><span><b style="color:var(--star)">★★★</b> <b>${esc(p.name)}</b></span><span>${p.pos}</span><span class="dim" style="grid-column:1/-1;font-size:15px">Allows ${p.l7.ypg} yards, ${p.l7.rpg} catches a game, last ${p.l7.g}</span></li>`).join('')+
     li('Against tight ends',`${P.TE[0]} yards a game, ${ord(P.TE[3])} in catches`,P.TE[2])+li('Against receivers',`${P.WR[0]} yards a game, ${ord(P.WR[3])} in catches`,P.WR[2])+
@@ -264,8 +301,8 @@ function pastInfo(e,s){
   if(!s.o)e.innerHTML=hd+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Most yards allowed in this game.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets for ${p.yds} yards${p.td?` and ${p.td} TD`:''}.</p>`:'<p class="dim">Not charged with a target in this game.</p>');
   else e.innerHTML=hd+(p.tgt?`<p>${p.rec} catches on ${p.tgt} targets for ${p.yds} yards${p.td?` and ${p.td} TD`:''}.${p.base!=null?` His average going in was ${p.base}.`:''}${p.sep!=null?` ${p.sep} yards of separation, ${p.cush} of cushion (Next Gen Stats).`:''}${p.left?` ${p.left} air yards of catchable balls to him hit the ground.`:''}</p>`:'<p class="dim">Not targeted in this game.</p>')}
 function pastSide(){
-  const r=R(),n=nick(S.def),o=nick(off()),row=(l,k)=>`<tr><td>${l}</td><td><b>${r.pos[k][0]}</b></td><td><b>${r.pos[k][1]}</b></td></tr>`;
-  $('allow').innerHTML=`<h2>${n} gave up in this game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
+  const r=R(),n=nick(S.def),o=nick(off()),row=(l,k)=>`<div><span>${{TE:'Tight ends',WR:'Receivers',RB:'Backs'}[k]}</span><b>${r.pos[k][0]} yds</b><span>${r.pos[k][1]} rec</span></div>`;
+  $('allow').innerHTML=`<h2>${n} gave up in this game</h2><div class="strip">${row('TE','TE')}${row('WR','WR')}${row('RB','RB')}</div>`;
   $('facts').innerHTML=`<h2>What this game showed</h2>`+(r.find.length?'<ul>'+r.find.map(([w,t])=>`<li><span style="grid-column:1/-1">${esc(t)}${src(w)}</span></li>`).join('')+'</ul>':'<p class="dim">Nothing cleared the bar in this game.</p>')+(r.miss.length?`<p class="dim" style="margin-top:10px;font-size:14px">Not posted for this game yet: ${r.miss.join(', ')}.</p>`:'');
   const one=(k,t)=>{const p=r.picks[k];if(!p)return'';const w=p.big?'Big game.':p.beat?'Beat his average.':'Did not beat his average.';
     return`<div class="pick">*** ${t} ***<span class="big">${esc(p.name)}</span><p>${w} ${p.yds} yards against ${p.base} a game going in. The map gave him ${Math.round((p.mult-1)*100)}% for the matchup.</p>${p.key?`<button type="button" data-show="${p.key}">Show on the map</button>`:''}</div>`};
@@ -318,13 +355,14 @@ function all(){
   if(!pk[S.pers])S.pers=Object.entries(pk).sort((a,b)=>b[1]-a[1])[0][0];
   if(S.front==='43'&&d.front!=='4-3')S.front='34';
   $('ttl').textContent=`${D.names[S.def]} defense`;
-  $('sub').textContent=S.past?`vs the ${nick(off())} offense, week ${g.week}. Final: ${g.score}.`:`vs the ${nick(off())} offense${S.own?'':`, week ${g.week}`}. Zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%. ${d.front==='4-3'?'They list a 4-3 as their base.':'They list a 3-4 as their base.'}`;
+  $('sub').textContent=S.past?`vs the ${nick(off())} offense, week ${g.week}. Final: ${g.score}.`:`vs the ${nick(off())} offense${S.own?'':`, week ${g.week}`}. ${d.front} base, zone ${Math.round(d.scheme.zone)}%, man ${Math.round(d.scheme.man)}%.`;
   seg('teams',[g.away,g.home].map(t=>[t,nick(t)+' defense']),S.def,k=>{go(()=>{S.def=k})});
   seg('front',[['34','Base 3-4'],...(d.front==='4-3'?[['43','Base 4-3']]:[]),['nickel',S.past?'Nickel':`Nickel ${Math.round(d.scheme.sub)}%`]],S.front,k=>{S.front=k;all()});
   seg('pers',Object.entries(pk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,`${k}: ${Math.round(v*100)}%`]),S.pers,k=>{S.pers=k;all()});
   seg('pos',[['ALL','All'],['WR','WR'],['TE','TE'],['RB','RB']],S.pos,k=>{S.pos=k;all()});
   seg('layers',[['players','Players'],['heat','Heat'],['lines','Lines'],['picks','Picks'],...(MEET()?[['meet','Mismatches']]:[]),...(QB()?[['qb','QB throws']]:[])],k=>S.on[k],k=>{S.on[k]=!S.on[k];all()});
-  side();draw();info();
+  seg('view',[['quick','Quick'],['full','Full detail']],S.full?'full':'quick',k=>{S.full=S.on.qb=k==='full';document.querySelectorAll('#folds>.fold').forEach(e=>e.open=S.full);all()});
+  side();quick();folds();draw();info();
 }
 $('game').innerHTML='<option value="own">Any defense vs any offense</option>'+'<optgroup label="Upcoming">'+D.games.map((g,i)=>`<option value="${i}">${g.day} wk ${g.week}: ${D.names[g.away]} at ${D.names[g.home]}</option>`).join('')+'</optgroup>'+[...new Set(D.done.map(g=>g[1]))].map(w=>`<optgroup label="Finished, week ${w}">`+D.done.filter(g=>g[1]===w).map(g=>`<option value="${g[0]}">${g[2]}</option>`).join('')+'</optgroup>').join('');
 for(const i of['cd','co'])$(i).innerHTML=Object.keys(D.names).sort((a,b)=>D.names[a]<D.names[b]?-1:1).map(t=>`<option value="${t}">${D.names[t]}</option>`).join('');

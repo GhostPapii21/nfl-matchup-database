@@ -23,6 +23,9 @@ The snap-share filter was added after a first look at these same seasons (withou
 breakout result still needs fresh weeks. Neither pick was tested against book prices or closing lines. Not an input to any model
 or bet card.
 
+The page opens on a quick view: a four-line read, yards given up by position, and a map that shows only yards and rank. Tap a player
+for his full line, open a folded section for its numbers, or press Full detail for every label, the quarterback layer and every section.
+
 ## Who is drawn
 
 Latest depth chart, minus anyone off the active roster, out or doubtful. ESPN's live injury list is read next to the official report,
