@@ -1,6 +1,6 @@
-# Ghost6 health (2026-12-22T06:43:25Z)
+# Ghost6 health (2026-12-22T16:45:30Z)
 
-Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 9f98132671, target github_actions.
+Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 083c81facf, target github_actions.
 
 ## Games
 
@@ -14,7 +14,7 @@ Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 9f98132671, target github_actio
 
 - Lessons persisted 54, recall receipts 7107, applications 206, weeks graded [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (evidence `research/learning_memory/ledger.json`)
 - Lessons fully verified on all 14 fields: 0 of 54; missing: {'source_plays': 54, 'original_forecast': 54, 'recall_status': 38, 'source_game': 1, 'application_history': 2}
-- Ghost6 memory ok=True records={'continuity_marker': 38, 'external_evidence': 3, 'external_lesson': 52, 'lesson_version': 105, 'postgame_experience': 548, 'recall_receipt': 34}
+- Ghost6 memory ok=True records={'continuity_marker': 40, 'external_evidence': 3, 'external_lesson': 84, 'lesson_version': 107, 'postgame_experience': 582, 'recall_receipt': 68}
 
 ## Continuity
 
@@ -27,18 +27,18 @@ Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 9f98132671, target github_actio
 
 ## Stale data
 
-- `research/learning_memory/ledger.json` last commit 2026-12-13T14:37:40Z (208.1 h) STALE
-- `research/positional_memory_2026.json` last commit 2026-12-13T14:45:08Z (208.0 h) STALE
-- `data/historical/pbp_log/coverage.json` last commit 2026-12-22T05:29:59Z (1.2 h)
-- `dashboard/data` last commit 2026-12-22T03:33:09Z (3.2 h)
-- `data/odds_history` last commit 2026-12-12T19:01:50Z (227.7 h) STALE
+- `research/learning_memory/ledger.json` last commit 2026-12-13T14:37:40Z (218.1 h) STALE
+- `research/positional_memory_2026.json` last commit 2026-12-13T14:45:08Z (218.0 h) STALE
+- `data/historical/pbp_log/coverage.json` last commit 2026-12-22T12:59:53Z (3.8 h)
+- `dashboard/data` last commit 2026-12-22T13:41:29Z (3.1 h)
+- `data/odds_history` last commit 2026-12-12T19:01:50Z (237.7 h) STALE
 
 ## GraphQL probes
 
-- schemaVersion: ok (1.1 ms)
-- game: ok (1.9 ms)
-- relevantLessons: ok (230.8 ms)
-- learningStatus: ok (103.5 ms)
+- schemaVersion: ok (1.0 ms)
+- game: ok (1.7 ms)
+- relevantLessons: ok (217.0 ms)
+- learningStatus: ok (120.7 ms)
 
 ## Orphaned intelligence
 
