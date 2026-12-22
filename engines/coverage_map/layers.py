@@ -211,11 +211,12 @@ def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_
     return out
 
 
-def status(L: dict | None, season: int, week: int, lineup_date: str, why: str = "") -> list[list[str]]:
+def status(L: dict | None, season: int, week: int, lineup_date: str, why: str = "", live: str = "") -> list[list[str]]:
     """[layer, what it is, how current, what is missing] for the page, the brief and the packet."""
     v = json.loads(VERDICT.read_text()) if VERDICT.exists() else None
     out = [["Zones a defense gives up", "Measured", f"{season} season through week {week}", "nflverse play-by-play."],
-           ["Lineups", "Listed", f"Depth charts posted {lineup_date}", "Where each man lines up on a snap is not public, so spots are standard ones."]]
+           ["Lineups", "Listed", f"Depth charts posted {lineup_date}", (f"Injuries from ESPN's live list on {live} and the official report. " if live else
+                "ESPN's live injury list was down, so only the official report was used. ") + "Where each man lines up on a snap is not public, so spots are standard ones."]]
     if L is None:
         return out + [["Quarterback, routes and coverage", "Missing", "Not in this build", why]]
     rs = None if L["routes"] is None else int(L["q"].merge(L["routes"][L["routes"].route.isin(list(ROUTE))][["game_id", "play_id"]], on=["game_id", "play_id"]).season.max())

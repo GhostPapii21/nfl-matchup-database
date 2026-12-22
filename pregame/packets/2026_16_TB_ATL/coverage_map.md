@@ -1,6 +1,6 @@
 # 2026_16_TB_ATL: coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:17+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Atlanta Falcons defense vs Tampa Bay Buccaneers offense
 
@@ -49,6 +49,39 @@ Allowed per game: WR 153.4 yards (22), 12.4 catches (23); TE 50.2 yards (16), 5.
 
 The numbers pick: breakout Ted Hurst III; edge Emeka Egbuka.
 Personnel: 11 66%, 12 20%, 13 8%, 21 5%.
+
+### Baker Mayfield, last 7 games (measured)
+
+Games: 2026_15_NO_TB, 2026_14_TB_BAL, 2026_13_LAC_TB, 2026_12_CAR_TB, 2026_11_TB_DET, 2026_09_TB_CHI, 2026_07_TB_CAR. 147 of 226 for 1524 yards, 9 TD, 7 INT, 23 sacks, -0.03 EPA a dropback. Time to throw 2.82 seconds, completions -1.0 points against expected (Next Gen Stats, 6 games).
+Splits (FTN): blitzed -0.03 EPA on 51; not blitzed +0.08 EPA on 163; play action +0.04 EPA on 33; no play action +0.06 EPA on 181.
+
+| Where he throws | Share | Completions | Yards | TD | INT | EPA | ATL yards allowed a game | ATL rank |
+|---|---|---|---|---|---|---|---|---|
+| short right | 27% | 38 of 60 | 355 | 2 | 3 | -0.12 | 60.1 | 28 |
+| short left | 23% | 35 of 52 | 308 | 6 | 1 | +0.33 | 43.9 | 19 |
+| short middle | 12% | 23 of 28 | 231 | 1 | 1 | +0.36 | 28.1 | 4 |
+| behind the line left | 10% | 16 of 23 | 73 | 0 | 1 | -0.68 | 14.4 | 26 |
+| behind the line right | 8% | 14 of 19 | 119 | 0 | 0 | -0.02 | 17.1 | 30 |
+| intermediate right | 7% | 8 of 15 | 150 | 1 | 0 | +0.63 | 20.0 | 20 |
+| intermediate left | 5% | 8 of 12 | 165 | 0 | 1 | +0.52 | 18.0 | 17 |
+| intermediate middle | 3% | 3 of 7 | 60 | 0 | 0 | +0.22 | 10.3 | 8 |
+| behind the line middle | 1% | 1 of 3 | 5 | 0 | 0 | -0.30 | 2.1 | 26 |
+| deep right | 1% | 0 of 3 | 0 | 0 | 0 | -0.28 | 11.4 | 16 |
+| deep left | 1% | 0 of 2 | 0 | 0 | 0 | -0.43 | 4.8 | 5 |
+| deep middle | 1% | 1 of 2 | 58 | 0 | 0 | +1.56 | 12.7 | 27 |
+
+### Routes (measured, targeted routes only) and likely coverage (estimated)
+
+| Player | Routes thrown to him | Likely defenders |
+|---|---|---|
+| Jalen McMillan (X) | 2025, 15 targets: deep out 13% (2 for 37 yards), quick out 13% (1 for 28 yards), dig 13% (2 for 24 yards), screen 13% (2 for 18 yards) | C.J. Henderson (RCB) 25%, A.J. Terrell Jr. (LCB) 24%, Avieon Terrell (NB) 17% |
+| Ted Hurst III (Z) | none charted | C.J. Henderson (RCB) 27%, A.J. Terrell Jr. (LCB) 24%, Avieon Terrell (NB) 15% |
+| Emeka Egbuka (SLOT) | 2025, 127 targets: dig 15% (11 for 220 yards), deep out 15% (7 for 117 yards), go 13% (2 for 87 yards), hitch 13% (9 for 70 yards) | C.J. Henderson (RCB) 25%, A.J. Terrell Jr. (LCB) 22%, Avieon Terrell (NB) 15% |
+| Cade Otton (TE1) | 2025, 80 targets: hitch 32% (22 for 202 yards), quick out 30% (18 for 153 yards), drag 11% (5 for 37 yards), slant 9% (5 for 52 yards) | Xavier Watts (FS) 21%, Harold Perkins Jr. (RILB) 20%, Kendal Daniels (LILB) 16% |
+| Payne Durham (TE2) | 2025, 4 targets: quick out 50% (1 for 11 yards), drag 25% (0 for 0 yards), wheel 25% (0 for 0 yards) | Harold Perkins Jr. (RILB) 21%, Xavier Watts (FS) 20%, Kendal Daniels (LILB) 16% |
+| Bauer Sharp (TE3) | none charted | Harold Perkins Jr. (RILB) 21%, Xavier Watts (FS) 20%, Kendal Daniels (LILB) 17% |
+| Sean Tucker (RB1) | 2025, 11 targets: swing 45% (4 for 2 yards), wheel 18% (2 for 34 yards), screen 18% (2 for -2 yards), deep out 9% (0 for 0 yards) | Harold Perkins Jr. (RILB) 35%, Kendal Daniels (LILB) 28%, Xavier Watts (FS) 9% |
+| Josh Williams (RB2) | none charted | Harold Perkins Jr. (RILB) 36%, Kendal Daniels (LILB) 27%, Xavier Watts (FS) 9% |
 
 ### What the ATL defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -115,6 +148,39 @@ Allowed per game: WR 150.5 yards (18), 10.7 catches (16); TE 63.8 yards (26), 5.
 The numbers pick: breakout Zachariah Branch; edge Kyle Pitts Sr..
 Personnel: 11 56%, 12 32%, 13 11%.
 
+### Andy Dalton, last 4 games (measured)
+
+Games: 2026_15_ATL_WAS, 2026_14_ATL_CLE, 2026_13_DET_ATL, 2025_08_BUF_CAR. 1 of them from last season. 86 of 142 for 987 yards, 7 TD, 4 INT, 10 sacks, -0.08 EPA a dropback. Time to throw 2.74 seconds, completions -0.6 points against expected (Next Gen Stats, 4 games).
+Splits (FTN): blitzed +0.08 EPA on 33; not blitzed -0.21 EPA on 80; play action +0.17 EPA on 19; no play action -0.18 EPA on 94.
+
+| Where he throws | Share | Completions | Yards | TD | INT | EPA | TB yards allowed a game | TB rank |
+|---|---|---|---|---|---|---|---|---|
+| short right | 27% | 26 of 38 | 220 | 4 | 0 | +0.10 | 46.1 | 14 |
+| short left | 23% | 21 of 33 | 190 | 0 | 0 | +0.12 | 42.2 | 16 |
+| short middle | 15% | 15 of 21 | 163 | 0 | 1 | -0.06 | 37.5 | 16 |
+| intermediate right | 8% | 3 of 12 | 48 | 1 | 0 | -0.07 | 12.7 | 7 |
+| intermediate left | 8% | 6 of 11 | 125 | 1 | 1 | +0.33 | 34.0 | 32 |
+| behind the line right | 6% | 6 of 9 | 49 | 0 | 0 | -0.37 | 13.6 | 24 |
+| behind the line left | 4% | 3 of 5 | 11 | 0 | 1 | -1.52 | 10.5 | 9 |
+| deep left | 4% | 2 of 5 | 67 | 1 | 0 | +1.17 | 5.1 | 7 |
+| deep middle | 3% | 2 of 4 | 79 | 0 | 0 | +0.71 | 15.7 | 31 |
+| intermediate middle | 1% | 2 of 2 | 35 | 0 | 0 | +0.78 | 12.2 | 12 |
+| behind the line middle | 1% | 0 of 1 | 0 | 0 | 0 | -2.03 | 1.9 | 22 |
+| deep right | 1% | 0 of 1 | 0 | 0 | 1 | -3.27 | 8.3 | 9 |
+
+### Routes (measured, targeted routes only) and likely coverage (estimated)
+
+| Player | Routes thrown to him | Likely defenders |
+|---|---|---|
+| Jahan Dotson (X) | 2025 with PHI, 35 targets: deep out 17% (3 for 49 yards), go 17% (1 for 40 yards), quick out 14% (2 for 12 yards), post 11% (3 for 72 yards) | Jacob Parrish (RCB) 26%, Zyon McCollum (LCB) 23%, Keionte Scott (NB) 18% |
+| Drake London (Z) | 2025, 112 targets: hitch 26% (22 for 223 yards), slant 14% (9 for 138 yards), deep out 13% (9 for 134 yards), go 12% (6 for 175 yards) | Zyon McCollum (LCB) 24%, Jacob Parrish (RCB) 23%, Keionte Scott (NB) 17% |
+| Zachariah Branch (SLOT) | none charted | Jacob Parrish (RCB) 22%, Zyon McCollum (LCB) 20%, Keionte Scott (NB) 15% |
+| Kyle Pitts Sr. (TE1) | 2025, 116 targets: quick out 24% (24 for 165 yards), hitch 13% (13 for 93 yards), dig 10% (8 for 106 yards), screen 9% (8 for 26 yards) | Tykee Smith (SS) 21%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
+| Charlie Woerner (TE2) | 2025, 9 targets: quick out 33% (3 for 9 yards), hitch 22% (2 for 22 yards), drag 11% (1 for 14 yards), post 11% (1 for 8 yards) | Tykee Smith (SS) 20%, Alex Anzalone (LILB) 20%, Josiah Trotter (RILB) 17% |
+| Austin Hooper (TE3) | 2025 with NE, 26 targets: hitch 27% (6 for 51 yards), quick out 19% (4 for 32 yards), go 15% (3 for 78 yards), post 12% (3 for 36 yards) | Tykee Smith (SS) 21%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
+| Bijan Robinson (RB1) | 2025, 101 targets: swing 28% (22 for 288 yards), screen 25% (24 for 121 yards), quick out 17% (14 for 136 yards), hitch 13% (9 for 115 yards) | Alex Anzalone (LILB) 31%, Josiah Trotter (RILB) 26%, Tykee Smith (SS) 10% |
+| Brian Robinson Jr. (RB2) | 2025 with SF, 12 targets: swing 33% (3 for 7 yards), hitch 25% (2 for 8 yards), quick out 25% (1 for 4 yards), drag 17% (2 for 6 yards) | Alex Anzalone (LILB) 32%, Josiah Trotter (RILB) 25%, Tykee Smith (SS) 10% |
+
 ### What the TB defense's last 3 finished maps showed (weeks 13, 14, 15)
 
 Leaked well past normal more than once: no zone.
@@ -129,3 +195,13 @@ Leaked well past normal more than once: no zone.
 - Week 14 vs BAL: Derrick Henry ran for 26 yards, 23 fewer than the blocking and defenders allowed for. 53% of the runs faced eight or more in the box. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
+
+## What each layer is
+
+| Layer | Label | Current to | Notes |
+|---|---|---|---|
+| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
+| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
+| Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
+| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

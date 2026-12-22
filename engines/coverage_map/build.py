@@ -23,6 +23,8 @@ import pandas as pd
 
 from pregame.coverage_rates import NAME2AB, UA, _Table
 
+from pregame.sources import espn_injuries
+
 from . import brief as B
 from . import finished as F
 from . import layers as Y
@@ -67,6 +69,7 @@ def fetch(work: Path, season: int, sharp: bool = True) -> None:
         except OSError as e:                                      # the current season's route file is usually not posted
             (work / f"{k}.parquet").unlink(missing_ok=True)
             print(f"coverage map: {p} not available ({e})")
+    (work / "espn.json").write_text(json.dumps(espn_injuries()))      # never raises; its own status says when ESPN is down
     for k, p in SHARP_PAGES.items():
         _get(SHARP.format(p), work / f"sharp_{k}.html")
     subprocess.run([sys.executable, str(ROOT / "tools/refresh_sharp_public_2026.py"), "--out", str(work / "personnel.json")],
@@ -108,6 +111,44 @@ def depth_now(work: Path, roster: pd.DataFrame, inj: pd.DataFrame, back: set = f
     out = set(inj[inj.report_status.isin(OUT_STATUS)].gsis_id)
     d = d[d.gsis_id.isin((active - out) | back)]
     return d.sort_values(["team", "pos_grp", "pos_abb", "pos_rank"])
+
+
+def live_status(espn: dict, roster: pd.DataFrame, last_game: dict) -> tuple[set, set]:
+    """(out, cleared) player ids from ESPN's live list, which moves days before the official report does.
+
+    Out covers out, doubtful and injured reserve, but not a healthy scratch, whose tag is left over from the last game. Cleared is a player
+    ESPN has listed without a designation since his team last played, so last week's report no longer keeps him off the map."""
+    ids = {(t, P.norm(n)): i for t, n, i in zip(roster.team, roster.full_name, roster.gsis_id)}
+    out, cleared = set(), set()
+    for t, rows in (espn.get("teams") or {}).items():
+        for r in rows:
+            i = ids.get((t, P.norm(r["player"] or "")))
+            if i is None or "coach's decision" in (r.get("comment") or ""):
+                continue
+            if r["status"] in (*OUT_STATUS, "Injured Reserve"):
+                out.add(i)
+            elif r["status"] == "Active" and str(r.get("date") or "")[:10] > last_game.get(t, "9999"):
+                cleared.add(i)
+    return out, cleared - out
+
+
+def last_starters(pbp: pd.DataFrame, names: dict) -> dict:
+    """Who threw the most passes for each team in its last game."""
+    p = pbp[(pbp.season_type == "REG") & (pbp.pass_attempt == 1) & pbp.passer_player_id.notna()]
+    p = p[p.week == p.groupby("posteam").week.transform("max")]
+    n = p.groupby(["posteam", "passer_player_id"]).size().sort_values().reset_index()
+    return {t: names.get(i, i) for t, i in zip(n.posteam, n.passer_player_id)}
+
+
+def qb_notes(team: str, qb: str, before: str | None, listed, espn: dict) -> list[str]:
+    """Say when this week's quarterback is not last week's, or not the one on the schedule, with ESPN's latest line on him."""
+    other = lambda n: isinstance(n, str) and P.norm(n) != P.norm(qb)
+    why = ([f"{before} threw the most passes in their last game"] if other(before) else []) + ([f"the schedule file lists {listed}"] if other(listed) else [])
+    if not why:
+        return []
+    row = next((r for r in (espn.get("teams") or {}).get(team, []) if P.norm(r["player"] or "") == P.norm(qb)), {})
+    news = f" ESPN on {row['date'][:10]}: {row['comment'].strip()}" if row.get("comment") else ""
+    return [f"The map has {qb} at quarterback for {team}, but {' and '.join(why)}.{news}"]
 
 
 def id_map() -> dict:
@@ -240,9 +281,18 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
     now = ro[ro.week == ro.groupby("team").week.transform("max")]
     jersey = {k: int(v) for k, v in zip(now.gsis_id, now.jersey_number) if pd.notna(v)}
     inj = pd.read_parquet(work / "inj.parquet")
-    inj = inj[(inj.game_type == "REG") & (inj.week == inj.week.max())]
+    inj = inj[inj.game_type == "REG"]
+    inj = inj[inj.week == inj.groupby("team").week.transform("max")]      # Thursday teams post first, so each team keeps its own latest
+    espn = json.loads((work / "espn.json").read_text()) if (work / "espn.json").exists() else {}
+    sched = pd.read_csv(work / "games.csv", low_memory=False)
+    done = sched[(sched.season == season) & sched.home_score.notna()]
+    last_game = pd.concat([done.set_index("home_team").gameday, done.set_index("away_team").gameday]).groupby(level=0).max().to_dict()
+    live_out, cleared = live_status(espn, now, last_game)
+    stale = inj[inj.week < week].gsis_id
+    inj = inj[~(inj.gsis_id.isin(cleared) & inj.gsis_id.isin(stale))]
     plug = P.resolve(plug or {}, now)
-    depth = P.apply_out(depth_now(work, now, inj, plug["in"]), plug)
+    depth = depth_now(work, now, inj, plug["in"])
+    depth = P.apply_out(depth[~depth.gsis_id.isin(live_out - plug["in"])], plug)
     q = M.targets(pbp, pos)
     g = M.games_played(pbp)
     dz, dp, rec = M.defense_zones(q, g), M.defense_positions(q, g), M.receivers(q, M.offense_snaps(pd.read_parquet(work / "snaps.parquet"), id_map()))
@@ -287,12 +337,12 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
     except Exception as e:                                        # noqa: BLE001  the map stands without these layers, and says so
         L, cov, why = None, {}, f"{type(e).__name__}: {e}"[:200]
         print(f"coverage map: WARNING no QB, route or coverage layer ({why})")
-    layer = Y.status(L, season, int(q.week.max()), str(depth.dt.max())[:10], why)
-    for g_ in games:                                              # the schedule names a starter too; say when it disagrees with the lineup
+    layer = Y.status(L, season, int(q.week.max()), str(depth.dt.max())[:10], why, (espn.get("retrieved_utc") or "")[:10])
+    before = last_starters(pd.read_parquet(work / "pbp.parquet", columns=M.PBP_COLS + ["passer_player_id"]), dict(zip(ro.gsis_id, ro.full_name)))
+    for g_ in games:
         r = sched[sched.game_id == g_["id"]].iloc[0]
-        g_["qb_note"] = [f"The schedule lists {n} at quarterback for {t}, the lineup has {offenses[t]['players']['QB']['name']}."
-                         for t, n in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name))
-                         if isinstance(n, str) and "QB" in offenses[t]["players"] and P.norm(n) != P.norm(offenses[t]["players"]["QB"]["name"])]
+        g_["qb_note"] = [n for t, s in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name)) if "QB" in offenses[t]["players"]
+                         for n in qb_notes(t, offenses[t]["players"]["QB"]["name"], before.get(t), s, espn)]
     for o in [*offenses.values(), *defenses.values()]:
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):

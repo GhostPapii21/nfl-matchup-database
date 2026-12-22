@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from engines.coverage_map import build as B
 from engines.coverage_map import layers as Y
 from engines.coverage_map import model as M
 
@@ -57,3 +58,19 @@ def test_what_is_missing_is_labeled():
     rows = {r[0]: r for r in Y.status(_layers(_pbp()), 2026, 15, "2026-12-22")}
     assert rows["Receiver routes"][1] == "Missing"
     assert rows["Who covers whom"][1] == "Estimated"
+
+
+def test_live_list_beats_last_weeks_report_but_not_a_healthy_scratch():
+    ro = pd.DataFrame({"team": ["AAA"] * 4, "full_name": ["Al Out", "Bo Back", "Cy Scratch", "Di Old"], "gsis_id": ["a", "b", "c", "d"]})
+    row = lambda n, s, d, c="": {"player": n, "status": s, "date": d, "comment": c}
+    espn = {"teams": {"AAA": [row("Al Out Jr.", "Out", "2026-12-21T20:14Z"), row("Bo Back", "Active", "2026-12-21T17:00Z"),
+                              row("Cy Scratch", "Out", "2026-12-20T17:00Z", "Scratch (coach's decision) is inactive"), row("Di Old", "Active", "2026-12-19T17:00Z")]}}
+    assert B.live_status(espn, ro, {"AAA": "2026-12-20"}) == ({"a"}, {"b"})
+    assert B.live_status({}, ro, {}) == (set(), set())
+
+
+def test_a_quarterback_change_is_said_out_loud():
+    espn = {"teams": {"AAA": [{"player": "New Guy", "date": "2026-12-21T20:17Z", "comment": "Guy is slated to start."}]}}
+    assert B.qb_notes("AAA", "New Guy", "New Guy", float("nan"), espn) == []
+    n = B.qb_notes("AAA", "New Guy", "Old Guy", "New Guy", espn)[0]
+    assert "Old Guy threw the most" in n and "Guy is slated to start." in n and "schedule" not in n

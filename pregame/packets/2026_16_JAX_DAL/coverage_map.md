@@ -1,6 +1,8 @@
 # 2026_16_JAX_DAL: coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:17+00:00. Player spots are estimates. Matchup % is not a projection.
+
+The map has Quinn Ewers at quarterback for JAX, but the schedule file lists Trevor Lawrence. ESPN on 2026-12-21: Ewers completed 11 of 23 passes for 80 yards with an interception in Sunday's 16-10 win over the Texans.
 
 ## Dallas Cowboys defense vs Jacksonville Jaguars offense
 
@@ -49,6 +51,39 @@ Allowed per game: WR 160.7 yards (25), 11.8 catches (21); TE 49.1 yards (13), 5.
 
 The numbers pick: breakout Parker Washington; edge Jakobi Meyers.
 Personnel: 11 65%, 12 24%, 13 10%.
+
+### Quinn Ewers, last 5 games (measured)
+
+Games: 2026_15_JAX_HOU, 2025_18_MIA_NE, 2025_17_TB_MIA, 2025_16_CIN_MIA, 2025_07_MIA_CLE. 4 of them from last season. 66 of 106 for 702 yards, 3 TD, 4 INT, 9 sacks, -0.13 EPA a dropback. Time to throw 2.7 seconds, completions -0.5 points against expected (Next Gen Stats, 4 games).
+Splits (FTN): blitzed +0.26 EPA on 22; not blitzed -0.15 EPA on 69; play action +0.11 EPA on 35; no play action -0.15 EPA on 56.
+
+| Where he throws | Share | Completions | Yards | TD | INT | EPA | DAL yards allowed a game | DAL rank |
+|---|---|---|---|---|---|---|---|---|
+| short right | 22% | 16 of 23 | 153 | 0 | 0 | +0.03 | 62.2 | 29 |
+| short left | 21% | 13 of 22 | 116 | 1 | 1 | -0.20 | 48.9 | 28 |
+| short middle | 13% | 8 of 14 | 87 | 1 | 0 | +0.14 | 31.9 | 10 |
+| behind the line left | 10% | 11 of 11 | 84 | 0 | 0 | +0.27 | 10.9 | 13 |
+| behind the line right | 8% | 8 of 9 | 27 | 0 | 0 | -0.24 | 7.6 | 4 |
+| intermediate right | 7% | 2 of 7 | 41 | 0 | 0 | -0.07 | 29.4 | 29 |
+| intermediate left | 5% | 2 of 5 | 79 | 1 | 0 | +0.95 | 19.1 | 20 |
+| deep right | 5% | 0 of 5 | 0 | 0 | 2 | -1.69 | 11.4 | 15 |
+| intermediate middle | 4% | 3 of 4 | 61 | 0 | 1 | +0.09 | 15.6 | 19 |
+| behind the line middle | 3% | 2 of 3 | 14 | 0 | 0 | +0.29 | 0.1 | 6 |
+| deep middle | 2% | 0 of 2 | 0 | 0 | 0 | -0.58 | 1.9 | 8 |
+| deep left | 1% | 1 of 1 | 40 | 0 | 0 | +1.65 | 3.7 | 4 |
+
+### Routes (measured, targeted routes only) and likely coverage (estimated)
+
+| Player | Routes thrown to him | Likely defenders |
+|---|---|---|
+| Parker Washington (X) | 2025, 95 targets: dig 19% (12 for 239 yards), quick out 16% (11 for 169 yards), deep out 15% (8 for 105 yards), hitch 15% (9 for 79 yards) | Caleb Downs (NB) 24%, Cobie Durant (RCB) 22%, Joey Porter Jr. (LCB) 18% |
+| Brian Thomas Jr. (Z) | 2025, 90 targets: go 27% (8 for 223 yards), hitch 17% (10 for 118 yards), dig 13% (7 for 140 yards), deep out 11% (7 for 78 yards) | Caleb Downs (NB) 25%, Cobie Durant (RCB) 24%, Joey Porter Jr. (LCB) 18% |
+| Jakobi Meyers (SLOT) | 2025, 109 targets: hitch 22% (19 for 160 yards), quick out 19% (18 for 120 yards), dig 17% (11 for 190 yards), deep out 10% (5 for 45 yards) | Caleb Downs (NB) 24%, Cobie Durant (RCB) 22%, Joey Porter Jr. (LCB) 19% |
+| Brenton Strange (TE1) | 2025, 58 targets: drag 22% (10 for 82 yards), quick out 21% (9 for 104 yards), hitch 19% (10 for 102 yards), deep out 7% (3 for 70 yards) | Dee Winters (RILB) 19%, Malik Hooker (FS) 18%, Jalen Thompson (SS) 16% |
+| Nate Boerkircher (TE2) | none charted | Malik Hooker (FS) 20%, Dee Winters (RILB) 20%, Jalen Thompson (SS) 15% |
+| Tanner Koziol (TE3) | none charted | Dee Winters (RILB) 19%, Malik Hooker (FS) 17%, Jalen Thompson (SS) 17% |
+| Bhayshul Tuten (RB1) | 2025, 14 targets: hitch 36% (4 for 27 yards), quick out 29% (2 for 10 yards), swing 14% (2 for 2 yards), screen 7% (1 for 24 yards) | Dee Winters (RILB) 38%, Shemar James (LILB) 22%, Malik Hooker (FS) 9% |
+| J.K. Dobbins (RB2) | 2025 with DEN, 14 targets: swing 36% (4 for 13 yards), screen 36% (4 for 8 yards), quick out 14% (2 for 10 yards), drag 14% (1 for 6 yards) | Dee Winters (RILB) 38%, Shemar James (LILB) 21%, Malik Hooker (FS) 8% |
 
 ### What the DAL defense's last 3 finished maps showed (weeks 12, 13, 15)
 
@@ -106,11 +141,43 @@ Allowed per game: WR 169.7 yards (29), 13.0 catches (29); TE 33.6 yards (1), 4.1
 | George Pickens (WR) | X | +6% | deep right | 7% | 85.4 | 10.6 | 73% |
 | CeeDee Lamb (WR) | Z | +5% | deep right | 7% | 91.6 | 9.6 | 85% |
 | Ryan Flournoy (WR) | SLOT | +5% | behind the line left | 7% | 29.4 | 3.8 | 77% |
-| Brevyn Spann-Ford (TE) | TE2 | -17% | behind the line left | 8% | 19.2 | 2.2 | 80% |
+| Brevyn Spann-Ford (TE) | TE1 | -17% | behind the line left | 8% | 19.2 | 2.2 | 80% |
 | Javonte Williams (RB) | RB1 | -7% | behind the line left | 26% | 15.4 | 2.4 | 76% |
 
 The numbers pick: breakout Ryan Flournoy; edge George Pickens.
 Personnel: 11 69%, 12 16%, 21 8%.
+
+### Dak Prescott, last 7 games (measured)
+
+Games: 2026_15_DAL_LA, 2026_13_DAL_SEA, 2026_12_PHI_DAL, 2026_11_TEN_DAL, 2026_10_SF_DAL, 2026_09_DAL_IND, 2026_08_ARI_DAL. 148 of 224 for 1868 yards, 15 TD, 4 INT, 16 sacks, +0.18 EPA a dropback. Time to throw 2.86 seconds, completions +2.5 points against expected (Next Gen Stats, 7 games).
+Splits (FTN): blitzed +0.02 EPA on 70; not blitzed +0.29 EPA on 142; play action +0.32 EPA on 56; no play action +0.16 EPA on 156.
+
+| Where he throws | Share | Completions | Yards | TD | INT | EPA | JAX yards allowed a game | JAX rank |
+|---|---|---|---|---|---|---|---|---|
+| short right | 26% | 39 of 59 | 358 | 5 | 1 | +0.15 | 48.6 | 21 |
+| short left | 21% | 36 of 46 | 324 | 4 | 1 | +0.27 | 41.6 | 13 |
+| short middle | 11% | 16 of 25 | 135 | 2 | 0 | +0.24 | 31.2 | 8 |
+| behind the line left | 7% | 11 of 16 | 68 | 0 | 0 | +0.03 | 14.5 | 29 |
+| deep right | 7% | 5 of 16 | 188 | 2 | 1 | +0.43 | 18.1 | 25 |
+| behind the line right | 7% | 12 of 15 | 44 | 1 | 0 | +0.06 | 8.4 | 5 |
+| intermediate left | 6% | 8 of 14 | 242 | 1 | 0 | +0.83 | 18.0 | 17 |
+| intermediate middle | 6% | 10 of 13 | 234 | 0 | 0 | +0.92 | 10.7 | 9 |
+| intermediate right | 4% | 6 of 8 | 165 | 0 | 0 | +0.60 | 19.5 | 18 |
+| deep left | 4% | 3 of 8 | 98 | 0 | 1 | +0.54 | 12.0 | 21 |
+| behind the line middle | 1% | 2 of 3 | 12 | 0 | 0 | -0.34 | 0.1 | 4 |
+| deep middle | 0% | 0 of 1 | 0 | 0 | 0 | -0.41 | 10.4 | 24 |
+
+### Routes (measured, targeted routes only) and likely coverage (estimated)
+
+| Player | Routes thrown to him | Likely defenders |
+|---|---|---|
+| George Pickens (X) | 2025, 136 targets: hitch 22% (24 for 272 yards), slant 20% (20 for 293 yards), go 15% (8 for 244 yards), dig 13% (13 for 263 yards) | Travis Hunter (LCB) 26%, Montaric Brown (RCB) 22%, Jourdan Lewis (NB) 19% |
+| CeeDee Lamb (Z) | 2025, 115 targets: hitch 17% (12 for 116 yards), dig 16% (11 for 207 yards), quick out 16% (15 for 104 yards), go 15% (8 for 301 yards) | Travis Hunter (LCB) 23%, Montaric Brown (RCB) 21%, Jourdan Lewis (NB) 18% |
+| Ryan Flournoy (SLOT) | 2025, 56 targets: hitch 30% (12 for 89 yards), dig 9% (4 for 64 yards), deep out 9% (2 for 27 yards), corner 7% (2 for 38 yards) | Travis Hunter (LCB) 24%, Montaric Brown (RCB) 21%, Jourdan Lewis (NB) 18% |
+| Brevyn Spann-Ford (TE1) | 2025, 13 targets: quick out 31% (4 for 18 yards), go 23% (1 for 23 yards), dig 15% (2 for 11 yards), post 8% (1 for 31 yards) | Foyesade Oluokun (WLB) 23%, Ventrell Miller (MLB) 17%, Jessie Bates III (SS) 16% |
+| Luke Schoonmaker (TE2) | 2025, 23 targets: quick out 43% (8 for 50 yards), hitch 26% (5 for 68 yards), drag 9% (1 for 14 yards), corner 9% (0 for 0 yards) | Foyesade Oluokun (WLB) 18%, Jessie Bates III (SS) 18%, Antonio Johnson (FS) 17% |
+| James Mitchell (TE3) | 2025 with CAR, 3 targets: quick out 67% (2 for 20 yards), hitch 33% (1 for 8 yards) | Foyesade Oluokun (WLB) 19%, Jessie Bates III (SS) 17%, Antonio Johnson (FS) 17% |
+| Javonte Williams (RB1) | 2025, 51 targets: swing 31% (15 for 62 yards), hitch 24% (6 for 40 yards), screen 20% (6 for 15 yards), quick out 18% (7 for 13 yards) | Foyesade Oluokun (WLB) 34%, Ventrell Miller (MLB) 25%, Dennis Gardeck (SLB) 10% |
 
 ### What the JAX defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -126,3 +193,13 @@ Leaked well past normal more than once: no zone.
 - Week 13 vs CHI: CHI went at Travis Hunter: 2 of 6 for 56 yards, 1 TD. (PFR charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
+
+## What each layer is
+
+| Layer | Label | Current to | Notes |
+|---|---|---|---|
+| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
+| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
+| Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
+| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

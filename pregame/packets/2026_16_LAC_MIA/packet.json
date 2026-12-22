@@ -7947,9 +7947,44 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T11:35+00:00",
+  "pulled_utc": "2026-12-22T12:17+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "layers": [
+   [
+    "Zones a defense gives up",
+    "Measured",
+    "2026 season through week 15",
+    "nflverse play-by-play."
+   ],
+   [
+    "Lineups",
+    "Listed",
+    "Depth charts posted 2026-12-22",
+    "Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones."
+   ],
+   [
+    "Starting quarterback, last seven games",
+    "Measured",
+    "Through week 15",
+    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
+   ],
+   [
+    "Receiver routes",
+    "Measured",
+    "2025 season",
+    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
+   ],
+   [
+    "Who covers whom",
+    "Estimated",
+    "Through week 15",
+    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
+   ]
+  ],
+  "notes": [
+   "The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-20: Willis (groin) is officially listed as active for Sunday's game against the Packers."
+  ],
   "defenses": {
    "MIA": {
     "vs": "LAC",
@@ -8164,6 +8199,525 @@
        "seen_in": "Next Gen Stats"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Justin Herbert",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_SF_LAC",
+      "2026_14_LAC_LV",
+      "2026_13_LAC_TB",
+      "2026_11_NYJ_LAC",
+      "2026_10_LAC_BAL",
+      "2026_09_HOU_LAC",
+      "2026_08_LAC_LA"
+     ],
+     "z": {
+      "behind_left": [
+       17,
+       14,
+       71,
+       0,
+       0,
+       -0.1
+      ],
+      "behind_middle": [
+       3,
+       2,
+       8,
+       0,
+       0,
+       -0.32
+      ],
+      "behind_right": [
+       15,
+       11,
+       45,
+       0,
+       0,
+       -0.28
+      ],
+      "short_left": [
+       32,
+       25,
+       241,
+       2,
+       0,
+       0.39
+      ],
+      "short_middle": [
+       19,
+       15,
+       179,
+       1,
+       0,
+       0.55
+      ],
+      "short_right": [
+       62,
+       44,
+       427,
+       3,
+       3,
+       -0.02
+      ],
+      "intermediate_left": [
+       12,
+       5,
+       144,
+       2,
+       1,
+       0.26
+      ],
+      "intermediate_middle": [
+       7,
+       5,
+       111,
+       0,
+       0,
+       -0.11
+      ],
+      "intermediate_right": [
+       11,
+       3,
+       65,
+       0,
+       0,
+       0.0
+      ],
+      "deep_left": [
+       5,
+       1,
+       50,
+       0,
+       0,
+       0.56
+      ],
+      "deep_middle": [
+       3,
+       0,
+       0,
+       0,
+       2,
+       -0.95
+      ],
+      "deep_right": [
+       5,
+       3,
+       121,
+       0,
+       0,
+       0.42
+      ]
+     },
+     "att": 191,
+     "zoned": 191,
+     "cmp": 128,
+     "yds": 1462,
+     "int": 6,
+     "td": 8,
+     "sacks": 27,
+     "epa": -0.05,
+     "blitz": [
+      58,
+      0.06
+     ],
+     "calm": [
+      160,
+      -0.09
+     ],
+     "pa": [
+      38,
+      -0.27
+     ],
+     "nopa": [
+      180,
+      -0.01
+     ],
+     "ttt": 2.83,
+     "cpoe": -0.5,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Quentin Johnston": {
+      "spot": "X",
+      "routes": {
+       "n": 84,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "go",
+         13,
+         6,
+         214
+        ],
+        [
+         "hitch",
+         13,
+         9,
+         91
+        ],
+        [
+         "post",
+         10,
+         5,
+         79
+        ],
+        [
+         "quick out",
+         10,
+         7,
+         59
+        ],
+        [
+         "drag",
+         9,
+         7,
+         49
+        ],
+        [
+         "dig",
+         9,
+         3,
+         47
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jason Marshall Jr.": 27,
+       "JuJu Brents": 26,
+       "Jaylin Simpson": 11
+      }
+     },
+     "Derius Davis": {
+      "spot": "Z",
+      "routes": {
+       "n": 3,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         1,
+         1,
+         7
+        ],
+        [
+         "drag",
+         1,
+         1,
+         3
+        ],
+        [
+         "go",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jason Marshall Jr.": 29,
+       "JuJu Brents": 25,
+       "Jaylin Simpson": 11
+      }
+     },
+     "Ladd McConkey": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 106,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         22,
+         20,
+         204
+        ],
+        [
+         "dig",
+         13,
+         9,
+         146
+        ],
+        [
+         "slant",
+         13,
+         8,
+         106
+        ],
+        [
+         "drag",
+         13,
+         7,
+         77
+        ],
+        [
+         "quick out",
+         13,
+         9,
+         58
+        ],
+        [
+         "go",
+         8,
+         2,
+         52
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jason Marshall Jr.": 28,
+       "JuJu Brents": 25,
+       "Jaylin Simpson": 11
+      }
+     },
+     "David Njoku": {
+      "spot": "TE1",
+      "routes": {
+       "n": 47,
+       "season": 2025,
+       "with": "CLE",
+       "r": [
+        [
+         "hitch",
+         12,
+         11,
+         91
+        ],
+        [
+         "quick out",
+         8,
+         6,
+         28
+        ],
+        [
+         "drag",
+         6,
+         4,
+         37
+        ],
+        [
+         "slant",
+         6,
+         3,
+         25
+        ],
+        [
+         "screen",
+         4,
+         3,
+         26
+        ],
+        [
+         "go",
+         4,
+         1,
+         23
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jacob Rodriguez": 19,
+       "Michael Taaffe": 17,
+       "Zayne Anderson": 16
+      }
+     },
+     "Charlie Kolar": {
+      "spot": "TE2",
+      "routes": {
+       "n": 14,
+       "season": 2025,
+       "with": "BAL",
+       "r": [
+        [
+         "hitch",
+         4,
+         2,
+         22
+        ],
+        [
+         "post",
+         2,
+         2,
+         37
+        ],
+        [
+         "quick out",
+         2,
+         1,
+         23
+        ],
+        [
+         "go",
+         2,
+         1,
+         19
+        ],
+        [
+         "dig",
+         1,
+         1,
+         18
+        ],
+        [
+         "deep out",
+         1,
+         1,
+         10
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Zayne Anderson": 17,
+       "Jacob Rodriguez": 17,
+       "Michael Taaffe": 16
+      }
+     },
+     "Oronde Gadsden": {
+      "spot": "TE3",
+      "routes": {
+       "n": 69,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         17,
+         14,
+         132
+        ],
+        [
+         "quick out",
+         11,
+         10,
+         68
+        ],
+        [
+         "post",
+         8,
+         5,
+         90
+        ],
+        [
+         "deep out",
+         7,
+         2,
+         22
+        ],
+        [
+         "corner",
+         6,
+         5,
+         90
+        ],
+        [
+         "go",
+         5,
+         4,
+         119
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jacob Rodriguez": 17,
+       "Zayne Anderson": 17,
+       "Michael Taaffe": 16
+      }
+     },
+     "Omarion Hampton": {
+      "spot": "RB1",
+      "routes": {
+       "n": 35,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "screen",
+         10,
+         10,
+         48
+        ],
+        [
+         "quick out",
+         9,
+         7,
+         37
+        ],
+        [
+         "swing",
+         8,
+         7,
+         44
+        ],
+        [
+         "hitch",
+         6,
+         6,
+         58
+        ],
+        [
+         "drag",
+         2,
+         2,
+         5
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jacob Rodriguez": 31,
+       "Jordyn Brooks": 26,
+       "Willie Gay Jr.": 12
+      }
+     },
+     "Keaton Mitchell": {
+      "spot": "RB2",
+      "routes": {
+       "n": 12,
+       "season": 2025,
+       "with": "BAL",
+       "r": [
+        [
+         "screen",
+         5,
+         3,
+         29
+        ],
+        [
+         "quick out",
+         3,
+         3,
+         21
+        ],
+        [
+         "swing",
+         2,
+         1,
+         6
+        ],
+        [
+         "hitch",
+         1,
+         1,
+         7
+        ],
+        [
+         "drag",
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jacob Rodriguez": 30,
+       "Jordyn Brooks": 25,
+       "Willie Gay Jr.": 12
+      }
+     }
     }
    },
    "LAC": {
@@ -8245,7 +8799,7 @@
     "main_leaks": [
      "Cam Hart"
     ],
-    "breakout": "Ollie Gordon II",
+    "breakout": "Chris Bell",
     "edge": "Greg Dulcich",
     "recent": {
      "weeks": [
@@ -8433,6 +8987,281 @@
        "seen_in": "Next Gen Stats"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Malik Willis",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_MIA_GB",
+      "2026_09_DET_MIA",
+      "2026_08_NE_MIA",
+      "2026_07_MIA_NYJ",
+      "2026_05_CIN_MIA",
+      "2026_04_MIA_MIN",
+      "2026_03_KC_MIA"
+     ],
+     "z": {
+      "behind_left": [
+       15,
+       12,
+       45,
+       0,
+       0,
+       -0.22
+      ],
+      "behind_middle": [
+       5,
+       4,
+       -2,
+       0,
+       0,
+       -0.68
+      ],
+      "behind_right": [
+       10,
+       7,
+       43,
+       0,
+       1,
+       -0.32
+      ],
+      "short_left": [
+       30,
+       17,
+       209,
+       2,
+       1,
+       0.23
+      ],
+      "short_middle": [
+       19,
+       15,
+       184,
+       0,
+       0,
+       0.27
+      ],
+      "short_right": [
+       51,
+       33,
+       278,
+       2,
+       1,
+       0.04
+      ],
+      "intermediate_left": [
+       5,
+       2,
+       49,
+       0,
+       0,
+       0.22
+      ],
+      "intermediate_middle": [
+       1,
+       1,
+       23,
+       0,
+       0,
+       2.66
+      ],
+      "intermediate_right": [
+       13,
+       6,
+       119,
+       0,
+       0,
+       0.19
+      ],
+      "deep_left": [
+       11,
+       2,
+       73,
+       2,
+       1,
+       -0.07
+      ],
+      "deep_middle": [
+       6,
+       1,
+       42,
+       0,
+       1,
+       -0.45
+      ],
+      "deep_right": [
+       5,
+       1,
+       26,
+       0,
+       0,
+       -0.12
+      ]
+     },
+     "att": 171,
+     "zoned": 171,
+     "cmp": 101,
+     "yds": 1089,
+     "int": 5,
+     "td": 6,
+     "sacks": 19,
+     "epa": -0.11,
+     "blitz": [
+      61,
+      0.04
+     ],
+     "calm": [
+      110,
+      -0.19
+     ],
+     "pa": [
+      41,
+      -0.0
+     ],
+     "nopa": [
+      130,
+      -0.14
+     ],
+     "ttt": 3.1,
+     "cpoe": -1.4,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Kevin Coleman Jr.": {
+      "spot": "X",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Tarheeb Still": 27,
+       "Cam Hart": 24,
+       "Donte Jackson": 16
+      }
+     },
+     "Caleb Douglas": {
+      "spot": "Z",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Tarheeb Still": 27,
+       "Cam Hart": 23,
+       "Donte Jackson": 15
+      }
+     },
+     "Chris Bell": {
+      "spot": "SLOT",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Tarheeb Still": 26,
+       "Cam Hart": 21,
+       "Donte Jackson": 14
+      }
+     },
+     "Greg Dulcich": {
+      "spot": "TE1",
+      "routes": {
+       "n": 33,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         13,
+         11,
+         117
+        ],
+        [
+         "hitch",
+         5,
+         3,
+         27
+        ],
+        [
+         "screen",
+         3,
+         3,
+         31
+        ],
+        [
+         "slant",
+         3,
+         2,
+         27
+        ],
+        [
+         "drag",
+         2,
+         2,
+         33
+        ],
+        [
+         "wheel",
+         2,
+         1,
+         29
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Del'Shawn Phillips": 21,
+       "Derwin James Jr.": 17,
+       "Elijah Molden": 14
+      }
+     },
+     "Will Kacmarek": {
+      "spot": "TE2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Del'Shawn Phillips": 20,
+       "Derwin James Jr.": 18,
+       "Elijah Molden": 14
+      }
+     },
+     "Justin Joly": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {}
+     },
+     "Jaylen Wright": {
+      "spot": "RB1",
+      "routes": {
+       "n": 9,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "screen",
+         5,
+         3,
+         22
+        ],
+        [
+         "swing",
+         3,
+         1,
+         9
+        ],
+        [
+         "angle",
+         1,
+         1,
+         13
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Del'Shawn Phillips": 29,
+       "Troy Dye": 17,
+       "Tuli Tuipulotu": 13
+      }
+     },
+     "Kaytron Allen": {
+      "spot": "RB2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Del'Shawn Phillips": 31,
+       "Troy Dye": 16,
+       "Tuli Tuipulotu": 13
+      }
+     }
     }
    }
   }

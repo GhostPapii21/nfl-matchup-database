@@ -12858,9 +12858,42 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T11:35+00:00",
+  "pulled_utc": "2026-12-22T12:17+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "layers": [
+   [
+    "Zones a defense gives up",
+    "Measured",
+    "2026 season through week 15",
+    "nflverse play-by-play."
+   ],
+   [
+    "Lineups",
+    "Listed",
+    "Depth charts posted 2026-12-22",
+    "Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones."
+   ],
+   [
+    "Starting quarterback, last seven games",
+    "Measured",
+    "Through week 15",
+    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
+   ],
+   [
+    "Receiver routes",
+    "Measured",
+    "2025 season",
+    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
+   ],
+   [
+    "Who covers whom",
+    "Estimated",
+    "Through week 15",
+    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
+   ]
+  ],
+  "notes": [],
   "defenses": {
    "CHI": {
     "vs": "GB",
@@ -12979,6 +13012,16 @@
       {
        "week": 15,
        "off": "BUF",
+       "kind": "defender_attacked",
+       "text": "BUF went at Isaac Yiadom: 4 of 7 for 82 yards, 2 TD.",
+       "n": 7,
+       "player": "Isaac Yiadom",
+       "size": 82,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 15,
+       "off": "BUF",
        "kind": "run_over_expected",
        "text": "James Cook ran for 115 yards, 25 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box.",
        "n": 20,
@@ -13075,6 +13118,461 @@
        "seen_in": "Next Gen Stats"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Jordan Love",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_MIA_GB",
+      "2026_14_BUF_GB",
+      "2026_13_GB_NO",
+      "2026_12_GB_LA",
+      "2026_10_MIN_GB",
+      "2026_09_GB_NE",
+      "2026_08_CAR_GB"
+     ],
+     "z": {
+      "behind_left": [
+       11,
+       10,
+       48,
+       1,
+       0,
+       0.02
+      ],
+      "behind_middle": [
+       7,
+       4,
+       46,
+       0,
+       0,
+       -0.12
+      ],
+      "behind_right": [
+       22,
+       19,
+       86,
+       0,
+       0,
+       -0.17
+      ],
+      "short_left": [
+       51,
+       40,
+       402,
+       1,
+       0,
+       0.26
+      ],
+      "short_middle": [
+       36,
+       24,
+       256,
+       6,
+       0,
+       0.46
+      ],
+      "short_right": [
+       40,
+       27,
+       230,
+       2,
+       0,
+       0.04
+      ],
+      "intermediate_left": [
+       14,
+       7,
+       165,
+       2,
+       1,
+       0.38
+      ],
+      "intermediate_middle": [
+       5,
+       3,
+       64,
+       0,
+       1,
+       0.01
+      ],
+      "intermediate_right": [
+       14,
+       8,
+       200,
+       2,
+       1,
+       0.78
+      ],
+      "deep_left": [
+       4,
+       2,
+       100,
+       1,
+       0,
+       1.65
+      ],
+      "deep_middle": [
+       6,
+       3,
+       116,
+       1,
+       1,
+       0.61
+      ],
+      "deep_right": [
+       13,
+       5,
+       206,
+       0,
+       1,
+       0.32
+      ]
+     },
+     "att": 223,
+     "zoned": 223,
+     "cmp": 152,
+     "yds": 1919,
+     "int": 5,
+     "td": 16,
+     "sacks": 16,
+     "epa": 0.16,
+     "blitz": [
+      79,
+      0.4
+     ],
+     "calm": [
+      127,
+      -0.0
+     ],
+     "pa": [
+      39,
+      0.69
+     ],
+     "nopa": [
+      167,
+      0.03
+     ],
+     "ttt": 2.61,
+     "cpoe": 4.9,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Christian Watson": {
+      "spot": "X",
+      "routes": {
+       "n": 55,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "deep out",
+         11,
+         7,
+         94
+        ],
+        [
+         "post",
+         10,
+         7,
+         201
+        ],
+        [
+         "dig",
+         9,
+         6,
+         124
+        ],
+        [
+         "quick out",
+         9,
+         7,
+         42
+        ],
+        [
+         "go",
+         7,
+         1,
+         51
+        ],
+        [
+         "hitch",
+         4,
+         4,
+         29
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Malik Muhammad": 35,
+       "Jaylon Johnson": 32,
+       "Dillon Thieneman": 19
+      }
+     },
+     "Matthew Golden": {
+      "spot": "Z",
+      "routes": {
+       "n": 44,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         8,
+         6,
+         53
+        ],
+        [
+         "quick out",
+         7,
+         5,
+         31
+        ],
+        [
+         "go",
+         5,
+         3,
+         96
+        ],
+        [
+         "dig",
+         5,
+         2,
+         42
+        ],
+        [
+         "screen",
+         5,
+         5,
+         5
+        ],
+        [
+         "post",
+         4,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jaylon Johnson": 34,
+       "Malik Muhammad": 31,
+       "Dillon Thieneman": 20
+      }
+     },
+     "Savion Williams": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 10,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "drag",
+         3,
+         3,
+         17
+        ],
+        [
+         "screen",
+         3,
+         3,
+         12
+        ],
+        [
+         "swing",
+         2,
+         2,
+         10
+        ],
+        [
+         "corner",
+         1,
+         1,
+         33
+        ],
+        [
+         "hitch",
+         1,
+         1,
+         6
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Malik Muhammad": 32,
+       "Jaylon Johnson": 28,
+       "Dillon Thieneman": 18
+      }
+     },
+     "Jonnu Smith": {
+      "spot": "TE1",
+      "routes": {
+       "n": 54,
+       "season": 2025,
+       "with": "PIT",
+       "r": [
+        [
+         "quick out",
+         15,
+         13,
+         65
+        ],
+        [
+         "hitch",
+         13,
+         9,
+         70
+        ],
+        [
+         "screen",
+         13,
+         11,
+         47
+        ],
+        [
+         "drag",
+         3,
+         3,
+         13
+        ],
+        [
+         "corner",
+         3,
+         0,
+         0
+        ],
+        [
+         "dig",
+         2,
+         1,
+         21
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Dillon Thieneman": 33,
+       "T.J. Edwards": 18,
+       "Jaylon Johnson": 14
+      }
+     },
+     "Mark Redman": {
+      "spot": "TE2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Dillon Thieneman": 35,
+       "T.J. Edwards": 16,
+       "Jaylon Johnson": 15
+      }
+     },
+     "Tanner Arkin": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {}
+     },
+     "Josh Jacobs": {
+      "spot": "RB1",
+      "routes": {
+       "n": 43,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "swing",
+         16,
+         14,
+         115
+        ],
+        [
+         "quick out",
+         13,
+         9,
+         42
+        ],
+        [
+         "screen",
+         5,
+         5,
+         46
+        ],
+        [
+         "hitch",
+         5,
+         4,
+         26
+        ],
+        [
+         "drag",
+         2,
+         2,
+         35
+        ],
+        [
+         "wheel",
+         1,
+         1,
+         14
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "T.J. Edwards": 31,
+       "D'Marco Jackson": 21,
+       "Dillon Thieneman": 15
+      }
+     },
+     "Chris Brooks": {
+      "spot": "RB2",
+      "routes": {
+       "n": 17,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         8,
+         6,
+         47
+        ],
+        [
+         "screen",
+         3,
+         3,
+         13
+        ],
+        [
+         "swing",
+         2,
+         2,
+         22
+        ],
+        [
+         "hitch",
+         1,
+         1,
+         5
+        ],
+        [
+         "drag",
+         1,
+         1,
+         4
+        ],
+        [
+         "corner",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "T.J. Edwards": 31,
+       "D'Marco Jackson": 22,
+       "Noah Sewell": 16
+      }
+     }
     }
    },
    "GB": {
@@ -13256,6 +13754,429 @@
        "seen_in": "Next Gen Stats"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Caleb Williams",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_CHI_BUF",
+      "2026_14_CHI_MIA",
+      "2026_13_JAX_CHI",
+      "2026_12_CHI_DET",
+      "2026_11_NO_CHI",
+      "2026_09_TB_CHI",
+      "2026_08_CHI_SEA"
+     ],
+     "z": {
+      "behind_left": [
+       23,
+       18,
+       114,
+       0,
+       0,
+       -0.1
+      ],
+      "behind_middle": [
+       6,
+       4,
+       28,
+       1,
+       0,
+       -0.0
+      ],
+      "behind_right": [
+       18,
+       15,
+       146,
+       1,
+       0,
+       0.05
+      ],
+      "short_left": [
+       32,
+       19,
+       191,
+       1,
+       1,
+       -0.11
+      ],
+      "short_middle": [
+       33,
+       23,
+       274,
+       1,
+       2,
+       0.02
+      ],
+      "short_right": [
+       51,
+       38,
+       368,
+       4,
+       0,
+       0.29
+      ],
+      "intermediate_left": [
+       17,
+       10,
+       221,
+       0,
+       1,
+       0.5
+      ],
+      "intermediate_middle": [
+       9,
+       5,
+       111,
+       0,
+       0,
+       0.45
+      ],
+      "intermediate_right": [
+       19,
+       7,
+       145,
+       0,
+       2,
+       -0.19
+      ],
+      "deep_left": [
+       8,
+       2,
+       79,
+       0,
+       0,
+       0.19
+      ],
+      "deep_middle": [
+       8,
+       0,
+       0,
+       0,
+       0,
+       -0.79
+      ],
+      "deep_right": [
+       9,
+       6,
+       222,
+       5,
+       0,
+       1.99
+      ]
+     },
+     "att": 233,
+     "zoned": 233,
+     "cmp": 147,
+     "yds": 1899,
+     "int": 6,
+     "td": 13,
+     "sacks": 15,
+     "epa": 0.05,
+     "blitz": [
+      89,
+      -0.15
+     ],
+     "calm": [
+      159,
+      0.16
+     ],
+     "pa": [
+      68,
+      0.11
+     ],
+     "nopa": [
+      180,
+      0.03
+     ],
+     "ttt": 3.34,
+     "cpoe": -1.5,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Kalif Raymond": {
+      "spot": "X",
+      "routes": {
+       "n": 30,
+       "season": 2025,
+       "with": "DET",
+       "r": [
+        [
+         "hitch",
+         8,
+         6,
+         57
+        ],
+        [
+         "screen",
+         6,
+         6,
+         49
+        ],
+        [
+         "drag",
+         5,
+         4,
+         63
+        ],
+        [
+         "dig",
+         4,
+         3,
+         35
+        ],
+        [
+         "quick out",
+         3,
+         1,
+         6
+        ],
+        [
+         "go",
+         1,
+         1,
+         30
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Keisean Nixon": 29,
+       "Javon Bullard": 19,
+       "Carrington Valentine": 13
+      }
+     },
+     "Rome Odunze": {
+      "spot": "Z",
+      "routes": {
+       "n": 88,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "deep out",
+         18,
+         4,
+         59
+        ],
+        [
+         "dig",
+         12,
+         6,
+         132
+        ],
+        [
+         "drag",
+         10,
+         6,
+         93
+        ],
+        [
+         "hitch",
+         10,
+         7,
+         89
+        ],
+        [
+         "quick out",
+         10,
+         9,
+         89
+        ],
+        [
+         "post",
+         9,
+         4,
+         55
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Keisean Nixon": 33,
+       "Javon Bullard": 21,
+       "Carrington Valentine": 13
+      }
+     },
+     "Luther Burden III": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 60,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "screen",
+         15,
+         15,
+         83
+        ],
+        [
+         "hitch",
+         13,
+         8,
+         149
+        ],
+        [
+         "quick out",
+         9,
+         7,
+         87
+        ],
+        [
+         "drag",
+         8,
+         6,
+         54
+        ],
+        [
+         "post",
+         6,
+         4,
+         91
+        ],
+        [
+         "slant",
+         4,
+         3,
+         37
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Keisean Nixon": 28,
+       "Javon Bullard": 18,
+       "Carrington Valentine": 12
+      }
+     },
+     "Sam Roush": {
+      "spot": "TE1",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Isaiah McDuffie": 18,
+       "Zaire Franklin": 17,
+       "Evan Williams": 17
+      }
+     },
+     "Hayden Large": {
+      "spot": "TE2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Isaiah McDuffie": 18,
+       "Evan Williams": 17,
+       "Zaire Franklin": 17
+      }
+     },
+     "Qadir Ismail": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Isaiah McDuffie": 18,
+       "Evan Williams": 17,
+       "Zaire Franklin": 17
+      }
+     },
+     "D'Andre Swift": {
+      "spot": "RB1",
+      "routes": {
+       "n": 48,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         16,
+         8,
+         99
+        ],
+        [
+         "screen",
+         12,
+         12,
+         77
+        ],
+        [
+         "swing",
+         9,
+         5,
+         59
+        ],
+        [
+         "hitch",
+         3,
+         2,
+         15
+        ],
+        [
+         "drag",
+         3,
+         3,
+         11
+        ],
+        [
+         "angle",
+         2,
+         2,
+         18
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Isaiah McDuffie": 31,
+       "Zaire Franklin": 28,
+       "Lukas Van Ness": 8
+      }
+     },
+     "Kyle Monangai": {
+      "spot": "RB2",
+      "routes": {
+       "n": 30,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         8,
+         4,
+         23
+        ],
+        [
+         "screen",
+         7,
+         4,
+         47
+        ],
+        [
+         "swing",
+         5,
+         5,
+         60
+        ],
+        [
+         "hitch",
+         5,
+         3,
+         25
+        ],
+        [
+         "angle",
+         4,
+         2,
+         9
+        ],
+        [
+         "dig",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Isaiah McDuffie": 30,
+       "Zaire Franklin": 28,
+       "Lukas Van Ness": 8
+      }
+     }
     }
    }
   }

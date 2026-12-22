@@ -9996,9 +9996,42 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T11:35+00:00",
+  "pulled_utc": "2026-12-22T12:17+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "layers": [
+   [
+    "Zones a defense gives up",
+    "Measured",
+    "2026 season through week 15",
+    "nflverse play-by-play."
+   ],
+   [
+    "Lineups",
+    "Listed",
+    "Depth charts posted 2026-12-22",
+    "Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones."
+   ],
+   [
+    "Starting quarterback, last seven games",
+    "Measured",
+    "Through week 15",
+    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
+   ],
+   [
+    "Receiver routes",
+    "Measured",
+    "2025 season",
+    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
+   ],
+   [
+    "Who covers whom",
+    "Estimated",
+    "Through week 15",
+    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
+   ]
+  ],
+  "notes": [],
   "defenses": {
    "IND": {
     "vs": "CIN",
@@ -10180,6 +10213,501 @@
        "seen_in": "FTN charting"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Joe Burrow",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_CIN_CAR",
+      "2026_14_KC_CIN",
+      "2026_13_CIN_CLE",
+      "2026_12_NO_CIN",
+      "2026_11_CIN_WAS",
+      "2026_10_PIT_CIN",
+      "2026_09_CIN_ATL"
+     ],
+     "z": {
+      "behind_left": [
+       15,
+       11,
+       59,
+       0,
+       0,
+       -0.08
+      ],
+      "behind_middle": [
+       4,
+       3,
+       12,
+       0,
+       0,
+       0.04
+      ],
+      "behind_right": [
+       20,
+       18,
+       97,
+       0,
+       0,
+       -0.06
+      ],
+      "short_left": [
+       50,
+       34,
+       296,
+       2,
+       0,
+       0.12
+      ],
+      "short_middle": [
+       48,
+       39,
+       436,
+       2,
+       0,
+       0.53
+      ],
+      "short_right": [
+       64,
+       39,
+       390,
+       3,
+       0,
+       0.11
+      ],
+      "intermediate_left": [
+       6,
+       2,
+       59,
+       0,
+       0,
+       -0.03
+      ],
+      "intermediate_middle": [
+       3,
+       3,
+       51,
+       1,
+       0,
+       2.16
+      ],
+      "intermediate_right": [
+       18,
+       6,
+       139,
+       0,
+       2,
+       -0.38
+      ],
+      "deep_left": [
+       9,
+       6,
+       225,
+       3,
+       0,
+       1.87
+      ],
+      "deep_middle": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       -0.86
+      ],
+      "deep_right": [
+       5,
+       3,
+       137,
+       1,
+       0,
+       1.7
+      ]
+     },
+     "att": 244,
+     "zoned": 244,
+     "cmp": 164,
+     "yds": 1901,
+     "int": 2,
+     "td": 12,
+     "sacks": 16,
+     "epa": 0.15,
+     "blitz": [
+      67,
+      0.22
+     ],
+     "calm": [
+      155,
+      0.15
+     ],
+     "pa": [
+      26,
+      0.13
+     ],
+     "nopa": [
+      196,
+      0.17
+     ],
+     "ttt": 2.86,
+     "cpoe": 1.9,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Andrei Iosivas": {
+      "spot": "X",
+      "routes": {
+       "n": 57,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         12,
+         7,
+         50
+        ],
+        [
+         "dig",
+         10,
+         7,
+         129
+        ],
+        [
+         "slant",
+         8,
+         4,
+         33
+        ],
+        [
+         "drag",
+         6,
+         4,
+         23
+        ],
+        [
+         "post",
+         5,
+         3,
+         76
+        ],
+        [
+         "quick out",
+         5,
+         3,
+         41
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Justin Walley": 30,
+       "Charvarius Ward": 27,
+       "A.J. Haulcy": 11
+      }
+     },
+     "Tee Higgins": {
+      "spot": "Z",
+      "routes": {
+       "n": 97,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "go",
+         27,
+         12,
+         347
+        ],
+        [
+         "hitch",
+         20,
+         15,
+         125
+        ],
+        [
+         "dig",
+         15,
+         11,
+         140
+        ],
+        [
+         "deep out",
+         8,
+         5,
+         72
+        ],
+        [
+         "slant",
+         7,
+         5,
+         53
+        ],
+        [
+         "post",
+         6,
+         3,
+         56
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Justin Walley": 30,
+       "Charvarius Ward": 29,
+       "A.J. Haulcy": 10
+      }
+     },
+     "Ja'Marr Chase": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 183,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "deep out",
+         28,
+         18,
+         224
+        ],
+        [
+         "hitch",
+         28,
+         19,
+         211
+        ],
+        [
+         "screen",
+         22,
+         19,
+         110
+        ],
+        [
+         "drag",
+         20,
+         17,
+         126
+        ],
+        [
+         "go",
+         18,
+         5,
+         172
+        ],
+        [
+         "quick out",
+         18,
+         14,
+         118
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Justin Walley": 28,
+       "Charvarius Ward": 26,
+       "Bryce Boettcher": 10
+      }
+     },
+     "Mike Gesicki": {
+      "spot": "TE1",
+      "routes": {
+       "n": 42,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         10,
+         9,
+         69
+        ],
+        [
+         "post",
+         8,
+         6,
+         98
+        ],
+        [
+         "quick out",
+         6,
+         5,
+         37
+        ],
+        [
+         "deep out",
+         5,
+         3,
+         40
+        ],
+        [
+         "corner",
+         4,
+         2,
+         29
+        ],
+        [
+         "dig",
+         4,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "A.J. Haulcy": 20,
+       "Bryce Boettcher": 19,
+       "Cam Bynum": 17
+      }
+     },
+     "Drew Sample": {
+      "spot": "TE2",
+      "routes": {
+       "n": 19,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         12,
+         8,
+         34
+        ],
+        [
+         "hitch",
+         4,
+         4,
+         34
+        ],
+        [
+         "drag",
+         2,
+         2,
+         32
+        ],
+        [
+         "swing",
+         1,
+         1,
+         6
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Bryce Boettcher": 24,
+       "Austin Ajiake": 21,
+       "A.J. Haulcy": 17
+      }
+     },
+     "Jack Endries": {
+      "spot": "TE3",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Bryce Boettcher": 22,
+       "Austin Ajiake": 20,
+       "A.J. Haulcy": 17
+      }
+     },
+     "Chase Brown": {
+      "spot": "RB1",
+      "routes": {
+       "n": 88,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         22,
+         15,
+         121
+        ],
+        [
+         "swing",
+         21,
+         18,
+         58
+        ],
+        [
+         "quick out",
+         20,
+         18,
+         91
+        ],
+        [
+         "screen",
+         11,
+         10,
+         49
+        ],
+        [
+         "angle",
+         4,
+         4,
+         39
+        ],
+        [
+         "drag",
+         4,
+         1,
+         8
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Bryce Boettcher": 37,
+       "Austin Ajiake": 31,
+       "A.J. Haulcy": 8
+      }
+     },
+     "Samaje Perine": {
+      "spot": "RB2",
+      "routes": {
+       "n": 21,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "swing",
+         9,
+         6,
+         25
+        ],
+        [
+         "hitch",
+         5,
+         5,
+         40
+        ],
+        [
+         "screen",
+         4,
+         4,
+         10
+        ],
+        [
+         "angle",
+         1,
+         1,
+         7
+        ],
+        [
+         "drag",
+         1,
+         1,
+         5
+        ],
+        [
+         "quick out",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Bryce Boettcher": 35,
+       "Austin Ajiake": 32,
+       "Justin Walley": 9
+      }
+     }
     }
    },
    "CIN": {
@@ -10352,6 +10880,397 @@
        "seen_in": "FTN charting"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Anthony Richardson Sr.",
+     "games": 3,
+     "old": 0,
+     "ids": [
+      "2026_15_IND_TEN",
+      "2026_14_IND_PHI",
+      "2026_12_NYG_IND"
+     ],
+     "z": {
+      "behind_left": [
+       7,
+       6,
+       73,
+       0,
+       0,
+       0.28
+      ],
+      "behind_middle": [
+       1,
+       1,
+       -8,
+       0,
+       0,
+       -1.05
+      ],
+      "behind_right": [
+       8,
+       6,
+       31,
+       1,
+       0,
+       0.2
+      ],
+      "short_left": [
+       21,
+       10,
+       67,
+       1,
+       1,
+       -0.33
+      ],
+      "short_middle": [
+       12,
+       10,
+       102,
+       0,
+       0,
+       -0.12
+      ],
+      "short_right": [
+       21,
+       13,
+       129,
+       0,
+       0,
+       0.25
+      ],
+      "intermediate_left": [
+       8,
+       2,
+       41,
+       0,
+       0,
+       -0.11
+      ],
+      "intermediate_middle": [
+       2,
+       1,
+       16,
+       0,
+       0,
+       0.17
+      ],
+      "intermediate_right": [
+       3,
+       0,
+       0,
+       0,
+       0,
+       -0.88
+      ],
+      "deep_left": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       -0.09
+      ],
+      "deep_middle": [
+       2,
+       1,
+       61,
+       0,
+       0,
+       1.16
+      ],
+      "deep_right": [
+       2,
+       1,
+       41,
+       1,
+       0,
+       1.49
+      ]
+     },
+     "att": 88,
+     "zoned": 88,
+     "cmp": 51,
+     "yds": 553,
+     "int": 1,
+     "td": 3,
+     "sacks": 4,
+     "epa": -0.02,
+     "blitz": [
+      17,
+      0.53
+     ],
+     "calm": [
+      41,
+      -0.07
+     ],
+     "pa": [
+      17,
+      0.01
+     ],
+     "nopa": [
+      41,
+      0.15
+     ],
+     "ttt": 2.96,
+     "cpoe": -5.2,
+     "ngs_g": 3
+    },
+    "receivers": {
+     "Laquon Treadwell": {
+      "spot": "X",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Dax Hill": 24,
+       "Josh Newton": 23,
+       "DJ Turner II": 19
+      }
+     },
+     "Ashton Dulin": {
+      "spot": "Z",
+      "routes": {
+       "n": 10,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "go",
+         3,
+         1,
+         35
+        ],
+        [
+         "slant",
+         1,
+         1,
+         48
+        ],
+        [
+         "post",
+         1,
+         1,
+         20
+        ],
+        [
+         "quick out",
+         1,
+         1,
+         11
+        ],
+        [
+         "deep out",
+         1,
+         0,
+         0
+        ],
+        [
+         "hitch",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Josh Newton": 24,
+       "Dax Hill": 23,
+       "DJ Turner II": 17
+      }
+     },
+     "Anthony Gould": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 2,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         1,
+         1,
+         3
+        ],
+        [
+         "drag",
+         1,
+         1,
+         3
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Dax Hill": 22,
+       "Josh Newton": 22,
+       "DJ Turner II": 18
+      }
+     },
+     "Tyler Warren": {
+      "spot": "TE1",
+      "routes": {
+       "n": 111,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         32,
+         24,
+         213
+        ],
+        [
+         "hitch",
+         18,
+         12,
+         81
+        ],
+        [
+         "corner",
+         14,
+         6,
+         150
+        ],
+        [
+         "screen",
+         10,
+         9,
+         106
+        ],
+        [
+         "drag",
+         10,
+         9,
+         66
+        ],
+        [
+         "deep out",
+         8,
+         4,
+         48
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jordan Battle": 19,
+       "Demetrius Knight Jr.": 17,
+       "Barrett Carter": 16
+      }
+     },
+     "Pharaoh Brown": {
+      "spot": "TE2",
+      "routes": {
+       "n": 2,
+       "season": 2025,
+       "with": "ARI",
+       "r": [
+        [
+         "quick out",
+         2,
+         2,
+         1
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Jordan Battle": 19,
+       "Demetrius Knight Jr.": 18,
+       "Barrett Carter": 17
+      }
+     },
+     "Harrison Bryant": {
+      "spot": "TE3",
+      "routes": {
+       "n": 6,
+       "season": 2025,
+       "with": "HOU",
+       "r": [
+        [
+         "quick out",
+         2,
+         1,
+         5
+        ],
+        [
+         "go",
+         2,
+         0,
+         0
+        ],
+        [
+         "drag",
+         1,
+         1,
+         2
+        ],
+        [
+         "corner",
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {}
+     },
+     "Jonathan Taylor": {
+      "spot": "RB1",
+      "routes": {
+       "n": 55,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         19,
+         15,
+         93
+        ],
+        [
+         "swing",
+         12,
+         11,
+         99
+        ],
+        [
+         "screen",
+         11,
+         10,
+         86
+        ],
+        [
+         "hitch",
+         6,
+         5,
+         48
+        ],
+        [
+         "angle",
+         4,
+         3,
+         14
+        ],
+        [
+         "drag",
+         2,
+         2,
+         38
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Demetrius Knight Jr.": 29,
+       "Barrett Carter": 22,
+       "Swayze Bozeman": 17
+      }
+     },
+     "Seth McGowan": {
+      "spot": "RB2",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Demetrius Knight Jr.": 28,
+       "Barrett Carter": 24,
+       "Swayze Bozeman": 15
+      }
+     }
     }
    }
   }

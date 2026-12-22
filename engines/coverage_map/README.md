@@ -23,6 +23,12 @@ The snap-share filter was added after a first look at these same seasons (withou
 breakout result still needs fresh weeks. Neither pick was tested against book prices or closing lines. Not an input to any model
 or bet card.
 
+## Who is drawn
+
+Latest depth chart, minus anyone off the active roster, out or doubtful. ESPN's live injury list is read next to the official report,
+because the official one posts days later (it still had Mason Rudolph starting after he was ruled out). A quarterback who did not
+throw the most passes in his team's last game is called out with ESPN's latest line on him.
+
 ## Quarterback, routes and who covers whom
 
 `layers.py` puts these on every matchup, and the page, `coverage_map.md` and `packet.json` all carry them with a table of what each

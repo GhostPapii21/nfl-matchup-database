@@ -14728,9 +14728,42 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T11:35+00:00",
+  "pulled_utc": "2026-12-22T12:17+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+  "layers": [
+   [
+    "Zones a defense gives up",
+    "Measured",
+    "2026 season through week 15",
+    "nflverse play-by-play."
+   ],
+   [
+    "Lineups",
+    "Listed",
+    "Depth charts posted 2026-12-22",
+    "Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones."
+   ],
+   [
+    "Starting quarterback, last seven games",
+    "Measured",
+    "Through week 15",
+    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
+   ],
+   [
+    "Receiver routes",
+    "Measured",
+    "2025 season",
+    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
+   ],
+   [
+    "Who covers whom",
+    "Estimated",
+    "Through week 15",
+    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
+   ]
+  ],
+  "notes": [],
   "defenses": {
    "DEN": {
     "vs": "BUF",
@@ -14912,6 +14945,547 @@
        "seen_in": "FTN charting"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Josh Allen",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_CHI_BUF",
+      "2026_14_BUF_GB",
+      "2026_13_BUF_NE",
+      "2026_12_KC_BUF",
+      "2026_11_MIA_BUF",
+      "2026_10_BUF_NYJ",
+      "2026_09_BUF_MIN"
+     ],
+     "z": {
+      "behind_left": [
+       20,
+       17,
+       174,
+       1,
+       0,
+       0.51
+      ],
+      "behind_right": [
+       19,
+       14,
+       69,
+       0,
+       0,
+       -0.09
+      ],
+      "short_left": [
+       38,
+       25,
+       271,
+       4,
+       1,
+       0.19
+      ],
+      "short_middle": [
+       33,
+       24,
+       222,
+       2,
+       1,
+       0.25
+      ],
+      "short_right": [
+       51,
+       36,
+       333,
+       2,
+       2,
+       0.14
+      ],
+      "intermediate_left": [
+       6,
+       1,
+       15,
+       0,
+       0,
+       -0.13
+      ],
+      "intermediate_middle": [
+       8,
+       6,
+       182,
+       2,
+       2,
+       1.1
+      ],
+      "intermediate_right": [
+       12,
+       4,
+       142,
+       0,
+       0,
+       0.32
+      ],
+      "deep_left": [
+       8,
+       1,
+       36,
+       0,
+       2,
+       -0.44
+      ],
+      "deep_middle": [
+       6,
+       2,
+       78,
+       1,
+       1,
+       0.03
+      ],
+      "deep_right": [
+       10,
+       2,
+       57,
+       1,
+       0,
+       -0.09
+      ]
+     },
+     "att": 211,
+     "zoned": 211,
+     "cmp": 132,
+     "yds": 1579,
+     "int": 9,
+     "td": 13,
+     "sacks": 13,
+     "epa": 0.1,
+     "blitz": [
+      66,
+      -0.22
+     ],
+     "calm": [
+      158,
+      0.23
+     ],
+     "pa": [
+      46,
+      0.18
+     ],
+     "nopa": [
+      178,
+      0.08
+     ],
+     "ttt": 2.89,
+     "cpoe": -3.4,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "DJ Moore": {
+      "spot": "X",
+      "routes": {
+       "n": 84,
+       "season": 2025,
+       "with": "CHI",
+       "r": [
+        [
+         "screen",
+         13,
+         8,
+         43
+        ],
+        [
+         "hitch",
+         12,
+         7,
+         98
+        ],
+        [
+         "post",
+         11,
+         5,
+         131
+        ],
+        [
+         "dig",
+         11,
+         6,
+         99
+        ],
+        [
+         "deep out",
+         9,
+         6,
+         101
+        ],
+        [
+         "slant",
+         7,
+         5,
+         30
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Riley Moss": 24,
+       "Pat Surtain II": 21,
+       "Ja'Quan McMillian": 20
+      }
+     },
+     "Keon Coleman": {
+      "spot": "Z",
+      "routes": {
+       "n": 59,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "go",
+         11,
+         3,
+         69
+        ],
+        [
+         "slant",
+         11,
+         10,
+         58
+        ],
+        [
+         "dig",
+         9,
+         7,
+         112
+        ],
+        [
+         "hitch",
+         9,
+         6,
+         46
+        ],
+        [
+         "deep out",
+         5,
+         5,
+         72
+        ],
+        [
+         "quick out",
+         4,
+         4,
+         30
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Riley Moss": 25,
+       "Ja'Quan McMillian": 21,
+       "Pat Surtain II": 20
+      }
+     },
+     "Khalil Shakir": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 94,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "screen",
+         23,
+         19,
+         123
+        ],
+        [
+         "quick out",
+         15,
+         13,
+         65
+        ],
+        [
+         "drag",
+         12,
+         12,
+         107
+        ],
+        [
+         "dig",
+         12,
+         6,
+         60
+        ],
+        [
+         "hitch",
+         10,
+         8,
+         129
+        ],
+        [
+         "slant",
+         9,
+         7,
+         69
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Riley Moss": 21,
+       "Pat Surtain II": 19,
+       "Ja'Quan McMillian": 18
+      }
+     },
+     "Dalton Kincaid": {
+      "spot": "TE1",
+      "routes": {
+       "n": 49,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "dig",
+         10,
+         9,
+         165
+        ],
+        [
+         "hitch",
+         8,
+         6,
+         31
+        ],
+        [
+         "screen",
+         6,
+         6,
+         68
+        ],
+        [
+         "post",
+         5,
+         3,
+         70
+        ],
+        [
+         "deep out",
+         5,
+         3,
+         65
+        ],
+        [
+         "quick out",
+         4,
+         4,
+         42
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Alex Singleton": 19,
+       "Brandon Jones": 18,
+       "Talanoa Hufanga": 16
+      }
+     },
+     "Dawson Knox": {
+      "spot": "TE2",
+      "routes": {
+       "n": 48,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         12,
+         9,
+         62
+        ],
+        [
+         "drag",
+         8,
+         7,
+         74
+        ],
+        [
+         "corner",
+         5,
+         1,
+         16
+        ],
+        [
+         "dig",
+         4,
+         3,
+         58
+        ],
+        [
+         "hitch",
+         4,
+         3,
+         32
+        ],
+        [
+         "go",
+         3,
+         3,
+         67
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Alex Singleton": 20,
+       "Brandon Jones": 18,
+       "Justin Strnad": 15
+      }
+     },
+     "Jackson Hawes": {
+      "spot": "TE3",
+      "routes": {
+       "n": 19,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         8,
+         8,
+         68
+        ],
+        [
+         "hitch",
+         4,
+         3,
+         33
+        ],
+        [
+         "go",
+         2,
+         1,
+         29
+        ],
+        [
+         "corner",
+         1,
+         1,
+         26
+        ],
+        [
+         "slant",
+         1,
+         1,
+         18
+        ],
+        [
+         "drag",
+         1,
+         1,
+         8
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Alex Singleton": 19,
+       "Talanoa Hufanga": 17,
+       "Brandon Jones": 17
+      }
+     },
+     "James Cook III": {
+      "spot": "RB1",
+      "routes": {
+       "n": 40,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         12,
+         10,
+         66
+        ],
+        [
+         "swing",
+         11,
+         11,
+         43
+        ],
+        [
+         "quick out",
+         8,
+         5,
+         80
+        ],
+        [
+         "wheel",
+         3,
+         3,
+         15
+        ],
+        [
+         "screen",
+         2,
+         2,
+         53
+        ],
+        [
+         "go",
+         2,
+         1,
+         25
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Alex Singleton": 32,
+       "Justin Strnad": 25,
+       "Brandon Jones": 8
+      }
+     },
+     "Ty Johnson": {
+      "spot": "RB2",
+      "routes": {
+       "n": 33,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "screen",
+         14,
+         10,
+         117
+        ],
+        [
+         "swing",
+         7,
+         6,
+         39
+        ],
+        [
+         "quick out",
+         3,
+         2,
+         9
+        ],
+        [
+         "wheel",
+         3,
+         1,
+         9
+        ],
+        [
+         "drag",
+         2,
+         2,
+         17
+        ],
+        [
+         "hitch",
+         2,
+         1,
+         14
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Alex Singleton": 32,
+       "Justin Strnad": 25,
+       "Brandon Jones": 8
+      }
+     }
     }
    },
    "BUF": {
@@ -15053,6 +15627,16 @@
       {
        "week": 15,
        "off": "CHI",
+       "kind": "defender_attacked",
+       "text": "CHI went at Davison Igbinosun: 4 of 5 for 89 yards.",
+       "n": 5,
+       "player": "Davison Igbinosun",
+       "size": 89,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 15,
+       "off": "CHI",
        "kind": "qb_accuracy",
        "text": "Caleb Williams completed 8 points more than the throws called for, holding the ball 3.65 seconds.",
        "n": 36,
@@ -15165,6 +15749,513 @@
        "seen_in": "Next Gen Stats"
       }
      ]
+    },
+    "quarterback": {
+     "name": "Bo Nix",
+     "games": 7,
+     "old": 0,
+     "ids": [
+      "2026_15_DEN_LV",
+      "2026_14_DEN_NYJ",
+      "2026_13_MIA_DEN",
+      "2026_12_DEN_PIT",
+      "2026_11_LV_DEN",
+      "2026_09_DEN_CAR",
+      "2026_08_KC_DEN"
+     ],
+     "z": {
+      "behind_left": [
+       26,
+       21,
+       135,
+       1,
+       0,
+       0.02
+      ],
+      "behind_middle": [
+       5,
+       1,
+       -4,
+       0,
+       0,
+       -0.6
+      ],
+      "behind_right": [
+       30,
+       19,
+       170,
+       0,
+       0,
+       -0.01
+      ],
+      "short_left": [
+       47,
+       38,
+       304,
+       2,
+       0,
+       0.3
+      ],
+      "short_middle": [
+       18,
+       11,
+       133,
+       0,
+       0,
+       0.3
+      ],
+      "short_right": [
+       70,
+       48,
+       405,
+       8,
+       3,
+       0.04
+      ],
+      "intermediate_left": [
+       18,
+       8,
+       168,
+       1,
+       2,
+       0.01
+      ],
+      "intermediate_middle": [
+       8,
+       4,
+       84,
+       0,
+       0,
+       0.41
+      ],
+      "intermediate_right": [
+       10,
+       7,
+       157,
+       0,
+       0,
+       0.9
+      ],
+      "deep_left": [
+       9,
+       2,
+       62,
+       1,
+       1,
+       -0.19
+      ],
+      "deep_middle": [
+       3,
+       1,
+       35,
+       0,
+       1,
+       0.34
+      ],
+      "deep_right": [
+       6,
+       3,
+       102,
+       0,
+       0,
+       0.9
+      ]
+     },
+     "att": 250,
+     "zoned": 250,
+     "cmp": 163,
+     "yds": 1751,
+     "int": 7,
+     "td": 12,
+     "sacks": 10,
+     "epa": 0.08,
+     "blitz": [
+      62,
+      0.01
+     ],
+     "calm": [
+      156,
+      0.08
+     ],
+     "pa": [
+      50,
+      0.33
+     ],
+     "nopa": [
+      168,
+      -0.02
+     ],
+     "ttt": 2.92,
+     "cpoe": -1.0,
+     "ngs_g": 7
+    },
+    "receivers": {
+     "Jaylen Waddle": {
+      "spot": "X",
+      "routes": {
+       "n": 100,
+       "season": 2025,
+       "with": "MIA",
+       "r": [
+        [
+         "deep out",
+         15,
+         8,
+         110
+        ],
+        [
+         "dig",
+         14,
+         12,
+         224
+        ],
+        [
+         "post",
+         13,
+         9,
+         155
+        ],
+        [
+         "quick out",
+         12,
+         8,
+         59
+        ],
+        [
+         "go",
+         11,
+         2,
+         84
+        ],
+        [
+         "hitch",
+         10,
+         6,
+         55
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Christian Benford": 22,
+       "Davison Igbinosun": 22,
+       "Jordan Hancock": 18
+      }
+     },
+     "Courtland Sutton": {
+      "spot": "Z",
+      "routes": {
+       "n": 124,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         32,
+         26,
+         222
+        ],
+        [
+         "go",
+         29,
+         15,
+         335
+        ],
+        [
+         "dig",
+         16,
+         8,
+         130
+        ],
+        [
+         "deep out",
+         14,
+         8,
+         120
+        ],
+        [
+         "post",
+         8,
+         3,
+         91
+        ],
+        [
+         "slant",
+         8,
+         4,
+         34
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Christian Benford": 24,
+       "Davison Igbinosun": 23,
+       "Jordan Hancock": 19
+      }
+     },
+     "Pat Bryant": {
+      "spot": "SLOT",
+      "routes": {
+       "n": 49,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "hitch",
+         10,
+         5,
+         43
+        ],
+        [
+         "dig",
+         9,
+         5,
+         67
+        ],
+        [
+         "slant",
+         8,
+         6,
+         62
+        ],
+        [
+         "quick out",
+         8,
+         7,
+         59
+        ],
+        [
+         "post",
+         3,
+         1,
+         43
+        ],
+        [
+         "deep out",
+         3,
+         1,
+         16
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Christian Benford": 25,
+       "Davison Igbinosun": 21,
+       "Jordan Hancock": 19
+      }
+     },
+     "Evan Engram": {
+      "spot": "TE1",
+      "routes": {
+       "n": 76,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         29,
+         18,
+         105
+        ],
+        [
+         "hitch",
+         13,
+         10,
+         97
+        ],
+        [
+         "drag",
+         11,
+         6,
+         46
+        ],
+        [
+         "screen",
+         8,
+         7,
+         45
+        ],
+        [
+         "dig",
+         5,
+         3,
+         67
+        ],
+        [
+         "slant",
+         3,
+         3,
+         46
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Terrel Bernard": 21,
+       "Cole Bishop": 17,
+       "Amani Hooker": 15
+      }
+     },
+     "Adam Trautman": {
+      "spot": "TE2",
+      "routes": {
+       "n": 23,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         7,
+         5,
+         37
+        ],
+        [
+         "hitch",
+         6,
+         6,
+         57
+        ],
+        [
+         "drag",
+         5,
+         5,
+         74
+        ],
+        [
+         "dig",
+         2,
+         1,
+         8
+        ],
+        [
+         "wheel",
+         1,
+         1,
+         13
+        ],
+        [
+         "swing",
+         1,
+         1,
+         4
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Terrel Bernard": 20,
+       "Cole Bishop": 17,
+       "Amani Hooker": 17
+      }
+     },
+     "Nate Adkins": {
+      "spot": "TE3",
+      "routes": {
+       "n": 11,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "quick out",
+         4,
+         2,
+         12
+        ],
+        [
+         "hitch",
+         3,
+         2,
+         22
+        ],
+        [
+         "wheel",
+         1,
+         1,
+         16
+        ],
+        [
+         "corner",
+         1,
+         0,
+         0
+        ],
+        [
+         "drag",
+         1,
+         0,
+         0
+        ],
+        [
+         "screen",
+         1,
+         1,
+         -2
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Terrel Bernard": 20,
+       "Cole Bishop": 17,
+       "Amani Hooker": 16
+      }
+     },
+     "Jonah Coleman": {
+      "spot": "RB1",
+      "routes": null,
+      "likely_defenders_estimated": {
+       "Terrel Bernard": 34,
+       "Dorian Williams": 23,
+       "Cole Bishop": 8
+      }
+     },
+     "RJ Harvey": {
+      "spot": "RB2",
+      "routes": {
+       "n": 58,
+       "season": 2025,
+       "with": null,
+       "r": [
+        [
+         "swing",
+         16,
+         15,
+         99
+        ],
+        [
+         "quick out",
+         15,
+         13,
+         92
+        ],
+        [
+         "screen",
+         7,
+         6,
+         34
+        ],
+        [
+         "hitch",
+         7,
+         5,
+         30
+        ],
+        [
+         "wheel",
+         4,
+         3,
+         54
+        ],
+        [
+         "drag",
+         4,
+         3,
+         22
+        ]
+       ]
+      },
+      "likely_defenders_estimated": {
+       "Terrel Bernard": 33,
+       "Dorian Williams": 24,
+       "Cole Bishop": 8
+      }
+     }
     }
    }
   }
