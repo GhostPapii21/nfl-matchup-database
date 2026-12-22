@@ -111,9 +111,12 @@ def _norm(n):
                    .replace(" ii", "") if ch.isalnum())
 
 
-def attach_props(d: pd.DataFrame, season: int, live_week: int | None = None) -> pd.DataFrame:
-    pr = live_props(season, live_week) if live_week else props(season)
+def attach_props(d: pd.DataFrame, season: int, live_week: int | None = None,
+                 lines: pd.DataFrame | None = None) -> pd.DataFrame:
+    """lines: optional wide table (game_id, player, rec_line, rush_line), e.g. line_history.wide(last_prekick(s))."""
+    pr = lines.copy() if lines is not None else live_props(season, live_week) if live_week else props(season)
     pr["key"] = pr.game_id + "|" + pr.player.map(_norm)
+    pr = pr.drop_duplicates("key")
     d = d.copy()
     d["key"] = d.game_id + "|" + d["name"].map(_norm)
     d = d.merge(pr[["key", "rec_line", "rush_line"]], on="key", how="left").drop(columns="key")
