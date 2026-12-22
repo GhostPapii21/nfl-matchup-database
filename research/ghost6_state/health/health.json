@@ -19,9 +19,9 @@
   "environments": {
    "github_actions": {
     "lesson_digest": "0d47f5be35ff93e93d0500a26a07e25053a25b7a761195b539ea55b80a3a3c12",
-    "run_id": "50916411457",
+    "run_id": "50992766195",
     "writer": "github_actions",
-    "written_at": "2026-12-21T22:39:19Z"
+    "written_at": "2026-12-22T06:43:25Z"
    },
    "render": {
     "lesson_digest": "0d47f5be35ff93e93d0500a26a07e25053a25b7a761195b539ea55b80a3a3c12",
@@ -38,7 +38,7 @@
  "deployment": {
   "executionTarget": "github_actions",
   "ghost6": "0.1.0",
-  "gitHead": "6dc39165f1837d5d4b869f44da74defede0fc378",
+  "gitHead": "9f98132671995fe43daef9612cadadd3c24485cb",
   "graphqlSchema": "ghost6-graphql/v1",
   "graphqlSdlHash": "8afa0417b9ff8217287021e2fcbe41ce2cfac7389b61ae7d405de1ee8f7bb471",
   "memorySchema": "ghost6-memory/1",
@@ -47,7 +47,6 @@
  },
  "games": {
   "awaiting_film": [
-   "2026_14_BUF_GB",
    "2026_14_PIT_JAX",
    "2026_15_SF_LAC",
    "2026_15_SEA_PHI",
@@ -63,10 +62,10 @@
    "2026_15_NYJ_ARI",
    "2026_15_DAL_LA",
    "2026_15_DEN_LV",
-   "2026_15_DET_MIN"
+   "2026_15_DET_MIN",
+   "2026_15_NE_KC"
   ],
   "awaiting_grading": [
-   "2026_14_BUF_GB",
    "2026_14_PIT_JAX",
    "2026_15_SF_LAC",
    "2026_15_SEA_PHI",
@@ -82,28 +81,11 @@
    "2026_15_NYJ_ARI",
    "2026_15_DAL_LA",
    "2026_15_DEN_LV",
-   "2026_15_DET_MIN"
+   "2026_15_DET_MIN",
+   "2026_15_NE_KC"
   ],
-  "awaiting_recall": [
-   "2026_16_HOU_PHI",
-   "2026_16_GB_CHI",
-   "2026_16_BUF_DEN",
-   "2026_16_LA_SEA",
-   "2026_16_CIN_IND",
-   "2026_16_WAS_MIN",
-   "2026_16_TB_ATL",
-   "2026_16_CLE_BAL",
-   "2026_16_LAC_MIA",
-   "2026_16_ARI_NO",
-   "2026_16_NE_NYJ",
-   "2026_16_CAR_PIT",
-   "2026_16_TEN_LV",
-   "2026_16_SF_KC",
-   "2026_16_JAX_DAL",
-   "2026_16_NYG_DET"
-  ],
+  "awaiting_recall": [],
   "awaiting_research": [
-   "2026_16_HOU_PHI",
    "2026_16_GB_CHI",
    "2026_16_BUF_DEN",
    "2026_16_LA_SEA",
@@ -122,26 +104,26 @@
   ],
   "complete": []
  },
- "generatedAt": "2026-12-21T22:39:20Z",
+ "generatedAt": "2026-12-22T06:43:25Z",
  "graphql": {
   "game": {
    "error": null,
-   "ms": 1.2,
+   "ms": 1.9,
    "ok": true
   },
   "learningStatus": {
    "error": null,
-   "ms": 104.3,
+   "ms": 103.5,
    "ok": true
   },
   "relevantLessons": {
    "error": null,
-   "ms": 163.3,
+   "ms": 230.8,
    "ok": true
   },
   "schemaVersion": {
    "error": null,
-   "ms": 0.7,
+   "ms": 1.1,
    "ok": true
   }
  },
@@ -173,16 +155,16 @@
  },
  "memory": {
   "evidence": "research/ghost6_state",
-  "journalDigest": "bb6d66c9493091a264595905812de6e56e38acc29840e77beeabd2af65b3547e",
+  "journalDigest": "e67f5ae52cf90c881f17222cac50c92603834f260828c2ab546ab395e58f1b51",
   "ok": true,
   "problems": 0,
   "records": {
-   "continuity_marker": 37,
+   "continuity_marker": 38,
    "external_evidence": 3,
    "external_lesson": 52,
    "lesson_version": 105,
-   "postgame_experience": 544,
-   "recall_receipt": 17
+   "postgame_experience": 548,
+   "recall_receipt": 34
   },
   "tornSidecars": []
  },
@@ -194,35 +176,35 @@
  "providers": {
   "stale_data": [
    {
-    "age_hours": 200.0,
+    "age_hours": 208.1,
     "artifact": "research/learning_memory/ledger.json",
     "last_committed_at": "2026-12-13T14:37:40Z",
     "max_age_hours": 168,
     "stale": true
    },
    {
-    "age_hours": 199.9,
+    "age_hours": 208.0,
     "artifact": "research/positional_memory_2026.json",
     "last_committed_at": "2026-12-13T14:45:08Z",
     "max_age_hours": 168,
     "stale": true
    },
    {
-    "age_hours": 2.4,
+    "age_hours": 1.2,
     "artifact": "data/historical/pbp_log/coverage.json",
-    "last_committed_at": "2026-12-21T20:16:57Z",
+    "last_committed_at": "2026-12-22T05:29:59Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 0.1,
+    "age_hours": 3.2,
     "artifact": "dashboard/data",
-    "last_committed_at": "2026-12-21T22:35:37Z",
+    "last_committed_at": "2026-12-22T03:33:09Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 219.6,
+    "age_hours": 227.7,
     "artifact": "data/odds_history",
     "last_committed_at": "2026-12-12T19:01:50Z",
     "max_age_hours": 168,
