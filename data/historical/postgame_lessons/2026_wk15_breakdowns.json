@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 15,
- "ftn_file": "ftn_charting_2026_pulled_20261220T2030Z.parquet",
+ "ftn_file": "ftn_charting_2026_pulled_20261221T2016Z.parquet",
  "games": [
   {
    "game_id": "2026_15_SF_LAC",
@@ -3310,6 +3310,218 @@
     {
      "player": "J.Addison",
      "team": "MIN",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    }
+   ]
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "week": 15,
+   "home": "KC",
+   "away": "NE",
+   "final": "NE 23 at KC 20",
+   "ftn_charting": false,
+   "film": "pending (no video analysis in this breakdown)",
+   "teams": {
+    "KC": {
+     "plays": 63,
+     "yards": 265,
+     "epa_per_play": -0.08,
+     "success_rate": 0.41,
+     "third_down": "3/11",
+     "explosives": 0,
+     "red_zone_trips": 3,
+     "first_half_epa": -0.03,
+     "second_half_epa": -0.14,
+     "firing": false
+    },
+    "NE": {
+     "plays": 73,
+     "yards": 336,
+     "epa_per_play": 0.03,
+     "success_rate": 0.44,
+     "third_down": "9/17",
+     "explosives": 2,
+     "red_zone_trips": 2,
+     "first_half_epa": 0.08,
+     "second_half_epa": -0.03,
+     "firing": false
+    }
+   },
+   "quarterbacks": [
+    {
+     "team": "KC",
+     "qb": "P.Mahomes",
+     "dropbacks": 29,
+     "cmp_att": "13/27",
+     "pass_yards": 109,
+     "epa_per_dropback": -0.35,
+     "sacks": 2,
+     "qb_hits": 3,
+     "ints": 0,
+     "prior_team_starts": 13,
+     "prior_team_games": 13,
+     "backup_or_new": false,
+     "third_down": "1/6",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 10,
+     "sustained_drives": 4,
+     "three_and_out_or_less": 4,
+     "shut_down": true,
+     "why_shut_down": [
+      "no single cause in the counts; needs film"
+     ]
+    },
+    {
+     "team": "NE",
+     "qb": "T.DeVito",
+     "dropbacks": 40,
+     "cmp_att": "23/36",
+     "pass_yards": 255,
+     "epa_per_dropback": 0.22,
+     "sacks": 4,
+     "qb_hits": 11,
+     "ints": 0,
+     "prior_team_starts": 4,
+     "prior_team_games": 13,
+     "backup_or_new": true,
+     "third_down": "5/10",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 10,
+     "sustained_drives": 6,
+     "three_and_out_or_less": 4,
+     "shut_down": false
+    }
+   ],
+   "standouts": [
+    {
+     "player": "K.Walker",
+     "team": "KC",
+     "vs": "NE",
+     "pregame_role": "RB1",
+     "targets": 3,
+     "receptions": 1,
+     "rec_yards": 5,
+     "carries": 25,
+     "rush_yards": 113,
+     "tds": 2,
+     "own_avg_combined": 121.9,
+     "vs_norm": -3.9,
+     "breakout": false,
+     "how": [
+      "Q4: 4 touches/targets for 10 yds",
+      "red zone: 7 opportunities, 2 TD",
+      "targets by side {'left': 2, 'middle': 1}, 0 deep (15+ air yds), YAC 7"
+     ]
+    },
+    {
+     "player": "R.Stevenson",
+     "team": "NE",
+     "vs": "KC",
+     "pregame_role": "RB1",
+     "targets": 7,
+     "receptions": 4,
+     "rec_yards": 33,
+     "carries": 23,
+     "rush_yards": 81,
+     "tds": 0,
+     "own_avg_combined": 72.8,
+     "vs_norm": 41.2,
+     "breakout": true,
+     "how": [
+      "more opportunity: 30 targets+carries vs 15.6 usual",
+      "Q4: 8 touches/targets for 20 yds",
+      "red zone: 2 opportunities, 0 TD",
+      "targets by side {'left': 3, 'right': 3, 'middle': 1}, 1 deep (15+ air yds), YAC 33"
+     ]
+    },
+    {
+     "player": "E.Raridon",
+     "team": "NE",
+     "vs": "KC",
+     "pregame_role": "TE2",
+     "targets": 7,
+     "receptions": 3,
+     "rec_yards": 75,
+     "carries": 0,
+     "rush_yards": 0,
+     "tds": 1,
+     "own_avg_combined": 32.8,
+     "vs_norm": 42.2,
+     "breakout": true,
+     "how": [
+      "more opportunity: 7 targets+carries vs 3.0 usual",
+      "one big play: longest 49 = 65% of his yards",
+      "Q4: 2 touches/targets for 14 yds",
+      "targets by side {'right': 4, 'middle': 2, 'left': 1}, 0 deep (15+ air yds), YAC 50"
+     ]
+    }
+   ],
+   "defense": [
+    {
+     "defense": "KC",
+     "gave_most_vs_norm": [
+      "TE2 Eli Raridon +42",
+      "RB1 Rhamondre Stevenson +41"
+     ],
+     "held_best": [
+      "WR1 DeMario Douglas -20"
+     ],
+     "top2_wr_vs_norm": -29.1,
+     "everyone_else_vs_norm": 1.6
+    },
+    {
+     "defense": "NE",
+     "gave_most_vs_norm": [
+      "TE1 Travis Kelce +3",
+      "RB1 Kenneth Walker III -4"
+     ],
+     "held_best": [
+      "WR2 Rashee Rice -45"
+     ],
+     "top2_wr_vs_norm": -63.8,
+     "everyone_else_vs_norm": -130.9
+    }
+   ],
+   "fourth_quarter_lean": {
+    "KC": [
+     "K.Walker 3 carrys (0 caught, 5 yds) when lead_1_8",
+     "T.Kelce 2 targets (1 caught, 18 yds) when lead_1_8",
+     "N.Gray 2 targets (2 caught, 10 yds) when lead_1_8",
+     "E.Johnson 2 carrys (0 caught, 14 yds) when lead_1_8",
+     "P.Mahomes 1 carrys (0 caught, 14 yds) when lead_1_8"
+    ],
+    "NE": [
+     "R.Stevenson 5 carrys (0 caught, 11 yds) when trail_1_8",
+     "M.Hollins 4 targets (3 caught, 16 yds) when trail_1_8",
+     "R.Stevenson 3 targets (1 caught, 9 yds) when trail_1_8",
+     "H.Henry 2 targets (2 caught, 19 yds) when trail_1_8",
+     "D.Douglas 2 targets (2 caught, 25 yds) when trail_1_8"
+    ]
+   },
+   "touchdowns": [
+    {
+     "player": "K.Walker",
+     "team": "KC",
+     "tds": 2,
+     "rush": 2,
+     "rec": 0,
+     "from_inside5": 1
+    },
+    {
+     "player": "H.Henry",
+     "team": "NE",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "E.Raridon",
+     "team": "NE",
      "tds": 1,
      "rush": 0,
      "rec": 1,
