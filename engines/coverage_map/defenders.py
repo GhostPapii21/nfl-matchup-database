@@ -43,9 +43,11 @@ def recent(pfr: pd.DataFrame, gsis_by_pfr: dict, last: int = LAST) -> dict:
     return out
 
 
-def attach(defenses: dict, by_id: dict) -> None:
+def attach(defenses: dict, by_id: dict) -> dict:
     """Put last seven games on every drawn defender, rank him among the drawn men at his position, and average each group by team.
-    Rank 1 allows the fewest yards a game. weak = the worst quarter of his position."""
+    Rank 1 allows the fewest yards a game. weak = the worst quarter of his position.
+    Returns what the average ranked man at each position allows: {group: {ypg, rpg, n}}."""
+    mean = {}
     pool = {g: [] for g in GROUPS}
     for t, d in defenses.items():
         for p in d["players"].values():
@@ -57,14 +59,57 @@ def attach(defenses: dict, by_id: dict) -> None:
         if not men:
             continue
         v = pd.Series([m["ypg"] for _, m in men], dtype=float)
+        mean[g] = {"ypg": round(float(v.mean()), 1), "rpg": round(float(np.mean([m["rpg"] for _, m in men])), 1), "n": len(men)}
         for (_, m), r in zip(men, v.rank(method="min")):
-            m |= {"rank": int(r), "of": len(men), "weak": bool(r > .75 * len(men))}
+            m |= {"avg": mean[g]["ypg"], "rank": int(r), "of": len(men), "weak": bool(r > .75 * len(men))}
         team = pd.DataFrame([(t, m["yds"], m["tgt"], m["rec"], m["g"]) for t, m in men], columns=["t", "yds", "tgt", "rec", "g"]).groupby("t")
         avg = team.apply(lambda x: pd.Series({"ypg": (x.yds / x.g).mean(), "rpg": (x.rec / x.g).mean(), "ypt": x.yds.sum() / x.tgt.sum(), "n": len(x)}))
         rk = avg.ypg.rank(method="min")
         for t in avg.index:
             defenses[t].setdefault("cover7", {})[g] = {"ypg": round(avg.ypg[t], 1), "rpg": round(avg.rpg[t], 1), "ypt": round(avg.ypt[t], 1), "n": int(avg.n[t]),
                                                        "rank": int(rk[t]), "of": len(avg)}
+    return mean
+
+
+FACED = {"CB": ("WR",), "S": ("WR", "TE"), "LB": ("TE", "RB")}
+
+
+def logs(defenses: dict, pfr: pd.DataFrame, gsis_by_pfr: dict, pbp: pd.DataFrame, names: dict, group: dict) -> None:
+    """p["log"], newest first: [week, opponent, targets, catches, yards, TD he allowed, [[player, "WR4", yards, catches], ...]].
+
+    The players are the opponent's two biggest producers in that game at the positions he usually covers, with their season rank in receiving yards
+    a game. Charting gives what he allowed in the game, not to whom, so a name here is who produced that day, not proof it came against him."""
+    r = pbp[(pbp.season_type == "REG") & (pbp.two_point_attempt != 1) & pbp.receiver_player_id.notna()]
+    r = r.assign(pos=r.receiver_player_id.map(group), y=r.receiving_yards.fillna(0)).dropna(subset=["pos"])
+    g = r.groupby(["posteam", "week", "receiver_player_id", "pos"]).agg(y=("y", "sum"), c=("complete_pass", "sum")).reset_index().sort_values("y", ascending=False)
+    s = g.groupby(["receiver_player_id", "pos"]).y.agg(["mean", "size"]).reset_index()
+    s = s[s["size"] >= MIN_GAMES]
+    rank = dict(zip(s.receiver_player_id, s.pos + s.groupby("pos")["mean"].rank(ascending=False, method="min").astype(int).astype(str)))
+    day = {k: v for k, v in g.groupby(["posteam", "week"])}
+    a = pfr[pfr.game_type == "REG"].assign(gsis_id=lambda d: d.pfr_player_id.map(gsis_by_pfr)).dropna(subset=["gsis_id"]).sort_values("week")
+    mine = {k: v.tail(LAST).iloc[::-1] for k, v in a[a.gsis_id.isin({p["pid"] for d in defenses.values() for p in d["players"].values()})].groupby("gsis_id")}
+    n = lambda v: 0 if pd.isna(v) else int(v)
+    for d in defenses.values():
+        for p in d["players"].values():
+            if p["pos"] not in FACED or p["pid"] not in mine:
+                continue
+            p["log"] = []
+            for x in mine[p["pid"]].itertuples():
+                t = day.get((x.opponent, x.week))
+                top = [] if t is None else [[names.get(q.receiver_player_id, "?"), rank.get(q.receiver_player_id, q.pos), int(q.y), int(q.c)]
+                                            for q in t[t.pos.isin(FACED[p["pos"]])].head(2).itertuples()]
+                p["log"].append([int(x.week), x.opponent, n(x.def_targets), n(x.def_completions_allowed), n(x.def_yards_allowed), n(x.def_receiving_td_allowed), top])
+
+
+def versus_best(p: dict, best: int = 12) -> str | None:
+    """A corner's yards a game when the offense's top two that day included a top-12 receiver, against his other games."""
+    if p["pos"] != "CB" or not p.get("log"):
+        return None
+    hard = [any(q[1].startswith("WR") and q[1][2:].isdigit() and int(q[1][2:]) <= best for q in x[6]) for x in p["log"]]
+    a, b = [x[4] for x, h in zip(p["log"], hard) if h], [x[4] for x, h in zip(p["log"], hard) if not h]
+    if not a or not b:
+        return None
+    return (f"{np.mean(a):.0f} yards a game in {len(a)} against offenses where a top-{best} receiver led the way, {np.mean(b):.0f} in the other {len(b)}")
 
 
 def plain() -> str:

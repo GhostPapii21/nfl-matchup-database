@@ -4,6 +4,7 @@ import pandas as pd
 from engines.coverage_map import build as B
 from engines.coverage_map import defenders as DE
 from engines.coverage_map import layers as Y
+from engines.coverage_map import mismatch as MM
 from engines.coverage_map import model as M
 from engines.coverage_map import roles as R
 
@@ -118,3 +119,23 @@ def test_last_seven_games_and_position_ranks():
 
 def test_passer_rating():
     assert DE.rating(10, 10, 130, 2, 0) == 158.3 and DE.rating(10, 0, 0, 0, 0) == 39.6 and DE.rating(0, 0, 0, 0, 0) is None
+
+
+def test_mismatch_names_the_weak_man_and_ignores_unjudged_ones():
+    l7 = lambda y, **k: {"ypg": y, **k}
+    D = {"D": {"players": {"LCB": {"l7": l7(60, avg=30)}, "RCB": {"l7": l7(20, avg=30)}, "FS": {"l7": l7(90)}}}}
+    O = {"O": {"players": {"X": {"pos": "WR", "tgt5": 6}, "Z": {"pos": "WR", "tgt5": 6}}}}
+    s = {"D": {"O": {"X": (["LCB", "RCB", "FS"], np.array([.6, .2, .2])), "Z": (["LCB", "RCB", "FS"], np.array([.1, .7, .2]))}}}
+    m = MM.find(D, O, s)["D"]["O"]
+    assert m["top"] == ["X"] and m["all"]["X"][1:] == ["LCB", 60]
+    assert m["all"]["X"][0] == round(.6 * 2 + .2 * 20 / 30 + .2, 2)
+
+
+def test_game_log_shows_who_produced_and_is_newest_first():
+    p = _pbp(seasons=((2026, 5),))
+    P = pd.DataFrame([dict(game_type="REG", week=w, opponent="AAA", pfr_player_id="c", def_targets=3, def_completions_allowed=2, def_yards_allowed=20.0,
+                           def_receiving_td_allowed=0, def_ints=0, def_missed_tackles=0) for w in range(1, 6)])
+    D = {"BBB": {"players": {"LCB": {"pid": "g", "pos": "CB"}}}}
+    DE.logs(D, P, {"c": "g"}, p, {"w1": "Wide Out"}, {"w1": "WR"})
+    log = D["BBB"]["players"]["LCB"]["log"]
+    assert [x[0] for x in log] == [5, 4, 3, 2, 1] and log[0][1:] == ["AAA", 3, 2, 20, 0, [["Wide Out", "WR1", 96, 12]]]

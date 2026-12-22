@@ -29,6 +29,7 @@ from . import brief as B
 from . import defenders as DE
 from . import finished as F
 from . import layers as Y
+from . import mismatch as MM
 from . import model as M
 from . import plug as P
 from . import postgame as PG
@@ -325,7 +326,13 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         d["games"] = int(g[t])
         defenses[t] = d
         offenses[t] = offense_side(t, depth, jersey, rec, pers[t]["personnel"]["packages"], plug["offense"].get(t, {}))
-    DE.attach(defenses, DE.recent(pd.read_parquet(work / "pfr.parquet"), id_map()))
+    avg7 = DE.attach(defenses, DE.recent(pd.read_parquet(work / "pfr.parquet"), id_map()))
+    everyone = dict(zip(ro.gsis_id, ro.full_name))
+    DE.logs(defenses, pd.read_parquet(work / "pfr.parquet"), id_map(), pbp, everyone, {i: M.position_group(x) for i, x in pos.items() if M.position_group(x)})
+    for d in defenses.values():
+        for p in d["players"].values():
+            if t_ := DE.versus_best(p):
+                p["best"] = t_
     cut = stars(defenses)
     sched = pd.read_csv(work / "games.csv", low_memory=False)
     sched = sched[(sched.season == season) & ((sched.week == week) | sched.game_id.isin(also))].sort_values(["gameday", "gametime"])
@@ -337,12 +344,13 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
     try:
         snaps = pd.read_parquet(work / "snaps.parquet")
         L, why = Y.load(work, pos), ""
-        cov = Y.attach(L, defenses, offenses, rec, Y.groups(snaps, id_map()))
+        cov, shares = Y.attach(L, defenses, offenses, rec, Y.groups(snaps, id_map()))
+        meet = MM.find(defenses, offenses, shares)
     except Exception as e:                                        # noqa: BLE001  the map stands without these layers, and says so
-        L, cov, why = None, {}, f"{type(e).__name__}: {e}"[:200]
+        L, cov, meet, why = None, {}, {}, f"{type(e).__name__}: {e}"[:200]
         print(f"coverage map: WARNING no QB, route or coverage layer ({why})")
     layer = Y.status(L, season, int(q.week.max()), str(depth.dt.max())[:10], why, (espn.get("retrieved_utc") or "")[:10])
-    before = last_starters(pd.read_parquet(work / "pbp.parquet", columns=M.PBP_COLS + ["passer_player_id"]), dict(zip(ro.gsis_id, ro.full_name)))
+    before = last_starters(pd.read_parquet(work / "pbp.parquet", columns=M.PBP_COLS + ["passer_player_id"]), everyone)
     for g_ in games:
         r = sched[sched.game_id == g_["id"]].iloc[0]
         g_["qb_note"] = [n for t, s in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name)) if "QB" in offenses[t]["players"]
@@ -355,7 +363,7 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "weak_test": DE.plain(), "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "weak_test": DE.plain(), "avg7": avg7, "meet": meet, "meet_test": MM.plain(), "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 

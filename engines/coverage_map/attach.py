@@ -37,7 +37,10 @@ def structured(data: dict, g: dict) -> dict:
         m, pl = data["picks"][d][o], data["off"][o]["players"]
         name = lambda k: pl[k]["name"] if k else None
         out["defenses"][d] = {"vs": o, "zones": {z: {"yards_pg": v[0], "catches_pg": v[1], "rank": v[2], "vs_league": v[4]} for z, v in data["def"][d]["zones"]["ALL"].items()},
-                              "coverage_last_seven": {"source": "Pro Football Reference charting", "groups": data["def"][d].get("cover7", {}), "players": {p["name"]: {"spot": k} | p["l7"] for k, p in data["def"][d]["players"].items() if p["pos"] in ("CB", "LB", "S") and p.get("l7")}},
+                              "mismatches_estimated": [{"player": pl[k]["name"], "position": pl[k]["pos"], "defender": data["def"][d]["players"][v[1]]["name"], "likely_pct": v[2], "coverage_vs_average": v[0]}
+                                                       for k in data["meet"].get(d, {}).get(o, {}).get("top", []) for v in [data["meet"][d][o]["all"][k]]],
+                              "average_starter_allows": data["avg7"],
+                              "coverage_last_seven": {"source": "Pro Football Reference charting", "groups": data["def"][d].get("cover7", {}), "players": {p["name"]: {"spot": k, "games": [dict(zip(("week", "opponent", "targets", "catches", "yards", "td", "opponent_top_producers_not_attributed"), x)) for x in p.get("log", [])]} | p["l7"] for k, p in data["def"][d]["players"].items() if p["pos"] in ("CB", "LB", "S") and p.get("l7")}},
                               "main_leaks": [p["name"] for p in data["def"][d]["players"].values() if p.get("star")],
                               "breakout": name(m["b"]), "edge": name(m["e"]), "recent": data["recent"].get(d), "quarterback": data["off"][o].get("qb"),
                               "role_changes": data["moves"].get(d, []) + data["moves"].get(o, []) + [f"{p['name']}: {p['note']}" for p in [*data["def"][d]["players"].values(), *pl.values()] if p.get("note")],

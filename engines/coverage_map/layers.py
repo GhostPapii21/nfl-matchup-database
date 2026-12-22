@@ -183,8 +183,9 @@ def groups(snaps: pd.DataFrame, gsis_by_pfr: dict) -> dict:
     return {k: GROUP[v] for k, v in zip(s.g, s.position) if v in GROUP}
 
 
-def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_id: dict) -> dict:
-    """Add the QB and routes to each offense, and return {defense: {offense: {receiver spot: [[defender spot, percent], ...]}}}."""
+def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_id: dict) -> tuple[dict, dict]:
+    """Add the QB and routes to each offense. Returns {defense: {offense: {receiver spot: [[defender spot, percent] x3]}}} and the same with every
+    defender: {receiver spot: (defender spots, shares)}."""
     R = routes(L)
     for t, o in offenses.items():
         P = o["players"]
@@ -196,20 +197,21 @@ def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_
     T = cover_tables(credits(L, group_by_id))
     where = dict(zip(rec.index, rec[M.ZONES].to_numpy(float)))
     mix = {t: [(k, p["pos"], where[p["pid"]]) for k, p in o["players"].items() if p["pos"] in M.POS and p["pid"] in where] for t, o in offenses.items()}
-    out = {}
+    out, full = {}, {}
     for d, D in defenses.items():
         spots = [(k, (p["pid"], GROUP.get(p["pos"]), p.get("tgt", 0) / max(1, p.get("g", 1)))) for k, p in D["players"].items() if GROUP.get(p["pos"])]
         Z = {pos: zone_shares(T, [s[1] for s in spots], pos) for pos in M.POS}
-        out[d] = {}
+        out[d], full[d] = {}, {}
         for o, O in offenses.items():
             if o == d:
                 continue
-            row = {}
+            row, full[d][o] = {}, {}
             for k, pos, zones in mix[o]:
                 s = zones @ Z[pos]
+                full[d][o][k] = ([x[0] for x in spots], s)
                 row[k] = [[spots[i][0], int(round(100 * s[i]))] for i in np.argsort(-s)[:3]]
             out[d][o] = row
-    return out
+    return out, full
 
 
 def status(L: dict | None, season: int, week: int, lineup_date: str, why: str = "", live: str = "") -> list[list[str]]:

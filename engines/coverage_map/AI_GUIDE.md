@@ -18,6 +18,8 @@ his last seven games, whether this defense is soft there, which receiver runs ro
 - Read "Role changes and questionable players" first. A drop in snaps next to an injury line is an injury, not a demotion.
 - "Weak" defenders are the worst quarter over seven games. It carries over a little for corners and linebackers and is not proven for
   safeties, so do not sell it as a prediction. Do not add PFF numbers: its terms do not allow it.
+- "Who produced against" lists the opponent's top producers in games a weak defender played. Do not write that he allowed those yards
+  to them. "Likely to draw" players did not beat their own average in testing: offer them as matchups to look at, not as picks.
 - If a layer says Missing, say so. Do not fill it in from memory.
 
 ## Plug file

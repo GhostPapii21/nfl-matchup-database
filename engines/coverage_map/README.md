@@ -50,6 +50,14 @@ public. Check (`python -m engines.coverage_map.defenders`, `defenders_check.json
 
 So a weak corner or linebacker carries over a little, a weak safety is not proven, and seven games is no better than the season average.
 
+Under the map, each weak defender's last seven games sit next to that offense's top two producers that day. Charting gives what he
+allowed, not to whom, so the names are who produced in the game, never proof of who beat him.
+
+`mismatch.py` rings the receiver, tight end and back most likely to draw the weak defenders (coverage estimate times how far each man is
+above his position's average, times targets). Checked on 2,509 player-games from 2025 and 2026 (`mismatch_check.json`): the softest
+quarter finished 1.7 yards under their own average, everyone else 1.0 under (95% CI of the gap -3.5 to +2.0). It shows where to look and
+is not proven to pick breakouts, so it does not change the green picks or any projection.
+
 ## Quarterback, routes and who covers whom
 
 `layers.py` puts these on every matchup, and the page, `coverage_map.md` and `packet.json` all carry them with a table of what each

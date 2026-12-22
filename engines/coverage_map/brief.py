@@ -37,7 +37,7 @@ def side(data: dict, d: str, o: str) -> str:
     for k in ("breakout", "edge"):
         if r and k in r:
             L.append(f"AI {k} read on file: {nm(r[k]['key'])}. {r[k]['why']}")
-    L += roles(data, d, o) + quarterback(data, d, o) + receivers(data, d, o)
+    L += produced(data, d) + mismatches(data, d, o) + roles(data, d, o) + quarterback(data, d, o) + receivers(data, d, o)
     x = data.get("recent", {}).get(d)
     if x and x["weeks"]:
         rep = [f"{_words(z)} ({n} of {len(x['weeks'])})" for z, n in x["leaks"].items() if n > 1]
@@ -64,7 +64,38 @@ def defenders(data: dict, d: str) -> list[str]:
         c = D.get("cover7", {}).get(g)
         if c:
             L.append(("\n" if g == "CB" else "") + f"- {name}: average {c['ypg']} yards and {c['rpg']} catches a man each game, {c['ypt']} yards a target, rank {c['rank']} of {c['of']} teams ({c['n']} men).")
-    return L + ["", data["weak_test"]]
+    a = data["avg7"]
+    return L + ["", "The average starter allows: " + ", ".join(f"{name} {a[g]['ypg']} yards and {a[g]['rpg']} catches a game" for g, name in
+                                                              (("CB", "corner"), ("LB", "linebacker"), ("S", "safety")) if g in a) + ".", "", data["weak_test"]]
+
+
+def produced(data: dict, d: str) -> list[str]:
+    """Game by game for the leaks and the worst quarter: what he allowed, and who produced for that offense that day."""
+    P = [(k, p) for k, p in data["def"][d]["players"].items() if p.get("log") and (p.get("star") or p.get("l7", {}).get("weak"))]
+    if not P:
+        return []
+    L = ["", f"### Who produced against {d}'s weak defenders", "",
+         "Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. "
+         "Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.", ""]
+    for k, p in P:
+        L += [f"**{p['name']} ({k})**" + (f": {p['best']}." if p.get("best") else ""), "", "| Week | Opponent | He allowed | Their top producers |", "|---|---|---|---|"]
+        L += [f"| {w} | {o} | {y} yards, {c} of {t}{f', {td} TD' if td else ''} | {'; '.join(f'{n} ({r}) {yy} yards' for n, r, yy, _ in top)} |" for w, o, t, c, y, td, top in p["log"]]
+        L.append("")
+    return L[:-1]
+
+
+def mismatches(data: dict, d: str, o: str) -> list[str]:
+    x = data.get("meet", {}).get(d, {}).get(o)
+    if not x:
+        return []
+    D, O = data["def"][d]["players"], data["off"][o]["players"]
+    L = ["", f"### Who is likely to draw {d}'s weak defenders (estimated coverage)", ""]
+    for k in x["top"]:
+        soft, s, pc = x["all"][k]
+        m = D[s]["l7"]
+        L.append(f"- **{O[k]['name']} ({O[k]['pos']})**: {pc}% likely near {D[s]['name']} ({D[s]['pos']}), who allows {m['ypg']} yards a game against {m['avg']} for the average, "
+                 f"{m['rank']} of {m['of']}. All his likely coverage gives up {100 * (soft - 1):.0f}% more than average.")
+    return L + ([] if x["top"] else [f"Nobody: no {o} regular is likely to see coverage at least 10% softer than average."]) + ["", data["meet_test"]]
 
 
 def roles(data: dict, d: str, o: str) -> list[str]:
