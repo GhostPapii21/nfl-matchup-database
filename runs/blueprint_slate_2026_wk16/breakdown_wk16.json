@@ -1,0 +1,1239 @@
+{
+ "schema": "sunday-breakdown/1",
+ "week": 16,
+ "slate_date": "2026-12-24",
+ "created_at": "2026-12-22T03:31:55+00:00",
+ "as_of": "2026-12-22T03:31:37.492138+00:00",
+ "max_data_ts": "2026-12-21T05:50:00+00:00",
+ "n_sims": 2000,
+ "execution_class": "research_only",
+ "projection_ready": false,
+ "learning_recall": {
+  "receipts": [
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "receipt_id": "ffb3154294de985deccca358434d605c6b41c0b6afbe78e21fd76aa5f9662808",
+    "state": "RESEARCH_ONLY",
+    "blockers": []
+   }
+  ],
+  "blocked_games": [],
+  "all_selected_games_eligible": true
+ },
+ "roster_pull": null,
+ "weather_retrieved_utc": "2026-12-22T03:31:28+00:00",
+ "blueprint_sources": {
+  "season": 2026,
+  "plays_season": 38812,
+  "games_season": 223,
+  "weeks": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "plays_hist": 371798,
+  "participation_prior": 137271,
+  "ngs_rows": 388,
+  "sharp_snapshot": true
+ },
+ "reliability_line": "blitz_beater too_small (held-out n=6, lift 0.518); blitz_struggler too_small (held-out n=10, lift 0.47); four_man_vs_slow_qb too_small (held-out n=10, lift 0.125); checkdown_volume fails (held-out n=26, lift -0.145); spatial_breakout too_small (held-out n=10, lift -0.114); spatial_fade too_small (held-out n=0, lift None); wind_cap too_small (held-out n=11, lift 0.064); script_limited_rb too_small (held-out n=19, lift 0.024); script_boost_rb too_small (held-out n=18, lift 0.003); drive_sustain too_small (held-out n=11, lift -0.141).",
+ "unobservable": {
+  "sim_pressure_rate": "FTN only counts blitzers when 5+ rush; simulated pressure cannot be seen",
+  "quick_pressure_2026": "needs per-play time to throw; 2026 participation feed is 404 (2023-25 prior shown)",
+  "coverage_by_rush_2026": "no 2026 per-play coverage; 2023-25 participation prior + Sharp 2026 team snapshot",
+  "five_lane_grid": "pbp pass_location is left/middle/right only; outside vs slot lanes need NGS x-coords",
+  "routes_tprr_alignment": "no 2026 route participation; target share of team attempts is the proxy",
+  "hot_route_ttt_2026": "per-play time to throw missing in 2026; hot-route proxy = throw vs 5+ rush, air <= 5",
+  "shadow_bracket": "no coverage assignment data; WR1 funnel limiter cannot be measured",
+  "ol_injury_curve": "no snap-level OL participation for 2026; not estimated",
+  "wr1_shadow_bracket": "no coverage-assignment data; a shadow/bracket funnel cannot be detected or graded",
+  "sim_pressure": "simulated pressure is not visible in FTN 2026 charting"
+ },
+ "games": [
+  {
+   "game_id": "2026_16_HOU_PHI",
+   "home": "PHI",
+   "away": "HOU",
+   "kickoff_ts": "2026-12-25 01:15:00+00:00",
+   "spread_for": {
+    "PHI": 7.0,
+    "HOU": -7.0
+   },
+   "total": 36.5,
+   "wind_mph": 10.0,
+   "weather_note": "NWS forecast",
+   "weather": {
+    "retrieved_at": "2026-12-22T03:31:28+00:00",
+    "source": "US National Weather Service hourly forecast",
+    "source_url": null,
+    "forecast_status": "OK",
+    "point_in_time_validated": true,
+    "indoor": false,
+    "roof_status": "outdoors",
+    "surface": "grass",
+    "wind_mph_max": 10.0,
+    "gust_mph_max": 12.7,
+    "grid_sustained_wind_mph_max": 8.1,
+    "temperature_f_min": 52,
+    "precipitation_chance_pct_max": 92,
+    "qpf_mm_total": 6.35,
+    "humidity_pct_max": 81,
+    "empirical_wind_bucket": null,
+    "empirical_wind_curves": {},
+    "production_adjustment": "none",
+    "context_only_fields": [
+     "precipitation",
+     "temperature",
+     "gusts",
+     "surface",
+     "roof"
+    ],
+    "note": "NWS forecast"
+   },
+   "indoor": false,
+   "absent": [],
+   "qbs": {
+    "PHI": "QB",
+    "HOU": "C.Stroud"
+   },
+   "clash": {
+    "PHI": "PHI vs HOU: not enough charted dropbacks to describe the matchup.",
+    "HOU": "PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.864s to throw) shreds the blitz."
+   },
+   "wind_effect": {
+    "PHI": null,
+    "HOU": null
+   },
+   "teams": {
+    "PHI": {
+     "points": {
+      "p25": 17.0,
+      "p50": 21.0,
+      "p75": 28.0,
+      "mean": 21.95
+     },
+     "plays": {
+      "p25": 53.0,
+      "p50": 58.0,
+      "p75": 63.0,
+      "mean": 58.13
+     },
+     "implied_total_market": 14.8,
+     "mechanisms": {
+      "blitz_rate_faced": {
+       "p25": 0.2,
+       "p50": 0.3,
+       "p75": 0.3,
+       "mean": 0.26
+      },
+      "pressure_rate": {
+       "p25": 0.1,
+       "p50": 0.2,
+       "p75": 0.2,
+       "mean": 0.16
+      },
+      "sacks": {
+       "p25": 2.0,
+       "p50": 3.0,
+       "p75": 4.0,
+       "mean": 2.91
+      },
+      "short_share_under_stress": {
+       "p25": 0.5,
+       "p50": 0.6,
+       "p75": 0.7,
+       "mean": 0.61
+      },
+      "third_down_conv": {
+       "p25": 0.2,
+       "p50": 0.4,
+       "p75": 0.5,
+       "mean": 0.35
+      },
+      "three_and_out_rate": {
+       "p25": 0.2,
+       "p50": 0.3,
+       "p75": 0.4,
+       "mean": 0.27
+      }
+     },
+     "top_zones": [
+      [
+       "R_SHORT",
+       0.191
+      ],
+      [
+       "L_SHORT",
+       0.172
+      ],
+      [
+       "M_SHORT",
+       0.113
+      ],
+      [
+       "R_INT",
+       0.088
+      ]
+     ]
+    },
+    "HOU": {
+     "points": {
+      "p25": 17.0,
+      "p50": 24.0,
+      "p75": 30.0,
+      "mean": 23.7
+     },
+     "plays": {
+      "p25": 55.0,
+      "p50": 60.0,
+      "p75": 64.0,
+      "mean": 59.81
+     },
+     "implied_total_market": 21.8,
+     "mechanisms": {
+      "blitz_rate_faced": {
+       "p25": 0.2,
+       "p50": 0.2,
+       "p75": 0.3,
+       "mean": 0.25
+      },
+      "pressure_rate": {
+       "p25": 0.1,
+       "p50": 0.1,
+       "p75": 0.2,
+       "mean": 0.13
+      },
+      "sacks": {
+       "p25": 1.0,
+       "p50": 2.0,
+       "p75": 3.0,
+       "mean": 2.48
+      },
+      "short_share_under_stress": {
+       "p25": 0.5,
+       "p50": 0.6,
+       "p75": 0.7,
+       "mean": 0.59
+      },
+      "third_down_conv": {
+       "p25": 0.3,
+       "p50": 0.4,
+       "p75": 0.5,
+       "mean": 0.37
+      },
+      "three_and_out_rate": {
+       "p25": 0.2,
+       "p50": 0.2,
+       "p75": 0.4,
+       "mean": 0.26
+      }
+     },
+     "top_zones": [
+      [
+       "R_SHORT",
+       0.198
+      ],
+      [
+       "L_SHORT",
+       0.158
+      ],
+      [
+       "M_SHORT",
+       0.124
+      ],
+      [
+       "R_INT",
+       0.098
+      ]
+     ]
+    }
+   },
+   "players": [
+    {
+     "gsis": "00-0034351",
+     "name": "D.Goedert",
+     "team": "PHI",
+     "pos": "TE",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.45
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.11
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 2.0,
+      "p75": 4.0,
+      "mean": 2.66
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 2.0,
+      "mean": 1.72
+     },
+     "rec_yds": {
+      "p25": 6.0,
+      "p50": 17.0,
+      "p75": 31.0,
+      "mean": 21.36
+     },
+     "td_any": 0.134,
+     "season_mean": {
+      "targets": 4.889,
+      "receptions": 3.667,
+      "rec_yds": 39.444,
+      "carries": 0.111,
+      "rush_yds": 0.222,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0034844",
+     "name": "S.Barkley",
+     "team": "PHI",
+     "pos": "RB",
+     "tags": [
+      "SCRIPT_LIMITED (unproven)"
+     ],
+     "why": [
+      "PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes."
+     ],
+     "rush_yds": {
+      "p25": 6.0,
+      "p50": 14.0,
+      "p75": 24.0,
+      "mean": 17.36
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "mean": 3.98
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "mean": 0.87
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "mean": 0.57
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 9.0,
+      "mean": 6.28
+     },
+     "td_any": 0.151,
+     "season_mean": {
+      "targets": 1.25,
+      "receptions": 0.917,
+      "rec_yds": 6.333,
+      "carries": 10.417,
+      "rush_yds": 46.5,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0036567",
+     "name": "E.Mitchell",
+     "team": "PHI",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 2.0,
+      "p50": 7.0,
+      "p75": 15.0,
+      "mean": 10.35
+     },
+     "carries": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.37
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.38
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.62
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 9.0,
+      "p75": 22.0,
+      "mean": 14.56
+     },
+     "td_any": 0.158,
+     "season_mean": {
+      "targets": 4.667,
+      "receptions": 3.333,
+      "rec_yds": 15.333,
+      "carries": 5.667,
+      "rush_yds": 17.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0036912",
+     "name": "D.Smith",
+     "team": "PHI",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 4.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.58
+     },
+     "receptions": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 3.18
+     },
+     "rec_yds": {
+      "p25": 24.0,
+      "p50": 44.0,
+      "p75": 69.0,
+      "mean": 49.67
+     },
+     "td_any": 0.307,
+     "season_mean": {
+      "targets": 9.556,
+      "receptions": 5.556,
+      "rec_yds": 78.889,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0037258",
+     "name": "D.Pierce",
+     "team": "PHI",
+     "pos": "RB",
+     "tags": [
+      "SCRIPT_LIMITED (unproven)"
+     ],
+     "why": [
+      "PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes."
+     ],
+     "rush_yds": {
+      "p25": 9.0,
+      "p50": 18.0,
+      "p75": 31.0,
+      "mean": 22.11
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.12
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.62
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.07
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 7.0,
+      "p75": 17.0,
+      "mean": 11.59
+     },
+     "td_any": 0.211,
+     "season_mean": {
+      "targets": 3.667,
+      "receptions": 2.333,
+      "rec_yds": 4.667,
+      "carries": 12.333,
+      "rush_yds": 32.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038393",
+     "name": "D.Wicks",
+     "team": "PHI",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 2.78
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.58
+     },
+     "rec_yds": {
+      "p25": 5.0,
+      "p50": 19.0,
+      "p75": 41.0,
+      "mean": 26.24
+     },
+     "td_any": 0.19,
+     "season_mean": {
+      "targets": 5.333,
+      "receptions": 3.167,
+      "rec_yds": 47.333,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0039746",
+     "name": "W.Shipley",
+     "team": "PHI",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 3.0,
+      "p50": 8.0,
+      "p75": 16.0,
+      "mean": 11.25
+     },
+     "carries": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 4.0,
+      "mean": 2.58
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "mean": 0.89
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "mean": 0.59
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 9.0,
+      "mean": 5.96
+     },
+     "td_any": 0.114,
+     "season_mean": {
+      "targets": 1.333,
+      "receptions": 0.556,
+      "rec_yds": 3.444,
+      "carries": 5.0,
+      "rush_yds": 17.778,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0040867",
+     "name": "M.Lemon",
+     "team": "PHI",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 3.09
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 1.94
+     },
+     "rec_yds": {
+      "p25": 8.0,
+      "p50": 21.0,
+      "p75": 38.0,
+      "mean": 25.74
+     },
+     "td_any": 0.165,
+     "season_mean": {
+      "targets": 5.5,
+      "receptions": 3.857,
+      "rec_yds": 35.571,
+      "carries": 0.071,
+      "rush_yds": -0.357,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0034383",
+     "name": "D.Schultz",
+     "team": "HOU",
+     "pos": "TE",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 5.0,
+      "mean": 3.59
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.27
+     },
+     "rec_yds": {
+      "p25": 9.0,
+      "p50": 21.0,
+      "p75": 37.0,
+      "mean": 25.93
+     },
+     "td_any": 0.168,
+     "season_mean": {
+      "targets": 5.143,
+      "receptions": 3.5,
+      "rec_yds": 34.571,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0035685",
+     "name": "D.Montgomery",
+     "team": "HOU",
+     "pos": "RB",
+     "tags": [
+      "BREAKOUT_SPOT (unproven)"
+     ],
+     "why": [
+      "HOU is a -7.0 favourite; leading scripts add 4th-quarter clock-killing carries."
+     ],
+     "rush_yds": {
+      "p25": 16.0,
+      "p50": 26.0,
+      "p75": 39.0,
+      "mean": 29.42
+     },
+     "carries": {
+      "p25": 5.0,
+      "p50": 7.0,
+      "p75": 9.0,
+      "mean": 7.05
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 1.94
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "mean": 1.33
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 9.0,
+      "p75": 20.0,
+      "mean": 12.99
+     },
+     "td_any": 0.255,
+     "season_mean": {
+      "targets": 2.375,
+      "receptions": 2.0,
+      "rec_yds": 13.0,
+      "carries": 12.25,
+      "rush_yds": 36.25,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0036554",
+     "name": "N.Collins",
+     "team": "HOU",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 4.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.13
+     },
+     "receptions": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 3.02
+     },
+     "rec_yds": {
+      "p25": 21.0,
+      "p50": 39.0,
+      "p75": 62.0,
+      "mean": 43.98
+     },
+     "td_any": 0.279,
+     "season_mean": {
+      "targets": 7.583,
+      "receptions": 5.083,
+      "rec_yds": 64.417,
+      "carries": 0.167,
+      "rush_yds": 1.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038618",
+     "name": "X.Hutchinson",
+     "team": "HOU",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.19
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 4.0,
+      "mean": 2.55
+     },
+     "rec_yds": {
+      "p25": 11.0,
+      "p50": 26.0,
+      "p75": 47.0,
+      "mean": 32.55
+     },
+     "td_any": 0.233,
+     "season_mean": {
+      "targets": 5.929,
+      "receptions": 3.214,
+      "rec_yds": 37.357,
+      "carries": 0.214,
+      "rush_yds": 1.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038977",
+     "name": "T.Dell",
+     "team": "HOU",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.67
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.14
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 2.95
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 2.0,
+      "mean": 1.74
+     },
+     "rec_yds": {
+      "p25": 6.0,
+      "p50": 21.0,
+      "p75": 38.0,
+      "mean": 25.95
+     },
+     "td_any": 0.182,
+     "season_mean": {
+      "targets": 4.875,
+      "receptions": 3.375,
+      "rec_yds": 47.875,
+      "carries": 0.375,
+      "rush_yds": 0.25,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0039849",
+     "name": "M.Harrison",
+     "team": "HOU",
+     "pos": "WR",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "targets": {
+      "p25": 2.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "mean": 3.82
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.25
+     },
+     "rec_yds": {
+      "p25": 13.0,
+      "p50": 29.0,
+      "p75": 49.0,
+      "mean": 33.94
+     },
+     "td_any": 0.228,
+     "season_mean": {
+      "targets": 4.273,
+      "receptions": 2.545,
+      "rec_yds": 32.0,
+      "carries": 0.0,
+      "rush_yds": 0.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0040583",
+     "name": "W.Marks",
+     "team": "HOU",
+     "pos": "RB",
+     "tags": [
+      "BREAKOUT_SPOT (unproven)"
+     ],
+     "why": [
+      "HOU is a -7.0 favourite; leading scripts add 4th-quarter clock-killing carries."
+     ],
+     "rush_yds": {
+      "p25": 9.0,
+      "p50": 17.0,
+      "p75": 27.0,
+      "mean": 19.44
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.66
+     },
+     "targets": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.45
+     },
+     "receptions": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 2.0,
+      "mean": 1.66
+     },
+     "rec_yds": {
+      "p25": 2.0,
+      "p50": 11.0,
+      "p75": 21.0,
+      "mean": 14.61
+     },
+     "td_any": 0.194,
+     "season_mean": {
+      "targets": 3.231,
+      "receptions": 2.154,
+      "rec_yds": 14.308,
+      "carries": 10.846,
+      "rush_yds": 38.154,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038705",
+     "name": "E.Demercado",
+     "team": "HOU",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 4.0,
+      "p50": 10.0,
+      "p75": 18.0,
+      "mean": 12.33
+     },
+     "carries": {
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "mean": 2.96
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "td_any": 0.091,
+     "season_mean": {
+      "targets": 1.2,
+      "receptions": 0.8,
+      "rec_yds": 0.6,
+      "carries": 4.6,
+      "rush_yds": 16.0,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0039405",
+     "name": "J.Jordan",
+     "team": "HOU",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 7.0,
+      "p50": 15.0,
+      "p75": 25.0,
+      "mean": 17.37
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.24
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "td_any": 0.122,
+     "season_mean": {
+      "targets": 1.667,
+      "receptions": 1.667,
+      "rec_yds": 5.667,
+      "carries": 7.667,
+      "rush_yds": 26.333,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0039163",
+     "name": "C.Stroud",
+     "team": "HOU",
+     "pos": "QB",
+     "tags": [],
+     "why": [],
+     "pass_yds": {
+      "p25": 247.0,
+      "p50": 289.0,
+      "p75": 334.2,
+      "mean": 290.57
+     },
+     "pass_td": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.11
+     },
+     "int": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "mean": 0.31
+     },
+     "sacks": {
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "mean": 2.48
+     },
+     "rush_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 1.93
+     },
+     "carries": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.28
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "td_any": 0.013,
+     "season_mean": {
+      "targets": 0.0,
+      "receptions": 0.0,
+      "rec_yds": 0.0,
+      "carries": 0.929,
+      "rush_yds": 1.214,
+      "pass_yds": 266.357
+     }
+    }
+   ],
+   "edges": [
+    {
+     "kind": "script_limited_rb",
+     "game_id": "2026_16_HOU_PHI",
+     "subject": "00-0034844",
+     "subject_name": "S.Barkley",
+     "team": "PHI",
+     "cause": "PHI is a +7.0 underdog",
+     "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
+     "effect_stat": "rush_yds",
+     "direction": -1,
+     "strength": 0.3,
+     "n": 12,
+     "p_hit": 0.515,
+     "rel_n": 97,
+     "held_out": "too_small",
+     "confounders": [],
+     "weight": 0.0,
+     "tag": "SCRIPT_LIMITED",
+     "status": "NOT_PROVEN",
+     "baseline": 46.5
+    },
+    {
+     "kind": "script_limited_rb",
+     "game_id": "2026_16_HOU_PHI",
+     "subject": "00-0037258",
+     "subject_name": "D.Pierce",
+     "team": "PHI",
+     "cause": "PHI is a +7.0 underdog",
+     "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
+     "effect_stat": "rush_yds",
+     "direction": -1,
+     "strength": 0.3,
+     "n": 3,
+     "p_hit": 0.515,
+     "rel_n": 97,
+     "held_out": "too_small",
+     "confounders": [],
+     "weight": 0.0,
+     "tag": "SCRIPT_LIMITED",
+     "status": "NOT_PROVEN",
+     "baseline": 32.0
+    },
+    {
+     "kind": "script_boost_rb",
+     "game_id": "2026_16_HOU_PHI",
+     "subject": "00-0035685",
+     "subject_name": "D.Montgomery",
+     "team": "HOU",
+     "cause": "HOU is a -7.0 favourite",
+     "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+     "effect_stat": "rush_yds",
+     "direction": 1,
+     "strength": 0.3,
+     "n": 8,
+     "p_hit": 0.542,
+     "rel_n": 116,
+     "held_out": "too_small",
+     "confounders": [],
+     "weight": 0.0,
+     "tag": "BREAKOUT_SPOT",
+     "status": "NOT_PROVEN",
+     "baseline": 36.25
+    },
+    {
+     "kind": "script_boost_rb",
+     "game_id": "2026_16_HOU_PHI",
+     "subject": "00-0040583",
+     "subject_name": "W.Marks",
+     "team": "HOU",
+     "cause": "HOU is a -7.0 favourite",
+     "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+     "effect_stat": "rush_yds",
+     "direction": 1,
+     "strength": 0.3,
+     "n": 13,
+     "p_hit": 0.542,
+     "rel_n": 116,
+     "held_out": "too_small",
+     "confounders": [],
+     "weight": 0.0,
+     "tag": "BREAKOUT_SPOT",
+     "status": "NOT_PROVEN",
+     "baseline": 38.154
+    }
+   ]
+  }
+ ]
+}
