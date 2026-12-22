@@ -1,4 +1,5 @@
 """Read-only football receipt adapter and exact-line four-book research audit."""
+import hashlib
 import argparse
 import json
 import math
@@ -47,10 +48,44 @@ def football_audit(doc, path):
             "gaps":[k for k,v in result["module_receipts"].items() if v["status"]!="EXECUTED"],
             "projection_ready":False}
 
+def audit_native(root, gid):
+    """Read the exact frozen bytes named by this game's executed stage."""
+    from dashboard.operational_status import GAME
+    failure = {"game_id": gid, "status": "MISSING_SIM", "projection_ready": False}
+    if not GAME.fullmatch(gid):
+        return failure
+    directory = root / gid
+    try:
+        receipt_path = directory / "native_receipt.json"
+        if receipt_path.resolve() != root.resolve() / gid / receipt_path.name:
+            raise ValueError("native receipt path mismatch")
+        receipt = json.loads(receipt_path.read_bytes())
+        if receipt["game_id"] != gid or receipt["schema"] != "nfl-week15-native-orchestration/1":
+            raise ValueError("native receipt identity mismatch")
+        stage = receipt["stages"]["sim_v7"]
+        if stage["status"] != "EXECUTED":
+            return {**failure, "reason": stage.get("reason", stage["status"])}
+        relative = Path(gid, "sim_v7", gid + ".sim_v7.json")
+        path = root / relative
+        if stage["path"] != str(relative) or path.resolve() != root.resolve() / relative:
+            raise ValueError("native artifact path mismatch")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != stage["sha256"]:
+            raise ValueError("native artifact hash mismatch")
+        doc = json.loads(raw)
+        if doc["meta"]["game"]["game_id"] != gid:
+            raise ValueError("frozen game identity mismatch")
+        return football_audit(doc, path)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return {**failure, "reason": str(exc)}
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--boards",type=Path,default=Path("dashboard/data"))
-    p.add_argument("--sim-dir",type=Path,required=True)
+    inputs=p.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--sim-dir",type=Path)
+    inputs.add_argument("--native-root",type=Path)
     p.add_argument("--slate",required=True)
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
@@ -65,6 +100,9 @@ def main():
             cutoff=min(datetime.now(timezone.utc),stamp(kickoff))
             result["markets"].append({"game_id":gid,**market_audit(board,cutoff)})
         else: result["markets"].append({"game_id":gid,"status":"MISSING_KICKOFF"})
+        if a.native_root is not None:
+            result["football"].append(audit_native(a.native_root, gid))
+            continue
         sim=a.sim_dir/(gid+".sim_v7.json")
         result["football"].append(football_audit(json.loads(sim.read_text()),sim) if sim.exists() else {"game_id":gid,"status":"MISSING_SIM"})
     a.out.parent.mkdir(parents=True,exist_ok=True)
