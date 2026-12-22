@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-22T03:56:48+00:00",
+ "retrieved_utc": "2026-12-22T04:18:15+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,7 +8,7 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 15838,
+   "rows": 15460,
    "events": 19,
    "state": "nj",
    "market_names": {
@@ -100,13 +100,13 @@
     "2nd Half Total": "h2_total",
     "2nd Half WAS Commanders Total Points": null,
     "2nd Half Winner": "h2_moneyline",
-    "2nd NE Patriots TD Scorer": null,
     "2nd Quarter Both Teams to Score": null,
     "2nd Quarter Spread": "q2_spread",
     "2nd Quarter Total": "q2_total",
     "2nd Quarter Winner": "q2_moneyline",
     "2nd Quarter Winner (3-Way)": null,
     "3rd KC Chiefs TD Scorer": null,
+    "3rd NE Patriots TD Scorer": null,
     "3rd Quarter Both Teams to Score": null,
     "3rd Quarter Spread": "q3_spread",
     "3rd Quarter Total": "q3_total",
@@ -118,7 +118,6 @@
     "4th Quarter Total": "q4_total",
     "4th Quarter Winner": "q4_moneyline",
     "4th Quarter Winner (3-Way)": null,
-    "4th Touchdown Scorer": null,
     "AP NFL Coach of the Year 2026-2027": null,
     "AP NFL Comeback Player of the Year 2026-27": null,
     "AP NFL Defensive Player Of The Year 2026-27": null,
@@ -167,21 +166,16 @@
     "DET Lions": null,
     "DET Lions Alternate Total": null,
     "DET Lions Total Points": null,
-    "Demario Douglas Drive 10 Receiving Yds NE Patriots": null,
-    "Eli Raridon Drive 10 Receiving Yds NE Patriots": null,
-    "Emmett Johnson Drive 10 Rushing Yds KC Chiefs": null,
     "First Touchdown Scorer": null,
     "GB Packers Alternate Total": null,
     "GB Packers Total Points": null,
     "HOU Texans Alternate Total": null,
     "HOU Texans Total Points": null,
-    "Hunter Henry Drive 10 Receiving Yds NE Patriots": null,
     "IND Colts": null,
     "IND Colts Alternate Total": null,
     "IND Colts Total Points": null,
     "JAX Jaguars Alternate Total": null,
     "JAX Jaguars Total Points": null,
-    "Kenneth Walker III Drive 10 Rushing Yds KC Chiefs": null,
     "LA Chargers Alternate Total": null,
     "LA Chargers Total Points": null,
     "LA Rams Alternate Total": null,
@@ -196,7 +190,6 @@
     "MIN Vikings": null,
     "MIN Vikings Alternate Total": null,
     "MIN Vikings Total Points": null,
-    "Mack Hollins Drive 10 Receiving Yds NE Patriots": null,
     "Moneyline": "moneyline",
     "Most Passing Yards": null,
     "Most Receiving Yards": null,
@@ -207,6 +200,7 @@
     "NY Giants Alternate Total": null,
     "NY Giants Total Points": null,
     "Number 1 Overall Pick": null,
+    "Overtime": null,
     "PHI Eagles": null,
     "PHI Eagles Alternate Total": null,
     "PHI Eagles Total Points": null,
@@ -215,18 +209,13 @@
     "PIT Steelers Total Points": null,
     "Passing TDs": null,
     "Passing Yds": "passing_yards",
-    "Patrick Mahomes Drive 10 Passing Yds KC Chiefs": null,
     "Player To Record a 20+ Yard Reception": null,
     "Player To Record a 30+ Yard Reception": null,
-    "Player to Catch a Pass": null,
     "Player to Record a 10+ Yard Reception": null,
     "Player to Record a 15+ Yard Reception": null,
     "Quarterbacks": null,
     "Receiving Yds": "receiving_yards",
     "Regular Season Wins 2026-27": null,
-    "Rhamondre Stevenson Drive 10 Receiving Yds NE Patriots": null,
-    "Rhamondre Stevenson Drive 10 Rushing Yds NE Patriots": null,
-    "Romeo Doubs Drive 10 Receiving Yds NE Patriots": null,
     "Rushing + Receiving Yds": "rush_rec_yards",
     "Rushing Yds": "rushing_yards",
     "SEA Seahawks": null,
@@ -246,8 +235,6 @@
     "To Score 3+ Touchdowns": null,
     "To Score 4+ Touchdowns": null,
     "To Score a TD": null,
-    "Tommy DeVito Drive 10 Passing Yds NE Patriots": null,
-    "Tommy DeVito Drive 10 Rushing Yds NE Patriots": null,
     "Total Points": "total",
     "Total Receptions": "receptions",
     "Touchdowns": null,
@@ -259,7 +246,7 @@
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1550,
+   "rows": 1544,
    "events": 15
   },
   "caesars": {
@@ -293,18 +280,18 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "56150af4a67cb2df28a48deb02c79b08cef14b404cd4f81fb05859152121d66f",
-     "bytes": 584586,
-     "fetched_utc": "2026-12-22T04:02:13+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261222T040213Z_56150af4a67c.json.gz"
+     "sha256": "94971e4f46229c42ee85c2b7f2dd92b34000fade27172f23e61b21eded6f4027",
+     "bytes": 581055,
+     "fetched_utc": "2026-12-22T04:24:07+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261222T042407Z_94971e4f4622.json.gz"
     },
     {
      "source": "actionnetwork_next",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
-     "sha256": "b71553439e6aec60ed9476f3c568c256bea14f818db83832d4cf68c33344b582",
-     "bytes": 616860,
-     "fetched_utc": "2026-12-22T04:02:13+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_next_20261222T040213Z_b71553439e6a.json.gz"
+     "sha256": "d6696b1a02e87ed6f56b39f2c0bbe7d55295e83cae1f4a01f222221309ad71d2",
+     "bytes": 616869,
+     "fetched_utc": "2026-12-22T04:24:07+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261222T042407Z_d6696b1a02e8.json.gz"
     }
    ]
   }
@@ -338,14 +325,6 @@
    "draftkings": 6,
    "fanduel": 914,
    "pinnacle": 106,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_15_NE_KC": {
-   "draftkings": 0,
-   "fanduel": 82,
-   "pinnacle": 6,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
@@ -426,6 +405,14 @@
    "draftkings": 6,
    "fanduel": 465,
    "pinnacle": 106,
+   "caesars": 0,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_15_NE_KC": {
+   "draftkings": 0,
+   "fanduel": 25,
+   "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
