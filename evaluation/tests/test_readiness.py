@@ -230,3 +230,46 @@ def test_evidence_boundary_updates_when_w12_lock_committed(tmp_path):
     assert "14+15=29" not in md  # must not keep the pre-W12-lock arithmetic
     assert "no Week 12 snapshot" not in eb["note"].lower()
     assert eb["w12_scored"] == ["2026_12_CHI_DET"]
+
+
+def _spots(week_wins, price=-110):
+    out = []
+    for wk, games in week_wins.items():
+        for gi, wins in enumerate(games):
+            for w in wins:
+                out.append({"game_id": f"2026_{wk}_G{gi}_X", "week": wk, "market": "prop:receptions",
+                            "win": w, "break_even": R.break_even(price)})
+    return out
+
+
+def test_pilot_tier_sits_below_full_live_and_fail_is_neither():
+    assert R.RULE == {"min_spots": 30, "min_edge_points": 3.0, "ci_lower_above": 0.0, "min_weeks": 4}
+    assert R.PILOT_RULE == {"min_spots": 30, "min_edge_points": 2.0, "ci90_lower_above": 0.0, "min_weeks": 3}
+    # 36 spots, 3 weeks, every spot a win: clears full live except weeks>=4 -> PILOT.
+    sp = _spots({10: [[True]*4]*3, 11: [[True]*4]*3, 12: [[True]*4]*3})
+    m = {r["market"]: r for r in R.market_table(sp)}["prop:receptions"]
+    assert m["spots"] == 36 and m["weeks"] == [10, 11, 12]
+    assert m["live"] is False and m["tier"] == "pilot" and m["checks"]["weeks>=4"] is False
+    assert m["ci90_points"][0] > 0 and m["ci90_points"][0] >= m["ci95_points"][0]
+    # Same edge spread over 4 weeks -> FULL LIVE.
+    sp4 = _spots({10: [[True]*3]*3, 11: [[True]*3]*3, 12: [[True]*3]*3, 13: [[True]*3]*3})
+    m4 = {r["market"]: r for r in R.market_table(sp4)}["prop:receptions"]
+    assert m4["live"] is True and m4["tier"] == "full_live"
+    # Fewer than 30 spots -> FAIL even with a big edge.
+    small = {r["market"]: r for r in R.market_table(_spots({10: [[True]*4]*2, 11: [[True]*4]*2, 12: [[True]*4]*2}))}
+    assert small["prop:receptions"]["spots"] == 24 and small["prop:receptions"]["tier"] == "fail"
+    # Coin-flip-ish results below break-even -> FAIL.
+    weak = _spots({10: [[True, False]*3]*2, 11: [[True, False]*3]*2, 12: [[True, False]*3]*2})
+    assert {r["market"]: r for r in R.market_table(weak)}["prop:receptions"]["tier"] == "fail"
+    assert {r["market"]: r for r in R.market_table(sp)}["ALL"]["tier"] == "fail"
+
+
+def test_report_shows_tiers_and_both_intervals():
+    r = R.evaluate()
+    assert r["pilot_rule"] == R.PILOT_RULE and set(r["market_tiers"]) == {"full_live", "pilot", "fail"}
+    for m in r["markets"]:
+        assert m["tier"] in R.TIERS and "ci90_points" in m
+        assert m["live"] is (m["tier"] == "full_live")
+    md = R.render(r)
+    assert "Game-clustered 90% CI" in md and "| Tier |" in md and "Pilot" in md
+    assert r["market_evidence"]["approved_books"] == ["FanDuel", "DraftKings", "Pinnacle", "BetMGM"]

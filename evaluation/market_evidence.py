@@ -1,8 +1,17 @@
-"""Bind graded prices and selections to the exact, protocol-elected pregame packet.
+"""Bind graded prices and selections to verified pre-kickoff packet evidence.
 
 A recorded result with numeric odds and a pregame-looking timestamp is not
-sufficient. The original LOCK must bind the source packet bytes, and the
-selection, book, line, price and timing must reproduce from that packet.
+sufficient. The game needs an elected, scored pre-kickoff LOCK. The quote must
+come from an approved book (FanDuel, DraftKings, Pinnacle, BetMGM) and be
+verified as pulled strictly before kickoff.
+
+Packet binding (updated 2026-12-21, refs NFL-49, approved by Rico): a quote is
+exact when it reproduces from the LOCK's bound packet, OR from the immutable
+git packet the grading row cites, provided that packet's own book pull and
+generation timestamps are strictly before kickoff. A quote is no longer
+rejected only because it was pulled after the LOCK's exact second. Quotes at or
+after kickoff, unapproved books, results that do not reproduce from the saved
+official ESPN final, and quotes without pre-kickoff proof stay excluded.
 This module never writes or synthesizes historical inputs.
 """
 from __future__ import annotations
@@ -16,6 +25,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+
+# Approved books only (Rico). Keys are the lowercase ids used in grading rows.
+APPROVED_BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings",
+                 "pinnacle": "Pinnacle", "betmgm": "BetMGM"}
 
 
 def _utc(s):
@@ -200,6 +213,33 @@ def _verified_result(root, score, row, cache):
     return "win" if value > 0 else "loss" if value < 0 else "push"
 
 
+def _cited_packet(root, lock, row, kick, cache):
+    """Immutable git packet cited by the grading row (pre-kickoff quote refresh).
+
+    Returns (packet, ref, sha256, committed_before_kickoff) or None. Bytes must be
+    readable from the cited commit and belong to this game; the caller checks the
+    quote timing against the packet's own pull and generation timestamps.
+    """
+    path = f"pregame/packets/{lock['game_id']}/packet.json"
+    source = (row.get("packet") or {}).get("source")
+    match = re.fullmatch(r"git:([a-f0-9]{40}):" + re.escape(path), source or "")
+    if not match or kick is None:
+        return None
+    ref = match[1]
+    key = "cited", ref, path
+    if key not in cache:
+        raw, commit_utc = _git_packet(root, ref, path)
+        try:
+            packet = json.loads(raw) if raw else None
+        except (UnicodeError, ValueError):
+            packet = None
+        if isinstance(packet, dict) and (packet.get("game") or {}).get("game_id") == lock["game_id"]:
+            cache[key] = packet, ref, _digest(raw), bool(commit_utc and commit_utc < kick)
+        else:
+            cache[key] = None
+    return cache[key]
+
+
 def collect(root: Path, results_dir: Path, elected, holdout_first_week, break_even):
     """Collect a unique exact bet observation, never both copies of repeated sampler output."""
     cache, box_cache, locked, eligible = {}, {}, {}, {}
@@ -209,10 +249,16 @@ def collect(root: Path, results_dir: Path, elected, holdout_first_week, break_ev
             continue
         loc = root / entry["lock"]
         lock, score = [json.loads((loc / fn).read_bytes()) for fn in ("LOCK.json", "SCORE.json")]
+        final = score.get("final") or {}
+        kicks = [t for t in (_utc(final.get("kickoff_espn_utc")), _utc(lock.get("kickoff_utc"))) if t]
+        kick_final = min(kicks) if kicks else None
+        lock_time = _utc(lock.get("locked_utc"))
+        # Older SCORE.json files (Week 10) carry no kickoff_espn_utc; the LOCK's own
+        # kickoff_utc then proves the lock and the scoring order.
         if (score.get("game_id") == lock.get("game_id") == entry.get("game_id")
-                and _utc(score.get("locked_utc")) == _utc(lock.get("locked_utc"))
-                and _utc(score.get("scored_utc")) and _utc((score.get("final") or {}).get("kickoff_espn_utc"))
-                and _utc(score.get("scored_utc")) > _utc(score["final"]["kickoff_espn_utc"])):
+                and _utc(score.get("locked_utc")) == lock_time and lock_time
+                and _utc(score.get("scored_utc")) and kick_final
+                and lock_time < kick_final and _utc(score.get("scored_utc")) > kick_final):
             locked[lock["game_id"]] = lock, score
     for path in sorted(results_dir.glob("*.jsonl")):
         if path.name.endswith(".research.jsonl"):
@@ -238,27 +284,50 @@ def collect(root: Path, results_dir: Path, elected, holdout_first_week, break_ev
             if gid not in locked:
                 exclusions["no_elected_scored_priced_lock"] += 1
                 continue
+            if str(row.get("book") or "").strip().lower() not in APPROVED_BOOKS:
+                exclusions["unapproved_book"] += 1
+                continue
             lock, score = locked[gid]
             seen = [_utc((row.get(k) or {}).get("pulled_utc")) for k in ("bet_price", "bet_line")]
-            final = _utc((score.get("final") or {}).get("kickoff_espn_utc"))
+            kicks = [t for t in (_utc((score.get("final") or {}).get("kickoff_espn_utc")),
+                                 _utc(lock.get("kickoff_utc"))) if t]
             lock_time = _utc(lock.get("locked_utc"))
-            kick = _utc(lock.get("kickoff_utc"))
-            if not all((*seen, final, lock_time, kick)) or not (max(seen) <= lock_time < min(final, kick)):
+            if not all((*seen, lock_time)) or not kicks:
                 exclusions["unverified_pregame_timing"] += 1
                 continue
+            kick = min(kicks)
+            # Verified pull strictly before kickoff. Pulling after the LOCK second is allowed.
+            if not (max(seen) < kick and lock_time < kick):
+                exclusions["quote_at_or_after_kickoff"] += 1
+                continue
+            packet = origin_ref = origin_hash = None
+            binding = None
             bound = _packet(root, lock, row, cache)
-            if bound is None:
-                exclusions["packet_not_bound_to_elected_lock"] += 1
-                continue
-            packet, origin_ref, origin_hash = bound
-            source_time = _utc((packet.get("books") or {}).get("retrieved_utc"))
-            generated = _utc(packet.get("generated_utc"))
-            if not source_time or not generated or not (seen[0] == seen[1] == source_time <= generated <= lock_time):
-                exclusions["unverified_pregame_timing"] += 1
-                continue
-            if not _match_market(packet, row):
-                exclusions["market_selection_or_price_mismatch"] += 1
-                continue
+            if bound is not None:
+                p, ref, h = bound
+                source_time = _utc((p.get("books") or {}).get("retrieved_utc"))
+                generated = _utc(p.get("generated_utc"))
+                if (source_time and generated and seen[0] == seen[1] == source_time <= generated <= lock_time
+                        and _match_market(p, row)):
+                    packet, origin_ref, origin_hash, binding = p, ref, h, "lock_packet"
+            if packet is None:
+                cited = _cited_packet(root, lock, row, kick, cache)
+                if cited is None:
+                    exclusions["packet_not_bound_to_elected_lock" if bound is None
+                               else "market_selection_or_price_mismatch"] += 1
+                    continue
+                p, ref, h, committed_pre = cited
+                source_time = _utc((p.get("books") or {}).get("retrieved_utc"))
+                generated = _utc(p.get("generated_utc"))
+                if not source_time or not generated or not (seen[0] == seen[1] == source_time <= generated < kick):
+                    exclusions["unverified_pregame_timing"] += 1
+                    continue
+                if not _match_market(p, row):
+                    exclusions["market_selection_or_price_mismatch"] += 1
+                    continue
+                packet, origin_ref, origin_hash = p, ref, h
+                binding = ("cited_packet_committed_before_kickoff" if committed_pre
+                           else "cited_packet_pregame_timestamps_only")
             if _verified_result(root, score, row, box_cache) != row["result"]:
                 exclusions["result_not_reproduced_from_final"] += 1
                 continue
@@ -270,6 +339,8 @@ def collect(root: Path, results_dir: Path, elected, holdout_first_week, break_ev
                 continue
             eligible[key] = {"game_id": gid, "week": int(match[1]), "market": kind+market,
                              "win": row["result"] == "win", "price": price, "break_even": break_even(price),
-                             "file": f"grading/results/{path.name}",
-                             "packet_git_ref": origin_ref, "packet_sha256": origin_hash}
+                             "book": book, "file": f"grading/results/{path.name}",
+                             "packet_git_ref": origin_ref, "packet_sha256": origin_hash,
+                             "binding": binding,
+                             "quote_after_lock": max(seen) > lock_time}
     return list(eligible.values()), dict(exclusions)
