@@ -23,11 +23,17 @@ import pandas as pd
 
 from pregame.coverage_rates import NAME2AB, UA, _Table
 
+from pregame.sources import espn_injuries
+
 from . import brief as B
+from . import defenders as DE
 from . import finished as F
+from . import layers as Y
+from . import mismatch as MM
 from . import model as M
 from . import plug as P
 from . import postgame as PG
+from . import roles as RO
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -35,7 +41,6 @@ NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download"
 SHARP = "https://www.sharpfootballanalysis.com/stats-nfl/{}/"
 SHARP_PAGES = {"scheme": "nfl-coverage-schemes", "pos": "nfl-coverage-stats-by-position", "front": "nfl-defensive-tendencies"}
 OUT_STATUS = {"Out", "Doubtful"}
-STAR_MIN_GAMES = 4
 NAMES = {v: k for k, v in NAME2AB.items()}
 
 
@@ -60,6 +65,13 @@ def fetch(work: Path, season: int, sharp: bool = True) -> None:
     (work / "pulled_utc.txt").write_text(datetime.now(timezone.utc).isoformat(timespec="minutes"))
     if not sharp:
         return
+    for k, p in Y.extra_files(season).items():
+        try:
+            _get(f"{NFLVERSE}/{p}", work / f"{k}.parquet")
+        except OSError as e:                                      # the current season's route file is usually not posted
+            (work / f"{k}.parquet").unlink(missing_ok=True)
+            print(f"coverage map: {p} not available ({e})")
+    (work / "espn.json").write_text(json.dumps(espn_injuries()))      # never raises; its own status says when ESPN is down
     for k, p in SHARP_PAGES.items():
         _get(SHARP.format(p), work / f"sharp_{k}.html")
     subprocess.run([sys.executable, str(ROOT / "tools/refresh_sharp_public_2026.py"), "--out", str(work / "personnel.json")],
@@ -101,6 +113,44 @@ def depth_now(work: Path, roster: pd.DataFrame, inj: pd.DataFrame, back: set = f
     out = set(inj[inj.report_status.isin(OUT_STATUS)].gsis_id)
     d = d[d.gsis_id.isin((active - out) | back)]
     return d.sort_values(["team", "pos_grp", "pos_abb", "pos_rank"])
+
+
+def live_status(espn: dict, roster: pd.DataFrame, last_game: dict) -> tuple[set, set]:
+    """(out, cleared) player ids from ESPN's live list, which moves days before the official report does.
+
+    Out covers out, doubtful and injured reserve, but not a healthy scratch, whose tag is left over from the last game. Cleared is a player
+    ESPN has listed without a designation since his team last played, so last week's report no longer keeps him off the map."""
+    ids = {(t, P.norm(n)): i for t, n, i in zip(roster.team, roster.full_name, roster.gsis_id)}
+    out, cleared = set(), set()
+    for t, rows in (espn.get("teams") or {}).items():
+        for r in rows:
+            i = ids.get((t, P.norm(r["player"] or "")))
+            if i is None or "coach's decision" in (r.get("comment") or ""):
+                continue
+            if r["status"] in (*OUT_STATUS, "Injured Reserve"):
+                out.add(i)
+            elif r["status"] == "Active" and str(r.get("date") or "")[:10] > last_game.get(t, "9999"):
+                cleared.add(i)
+    return out, cleared - out
+
+
+def last_starters(pbp: pd.DataFrame, names: dict) -> dict:
+    """Who threw the most passes for each team in its last game."""
+    p = pbp[(pbp.season_type == "REG") & (pbp.pass_attempt == 1) & pbp.passer_player_id.notna()]
+    p = p[p.week == p.groupby("posteam").week.transform("max")]
+    n = p.groupby(["posteam", "passer_player_id"]).size().sort_values().reset_index()
+    return {t: names.get(i, i) for t, i in zip(n.posteam, n.passer_player_id)}
+
+
+def qb_notes(team: str, qb: str, before: str | None, listed, espn: dict) -> list[str]:
+    """Say when this week's quarterback is not last week's, or not the one on the schedule, with ESPN's latest line on him."""
+    other = lambda n: isinstance(n, str) and P.norm(n) != P.norm(qb)
+    why = ([f"{before} threw the most passes in their last game"] if other(before) else []) + ([f"the schedule file lists {listed}"] if other(listed) else [])
+    if not why:
+        return []
+    row = next((r for r in (espn.get("teams") or {}).get(team, []) if P.norm(r["player"] or "") == P.norm(qb)), {})
+    news = f" ESPN on {row['date'][:10]}: {row['comment'].strip()}" if row.get("comment") else ""
+    return [f"The map has {qb} at quarterback for {team}, but {' and '.join(why)}.{news}"]
 
 
 def id_map() -> dict:
@@ -147,7 +197,7 @@ def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame,
             raise P.PlugError(f"{team} has nobody left for {slot}; name one under teams.{team}.defense")
         pid, name = forced.get(slot) or listed[0]
         used.add(pid)
-        p = {"name": name, "pos": CIRCLE[slot], "no": jersey.get(pid), "slot": slot}
+        p = {"pid": pid, "name": name, "pos": CIRCLE[slot], "no": jersey.get(pid), "slot": slot}
         if pid in ds.index:
             s = ds.loc[pid]
             p |= {"g": int(s.g), "tgt": int(s.tgt), "rec": int(s.rec), "yds": int(s.yds), "td": int(s.td),
@@ -158,14 +208,14 @@ def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame,
 
 
 def stars(defenses: dict) -> float:
-    """Three stars: the lineup's most yards allowed per game, plus anyone in the league's top 10% of lineup defenders."""
-    pool = [p["ypg"] for d in defenses.values() for p in d["players"].values() if p.get("g", 0) >= STAR_MIN_GAMES and p["tgt"] >= 10]
+    """Three stars: the lineup's most yards allowed per game over their last seven, plus anyone in the league's top 10% of lineup defenders."""
+    pool = [p["l7"]["ypg"] for d in defenses.values() for p in d["players"].values() if "rank" in p.get("l7", {})]
     cut = float(pd.Series(pool).quantile(0.9))
     for d in defenses.values():
-        ok = [p for p in d["players"].values() if p.get("g", 0) >= STAR_MIN_GAMES]
-        top = max(ok, key=lambda p: p["ypg"])
+        ok = [p for p in d["players"].values() if p.get("l7", {}).get("g", 0) >= DE.MIN_GAMES]
+        top = max(ok, key=lambda p: p["l7"]["ypg"], default=None)
         for p in ok:
-            p["star"] = bool(p is top or p["ypg"] >= cut)
+            p["star"] = bool(p is top or p["l7"]["ypg"] >= cut)
     return round(cut, 1)
 
 
@@ -233,9 +283,20 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
     now = ro[ro.week == ro.groupby("team").week.transform("max")]
     jersey = {k: int(v) for k, v in zip(now.gsis_id, now.jersey_number) if pd.notna(v)}
     inj = pd.read_parquet(work / "inj.parquet")
-    inj = inj[(inj.game_type == "REG") & (inj.week == inj.week.max())]
+    inj = inj[inj.game_type == "REG"]
+    inj = inj[inj.week == inj.groupby("team").week.transform("max")]      # Thursday teams post first, so each team keeps its own latest
+    espn = json.loads((work / "espn.json").read_text()) if (work / "espn.json").exists() else {}
+    sched = pd.read_csv(work / "games.csv", low_memory=False)
+    done = sched[(sched.season == season) & sched.home_score.notna()]
+    last_game = pd.concat([done.set_index("home_team").gameday, done.set_index("away_team").gameday]).groupby(level=0).max().to_dict()
+    live_out, cleared = live_status(espn, now, last_game)
+    stale = inj[inj.week < week].gsis_id
+    inj = inj[~(inj.gsis_id.isin(cleared) & inj.gsis_id.isin(stale))]
     plug = P.resolve(plug or {}, now)
-    depth = P.apply_out(depth_now(work, now, inj, plug["in"]), plug)
+    depth = depth_now(work, now, inj, plug["in"])
+    depth = P.apply_out(depth[~depth.gsis_id.isin(live_out - plug["in"])], plug)
+    use = {x: RO.usage(pd.read_parquet(work / "snaps.parquet"), id_map(), x) for x in ("offense", "defense")}
+    depth, moves = RO.apply(depth, use, plug["in"])
     q = M.targets(pbp, pos)
     g = M.games_played(pbp)
     dz, dp, rec = M.defense_zones(q, g), M.defense_positions(q, g), M.receivers(q, M.offense_snaps(pd.read_parquet(work / "snaps.parquet"), id_map()))
@@ -265,6 +326,13 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         d["games"] = int(g[t])
         defenses[t] = d
         offenses[t] = offense_side(t, depth, jersey, rec, pers[t]["personnel"]["packages"], plug["offense"].get(t, {}))
+    avg7 = DE.attach(defenses, DE.recent(pd.read_parquet(work / "pfr.parquet"), id_map()))
+    everyone = dict(zip(ro.gsis_id, ro.full_name))
+    DE.logs(defenses, pd.read_parquet(work / "pfr.parquet"), id_map(), pbp, everyone, {i: M.position_group(x) for i, x in pos.items() if M.position_group(x)})
+    for d in defenses.values():
+        for p in d["players"].values():
+            if t_ := DE.versus_best(p):
+                p["best"] = t_
     cut = stars(defenses)
     sched = pd.read_csv(work / "games.csv", low_memory=False)
     sched = sched[(sched.season == season) & ((sched.week == week) | sched.game_id.isin(also))].sort_values(["gameday", "gametime"])
@@ -273,11 +341,29 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         games.append({"id": r.game_id, "away": r.away_team, "home": r.home_team, "week": int(r.week), "day": r.weekday[:3], "date": r.gameday, "time": r.gametime})
     picks = {d: {o: matchup(offenses[o], d, rec, dz, dp) for o in offenses if o != d} for d in defenses}
     reads = P.attach_reads(plug, offenses, defenses)
-    for o in offenses.values():
+    try:
+        snaps = pd.read_parquet(work / "snaps.parquet")
+        L, why = Y.load(work, pos), ""
+        cov, shares = Y.attach(L, defenses, offenses, rec, Y.groups(snaps, id_map()))
+        meet = MM.find(defenses, offenses, shares)
+    except Exception as e:                                        # noqa: BLE001  the map stands without these layers, and says so
+        L, cov, meet, why = None, {}, {}, f"{type(e).__name__}: {e}"[:200]
+        print(f"coverage map: WARNING no QB, route or coverage layer ({why})")
+    layer = Y.status(L, season, int(q.week.max()), str(depth.dt.max())[:10], why, (espn.get("retrieved_utc") or "")[:10])
+    before = last_starters(pd.read_parquet(work / "pbp.parquet", columns=M.PBP_COLS + ["passer_player_id"]), everyone)
+    for g_ in games:
+        r = sched[sched.game_id == g_["id"]].iloc[0]
+        g_["qb_note"] = [n for t, s in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name)) if "QB" in offenses[t]["players"]
+                         for n in qb_notes(t, offenses[t]["players"]["QB"]["name"], before.get(t), s, espn)]
+    for t in offenses:
+        live = {P.norm(r["player"] or ""): r for r in (espn.get("teams") or {}).get(t, [])}
+        RO.tag(t, offenses[t]["players"], use["offense"], live)
+        RO.tag(t, defenses[t]["players"], use["defense"], live)
+    for o in [*offenses.values(), *defenses.values()]:
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "weak_test": DE.plain(), "avg7": avg7, "meet": meet, "meet_test": MM.plain(), "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 

@@ -110,7 +110,8 @@ Read `brief.md` (and `packet.json` for anything it does not show). Then run the 
 
 - **Coverage map (required):** the "Coverage map" section of the brief (also `coverage_map.md`), for both defenses.
   Say where each defense leaks and its rank there, which defenders give up the most, who on the other side works
-  those zones, and what the last three finished maps showed. If the section says NOT AVAILABLE, say so. The matchup
+  those zones, and what the last three finished maps showed. Then line up the starting QB's last seven games by zone,
+  each receiver's routes, and the likely defenders. Call the defenders an estimate, and give the season of the routes. If the section says NOT AVAILABLE, say so. The matchup
   percentage is not a projection, and the edge pick has shown no gain in testing.
 
 - **Rushing intelligence board (required immediately after the coverage maps):** Open `dashboard/data/<game_id>.json`. Verify game ID, sides, source window, board timestamp and pre-kickoff cutoff before using it. For each offense select Game Board → What the defense allows → Run direction, then Field view → select each relevant back. Switch offenses and repeat. Read `run_game_by_direction` and `run_defense_by_direction` within the matching `sides` entry, plus the selected player's run cells used by `runGapSvg` in `dashboard/template.html`.
