@@ -1,5 +1,8 @@
 # Master prompt: "Give me your full breakdown for all the games today"
 
+**Mandatory GHOST6 Tactical Intelligence V5:** Read and apply `pregame/GHOST6_TACTICAL_V5.md` for every full game breakdown and postgame learning review. Use the canonical V5 board, including Opportunity, for both teams; never substitute a new layout. If unavailable or incomplete, explicitly mark the full breakdown incomplete. Preserve all existing safeguards, rushing boards, report order and validation gates.
+
+
 For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
 
 Read this whole file before doing anything. It tells any AI (Claude, ChatGPT or
