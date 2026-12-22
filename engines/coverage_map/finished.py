@@ -77,7 +77,7 @@ def page_side(r: dict, S: dict, prior: dict | None, depth: dict, jersey: dict, p
             "pos": {p: [int(by.y.get(p, 0)), int(by.r.get(p, 0))] for p in M.POS},
             "picks": {k: {**{x: v[x] for x in ("name", "base", "yds", "mult", "beat", "big")}, "key": key.get(v["pid"])} for k, v in r["picks"].items()},
             "find": [[f["seen_in"], f["text"]] for f in r["findings"]],
-            "miss": [n for n, ok in (("FTN charting", r["charted"]), ("Next Gen Stats", r["ngs"]), ("defender charting", r["pfr"])) if not ok]}
+            "miss": [n for n, ok in (("FTN charting", r["charted"]), ("Next Gen Stats", r["ngs"]), ("defender charting", r["pfr"]), ("snap counts, so no graded picks", r["snaps"])) if not ok]}
 
 
 def past(work: Path, season: int, S: dict, records: list[dict], sched: pd.DataFrame) -> list[dict]:
