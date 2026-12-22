@@ -1,17 +1,17 @@
 # Readiness report (report only)
 
-Evaluated 2026-12-16T22:45:55+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
+Evaluated 2026-12-22T19:06:16+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
 
 ## Evidence boundary (derived live)
 
-- Stamp: `2026-12-16T22:45:55+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
-- Pristine holdout cited: **36** scored games, weeks **['10', '11', '12', '13', '14']** (revalidated from current LOCK/SCORE artifacts).
-- Snapshot LOCKs on tree: **36** game ids, weeks **['10', '11', '12', '13', '14']**.
+- Stamp: `2026-12-22T19:06:16+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
+- Pristine holdout cited: **40** scored games, weeks **['10', '11', '12', '13', '14', '15']** (revalidated from current LOCK/SCORE artifacts).
+- Snapshot LOCKs on tree: **40** game ids, weeks **['10', '11', '12', '13', '14', '15']**.
 - Week 12 packets: **16**; with LOCK: **15**; scored: **15**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **1**.
-- Open drafts / price freezes do **not** count (`price_freeze_dir_count=74`).
-- Ceiling if all remaining pre-kickoff W12 packets lock+score: **36+0=36** (shortfall vs min games at ceiling: **0**; min_coverage={'games_scored': 30, 'weeks': 3}).
+- Open drafts / price freezes do **not** count (`price_freeze_dir_count=90`).
+- Ceiling if all remaining pre-kickoff W12 packets lock+score: **40+0=40** (shortfall vs min games at ceiling: **0**; min_coverage={'games_scored': 30, 'weeks': 3}).
 - Pristine requires: `snapshots/<game_id>/<lock>/LOCK.json scored under the frozen protocol (pre-kickoff, n=100000, code_dirty=false, asof_checks=PASS, intact file hashes, SCORE.json)`.
-- Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json and SCORE.json: 36 scored, weeks ['10', '11', '12', '13', '14']. Committed snapshot LOCKs cover weeks ['10', '11', '12', '13', '14'] (36 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 15; already scored: 15. Price-freeze directories and open draft PRs never count toward pristine coverage. 1 Week 12 packet(s) already past kickoff without a LOCK (2026_12_GB_LA) — cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Ceiling 36 meets games_scored floor 30; week floor still checked separately. All readiness flags stay fail-closed.
+- Holdout coverage is current protocol-validated unique SCORED games from snapshots/*/*/LOCK.json and SCORE.json: 40 scored, weeks ['10', '11', '12', '13', '14', '15']. Committed snapshot LOCKs cover weeks ['10', '11', '12', '13', '14', '15'] (40 game ids). Week 12 pregame packets on this tree: 16; with LOCK: 15; already scored: 15. Price-freeze directories and open draft PRs never count toward pristine coverage. 1 Week 12 packet(s) already past kickoff without a LOCK (2026_12_GB_LA) — cannot be added retroactively. No remaining pre-kickoff Week 12 packets without a LOCK on this tree. Ceiling 40 meets games_scored floor 30; week floor still checked separately. All readiness flags stay fail-closed.
 
 ## NFL-49: FAIL
 
@@ -35,8 +35,8 @@ Evaluated 2026-12-16T22:45:55+00:00 UTC by `python -m evaluation.readiness`. pro
 
 ## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, CI > 0, >= 4 weeks)
 
-Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 20, 'no_elected_scored_priced_lock': 1447, 'push_or_unknown': 3083, 'packet_not_bound_to_elected_lock': 796, 'unverified_pregame_timing': 1157}.
-Loose price grading rows (research only, no gate credit): 3400. Exact evidence error: None.
+Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 20, 'no_elected_scored_priced_lock': 2292, 'push_or_unknown': 3825, 'packet_not_bound_to_elected_lock': 941, 'unverified_pregame_timing': 1283}.
+Loose price grading rows (research only, no gate credit): 4516. Exact evidence error: None.
 
 | Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- |

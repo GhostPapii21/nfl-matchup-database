@@ -1,10 +1,28 @@
 {
  "actual_sources": {
-  "espn_summary": {
-   "retrieved_utc": "2026-12-21T03:54:30+00:00",
-   "sha256": "92f5e9da3fe172a638d2d70cc94b0da8ecfa901c9e41144e6894a912fb2b3e08",
-   "status": "STATUS_FINAL",
-   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873135"
+  "games": {
+   "retrieved_utc": "2026-12-22T19:07:49+00:00",
+   "sha256": "e2ef7131502fcfaed3b1725fcf25a3d80be0b936899f0f6851f2d19b8a53812c",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "pbp": {
+   "retrieved_utc": "2026-12-22T19:07:49+00:00",
+   "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+  },
+  "rosters": {
+   "retrieved_utc": "2026-12-22T19:07:49+00:00",
+   "sha256": "5dbd56fd7cf73b4bee3224ba04729f634dfe4acd7e8f0aef690cf50601a91b08",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "snap_counts": {
+   "retrieved_utc": "2026-12-22T19:07:49+00:00",
+   "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
   }
  },
  "counts": {
@@ -15,7 +33,7 @@
    "rows": 77
   },
   "player_projection": {
-   "actual_known": 38,
+   "actual_known": 35,
    "closing_known": 0,
    "edges": 0,
    "rows": 42
@@ -36,12 +54,12 @@
  "final_score": {
   "ARI": 14,
   "NYJ": 35,
-  "pulled_utc": "2026-12-21T03:54:30+00:00",
-  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873135 saved grading/results/sources/espn_summary_2026_15_NYJ_ARI_401873135.json sha256_full_response=92f5e9da3fe172a638d2d70cc94b0da8ecfa901c9e41144e6894a912fb2b3e08"
+  "pulled_utc": "2026-12-22T19:07:49+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=e2ef7131502fcfaed3b1725fcf25a3d80be0b936899f0f6851f2d19b8a53812c"
  },
  "freeze_ref": "working tree",
  "game_id": "2026_15_NYJ_ARI",
- "graded_utc": "2026-12-21T03:54:30+00:00",
+ "graded_utc": "2026-12-22T19:07:49+00:00",
  "holdout_by_market_type": {
   "moneyline": {
    "beat_close": 0,
@@ -101,7 +119,7 @@
   }
  },
  "kickoff_utc": "2026-12-20T21:05:00+00:00",
- "packet_source": "git:c573c9bd189231660fbffad632bbf68b482eed9a:pregame/packets/2026_15_NYJ_ARI/packet.json",
+ "packet_source": "git:f950274dfad71c9fb4cae137799b3035200c9cdd:pregame/packets/2026_15_NYJ_ARI/packet.json",
  "projection_ready": false,
  "research_artifacts": {},
  "schema": "grading.summary.v1",
