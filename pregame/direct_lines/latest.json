@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-22T04:18:15+00:00",
+ "retrieved_utc": "2026-12-22T07:07:22+00:00",
  "books": {
   "draftkings": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -8,8 +8,8 @@
   },
   "fanduel": {
    "status": "OK",
-   "rows": 15460,
-   "events": 19,
+   "rows": 17104,
+   "events": 20,
    "state": "nj",
    "market_names": {
     "1st CHI Bears TD Scorer": null,
@@ -34,16 +34,20 @@
     "1st Half HOU Texans Total Points": null,
     "1st Half IND Colts Total Points": null,
     "1st Half JAX Jaguars Total Points": null,
+    "1st Half KC Chiefs Total Points": null,
     "1st Half LA Chargers Total Points": null,
     "1st Half LA Rams Total Points": null,
     "1st Half LV Raiders Total Points": null,
     "1st Half MIA Dolphins Total Points": null,
     "1st Half MIN Vikings Total Points": null,
+    "1st Half NE Patriots Total Points": null,
     "1st Half NO Saints Total Points": null,
     "1st Half NY Giants Total Points": null,
+    "1st Half NY Jets Total Points": null,
     "1st Half PHI Eagles Total Points": null,
     "1st Half PIT Steelers Total Points": null,
     "1st Half SEA Seahawks Total Points": null,
+    "1st Half SF 49ers Total Points": null,
     "1st Half Spread": "h1_spread",
     "1st Half TB Buccaneers Total Points": null,
     "1st Half TEN Titans Total Points": null,
@@ -84,16 +88,20 @@
     "2nd Half HOU Texans Total Points": null,
     "2nd Half IND Colts Total Points": null,
     "2nd Half JAX Jaguars Total Points": null,
+    "2nd Half KC Chiefs Total Points": null,
     "2nd Half LA Chargers Total Points": null,
     "2nd Half LA Rams Total Points": null,
     "2nd Half LV Raiders Total Points": null,
     "2nd Half MIA Dolphins Total Points": null,
     "2nd Half MIN Vikings Total Points": null,
+    "2nd Half NE Patriots Total Points": null,
     "2nd Half NO Saints Total Points": null,
     "2nd Half NY Giants Total Points": null,
+    "2nd Half NY Jets Total Points": null,
     "2nd Half PHI Eagles Total Points": null,
     "2nd Half PIT Steelers Total Points": null,
     "2nd Half SEA Seahawks Total Points": null,
+    "2nd Half SF 49ers Total Points": null,
     "2nd Half Spread": "h2_spread",
     "2nd Half TB Buccaneers Total Points": null,
     "2nd Half TEN Titans Total Points": null,
@@ -105,8 +113,6 @@
     "2nd Quarter Total": "q2_total",
     "2nd Quarter Winner": "q2_moneyline",
     "2nd Quarter Winner (3-Way)": null,
-    "3rd KC Chiefs TD Scorer": null,
-    "3rd NE Patriots TD Scorer": null,
     "3rd Quarter Both Teams to Score": null,
     "3rd Quarter Spread": "q3_spread",
     "3rd Quarter Total": "q3_total",
@@ -176,6 +182,9 @@
     "IND Colts Total Points": null,
     "JAX Jaguars Alternate Total": null,
     "JAX Jaguars Total Points": null,
+    "KC Chiefs": null,
+    "KC Chiefs Alternate Total": null,
+    "KC Chiefs Total Points": null,
     "LA Chargers Alternate Total": null,
     "LA Chargers Total Points": null,
     "LA Rams Alternate Total": null,
@@ -194,13 +203,17 @@
     "Most Passing Yards": null,
     "Most Receiving Yards": null,
     "Most Rushing Yards": null,
+    "NE Patriots Alternate Total": null,
+    "NE Patriots Total Points": null,
     "NO Saints": null,
     "NO Saints Alternate Total": null,
     "NO Saints Total Points": null,
     "NY Giants Alternate Total": null,
     "NY Giants Total Points": null,
+    "NY Jets": null,
+    "NY Jets Alternate Total": null,
+    "NY Jets Total Points": null,
     "Number 1 Overall Pick": null,
-    "Overtime": null,
     "PHI Eagles": null,
     "PHI Eagles Alternate Total": null,
     "PHI Eagles Total Points": null,
@@ -221,6 +234,8 @@
     "SEA Seahawks": null,
     "SEA Seahawks Alternate Total": null,
     "SEA Seahawks Total Points": null,
+    "SF 49ers Alternate Total": null,
+    "SF 49ers Total Points": null,
     "Spread": "spread",
     "Super Bowl LXI Winner": null,
     "TB Buccaneers Alternate Total": null,
@@ -234,7 +249,6 @@
     "To Score 2+ Touchdowns": "td_2plus",
     "To Score 3+ Touchdowns": null,
     "To Score 4+ Touchdowns": null,
-    "To Score a TD": null,
     "Total Points": "total",
     "Total Receptions": "receptions",
     "Touchdowns": null,
@@ -246,8 +260,8 @@
   },
   "pinnacle": {
    "status": "OK",
-   "rows": 1544,
-   "events": 15
+   "rows": 1474,
+   "events": 14
   },
   "caesars": {
    "status": "FAILED: HTTPError: HTTP Error 403: Forbidden",
@@ -256,8 +270,8 @@
   },
   "startwho": {
    "status": "OK",
-   "rows": 5946,
-   "events": 15,
+   "rows": 1136,
+   "events": 7,
    "prop_types": [
     "RB:anytime_td",
     "RB:receiving_yds",
@@ -268,8 +282,7 @@
     "TE:receptions",
     "WR:anytime_td",
     "WR:receiving_yds",
-    "WR:receptions",
-    "WR:rushing_yds"
+    "WR:receptions"
    ]
   },
   "actionnetwork": {
@@ -280,18 +293,18 @@
     {
      "source": "actionnetwork",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event",
-     "sha256": "94971e4f46229c42ee85c2b7f2dd92b34000fade27172f23e61b21eded6f4027",
-     "bytes": 581055,
-     "fetched_utc": "2026-12-22T04:24:07+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_20261222T042407Z_94971e4f4622.json.gz"
+     "sha256": "7c17676b777d34fd8674db0e42b0531b8d841e48cd98ab2b883596522b694d30",
+     "bytes": 558694,
+     "fetched_utc": "2026-12-22T07:13:40+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_20261222T071340Z_7c17676b777d.json.gz"
     },
     {
      "source": "actionnetwork_next",
      "url": "https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=68,69,75,123,71,79,15,30&periods=event&week=16&season=2026",
-     "sha256": "d6696b1a02e87ed6f56b39f2c0bbe7d55295e83cae1f4a01f222221309ad71d2",
-     "bytes": 616869,
-     "fetched_utc": "2026-12-22T04:24:07+00:00",
-     "file": "pregame/direct_lines/raw/actionnetwork_next_20261222T042407Z_d6696b1a02e8.json.gz"
+     "sha256": "36764f8788ac88696bd4b56f3b441727f38b992c4859e87901799bf8e20a1985",
+     "bytes": 616856,
+     "fetched_utc": "2026-12-22T07:13:40+00:00",
+     "file": "pregame/direct_lines/raw/actionnetwork_next_20261222T071340Z_36764f8788ac.json.gz"
     }
    ]
   }
@@ -306,26 +319,26 @@
    "actionnetwork": 0
   },
   "2026_16_HOU_PHI": {
-   "draftkings": 6,
-   "fanduel": 711,
+   "draftkings": 38,
+   "fanduel": 717,
    "pinnacle": 106,
-   "caesars": 0,
+   "caesars": 32,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_WAS_MIN": {
    "draftkings": 6,
-   "fanduel": 804,
+   "fanduel": 810,
    "pinnacle": 104,
-   "caesars": 0,
+   "caesars": 36,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_BUF_DEN": {
-   "draftkings": 6,
-   "fanduel": 914,
-   "pinnacle": 106,
-   "caesars": 0,
+   "draftkings": 72,
+   "fanduel": 922,
+   "pinnacle": 104,
+   "caesars": 66,
    "startwho": 0,
    "actionnetwork": 0
   },
@@ -341,31 +354,31 @@
    "draftkings": 6,
    "fanduel": 807,
    "pinnacle": 104,
-   "caesars": 0,
+   "caesars": 40,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_GB_CHI": {
+   "draftkings": 52,
+   "fanduel": 851,
+   "pinnacle": 106,
+   "caesars": 46,
+   "startwho": 0,
+   "actionnetwork": 0
+  },
+  "2026_16_CLE_BAL": {
    "draftkings": 6,
-   "fanduel": 848,
+   "fanduel": 642,
    "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_LA_SEA": {
-   "draftkings": 6,
-   "fanduel": 713,
+   "draftkings": 38,
+   "fanduel": 717,
    "pinnacle": 106,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
-  "2026_16_ARI_NO": {
-   "draftkings": 6,
-   "fanduel": 467,
-   "pinnacle": 104,
-   "caesars": 0,
+   "caesars": 32,
    "startwho": 0,
    "actionnetwork": 0
   },
@@ -385,14 +398,6 @@
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_16_CLE_BAL": {
-   "draftkings": 6,
-   "fanduel": 468,
-   "pinnacle": 106,
-   "caesars": 0,
-   "startwho": 0,
-   "actionnetwork": 0
-  },
   "2026_16_NYG_DET": {
    "draftkings": 6,
    "fanduel": 476,
@@ -401,34 +406,34 @@
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_16_LAC_MIA": {
+  "2026_16_SF_KC": {
    "draftkings": 6,
-   "fanduel": 465,
-   "pinnacle": 106,
+   "fanduel": 476,
+   "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_15_NE_KC": {
-   "draftkings": 0,
-   "fanduel": 25,
-   "pinnacle": 0,
+  "2026_16_ARI_NO": {
+   "draftkings": 6,
+   "fanduel": 467,
+   "pinnacle": 104,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
   "2026_16_NE_NYJ": {
    "draftkings": 6,
-   "fanduel": 0,
+   "fanduel": 458,
    "pinnacle": 0,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
   },
-  "2026_16_SF_KC": {
+  "2026_16_LAC_MIA": {
    "draftkings": 6,
-   "fanduel": 0,
-   "pinnacle": 0,
+   "fanduel": 465,
+   "pinnacle": 106,
    "caesars": 0,
    "startwho": 0,
    "actionnetwork": 0
