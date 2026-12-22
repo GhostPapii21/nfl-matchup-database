@@ -4,6 +4,7 @@ import pandas as pd
 from engines.coverage_map import build as B
 from engines.coverage_map import layers as Y
 from engines.coverage_map import model as M
+from engines.coverage_map import roles as R
 
 
 def _pbp(seasons=((2025, 4), (2026, 5)), dropbacks=12):
@@ -74,3 +75,29 @@ def test_a_quarterback_change_is_said_out_loud():
     assert B.qb_notes("AAA", "New Guy", "New Guy", float("nan"), espn) == []
     n = B.qb_notes("AAA", "New Guy", "Old Guy", "New Guy", espn)[0]
     assert "Old Guy threw the most" in n and "Guy is slated to start." in n and "schedule" not in n
+
+
+def _snaps(rows):
+    return pd.DataFrame([dict(game_type="REG", week=w, team="AAA", pfr_player_id=i, offense_pct=o, defense_pct=d) for i, w, o, d in rows])
+
+
+def test_snaps_move_a_backup_up_only_over_a_healthy_starter():
+    ids = {i: i for i in "abcd"}
+    u = R.usage(_snaps([("a", 1, .3, 0), ("a", 2, .3, 0), ("b", 1, .7, 0), ("b", 2, .8, 0)]), ids, "offense")
+    assert R.swaps(["a", "b"], 1, u["last"].loc["AAA"], u.last2.loc["AAA"], u.both.loc["AAA"]) == [("b", "a")]
+    u = R.usage(_snaps([("a", 2, .3, 0), ("b", 1, .7, 0), ("b", 2, .8, 0)]), ids, "offense")        # a just came back
+    assert R.swaps(["a", "b"], 1, u["last"].loc["AAA"], u.last2.loc["AAA"], u.both.loc["AAA"]) == []
+
+
+def test_a_two_way_player_is_judged_on_the_right_side():
+    s = _snaps([("a", w, .1, .97) for w in (1, 2, 3)])
+    assert R.usage(s, {"a": "a"}, "offense")["last"].iloc[0] == .1 and R.usage(s, {"a": "a"}, "defense")["last"].iloc[0] == .97
+
+
+def test_role_words():
+    s = _snaps([("a", 1, .3, 0), ("a", 2, .3, 0), ("a", 3, .9, 0), ("b", 1, .5, 0)])
+    P = {k: {"pid": k, "name": k} for k in ("a", "b", "c")}
+    R.tag("AAA", P, R.usage(s, {i: i for i in "abc"}, "offense"), {"b": {"status": "Questionable", "date": "2026-12-22T01:00Z", "comment": "questionable"}})
+    assert P["a"]["role"] == ["up", 90, 30]
+    assert P["b"]["note"] == "did not play a snap in the last game; questionable (ESPN 2026-12-22)"
+    assert P["c"]["role"][0] == "new"

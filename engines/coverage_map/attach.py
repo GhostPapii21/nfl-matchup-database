@@ -39,6 +39,7 @@ def structured(data: dict, g: dict) -> dict:
         out["defenses"][d] = {"vs": o, "zones": {z: {"yards_pg": v[0], "catches_pg": v[1], "rank": v[2], "vs_league": v[4]} for z, v in data["def"][d]["zones"]["ALL"].items()},
                               "main_leaks": [p["name"] for p in data["def"][d]["players"].values() if p.get("star")],
                               "breakout": name(m["b"]), "edge": name(m["e"]), "recent": data["recent"].get(d), "quarterback": data["off"][o].get("qb"),
+                              "role_changes": data["moves"].get(d, []) + data["moves"].get(o, []) + [f"{p['name']}: {p['note']}" for p in [*data["def"][d]["players"].values(), *pl.values()] if p.get("note")],
                               "receivers": {p["name"]: {"spot": k, "routes": p.get("routes"), "likely_defenders_estimated": {
                                   data["def"][d]["players"][s]["name"]: v for s, v in data["cov"].get(d, {}).get(o, {}).get(k, [])}}
                                   for k, p in pl.items() if p["pos"] in MAP.M.POS}}

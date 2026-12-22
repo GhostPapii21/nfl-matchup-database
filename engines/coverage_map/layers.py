@@ -194,6 +194,8 @@ def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_
                 r = R[p["pid"]]
                 p["routes"] = {"n": r["n"], "season": r["season"], "with": None if r["team"] == t else r["team"], "r": r["r"][:6]}
     T = cover_tables(credits(L, group_by_id))
+    where = dict(zip(rec.index, rec[M.ZONES].to_numpy(float)))
+    mix = {t: [(k, p["pos"], where[p["pid"]]) for k, p in o["players"].items() if p["pos"] in M.POS and p["pid"] in where] for t, o in offenses.items()}
     out = {}
     for d, D in defenses.items():
         spots = [(k, (p["pid"], GROUP.get(p["pos"]), p.get("tgt", 0) / max(1, p.get("g", 1)))) for k, p in D["players"].items() if GROUP.get(p["pos"])]
@@ -203,10 +205,9 @@ def attach(L: dict, defenses: dict, offenses: dict, rec: pd.DataFrame, group_by_
             if o == d:
                 continue
             row = {}
-            for k, p in O["players"].items():
-                if p["pos"] in M.POS and p["pid"] in rec.index:
-                    s = rec.loc[p["pid"], M.ZONES].to_numpy(float) @ Z[p["pos"]]
-                    row[k] = [[spots[i][0], int(round(100 * s[i]))] for i in np.argsort(-s)[:3]]
+            for k, pos, zones in mix[o]:
+                s = zones @ Z[pos]
+                row[k] = [[spots[i][0], int(round(100 * s[i]))] for i in np.argsort(-s)[:3]]
             out[d][o] = row
     return out
 
@@ -216,7 +217,7 @@ def status(L: dict | None, season: int, week: int, lineup_date: str, why: str = 
     v = json.loads(VERDICT.read_text()) if VERDICT.exists() else None
     out = [["Zones a defense gives up", "Measured", f"{season} season through week {week}", "nflverse play-by-play."],
            ["Lineups", "Listed", f"Depth charts posted {lineup_date}", (f"Injuries from ESPN's live list on {live} and the official report. " if live else
-                "ESPN's live injury list was down, so only the official report was used. ") + "Where each man lines up on a snap is not public, so spots are standard ones."]]
+                "ESPN's live injury list was down, so only the official report was used. ") + "Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones."]]
     if L is None:
         return out + [["Quarterback, routes and coverage", "Missing", "Not in this build", why]]
     rs = None if L["routes"] is None else int(L["q"].merge(L["routes"][L["routes"].route.isin(list(ROUTE))][["game_id", "play_id"]], on=["game_id", "play_id"]).season.max())

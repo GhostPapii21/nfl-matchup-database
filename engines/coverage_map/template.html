@@ -70,7 +70,7 @@ td b{font-size:19px}
   <div class="key"><span>Gives up less than the league<i class="ramp" style="background:linear-gradient(90deg,#2f7fe0,#2f7fe033 45%,#ffc53a66 55%,#ff7a2a,#e8201c)"></i>more</span><span><b style="color:var(--star)">★★★</b> gives up the most in coverage</span></div>
   <div class="box" id="info" aria-live="polite"></div>
  </section>
- <div id="deep"><section id="qb"></section><section id="cov"></section></div>
+ <div id="deep"><section id="qb"></section><section id="cov"></section><section id="roles" style="grid-column:1/-1"></section></div>
 </div>
 <section id="src" style="margin-top:32px"></section>
 <div class="notes" id="notes"></div>
@@ -198,7 +198,7 @@ function draw(){
       h+=`<g class="hit" tabindex="0" role="button" data-p="${p.k}" data-o="${p.o||''}" aria-label="${esc(p.name)}, ${p.pos}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${p.star?'#ffd23e':gp?'#5df07f':p.o?'#fff':'#111'}" stroke-width="${p.star||gp?3:1.5}"/>`+
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y-(sm?1:1)}" text-anchor="middle" font-weight="700" font-size="${sm?11:15}">${p.pos}</text>`+
         `<text class="plain" style="fill:${ink}" x="${x}" y="${y+(sm?9:13)}" text-anchor="middle" font-size="${sm?9:12}">${p.no??''}</text>`;
-      const nm=esc(p.short),st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:gp?`<tspan style="fill:#5df07f"> ★</tspan>`:'';
+      const rl=S.past?'':({up:' ▲',down:' ▼'}[p.role?.[0]]||''),nm=esc(p.short)+rl,st=p.star?`<tspan style="fill:#ffd23e"> ★★★</tspan>`:gp?`<tspan style="fill:#5df07f"> ★</tspan>`:'';
       const stat=S.past?(p.tgt!=null&&(p.o||p.s)?[p.yds+' yds',p.tgt?`${p.rec} of ${p.tgt}`:'no targets']:null):p.o?(p.yds5!=null&&p.pos!=='QB'?[p.ypg+' yds',p.rpg+' rec']:null):(p.s&&p.ypg!=null?[p.ypg+' yds',p.rpg+' rec']:null);
       /* names: above for the front, below for everyone else */
       const up=!p.o&&!p.s,ny=up?y-r-(p.hi?(sm?17:21):6):y+r+f;
@@ -223,11 +223,12 @@ function info(){
     e.innerHTML=`<b>${a==='behind'?'Behind the line':a[0].toUpperCase()+a.slice(1)} ${b}, to ${who}</b><p>${v[0]} yards and ${v[1]} catches a game on ${v[5]} targets this season. ${(v[3]*100).toFixed(0)}% of the yards they allow to ${who}. ${ord(v[2])} fewest of 32 defenses.</p>`;return}
   const p=(s.o?D.off[off()]:D.def[S.def]).players[s.p];if(!p){S.sel=null;return info()}
   const hd=`<b>${esc(p.name)}, ${p.pos}${p.no!=null?' #'+p.no:''}</b>`;
-  if(s.o)e.innerHTML=hd+(p.ypg!=null?`<p>${p.ypg} receiving yards, ${p.rpg} catches and ${p.tpg} targets a game this season. Last 5 games: ${p.yds5} yards, ${p.rec5} catches, ${p.tgt5} targets.</p>`+(near(s.p)?`<p style="margin-top:8px"><b>Routes thrown to him</b>${src('measured')}<br>${rts(p)}</p><p style="margin-top:8px"><b>Likely in coverage</b>${src('estimated')}<br>${near(s.p)}</p>`:''):'<p class="dim">No receiving numbers to show.</p>');
-  else e.innerHTML=hd+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Main leak.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets (${Math.round(100*p.rec/p.tgt)}%) for ${p.yds} yards and ${p.td} TD in ${p.g} games. That is ${p.ypg} yards and ${p.rpg} catches a game, ${(p.share*100).toFixed(0)}% of the team's coverage yards.</p>`:'<p class="dim">Not charged with a target in coverage this season.</p>');
+  const hd2=p.note?`<p style="color:var(--star)">${esc(p.note[0].toUpperCase()+p.note.slice(1))}.</p>`:'';
+  if(s.o)e.innerHTML=hd+hd2+(p.ypg!=null?`<p>${p.ypg} receiving yards, ${p.rpg} catches and ${p.tpg} targets a game this season. Last 5 games: ${p.yds5} yards, ${p.rec5} catches, ${p.tgt5} targets.</p>`+(near(s.p)?`<p style="margin-top:8px"><b>Routes thrown to him</b>${src('measured')}<br>${rts(p)}</p><p style="margin-top:8px"><b>Likely in coverage</b>${src('estimated')}<br>${near(s.p)}</p>`:''):'<p class="dim">No receiving numbers to show.</p>');
+  else e.innerHTML=hd+hd2+(p.tgt?`<p>${p.star?'<b style="color:var(--star)">★★★ Main leak.</b> ':''}Allowed ${p.rec} of ${p.tgt} targets (${Math.round(100*p.rec/p.tgt)}%) for ${p.yds} yards and ${p.td} TD in ${p.g} games. That is ${p.ypg} yards and ${p.rpg} catches a game, ${(p.share*100).toFixed(0)}% of the team's coverage yards.</p>`:'<p class="dim">Not charged with a target in coverage this season.</p>');
 }
 function side(){
-  layers();
+  layers();rolesList();
   if(S.past)return pastSide();
   const d=D.def[S.def],n=nick(S.def),P=d.pos,row=(l,k)=>`<tr><td>${l}</td><td><b>${P[k][0].toFixed(1)}</b></td><td><b>${P[k][1].toFixed(1)}</b></td></tr>`;
   $('allow').innerHTML=`<h2>${n} give up, per game</h2><table><tr><th>To</th><th>Yards</th><th>Receptions</th></tr>${row('Tight ends','TE')}${row('Wide receivers','WR')}${row('Running backs','RB')}</table>`;
@@ -276,6 +277,13 @@ function layers(){
     <table style="margin-top:8px"><tr><th>Where he throws</th><th>Share</th><th>Yards</th><th>${n} rank</th></tr>`+Object.entries(q.z).sort((a,b)=>b[1][0]-a[1][0]).map(([z,v])=>`<tr><td>${zw(z)}</td><td>${pc(v)}%</td><td>${v[2]}</td><td>${rk(d.zones.ALL[z][2])}</td></tr>`).join('')+`</table>
     <table style="margin-top:12px"><tr><th>Points a dropback</th><th>EPA</th><th>Plays</th></tr>${sp('blitz','Blitzed')}${sp('calm','Not blitzed')}${sp('pa','Play action')}${sp('nopa','No play action')}</table>`}
   $('cov').innerHTML=!c?'':`<h2>Who likely covers whom</h2><p class="dim" style="font-size:14px">An estimate, because real assignments are not public. Tap a name to draw his routes and these defenders.</p>`+Object.keys(c).map(k=>`<button type="button" class="bar" style="grid-template-columns:minmax(0,1fr)" data-show="${k}"><span><b style="float:none">${esc(O[k].name)}, ${O[k].pos}</b><br><span class="dim" style="font-size:15px">${near(k)}</span></span></button>`).join('')}
+function rolesList(){
+  if(S.past){$('roles').innerHTML='';return}
+  const row=(t,k)=>{const P=Object.values(D[k][t].players).filter(p=>p.note);return `<div><h3 style="margin:14px 0 4px;font-size:17px">${nick(t)} ${k==='def'?'defense':'offense'}</h3>`+
+    (D.moves[t]||[]).map(m=>`<p style="margin:6px 0;color:var(--star);font-size:15px">${esc(m)}</p>`).join('')+
+    (P.map(p=>`<p style="margin:6px 0;font-size:15px"><b>${esc(p.name)}, ${p.pos}</b> <span class="dim">${esc(p.note)}</span></p>`).join('')||'<p class="dim">No change.</p>')+'</div>'};
+  $('roles').innerHTML=`<h2>Role changes and injuries</h2><p class="dim" style="font-size:14px">Last game's snaps against the four before it. ▲ and ▼ on the map mark a move of 20 points or more.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 24px">`+row(off(),'off')+row(S.def,'def')+'</div>';
+}
 function lately(){const x=D.recent[S.def];if(!x||!x.weeks.length)return'';
   const rp=Object.entries(x.leaks).filter(([,c])=>c>1).map(([z,c])=>`${zw(z)} (${c} of ${x.weeks.length})`);
   return`<h2 style="margin-top:24px">${nick(S.def)}, last ${x.weeks.length} games</h2><p>${rp.length?`Leaked well past normal more than once: ${rp.join(', ')}.`:'No zone leaked well past normal twice.'}</p><ul style="padding-left:18px;margin:8px 0">`+x.findings.slice(0,4).map(f=>`<li style="margin-bottom:6px">Week ${f.week} vs ${nick(f.off)}: ${esc(f.text)}${src(f.seen_in)}</li>`).join('')+`</ul><p class="dim" style="font-size:14px">${esc(D.tests)}</p>`}

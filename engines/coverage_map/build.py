@@ -31,6 +31,7 @@ from . import layers as Y
 from . import model as M
 from . import plug as P
 from . import postgame as PG
+from . import roles as RO
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -293,6 +294,8 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
     plug = P.resolve(plug or {}, now)
     depth = depth_now(work, now, inj, plug["in"])
     depth = P.apply_out(depth[~depth.gsis_id.isin(live_out - plug["in"])], plug)
+    use = {x: RO.usage(pd.read_parquet(work / "snaps.parquet"), id_map(), x) for x in ("offense", "defense")}
+    depth, moves = RO.apply(depth, use, plug["in"])
     q = M.targets(pbp, pos)
     g = M.games_played(pbp)
     dz, dp, rec = M.defense_zones(q, g), M.defense_positions(q, g), M.receivers(q, M.offense_snaps(pd.read_parquet(work / "snaps.parquet"), id_map()))
@@ -343,11 +346,15 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         r = sched[sched.game_id == g_["id"]].iloc[0]
         g_["qb_note"] = [n for t, s in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name)) if "QB" in offenses[t]["players"]
                          for n in qb_notes(t, offenses[t]["players"]["QB"]["name"], before.get(t), s, espn)]
+    for t in offenses:
+        live = {P.norm(r["player"] or ""): r for r in (espn.get("teams") or {}).get(t, [])}
+        RO.tag(t, offenses[t]["players"], use["offense"], live)
+        RO.tag(t, defenses[t]["players"], use["defense"], live)
     for o in [*offenses.values(), *defenses.values()]:
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "cov": cov, "layers": layer, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 

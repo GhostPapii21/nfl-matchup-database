@@ -15,6 +15,7 @@ his last seven games, whether this defense is soft there, which receiver runs ro
 - Say "estimated" when you name a defender. It is a likelihood, not an assignment, and the top name is right about one time in four.
 - Give the season the routes come from. No routes means none were charted (rookies), not that he runs none.
 - If the brief notes that the schedule and the lineup name different quarterbacks, check the news and fix it with a plug file.
+- Read "Role changes and questionable players" first. A drop in snaps next to an injury line is an injury, not a demotion.
 - If a layer says Missing, say so. Do not fill it in from memory.
 
 ## Plug file

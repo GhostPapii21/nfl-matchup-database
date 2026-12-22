@@ -29,6 +29,12 @@ Latest depth chart, minus anyone off the active roster, out or doubtful. ESPN's 
 because the official one posts days later (it still had Mason Rudolph starting after he was ruled out). A quarterback who did not
 throw the most passes in his team's last game is called out with ESPN's latest line on him.
 
+`roles.py` then checks the chart against snap counts. A listed backup moves up only when he had at least 20 points more of the snaps in the
+last game and over the last two, and the starter played in both, so a starter coming back from injury keeps his spot. Checked on weeks
+5 to 15 of 2026 (`python -m engines.coverage_map.roles`, `roles_check.json`): the chart alone named the men who led their group in
+snaps 88.0% of the time, with the rule 88.5% (43 moves in 3,635 spots). A small gain on the same weeks the rule was written on. Moves
+of 20 points or more and questionable players are listed in every brief and marked on the page.
+
 ## Quarterback, routes and who covers whom
 
 `layers.py` puts these on every matchup, and the page, `coverage_map.md` and `packet.json` all carry them with a table of what each

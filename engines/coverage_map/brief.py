@@ -39,7 +39,7 @@ def side(data: dict, d: str, o: str) -> str:
     for k in ("breakout", "edge"):
         if r and k in r:
             L.append(f"AI {k} read on file: {nm(r[k]['key'])}. {r[k]['why']}")
-    L += quarterback(data, d, o) + receivers(data, d, o)
+    L += roles(data, d, o) + quarterback(data, d, o) + receivers(data, d, o)
     x = data.get("recent", {}).get(d)
     if x and x["weeks"]:
         rep = [f"{_words(z)} ({n} of {len(x['weeks'])})" for z, n in x["leaks"].items() if n > 1]
@@ -48,6 +48,13 @@ def side(data: dict, d: str, o: str) -> str:
         L += [f"- Week {f['week']} vs {f['off']}: {f['text']} ({f['seen_in']})" for f in x["findings"][:8]]
         L += ["", data["tests"]]
     return "\n".join(L)
+
+
+def roles(data: dict, d: str, o: str) -> list[str]:
+    out = [f"- {x}" for t in (d, o) for x in data.get("moves", {}).get(t, [])]
+    for t, side in ((d, "def"), (o, "off")):
+        out += [f"- {t} {p['name']} ({k}): {p['note']}." for k, p in data[side][t]["players"].items() if p.get("note")]
+    return ["", "### Role changes and questionable players (snap counts, ESPN)", ""] + (out or ["None."])
 
 
 def quarterback(data: dict, d: str, o: str) -> list[str]:
