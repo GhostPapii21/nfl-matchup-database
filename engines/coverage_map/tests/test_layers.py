@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from engines.coverage_map import build as B
+from engines.coverage_map import defenders as DE
 from engines.coverage_map import layers as Y
 from engines.coverage_map import model as M
 from engines.coverage_map import roles as R
@@ -101,3 +102,19 @@ def test_role_words():
     assert P["a"]["role"] == ["up", 90, 30]
     assert P["b"]["note"] == "did not play a snap in the last game; questionable (ESPN 2026-12-22)"
     assert P["c"]["role"][0] == "new"
+
+
+def test_last_seven_games_and_position_ranks():
+    P = pd.DataFrame([dict(game_type="REG", week=w, pfr_player_id=f"p{i}", def_targets=4, def_completions_allowed=3, def_yards_allowed=10 * (i + 1) if w > 1 else 500,
+                           def_receiving_td_allowed=0, def_ints=0, def_missed_tackles=1) for i in range(4) for w in range(1, 9)])
+    r = DE.recent(P, {f"p{i}": f"g{i}" for i in range(4)})
+    assert (r["g0"]["g"], r["g0"]["from"], r["g0"]["ypg"], r["g0"]["ypt"], r["g0"]["mt"]) == (7, 2, 10.0, 2.5, 7)     # week 1's 500 yards fell out
+    D = {t: {"players": {"LCB": {"pid": f"g{i}", "pos": "CB"}, "NT": {"pid": "x", "pos": "DT"}}} for i, t in enumerate("ABCD")}
+    DE.attach(D, r)
+    assert [D[t]["players"]["LCB"]["l7"]["rank"] for t in "ABCD"] == [1, 2, 3, 4]
+    assert [D[t]["players"]["LCB"]["l7"]["weak"] for t in "ABCD"] == [False, False, False, True]
+    assert D["D"]["cover7"]["CB"]["rank"] == 4 and "l7" not in D["A"]["players"]["NT"]
+
+
+def test_passer_rating():
+    assert DE.rating(10, 10, 130, 2, 0) == 158.3 and DE.rating(10, 0, 0, 0, 0) == 39.6 and DE.rating(0, 0, 0, 0, 0) is None

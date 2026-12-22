@@ -16,6 +16,8 @@ his last seven games, whether this defense is soft there, which receiver runs ro
 - Give the season the routes come from. No routes means none were charted (rookies), not that he runs none.
 - If the brief notes that the schedule and the lineup name different quarterbacks, check the news and fix it with a plug file.
 - Read "Role changes and questionable players" first. A drop in snaps next to an injury line is an injury, not a demotion.
+- "Weak" defenders are the worst quarter over seven games. It carries over a little for corners and linebackers and is not proven for
+  safeties, so do not sell it as a prediction. Do not add PFF numbers: its terms do not allow it.
 - If a layer says Missing, say so. Do not fill it in from memory.
 
 ## Plug file

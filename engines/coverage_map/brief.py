@@ -22,9 +22,7 @@ def side(data: dict, d: str, o: str) -> str:
          "| Zone | Yards a game | Catches | Rank | vs league | Targets |", "|---|---|---|---|---|---|"]
     for z, v in sorted(D["zones"]["ALL"].items(), key=lambda kv: -kv[1][4]):
         L.append(f"| {_words(z)} | {v[0]} | {v[1]} | {v[2]} | {v[4]:.2f} | {v[5]} |")
-    L += ["", "| Defender | Spot | Yards allowed a game | Catches a game | Targets | Games | Main leak |", "|---|---|---|---|---|---|---|"]
-    for k, p in D["players"].items():
-        L.append(f"| {p['name']} | {k} | {p.get('ypg', 'none')} | {p.get('rpg', 'none')} | {p.get('tgt', 0)} | {p.get('g', 0)} | {'***' if p.get('star') else ''} |")
+    L += defenders(data, d)
     L += ["", "| Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |", "|---|---|---|---|---|---|---|---|"]
     for k, p in O["players"].items():
         x = m["m"].get(k)
@@ -48,6 +46,25 @@ def side(data: dict, d: str, o: str) -> str:
         L += [f"- Week {f['week']} vs {f['off']}: {f['text']} ({f['seen_in']})" for f in x["findings"][:8]]
         L += ["", data["tests"]]
     return "\n".join(L)
+
+
+def defenders(data: dict, d: str) -> list[str]:
+    D = data["def"][d]
+    L = ["", "### In coverage, each defender's last seven games (Pro Football Reference charting)", "",
+         "Rank 1 allows the fewest yards a game at his position among this week's drawn defenders. Weak means the worst quarter. *** is the main leak.", "",
+         "| Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k, p in D["players"].items():
+        x = p.get("l7")
+        if x and p["pos"] in ("CB", "LB", "S"):
+            rank = f"{x['rank']} of {x['of']}" if "rank" in x else "too few throws"
+            L.append(f"| {p['name']} | {k} | {x['g']} | {x['tgt']} | {x['rpg']} | {x['ypg']} | {x['ypt'] if x['ypt'] is not None else ''} | {x['td']} | {x['int']} | "
+                     f"{x['rate'] if x['rate'] is not None else ''} | {x['mt']} | {rank} | {p.get('ypg', '')} | {' '.join(w for w, on in (('***', p.get('star')), ('weak', x.get('weak'))) if on)} |")
+    for g, name in (("CB", "Cornerbacks"), ("LB", "Linebackers"), ("S", "Safeties")):
+        c = D.get("cover7", {}).get(g)
+        if c:
+            L.append(("\n" if g == "CB" else "") + f"- {name}: average {c['ypg']} yards and {c['rpg']} catches a man each game, {c['ypt']} yards a target, rank {c['rank']} of {c['of']} teams ({c['n']} men).")
+    return L + ["", data["weak_test"]]
 
 
 def roles(data: dict, d: str, o: str) -> list[str]:

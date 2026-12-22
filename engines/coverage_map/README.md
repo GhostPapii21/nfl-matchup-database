@@ -35,6 +35,21 @@ last game and over the last two, and the starter played in both, so a starter co
 snaps 88.0% of the time, with the rule 88.5% (43 moves in 3,635 spots). A small gain on the same weeks the rule was written on. Moves
 of 20 points or more and questionable players are listed in every brief and marked on the page.
 
+## Defenders, last seven games
+
+`defenders.py` shows what each corner, linebacker and safety allowed over his last seven games, ranks him among this week's drawn men at
+his position, and averages each group by team. The source is Pro Football Reference charting. PFF was asked for and is not used: its
+terms bar extracting its data by any means (exports and copying included), giving it to AI tools, or republishing it, and this repo is
+public. Check (`python -m engines.coverage_map.defenders`, `defenders_check.json`, 2022 to 2026, earlier games only):
+
+| Position | Defender-games | Worst quarter, last seven | Same men, next game | Everyone else, next game | Gap, 95% CI |
+|---|---|---|---|---|---|
+| CB | 2,321 | 50.4 yards | 37.7 | 33.9 | +1.2 to +6.8 |
+| LB | 1,998 | 36.3 | 28.3 | 21.2 | +4.7 to +9.5 |
+| S | 1,915 | 39.4 | 27.2 | 26.0 | -1.9 to +3.9 |
+
+So a weak corner or linebacker carries over a little, a weak safety is not proven, and seven games is no better than the season average.
+
 ## Quarterback, routes and who covers whom
 
 `layers.py` puts these on every matchup, and the page, `coverage_map.md` and `packet.json` all carry them with a table of what each

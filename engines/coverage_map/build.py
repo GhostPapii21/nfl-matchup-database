@@ -26,6 +26,7 @@ from pregame.coverage_rates import NAME2AB, UA, _Table
 from pregame.sources import espn_injuries
 
 from . import brief as B
+from . import defenders as DE
 from . import finished as F
 from . import layers as Y
 from . import model as M
@@ -39,7 +40,6 @@ NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download"
 SHARP = "https://www.sharpfootballanalysis.com/stats-nfl/{}/"
 SHARP_PAGES = {"scheme": "nfl-coverage-schemes", "pos": "nfl-coverage-stats-by-position", "front": "nfl-defensive-tendencies"}
 OUT_STATUS = {"Out", "Doubtful"}
-STAR_MIN_GAMES = 4
 NAMES = {v: k for k, v in NAME2AB.items()}
 
 
@@ -207,14 +207,14 @@ def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame,
 
 
 def stars(defenses: dict) -> float:
-    """Three stars: the lineup's most yards allowed per game, plus anyone in the league's top 10% of lineup defenders."""
-    pool = [p["ypg"] for d in defenses.values() for p in d["players"].values() if p.get("g", 0) >= STAR_MIN_GAMES and p["tgt"] >= 10]
+    """Three stars: the lineup's most yards allowed per game over their last seven, plus anyone in the league's top 10% of lineup defenders."""
+    pool = [p["l7"]["ypg"] for d in defenses.values() for p in d["players"].values() if "rank" in p.get("l7", {})]
     cut = float(pd.Series(pool).quantile(0.9))
     for d in defenses.values():
-        ok = [p for p in d["players"].values() if p.get("g", 0) >= STAR_MIN_GAMES]
-        top = max(ok, key=lambda p: p["ypg"])
+        ok = [p for p in d["players"].values() if p.get("l7", {}).get("g", 0) >= DE.MIN_GAMES]
+        top = max(ok, key=lambda p: p["l7"]["ypg"], default=None)
         for p in ok:
-            p["star"] = bool(p is top or p["ypg"] >= cut)
+            p["star"] = bool(p is top or p["l7"]["ypg"] >= cut)
     return round(cut, 1)
 
 
@@ -325,6 +325,7 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         d["games"] = int(g[t])
         defenses[t] = d
         offenses[t] = offense_side(t, depth, jersey, rec, pers[t]["personnel"]["packages"], plug["offense"].get(t, {}))
+    DE.attach(defenses, DE.recent(pd.read_parquet(work / "pfr.parquet"), id_map()))
     cut = stars(defenses)
     sched = pd.read_csv(work / "games.csv", low_memory=False)
     sched = sched[(sched.season == season) & ((sched.week == week) | sched.game_id.isin(also))].sort_values(["gameday", "gametime"])
@@ -354,7 +355,7 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "cov": cov, "moves": {t: [RO.moved(m) for m in moves if m["team"] == t] for t in {m["team"] for m in moves}}, "layers": layer, "weak_test": DE.plain(), "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 

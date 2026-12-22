@@ -216,6 +216,8 @@ def status(L: dict | None, season: int, week: int, lineup_date: str, why: str = 
     """[layer, what it is, how current, what is missing] for the page, the brief and the packet."""
     v = json.loads(VERDICT.read_text()) if VERDICT.exists() else None
     out = [["Zones a defense gives up", "Measured", f"{season} season through week {week}", "nflverse play-by-play."],
+           ["Defenders, last seven games", "Measured", "Each man's own last seven", "Pro Football Reference charting, which lands a day or two after each game. "
+            "Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools."],
            ["Lineups", "Listed", f"Depth charts posted {lineup_date}", (f"Injuries from ESPN's live list on {live} and the official report. " if live else
                 "ESPN's live injury list was down, so only the official report was used. ") + "Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones."]]
     if L is None:
