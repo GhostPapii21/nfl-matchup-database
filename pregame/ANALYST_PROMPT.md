@@ -109,6 +109,10 @@ Read `brief.md` (and `packet.json` for anything it does not show). Then run the 
   those zones, and what the last three finished maps showed. If the section says NOT AVAILABLE, say so. The matchup
   percentage is not a projection, and the edge pick has shown no gain in testing.
 
+- **Rushing intelligence board (required immediately after the coverage maps):** Open `dashboard/data/<game_id>.json`. Verify game ID, sides, source window, board timestamp and pre-kickoff cutoff before using it. For each offense select Game Board → What the defense allows → Run direction, then Field view → select each relevant back. Switch offenses and repeat. Read `run_game_by_direction` and `run_defense_by_direction` within the matching `sides` entry, plus the selected player's run cells used by `runGapSvg` in `dashboard/template.html`.
+- Show the source chart or a table transcribed from its cells. Label offensive left/right, lane, carries/share, yards per carry, opposing yards per carry and explosive runs allowed where supplied. Preserve uncharted carries and missing cells. Show the depth-chart front as an expected alignment. State which back actually uses the lane and what limits his opportunity. Cite the game board, player, window and cutoff. Keep directional fits descriptive under the existing validation rules.
+- The archived `research/rb_league_2026-12-05/defensive_lane_board.json` is historical context; cite its packet week and included games if used. If either current side or required player map is missing, stale or unavailable before the cutoff, put **RUSHING BOARD INCOMPLETE** at the top, name the gap and keep the full breakdown incomplete. A link without a game-specific read is insufficient.
+
 Close this layer by walking the 15-phase ledger at the bottom of the brief: one line per phase on what is
 filled and what is missing.
 

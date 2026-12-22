@@ -88,6 +88,7 @@ Open each game with its identifiers and scenario layers, then the players.
   defenders giving up the most, who on the other side works those zones, the breakout and edge
   players the numbers pick, your own pick if you disagree and why, and what its last three finished
   maps showed. The matchup % is not a projection, and the edge pick has shown no gain in testing.
+- **Rushing intelligence board, both offenses (required):** Immediately after the coverage maps, pull the exact game's Game Board run-direction table and each relevant back's seven-lane field chart. Follow the retrieval and freshness checks in `pregame/ANALYST_PROMPT.md`. Show both directions and cite the board path. Mark missing or stale rushing evidence at the top and the full breakdown incomplete.
 - **Per player:** the eight markets where offered, each with engine median,
   learned median, book line and price, P(over), action, and one line of why.
 - **Spread and total:** engine margin/total, learned margin/total, closing
