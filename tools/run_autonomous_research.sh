@@ -34,6 +34,14 @@ PY
   if [ "$SLATE_GAMES" = "0" ]; then echo "REFRESH_NO_GAMES_TODAY slate=$SLATE"; refresh=0; fi
 fi
 if test -f "$OUT/refresh.json"; then cat "$OUT/refresh.json"; fi
+# The mandatory dual-board path preserves partial research and refuses unready native runs.
+# Report the gate separately so an incomplete matchup cannot erase successful learning-state persistence.
+if [ "$refresh" -eq 0 ]; then
+  bash tools/run_dual_board_slate.sh "$SLATE" "${GHOST6_DUAL_BOARD_OUT:-$OUT/dual_boards}"
+  board_exit=$?
+  echo "DUAL_BOARD_STAGE_EXIT=$board_exit"
+  if [ "$board_exit" -ne 0 ] && [ "$board_exit" -ne 3 ]; then echo "DUAL_BOARD_RESEARCH_ONLY_NOT_CERTIFIED"; fi
+fi
 mkdir -p "$OUT/sim"
 python -m tools.autonomous_engine_adapters --slate "$SLATE" --sim-dir "$OUT/sim" --out "$OUT/audit.json" || exit 3
 python - "$OUT/audit.json" <<'PY'
