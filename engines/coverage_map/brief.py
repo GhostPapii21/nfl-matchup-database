@@ -39,6 +39,7 @@ def side(data: dict, d: str, o: str) -> str:
     for k in ("breakout", "edge"):
         if r and k in r:
             L.append(f"AI {k} read on file: {nm(r[k]['key'])}. {r[k]['why']}")
+    L += quarterback(data, d, o) + receivers(data, d, o)
     x = data.get("recent", {}).get(d)
     if x and x["weeks"]:
         rep = [f"{_words(z)} ({n} of {len(x['weeks'])})" for z, n in x["leaks"].items() if n > 1]
@@ -49,9 +50,49 @@ def side(data: dict, d: str, o: str) -> str:
     return "\n".join(L)
 
 
+def quarterback(data: dict, d: str, o: str) -> list[str]:
+    q = data["off"][o].get("qb")
+    if not q:
+        return []
+    L = ["", f"### {q['name']}, last {q['games']} games (measured)", ""]
+    if not q["games"]:
+        return L + ["No games with 10 or more dropbacks this season or last."]
+    old = f" {q['old']} of them from last season." if q["old"] else ""
+    L += [f"Games: {', '.join(q['ids'])}.{old} {q['cmp']} of {q['att']} for {q['yds']} yards, {q['td']} TD, {q['int']} INT, {q['sacks']} sacks, "
+          f"{q['epa']:+.2f} EPA a dropback." + (f" Time to throw {q['ttt']} seconds, completions {q['cpoe']:+.1f} points against expected (Next Gen Stats, {q['ngs_g']} games)." if "ttt" in q else "")]
+    split = [f"{w} {q[k][1]:+.2f} EPA on {q[k][0]}" for k, w in (("blitz", "blitzed"), ("calm", "not blitzed"), ("pa", "play action"), ("nopa", "no play action")) if q.get(k)]
+    if split:
+        L.append("Splits (FTN): " + "; ".join(split) + ".")
+    L += ["", f"| Where he throws | Share | Completions | Yards | TD | INT | EPA | {d} yards allowed a game | {d} rank |", "|---|---|---|---|---|---|---|---|---|"]
+    Z = data["def"][d]["zones"]["ALL"]
+    for z, v in sorted(q["z"].items(), key=lambda kv: -kv[1][0]):
+        L.append(f"| {_words(z)} | {100 * v[0] / q['zoned']:.0f}% | {v[1]} of {v[0]} | {v[2]} | {v[3]} | {v[4]} | {v[5]:+.2f} | {Z[z][0]} | {Z[z][2]} |")
+    return L
+
+
+def receivers(data: dict, d: str, o: str) -> list[str]:
+    cov = data.get("cov", {}).get(d, {}).get(o)
+    if not cov:
+        return []
+    D, O = data["def"][d]["players"], data["off"][o]["players"]
+    L = ["", "### Routes (measured, targeted routes only) and likely coverage (estimated)", "", "| Player | Routes thrown to him | Likely defenders |", "|---|---|---|"]
+    for k, who in cov.items():
+        p, r = O[k], O[k].get("routes")
+        rt = "none charted" if not r else f"{r['season']}{' with ' + r['with'] if r['with'] else ''}, {r['n']} targets: " + ", ".join(
+            f"{n} {100 * t / r['n']:.0f}% ({c} for {y} yards)" for n, t, c, y in r["r"][:4])
+        near = ", ".join(f"{D[s]['name']} ({s}) {v}%" for s, v in who)
+        L.append(f"| {p['name']} ({k}) | {rt} | {near} |")
+    return L
+
+
+def sources(data: dict) -> str:
+    return "\n".join(["## What each layer is", "", "| Layer | Label | Current to | Notes |", "|---|---|---|---|"] + [f"| {' | '.join(x)} |" for x in data["layers"]]) + "\n"
+
+
 def game(data: dict, g: dict) -> str:
     head = f"Data through week {data['through_week']}, pulled {data['pulled']}. Player spots are estimates. Matchup % is not a projection.\n\n"
-    return head + side(data, g["home"], g["away"]) + "\n\n" + side(data, g["away"], g["home"]) + "\n"
+    head += "".join(n + "\n\n" for n in g.get("qb_note", []))
+    return head + side(data, g["home"], g["away"]) + "\n\n" + side(data, g["away"], g["home"]) + "\n\n" + sources(data)
 
 
 def write(data: dict, out: Path) -> int:

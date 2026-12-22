@@ -32,13 +32,16 @@ def section(brief: str, body: str) -> str:
 
 
 def structured(data: dict, g: dict) -> dict:
-    out = {"status": "OK", "through_week": data["through_week"], "pulled_utc": data["pulled"], "weight": 0, "carry_forward": data["tests"], "defenses": {}}
+    out = {"status": "OK", "through_week": data["through_week"], "pulled_utc": data["pulled"], "weight": 0, "carry_forward": data["tests"], "layers": data["layers"], "notes": g.get("qb_note", []), "defenses": {}}
     for d, o in ((g["home"], g["away"]), (g["away"], g["home"])):
         m, pl = data["picks"][d][o], data["off"][o]["players"]
         name = lambda k: pl[k]["name"] if k else None
         out["defenses"][d] = {"vs": o, "zones": {z: {"yards_pg": v[0], "catches_pg": v[1], "rank": v[2], "vs_league": v[4]} for z, v in data["def"][d]["zones"]["ALL"].items()},
                               "main_leaks": [p["name"] for p in data["def"][d]["players"].values() if p.get("star")],
-                              "breakout": name(m["b"]), "edge": name(m["e"]), "recent": data["recent"].get(d)}
+                              "breakout": name(m["b"]), "edge": name(m["e"]), "recent": data["recent"].get(d), "quarterback": data["off"][o].get("qb"),
+                              "receivers": {p["name"]: {"spot": k, "routes": p.get("routes"), "likely_defenders_estimated": {
+                                  data["def"][d]["players"][s]["name"]: v for s, v in data["cov"].get(d, {}).get(o, {}).get(k, [])}}
+                                  for k, p in pl.items() if p["pos"] in MAP.M.POS}}
     return out
 
 

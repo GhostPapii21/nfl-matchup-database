@@ -23,6 +23,22 @@ The snap-share filter was added after a first look at these same seasons (withou
 breakout result still needs fresh weeks. Neither pick was tested against book prices or closing lines. Not an input to any model
 or bet card.
 
+## Quarterback, routes and who covers whom
+
+`layers.py` puts these on every matchup, and the page, `coverage_map.md` and `packet.json` all carry them with a table of what each
+layer is, how current it is and what is missing.
+
+| Layer | Label | Source | Limit |
+|---|---|---|---|
+| Listed starter's last seven games (10+ dropbacks), by zone | Measured | nflverse play-by-play, FTN, Next Gen Stats | Games from last season are counted out loud |
+| Routes thrown to each receiver | Measured | NGS charting in nflverse participation | Current season not posted until it ends; throws only, not every route run |
+| Who likely covers him | Estimated | PFR targets per defender, credited break-ups by position, depth and side | Assignments are not public. Tackles are not used: a tackler is not the man in coverage |
+
+`python -m engines.coverage_map.layers` re-checks the coverage estimate on weeks it had not seen (`covers_check.json`). From week 6
+of 2026, on 937 credited break-ups: first choice right 27.0% against 18.6% for naming the most targeted man (95% CI of the gain
++5.4 to +11.5 points), top three 56.1% against 45.6% (+6.9 to +14.3). Break-ups are not all coverage snaps, and it has not been
+tested on yards or prices. None of the three layers feeds the matchup % or any projection.
+
 ## Always part of a breakdown
 
 `pregame.build_packets` calls `attach.py`, so every packet has `coverage_map.md`, a "Coverage map" section in `brief.md` and

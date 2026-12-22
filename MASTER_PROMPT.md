@@ -87,7 +87,9 @@ Open each game with its identifiers and scenario layers, then the players.
 - **Coverage map, both defenses (required):** the zones each defense leaks and its rank there, the
   defenders giving up the most, who on the other side works those zones, the breakout and edge
   players the numbers pick, your own pick if you disagree and why, and what its last three finished
-  maps showed. The matchup % is not a projection, and the edge pick has shown no gain in testing.
+  maps showed. Also read its three matchup layers: this week's starting QB's last seven games by zone against
+  this defense's rank there, each receiver's routes (season printed beside them), and who likely covers him.
+  Coverage is an ESTIMATE, never an assignment; name any layer the map marks Missing. The matchup % is not a projection, and the edge pick has shown no gain in testing.
 - **Per player:** the eight markets where offered, each with engine median,
   learned median, book line and price, P(over), action, and one line of why.
 - **Spread and total:** engine margin/total, learned margin/total, closing

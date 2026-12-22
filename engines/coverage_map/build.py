@@ -25,6 +25,7 @@ from pregame.coverage_rates import NAME2AB, UA, _Table
 
 from . import brief as B
 from . import finished as F
+from . import layers as Y
 from . import model as M
 from . import plug as P
 from . import postgame as PG
@@ -60,6 +61,12 @@ def fetch(work: Path, season: int, sharp: bool = True) -> None:
     (work / "pulled_utc.txt").write_text(datetime.now(timezone.utc).isoformat(timespec="minutes"))
     if not sharp:
         return
+    for k, p in Y.extra_files(season).items():
+        try:
+            _get(f"{NFLVERSE}/{p}", work / f"{k}.parquet")
+        except OSError as e:                                      # the current season's route file is usually not posted
+            (work / f"{k}.parquet").unlink(missing_ok=True)
+            print(f"coverage map: {p} not available ({e})")
     for k, p in SHARP_PAGES.items():
         _get(SHARP.format(p), work / f"sharp_{k}.html")
     subprocess.run([sys.executable, str(ROOT / "tools/refresh_sharp_public_2026.py"), "--out", str(work / "personnel.json")],
@@ -147,7 +154,7 @@ def defense_side(team: str, depth: pd.DataFrame, jersey: dict, ds: pd.DataFrame,
             raise P.PlugError(f"{team} has nobody left for {slot}; name one under teams.{team}.defense")
         pid, name = forced.get(slot) or listed[0]
         used.add(pid)
-        p = {"name": name, "pos": CIRCLE[slot], "no": jersey.get(pid), "slot": slot}
+        p = {"pid": pid, "name": name, "pos": CIRCLE[slot], "no": jersey.get(pid), "slot": slot}
         if pid in ds.index:
             s = ds.loc[pid]
             p |= {"g": int(s.g), "tgt": int(s.tgt), "rec": int(s.rec), "yds": int(s.yds), "td": int(s.td),
@@ -273,11 +280,24 @@ def build(work: Path, season: int, week: int, also: list[str], plug: dict | None
         games.append({"id": r.game_id, "away": r.away_team, "home": r.home_team, "week": int(r.week), "day": r.weekday[:3], "date": r.gameday, "time": r.gametime})
     picks = {d: {o: matchup(offenses[o], d, rec, dz, dp) for o in offenses if o != d} for d in defenses}
     reads = P.attach_reads(plug, offenses, defenses)
-    for o in offenses.values():
+    try:
+        snaps = pd.read_parquet(work / "snaps.parquet")
+        L, why = Y.load(work, pos), ""
+        cov = Y.attach(L, defenses, offenses, rec, Y.groups(snaps, id_map()))
+    except Exception as e:                                        # noqa: BLE001  the map stands without these layers, and says so
+        L, cov, why = None, {}, f"{type(e).__name__}: {e}"[:200]
+        print(f"coverage map: WARNING no QB, route or coverage layer ({why})")
+    layer = Y.status(L, season, int(q.week.max()), str(depth.dt.max())[:10], why)
+    for g_ in games:                                              # the schedule names a starter too; say when it disagrees with the lineup
+        r = sched[sched.game_id == g_["id"]].iloc[0]
+        g_["qb_note"] = [f"The schedule lists {n} at quarterback for {t}, the lineup has {offenses[t]['players']['QB']['name']}."
+                         for t, n in ((g_["away"], r.away_qb_name), (g_["home"], r.home_qb_name))
+                         if isinstance(n, str) and "QB" in offenses[t]["players"] and P.norm(n) != P.norm(offenses[t]["players"]["QB"]["name"])]
+    for o in [*offenses.values(), *defenses.values()]:
         for p in o["players"].values():
             for k in ("pid", "left", "adot", "right"):
                 p.pop(k, None)
-    return {"games": games, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
+    return {"games": games, "cov": cov, "layers": layer, "picks": picks, "reads": reads, "plug": {k: plug[k] for k in ("as_of", "source", "changes")}, "def": defenses, "off": offenses, "names": NAMES, "star_cut": cut,
             **lately(work, season, sorted(g.index)), "pulled": (work / "pulled_utc.txt").read_text(), "through_week": int(q.week.max()), "sharp_updated": su}
 
 

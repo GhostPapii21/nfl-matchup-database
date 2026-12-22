@@ -106,7 +106,8 @@ Read `brief.md` (and `packet.json` for anything it does not show). Then run the 
 
 - **Coverage map (required):** the "Coverage map" section of the brief (also `coverage_map.md`), for both defenses.
   Say where each defense leaks and its rank there, which defenders give up the most, who on the other side works
-  those zones, and what the last three finished maps showed. If the section says NOT AVAILABLE, say so. The matchup
+  those zones, and what the last three finished maps showed. Then line up the starting QB's last seven games by zone,
+  each receiver's routes, and the likely defenders. Call the defenders an estimate, and give the season of the routes. If the section says NOT AVAILABLE, say so. The matchup
   percentage is not a projection, and the edge pick has shown no gain in testing.
 
 Close this layer by walking the 15-phase ledger at the bottom of the brief: one line per phase on what is

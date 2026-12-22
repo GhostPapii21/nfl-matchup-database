@@ -7,6 +7,16 @@
 4. Add your reads to the plug file and build again with `--plug`. Each read needs a `why` that cites the brief.
 5. Publish the page to the same link as before.
 
+## Quarterback, routes, coverage
+
+The brief has them for every game, both ways, plus a table that labels each layer. Read them together: where the QB has thrown in
+his last seven games, whether this defense is soft there, which receiver runs routes to that spot, and who is likely near him.
+
+- Say "estimated" when you name a defender. It is a likelihood, not an assignment, and the top name is right about one time in four.
+- Give the season the routes come from. No routes means none were charted (rookies), not that he runs none.
+- If the brief notes that the schedule and the lineup name different quarterbacks, check the news and fix it with a plug file.
+- If a layer says Missing, say so. Do not fill it in from memory.
+
 ## Plug file
 
     {
