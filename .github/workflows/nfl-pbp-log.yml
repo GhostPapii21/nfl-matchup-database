@@ -64,11 +64,15 @@ jobs:
           wk="${{ inputs.week }}"
           if [ -z "$wk" ]; then wk=$(ls -d data/historical/blueprint_ledger/theses/2026_wk* 2>/dev/null | sort | tail -1 | sed 's/.*wk0*//'); fi
           if [ -n "$wk" ]; then python -m sim.grade_theses --week "$wk" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - name: Coverage map learning loop - every finished game's map, findings and recall notes
+        continue-on-error: true
+        run: |
+          python -m engines.coverage_map.postgame --season 2026 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/historical/pbp_log data/historical/nflverse data/historical/postgame_lessons data/historical/pregame_reads research/game_reviews data/historical/blueprint_ledger
+          git add data/historical/pbp_log data/historical/nflverse data/historical/postgame_lessons data/historical/pregame_reads research/game_reviews data/historical/blueprint_ledger data/historical/coverage_map research/learning_memory/research_intake/coverage_map_recent_games.json
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "pbp log + game reviews $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done

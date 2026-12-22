@@ -77,6 +77,11 @@ leaking future data. Build on the existing code wherever possible.
   expected effect). Test them in backtests. Record results, including
   failures. Only proven ideas move into the model.
 
+## Full game breakdowns
+When asked for a full breakdown of any game, follow MASTER_PROMPT.md. The coverage map
+(`engines/coverage_map/`) is a required part of it: read it for both defenses before kickoff, and
+use the finished-game map with Next Gen Stats and charting when reviewing a game that was played.
+
 ## Guardrails
 - The system recommends bets; it never places real-money bets on its own.
   Output a daily bet card (game, market, book, price, our probability, EV,

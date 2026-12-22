@@ -1,0 +1,55 @@
+# Defensive zone coverage map
+
+One page per slate: pick a game and a defense, see its lineup on a field, a heat map of the zones where it gives up yards, the
+offense's usual personnel, position ranks, and the one or two receivers the soft spots point to.
+
+    python -m engines.coverage_map.build --week 16 --also 2026_15_NE_KC --out runs/coverage_map/index.html
+
+Needs pandas and pyarrow. Pulls fresh nflverse, PFR charting and Sharp Football free tables. Re-run after new injury reports,
+which decide who is drawn.
+
+- `model.py`: zones (air yards: behind <0, short 0-14, intermediate 15-24, deep 25+), ranks (1 = fewest allowed), picks.
+- `backtest.py`: walk-forward check of the picks, saved as `backtest_<season>.json`.
+- `turf.jpg`: background artwork only (Higgsfield). Every number and position is drawn from data.
+
+Backtest, weeks 6 on, 2024 to 2026 pooled. A big game is 1.5 times the player's average and at least 20 yards over it.
+
+| Pick | n | Big game | Other regulars | Difference, 95% CI |
+|---|---|---|---|---|
+| Breakout candidate | 594 | 24.1% | 19.4% | +1.0 to +8.4 points |
+| Edge | 684 | 18.6% | 20.0% | -4.7 to +1.8 points |
+
+The snap-share filter was added after a first look at these same seasons (without it, breakout was 21.5% against 18.0%), so the
+breakout result still needs fresh weeks. Neither pick was tested against book prices or closing lines. Not an input to any model
+or bet card.
+
+## Always part of a breakdown
+
+`pregame.build_packets` calls `attach.py`, so every packet has `coverage_map.md`, a "Coverage map" section in `brief.md` and
+`packet.json["coverage_map"]`. If a feed is down the packet says NOT AVAILABLE and why. MASTER_PROMPT.md and
+pregame/ANALYST_PROMPT.md make the map a required step.
+
+## Finished games and the learning loop
+
+    python -m engines.coverage_map.postgame --season 2026
+
+- `postgame.py`: for every finished game and defense, what each zone gave up against what earlier weeks led us to expect, how the
+  pre-game picks did, and findings from Next Gen Stats, FTN and PFR charting. Writes `data/historical/coverage_map/<season>.json`
+  and one recall note per defense in the research intake (weight 0), which the pregame recall already reads.
+- `finished.py`: the same games drawn on the page, with the players who took snaps that day.
+- `carryforward.py`: does a finding say anything about the next game? 2024 to 2026, 99% intervals, all seasons must agree.
+
+| Finding | Next game | 99% interval | Verdict |
+|---|---|---|---|
+| A zone leaked (1,087 of 13,800) | +2.3 yards in that zone over the average before the leak | +0.5 to +4.0 | repeats |
+| Same leak, against the average that includes it | -1.8 yards | -3.5 to -0.1 | the season average already has it |
+| Open but not paid (182 of 901) | +3.4 yards | -4.3 to +10.9 | not proven |
+| Catchable yards left (194 of 3,623) | -6.0 yards | -11.7 to +0.2 | not proven |
+| Attacked defender (1,025 of 7,361) | -1.4 yards allowed | -3.8 to +1.1 | not proven |
+| Blitz, play-action, motion gaps; rush and completion over expected | correlations -0.05 to +0.08 | all cross 0 | not proven |
+
+The first version of this test used a baseline that included the flagged game, which fakes a bounce-back; it was fixed after that
+first look. The receiver rows count only players targeted again in the next game.
+
+Limits: 2026 snap alignment, slot rate and coverage assignments are not public. Player spots are standard for the formation, the
+slot receiver is the one with the shortest average target, and 4-3 teams are fitted into the 3-4 view.

@@ -41,6 +41,7 @@ run .                                   wf_backtest/tests
 run .                                   tests/test_postgame_learning_loop.py
 run .                                   model_v1/tests
 run .                                   sweetspot/tests
+run .                                   engines/coverage_map/tests
 # The native SIM V7 tests contain data-backed draw-sensitivity checks for
 # defensive profiles and the RB_V3 allocation flag. Keep them in CI.
 run .                                   engines/sim_v7/tests

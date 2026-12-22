@@ -104,6 +104,11 @@ Read `brief.md` (and `packet.json` for anything it does not show). Then run the 
 - **Coverage scheme:** blitz rate from the packet; man/zone only if you found a source.
 - **Trades and news:** roster moves from the packet plus anything newer you found.
 
+- **Coverage map (required):** the "Coverage map" section of the brief (also `coverage_map.md`), for both defenses.
+  Say where each defense leaks and its rank there, which defenders give up the most, who on the other side works
+  those zones, and what the last three finished maps showed. If the section says NOT AVAILABLE, say so. The matchup
+  percentage is not a projection, and the edge pick has shown no gain in testing.
+
 Close this layer by walking the 15-phase ledger at the bottom of the brief: one line per phase on what is
 filled and what is missing.
 
@@ -192,7 +197,8 @@ Per game, in this order:
 2. **Summary:** five lines.
 3. **Game-script narrative.**
 4. **Breakdown:** what each defense allows and what each offense does best, with the numbers and trends;
-   injuries and depth; pass rush against protection.
+   injuries and depth; pass rush against protection; the coverage map read for both defenses, naming the breakout
+   candidate, the edge, and whether you agree.
 5. **Opportunity table:** player, role, projected volume, label (volume-supported / efficiency-driven /
    expanding / shrinking).
 6. **Brainstorm list**, then the **critical review table** (angle, KEEP / WEAKEN / DROP, reason) and the case
